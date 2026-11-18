@@ -4,7 +4,8 @@ package ch.zhaw.abyss.domain;
  * Angriffsbausteine eines Gegners gegen die Figur: einmaliger Nahkampftreffer, einmaliger
  * Kontaktschaden und gezielter Schuss.
  *
- * <p>Nicht zuständig für Bewegung ({@link Steering}). Zustandslos: nur statische Bausteine.
+ * <p>Nicht zuständig für Bewegung ({@link Steering}). Zustandslos: nur statische Bausteine. Jeder
+ * Schaden wird mit dem Schadensfaktor des Tauchgangs skaliert.
  *
  * <p>Muster: Pure Fabrication (aus {@link Brain} gelöst).
  */
@@ -27,9 +28,16 @@ final class Strikes {
     private Strikes() {}
 
     /**
-     * Prüft einen einmaligen Nahkampftreffer vor dem Gegner.
+     * Prüft einen einmaligen Nahkampftreffer vor dem Gegner. Je Angriff trifft höchstens ein Aufruf
+     * (Treffermerker am Gegner). Der Treffer kann über Dornenpanzer und Schild der Figur sofort auf
+     * den Gegner zurückwirken und dabei den Zufallsstrom ziehen.
      *
-     * @return {@code true}, wenn getroffen wurde
+     * @param enemy angreifender Gegner
+     * @param run laufender Tauchgang
+     * @param reach Reichweite der Trefferzone vor dem Gegner in Welteinheiten
+     * @param height Höhe der Trefferzone ab dem Fusspunkt in Welteinheiten
+     * @param damage Schaden vor dem Schadensfaktor des Tauchgangs
+     * @return {@code true}, wenn die Zone die Figur in diesem Aufruf erreicht hat
      */
     static boolean melee(Enemy enemy, GameRun run, double reach, double height, double damage) {
         if (enemy.strikeHit) return false;
@@ -41,7 +49,16 @@ final class Strikes {
         return true;
     }
 
-    /** Prüft einmaligen Schaden bei Körperkontakt. */
+    /**
+     * Prüft einmaligen Schaden bei Körperkontakt. Je Angriff trifft höchstens ein Aufruf
+     * (Treffermerker am Gegner); die Rückwirkung auf den Gegner ist dieselbe wie bei {@link
+     * #melee}.
+     *
+     * @param enemy angreifender Gegner
+     * @param run laufender Tauchgang
+     * @param damage Schaden vor dem Schadensfaktor des Tauchgangs
+     * @return {@code true}, wenn der Gegner die Figur in diesem Aufruf berührt hat
+     */
     static boolean contact(Enemy enemy, GameRun run, double damage) {
         if (enemy.strikeHit || !enemy.bounds().intersects(run.player.bounds())) return false;
         enemy.strikeHit = true;
@@ -49,7 +66,18 @@ final class Strikes {
         return true;
     }
 
-    /** Feuert ein gezieltes Energiegeschoss. */
+    /**
+     * Feuert ein gezieltes Energiegeschoss aus der Mündung des Gegners und meldet {@code SHOT}.
+     * Verbraucht eine Kennung des Tauchgangs, auch wenn das Geschoss verworfen wird.
+     *
+     * @param enemy schiessender Gegner
+     * @param run laufender Tauchgang
+     * @param offset Abweichung von der Ziellinie in Radiant
+     * @param speed Geschosstempo in Welteinheiten je Sekunde
+     * @param damage Schaden vor dem Schadensfaktor des Tauchgangs
+     * @param x Ziel waagrecht in Welteinheiten
+     * @param y Ziel senkrecht in Welteinheiten
+     */
     static void shootAt(
             Enemy enemy,
             GameRun run,
