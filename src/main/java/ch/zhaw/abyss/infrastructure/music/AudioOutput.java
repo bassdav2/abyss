@@ -43,14 +43,7 @@ final class AudioOutput {
                 System.out.println("ABYSS_MUSIC_READY Tonausgabe offen");
                 while (running) {
                     nextBlock.run();
-                    for (int s = 0, b = 0; s < MusicEngine.BLOCK; s++) {
-                        int l = (int) Math.round(left[s] * 32767);
-                        int r = (int) Math.round(right[s] * 32767);
-                        bytes[b++] = (byte) l;
-                        bytes[b++] = (byte) (l >> 8);
-                        bytes[b++] = (byte) r;
-                        bytes[b++] = (byte) (r >> 8);
-                    }
+                    Pcm16.encode(left, right, bytes, MusicEngine.BLOCK);
                     line.write(bytes, 0, bytes.length);
                 }
             } catch (Exception | LinkageError error) {
