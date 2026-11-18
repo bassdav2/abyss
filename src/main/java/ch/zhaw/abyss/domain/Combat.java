@@ -26,12 +26,14 @@ final class Combat {
     private final ChainLightning chainLightning;
     private final BlastQueue blastQueue;
     private final EnemyDefeat enemyDefeat;
+    private final PlayerHurt playerHurt;
 
     Combat(GameRun run) {
         this.run = run;
         this.chainLightning = new ChainLightning(run, this);
         this.blastQueue = new BlastQueue(run, this);
         this.enemyDefeat = new EnemyDefeat(run, this);
+        this.playerHurt = new PlayerHurt(run, this);
     }
 
     /**
@@ -214,7 +216,7 @@ final class Combat {
     }
 
     /**
-     * Fügt der spielenden Figur Schaden zu.
+     * Leitet weiter an {@link PlayerHurt#apply(double, double, Enemy, boolean)}.
      *
      * @param amount bereits skalierter Schaden
      * @param sourceX Herkunft für den Rückstoss
@@ -223,62 +225,7 @@ final class Combat {
      * @return {@code true}, wenn der Treffer angenommen wurde
      */
     boolean hurtPlayer(double amount, double sourceX, Enemy source, boolean melee) {
-        var p = run.player;
-        boolean swarm = source != null && source.kind.swarm();
-        if (!p.alive() || p.invulnerableTime > 0 || run.phase() != GameRun.Phase.RUNNING)
-            return false;
-        if (p.barrierCharges > 0) {
-            p.barrierCharges--;
-            p.invulnerableTime = .6;
-            run.emit(GameEvent.at(GameEvent.Type.BLOCK, p.x, p.centerY()));
-            return false;
-        }
-        double damage = amount * p.stats.damageTaken() * (p.shieldTime > 0 ? .25 : 1);
-        if (p.shield > 0) {
-            double absorbed = Math.min(p.shield, damage);
-            p.shield -= absorbed;
-            damage -= absorbed;
-            run.emit(new GameEvent(GameEvent.Type.SHIELD_HIT, p.x, p.centerY(), absorbed, ""));
-            if (p.shield <= 0 && p.stacks(Item.BASTION) > 0 && p.bastionTime <= 0) {
-                // Bollwerk: der brechende Schild schlägt zurück und schützt kurz.
-                p.bastionTime = 6;
-                damage = 0;
-                p.invulnerableTime = 1.2;
-                double radius = 320 * p.stats.area();
-                run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, "bastion"));
-                explode(p.x, p.centerY(), radius, 60, false, true, null);
-                return true;
-            }
-        }
-        p.health = Math.max(0, p.health - damage);
-        p.hurtTime = .25;
-        p.invulnerableTime = swarm ? .5 : .8;
-        p.lastHitTime = 0;
-        p.shieldRegenDelay = 4;
-        double direction = p.x == sourceX ? -p.facing : Math.signum(p.x - sourceX);
-        if (!swarm) {
-            // Schwarmbisse unterbrechen keine Angriffe, sonst wäre man in Horden wehrlos.
-            p.swing = null;
-            p.slamming = false;
-            p.lungeVelocity = direction * 420;
-            if (p.grounded) p.vy = -260;
-        }
-        run.emit(new GameEvent(GameEvent.Type.PLAYER_HIT, p.x, p.y - 70, damage, ""));
-        if (melee && source != null && source.alive()) {
-            if (p.stacks(Item.SPIKES) > 0)
-                hitEnemy(source, 14 * p.stacks(Item.SPIKES), Source.BURN, 0, p.x);
-            if (p.shieldTime > 0) source.knockVx = -direction * 520;
-        }
-        if (p.stacks(Item.VALVE) > 0)
-            explode(p.x, p.centerY(), 160, 25 * p.stacks(Item.VALVE), false, true, null);
-        if (p.health <= 0 && p.stacks(Item.SECOND_HEART) > 0 && !p.reviveUsed) {
-            p.reviveUsed = true;
-            p.health = p.maxHealth * .5;
-            p.invulnerableTime = 2.2;
-            run.emit(GameEvent.at(GameEvent.Type.REVIVE, p.x, p.centerY()));
-            explode(p.x, p.centerY(), 260, 40, false, true, null);
-        }
-        return true;
+        return playerHurt.apply(amount, sourceX, source, melee);
     }
 
     /**
