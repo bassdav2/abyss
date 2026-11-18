@@ -41,7 +41,7 @@ abstract class Brain implements EnemyBehavior {
 
     /** Startet das Ausholen mit Zielwahl und Vorwarnung. */
     final void beginWindup(Enemy e, GameRun run) {
-        face(e, run);
+        Steering.face(e, run);
         e.targetX = run.player.x;
         e.targetY = run.player.centerY();
         choose(e, run);
@@ -135,50 +135,44 @@ abstract class Brain implements EnemyBehavior {
 
     // --- Hilfsfunktionen -----------------------------------------------------------------------
 
+    /** Übergang: leitet weiter an {@link Steering#speed(Enemy)}. */
     static double speed(Enemy e) {
-        return e.kind.speed * (e.affix == Affix.SWIFT ? 1.4 : 1) * (e.enraged ? 1.15 : 1);
+        return Steering.speed(e);
     }
 
+    /** Übergang: leitet weiter an {@link Steering#dx(Enemy, GameRun)}. */
     static double dx(Enemy e, GameRun run) {
-        return run.player.x - e.x;
+        return Steering.dx(e, run);
     }
 
+    /** Übergang: leitet weiter an {@link Steering#dy(Enemy, GameRun)}. */
     static double dy(Enemy e, GameRun run) {
-        return run.player.y - e.y;
+        return Steering.dy(e, run);
     }
 
+    /** Übergang: leitet weiter an {@link Steering#face(Enemy, GameRun)}. */
     static void face(Enemy e, GameRun run) {
-        e.facing = run.player.x >= e.x ? 1 : -1;
+        Steering.face(e, run);
     }
 
-    /** Läuft auf die Figur zu, bis der gewünschte Abstand erreicht ist. */
+    /** Übergang: leitet weiter an {@link Steering#close(Enemy, GameRun, double)}. */
     static void close(Enemy e, GameRun run, double distance) {
-        face(e, run);
-        followDown(e, run);
-        if (Math.abs(dx(e, run)) > distance) e.vx = e.facing * speed(e);
+        Steering.close(e, run, distance);
     }
 
-    /** Lässt einen Bodengegner durch den Steg fallen, wenn die Figur deutlich tiefer steht. */
+    /** Übergang: leitet weiter an {@link Steering#followDown(Enemy, GameRun)}. */
     static void followDown(Enemy e, GameRun run) {
-        if (!e.flying() && e.platform != null && e.grounded && dy(e, run) > 90) e.dropTime = .3;
+        Steering.followDown(e, run);
     }
 
-    /** Hält einen Abstandskorridor zur Figur. */
+    /** Übergang: leitet weiter an {@link Steering#keepDistance(Enemy, GameRun, double, double)}. */
     static void keepDistance(Enemy e, GameRun run, double min, double max) {
-        face(e, run);
-        followDown(e, run);
-        double d = Math.abs(dx(e, run));
-        if (d > max) e.vx = e.facing * speed(e);
-        else if (d < min) e.vx = -e.facing * speed(e) * .8;
+        Steering.keepDistance(e, run, min, max);
     }
 
-    /** Fliegt weich auf eine Zielposition zu. */
+    /** Übergang: leitet weiter an {@link Steering#flyTo(Enemy, double, double, double)}. */
     static void flyTo(Enemy e, double x, double y, double speed) {
-        double ddx = x - e.x, ddy = y - e.y;
-        double length = Math.max(1, Math.hypot(ddx, ddy));
-        double scale = Math.min(1, length / 60);
-        e.vx += (ddx / length * speed * scale - e.vx) * .08;
-        e.vy += (ddy / length * speed * scale - e.vy) * .08;
+        Steering.flyTo(e, x, y, speed);
     }
 
     /**
@@ -222,12 +216,9 @@ abstract class Brain implements EnemyBehavior {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, originY));
     }
 
-    /**
-     * @return {@code true}, wenn der Gegner an eine Raumwand stösst
-     */
+    /** Übergang: leitet weiter an {@link Steering#atWall(Enemy, GameRun)}. */
     static boolean atWall(Enemy e, GameRun run) {
-        double min = RoomLayout.WALL + e.width / 2, max = run.layout().width() - min;
-        return e.x <= min + 2 && e.facing < 0 || e.x >= max - 2 && e.facing > 0;
+        return Steering.atWall(e, run);
     }
 
     /**
