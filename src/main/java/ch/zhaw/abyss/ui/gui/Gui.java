@@ -90,6 +90,7 @@ public final class Gui {
     private final GuiInput input = new GuiInput();
     private boolean fired, cursor;
     private final FocusMap focusMap = new FocusMap(input);
+    private final GuiText guiText;
     private Runnable onConfirm = () -> {};
 
     /**
@@ -97,6 +98,7 @@ public final class Gui {
      */
     public Gui(PixelFont font) {
         this.font = font;
+        guiText = new GuiText(this, font);
     }
 
     // --- Eingabe, vom JavaFX-Thread gesammelt ----------------------------------------------------
@@ -280,7 +282,7 @@ public final class Gui {
      * @return Breite in Pixeln
      */
     public int width(String text) {
-        return font.width(text, 1);
+        return guiText.width(text);
     }
 
     /**
@@ -292,7 +294,7 @@ public final class Gui {
      * @param color Farbe
      */
     public void text(int x, int y, String text, int color) {
-        font.drawShadow(f, text, x, y, color, 0xC0000000, 1);
+        guiText.text(x, y, text, color);
     }
 
     /**
@@ -305,7 +307,7 @@ public final class Gui {
      * @param scale Vergrösserung
      */
     public void big(int x, int y, String text, int color, int scale) {
-        font.drawOutlined(f, text, x, y, color, Pal.OUTLINE, scale);
+        guiText.big(x, y, text, color, scale);
     }
 
     /**
@@ -317,7 +319,7 @@ public final class Gui {
      * @param color Farbe
      */
     public void center(int cx, int y, String text, int color) {
-        text(cx - width(text) / 2, y, text, color);
+        guiText.center(cx, y, text, color);
     }
 
     /**
@@ -329,7 +331,7 @@ public final class Gui {
      * @param color Farbe
      */
     public void right(int right, int y, String text, int color) {
-        text(right - width(text), y, text, color);
+        guiText.right(right, y, text, color);
     }
 
     /**
@@ -344,7 +346,7 @@ public final class Gui {
      * @return benutzte Höhe in Pixeln
      */
     public int wrap(int x, int y, int w, String text, int color, int maxLines) {
-        return wrap(x, y, w, text, color, maxLines, 1);
+        return guiText.wrap(x, y, w, text, color, maxLines);
     }
 
     /**
@@ -360,18 +362,7 @@ public final class Gui {
      * @return benutzte Höhe in Pixeln
      */
     public int wrap(int x, int y, int w, String text, int color, int maxLines, int scale) {
-        var lines = font.wrap(text, w / scale);
-        int count = Math.min(lines.size(), maxLines);
-        for (int i = 0; i < count; i++) {
-            String line = lines.get(i);
-            if (i == count - 1 && lines.size() > count) {
-                while (!line.isEmpty() && width(line + "…") * scale > w)
-                    line = line.substring(0, line.length() - 1);
-                line = line + "…";
-            }
-            font.drawShadow(f, line, x, y + i * LINE * scale, color, 0xC0000000, scale);
-        }
-        return count * LINE * scale;
+        return guiText.wrap(x, y, w, text, color, maxLines, scale);
     }
 
     /**
@@ -384,7 +375,7 @@ public final class Gui {
      * @param scale Vergrösserung
      */
     public void bigCenter(int cx, int y, String text, int color, int scale) {
-        big(cx - font.width(text, scale) / 2, y, text, color, scale);
+        guiText.bigCenter(cx, y, text, color, scale);
     }
 
     /**
@@ -396,7 +387,7 @@ public final class Gui {
      * @return 2, wenn der Text doppelt gross passt, sonst 1
      */
     public int fit(String text, int w, int maxLines) {
-        return font.wrap(text, w / 2).size() <= maxLines ? 2 : 1;
+        return guiText.fit(text, w, maxLines);
     }
 
     /**
