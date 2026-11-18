@@ -5,8 +5,14 @@ import ch.zhaw.abyss.domain.Enemy.State;
 import java.util.EnumMap;
 
 /**
- * Schablonenmethode für die gemeinsame Kampf-Zustandsmaschine: Annähern, Ausholen mit Vorwarnung,
- * Angriff, Erholung. Unterklassen überschreiben nur die Stellen, an denen sich Arten unterscheiden.
+ * Gerüst des Kampfzyklus aller Gegner: Annähern, Ausholen mit Vorwarnung, Angriff, Erholung.
+ * Unterklassen überschreiben nur die Haken, an denen sich die Arten unterscheiden.
+ *
+ * <p>Wann ein Haken läuft, legt der Zustand fest ({@link BrainState}); was er tut, die Art.
+ * Zustandslos: je Art gibt es ein geteiltes Exemplar, alles Veränderliche liegt am {@link Enemy}.
+ * Jeder Haken erhält den gesteuerten Gegner ({@code enemy}), die meisten den laufenden Tauchgang
+ * ({@code run}); Haken, die je Schritt laufen, zusätzlich die um Kälte verlangsamte Schrittweite in
+ * Sekunden ({@code seconds}).
  *
  * <p>Muster: Schablonenmethode (Gerüst) und State (Kontext), Mitspieler {@link BrainState}.
  */
@@ -66,6 +72,10 @@ abstract class Brain implements EnemyBehavior {
         }
     }
 
+    /**
+     * Schablonenmethode. Vorlauf: Abklingzeit senken, Bodengegner anhalten, {@link #tick},
+     * Phasenprüfung (nicht im Auftritt). Danach ein Schritt des Zustands, den der Gegner dann hat.
+     */
     @Override
     public final void update(Enemy enemy, GameRun run, double seconds) {
         enemy.actionCooldown = Math.max(0, enemy.actionCooldown - seconds);
@@ -75,7 +85,13 @@ abstract class Brain implements EnemyBehavior {
         STATES.get(enemy.state).update(this, enemy, run, seconds);
     }
 
-    /** Startet das Ausholen mit Zielwahl und Vorwarnung. */
+    /**
+     * Startet das Ausholen, in dieser Folge: Blick zur Figur, Ziel merken, {@link #choose},
+     * Zustandswechsel, {@link #windupTime}, {@link #telegraph}, Ereignis {@code TELEGRAPH}.
+     *
+     * @param enemy gesteuerter Gegner
+     * @param run laufender Tauchgang
+     */
     final void beginWindup(Enemy enemy, GameRun run) {
         Steering.face(enemy, run);
         enemy.targetX = run.player.x;
@@ -87,6 +103,14 @@ abstract class Brain implements EnemyBehavior {
         run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, enemy.x, enemy.y - enemy.height));
     }
 
+    /**
+     * Schliesst einen Angriff ab, in dieser Folge: Wechsel in die Erholung, {@link #recoverTime},
+     * {@link #cooldown}, Angriffszähler erhöhen, Vorwarnung löschen, {@link #strikeEnd}. Läuft
+     * nicht, wenn der Angriff von aussen unterbrochen wurde.
+     *
+     * @param enemy gesteuerter Gegner
+     * @param run laufender Tauchgang
+     */
     final void finishStrike(Enemy enemy, GameRun run) {
         enemy.state = State.RECOVER;
         enemy.stateTime = recoverTime(enemy) * (enemy.enraged ? ENRAGED_RECOVER_FACTOR : 1);
@@ -97,6 +121,10 @@ abstract class Brain implements EnemyBehavior {
         strikeEnd(enemy, run);
     }
 
+    /**
+     * Hebt die Bossphase an, sobald das Leben unter eine Schwelle fällt, nie zurück. Meldet dann
+     * {@code BOSS_PHASE} mit der Phasennummer als Betrag und ruft danach {@link #phaseChanged}.
+     */
     private void checkPhase(Enemy enemy, GameRun run) {
         int phaseByHealth =
                 enemy.healthRatio() < FINAL_PHASE_BELOW_HEALTH_SHARE
@@ -118,8 +146,12 @@ abstract class Brain implements EnemyBehavior {
         }
     }
 
-    // --- Einstiegspunkte der Schablone ---------------------------------------------------------
+    // --- Haken der Schablone -------------------------------------------------------------------
 
+    /**
+     * Haken: Ruheverhalten in Auftritt und Betäubung, als Vorgabe auch beim Ausholen und in der
+     * Erholung. Vorgabe: Flieger verlieren je Schritt einen festen Anteil ihres Tempos.
+     */
     void idle(Enemy enemy, GameRun run, double seconds) {
         if (enemy.flying()) {
             enemy.vx *= IDLE_DRIFT_FACTOR_PER_STEP;
@@ -127,54 +159,96 @@ abstract class Brain implements EnemyBehavior {
         }
     }
 
+    /** Haken: läuft einmal am Ende des Auftritts, nach dem Wechsel ins Annähern. */
     void spawned(Enemy enemy, GameRun run) {}
 
-    /** Wird jeden Schritt vor der Zustandsmaschine aufgerufen, etwa für Deckung und Zeitgeber. */
+    /** Haken: läuft jeden Schritt vor Phasenprüfung und Zustand, etwa für Deckung und Zeitgeber. */
     void tick(Enemy enemy, GameRun run, double seconds) {}
 
-    /** Wird beim Wechsel in eine neue Bossphase aufgerufen. */
+    /** Haken: läuft einmal beim Wechsel in eine höhere Bossphase, nach dem Ereignis. */
     void phaseChanged(Enemy enemy, GameRun run) {}
 
+    /** Haken: bewegt den Gegner im Annähern; läuft jeden Schritt vor {@link #ready}. */
     abstract void approach(Enemy enemy, GameRun run, double seconds);
 
+    /**
+     * Haken: läuft im Annähern nur, wenn die Abklingzeit abgelaufen ist; darf Nebenwirkungen haben.
+     *
+     * @return {@code true}, wenn der Gegner jetzt ausholen soll
+     */
     abstract boolean ready(Enemy enemy, GameRun run);
 
+    /** Haken: wählt vor dem Wechsel ins Ausholen das Angriffsmuster; Vorgabe ist das einzige. */
     void choose(Enemy enemy, GameRun run) {
         enemy.pattern = DEFAULT_PATTERN;
     }
 
+    /**
+     * Haken: läuft nach {@link #choose}, direkt nach dem Wechsel ins Ausholen.
+     *
+     * @return Ausholzeit in Sekunden, vor dem Faktor für «Flink»
+     */
     abstract double windupTime(Enemy enemy);
 
+    /**
+     * Haken: läuft nach {@link #windupTime}.
+     *
+     * @return Vorwarnung des gewählten Angriffs oder {@code null}, wenn die Art keine zeigt
+     */
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return null;
     }
 
+    /** Haken: läuft jeden Schritt des Ausholens nach dem Herunterzählen; Vorgabe {@link #idle}. */
     void windup(Enemy enemy, GameRun run, double seconds) {
         idle(enemy, run, seconds);
     }
 
+    /**
+     * Haken: läuft beim Wechsel vom Ausholen in den Angriff, vor {@link #strikeStart}.
+     *
+     * @return Angriffsdauer in Sekunden
+     */
     double strikeTime(Enemy enemy) {
         return DEFAULT_STRIKE_SECONDS;
     }
 
+    /** Haken: läuft einmal zu Beginn des Angriffs, nach dem Leeren von Treffermerker und Salve. */
     void strikeStart(Enemy enemy, GameRun run) {}
 
+    /** Haken: läuft jeden Schritt des Angriffs, bevor die Angriffszeit heruntergezählt wird. */
     void strike(Enemy enemy, GameRun run, double seconds) {}
 
+    /** Haken: läuft einmal am Ende eines nicht unterbrochenen Angriffs, als letzter Schritt. */
     void strikeEnd(Enemy enemy, GameRun run) {}
 
+    /**
+     * Haken: läuft am Ende des Angriffs, bevor der Angriffszähler steigt.
+     *
+     * @return Erholungszeit in Sekunden, vor dem Faktor für Bosse nach dem ersten Phasenwechsel
+     */
     double recoverTime(Enemy enemy) {
         return DEFAULT_RECOVER_SECONDS;
     }
 
+    /**
+     * Haken: läuft am Ende des Angriffs nach {@link #recoverTime}, bevor der Angriffszähler steigt.
+     *
+     * @return Abklingzeit bis zum nächsten Ausholen in Sekunden, vor dem Faktor für «Flink»
+     */
     double cooldown(Enemy enemy) {
         return DEFAULT_COOLDOWN_SECONDS;
     }
 
+    /** Haken: läuft jeden Schritt der Erholung nach dem Herunterzählen; Vorgabe {@link #idle}. */
     void recover(Enemy enemy, GameRun run, double seconds) {
         idle(enemy, run, seconds);
     }
 
+    /**
+     * Haken: läuft jeden Schritt, solange der Gegner verborgen ist; die Schablone zählt dort keine
+     * Zeit. Vorgabe: sofort zurück ins Annähern.
+     */
     void hidden(Enemy enemy, GameRun run, double seconds) {
         enemy.state = State.APPROACH;
     }
@@ -252,6 +326,10 @@ abstract class Brain implements EnemyBehavior {
     }
 
     /**
+     * Zählt die lebenden Begleiter eines Gegners. Keine Weiterleitung: die Abfrage bleibt hier.
+     *
+     * @param enemy Gegner, dessen Begleiter gezählt werden
+     * @param run laufender Tauchgang
      * @return Anzahl lebender Begleiter dieses Gegners
      */
     static long minions(Enemy enemy, GameRun run) {
