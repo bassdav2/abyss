@@ -3,9 +3,6 @@ package ch.zhaw.abyss.infrastructure.music;
 import java.util.List;
 import java.util.Map;
 
-import javax.sound.sampled.AudioFormat;
-import javax.sound.sampled.SourceDataLine;
-
 /**
  * Bordaudio: erzeugt den Soundtrack zur Laufzeit aus den Partituren in {@link Scores} und mischt
  * die Spielklänge dazu. Stücke werden überblendet, Schichten folgen der Intensität, ein
@@ -24,8 +21,7 @@ public final class MusicEngine implements AutoCloseable {
     private final SoundMixer effects = new SoundMixer();
     private final MasterBus bus = new MasterBus();
     private final Soundtrack soundtrack;
-    private volatile boolean running, ready;
-    private Thread thread;
+    private final AudioOutput output = new AudioOutput();
 
     private MusicEngine(Map<String, Song> songs) {
         this.songs = songs;
@@ -51,11 +47,7 @@ public final class MusicEngine implements AutoCloseable {
      */
     public static MusicEngine start() {
         var engine = new MusicEngine(new java.util.concurrent.ConcurrentHashMap<>());
-        engine.running = true;
-        engine.thread = new Thread(engine::loop, "abyss-music");
-        engine.thread.setDaemon(true);
-        engine.thread.setPriority(Thread.MAX_PRIORITY);
-        engine.thread.start();
+        engine.output.start(engine::loop);
         return engine;
     }
 
@@ -133,7 +125,7 @@ public final class MusicEngine implements AutoCloseable {
      * @return {@code true}, solange die Tonausgabe läuft
      */
     public boolean ready() {
-        return ready;
+        return output.ready();
     }
 
     /**
@@ -180,64 +172,17 @@ public final class MusicEngine implements AutoCloseable {
             effects.bank(bank);
         } catch (RuntimeException error) {
             System.err.println("Bordaudio nicht verfügbar: " + error.getMessage());
-            running = false;
+            output.stop();
             return;
         }
         System.out.println(
                 "ABYSS_AUDIO_READY " + songs.size() + " Stücke, " + bank.loaded() + " Klänge");
-        var format = new AudioFormat(Dsp.RATE, 16, 2, true, false);
-        byte[] bytes = new byte[BLOCK * 4];
-        boolean reported = false;
-        while (running) {
-            SourceDataLine line = null;
-            try {
-                line = javax.sound.sampled.AudioSystem.getSourceDataLine(format);
-                line.open(format, BLOCK * 4 * 12);
-                line.start();
-                ready = true;
-                System.out.println("ABYSS_MUSIC_READY Tonausgabe offen");
-                while (running) {
-                    block(BLOCK);
-                    for (int s = 0, b = 0; s < BLOCK; s++) {
-                        int l = (int) Math.round(left[s] * 32767);
-                        int r = (int) Math.round(right[s] * 32767);
-                        bytes[b++] = (byte) l;
-                        bytes[b++] = (byte) (l >> 8);
-                        bytes[b++] = (byte) r;
-                        bytes[b++] = (byte) (r >> 8);
-                    }
-                    line.write(bytes, 0, bytes.length);
-                }
-            } catch (Exception | LinkageError error) {
-                if (!reported) System.err.println("Tonausgabe unterbrochen: " + error.getMessage());
-                reported = true;
-            } finally {
-                ready = false;
-                if (line != null) {
-                    line.stop();
-                    line.close();
-                }
-            }
-            // Ausgabegerät weg (etwa Kopfhörer gezogen): nach einer Pause neu versuchen.
-            for (int wait = 0; wait < 20 && running; wait++)
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException interrupted) {
-                    Thread.currentThread().interrupt();
-                    running = false;
-                }
-        }
+        output.run(() -> block(BLOCK), left, right);
     }
 
     /** Hält die Tonausgabe an und gibt das Ausgabegerät frei. */
     @Override
     public void close() {
-        running = false;
-        if (thread != null)
-            try {
-                thread.join(400);
-            } catch (InterruptedException interrupted) {
-                Thread.currentThread().interrupt();
-            }
+        output.close();
     }
 }
