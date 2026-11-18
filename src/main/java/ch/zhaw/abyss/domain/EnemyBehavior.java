@@ -10,7 +10,7 @@ interface EnemyBehavior {
      *
      * @param enemy gesteuerter Gegner
      * @param run laufender Tauchgang
-     * @param dt bereits um Kälte verlangsamte Schrittweite in Sekunden
+     * @param seconds bereits um Kälte verlangsamte Schrittweite in Sekunden
      */
-    void update(Enemy enemy, GameRun run, double dt);
+    void update(Enemy enemy, GameRun run, double seconds);
 }
