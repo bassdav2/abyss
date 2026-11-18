@@ -54,6 +54,7 @@ public final class GameRun {
     final List<Fixture> fixtures = new ArrayList<>();
     final Machinery machinery = new Machinery(this);
     final ThreatRules threats = new ThreatRules(this);
+    private final EnemyScaling scaling = new EnemyScaling(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private final EnumMap<EnemyKind, Integer> hordeLeft = new EnumMap<>(EnemyKind.class);
@@ -607,7 +608,7 @@ public final class GameRun {
         for (int i = 0; i < spawns.size(); i++) {
             var spawn = spawns.get(i);
             double x = spawn.x(), y = spawn.y();
-            double strength = spawn.kind().boss() ? bossHealth() : coreHealth();
+            double strength = spawn.kind().boss() ? scaling.bossHealth() : scaling.coreHealth();
             if (wave > 0 && !spawn.kind().boss() && !spawn.kind().stationary()) {
                 int side = i % 2 == 0 ? 1 : -1;
                 if (player.x + side * 400 > layout().width() - 150 || player.x + side * 400 < 150)
@@ -691,15 +692,11 @@ public final class GameRun {
      * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
      */
     public int hordeCap() {
-        int e = escalation();
-        return (int)
-                Math.min(
-                        MAX_ALIVE,
-                        30 + 4.4 * globalDepth() + 14 * e + .35 * e * e + 20 * setup.pressure());
+        return scaling.hordeCap();
     }
 
     /** Absolute Obergrenze gleichzeitig lebender Gegner. */
-    public static final int MAX_ALIVE = 1600;
+    public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
 
     /** Lässt Schwarmgegner im Takt aus Schotts und Lüftungen nachströmen. */
     private void updateHordes(double dt) {
@@ -768,7 +765,7 @@ public final class GameRun {
                             Affix.NONE,
                             ex,
                             ey,
-                            swarmHealth(),
+                            scaling.swarmHealth(),
                             .2 + rng.nextDouble() * .6);
             threats.fortify(enemy);
             enemies.add(enemy);
@@ -779,7 +776,7 @@ public final class GameRun {
      * @return Höchstzahl lebender Milben je Brutnest
      */
     int hiveBrood() {
-        return Math.min(14, 4 + escalation() / 6);
+        return scaling.hiveBrood();
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -904,7 +901,7 @@ public final class GameRun {
                         Affix.NONE,
                         clamp(x, 120, layout().width() - 120),
                         y,
-                        (kind.swarm() ? swarmHealth() : enemyHealth()) * .8,
+                        (kind.swarm() ? scaling.swarmHealth() : enemyHealth()) * .8,
                         .9);
         threats.fortify(enemy);
         enemy.parentId = parent.id;
@@ -1192,44 +1189,11 @@ public final class GameRun {
     }
 
     double enemyHealth() {
-        // Exponentiell mit der Raumtiefe, damit Gegner mit dem wachsenden Build Schritt halten.
-        return Math.pow(1.075, room.depth())
-                * Math.min(400, 1 + cycle * 3.5 + cycle * cycle * 1.2)
-                * (1 + setup.pressure() * .15);
-    }
-
-    /**
-     * @return Stärke fest platzierter Gegner: im Endgame deutlich zäher als der Schwarm
-     */
-    double coreHealth() {
-        return enemyHealth() * (1 + .05 * escalation());
-    }
-
-    /**
-     * @return Stärke der Schwarmgegner; die Flutwelle halbiert sie
-     */
-    double swarmHealth() {
-        return enemyHealth() * (1 + .015 * escalation()) * threats.swarmHealthFactor();
-    }
-
-    /**
-     * @return Stärke der Wächter; im Endgame deutlich zäher als der Rest
-     */
-    double bossHealth() {
-        // Wächter halten lange genug, damit jede Phase und Mechanik zu sehen ist.
-        int e = escalation();
-        // Ganz tief wachsen perfekte Builds schneller als quadratisch: dort legen Wächter zu.
-        double deep = 1 + .002 * Math.pow(Math.max(0, e - 40), 2);
-        return enemyHealth() * (1.35 + .1 * e + .006 * e * e) * deep;
+        return scaling.enemyHealth();
     }
 
     double enemyDamage() {
-        return Math.pow(1.045, room.depth())
-                * Math.min(10, 1 + cycle * .7 + cycle * cycle * .1)
-                * (1 + .02 * escalation())
-                * (1 + setup.pressure() * .1)
-                * (player.stacks(Item.GREED) > 0 ? 1.15 : 1)
-                * (player.explorer ? .75 : 1);
+        return scaling.enemyDamage();
     }
 
     static double clamp(double value, double min, double max) {
