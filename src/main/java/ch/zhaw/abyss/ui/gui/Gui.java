@@ -91,6 +91,7 @@ public final class Gui {
     private boolean fired, cursor;
     private final FocusMap focusMap = new FocusMap(input);
     private final GuiText guiText;
+    private final GuiSurfaces surfaces;
     private Runnable onConfirm = () -> {};
 
     /**
@@ -99,6 +100,7 @@ public final class Gui {
     public Gui(PixelFont font) {
         this.font = font;
         guiText = new GuiText(this, font);
+        surfaces = new GuiSurfaces(this, guiText);
     }
 
     // --- Eingabe, vom JavaFX-Thread gesammelt ----------------------------------------------------
@@ -425,23 +427,7 @@ public final class Gui {
      * @param h Höhe
      */
     public void panel(int x, int y, int w, int h) {
-        f.fill(x, y, w, h, 0xF40D141B);
-        f.rect(x, y, w, h, Pal.OUTLINE);
-        f.fill(x + 1, y + 1, w - 2, 1, GuiColors.PLATE_EDGE_LIGHT);
-        f.fill(x + 1, y + 2, 1, h - 3, 0xFF232D38);
-        f.fill(x + 1, y + h - 2, w - 2, 1, 0xFF05080C);
-        f.fill(x + w - 2, y + 2, 1, h - 3, 0xFF05080C);
-        rivet(x + 3, y + 3);
-        rivet(x + w - 5, y + 3);
-        rivet(x + 3, y + h - 5);
-        rivet(x + w - 5, y + h - 5);
-    }
-
-    private void rivet(int x, int y) {
-        f.pixel(x, y, 0xFF6E7A85);
-        f.pixel(x + 1, y, GuiColors.STEEL_LIGHT);
-        f.pixel(x, y + 1, GuiColors.STEEL_LIGHT);
-        f.pixel(x + 1, y + 1, GuiColors.STEEL_SHADE);
+        surfaces.panel(x, y, w, h);
     }
 
     /**
@@ -454,13 +440,7 @@ public final class Gui {
      * @param tone Leuchtfarbe
      */
     public void screen(int x, int y, int w, int h, Tone tone) {
-        f.fill(x, y, w, h, 0xF6040A0E);
-        f.fill(x, y, w, 1, GuiColors.OPAQUE_BLACK);
-        f.fill(x, y, 1, h, GuiColors.OPAQUE_BLACK);
-        f.fill(x, y + h - 1, w, 1, 0xFF26323C);
-        f.fill(x + w - 1, y, 1, h, 0xFF26323C);
-        for (int yy = y + 2; yy < y + h - 1; yy += 2)
-            f.fill(x + 1, yy, w - 2, 1, Frame.alpha(tone.glow, .05));
+        surfaces.screen(x, y, w, h, tone);
     }
 
     /**
@@ -471,14 +451,7 @@ public final class Gui {
      * @param tone Farbe der Kennung
      */
     public void header(String kicker, String title, Tone tone) {
-        f.fill(0, 0, f.width(), HEADER, GuiColors.HEADER_BACKGROUND);
-        f.fill(0, HEADER, f.width(), 2, GuiColors.DIVIDER);
-        f.fill(0, HEADER + 2, f.width(), 1, GuiColors.OPAQUE_BLACK);
-        for (int x = 0; x < 24; x++)
-            for (int y = 0; y < HEADER; y++) if (((x + y) / 6) % 2 == 0) f.pixel(x, y, 0xFF3A2A10);
-        text(38, 9, kicker, tone.glow);
-        f.fill(38 + width(kicker) + 6, 12, 60, 1, Frame.alpha(tone.glow, .5));
-        big(38, 24, title, TEXT, 2);
+        surfaces.header(kicker, title, tone);
     }
 
     // --- Bedienelemente --------------------------------------------------------------------------
