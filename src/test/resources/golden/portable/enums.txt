@@ -1,0 +1,1051 @@
+== aufzaehlungen der domaene
+Klasse #00 MECHANIC | titel=Die Mechanikerin | text=Ausgewogen. Werkstätten kosten sie 25 % weniger, dazu ein Medkit mehr. | leben=100.0 | tempo=1.0 | waffe=WRENCH | modul=PULSE | kerne=0 | kennung=diver:MECHANIC
+Klasse #01 HARPOONER | titel=Der Harpunier | text=Kämpft auf Distanz. +10 % Krit-Chance, aber weniger Leben. | leben=85.0 | tempo=1.05 | waffe=HARPOON | modul=SONAR | kerne=12 | kennung=diver:HARPOONER
+Klasse #02 WELDER | titel=Die Schweisserin | text=Setzt alles in Brand. +20 % Brandchance, Brand wirkt doppelt so stark. | leben=95.0 | tempo=1.0 | waffe=TORCH_LANCE | modul=AEGIS | kerne=16 | kennung=diver:WELDER
+Klasse #03 TITAN | titel=Der Koloss | text=Schwerer Panzeranzug: 150 Leben und 20 % weniger Schaden, aber langsamer. | leben=150.0 | tempo=0.92 | waffe=ANCHOR | modul=TORPEDO | kerne=22 | kennung=diver:TITAN
+Klasse #04 SPARK | titel=Die Funkerin | text=Energiequelle auf zwei Beinen: +40 Energie, doppelte Energierückgewinnung. | leben=90.0 | tempo=1.08 | waffe=TESLA | modul=DRONE | kerne=28 | kennung=diver:SPARK
+Aktives Modul #00 PULSE | titel=Schildimpuls | text=Ein Druckimpuls trifft, betäubt und stösst Gegner in deiner Nähe weg. | energie=35 | abklingzeit=6.5 | anfangs_frei=ja | kerne=0 | kennung=module:PULSE
+Aktives Modul #01 ARC | titel=Lichtbogen | text=Ein elektrisches Geschoss durchschlägt alle Gegner in einer Linie. | energie=30 | abklingzeit=4.5 | anfangs_frei=nein | kerne=6 | kennung=module:ARC
+Aktives Modul #02 AEGIS | titel=Druckschild | text=Vier Sekunden Schutz: 75 % weniger Schaden und Rückstoss für Angreifer. | energie=40 | abklingzeit=9.0 | anfangs_frei=nein | kerne=8 | kennung=module:AEGIS
+Aktives Modul #03 TORPEDO | titel=Minitorpedo | text=Ein suchender Torpedo explodiert in einem grossen Radius. | energie=45 | abklingzeit=7.0 | anfangs_frei=nein | kerne=10 | kennung=module:TORPEDO
+Aktives Modul #04 SONAR | titel=Sonarpuls | text=Markiert alle Gegner: Sie erleiden sechs Sekunden lang 50 % mehr Schaden. | energie=30 | abklingzeit=10.0 | anfangs_frei=nein | kerne=6 | kennung=module:SONAR
+Aktives Modul #05 CRYO | titel=Kryogranate | text=Eine Granate friert Gegner im Umkreis für zwei Sekunden ein. | energie=40 | abklingzeit=8.0 | anfangs_frei=nein | kerne=8 | kennung=module:CRYO
+Aktives Modul #06 DRONE | titel=Wartungsdrohne | text=Eine Begleitdrohne feuert zwölf Sekunden lang auf nahe Gegner. | energie=50 | abklingzeit=16.0 | anfangs_frei=nein | kerne=14 | kennung=module:DRONE
+Aktives Modul #07 OVERDRIVE | titel=Überlastung | text=Sechs Sekunden: +40 % Angriffs- und Lauftempo, Treffer laden Energie. | energie=45 | abklingzeit=14.0 | anfangs_frei=nein | kerne=10 | kennung=module:OVERDRIVE
+Zustand #00 BURN
+Zustand #01 CHILL
+Zustand #02 FREEZE
+Zustand #03 MARK
+Zustand #04 SHOCK
+Waffe #00 WRENCH | titel=Rohrzange | text=Ausgewogene Dreierkombination. Der dritte Schlag schleudert Gegner zurück. | schlaege=3 | krit=0.0 | brand=0.0 | anfangs_frei=ja | kettenblitz=nein | laufbahn=nein | kerne=10 | kennung=weapon:WRENCH
+Waffe #01 KNIVES | titel=Bergungsmesser | text=Vier blitzschnelle Schnitte. Deutlich höhere Krit-Chance. | schlaege=4 | krit=0.15 | brand=0.0 | anfangs_frei=ja | kettenblitz=nein | laufbahn=nein | kerne=10 | kennung=weapon:KNIVES
+Waffe #02 TORCH_LANCE | titel=Schweisslanze | text=Lange Plasmastösse. Treffer entzünden Gegner häufig. | schlaege=3 | krit=0.0 | brand=0.3 | anfangs_frei=nein | kettenblitz=nein | laufbahn=nein | kerne=10 | kennung=weapon:TORCH_LANCE
+Waffe #03 ANCHOR | titel=Ankerhammer | text=Langsam und verheerend. Der zweite Schlag erzeugt Bodenwellen, in der Luft stampfst du auf. | schlaege=2 | krit=0.0 | brand=0.0 | anfangs_frei=nein | kettenblitz=nein | laufbahn=nein | kerne=10 | kennung=weapon:ANCHOR
+Waffe #04 HARPOON | titel=Harpunenwerfer | text=Durchschlagende Harpunen auf Distanz. Jeder dritte Schuss trifft mehrere Gegner. | schlaege=3 | krit=0.05 | brand=0.0 | anfangs_frei=nein | kettenblitz=nein | laufbahn=nein | kerne=10 | kennung=weapon:HARPOON
+Waffe #05 TESLA | titel=Tesla-Handschuh | text=Schnelle Schläge. Jeder Treffer springt als Blitz auf einen weiteren Gegner über. | schlaege=3 | krit=0.0 | brand=0.0 | anfangs_frei=nein | kettenblitz=ja | laufbahn=nein | kerne=10 | kennung=weapon:TESLA
+Waffe #06 GRAPPLE | titel=Enterhaken | text=Weite Hakenstösse. Der dritte Stoss zieht getroffene Gegner zu dir heran. | schlaege=3 | krit=0.03 | brand=0.0 | anfangs_frei=nein | kettenblitz=nein | laufbahn=nein | kerne=10 | kennung=weapon:GRAPPLE
+Waffe #07 DRILL | titel=Tiefenbohrer | text=Fünf rasende Bohrstösse mit wenig Rückstoss. Zerlegt dichte Schwärme im Sekundentakt. | schlaege=5 | krit=0.05 | brand=0.0 | anfangs_frei=nein | kettenblitz=nein | laufbahn=ja | kerne=10 | kennung=weapon:DRILL
+Waffe #08 PLASMA | titel=Plasmawerfer | text=Plasmakugeln, die beim Aufprall explodieren. Der dritte Schuss ist eine grosse Ladung. | schlaege=3 | krit=0.0 | brand=0.15 | anfangs_frei=nein | kettenblitz=nein | laufbahn=ja | kerne=10 | kennung=weapon:PLASMA
+Waffe #09 SCYTHE | titel=Tiefseesense | text=Weite Sensenschwünge. Der dritte Schwung mäht rundherum, auch hinter dir. | schlaege=3 | krit=0.08 | brand=0.0 | anfangs_frei=nein | kettenblitz=nein | laufbahn=ja | kerne=10 | kennung=weapon:SCYTHE
+Waffe WRENCH schlag 1 | art=SLASH | ausholen=0.07 | treffer=0.1 | nachlauf=0.16 | reichweite=165.0 | hoehe=140.0 | schaden=20.0 | rueckstoss=180.0 | vorstoss=70.0 | dauer=0.33 | abbruch=0.25 | geschoss=nein
+Waffe WRENCH schlag 2 | art=SLASH | ausholen=0.06 | treffer=0.1 | nachlauf=0.16 | reichweite=165.0 | hoehe=140.0 | schaden=20.0 | rueckstoss=180.0 | vorstoss=70.0 | dauer=0.32 | abbruch=0.24 | geschoss=nein
+Waffe WRENCH schlag 3 | art=OVERHEAD | ausholen=0.12 | treffer=0.12 | nachlauf=0.24 | reichweite=185.0 | hoehe=175.0 | schaden=31.0 | rueckstoss=430.0 | vorstoss=95.0 | dauer=0.48 | abbruch=0.36 | geschoss=nein
+Waffe WRENCH luft | art=AIR_SLASH | ausholen=0.05 | treffer=0.14 | nachlauf=0.14 | reichweite=165.0 | hoehe=175.0 | schaden=19.0 | rueckstoss=160.0 | vorstoss=0.0 | dauer=0.33 | abbruch=0.26 | geschoss=nein
+Waffe KNIVES schlag 1 | art=SLASH | ausholen=0.03 | treffer=0.07 | nachlauf=0.09 | reichweite=135.0 | hoehe=120.0 | schaden=10.0 | rueckstoss=70.0 | vorstoss=50.0 | dauer=0.19 | abbruch=0.14500000000000002 | geschoss=nein
+Waffe KNIVES schlag 2 | art=SLASH | ausholen=0.03 | treffer=0.07 | nachlauf=0.09 | reichweite=135.0 | hoehe=120.0 | schaden=10.0 | rueckstoss=70.0 | vorstoss=50.0 | dauer=0.19 | abbruch=0.14500000000000002 | geschoss=nein
+Waffe KNIVES schlag 3 | art=SLASH | ausholen=0.03 | treffer=0.07 | nachlauf=0.09 | reichweite=135.0 | hoehe=120.0 | schaden=11.0 | rueckstoss=70.0 | vorstoss=50.0 | dauer=0.19 | abbruch=0.14500000000000002 | geschoss=nein
+Waffe KNIVES schlag 4 | art=THRUST | ausholen=0.06 | treffer=0.09 | nachlauf=0.16 | reichweite=175.0 | hoehe=120.0 | schaden=18.0 | rueckstoss=240.0 | vorstoss=120.0 | dauer=0.31 | abbruch=0.22999999999999998 | geschoss=nein
+Waffe KNIVES luft | art=AIR_SLASH | ausholen=0.03 | treffer=0.1 | nachlauf=0.1 | reichweite=140.0 | hoehe=150.0 | schaden=11.0 | rueckstoss=80.0 | vorstoss=0.0 | dauer=0.23 | abbruch=0.18 | geschoss=nein
+Waffe TORCH_LANCE schlag 1 | art=THRUST | ausholen=0.08 | treffer=0.09 | nachlauf=0.18 | reichweite=245.0 | hoehe=120.0 | schaden=16.0 | rueckstoss=120.0 | vorstoss=80.0 | dauer=0.35 | abbruch=0.26 | geschoss=nein
+Waffe TORCH_LANCE schlag 2 | art=THRUST | ausholen=0.08 | treffer=0.09 | nachlauf=0.18 | reichweite=245.0 | hoehe=120.0 | schaden=16.0 | rueckstoss=120.0 | vorstoss=80.0 | dauer=0.35 | abbruch=0.26 | geschoss=nein
+Waffe TORCH_LANCE schlag 3 | art=THRUST | ausholen=0.14 | treffer=0.12 | nachlauf=0.24 | reichweite=275.0 | hoehe=125.0 | schaden=26.0 | rueckstoss=280.0 | vorstoss=130.0 | dauer=0.5 | abbruch=0.38 | geschoss=nein
+Waffe TORCH_LANCE luft | art=THRUST | ausholen=0.06 | treffer=0.12 | nachlauf=0.14 | reichweite=225.0 | hoehe=130.0 | schaden=16.0 | rueckstoss=120.0 | vorstoss=0.0 | dauer=0.32 | abbruch=0.25 | geschoss=nein
+Waffe ANCHOR schlag 1 | art=OVERHEAD | ausholen=0.17 | treffer=0.12 | nachlauf=0.26 | reichweite=200.0 | hoehe=190.0 | schaden=44.0 | rueckstoss=520.0 | vorstoss=55.0 | dauer=0.55 | abbruch=0.42000000000000004 | geschoss=nein
+Waffe ANCHOR schlag 2 | art=OVERHEAD | ausholen=0.21 | treffer=0.14 | nachlauf=0.32 | reichweite=220.0 | hoehe=200.0 | schaden=60.0 | rueckstoss=700.0 | vorstoss=75.0 | dauer=0.6699999999999999 | abbruch=0.51 | geschoss=nein
+Waffe ANCHOR luft | art=SLAM | ausholen=0.04 | treffer=0.9 | nachlauf=0.18 | reichweite=170.0 | hoehe=160.0 | schaden=45.0 | rueckstoss=420.0 | vorstoss=0.0 | dauer=1.12 | abbruch=1.03 | geschoss=nein
+Waffe HARPOON schlag 1 | art=SHOOT | ausholen=0.1 | treffer=0.04 | nachlauf=0.26 | reichweite=0.0 | hoehe=0.0 | schaden=24.0 | rueckstoss=150.0 | vorstoss=-45.0 | dauer=0.4 | abbruch=0.27 | geschoss=ja
+Waffe HARPOON schlag 2 | art=SHOOT | ausholen=0.1 | treffer=0.04 | nachlauf=0.26 | reichweite=0.0 | hoehe=0.0 | schaden=24.0 | rueckstoss=150.0 | vorstoss=-45.0 | dauer=0.4 | abbruch=0.27 | geschoss=ja
+Waffe HARPOON schlag 3 | art=SHOOT | ausholen=0.16 | treffer=0.04 | nachlauf=0.32 | reichweite=0.0 | hoehe=0.0 | schaden=34.0 | rueckstoss=260.0 | vorstoss=-80.0 | dauer=0.52 | abbruch=0.36 | geschoss=ja
+Waffe HARPOON luft | art=SHOOT | ausholen=0.08 | treffer=0.04 | nachlauf=0.22 | reichweite=0.0 | hoehe=0.0 | schaden=20.0 | rueckstoss=120.0 | vorstoss=0.0 | dauer=0.33999999999999997 | abbruch=0.22999999999999998 | geschoss=ja
+Waffe TESLA schlag 1 | art=PUNCH | ausholen=0.04 | treffer=0.07 | nachlauf=0.11 | reichweite=125.0 | hoehe=110.0 | schaden=12.0 | rueckstoss=90.0 | vorstoss=45.0 | dauer=0.22000000000000003 | abbruch=0.165 | geschoss=nein
+Waffe TESLA schlag 2 | art=PUNCH | ausholen=0.04 | treffer=0.07 | nachlauf=0.11 | reichweite=125.0 | hoehe=110.0 | schaden=12.0 | rueckstoss=90.0 | vorstoss=45.0 | dauer=0.22000000000000003 | abbruch=0.165 | geschoss=nein
+Waffe TESLA schlag 3 | art=UPPERCUT | ausholen=0.07 | treffer=0.09 | nachlauf=0.18 | reichweite=130.0 | hoehe=160.0 | schaden=18.0 | rueckstoss=260.0 | vorstoss=55.0 | dauer=0.33999999999999997 | abbruch=0.25 | geschoss=nein
+Waffe TESLA luft | art=PUNCH | ausholen=0.04 | treffer=0.08 | nachlauf=0.12 | reichweite=125.0 | hoehe=130.0 | schaden=12.0 | rueckstoss=90.0 | vorstoss=0.0 | dauer=0.24 | abbruch=0.18 | geschoss=nein
+Waffe GRAPPLE schlag 1 | art=THRUST | ausholen=0.08 | treffer=0.09 | nachlauf=0.19 | reichweite=265.0 | hoehe=115.0 | schaden=15.0 | rueckstoss=140.0 | vorstoss=40.0 | dauer=0.36 | abbruch=0.265 | geschoss=nein
+Waffe GRAPPLE schlag 2 | art=THRUST | ausholen=0.08 | treffer=0.09 | nachlauf=0.19 | reichweite=265.0 | hoehe=115.0 | schaden=15.0 | rueckstoss=140.0 | vorstoss=40.0 | dauer=0.36 | abbruch=0.265 | geschoss=nein
+Waffe GRAPPLE schlag 3 | art=THRUST | ausholen=0.12 | treffer=0.11 | nachlauf=0.24 | reichweite=330.0 | hoehe=125.0 | schaden=22.0 | rueckstoss=-1.0 | vorstoss=-20.0 | dauer=0.47 | abbruch=0.35 | geschoss=nein
+Waffe GRAPPLE luft | art=THRUST | ausholen=0.06 | treffer=0.12 | nachlauf=0.14 | reichweite=240.0 | hoehe=130.0 | schaden=14.0 | rueckstoss=110.0 | vorstoss=0.0 | dauer=0.32 | abbruch=0.25 | geschoss=nein
+Waffe DRILL schlag 1 | art=THRUST | ausholen=0.02 | treffer=0.06 | nachlauf=0.08 | reichweite=195.0 | hoehe=115.0 | schaden=8.0 | rueckstoss=40.0 | vorstoss=30.0 | dauer=0.16 | abbruch=0.12 | geschoss=nein
+Waffe DRILL schlag 2 | art=THRUST | ausholen=0.02 | treffer=0.06 | nachlauf=0.08 | reichweite=195.0 | hoehe=115.0 | schaden=8.0 | rueckstoss=40.0 | vorstoss=30.0 | dauer=0.16 | abbruch=0.12 | geschoss=nein
+Waffe DRILL schlag 3 | art=THRUST | ausholen=0.02 | treffer=0.06 | nachlauf=0.08 | reichweite=195.0 | hoehe=115.0 | schaden=8.0 | rueckstoss=40.0 | vorstoss=30.0 | dauer=0.16 | abbruch=0.12 | geschoss=nein
+Waffe DRILL schlag 4 | art=THRUST | ausholen=0.02 | treffer=0.06 | nachlauf=0.08 | reichweite=195.0 | hoehe=115.0 | schaden=9.0 | rueckstoss=40.0 | vorstoss=30.0 | dauer=0.16 | abbruch=0.12 | geschoss=nein
+Waffe DRILL schlag 5 | art=THRUST | ausholen=0.05 | treffer=0.08 | nachlauf=0.15 | reichweite=225.0 | hoehe=125.0 | schaden=16.0 | rueckstoss=200.0 | vorstoss=80.0 | dauer=0.28 | abbruch=0.20500000000000002 | geschoss=nein
+Waffe DRILL luft | art=THRUST | ausholen=0.03 | treffer=0.08 | nachlauf=0.1 | reichweite=185.0 | hoehe=125.0 | schaden=8.0 | rueckstoss=40.0 | vorstoss=0.0 | dauer=0.21000000000000002 | abbruch=0.16 | geschoss=nein
+Waffe PLASMA schlag 1 | art=SHOOT | ausholen=0.1 | treffer=0.04 | nachlauf=0.26 | reichweite=0.0 | hoehe=0.0 | schaden=20.0 | rueckstoss=120.0 | vorstoss=-40.0 | dauer=0.4 | abbruch=0.27 | geschoss=ja
+Waffe PLASMA schlag 2 | art=SHOOT | ausholen=0.1 | treffer=0.04 | nachlauf=0.26 | reichweite=0.0 | hoehe=0.0 | schaden=20.0 | rueckstoss=120.0 | vorstoss=-40.0 | dauer=0.4 | abbruch=0.27 | geschoss=ja
+Waffe PLASMA schlag 3 | art=SHOOT | ausholen=0.18 | treffer=0.04 | nachlauf=0.36 | reichweite=0.0 | hoehe=0.0 | schaden=34.0 | rueckstoss=260.0 | vorstoss=-90.0 | dauer=0.58 | abbruch=0.4 | geschoss=ja
+Waffe PLASMA luft | art=SHOOT | ausholen=0.08 | treffer=0.04 | nachlauf=0.22 | reichweite=0.0 | hoehe=0.0 | schaden=18.0 | rueckstoss=100.0 | vorstoss=0.0 | dauer=0.33999999999999997 | abbruch=0.22999999999999998 | geschoss=ja
+Waffe SCYTHE schlag 1 | art=SLASH | ausholen=0.09 | treffer=0.12 | nachlauf=0.2 | reichweite=235.0 | hoehe=185.0 | schaden=24.0 | rueckstoss=200.0 | vorstoss=60.0 | dauer=0.41000000000000003 | abbruch=0.31 | geschoss=nein
+Waffe SCYTHE schlag 2 | art=SLASH | ausholen=0.09 | treffer=0.12 | nachlauf=0.2 | reichweite=235.0 | hoehe=185.0 | schaden=24.0 | rueckstoss=200.0 | vorstoss=60.0 | dauer=0.41000000000000003 | abbruch=0.31 | geschoss=nein
+Waffe SCYTHE schlag 3 | art=OVERHEAD | ausholen=0.15 | treffer=0.14 | nachlauf=0.28 | reichweite=250.0 | hoehe=205.0 | schaden=36.0 | rueckstoss=380.0 | vorstoss=40.0 | dauer=0.5700000000000001 | abbruch=0.43000000000000005 | geschoss=nein
+Waffe SCYTHE luft | art=AIR_SLASH | ausholen=0.06 | treffer=0.15 | nachlauf=0.16 | reichweite=220.0 | hoehe=190.0 | schaden=22.0 | rueckstoss=180.0 | vorstoss=0.0 | dauer=0.37 | abbruch=0.29 | geschoss=nein
+Schlagart #00 SLASH
+Schlagart #01 OVERHEAD
+Schlagart #02 THRUST
+Schlagart #03 PUNCH
+Schlagart #04 UPPERCUT
+Schlagart #05 SHOOT
+Schlagart #06 AIR_SLASH
+Schlagart #07 SLAM
+Seltenheit #00 COMMON | titel=Standard | preis=30 | gewicht=70
+Seltenheit #01 RARE | titel=Selten | preis=55 | gewicht=24
+Seltenheit #02 LEGENDARY | titel=Legendär | preis=90 | gewicht=6
+Seltenheit #03 CURSED | titel=Verflucht | preis=0 | gewicht=0
+Seltenheit #04 MYTHIC | titel=Evolution | preis=0 | gewicht=0
+Modul #00 SERVO | titel=Servoverstärker | wirkung=+15 % Waffenschaden | text=Mehr Kraft hinter jedem Schlag. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:SERVO | lesbar=ja
+Modul #01 PLATING | titel=Verbundpanzerung | wirkung=−10 % erlittener Schaden | text=Geschichteter Stahl nimmt die Wucht. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:PLATING | lesbar=ja
+Modul #02 CAPACITOR | titel=Kondensator | wirkung=+20 Energie\n+15 % Fähigkeitsschaden | text=Speichert die Energie des Bootes. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:CAPACITOR | lesbar=ja
+Modul #03 MEDICAL | titel=Notfallreserve | wirkung=+20 max. Leben\nheilt sofort 30 | text=Ein Puffer für den nächsten Raum. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:MEDICAL | lesbar=ja
+Modul #04 COOLANT | titel=Kühlkreislauf | wirkung=−12 % Abklingzeit\nfür Ausweichen und Fähigkeit | text=Ein kühler Antrieb reagiert schneller. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:COOLANT | lesbar=ja
+Modul #05 RECOVERY | titel=Rückgewinnung | wirkung=+3 Leben\npro Abschuss | text=Restenergie wird zu deiner Reserve. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:RECOVERY | lesbar=ja
+Modul #06 LANCE | titel=Teleskopstange | wirkung=+15 % Reichweite | text=Erreiche Drohnen und halte Abstand. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:LANCE | lesbar=ja
+Modul #07 OVERCLOCK | titel=Übertakter | wirkung=+10 % Angriffstempo | text=Der Werkzeugantrieb läuft über Nenndrehzahl. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:OVERCLOCK | lesbar=ja
+Modul #08 THRUSTER | titel=Strömungsantrieb | wirkung=+10 % Lauf- und\nAusweichtempo | text=Eine kleine Turbine verändert deinen Rhythmus. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:THRUSTER | lesbar=ja
+Modul #09 SIPHON | titel=Energiesiphon | wirkung=+4 Energie pro Abschuss\n+1 Energie pro Sekunde | text=Speist deine Fähigkeit aus Restladung. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:SIPHON | lesbar=ja
+Modul #10 REGEN | titel=Reparaturschwarm | wirkung=+8 Leben\nnach jedem Raum | text=Kleine Wartungsdrohnen schliessen die Lecks. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:REGEN | lesbar=ja
+Modul #11 MAGNET | titel=Schrottmagnet | wirkung=+30 % Schrott\ngrösserer Sammelradius | text=Nichts Metallisches entkommt dir. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:MAGNET | lesbar=ja
+Modul #12 LENS | titel=Glasfaserlinse | wirkung=+7 % Krit-Chance | text=Findet die Schwachstelle im Panzer. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=DEATH_EYE | kennung=item:LENS | lesbar=ja
+Modul #13 BALLAST | titel=Ballastgurt | wirkung=+35 % Rückstoss | text=Schwere Gewichte, schwere Schläge. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:BALLAST | lesbar=ja
+Modul #14 IGNITER | titel=Zündkerze | wirkung=+15 % Brandchance | text=Treffer setzen Öl und Kabel in Brand. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=INFERNO | kennung=item:IGNITER | lesbar=ja
+Modul #15 CRYO_COIL | titel=Kälteschlange | wirkung=+15 % Kältechance\nverlangsamt Gegner | text=Flüssiger Stickstoff im Werkzeugkopf. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=ABSOLUTE_ZERO | kennung=item:CRYO_COIL | lesbar=ja
+Modul #16 TOOLBELT | titel=Werkzeuggürtel | wirkung=+1 Medkit\n+1 Kapazität | text=Mehr Taschen, mehr Überleben. | seltenheit=COMMON | stufen=4 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:TOOLBELT | lesbar=ja
+Modul #17 SPIKES | titel=Dornenpanzer | wirkung=Nahkampfangreifer\nerleiden 14 Schaden | text=Wer dich packt, blutet Öl. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:SPIKES | lesbar=ja
+Modul #18 AREA | titel=Druckkammer | wirkung=+12 % Fläche\nvon Schlägen und Explosionen | text=Mehr Druck, mehr Fläche. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:AREA | lesbar=ja
+Modul #19 CHARGER | titel=Ladungsverstärker | wirkung=+15 % XP\naus Energiesplittern | text=Saugt jeden Funken aus den Trümmern. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:CHARGER | lesbar=ja
+Modul #20 BLOODRUSH | titel=Blutrausch | wirkung=Abschüsse beschleunigen\nAngriffe kurzzeitig | text=Je mehr fallen, desto schneller wirst du. | seltenheit=COMMON | stufen=8 | anfangs_frei=ja | verflucht=nein | kerne=4 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:BLOODRUSH | lesbar=ja
+Modul #21 ARC_COIL | titel=Teslaspule | wirkung=Dritter Treffer: Kettenblitz\n15 Schaden, +1 Sprung je Stufe | text=Springt von Gegner zu Gegner. | seltenheit=RARE | stufen=6 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:ARC_COIL | lesbar=ja
+Modul #22 JETPACK | titel=Druckluftdüse | wirkung=+1 Sprung in der Luft | text=Ein kurzer Stoss aus der Pressluftflasche. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:JETPACK | lesbar=ja
+Modul #23 ADRENALINE | titel=Adrenalinpumpe | wirkung=+30 % Schaden unter\n35 % Leben | text=Gefahr schärft die Sinne. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:ADRENALINE | lesbar=ja
+Modul #24 AMBUSH | titel=Hinterhalt-Protokoll | wirkung=+35 % Schaden gegen\nabgewandte Gegner | text=Der Rücken ist nie gepanzert. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:AMBUSH | lesbar=ja
+Modul #25 AFTERBURNER | titel=Nachbrenner | wirkung=Nach dem Ausweichen:\nnächster Treffer +60 % | text=Schwung in Schaden verwandeln. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:AFTERBURNER | lesbar=ja
+Modul #26 DASH_BLADE | titel=Klingenrumpf | wirkung=Ausweichen verursacht\n18 Schaden | text=Scharfe Kanten an deinem Anzug. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:DASH_BLADE | lesbar=ja
+Modul #27 VALVE | titel=Überdruckventil | wirkung=Bei Treffer: Druckwelle\n25 Schaden | text=Zu viel Druck muss irgendwohin. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:VALVE | lesbar=ja
+Modul #28 CHAIN_REACTION | titel=Kettenreaktion | wirkung=Besiegte Gegner explodieren\n(20 Schaden je Stufe) | text=Instabile Batterien überall. | seltenheit=RARE | stufen=5 | anfangs_frei=nein | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=SUPERNOVA | kennung=item:CHAIN_REACTION | lesbar=ja
+Modul #29 NANITES | titel=Nanitenkultur | wirkung=Lebensraub:\n4 % des Schadens | text=Winzige Helfer reparieren mit fremdem Metall. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=BLOOD_PACT | kennung=item:NANITES | lesbar=ja
+Modul #30 BARRIER | titel=Barrierenfeld | wirkung=Blockt den ersten\nTreffer in jedem Raum | text=Ein Schimmer, der genau einmal hält. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:BARRIER | lesbar=ja
+Modul #31 LANTERN | titel=Lumineszenz | wirkung=+20 % Schaden an Gegnern\nim Lichtkegel | text=Deine Lampe zeigt die Schwachstellen. | seltenheit=RARE | stufen=4 | anfangs_frei=nein | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:LANTERN | lesbar=ja
+Modul #32 DEPTH_RUSH | titel=Tiefenrausch | wirkung=Alle 10 Abschüsse:\n+3 % Schaden (Run) | text=Je tiefer, desto klarer. | seltenheit=RARE | stufen=5 | anfangs_frei=nein | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:DEPTH_RUSH | lesbar=ja
+Modul #33 SHIELD_CELL | titel=Schildzelle | wirkung=+20 Schild, lädt\nausserhalb von Treffern | text=Ein Energiefeld unter der Jacke. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=BASTION | kennung=item:SHIELD_CELL | lesbar=ja
+Modul #34 HOMING | titel=Zielsucher | wirkung=Geschosse lenken nach\n+20 % Geschossschaden | text=Ein kleiner Kreisel in jeder Spitze. | seltenheit=RARE | stufen=3 | anfangs_frei=nein | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=MISSILE_SWARM | kennung=item:HOMING | lesbar=ja
+Modul #35 CRIT_DAMAGE | titel=Hohlspitzen | wirkung=+40 % Krit-Schaden | text=Wenn es sitzt, dann richtig. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:CRIT_DAMAGE | lesbar=ja
+Modul #36 BLADE_WAVE | titel=Klingenwelle | wirkung=Schläge schleudern eine\nDruckklinge (40 % Schaden) | text=Die Luft selbst wird zur Schneide. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=TEMPEST | kennung=item:BLADE_WAVE | lesbar=ja
+Modul #37 ORBITAL | titel=Kreiselmesser | wirkung=+1 kreisende Klinge\n(12 Schaden je Treffer) | text=Drei Rotorblätter, die nie stillstehen. | seltenheit=RARE | stufen=6 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=STORM_BLADES | kennung=item:ORBITAL | lesbar=ja
+Modul #38 TESLA_FIELD | titel=Teslafeld | wirkung=Blitzt alle 1,2 s auf\n2 Gegner (+1 je Stufe) | text=Die Luft um dich knistert. | seltenheit=RARE | stufen=5 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=THUNDERHEAD | kennung=item:TESLA_FIELD | lesbar=ja
+Modul #39 MULTISHOT | titel=Mehrfachlader | wirkung=+1 Geschoss für Harpune,\nKlingen, Drohne, Torpedo | text=Ein Magazin mit zu vielen Kammern. | seltenheit=RARE | stufen=4 | anfangs_frei=ja | verflucht=nein | kerne=7 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:MULTISHOT | lesbar=ja
+Modul #40 COMPASS | titel=Messingkompass | wirkung=+1 Auswahl bei\njeder Beute | text=Zeigt immer auf das Wertvollste. | seltenheit=LEGENDARY | stufen=2 | anfangs_frei=nein | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:COMPASS | lesbar=ja
+Modul #41 SECOND_HEART | titel=Notfallkapsel | wirkung=Einmal wiederbeleben\nmit 50 % Leben | text=Ein zweiter Atemzug in der Tiefe. | seltenheit=LEGENDARY | stufen=1 | anfangs_frei=ja | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:SECOND_HEART | lesbar=ja
+Modul #42 PHASE_CORE | titel=Phasenkern | wirkung=Ausweichen hinterlässt ein\nexplodierendes Nachbild | text=Du bist schon weg, wenn es knallt. | seltenheit=LEGENDARY | stufen=3 | anfangs_frei=nein | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=PHASE_STORM | kennung=item:PHASE_CORE | lesbar=ja
+Modul #43 SINGULARITY | titel=Singularitätszelle | wirkung=−50 % Abklingzeit der Fähigkeit\n+25 % Fähigkeitsschaden | text=Ein Stern im Taschenformat. | seltenheit=LEGENDARY | stufen=2 | anfangs_frei=nein | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:SINGULARITY | lesbar=ja
+Modul #44 LEVIATHAN_TOOTH | titel=Leviathanzahn | wirkung=Krits: Kettenblitz\nund +2 Leben | text=Vom grössten Wesen der Tiefe. | seltenheit=LEGENDARY | stufen=3 | anfangs_frei=nein | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:LEVIATHAN_TOOTH | lesbar=ja
+Modul #45 OVERCHARGE | titel=Überladungskern | wirkung=+6 % Schaden, +6 % Tempo\n+6 Leben (unbegrenzt) | text=Wenn nichts mehr passt, wird es heisser. | seltenheit=LEGENDARY | stufen=999 | anfangs_frei=ja | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:OVERCHARGE | lesbar=ja
+Modul #46 NOVA | titel=Druckwellenkern | wirkung=Alle 12 Abschüsse: Nova\n(weniger je Stufe) | text=Das Boot atmet aus. Alles fliegt. | seltenheit=LEGENDARY | stufen=3 | anfangs_frei=nein | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:NOVA | lesbar=ja
+Modul #47 GLASS_HULL | titel=Gläserner Rumpf | wirkung=+40 % Schaden\n−30 % max. Leben | text=Stärker, aber zerbrechlich. | seltenheit=CURSED | stufen=1 | anfangs_frei=ja | verflucht=ja | kerne=0 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:GLASS_HULL | lesbar=ja
+Modul #48 GREED | titel=Gier der Tiefe | wirkung=+60 % Schrott\nGegner +15 % Schaden | text=Mehr Beute, mehr Wut. | seltenheit=CURSED | stufen=1 | anfangs_frei=ja | verflucht=ja | kerne=0 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:GREED | lesbar=ja
+Modul #49 FEVER | titel=Druckfieber | wirkung=+25 % Angriffstempo\n−1 Energie pro Sekunde | text=Das Herz rast. Die Batterie auch. | seltenheit=CURSED | stufen=1 | anfangs_frei=ja | verflucht=ja | kerne=0 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:FEVER | lesbar=ja
+Modul #50 LIMIT_BREAK | titel=Grenzbrecher | wirkung=+2 Höchststufe für alle\nStandard- und seltenen Upgrades | text=Die Sicherungen sind längst durchgebrannt. | seltenheit=LEGENDARY | stufen=99 | anfangs_frei=nein | verflucht=nein | kerne=12 | entfesselung=nein | grundlage=- | partner=- | entfesselt_zu=- | kennung=item:LIMIT_BREAK | lesbar=ja
+Modul #51 STORM_BLADES | titel=Klingensturm | wirkung=Zweiter Rotorring, dreifacher\nSchaden, schleudert Klingen | text=Ein Wirbel aus Stahl, der nie zur Ruhe kommt. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=ORBITAL | partner=AREA | entfesselt_zu=- | kennung=item:STORM_BLADES | lesbar=ja
+Modul #52 THUNDERHEAD | titel=Gewitterkern | wirkung=Blitze alle 0,4 s in 8 Gegner,\njeder springt dreimal weiter | text=Im Boot zieht ein Gewitter auf. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=TESLA_FIELD | partner=ARC_COIL | entfesselt_zu=- | kennung=item:THUNDERHEAD | lesbar=ja
+Modul #53 SUPERNOVA | titel=Supernova | wirkung=Abschussexplosionen doppelt,\nNova alle 5 Abschüsse | text=Jeder Treffer ein kleiner Stern. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=CHAIN_REACTION | partner=NOVA | entfesselt_zu=- | kennung=item:SUPERNOVA | lesbar=ja
+Modul #54 TEMPEST | titel=Klingenorkan | wirkung=Jeder Schlag: Fächer aus fünf\ndurchschlagenden Klingen | text=Die Luft schneidet in alle Richtungen. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=BLADE_WAVE | partner=MULTISHOT | entfesselt_zu=- | kennung=item:TEMPEST | lesbar=ja
+Modul #55 MISSILE_SWARM | titel=Raketenschwarm | wirkung=Alle 1,2 s: sechs zielsuchende\nMinitorpedos | text=Ein Magazin voller kleiner Jäger. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=HOMING | partner=CAPACITOR | entfesselt_zu=- | kennung=item:MISSILE_SWARM | lesbar=ja
+Modul #56 DEATH_EYE | titel=Todesblick | wirkung=+25 % Krit, Überkrit ×1,5\nKrits explodieren | text=Es sieht jede Schwachstelle gleichzeitig. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=LENS | partner=CRIT_DAMAGE | entfesselt_zu=- | kennung=item:DEATH_EYE | lesbar=ja
+Modul #57 BASTION | titel=Bollwerk | wirkung=+120 Schild, schnelle Ladung\nBruch löst eine Druckwelle aus | text=Eine Festung, die zurückschlägt. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=SHIELD_CELL | partner=PLATING | entfesselt_zu=- | kennung=item:BASTION | lesbar=ja
+Modul #58 INFERNO | titel=Höllenglut | wirkung=+40 % Brand, Brand ×3\nBrennende stecken Nachbarn an | text=Das Feuer springt von Rumpf zu Rumpf. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=IGNITER | partner=OVERCLOCK | entfesselt_zu=- | kennung=item:INFERNO | lesbar=ja
+Modul #59 ABSOLUTE_ZERO | titel=Nullpunkt | wirkung=Alle 3 s: Frostwelle\nGefrorene erleiden doppelten Schaden | text=Selbst die Zeit wird spröde. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=CRYO_COIL | partner=COOLANT | entfesselt_zu=- | kennung=item:ABSOLUTE_ZERO | lesbar=ja
+Modul #60 BLOOD_PACT | titel=Blutsauger | wirkung=+8 % Lebensraub (bis 40 %)\nAbschüsse heilen 1 % | text=Die Naniten haben Hunger. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=NANITES | partner=RECOVERY | entfesselt_zu=- | kennung=item:BLOOD_PACT | lesbar=ja
+Modul #61 PHASE_STORM | titel=Phasensturm | wirkung=Ausweichen doppelt so oft, Spur\naus Explosionen, Abschüsse laden | text=Du bist überall und nirgends. | seltenheit=MYTHIC | stufen=1 | anfangs_frei=nein | verflucht=nein | kerne=0 | entfesselung=ja | grundlage=PHASE_CORE | partner=DASH_BLADE | entfesselt_zu=- | kennung=item:PHASE_STORM | lesbar=ja
+Resonanz #00 FIRESTORM | titel=Feuersturm | erstes=IGNITER | zweites=OVERCLOCK | wirkung=Brand wirkt 50 % stärker.
+Resonanz #01 PERMAFROST | titel=Permafrost | erstes=CRYO_COIL | zweites=ARC_COIL | wirkung=+15 % Kältechance.
+Resonanz #02 MARKSMAN | titel=Scharfschütze | erstes=LENS | zweites=CRIT_DAMAGE | wirkung=+8 % Krit-Chance.
+Resonanz #03 FORTRESS | titel=Festung | erstes=PLATING | zweites=SHIELD_CELL | wirkung=+20 Schild.
+Resonanz #04 BLOODLINE | titel=Blutkreislauf | erstes=NANITES | zweites=RECOVERY | wirkung=+3 % Lebensraub.
+Resonanz #05 POWER_LOOP | titel=Energiekreislauf | erstes=CAPACITOR | zweites=SIPHON | wirkung=+20 Energie und +2 Energie pro Sekunde.
+Resonanz #06 SLIPSTREAM | titel=Sturmläufer | erstes=THRUSTER | zweites=COOLANT | wirkung=−10 % Abklingzeiten, +5 % Tempo.
+Resonanz #07 SCRAPPER | titel=Schrotthändler | erstes=MAGNET | zweites=TOOLBELT | wirkung=+20 % Schrott und +1 Medkit-Platz.
+Resonanz #08 HEAVYWEIGHT | titel=Schwergewicht | erstes=BALLAST | zweites=SERVO | wirkung=+10 % Schaden.
+Gegnerart #00 SCUTTLER | titel=Schrottläufer | leben=44.0 | breite=62.0 | hoehe=58.0 | bedrohung=1 | ab_sektion=0 | schrott=2 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #01 DRONE | titel=Wachdrohne | leben=34.0 | breite=56.0 | hoehe=52.0 | bedrohung=1 | ab_sektion=0 | schrott=2 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #02 SENTINEL | titel=Schottwächter | leben=95.0 | breite=78.0 | hoehe=124.0 | bedrohung=3 | ab_sektion=0 | schrott=5 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #03 BOMBER | titel=Kugelbombe | leben=26.0 | breite=50.0 | hoehe=50.0 | bedrohung=1 | ab_sektion=0 | schrott=2 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #04 WELDER | titel=Schweissroboter | leben=75.0 | breite=80.0 | hoehe=96.0 | bedrohung=2 | ab_sektion=1 | schrott=4 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #05 TURRET | titel=Geschützturm | leben=60.0 | breite=70.0 | hoehe=56.0 | bedrohung=2 | ab_sektion=1 | schrott=3 | waechter=nein | schwarm=nein | ortsfest=ja | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #06 MINELAYER | titel=Minenleger | leben=80.0 | breite=96.0 | hoehe=78.0 | bedrohung=2 | ab_sektion=1 | schrott=4 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #07 JELLY | titel=Leuchtqualle | leben=42.0 | breite=64.0 | hoehe=72.0 | bedrohung=2 | ab_sektion=2 | schrott=3 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #08 EEL | titel=Tiefseeaal | leben=58.0 | breite=120.0 | hoehe=46.0 | bedrohung=2 | ab_sektion=2 | schrott=3 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #09 SHIELDBEARER | titel=Schildträger | leben=110.0 | breite=84.0 | hoehe=118.0 | bedrohung=3 | ab_sektion=2 | schrott=6 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #10 ENFORCER | titel=Sicherheitsautomat | leben=120.0 | breite=70.0 | hoehe=128.0 | bedrohung=3 | ab_sektion=3 | schrott=6 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #11 SEEKER | titel=Suchlichtsonde | leben=50.0 | breite=58.0 | hoehe=50.0 | bedrohung=2 | ab_sektion=3 | schrott=3 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #12 SMUGGLER | titel=Schmugglerdrohne | leben=70.0 | breite=56.0 | hoehe=44.0 | bedrohung=0 | ab_sektion=0 | schrott=26 | waechter=nein | schwarm=nein | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #13 MITE | titel=Rostmilbe | leben=10.0 | breite=36.0 | hoehe=28.0 | bedrohung=0 | ab_sektion=0 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #14 GLOWFISH | titel=Glimmfisch | leben=8.0 | breite=34.0 | hoehe=24.0 | bedrohung=0 | ab_sektion=2 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #15 NANODRONE | titel=Nanodrohne | leben=12.0 | breite=30.0 | hoehe=28.0 | bedrohung=0 | ab_sektion=1 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #16 SPITTER | titel=Säurespucker | leben=14.0 | breite=34.0 | hoehe=26.0 | bedrohung=0 | ab_sektion=1 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #17 FUSE | titel=Zündmilbe | leben=9.0 | breite=28.0 | hoehe=22.0 | bedrohung=0 | ab_sektion=1 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #18 PRISM | titel=Prismaqualle | leben=22.0 | breite=36.0 | hoehe=40.0 | bedrohung=0 | ab_sektion=3 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #19 LANCER | titel=Speerfisch | leben=16.0 | breite=48.0 | hoehe=20.0 | bedrohung=0 | ab_sektion=2 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=1.0
+Gegnerart #20 CRAB | titel=Panzerkrabbe | leben=30.0 | breite=44.0 | hoehe=30.0 | bedrohung=0 | ab_sektion=2 | schrott=0 | waechter=nein | schwarm=ja | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #21 HIVE | titel=Brutnest | leben=170.0 | breite=58.0 | hoehe=62.0 | bedrohung=2 | ab_sektion=1 | schrott=3 | waechter=nein | schwarm=nein | ortsfest=ja | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #22 EGG | titel=Brutei | leben=28.0 | breite=30.0 | hoehe=30.0 | bedrohung=0 | ab_sektion=2 | schrott=0 | waechter=nein | schwarm=nein | ortsfest=ja | fliegt=nein | gedeckt=nein | panzer=1.0
+Gegnerart #23 WARDEN | titel=Der Schottmeister | leben=600.0 | breite=150.0 | hoehe=170.0 | bedrohung=0 | ab_sektion=0 | schrott=35 | waechter=ja | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=0.45
+Gegnerart #24 REACTOR | titel=Der Reaktorkern | leben=720.0 | breite=170.0 | hoehe=180.0 | bedrohung=0 | ab_sektion=1 | schrott=40 | waechter=ja | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=nein | panzer=0.38
+Gegnerart #25 BROOD | titel=Die Brutmutter | leben=820.0 | breite=200.0 | hoehe=150.0 | bedrohung=0 | ab_sektion=2 | schrott=45 | waechter=ja | schwarm=nein | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=0.5
+Gegnerart #26 CAPTAIN | titel=Der Lotse | leben=1100.0 | breite=110.0 | hoehe=160.0 | bedrohung=0 | ab_sektion=3 | schrott=60 | waechter=ja | schwarm=nein | ortsfest=nein | fliegt=nein | gedeckt=ja | panzer=0.3
+Gegnerart #27 EMPRESS | titel=Die Prismenkaiserin | leben=450.0 | breite=150.0 | hoehe=170.0 | bedrohung=0 | ab_sektion=3 | schrott=80 | waechter=ja | schwarm=nein | ortsfest=nein | fliegt=ja | gedeckt=nein | panzer=0.35
+Elite-Eigenschaft #00 NONE | titel= | text= | elite=nein
+Elite-Eigenschaft #01 ARMORED | titel=Gepanzert | text=Erleidet 40 % weniger Schaden. | elite=ja
+Elite-Eigenschaft #02 VOLATILE | titel=Instabil | text=Explodiert beim Zerstören. | elite=ja
+Elite-Eigenschaft #03 SWIFT | titel=Flink | text=Bewegt sich und greift deutlich schneller an. | elite=ja
+Elite-Eigenschaft #04 REGENERATING | titel=Selbstreparatur | text=Heilt sich, solange es nicht getroffen wird. | elite=ja
+Elite-Eigenschaft #05 SHIELDED | titel=Schildgenerator | text=Ein Schild fängt Schaden ab und lädt sich wieder auf. | elite=ja
+Gegnerzustand #00 SPAWNING
+Gegnerzustand #01 APPROACH
+Gegnerzustand #02 WINDUP
+Gegnerzustand #03 STRIKE
+Gegnerzustand #04 RECOVER
+Gegnerzustand #05 STUNNED
+Gegnerzustand #06 HIDDEN
+Vorwarnung #00 AIM
+Vorwarnung #01 FLOOR
+Vorwarnung #02 CIRCLE
+Vorwarnung #03 BEAM
+Vorwarnung #04 COLUMN
+Geschoss #00 BOLT
+Geschoss #01 ARC
+Geschoss #02 SHOCKWAVE
+Geschoss #03 HARPOON
+Geschoss #04 TORPEDO
+Geschoss #05 MINE
+Geschoss #06 ACID
+Geschoss #07 CRYO
+Geschoss #08 DRONE_SHOT
+Geschoss #09 ENEMY_HARPOON
+Geschoss #10 AFTERIMAGE
+Geschoss #11 BLADE
+Geschoss #12 PLASMA
+Geschoss #13 PRISM
+Geschoss #14 LANCE
+Geschoss #15 GLOB
+Geschoss #16 MISSILE
+Lanze #00 PRISM
+Lanze #01 STEEL
+Lanze #02 FISH
+Lanze #03 CORE
+Raumart #00 COMBAT
+Raumart #01 ELITE
+Raumart #02 WORKSHOP
+Raumart #03 CACHE
+Raumart #04 MERCHANT
+Raumart #05 SHRINE
+Raumart #06 BOSS
+Raumart #07 BRIDGE
+Raumthema #00 QUARTERS | titel=Mannschaftsquartier | sektion=0
+Raumthema #01 CARGO | titel=Frachtraum | sektion=0
+Raumthema #02 MESS | titel=Verlassene Messe | sektion=0
+Raumthema #03 TORPEDO | titel=Torpedomagazin | sektion=0
+Raumthema #04 BRIG | titel=Arrestzellen | sektion=0
+Raumthema #05 BULKHEAD | titel=Das verriegelte Schott | sektion=0
+Raumthema #06 GALLEY | titel=Kombüse | sektion=0
+Raumthema #07 LAUNDRY | titel=Wäscherei | sektion=0
+Raumthema #08 ENGINE | titel=Turbinenhalle | sektion=1
+Raumthema #09 COOLING | titel=Kühlkreislauf | sektion=1
+Raumthema #10 BALLAST | titel=Ballastkammer | sektion=1
+Raumthema #11 PUMPS | titel=Pumpenraum | sektion=1
+Raumthema #12 REACTOR | titel=Reaktorkammer | sektion=1
+Raumthema #13 BOILER | titel=Kesselraum | sektion=1
+Raumthema #14 GENERATOR | titel=Generatorraum | sektion=1
+Raumthema #15 LAB | titel=Forschungslabor | sektion=2
+Raumthema #16 GARDEN | titel=Sauerstoffgarten | sektion=2
+Raumthema #17 MEDBAY | titel=Krankenstation | sektion=2
+Raumthema #18 AQUARIUM | titel=Probenbecken | sektion=2
+Raumthema #19 HATCHERY | titel=Die Brutkammer | sektion=2
+Raumthema #20 ARCHIVE | titel=Datenarchiv | sektion=2
+Raumthema #21 CRYO | titel=Kryolabor | sektion=2
+Raumthema #22 SECURITY | titel=Sicherheitszentrale | sektion=3
+Raumthema #23 OBSERVATORY | titel=Beobachtungsdeck | sektion=3
+Raumthema #24 COMMAND_HALL | titel=Kommandohalle | sektion=3
+Raumthema #25 SIGNAL | titel=Signalzentrale | sektion=3
+Raumthema #26 BRIDGE | titel=Die Brücke | sektion=3
+Raumthema #27 ARMORY | titel=Waffenkammer | sektion=3
+Raumthema #28 MAPROOM | titel=Kartenraum | sektion=3
+Raumthema #29 WORKSHOP | titel=Werkstatt | sektion=-1
+Raumthema #30 MARKET | titel=Schwarzmarkt | sektion=-1
+Raumthema #31 SHRINE | titel=Der Schrein | sektion=-1
+Raumthema #32 STORAGE | titel=Vergessenes Depot | sektion=-1
+Raumzustand #00 NONE | titel= | text=
+Raumzustand #01 BLACKOUT | titel=Stromausfall | text=Nur Stirnlampe und Gegneraugen leuchten. +60 % Schrott.
+Raumzustand #02 ALARM | titel=Alarmstufe Rot | text=Ein zusätzlicher Gegner je Welle. Seltene Beute.
+Raumzustand #03 LEAK | titel=Druckleck | text=Zwei zusätzliche Dampfaustritte. Zwei weitere Vorratskisten.
+Raumzustand #04 BREACH | titel=Hüllenbruch | text=Halte 40 Sekunden durch, bis das Leck dicht ist. Seltene Beute.
+Raumzustand #05 LIST | titel=Schlagseite | text=Das Boot krängt: alles rutscht, Trümmer fallen. +40 % Schrott.
+Bedrohung #00 NONE | titel= | text= | hilft=
+Bedrohung #01 ARMORED | titel=Panzerschwarm | text=Alle Gegner tragen Panzer. Normale Treffer wirken nur zu 35 %. | hilft=Krits, Brand, Explosionen, Blitze
+Bedrohung #02 FLOOD | titel=Flutwelle | text=Dreimal so viele Schwarmgegner mit halbem Leben. | hilft=Flächenschaden, Kreiselmesser, Teslafeld, Kettenreaktion
+Bedrohung #03 COLOSSUS | titel=Kolosse | text=Wenige Elitegegner, riesig und vierfach so zäh. | hilft=Einzelschaden, Krit, Waffenstufe
+Bedrohung #04 SKY | titel=Luftschlag | text=Nur fliegende Gegner, hoch über dem Boden. | hilft=Geschosse, Zielsucher, Teslafeld, Sprünge
+Bedrohung #05 NESTS | titel=Brutnester | text=Nester speien Milben. Fällt ein Nest, stirbt seine Brut. | hilft=Hoher Einzelschaden, schnelles Vorrücken
+Bedrohung #06 BARRAGE | titel=Sperrfeuer | text=Spucker und Prismaquallen füllen den Raum mit Geschossen, dazu Einschläge. | hilft=Ausweichen, Schild, Barriere, Tempo
+Bedrohung #07 REGEN | titel=Regeneration | text=Gegner heilen sich rasch, solange sie weder brennen noch frieren. | hilft=Brand, Kälte, Schadensspitzen
+Anlage #00 CONVEYOR | titel=Förderband | breite=260.0
+Anlage #01 VENT_PAD | titel=Dampfdüse | breite=64.0
+Anlage #02 FAN | titel=Turbinenwind | breite=560.0
+Anlage #03 PRESS | titel=Hydraulikpresse | breite=96.0
+Anlage #04 LASER | titel=Lasergitter | breite=18.0
+Anlage #05 CONSOLE | titel=Notschalter | breite=60.0
+Gefahr #00 STEAM
+Gefahr #01 ELECTRIC
+Gefahr #02 FIRE
+Gefahr #03 ACID
+Gefahr #04 BARRAGE
+Kiste #00 REPAIR
+Kiste #01 ENERGY
+Kiste #02 SALVAGE
+Kiste #03 EXPLOSIVE
+Angebotsart #00 ITEM | titel=Servoverstärker | wirkung=+15 % Waffenschaden
+Angebotsart #01 WEAPON | titel=Bergungsmesser | wirkung=Vier blitzschnelle Schnitte. Deutlich höhere Krit-Chance.
+Angebotsart #02 REPAIR_KIT | titel=Medkit | wirkung=+1 Medkit\nQ: +35 Leben
+Angebotsart #03 HEAL | titel=Heilung | wirkung=+40 Leben sofort
+Angebotsart #04 WEAPON_UPGRADE | titel=Waffe verbessern | wirkung=+20 % Waffenschaden\nnächste Stufe
+Angebotsart #05 SUPPLIES | titel=Vorräte | wirkung=+25 Leben, +35 Energie\n+10 Schrott
+Kapellenhandel #00 BLOOD_FOR_POWER | titel=Leben opfern | opfer=−25 % max. Leben dauerhaft | lohn=Ein legendäres Upgrade
+Kapellenhandel #01 GLASS | titel=Gläserner Rumpf | opfer=Verfluchtes Upgrade: −30 % Leben | lohn=+40 % Schaden
+Kapellenhandel #02 GREED | titel=Gier der Tiefe | opfer=Verfluchtes Upgrade: Gegner +15 % Schaden | lohn=+60 % Schrott, 40 Schrott sofort
+Kapellenhandel #03 FEVER | titel=Druckfieber | opfer=Verfluchtes Upgrade: −1 Energie/s | lohn=+25 % Angriffstempo
+Kapellenhandel #04 SCRAP_FOR_HEALTH | titel=Schrott opfern | opfer=−40 Schrott | lohn=Volles Leben und ein Medkit
+Kapellenhandel #05 KITS_FOR_ITEM | titel=Vorräte opfern | opfer=Alle Medkits | lohn=Zwei seltene Upgrades
+Fundstueck #00 SCRAP
+Fundstueck #01 HEALTH
+Fundstueck #02 ENERGY
+Fundstueck #03 CORE
+Fundstueck #04 SHARD
+Phase #00 RUNNING
+Phase #01 ROOM_CLEARED
+Phase #02 DEFEAT
+Phase #03 VICTORY
+Interaktion #00 NONE | taste= | text=
+Interaktion #01 REWARD | taste=E | text=BEUTE
+Interaktion #02 WORKSHOP | taste=E | text=WERKSTATT
+Interaktion #03 MERCHANT | taste=E | text=HANDELN
+Interaktion #04 SHRINE | taste=E | text=SCHREIN
+Interaktion #05 EXIT | taste=E | text=WEITER
+Interaktion #06 CONSOLE | taste=E | text=SCHALTER
+Interaktion #07 LOCKED | taste= | text=VERRIEGELT
+Ereignis #00 SWING
+Ereignis #01 HIT
+Ereignis #02 CRIT
+Ereignis #03 PLAYER_HIT
+Ereignis #04 SHIELD_HIT
+Ereignis #05 BLOCK
+Ereignis #06 ENEMY_DOWN
+Ereignis #07 ELITE_DOWN
+Ereignis #08 BOSS_DOWN
+Ereignis #09 DASH
+Ereignis #10 JUMP
+Ereignis #11 AIR_JUMP
+Ereignis #12 LAND
+Ereignis #13 PULSE
+Ereignis #14 ARC
+Ereignis #15 CHAIN
+Ereignis #16 SHIELD
+Ereignis #17 SHOT
+Ereignis #18 HARPOON
+Ereignis #19 TORPEDO
+Ereignis #20 EXPLOSION
+Ereignis #21 FREEZE
+Ereignis #22 SONAR
+Ereignis #23 OVERDRIVE
+Ereignis #24 DRONE
+Ereignis #25 FLAME
+Ereignis #26 SHOCK
+Ereignis #27 SLAM
+Ereignis #28 TELEGRAPH
+Ereignis #29 SPAWN
+Ereignis #30 ROOM_CLEAR
+Ereignis #31 UPGRADE
+Ereignis #32 LEVEL_UP
+Ereignis #33 NOVA
+Ereignis #34 SYNERGY
+Ereignis #35 CONDITION
+Ereignis #36 MACHINE
+Ereignis #37 WEAPON
+Ereignis #38 HEAL
+Ereignis #39 PURCHASE
+Ereignis #40 CURSE
+Ereignis #41 DEFEAT
+Ereignis #42 VICTORY
+Ereignis #43 REVIVE
+Ereignis #44 BOSS_INTRO
+Ereignis #45 BOSS_PHASE
+Ereignis #46 SUPPLY
+Ereignis #47 CRATE_BREAK
+Ereignis #48 PICKUP
+Ereignis #49 CORE
+Ereignis #50 REINFORCEMENTS
+Ereignis #51 DOOR
+Ereignis #52 THREAT
+Ereignis #53 ESCALATION
+Ereignis #54 EVOLUTION
+== aufzaehlungen der anwendung
+Logbuch #00 FIRST_ROOM | titel=Erster Schritt | text=Sichere den ersten Raum. | kerne=2
+Logbuch #01 WARDEN | titel=Schottbrecher | text=Besiege den Schottmeister. | kerne=4
+Logbuch #02 REACTOR | titel=Kernschmelze | text=Besiege den Reaktorkern. | kerne=5
+Logbuch #03 BROOD | titel=Brutkasten | text=Besiege die Brutmutter. | kerne=6
+Logbuch #04 BRIDGE | titel=Kommando übernommen | text=Erobere die Brücke. | kerne=8
+Logbuch #05 CYCLE | titel=Tiefer als tief | text=Erreiche den zweiten Durchlauf. | kerne=6
+Logbuch #06 PRESSURE | titel=Unter Druck | text=Erobere die Brücke auf Schwierigkeit 3 oder höher. | kerne=10
+Logbuch #07 COLLECTOR | titel=Sammler | text=Entdecke 20 verschiedene Upgrades. | kerne=5
+Logbuch #08 CODEX | titel=Komplette Sammlung | text=Entdecke alle regulären Upgrades. | kerne=12
+Logbuch #09 LEGENDS | titel=Legendenschmiede | text=Trage drei legendäre Upgrades in einem Tauchgang. | kerne=6
+Logbuch #10 CURSED | titel=Fluch als Werkzeug | text=Erobere die Brücke mit einem verfluchten Upgrade. | kerne=8
+Logbuch #11 HUNTER | titel=Jäger der Tiefe | text=Besiege insgesamt 500 Gegner. | kerne=6
+Logbuch #12 HOARDER | titel=Schrottkönig | text=Besitze 250 Schrott gleichzeitig. | kerne=4
+Logbuch #13 RESONANCE | titel=Im Einklang | text=Aktiviere drei Synergien in einem Tauchgang. | kerne=5
+Logbuch #14 SEALED | titel=Dicht gehalten | text=Überstehe einen Hüllenbruch. | kerne=4
+Logbuch #15 SEAWORTHY | titel=Seefest | text=Sichere einen Raum mit Schlagseite. | kerne=3
+Logbuch #16 SMUGGLER | titel=Schmugglerjagd | text=Schiess eine Schmugglerdrohne ab, bevor sie entkommt. | kerne=4
+Logbuch #17 DARKNESS | titel=Im Dunkeln | text=Sichere einen Raum im Stromausfall. | kerne=3
+Logbuch #18 RED_ALERT | titel=Rote Welle | text=Sichere einen Raum unter Alarmstufe Rot. | kerne=3
+Logbuch #19 FLOODED | titel=Nasse Füsse | text=Sichere einen Raum mit Druckleck. | kerne=3
+Logbuch #20 WIN_MECHANIC | titel=Die Mechanikerin am Steuer | text=Erobere die Brücke als Mechanikerin. | kerne=4
+Logbuch #21 WIN_HARPOONER | titel=Der Harpunier am Steuer | text=Erobere die Brücke als Harpunier. | kerne=4
+Logbuch #22 WIN_WELDER | titel=Die Schweisserin am Steuer | text=Erobere die Brücke als Schweisserin. | kerne=4
+Logbuch #23 WIN_TITAN | titel=Der Koloss am Steuer | text=Erobere die Brücke als Koloss. | kerne=4
+Logbuch #24 WIN_SPARK | titel=Die Funkerin am Steuer | text=Erobere die Brücke als Funkerin. | kerne=4
+Logbuch #25 ALL_CLASSES | titel=Die ganze Crew | text=Erobere die Brücke mit jeder Klasse. | kerne=15
+Logbuch #26 ABYSS | titel=Der Abgrund erwacht | text=Erreiche Raum 20, ab dem jeder Raum eskaliert. | kerne=4
+Logbuch #27 TRIAL | titel=Prüfling | text=Sichere einen Raum mit einer Bedrohung. | kerne=4
+Logbuch #28 UNLEASHED | titel=Evolution | text=Entwickle ein ausgereiztes Upgrade mit seinem Partner. | kerne=6
+Logbuch #29 OVERCRIT | titel=Überkritisch | text=Erreiche mehr als 200 % Krit-Chance. | kerne=6
+Logbuch #30 DEEP | titel=Tausend Augen | text=Sichere einen Raum ab Eskalation 30. | kerne=10
+Logbuch #31 EMPRESS | titel=Prismenbrecher | text=Besiege die Prismenkaiserin. | kerne=15
+Skill-Baum #00 DEPTH | reiter=TIEFE | titel=Tiefenbaum | klasse=- | klassenbaum=nein | bedingung=Immer offen. | knoten=16 | offen_im_neuen_profil=ja
+Skill-Baum #01 ARSENAL | reiter=ARSENAL | titel=Arsenal | klasse=- | klassenbaum=nein | bedingung=5 Knoten im Tiefenbaum freischalten. | knoten=10 | offen_im_neuen_profil=nein
+Skill-Baum #02 ABYSS | reiter=ABGRUND | titel=Abgrund | klasse=- | klassenbaum=nein | bedingung=Einmal die Brücke erobern. | knoten=10 | offen_im_neuen_profil=nein
+Skill-Baum #03 MECHANIC | reiter=MECH | titel=Mechanikerin | klasse=MECHANIC | klassenbaum=ja | bedingung=Die Mechanikerin unter Freischalten kaufen. | knoten=8 | offen_im_neuen_profil=ja
+Skill-Baum #04 HARPOONER | reiter=HARP | titel=Harpunier | klasse=HARPOONER | klassenbaum=ja | bedingung=Der Harpunier unter Freischalten kaufen. | knoten=8 | offen_im_neuen_profil=nein
+Skill-Baum #05 WELDER | reiter=SCHW | titel=Schweisserin | klasse=WELDER | klassenbaum=ja | bedingung=Die Schweisserin unter Freischalten kaufen. | knoten=8 | offen_im_neuen_profil=nein
+Skill-Baum #06 TITAN | reiter=KOLOSS | titel=Koloss | klasse=TITAN | klassenbaum=ja | bedingung=Der Koloss unter Freischalten kaufen. | knoten=8 | offen_im_neuen_profil=nein
+Skill-Baum #07 SPARK | reiter=FUNK | titel=Funkerin | klasse=SPARK | klassenbaum=ja | bedingung=Die Funkerin unter Freischalten kaufen. | knoten=8 | offen_im_neuen_profil=nein
+Knotenwirkung #00 DAMAGE
+Knotenwirkung #01 ATTACK_SPEED
+Knotenwirkung #02 AREA
+Knotenwirkung #03 XP
+Knotenwirkung #04 PICKUP
+Knotenwirkung #05 CRIT
+Knotenwirkung #06 CHOICE
+Knotenwirkung #07 HEALTH
+Knotenwirkung #08 ARMOR
+Knotenwirkung #09 MOVE
+Knotenwirkung #10 ENERGY
+Knotenwirkung #11 COOLDOWN
+Knotenwirkung #12 ABILITY
+Knotenwirkung #13 CRIT_DAMAGE
+Knotenwirkung #14 BURN
+Knotenwirkung #15 PROJECTILE
+Knotenwirkung #16 ORBITAL
+Knotenwirkung #17 KITS
+Knotenwirkung #18 START_LEVEL
+Knotenwirkung #19 START_WEAPON
+Knotenwirkung #20 START_RARE
+Knotenwirkung #21 HORDES
+Knotenwirkung #22 CORES
+Knotenwirkung #23 MASTERY_XP
+Knotenwirkung #24 WEAPON
+Archivkategorie #00 DIVER | titel=Taucher
+Archivkategorie #01 WEAPON | titel=Waffen
+Archivkategorie #02 MODULE | titel=Fähigkeiten
+Archivkategorie #03 ITEM | titel=Baupläne
+Archivkategorie #04 PERK | titel=Ausrüstung
+Archivkategorie #05 COSMETIC | titel=Aussehen
+== aufzaehlungen der oberflaeche
+Figurenanimation #00 IDLE
+Figurenanimation #01 RUN
+Figurenanimation #02 JUMP
+Figurenanimation #03 FALL
+Figurenanimation #04 DASH
+Figurenanimation #05 HURT
+Figurenanimation #06 DOWN
+Figurenanimation #07 SLASH
+Figurenanimation #08 OVERHEAD
+Figurenanimation #09 THRUST
+Figurenanimation #10 PUNCH
+Figurenanimation #11 UPPERCUT
+Figurenanimation #12 SHOOT
+Figurenanimation #13 AIR_SLASH
+Figurenanimation #14 SLAM
+Gegneranimation #00 IDLE | bilder=4
+Gegneranimation #01 MOVE | bilder=6
+Gegneranimation #02 WINDUP | bilder=2
+Gegneranimation #03 STRIKE | bilder=2
+Gegneranimation #04 RECOVER | bilder=2
+Gegneranimation #05 HURT | bilder=1
+Requisit #00 FAN
+Requisit #01 SCREEN
+Requisit #02 BLINK
+Requisit #03 CORE
+Requisit #04 TANK
+Requisit #05 BEACON
+Requisit #06 WATER
+Requisit #07 CANDLE
+Requisit #08 STEAM
+Requisit #09 DRIP
+Farbfamilie #00 STEEL | leuchtfarbe=ff95a1ab
+Farbfamilie #01 AMBER | leuchtfarbe=fff5c45e
+Farbfamilie #02 TEAL | leuchtfarbe=ff6fe0d0
+Farbfamilie #03 RED | leuchtfarbe=ffff6b4f
+Farbfamilie #04 VIOLET | leuchtfarbe=ffc48cf0
+Farbfamilie #05 QUIET | leuchtfarbe=ff95a1ab
+Tastaturrichtung #00 UP
+Tastaturrichtung #01 DOWN
+Tastaturrichtung #02 LEFT
+Tastaturrichtung #03 RIGHT
+Partikel #00 SPARK
+Partikel #01 EMBER
+Partikel #02 SMOKE
+Partikel #03 DUST
+Partikel #04 BUBBLE
+Partikel #05 DEBRIS
+Partikel #06 GOO
+Partikel #07 ICE
+Partikel #08 PLUS
+Partikel #09 STAR
+Partikel #10 STEAM
+Partikel #11 FLAME
+== kataloge
+Archiv #000 | kennung=diver:HARPOONER | kategorie=DIVER | titel=Der Harpunier | text=Kämpft auf Distanz. +10 % Krit-Chance, aber weniger Leben. | kerne=12 | setzt_voraus=- | auffindbar=ja
+Archiv #001 | kennung=diver:WELDER | kategorie=DIVER | titel=Die Schweisserin | text=Setzt alles in Brand. +20 % Brandchance, Brand wirkt doppelt so stark. | kerne=16 | setzt_voraus=- | auffindbar=ja
+Archiv #002 | kennung=diver:TITAN | kategorie=DIVER | titel=Der Koloss | text=Schwerer Panzeranzug: 150 Leben und 20 % weniger Schaden, aber langsamer. | kerne=22 | setzt_voraus=- | auffindbar=ja
+Archiv #003 | kennung=diver:SPARK | kategorie=DIVER | titel=Die Funkerin | text=Energiequelle auf zwei Beinen: +40 Energie, doppelte Energierückgewinnung. | kerne=28 | setzt_voraus=- | auffindbar=ja
+Archiv #004 | kennung=weapon:TORCH_LANCE | kategorie=WEAPON | titel=Schweisslanze | text=Lange Plasmastösse. Treffer entzünden Gegner häufig. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #005 | kennung=weapon:ANCHOR | kategorie=WEAPON | titel=Ankerhammer | text=Langsam und verheerend. Der zweite Schlag erzeugt Bodenwellen, in der Luft stampfst du auf. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #006 | kennung=weapon:HARPOON | kategorie=WEAPON | titel=Harpunenwerfer | text=Durchschlagende Harpunen auf Distanz. Jeder dritte Schuss trifft mehrere Gegner. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #007 | kennung=weapon:TESLA | kategorie=WEAPON | titel=Tesla-Handschuh | text=Schnelle Schläge. Jeder Treffer springt als Blitz auf einen weiteren Gegner über. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #008 | kennung=weapon:GRAPPLE | kategorie=WEAPON | titel=Enterhaken | text=Weite Hakenstösse. Der dritte Stoss zieht getroffene Gegner zu dir heran. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #009 | kennung=module:ARC | kategorie=MODULE | titel=Lichtbogen | text=Ein elektrisches Geschoss durchschlägt alle Gegner in einer Linie. | kerne=6 | setzt_voraus=- | auffindbar=ja
+Archiv #010 | kennung=module:AEGIS | kategorie=MODULE | titel=Druckschild | text=Vier Sekunden Schutz: 75 % weniger Schaden und Rückstoss für Angreifer. | kerne=8 | setzt_voraus=- | auffindbar=ja
+Archiv #011 | kennung=module:TORPEDO | kategorie=MODULE | titel=Minitorpedo | text=Ein suchender Torpedo explodiert in einem grossen Radius. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #012 | kennung=module:SONAR | kategorie=MODULE | titel=Sonarpuls | text=Markiert alle Gegner: Sie erleiden sechs Sekunden lang 50 % mehr Schaden. | kerne=6 | setzt_voraus=- | auffindbar=ja
+Archiv #013 | kennung=module:CRYO | kategorie=MODULE | titel=Kryogranate | text=Eine Granate friert Gegner im Umkreis für zwei Sekunden ein. | kerne=8 | setzt_voraus=- | auffindbar=ja
+Archiv #014 | kennung=module:DRONE | kategorie=MODULE | titel=Wartungsdrohne | text=Eine Begleitdrohne feuert zwölf Sekunden lang auf nahe Gegner. | kerne=14 | setzt_voraus=- | auffindbar=ja
+Archiv #015 | kennung=module:OVERDRIVE | kategorie=MODULE | titel=Überlastung | text=Sechs Sekunden: +40 % Angriffs- und Lauftempo, Treffer laden Energie. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #016 | kennung=item:CHAIN_REACTION | kategorie=ITEM | titel=Kettenreaktion | text=Besiegte Gegner explodieren (20 Schaden je Stufe) | kerne=7 | setzt_voraus=- | auffindbar=ja
+Archiv #017 | kennung=item:LANTERN | kategorie=ITEM | titel=Lumineszenz | text=+20 % Schaden an Gegnern im Lichtkegel | kerne=7 | setzt_voraus=- | auffindbar=ja
+Archiv #018 | kennung=item:DEPTH_RUSH | kategorie=ITEM | titel=Tiefenrausch | text=Alle 10 Abschüsse: +3 % Schaden (Run) | kerne=7 | setzt_voraus=- | auffindbar=ja
+Archiv #019 | kennung=item:HOMING | kategorie=ITEM | titel=Zielsucher | text=Geschosse lenken nach +20 % Geschossschaden | kerne=7 | setzt_voraus=- | auffindbar=ja
+Archiv #020 | kennung=item:COMPASS | kategorie=ITEM | titel=Messingkompass | text=+1 Auswahl bei jeder Beute | kerne=12 | setzt_voraus=- | auffindbar=ja
+Archiv #021 | kennung=item:PHASE_CORE | kategorie=ITEM | titel=Phasenkern | text=Ausweichen hinterlässt ein explodierendes Nachbild | kerne=12 | setzt_voraus=- | auffindbar=ja
+Archiv #022 | kennung=item:SINGULARITY | kategorie=ITEM | titel=Singularitätszelle | text=−50 % Abklingzeit der Fähigkeit +25 % Fähigkeitsschaden | kerne=12 | setzt_voraus=- | auffindbar=ja
+Archiv #023 | kennung=item:LEVIATHAN_TOOTH | kategorie=ITEM | titel=Leviathanzahn | text=Krits: Kettenblitz und +2 Leben | kerne=12 | setzt_voraus=- | auffindbar=ja
+Archiv #024 | kennung=item:NOVA | kategorie=ITEM | titel=Druckwellenkern | text=Alle 12 Abschüsse: Nova (weniger je Stufe) | kerne=12 | setzt_voraus=- | auffindbar=ja
+Archiv #025 | kennung=perk:hull1 | kategorie=PERK | titel=Verstärkter Anzug I | text=+10 max. Leben zu Beginn jedes Tauchgangs. | kerne=6 | setzt_voraus=- | auffindbar=ja
+Archiv #026 | kennung=perk:hull2 | kategorie=PERK | titel=Verstärkter Anzug II | text=Weitere +10 max. Leben. | kerne=10 | setzt_voraus=perk:hull1 | auffindbar=ja
+Archiv #027 | kennung=perk:hull3 | kategorie=PERK | titel=Verstärkter Anzug III | text=Weitere +10 max. Leben. | kerne=15 | setzt_voraus=perk:hull2 | auffindbar=ja
+Archiv #028 | kennung=perk:kit | kategorie=PERK | titel=Notfallvorrat | text=Jeder Tauchgang beginnt mit einem zusätzlichen Medkit. | kerne=10 | setzt_voraus=- | auffindbar=ja
+Archiv #029 | kennung=perk:scrap | kategorie=PERK | titel=Schrottsucher | text=Jeder Tauchgang beginnt mit 25 Schrott. | kerne=8 | setzt_voraus=- | auffindbar=ja
+Archiv #030 | kennung=cosmetic:suit:2 | kategorie=COSMETIC | titel=Anzugfarbe 3 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #031 | kennung=cosmetic:suit:3 | kategorie=COSMETIC | titel=Anzugfarbe 4 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #032 | kennung=cosmetic:suit:4 | kategorie=COSMETIC | titel=Anzugfarbe 5 | text=Neue Option für dein Aussehen. | kerne=4 | setzt_voraus=- | auffindbar=ja
+Archiv #033 | kennung=cosmetic:suit:5 | kategorie=COSMETIC | titel=Anzugfarbe 6 | text=Neue Option für dein Aussehen. | kerne=4 | setzt_voraus=- | auffindbar=ja
+Archiv #034 | kennung=cosmetic:suit:6 | kategorie=COSMETIC | titel=Anzugfarbe 7 | text=Neue Option für dein Aussehen. | kerne=5 | setzt_voraus=- | auffindbar=ja
+Archiv #035 | kennung=cosmetic:suit:7 | kategorie=COSMETIC | titel=Anzugfarbe 8 | text=Neue Option für dein Aussehen. | kerne=5 | setzt_voraus=- | auffindbar=ja
+Archiv #036 | kennung=cosmetic:helmet:2 | kategorie=COSMETIC | titel=Helmform 3 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #037 | kennung=cosmetic:helmet:3 | kategorie=COSMETIC | titel=Helmform 4 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #038 | kennung=cosmetic:visor:2 | kategorie=COSMETIC | titel=Visierfarbe 3 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #039 | kennung=cosmetic:visor:3 | kategorie=COSMETIC | titel=Visierfarbe 4 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #040 | kennung=cosmetic:visor:4 | kategorie=COSMETIC | titel=Visierfarbe 5 | text=Neue Option für dein Aussehen. | kerne=4 | setzt_voraus=- | auffindbar=ja
+Archiv #041 | kennung=cosmetic:visor:5 | kategorie=COSMETIC | titel=Visierfarbe 6 | text=Neue Option für dein Aussehen. | kerne=4 | setzt_voraus=- | auffindbar=ja
+Archiv #042 | kennung=cosmetic:trim:2 | kategorie=COSMETIC | titel=Metallton 3 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv #043 | kennung=cosmetic:trim:3 | kategorie=COSMETIC | titel=Metallton 4 | text=Neue Option für dein Aussehen. | kerne=3 | setzt_voraus=- | auffindbar=ja
+Archiv unbekannte kennung auffindbar=nein
+Knoten #000 | kennung=d.dmg1 | baum=DEPTH | titel=Schneidwerk I | wirkung=+8 % Waffenschaden | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=DAMAGE | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.08 | andere_klasse=schaden=1.08
+Knoten #001 | kennung=d.dmg2 | baum=DEPTH | titel=Schneidwerk II | wirkung=+8 % Waffenschaden | punkte=1 | setzt_voraus=d.dmg1 | spalte=1 | zeile=0 | art=DAMAGE | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.08 | andere_klasse=schaden=1.08
+Knoten #002 | kennung=d.speed | baum=DEPTH | titel=Taktgeber | wirkung=+8 % Angriffstempo | punkte=2 | setzt_voraus=d.dmg2 | spalte=2 | zeile=0 | art=ATTACK_SPEED | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=tempo=1.08 | andere_klasse=tempo=1.08
+Knoten #003 | kennung=d.crit | baum=DEPTH | titel=Zielsystem | wirkung=+5 % Krit-Chance | punkte=2 | setzt_voraus=d.speed | spalte=3 | zeile=0 | art=CRIT | staerke=0.05 | waffe=- | auffindbar=ja | im_tauchgang=krit=0.05 | andere_klasse=krit=0.05
+Knoten #004 | kennung=d.dmg3 | baum=DEPTH | titel=Schneidwerk III | wirkung=+12 % Waffenschaden | punkte=3 | setzt_voraus=d.crit | spalte=4 | zeile=0 | art=DAMAGE | staerke=0.12 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.12 | andere_klasse=schaden=1.12
+Knoten #005 | kennung=d.xp1 | baum=DEPTH | titel=Datenlink I | wirkung=+12 % XP | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=XP | staerke=0.12 | waffe=- | auffindbar=ja | im_tauchgang=erfahrung=1.12 | andere_klasse=erfahrung=1.12
+Knoten #006 | kennung=d.magnet | baum=DEPTH | titel=Magnetspule | wirkung=+30 % Sammelradius | punkte=1 | setzt_voraus=d.xp1 | spalte=1 | zeile=1 | art=PICKUP | staerke=0.3 | waffe=- | auffindbar=ja | im_tauchgang=sammelradius=1.3 | andere_klasse=sammelradius=1.3
+Knoten #007 | kennung=d.xp2 | baum=DEPTH | titel=Datenlink II | wirkung=+15 % XP | punkte=2 | setzt_voraus=d.magnet | spalte=2 | zeile=1 | art=XP | staerke=0.15 | waffe=- | auffindbar=ja | im_tauchgang=erfahrung=1.15 | andere_klasse=erfahrung=1.15
+Knoten #008 | kennung=d.choice | baum=DEPTH | titel=Erweiterte Auswahl | wirkung=+1 Karte bei jedem Level-Up | punkte=3 | setzt_voraus=d.xp2 | spalte=3 | zeile=1 | art=CHOICE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=karten=1.0 | andere_klasse=karten=1.0
+Knoten #009 | kennung=d.start | baum=DEPTH | titel=Frühstart | wirkung=2 Level-Ups direkt zu Beginn | punkte=3 | setzt_voraus=d.choice | spalte=4 | zeile=1 | art=START_LEVEL | staerke=2.0 | waffe=- | auffindbar=ja | im_tauchgang=startstufe=2.0 | andere_klasse=startstufe=2.0
+Knoten #010 | kennung=d.hp1 | baum=DEPTH | titel=Verstärkter Anzug | wirkung=+15 max. Leben | punkte=1 | setzt_voraus=- | spalte=0 | zeile=2 | art=HEALTH | staerke=15.0 | waffe=- | auffindbar=ja | im_tauchgang=leben=15.0 | andere_klasse=leben=15.0
+Knoten #011 | kennung=d.armor1 | baum=DEPTH | titel=Druckplatten | wirkung=−6 % erlittener Schaden | punkte=1 | setzt_voraus=d.hp1 | spalte=1 | zeile=2 | art=ARMOR | staerke=0.06 | waffe=- | auffindbar=ja | im_tauchgang=panzer=0.94 | andere_klasse=panzer=0.94
+Knoten #012 | kennung=d.area | baum=DEPTH | titel=Druckfeld | wirkung=+10 % Fläche | punkte=2 | setzt_voraus=d.armor1 | spalte=2 | zeile=2 | art=AREA | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=flaeche=1.1 | andere_klasse=flaeche=1.1
+Knoten #013 | kennung=d.hp2 | baum=DEPTH | titel=Titanrippen | wirkung=+25 max. Leben | punkte=2 | setzt_voraus=d.area | spalte=3 | zeile=2 | art=HEALTH | staerke=25.0 | waffe=- | auffindbar=ja | im_tauchgang=leben=25.0 | andere_klasse=leben=25.0
+Knoten #014 | kennung=d.armor2 | baum=DEPTH | titel=Tiefenpanzer | wirkung=−10 % erlittener Schaden | punkte=3 | setzt_voraus=d.hp2 | spalte=4 | zeile=2 | art=ARMOR | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=panzer=0.9 | andere_klasse=panzer=0.9
+Knoten #015 | kennung=d.eye | baum=DEPTH | titel=Abgrundblick | wirkung=+1 Geschoss für alle Fernkampfwaffen | punkte=4 | setzt_voraus=d.dmg3,d.start,d.armor2 | spalte=5 | zeile=1 | art=PROJECTILE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=geschosse=1.0 | andere_klasse=geschosse=1.0
+Knoten #016 | kennung=a.forge1 | baum=ARSENAL | titel=Schmiede I | wirkung=Waffe startet auf Stufe 1 | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=START_WEAPON | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=startwaffenstufe=1.0 | andere_klasse=startwaffenstufe=1.0
+Knoten #017 | kennung=a.forge2 | baum=ARSENAL | titel=Schmiede II | wirkung=+1 Waffenstufe zu Beginn | punkte=2 | setzt_voraus=a.forge1 | spalte=1 | zeile=0 | art=START_WEAPON | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=startwaffenstufe=1.0 | andere_klasse=startwaffenstufe=1.0
+Knoten #018 | kennung=a.forge3 | baum=ARSENAL | titel=Schmiede III | wirkung=+1 Waffenstufe zu Beginn | punkte=3 | setzt_voraus=a.forge2 | spalte=2 | zeile=0 | art=START_WEAPON | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=startwaffenstufe=1.0 | andere_klasse=startwaffenstufe=1.0
+Knoten #019 | kennung=a.master | baum=ARSENAL | titel=Waffenkenner | wirkung=+50 % Waffenmeisterschaft | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=MASTERY_XP | staerke=0.5 | waffe=- | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #020 | kennung=a.hollow | baum=ARSENAL | titel=Hohlschliff | wirkung=+40 % Krit-Schaden | punkte=2 | setzt_voraus=a.master | spalte=1 | zeile=1 | art=CRIT_DAMAGE | staerke=0.4 | waffe=- | auffindbar=ja | im_tauchgang=kritschaden=0.4 | andere_klasse=kritschaden=0.4
+Knoten #021 | kennung=a.loot | baum=ARSENAL | titel=Beutekiste | wirkung=1 seltenes Upgrade zu Beginn | punkte=3 | setzt_voraus=a.hollow | spalte=2 | zeile=1 | art=START_RARE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=startmodule=1.0 | andere_klasse=startmodule=1.0
+Knoten #022 | kennung=a.rotor | baum=ARSENAL | titel=Kreiselwerk | wirkung=+1 Kreiselmesser dauerhaft | punkte=2 | setzt_voraus=- | spalte=0 | zeile=2 | art=ORBITAL | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=kreiselmesser=1.0 | andere_klasse=kreiselmesser=1.0
+Knoten #023 | kennung=a.blast | baum=ARSENAL | titel=Sprengkunst | wirkung=+12 % Fläche | punkte=2 | setzt_voraus=a.rotor | spalte=1 | zeile=2 | art=AREA | staerke=0.12 | waffe=- | auffindbar=ja | im_tauchgang=flaeche=1.12 | andere_klasse=flaeche=1.12
+Knoten #024 | kennung=a.double | baum=ARSENAL | titel=Doppellauf | wirkung=+1 Geschoss für alle Fernkampfwaffen | punkte=4 | setzt_voraus=a.blast | spalte=2 | zeile=2 | art=PROJECTILE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=geschosse=1.0 | andere_klasse=geschosse=1.0
+Knoten #025 | kennung=a.armory | baum=ARSENAL | titel=Volles Arsenal | wirkung=+1 seltenes Upgrade zu Beginn | punkte=5 | setzt_voraus=a.forge3,a.loot,a.double | spalte=3 | zeile=1 | art=START_RARE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=startmodule=1.0 | andere_klasse=startmodule=1.0
+Knoten #026 | kennung=b.cores1 | baum=ABYSS | titel=Kernsammler I | wirkung=+25 % Kerne nach jedem Tauchgang | punkte=2 | setzt_voraus=- | spalte=0 | zeile=0 | art=CORES | staerke=0.25 | waffe=- | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #027 | kennung=b.cores2 | baum=ABYSS | titel=Kernsammler II | wirkung=+25 % Kerne | punkte=3 | setzt_voraus=b.cores1 | spalte=1 | zeile=0 | art=CORES | staerke=0.25 | waffe=- | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #028 | kennung=b.cores3 | baum=ABYSS | titel=Kernsammler III | wirkung=+50 % Kerne | punkte=4 | setzt_voraus=b.cores2 | spalte=2 | zeile=0 | art=CORES | staerke=0.5 | waffe=- | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #029 | kennung=b.bait | baum=ABYSS | titel=Schwarmköder | wirkung=+25 % grössere Schwärme | punkte=2 | setzt_voraus=- | spalte=0 | zeile=1 | art=HORDES | staerke=0.25 | waffe=- | auffindbar=ja | im_tauchgang=schwarmfaktor=1.25 | andere_klasse=schwarmfaktor=1.25
+Knoten #030 | kennung=b.hunger | baum=ABYSS | titel=Schwarmgier | wirkung=+25 % XP | punkte=3 | setzt_voraus=b.bait | spalte=1 | zeile=1 | art=XP | staerke=0.25 | waffe=- | auffindbar=ja | im_tauchgang=erfahrung=1.25 | andere_klasse=erfahrung=1.25
+Knoten #031 | kennung=b.rush | baum=ABYSS | titel=Tiefenrausch | wirkung=+12 % Angriffstempo | punkte=3 | setzt_voraus=b.hunger | spalte=2 | zeile=1 | art=ATTACK_SPEED | staerke=0.12 | waffe=- | auffindbar=ja | im_tauchgang=tempo=1.12 | andere_klasse=tempo=1.12
+Knoten #032 | kennung=b.press | baum=ABYSS | titel=Überdruck | wirkung=+15 % Waffenschaden | punkte=3 | setzt_voraus=- | spalte=0 | zeile=2 | art=DAMAGE | staerke=0.15 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.15 | andere_klasse=schaden=1.15
+Knoten #033 | kennung=b.cards | baum=ABYSS | titel=Endlose Wahl | wirkung=+1 Karte bei jedem Level-Up | punkte=4 | setzt_voraus=b.press | spalte=1 | zeile=2 | art=CHOICE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=karten=1.0 | andere_klasse=karten=1.0
+Knoten #034 | kennung=b.rotor | baum=ABYSS | titel=Abgrundrotor | wirkung=+1 Kreiselmesser dauerhaft | punkte=4 | setzt_voraus=b.cards | spalte=2 | zeile=2 | art=ORBITAL | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=kreiselmesser=1.0 | andere_klasse=kreiselmesser=1.0
+Knoten #035 | kennung=b.leviathan | baum=ABYSS | titel=Leviathan | wirkung=+1 Geschoss für alle Fernkampfwaffen | punkte=6 | setzt_voraus=b.cores3,b.rush,b.rotor | spalte=3 | zeile=1 | art=PROJECTILE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=geschosse=1.0 | andere_klasse=geschosse=1.0
+Knoten #036 | kennung=m.1 | baum=MECHANIC | titel=Werkzeugsatz | wirkung=+1 Medkit | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=KITS | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=sets=1.0 | andere_klasse=-
+Knoten #037 | kennung=m.2 | baum=MECHANIC | titel=Servorotor | wirkung=+1 Kreiselmesser dauerhaft | punkte=2 | setzt_voraus=m.1 | spalte=1 | zeile=0 | art=ORBITAL | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=kreiselmesser=1.0 | andere_klasse=-
+Knoten #038 | kennung=m.3 | baum=MECHANIC | titel=Meisterzange | wirkung=+10 % Waffenschaden | punkte=3 | setzt_voraus=m.2 | spalte=2 | zeile=0 | art=DAMAGE | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.1 | andere_klasse=-
+Knoten #039 | kennung=m.4 | baum=MECHANIC | titel=Drehmoment | wirkung=+10 % Waffenschaden | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=DAMAGE | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.1 | andere_klasse=-
+Knoten #040 | kennung=m.5 | baum=MECHANIC | titel=Takt der Maschine | wirkung=+8 % Angriffstempo | punkte=2 | setzt_voraus=m.4 | spalte=1 | zeile=1 | art=ATTACK_SPEED | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=tempo=1.08 | andere_klasse=-
+Knoten #041 | kennung=m.6 | baum=MECHANIC | titel=Werkanzug | wirkung=+20 max. Leben | punkte=1 | setzt_voraus=- | spalte=0 | zeile=2 | art=HEALTH | staerke=20.0 | waffe=- | auffindbar=ja | im_tauchgang=leben=20.0 | andere_klasse=-
+Knoten #042 | kennung=m.7 | baum=MECHANIC | titel=Notreparatur | wirkung=−8 % erlittener Schaden | punkte=2 | setzt_voraus=m.6 | spalte=1 | zeile=2 | art=ARMOR | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=panzer=0.92 | andere_klasse=-
+Knoten #043 | kennung=m.cap | baum=MECHANIC | titel=Tiefenbohrer | wirkung=Neue Waffe: Fünf rasende Bohrstösse mit wenig Rückstoss. Zerlegt dichte Schwärme im Sekundentakt. | punkte=4 | setzt_voraus=m.3,m.5,m.7 | spalte=3 | zeile=1 | art=WEAPON | staerke=1.0 | waffe=DRILL | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #044 | kennung=h.1 | baum=HARPOONER | titel=Ruhige Hand | wirkung=+5 % Krit-Chance | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=CRIT | staerke=0.05 | waffe=- | auffindbar=ja | im_tauchgang=krit=0.05 | andere_klasse=-
+Knoten #045 | kennung=h.2 | baum=HARPOONER | titel=Widerhaken | wirkung=+30 % Krit-Schaden | punkte=2 | setzt_voraus=h.1 | spalte=1 | zeile=0 | art=CRIT_DAMAGE | staerke=0.3 | waffe=- | auffindbar=ja | im_tauchgang=kritschaden=0.3 | andere_klasse=-
+Knoten #046 | kennung=h.3 | baum=HARPOONER | titel=Doppelschuss | wirkung=+1 Geschoss für alle Fernkampfwaffen | punkte=3 | setzt_voraus=h.2 | spalte=2 | zeile=0 | art=PROJECTILE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=geschosse=1.0 | andere_klasse=-
+Knoten #047 | kennung=h.4 | baum=HARPOONER | titel=Schnelles Nachladen | wirkung=+10 % Angriffstempo | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=ATTACK_SPEED | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=tempo=1.1 | andere_klasse=-
+Knoten #048 | kennung=h.5 | baum=HARPOONER | titel=Weitsicht | wirkung=+30 % Sammelradius | punkte=2 | setzt_voraus=h.4 | spalte=1 | zeile=1 | art=PICKUP | staerke=0.3 | waffe=- | auffindbar=ja | im_tauchgang=sammelradius=1.3 | andere_klasse=-
+Knoten #049 | kennung=h.6 | baum=HARPOONER | titel=Flossen | wirkung=+8 % Lauftempo | punkte=1 | setzt_voraus=- | spalte=0 | zeile=2 | art=MOVE | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=lauf=1.08 | andere_klasse=-
+Knoten #050 | kennung=h.7 | baum=HARPOONER | titel=Hakenschlag | wirkung=−10 % Abklingzeiten | punkte=2 | setzt_voraus=h.6 | spalte=1 | zeile=2 | art=COOLDOWN | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=abkling=0.9 | andere_klasse=-
+Knoten #051 | kennung=h.cap | baum=HARPOONER | titel=Sturmharpune | wirkung=+1 Geschoss für alle Fernkampfwaffen | punkte=4 | setzt_voraus=h.3,h.5,h.7 | spalte=3 | zeile=1 | art=PROJECTILE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=geschosse=1.0 | andere_klasse=-
+Knoten #052 | kennung=w.1 | baum=WELDER | titel=Brennstoff | wirkung=+10 % Brandchance | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=BURN | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=brand=0.1 | andere_klasse=-
+Knoten #053 | kennung=w.2 | baum=WELDER | titel=Weissglut | wirkung=+15 % Fähigkeits- und Explosionsschaden | punkte=2 | setzt_voraus=w.1 | spalte=1 | zeile=0 | art=ABILITY | staerke=0.15 | waffe=- | auffindbar=ja | im_tauchgang=modulschaden=1.15 | andere_klasse=-
+Knoten #054 | kennung=w.3 | baum=WELDER | titel=Flammenkegel | wirkung=+10 % Fläche | punkte=3 | setzt_voraus=w.2 | spalte=2 | zeile=0 | art=AREA | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=flaeche=1.1 | andere_klasse=-
+Knoten #055 | kennung=w.4 | baum=WELDER | titel=Schutzmaske | wirkung=−6 % erlittener Schaden | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=ARMOR | staerke=0.06 | waffe=- | auffindbar=ja | im_tauchgang=panzer=0.94 | andere_klasse=-
+Knoten #056 | kennung=w.5 | baum=WELDER | titel=Ruhige Naht | wirkung=+10 % Waffenschaden | punkte=2 | setzt_voraus=w.4 | spalte=1 | zeile=1 | art=DAMAGE | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.1 | andere_klasse=-
+Knoten #057 | kennung=w.6 | baum=WELDER | titel=Hitzekern | wirkung=+20 max. Leben | punkte=1 | setzt_voraus=- | spalte=0 | zeile=2 | art=HEALTH | staerke=20.0 | waffe=- | auffindbar=ja | im_tauchgang=leben=20.0 | andere_klasse=-
+Knoten #058 | kennung=w.7 | baum=WELDER | titel=Aufladung | wirkung=+30 maximale Energie | punkte=2 | setzt_voraus=w.6 | spalte=1 | zeile=2 | art=ENERGY | staerke=30.0 | waffe=- | auffindbar=ja | im_tauchgang=energie=30.0 | andere_klasse=-
+Knoten #059 | kennung=w.cap | baum=WELDER | titel=Plasmawerfer | wirkung=Neue Waffe: Plasmakugeln, die beim Aufprall explodieren. Der dritte Schuss ist eine grosse Ladung. | punkte=4 | setzt_voraus=w.3,w.5,w.7 | spalte=3 | zeile=1 | art=WEAPON | staerke=1.0 | waffe=PLASMA | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #060 | kennung=t.1 | baum=TITAN | titel=Dicke Platten | wirkung=+30 max. Leben | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=HEALTH | staerke=30.0 | waffe=- | auffindbar=ja | im_tauchgang=leben=30.0 | andere_klasse=-
+Knoten #061 | kennung=t.2 | baum=TITAN | titel=Standfest | wirkung=−8 % erlittener Schaden | punkte=2 | setzt_voraus=t.1 | spalte=1 | zeile=0 | art=ARMOR | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=panzer=0.92 | andere_klasse=-
+Knoten #062 | kennung=t.3 | baum=TITAN | titel=Wucht | wirkung=+12 % Waffenschaden | punkte=3 | setzt_voraus=t.2 | spalte=2 | zeile=0 | art=DAMAGE | staerke=0.12 | waffe=- | auffindbar=ja | im_tauchgang=schaden=1.12 | andere_klasse=-
+Knoten #063 | kennung=t.4 | baum=TITAN | titel=Stampfer | wirkung=+12 % Fläche | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=AREA | staerke=0.12 | waffe=- | auffindbar=ja | im_tauchgang=flaeche=1.12 | andere_klasse=-
+Knoten #064 | kennung=t.5 | baum=TITAN | titel=Marschtritt | wirkung=+6 % Lauftempo | punkte=2 | setzt_voraus=t.4 | spalte=1 | zeile=1 | art=MOVE | staerke=0.06 | waffe=- | auffindbar=ja | im_tauchgang=lauf=1.06 | andere_klasse=-
+Knoten #065 | kennung=t.6 | baum=TITAN | titel=Eisenwille | wirkung=+1 Medkit | punkte=1 | setzt_voraus=- | spalte=0 | zeile=2 | art=KITS | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=sets=1.0 | andere_klasse=-
+Knoten #066 | kennung=t.7 | baum=TITAN | titel=Zorn | wirkung=+8 % Angriffstempo | punkte=2 | setzt_voraus=t.6 | spalte=1 | zeile=2 | art=ATTACK_SPEED | staerke=0.08 | waffe=- | auffindbar=ja | im_tauchgang=tempo=1.08 | andere_klasse=-
+Knoten #067 | kennung=t.cap | baum=TITAN | titel=Tiefseesense | wirkung=Neue Waffe: Weite Sensenschwünge. Der dritte Schwung mäht rundherum, auch hinter dir. | punkte=4 | setzt_voraus=t.3,t.5,t.7 | spalte=3 | zeile=1 | art=WEAPON | staerke=1.0 | waffe=SCYTHE | auffindbar=ja | im_tauchgang=- | andere_klasse=-
+Knoten #068 | kennung=s.1 | baum=SPARK | titel=Zusatzzellen | wirkung=+30 maximale Energie | punkte=1 | setzt_voraus=- | spalte=0 | zeile=0 | art=ENERGY | staerke=30.0 | waffe=- | auffindbar=ja | im_tauchgang=energie=30.0 | andere_klasse=-
+Knoten #069 | kennung=s.2 | baum=SPARK | titel=Energiefluss | wirkung=−10 % Abklingzeiten | punkte=2 | setzt_voraus=s.1 | spalte=1 | zeile=0 | art=COOLDOWN | staerke=0.1 | waffe=- | auffindbar=ja | im_tauchgang=abkling=0.9 | andere_klasse=-
+Knoten #070 | kennung=s.3 | baum=SPARK | titel=Fokus | wirkung=+20 % Fähigkeits- und Explosionsschaden | punkte=3 | setzt_voraus=s.2 | spalte=2 | zeile=0 | art=ABILITY | staerke=0.2 | waffe=- | auffindbar=ja | im_tauchgang=modulschaden=1.2 | andere_klasse=-
+Knoten #071 | kennung=s.4 | baum=SPARK | titel=Statik | wirkung=+4 % Krit-Chance | punkte=1 | setzt_voraus=- | spalte=0 | zeile=1 | art=CRIT | staerke=0.04 | waffe=- | auffindbar=ja | im_tauchgang=krit=0.04 | andere_klasse=-
+Knoten #072 | kennung=s.5 | baum=SPARK | titel=Datenstrom | wirkung=+15 % XP | punkte=2 | setzt_voraus=s.4 | spalte=1 | zeile=1 | art=XP | staerke=0.15 | waffe=- | auffindbar=ja | im_tauchgang=erfahrung=1.15 | andere_klasse=-
+Knoten #073 | kennung=s.6 | baum=SPARK | titel=Relais | wirkung=+1 Karte bei jedem Level-Up | punkte=1 | setzt_voraus=- | spalte=0 | zeile=2 | art=CHOICE | staerke=1.0 | waffe=- | auffindbar=ja | im_tauchgang=karten=1.0 | andere_klasse=-
+Knoten #074 | kennung=s.7 | baum=SPARK | titel=Feldschild | wirkung=−6 % erlittener Schaden | punkte=2 | setzt_voraus=s.6 | spalte=1 | zeile=2 | art=ARMOR | staerke=0.06 | waffe=- | auffindbar=ja | im_tauchgang=panzer=0.94 | andere_klasse=-
+Knoten #075 | kennung=s.cap | baum=SPARK | titel=Funkenkrone | wirkung=+2 Kreiselmesser dauerhaft | punkte=4 | setzt_voraus=s.3,s.5,s.7 | spalte=3 | zeile=1 | art=ORBITAL | staerke=2.0 | waffe=- | auffindbar=ja | im_tauchgang=kreiselmesser=2.0 | andere_klasse=-
+Knoten unbekannte kennung auffindbar=nein
+Bergungsvorrat: SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,CHAIN_REACTION,NANITES,BARRIER,LANTERN,DEPTH_RUSH,SHIELD_CELL,HOMING,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,COMPASS,SECOND_HEART,PHASE_CORE,SINGULARITY,LEVIATHAN_TOOTH,NOVA
+Entfesselungen: STORM_BLADES,THUNDERHEAD,SUPERNOVA,TEMPEST,MISSILE_SWARM,DEATH_EYE,BASTION,INFERNO,ABSOLUTE_ZERO,BLOOD_PACT,PHASE_STORM
+Module anfangs im Vorrat: SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE
+Waffen anfangs im Vorrat: WRENCH,KNIVES
+Modul unbekannter name lesbar=-
+Modul kleingeschriebener name lesbar=-
+Kampfthemen sektion=-1: SECURITY,OBSERVATORY,COMMAND_HALL,SIGNAL,ARMORY,MAPROOM
+Kampfthemen sektion=0: QUARTERS,CARGO,MESS,TORPEDO,BRIG,GALLEY,LAUNDRY
+Kampfthemen sektion=1: ENGINE,COOLING,BALLAST,PUMPS,BOILER,GENERATOR
+Kampfthemen sektion=2: LAB,GARDEN,MEDBAY,AQUARIUM,ARCHIVE,CRYO
+Kampfthemen sektion=3: SECURITY,OBSERVATORY,COMMAND_HALL,SIGNAL,ARMORY,MAPROOM
+Kampfthemen sektion=4: SECURITY,OBSERVATORY,COMMAND_HALL,SIGNAL,ARMORY,MAPROOM
+Resonanzregel alle module: FIRESTORM,PERMAFROST,MARKSMAN,FORTRESS,BLOODLINE,POWER_LOOP,SLIPSTREAM,SCRAPPER,HEAVYWEIGHT
+Resonanzregel FIRESTORM | beide=FIRESTORM | nur_erstes=- | zweites_fehlt_noch=FIRESTORM | erstes_fehlt_noch=FIRESTORM | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel PERMAFROST | beide=PERMAFROST | nur_erstes=- | zweites_fehlt_noch=PERMAFROST | erstes_fehlt_noch=PERMAFROST | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel MARKSMAN | beide=MARKSMAN | nur_erstes=- | zweites_fehlt_noch=MARKSMAN | erstes_fehlt_noch=MARKSMAN | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel FORTRESS | beide=FORTRESS | nur_erstes=- | zweites_fehlt_noch=FORTRESS | erstes_fehlt_noch=FORTRESS | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel BLOODLINE | beide=BLOODLINE | nur_erstes=- | zweites_fehlt_noch=BLOODLINE | erstes_fehlt_noch=BLOODLINE | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel POWER_LOOP | beide=POWER_LOOP | nur_erstes=- | zweites_fehlt_noch=POWER_LOOP | erstes_fehlt_noch=POWER_LOOP | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel SLIPSTREAM | beide=SLIPSTREAM | nur_erstes=- | zweites_fehlt_noch=SLIPSTREAM | erstes_fehlt_noch=SLIPSTREAM | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel SCRAPPER | beide=SCRAPPER | nur_erstes=- | zweites_fehlt_noch=SCRAPPER | erstes_fehlt_noch=SCRAPPER | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Resonanzregel HEAVYWEIGHT | beide=HEAVYWEIGHT | nur_erstes=- | zweites_fehlt_noch=HEAVYWEIGHT | erstes_fehlt_noch=HEAVYWEIGHT | schon_aktiv=- | ohne_module=- | stufe_null=nein
+Werkstattstufe -1 schadensfaktor=1.0 preis_der_naechsten=10
+Werkstattstufe 0 schadensfaktor=1.0 preis_der_naechsten=30
+Werkstattstufe 1 schadensfaktor=1.2 preis_der_naechsten=50
+Werkstattstufe 2 schadensfaktor=1.4 preis_der_naechsten=70
+Werkstattstufe 3 schadensfaktor=1.6 preis_der_naechsten=90
+Werkstattstufe 4 schadensfaktor=1.8 preis_der_naechsten=110
+Werkstattstufe 5 schadensfaktor=2.0 preis_der_naechsten=130
+Werkstattstufe 6 schadensfaktor=2.2 preis_der_naechsten=150
+Werkstattstufe 7 schadensfaktor=2.4000000000000004 preis_der_naechsten=170
+Werkstattstufe 8 schadensfaktor=2.6 preis_der_naechsten=190
+Werkstattstufe 9 schadensfaktor=2.6 preis_der_naechsten=210
+Anzugfarbe #0 | name=Signalgelb | farbe=ffe0a526 | freischaltung=-
+Anzugfarbe #1 | name=Tieforange | farbe=ffe06a2a | freischaltung=-
+Anzugfarbe #2 | name=Rettungsrot | farbe=ffb8322e | freischaltung=cosmetic:suit:2
+Anzugfarbe #3 | name=Lagunentürkis | farbe=ff2e9c94 | freischaltung=cosmetic:suit:3
+Anzugfarbe #4 | name=Marineblau | farbe=ff2f4f8c | freischaltung=cosmetic:suit:4
+Anzugfarbe #5 | name=Seetangoliv | farbe=ff5e7a34 | freischaltung=cosmetic:suit:5
+Anzugfarbe #6 | name=Polarweiss | farbe=ffd8d2c2 | freischaltung=cosmetic:suit:6
+Anzugfarbe #7 | name=Tintenviolett | farbe=ff43345e | freischaltung=cosmetic:suit:7
+Helmform #0 | name=Rundhelm | freischaltung=-
+Helmform #1 | name=Glaskuppel | freischaltung=-
+Helmform #2 | name=Panzerhelm | freischaltung=cosmetic:helmet:2
+Helmform #3 | name=Laternenhelm | freischaltung=cosmetic:helmet:3
+Visierfarbe #0 | name=Cyan | farbe=ff7ff5e6 | freischaltung=-
+Visierfarbe #1 | name=Bernstein | farbe=ffffc857 | freischaltung=-
+Visierfarbe #2 | name=Algengrün | farbe=ff9cff6e | freischaltung=cosmetic:visor:2
+Visierfarbe #3 | name=Alarmrot | farbe=ffff5e57 | freischaltung=cosmetic:visor:3
+Visierfarbe #4 | name=Violett | farbe=ffd18cff | freischaltung=cosmetic:visor:4
+Visierfarbe #5 | name=Weiss | farbe=fff4f7ff | freischaltung=cosmetic:visor:5
+Metallton #0 | name=Messing | freischaltung=-
+Metallton #1 | name=Stahl | freischaltung=-
+Metallton #2 | name=Kupfer | freischaltung=cosmetic:trim:2
+Metallton #3 | name=Brüniert | freischaltung=cosmetic:trim:3
+== konstanten
+Konstante sektionen=4
+Konstante raeume_je_sektion=6
+Konstante raeume=24
+Konstante eskalation_ab_raum=19
+Konstante bildschirmbreite=1600.0
+Konstante raumhoehe=900.0
+Konstante boden=620.0
+Konstante dauer_huellenbruch=40.0
+Konstante hoechstens_lebende_gegner=1600
+Konstante wandabstand=44.0
+Konstante figurenhoehe=112.0
+Konstante hoechste_druckstufe=5
+Konstante hoechste_werkstattstufe=8
+Konstante hoechste_meisterschaft=10
+Konstante hoechste_krit_chance=3.5
+Konstante hoechste_flaeche=6.0
+Konstante hoechstes_angriffstempo=4.0
+Konstante knoten_bis_zum_arsenal=5
+Konstante anzugfarben=8
+Konstante helmformen=4
+Konstante visierfarben=6
+Konstante metalltoene=4
+== vorgaben
+Vorgabe verstaerkungen: schaden=1.0 tempo=1.0 flaeche=1.0 erfahrung=1.0 sammelradius=1.0 krit=0.0 karten=0.0 leben=0.0 panzer=1.0 lauf=1.0 energie=0.0 abkling=1.0 modulschaden=1.0 kritschaden=0.0 brand=0.0 geschosse=0.0 kreiselmesser=0.0 sets=0.0 startstufe=0.0 startwaffenstufe=0.0 startmodule=0.0 schwarmfaktor=1.0 meister=0,0,0,0,0,0,0,0,0,0
+Vorgabe vorbereitung: klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+Vorgabe einstellungen: lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+Vorgabe aussehen: anzug=0 helm=0 visier=0 metall=1
+Vorgabe eingabe: links=nein rechts=nein unten=nein sprung=nein sprung_gehalten=nein ausweichen=nein angriff=nein modul=nein blick=0 heilen=nein
+Vorgabe start MECHANIC: startwert=7919 waffe=WRENCH modul=PULSE entdecker=nein druckstufe=0 zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen=WRENCH,KNIVES verstaerkungen=-
+Vorgabe start HARPOONER: startwert=7919 waffe=HARPOON modul=SONAR entdecker=nein druckstufe=0 zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen=WRENCH,KNIVES verstaerkungen=-
+Vorgabe start WELDER: startwert=7919 waffe=TORCH_LANCE modul=AEGIS entdecker=nein druckstufe=0 zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen=WRENCH,KNIVES verstaerkungen=-
+Vorgabe start TITAN: startwert=7919 waffe=ANCHOR modul=TORPEDO entdecker=nein druckstufe=0 zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen=WRENCH,KNIVES verstaerkungen=-
+Vorgabe start SPARK: startwert=7919 waffe=TESLA modul=DRONE entdecker=nein druckstufe=0 zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen=WRENCH,KNIVES verstaerkungen=-
+Neues Profil: tauchgaenge=0 siege=0 bester_raum=0 bester_zyklus=0 abschuesse=0 kerne=0 hoechste_druckstufe=0 zusatzleben=0.0 zusatzsets=0 startschrott=0
+Neues Profil vorbereitung: klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+Neues Profil einstellungen: lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+Neues Profil aussehen: anzug=0 helm=0 visier=0 metall=1
+Neues Profil module: SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE
+Neues Profil klasse MECHANIC: spielbar=ja waffen=WRENCH,KNIVES verstaerkungen=-
+Neues Profil klasse HARPOONER: spielbar=nein waffen=WRENCH,KNIVES,HARPOON verstaerkungen=-
+Neues Profil klasse WELDER: spielbar=nein waffen=WRENCH,KNIVES,TORCH_LANCE verstaerkungen=-
+Neues Profil klasse TITAN: spielbar=nein waffen=WRENCH,KNIVES,ANCHOR verstaerkungen=-
+Neues Profil klasse SPARK: spielbar=nein waffen=WRENCH,KNIVES,TESLA verstaerkungen=-
+Neues Profil aktive module: PULSE
+Neues Profil kaufbar: -
+Neues Profil mit anderen einstellungen: lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=ja wackeln=0.8 roehrenfilter=ja schadenszahlen=ja tauchgaenge=0
+Neues Profil besitzt: ohne_kennung=ja unbekannte_kennung=nein verfluchtes_modul=nein gesperrtes_modul=nein
+== profil mit freischaltungen
+Profil klassen: MECHANIC,HARPOONER aktive module: PULSE,ARC
+Profil waffen: WRENCH,KNIVES,TORCH_LANCE,DRILL davon aus der laufbahn: DRILL
+Profil zusaetzliche module im vorrat: COMPASS
+Profil waffenvorrat der Funkerin: WRENCH,KNIVES,TORCH_LANCE,TESLA,DRILL
+Profil zugaben: zusatzleben=20.0 zusatzsets=1 startschrott=25 besitzt_anzugfarbe=ja
+Profil kaufbar mit 15 kernen: weapon:ANCHOR,weapon:HARPOON,weapon:TESLA,weapon:GRAPPLE,module:AEGIS,module:TORPEDO,module:SONAR,module:CRYO,module:DRONE,module:OVERDRIVE,item:CHAIN_REACTION,item:LANTERN,item:DEPTH_RUSH,item:HOMING,item:PHASE_CORE,item:SINGULARITY,item:LEVIATHAN_TOOTH,item:NOVA,perk:hull3,cosmetic:suit:3,cosmetic:suit:4,cosmetic:suit:5,cosmetic:suit:6,cosmetic:suit:7,cosmetic:helmet:2,cosmetic:helmet:3,cosmetic:visor:2,cosmetic:visor:3,cosmetic:visor:4,cosmetic:visor:5,cosmetic:trim:2,cosmetic:trim:3
+Profil knoten_im_tiefenbaum=4 siege=0: offen=DEPTH,MECHANIC,HARPOONER
+Profil knoten_im_tiefenbaum=4 siege=1: offen=DEPTH,ABYSS,MECHANIC,HARPOONER
+Profil knoten_im_tiefenbaum=5 siege=0: offen=DEPTH,ARSENAL,MECHANIC,HARPOONER
+Profil knoten_im_tiefenbaum=5 siege=1: offen=DEPTH,ARSENAL,ABYSS,MECHANIC,HARPOONER
+Profil tauchgaenge=-1: abgelehnt (Ungültiges Profil)
+Profil siege=-1: abgelehnt (Ungültiges Profil)
+Profil bester_raum=-1: abgelehnt (Ungültiges Profil)
+Profil bester_zyklus=-1: abgelehnt (Ungültiges Profil)
+Profil abschuesse=-1: abgelehnt (Ungültiges Profil)
+Profil kerne=-1: abgelehnt (Ungültiges Profil)
+Profil druckstufe=-1: abgelehnt (Ungültiges Profil)
+Profil bester_raum=24: angenommen
+Profil bester_raum=25: abgelehnt (Ungültiges Profil)
+Profil druckstufe=5: angenommen
+Profil druckstufe=6: abgelehnt (Ungültiges Profil)
+Profil ohne aussehen: abgelehnt (Ungültiges Profil)
+Profil ohne vorbereitung: abgelehnt (Ungültiges Profil)
+Profil ohne laufbahn: rang=0
+== laufbahn
+Rang 0 erfahrung_bis_zum_naechsten=400
+Rang 1 erfahrung_bis_zum_naechsten=550
+Rang 2 erfahrung_bis_zum_naechsten=700
+Rang 3 erfahrung_bis_zum_naechsten=850
+Rang 4 erfahrung_bis_zum_naechsten=1000
+Rang 5 erfahrung_bis_zum_naechsten=1150
+Rang 6 erfahrung_bis_zum_naechsten=1300
+Rang 7 erfahrung_bis_zum_naechsten=1450
+Rang 8 erfahrung_bis_zum_naechsten=1600
+Rang 9 erfahrung_bis_zum_naechsten=1750
+Rang 10 erfahrung_bis_zum_naechsten=1900
+Rang 11 erfahrung_bis_zum_naechsten=2050
+Rang 12 erfahrung_bis_zum_naechsten=2200
+Erfahrung 0: rang=0 fortschritt=0.0
+Erfahrung 399: rang=0 fortschritt=0.9975
+Erfahrung 400: rang=1 fortschritt=0.0
+Erfahrung 949: rang=1 fortschritt=0.9981818181818182
+Erfahrung 950: rang=2 fortschritt=0.0
+Erfahrung 1649: rang=2 fortschritt=0.9985714285714286
+Erfahrung 1650: rang=3 fortschritt=0.0
+Erfahrung 100000: rang=34 fortschritt=0.4090909090909091
+Erfahrung 1000000000: rang=3649 fortschritt=0.3176631675034231
+Meisterschaft erfahrung=0: stufe=0 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=75: stufe=0 fortschritt=0.5 andere_waffe=0
+Meisterschaft erfahrung=149: stufe=0 fortschritt=0.9933333333333333 andere_waffe=0
+Meisterschaft erfahrung=150: stufe=1 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=399: stufe=1 fortschritt=0.996 andere_waffe=0
+Meisterschaft erfahrung=400: stufe=2 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=799: stufe=2 fortschritt=0.9975 andere_waffe=0
+Meisterschaft erfahrung=800: stufe=3 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=1399: stufe=3 fortschritt=0.9983333333333333 andere_waffe=0
+Meisterschaft erfahrung=1400: stufe=4 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=2199: stufe=4 fortschritt=0.99875 andere_waffe=0
+Meisterschaft erfahrung=2200: stufe=5 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=3199: stufe=5 fortschritt=0.999 andere_waffe=0
+Meisterschaft erfahrung=3200: stufe=6 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=4499: stufe=6 fortschritt=0.9992307692307693 andere_waffe=0
+Meisterschaft erfahrung=4500: stufe=7 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=5999: stufe=7 fortschritt=0.9993333333333333 andere_waffe=0
+Meisterschaft erfahrung=6000: stufe=8 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=7999: stufe=8 fortschritt=0.9995 andere_waffe=0
+Meisterschaft erfahrung=8000: stufe=9 fortschritt=0.0 andere_waffe=0
+Meisterschaft erfahrung=10499: stufe=9 fortschritt=0.9996 andere_waffe=0
+Meisterschaft erfahrung=10500: stufe=10 fortschritt=1.0 andere_waffe=0
+Meisterschaft erfahrung=99999: stufe=10 fortschritt=1.0 andere_waffe=0
+Verbuchung ohne knoten: laufbahn=1000 rang=2 klasse=1000 klassenrang=2 andere_klasse=0 meisterschaft=1 fortschritt=0.732
+Verbuchung mit a.master: laufbahn=1000 rang=2 klasse=1000 klassenrang=2 andere_klasse=0 meisterschaft=2 fortschritt=0.25
+Verbuchung negativer erfahrung: laufbahn=0
+Baum DEPTH: punkte=3 gekauft=1 erreichbar=d.dmg1,d.dmg2,d.xp1,d.hp1 kaufbar_im_neuen_profil=d.dmg2,d.xp1,d.hp1
+Baum ARSENAL: punkte=3 gekauft=0 erreichbar=a.forge1,a.master,a.rotor kaufbar_im_neuen_profil=-
+Baum ABYSS: punkte=3 gekauft=0 erreichbar=b.cores1,b.bait,b.press kaufbar_im_neuen_profil=-
+Baum MECHANIC: punkte=0 gekauft=0 erreichbar=m.1,m.4,m.6 kaufbar_im_neuen_profil=-
+Baum HARPOONER: punkte=1 gekauft=0 erreichbar=h.1,h.4,h.6 kaufbar_im_neuen_profil=-
+Baum WELDER: punkte=0 gekauft=0 erreichbar=w.1,w.4,w.6 kaufbar_im_neuen_profil=-
+Baum TITAN: punkte=0 gekauft=0 erreichbar=t.1,t.4,t.6 kaufbar_im_neuen_profil=-
+Baum SPARK: punkte=0 gekauft=0 erreichbar=s.1,s.4,s.6 kaufbar_im_neuen_profil=-
+Laufbahn negative erfahrung: abgelehnt (Ungültige Talentdaten)
+Laufbahn bereinigt: knoten=1 klassenwerte=0 waffenwerte=0
+Laufbahn neu: rang=0 knoten=0 punkte=0
+== wertegrenzen der datensaetze
+Verstaerkung schaden=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung schaden=0.001: angenommen
+Verstaerkung tempo=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung tempo=0.001: angenommen
+Verstaerkung flaeche=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung flaeche=0.001: angenommen
+Verstaerkung erfahrung=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung erfahrung=0.001: angenommen
+Verstaerkung sammelradius=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung sammelradius=0.001: angenommen
+Verstaerkung krit=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung krit=0.0: angenommen
+Verstaerkung karten=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung karten=0.0: angenommen
+Verstaerkung leben=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung leben=0.0: angenommen
+Verstaerkung panzer=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung panzer=0.001: angenommen
+Verstaerkung lauf=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung lauf=0.001: angenommen
+Verstaerkung energie=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung energie=0.0: angenommen
+Verstaerkung abkling=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung abkling=0.001: angenommen
+Verstaerkung modulschaden=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung modulschaden=0.001: angenommen
+Verstaerkung kritschaden=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung kritschaden=0.0: angenommen
+Verstaerkung brand=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung brand=0.0: angenommen
+Verstaerkung geschosse=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung geschosse=0.0: angenommen
+Verstaerkung kreiselmesser=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung kreiselmesser=0.0: angenommen
+Verstaerkung sets=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung sets=0.0: angenommen
+Verstaerkung startstufe=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung startstufe=0.0: angenommen
+Verstaerkung startwaffenstufe=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung startwaffenstufe=0.0: angenommen
+Verstaerkung startmodule=-1.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung startmodule=0.0: angenommen
+Verstaerkung schwarmfaktor=0.0: abgelehnt (Ungültige Verstärkung)
+Verstaerkung schwarmfaktor=0.001: angenommen
+Verstaerkung meisterschaft=-3: stufe=0 schaden=1.0 krit=0.0
+Verstaerkung meisterschaft=0: stufe=0 schaden=1.0 krit=0.0
+Verstaerkung meisterschaft=10: stufe=10 schaden=1.4 krit=0.1
+Verstaerkung meisterschaft=15: stufe=10 schaden=1.4 krit=0.1
+Startbedingungen druckstufe=-1: abgelehnt (Ungültige Startwerte)
+Startbedingungen druckstufe=0: angenommen
+Startbedingungen druckstufe=1: angenommen
+Startbedingungen druckstufe=2: angenommen
+Startbedingungen druckstufe=3: angenommen
+Startbedingungen druckstufe=4: angenommen
+Startbedingungen druckstufe=5: angenommen
+Startbedingungen druckstufe=6: abgelehnt (Ungültige Startwerte)
+Startbedingungen ohne klasse: abgelehnt (Unvollständige Ausrüstung)
+Startbedingungen ohne waffe: abgelehnt (Unvollständige Ausrüstung)
+Startbedingungen ohne modul: abgelehnt (Unvollständige Ausrüstung)
+Startbedingungen zusatzleben=-0.01: abgelehnt (Ungültige Startwerte)
+Startbedingungen zusatzsets=-1: abgelehnt (Ungültige Startwerte)
+Startbedingungen startschrott=-1: abgelehnt (Ungültige Startwerte)
+Startbedingungen ohne verstaerkungen: -, neuer startwert=-1
+Angebot modul preis=-1: abgelehnt (Negativer Preis)
+Angebot modul preis=0: angenommen
+Angebot modul ohne modul: abgelehnt (Angebot passt nicht zur Art)
+Angebot waffe ohne waffe: abgelehnt (Angebot passt nicht zur Art)
+Angebot waffe preis=0: angenommen
+Angebot heilung preis=-1: abgelehnt (Negativer Preis)
+Angebot heilung mit modul: abgelehnt (Angebot passt nicht zur Art)
+Angebot dienst ohne nutzlast als modul: abgelehnt (Angebot passt nicht zur Art)
+Angebot dienst ohne nutzlast als waffe: abgelehnt (Angebot passt nicht zur Art)
+Schwarm anzahl=-1: abgelehnt (Ungültige Horde)
+Schwarm anzahl=0: angenommen
+Schwarm ohne art: abgelehnt (Ungültige Horde)
+Vorbereitung druckstufe=-1: abgelehnt (Ungültige Schwierigkeit)
+Vorbereitung druckstufe=5: angenommen
+Vorbereitung druckstufe=6: abgelehnt (Ungültige Schwierigkeit)
+Vorbereitung ohne klasse: abgelehnt (Unvollständige Auswahl)
+Vorbereitung ohne waffe: abgelehnt (Unvollständige Auswahl)
+Vorbereitung ohne modul: abgelehnt (Unvollständige Auswahl)
+Vorbereitung klassenwechsel: waffe=TESLA modul=DRONE entdecker=ja
+Aussehen anzug=-1: abgelehnt (Ungültiges Aussehen)
+Aussehen anzug=0: angenommen
+Aussehen anzug=7: angenommen
+Aussehen anzug=8: abgelehnt (Ungültiges Aussehen)
+Aussehen helm=-1: abgelehnt (Ungültiges Aussehen)
+Aussehen helm=0: angenommen
+Aussehen helm=3: angenommen
+Aussehen helm=4: abgelehnt (Ungültiges Aussehen)
+Aussehen visier=-1: abgelehnt (Ungültiges Aussehen)
+Aussehen visier=0: angenommen
+Aussehen visier=5: angenommen
+Aussehen visier=6: abgelehnt (Ungültiges Aussehen)
+Aussehen metall=-1: abgelehnt (Ungültiges Aussehen)
+Aussehen metall=0: angenommen
+Aussehen metall=3: angenommen
+Aussehen metall=4: abgelehnt (Ungültiges Aussehen)
+Einstellung lautstaerke=-0.01: abgelehnt (Ungültige Einstellung)
+Einstellung musik=-0.01: abgelehnt (Ungültige Einstellung)
+Einstellung wackeln=-0.01: abgelehnt (Ungültige Einstellung)
+Einstellung lautstaerke=0.0: angenommen
+Einstellung musik=0.0: angenommen
+Einstellung wackeln=0.0: angenommen
+Einstellung lautstaerke=1.0: angenommen
+Einstellung musik=1.0: angenommen
+Einstellung wackeln=1.0: angenommen
+Einstellung lautstaerke=1.01: abgelehnt (Ungültige Einstellung)
+Einstellung musik=1.01: abgelehnt (Ungültige Einstellung)
+Einstellung wackeln=1.01: abgelehnt (Ungültige Einstellung)
+Einstellung lautstaerke=NaN: abgelehnt (Ungültige Einstellung)
+Einstellung musik=NaN: abgelehnt (Ungültige Einstellung)
+Einstellung wackeln=NaN: abgelehnt (Ungültige Einstellung)
+Einstellung entdecker umgestellt: ja
+Angriff ausholen knapp unter 0: abgelehnt (Ungültiger Angriff)
+Angriff trefferfenster=0: abgelehnt (Ungültiger Angriff)
+Angriff nachlauf knapp unter 0: abgelehnt (Ungültiger Angriff)
+Angriff schaden knapp unter 0: abgelehnt (Ungültiger Angriff)
+Angriff kuerzester: angenommen
+Verstaerkung kurzform: schaden=1.1 tempo=1.2 flaeche=1.3 erfahrung=1.4 sammelradius=1.5 krit=0.1 karten=1.0
+Tagestauchgang 2024-02-29: startwert=20240229
+Tagestauchgang 1999-12-31: startwert=19991231
+Tagestauchgang 0001-01-01: startwert=10101
+== raumgeometrie
+Steg breite=0: abgelehnt (Ungültige Plattform)
+Steg hoehe=0: abgelehnt (Ungültige Plattform)
+Steg ohne zahl: abgelehnt (Ungültige Plattform)
+Steg rechts=300.0 mitte=200.0 deckt_linke_kante=ja deckt_davor=nein deckt_rechte_kante=ja deckt_dahinter=nein
+Raum breite=1599.99: abgelehnt (Ungültige Raumbreite)
+Raum breite=1600.0: angenommen
+Raum breite=6400.0: angenommen
+Raum breite=6400.01: abgelehnt (Ungültige Raumbreite)
+Raum beute=43.99: abgelehnt (Beute liegt ausserhalb des Raums)
+Raum beute=44.0: angenommen
+Raum beute=1556.0: angenommen
+Raum beute=1556.01: abgelehnt (Beute liegt ausserhalb des Raums)
+Raum steg links draussen: abgelehnt (Plattform liegt ausserhalb des Raums)
+Raum steg rechts draussen: abgelehnt (Plattform liegt ausserhalb des Raums)
+Raum steg auf bodenhoehe: abgelehnt (Plattform liegt ausserhalb des Raums)
+Raum steg knapp ueber dem boden: angenommen
+Raum ausgang=1510.0
+Raum flaeche unter beiden stegen ab hoehe=0.0: 335.0
+Raum flaeche unter beiden stegen ab hoehe=335.4: 335.0
+Raum flaeche unter beiden stegen ab hoehe=335.6: 470.0
+Raum flaeche unter beiden stegen ab hoehe=470.4: 470.0
+Raum flaeche unter beiden stegen ab hoehe=470.6: 620.0
+Raum flaeche neben den stegen: 620.0
+Zone beruehrt_nur_die_kante=nein ueberlappt_knapp=ja darueber=nein ecke_innen=ja knapp_ausserhalb=nein ursprung_innen=ja knapp_davor=nein
+Eingabe blick=-2: abgelehnt (Ungültige Blickrichtung)
+Eingabe bewegung=-2: links=ja rechts=nein
+Eingabe blick=-1: angenommen
+Eingabe bewegung=-1: links=ja rechts=nein
+Eingabe blick=0: angenommen
+Eingabe bewegung=0: links=nein rechts=nein
+Eingabe blick=1: angenommen
+Eingabe bewegung=1: links=nein rechts=ja
+Eingabe blick=2: abgelehnt (Ungültige Blickrichtung)
+Eingabe bewegung=2: links=nein rechts=ja
+Eingabe sprung: gedrueckt=ja/ja nur_gehalten=nein/ja
+== fortsetzen an einem raumeingang
+Fortsetzen unveraendert: angenommen
+Fortsetzen zyklus=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen druckstufe=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen druckstufe=5: angenommen
+Fortsetzen druckstufe=6: abgelehnt (Ungültiger Spielstand)
+Fortsetzen raum=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen raum=23: angenommen
+Fortsetzen raum=24: abgelehnt (Ungültiger Spielstand)
+Fortsetzen abzweig=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen abzweig=1: angenommen
+Fortsetzen abzweig=2: abgelehnt (Ungültiger Spielstand)
+Fortsetzen abzweig=1 in einem raum ohne wahl: abgelehnt (Nicht erreichbarer Raum)
+Fortsetzen ohne sicherung: abgelehnt (Ungültiger Spielstand)
+Fortsetzen leben=0: abgelehnt (Ungültige Ressourcen)
+Fortsetzen leben=100.0: angenommen
+Fortsetzen leben knapp darueber: abgelehnt (Ungültige Ressourcen)
+Fortsetzen leben ohne zahl: abgelehnt (Ungültiger Spielstand)
+Fortsetzen energie knapp unter 0: abgelehnt (Ungültige Ressourcen)
+Fortsetzen energie=100.0: angenommen
+Fortsetzen energie knapp darueber: abgelehnt (Ungültige Ressourcen)
+Fortsetzen energie unendlich: abgelehnt (Ungültiger Spielstand)
+Fortsetzen schrott=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen schrott=9999: angenommen
+Fortsetzen schrott=10000: abgelehnt (Ungültiger Spielstand)
+Fortsetzen sets=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen sets=4: angenommen
+Fortsetzen sets=5: abgelehnt (Ungültige Ressourcen)
+Fortsetzen waffenstufe=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen waffenstufe=8: angenommen
+Fortsetzen waffenstufe=9: abgelehnt (Ungültiger Spielstand)
+Fortsetzen abschuesse=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen kerne=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen tiefenrausch=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen stufe=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen stufe=999: angenommen
+Fortsetzen stufe=1000: abgelehnt (Ungültiger Spielstand)
+Fortsetzen aufstiege=-1: abgelehnt (Ungültiger Spielstand)
+Fortsetzen aufstiege gleich stufe: angenommen
+Fortsetzen aufstiege ueber stufe: abgelehnt (Ungültiger Spielstand)
+Fortsetzen ueberladung knapp unter 0: abgelehnt (Ungültiger Spielstand)
+Fortsetzen ueberladung ohne zahl: abgelehnt (Ungültiger Spielstand)
+Fortsetzen tauchzeit knapp unter 0: abgelehnt (Ungültiger Spielstand)
+Fortsetzen tauchzeit unendlich: abgelehnt (Ungültiger Spielstand)
+Fortsetzen opfer knapp unter 0: abgelehnt (Ungültiger Spielstand)
+Fortsetzen opfer ohne zahl: abgelehnt (Ungültiger Spielstand)
+Fortsetzen zusatzleben knapp unter 0: abgelehnt (Ungültiger Spielstand)
+Fortsetzen zusatzleben unendlich: abgelehnt (Ungültiger Spielstand)
+Fortsetzen modulstufe=-1: abgelehnt (Ungültige Upgradestufe)
+Fortsetzen modulstufe=0: angenommen
+Fortsetzen modulstufe an der hoechststufe: angenommen
+Fortsetzen modulstufe darueber: abgelehnt (Ungültige Upgradestufe)
+Fortsetzen mit grenzbrecher an der erhoehten hoechststufe: angenommen
+Fortsetzen mit grenzbrecher darueber: abgelehnt (Ungültige Upgradestufe)
+Fortsetzen mit grenzbrecher legendaeres modul ueber der hoechststufe: abgelehnt (Ungültige Upgradestufe)
+Fortsetzen fluch doppelt: abgelehnt (Ungültige Upgradestufe)
+Fortsetzen weg zu kurz: abgelehnt (Ungültige Route)
+Fortsetzen weg zu lang: abgelehnt (Ungültige Route)
+Fortsetzen weg mit abzweig 2: abgelehnt (Ungültige Route)
+Fortsetzen weg mit abzweig -1: abgelehnt (Ungültige Route)
+Fortsetzen weg endet auf anderem abzweig: abgelehnt (Ungültige Route)
+Fortsetzen weg ueber abzweig 1: angenommen
+Fortsetzen weg ueber abzweig 1 im heck: abgelehnt (Ungültiger Raum)
+Fortsetzen uebernimmt: startwert=1 zyklus=0 druckstufe=0 raum=2 abzweig=1 weg=0,1,1 klasse=MECHANIC waffe=KNIVES waffenstufe=3 modul=PULSE entdecker=nein leben=77.5 energie=33.25 schrott=123 sets=3 kerne=4 abschuesse=89 tauchzeit=456.5 stufe=7 erfahrung=3.5 aufstiege=0 notkapsel=ja rausch=2 opfer=12.5 zusatzleben=20.0 module=MEDICAL:2,TOOLBELT:1
+Fortsetzen ergibt: leben=77.5/147.5 energie=33.25/100.0 schild=0.0 schrott=123 sets=3/5 waffe=KNIVES:3 stufe=7 aufstiege=0 module=MEDICAL:2,TOOLBELT:1
+Fortsetzen ergibt: abschuesse=89 tauchzeit=456.5 weg=[0, 1, 1] kerne=4 notkapsel_verbraucht=ja tiefenrausch=2 ueberladung=3.5 ereignisse=-
+Fortsetzen begrenzt die ueberladung auf: 5.0
+== schritte zwischen den raeumen
+Raumwahl nach der werkstatt: wahl=2 abzweig-1=nein abzweig2=nein neuer_zyklus=nein abzweig1=ja danach zyklus=0 raum=06 abzweig=1 art=SHRINE weg=[0, 0, 0, 0, 0, 0, 1]
+Raumwahl auf der bruecke: wahl=0
+Im kampf: raumwahl=nein angebot=nein handel=nein reparatur=nein aufstieg=nein schalter=nein interaktion=NONE
+Im kampf: reparaturset=ja zweites=nein | leben=75.0/100.0 energie=50.0/100.0 schild=0.0 schrott=0 sets=0/4 waffe=WRENCH:0 stufe=0 aufstiege=0 module=- ereignisse=SUPPLY(35.0;Medkit · +35 Leben)
+Im kampf: reparaturset bei voller integritaet=nein
+Schrittweite 0.0: tauchzeit=0.0
+Schrittweite -0.001: tauchzeit=0.0
+Schrittweite NaN: tauchzeit=0.0
+Schrittweite 0.03333333333333333: tauchzeit=0.03333333333333333
+Schrittweite 0.034333333333333334: abgelehnt (Simulationsschritt zu gross)

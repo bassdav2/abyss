@@ -1,0 +1,758 @@
+== ueberladung bis zur naechsten stufe
+stufe=0 bedarf=5.0
+stufe=1 bedarf=8.9
+stufe=2 bedarf=13.545584412271571
+stufe=3 bedarf=18.676537180435968
+stufe=4 bedarf=24.2
+stufe=5 bedarf=30.062305898749052
+stufe=6 bedarf=36.227244611029164
+stufe=7 bedarf=42.66823325970692
+stufe=8 bedarf=49.36467529817257
+stufe=9 bedarf=56.3
+stufe=10 bedarf=63.46049894151541
+stufe=11 bedarf=70.83458542451845
+stufe=12 bedarf=78.41229744348774
+stufe=13 bedarf=86.18494992292868
+stufe=14 bedarf=94.14488307335166
+stufe=15 bedarf=102.28527517380013
+stufe=16 bedarf=110.6
+stufe=17 bedarf=119.0835160719502
+stufe=18 bedarf=127.73077913133243
+stufe=19 bedarf=136.5371719345455
+stufe=20 bedarf=145.49844718999242
+stufe=21 bedarf=154.61068063466539
+stufe=22 bedarf=163.87023204450392
+stufe=23 bedarf=173.2737125325733
+stufe=24 bedarf=182.8179568882333
+stufe=25 bedarf=192.5
+stufe=26 bedarf=202.31705661807115
+stufe=27 bedarf=212.26650387177116
+stufe=28 bedarf=222.34586607765536
+stufe=29 bedarf=232.55280146621055
+stufe=30 bedarf=242.88509052639486
+stufe=31 bedarf=253.3406257229576
+stufe=32 bedarf=263.91740238538057
+stufe=33 bedarf=274.6135106021795
+stufe=34 bedarf=285.4271279822662
+stufe=35 bedarf=296.3565131676379
+stufe=36 bedarf=307.4
+stufe=37 bedarf=318.5559922589307
+stufe=38 bedarf=329.822958901539
+stufe=39 bedarf=341.19942974378375
+stufe=40 bedarf=352.6839915321233
+stufen=41-120 bedarf_der_letzten=1548.080724211159 hash=2dfbb1689afcc857
+stufen=121-200 bedarf_der_letzten=3150.584412271571 hash=1a122c063f268399
+stufen=201-280 bedarf_der_letzten=5061.766533731741 hash=7785e3764748fa35
+stufen=281-360 bedarf_der_letzten=7232.467771367329 hash=38b001c5d6587e44
+stufen=361-440 bedarf_der_letzten=9631.566077507601 hash=44104c6418350e15
+stufen=441-520 bedarf_der_letzten=12237.041978927931 hash=b4e707f695e6c46d
+stufen=521-600 bedarf_der_letzten=15032.244611029162 hash=1b4adb7de3ae9de7
+stufen=601-680 bedarf_der_letzten=18004.007487936084 hash=6c2aa3e51e7f82ae
+stufen=681-760 bedarf_der_letzten=21141.578692859424 hash=08484c9f79721993
+stufen=761-840 bedarf_der_letzten=24435.96164023843 hash=c6d23491972031fb
+stufen=841-920 bedarf_der_letzten=27879.483470698735 hash=879638fc4d26bf06
+stufen=921-999 bedarf_der_letzten=31419.818867569695 hash=58cd21c4d7726293
+== eskalation je zyklus und raum
+zyklus=0 raum=00 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=01 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=02 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=03 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=04 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=05 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=06 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=07 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=08 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=09 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=10 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=11 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=12 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=13 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=14 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=15 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=16 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=17 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=18 eskalation=0 schwarmfaktor=1.0 feste_gegner_je_welle=10
+zyklus=0 raum=19 eskalation=1 schwarmfaktor=1.2269999999999999 feste_gegner_je_welle=10
+zyklus=0 raum=20 eskalation=2 schwarmfaktor=1.468 feste_gegner_je_welle=10
+zyklus=0 raum=21 eskalation=3 schwarmfaktor=1.723 feste_gegner_je_welle=10
+zyklus=0 raum=22 eskalation=4 schwarmfaktor=1.992 feste_gegner_je_welle=11
+zyklus=0 raum=23 eskalation=5 schwarmfaktor=2.275 feste_gegner_je_welle=11
+zyklus=1 raum=00 eskalation=6 schwarmfaktor=2.572 feste_gegner_je_welle=12
+zyklus=1 raum=01 eskalation=7 schwarmfaktor=2.883 feste_gegner_je_welle=12
+zyklus=1 raum=02 eskalation=8 schwarmfaktor=3.2079999999999997 feste_gegner_je_welle=13
+zyklus=1 raum=03 eskalation=9 schwarmfaktor=3.5469999999999997 feste_gegner_je_welle=13
+zyklus=1 raum=04 eskalation=10 schwarmfaktor=3.9000000000000004 feste_gegner_je_welle=14
+zyklus=1 raum=05 eskalation=11 schwarmfaktor=4.2669999999999995 feste_gegner_je_welle=14
+zyklus=1 raum=06 eskalation=12 schwarmfaktor=4.648 feste_gegner_je_welle=15
+zyklus=1 raum=07 eskalation=13 schwarmfaktor=5.043 feste_gegner_je_welle=15
+zyklus=1 raum=08 eskalation=14 schwarmfaktor=5.452 feste_gegner_je_welle=16
+zyklus=1 raum=09 eskalation=15 schwarmfaktor=5.875 feste_gegner_je_welle=16
+zyklus=1 raum=10 eskalation=16 schwarmfaktor=6.311999999999999 feste_gegner_je_welle=17
+zyklus=1 raum=11 eskalation=17 schwarmfaktor=6.763 feste_gegner_je_welle=17
+zyklus=1 raum=12 eskalation=18 schwarmfaktor=7.228 feste_gegner_je_welle=18
+zyklus=1 raum=13 eskalation=19 schwarmfaktor=7.707 feste_gegner_je_welle=18
+zyklus=1 raum=14 eskalation=20 schwarmfaktor=8.200000000000001 feste_gegner_je_welle=19
+zyklus=1 raum=15 eskalation=21 schwarmfaktor=8.707 feste_gegner_je_welle=19
+zyklus=1 raum=16 eskalation=22 schwarmfaktor=9.228 feste_gegner_je_welle=20
+zyklus=1 raum=17 eskalation=23 schwarmfaktor=9.763 feste_gegner_je_welle=20
+zyklus=1 raum=18 eskalation=24 schwarmfaktor=10.312000000000001 feste_gegner_je_welle=21
+zyklus=1 raum=19 eskalation=25 schwarmfaktor=10.875 feste_gegner_je_welle=21
+zyklus=1 raum=20 eskalation=26 schwarmfaktor=11.452 feste_gegner_je_welle=22
+zyklus=1 raum=21 eskalation=27 schwarmfaktor=12.043 feste_gegner_je_welle=22
+zyklus=1 raum=22 eskalation=28 schwarmfaktor=12.648 feste_gegner_je_welle=23
+zyklus=1 raum=23 eskalation=29 schwarmfaktor=13.267 feste_gegner_je_welle=23
+zyklus=2 raum=00 eskalation=30 schwarmfaktor=13.899999999999999 feste_gegner_je_welle=24
+zyklus=2 raum=01 eskalation=31 schwarmfaktor=14.547 feste_gegner_je_welle=24
+zyklus=2 raum=02 eskalation=32 schwarmfaktor=15.207999999999998 feste_gegner_je_welle=25
+zyklus=2 raum=03 eskalation=33 schwarmfaktor=15.883 feste_gegner_je_welle=25
+zyklus=2 raum=04 eskalation=34 schwarmfaktor=16.572000000000003 feste_gegner_je_welle=26
+zyklus=2 raum=05 eskalation=35 schwarmfaktor=17.275 feste_gegner_je_welle=26
+zyklus=2 raum=06 eskalation=36 schwarmfaktor=17.991999999999997 feste_gegner_je_welle=26
+zyklus=2 raum=07 eskalation=37 schwarmfaktor=18.723 feste_gegner_je_welle=26
+zyklus=2 raum=08 eskalation=38 schwarmfaktor=19.468 feste_gegner_je_welle=26
+zyklus=2 raum=09 eskalation=39 schwarmfaktor=20.227 feste_gegner_je_welle=26
+zyklus=2 raum=10 eskalation=40 schwarmfaktor=21.0 feste_gegner_je_welle=26
+zyklus=2 raum=11 eskalation=41 schwarmfaktor=21.787 feste_gegner_je_welle=26
+zyklus=2 raum=12 eskalation=42 schwarmfaktor=22.588 feste_gegner_je_welle=26
+zyklus=2 raum=13 eskalation=43 schwarmfaktor=23.403 feste_gegner_je_welle=26
+zyklus=2 raum=14 eskalation=44 schwarmfaktor=24.232 feste_gegner_je_welle=26
+zyklus=2 raum=15 eskalation=45 schwarmfaktor=25.075000000000003 feste_gegner_je_welle=26
+zyklus=2 raum=16 eskalation=46 schwarmfaktor=25.932000000000002 feste_gegner_je_welle=26
+zyklus=2 raum=17 eskalation=47 schwarmfaktor=26.803 feste_gegner_je_welle=26
+zyklus=2 raum=18 eskalation=48 schwarmfaktor=27.688000000000002 feste_gegner_je_welle=26
+zyklus=2 raum=19 eskalation=49 schwarmfaktor=28.587000000000003 feste_gegner_je_welle=26
+zyklus=2 raum=20 eskalation=50 schwarmfaktor=29.5 feste_gegner_je_welle=26
+zyklus=2 raum=21 eskalation=51 schwarmfaktor=30.427 feste_gegner_je_welle=26
+zyklus=2 raum=22 eskalation=52 schwarmfaktor=31.368000000000002 feste_gegner_je_welle=26
+zyklus=2 raum=23 eskalation=53 schwarmfaktor=32.323 feste_gegner_je_welle=26
+zyklus=3 raum=00 eskalation=54 schwarmfaktor=33.292 feste_gegner_je_welle=26
+zyklus=3 raum=01 eskalation=55 schwarmfaktor=34.275 feste_gegner_je_welle=26
+zyklus=3 raum=02 eskalation=56 schwarmfaktor=35.272000000000006 feste_gegner_je_welle=26
+zyklus=3 raum=03 eskalation=57 schwarmfaktor=36.283 feste_gegner_je_welle=26
+zyklus=3 raum=04 eskalation=58 schwarmfaktor=37.308 feste_gegner_je_welle=26
+zyklus=3 raum=05 eskalation=59 schwarmfaktor=38.347 feste_gegner_je_welle=26
+zyklus=3 raum=06 eskalation=60 schwarmfaktor=39.4 feste_gegner_je_welle=26
+zyklus=3 raum=07 eskalation=61 schwarmfaktor=40.467 feste_gegner_je_welle=26
+zyklus=3 raum=08 eskalation=62 schwarmfaktor=41.548 feste_gegner_je_welle=26
+zyklus=3 raum=09 eskalation=63 schwarmfaktor=42.643 feste_gegner_je_welle=26
+zyklus=3 raum=10 eskalation=64 schwarmfaktor=43.752 feste_gegner_je_welle=26
+zyklus=3 raum=11 eskalation=65 schwarmfaktor=44.875 feste_gegner_je_welle=26
+zyklus=3 raum=12 eskalation=66 schwarmfaktor=46.012 feste_gegner_je_welle=26
+zyklus=3 raum=13 eskalation=67 schwarmfaktor=47.163000000000004 feste_gegner_je_welle=26
+zyklus=3 raum=14 eskalation=68 schwarmfaktor=48.328 feste_gegner_je_welle=26
+zyklus=3 raum=15 eskalation=69 schwarmfaktor=49.507 feste_gegner_je_welle=26
+zyklus=3 raum=16 eskalation=70 schwarmfaktor=50.699999999999996 feste_gegner_je_welle=26
+zyklus=3 raum=17 eskalation=71 schwarmfaktor=51.907 feste_gegner_je_welle=26
+zyklus=3 raum=18 eskalation=72 schwarmfaktor=53.128 feste_gegner_je_welle=26
+zyklus=3 raum=19 eskalation=73 schwarmfaktor=54.363 feste_gegner_je_welle=26
+zyklus=3 raum=20 eskalation=74 schwarmfaktor=55.612 feste_gegner_je_welle=26
+zyklus=3 raum=21 eskalation=75 schwarmfaktor=56.875 feste_gegner_je_welle=26
+zyklus=3 raum=22 eskalation=76 schwarmfaktor=58.152 feste_gegner_je_welle=26
+zyklus=3 raum=23 eskalation=77 schwarmfaktor=59.443 feste_gegner_je_welle=26
+zyklus=4 raum=00 eskalation=78 schwarmfaktor=60.748000000000005 feste_gegner_je_welle=26
+zyklus=4 raum=01 eskalation=79 schwarmfaktor=62.06700000000001 feste_gegner_je_welle=26
+zyklus=4 raum=02 eskalation=80 schwarmfaktor=63.400000000000006 feste_gegner_je_welle=26
+zyklus=4 raum=03 eskalation=81 schwarmfaktor=64.74700000000001 feste_gegner_je_welle=26
+zyklus=4 raum=04 eskalation=82 schwarmfaktor=66.108 feste_gegner_je_welle=26
+zyklus=4 raum=05 eskalation=83 schwarmfaktor=67.483 feste_gegner_je_welle=26
+zyklus=4 raum=06 eskalation=84 schwarmfaktor=68.872 feste_gegner_je_welle=26
+zyklus=4 raum=07 eskalation=85 schwarmfaktor=70.27499999999999 feste_gegner_je_welle=26
+zyklus=4 raum=08 eskalation=86 schwarmfaktor=71.69200000000001 feste_gegner_je_welle=26
+zyklus=4 raum=09 eskalation=87 schwarmfaktor=73.12299999999999 feste_gegner_je_welle=26
+zyklus=4 raum=10 eskalation=88 schwarmfaktor=74.568 feste_gegner_je_welle=26
+zyklus=4 raum=11 eskalation=89 schwarmfaktor=76.027 feste_gegner_je_welle=26
+zyklus=4 raum=12 eskalation=90 schwarmfaktor=77.5 feste_gegner_je_welle=26
+zyklus=4 raum=13 eskalation=91 schwarmfaktor=78.987 feste_gegner_je_welle=26
+zyklus=4 raum=14 eskalation=92 schwarmfaktor=80.488 feste_gegner_je_welle=26
+zyklus=4 raum=15 eskalation=93 schwarmfaktor=82.003 feste_gegner_je_welle=26
+zyklus=4 raum=16 eskalation=94 schwarmfaktor=83.53200000000001 feste_gegner_je_welle=26
+zyklus=4 raum=17 eskalation=95 schwarmfaktor=85.075 feste_gegner_je_welle=26
+zyklus=4 raum=18 eskalation=96 schwarmfaktor=86.632 feste_gegner_je_welle=26
+zyklus=4 raum=19 eskalation=97 schwarmfaktor=88.203 feste_gegner_je_welle=26
+zyklus=4 raum=20 eskalation=98 schwarmfaktor=89.78800000000001 feste_gegner_je_welle=26
+zyklus=4 raum=21 eskalation=99 schwarmfaktor=91.387 feste_gegner_je_welle=26
+zyklus=4 raum=22 eskalation=100 schwarmfaktor=93.0 feste_gegner_je_welle=26
+zyklus=4 raum=23 eskalation=101 schwarmfaktor=94.627 feste_gegner_je_welle=26
+zyklus=99 raum=00 eskalation=2358 schwarmfaktor=39440.908 feste_gegner_je_welle=26
+zyklus=99 raum=01 eskalation=2359 schwarmfaktor=39474.147000000004 feste_gegner_je_welle=26
+zyklus=99 raum=02 eskalation=2360 schwarmfaktor=39507.399999999994 feste_gegner_je_welle=26
+zyklus=99 raum=03 eskalation=2361 schwarmfaktor=39540.667 feste_gegner_je_welle=26
+zyklus=99 raum=04 eskalation=2362 schwarmfaktor=39573.948 feste_gegner_je_welle=26
+zyklus=99 raum=05 eskalation=2363 schwarmfaktor=39607.243 feste_gegner_je_welle=26
+zyklus=99 raum=06 eskalation=2364 schwarmfaktor=39640.552 feste_gegner_je_welle=26
+zyklus=99 raum=07 eskalation=2365 schwarmfaktor=39673.875 feste_gegner_je_welle=26
+zyklus=99 raum=08 eskalation=2366 schwarmfaktor=39707.212 feste_gegner_je_welle=26
+zyklus=99 raum=09 eskalation=2367 schwarmfaktor=39740.562999999995 feste_gegner_je_welle=26
+zyklus=99 raum=10 eskalation=2368 schwarmfaktor=39773.928 feste_gegner_je_welle=26
+zyklus=99 raum=11 eskalation=2369 schwarmfaktor=39807.30700000001 feste_gegner_je_welle=26
+zyklus=99 raum=12 eskalation=2370 schwarmfaktor=39840.700000000004 feste_gegner_je_welle=26
+zyklus=99 raum=13 eskalation=2371 schwarmfaktor=39874.107 feste_gegner_je_welle=26
+zyklus=99 raum=14 eskalation=2372 schwarmfaktor=39907.52799999999 feste_gegner_je_welle=26
+zyklus=99 raum=15 eskalation=2373 schwarmfaktor=39940.962999999996 feste_gegner_je_welle=26
+zyklus=99 raum=16 eskalation=2374 schwarmfaktor=39974.412000000004 feste_gegner_je_welle=26
+zyklus=99 raum=17 eskalation=2375 schwarmfaktor=40007.875 feste_gegner_je_welle=26
+zyklus=99 raum=18 eskalation=2376 schwarmfaktor=40041.352000000006 feste_gegner_je_welle=26
+zyklus=99 raum=19 eskalation=2377 schwarmfaktor=40074.843 feste_gegner_je_welle=26
+zyklus=99 raum=20 eskalation=2378 schwarmfaktor=40108.348000000005 feste_gegner_je_welle=26
+zyklus=99 raum=21 eskalation=2379 schwarmfaktor=40141.86699999999 feste_gegner_je_welle=26
+zyklus=99 raum=22 eskalation=2380 schwarmfaktor=40175.4 feste_gegner_je_welle=26
+zyklus=99 raum=23 eskalation=2381 schwarmfaktor=40208.947 feste_gegner_je_welle=26
+== raumeingang: hordengrenze und erste welle
+druckstufe=0 zyklus=0 raum=00 abzweig=0 art=COMBAT | raum_gesamt=0 eskalation=0 hordengrenze=30 schwarm_wartend=3 | erste_welle=2 SCUTTLER/NONE leben=44.0 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=5628799849a10acd
+druckstufe=0 zyklus=0 raum=01 abzweig=0 art=COMBAT | raum_gesamt=1 eskalation=0 hordengrenze=34 schwarm_wartend=5 | erste_welle=3 SCUTTLER/NONE leben=47.3 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=9ac098c7d1d55050
+druckstufe=0 zyklus=0 raum=02 abzweig=0 art=COMBAT | raum_gesamt=2 eskalation=0 hordengrenze=38 schwarm_wartend=6 | erste_welle=1 SENTINEL/NONE leben=109.784375 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=58294435bf6b05b1
+druckstufe=0 zyklus=0 raum=03 abzweig=0 art=COMBAT | raum_gesamt=3 eskalation=0 hordengrenze=43 schwarm_wartend=8 | erste_welle=4 BOMBER/NONE leben=32.29971875 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=3aff9bb32b4daedf
+druckstufe=0 zyklus=0 raum=04 abzweig=0 art=BOSS | raum_gesamt=4 eskalation=0 hordengrenze=47 schwarm_wartend=0 | erste_welle=1 WARDEN/NONE leben=1081.73000390625 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=a6adbca4b7d03a9e
+druckstufe=0 zyklus=0 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=5 eskalation=0 hordengrenze=52 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=0 raum=06 abzweig=0 art=COMBAT | raum_gesamt=6 eskalation=0 hordengrenze=56 schwarm_wartend=13 | erste_welle=3 DRONE/NONE leben=52.47225187158202 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=98172ca1be4f47d4
+druckstufe=0 zyklus=0 raum=07 abzweig=0 art=COMBAT | raum_gesamt=7 eskalation=0 hordengrenze=60 schwarm_wartend=14 | erste_welle=3 WELDER/NONE leben=124.42868550430295 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=011aa0437cfc3dd9
+druckstufe=0 zyklus=0 raum=08 abzweig=0 art=COMBAT | raum_gesamt=8 eskalation=0 hordengrenze=65 schwarm_wartend=16 | erste_welle=5 BOMBER/NONE leben=46.37042346460356 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=181e560af04f4710
+druckstufe=0 zyklus=0 raum=09 abzweig=0 art=COMBAT | raum_gesamt=9 eskalation=0 hordengrenze=69 schwarm_wartend=10 | erste_welle=3 SENTINEL/NONE leben=182.13767293548608 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=9d1c3521746ef6a3
+druckstufe=0 zyklus=0 raum=10 abzweig=0 art=BOSS | raum_gesamt=10 eskalation=0 hordengrenze=74 schwarm_wartend=10 | erste_welle=1 REACTOR/NONE leben=2003.3226784240994 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=a3722aafc5020b66
+druckstufe=0 zyklus=0 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=11 eskalation=0 hordengrenze=78 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=0 raum=12 abzweig=0 art=COMBAT | raum_gesamt=12 eskalation=0 hordengrenze=82 schwarm_wartend=22 | erste_welle=4 JELLY/NONE leben=100.03474315911694 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=e87f39a875c51d6d
+druckstufe=0 zyklus=0 raum=13 abzweig=0 art=COMBAT | raum_gesamt=13 eskalation=0 hordengrenze=87 schwarm_wartend=24 | erste_welle=4 EEL/NONE leben=148.5039579993081 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=03bc2b75c3878574
+druckstufe=0 zyklus=0 raum=14 abzweig=0 art=COMBAT | raum_gesamt=14 eskalation=0 hordengrenze=91 schwarm_wartend=15 | erste_welle=4 SCUTTLER/NONE leben=121.10753816150472 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=3aa419a9d2b01f4f
+druckstufe=0 zyklus=0 raum=15 abzweig=0 art=COMBAT | raum_gesamt=15 eskalation=0 hordengrenze=96 schwarm_wartend=27 | erste_welle=5 DRONE/NONE leben=100.60182999552266 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=cff99e784efc78cd
+druckstufe=0 zyklus=0 raum=16 abzweig=0 art=BOSS | raum_gesamt=16 eskalation=0 hordengrenze=100 schwarm_wartend=15 | erste_welle=1 BROOD/NONE leben=3521.138021777114 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=4977142940341f76
+druckstufe=0 zyklus=0 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=17 eskalation=0 hordengrenze=104 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=0 raum=18 abzweig=0 art=COMBAT | raum_gesamt=18 eskalation=0 hordengrenze=109 schwarm_wartend=32 | erste_welle=4 TURRET/NONE leben=220.5482453342101 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=78efb8faa3e12bee
+druckstufe=0 zyklus=0 raum=19 abzweig=0 art=COMBAT | raum_gesamt=19 eskalation=1 hordengrenze=127 schwarm_wartend=41 | erste_welle=4 SEEKER/NONE leben=207.45319326749137 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=70729d496fa9f4df
+druckstufe=0 zyklus=0 raum=20 abzweig=0 art=COMBAT | raum_gesamt=20 eskalation=2 hordengrenze=147 schwarm_wartend=51 | erste_welle=5 BOMBER/NONE leben=121.48854146683854 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=900116cc4542ac64
+druckstufe=0 zyklus=0 raum=21 abzweig=0 art=COMBAT | raum_gesamt=21 eskalation=3 hordengrenze=167 schwarm_wartend=63 | erste_welle=5 SEEKER/NONE leben=262.5702961335299 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=fdcc4ea36e59af4d
+druckstufe=0 zyklus=0 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=22 eskalation=4 hordengrenze=188 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=0 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=23 eskalation=5 hordengrenze=209 schwarm_wartend=20 | erste_welle=1 CAPTAIN/NONE leben=11609.602724043183 schild=0.0 groesse=1.0 breite=110.0 hoehe=160.0 gepanzert=nein welle=1f58c88550b81149
+druckstufe=5 zyklus=0 raum=00 abzweig=0 art=COMBAT | raum_gesamt=0 eskalation=0 hordengrenze=130 schwarm_wartend=3 | erste_welle=2 SCUTTLER/NONE leben=77.0 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=61376acb2cfa7809
+druckstufe=5 zyklus=0 raum=01 abzweig=0 art=COMBAT | raum_gesamt=1 eskalation=0 hordengrenze=134 schwarm_wartend=14 | erste_welle=7 DRONE/NONE leben=63.9625 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=885bc0495f36bab7
+druckstufe=5 zyklus=0 raum=02 abzweig=0 art=COMBAT | raum_gesamt=2 eskalation=0 hordengrenze=138 schwarm_wartend=19 | erste_welle=7 BOMBER/NONE leben=52.58093749999999 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=5b56ddc6f61ace42
+druckstufe=5 zyklus=0 raum=03 abzweig=0 art=COMBAT | raum_gesamt=3 eskalation=0 hordengrenze=143 schwarm_wartend=23 | erste_welle=6 DRONE/NONE leben=73.91666406249999 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=1fad3ec0681dc504
+druckstufe=5 zyklus=0 raum=04 abzweig=0 art=BOSS | raum_gesamt=4 eskalation=0 hordengrenze=147 schwarm_wartend=0 | erste_welle=1 WARDEN/NONE leben=1893.0275068359376 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=52a62f8ebda15a0c
+druckstufe=5 zyklus=0 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=5 eskalation=0 hordengrenze=152 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=0 raum=06 abzweig=0 art=COMBAT | raum_gesamt=6 eskalation=0 hordengrenze=156 schwarm_wartend=13 | erste_welle=2 SENTINEL/REGENERATING leben=1744.702374730102 schild=0.0 groesse=1.45 breite=113.1 hoehe=179.79999999999998 gepanzert=nein welle=ea7f5c84bb58232a
+druckstufe=5 zyklus=0 raum=07 abzweig=0 art=COMBAT | raum_gesamt=7 eskalation=0 hordengrenze=160 schwarm_wartend=26 | erste_welle=6 WELDER/NONE leben=217.75019963253013 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=fcef918d309c023d
+druckstufe=5 zyklus=0 raum=08 abzweig=0 art=COMBAT | raum_gesamt=8 eskalation=0 hordengrenze=165 schwarm_wartend=47 | erste_welle=6 SENTINEL/NONE leben=296.50318849962855 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=ab5885a2d42d8dd3
+druckstufe=5 zyklus=0 raum=09 abzweig=0 art=COMBAT | raum_gesamt=9 eskalation=0 hordengrenze=169 schwarm_wartend=78 | erste_welle=9 WELDER/NONE leben=251.6375744503426 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=85f2be1702efd57f
+druckstufe=5 zyklus=0 raum=10 abzweig=0 art=BOSS | raum_gesamt=10 eskalation=0 hordengrenze=174 schwarm_wartend=30 | erste_welle=1 REACTOR/NONE leben=3505.814687242174 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=ececdcc14db42fd7
+druckstufe=5 zyklus=0 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=11 eskalation=0 hordengrenze=178 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=0 raum=12 abzweig=0 art=COMBAT | raum_gesamt=12 eskalation=0 hordengrenze=182 schwarm_wartend=67 | erste_welle=7 EEL/NONE leben=241.7506293011993 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=0ccb025cdfba2745
+druckstufe=5 zyklus=0 raum=13 abzweig=0 art=COMBAT | raum_gesamt=13 eskalation=0 hordengrenze=187 schwarm_wartend=71 | erste_welle=5 SHIELDBEARER/NONE leben=492.8795157735658 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=b7f7be9e5abef389
+druckstufe=5 zyklus=0 raum=14 abzweig=0 art=COMBAT | raum_gesamt=14 eskalation=0 hordengrenze=191 schwarm_wartend=76 | erste_welle=7 JELLY/NONE leben=202.30463761069538 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=898070ac96109647
+druckstufe=5 zyklus=0 raum=15 abzweig=0 art=COMBAT | raum_gesamt=15 eskalation=0 hordengrenze=196 schwarm_wartend=81 | erste_welle=6 EEL/NONE leben=300.3260513101632 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=33b824753855658f
+druckstufe=5 zyklus=0 raum=16 abzweig=0 art=BOSS | raum_gesamt=16 eskalation=0 hordengrenze=200 schwarm_wartend=45 | erste_welle=1 BROOD/NONE leben=6161.991538109949 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=0ba310c3b7e10a90
+druckstufe=5 zyklus=0 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=17 eskalation=0 hordengrenze=204 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=0 raum=18 abzweig=0 art=COMBAT | raum_gesamt=18 eskalation=0 hordengrenze=209 schwarm_wartend=95 | erste_welle=4 ENFORCER/NONE leben=771.9188586697354 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=95f0a1d3c1b71b52
+druckstufe=5 zyklus=0 raum=19 abzweig=0 art=COMBAT | raum_gesamt=19 eskalation=1 hordengrenze=227 schwarm_wartend=123 | erste_welle=8 WELDER/NONE leben=544.5646323271649 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=ja welle=0babe11754c6d97d
+druckstufe=5 zyklus=0 raum=20 abzweig=0 art=COMBAT | raum_gesamt=20 eskalation=2 hordengrenze=247 schwarm_wartend=154 | erste_welle=7 WELDER/NONE leben=613.2835025970215 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=102dd3fd77288214
+druckstufe=5 zyklus=0 raum=21 abzweig=0 art=COMBAT | raum_gesamt=21 eskalation=3 hordengrenze=267 schwarm_wartend=95 | erste_welle=10 WELDER/NONE leben=689.2470273505161 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=cfb850f85e1f0d58
+druckstufe=5 zyklus=0 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=22 eskalation=4 hordengrenze=288 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=0 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=23 eskalation=5 hordengrenze=309 schwarm_wartend=60 | erste_welle=1 CAPTAIN/NONE leben=20316.80476707557 schild=0.0 groesse=1.0 breite=110.0 hoehe=160.0 gepanzert=nein welle=1cf9fc2dfcece42c
+druckstufe=0 zyklus=1 raum=00 abzweig=0 art=COMBAT | raum_gesamt=24 eskalation=6 hordengrenze=232 schwarm_wartend=102 | erste_welle=7 DRONE/NONE leben=251.94 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=17c537fc716835f3
+druckstufe=0 zyklus=1 raum=01 abzweig=0 art=COMBAT | raum_gesamt=25 eskalation=7 hordengrenze=255 schwarm_wartend=344 | erste_welle=2 BOMBER/NONE leben=215.07524999999998 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=3ac501a1131523eb
+druckstufe=0 zyklus=1 raum=02 abzweig=0 art=COMBAT | raum_gesamt=26 eskalation=8 hordengrenze=278 schwarm_wartend=128 | erste_welle=5 DRONE/NONE leben=313.544175 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=c68a8842a255c486
+druckstufe=0 zyklus=1 raum=03 abzweig=0 art=COMBAT | raum_gesamt=27 eskalation=9 hordengrenze=303 schwarm_wartend=49 | erste_welle=2 SENTINEL/SWIFT leben=6632.859052031249 schild=0.0 groesse=1.45 breite=113.1 hoehe=179.79999999999998 gepanzert=nein welle=7bf8c441c5939a20
+druckstufe=0 zyklus=1 raum=04 abzweig=0 art=BOSS | raum_gesamt=28 eskalation=10 hordengrenze=328 schwarm_wartend=9 | erste_welle=1 WARDEN/NONE leben=13473.548159765625 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=d386e91a4fec23d4
+druckstufe=0 zyklus=1 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=29 eskalation=11 hordengrenze=353 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=1 raum=06 abzweig=0 art=COMBAT | raum_gesamt=30 eskalation=12 hordengrenze=380 schwarm_wartend=185 | erste_welle=8 SENTINEL/NONE leben=1337.1164418099606 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=72c14b9fb005ff8b
+druckstufe=0 zyklus=1 raum=07 abzweig=0 art=COMBAT | raum_gesamt=31 eskalation=13 hordengrenze=407 schwarm_wartend=201 | erste_welle=8 WELDER/VOLATILE leben=1989.4280381855474 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=eede65c7204a7903
+druckstufe=0 zyklus=1 raum=08 abzweig=0 art=COMBAT | raum_gesamt=32 eskalation=14 hordengrenze=435 schwarm_wartend=651 | erste_welle=3 WELDER/NONE leben=1296.1425097269478 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=6503118849a08219
+druckstufe=0 zyklus=1 raum=09 abzweig=0 art=COMBAT | raum_gesamt=33 eskalation=15 hordengrenze=463 schwarm_wartend=234 | erste_welle=13 DRONE/NONE leben=650.2314923796854 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=7b88222596f1a179
+druckstufe=0 zyklus=1 raum=10 abzweig=0 art=BOSS | raum_gesamt=34 eskalation=16 hordengrenze=493 schwarm_wartend=14 | erste_welle=1 REACTOR/NONE leben=37944.71226062215 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=20f5aee627143b34
+druckstufe=0 zyklus=1 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=35 eskalation=17 hordengrenze=523 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=1 raum=12 abzweig=0 art=COMBAT | raum_gesamt=36 eskalation=18 hordengrenze=553 schwarm_wartend=288 | erste_welle=12 JELLY/NONE leben=1083.3762684132366 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=5a64d9ba24d68a18
+druckstufe=0 zyklus=1 raum=13 abzweig=0 art=COMBAT | raum_gesamt=37 eskalation=19 hordengrenze=585 schwarm_wartend=307 | erste_welle=11 ENFORCER/NONE leben=3415.078951370296 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=366319d09ca26267
+druckstufe=0 zyklus=1 raum=14 abzweig=0 art=COMBAT | raum_gesamt=38 eskalation=20 hordengrenze=617 schwarm_wartend=326 | erste_welle=15 DRONE/NONE leben=1066.8473134408916 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=b981117be064746a
+druckstufe=0 zyklus=1 raum=15 abzweig=0 art=COMBAT | raum_gesamt=39 eskalation=21 hordengrenze=649 schwarm_wartend=347 | erste_welle=12 JELLY/REGENERATING leben=2468.6180053451326 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=ja welle=81fd7fdb1486a167
+druckstufe=0 zyklus=1 raum=16 abzweig=0 art=BOSS | raum_gesamt=40 eskalation=22 hordengrenze=683 schwarm_wartend=19 | erste_welle=1 BROOD/NONE leben=95951.7935685423 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=845577a29a748003
+druckstufe=0 zyklus=1 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=41 eskalation=23 hordengrenze=717 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=1 raum=18 abzweig=0 art=COMBAT | raum_gesamt=42 eskalation=24 hordengrenze=752 schwarm_wartend=205 | erste_welle=18 DRONE/SHIELDED leben=2664.2669132863257 schild=932.4934196502139 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=a78933aad72dca82
+druckstufe=0 zyklus=1 raum=19 abzweig=0 art=COMBAT | raum_gesamt=43 eskalation=25 hordengrenze=787 schwarm_wartend=433 | erste_welle=13 SEEKER/NONE leben=2533.892574910073 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=ja welle=4d8674622dc84263
+druckstufe=0 zyklus=1 raum=20 abzweig=0 art=COMBAT | raum_gesamt=44 eskalation=26 hordengrenze=824 schwarm_wartend=456 | erste_welle=15 SCUTTLER/SWIFT leben=4165.561728725277 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=144fb70943c20c2c
+druckstufe=0 zyklus=1 raum=21 abzweig=0 art=COMBAT | raum_gesamt=45 eskalation=27 hordengrenze=861 schwarm_wartend=168 | erste_welle=4 ENFORCER/ARMORED leben=49912.64972581295 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=00025f27b504e13d
+druckstufe=0 zyklus=1 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=46 eskalation=28 hordengrenze=898 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=1 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=47 eskalation=29 hordengrenze=937 schwarm_wartend=24 | erste_welle=1 EMPRESS/NONE leben=125828.25166215427 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=4e9db762f72cd46e
+druckstufe=5 zyklus=1 raum=00 abzweig=0 art=COMBAT | raum_gesamt=24 eskalation=6 hordengrenze=332 schwarm_wartend=307 | erste_welle=11 SCUTTLER/NONE leben=570.5699999999999 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=890414e6a8c34d5c
+druckstufe=5 zyklus=1 raum=01 abzweig=0 art=COMBAT | raum_gesamt=25 eskalation=7 hordengrenze=355 schwarm_wartend=344 | erste_welle=8 DRONE/NONE leben=492.1914375 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=cee9d7ec8576ff75
+druckstufe=5 zyklus=1 raum=02 abzweig=0 art=COMBAT | raum_gesamt=26 eskalation=8 hordengrenze=378 schwarm_wartend=1149 | erste_welle=2 BOMBER/NONE leben=419.59588125 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=f545d52c6a39b9af
+druckstufe=5 zyklus=1 raum=03 abzweig=0 art=COMBAT | raum_gesamt=27 eskalation=9 hordengrenze=403 schwarm_wartend=424 | erste_welle=9 JELLY/NONE leben=754.6673998828124 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=6301bd8d3989e7f4
+druckstufe=5 zyklus=1 raum=04 abzweig=0 art=BOSS | raum_gesamt=28 eskalation=10 hordengrenze=428 schwarm_wartend=27 | erste_welle=1 WARDEN/NONE leben=23578.709279589842 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=731a2fd2f75b17be
+druckstufe=5 zyklus=1 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=29 eskalation=11 hordengrenze=453 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=1 raum=06 abzweig=0 art=COMBAT | raum_gesamt=30 eskalation=12 hordengrenze=480 schwarm_wartend=555 | erste_welle=10 WELDER/NONE leben=1847.331926184814 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=949a7bb4c7969905
+druckstufe=5 zyklus=1 raum=07 abzweig=0 art=COMBAT | raum_gesamt=31 eskalation=13 hordengrenze=507 schwarm_wartend=602 | erste_welle=13 MINELAYER/NONE leben=2184.4700027135423 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=f8b070acb46636fe
+druckstufe=5 zyklus=1 raum=08 abzweig=0 art=COMBAT | raum_gesamt=32 eskalation=14 hordengrenze=535 schwarm_wartend=651 | erste_welle=11 SENTINEL/NONE leben=2873.1158965614013 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=ja welle=b6eb35703b707fd2
+druckstufe=5 zyklus=1 raum=09 abzweig=0 art=COMBAT | raum_gesamt=33 eskalation=15 hordengrenze=563 schwarm_wartend=701 | erste_welle=15 DRONE/NONE leben=1137.9051116644494 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=05eb3287f3938834
+druckstufe=5 zyklus=1 raum=10 abzweig=0 art=BOSS | raum_gesamt=34 eskalation=16 hordengrenze=593 schwarm_wartend=42 | erste_welle=1 REACTOR/NONE leben=66403.24645608877 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=953ca8fdf5f0f36c
+druckstufe=5 zyklus=1 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=35 eskalation=17 hordengrenze=623 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=1 raum=12 abzweig=0 art=COMBAT | raum_gesamt=36 eskalation=18 hordengrenze=653 schwarm_wartend=863 | erste_welle=15 SCUTTLER/SWIFT leben=3376.522703221254 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=9dcc2e715a461aa6
+druckstufe=5 zyklus=1 raum=13 abzweig=0 art=COMBAT | raum_gesamt=37 eskalation=19 hordengrenze=685 schwarm_wartend=552 | erste_welle=14 SEEKER/ARMORED leben=4233.274950136097 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=ecf88b965899268a
+druckstufe=5 zyklus=1 raum=14 abzweig=0 art=COMBAT | raum_gesamt=38 eskalation=20 hordengrenze=717 schwarm_wartend=343 | erste_welle=4 SENTINEL/SHIELDED leben=35472.67317190964 schild=12415.435610168373 groesse=1.45 breite=113.1 hoehe=179.79999999999998 gepanzert=nein welle=eff3410fbcfc7042
+druckstufe=5 zyklus=1 raum=15 abzweig=0 art=COMBAT | raum_gesamt=39 eskalation=21 hordengrenze=749 schwarm_wartend=1040 | erste_welle=16 ENFORCER/NONE leben=7260.641192191568 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=63d359c0f0f8aff4
+druckstufe=5 zyklus=1 raum=16 abzweig=0 art=BOSS | raum_gesamt=40 eskalation=22 hordengrenze=783 schwarm_wartend=57 | erste_welle=1 BROOD/NONE leben=167915.63874494904 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=401e3b7834ca2351
+druckstufe=5 zyklus=1 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=41 eskalation=23 hordengrenze=817 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=1 raum=18 abzweig=0 art=COMBAT | raum_gesamt=42 eskalation=24 hordengrenze=852 schwarm_wartend=616 | erste_welle=21 DRONE/NONE leben=2742.6277048535703 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=daabe3e49784975d
+druckstufe=5 zyklus=1 raum=19 abzweig=0 art=COMBAT | raum_gesamt=43 eskalation=25 hordengrenze=887 schwarm_wartend=1298 | erste_welle=18 WELDER/NONE leben=6651.468009138942 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=9ed08ab42dc1480b
+druckstufe=5 zyklus=1 raum=20 abzweig=0 art=COMBAT | raum_gesamt=44 eskalation=26 hordengrenze=924 schwarm_wartend=1367 | erste_welle=17 ENFORCER/NONE leben=11694.75886406829 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=4d9bd02b1a898c41
+druckstufe=5 zyklus=1 raum=21 abzweig=0 art=COMBAT | raum_gesamt=45 eskalation=27 hordengrenze=961 schwarm_wartend=1438 | erste_welle=22 DRONE/REGENERATING leben=6187.088872262232 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=ada821800f2a7a75
+druckstufe=5 zyklus=1 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=46 eskalation=28 hordengrenze=998 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=1 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=47 eskalation=29 hordengrenze=1037 schwarm_wartend=72 | erste_welle=1 EMPRESS/NONE leben=220199.44040877 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=f9c3075304732f4d
+druckstufe=0 zyklus=2 raum=00 abzweig=0 art=COMBAT | raum_gesamt=48 eskalation=30 hordengrenze=976 schwarm_wartend=553 | erste_welle=19 SCUTTLER/ARMORED leben=2393.6 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=bc72c76358e42cc5
+druckstufe=0 zyklus=2 raum=01 abzweig=0 art=COMBAT | raum_gesamt=49 eskalation=31 hordengrenze=1015 schwarm_wartend=1737 | erste_welle=4 SCUTTLER/VOLATILE leben=2624.5824 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=59b8b6d2024b9df0
+druckstufe=0 zyklus=2 raum=02 abzweig=0 art=COMBAT | raum_gesamt=50 eskalation=32 hordengrenze=1056 schwarm_wartend=605 | erste_welle=20 JELLY/NONE leben=1615.2864000000002 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=6db5a0b94db97f18
+druckstufe=0 zyklus=2 raum=03 abzweig=0 art=COMBAT | raum_gesamt=51 eskalation=33 hordengrenze=1097 schwarm_wartend=1896 | erste_welle=4 BOMBER/ARMORED leben=1862.530982 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=597746d7594e8cf1
+druckstufe=0 zyklus=2 raum=04 abzweig=0 art=BOSS | raum_gesamt=52 eskalation=34 hordengrenze=1139 schwarm_wartend=13 | erste_welle=1 WARDEN/NONE leben=119856.32545799999 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=c8680e9645c512f2
+druckstufe=0 zyklus=2 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=53 eskalation=35 hordengrenze=1181 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=2 raum=06 abzweig=0 art=COMBAT | raum_gesamt=54 eskalation=36 hordengrenze=1225 schwarm_wartend=2148 | erste_welle=6 SENTINEL/NONE leben=5254.6330344812495 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=f817e45a32fde3be
+druckstufe=0 zyklus=2 raum=07 abzweig=0 art=COMBAT | raum_gesamt=55 eskalation=37 hordengrenze=1269 schwarm_wartend=745 | erste_welle=18 SENTINEL/NONE leben=5749.600699782831 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=9ce858d17460511e
+druckstufe=0 zyklus=2 raum=08 abzweig=0 art=COMBAT | raum_gesamt=56 eskalation=38 hordengrenze=1313 schwarm_wartend=775 | erste_welle=16 DRONE/NONE leben=2250.89169408488 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=a5e2e15f685eba2e
+druckstufe=0 zyklus=2 raum=09 abzweig=0 art=COMBAT | raum_gesamt=57 eskalation=39 hordengrenze=1359 schwarm_wartend=282 | erste_welle=5 SHIELDBEARER/SHIELDED leben=54151.40905760925 schild=18952.993170163238 groesse=1.45 breite=121.8 hoehe=171.1 gepanzert=nein welle=9bf2b109bdda45ed
+druckstufe=0 zyklus=2 raum=10 abzweig=0 art=BOSS | raum_gesamt=58 eskalation=40 hordengrenze=1405 schwarm_wartend=18 | erste_welle=1 REACTOR/NONE leben=283967.27980980417 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=611b3eaf056820f6
+druckstufe=0 zyklus=2 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=59 eskalation=41 hordengrenze=1451 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=2 raum=12 abzweig=0 art=COMBAT | raum_gesamt=60 eskalation=42 hordengrenze=1499 schwarm_wartend=315 | erste_welle=5 ENFORCER/SWIFT leben=77119.35582333022 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=d94799cafa8e2789
+druckstufe=0 zyklus=2 raum=13 abzweig=0 art=COMBAT | raum_gesamt=61 eskalation=43 hordengrenze=1547 schwarm_wartend=931 | erste_welle=21 EEL/NONE leben=5987.679586532103 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=ja welle=7320e4edec802cab
+druckstufe=0 zyklus=2 raum=14 abzweig=0 art=COMBAT | raum_gesamt=62 eskalation=44 hordengrenze=1596 schwarm_wartend=964 | erste_welle=16 SENTINEL/NONE leben=10710.310283955618 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=b154f9b859160a66
+druckstufe=0 zyklus=2 raum=15 abzweig=0 art=COMBAT | raum_gesamt=63 eskalation=45 hordengrenze=1600 schwarm_wartend=1497 | erste_welle=24 DRONE/SHIELDED leben=7114.561417283364 schild=2490.0964960491774 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=e856ecc4762f193f
+druckstufe=0 zyklus=2 raum=16 abzweig=0 art=BOSS | raum_gesamt=64 eskalation=46 hordengrenze=1600 schwarm_wartend=23 | erste_welle=1 BROOD/NONE leben=667328.5651147672 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=6ad37f6fa75db39f
+druckstufe=0 zyklus=2 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=65 eskalation=47 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=2 raum=18 abzweig=0 art=COMBAT | raum_gesamt=66 eskalation=48 hordengrenze=1600 schwarm_wartend=551 | erste_welle=25 SHIELDBEARER/SWIFT leben=29914.57586847804 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=d51d1159a8428036
+druckstufe=0 zyklus=2 raum=19 abzweig=0 art=COMBAT | raum_gesamt=67 eskalation=49 hordengrenze=1600 schwarm_wartend=683 | erste_welle=22 DRONE/NONE leben=5932.92423808652 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=0a7065fe28565ca5
+druckstufe=0 zyklus=2 raum=20 abzweig=0 art=COMBAT | raum_gesamt=68 eskalation=50 hordengrenze=1600 schwarm_wartend=1174 | erste_welle=19 WELDER/NONE leben=14272.779696803409 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=574be4d669d2ee4c
+druckstufe=0 zyklus=2 raum=21 abzweig=0 art=COMBAT | raum_gesamt=69 eskalation=51 hordengrenze=1600 schwarm_wartend=1816 | erste_welle=18 WELDER/NONE leben=15562.427290836004 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=8c354dd6bab287c6
+druckstufe=0 zyklus=2 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=70 eskalation=52 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=2 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=71 eskalation=53 hordengrenze=1600 schwarm_wartend=28 | erste_welle=1 EMPRESS/NONE leben=955905.7039746385 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=3f1af3577c5e171e
+druckstufe=5 zyklus=2 raum=00 abzweig=0 art=COMBAT | raum_gesamt=48 eskalation=30 hordengrenze=1076 schwarm_wartend=1660 | erste_welle=21 SCUTTLER/SHIELDED leben=4188.800000000001 schild=1466.0800000000004 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=18acf3c3e6086b31
+druckstufe=5 zyklus=2 raum=01 abzweig=0 art=COMBAT | raum_gesamt=49 eskalation=31 hordengrenze=1115 schwarm_wartend=1737 | erste_welle=24 SCUTTLER/NONE leben=2701.7759999999994 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=6ea3e394e6d59fc4
+druckstufe=5 zyklus=2 raum=02 abzweig=0 art=COMBAT | raum_gesamt=50 eskalation=32 hordengrenze=1156 schwarm_wartend=1816 | erste_welle=24 DRONE/VOLATILE leben=3890.14808 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=5403905f78394457
+druckstufe=5 zyklus=2 raum=03 abzweig=0 art=COMBAT | raum_gesamt=51 eskalation=33 hordengrenze=1197 schwarm_wartend=1896 | erste_welle=20 SCUTTLER/NONE leben=3244.68067 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=ja welle=5898900d4eac616c
+druckstufe=5 zyklus=2 raum=04 abzweig=0 art=BOSS | raum_gesamt=52 eskalation=34 hordengrenze=1239 schwarm_wartend=39 | erste_welle=1 WARDEN/NONE leben=209748.5695515 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=b7f81a25f0cb41b2
+druckstufe=5 zyklus=2 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=53 eskalation=35 hordengrenze=1281 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=2 raum=06 abzweig=0 art=COMBAT | raum_gesamt=54 eskalation=36 hordengrenze=1325 schwarm_wartend=752 | erste_welle=5 WELDER/ARMORED leben=49365.89456078436 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=8aceeca4307688a9
+druckstufe=5 zyklus=2 raum=07 abzweig=0 art=COMBAT | raum_gesamt=55 eskalation=37 hordengrenze=1369 schwarm_wartend=1118 | erste_welle=26 JELLY/NONE leben=4448.375278253033 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=63843a879418b7fe
+druckstufe=5 zyklus=2 raum=08 abzweig=0 art=COMBAT | raum_gesamt=56 eskalation=38 hordengrenze=1413 schwarm_wartend=814 | erste_welle=5 ENFORCER/ARMORED leben=94537.45115156496 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=07662ab73b58ec53
+druckstufe=5 zyklus=2 raum=09 abzweig=0 art=COMBAT | raum_gesamt=57 eskalation=39 hordengrenze=1459 schwarm_wartend=1449 | erste_welle=20 WELDER/NONE leben=9501.834811244938 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=c7e7e8ee3516262d
+druckstufe=5 zyklus=2 raum=10 abzweig=0 art=BOSS | raum_gesamt=58 eskalation=40 hordengrenze=1505 schwarm_wartend=54 | erste_welle=1 REACTOR/NONE leben=496942.73966715735 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=d943fe54f417e5d4
+druckstufe=5 zyklus=2 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=59 eskalation=41 hordengrenze=1551 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=2 raum=12 abzweig=0 art=COMBAT | raum_gesamt=60 eskalation=42 hordengrenze=1599 schwarm_wartend=2697 | erste_welle=18 WELDER/REGENERATING leben=21087.323857941854 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=d13297cba415ec78
+druckstufe=5 zyklus=2 raum=13 abzweig=0 art=COMBAT | raum_gesamt=61 eskalation=43 hordengrenze=1600 schwarm_wartend=2794 | erste_welle=25 DRONE/NONE leben=6142.533368942415 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=d6331bbd0b106e3f
+druckstufe=5 zyklus=2 raum=14 abzweig=0 art=COMBAT | raum_gesamt=62 eskalation=44 hordengrenze=1600 schwarm_wartend=2893 | erste_welle=24 DRONE/NONE leben=6708.036441003782 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=4e3a4c96d2edc2b6
+druckstufe=5 zyklus=2 raum=15 abzweig=0 art=COMBAT | raum_gesamt=63 eskalation=45 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 WELDER/NONE leben=16155.470346339818 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=ja welle=1ac3c8c37f878c39
+druckstufe=5 zyklus=2 raum=16 abzweig=0 art=BOSS | raum_gesamt=64 eskalation=46 hordengrenze=1600 schwarm_wartend=69 | erste_welle=1 BROOD/NONE leben=1167824.988950843 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=58ec4c7435796a2f
+druckstufe=5 zyklus=2 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=65 eskalation=47 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=2 raum=18 abzweig=0 art=COMBAT | raum_gesamt=66 eskalation=48 hordengrenze=1600 schwarm_wartend=2479 | erste_welle=25 SEEKER/VOLATILE leben=23795.685349925716 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=0c666fabcb9f39ef
+druckstufe=5 zyklus=2 raum=19 abzweig=0 art=COMBAT | raum_gesamt=67 eskalation=49 hordengrenze=1600 schwarm_wartend=3413 | erste_welle=23 ENFORCER/NONE leben=36644.53205876968 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=39f286b2c451dcb2
+druckstufe=5 zyklus=2 raum=20 abzweig=0 art=COMBAT | raum_gesamt=68 eskalation=50 hordengrenze=1600 schwarm_wartend=3522 | erste_welle=24 SCUTTLER/NONE leben=14653.387155384833 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=a438a796809b0554
+druckstufe=5 zyklus=2 raum=21 abzweig=0 art=COMBAT | raum_gesamt=69 eskalation=51 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=6 WELDER/NONE leben=27234.247758963007 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=e893459ea21aeee1
+druckstufe=5 zyklus=2 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=70 eskalation=52 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=2 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=71 eskalation=53 hordengrenze=1600 schwarm_wartend=84 | erste_welle=1 EMPRESS/NONE leben=1672834.9819556174 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=15ddb92a44c80b17
+druckstufe=0 zyklus=3 raum=00 abzweig=0 art=COMBAT | raum_gesamt=72 eskalation=54 hordengrenze=1600 schwarm_wartend=1325 | erste_welle=19 BOMBER/REGENERATING leben=3646.9419999999996 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=66066a9641e95dca
+druckstufe=0 zyklus=3 raum=01 abzweig=0 art=COMBAT | raum_gesamt=73 eskalation=55 hordengrenze=1600 schwarm_wartend=1364 | erste_welle=20 DRONE/VOLATILE leben=5196.039374999999 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=ad3d09d307aed916
+druckstufe=0 zyklus=3 raum=02 abzweig=0 art=COMBAT | raum_gesamt=74 eskalation=56 hordengrenze=1600 schwarm_wartend=1404 | erste_welle=21 WELDER/NONE leben=7344.574687499999 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=c39e6046adab3f4b
+druckstufe=0 zyklus=3 raum=03 abzweig=0 art=COMBAT | raum_gesamt=75 eskalation=57 hordengrenze=1600 schwarm_wartend=722 | erste_welle=22 DRONE/REGENERATING leben=6164.797616140624 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=648856a420275ccf
+druckstufe=0 zyklus=3 raum=04 abzweig=0 art=BOSS | raum_gesamt=76 eskalation=58 hordengrenze=1600 schwarm_wartend=17 | erste_welle=1 WARDEN/NONE leben=804915.6433422923 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=a8fc574ccbbfcd3f
+druckstufe=0 zyklus=3 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=77 eskalation=59 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=3 raum=06 abzweig=0 art=COMBAT | raum_gesamt=78 eskalation=60 hordengrenze=1600 schwarm_wartend=784 | erste_welle=25 BOMBER/NONE leben=3579.2248982521473 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=3250bb75b1ca2a6e
+druckstufe=0 zyklus=3 raum=07 abzweig=0 art=COMBAT | raum_gesamt=79 eskalation=61 hordengrenze=1600 schwarm_wartend=1611 | erste_welle=21 ENFORCER/REGENERATING leben=30566.75270919345 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=84abebeab412269a
+druckstufe=0 zyklus=3 raum=08 abzweig=0 art=COMBAT | raum_gesamt=80 eskalation=62 hordengrenze=1600 schwarm_wartend=1654 | erste_welle=19 WELDER/NONE leben=12229.753319332796 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=4fb3c82b6c66bc20
+druckstufe=0 zyklus=3 raum=09 abzweig=0 art=COMBAT | raum_gesamt=81 eskalation=63 hordengrenze=1600 schwarm_wartend=1697 | erste_welle=20 SEEKER/NONE leben=8871.542600955032 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=8fb4c1c8d85a1d90
+druckstufe=0 zyklus=3 raum=10 abzweig=0 art=BOSS | raum_gesamt=82 eskalation=64 hordengrenze=1600 schwarm_wartend=22 | erste_welle=1 REACTOR/NONE leben=2302057.8736880054 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=f3fdc8facab37c2d
+druckstufe=0 zyklus=3 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=83 eskalation=65 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=3 raum=12 abzweig=0 art=COMBAT | raum_gesamt=84 eskalation=66 hordengrenze=1600 schwarm_wartend=641 | erste_welle=7 SENTINEL/VOLATILE leben=147539.1943549264 schild=0.0 groesse=1.45 breite=113.1 hoehe=179.79999999999998 gepanzert=nein welle=dbce5bb08e244364
+druckstufe=0 zyklus=3 raum=13 abzweig=0 art=COMBAT | raum_gesamt=85 eskalation=67 hordengrenze=1600 schwarm_wartend=1877 | erste_welle=26 DRONE/ARMORED leben=14355.951871772113 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=753348f3a8c85fe4
+druckstufe=0 zyklus=3 raum=14 abzweig=0 art=COMBAT | raum_gesamt=86 eskalation=68 hordengrenze=1600 schwarm_wartend=2885 | erste_welle=19 TURRET/SWIFT leben=27547.12063021586 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=289ba30ffeb1d561
+druckstufe=0 zyklus=3 raum=15 abzweig=0 art=COMBAT | raum_gesamt=87 eskalation=69 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=7 SHIELDBEARER/NONE leben=32298.661351665472 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=6d0029a71194342b
+druckstufe=0 zyklus=3 raum=16 abzweig=0 art=BOSS | raum_gesamt=88 eskalation=70 hordengrenze=1600 schwarm_wartend=27 | erste_welle=1 BROOD/NONE leben=6147933.068526704 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=efe80b4e6b75eade
+druckstufe=0 zyklus=3 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=89 eskalation=71 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=3 raum=18 abzweig=0 art=COMBAT | raum_gesamt=90 eskalation=72 hordengrenze=1600 schwarm_wartend=2114 | erste_welle=20 SEEKER/ARMORED leben=32050.438592376293 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=9f49b7f9b45d50d4
+druckstufe=0 zyklus=3 raum=19 abzweig=0 art=COMBAT | raum_gesamt=91 eskalation=73 hordengrenze=1600 schwarm_wartend=2164 | erste_welle=18 ENFORCER/NONE leben=49169.96314485147 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=9280e85b1a059052
+druckstufe=0 zyklus=3 raum=20 abzweig=0 art=COMBAT | raum_gesamt=92 eskalation=74 hordengrenze=1600 schwarm_wartend=2213 | erste_welle=18 SENTINEL/NONE leben=42295.64101252579 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=ja welle=e1258167ce942c93
+druckstufe=0 zyklus=3 raum=21 abzweig=0 art=COMBAT | raum_gesamt=93 eskalation=75 hordengrenze=1600 schwarm_wartend=792 | erste_welle=8 ENFORCER/REGENERATING leben=394699.32229986833 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=93bee0c3634d7a84
+druckstufe=0 zyklus=3 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=94 eskalation=76 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=3 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=95 eskalation=77 hordengrenze=1600 schwarm_wartend=32 | erste_welle=1 EMPRESS/NONE leben=8833236.301395621 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=e0d75bfba91b434a
+druckstufe=5 zyklus=3 raum=00 abzweig=0 art=COMBAT | raum_gesamt=72 eskalation=54 hordengrenze=1600 schwarm_wartend=3975 | erste_welle=22 JELLY/VOLATILE leben=10309.6245 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=48aa78352698239e
+druckstufe=5 zyklus=3 raum=01 abzweig=0 art=COMBAT | raum_gesamt=73 eskalation=55 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=20 SEEKER/ARMORED leben=13372.160156249998 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=cbd89de8e1e5748c
+druckstufe=5 zyklus=3 raum=02 abzweig=0 art=COMBAT | raum_gesamt=74 eskalation=56 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 DRONE/NONE leben=5826.695918749999 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=84b18dff5c0eafcf
+druckstufe=5 zyklus=3 raum=03 abzweig=0 art=COMBAT | raum_gesamt=75 eskalation=57 hordengrenze=1600 schwarm_wartend=2166 | erste_welle=28 BOMBER/NONE leben=4852.911618242187 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=7af3b3516430bb2a
+druckstufe=5 zyklus=3 raum=04 abzweig=0 art=BOSS | raum_gesamt=76 eskalation=58 hordengrenze=1600 schwarm_wartend=51 | erste_welle=1 WARDEN/NONE leben=1408602.3758490116 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=31259ea7e38fddb9
+druckstufe=5 zyklus=3 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=77 eskalation=59 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=3 raum=06 abzweig=0 art=COMBAT | raum_gesamt=78 eskalation=60 hordengrenze=1600 schwarm_wartend=1647 | erste_welle=8 WELDER/SWIFT leben=122863.77775730928 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=f9a8c8a294ad02c9
+druckstufe=5 zyklus=3 raum=07 abzweig=0 art=COMBAT | raum_gesamt=79 eskalation=61 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 SEEKER/NONE leben=13110.739519874642 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=9df59379b045d5cc
+druckstufe=5 zyklus=3 raum=08 abzweig=0 art=COMBAT | raum_gesamt=80 eskalation=62 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/SHIELDED leben=16493.860643340166 schild=5772.851225169057 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=a7b34562a9f9c442
+druckstufe=5 zyklus=3 raum=09 abzweig=0 art=COMBAT | raum_gesamt=81 eskalation=63 hordengrenze=1600 schwarm_wartend=2546 | erste_welle=24 EEL/NONE leben=18009.231479938713 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=ee79d96cb9c8d033
+druckstufe=5 zyklus=3 raum=10 abzweig=0 art=BOSS | raum_gesamt=82 eskalation=64 hordengrenze=1600 schwarm_wartend=66 | erste_welle=1 REACTOR/NONE leben=4028601.27895401 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=2098b447cd9cd5f1
+druckstufe=5 zyklus=3 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=83 eskalation=65 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=3 raum=12 abzweig=0 art=COMBAT | raum_gesamt=84 eskalation=66 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=7 SCUTTLER/SWIFT leben=29896.099908761407 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=f4adb5b963049865
+druckstufe=5 zyklus=3 raum=13 abzweig=0 art=COMBAT | raum_gesamt=85 eskalation=67 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=17 ENFORCER/NONE leben=52158.302648306984 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=ja welle=12dbc13e7ada83b0
+druckstufe=5 zyklus=3 raum=14 abzweig=0 art=COMBAT | raum_gesamt=86 eskalation=68 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=27 SEEKER/VOLATILE leben=40172.88425239814 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=fe00bb3690eac869
+druckstufe=5 zyklus=3 raum=15 abzweig=0 art=COMBAT | raum_gesamt=87 eskalation=69 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 BOMBER/NONE leben=13359.900831825264 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=f8c977cab7a90b1e
+druckstufe=5 zyklus=3 raum=16 abzweig=0 art=BOSS | raum_gesamt=88 eskalation=70 hordengrenze=1600 schwarm_wartend=81 | erste_welle=1 BROOD/NONE leben=1.075888286992173E7 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=3f5f622d6e3436d5
+druckstufe=5 zyklus=3 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=89 eskalation=71 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=3 raum=18 abzweig=0 art=COMBAT | raum_gesamt=90 eskalation=72 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 SENTINEL/NONE leben=62686.88724685364 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=b3e7056250a18008
+druckstufe=5 zyklus=3 raum=19 abzweig=0 art=COMBAT | raum_gesamt=91 eskalation=73 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 TURRET/VOLATILE leben=73140.32017796655 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=ja welle=68ceab52567cefc8
+druckstufe=5 zyklus=3 raum=20 abzweig=0 art=COMBAT | raum_gesamt=92 eskalation=74 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 TURRET/SWIFT leben=79471.28337616689 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=377ee7d7f81b6161
+druckstufe=5 zyklus=3 raum=21 abzweig=0 art=COMBAT | raum_gesamt=93 eskalation=75 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 BOMBER/REGENERATING leben=37414.20659300835 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=294914a39a260a17
+druckstufe=5 zyklus=3 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=94 eskalation=76 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=3 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=95 eskalation=77 hordengrenze=1600 schwarm_wartend=96 | erste_welle=1 EMPRESS/NONE leben=1.5458163527442338E7 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=21a152a9fac4ec66
+druckstufe=0 zyklus=6 raum=00 abzweig=0 art=COMBAT | raum_gesamt=144 eskalation=126 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 MINELAYER/NONE leben=38076.799999999996 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=941061e4b041b597
+druckstufe=0 zyklus=6 raum=01 abzweig=0 art=COMBAT | raum_gesamt=145 eskalation=127 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 DRONE/NONE leben=17515.490999999998 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=45d9836daf31a8bb
+druckstufe=0 zyklus=6 raum=02 abzweig=0 art=COMBAT | raum_gesamt=146 eskalation=128 hordengrenze=1600 schwarm_wartend=2863 | erste_welle=26 DRONE/ARMORED leben=32227.311909999997 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=2754bdc7a8d38884
+druckstufe=0 zyklus=6 raum=03 abzweig=0 art=COMBAT | raum_gesamt=147 eskalation=129 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 JELLY/NONE leben=25344.197930624996 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=4f06b96e64c70145
+druckstufe=0 zyklus=6 raum=04 abzweig=0 art=BOSS | raum_gesamt=148 eskalation=130 hordengrenze=1600 schwarm_wartend=29 | erste_welle=1 WARDEN/NONE leben=1.040116892321906E8 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=e690c64de6da944d
+druckstufe=0 zyklus=6 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=149 eskalation=131 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=6 raum=06 abzweig=0 art=COMBAT | raum_gesamt=150 eskalation=132 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=14 JELLY/SWIFT leben=54602.20551955327 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=79bad01234225483
+druckstufe=0 zyklus=6 raum=07 abzweig=0 art=COMBAT | raum_gesamt=151 eskalation=133 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 DRONE/VOLATILE leben=47829.53063849778 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=848f136545067371
+druckstufe=0 zyklus=6 raum=08 abzweig=0 art=COMBAT | raum_gesamt=152 eskalation=134 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 DRONE/NONE leben=30442.825056529437 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=e47463e32e5fc60a
+druckstufe=0 zyklus=6 raum=09 abzweig=0 art=COMBAT | raum_gesamt=153 eskalation=135 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 SCUTTLER/SWIFT leben=72464.79607206023 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=dffb97bcd63aff66
+druckstufe=0 zyklus=6 raum=10 abzweig=0 art=BOSS | raum_gesamt=154 eskalation=136 hordengrenze=1600 schwarm_wartend=34 | erste_welle=1 REACTOR/NONE leben=2.3675417423367888E8 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=83b3c93d6803a183
+druckstufe=0 zyklus=6 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=155 eskalation=137 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=6 raum=12 abzweig=0 art=COMBAT | raum_gesamt=156 eskalation=138 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 JELLY/ARMORED leben=87594.02236087652 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=afbf9eb7e5aa3222
+druckstufe=0 zyklus=6 raum=13 abzweig=0 art=COMBAT | raum_gesamt=157 eskalation=139 hordengrenze=1600 schwarm_wartend=2324 | erste_welle=13 WELDER/VOLATILE leben=676853.9001823155 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=53f56efd8c72b9df
+druckstufe=0 zyklus=6 raum=14 abzweig=0 art=COMBAT | raum_gesamt=158 eskalation=140 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 WELDER/SHIELDED leben=183048.53904301612 schild=64066.98866505564 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=ja welle=b56939882c1c2c03
+druckstufe=0 zyklus=6 raum=15 abzweig=0 art=COMBAT | raum_gesamt=159 eskalation=141 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 SCUTTLER/NONE leben=68331.84016540591 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=7666f3527969c1d4
+druckstufe=0 zyklus=6 raum=16 abzweig=0 art=BOSS | raum_gesamt=160 eskalation=142 hordengrenze=1600 schwarm_wartend=39 | erste_welle=1 BROOD/NONE leben=5.0635316446158063E8 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=f05400b07f8b258e
+druckstufe=0 zyklus=6 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=161 eskalation=143 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=6 raum=18 abzweig=0 art=COMBAT | raum_gesamt=162 eskalation=144 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=21 EEL/NONE leben=113983.45008929934 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=e93458ed00aaf382
+druckstufe=0 zyklus=6 raum=19 abzweig=0 art=COMBAT | raum_gesamt=163 eskalation=145 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 ENFORCER/NONE leben=255060.73750533393 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=399e1b99824942bc
+druckstufe=0 zyklus=6 raum=20 abzweig=0 art=COMBAT | raum_gesamt=164 eskalation=146 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 BOMBER/NONE leben=59767.94463654029 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=b8817276c91b13a5
+druckstufe=0 zyklus=6 raum=21 abzweig=0 art=COMBAT | raum_gesamt=165 eskalation=147 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=14 DRONE/NONE leben=84526.08175851402 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=7334a89f0b2e0adf
+druckstufe=0 zyklus=6 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=166 eskalation=148 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=6 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=167 eskalation=149 hordengrenze=1600 schwarm_wartend=44 | erste_welle=1 EMPRESS/NONE leben=5.729989963789742E8 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=0acfc1a430306e97
+druckstufe=5 zyklus=6 raum=00 abzweig=0 art=COMBAT | raum_gesamt=144 eskalation=126 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/NONE leben=36648.92 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=a8aa84b9e9c75576
+druckstufe=5 zyklus=6 raum=01 abzweig=0 art=COMBAT | raum_gesamt=145 eskalation=127 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=12 SEEKER/SHIELDED leben=76630.27312499999 schild=26820.595593749997 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=6838cf667d290cb9
+druckstufe=5 zyklus=6 raum=02 abzweig=0 art=COMBAT | raum_gesamt=146 eskalation=128 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SEEKER/NONE leben=48787.020625 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=137c98d0f82a3548
+druckstufe=5 zyklus=6 raum=03 abzweig=0 art=COMBAT | raum_gesamt=147 eskalation=129 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=12 EEL/REGENERATING leben=104122.41316498436 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=3f942455dbc7e0ec
+druckstufe=5 zyklus=6 raum=04 abzweig=0 art=BOSS | raum_gesamt=148 eskalation=130 hordengrenze=1600 schwarm_wartend=87 | erste_welle=1 WARDEN/NONE leben=1.820204561563335E8 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=24142e89681ebd78
+druckstufe=5 zyklus=6 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=149 eskalation=131 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=6 raum=06 abzweig=0 art=COMBAT | raum_gesamt=150 eskalation=132 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 SCUTTLER/NONE leben=58884.73144265549 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=113d8ea3c5ed0f5c
+druckstufe=5 zyklus=6 raum=07 abzweig=0 art=COMBAT | raum_gesamt=151 eskalation=133 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 SCUTTLER/SHIELDED leben=108319.81938718614 schild=37911.93678551515 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=f9615161872225ea
+druckstufe=5 zyklus=6 raum=08 abzweig=0 art=COMBAT | raum_gesamt=152 eskalation=134 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=13 DRONE/SHIELDED leben=90567.40454317507 schild=31698.59159011127 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=d3e8c7f921cbb043
+druckstufe=5 zyklus=6 raum=09 abzweig=0 art=COMBAT | raum_gesamt=153 eskalation=135 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=13 TURRET/NONE leben=101721.97309580649 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=1e43f557e1dffc8d
+druckstufe=5 zyklus=6 raum=10 abzweig=0 art=BOSS | raum_gesamt=154 eskalation=136 hordengrenze=1600 schwarm_wartend=102 | erste_welle=1 REACTOR/NONE leben=4.143198049089381E8 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=3b713f2e1bb6e7fb
+druckstufe=5 zyklus=6 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=155 eskalation=137 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=6 raum=12 abzweig=0 art=COMBAT | raum_gesamt=156 eskalation=138 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SEEKER/NONE leben=107345.61563832907 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=683d83c6399ec215
+druckstufe=5 zyklus=6 raum=13 abzweig=0 art=COMBAT | raum_gesamt=157 eskalation=139 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=13 SHIELDBEARER/REGENERATING leben=1737258.3438012763 schild=0.0 groesse=1.45 breite=121.8 hoehe=171.1 gepanzert=nein welle=07d55bec50887475
+druckstufe=5 zyklus=6 raum=14 abzweig=0 art=COMBAT | raum_gesamt=158 eskalation=140 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SENTINEL/SWIFT leben=405757.59487868566 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=ja welle=b0c647bd9a933e4e
+druckstufe=5 zyklus=6 raum=15 abzweig=0 art=COMBAT | raum_gesamt=159 eskalation=141 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SENTINEL/NONE leben=258185.64607951665 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=7a435fef5ae9cac6
+druckstufe=5 zyklus=6 raum=16 abzweig=0 art=BOSS | raum_gesamt=160 eskalation=142 hordengrenze=1600 schwarm_wartend=117 | erste_welle=1 BROOD/NONE leben=8.861180378077661E8 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=631d1c4f6cf6c890
+druckstufe=5 zyklus=6 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=161 eskalation=143 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=6 raum=18 abzweig=0 art=COMBAT | raum_gesamt=162 eskalation=144 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 ENFORCER/SHIELDED leben=701587.7876186182 schild=245555.72566651637 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=40c895c9a45b64ee
+druckstufe=5 zyklus=6 raum=19 abzweig=0 art=COMBAT | raum_gesamt=163 eskalation=145 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=14 WELDER/ARMORED leben=1897014.2351959206 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=0a744d6cf793c936
+druckstufe=5 zyklus=6 raum=20 abzweig=0 art=COMBAT | raum_gesamt=164 eskalation=146 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SEEKER/NONE leben=201142.12137297215 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=37ceb32330d78ae7
+druckstufe=5 zyklus=6 raum=21 abzweig=0 art=COMBAT | raum_gesamt=165 eskalation=147 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/VOLATILE leben=325425.4147702789 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=e72049e37adc7064
+druckstufe=5 zyklus=6 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=166 eskalation=148 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=6 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=167 eskalation=149 hordengrenze=1600 schwarm_wartend=132 | erste_welle=1 EMPRESS/NONE leben=1.0027482436632048E9 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=aee59e99d4b54860
+druckstufe=0 zyklus=7 raum=00 abzweig=0 art=COMBAT | raum_gesamt=168 eskalation=150 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=20 ENFORCER/NONE leben=85986.0 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=a09877f9e97874b0
+druckstufe=0 zyklus=7 raum=01 abzweig=0 art=COMBAT | raum_gesamt=169 eskalation=151 hordengrenze=1600 schwarm_wartend=2700 | erste_welle=14 ENFORCER/ARMORED leben=632255.058 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=fc4aad1dcb751cdf
+druckstufe=0 zyklus=7 raum=02 abzweig=0 art=COMBAT | raum_gesamt=170 eskalation=152 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 JELLY/SWIFT leben=59819.2778925 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=5fe6cad2d6234e89
+druckstufe=0 zyklus=7 raum=03 abzweig=0 art=COMBAT | raum_gesamt=171 eskalation=153 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=21 BOMBER/NONE leben=23552.79341390625 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=4a0f9c1cfc873d17
+druckstufe=0 zyklus=7 raum=04 abzweig=0 art=BOSS | raum_gesamt=172 eskalation=154 hordengrenze=1600 schwarm_wartend=33 | erste_welle=1 WARDEN/NONE leben=2.8998163776861537E8 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=9bed87b7c2abc0db
+druckstufe=0 zyklus=7 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=173 eskalation=155 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=7 raum=06 abzweig=0 art=COMBAT | raum_gesamt=174 eskalation=156 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 SCUTTLER/NONE leben=50374.843366183355 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=ddf410896ba6b1ae
+druckstufe=0 zyklus=7 raum=07 abzweig=0 art=COMBAT | raum_gesamt=175 eskalation=157 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 WELDER/NONE leben=92830.64296391275 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=277cff626803a43b
+druckstufe=0 zyklus=7 raum=08 abzweig=0 art=COMBAT | raum_gesamt=176 eskalation=158 hordengrenze=1600 schwarm_wartend=2932 | erste_welle=14 ENFORCER/VOLATILE leben=1091881.365078273 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=30d801298d32e0b4
+druckstufe=0 zyklus=7 raum=09 abzweig=0 art=COMBAT | raum_gesamt=177 eskalation=159 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=29 DRONE/ARMORED leben=83609.3075486464 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=e522500c1237eae2
+druckstufe=0 zyklus=7 raum=10 abzweig=0 art=BOSS | raum_gesamt=178 eskalation=160 hordengrenze=1600 schwarm_wartend=38 | erste_welle=1 REACTOR/NONE leben=6.372796973005046E8 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=5ae0b539a17f1492
+druckstufe=0 zyklus=7 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=179 eskalation=161 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=7 raum=12 abzweig=0 art=COMBAT | raum_gesamt=180 eskalation=162 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 DRONE/SHIELDED leben=105608.37894371345 schild=36962.93263029971 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=ja welle=7a97e1a0630b9ac2
+druckstufe=0 zyklus=7 raum=13 abzweig=0 art=COMBAT | raum_gesamt=181 eskalation=163 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 TURRET/NONE leben=118497.70912032033 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=a4e8c9168764ad10
+druckstufe=0 zyklus=7 raum=14 abzweig=0 art=COMBAT | raum_gesamt=182 eskalation=164 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 WELDER/NONE leben=160101.41300546014 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=ja welle=8311af592b4b9e36
+druckstufe=0 zyklus=7 raum=15 abzweig=0 art=COMBAT | raum_gesamt=183 eskalation=165 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=16 TURRET/REGENERATING leben=235340.37595427604 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=a3c58b6202b27bc6
+druckstufe=0 zyklus=7 raum=16 abzweig=0 art=BOSS | raum_gesamt=184 eskalation=166 hordengrenze=1600 schwarm_wartend=43 | erste_welle=1 BROOD/NONE leben=1.3199089499626455E9 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=ea6cade4636484dc
+druckstufe=0 zyklus=7 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=185 eskalation=167 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=7 raum=18 abzweig=0 art=COMBAT | raum_gesamt=186 eskalation=168 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 EEL/NONE leben=168941.27921547694 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=182ea66fd6235097
+druckstufe=0 zyklus=7 raum=19 abzweig=0 art=COMBAT | raum_gesamt=187 eskalation=169 hordengrenze=1600 schwarm_wartend=3317 | erste_welle=16 WELDER/VOLATILE leben=1605426.3248668662 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=d8e406602af6259b
+druckstufe=0 zyklus=7 raum=20 abzweig=0 art=COMBAT | raum_gesamt=188 eskalation=170 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/SHIELDED leben=254461.48821126146 schild=89061.52087394151 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=741ed69522842834
+druckstufe=0 zyklus=7 raum=21 abzweig=0 art=COMBAT | raum_gesamt=189 eskalation=171 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/NONE leben=95583.30507609126 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=a08e640c8f689fab
+druckstufe=0 zyklus=7 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=190 eskalation=172 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=7 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=191 eskalation=173 hordengrenze=1600 schwarm_wartend=48 | erste_welle=1 EMPRESS/NONE leben=1.4435433168043356E9 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=7cdcd6c65a5c255a
+druckstufe=5 zyklus=7 raum=00 abzweig=0 art=COMBAT | raum_gesamt=168 eskalation=150 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 DRONE/NONE leben=42634.725000000006 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=e6345e4de92c2da3
+druckstufe=5 zyklus=7 raum=01 abzweig=0 art=COMBAT | raum_gesamt=169 eskalation=151 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 DRONE/REGENERATING leben=78373.28323125 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=1408123ff9c66b19
+druckstufe=5 zyklus=7 raum=02 abzweig=0 art=COMBAT | raum_gesamt=170 eskalation=152 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 SHIELDBEARER/VOLATILE leben=1096686.7613624998 schild=0.0 groesse=1.45 breite=121.8 hoehe=171.1 gepanzert=nein welle=f3f214f822a3991d
+druckstufe=5 zyklus=7 raum=03 abzweig=0 art=COMBAT | raum_gesamt=171 eskalation=153 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 JELLY/VOLATILE leben=113189.28988721482 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=ja welle=daa46267e0ec27ed
+druckstufe=5 zyklus=7 raum=04 abzweig=0 art=BOSS | raum_gesamt=172 eskalation=154 hordengrenze=1600 schwarm_wartend=99 | erste_welle=1 WARDEN/NONE leben=5.0746786609507686E8 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=8db7fee073046b38
+druckstufe=5 zyklus=7 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=173 eskalation=155 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=7 raum=06 abzweig=0 art=COMBAT | raum_gesamt=174 eskalation=156 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 TURRET/NONE leben=120212.69439657392 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=2d853f362fef49dd
+druckstufe=5 zyklus=7 raum=07 abzweig=0 art=COMBAT | raum_gesamt=175 eskalation=157 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 SCUTTLER/NONE leben=95306.12677628375 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=4495284b8a937ce8
+druckstufe=5 zyklus=7 raum=08 abzweig=0 art=COMBAT | raum_gesamt=176 eskalation=158 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 SHIELDBEARER/NONE leben=257582.30732545047 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=58c0e4ec16b5ee0d
+druckstufe=5 zyklus=7 raum=09 abzweig=0 art=COMBAT | raum_gesamt=177 eskalation=159 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 ENFORCER/VOLATILE leben=2065641.715907734 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=d4032fe5b5bf914b
+druckstufe=5 zyklus=7 raum=10 abzweig=0 art=BOSS | raum_gesamt=178 eskalation=160 hordengrenze=1600 schwarm_wartend=114 | erste_welle=1 REACTOR/NONE leben=1.1152394702758832E9 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=9a12861914ad828c
+druckstufe=5 zyklus=7 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=179 eskalation=161 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=7 raum=12 abzweig=0 art=COMBAT | raum_gesamt=180 eskalation=162 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 ENFORCER/REGENERATING leben=2609148.1856682147 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=d520d63ac03ffced
+druckstufe=5 zyklus=7 raum=13 abzweig=0 art=COMBAT | raum_gesamt=181 eskalation=163 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 BOMBER/VOLATILE leben=152763.2966742796 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=933b510455b1e3a4
+druckstufe=5 zyklus=7 raum=14 abzweig=0 art=COMBAT | raum_gesamt=182 eskalation=164 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=127013.78765099839 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=7fb21ebbcdd39fd4
+druckstufe=5 zyklus=7 raum=15 abzweig=0 art=COMBAT | raum_gesamt=183 eskalation=165 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 SHIELDBEARER/SHIELDED leben=3020201.491413209 schild=1057070.5219946231 groesse=1.45 breite=121.8 hoehe=171.1 gepanzert=nein welle=bf8e247e62da05cc
+druckstufe=5 zyklus=7 raum=16 abzweig=0 art=BOSS | raum_gesamt=184 eskalation=166 hordengrenze=1600 schwarm_wartend=129 | erste_welle=1 BROOD/NONE leben=2.3098406624346294E9 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=e22f00583f4127bf
+druckstufe=5 zyklus=7 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=185 eskalation=167 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=7 raum=18 abzweig=0 art=COMBAT | raum_gesamt=186 eskalation=168 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/NONE leben=132531.52076386553 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=e7b9dd6e2faa726a
+druckstufe=5 zyklus=7 raum=19 abzweig=0 art=COMBAT | raum_gesamt=187 eskalation=169 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 JELLY/NONE leben=231370.2644661072 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=bb5fb54a16ceaa92
+druckstufe=5 zyklus=7 raum=20 abzweig=0 art=COMBAT | raum_gesamt=188 eskalation=170 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=16 ENFORCER/VOLATILE leben=4857901.138578629 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=6fad0fd82ff6eba3
+druckstufe=5 zyklus=7 raum=21 abzweig=0 art=COMBAT | raum_gesamt=189 eskalation=171 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 WELDER/SWIFT leben=820270.190196264 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=a1e39f3d90f7e143
+druckstufe=5 zyklus=7 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=190 eskalation=172 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=7 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=191 eskalation=173 hordengrenze=1600 schwarm_wartend=144 | erste_welle=1 EMPRESS/NONE leben=2.526200804407587E9 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=28d05413e1c11be7
+druckstufe=0 zyklus=16 raum=00 abzweig=0 art=COMBAT | raum_gesamt=384 eskalation=366 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 JELLY/REGENERATING leben=501874.884 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=d5aacea30a254e0c
+druckstufe=0 zyklus=16 raum=01 abzweig=0 art=COMBAT | raum_gesamt=385 eskalation=367 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 DRONE/SHIELDED leben=437882.12145000004 schild=153258.7425075 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=adc9d6437444e7d6
+druckstufe=0 zyklus=16 raum=02 abzweig=0 art=COMBAT | raum_gesamt=386 eskalation=368 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=277611.54105 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=e3c31b696560c4ad
+druckstufe=0 zyklus=16 raum=03 abzweig=0 art=COMBAT | raum_gesamt=387 eskalation=369 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 SHIELDBEARER/NONE leben=968005.0545515623 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=e5f482f9f68c4537
+druckstufe=0 zyklus=16 raum=04 abzweig=0 art=BOSS | raum_gesamt=388 eskalation=370 hordengrenze=1600 schwarm_wartend=69 | erste_welle=1 WARDEN/NONE leben=5.489648668955435E10 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=f36632bdb32a35a6
+druckstufe=0 zyklus=16 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=389 eskalation=371 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=16 raum=06 abzweig=0 art=COMBAT | raum_gesamt=390 eskalation=372 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 JELLY/VOLATILE leben=786583.8224578978 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=c6144349cf5c66c5
+druckstufe=0 zyklus=16 raum=07 abzweig=0 art=COMBAT | raum_gesamt=391 eskalation=373 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=19 SHIELDBEARER/NONE leben=1306033.843652427 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=ja welle=35995d31c24c2629
+druckstufe=0 zyklus=16 raum=08 abzweig=0 art=COMBAT | raum_gesamt=392 eskalation=374 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 DRONE/NONE leben=435063.6496017927 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=aa0d00d81edc88a5
+druckstufe=0 zyklus=16 raum=09 abzweig=0 art=COMBAT | raum_gesamt=393 eskalation=375 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 TURRET/NONE leben=827436.1102366135 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=833f43c49cf901f4
+druckstufe=0 zyklus=16 raum=10 abzweig=0 art=BOSS | raum_gesamt=394 eskalation=376 hordengrenze=1600 schwarm_wartend=74 | erste_welle=1 REACTOR/NONE leben=1.0874499597411967E11 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=38eda9c41b6b2fda
+druckstufe=0 zyklus=16 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=395 eskalation=377 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=16 raum=12 abzweig=0 art=COMBAT | raum_gesamt=396 eskalation=378 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=586912.6983346475 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=3ef1f69d1d61ce9d
+druckstufe=0 zyklus=16 raum=13 abzweig=0 art=COMBAT | raum_gesamt=397 eskalation=379 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=16 ENFORCER/REGENERATING leben=1.518039371657419E7 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=d669806ec1acf4fa
+druckstufe=0 zyklus=16 raum=14 abzweig=0 art=COMBAT | raum_gesamt=398 eskalation=380 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/VOLATILE leben=1499650.4235462805 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=ja welle=a3c67be7c1b1b726
+druckstufe=0 zyklus=16 raum=15 abzweig=0 art=COMBAT | raum_gesamt=399 eskalation=381 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 EEL/SWIFT leben=2130385.4981336566 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=d824a9e9d1ac434c
+druckstufe=0 zyklus=16 raum=16 abzweig=0 art=BOSS | raum_gesamt=400 eskalation=382 hordengrenze=1600 schwarm_wartend=79 | erste_welle=1 BROOD/NONE leben=2.0421597449832266E11 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=dea49545739345b1
+druckstufe=0 zyklus=16 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=401 eskalation=383 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=16 raum=18 abzweig=0 art=COMBAT | raum_gesamt=402 eskalation=384 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SHIELDBEARER/NONE leben=2974653.2808749727 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=103ba7eb3fde876c
+druckstufe=0 zyklus=16 raum=19 abzweig=0 art=COMBAT | raum_gesamt=403 eskalation=385 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 ENFORCER/VOLATILE leben=2.3780224403315205E7 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=355b3f8f6814fd54
+druckstufe=0 zyklus=16 raum=20 abzweig=0 art=COMBAT | raum_gesamt=404 eskalation=386 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=16 SENTINEL/ARMORED leben=2.028793208597855E7 schild=0.0 groesse=1.45 breite=113.1 hoehe=179.79999999999998 gepanzert=nein welle=3a31b4a41c1a732e
+druckstufe=0 zyklus=16 raum=21 abzweig=0 art=COMBAT | raum_gesamt=405 eskalation=387 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 SENTINEL/SHIELDED leben=5465811.259801581 schild=1913033.940930553 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=c0944994a72daa8e
+druckstufe=0 zyklus=16 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=406 eskalation=388 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=16 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=407 eskalation=389 hordengrenze=1600 schwarm_wartend=84 | erste_welle=1 EMPRESS/NONE leben=2.0058391107718924E11 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=b7abd86833fb2b0c
+druckstufe=5 zyklus=16 raum=00 abzweig=0 art=COMBAT | raum_gesamt=384 eskalation=366 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=20 JELLY/SHIELDED leben=878281.047 schild=307398.36645 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=828a0d84e83a8039
+druckstufe=5 zyklus=16 raum=01 abzweig=0 art=COMBAT | raum_gesamt=385 eskalation=367 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 SCUTTLER/NONE leben=583337.77425 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=3157c6c352278f3b
+druckstufe=5 zyklus=16 raum=02 abzweig=0 art=COMBAT | raum_gesamt=386 eskalation=368 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=485820.1968375 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=a8a72d0404a32f87
+druckstufe=5 zyklus=16 raum=03 abzweig=0 art=COMBAT | raum_gesamt=387 eskalation=369 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=30 SCUTTLER/NONE leben=677603.5381860936 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=8502d71728bb3b62
+druckstufe=5 zyklus=16 raum=04 abzweig=0 art=BOSS | raum_gesamt=388 eskalation=370 hordengrenze=1600 schwarm_wartend=207 | erste_welle=1 WARDEN/NONE leben=9.606885170672011E10 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=6619143da84f02de
+druckstufe=5 zyklus=16 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=389 eskalation=371 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=16 raum=06 abzweig=0 art=COMBAT | raum_gesamt=390 eskalation=372 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 JELLY/NONE leben=809718.640765483 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=4a11e4f64bab951d
+druckstufe=5 zyklus=16 raum=07 abzweig=0 art=COMBAT | raum_gesamt=391 eskalation=373 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=17 ENFORCER/REGENERATING leben=1.695469389759696E7 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=e409c31887bc6fe6
+druckstufe=5 zyklus=16 raum=08 abzweig=0 art=COMBAT | raum_gesamt=392 eskalation=374 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=18 ENFORCER/SHIELDED leben=1.827267328327529E7 schild=6395435.649146352 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=c443cbed7c87d87c
+druckstufe=5 zyklus=16 raum=09 abzweig=0 art=COMBAT | raum_gesamt=393 eskalation=375 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 BOMBER/SHIELDED leben=1066703.0521133677 schild=373346.0682396787 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=5359e137d2555abb
+druckstufe=5 zyklus=16 raum=10 abzweig=0 art=BOSS | raum_gesamt=394 eskalation=376 hordengrenze=1600 schwarm_wartend=222 | erste_welle=1 REACTOR/NONE leben=1.9030374295470944E11 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=f385f6785a1a43cb
+druckstufe=5 zyklus=16 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=395 eskalation=377 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=16 raum=12 abzweig=0 art=COMBAT | raum_gesamt=396 eskalation=378 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 TURRET/NONE leben=1812524.5095628821 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=b97840e39efef2ea
+druckstufe=5 zyklus=16 raum=13 abzweig=0 art=COMBAT | raum_gesamt=397 eskalation=379 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/SHIELDED leben=1881736.3044503422 schild=658607.7065576197 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=ja welle=127683cde5806bfa
+druckstufe=5 zyklus=16 raum=14 abzweig=0 art=COMBAT | raum_gesamt=398 eskalation=380 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 ENFORCER/NONE leben=4210248.515303729 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=ja welle=07985f25e1d58139
+druckstufe=5 zyklus=16 raum=15 abzweig=0 art=COMBAT | raum_gesamt=399 eskalation=381 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/SWIFT leben=2185481.6748095267 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=47c2392950cc085a
+druckstufe=5 zyklus=16 raum=16 abzweig=0 art=BOSS | raum_gesamt=400 eskalation=382 hordengrenze=1600 schwarm_wartend=237 | erste_welle=1 BROOD/NONE leben=3.573779553720647E11 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=a556dd56607b27cd
+druckstufe=5 zyklus=16 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=401 eskalation=383 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=16 raum=18 abzweig=0 art=COMBAT | raum_gesamt=402 eskalation=384 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/ARMORED leben=2091722.1025061738 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=f7655ad91e444b60
+druckstufe=5 zyklus=16 raum=19 abzweig=0 art=COMBAT | raum_gesamt=403 eskalation=385 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 SEEKER/NONE leben=2549962.788345687 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=a921f3cfab7998d7
+druckstufe=5 zyklus=16 raum=20 abzweig=0 art=COMBAT | raum_gesamt=404 eskalation=386 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/REGENERATING leben=4110975.7121588113 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=ja welle=975e42396f4b9a6a
+druckstufe=5 zyklus=16 raum=21 abzweig=0 art=COMBAT | raum_gesamt=405 eskalation=387 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=29 BOMBER/REGENERATING leben=2617835.9191681254 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=df768fdca3ad6f1a
+druckstufe=5 zyklus=16 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=406 eskalation=388 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=16 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=407 eskalation=389 hordengrenze=1600 schwarm_wartend=252 | erste_welle=1 EMPRESS/NONE leben=3.510218443850812E11 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=6d22bdb248f3cd14
+druckstufe=0 zyklus=17 raum=00 abzweig=0 art=COMBAT | raum_gesamt=408 eskalation=390 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 SHIELDBEARER/VOLATILE leben=1533400.0 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=d6b1481d16ae6222
+druckstufe=0 zyklus=17 raum=01 abzweig=0 art=COMBAT | raum_gesamt=409 eskalation=391 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=27 MINELAYER/VOLATILE leben=1201764.0 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=4d3fa7e492fdb6b2
+druckstufe=0 zyklus=17 raum=02 abzweig=0 art=COMBAT | raum_gesamt=410 eskalation=392 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/REGENERATING leben=550391.8300000001 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=6ee67a50dc2f2b46
+druckstufe=0 zyklus=17 raum=03 abzweig=0 art=COMBAT | raum_gesamt=411 eskalation=393 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=28 SCUTTLER/NONE leben=451500.37625 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=675b0f28e3e69ca1
+druckstufe=0 zyklus=17 raum=04 abzweig=0 art=BOSS | raum_gesamt=412 eskalation=394 hordengrenze=1600 schwarm_wartend=73 | erste_welle=1 WARDEN/NONE leben=7.840637879411441E10 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=1f7fd577529e11c3
+druckstufe=0 zyklus=17 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=413 eskalation=395 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=17 raum=06 abzweig=0 art=COMBAT | raum_gesamt=414 eskalation=396 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 DRONE/NONE leben=436569.13557156245 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=ja welle=55de51052265a2ea
+druckstufe=0 zyklus=17 raum=07 abzweig=0 art=COMBAT | raum_gesamt=415 eskalation=397 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 WELDER/REGENERATING leben=7056599.612320029 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=3b54fad70feceb94
+druckstufe=0 zyklus=17 raum=08 abzweig=0 art=COMBAT | raum_gesamt=416 eskalation=398 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=19 MINELAYER/NONE leben=1192789.9697356487 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=b764d15ecb6607e5
+druckstufe=0 zyklus=17 raum=09 abzweig=0 art=COMBAT | raum_gesamt=417 eskalation=399 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/REGENERATING leben=928641.387512882 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=cd250cf44c44bbfd
+druckstufe=0 zyklus=17 raum=10 abzweig=0 art=BOSS | raum_gesamt=418 eskalation=400 hordengrenze=1600 schwarm_wartend=78 | erste_welle=1 REACTOR/NONE leben=1.5465726461724466E11 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=42961ea8b1de17b9
+druckstufe=0 zyklus=17 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=419 eskalation=401 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=17 raum=12 abzweig=0 art=COMBAT | raum_gesamt=420 eskalation=402 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 SENTINEL/NONE leben=1909710.8824995232 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=ja welle=87735aca83a25fb0
+druckstufe=0 zyklus=17 raum=13 abzweig=0 art=COMBAT | raum_gesamt=421 eskalation=403 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=16 WELDER/REGENERATING leben=1.1047158227307152E7 schild=0.0 groesse=1.45 breite=116.0 hoehe=139.2 gepanzert=nein welle=54cda798025051c6
+druckstufe=0 zyklus=17 raum=14 abzweig=0 art=COMBAT | raum_gesamt=422 eskalation=404 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=29 TURRET/NONE leben=1400443.532194855 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=6898a7f66a4a59f3
+druckstufe=0 zyklus=17 raum=15 abzweig=0 art=COMBAT | raum_gesamt=423 eskalation=405 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=855115.5549619427 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=5b1a56ae7b0a4553
+druckstufe=0 zyklus=17 raum=16 abzweig=0 art=BOSS | raum_gesamt=424 eskalation=406 hordengrenze=1600 schwarm_wartend=83 | erste_welle=1 BROOD/NONE leben=2.8924362613869653E11 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=60bd678ae41af5af
+druckstufe=0 zyklus=17 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=425 eskalation=407 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=17 raum=18 abzweig=0 art=COMBAT | raum_gesamt=426 eskalation=408 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 SCUTTLER/NONE leben=1384454.852044615 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=67f5e26466af61fd
+druckstufe=0 zyklus=17 raum=19 abzweig=0 art=COMBAT | raum_gesamt=427 eskalation=409 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 MINELAYER/NONE leben=2712302.3211201164 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=59a384a96d61195c
+druckstufe=0 zyklus=17 raum=20 abzweig=0 art=COMBAT | raum_gesamt=428 eskalation=410 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=1242071.6617099156 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=86c10147b3413ad6
+druckstufe=0 zyklus=17 raum=21 abzweig=0 art=COMBAT | raum_gesamt=429 eskalation=411 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=1338332.2154924339 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=ja welle=ec5c02027f0a8a66
+druckstufe=0 zyklus=17 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=430 eskalation=412 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=17 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=431 eskalation=413 hordengrenze=1600 schwarm_wartend=88 | erste_welle=1 EMPRESS/NONE leben=2.827848144395919E11 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=8027331c793edd41
+druckstufe=5 zyklus=17 raum=00 abzweig=0 art=COMBAT | raum_gesamt=408 eskalation=390 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 SHIELDBEARER/SWIFT leben=2683450.0 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=26cf2575b0d4e1db
+druckstufe=5 zyklus=17 raum=01 abzweig=0 art=COMBAT | raum_gesamt=409 eskalation=391 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/REGENERATING leben=893811.975 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=0163f2200cc02e93
+druckstufe=5 zyklus=17 raum=02 abzweig=0 art=COMBAT | raum_gesamt=410 eskalation=392 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=30 BOMBER/ARMORED leben=736553.7725 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=9a8ffcebbca0fda6
+druckstufe=5 zyklus=17 raum=03 abzweig=0 art=COMBAT | raum_gesamt=411 eskalation=393 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=30 SENTINEL/ARMORED leben=2900120.3144921875 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=ded37fffc1ce76fd
+druckstufe=5 zyklus=17 raum=04 abzweig=0 art=BOSS | raum_gesamt=412 eskalation=394 hordengrenze=1600 schwarm_wartend=219 | erste_welle=1 WARDEN/NONE leben=1.3721116288970021E11 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=fa2e375e442eb3ff
+druckstufe=5 zyklus=17 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=413 eskalation=395 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=17 raum=06 abzweig=0 art=COMBAT | raum_gesamt=414 eskalation=396 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 EEL/NONE leben=1303287.2723680467 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=41df650a3ee98d2a
+druckstufe=5 zyklus=17 raum=07 abzweig=0 art=COMBAT | raum_gesamt=415 eskalation=397 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 TURRET/NONE leben=1452829.3319482412 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=8a5f54c506a872b7
+druckstufe=5 zyklus=17 raum=08 abzweig=0 art=COMBAT | raum_gesamt=416 eskalation=398 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 SHIELDBEARER/ARMORED leben=1.951702587979955E7 schild=0.0 groesse=1.45 breite=121.8 hoehe=171.1 gepanzert=nein welle=39a25008e5438855
+druckstufe=5 zyklus=17 raum=09 abzweig=0 art=COMBAT | raum_gesamt=417 eskalation=399 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=955954.3694985551 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=78dbecee3f69cf12
+druckstufe=5 zyklus=17 raum=10 abzweig=0 art=BOSS | raum_gesamt=418 eskalation=400 hordengrenze=1600 schwarm_wartend=234 | erste_welle=1 REACTOR/NONE leben=2.706502130801781E11 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=3cef26cc84aa36cb
+druckstufe=5 zyklus=17 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=419 eskalation=401 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=17 raum=12 abzweig=0 art=COMBAT | raum_gesamt=420 eskalation=402 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=31 SCUTTLER/NONE leben=1547870.925815403 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=3036936ae0929059
+druckstufe=5 zyklus=17 raum=13 abzweig=0 art=COMBAT | raum_gesamt=421 eskalation=403 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 MINELAYER/SWIFT leben=5155340.506076671 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=cdae6c3196d16c5b
+druckstufe=5 zyklus=17 raum=14 abzweig=0 art=COMBAT | raum_gesamt=422 eskalation=404 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 JELLY/NONE leben=1715543.3269386971 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=1aaebe99bff09bfb
+druckstufe=5 zyklus=17 raum=15 abzweig=0 art=COMBAT | raum_gesamt=423 eskalation=405 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 SHIELDBEARER/NONE leben=4841463.068534528 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=bf6f30bd2cf9e3f4
+druckstufe=5 zyklus=17 raum=16 abzweig=0 art=BOSS | raum_gesamt=424 eskalation=406 hordengrenze=1600 schwarm_wartend=249 | erste_welle=1 BROOD/NONE leben=5.061763457427189E11 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=9746a5035bd9a2ee
+druckstufe=5 zyklus=17 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=425 eskalation=407 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=17 raum=18 abzweig=0 art=COMBAT | raum_gesamt=426 eskalation=408 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SHIELDBEARER/NONE leben=6056989.977695191 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=31fe1f71a29fb06b
+druckstufe=5 zyklus=17 raum=19 abzweig=0 art=COMBAT | raum_gesamt=427 eskalation=409 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 EEL/REGENERATING leben=5850097.06886595 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=c643119a20a8278d
+druckstufe=5 zyklus=17 raum=20 abzweig=0 art=COMBAT | raum_gesamt=428 eskalation=410 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/ARMORED leben=2825713.0303900577 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=ee398f687d306142
+druckstufe=5 zyklus=17 raum=21 abzweig=0 art=COMBAT | raum_gesamt=429 eskalation=411 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=31 SENTINEL/NONE leben=6544050.9066357985 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=da902310c0b0ea0c
+druckstufe=5 zyklus=17 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=430 eskalation=412 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=17 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=431 eskalation=413 hordengrenze=1600 schwarm_wartend=264 | erste_welle=1 EMPRESS/NONE leben=4.948734252692859E11 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=a7163f87da820a9e
+druckstufe=0 zyklus=99 raum=00 abzweig=0 art=COMBAT | raum_gesamt=2376 eskalation=2358 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 WELDER/NONE leben=3567000.0 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=386c5ec7f1ad81fb
+druckstufe=0 zyklus=99 raum=01 abzweig=0 art=COMBAT | raum_gesamt=2377 eskalation=2359 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=20 WELDER/NONE leben=3836137.5 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=fcb7eb5b651d05c4
+druckstufe=0 zyklus=99 raum=02 abzweig=0 art=COMBAT | raum_gesamt=2378 eskalation=2360 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=21 MINELAYER/NONE leben=4400619.999999999 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=314ce4d8eb30da4c
+druckstufe=0 zyklus=99 raum=03 abzweig=0 art=COMBAT | raum_gesamt=2379 eskalation=2361 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/NONE leben=1538112.606875 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=f957379bc618b4b6
+druckstufe=0 zyklus=99 raum=04 abzweig=0 art=BOSS | raum_gesamt=2380 eskalation=2362 hordengrenze=1600 schwarm_wartend=401 | erste_welle=1 WARDEN/NONE leben=1.1652575349500698E14 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=3a65f1c7bf332f14
+druckstufe=0 zyklus=99 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=2381 eskalation=2363 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=99 raum=06 abzweig=0 art=COMBAT | raum_gesamt=2382 eskalation=2364 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=21 WELDER/REGENERATING leben=9382038.634638865 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=3651ef146a16cc4f
+druckstufe=0 zyklus=99 raum=07 abzweig=0 art=COMBAT | raum_gesamt=2383 eskalation=2365 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=15 SHIELDBEARER/SHIELDED leben=5.919420969759103E7 schild=2.071797339415686E7 groesse=1.45 breite=121.8 hoehe=171.1 gepanzert=nein welle=40f30a82258c3d25
+druckstufe=0 zyklus=99 raum=08 abzweig=0 art=COMBAT | raum_gesamt=2384 eskalation=2366 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=2893657.1024173074 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=ce918717413cec1b
+druckstufe=0 zyklus=99 raum=09 abzweig=0 art=COMBAT | raum_gesamt=2385 eskalation=2367 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 ENFORCER/ARMORED leben=1.8671910644334543E7 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=c900042bf0a6beef
+druckstufe=0 zyklus=99 raum=10 abzweig=0 art=BOSS | raum_gesamt=2386 eskalation=2368 hordengrenze=1600 schwarm_wartend=406 | erste_welle=1 REACTOR/NONE leben=2.1801736019874928E14 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=ed5071462cffdb2d
+druckstufe=0 zyklus=99 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=2387 eskalation=2369 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=99 raum=12 abzweig=0 art=COMBAT | raum_gesamt=2388 eskalation=2370 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/SHIELDED leben=5032128.665639427 schild=1761245.0329737992 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=55b8bf58632ffb77
+druckstufe=0 zyklus=99 raum=13 abzweig=0 art=COMBAT | raum_gesamt=2389 eskalation=2371 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 SENTINEL/NONE leben=1.1631700530949257E7 schild=0.0 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=7c0c3311f8c33b09
+druckstufe=0 zyklus=99 raum=14 abzweig=0 art=COMBAT | raum_gesamt=2390 eskalation=2372 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=22 BOMBER/SWIFT leben=5820120.010308416 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=d00422a33c477d39
+druckstufe=0 zyklus=99 raum=15 abzweig=0 art=COMBAT | raum_gesamt=2391 eskalation=2373 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=23 TURRET/NONE leben=8496712.206327733 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=dc4302e102091cb0
+druckstufe=0 zyklus=99 raum=16 abzweig=0 art=BOSS | raum_gesamt=2392 eskalation=2374 hordengrenze=1600 schwarm_wartend=411 | erste_welle=1 BROOD/NONE leben=3.8712305699649106E14 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=e52950f4d4d75126
+druckstufe=0 zyklus=99 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=2393 eskalation=2375 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=99 raum=18 abzweig=0 art=COMBAT | raum_gesamt=2394 eskalation=2376 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 JELLY/NONE leben=7398070.341490744 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=9b5b986763b4f268
+druckstufe=0 zyklus=99 raum=19 abzweig=0 art=COMBAT | raum_gesamt=2395 eskalation=2377 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=24 JELLY/REGENERATING leben=1.352561627593121E7 schild=0.0 groesse=1.0 breite=64.0 hoehe=72.0 gepanzert=nein welle=c3196be4d5dc8a36
+druckstufe=0 zyklus=99 raum=20 abzweig=0 art=COMBAT | raum_gesamt=2396 eskalation=2378 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 EEL/ARMORED leben=2.0087476162472315E7 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=f926c6acd25513db
+druckstufe=0 zyklus=99 raum=21 abzweig=0 art=COMBAT | raum_gesamt=2397 eskalation=2379 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=7449324.791105218 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=6ae499b4ca7e3456
+druckstufe=0 zyklus=99 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=2398 eskalation=2380 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=0 zyklus=99 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=2399 eskalation=2381 hordengrenze=1600 schwarm_wartend=416 | erste_welle=1 EMPRESS/NONE leben=3.566614699885896E14 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=c94c2418b7cf0b77
+druckstufe=5 zyklus=99 raum=00 abzweig=0 art=COMBAT | raum_gesamt=2376 eskalation=2358 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 EEL/NONE leben=4827340.0 schild=0.0 groesse=1.0 breite=120.0 hoehe=46.0 gepanzert=nein welle=76a212b1d64fd300
+druckstufe=5 zyklus=99 raum=01 abzweig=0 art=COMBAT | raum_gesamt=2377 eskalation=2359 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SHIELDBEARER/NONE leben=9846086.25 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=ja welle=795b8f53937c56f7
+druckstufe=5 zyklus=99 raum=02 abzweig=0 art=COMBAT | raum_gesamt=2378 eskalation=2360 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/SHIELDED leben=5564033.912499999 schild=1947411.8693749993 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=99c2a954040edcd9
+druckstufe=5 zyklus=99 raum=03 abzweig=0 art=COMBAT | raum_gesamt=2379 eskalation=2361 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/VOLATILE leben=5983849.622515624 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=2a489b49e77d6ce4
+druckstufe=5 zyklus=99 raum=04 abzweig=0 art=BOSS | raum_gesamt=2380 eskalation=2362 hordengrenze=1600 schwarm_wartend=1203 | erste_welle=1 WARDEN/NONE leben=2.039200686162622E14 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=529c9ad7b743f4f6
+druckstufe=5 zyklus=99 raum=05 abzweig=0 art=WORKSHOP | raum_gesamt=2381 eskalation=2363 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=99 raum=06 abzweig=0 art=COMBAT | raum_gesamt=2382 eskalation=2364 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 WELDER/NONE leben=9657980.947422361 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=ja welle=c4aab8250dc57960
+druckstufe=5 zyklus=99 raum=07 abzweig=0 art=COMBAT | raum_gesamt=2383 eskalation=2365 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/REGENERATING leben=8004671.538651513 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=ja welle=05afc556597d8770
+druckstufe=5 zyklus=99 raum=08 abzweig=0 art=COMBAT | raum_gesamt=2384 eskalation=2366 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/VOLATILE leben=8608629.879691489 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=0ee7d9e7d4b98e00
+druckstufe=5 zyklus=99 raum=09 abzweig=0 art=COMBAT | raum_gesamt=2385 eskalation=2367 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=5445973.937930909 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=504a2e0cb834e0fd
+druckstufe=5 zyklus=99 raum=10 abzweig=0 art=BOSS | raum_gesamt=2386 eskalation=2368 hordengrenze=1600 schwarm_wartend=1218 | erste_welle=1 REACTOR/NONE leben=3.8153038034781125E14 schild=0.0 groesse=1.0 breite=170.0 hoehe=180.0 gepanzert=nein welle=1f68759493aa6e8d
+druckstufe=5 zyklus=99 raum=11 abzweig=0 art=WORKSHOP | raum_gesamt=2387 eskalation=2369 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=99 raum=12 abzweig=0 art=COMBAT | raum_gesamt=2388 eskalation=2370 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/NONE leben=8766377.992177282 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=f6ddef1781a55ad0
+druckstufe=5 zyklus=99 raum=13 abzweig=0 art=COMBAT | raum_gesamt=2389 eskalation=2371 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 TURRET/NONE leben=1.2856090060522864E7 schild=0.0 groesse=1.0 breite=70.0 hoehe=56.0 gepanzert=nein welle=ae31ef890ab8c117
+druckstufe=5 zyklus=99 raum=14 abzweig=0 art=COMBAT | raum_gesamt=2390 eskalation=2372 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=25 WELDER/NONE leben=1.728259618445655E7 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=90e14a608b59a479
+druckstufe=5 zyklus=99 raum=15 abzweig=0 art=COMBAT | raum_gesamt=2391 eskalation=2373 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 BOMBER/NONE leben=6443340.08979853 schild=0.0 groesse=1.0 breite=50.0 hoehe=50.0 gepanzert=nein welle=bc29883731be53db
+druckstufe=5 zyklus=99 raum=16 abzweig=0 art=BOSS | raum_gesamt=2392 eskalation=2374 hordengrenze=1600 schwarm_wartend=1233 | erste_welle=1 BROOD/NONE leben=6.774653497438592E14 schild=0.0 groesse=1.0 breite=200.0 hoehe=150.0 gepanzert=nein welle=0a16dee0d944a6ad
+druckstufe=5 zyklus=99 raum=17 abzweig=0 art=WORKSHOP | raum_gesamt=2393 eskalation=2375 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=99 raum=18 abzweig=0 art=COMBAT | raum_gesamt=2394 eskalation=2376 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 SCUTTLER/VOLATILE leben=2.3057319230979487E7 schild=0.0 groesse=1.0 breite=62.0 hoehe=58.0 gepanzert=nein welle=a18f914874e94377
+druckstufe=5 zyklus=99 raum=19 abzweig=0 art=COMBAT | raum_gesamt=2395 eskalation=2377 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 DRONE/NONE leben=1.1271346896609342E7 schild=0.0 groesse=1.0 breite=56.0 hoehe=52.0 gepanzert=nein welle=f12b13ae661d9593
+druckstufe=5 zyklus=99 raum=20 abzweig=0 art=COMBAT | raum_gesamt=2396 eskalation=2378 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 MINELAYER/NONE leben=2.852177142744548E7 schild=0.0 groesse=1.0 breite=96.0 hoehe=78.0 gepanzert=nein welle=c364602c6d672869
+druckstufe=5 zyklus=99 raum=21 abzweig=0 art=COMBAT | raum_gesamt=2397 eskalation=2379 hordengrenze=1600 schwarm_wartend=4000 | erste_welle=26 ENFORCER/SWIFT leben=7.821791030660479E7 schild=0.0 groesse=1.0 breite=70.0 hoehe=128.0 gepanzert=nein welle=9d1d61613956fac3
+druckstufe=5 zyklus=99 raum=22 abzweig=0 art=WORKSHOP | raum_gesamt=2398 eskalation=2380 hordengrenze=1600 schwarm_wartend=0 | erste_welle=0
+druckstufe=5 zyklus=99 raum=23 abzweig=0 art=BRIDGE | raum_gesamt=2399 eskalation=2381 hordengrenze=1600 schwarm_wartend=1248 | erste_welle=1 EMPRESS/NONE leben=6.241575724800319E14 schild=0.0 groesse=1.0 breite=150.0 hoehe=170.0 gepanzert=nein welle=36b678b4aabe5055
+== erste sekunden: schwarmleben und erster treffer
+druckstufe=0 zyklus=0 raum=00 abzweig=0 art=COMBAT | schwarm: MITE leben=10.0 schritt=72 | treffer: betrag=10.0 schritt=594
+druckstufe=0 zyklus=0 raum=01 abzweig=0 art=COMBAT | schwarm: MITE leben=10.75 schritt=72 | treffer: betrag=10.45 schritt=331
+druckstufe=0 zyklus=0 raum=02 abzweig=0 art=COMBAT | schwarm: MITE leben=11.556249999999999 schritt=72 | treffer: betrag=7.644174999999999 schritt=363
+druckstufe=0 zyklus=0 raum=03 abzweig=0 art=COMBAT | schwarm: MITE leben=12.422968749999999 schritt=72 | treffer: betrag=7.988162874999999 schritt=363
+druckstufe=0 zyklus=0 raum=04 abzweig=0 art=BOSS | schwarm: - | treffer: betrag=23.850372012499996 schritt=550
+druckstufe=0 zyklus=0 raum=05 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=0 raum=06 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=18.519618307617183 schritt=72 | treffer: betrag=10.41808099878012 schritt=276
+druckstufe=0 zyklus=0 raum=07 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=19.908589680688472 schritt=72 | treffer: betrag=8.165170982793919 schritt=375
+druckstufe=0 zyklus=0 raum=08 abzweig=0 art=COMBAT | schwarm: FUSE leben=16.05130043005508 schritt=72 | treffer: betrag=18.4873079668759 schritt=270
+druckstufe=0 zyklus=0 raum=09 abzweig=0 art=COMBAT | schwarm: MITE leben=19.17238662478801 schritt=72 | treffer: betrag=10.402665982899782 schritt=427
+druckstufe=0 zyklus=0 raum=10 abzweig=0 art=BOSS | schwarm: SPITTER leben=28.854441870305955 schritt=72 | treffer: betrag=9.317816530397376 schritt=270
+druckstufe=0 zyklus=0 raum=11 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=0 raum=12 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=19.054236792212752 schritt=72 | treffer: betrag=10.175288596607192 schritt=297
+druckstufe=0 zyklus=0 raum=13 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=20.483304551628706 schritt=72 | treffer: betrag=10.633176583454517 schritt=312
+druckstufe=0 zyklus=0 raum=14 abzweig=0 art=COMBAT | schwarm: SPITTER leben=38.5342166877515 schritt=72 | treffer: betrag=11.11166952970997 schritt=510
+druckstufe=0 zyklus=0 raum=15 abzweig=0 art=COMBAT | schwarm: SPITTER leben=41.42428293933286 schritt=72 | treffer: betrag=11.611694658546917 schritt=264
+druckstufe=0 zyklus=0 raum=16 abzweig=0 art=BOSS | schwarm: MITE leben=31.80793154270202 schritt=72 | treffer: betrag=12.134220918181528 schritt=405
+druckstufe=0 zyklus=0 raum=17 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=0 raum=18 abzweig=0 art=COMBAT | schwarm: SPITTER leben=51.461257244649026 schritt=72 | treffer: betrag=13.25087259817718 schritt=266
+druckstufe=0 zyklus=0 raum=19 abzweig=0 art=COMBAT | schwarm: FUSE leben=36.096855628543494 schritt=72 | treffer: betrag=30.602227721860288 schritt=260
+druckstufe=0 zyklus=0 raum=20 abzweig=0 art=COMBAT | schwarm: FUSE leben=39.37757969921655 schritt=72 | treffer: betrag=32.60637361580173 schritt=418
+druckstufe=0 zyklus=0 raum=21 abzweig=0 art=COMBAT | schwarm: CRAB leben=143.15789189193325 schritt=72 | treffer: betrag=18.70018937718676 schritt=346
+druckstufe=0 zyklus=0 raum=22 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=0 raum=23 abzweig=0 art=BRIDGE | schwarm: MITE leben=56.72874058339282 schritt=72 | treffer: betrag=21.19168088215529 schritt=269
+druckstufe=5 zyklus=0 raum=00 abzweig=0 art=COMBAT | schwarm: MITE leben=17.5 schritt=72 | treffer: betrag=15.0 schritt=594
+druckstufe=5 zyklus=0 raum=01 abzweig=0 art=COMBAT | schwarm: MITE leben=18.8125 schritt=72 | treffer: betrag=10.9725 schritt=351
+druckstufe=5 zyklus=0 raum=02 abzweig=0 art=COMBAT | schwarm: MITE leben=20.223437499999996 schritt=72 | treffer: betrag=11.4662625 schritt=267
+druckstufe=5 zyklus=0 raum=03 abzweig=0 art=COMBAT | schwarm: MITE leben=21.7401953125 schritt=72 | treffer: betrag=15.405742687499998 schritt=327
+druckstufe=5 zyklus=0 raum=04 abzweig=0 art=BOSS | schwarm: - | treffer: betrag=35.77555801874999 schritt=550
+druckstufe=5 zyklus=0 raum=05 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=0 raum=06 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=32.40933203833007 schritt=72 | treffer: betrag=15.62712149817018 schritt=280
+druckstufe=5 zyklus=0 raum=07 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=34.84003194120482 schritt=72 | treffer: betrag=26.536805694080236 schritt=316
+druckstufe=5 zyklus=0 raum=08 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=37.453034336795184 schritt=72 | treffer: betrag=14.93205643478438 schritt=366
+druckstufe=5 zyklus=0 raum=09 abzweig=0 art=COMBAT | schwarm: MITE leben=33.551676593379014 schritt=72 | treffer: betrag=17.833141684971054 schritt=326
+druckstufe=5 zyklus=0 raum=10 abzweig=0 art=BOSS | schwarm: FUSE leben=32.4612471040942 schritt=72 | treffer: betrag=30.282903723791474 schritt=265
+druckstufe=5 zyklus=0 raum=11 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=0 raum=12 abzweig=0 art=COMBAT | schwarm: MITE leben=41.6811429829654 schritt=72 | treffer: betrag=22.89439934236618 schritt=441
+druckstufe=5 zyklus=0 raum=13 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=35.84578296535024 schritt=72 | treffer: betrag=15.949764875181776 schritt=305
+druckstufe=5 zyklus=0 raum=14 abzweig=0 art=COMBAT | schwarm: MITE leben=48.16777085968938 schritt=72 | treffer: betrag=19.445421676992446 schritt=282
+druckstufe=5 zyklus=0 raum=15 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=41.42428293933286 schritt=72 | treffer: betrag=26.126312981730564 schritt=306
+druckstufe=5 zyklus=0 raum=16 abzweig=0 art=BOSS | schwarm: SPITTER leben=77.92943227961995 schritt=72 | treffer: betrag=12.134220918181528 schritt=452
+druckstufe=5 zyklus=0 raum=17 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=0 raum=18 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=77.19188586697354 schritt=72 | treffer: betrag=26.50174519635436 schritt=269
+druckstufe=5 zyklus=0 raum=19 abzweig=0 art=COMBAT | schwarm: SPITTER leben=98.2636625443684 schritt=72 | treffer: betrag=21.186157653595586 schritt=268
+druckstufe=5 zyklus=0 raum=20 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=91.88101929817194 schritt=72 | treffer: betrag=48.909560423702594 schritt=350
+druckstufe=5 zyklus=0 raum=21 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=100.21052432435329 schritt=72 | treffer: betrag=28.05028406578014 schritt=272
+druckstufe=5 zyklus=0 raum=22 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=0 raum=23 abzweig=0 art=BRIDGE | schwarm: NANODRONE leben=119.13035522512493 schritt=72 | treffer: betrag=36.3285957979805 schritt=252
+druckstufe=0 zyklus=1 raum=00 abzweig=0 art=COMBAT | schwarm: SPITTER leben=86.98200000000001 schritt=72 | treffer: betrag=14.112000000000004 schritt=263
+druckstufe=0 zyklus=1 raum=01 abzweig=0 art=COMBAT | schwarm: MITE leben=33.854437499999996 schritt=72 | treffer: betrag=15.010380000000001 schritt=206
+druckstufe=0 zyklus=1 raum=02 abzweig=0 art=COMBAT | schwarm: FUSE leben=66.39759000000001 schritt=72 | treffer: betrag=20.521333799999994 schritt=611
+druckstufe=0 zyklus=1 raum=03 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=64.2963170625 schritt=72 | treffer: betrag=21.814531645499997 schritt=361
+druckstufe=0 zyklus=1 raum=04 abzweig=0 art=BOSS | schwarm: GLOWFISH leben=70.03200173437499 schritt=72 | treffer: betrag=18.030881241449997 schritt=360
+druckstufe=0 zyklus=1 raum=05 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=1 raum=06 abzweig=0 art=COMBAT | schwarm: MITE leben=103.8024606141943 schritt=72 | treffer: betrag=20.346512190617574 schritt=254
+druckstufe=0 zyklus=1 raum=07 abzweig=0 art=COMBAT | schwarm: PRISM leben=248.6134907850175 schritt=72 | treffer: betrag=24.69147705196881 schritt=313
+druckstufe=0 zyklus=1 raum=08 abzweig=0 art=COMBAT | schwarm: MITE leben=61.50323281449438 schritt=72 | treffer: betrag=22.93563868382881 schritt=194
+druckstufe=0 zyklus=1 raum=09 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=107.09695168606582 schritt=72 | treffer: betrag=20.864775771416138 schritt=355
+druckstufe=0 zyklus=1 raum=10 abzweig=0 art=BOSS | schwarm: MITE leben=145.6737108138018 schritt=72 | treffer: betrag=25.828987422261534 schritt=441
+druckstufe=0 zyklus=1 raum=11 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=1 raum=12 abzweig=0 art=COMBAT | schwarm: CRAB leben=517.2510755206054 schritt=72 | treffer: betrag=29.060624231910143 schritt=434
+druckstufe=0 zyklus=1 raum=13 abzweig=0 art=COMBAT | schwarm: MITE leben=187.53745523550555 schritt=72 | treffer: betrag=30.81494573885119 schritt=202
+druckstufe=0 zyklus=1 raum=14 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=244.74732484820453 schritt=72 | treffer: betrag=42.002110822303685 schritt=499
+druckstufe=0 zyklus=1 raum=15 abzweig=0 art=COMBAT | schwarm: SPITTER leben=310.4957127717695 schritt=72 | treffer: betrag=34.6260734717869 schritt=263
+druckstufe=0 zyklus=1 raum=16 abzweig=0 art=BOSS | schwarm: FUSE leben=217.02233612270163 schritt=72 | treffer: betrag=47.17785092988978 schritt=375
+druckstufe=0 zyklus=1 raum=17 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=1 raum=18 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=227.95866637743956 schritt=72 | treffer: betrag=76.48403663667868 schritt=320
+druckstufe=0 zyklus=1 raum=19 abzweig=0 art=COMBAT | schwarm: MITE leben=309.69798137789786 schritt=72 | treffer: betrag=43.618559875049726 schritt=214
+druckstufe=0 zyklus=1 raum=20 abzweig=0 art=COMBAT | schwarm: FUSE leben=302.90151840475016 schritt=72 | treffer: betrag=85.77984443541685 schritt=214
+druckstufe=0 zyklus=1 raum=21 abzweig=0 art=COMBAT | schwarm: SPITTER leben=511.9846788207869 schritt=72 | treffer: betrag=62.87497635876756 schritt=473
+druckstufe=0 zyklus=1 raum=22 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=0 zyklus=1 raum=23 abzweig=0 art=BRIDGE | schwarm: MITE leben=431.6397521877783 schritt=72 | treffer: betrag=54.79012766259058 schritt=270
+druckstufe=5 zyklus=1 raum=00 abzweig=0 art=COMBAT | schwarm: FUSE leben=97.85475 schritt=72 | treffer: betrag=21.168000000000006 schritt=223
+druckstufe=5 zyklus=1 raum=01 abzweig=0 art=COMBAT | schwarm: SPITTER leben=165.88674375 schritt=72 | treffer: betrag=19.299060000000004 schritt=267
+druckstufe=5 zyklus=1 raum=02 abzweig=0 art=COMBAT | schwarm: MITE leben=64.5532125 schritt=72 | treffer: betrag=23.941556099999993 schritt=211
+druckstufe=5 zyklus=1 raum=03 abzweig=0 art=COMBAT | schwarm: PRISM leben=309.42602586328127 schritt=72 | treffer: betrag=25.45028691975 schritt=213
+druckstufe=5 zyklus=1 raum=04 abzweig=0 art=BOSS | schwarm: MITE leben=153.1950037939453 schritt=72 | treffer: betrag=27.046321862174995 schritt=260
+druckstufe=5 zyklus=1 raum=05 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=1 raum=06 abzweig=0 art=COMBAT | schwarm: MITE leben=181.65430607484 schritt=72 | treffer: betrag=30.51976828592636 schritt=204
+druckstufe=5 zyklus=1 raum=07 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=237.3128775675167 schritt=72 | treffer: betrag=32.40756363070906 schritt=242
+druckstufe=5 zyklus=1 raum=08 abzweig=0 art=COMBAT | schwarm: MITE leben=215.26131485073034 schritt=72 | treffer: betrag=34.40345802574322 schritt=189
+druckstufe=5 zyklus=1 raum=09 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=281.12949817592283 schritt=72 | treffer: betrag=41.729551542832276 schritt=280
+druckstufe=5 zyklus=1 raum=10 abzweig=0 art=BOSS | schwarm: NANODRONE leben=305.9147927089837 schritt=72 | treffer: betrag=44.278264152448344 schritt=387
+druckstufe=5 zyklus=1 raum=11 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=1 raum=12 abzweig=0 art=COMBAT | schwarm: SPITTER leben=422.4217116751611 schritt=72 | treffer: betrag=43.59093634786522 schritt=224
+druckstufe=5 zyklus=1 raum=13 abzweig=0 art=COMBAT | schwarm: LANCER leben=525.1048746594156 schritt=72 | treffer: betrag=59.4288239249273 schritt=238
+druckstufe=5 zyklus=1 raum=14 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=285.5385456562386 schritt=72 | treffer: betrag=91.00457344832466 schritt=257
+druckstufe=5 zyklus=1 raum=15 abzweig=0 art=COMBAT | schwarm: FUSE leben=349.30767686824066 schritt=72 | treffer: betrag=66.77885598130331 schritt=206
+druckstufe=5 zyklus=1 raum=16 abzweig=0 art=BOSS | schwarm: FUSE leben=379.7890882147278 schritt=72 | treffer: betrag=55.04082608487141 schritt=341
+druckstufe=5 zyklus=1 raum=17 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=1 raum=18 abzweig=0 art=COMBAT | schwarm: FUSE leben=448.79362443058415 schritt=72 | treffer: betrag=61.77556805270201 schritt=245
+druckstufe=5 zyklus=1 raum=19 abzweig=0 art=COMBAT | schwarm: LANCER leben=867.1543478581141 schritt=72 | treffer: betrag=65.42783981257459 schritt=213
+druckstufe=5 zyklus=1 raum=20 abzweig=0 art=COMBAT | schwarm: FUSE leben=530.0776572083128 schritt=72 | treffer: betrag=128.66976665312527 schritt=179
+druckstufe=5 zyklus=1 raum=21 abzweig=0 art=COMBAT | schwarm: NANODRONE leben=767.9770182311803 schritt=72 | treffer: betrag=83.83330181169008 schritt=283
+druckstufe=5 zyklus=1 raum=22 abzweig=0 art=WORKSHOP | schwarm: - | treffer: -
+druckstufe=5 zyklus=1 raum=23 abzweig=0 art=BRIDGE | schwarm: MITE leben=755.3695663286119 schritt=72 | treffer: betrag=82.18519149388587 schritt=242
+druckstufe=0 zyklus=2 raum=00 abzweig=0 art=COMBAT | schwarm: PRISM leben=408.32 schritt=72 | treffer: betrag=31.359999999999996 schritt=268
+druckstufe=5 zyklus=2 raum=00 abzweig=0 art=COMBAT | schwarm: SPITTER leben=454.72 schritt=72 | treffer: betrag=60.47999999999999 schritt=200
+druckstufe=0 zyklus=6 raum=00 abzweig=0 art=COMBAT | schwarm: FUSE leben=1695.8519999999994 schritt=72 | treffer: betrag=402.68799999999993 schritt=192
+druckstufe=0 zyklus=7 raum=00 abzweig=0 art=COMBAT | schwarm: SPITTER leben=3835.6499999999996 schritt=72 | treffer: betrag=280.0 schritt=224
+druckstufe=0 zyklus=8 raum=00 abzweig=0 art=COMBAT | schwarm: MITE leben=3819.38 schritt=72 | treffer: betrag=313.6 schritt=156
+entdecker druckstufe=0 zyklus=0 raum=01 abzweig=0 art=COMBAT | schwarm: MITE leben=10.75 schritt=72 | treffer: betrag=7.8374999999999995 schritt=331
+verflucht druckstufe=0 zyklus=0 raum=01 abzweig=0 art=COMBAT | schwarm: MITE leben=10.75 schritt=72 | treffer: betrag=12.017499999999998 schritt=331
+== bedrohungen: wirkung auf welle und schwarm
+bedrohung=NESTS startwert=0 druckstufe=0 zyklus=1 raum=01 abzweig=0 art=COMBAT | raum_gesamt=25 eskalation=7 hordengrenze=255 schwarm_wartend=57 | erste_welle=9 WELDER/NONE leben=620.409375 schild=0.0 groesse=1.0 breite=80.0 hoehe=96.0 gepanzert=nein welle=d2eda4196dc1bb57
+bedrohung=NESTS startwert=0 druckstufe=0 zyklus=1 raum=01 abzweig=0 art=COMBAT | schwarm: GLOWFISH leben=54.1671 schritt=72 | treffer: betrag=12.866040000000002 schritt=271
+bedrohung=COLOSSUS startwert=0 druckstufe=0 zyklus=1 raum=02 abzweig=0 art=COMBAT | raum_gesamt=26 eskalation=8 hordengrenze=278 schwarm_wartend=45 | erste_welle=2 ENFORCER/ARMORED leben=7525.060199999999 schild=0.0 groesse=1.45 breite=101.5 hoehe=185.6 gepanzert=nein welle=39caa9e44c59a033
+bedrohung=COLOSSUS startwert=0 druckstufe=0 zyklus=1 raum=02 abzweig=0 art=COMBAT | schwarm: LANCER leben=118.04016000000001 schritt=72 | treffer: betrag=20.521333799999994 schritt=242
+bedrohung=REGEN startwert=0 druckstufe=0 zyklus=1 raum=03 abzweig=0 art=COMBAT | raum_gesamt=27 eskalation=9 hordengrenze=303 schwarm_wartend=141 | erste_welle=7 SENTINEL/SHIELDED leben=1658.2147630078123 schild=580.3751670527342 groesse=1.0 breite=78.0 hoehe=124.0 gepanzert=nein welle=b8a0de56d28bf1c5
+bedrohung=REGEN startwert=0 druckstufe=0 zyklus=1 raum=03 abzweig=0 art=COMBAT | schwarm: SPITTER leben=112.51855485937499 schritt=72 | treffer: betrag=14.543021096999999 schritt=263
+bedrohung=SKY startwert=0 druckstufe=0 zyklus=1 raum=03 abzweig=1 art=ELITE | raum_gesamt=27 eskalation=9 hordengrenze=303 schwarm_wartend=176 | erste_welle=8 SEEKER/NONE leben=513.3791835937499 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=nein welle=4a6172fd61a4f84d
+bedrohung=SKY startwert=0 druckstufe=0 zyklus=1 raum=03 abzweig=1 art=ELITE | schwarm: LANCER leben=128.592634125 schritt=72 | treffer: betrag=14.543021096999999 schritt=443
+bedrohung=FLOOD startwert=0 druckstufe=0 zyklus=1 raum=08 abzweig=0 art=COMBAT | raum_gesamt=32 eskalation=14 hordengrenze=435 schwarm_wartend=651 | erste_welle=3 SHIELDBEARER/NONE leben=1901.0090142661902 schild=0.0 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=6a0a829bcd5f8342
+bedrohung=FLOOD startwert=0 druckstufe=0 zyklus=1 raum=08 abzweig=0 art=COMBAT | schwarm: MITE leben=61.50323281449438 schritt=72 | treffer: betrag=22.93563868382881 schritt=197
+bedrohung=BARRAGE startwert=0 druckstufe=0 zyklus=1 raum=09 abzweig=0 art=COMBAT | raum_gesamt=33 eskalation=15 hordengrenze=463 schwarm_wartend=234 | erste_welle=9 SHIELDBEARER/SHIELDED leben=3576.2732080882693 schild=1251.695622830894 groesse=1.0 breite=84.0 hoehe=118.0 gepanzert=nein welle=f3bc280e10b8f984
+bedrohung=BARRAGE startwert=0 druckstufe=0 zyklus=1 raum=09 abzweig=0 art=COMBAT | schwarm: SPITTER leben=187.41966545061518 schritt=72 | treffer: betrag=20.864775771416138 schritt=262
+bedrohung=ARMORED startwert=0 druckstufe=0 zyklus=1 raum=12 abzweig=1 art=ELITE | raum_gesamt=36 eskalation=18 hordengrenze=553 schwarm_wartend=360 | erste_welle=13 SEEKER/SWIFT leben=2192.547209883931 schild=0.0 groesse=1.0 breite=58.0 hoehe=50.0 gepanzert=ja welle=7df06e188b63ea00
+bedrohung=ARMORED startwert=0 druckstufe=0 zyklus=1 raum=12 abzweig=1 art=ELITE | schwarm: SPITTER leben=241.38383524294917 schritt=72 | treffer: betrag=29.060624231910143 schritt=217
+bedrohungen ohne raum: -
+== schwarmfaktor der laufbahn
+druckstufe=0 zyklus=0 raum=00 abzweig=0 art=COMBAT | faktor1.0=3 faktor1.25=4 faktor1.5=5 faktor2.5=8
+druckstufe=0 zyklus=0 raum=01 abzweig=0 art=COMBAT | faktor1.0=5 faktor1.25=6 faktor1.5=8 faktor2.5=13
+druckstufe=0 zyklus=0 raum=03 abzweig=0 art=COMBAT | faktor1.0=8 faktor1.25=10 faktor1.5=13 faktor2.5=21
+druckstufe=0 zyklus=0 raum=07 abzweig=0 art=COMBAT | faktor1.0=14 faktor1.25=18 faktor1.5=22 faktor2.5=36
+druckstufe=0 zyklus=0 raum=23 abzweig=0 art=BRIDGE | faktor1.0=20 faktor1.25=28 faktor1.5=31 faktor2.5=51
