@@ -15,13 +15,13 @@ import java.util.Set;
  */
 public final class GameRun {
     /** Breite eines Bildschirms in Welteinheiten. */
-    public static final double VIEW_WIDTH = 1600;
+    public static final double VIEW_WIDTH = WorldGeometry.VIEW_WIDTH;
 
     /** Höhe eines Raums in Welteinheiten. */
-    public static final double HEIGHT = 900;
+    public static final double HEIGHT = WorldGeometry.HEIGHT;
 
     /** Fusshöhe des Bodens. */
-    public static final double FLOOR = 620;
+    public static final double FLOOR = WorldGeometry.FLOOR;
 
     /** Sprunggeschwindigkeit der spielenden Figur. */
     static final double JUMP = 880;
@@ -1275,7 +1275,7 @@ public final class GameRun {
     }
 
     static double clamp(double value, double min, double max) {
-        return Math.max(min, Math.min(max, value));
+        return WorldGeometry.clamp(value, min, max);
     }
 
     // ---------------------------------------------------------------------------------------------
