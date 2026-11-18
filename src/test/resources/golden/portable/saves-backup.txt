@@ -1,0 +1,49 @@
+sicherungskopie profil unlesbar | laden (abgelehnt) | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil unlesbar | speichern | dateien=profile.properties,profile.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie profil unlesbar | nochmals speichern | dateien=profile.properties,profile.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie profil unlesbar | danach | lesbar=ja
+sicherungskopie sicherung unlesbar | laden (abgelehnt) | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung unlesbar | speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie sicherung unlesbar | nochmals speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie sicherung unlesbar | danach | lesbar=ja
+sicherungskopie profil format3 | laden (gelesen) | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil format3 | speichern | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil format3 | nochmals speichern | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil format3 | danach | lesbar=ja
+sicherungskopie profil format2 | laden (gelesen) | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil format2 | speichern | dateien=profile.properties,profile.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie profil format2 | nochmals speichern | dateien=profile.properties,profile.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie profil format2 | danach | lesbar=ja
+sicherungskopie profil format1 | laden (gelesen) | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil format1 | speichern | dateien=profile.properties,profile.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie profil format1 | nochmals speichern | dateien=profile.properties,profile.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie profil format1 | danach | lesbar=ja
+sicherungskopie sicherung format3 | laden (gelesen) | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung format3 | speichern | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung format3 | nochmals speichern | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung format3 | danach | lesbar=ja
+sicherungskopie sicherung format2 | laden (gelesen) | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung format2 | speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie sicherung format2 | nochmals speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie sicherung format2 | danach | lesbar=ja
+sicherungskopie sicherung format1 | laden (gelesen) | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung format1 | speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie sicherung format1 | nochmals speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=ja
+sicherungskopie sicherung format1 | danach | lesbar=ja
+sicherungskopie profil unlesbar, anderer Speicherzugriff | laden, dann mit neuem Zugriff speichern | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung unlesbar, anderer Speicherzugriff | laden, dann mit neuem Zugriff speichern | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie profil unlesbar, ohne Laden | speichern | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung unlesbar, ohne Laden | speichern | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung unlesbar, dann gelöscht | laden, löschen | dateien=- kopien=0 kopie-wie-original=-
+sicherungskopie sicherung unlesbar, dann gelöscht | speichern | dateien=checkpoint.properties kopien=0 kopie-wie-original=-
+sicherungskopie sicherung unlesbar, dann gelöscht | nochmals speichern | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak kopien=1 kopie-wie-original=nein
+sicherungskopie löschen | vorher | dateien=checkpoint.properties,profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie löschen | löschen | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie löschen | nochmals löschen | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie löschen | danach | sicherung-leer=ja
+sicherungskopie verzeichnis fehlt | laden, löschen | profil-neu=ja sicherung-leer=ja verzeichnis-angelegt=nein
+sicherungskopie verzeichnis fehlt | profil speichern | dateien=profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie verzeichnis fehlt | sicherung speichern | dateien=checkpoint.properties,profile.properties kopien=0 kopie-wie-original=-
+sicherungskopie anwendung über unlesbaren Dateien | starten | meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." profil-neu=ja fortsetzbar=nein
+sicherungskopie anwendung über unlesbaren Dateien | neuer Tauchgang | dateien=checkpoint.properties,checkpoint.properties.recovered-#.bak,profile.properties,profile.properties.recovered-#.bak kopien=2 kopie-wie-original=ja meldung=-
+sicherungskopie anwendung über unlesbaren Dateien | neu starten | fortsetzbar=ja meldung=-

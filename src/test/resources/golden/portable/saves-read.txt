@@ -1,0 +1,44 @@
+lesen profil-format3 | statistik tauchgaenge=41 siege=7 bester-raum=19 bester-zyklus=2 abschuesse=5321 kerne=88 hoechste-druckstufe=4
+lesen profil-format3 | freischaltungen=cosmetic:helmet:2,cosmetic:suit:3,cosmetic:trim:3,cosmetic:visor:5,diver:SPARK,diver:TITAN,item:HOMING,item:NOVA,module:CRYO,module:TORPEDO,perk:hull1,perk:hull2,perk:kit,perk:scrap,weapon:ANCHOR,weapon:GRAPPLE
+lesen profil-format3 | entdeckt=SERVO,LENS,NOVA,GLASS_HULL,LIMIT_BREAK,STORM_BLADES
+lesen profil-format3 | erfolge=FIRST_ROOM,WARDEN,DARKNESS,EMPRESS
+lesen profil-format3 | aussehen anzug=3 helm=2 visier=5 metall=3
+lesen profil-format3 | vorbereitung klasse=TITAN waffe=GRAPPLE modul=CRYO druckstufe=3 entdecker=ja
+lesen profil-format3 | einstellungen lautstaerke=0.4 musik=0.2 ruhig=ja vollbild=ja entdecker=ja wackeln=0.5 roehrenfilter=nein schadenszahlen=nein
+lesen profil-format3 | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+lesen profil-format3 | vorrat zusatzleben=20.0 zusatzsets=1 startschrott=25 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,HOMING,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE,NOVA waffen-MECHANIC=WRENCH,KNIVES,ANCHOR,GRAPPLE,DRILL waffen-HARPOONER=WRENCH,KNIVES,ANCHOR,HARPOON,GRAPPLE,DRILL waffen-WELDER=WRENCH,KNIVES,TORCH_LANCE,ANCHOR,GRAPPLE,DRILL waffen-TITAN=WRENCH,KNIVES,ANCHOR,GRAPPLE,DRILL waffen-SPARK=WRENCH,KNIVES,ANCHOR,TESLA,GRAPPLE,DRILL
+lesen profil-format3 | verstaerkung MECHANIC=de98b6b672eaf610 HARPOONER=454ac6aa5d7cb5be WELDER=454ac6aa5d7cb5be TITAN=a6b5b45949a01a0b SPARK=666be53f99ab87e4
+lesen profil-format2 | statistik tauchgaenge=39 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+lesen profil-format2 | freischaltungen=module:AEGIS,module:ARC
+lesen profil-format2 | entdeckt=-
+lesen profil-format2 | erfolge=-
+lesen profil-format2 | aussehen anzug=0 helm=0 visier=0 metall=0
+lesen profil-format2 | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+lesen profil-format2 | einstellungen lautstaerke=0.55 musik=0.25 ruhig=ja vollbild=ja entdecker=ja wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+lesen profil-format2 | laufbahn erfahrung=0 klassen=- waffen=- knoten=-
+lesen profil-format2 | vorrat zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen-MECHANIC=WRENCH,KNIVES waffen-HARPOONER=WRENCH,KNIVES,HARPOON waffen-WELDER=WRENCH,KNIVES,TORCH_LANCE waffen-TITAN=WRENCH,KNIVES,ANCHOR waffen-SPARK=WRENCH,KNIVES,TESLA
+lesen profil-format2 | verstaerkung MECHANIC=9aa89788b863d5f6 HARPOONER=9aa89788b863d5f6 WELDER=9aa89788b863d5f6 TITAN=9aa89788b863d5f6 SPARK=9aa89788b863d5f6
+lesen profil-format2-werkzeug | statistik tauchgaenge=7 siege=1 bester-raum=24 bester-zyklus=1 abschuesse=124 kerne=3 hoechste-druckstufe=0
+lesen profil-format2-werkzeug | freischaltungen=module:AEGIS,module:ARC
+lesen profil-format2-werkzeug | entdeckt=-
+lesen profil-format2-werkzeug | erfolge=-
+lesen profil-format2-werkzeug | aussehen anzug=0 helm=0 visier=0 metall=0
+lesen profil-format2-werkzeug | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+lesen profil-format2-werkzeug | einstellungen lautstaerke=0.0 musik=0.0 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+lesen profil-format2-werkzeug | laufbahn erfahrung=0 klassen=- waffen=- knoten=-
+lesen profil-format2-werkzeug | vorrat zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen-MECHANIC=WRENCH,KNIVES waffen-HARPOONER=WRENCH,KNIVES,HARPOON waffen-WELDER=WRENCH,KNIVES,TORCH_LANCE waffen-TITAN=WRENCH,KNIVES,ANCHOR waffen-SPARK=WRENCH,KNIVES,TESLA
+lesen profil-format2-werkzeug | verstaerkung MECHANIC=9aa89788b863d5f6 HARPOONER=9aa89788b863d5f6 WELDER=9aa89788b863d5f6 TITAN=9aa89788b863d5f6 SPARK=9aa89788b863d5f6
+lesen profil-format1 | statistik tauchgaenge=44 siege=5 bester-raum=14 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+lesen profil-format1 | freischaltungen=module:ARC
+lesen profil-format1 | entdeckt=-
+lesen profil-format1 | erfolge=-
+lesen profil-format1 | aussehen anzug=0 helm=0 visier=0 metall=0
+lesen profil-format1 | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+lesen profil-format1 | einstellungen lautstaerke=0.7 musik=0.35 ruhig=ja vollbild=ja entdecker=ja wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+lesen profil-format1 | laufbahn erfahrung=0 klassen=- waffen=- knoten=-
+lesen profil-format1 | vorrat zusatzleben=0.0 zusatzsets=0 startschrott=0 module=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE waffen-MECHANIC=WRENCH,KNIVES waffen-HARPOONER=WRENCH,KNIVES,HARPOON waffen-WELDER=WRENCH,KNIVES,TORCH_LANCE waffen-TITAN=WRENCH,KNIVES,ANCHOR waffen-SPARK=WRENCH,KNIVES,TESLA
+lesen profil-format1 | verstaerkung MECHANIC=9aa89788b863d5f6 HARPOONER=9aa89788b863d5f6 WELDER=9aa89788b863d5f6 TITAN=9aa89788b863d5f6 SPARK=9aa89788b863d5f6
+lesen sicherung-format3 | startwert=20261139 zyklus=1 druckstufe=3 raum=7 abzweig=1 weg=0,1,0,1,0,0,1,1 klasse=TITAN waffe=HARPOON waffenstufe=3 modul=OVERDRIVE entdecker=ja leben=97.5 energie=64.25 schrott=321 sets=2 kerne=5 abschuesse=456 tauchzeit=789.125 stufe=9 erfahrung=3.75 aufstiege=2 notkapsel=ja rausch=2 opfer=12.5 zusatzleben=20.0 module=SERVO:3,MEDICAL:2,LENS:10,JETPACK:1,BARRIER:2,ORBITAL:6,NOVA:1,FEVER:1,LIMIT_BREAK:1,STORM_BLADES:1 | pruefwert=7f2d220f539e358a
+lesen sicherung-format2 | startwert=4711 zyklus=1 druckstufe=0 raum=13 abzweig=1 weg=0,1,1,0,0,0,1,0,1,1,0,0,0,1 klasse=MECHANIC waffe=WRENCH waffenstufe=0 modul=AEGIS entdecker=ja leben=64.5 energie=100.0 schrott=77 sets=3 kerne=0 abschuesse=210 tauchzeit=1234.5 stufe=0 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=0.0 module=SERVO:3,PLATING:2,MEDICAL:1,THRUSTER:2,ARC_COIL:6 | pruefwert=1dd8bbda4d2b722b
+lesen sicherung-format2-werkzeug | startwert=73419 zyklus=0 druckstufe=0 raum=8 abzweig=0 weg=0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=WRENCH waffenstufe=0 modul=PULSE entdecker=nein leben=100.0 energie=100.0 schrott=45 sets=1 kerne=0 abschuesse=23 tauchzeit=420.0 stufe=0 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=0.0 module=SERVO:2,PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,ARC_COIL:1 | pruefwert=8f4d183ca49e975c
+lesen sicherung-format1 | startwert=950 zyklus=1 druckstufe=0 raum=8 abzweig=0 weg=0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=WRENCH waffenstufe=0 modul=ARC entdecker=ja leben=100.0 energie=41.0 schrott=120 sets=1 kerne=0 abschuesse=31 tauchzeit=512.75 stufe=0 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=0.0 module=SERVO:2,PLATING:1,CAPACITOR:3,MEDICAL:1,COOLANT:2,RECOVERY:1 | pruefwert=466634df21a41c3e

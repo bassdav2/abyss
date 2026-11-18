@@ -1,0 +1,368 @@
+grenzfall profil ohne-grundlage: datei-fehlt | statistik tauchgaenge=0 siege=0 bester-raum=0 bester-zyklus=0 abschuesse=0 kerne=0 hoechste-druckstufe=0 | freischaltungen=- | entdeckt=- | erfolge=- | aussehen anzug=0 helm=0 visier=0 metall=1 | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein | einstellungen lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja | laufbahn erfahrung=0 klassen=- waffen=- knoten=-
+grenzfall profil ohne-grundlage: nur-pflichtangaben | statistik tauchgaenge=0 siege=0 bester-raum=0 bester-zyklus=0 abschuesse=0 kerne=0 hoechste-druckstufe=0 | freischaltungen=- | entdeckt=- | erfolge=- | aussehen anzug=0 helm=0 visier=0 metall=0 | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein | einstellungen lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja | laufbahn erfahrung=0 klassen=- waffen=- knoten=-
+grenzfall profil ohne-grundlage: leere-datei | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil ohne-grundlage: nur-kommentar | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: (grundlage) | gelesen
+grenzfall profil version: version-fehlt | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=999 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=0 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=4 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=03 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=3.0 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=3␣ | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall profil version: version=␣␣3 | unverändert
+grenzfall profil datei: (grundlage) | gelesen
+grenzfall profil datei: genau-64-kib | unverändert
+grenzfall profil datei: 64-kib-und-ein-byte | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IOException ursachenmeldung="Spielstand ist unerwartet gross."
+grenzfall profil datei: kein-utf8 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=MalformedInputException
+grenzfall profil datei: bytereihenfolge-marke | unverändert
+grenzfall profil datei: zeilenenden-windows | unverändert
+grenzfall profil datei: kaputte-maskierung | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil schluessel-und-namen: (grundlage) | gelesen
+grenzfall profil schluessel-und-namen: unbekannte-schluessel | unverändert
+grenzfall profil schluessel-und-namen: unbekannte-namen | freischaltungen=module:CRYO,perk:kit | entdeckt=SERVO | erfolge=WARDEN | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=d.dmg1,t.1
+grenzfall profil schluessel-und-namen: listen-mit-luecken | freischaltungen=module:CRYO,perk:kit | entdeckt=SERVO,LENS | erfolge=EMPRESS | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=d.dmg1,t.1
+grenzfall profil schluessel-und-namen: leere-listen | freischaltungen=- | entdeckt=- | erfolge=- | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=-
+grenzfall profil schluessel-und-namen: listen-fehlen | freischaltungen=- | entdeckt=- | erfolge=- | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=-
+grenzfall profil schluessel-und-namen: andere-trenner | unverändert
+grenzfall profil vorbereitung: (grundlage) | gelesen
+grenzfall profil vorbereitung: ohne-klasse | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+grenzfall profil vorbereitung: ohne-waffe | nicht abgefangen: art=NullPointerException
+grenzfall profil vorbereitung: ohne-modul | nicht abgefangen: art=NullPointerException
+grenzfall profil vorbereitung: ohne-druckstufe | vorbereitung klasse=TITAN waffe=GRAPPLE modul=CRYO druckstufe=0 entdecker=nein
+grenzfall profil vorbereitung: loadout.diver=PIRATE | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil vorbereitung: loadout.diver=titan | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil vorbereitung: loadout.weapon=BANANA | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil vorbereitung: loadout.module=WARP | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil vorbereitung: loadout.module=CRYO␣ | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil vorbereitung: loadout.pressure=0 | vorbereitung klasse=TITAN waffe=GRAPPLE modul=CRYO druckstufe=0 entdecker=ja
+grenzfall profil vorbereitung: loadout.pressure=5 | vorbereitung klasse=TITAN waffe=GRAPPLE modul=CRYO druckstufe=5 entdecker=ja
+grenzfall profil vorbereitung: loadout.pressure=6 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Schwierigkeit"
+grenzfall profil vorbereitung: loadout.pressure=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Schwierigkeit"
+grenzfall profil bereich: (grundlage) | gelesen
+grenzfall profil bereich: runs=0 | statistik tauchgaenge=0 siege=7 bester-raum=19 bester-zyklus=2 abschuesse=5321 kerne=88 hoechste-druckstufe=4
+grenzfall profil bereich: runs=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: wins=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: bestRoom=0 | statistik tauchgaenge=41 siege=7 bester-raum=0 bester-zyklus=2 abschuesse=5321 kerne=88 hoechste-druckstufe=4
+grenzfall profil bereich: bestRoom=24 | statistik tauchgaenge=41 siege=7 bester-raum=24 bester-zyklus=2 abschuesse=5321 kerne=88 hoechste-druckstufe=4
+grenzfall profil bereich: bestRoom=25 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: bestRoom=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: bestCycle=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: kills=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: cores=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: cores=2147483647 | statistik tauchgaenge=41 siege=7 bester-raum=19 bester-zyklus=2 abschuesse=5321 kerne=2147483647 hoechste-druckstufe=4
+grenzfall profil bereich: maxPressure=5 | statistik tauchgaenge=41 siege=7 bester-raum=19 bester-zyklus=2 abschuesse=5321 kerne=88 hoechste-druckstufe=5
+grenzfall profil bereich: maxPressure=6 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: maxPressure=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Profil"
+grenzfall profil bereich: suit=7 | aussehen anzug=7 helm=2 visier=5 metall=3
+grenzfall profil bereich: suit=8 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Aussehen"
+grenzfall profil bereich: suit=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Aussehen"
+grenzfall profil bereich: helmet=3 | aussehen anzug=3 helm=3 visier=5 metall=3
+grenzfall profil bereich: helmet=4 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Aussehen"
+grenzfall profil bereich: visor=6 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Aussehen"
+grenzfall profil bereich: trim=4 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiges Aussehen"
+grenzfall profil bereich: volume=0 | einstellungen lautstaerke=0.0 musik=0.2 ruhig=ja vollbild=ja entdecker=ja wackeln=0.5 roehrenfilter=nein schadenszahlen=nein
+grenzfall profil bereich: volume=1 | einstellungen lautstaerke=1.0 musik=0.2 ruhig=ja vollbild=ja entdecker=ja wackeln=0.5 roehrenfilter=nein schadenszahlen=nein
+grenzfall profil bereich: volume=1.0000001 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil bereich: volume=-0.0000001 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil bereich: music=1 | einstellungen lautstaerke=0.4 musik=1.0 ruhig=ja vollbild=ja entdecker=ja wackeln=0.5 roehrenfilter=nein schadenszahlen=nein
+grenzfall profil bereich: music=1.5 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil bereich: screenShake=1 | einstellungen lautstaerke=0.4 musik=0.2 ruhig=ja vollbild=ja entdecker=ja wackeln=1.0 roehrenfilter=nein schadenszahlen=nein
+grenzfall profil bereich: screenShake=1.01 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil bereich: screenShake=-0.01 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil zahlen: (grundlage) | gelesen
+grenzfall profil zahlen: runs=sieben | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=NumberFormatException
+grenzfall profil zahlen: runs=4.5 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=NumberFormatException
+grenzfall profil zahlen: runs= | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=NumberFormatException
+grenzfall profil zahlen: runs=41␣␣ | unverändert
+grenzfall profil zahlen: runs=2147483648 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=NumberFormatException
+grenzfall profil zahlen: volume=laut | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=NumberFormatException
+grenzfall profil zahlen: volume=NaN | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil zahlen: volume=0.4␣ | unverändert
+grenzfall profil zahlen: music=Infinity | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige Einstellung"
+grenzfall profil zahlen: suit=3␣ | unverändert
+grenzfall profil zahlen: career.xp=-5 | laufbahn erfahrung=0 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil zahlen: career.xp=viel | laufbahn erfahrung=0 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil zahlen: career.xp=12345␣ | unverändert
+grenzfall profil zahlen: career.diver.TITAN=-3 | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil zahlen: career.diver.TITAN=12abc | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil zahlen: career.weapon.ANCHOR=0 | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil zahlen: career.weapon.ANCHOR=1.5 | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil zahlen: wahrheitswerte | einstellungen lautstaerke=0.4 musik=0.2 ruhig=ja vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=nein
+grenzfall profil format2: (grundlage) | gelesen
+grenzfall profil format2: bestRoom=19 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiger alter Fortschritt"
+grenzfall profil format2: bestRoom=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiger alter Fortschritt"
+grenzfall profil format2: runs=0 | statistik tauchgaenge=0 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=0 hoechste-druckstufe=0
+grenzfall profil format2: runs=1 | statistik tauchgaenge=1 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=0 hoechste-druckstufe=0
+grenzfall profil format2: runs=2 | statistik tauchgaenge=2 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=1 hoechste-druckstufe=0
+grenzfall profil format2: runs=40 | statistik tauchgaenge=40 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=20 hoechste-druckstufe=0
+grenzfall profil format2: runs=41 | statistik tauchgaenge=41 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=20 hoechste-druckstufe=0
+grenzfall profil format2: runs=1000 | statistik tauchgaenge=1000 siege=3 bester-raum=17 bester-zyklus=1 abschuesse=987 kerne=20 hoechste-druckstufe=0
+grenzfall profil format2: cores=500 | unverändert
+grenzfall profil format2: unlocks=perk:kit,module:CRYO | unverändert
+grenzfall profil format2: unlocked=PULSE,WARP | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil format2: unlocked= | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil format2: unlocked=␣ARC␣,␣AEGIS␣ | unverändert
+grenzfall profil format2: unlocked=ARC,ARC | freischaltungen=module:ARC
+grenzfall profil format2: unlocked=pulse | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil format2: unlocked=PULSE,ARC,AEGIS,TORPEDO,SONAR,CRYO,DRONE,OVERDRIVE | freischaltungen=module:AEGIS,module:ARC,module:CRYO,module:DRONE,module:OVERDRIVE,module:SONAR,module:TORPEDO
+grenzfall profil format2: module-fehlen | freischaltungen=-
+grenzfall profil format2: heutige-schluessel-fortschritt-zu-hoch | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiger alter Fortschritt"
+grenzfall profil format2: heutige-schluessel | statistik tauchgaenge=41 siege=7 bester-raum=24 bester-zyklus=2 abschuesse=5321 kerne=20 hoechste-druckstufe=4 | freischaltungen=module:DRONE | entdeckt=SERVO,LENS,NOVA,GLASS_HULL,LIMIT_BREAK,STORM_BLADES | erfolge=FIRST_ROOM,WARDEN,DARKNESS,EMPRESS | aussehen anzug=3 helm=2 visier=5 metall=3 | vorbereitung klasse=TITAN waffe=GRAPPLE modul=CRYO druckstufe=3 entdecker=ja | einstellungen lautstaerke=0.4 musik=0.2 ruhig=ja vollbild=ja entdecker=ja wackeln=0.5 roehrenfilter=nein schadenszahlen=nein | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.forge1,b.cores1,d.dmg1,d.xp1,m.4,m.cap,s.1,t.1,t.4
+grenzfall profil format2-fortschritt: (grundlage) | gelesen
+grenzfall profil format2-fortschritt: bestRoom=0 | statistik tauchgaenge=39 siege=3 bester-raum=0 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=1 | statistik tauchgaenge=39 siege=3 bester-raum=1 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=2 | statistik tauchgaenge=39 siege=3 bester-raum=3 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=3 | statistik tauchgaenge=39 siege=3 bester-raum=4 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=4 | statistik tauchgaenge=39 siege=3 bester-raum=5 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=5 | statistik tauchgaenge=39 siege=3 bester-raum=7 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=6 | statistik tauchgaenge=39 siege=3 bester-raum=8 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=7 | statistik tauchgaenge=39 siege=3 bester-raum=9 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=8 | statistik tauchgaenge=39 siege=3 bester-raum=11 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=9 | statistik tauchgaenge=39 siege=3 bester-raum=12 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=10 | statistik tauchgaenge=39 siege=3 bester-raum=13 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=11 | statistik tauchgaenge=39 siege=3 bester-raum=15 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=12 | statistik tauchgaenge=39 siege=3 bester-raum=16 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=13 | unverändert
+grenzfall profil format2-fortschritt: bestRoom=14 | statistik tauchgaenge=39 siege=3 bester-raum=19 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=15 | statistik tauchgaenge=39 siege=3 bester-raum=20 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=16 | statistik tauchgaenge=39 siege=3 bester-raum=21 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=17 | statistik tauchgaenge=39 siege=3 bester-raum=23 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format2-fortschritt: bestRoom=18 | statistik tauchgaenge=39 siege=3 bester-raum=24 bester-zyklus=1 abschuesse=987 kerne=19 hoechste-druckstufe=0
+grenzfall profil format1: (grundlage) | gelesen
+grenzfall profil format1: bestRoom=13 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiger alter Fortschritt"
+grenzfall profil format1: bestRoom=-1 | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültiger alter Fortschritt"
+grenzfall profil format1: runs=39 | statistik tauchgaenge=39 siege=5 bester-raum=14 bester-zyklus=2 abschuesse=312 kerne=19 hoechste-druckstufe=0
+grenzfall profil format1: runs=40 | statistik tauchgaenge=40 siege=5 bester-raum=14 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1: unlocked=AEGIS,ARC,PULSE | freischaltungen=module:AEGIS,module:ARC
+grenzfall profil format1: unlocked=PULSE,WARP | nicht lesbar: art=IOException meldung="Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert." ursache=IllegalArgumentException
+grenzfall profil format1: module-fehlen | freischaltungen=-
+grenzfall profil format1-fortschritt: (grundlage) | gelesen
+grenzfall profil format1-fortschritt: bestRoom=0 | statistik tauchgaenge=44 siege=5 bester-raum=0 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=1 | statistik tauchgaenge=44 siege=5 bester-raum=2 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=2 | statistik tauchgaenge=44 siege=5 bester-raum=4 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=3 | statistik tauchgaenge=44 siege=5 bester-raum=6 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=4 | statistik tauchgaenge=44 siege=5 bester-raum=8 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=5 | statistik tauchgaenge=44 siege=5 bester-raum=10 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=6 | statistik tauchgaenge=44 siege=5 bester-raum=12 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=7 | unverändert
+grenzfall profil format1-fortschritt: bestRoom=8 | statistik tauchgaenge=44 siege=5 bester-raum=16 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=9 | statistik tauchgaenge=44 siege=5 bester-raum=18 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=10 | statistik tauchgaenge=44 siege=5 bester-raum=20 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=11 | statistik tauchgaenge=44 siege=5 bester-raum=22 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil format1-fortschritt: bestRoom=12 | statistik tauchgaenge=44 siege=5 bester-raum=24 bester-zyklus=2 abschuesse=312 kerne=20 hoechste-druckstufe=0
+grenzfall profil namen: (grundlage) | gelesen
+grenzfall profil namen: alle-listen | freischaltungen=cosmetic:helmet:2,cosmetic:helmet:3,cosmetic:suit:2,cosmetic:suit:3,cosmetic:suit:4,cosmetic:suit:5,cosmetic:suit:6,cosmetic:suit:7,cosmetic:trim:2,cosmetic:trim:3,cosmetic:visor:2,cosmetic:visor:3,cosmetic:visor:4,cosmetic:visor:5,diver:HARPOONER,diver:SPARK,diver:TITAN,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:DEPTH_RUSH,item:HOMING,item:LANTERN,item:LEVIATHAN_TOOTH,item:NOVA,item:PHASE_CORE,item:SINGULARITY,module:AEGIS,module:ARC,module:CRYO,module:DRONE,module:OVERDRIVE,module:SONAR,module:TORPEDO,perk:hull1,perk:hull2,perk:hull3,perk:kit,perk:scrap,weapon:ANCHOR,weapon:GRAPPLE,weapon:HARPOON,weapon:TESLA,weapon:TORCH_LANCE | entdeckt=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,CHAIN_REACTION,NANITES,BARRIER,LANTERN,DEPTH_RUSH,SHIELD_CELL,HOMING,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,COMPASS,SECOND_HEART,PHASE_CORE,SINGULARITY,LEVIATHAN_TOOTH,OVERCHARGE,NOVA,GLASS_HULL,GREED,FEVER,LIMIT_BREAK,STORM_BLADES,THUNDERHEAD,SUPERNOVA,TEMPEST,MISSILE_SWARM,DEATH_EYE,BASTION,INFERNO,ABSOLUTE_ZERO,BLOOD_PACT,PHASE_STORM | erfolge=FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,PRESSURE,COLLECTOR,CODEX,LEGENDS,CURSED,HUNTER,HOARDER,RESONANCE,SEALED,SEAWORTHY,SMUGGLER,DARKNESS,RED_ALERT,FLOODED,WIN_MECHANIC,WIN_HARPOONER,WIN_WELDER,WIN_TITAN,WIN_SPARK,ALL_CLASSES,ABYSS,TRIAL,UNLEASHED,OVERCRIT,DEEP,EMPRESS | laufbahn erfahrung=12345 klassen=MECHANIC:100,HARPOONER:2500,WELDER:37,TITAN:4000,SPARK:999 waffen=WRENCH:150,KNIVES:399,TORCH_LANCE:800,ANCHOR:1400,HARPOON:2199,TESLA:3200,GRAPPLE:4500,DRILL:6000,PLASMA:8000,SCYTHE:10500 knoten=a.armory,a.blast,a.double,a.forge1,a.forge2,a.forge3,a.hollow,a.loot,a.master,a.rotor,b.bait,b.cards,b.cores1,b.cores2,b.cores3,b.hunger,b.leviathan,b.press,b.rotor,b.rush,d.area,d.armor1,d.armor2,d.choice,d.crit,d.dmg1,d.dmg2,d.dmg3,d.eye,d.hp1,d.hp2,d.magnet,d.speed,d.start,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.5,h.6,h.7,h.cap,m.1,m.2,m.3,m.4,m.5,m.6,m.7,m.cap,s.1,s.2,s.3,s.4,s.5,s.6,s.7,s.cap,t.1,t.2,t.3,t.4,t.5,t.6,t.7,t.cap,w.1,w.2,w.3,w.4,w.5,w.6,w.7,w.cap
+grenzfall profil namen: vorbereitung-WRENCH | vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-KNIVES | vorbereitung klasse=HARPOONER waffe=KNIVES modul=ARC druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-TORCH_LANCE | vorbereitung klasse=WELDER waffe=TORCH_LANCE modul=AEGIS druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-ANCHOR | vorbereitung klasse=TITAN waffe=ANCHOR modul=TORPEDO druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-HARPOON | vorbereitung klasse=SPARK waffe=HARPOON modul=SONAR druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-TESLA | vorbereitung klasse=MECHANIC waffe=TESLA modul=CRYO druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-GRAPPLE | vorbereitung klasse=HARPOONER waffe=GRAPPLE modul=DRONE druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-DRILL | vorbereitung klasse=WELDER waffe=DRILL modul=OVERDRIVE druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-PLASMA | vorbereitung klasse=TITAN waffe=PLASMA modul=PULSE druckstufe=3 entdecker=ja
+grenzfall profil namen: vorbereitung-SCYTHE | vorbereitung klasse=SPARK waffe=SCYTHE modul=ARC druckstufe=3 entdecker=ja
+grenzfall sicherung ohne-grundlage: datei-fehlt | nichts gespeichert
+grenzfall sicherung ohne-grundlage: nur-pflichtangaben | startwert=1 zyklus=0 druckstufe=0 raum=0 abzweig=0 weg=0 klasse=MECHANIC waffe=WRENCH waffenstufe=0 modul=PULSE entdecker=nein leben=100.0 energie=100.0 schrott=0 sets=1 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=0 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=0.0 module=- | pruefwert=71251e8665850a21
+grenzfall sicherung ohne-grundlage: leere-datei | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung ohne-grundlage: nur-kommentar | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: (grundlage) | gelesen
+grenzfall sicherung version: version-fehlt | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=999 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=4 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=03 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=3.0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=3␣ | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Unbekannte Spielstand-Version."
+grenzfall sicherung version: version=␣␣3 | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung datei: (grundlage) | gelesen
+grenzfall sicherung datei: genau-64-kib | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung datei: 64-kib-und-ein-byte | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IOException ursachenmeldung="Spielstand ist unerwartet gross."
+grenzfall sicherung datei: kein-utf8 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=MalformedInputException
+grenzfall sicherung datei: bytereihenfolge-marke | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung datei: zeilenenden-windows | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung datei: kaputte-maskierung | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: (grundlage) | gelesen
+grenzfall sicherung schluessel-und-namen: unbekannte-schluessel | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung schluessel-und-namen: andere-trenner | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung schluessel-und-namen: -seed | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung schluessel-und-namen: -diver | klasse=MECHANIC | pruefwert=2c37779481952bdc
+grenzfall sicherung schluessel-und-namen: -weapon | waffe=WRENCH | pruefwert=5df5862e88aba987
+grenzfall sicherung schluessel-und-namen: -module | modul=PULSE | pruefwert=6767021fbe758d1f
+grenzfall sicherung schluessel-und-namen: -health | leben=100.0 | pruefwert=7e549f3c12f794fe
+grenzfall sicherung schluessel-und-namen: -energy | energie=100.0 | pruefwert=cd20a09bb787c805
+grenzfall sicherung schluessel-und-namen: -repairKits | sets=1 | pruefwert=230cbf0c9b020f53
+grenzfall sicherung schluessel-und-namen: -route | weg=0 | pruefwert=9f1ab0ee7c1e7ce9
+grenzfall sicherung schluessel-und-namen: diver=PIRATE | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: diver=titan | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: diver=TITAN␣ | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: diver= | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: weapon=BANANA | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: module=WARP | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException
+grenzfall sicherung schluessel-und-namen: explorer=TRUE | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung schluessel-und-namen: explorer=ja | entdecker=nein | pruefwert=5ac1f9f67af2233f
+grenzfall sicherung schluessel-und-namen: reviveUsed=1 | notkapsel=nein | pruefwert=538901d0ec1b4c5e
+grenzfall sicherung schluessel-und-namen: reviveUsed=True␣ | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung zahlen: (grundlage) | gelesen
+grenzfall sicherung zahlen: seed=abc | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: seed=12␣ | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: seed=␣␣12 | startwert=12 | pruefwert=21b810dedba6a268
+grenzfall sicherung zahlen: seed=1.0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: seed=-9223372036854775808 | startwert=-9223372036854775808 | pruefwert=43110f8ae9c6fd73
+grenzfall sicherung zahlen: seed=9223372036854775808 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: depth=7␣ | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung zahlen: depth=sieben | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: cycle=1.0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: health=viel | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: health=1e2 | leben=100.0 | pruefwert=7e549f3c12f794fe
+grenzfall sicherung zahlen: health=NaN | leben=NaN | pruefwert=d0400f1c4af6474c
+grenzfall sicherung zahlen: health=-Infinity | leben=-Infinity | pruefwert=ed2ae54e6dab6f96
+grenzfall sicherung zahlen: health=97.5␣ | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung zahlen: xp=3,75 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: item.SERVO=viele | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung zahlen: item.SERVO=0 | module=MEDICAL:2,LENS:10,JETPACK:1,BARRIER:2,ORBITAL:6,NOVA:1,FEVER:1,LIMIT_BREAK:1,STORM_BLADES:1 | pruefwert=87f7bce817bc5ee0
+grenzfall sicherung zahlen: item.SERVO=-1 | module=MEDICAL:2,LENS:10,JETPACK:1,BARRIER:2,ORBITAL:6,NOVA:1,FEVER:1,LIMIT_BREAK:1,STORM_BLADES:1 | pruefwert=3f173a9f92a8a085
+grenzfall sicherung zahlen: item.SERVO=3␣ | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung zahlen: item.SERVO=2147483647 | module=SERVO:2147483647,MEDICAL:2,LENS:10,JETPACK:1,BARRIER:2,ORBITAL:6,NOVA:1,FEVER:1,LIMIT_BREAK:1,STORM_BLADES:1 | pruefwert=eda03709d9e1103e
+grenzfall sicherung zahlen: item.SERVO=2147483648 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung weg: (grundlage) | gelesen
+grenzfall sicherung weg: route=0,␣1␣,0,1,0,0,1,1 | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung weg: route=0,1,0,1,0,0,1,1, | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung weg: route=0,,1 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung weg: route=,0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung weg: route= | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung weg: route=0;1 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung weg: route=0,7,-2,1,0,0,1,1 | weg=0,7,-2,1,0,0,1,1 | pruefwert=66abc2b3a09cddcc
+grenzfall sicherung weg: route=0,1.0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung format2: (grundlage) | gelesen
+grenzfall sicherung format2: weg-fehlt | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige alte Route"
+grenzfall sicherung format2: module-alt-und-neu | module=SERVO:2,PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,LENS:3,ARC_COIL:1 | pruefwert=b5b29731b3cc4241
+grenzfall sicherung format2: klasse-und-waffe | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2: heutige-schluessel | startwert=20261139 zyklus=1 druckstufe=3 raum=7 abzweig=1 weg=0,1,0,1,0,0,1,1 waffenstufe=3 modul=OVERDRIVE entdecker=ja leben=97.5 energie=64.25 schrott=321 sets=2 kerne=5 abschuesse=456 tauchzeit=789.125 stufe=9 erfahrung=3.75 aufstiege=2 notkapsel=ja rausch=2 opfer=12.5 zusatzleben=20.0 module=SERVO:3,MEDICAL:2,LENS:10,JETPACK:1,BARRIER:2,ORBITAL:6,NOVA:1,FEVER:1,LIMIT_BREAK:1,STORM_BLADES:1 | pruefwert=450b1b2f91224114
+grenzfall sicherung format2: route=0,0,0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige alte Route"
+grenzfall sicherung format2: route=0,0,0,0,0,0,0,0,0,0 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige alte Route"
+grenzfall sicherung format2: route=0,1,1,1,1,1,1,1,1 | abzweig=1 weg=0,1,1,1,0,0,1,1,1 | pruefwert=b4a18356595e84ef
+grenzfall sicherung format2: route=3,5,-3,1,9,9,2,0,7 | abzweig=1 weg=0,1,0,1,0,0,1,0,1 | pruefwert=e4d232947d0b2b22
+grenzfall sicherung format2: branch=1 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2: health=0 | leben=1.0 | pruefwert=331772be869c1f15
+grenzfall sicherung format2: health=-20 | leben=1.0 | pruefwert=331772be869c1f15
+grenzfall sicherung format2: health=0.5 | leben=1.0 | pruefwert=331772be869c1f15
+grenzfall sicherung format2: health=99.5 | leben=99.5 | pruefwert=51a0e92cd8bdf47c
+grenzfall sicherung format2: health=100 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2: health=100.5 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2: health=NaN | leben=NaN | pruefwert=d674a220993d705b
+grenzfall sicherung format2: energy=-5 | energie=-5.0 | pruefwert=9249b3d5870c3abd
+grenzfall sicherung format2: energy=99.5 | energie=99.5 | pruefwert=2ba8bb6bbd1554c3
+grenzfall sicherung format2: energy=100.5 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2: repairKits=0 | sets=0 | pruefwert=d9d87de9fae04159
+grenzfall sicherung format2: repairKits=3 | sets=3 | pruefwert=d316284be057bf25
+grenzfall sicherung format2: repairKits=4 | sets=3 | pruefwert=d316284be057bf25
+grenzfall sicherung format2: repairKits=-2 | sets=-2 | pruefwert=944ff08ae4947424
+grenzfall sicherung format2: upgrade.SERVO=8 | module=SERVO:8,PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,ARC_COIL:1 | pruefwert=26154865a99647c7
+grenzfall sicherung format2: upgrade.SERVO=9 | module=SERVO:8,PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,ARC_COIL:1 | pruefwert=26154865a99647c7
+grenzfall sicherung format2: upgrade.SERVO=0 | module=PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,ARC_COIL:1 | pruefwert=2be6041cb87449bb
+grenzfall sicherung format2: upgrade.SERVO=-1 | module=PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,ARC_COIL:1 | pruefwert=00666cbcde0c6694
+grenzfall sicherung format2: upgrade.SERVO=viele | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=NumberFormatException
+grenzfall sicherung format2: upgrade.TOOLBELT=5 | module=SERVO:2,PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,TOOLBELT:4,ARC_COIL:1 | pruefwert=57e5b2379cb73b4b
+grenzfall sicherung format2: upgrade.SECOND_HEART=2 | module=SERVO:2,PLATING:1,CAPACITOR:1,MEDICAL:2,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,ARC_COIL:1,SECOND_HEART:1 | pruefwert=e094afedbbba5d4f
+grenzfall sicherung format2: upgrade.TURBINE=2 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2: upgrade.lens=3 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2-werkzeug: (grundlage) | gelesen
+grenzfall sicherung format2-werkzeug: raum=00 | raum=0 weg=0 | pruefwert=a8af6cc75f81f792
+grenzfall sicherung format2-werkzeug: raum=03 | raum=3 weg=0,0,0,0 | pruefwert=91b7334e1c25ceff
+grenzfall sicherung format2-werkzeug: raum=04 | raum=4 weg=0,0,0,0,0 | pruefwert=8683a29394556e43
+grenzfall sicherung format2-werkzeug: raum=05 | raum=5 weg=0,0,0,0,0,0 | pruefwert=f8107632f70a5195
+grenzfall sicherung format2-werkzeug: raum=08 | unverändert | pruefwert=8f4d183ca49e975c
+grenzfall sicherung format2-werkzeug: raum=09 | raum=9 weg=0,0,0,0,0,0,0,0,0,0 | pruefwert=214e0826a4a1bc73
+grenzfall sicherung format2-werkzeug: raum=10 | raum=10 weg=0,0,0,0,0,0,0,0,0,0,0 | pruefwert=7444837d13e1e888
+grenzfall sicherung format2-werkzeug: raum=13 | raum=13 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=37ea60b554212212
+grenzfall sicherung format2-werkzeug: raum=14 | raum=14 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=a4fe0ccf690cf5af
+grenzfall sicherung format2-werkzeug: raum=17 | raum=15 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=36168b4020ca9dcc
+grenzfall sicherung format2-raeume: (grundlage) | gelesen
+grenzfall sicherung format2-raeume: raum=00-weg-nur-abzweig-1 | raum=0 weg=0 | pruefwert=a8af6cc75f81f792
+grenzfall sicherung format2-raeume: raum=01-weg-nur-abzweig-1 | raum=1 abzweig=1 weg=0,1 | pruefwert=65fdf4b41c99176f
+grenzfall sicherung format2-raeume: raum=02-weg-nur-abzweig-1 | raum=2 abzweig=1 weg=0,1,1 | pruefwert=a17d34d46cf35a70
+grenzfall sicherung format2-raeume: raum=03-weg-nur-abzweig-1 | raum=3 abzweig=1 weg=0,1,1,1 | pruefwert=a9b201a6310036f7
+grenzfall sicherung format2-raeume: raum=04-weg-nur-abzweig-1 | raum=4 weg=0,1,1,1,0 | pruefwert=1004ea06ed3f2e51
+grenzfall sicherung format2-raeume: raum=05-weg-nur-abzweig-1 | raum=5 weg=0,1,1,1,0,0 | pruefwert=b623bb80b770582f
+grenzfall sicherung format2-raeume: raum=06-weg-nur-abzweig-1 | raum=6 abzweig=1 weg=0,1,1,1,0,0,1 | pruefwert=29e9941fd2e00c09
+grenzfall sicherung format2-raeume: raum=07-weg-nur-abzweig-1 | raum=7 abzweig=1 weg=0,1,1,1,0,0,1,1 | pruefwert=1642c3a16bde026f
+grenzfall sicherung format2-raeume: raum=08-weg-nur-abzweig-1 | abzweig=1 weg=0,1,1,1,0,0,1,1,1 | pruefwert=b4a18356595e84ef
+grenzfall sicherung format2-raeume: raum=09-weg-nur-abzweig-1 | raum=9 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1 | pruefwert=a881cc4af87b774d
+grenzfall sicherung format2-raeume: raum=10-weg-nur-abzweig-1 | raum=10 weg=0,1,1,1,0,0,1,1,1,1,0 | pruefwert=bc7e13c550c84351
+grenzfall sicherung format2-raeume: raum=11-weg-nur-abzweig-1 | raum=11 weg=0,1,1,1,0,0,1,1,1,1,0,0 | pruefwert=7b729855babd541e
+grenzfall sicherung format2-raeume: raum=12-weg-nur-abzweig-1 | raum=12 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1 | pruefwert=50a163703323c2de
+grenzfall sicherung format2-raeume: raum=13-weg-nur-abzweig-1 | raum=13 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1 | pruefwert=e300496736e84144
+grenzfall sicherung format2-raeume: raum=14-weg-nur-abzweig-1 | raum=14 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1 | pruefwert=746eacbf55844f06
+grenzfall sicherung format2-raeume: raum=15-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=16-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=17-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=18-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=19-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=20-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=21-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=22-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format2-raeume: raum=23-weg-nur-abzweig-1 | raum=15 abzweig=1 weg=0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1 | pruefwert=b8705d82b334bca3
+grenzfall sicherung format1: (grundlage) | gelesen
+grenzfall sicherung format1: module-alt-und-neu | module=SERVO:2,PLATING:1,CAPACITOR:3,MEDICAL:1,COOLANT:2,RECOVERY:1,LENS:3 | pruefwert=c3ac33501c365745
+grenzfall sicherung format1: raum-ausserhalb | nicht abgefangen: art=ArrayIndexOutOfBoundsException
+grenzfall sicherung format1: route=0,1 | nicht lesbar: art=IOException meldung="Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand gesichert." ursache=IllegalArgumentException ursachenmeldung="Ungültige alte Route"
+grenzfall sicherung format1: health=0 | leben=1.0 | pruefwert=77910ff0c92f31ed
+grenzfall sicherung format1: health=250 | unverändert | pruefwert=466634df21a41c3e
+grenzfall sicherung format1: energy=250 | energie=100.0 | pruefwert=146122e5bb4a570c
+grenzfall sicherung format1: repairKits=7 | sets=3 | pruefwert=373af85bc5e75dd3
+grenzfall sicherung format1: upgrade.MEDICAL=20 | module=SERVO:2,PLATING:1,CAPACITOR:3,MEDICAL:8,COOLANT:2,RECOVERY:1 | pruefwert=bc591ae849981f74
+grenzfall sicherung format1: upgrade.TURBINE=2 | unverändert | pruefwert=466634df21a41c3e
+grenzfall sicherung format1-raeume: (grundlage) | gelesen
+grenzfall sicherung format1-raeume: raum=00-weg-nur-abzweig-1 | raum=0 weg=0 | pruefwert=07dcf9b3bf4fb9f7
+grenzfall sicherung format1-raeume: raum=01-weg-nur-abzweig-1 | raum=1 weg=0,0 | pruefwert=78c52aba974a3403
+grenzfall sicherung format1-raeume: raum=02-weg-nur-abzweig-1 | raum=2 weg=0,0,0 | pruefwert=fa3ba25b0cc1ab3a
+grenzfall sicherung format1-raeume: raum=03-weg-nur-abzweig-1 | raum=5 weg=0,0,0,0,0,0 | pruefwert=583d6cb4632fc72b
+grenzfall sicherung format1-raeume: raum=04-weg-nur-abzweig-1 | raum=6 weg=0,0,0,0,0,0,0 | pruefwert=0f877af6a66cb1de
+grenzfall sicherung format1-raeume: raum=05-weg-nur-abzweig-1 | raum=7 weg=0,0,0,0,0,0,0,0 | pruefwert=54fb286b902f6cf5
+grenzfall sicherung format1-raeume: raum=06-weg-nur-abzweig-1 | unverändert | pruefwert=466634df21a41c3e
+grenzfall sicherung format1-raeume: raum=07-weg-nur-abzweig-1 | raum=11 weg=0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=ddd61748df8a7a09
+grenzfall sicherung format1-raeume: raum=08-weg-nur-abzweig-1 | raum=12 weg=0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=3780e52dc038062b
+grenzfall sicherung format1-raeume: raum=09-weg-nur-abzweig-1 | raum=13 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=8f82285254ad987b
+grenzfall sicherung format1-raeume: raum=10-weg-nur-abzweig-1 | raum=15 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=c1d15647f63b14cd
+grenzfall sicherung format1-raeume: raum=11-weg-nur-abzweig-1 | raum=15 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | pruefwert=c1d15647f63b14cd
+grenzfall sicherung namen: (grundlage) | gelesen
+grenzfall sicherung namen: alle-module | module=SERVO:1,PLATING:1,CAPACITOR:1,MEDICAL:1,COOLANT:1,RECOVERY:1,LANCE:1,OVERCLOCK:1,THRUSTER:1,SIPHON:1,REGEN:1,MAGNET:1,LENS:1,BALLAST:1,IGNITER:1,CRYO_COIL:1,TOOLBELT:1,SPIKES:1,AREA:1,CHARGER:1,BLOODRUSH:1,ARC_COIL:1,JETPACK:1,ADRENALINE:1,AMBUSH:1,AFTERBURNER:1,DASH_BLADE:1,VALVE:1,CHAIN_REACTION:1,NANITES:1,BARRIER:1,LANTERN:1,DEPTH_RUSH:1,SHIELD_CELL:1,HOMING:1,CRIT_DAMAGE:1,BLADE_WAVE:1,ORBITAL:1,TESLA_FIELD:1,MULTISHOT:1,COMPASS:1,SECOND_HEART:1,PHASE_CORE:1,SINGULARITY:1,LEVIATHAN_TOOTH:1,OVERCHARGE:1,NOVA:1,GLASS_HULL:1,GREED:1,FEVER:1,LIMIT_BREAK:1,STORM_BLADES:1,THUNDERHEAD:1,SUPERNOVA:1,TEMPEST:1,MISSILE_SWARM:1,DEATH_EYE:1,BASTION:1,INFERNO:1,ABSOLUTE_ZERO:1,BLOOD_PACT:1,PHASE_STORM:1 | pruefwert=e980c9b6828fe778
+grenzfall sicherung namen: diver=MECHANIC | klasse=MECHANIC | pruefwert=2c37779481952bdc
+grenzfall sicherung namen: diver=HARPOONER | klasse=HARPOONER | pruefwert=99d1cc8f59c0395a
+grenzfall sicherung namen: diver=WELDER | klasse=WELDER | pruefwert=daeb7221bc6fa32d
+grenzfall sicherung namen: diver=TITAN | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung namen: diver=SPARK | klasse=SPARK | pruefwert=d0ebb7ad450bd40c
+grenzfall sicherung namen: weapon=WRENCH | waffe=WRENCH | pruefwert=5df5862e88aba987
+grenzfall sicherung namen: weapon=KNIVES | waffe=KNIVES | pruefwert=ceca899b3291680b
+grenzfall sicherung namen: weapon=TORCH_LANCE | waffe=TORCH_LANCE | pruefwert=add5ab6325a7c10e
+grenzfall sicherung namen: weapon=ANCHOR | waffe=ANCHOR | pruefwert=c72822632a842efa
+grenzfall sicherung namen: weapon=HARPOON | unverändert | pruefwert=7f2d220f539e358a
+grenzfall sicherung namen: weapon=TESLA | waffe=TESLA | pruefwert=cbfa5a88e7e4fddc
+grenzfall sicherung namen: weapon=GRAPPLE | waffe=GRAPPLE | pruefwert=c7836d22884512b5
+grenzfall sicherung namen: weapon=DRILL | waffe=DRILL | pruefwert=e42499b7a1b19879
+grenzfall sicherung namen: weapon=PLASMA | waffe=PLASMA | pruefwert=f57de5cc30e09d75
+grenzfall sicherung namen: weapon=SCYTHE | waffe=SCYTHE | pruefwert=5069b5a66502480e
+grenzfall sicherung namen: module=PULSE | modul=PULSE | pruefwert=6767021fbe758d1f
+grenzfall sicherung namen: module=ARC | modul=ARC | pruefwert=7908afe91cd2c93c
+grenzfall sicherung namen: module=AEGIS | modul=AEGIS | pruefwert=75d38f6e7e25a47a
+grenzfall sicherung namen: module=TORPEDO | modul=TORPEDO | pruefwert=c726d7e0ea298682
+grenzfall sicherung namen: module=SONAR | modul=SONAR | pruefwert=6d8625c303d095cb
+grenzfall sicherung namen: module=CRYO | modul=CRYO | pruefwert=bf11c22ec7141d67
+grenzfall sicherung namen: module=DRONE | modul=DRONE | pruefwert=dc524a34bc72020c
+grenzfall sicherung namen: module=OVERDRIVE | unverändert | pruefwert=7f2d220f539e358a
+speicherort angegeben | bleibt=ja
+speicherort übersteuert, Betriebssystem "Mac OS X" | golden-ablage/spielstand
+speicherort ohne Angabe, Betriebssystem "Mac OS X" | golden-heim/Library/Application Support/Abyss
+speicherort ohne Angabe, Betriebssystem "macOS" | golden-heim/Library/Application Support/Abyss
+speicherort ohne Angabe, Betriebssystem "MACINTOSH" | golden-heim/Library/Application Support/Abyss
+speicherort ohne Angabe, Betriebssystem "Linux" | golden-heim/.abyss
+speicherort ohne Angabe, Betriebssystem "Windows 11" | golden-heim/.abyss
+speicherort ohne Angabe, Betriebssystem "Darwin" | golden-heim/.abyss
+speicherort leere Angabe, Betriebssystem "Mac OS X" | golden-heim/Library/Application Support/Abyss
+speicherort leere Angabe, Betriebssystem "macOS" | golden-heim/Library/Application Support/Abyss
+speicherort leere Angabe, Betriebssystem "MACINTOSH" | golden-heim/Library/Application Support/Abyss
+speicherort leere Angabe, Betriebssystem "Linux" | golden-heim/.abyss
+speicherort leere Angabe, Betriebssystem "Windows 11" | golden-heim/.abyss
+speicherort leere Angabe, Betriebssystem "Darwin" | golden-heim/.abyss

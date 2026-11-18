@@ -1,0 +1,667 @@
+# Laufbahn und Freischaltungen als Tabellen
+## Laufbahnrang: Erfahrung je Rang
+rang=00 schwelle=0 bedarf_zum_naechsten=400 rang_eins_darunter=0 rang_auf_schwelle=0 anteil_eins_darunter=-0.0025 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=01 schwelle=400 bedarf_zum_naechsten=550 rang_eins_darunter=0 rang_auf_schwelle=1 anteil_eins_darunter=0.9975 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=02 schwelle=950 bedarf_zum_naechsten=700 rang_eins_darunter=1 rang_auf_schwelle=2 anteil_eins_darunter=0.9981818181818182 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=03 schwelle=1650 bedarf_zum_naechsten=850 rang_eins_darunter=2 rang_auf_schwelle=3 anteil_eins_darunter=0.9985714285714286 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=04 schwelle=2500 bedarf_zum_naechsten=1000 rang_eins_darunter=3 rang_auf_schwelle=4 anteil_eins_darunter=0.9988235294117647 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=05 schwelle=3500 bedarf_zum_naechsten=1150 rang_eins_darunter=4 rang_auf_schwelle=5 anteil_eins_darunter=0.999 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=06 schwelle=4650 bedarf_zum_naechsten=1300 rang_eins_darunter=5 rang_auf_schwelle=6 anteil_eins_darunter=0.9991304347826087 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=07 schwelle=5950 bedarf_zum_naechsten=1450 rang_eins_darunter=6 rang_auf_schwelle=7 anteil_eins_darunter=0.9992307692307693 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=08 schwelle=7400 bedarf_zum_naechsten=1600 rang_eins_darunter=7 rang_auf_schwelle=8 anteil_eins_darunter=0.9993103448275862 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=09 schwelle=9000 bedarf_zum_naechsten=1750 rang_eins_darunter=8 rang_auf_schwelle=9 anteil_eins_darunter=0.999375 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=10 schwelle=10750 bedarf_zum_naechsten=1900 rang_eins_darunter=9 rang_auf_schwelle=10 anteil_eins_darunter=0.9994285714285714 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=11 schwelle=12650 bedarf_zum_naechsten=2050 rang_eins_darunter=10 rang_auf_schwelle=11 anteil_eins_darunter=0.9994736842105263 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=12 schwelle=14700 bedarf_zum_naechsten=2200 rang_eins_darunter=11 rang_auf_schwelle=12 anteil_eins_darunter=0.9995121951219512 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=13 schwelle=16900 bedarf_zum_naechsten=2350 rang_eins_darunter=12 rang_auf_schwelle=13 anteil_eins_darunter=0.9995454545454545 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=14 schwelle=19250 bedarf_zum_naechsten=2500 rang_eins_darunter=13 rang_auf_schwelle=14 anteil_eins_darunter=0.9995744680851064 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=15 schwelle=21750 bedarf_zum_naechsten=2650 rang_eins_darunter=14 rang_auf_schwelle=15 anteil_eins_darunter=0.9996 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=16 schwelle=24400 bedarf_zum_naechsten=2800 rang_eins_darunter=15 rang_auf_schwelle=16 anteil_eins_darunter=0.9996226415094339 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=17 schwelle=27200 bedarf_zum_naechsten=2950 rang_eins_darunter=16 rang_auf_schwelle=17 anteil_eins_darunter=0.9996428571428572 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=18 schwelle=30150 bedarf_zum_naechsten=3100 rang_eins_darunter=17 rang_auf_schwelle=18 anteil_eins_darunter=0.9996610169491525 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=19 schwelle=33250 bedarf_zum_naechsten=3250 rang_eins_darunter=18 rang_auf_schwelle=19 anteil_eins_darunter=0.9996774193548387 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=20 schwelle=36500 bedarf_zum_naechsten=3400 rang_eins_darunter=19 rang_auf_schwelle=20 anteil_eins_darunter=0.9996923076923077 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=21 schwelle=39900 bedarf_zum_naechsten=3550 rang_eins_darunter=20 rang_auf_schwelle=21 anteil_eins_darunter=0.9997058823529412 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=22 schwelle=43450 bedarf_zum_naechsten=3700 rang_eins_darunter=21 rang_auf_schwelle=22 anteil_eins_darunter=0.9997183098591549 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=23 schwelle=47150 bedarf_zum_naechsten=3850 rang_eins_darunter=22 rang_auf_schwelle=23 anteil_eins_darunter=0.9997297297297297 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=24 schwelle=51000 bedarf_zum_naechsten=4000 rang_eins_darunter=23 rang_auf_schwelle=24 anteil_eins_darunter=0.9997402597402597 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=25 schwelle=55000 bedarf_zum_naechsten=4150 rang_eins_darunter=24 rang_auf_schwelle=25 anteil_eins_darunter=0.99975 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=26 schwelle=59150 bedarf_zum_naechsten=4300 rang_eins_darunter=25 rang_auf_schwelle=26 anteil_eins_darunter=0.9997590361445783 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=27 schwelle=63450 bedarf_zum_naechsten=4450 rang_eins_darunter=26 rang_auf_schwelle=27 anteil_eins_darunter=0.9997674418604651 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=28 schwelle=67900 bedarf_zum_naechsten=4600 rang_eins_darunter=27 rang_auf_schwelle=28 anteil_eins_darunter=0.9997752808988764 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=29 schwelle=72500 bedarf_zum_naechsten=4750 rang_eins_darunter=28 rang_auf_schwelle=29 anteil_eins_darunter=0.9997826086956522 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=30 schwelle=77250 bedarf_zum_naechsten=4900 rang_eins_darunter=29 rang_auf_schwelle=30 anteil_eins_darunter=0.9997894736842106 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=31 schwelle=82150 bedarf_zum_naechsten=5050 rang_eins_darunter=30 rang_auf_schwelle=31 anteil_eins_darunter=0.9997959183673469 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=32 schwelle=87200 bedarf_zum_naechsten=5200 rang_eins_darunter=31 rang_auf_schwelle=32 anteil_eins_darunter=0.9998019801980198 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=33 schwelle=92400 bedarf_zum_naechsten=5350 rang_eins_darunter=32 rang_auf_schwelle=33 anteil_eins_darunter=0.9998076923076923 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=34 schwelle=97750 bedarf_zum_naechsten=5500 rang_eins_darunter=33 rang_auf_schwelle=34 anteil_eins_darunter=0.9998130841121495 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=35 schwelle=103250 bedarf_zum_naechsten=5650 rang_eins_darunter=34 rang_auf_schwelle=35 anteil_eins_darunter=0.9998181818181818 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=36 schwelle=108900 bedarf_zum_naechsten=5800 rang_eins_darunter=35 rang_auf_schwelle=36 anteil_eins_darunter=0.9998230088495575 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=37 schwelle=114700 bedarf_zum_naechsten=5950 rang_eins_darunter=36 rang_auf_schwelle=37 anteil_eins_darunter=0.9998275862068966 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=38 schwelle=120650 bedarf_zum_naechsten=6100 rang_eins_darunter=37 rang_auf_schwelle=38 anteil_eins_darunter=0.9998319327731092 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=39 schwelle=126750 bedarf_zum_naechsten=6250 rang_eins_darunter=38 rang_auf_schwelle=39 anteil_eins_darunter=0.9998360655737705 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=40 schwelle=133000 bedarf_zum_naechsten=6400 rang_eins_darunter=39 rang_auf_schwelle=40 anteil_eins_darunter=0.99984 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=41 schwelle=139400 bedarf_zum_naechsten=6550 rang_eins_darunter=40 rang_auf_schwelle=41 anteil_eins_darunter=0.99984375 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=42 schwelle=145950 bedarf_zum_naechsten=6700 rang_eins_darunter=41 rang_auf_schwelle=42 anteil_eins_darunter=0.9998473282442748 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=43 schwelle=152650 bedarf_zum_naechsten=6850 rang_eins_darunter=42 rang_auf_schwelle=43 anteil_eins_darunter=0.9998507462686567 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=44 schwelle=159500 bedarf_zum_naechsten=7000 rang_eins_darunter=43 rang_auf_schwelle=44 anteil_eins_darunter=0.9998540145985402 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+rang=45 schwelle=166500 bedarf_zum_naechsten=7150 rang_eins_darunter=44 rang_auf_schwelle=45 anteil_eins_darunter=0.9998571428571429 anteil_auf_schwelle=0.0 anteil_auf_halbem_weg=0.5
+obergrenze rang=9999 anteil=6.147890037895702E12
+## Waffenmeisterschaft: Erfahrung je Stufe
+stufe=00 ab=0 naechste_ab=150 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9933333333333333
+stufe=01 ab=150 naechste_ab=400 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.996
+stufe=02 ab=400 naechste_ab=800 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9975
+stufe=03 ab=800 naechste_ab=1400 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9983333333333333
+stufe=04 ab=1400 naechste_ab=2200 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.99875
+stufe=05 ab=2200 naechste_ab=3200 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.999
+stufe=06 ab=3200 naechste_ab=4500 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9992307692307693
+stufe=07 ab=4500 naechste_ab=6000 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9993333333333333
+stufe=08 ab=6000 naechste_ab=8000 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9995
+stufe=09 ab=8000 naechste_ab=10500 anteil_am_anfang=0.0 anteil_in_der_mitte=0.5 anteil_eins_vor_der_naechsten=0.9996
+stufe=10 ab=10500 naechste_ab=12000 anteil_am_anfang=1.0 anteil_in_der_mitte=1.0 anteil_eins_vor_der_naechsten=1.0
+andere waffe bleibt bei stufe=0
+## Laufbahn verbuchen
+abschuesse je waffe: WRENCH=1 KNIVES=3 HARPOON=150
+ohne knoten: laufbahn erfahrung=1000 rang=2 anteil=0.07142857142857142 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:1000/2,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:1/0/0.006666666666666667,KNIVES:3/0/0.02,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:150/1/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=-
+mit waffenkenner: laufbahn erfahrung=1000 rang=2 anteil=0.07142857142857142 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:1000/2,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:2/0/0.013333333333333334,KNIVES:5/0/0.03333333333333333,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:225/1/0.3,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=a.master
+zweimal verbucht: laufbahn erfahrung=2000 rang=3 anteil=0.4117647058823529 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:2000/3,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:4/0/0.02666666666666667,KNIVES:10/0/0.06666666666666667,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:450/2/0.125,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=a.master
+negative erfahrung: laufbahn erfahrung=0 rang=0 anteil=0.0 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:1/0/0.006666666666666667,KNIVES:3/0/0.02,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:150/1/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=-
+ohne abschuesse: laufbahn erfahrung=399 rang=0 anteil=0.9975 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:399/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=-
+## Laufbahn als Wert
+leer laufbahn erfahrung=0 rang=0 anteil=0.0 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=-
+erfahrung=-1 abgelehnt «Ungültige Talentdaten»
+ohne abbildungen und knoten laufbahn erfahrung=7 rang=0 anteil=0.0175 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=-
+unbekannter knoten laufbahn erfahrung=7 rang=0 anteil=0.0175 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=d.xp1
+werte bis null entfallen laufbahn erfahrung=7 rang=0 anteil=0.0175 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:9/0,TITAN:0/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:9/0/0.06 ; knoten=-
+## Skill-Bäume und Knoten
+wirkungen=0:DAMAGE,1:ATTACK_SPEED,2:AREA,3:XP,4:PICKUP,5:CRIT,6:CHOICE,7:HEALTH,8:ARMOR,9:MOVE,10:ENERGY,11:COOLDOWN,12:ABILITY,13:CRIT_DAMAGE,14:BURN,15:PROJECTILE,16:ORBITAL,17:KITS,18:START_LEVEL,19:START_WEAPON,20:START_RARE,21:HORDES,22:CORES,23:MASTERY_XP,24:WEAPON
+arsenal oeffnet nach knoten im tiefenbaum=5
+baum=0:DEPTH reiter=«TIEFE» titel=«Tiefenbaum» klassenbaum=nein klasse=- bedingung=«Immer offen.» knoten=16
+  knoten=d.dmg1 baum=DEPTH kosten=1 spalte=0 zeile=0 wirkung=0:DAMAGE staerke=0.08 waffe=- braucht=- titel=«Schneidwerk I» text=«+8 % Waffenschaden»
+  knoten=d.dmg2 baum=DEPTH kosten=1 spalte=1 zeile=0 wirkung=0:DAMAGE staerke=0.08 waffe=- braucht=d.dmg1 titel=«Schneidwerk II» text=«+8 % Waffenschaden»
+  knoten=d.speed baum=DEPTH kosten=2 spalte=2 zeile=0 wirkung=1:ATTACK_SPEED staerke=0.08 waffe=- braucht=d.dmg2 titel=«Taktgeber» text=«+8 % Angriffstempo»
+  knoten=d.crit baum=DEPTH kosten=2 spalte=3 zeile=0 wirkung=5:CRIT staerke=0.05 waffe=- braucht=d.speed titel=«Zielsystem» text=«+5 % Krit-Chance»
+  knoten=d.dmg3 baum=DEPTH kosten=3 spalte=4 zeile=0 wirkung=0:DAMAGE staerke=0.12 waffe=- braucht=d.crit titel=«Schneidwerk III» text=«+12 % Waffenschaden»
+  knoten=d.xp1 baum=DEPTH kosten=1 spalte=0 zeile=1 wirkung=3:XP staerke=0.12 waffe=- braucht=- titel=«Datenlink I» text=«+12 % XP»
+  knoten=d.magnet baum=DEPTH kosten=1 spalte=1 zeile=1 wirkung=4:PICKUP staerke=0.3 waffe=- braucht=d.xp1 titel=«Magnetspule» text=«+30 % Sammelradius»
+  knoten=d.xp2 baum=DEPTH kosten=2 spalte=2 zeile=1 wirkung=3:XP staerke=0.15 waffe=- braucht=d.magnet titel=«Datenlink II» text=«+15 % XP»
+  knoten=d.choice baum=DEPTH kosten=3 spalte=3 zeile=1 wirkung=6:CHOICE staerke=1.0 waffe=- braucht=d.xp2 titel=«Erweiterte Auswahl» text=«+1 Karte bei jedem Level-Up»
+  knoten=d.start baum=DEPTH kosten=3 spalte=4 zeile=1 wirkung=18:START_LEVEL staerke=2.0 waffe=- braucht=d.choice titel=«Frühstart» text=«2 Level-Ups direkt zu Beginn»
+  knoten=d.hp1 baum=DEPTH kosten=1 spalte=0 zeile=2 wirkung=7:HEALTH staerke=15.0 waffe=- braucht=- titel=«Verstärkter Anzug» text=«+15 max. Leben»
+  knoten=d.armor1 baum=DEPTH kosten=1 spalte=1 zeile=2 wirkung=8:ARMOR staerke=0.06 waffe=- braucht=d.hp1 titel=«Druckplatten» text=«−6 % erlittener Schaden»
+  knoten=d.area baum=DEPTH kosten=2 spalte=2 zeile=2 wirkung=2:AREA staerke=0.1 waffe=- braucht=d.armor1 titel=«Druckfeld» text=«+10 % Fläche»
+  knoten=d.hp2 baum=DEPTH kosten=2 spalte=3 zeile=2 wirkung=7:HEALTH staerke=25.0 waffe=- braucht=d.area titel=«Titanrippen» text=«+25 max. Leben»
+  knoten=d.armor2 baum=DEPTH kosten=3 spalte=4 zeile=2 wirkung=8:ARMOR staerke=0.1 waffe=- braucht=d.hp2 titel=«Tiefenpanzer» text=«−10 % erlittener Schaden»
+  knoten=d.eye baum=DEPTH kosten=4 spalte=5 zeile=1 wirkung=15:PROJECTILE staerke=1.0 waffe=- braucht=d.dmg3,d.start,d.armor2 titel=«Abgrundblick» text=«+1 Geschoss für alle Fernkampfwaffen»
+baum=1:ARSENAL reiter=«ARSENAL» titel=«Arsenal» klassenbaum=nein klasse=- bedingung=«5 Knoten im Tiefenbaum freischalten.» knoten=10
+  knoten=a.forge1 baum=ARSENAL kosten=1 spalte=0 zeile=0 wirkung=19:START_WEAPON staerke=1.0 waffe=- braucht=- titel=«Schmiede I» text=«Waffe startet auf Stufe 1»
+  knoten=a.forge2 baum=ARSENAL kosten=2 spalte=1 zeile=0 wirkung=19:START_WEAPON staerke=1.0 waffe=- braucht=a.forge1 titel=«Schmiede II» text=«+1 Waffenstufe zu Beginn»
+  knoten=a.forge3 baum=ARSENAL kosten=3 spalte=2 zeile=0 wirkung=19:START_WEAPON staerke=1.0 waffe=- braucht=a.forge2 titel=«Schmiede III» text=«+1 Waffenstufe zu Beginn»
+  knoten=a.master baum=ARSENAL kosten=1 spalte=0 zeile=1 wirkung=23:MASTERY_XP staerke=0.5 waffe=- braucht=- titel=«Waffenkenner» text=«+50 % Waffenmeisterschaft»
+  knoten=a.hollow baum=ARSENAL kosten=2 spalte=1 zeile=1 wirkung=13:CRIT_DAMAGE staerke=0.4 waffe=- braucht=a.master titel=«Hohlschliff» text=«+40 % Krit-Schaden»
+  knoten=a.loot baum=ARSENAL kosten=3 spalte=2 zeile=1 wirkung=20:START_RARE staerke=1.0 waffe=- braucht=a.hollow titel=«Beutekiste» text=«1 seltenes Upgrade zu Beginn»
+  knoten=a.rotor baum=ARSENAL kosten=2 spalte=0 zeile=2 wirkung=16:ORBITAL staerke=1.0 waffe=- braucht=- titel=«Kreiselwerk» text=«+1 Kreiselmesser dauerhaft»
+  knoten=a.blast baum=ARSENAL kosten=2 spalte=1 zeile=2 wirkung=2:AREA staerke=0.12 waffe=- braucht=a.rotor titel=«Sprengkunst» text=«+12 % Fläche»
+  knoten=a.double baum=ARSENAL kosten=4 spalte=2 zeile=2 wirkung=15:PROJECTILE staerke=1.0 waffe=- braucht=a.blast titel=«Doppellauf» text=«+1 Geschoss für alle Fernkampfwaffen»
+  knoten=a.armory baum=ARSENAL kosten=5 spalte=3 zeile=1 wirkung=20:START_RARE staerke=1.0 waffe=- braucht=a.forge3,a.loot,a.double titel=«Volles Arsenal» text=«+1 seltenes Upgrade zu Beginn»
+baum=2:ABYSS reiter=«ABGRUND» titel=«Abgrund» klassenbaum=nein klasse=- bedingung=«Einmal die Brücke erobern.» knoten=10
+  knoten=b.cores1 baum=ABYSS kosten=2 spalte=0 zeile=0 wirkung=22:CORES staerke=0.25 waffe=- braucht=- titel=«Kernsammler I» text=«+25 % Kerne nach jedem Tauchgang»
+  knoten=b.cores2 baum=ABYSS kosten=3 spalte=1 zeile=0 wirkung=22:CORES staerke=0.25 waffe=- braucht=b.cores1 titel=«Kernsammler II» text=«+25 % Kerne»
+  knoten=b.cores3 baum=ABYSS kosten=4 spalte=2 zeile=0 wirkung=22:CORES staerke=0.5 waffe=- braucht=b.cores2 titel=«Kernsammler III» text=«+50 % Kerne»
+  knoten=b.bait baum=ABYSS kosten=2 spalte=0 zeile=1 wirkung=21:HORDES staerke=0.25 waffe=- braucht=- titel=«Schwarmköder» text=«+25 % grössere Schwärme»
+  knoten=b.hunger baum=ABYSS kosten=3 spalte=1 zeile=1 wirkung=3:XP staerke=0.25 waffe=- braucht=b.bait titel=«Schwarmgier» text=«+25 % XP»
+  knoten=b.rush baum=ABYSS kosten=3 spalte=2 zeile=1 wirkung=1:ATTACK_SPEED staerke=0.12 waffe=- braucht=b.hunger titel=«Tiefenrausch» text=«+12 % Angriffstempo»
+  knoten=b.press baum=ABYSS kosten=3 spalte=0 zeile=2 wirkung=0:DAMAGE staerke=0.15 waffe=- braucht=- titel=«Überdruck» text=«+15 % Waffenschaden»
+  knoten=b.cards baum=ABYSS kosten=4 spalte=1 zeile=2 wirkung=6:CHOICE staerke=1.0 waffe=- braucht=b.press titel=«Endlose Wahl» text=«+1 Karte bei jedem Level-Up»
+  knoten=b.rotor baum=ABYSS kosten=4 spalte=2 zeile=2 wirkung=16:ORBITAL staerke=1.0 waffe=- braucht=b.cards titel=«Abgrundrotor» text=«+1 Kreiselmesser dauerhaft»
+  knoten=b.leviathan baum=ABYSS kosten=6 spalte=3 zeile=1 wirkung=15:PROJECTILE staerke=1.0 waffe=- braucht=b.cores3,b.rush,b.rotor titel=«Leviathan» text=«+1 Geschoss für alle Fernkampfwaffen»
+baum=3:MECHANIC reiter=«MECH» titel=«Mechanikerin» klassenbaum=ja klasse=MECHANIC bedingung=«Die Mechanikerin unter Freischalten kaufen.» knoten=8
+  knoten=m.1 baum=MECHANIC kosten=1 spalte=0 zeile=0 wirkung=17:KITS staerke=1.0 waffe=- braucht=- titel=«Werkzeugsatz» text=«+1 Medkit»
+  knoten=m.2 baum=MECHANIC kosten=2 spalte=1 zeile=0 wirkung=16:ORBITAL staerke=1.0 waffe=- braucht=m.1 titel=«Servorotor» text=«+1 Kreiselmesser dauerhaft»
+  knoten=m.3 baum=MECHANIC kosten=3 spalte=2 zeile=0 wirkung=0:DAMAGE staerke=0.1 waffe=- braucht=m.2 titel=«Meisterzange» text=«+10 % Waffenschaden»
+  knoten=m.4 baum=MECHANIC kosten=1 spalte=0 zeile=1 wirkung=0:DAMAGE staerke=0.1 waffe=- braucht=- titel=«Drehmoment» text=«+10 % Waffenschaden»
+  knoten=m.5 baum=MECHANIC kosten=2 spalte=1 zeile=1 wirkung=1:ATTACK_SPEED staerke=0.08 waffe=- braucht=m.4 titel=«Takt der Maschine» text=«+8 % Angriffstempo»
+  knoten=m.6 baum=MECHANIC kosten=1 spalte=0 zeile=2 wirkung=7:HEALTH staerke=20.0 waffe=- braucht=- titel=«Werkanzug» text=«+20 max. Leben»
+  knoten=m.7 baum=MECHANIC kosten=2 spalte=1 zeile=2 wirkung=8:ARMOR staerke=0.08 waffe=- braucht=m.6 titel=«Notreparatur» text=«−8 % erlittener Schaden»
+  knoten=m.cap baum=MECHANIC kosten=4 spalte=3 zeile=1 wirkung=24:WEAPON staerke=1.0 waffe=DRILL braucht=m.3,m.5,m.7 titel=«Tiefenbohrer» text=«Neue Waffe: Fünf rasende Bohrstösse mit wenig Rückstoss. Zerlegt dichte Schwärme im Sekundentakt.»
+baum=4:HARPOONER reiter=«HARP» titel=«Harpunier» klassenbaum=ja klasse=HARPOONER bedingung=«Der Harpunier unter Freischalten kaufen.» knoten=8
+  knoten=h.1 baum=HARPOONER kosten=1 spalte=0 zeile=0 wirkung=5:CRIT staerke=0.05 waffe=- braucht=- titel=«Ruhige Hand» text=«+5 % Krit-Chance»
+  knoten=h.2 baum=HARPOONER kosten=2 spalte=1 zeile=0 wirkung=13:CRIT_DAMAGE staerke=0.3 waffe=- braucht=h.1 titel=«Widerhaken» text=«+30 % Krit-Schaden»
+  knoten=h.3 baum=HARPOONER kosten=3 spalte=2 zeile=0 wirkung=15:PROJECTILE staerke=1.0 waffe=- braucht=h.2 titel=«Doppelschuss» text=«+1 Geschoss für alle Fernkampfwaffen»
+  knoten=h.4 baum=HARPOONER kosten=1 spalte=0 zeile=1 wirkung=1:ATTACK_SPEED staerke=0.1 waffe=- braucht=- titel=«Schnelles Nachladen» text=«+10 % Angriffstempo»
+  knoten=h.5 baum=HARPOONER kosten=2 spalte=1 zeile=1 wirkung=4:PICKUP staerke=0.3 waffe=- braucht=h.4 titel=«Weitsicht» text=«+30 % Sammelradius»
+  knoten=h.6 baum=HARPOONER kosten=1 spalte=0 zeile=2 wirkung=9:MOVE staerke=0.08 waffe=- braucht=- titel=«Flossen» text=«+8 % Lauftempo»
+  knoten=h.7 baum=HARPOONER kosten=2 spalte=1 zeile=2 wirkung=11:COOLDOWN staerke=0.1 waffe=- braucht=h.6 titel=«Hakenschlag» text=«−10 % Abklingzeiten»
+  knoten=h.cap baum=HARPOONER kosten=4 spalte=3 zeile=1 wirkung=15:PROJECTILE staerke=1.0 waffe=- braucht=h.3,h.5,h.7 titel=«Sturmharpune» text=«+1 Geschoss für alle Fernkampfwaffen»
+baum=5:WELDER reiter=«SCHW» titel=«Schweisserin» klassenbaum=ja klasse=WELDER bedingung=«Die Schweisserin unter Freischalten kaufen.» knoten=8
+  knoten=w.1 baum=WELDER kosten=1 spalte=0 zeile=0 wirkung=14:BURN staerke=0.1 waffe=- braucht=- titel=«Brennstoff» text=«+10 % Brandchance»
+  knoten=w.2 baum=WELDER kosten=2 spalte=1 zeile=0 wirkung=12:ABILITY staerke=0.15 waffe=- braucht=w.1 titel=«Weissglut» text=«+15 % Fähigkeits- und Explosionsschaden»
+  knoten=w.3 baum=WELDER kosten=3 spalte=2 zeile=0 wirkung=2:AREA staerke=0.1 waffe=- braucht=w.2 titel=«Flammenkegel» text=«+10 % Fläche»
+  knoten=w.4 baum=WELDER kosten=1 spalte=0 zeile=1 wirkung=8:ARMOR staerke=0.06 waffe=- braucht=- titel=«Schutzmaske» text=«−6 % erlittener Schaden»
+  knoten=w.5 baum=WELDER kosten=2 spalte=1 zeile=1 wirkung=0:DAMAGE staerke=0.1 waffe=- braucht=w.4 titel=«Ruhige Naht» text=«+10 % Waffenschaden»
+  knoten=w.6 baum=WELDER kosten=1 spalte=0 zeile=2 wirkung=7:HEALTH staerke=20.0 waffe=- braucht=- titel=«Hitzekern» text=«+20 max. Leben»
+  knoten=w.7 baum=WELDER kosten=2 spalte=1 zeile=2 wirkung=10:ENERGY staerke=30.0 waffe=- braucht=w.6 titel=«Aufladung» text=«+30 maximale Energie»
+  knoten=w.cap baum=WELDER kosten=4 spalte=3 zeile=1 wirkung=24:WEAPON staerke=1.0 waffe=PLASMA braucht=w.3,w.5,w.7 titel=«Plasmawerfer» text=«Neue Waffe: Plasmakugeln, die beim Aufprall explodieren. Der dritte Schuss ist eine grosse Ladung.»
+baum=6:TITAN reiter=«KOLOSS» titel=«Koloss» klassenbaum=ja klasse=TITAN bedingung=«Der Koloss unter Freischalten kaufen.» knoten=8
+  knoten=t.1 baum=TITAN kosten=1 spalte=0 zeile=0 wirkung=7:HEALTH staerke=30.0 waffe=- braucht=- titel=«Dicke Platten» text=«+30 max. Leben»
+  knoten=t.2 baum=TITAN kosten=2 spalte=1 zeile=0 wirkung=8:ARMOR staerke=0.08 waffe=- braucht=t.1 titel=«Standfest» text=«−8 % erlittener Schaden»
+  knoten=t.3 baum=TITAN kosten=3 spalte=2 zeile=0 wirkung=0:DAMAGE staerke=0.12 waffe=- braucht=t.2 titel=«Wucht» text=«+12 % Waffenschaden»
+  knoten=t.4 baum=TITAN kosten=1 spalte=0 zeile=1 wirkung=2:AREA staerke=0.12 waffe=- braucht=- titel=«Stampfer» text=«+12 % Fläche»
+  knoten=t.5 baum=TITAN kosten=2 spalte=1 zeile=1 wirkung=9:MOVE staerke=0.06 waffe=- braucht=t.4 titel=«Marschtritt» text=«+6 % Lauftempo»
+  knoten=t.6 baum=TITAN kosten=1 spalte=0 zeile=2 wirkung=17:KITS staerke=1.0 waffe=- braucht=- titel=«Eisenwille» text=«+1 Medkit»
+  knoten=t.7 baum=TITAN kosten=2 spalte=1 zeile=2 wirkung=1:ATTACK_SPEED staerke=0.08 waffe=- braucht=t.6 titel=«Zorn» text=«+8 % Angriffstempo»
+  knoten=t.cap baum=TITAN kosten=4 spalte=3 zeile=1 wirkung=24:WEAPON staerke=1.0 waffe=SCYTHE braucht=t.3,t.5,t.7 titel=«Tiefseesense» text=«Neue Waffe: Weite Sensenschwünge. Der dritte Schwung mäht rundherum, auch hinter dir.»
+baum=7:SPARK reiter=«FUNK» titel=«Funkerin» klassenbaum=ja klasse=SPARK bedingung=«Die Funkerin unter Freischalten kaufen.» knoten=8
+  knoten=s.1 baum=SPARK kosten=1 spalte=0 zeile=0 wirkung=10:ENERGY staerke=30.0 waffe=- braucht=- titel=«Zusatzzellen» text=«+30 maximale Energie»
+  knoten=s.2 baum=SPARK kosten=2 spalte=1 zeile=0 wirkung=11:COOLDOWN staerke=0.1 waffe=- braucht=s.1 titel=«Energiefluss» text=«−10 % Abklingzeiten»
+  knoten=s.3 baum=SPARK kosten=3 spalte=2 zeile=0 wirkung=12:ABILITY staerke=0.2 waffe=- braucht=s.2 titel=«Fokus» text=«+20 % Fähigkeits- und Explosionsschaden»
+  knoten=s.4 baum=SPARK kosten=1 spalte=0 zeile=1 wirkung=5:CRIT staerke=0.04 waffe=- braucht=- titel=«Statik» text=«+4 % Krit-Chance»
+  knoten=s.5 baum=SPARK kosten=2 spalte=1 zeile=1 wirkung=3:XP staerke=0.15 waffe=- braucht=s.4 titel=«Datenstrom» text=«+15 % XP»
+  knoten=s.6 baum=SPARK kosten=1 spalte=0 zeile=2 wirkung=6:CHOICE staerke=1.0 waffe=- braucht=- titel=«Relais» text=«+1 Karte bei jedem Level-Up»
+  knoten=s.7 baum=SPARK kosten=2 spalte=1 zeile=2 wirkung=8:ARMOR staerke=0.06 waffe=- braucht=s.6 titel=«Feldschild» text=«−6 % erlittener Schaden»
+  knoten=s.cap baum=SPARK kosten=4 spalte=3 zeile=1 wirkung=16:ORBITAL staerke=2.0 waffe=- braucht=s.3,s.5,s.7 titel=«Funkenkrone» text=«+2 Kreiselmesser dauerhaft»
+knoten insgesamt=76
+suche bekannt=ja unbekannt=nein
+## Knoten als Wert
+gewoehnlich angenommen kosten=1 wirkung=DAMAGE
+kosten=0 abgelehnt «Ungültiger Knoten»
+spalte=-1 abgelehnt «Ungültiger Knoten»
+zeile=-1 abgelehnt «Ungültiger Knoten»
+waffenknoten angenommen kosten=1 wirkung=WEAPON
+waffenknoten ohne waffe abgelehnt «Waffenknoten ohne Waffe»
+waffe ohne waffenknoten abgelehnt «Waffenknoten ohne Waffe»
+## Bäume öffnen und Knoten kaufen
+leeres profil: baeume offen/gekauft/punkte DEPTH:ja/0/0,ARSENAL:nein/0/0,ABYSS:nein/0/0,MECHANIC:ja/0/0,HARPOONER:nein/0/0,WELDER:nein/0/0,TITAN:nein/0/0,SPARK:nein/0/0
+nur erfahrung: baeume offen/gekauft/punkte DEPTH:ja/0/113,ARSENAL:nein/0/113,ABYSS:nein/0/113,MECHANIC:ja/0/0,HARPOONER:nein/0/0,WELDER:nein/0/0,TITAN:nein/0/0,SPARK:nein/0/0
+ein sieg: baeume offen/gekauft/punkte DEPTH:ja/0/113,ARSENAL:nein/0/113,ABYSS:ja/0/113,MECHANIC:ja/0/0,HARPOONER:nein/0/0,WELDER:nein/0/0,TITAN:nein/0/0,SPARK:nein/0/0
+vier knoten im tiefenbaum: baeume offen/gekauft/punkte DEPTH:ja/4/109,ARSENAL:nein/0/109,ABYSS:ja/0/109,MECHANIC:ja/0/0,HARPOONER:nein/0/0,WELDER:nein/0/0,TITAN:nein/0/0,SPARK:nein/0/0
+fuenf knoten im tiefenbaum: baeume offen/gekauft/punkte DEPTH:ja/5/108,ARSENAL:ja/0/108,ABYSS:ja/0/108,MECHANIC:ja/0/0,HARPOONER:nein/0/0,WELDER:nein/0/0,TITAN:nein/0/0,SPARK:nein/0/0
+zwei klassen gekauft: baeume offen/gekauft/punkte DEPTH:ja/5/108,ARSENAL:ja/0/108,ABYSS:ja/0/108,MECHANIC:ja/0/0,HARPOONER:ja/0/1,WELDER:nein/0/0,TITAN:ja/0/0,SPARK:nein/0/1
+kaufbar bei reichem profil: d.dmg2,d.xp2,d.area,a.forge1,a.master,a.rotor,b.cores1,b.bait,b.press,h.1,h.4,h.6
+kaufbar bei leerem profil: -
+## Wirkung der Knoten im Tauchgang
+ohne knoten hash=9aa89788b863d5f6
+einzeln knoten=d.dmg1 klasse=MECHANIC hash=cf36c271e9a784cb schaden=1.08 | summe_ohne_klasse=0.08 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=d.dmg2 klasse=MECHANIC hash=cf36c271e9a784cb schaden=1.08 | summe_ohne_klasse=0.08 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=d.speed klasse=MECHANIC hash=8331b20acb8c0b8f angriffstempo=1.08 | summe_ohne_klasse=0.08 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=d.crit klasse=MECHANIC hash=83d53ebbdced6933 krit=0.05 | summe_ohne_klasse=0.05 summe_mit_klasse=0.05 waffe_verfuegbar=-
+einzeln knoten=d.dmg3 klasse=MECHANIC hash=479f234d22540a81 schaden=1.12 | summe_ohne_klasse=0.12 summe_mit_klasse=0.12 waffe_verfuegbar=-
+einzeln knoten=d.xp1 klasse=MECHANIC hash=0525ccc15189383c ueberladung=1.12 | summe_ohne_klasse=0.12 summe_mit_klasse=0.12 waffe_verfuegbar=-
+einzeln knoten=d.magnet klasse=MECHANIC hash=1fc12e5163377419 sammelradius=1.3 | summe_ohne_klasse=0.3 summe_mit_klasse=0.3 waffe_verfuegbar=-
+einzeln knoten=d.xp2 klasse=MECHANIC hash=5b95dfd3cbcdea67 ueberladung=1.15 | summe_ohne_klasse=0.15 summe_mit_klasse=0.15 waffe_verfuegbar=-
+einzeln knoten=d.choice klasse=MECHANIC hash=152483cdfa9a1996 karten=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=d.start klasse=MECHANIC hash=9c4811d0f3ef9fe8 startstufen=2 | summe_ohne_klasse=2.0 summe_mit_klasse=2.0 waffe_verfuegbar=-
+einzeln knoten=d.hp1 klasse=MECHANIC hash=949edf5205dde901 leben=15.0 | summe_ohne_klasse=15.0 summe_mit_klasse=15.0 waffe_verfuegbar=-
+einzeln knoten=d.armor1 klasse=MECHANIC hash=b40be834e9140c82 erlittener_schaden=0.94 | summe_ohne_klasse=0.06 summe_mit_klasse=0.06 waffe_verfuegbar=-
+einzeln knoten=d.area klasse=MECHANIC hash=7812c050592aeeb8 flaeche=1.1 | summe_ohne_klasse=0.1 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=d.hp2 klasse=MECHANIC hash=c18635d412329829 leben=25.0 | summe_ohne_klasse=25.0 summe_mit_klasse=25.0 waffe_verfuegbar=-
+einzeln knoten=d.armor2 klasse=MECHANIC hash=4a1ddbd550c238c5 erlittener_schaden=0.9 | summe_ohne_klasse=0.1 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=d.eye klasse=MECHANIC hash=07268afa7a9ad89f geschosse=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.forge1 klasse=MECHANIC hash=d51a3e424e06d8d0 waffenstufe=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.forge2 klasse=MECHANIC hash=d51a3e424e06d8d0 waffenstufe=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.forge3 klasse=MECHANIC hash=d51a3e424e06d8d0 waffenstufe=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.master klasse=MECHANIC hash=9aa89788b863d5f6 | summe_ohne_klasse=0.5 summe_mit_klasse=0.5 waffe_verfuegbar=-
+einzeln knoten=a.hollow klasse=MECHANIC hash=33d9b122040ed0f3 kritschaden=0.4 | summe_ohne_klasse=0.4 summe_mit_klasse=0.4 waffe_verfuegbar=-
+einzeln knoten=a.loot klasse=MECHANIC hash=fa71f0493a9005bb seltene_module=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.rotor klasse=MECHANIC hash=0554d409c4b4cf36 kreiselmesser=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.blast klasse=MECHANIC hash=40ed6d675720b63c flaeche=1.12 | summe_ohne_klasse=0.12 summe_mit_klasse=0.12 waffe_verfuegbar=-
+einzeln knoten=a.double klasse=MECHANIC hash=07268afa7a9ad89f geschosse=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=a.armory klasse=MECHANIC hash=fa71f0493a9005bb seltene_module=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=b.cores1 klasse=MECHANIC hash=9aa89788b863d5f6 | summe_ohne_klasse=0.25 summe_mit_klasse=0.25 waffe_verfuegbar=-
+einzeln knoten=b.cores2 klasse=MECHANIC hash=9aa89788b863d5f6 | summe_ohne_klasse=0.25 summe_mit_klasse=0.25 waffe_verfuegbar=-
+einzeln knoten=b.cores3 klasse=MECHANIC hash=9aa89788b863d5f6 | summe_ohne_klasse=0.5 summe_mit_klasse=0.5 waffe_verfuegbar=-
+einzeln knoten=b.bait klasse=MECHANIC hash=b974d919a022ebd2 schwarm=1.25 | summe_ohne_klasse=0.25 summe_mit_klasse=0.25 waffe_verfuegbar=-
+einzeln knoten=b.hunger klasse=MECHANIC hash=b1fb2bc4d43308bc ueberladung=1.25 | summe_ohne_klasse=0.25 summe_mit_klasse=0.25 waffe_verfuegbar=-
+einzeln knoten=b.rush klasse=MECHANIC hash=dbb2e3fba29c27e7 angriffstempo=1.12 | summe_ohne_klasse=0.12 summe_mit_klasse=0.12 waffe_verfuegbar=-
+einzeln knoten=b.press klasse=MECHANIC hash=ce26c846d7b70b26 schaden=1.15 | summe_ohne_klasse=0.15 summe_mit_klasse=0.15 waffe_verfuegbar=-
+einzeln knoten=b.cards klasse=MECHANIC hash=152483cdfa9a1996 karten=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=b.rotor klasse=MECHANIC hash=0554d409c4b4cf36 kreiselmesser=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=b.leviathan klasse=MECHANIC hash=07268afa7a9ad89f geschosse=1 | summe_ohne_klasse=1.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=m.1 klasse=MECHANIC hash=e8840ef464d23043 sets=1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=m.2 klasse=MECHANIC hash=0554d409c4b4cf36 kreiselmesser=1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=m.3 klasse=MECHANIC hash=d9249344f3141920 schaden=1.1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=m.4 klasse=MECHANIC hash=d9249344f3141920 schaden=1.1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=m.5 klasse=MECHANIC hash=8331b20acb8c0b8f angriffstempo=1.08 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=m.6 klasse=MECHANIC hash=eafad262fc6e4268 leben=20.0 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=20.0 waffe_verfuegbar=-
+einzeln knoten=m.7 klasse=MECHANIC hash=453a39fbd1d56708 erlittener_schaden=0.92 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=m.cap klasse=MECHANIC hash=9aa89788b863d5f6 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=DRILL
+einzeln knoten=h.1 klasse=HARPOONER hash=83d53ebbdced6933 krit=0.05 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.05 waffe_verfuegbar=-
+einzeln knoten=h.2 klasse=HARPOONER hash=4a8275bb00455648 kritschaden=0.3 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.3 waffe_verfuegbar=-
+einzeln knoten=h.3 klasse=HARPOONER hash=07268afa7a9ad89f geschosse=1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=h.4 klasse=HARPOONER hash=6cbe28d6d40b459a angriffstempo=1.1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=h.5 klasse=HARPOONER hash=1fc12e5163377419 sammelradius=1.3 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.3 waffe_verfuegbar=-
+einzeln knoten=h.6 klasse=HARPOONER hash=fef467563bf54593 lauftempo=1.08 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=h.7 klasse=HARPOONER hash=0b97aad2c7c29fdc abklingzeit=0.9 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=h.cap klasse=HARPOONER hash=07268afa7a9ad89f geschosse=1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=w.1 klasse=WELDER hash=69dd64043a912b19 brand=0.1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=w.2 klasse=WELDER hash=86ec71681fbe7282 modulschaden=1.15 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.15 waffe_verfuegbar=-
+einzeln knoten=w.3 klasse=WELDER hash=7812c050592aeeb8 flaeche=1.1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=w.4 klasse=WELDER hash=b40be834e9140c82 erlittener_schaden=0.94 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.06 waffe_verfuegbar=-
+einzeln knoten=w.5 klasse=WELDER hash=d9249344f3141920 schaden=1.1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=w.6 klasse=WELDER hash=eafad262fc6e4268 leben=20.0 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=20.0 waffe_verfuegbar=-
+einzeln knoten=w.7 klasse=WELDER hash=32fdb4f1d1fa7b3d energie=30.0 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=30.0 waffe_verfuegbar=-
+einzeln knoten=w.cap klasse=WELDER hash=9aa89788b863d5f6 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=PLASMA
+einzeln knoten=t.1 klasse=TITAN hash=8010a1ae03e96a7f leben=30.0 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=30.0 waffe_verfuegbar=-
+einzeln knoten=t.2 klasse=TITAN hash=453a39fbd1d56708 erlittener_schaden=0.92 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=t.3 klasse=TITAN hash=479f234d22540a81 schaden=1.12 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.12 waffe_verfuegbar=-
+einzeln knoten=t.4 klasse=TITAN hash=40ed6d675720b63c flaeche=1.12 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.12 waffe_verfuegbar=-
+einzeln knoten=t.5 klasse=TITAN hash=046aa6df1f8ff666 lauftempo=1.06 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.06 waffe_verfuegbar=-
+einzeln knoten=t.6 klasse=TITAN hash=e8840ef464d23043 sets=1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=t.7 klasse=TITAN hash=8331b20acb8c0b8f angriffstempo=1.08 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.08 waffe_verfuegbar=-
+einzeln knoten=t.cap klasse=TITAN hash=9aa89788b863d5f6 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=SCYTHE
+einzeln knoten=s.1 klasse=SPARK hash=32fdb4f1d1fa7b3d energie=30.0 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=30.0 waffe_verfuegbar=-
+einzeln knoten=s.2 klasse=SPARK hash=0b97aad2c7c29fdc abklingzeit=0.9 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.1 waffe_verfuegbar=-
+einzeln knoten=s.3 klasse=SPARK hash=42841e20b1111f14 modulschaden=1.2 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.2 waffe_verfuegbar=-
+einzeln knoten=s.4 klasse=SPARK hash=dec0ebe80a84caf0 krit=0.04 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.04 waffe_verfuegbar=-
+einzeln knoten=s.5 klasse=SPARK hash=5b95dfd3cbcdea67 ueberladung=1.15 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.15 waffe_verfuegbar=-
+einzeln knoten=s.6 klasse=SPARK hash=152483cdfa9a1996 karten=1 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=1.0 waffe_verfuegbar=-
+einzeln knoten=s.7 klasse=SPARK hash=b40be834e9140c82 erlittener_schaden=0.94 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=0.06 waffe_verfuegbar=-
+einzeln knoten=s.cap klasse=SPARK hash=8b5cb5aa449b773f kreiselmesser=2 | fremde_klasse hash=9aa89788b863d5f6 | summe_ohne_klasse=0.0 summe_mit_klasse=2.0 waffe_verfuegbar=-
+paar knoten=d.dmg1+d.dmg2 klasse=MECHANIC hash=c305f74334070cda schaden=1.16 | summe_mit_klasse=0.16
+paar knoten=d.dmg1+d.dmg3 klasse=MECHANIC hash=888130ea31865719 schaden=1.2 | summe_mit_klasse=0.2
+paar knoten=d.dmg1+b.press klasse=MECHANIC hash=bafd32873a4802c3 schaden=1.23 | summe_mit_klasse=0.22999999999999998
+paar knoten=d.dmg1+m.3 klasse=MECHANIC hash=112e9a28e1049f81 schaden=1.18 | summe_mit_klasse=0.18
+paar knoten=d.dmg1+m.4 klasse=MECHANIC hash=112e9a28e1049f81 schaden=1.18 | summe_mit_klasse=0.18
+paar knoten=d.dmg1+w.5 klasse=WELDER hash=112e9a28e1049f81 schaden=1.18 | summe_mit_klasse=0.18
+paar knoten=d.dmg1+t.3 klasse=TITAN hash=888130ea31865719 schaden=1.2 | summe_mit_klasse=0.2
+paar knoten=d.dmg2+d.dmg3 klasse=MECHANIC hash=888130ea31865719 schaden=1.2 | summe_mit_klasse=0.2
+paar knoten=d.dmg2+b.press klasse=MECHANIC hash=bafd32873a4802c3 schaden=1.23 | summe_mit_klasse=0.22999999999999998
+paar knoten=d.dmg2+m.3 klasse=MECHANIC hash=112e9a28e1049f81 schaden=1.18 | summe_mit_klasse=0.18
+paar knoten=d.dmg2+m.4 klasse=MECHANIC hash=112e9a28e1049f81 schaden=1.18 | summe_mit_klasse=0.18
+paar knoten=d.dmg2+w.5 klasse=WELDER hash=112e9a28e1049f81 schaden=1.18 | summe_mit_klasse=0.18
+paar knoten=d.dmg2+t.3 klasse=TITAN hash=888130ea31865719 schaden=1.2 | summe_mit_klasse=0.2
+paar knoten=d.dmg3+b.press klasse=MECHANIC hash=969253003b2d7d8e schaden=1.27 | summe_mit_klasse=0.27
+paar knoten=d.dmg3+m.3 klasse=MECHANIC hash=4a9a01c3c03b3d1a schaden=1.22 | summe_mit_klasse=0.22
+paar knoten=d.dmg3+m.4 klasse=MECHANIC hash=4a9a01c3c03b3d1a schaden=1.22 | summe_mit_klasse=0.22
+paar knoten=d.dmg3+w.5 klasse=WELDER hash=4a9a01c3c03b3d1a schaden=1.22 | summe_mit_klasse=0.22
+paar knoten=d.dmg3+t.3 klasse=TITAN hash=048cad85f05f8d1b schaden=1.24 | summe_mit_klasse=0.24
+paar knoten=b.press+m.3 klasse=MECHANIC hash=aa30a5bb5bceb8e3 schaden=1.25 | summe_mit_klasse=0.25
+paar knoten=b.press+m.4 klasse=MECHANIC hash=aa30a5bb5bceb8e3 schaden=1.25 | summe_mit_klasse=0.25
+paar knoten=b.press+w.5 klasse=WELDER hash=aa30a5bb5bceb8e3 schaden=1.25 | summe_mit_klasse=0.25
+paar knoten=b.press+t.3 klasse=TITAN hash=969253003b2d7d8e schaden=1.27 | summe_mit_klasse=0.27
+paar knoten=m.3+m.4 klasse=MECHANIC hash=888130ea31865719 schaden=1.2 | summe_mit_klasse=0.2
+paar knoten=d.speed+b.rush klasse=MECHANIC hash=b5862a7359849c04 angriffstempo=1.2 | summe_mit_klasse=0.2
+paar knoten=d.speed+m.5 klasse=MECHANIC hash=1937a4e47ef87f68 angriffstempo=1.16 | summe_mit_klasse=0.16
+paar knoten=d.speed+h.4 klasse=HARPOONER hash=26b69c003162bced angriffstempo=1.18 | summe_mit_klasse=0.18
+paar knoten=d.speed+t.7 klasse=TITAN hash=1937a4e47ef87f68 angriffstempo=1.16 | summe_mit_klasse=0.16
+paar knoten=b.rush+m.5 klasse=MECHANIC hash=b5862a7359849c04 angriffstempo=1.2 | summe_mit_klasse=0.2
+paar knoten=b.rush+h.4 klasse=HARPOONER hash=0e62b083de93949b angriffstempo=1.22 | summe_mit_klasse=0.22
+paar knoten=b.rush+t.7 klasse=TITAN hash=b5862a7359849c04 angriffstempo=1.2 | summe_mit_klasse=0.2
+paar knoten=d.area+a.blast klasse=MECHANIC hash=ff55078692092480 flaeche=1.22 | summe_mit_klasse=0.22
+paar knoten=d.area+w.3 klasse=WELDER hash=f3ff15e326e1d6d1 flaeche=1.2 | summe_mit_klasse=0.2
+paar knoten=d.area+t.4 klasse=TITAN hash=ff55078692092480 flaeche=1.22 | summe_mit_klasse=0.22
+paar knoten=a.blast+w.3 klasse=WELDER hash=ff55078692092480 flaeche=1.22 | summe_mit_klasse=0.22
+paar knoten=a.blast+t.4 klasse=TITAN hash=224cb776f8d610b6 flaeche=1.24 | summe_mit_klasse=0.24
+paar knoten=d.xp1+d.xp2 klasse=MECHANIC hash=19e0e8fb3d76f007 ueberladung=1.27 | summe_mit_klasse=0.27
+paar knoten=d.xp1+b.hunger klasse=MECHANIC hash=6576a4f380a2d774 ueberladung=1.37 | summe_mit_klasse=0.37
+paar knoten=d.xp1+s.5 klasse=SPARK hash=19e0e8fb3d76f007 ueberladung=1.27 | summe_mit_klasse=0.27
+paar knoten=d.xp2+b.hunger klasse=MECHANIC hash=216df0f7537beb60 ueberladung=1.4 | summe_mit_klasse=0.4
+paar knoten=d.xp2+s.5 klasse=SPARK hash=fc819048e231adeb ueberladung=1.3 | summe_mit_klasse=0.3
+paar knoten=b.hunger+s.5 klasse=SPARK hash=216df0f7537beb60 ueberladung=1.4 | summe_mit_klasse=0.4
+paar knoten=d.magnet+h.5 klasse=HARPOONER hash=59f07279c2d4381c sammelradius=1.6 | summe_mit_klasse=0.6
+paar knoten=d.crit+h.1 klasse=HARPOONER hash=3dedf1299bfe0b40 krit=0.1 | summe_mit_klasse=0.1
+paar knoten=d.crit+s.4 klasse=SPARK hash=f8db6c3152867744 krit=0.09 | summe_mit_klasse=0.09
+paar knoten=d.choice+b.cards klasse=MECHANIC hash=cb2fbdc7c1941994 karten=2 | summe_mit_klasse=2.0
+paar knoten=d.choice+s.6 klasse=SPARK hash=cb2fbdc7c1941994 karten=2 | summe_mit_klasse=2.0
+paar knoten=b.cards+s.6 klasse=SPARK hash=cb2fbdc7c1941994 karten=2 | summe_mit_klasse=2.0
+paar knoten=d.hp1+d.hp2 klasse=MECHANIC hash=799b70f53c1cf435 leben=40.0 | summe_mit_klasse=40.0
+paar knoten=d.hp1+m.6 klasse=MECHANIC hash=aa861f1941e0d1e5 leben=35.0 | summe_mit_klasse=35.0
+paar knoten=d.hp1+w.6 klasse=WELDER hash=aa861f1941e0d1e5 leben=35.0 | summe_mit_klasse=35.0
+paar knoten=d.hp1+t.1 klasse=TITAN hash=9559dfcad0e5bf1d leben=45.0 | summe_mit_klasse=45.0
+paar knoten=d.hp2+m.6 klasse=MECHANIC hash=9559dfcad0e5bf1d leben=45.0 | summe_mit_klasse=45.0
+paar knoten=d.hp2+w.6 klasse=WELDER hash=9559dfcad0e5bf1d leben=45.0 | summe_mit_klasse=45.0
+paar knoten=d.hp2+t.1 klasse=TITAN hash=1d505d4f16ef0960 leben=55.0 | summe_mit_klasse=55.0
+paar knoten=d.armor1+d.armor2 klasse=MECHANIC hash=ba2ee9bae14bc1b9 erlittener_schaden=0.84 | summe_mit_klasse=0.16
+paar knoten=d.armor1+m.7 klasse=MECHANIC hash=b836d8cd8ee0923b erlittener_schaden=0.86 | summe_mit_klasse=0.14
+paar knoten=d.armor1+w.4 klasse=WELDER hash=52b489b222e707c6 erlittener_schaden=0.88 | summe_mit_klasse=0.12
+paar knoten=d.armor1+t.2 klasse=TITAN hash=b836d8cd8ee0923b erlittener_schaden=0.86 | summe_mit_klasse=0.14
+paar knoten=d.armor1+s.7 klasse=SPARK hash=52b489b222e707c6 erlittener_schaden=0.88 | summe_mit_klasse=0.12
+paar knoten=d.armor2+m.7 klasse=MECHANIC hash=afe04b3b1a74d713 erlittener_schaden=0.8200000000000001 | summe_mit_klasse=0.18
+paar knoten=d.armor2+w.4 klasse=WELDER hash=ba2ee9bae14bc1b9 erlittener_schaden=0.84 | summe_mit_klasse=0.16
+paar knoten=d.armor2+t.2 klasse=TITAN hash=afe04b3b1a74d713 erlittener_schaden=0.8200000000000001 | summe_mit_klasse=0.18
+paar knoten=d.armor2+s.7 klasse=SPARK hash=ba2ee9bae14bc1b9 erlittener_schaden=0.84 | summe_mit_klasse=0.16
+paar knoten=a.hollow+h.2 klasse=HARPOONER hash=56a664dc76e18c2c kritschaden=0.7 | summe_mit_klasse=0.7
+paar knoten=d.eye+a.double klasse=MECHANIC hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=d.eye+b.leviathan klasse=MECHANIC hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=d.eye+h.3 klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=d.eye+h.cap klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=a.double+b.leviathan klasse=MECHANIC hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=a.double+h.3 klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=a.double+h.cap klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=b.leviathan+h.3 klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=b.leviathan+h.cap klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=h.3+h.cap klasse=HARPOONER hash=099f8d2505e046aa geschosse=2 | summe_mit_klasse=2.0
+paar knoten=a.rotor+b.rotor klasse=MECHANIC hash=8b5cb5aa449b773f kreiselmesser=2 | summe_mit_klasse=2.0
+paar knoten=a.rotor+m.2 klasse=MECHANIC hash=8b5cb5aa449b773f kreiselmesser=2 | summe_mit_klasse=2.0
+paar knoten=a.rotor+s.cap klasse=SPARK hash=c3c7569471041967 kreiselmesser=3 | summe_mit_klasse=3.0
+paar knoten=b.rotor+m.2 klasse=MECHANIC hash=8b5cb5aa449b773f kreiselmesser=2 | summe_mit_klasse=2.0
+paar knoten=b.rotor+s.cap klasse=SPARK hash=c3c7569471041967 kreiselmesser=3 | summe_mit_klasse=3.0
+paar knoten=a.forge1+a.forge2 klasse=MECHANIC hash=e078c6ee9391bc3f waffenstufe=2 | summe_mit_klasse=2.0
+paar knoten=a.forge1+a.forge3 klasse=MECHANIC hash=e078c6ee9391bc3f waffenstufe=2 | summe_mit_klasse=2.0
+paar knoten=a.forge2+a.forge3 klasse=MECHANIC hash=e078c6ee9391bc3f waffenstufe=2 | summe_mit_klasse=2.0
+paar knoten=a.loot+a.armory klasse=MECHANIC hash=f1fdc3501e6a5383 seltene_module=2 | summe_mit_klasse=2.0
+paar knoten=b.cores1+b.cores2 klasse=MECHANIC hash=9aa89788b863d5f6 | summe_mit_klasse=0.5
+paar knoten=b.cores1+b.cores3 klasse=MECHANIC hash=9aa89788b863d5f6 | summe_mit_klasse=0.75
+paar knoten=b.cores2+b.cores3 klasse=MECHANIC hash=9aa89788b863d5f6 | summe_mit_klasse=0.75
+## Archiv: Freischaltungen und Kaufbedingungen
+kategorie=0:DIVER titel=«Taucher»
+kategorie=1:WEAPON titel=«Waffen»
+kategorie=2:MODULE titel=«Fähigkeiten»
+kategorie=3:ITEM titel=«Baupläne»
+kategorie=4:PERK titel=«Ausrüstung»
+kategorie=5:COSMETIC titel=«Aussehen»
+freischaltung=diver:HARPOONER kategorie=DIVER preis=12 braucht=- titel=«Der Harpunier» text=«Kämpft auf Distanz. +10 % Krit-Chance, aber weniger Leben.»
+freischaltung=diver:WELDER kategorie=DIVER preis=16 braucht=- titel=«Die Schweisserin» text=«Setzt alles in Brand. +20 % Brandchance, Brand wirkt doppelt so stark.»
+freischaltung=diver:TITAN kategorie=DIVER preis=22 braucht=- titel=«Der Koloss» text=«Schwerer Panzeranzug: 150 Leben und 20 % weniger Schaden, aber langsamer.»
+freischaltung=diver:SPARK kategorie=DIVER preis=28 braucht=- titel=«Die Funkerin» text=«Energiequelle auf zwei Beinen: +40 Energie, doppelte Energierückgewinnung.»
+freischaltung=weapon:TORCH_LANCE kategorie=WEAPON preis=10 braucht=- titel=«Schweisslanze» text=«Lange Plasmastösse. Treffer entzünden Gegner häufig.»
+freischaltung=weapon:ANCHOR kategorie=WEAPON preis=10 braucht=- titel=«Ankerhammer» text=«Langsam und verheerend. Der zweite Schlag erzeugt Bodenwellen, in der Luft stampfst du auf.»
+freischaltung=weapon:HARPOON kategorie=WEAPON preis=10 braucht=- titel=«Harpunenwerfer» text=«Durchschlagende Harpunen auf Distanz. Jeder dritte Schuss trifft mehrere Gegner.»
+freischaltung=weapon:TESLA kategorie=WEAPON preis=10 braucht=- titel=«Tesla-Handschuh» text=«Schnelle Schläge. Jeder Treffer springt als Blitz auf einen weiteren Gegner über.»
+freischaltung=weapon:GRAPPLE kategorie=WEAPON preis=10 braucht=- titel=«Enterhaken» text=«Weite Hakenstösse. Der dritte Stoss zieht getroffene Gegner zu dir heran.»
+freischaltung=module:ARC kategorie=MODULE preis=6 braucht=- titel=«Lichtbogen» text=«Ein elektrisches Geschoss durchschlägt alle Gegner in einer Linie.»
+freischaltung=module:AEGIS kategorie=MODULE preis=8 braucht=- titel=«Druckschild» text=«Vier Sekunden Schutz: 75 % weniger Schaden und Rückstoss für Angreifer.»
+freischaltung=module:TORPEDO kategorie=MODULE preis=10 braucht=- titel=«Minitorpedo» text=«Ein suchender Torpedo explodiert in einem grossen Radius.»
+freischaltung=module:SONAR kategorie=MODULE preis=6 braucht=- titel=«Sonarpuls» text=«Markiert alle Gegner: Sie erleiden sechs Sekunden lang 50 % mehr Schaden.»
+freischaltung=module:CRYO kategorie=MODULE preis=8 braucht=- titel=«Kryogranate» text=«Eine Granate friert Gegner im Umkreis für zwei Sekunden ein.»
+freischaltung=module:DRONE kategorie=MODULE preis=14 braucht=- titel=«Wartungsdrohne» text=«Eine Begleitdrohne feuert zwölf Sekunden lang auf nahe Gegner.»
+freischaltung=module:OVERDRIVE kategorie=MODULE preis=10 braucht=- titel=«Überlastung» text=«Sechs Sekunden: +40 % Angriffs- und Lauftempo, Treffer laden Energie.»
+freischaltung=item:CHAIN_REACTION kategorie=ITEM preis=7 braucht=- titel=«Kettenreaktion» text=«Besiegte Gegner explodieren (20 Schaden je Stufe)»
+freischaltung=item:LANTERN kategorie=ITEM preis=7 braucht=- titel=«Lumineszenz» text=«+20 % Schaden an Gegnern im Lichtkegel»
+freischaltung=item:DEPTH_RUSH kategorie=ITEM preis=7 braucht=- titel=«Tiefenrausch» text=«Alle 10 Abschüsse: +3 % Schaden (Run)»
+freischaltung=item:HOMING kategorie=ITEM preis=7 braucht=- titel=«Zielsucher» text=«Geschosse lenken nach +20 % Geschossschaden»
+freischaltung=item:COMPASS kategorie=ITEM preis=12 braucht=- titel=«Messingkompass» text=«+1 Auswahl bei jeder Beute»
+freischaltung=item:PHASE_CORE kategorie=ITEM preis=12 braucht=- titel=«Phasenkern» text=«Ausweichen hinterlässt ein explodierendes Nachbild»
+freischaltung=item:SINGULARITY kategorie=ITEM preis=12 braucht=- titel=«Singularitätszelle» text=«−50 % Abklingzeit der Fähigkeit +25 % Fähigkeitsschaden»
+freischaltung=item:LEVIATHAN_TOOTH kategorie=ITEM preis=12 braucht=- titel=«Leviathanzahn» text=«Krits: Kettenblitz und +2 Leben»
+freischaltung=item:NOVA kategorie=ITEM preis=12 braucht=- titel=«Druckwellenkern» text=«Alle 12 Abschüsse: Nova (weniger je Stufe)»
+freischaltung=perk:hull1 kategorie=PERK preis=6 braucht=- titel=«Verstärkter Anzug I» text=«+10 max. Leben zu Beginn jedes Tauchgangs.»
+freischaltung=perk:hull2 kategorie=PERK preis=10 braucht=perk:hull1 titel=«Verstärkter Anzug II» text=«Weitere +10 max. Leben.»
+freischaltung=perk:hull3 kategorie=PERK preis=15 braucht=perk:hull2 titel=«Verstärkter Anzug III» text=«Weitere +10 max. Leben.»
+freischaltung=perk:kit kategorie=PERK preis=10 braucht=- titel=«Notfallvorrat» text=«Jeder Tauchgang beginnt mit einem zusätzlichen Medkit.»
+freischaltung=perk:scrap kategorie=PERK preis=8 braucht=- titel=«Schrottsucher» text=«Jeder Tauchgang beginnt mit 25 Schrott.»
+freischaltung=cosmetic:suit:2 kategorie=COSMETIC preis=3 braucht=- titel=«Anzugfarbe 3» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:suit:3 kategorie=COSMETIC preis=3 braucht=- titel=«Anzugfarbe 4» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:suit:4 kategorie=COSMETIC preis=4 braucht=- titel=«Anzugfarbe 5» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:suit:5 kategorie=COSMETIC preis=4 braucht=- titel=«Anzugfarbe 6» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:suit:6 kategorie=COSMETIC preis=5 braucht=- titel=«Anzugfarbe 7» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:suit:7 kategorie=COSMETIC preis=5 braucht=- titel=«Anzugfarbe 8» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:helmet:2 kategorie=COSMETIC preis=3 braucht=- titel=«Helmform 3» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:helmet:3 kategorie=COSMETIC preis=3 braucht=- titel=«Helmform 4» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:visor:2 kategorie=COSMETIC preis=3 braucht=- titel=«Visierfarbe 3» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:visor:3 kategorie=COSMETIC preis=3 braucht=- titel=«Visierfarbe 4» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:visor:4 kategorie=COSMETIC preis=4 braucht=- titel=«Visierfarbe 5» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:visor:5 kategorie=COSMETIC preis=4 braucht=- titel=«Visierfarbe 6» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:trim:2 kategorie=COSMETIC preis=3 braucht=- titel=«Metallton 3» text=«Neue Option für dein Aussehen.»
+freischaltung=cosmetic:trim:3 kategorie=COSMETIC preis=3 braucht=- titel=«Metallton 4» text=«Neue Option für dein Aussehen.»
+freischaltungen insgesamt=44
+suche bekannt=ja unbekannt=nein
+kaufprobe=diver:HARPOONER ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=diver:WELDER ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=diver:TITAN ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=diver:SPARK ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=weapon:TORCH_LANCE ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=weapon:ANCHOR ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=weapon:HARPOON ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=weapon:TESLA ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=weapon:GRAPPLE ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:ARC ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:AEGIS ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:TORPEDO ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:SONAR ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:CRYO ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:DRONE ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=module:OVERDRIVE ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:CHAIN_REACTION ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:LANTERN ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:DEPTH_RUSH ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:HOMING ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:COMPASS ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:PHASE_CORE ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:SINGULARITY ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:LEVIATHAN_TOOTH ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=item:NOVA ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=perk:hull1 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=perk:hull2 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=nein
+kaufprobe=perk:hull3 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=nein
+kaufprobe=perk:kit ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=perk:scrap ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:suit:2 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:suit:3 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:suit:4 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:suit:5 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:suit:6 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:suit:7 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:helmet:2 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:helmet:3 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:visor:2 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:visor:3 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:visor:4 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:visor:5 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:trim:2 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+kaufprobe=cosmetic:trim:3 ein_kern_zu_wenig=nein genau_bezahlt=ja rest=0 besitzt_danach=ja doppelkauf=nein ohne_voraussetzung=-
+## Was Freischaltungen bewirken
+leer: modulvorrat=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,SECOND_HEART,OVERCHARGE
+leer: aktive_module=PULSE
+leer: klasse MECHANIC spielbar=ja waffenvorrat=WRENCH,KNIVES verstaerkung hash=9aa89788b863d5f6
+leer: klasse HARPOONER spielbar=nein waffenvorrat=WRENCH,KNIVES,HARPOON verstaerkung hash=9aa89788b863d5f6
+leer: klasse WELDER spielbar=nein waffenvorrat=WRENCH,KNIVES,TORCH_LANCE verstaerkung hash=9aa89788b863d5f6
+leer: klasse TITAN spielbar=nein waffenvorrat=WRENCH,KNIVES,ANCHOR verstaerkung hash=9aa89788b863d5f6
+leer: klasse SPARK spielbar=nein waffenvorrat=WRENCH,KNIVES,TESLA verstaerkung hash=9aa89788b863d5f6
+leer: startvorteile leben=0.0 sets=0 schrott=0
+leer: baeume offen/gekauft/punkte DEPTH:ja/0/0,ARSENAL:nein/0/0,ABYSS:nein/0/0,MECHANIC:ja/0/0,HARPOONER:nein/0/0,WELDER:nein/0/0,TITAN:nein/0/0,SPARK:nein/0/0
+alles: modulvorrat=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,CHAIN_REACTION,NANITES,BARRIER,LANTERN,DEPTH_RUSH,SHIELD_CELL,HOMING,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,COMPASS,SECOND_HEART,PHASE_CORE,SINGULARITY,LEVIATHAN_TOOTH,OVERCHARGE,NOVA
+alles: aktive_module=PULSE,ARC,AEGIS,TORPEDO,SONAR,CRYO,DRONE,OVERDRIVE
+alles: klasse MECHANIC spielbar=ja waffenvorrat=WRENCH,KNIVES,TORCH_LANCE,ANCHOR,HARPOON,TESLA,GRAPPLE verstaerkung hash=9aa89788b863d5f6
+alles: klasse HARPOONER spielbar=ja waffenvorrat=WRENCH,KNIVES,TORCH_LANCE,ANCHOR,HARPOON,TESLA,GRAPPLE verstaerkung hash=9aa89788b863d5f6
+alles: klasse WELDER spielbar=ja waffenvorrat=WRENCH,KNIVES,TORCH_LANCE,ANCHOR,HARPOON,TESLA,GRAPPLE verstaerkung hash=9aa89788b863d5f6
+alles: klasse TITAN spielbar=ja waffenvorrat=WRENCH,KNIVES,TORCH_LANCE,ANCHOR,HARPOON,TESLA,GRAPPLE verstaerkung hash=9aa89788b863d5f6
+alles: klasse SPARK spielbar=ja waffenvorrat=WRENCH,KNIVES,TORCH_LANCE,ANCHOR,HARPOON,TESLA,GRAPPLE verstaerkung hash=9aa89788b863d5f6
+alles: startvorteile leben=30.0 sets=1 schrott=25
+alles: baeume offen/gekauft/punkte DEPTH:ja/0/0,ARSENAL:nein/0/0,ABYSS:nein/0/0,MECHANIC:ja/0/0,HARPOONER:ja/0/0,WELDER:ja/0/0,TITAN:ja/0/0,SPARK:ja/0/0
+perk:hull1: leben=10.0 sets=0 schrott=0
+perk:hull1+perk:hull2: leben=20.0 sets=0 schrott=0
+perk:hull1+perk:hull2+perk:hull3: leben=30.0 sets=0 schrott=0
+perk:hull3: leben=10.0 sets=0 schrott=0
+perk:kit: leben=0.0 sets=1 schrott=0
+perk:scrap: leben=0.0 sets=0 schrott=25
+## Kaufprotokoll über den Controller
+vorher: stand tauchgaenge=0 siege=1 raum_max=0 zyklus_max=0 abschuesse=0 kerne=170 druckstufe_max=2
+vorher: freischaltungen=-
+vorher: entdeckt=-
+vorher: logbuch=-
+vorher: aussehen anzug=0 helm=0 visier=0 metall=1
+vorher: vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+vorher: einstellungen lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+vorher: laufbahn erfahrung=125000 rang=38 anteil=0.7131147540983607
+vorher: klassen erfahrung/rang MECHANIC:24400/16,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0
+vorher: meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0
+vorher: knoten=-
+archiv kauf=perk:hull2 ergebnis=nein kerne_danach=170
+archiv kauf=perk:hull1 ergebnis=ja kerne_danach=164
+archiv kauf=perk:hull2 ergebnis=ja kerne_danach=154
+archiv kauf=perk:hull1 ergebnis=nein kerne_danach=154
+archiv kauf=perk:kit ergebnis=ja kerne_danach=144
+archiv kauf=perk:scrap ergebnis=ja kerne_danach=136
+archiv kauf=diver:HARPOONER ergebnis=ja kerne_danach=124
+archiv kauf=diver:WELDER ergebnis=ja kerne_danach=108
+archiv kauf=diver:TITAN ergebnis=ja kerne_danach=86
+archiv kauf=diver:SPARK ergebnis=ja kerne_danach=58
+archiv kauf=weapon:GRAPPLE ergebnis=ja kerne_danach=48
+archiv kauf=module:OVERDRIVE ergebnis=ja kerne_danach=38
+archiv kauf=module:CRYO ergebnis=ja kerne_danach=30
+archiv kauf=item:CHAIN_REACTION ergebnis=ja kerne_danach=23
+archiv kauf=item:COMPASS ergebnis=ja kerne_danach=11
+archiv kauf=cosmetic:suit:5 ergebnis=ja kerne_danach=7
+archiv kauf=cosmetic:helmet:3 ergebnis=ja kerne_danach=4
+archiv kauf=perk:hull3 ergebnis=nein kerne_danach=4
+baum kauf=a.forge1 ergebnis=nein punkte_danach=DEPTH:38,ARSENAL:38,ABYSS:38,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.magnet ergebnis=nein punkte_danach=DEPTH:38,ARSENAL:38,ABYSS:38,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.xp1 ergebnis=ja punkte_danach=DEPTH:37,ARSENAL:37,ABYSS:37,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.xp1 ergebnis=nein punkte_danach=DEPTH:37,ARSENAL:37,ABYSS:37,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.magnet ergebnis=ja punkte_danach=DEPTH:36,ARSENAL:36,ABYSS:36,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.xp2 ergebnis=ja punkte_danach=DEPTH:34,ARSENAL:34,ABYSS:34,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.choice ergebnis=ja punkte_danach=DEPTH:31,ARSENAL:31,ABYSS:31,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.forge1 ergebnis=nein punkte_danach=DEPTH:31,ARSENAL:31,ABYSS:31,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.start ergebnis=ja punkte_danach=DEPTH:28,ARSENAL:28,ABYSS:28,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.forge1 ergebnis=ja punkte_danach=DEPTH:27,ARSENAL:27,ABYSS:27,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.hp1 ergebnis=ja punkte_danach=DEPTH:26,ARSENAL:26,ABYSS:26,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.armor1 ergebnis=ja punkte_danach=DEPTH:25,ARSENAL:25,ABYSS:25,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.area ergebnis=ja punkte_danach=DEPTH:23,ARSENAL:23,ABYSS:23,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.forge2 ergebnis=ja punkte_danach=DEPTH:21,ARSENAL:21,ABYSS:21,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.master ergebnis=ja punkte_danach=DEPTH:20,ARSENAL:20,ABYSS:20,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.hollow ergebnis=ja punkte_danach=DEPTH:18,ARSENAL:18,ABYSS:18,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.loot ergebnis=ja punkte_danach=DEPTH:15,ARSENAL:15,ABYSS:15,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.rotor ergebnis=ja punkte_danach=DEPTH:13,ARSENAL:13,ABYSS:13,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.blast ergebnis=ja punkte_danach=DEPTH:11,ARSENAL:11,ABYSS:11,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=a.double ergebnis=ja punkte_danach=DEPTH:7,ARSENAL:7,ABYSS:7,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=b.cores1 ergebnis=ja punkte_danach=DEPTH:5,ARSENAL:5,ABYSS:5,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=b.cores2 ergebnis=ja punkte_danach=DEPTH:2,ARSENAL:2,ABYSS:2,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=b.bait ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.2 ergebnis=nein punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:16,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.1 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:15,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.2 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:13,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.3 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:10,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.4 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:9,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.5 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:7,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.6 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:6,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.7 ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:4,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.cap ergebnis=ja punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:0,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=m.cap ergebnis=nein punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:0,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=h.1 ergebnis=nein punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:0,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+baum kauf=d.dmg1 ergebnis=nein punkte_danach=DEPTH:0,ARSENAL:0,ABYSS:0,MECHANIC:0,HARPOONER:0,WELDER:0,TITAN:0,SPARK:0
+nachher: stand tauchgaenge=0 siege=1 raum_max=0 zyklus_max=0 abschuesse=0 kerne=4 druckstufe_max=2
+nachher: freischaltungen=cosmetic:helmet:3,cosmetic:suit:5,diver:HARPOONER,diver:SPARK,diver:TITAN,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,module:CRYO,module:OVERDRIVE,perk:hull1,perk:hull2,perk:kit,perk:scrap,weapon:GRAPPLE
+nachher: entdeckt=-
+nachher: logbuch=-
+nachher: aussehen anzug=0 helm=0 visier=0 metall=1
+nachher: vorbereitung klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+nachher: einstellungen lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+nachher: laufbahn erfahrung=125000 rang=38 anteil=0.7131147540983607
+nachher: klassen erfahrung/rang MECHANIC:24400/16,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0
+nachher: meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0
+nachher: knoten=a.blast,a.double,a.forge1,a.forge2,a.hollow,a.loot,a.master,a.rotor,b.bait,b.cores1,b.cores2,d.area,d.armor1,d.choice,d.hp1,d.magnet,d.start,d.xp1,d.xp2,m.1,m.2,m.3,m.4,m.5,m.6,m.7,m.cap
+nachher: modulvorrat=SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,RECOVERY,LANCE,OVERCLOCK,THRUSTER,SIPHON,REGEN,MAGNET,LENS,BALLAST,IGNITER,CRYO_COIL,TOOLBELT,SPIKES,AREA,CHARGER,BLOODRUSH,ARC_COIL,JETPACK,ADRENALINE,AMBUSH,AFTERBURNER,DASH_BLADE,VALVE,CHAIN_REACTION,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,BLADE_WAVE,ORBITAL,TESLA_FIELD,MULTISHOT,COMPASS,SECOND_HEART,OVERCHARGE
+nachher: aktive_module=PULSE,CRYO,OVERDRIVE
+nachher: klasse MECHANIC spielbar=ja waffenvorrat=WRENCH,KNIVES,GRAPPLE,DRILL verstaerkung hash=cd0ee6e9120b726c schaden=1.2 angriffstempo=1.08 flaeche=1.22 ueberladung=1.27 sammelradius=1.3 karten=1 leben=35.0 erlittener_schaden=0.86 kritschaden=0.4 geschosse=1 kreiselmesser=2 sets=1 startstufen=2 waffenstufe=2 seltene_module=1 schwarm=1.25
+nachher: klasse HARPOONER spielbar=ja waffenvorrat=WRENCH,KNIVES,HARPOON,GRAPPLE,DRILL verstaerkung hash=22400ed5a9bbb5df flaeche=1.22 ueberladung=1.27 sammelradius=1.3 karten=1 leben=15.0 erlittener_schaden=0.94 kritschaden=0.4 geschosse=1 kreiselmesser=1 startstufen=2 waffenstufe=2 seltene_module=1 schwarm=1.25
+nachher: klasse WELDER spielbar=ja waffenvorrat=WRENCH,KNIVES,TORCH_LANCE,GRAPPLE,DRILL verstaerkung hash=22400ed5a9bbb5df flaeche=1.22 ueberladung=1.27 sammelradius=1.3 karten=1 leben=15.0 erlittener_schaden=0.94 kritschaden=0.4 geschosse=1 kreiselmesser=1 startstufen=2 waffenstufe=2 seltene_module=1 schwarm=1.25
+nachher: klasse TITAN spielbar=ja waffenvorrat=WRENCH,KNIVES,ANCHOR,GRAPPLE,DRILL verstaerkung hash=22400ed5a9bbb5df flaeche=1.22 ueberladung=1.27 sammelradius=1.3 karten=1 leben=15.0 erlittener_schaden=0.94 kritschaden=0.4 geschosse=1 kreiselmesser=1 startstufen=2 waffenstufe=2 seltene_module=1 schwarm=1.25
+nachher: klasse SPARK spielbar=ja waffenvorrat=WRENCH,KNIVES,TESLA,GRAPPLE,DRILL verstaerkung hash=22400ed5a9bbb5df flaeche=1.22 ueberladung=1.27 sammelradius=1.3 karten=1 leben=15.0 erlittener_schaden=0.94 kritschaden=0.4 geschosse=1 kreiselmesser=1 startstufen=2 waffenstufe=2 seltene_module=1 schwarm=1.25
+nachher: startvorteile leben=20.0 sets=1 schrott=25
+nachher: baeume offen/gekauft/punkte DEPTH:ja/8/0,ARSENAL:ja/8/0,ABYSS:ja/3/0,MECHANIC:ja/8/0,HARPOONER:ja/0/0,WELDER:ja/0/0,TITAN:ja/0/0,SPARK:ja/0/0
+speicher: profil_geschrieben=42 sicherung_geschrieben=0 sicherung_entfernt=0 speicherprotokoll=e9fa8af279a7ca73
+## Logbuch
+eintrag=0:FIRST_ROOM kerne=2 titel=«Erster Schritt» text=«Sichere den ersten Raum.»
+eintrag=1:WARDEN kerne=4 titel=«Schottbrecher» text=«Besiege den Schottmeister.»
+eintrag=2:REACTOR kerne=5 titel=«Kernschmelze» text=«Besiege den Reaktorkern.»
+eintrag=3:BROOD kerne=6 titel=«Brutkasten» text=«Besiege die Brutmutter.»
+eintrag=4:BRIDGE kerne=8 titel=«Kommando übernommen» text=«Erobere die Brücke.»
+eintrag=5:CYCLE kerne=6 titel=«Tiefer als tief» text=«Erreiche den zweiten Durchlauf.»
+eintrag=6:PRESSURE kerne=10 titel=«Unter Druck» text=«Erobere die Brücke auf Schwierigkeit 3 oder höher.»
+eintrag=7:COLLECTOR kerne=5 titel=«Sammler» text=«Entdecke 20 verschiedene Upgrades.»
+eintrag=8:CODEX kerne=12 titel=«Komplette Sammlung» text=«Entdecke alle regulären Upgrades.»
+eintrag=9:LEGENDS kerne=6 titel=«Legendenschmiede» text=«Trage drei legendäre Upgrades in einem Tauchgang.»
+eintrag=10:CURSED kerne=8 titel=«Fluch als Werkzeug» text=«Erobere die Brücke mit einem verfluchten Upgrade.»
+eintrag=11:HUNTER kerne=6 titel=«Jäger der Tiefe» text=«Besiege insgesamt 500 Gegner.»
+eintrag=12:HOARDER kerne=4 titel=«Schrottkönig» text=«Besitze 250 Schrott gleichzeitig.»
+eintrag=13:RESONANCE kerne=5 titel=«Im Einklang» text=«Aktiviere drei Synergien in einem Tauchgang.»
+eintrag=14:SEALED kerne=4 titel=«Dicht gehalten» text=«Überstehe einen Hüllenbruch.»
+eintrag=15:SEAWORTHY kerne=3 titel=«Seefest» text=«Sichere einen Raum mit Schlagseite.»
+eintrag=16:SMUGGLER kerne=4 titel=«Schmugglerjagd» text=«Schiess eine Schmugglerdrohne ab, bevor sie entkommt.»
+eintrag=17:DARKNESS kerne=3 titel=«Im Dunkeln» text=«Sichere einen Raum im Stromausfall.»
+eintrag=18:RED_ALERT kerne=3 titel=«Rote Welle» text=«Sichere einen Raum unter Alarmstufe Rot.»
+eintrag=19:FLOODED kerne=3 titel=«Nasse Füsse» text=«Sichere einen Raum mit Druckleck.»
+eintrag=20:WIN_MECHANIC kerne=4 titel=«Die Mechanikerin am Steuer» text=«Erobere die Brücke als Mechanikerin.»
+eintrag=21:WIN_HARPOONER kerne=4 titel=«Der Harpunier am Steuer» text=«Erobere die Brücke als Harpunier.»
+eintrag=22:WIN_WELDER kerne=4 titel=«Die Schweisserin am Steuer» text=«Erobere die Brücke als Schweisserin.»
+eintrag=23:WIN_TITAN kerne=4 titel=«Der Koloss am Steuer» text=«Erobere die Brücke als Koloss.»
+eintrag=24:WIN_SPARK kerne=4 titel=«Die Funkerin am Steuer» text=«Erobere die Brücke als Funkerin.»
+eintrag=25:ALL_CLASSES kerne=15 titel=«Die ganze Crew» text=«Erobere die Brücke mit jeder Klasse.»
+eintrag=26:ABYSS kerne=4 titel=«Der Abgrund erwacht» text=«Erreiche Raum 20, ab dem jeder Raum eskaliert.»
+eintrag=27:TRIAL kerne=4 titel=«Prüfling» text=«Sichere einen Raum mit einer Bedrohung.»
+eintrag=28:UNLEASHED kerne=6 titel=«Evolution» text=«Entwickle ein ausgereiztes Upgrade mit seinem Partner.»
+eintrag=29:OVERCRIT kerne=6 titel=«Überkritisch» text=«Erreiche mehr als 200 % Krit-Chance.»
+eintrag=30:DEEP kerne=10 titel=«Tausend Augen» text=«Sichere einen Raum ab Eskalation 30.»
+eintrag=31:EMPRESS kerne=15 titel=«Prismenbrecher» text=«Besiege die Prismenkaiserin.»
+## Vorbereitung
+vorgabe klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+druckstufe=-1 abgelehnt «Ungültige Schwierigkeit»
+druckstufe=0 klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=nein
+druckstufe=1 klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=1 entdecker=nein
+druckstufe=2 klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=2 entdecker=nein
+druckstufe=3 klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=3 entdecker=nein
+druckstufe=4 klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=4 entdecker=nein
+druckstufe=5 klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=5 entdecker=nein
+druckstufe=6 abgelehnt «Ungültige Schwierigkeit»
+ohne klasse abgelehnt «Unvollständige Auswahl»
+ohne waffe abgelehnt «Unvollständige Auswahl»
+ohne modul abgelehnt «Unvollständige Auswahl»
+andere waffe und modul klasse=MECHANIC waffe=KNIVES modul=CRYO druckstufe=0 entdecker=ja
+klassenwechsel klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=1 entdecker=nein
+klassenwechsel klasse=HARPOONER waffe=HARPOON modul=SONAR druckstufe=1 entdecker=nein
+klassenwechsel klasse=WELDER waffe=TORCH_LANCE modul=AEGIS druckstufe=1 entdecker=nein
+klassenwechsel klasse=TITAN waffe=ANCHOR modul=TORPEDO druckstufe=1 entdecker=nein
+klassenwechsel klasse=SPARK waffe=TESLA modul=DRONE druckstufe=1 entdecker=nein
+## Aussehen
+vorgabe anzug=0 helm=0 visier=0 metall=1
+anzug anzahl=8 index-1=abgelehnt_«Ungültiges_Aussehen» index0=anzug=0_helm=0_visier=0_metall=0 index7=anzug=7_helm=0_visier=0_metall=0 index8=abgelehnt_«Ungültiges_Aussehen»
+helm anzahl=4 index-1=abgelehnt_«Ungültiges_Aussehen» index0=anzug=0_helm=0_visier=0_metall=0 index3=anzug=0_helm=3_visier=0_metall=0 index4=abgelehnt_«Ungültiges_Aussehen»
+visier anzahl=6 index-1=abgelehnt_«Ungültiges_Aussehen» index0=anzug=0_helm=0_visier=0_metall=0 index5=anzug=0_helm=0_visier=5_metall=0 index6=abgelehnt_«Ungültiges_Aussehen»
+metall anzahl=4 index-1=abgelehnt_«Ungültiges_Aussehen» index0=anzug=0_helm=0_visier=0_metall=0 index3=anzug=0_helm=0_visier=0_metall=3 index4=abgelehnt_«Ungültiges_Aussehen»
+kennungen anzug frei,frei,cosmetic:suit:2,cosmetic:suit:3,cosmetic:suit:4,cosmetic:suit:5,cosmetic:suit:6,cosmetic:suit:7
+kennungen helm frei,frei,cosmetic:helmet:2,cosmetic:helmet:3
+kennungen visier frei,frei,cosmetic:visor:2,cosmetic:visor:3,cosmetic:visor:4,cosmetic:visor:5
+kennungen metall frei,frei,cosmetic:trim:2,cosmetic:trim:3
+wahl mit leerem profil anzug=jjnnnnnn helm=jjnn visier=jjnnnn metall=jjnn
+wahl mit allen freischaltungen anzug=jjjjjjjj helm=jjjj visier=jjjjjj metall=jjjj
+## Einstellungen
+vorgabe lautstaerke=0.65 musik=0.45 ruhig=nein vollbild=nein entdecker=nein wackeln=0.8 roehrenfilter=ja schadenszahlen=ja
+lautstaerke=-0.01 abgelehnt «Ungültige Einstellung»
+musik=-0.01 abgelehnt «Ungültige Einstellung»
+wackeln=-0.01 abgelehnt «Ungültige Einstellung»
+lautstaerke=0.0 lautstaerke=0.0 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+musik=0.0 lautstaerke=0.5 musik=0.0 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+wackeln=0.0 lautstaerke=0.5 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=0.0 roehrenfilter=ja schadenszahlen=ja
+lautstaerke=0.5 lautstaerke=0.5 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+musik=0.5 lautstaerke=0.5 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+wackeln=0.5 lautstaerke=0.5 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+lautstaerke=1.0 lautstaerke=1.0 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+musik=1.0 lautstaerke=0.5 musik=1.0 ruhig=nein vollbild=nein entdecker=nein wackeln=0.5 roehrenfilter=ja schadenszahlen=ja
+wackeln=1.0 lautstaerke=0.5 musik=0.5 ruhig=nein vollbild=nein entdecker=nein wackeln=1.0 roehrenfilter=ja schadenszahlen=ja
+lautstaerke=1.01 abgelehnt «Ungültige Einstellung»
+musik=1.01 abgelehnt «Ungültige Einstellung»
+wackeln=1.01 abgelehnt «Ungültige Einstellung»
+lautstaerke=NaN abgelehnt «Ungültige Einstellung»
+musik=NaN abgelehnt «Ungültige Einstellung»
+wackeln=NaN abgelehnt «Ungültige Einstellung»
+lautstaerke=Infinity abgelehnt «Ungültige Einstellung»
+musik=Infinity abgelehnt «Ungültige Einstellung»
+wackeln=Infinity abgelehnt «Ungültige Einstellung»
+entdecker an lautstaerke=0.1 musik=0.2 ruhig=ja vollbild=ja entdecker=ja wackeln=0.3 roehrenfilter=nein schadenszahlen=nein
+entdecker aus lautstaerke=0.1 musik=0.2 ruhig=ja vollbild=ja entdecker=nein wackeln=0.3 roehrenfilter=nein schadenszahlen=nein
+## Profil als Wert
+leer tauchgaenge=0 siege=0 raum_max=0 zyklus_max=0 abschuesse=0 kerne=0 druckstufe_max=0
+tauchgaenge=-1 abgelehnt «Ungültiges Profil»
+siege=-1 abgelehnt «Ungültiges Profil»
+raum_max=-1 abgelehnt «Ungültiges Profil»
+raum_max=24 tauchgaenge=0 siege=0 raum_max=24 zyklus_max=0 abschuesse=0 kerne=0 druckstufe_max=0
+raum_max=25 abgelehnt «Ungültiges Profil»
+zyklus_max=-1 abgelehnt «Ungültiges Profil»
+abschuesse=-1 abgelehnt «Ungültiges Profil»
+kerne=-1 abgelehnt «Ungültiges Profil»
+druckstufe_max=-1 abgelehnt «Ungültiges Profil»
+druckstufe_max=5 tauchgaenge=0 siege=0 raum_max=0 zyklus_max=0 abschuesse=0 kerne=0 druckstufe_max=5
+druckstufe_max=6 abgelehnt «Ungültiges Profil»
+ohne aussehen abgelehnt «Ungültiges Profil»
+ohne vorbereitung abgelehnt «Ungültiges Profil»
+ohne einstellungen abgelehnt «Ungültiges Profil»
+ohne laufbahn laufbahn erfahrung=0 rang=0 anteil=0.0 ; klassen erfahrung/rang MECHANIC:0/0,HARPOONER:0/0,WELDER:0/0,TITAN:0/0,SPARK:0/0 ; meisterschaft erfahrung/stufe/anteil WRENCH:0/0/0.0,KNIVES:0/0/0.0,TORCH_LANCE:0/0/0.0,ANCHOR:0/0/0.0,HARPOON:0/0/0.0,TESLA:0/0/0.0,GRAPPLE:0/0/0.0,DRILL:0/0/0.0,PLASMA:0/0/0.0,SCYTHE:0/0/0.0 ; knoten=-
+## Tagestauchgang
+jahr=2026 monat=9 tag=25 startwert=20260925
+jahr=2026 monat=9 tag=26 startwert=20260926
+jahr=2024 monat=2 tag=29 startwert=20240229
+jahr=1999 monat=12 tag=31 startwert=19991231
+jahr=2000 monat=1 tag=1 startwert=20000101
+jahr=1 monat=1 tag=1 startwert=10101
+jahr=-1 monat=12 tag=31 startwert=-8769

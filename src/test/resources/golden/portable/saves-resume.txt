@@ -1,0 +1,124 @@
+fortsetzen ohne-profil: grundlage | angenommen | unverändert | pruefwert=7f2d220f539e358a
+fortsetzen ohne-profil: cycle=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: cycle=0 | angenommen | unverändert | pruefwert=c8d5a065b917daed
+fortsetzen ohne-profil: pressure=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: pressure=0 | angenommen | unverändert | pruefwert=b0224ea6d0fd80b3
+fortsetzen ohne-profil: pressure=5 | angenommen | unverändert | pruefwert=03ff5f7bb09fa2c6
+fortsetzen ohne-profil: pressure=6 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: depth=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: branch=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: branch=0 | abgelehnt meldung="Ungültige Route"
+fortsetzen ohne-profil: branch=2 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: route=0,1,0,1,0,0,1 | abgelehnt meldung="Ungültige Route"
+fortsetzen ohne-profil: route=0,1,0,1,0,0,1,1,1 | abgelehnt meldung="Ungültige Route"
+fortsetzen ohne-profil: route=0,2,0,1,0,0,1,1 | abgelehnt meldung="Ungültige Route"
+fortsetzen ohne-profil: route=0,-1,0,1,0,0,1,1 | abgelehnt meldung="Ungültige Route"
+fortsetzen ohne-profil: route=0,1,0,1,1,0,1,1 | abgelehnt meldung="Ungültiger Raum"
+fortsetzen ohne-profil: route=1,1,0,1,0,0,1,1 | abgelehnt meldung="Ungültiger Raum"
+fortsetzen ohne-profil: kills=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: kills=0 | angenommen | unverändert | pruefwert=20ca038978a9f728
+fortsetzen ohne-profil: cores=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: cores=0 | angenommen | unverändert | pruefwert=0034db884c1eb419
+fortsetzen ohne-profil: weaponLevel=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: weaponLevel=0 | angenommen | unverändert | pruefwert=3b189b987f59b424
+fortsetzen ohne-profil: weaponLevel=8 | angenommen | unverändert | pruefwert=4d0dcb9f102d00cc
+fortsetzen ohne-profil: weaponLevel=9 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: health=NaN | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: health=Infinity | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: health=0 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: health=0.001 | angenommen | unverändert | pruefwert=2c63b8cd7562afb9
+fortsetzen ohne-profil: health=247.5 | angenommen | unverändert | pruefwert=e2957834e91d8a78
+fortsetzen ohne-profil: health=247.5000005 | angenommen | unverändert | pruefwert=9d80de67aea5d063
+fortsetzen ohne-profil: health=247.50001 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: energy=NaN | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: energy=-0.001 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: energy=0 | angenommen | unverändert | pruefwert=d4990d3a25437fdb
+fortsetzen ohne-profil: energy=100 | angenommen | unverändert | pruefwert=cd20a09bb787c805
+fortsetzen ohne-profil: energy=100.0000005 | angenommen | unverändert | pruefwert=e7f66f0fc961a193
+fortsetzen ohne-profil: energy=100.00001 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: elapsed=NaN | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: elapsed=Infinity | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: elapsed=-0.001 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: elapsed=0 | angenommen | unverändert | pruefwert=5f1885b7f80ff208
+fortsetzen ohne-profil: healthPenalty=NaN | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: healthPenalty=-0.001 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: healthPenalty=0 | angenommen | unverändert | pruefwert=9e78173c176021bd
+fortsetzen ohne-profil: healthPenalty=162.5 | angenommen | unverändert | pruefwert=1140ee66aa182962
+fortsetzen ohne-profil: healthPenalty=162.6 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: bonusHealth=NaN | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: bonusHealth=-0.001 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: bonusHealth=0 | angenommen | unverändert | pruefwert=c750dd645edd2a25
+fortsetzen ohne-profil: salvage=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: salvage=0 | angenommen | unverändert | pruefwert=a212aef24c507621
+fortsetzen ohne-profil: salvage=9999 | angenommen | unverändert | pruefwert=cafa524177d6e6c1
+fortsetzen ohne-profil: salvage=10000 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: repairKits=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: repairKits=0 | angenommen | unverändert | pruefwert=13b10e5ea83df7ca
+fortsetzen ohne-profil: repairKits=3 | angenommen | unverändert | pruefwert=eb52376caefaa20c
+fortsetzen ohne-profil: repairKits=4 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: rushStacks=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: rushStacks=0 | angenommen | unverändert | pruefwert=397c78102497eb43
+fortsetzen ohne-profil: rushStacks=1000 | angenommen | unverändert | pruefwert=ef1794f81c962847
+fortsetzen ohne-profil: level=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: level=1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: level=2 | angenommen | unverändert | pruefwert=aa868d616f94388a
+fortsetzen ohne-profil: level=999 | angenommen | unverändert | pruefwert=0ed855f63b6aa13c
+fortsetzen ohne-profil: level=1000 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: pendingLevelUps=-1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: pendingLevelUps=0 | angenommen | unverändert | pruefwert=7f2d240f539e0930
+fortsetzen ohne-profil: pendingLevelUps=9 | angenommen | unverändert | pruefwert=7f2d2b0f539e6d5f
+fortsetzen ohne-profil: pendingLevelUps=10 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: xp=NaN | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: xp=Infinity | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: xp=-0.001 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: xp=0 | angenommen | unverändert | pruefwert=a2231e52d3bfd751
+fortsetzen ohne-profil: item.SERVO=10 | angenommen | unverändert | pruefwert=6a0584deb771bf79
+fortsetzen ohne-profil: item.SERVO=11 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.SERVO=-1 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.ORBITAL=8 | angenommen | unverändert | pruefwert=0bdde56bb0be15f2
+fortsetzen ohne-profil: item.ORBITAL=9 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.NOVA=3 | angenommen | unverändert | pruefwert=aeb6d0fdb11c3751
+fortsetzen ohne-profil: item.NOVA=4 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.STORM_BLADES=2 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.FEVER=2 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.LIMIT_BREAK=99 | angenommen | unverändert | pruefwert=f7e502a7f361ebea
+fortsetzen ohne-profil: item.LIMIT_BREAK=100 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: item.OVERCHARGE=999 | angenommen | unverändert | pruefwert=f6e1dbf844edbb99
+fortsetzen ohne-profil: item.OVERCHARGE=1000 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: -item.LIMIT_BREAK | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: depth=23 branch=0 route=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | angenommen | unverändert | pruefwert=bd165275160a7e08
+fortsetzen ohne-profil: depth=24 branch=0 route=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: depth=4 branch=1 route=0,1,0,1,1 | abgelehnt meldung="Nicht erreichbarer Raum"
+fortsetzen ohne-profil: depth=4 branch=0 route=0,1,0,1,0 | angenommen | unverändert | pruefwert=b1dd5f3cbb0bce66
+fortsetzen ohne-profil: depth=0 branch=0 route=0 | angenommen | unverändert | pruefwert=f465bd171570e773
+fortsetzen ohne-profil: level=0 pendingLevelUps=0 xp=1000 | angenommen | erfahrung=5.0 | pruefwert=a0aee28d78bb169d
+fortsetzen ohne-profil: level=0 pendingLevelUps=0 xp=5 | angenommen | unverändert | pruefwert=a0aee28d78bb169d
+fortsetzen ohne-profil: level=0 pendingLevelUps=1 | abgelehnt meldung="Ungültiger Spielstand"
+fortsetzen ohne-profil: item.LIMIT_BREAK=2 item.SERVO=12 | angenommen | unverändert | pruefwert=ca5f8616b008fc9d
+fortsetzen ohne-profil: item.LIMIT_BREAK=2 item.SERVO=13 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: -item.LIMIT_BREAK item.LENS=8 | angenommen | unverändert | pruefwert=376fbf1aaa06de04
+fortsetzen ohne-profil: -item.LIMIT_BREAK item.LENS=9 | abgelehnt meldung="Ungültige Upgradestufe"
+fortsetzen ohne-profil: explorer=false health=197.5 | angenommen | unverändert | pruefwert=de43f63994516d5e
+fortsetzen ohne-profil: explorer=false health=197.6 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: item.MEDICAL=3 health=267.5 | angenommen | unverändert | pruefwert=2a8f7473445f268f
+fortsetzen ohne-profil: item.MEDICAL=3 health=267.6 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: item.OVERCHARGE=2 health=259.5 | angenommen | unverändert | pruefwert=adad092139df06fb
+fortsetzen ohne-profil: item.OVERCHARGE=2 health=259.6 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: item.GLASS_HULL=1 health=173.25 | angenommen | unverändert | pruefwert=75c873eeb4726709
+fortsetzen ohne-profil: item.GLASS_HULL=1 health=173.3 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: item.CAPACITOR=2 energy=140 | angenommen | unverändert | pruefwert=31cac9157e5d9fed
+fortsetzen ohne-profil: item.CAPACITOR=2 energy=140.1 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: item.TOOLBELT=1 repairKits=4 | angenommen | unverändert | pruefwert=7a89824046b446a7
+fortsetzen ohne-profil: item.TOOLBELT=1 repairKits=5 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: diver=MECHANIC repairKits=4 | angenommen | unverändert | pruefwert=c24ad2eb2a3c18a0
+fortsetzen ohne-profil: diver=MECHANIC repairKits=5 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen ohne-profil: diver=SPARK energy=140 | angenommen | unverändert | pruefwert=f178739fa16dd194
+fortsetzen ohne-profil: diver=SPARK energy=140.1 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen mit-laufbahn: grundlage | angenommen | unverändert | pruefwert=7f2d220f539e358a
+fortsetzen mit-laufbahn: health=247.5 | angenommen | unverändert | pruefwert=e2957834e91d8a78
+fortsetzen mit-laufbahn: health=247.6 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen mit-laufbahn: health=277.5 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen mit-laufbahn: health=277.6 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen mit-laufbahn: diver=SPARK energy=140 | angenommen | unverändert | pruefwert=f178739fa16dd194
+fortsetzen mit-laufbahn: diver=SPARK energy=170 | abgelehnt meldung="Ungültige Ressourcen"
+fortsetzen mit-laufbahn: diver=MECHANIC repairKits=4 | angenommen | unverändert | pruefwert=c24ad2eb2a3c18a0
