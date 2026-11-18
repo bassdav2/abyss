@@ -142,9 +142,48 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 test {
-    useJUnitPlatform()
+    // Plattformgebundene Golden-Master-Tests laufen nur in goldenMaster; die portablen laufen hier mit.
+    useJUnitPlatform { excludeTags 'golden-reference' }
     testLogging { events 'failed', 'skipped' }
     finalizedBy jacocoTestReport
+}
+
+// Golden-Master: goldenMaster vergleicht alle Sollwerte, goldenRecord zeichnet sie neu auf.
+// Anleitung: src/test/resources/golden/README.md
+['goldenMaster', 'goldenRecord'].each { taskName ->
+    tasks.register(taskName, Test) {
+        group = 'verification'
+        description = taskName == 'goldenMaster'
+                ? 'Golden-Master: vergleicht Simulation, Bilder, Ton und Spielstände mit den Sollwerten.'
+                : 'Golden-Master: zeichnet die Sollwerte neu auf (nur auf unverändertem Produktionscode).'
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        useJUnitPlatform { includeTags 'golden' }
+        testLogging {
+            events 'failed', 'skipped'
+            exceptionFormat = 'full'
+            showStandardStreams = taskName == 'goldenRecord'
+        }
+        if (taskName == 'goldenRecord') systemProperty 'abyss.golden.record', 'true'
+        if (providers.gradleProperty('golden.required').isPresent()) systemProperty 'abyss.golden.required', 'true'
+        if (providers.gradleProperty('golden.commit').isPresent()) {
+            systemProperty 'abyss.golden.commit', providers.gradleProperty('golden.commit').get()
+        }
+        // Immer ausführen: Ein übersprungener Lauf sähe aus wie ein bestandener.
+        outputs.upToDateWhen { false }
+        outputs.cacheIf { false }
+    }
+}
+
+tasks.register('goldenTrace', JavaExec) {
+    group = 'verification'
+    description = 'Golden-Master: schreibt einen Raum eines Referenzlaufs Schritt für Schritt als Klartext (-Prun=… -Proom=…).'
+    classpath = sourceSets.qa.runtimeClasspath
+    mainClass = 'ch.zhaw.abyss.qa.golden.GoldenTrace'
+    ['run', 'room'].each { name ->
+        def value = providers.gradleProperty(name)
+        if (value.isPresent()) args "--${name}=${value.get()}"
+    }
 }
 
 jacoco { toolVersion = '0.8.14' }

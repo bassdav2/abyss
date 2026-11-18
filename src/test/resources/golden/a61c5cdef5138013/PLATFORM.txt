@@ -1,0 +1,5 @@
+fingerabdruck=a61c5cdef5138013
+betriebssystem=Mac OS X
+architektur=aarch64
+jdk=25.0.4.1
+commit=f57f4c2

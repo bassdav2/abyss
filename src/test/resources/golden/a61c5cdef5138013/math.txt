@@ -1,0 +1,13 @@
+sin 2b1d6643eff59d17
+cos 9fd185ea531e0124
+tan a1c3fb21214a0114
+atan2 c563c7a7c0234a7f
+hypot 307b2330564b25be
+exp 67e865f418b379b3
+pow ea9bbc816b4318c1
+pow-fest 421d5e8586e0e831
+log1p cbcac03f937e680f
+tanh 47a359f598c0f809
+sqrt 357b78d84c8fde72
+log10 be4e10e1bbaeb712
+gesamt a61c5cdef5138013
