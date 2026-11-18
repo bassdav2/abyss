@@ -23,6 +23,7 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.PostProcess;
 import ch.zhaw.abyss.ui.pixel.Sprite;
+import ch.zhaw.abyss.ui.pixel.Viewport;
 
 /**
  * Zeichnet einen Tauchgang in die Pixelauflösung 480 x 270: Meer, Raumstreifen, Requisiten,
@@ -30,20 +31,27 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * die Domäne ausschliesslich und übersetzt Ereignisse in Effekte.
  */
 public final class WorldRenderer {
-    /** Bildbreite in Pixeln. */
-    public static final int W = 480;
+    /** Bildbreite in Pixeln. Leitet weiter an {@link Viewport#WIDTH_PX}. */
+    public static final int W = Viewport.WIDTH_PX;
 
-    /** Bildhöhe in Pixeln. */
-    public static final int H = 270;
+    /** Bildhöhe in Pixeln. Leitet weiter an {@link Viewport#HEIGHT_PX}. */
+    public static final int H = Viewport.HEIGHT_PX;
 
-    /** Vergrösserung der Oberflächenebene gegenüber der Pixelwelt. */
-    public static final int UI = 2;
+    /**
+     * Vergrösserung der Oberflächenebene gegenüber der Pixelwelt. Leitet weiter an {@link
+     * Viewport#UI_SCALE}.
+     */
+    public static final int UI = Viewport.UI_SCALE;
 
-    /** Breite der Oberflächenebene für HUD und Menüs. */
-    public static final int UW = W * UI;
+    /**
+     * Breite der Oberflächenebene für HUD und Menüs. Leitet weiter an {@link Viewport#WIDTH_UI_PX}.
+     */
+    public static final int UW = Viewport.WIDTH_UI_PX;
 
-    /** Höhe der Oberflächenebene für HUD und Menüs. */
-    public static final int UH = H * UI;
+    /**
+     * Höhe der Oberflächenebene für HUD und Menüs. Leitet weiter an {@link Viewport#HEIGHT_UI_PX}.
+     */
+    public static final int UH = Viewport.HEIGHT_UI_PX;
 
     private static final double PX = RoomArt.PX;
 
