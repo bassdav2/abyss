@@ -5,9 +5,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Bordsystem-Oberfläche auf der Oberflächenebene in 960 × 540: Menüs, Karten und Regler liegen in
  * einem doppelt so feinen Raster über der Pixelwelt. Fliesstext nutzt die Pixelschrift einfach,
@@ -64,16 +61,6 @@ public final class Gui {
         RIGHT
     }
 
-    private record Target(String id, int x, int y, int w, int h) {
-        double cx() {
-            return x + w / 2.0;
-        }
-
-        double cy() {
-            return y + h / 2.0;
-        }
-    }
-
     /** Textfarben der Oberfläche. */
     public static final int TEXT = Pal.BONE, MUTED = 0xFF8FA3B0, DIM = 0xFF55646F;
 
@@ -102,8 +89,7 @@ public final class Gui {
     private double time;
     private final GuiInput input = new GuiInput();
     private boolean fired, cursor;
-    private String focus, preferred;
-    private final List<Target> targets = new ArrayList<>();
+    private final FocusMap focusMap = new FocusMap(input);
     private Runnable onConfirm = () -> {};
 
     /**
@@ -170,9 +156,7 @@ public final class Gui {
 
     /** Vergisst den Fokus, etwa beim Wechsel des Bildschirms. */
     public void reset() {
-        focus = null;
-        preferred = null;
-        targets.clear();
+        focusMap.reset();
         input.clearPending();
     }
 
@@ -189,14 +173,12 @@ public final class Gui {
         time += dt;
         input.begin();
         fired = false;
-        targets.clear();
+        focusMap.clearTargets();
     }
 
     /** Beendet das Bild: Fokus nachführen, Navigation anwenden, Mauszeiger zeichnen. */
     public void end() {
-        if (!targets.isEmpty() && find(focus) == null)
-            focus = find(preferred) != null ? preferred : targets.getFirst().id();
-        if (input.navigation() != null && !input.navUsed()) move(input.navigation());
+        focusMap.end();
         if (cursor
                 && input.mouseX() >= 0
                 && input.mouseY() >= 0
@@ -208,7 +190,7 @@ public final class Gui {
      * @param id Element, das beim Öffnen eines Bildschirms den Fokus erhält
      */
     public void prefer(String id) {
-        preferred = id;
+        focusMap.prefer(id);
     }
 
     /**
@@ -216,14 +198,14 @@ public final class Gui {
      * @return {@code true}, wenn es den Fokus hat
      */
     public boolean focused(String id) {
-        return id.equals(focus);
+        return focusMap.focused(id);
     }
 
     /**
      * @param id Element, das den Fokus erhalten soll
      */
     public void focus(String id) {
-        focus = id;
+        focusMap.focus(id);
     }
 
     /**
@@ -257,8 +239,7 @@ public final class Gui {
      * @param h Höhe
      */
     public void target(String id, int x, int y, int w, int h) {
-        targets.add(new Target(id, x, y, w, h));
-        if (input.mouseMoved() && input.inside(x, y, w, h)) focus = id;
+        focusMap.target(id, x, y, w, h);
     }
 
     /**
@@ -271,12 +252,12 @@ public final class Gui {
         if (!enabled || fired) return false;
         boolean hit =
                 input.clicked() && input.inside(x, y, w, h)
-                        || input.confirmed() && id.equals(focus);
+                        || input.confirmed() && focusMap.focused(id);
         if (hit) {
             fired = true;
             input.consumeClick();
             input.consumeConfirm();
-            focus = id;
+            focusMap.focus(id);
             onConfirm.run();
         }
         return hit;
@@ -289,61 +270,7 @@ public final class Gui {
      * @return -1, 0 oder 1
      */
     public int horizontal(String id) {
-        if (!id.equals(focus) || input.navigation() == null || input.navUsed()) return 0;
-        if (input.navigation() == Nav.LEFT || input.navigation() == Nav.RIGHT) {
-            input.useNav();
-            return input.navigation() == Nav.LEFT ? -1 : 1;
-        }
-        return 0;
-    }
-
-    private Target find(String id) {
-        if (id == null) return null;
-        for (var t : targets) if (t.id().equals(id)) return t;
-        return null;
-    }
-
-    private void move(Nav direction) {
-        var current = find(focus);
-        if (current == null) return;
-        Target best = null;
-        double bestScore = Double.MAX_VALUE;
-        for (var t : targets) {
-            if (t == current) continue;
-            double primary, gap, drift;
-            switch (direction) {
-                case UP -> {
-                    if (t.cy() >= current.cy() - 1) continue;
-                    primary = current.y() - (t.y() + t.h());
-                    gap = Math.abs(t.cx() - current.cx()) - (t.w() + current.w()) / 2.0;
-                    drift = Math.abs(t.cx() - current.cx());
-                }
-                case DOWN -> {
-                    if (t.cy() <= current.cy() + 1) continue;
-                    primary = t.y() - (current.y() + current.h());
-                    gap = Math.abs(t.cx() - current.cx()) - (t.w() + current.w()) / 2.0;
-                    drift = Math.abs(t.cx() - current.cx());
-                }
-                case LEFT -> {
-                    if (t.cx() >= current.cx() - 1) continue;
-                    primary = current.x() - (t.x() + t.w());
-                    gap = Math.abs(t.cy() - current.cy()) - (t.h() + current.h()) / 2.0;
-                    drift = Math.abs(t.cy() - current.cy());
-                }
-                default -> {
-                    if (t.cx() <= current.cx() + 1) continue;
-                    primary = t.x() - (current.x() + current.w());
-                    gap = Math.abs(t.cy() - current.cy()) - (t.h() + current.h()) / 2.0;
-                    drift = Math.abs(t.cy() - current.cy());
-                }
-            }
-            double score = Math.max(0, primary) + 3 * Math.max(0, gap) + .1 * drift;
-            if (score < bestScore) {
-                bestScore = score;
-                best = t;
-            }
-        }
-        if (best != null) focus = best.id();
+        return focusMap.horizontal(id);
     }
 
     // --- Text ------------------------------------------------------------------------------------
@@ -782,7 +709,7 @@ public final class Gui {
     public String field(String id, int x, int y, int w, String value, String placeholder) {
         target(id, x, y, w, 20);
         if (input.clicked() && input.inside(x, y, w, 20)) {
-            focus = id;
+            focusMap.focus(id);
             input.consumeClick();
         }
         boolean focused = focused(id);
