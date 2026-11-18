@@ -144,6 +144,11 @@ tasks.withType(JavaCompile).configureEach {
 test {
     // Plattformgebundene Golden-Master-Tests laufen nur in goldenMaster; die portablen laufen hier mit.
     useJUnitPlatform { excludeTags 'golden-reference' }
+    // -Pohne.zeittests lässt den einen Test aus, der Rechenzeit misst; nötig, wenn mehrere
+    // Prüfläufe gleichzeitig auf derselben Maschine laufen (tools/pruefen.py schnell).
+    if (providers.gradleProperty('ohne.zeittests').isPresent()) {
+        filter { excludeTestsMatching '*MusicEngineTest.theSynthesizerRunsFarFasterThanRealTime' }
+    }
     testLogging { events 'failed', 'skipped' }
     finalizedBy jacocoTestReport
 }
