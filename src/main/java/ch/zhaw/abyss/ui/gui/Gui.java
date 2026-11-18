@@ -100,13 +100,8 @@ public final class Gui {
     private final PixelFont font;
     private Frame f;
     private double time;
-    private int mouseX = -100, mouseY = -100;
-    private boolean mouseMovedPending, mouseDown, clickPending, confirmPending, backspacePending;
-    private Nav navPending;
-    private final StringBuilder typedPending = new StringBuilder();
-    private boolean mouseMoved, click, confirm, backspace, navUsed, fired, cursor;
-    private Nav nav;
-    private String typed = "";
+    private final GuiInput input = new GuiInput();
+    private boolean fired, cursor;
     private String focus, preferred;
     private final List<Target> targets = new ArrayList<>();
     private Runnable onConfirm = () -> {};
@@ -125,42 +120,38 @@ public final class Gui {
      * @param y Mausposition in Bildpixeln
      */
     public void mouse(double x, double y) {
-        int nx = (int) Math.floor(x), ny = (int) Math.floor(y);
-        if (nx != mouseX || ny != mouseY) mouseMovedPending = true;
-        mouseX = nx;
-        mouseY = ny;
+        input.mouse(x, y);
     }
 
     /**
      * @param down {@code true} beim Drücken der linken Maustaste
      */
     public void mouseButton(boolean down) {
-        if (down && !mouseDown) clickPending = true;
-        mouseDown = down;
+        input.mouseButton(down);
     }
 
     /**
      * @param direction gedrückte Richtungstaste
      */
     public void nav(Nav direction) {
-        navPending = direction;
+        input.nav(direction);
     }
 
     /** Bestätigen, etwa mit Eingabe, Leertaste oder E. */
     public void confirm() {
-        confirmPending = true;
+        input.confirm();
     }
 
     /** Löscht das letzte Zeichen im fokussierten Eingabefeld. */
     public void backspace() {
-        backspacePending = true;
+        input.backspace();
     }
 
     /**
      * @param text getippte Zeichen
      */
     public void type(String text) {
-        if (text != null) typedPending.append(text);
+        input.type(text);
     }
 
     /**
@@ -182,10 +173,7 @@ public final class Gui {
         focus = null;
         preferred = null;
         targets.clear();
-        clickPending = false;
-        confirmPending = false;
-        navPending = null;
-        typedPending.setLength(0);
+        input.clearPending();
     }
 
     // --- Bildablauf ------------------------------------------------------------------------------
@@ -199,16 +187,7 @@ public final class Gui {
     public void begin(Frame frame, double dt) {
         f = frame;
         time += dt;
-        mouseMoved = mouseMovedPending;
-        click = clickPending;
-        confirm = confirmPending;
-        backspace = backspacePending;
-        nav = navPending;
-        typed = typedPending.toString();
-        mouseMovedPending = clickPending = confirmPending = backspacePending = false;
-        navPending = null;
-        typedPending.setLength(0);
-        navUsed = false;
+        input.begin();
         fired = false;
         targets.clear();
     }
@@ -217,9 +196,12 @@ public final class Gui {
     public void end() {
         if (!targets.isEmpty() && find(focus) == null)
             focus = find(preferred) != null ? preferred : targets.getFirst().id();
-        if (nav != null && !navUsed) move(nav);
-        if (cursor && mouseX >= 0 && mouseY >= 0 && mouseX < f.width() && mouseY < f.height())
-            drawCursor(mouseX, mouseY);
+        if (input.navigation() != null && !input.navUsed()) move(input.navigation());
+        if (cursor
+                && input.mouseX() >= 0
+                && input.mouseY() >= 0
+                && input.mouseX() < f.width()
+                && input.mouseY() < f.height()) drawCursor(input.mouseX(), input.mouseY());
     }
 
     /**
@@ -276,7 +258,7 @@ public final class Gui {
      */
     public void target(String id, int x, int y, int w, int h) {
         targets.add(new Target(id, x, y, w, h));
-        if (mouseMoved && inside(x, y, w, h)) focus = id;
+        if (input.mouseMoved() && input.inside(x, y, w, h)) focus = id;
     }
 
     /**
@@ -287,11 +269,13 @@ public final class Gui {
     private boolean activated(String id, int x, int y, int w, int h, boolean enabled) {
         target(id, x, y, w, h);
         if (!enabled || fired) return false;
-        boolean hit = click && inside(x, y, w, h) || confirm && id.equals(focus);
+        boolean hit =
+                input.clicked() && input.inside(x, y, w, h)
+                        || input.confirmed() && id.equals(focus);
         if (hit) {
             fired = true;
-            click = false;
-            confirm = false;
+            input.consumeClick();
+            input.consumeConfirm();
             focus = id;
             onConfirm.run();
         }
@@ -305,16 +289,12 @@ public final class Gui {
      * @return -1, 0 oder 1
      */
     public int horizontal(String id) {
-        if (!id.equals(focus) || nav == null || navUsed) return 0;
-        if (nav == Nav.LEFT || nav == Nav.RIGHT) {
-            navUsed = true;
-            return nav == Nav.LEFT ? -1 : 1;
+        if (!id.equals(focus) || input.navigation() == null || input.navUsed()) return 0;
+        if (input.navigation() == Nav.LEFT || input.navigation() == Nav.RIGHT) {
+            input.useNav();
+            return input.navigation() == Nav.LEFT ? -1 : 1;
         }
         return 0;
-    }
-
-    private boolean inside(int x, int y, int w, int h) {
-        return mouseX >= x && mouseY >= y && mouseX < x + w && mouseY < y + h;
     }
 
     private Target find(String id) {
@@ -602,7 +582,7 @@ public final class Gui {
             String id, int x, int y, int w, int h, String label, Tone tone, boolean enabled) {
         boolean hit = activated(id, x, y, w, h, enabled);
         boolean focused = focused(id);
-        boolean pressed = enabled && mouseDown && inside(x, y, w, h);
+        boolean pressed = enabled && input.mouseDown() && input.inside(x, y, w, h);
         if (tone == Tone.QUIET) {
             int color = !enabled ? DIM : focused ? TEXT : MUTED;
             center(x + w / 2, y + (h - GuiMetrics.GLYPH_HEIGHT_PX) / 2, label, color);
@@ -704,11 +684,11 @@ public final class Gui {
         target(id, x, y, w, h);
         int delta = horizontal(id);
         boolean focused = focused(id);
-        if (!fired && click && inside(x, y, 24, h)) delta = -1;
-        if (!fired && click && inside(x + w - 24, y, 24, h)) delta = 1;
-        if (click && (inside(x, y, 24, h) || inside(x + w - 24, y, 24, h))) {
+        if (!fired && input.clicked() && input.inside(x, y, 24, h)) delta = -1;
+        if (!fired && input.clicked() && input.inside(x + w - 24, y, 24, h)) delta = 1;
+        if (input.clicked() && (input.inside(x, y, 24, h) || input.inside(x + w - 24, y, 24, h))) {
             fired = true;
-            click = false;
+            input.consumeClick();
         }
         int color = focused ? Pal.RUST_6 : Pal.STEEL_5;
         arrow(x + 8, y + h / 2 - 3, color, true);
@@ -747,8 +727,8 @@ public final class Gui {
     public double slider(String id, int x, int y, int w, double value) {
         target(id, x - 3, y - 3, w + 6, 16);
         double next = value + horizontal(id) * .1;
-        if (mouseDown && inside(x - 3, y - 4, w + 6, 18) && !fired)
-            next = (mouseX - x) / (double) (w - 1);
+        if (input.mouseDown() && input.inside(x - 3, y - 4, w + 6, 18) && !fired)
+            next = (input.mouseX() - x) / (double) (w - 1);
         next = Math.max(0, Math.min(1, Math.round(next * 20) / 20.0));
         boolean focused = focused(id);
         int segments = 10, seg = (w - (segments - 1) * 2) / segments;
@@ -801,16 +781,16 @@ public final class Gui {
      */
     public String field(String id, int x, int y, int w, String value, String placeholder) {
         target(id, x, y, w, 20);
-        if (click && inside(x, y, w, 20)) {
+        if (input.clicked() && input.inside(x, y, w, 20)) {
             focus = id;
-            click = false;
+            input.consumeClick();
         }
         boolean focused = focused(id);
         String next = value;
         if (focused) {
-            for (char c : typed.toCharArray())
+            for (char c : input.typed().toCharArray())
                 if (Character.isDigit(c) && next.length() < 12) next = next + c;
-            if (backspace && !next.isEmpty()) next = next.substring(0, next.length() - 1);
+            if (input.backspaced() && !next.isEmpty()) next = next.substring(0, next.length() - 1);
         }
         screen(x, y, w, 20, Tone.TEAL);
         if (focused) f.rect(x - 1, y - 1, w + 2, 22, Frame.alpha(Pal.RUST_6, .7));
