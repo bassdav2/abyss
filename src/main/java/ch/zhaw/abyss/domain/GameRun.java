@@ -53,6 +53,7 @@ public final class GameRun {
     final Rewards rewards = new Rewards(this);
     final List<Fixture> fixtures = new ArrayList<>();
     final Machinery machinery = new Machinery(this);
+    final ThreatRules threats = new ThreatRules(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private final EnumMap<EnemyKind, Integer> hordeLeft = new EnumMap<>(EnemyKind.class);
@@ -71,8 +72,6 @@ public final class GameRun {
     /** Feindliche Geschosse in der Liste; begrenzt Sperrfeuer in riesigen Schwärmen. */
     int hostileShots;
 
-    private double barrageTimer;
-    private boolean threatAnnounced;
     Random rng = new Random(1);
     private final List<Integer> route = new ArrayList<>();
     private final Set<RoomCondition> clearedConditions = EnumSet.noneOf(RoomCondition.class);
@@ -290,7 +289,7 @@ public final class GameRun {
             beams.clear();
             updateHazards(seconds);
             updateLances(seconds);
-            updateThreat(seconds);
+            threats.update(seconds);
             updateEnemies(seconds);
             grid().separate(seconds);
             ballistics.update(seconds);
@@ -427,8 +426,7 @@ public final class GameRun {
         beams.clear();
         ink = 0;
         pullTime = 0;
-        barrageTimer = 3;
-        threatAnnounced = false;
+        threats.enterRoom();
         rewards.reset();
         rng =
                 new Random(
@@ -1144,29 +1142,6 @@ public final class GameRun {
         }
         if (lances.removeIf(l -> l.delay <= 0))
             emit(GameEvent.at(GameEvent.Type.SHOT, player.x, player.centerY()));
-    }
-
-    /** Bedrohungen mit eigenem Takt: Sperrfeuer lässt Einschläge um die Figur niedergehen. */
-    private void updateThreat(double dt) {
-        if (room.threat() == Threat.NONE) return;
-        // Erst nach der Raumkarte, damit sich Banner und Titel nicht überlagern.
-        if (!threatAnnounced && roomTime > 3) {
-            threatAnnounced = true;
-            emit(new GameEvent(GameEvent.Type.THREAT, player.x, FLOOR, 1, room.threat().name()));
-        }
-        if (room.threat() != Threat.BARRAGE) return;
-        barrageTimer -= dt;
-        if (barrageTimer > 0) return;
-        barrageTimer = Math.max(3.2, 6 - escalation() * .05);
-        int count = 3 + Math.min(4, escalation() / 10);
-        for (int i = 0; i < count; i++) {
-            double x =
-                    clamp(
-                            player.x + (i - (count - 1) / 2.0) * 210 + (rng.nextDouble() - .5) * 60,
-                            90,
-                            layout().width() - 90);
-            hazards.add(new Hazard(x, 110, Hazard.Kind.BARRAGE, -1.1 - i * .07, 1.5));
-        }
     }
 
     /**
