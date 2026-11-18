@@ -1,7 +1,6 @@
 package ch.zhaw.abyss.domain;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -11,13 +10,13 @@ import java.util.Random;
  */
 public final class RoomGenerator {
     /** Anzahl Sektionen des Bootes. */
-    public static final int SECTORS = 4;
+    public static final int SECTORS = RouteMap.SECTORS;
 
     /** Räume pro Sektion. */
-    public static final int SECTOR_ROOMS = 6;
+    public static final int SECTOR_ROOMS = RouteMap.SECTOR_ROOMS;
 
     /** Gesamtzahl der Raumpositionen vom Heck bis zur Brücke. */
-    public static final int ROOM_COUNT = SECTORS * SECTOR_ROOMS;
+    public static final int ROOM_COUNT = RouteMap.ROOM_COUNT;
 
     /** Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Zyklus. */
     public static final int ESCALATION_START = 19;
@@ -25,6 +24,7 @@ public final class RoomGenerator {
     private static final double LOW = 470, HIGH = 335, SKY = 215;
     private final long seed;
     private final int cycle, pressure;
+    private final RouteMap route;
 
     /**
      * @param seed Routen-Seed
@@ -35,6 +35,7 @@ public final class RoomGenerator {
         this.seed = seed;
         this.cycle = cycle;
         this.pressure = pressure;
+        this.route = new RouteMap(seed, cycle);
     }
 
     /**
@@ -80,7 +81,7 @@ public final class RoomGenerator {
      * @return {@code true}, wenn es an dieser Position keine Wahl gibt
      */
     public static boolean fixed(int depth) {
-        return depth == 0 || depth % SECTOR_ROOMS >= 4;
+        return RouteMap.fixed(depth);
     }
 
     /**
@@ -88,7 +89,7 @@ public final class RoomGenerator {
      * @return {@code true} für Sektorwächter und Brücke
      */
     public static boolean bossDepth(int depth) {
-        return depth == ROOM_COUNT - 1 || depth % SECTOR_ROOMS == 4 && depth / SECTOR_ROOMS < 3;
+        return RouteMap.bossDepth(depth);
     }
 
     /**
@@ -96,7 +97,7 @@ public final class RoomGenerator {
      * @return {@code true} für Werkstätten
      */
     public static boolean workshopDepth(int depth) {
-        return depth == ROOM_COUNT - 2 || depth % SECTOR_ROOMS == 5 && depth / SECTOR_ROOMS < 3;
+        return RouteMap.workshopDepth(depth);
     }
 
     /**
@@ -130,7 +131,7 @@ public final class RoomGenerator {
         var random = streams.main();
         int sector = depth / SECTOR_ROOMS;
         int escalation = escalation(cycle, depth);
-        var kind = kind(depth, branch);
+        var kind = route.kind(depth, branch);
         var theme = theme(kind, sector, random);
         var layout = layout(kind, sector, random, escalation, cycle, streams.skyDeck());
         // Eigener Zufallsstrom, damit Raumzustände die übrigen Raumdaten nicht verschieben.
@@ -572,30 +573,6 @@ public final class RoomGenerator {
                                         RoomCondition.BREACH,
                                         RoomCondition.LIST);
         return options.get(random.nextInt(options.size()));
-    }
-
-    private RoomPlan.Kind kind(int depth, int branch) {
-        if (depth == ROOM_COUNT - 1) return RoomPlan.Kind.BRIDGE;
-        if (bossDepth(depth)) return RoomPlan.Kind.BOSS;
-        if (workshopDepth(depth)) return RoomPlan.Kind.WORKSHOP;
-        if (branch == 0) return RoomPlan.Kind.COMBAT;
-        int sector = depth / SECTOR_ROOMS;
-        var specials =
-                new ArrayList<>(
-                        List.of(
-                                RoomPlan.Kind.ELITE,
-                                RoomPlan.Kind.MERCHANT,
-                                RoomPlan.Kind.SHRINE,
-                                RoomPlan.Kind.CACHE));
-        Collections.shuffle(specials, new Random(seed ^ sector * 104_729L ^ cycle * 17L));
-        if (sector == 0) {
-            // Die erste Sektion hat nur drei Abzweige; der Schwarzmarkt soll früh erreichbar sein.
-            specials.remove(RoomPlan.Kind.MERCHANT);
-            specials.add(0, RoomPlan.Kind.MERCHANT);
-            Collections.swap(specials, 0, 1 + (int) Math.floorMod(seed, 2L));
-            return specials.get(depth % SECTOR_ROOMS - 1);
-        }
-        return specials.get(depth % SECTOR_ROOMS);
     }
 
     private static RoomTheme theme(RoomPlan.Kind kind, int sector, Random random) {
