@@ -25,7 +25,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.PostProcess;
-import ch.zhaw.abyss.ui.pixel.Sprite;
 import ch.zhaw.abyss.ui.pixel.Viewport;
 
 /**
@@ -62,6 +61,7 @@ public final class WorldRenderer {
     private final Frame ui = new Frame(UW, UH);
 
     private final Frame emissive = new Frame(W, H);
+    private final WorldCanvas canvas = new WorldCanvas(frame, emissive);
     private final MachinePainter machines = new MachinePainter(frame, emissive);
     private final LightMap lights = new LightMap(W, H, 2);
     private final PostProcess post = new PostProcess(W, H);
@@ -730,15 +730,18 @@ public final class WorldRenderer {
         int rx = toPixels(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
         int frameIndex = (int) (time * 5) % 4;
         switch (run.room().kind()) {
-            case MERCHANT -> drawSprite(PropArt.merchant(frameIndex), rx, floor, false, 0, 0);
+            case MERCHANT ->
+                    canvas.drawSprite(PropArt.merchant(frameIndex), rx, floor, false, 0, 0);
             case SHRINE ->
-                    drawSprite(PropArt.shrine(frameIndex, run.dealTaken()), rx, floor, false, 0, 0);
-            case WORKSHOP -> drawSprite(PropArt.workbench(frameIndex), rx, floor, false, 0, 0);
+                    canvas.drawSprite(
+                            PropArt.shrine(frameIndex, run.dealTaken()), rx, floor, false, 0, 0);
+            case WORKSHOP ->
+                    canvas.drawSprite(PropArt.workbench(frameIndex), rx, floor, false, 0, 0);
             default -> {
                 if (run.phase() == GameRun.Phase.ROOM_CLEARED
                         && run.room().kind() != RoomPlan.Kind.BRIDGE) {
                     boolean open = !run.rewardAvailable();
-                    drawSprite(PropArt.pod(open, frameIndex), rx, floor, false, 0, 0);
+                    canvas.drawSprite(PropArt.pod(open, frameIndex), rx, floor, false, 0, 0);
                     if (!open) {
                         emissive.glow(
                                 rx, floor - 16, 18, Pal.TEAL_5, .25 + .1 * Math.sin(time * 4));
@@ -762,7 +765,7 @@ public final class WorldRenderer {
                         : 0;
         if (run.phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = 4;
         int dx = toPixels(layout.width()) - 15 - camX;
-        drawSprite(PropArt.door(doorOpen), dx, floor, false, 0, 0);
+        canvas.drawSprite(PropArt.door(doorOpen), dx, floor, false, 0, 0);
         if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
             int ax = dx - 26 + (int) Math.round(Math.sin(time * 5) * 3);
             for (int i = 0; i < 4; i++) {
@@ -772,11 +775,6 @@ public final class WorldRenderer {
                 emissive.add(ax + i, floor - 30 + i, Pal.TEAL_5, .8);
             }
         }
-    }
-
-    private void drawSprite(Sprite sprite, int x, int y, boolean flip, int tint, double amount) {
-        frame.draw(sprite, x, y, flip, tint, amount, 1);
-        if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
     }
 
     private void drawHazard(Hazard h, FrameView view) {
