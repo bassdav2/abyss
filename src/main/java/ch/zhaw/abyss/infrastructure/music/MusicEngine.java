@@ -1,6 +1,5 @@
 package ch.zhaw.abyss.infrastructure.music;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -17,23 +16,20 @@ import javax.sound.sampled.SourceDataLine;
  * versucht der Thread es erneut.
  */
 public final class MusicEngine implements AutoCloseable {
-    private static final int BLOCK = 512;
+    static final int BLOCK = 512;
 
     private final Map<String, Song> songs;
-    private final List<SongPlayer> fading = new ArrayList<>(4);
     private final double[] left = new double[BLOCK], right = new double[BLOCK];
     private final double[] effectsL = new double[BLOCK], effectsR = new double[BLOCK];
     private final SoundMixer effects = new SoundMixer();
     private final MasterBus bus = new MasterBus();
-    private volatile String cue = "title";
-    private volatile double intensityTarget = .5, tempoTarget = 1;
+    private final Soundtrack soundtrack;
     private volatile boolean running, ready;
-    private SongPlayer current;
-    private double intensity = -1, tempo = 1;
     private Thread thread;
 
     private MusicEngine(Map<String, Song> songs) {
         this.songs = songs;
+        soundtrack = new Soundtrack(songs);
     }
 
     /**
@@ -81,14 +77,14 @@ public final class MusicEngine implements AutoCloseable {
      * @param id Stückkennung; unbekannte Kennungen werden ignoriert
      */
     public void cue(String id) {
-        if (id != null) cue = id;
+        soundtrack.cue(id);
     }
 
     /**
      * @param value Intensität 0 (Ruhe) bis 1 (volle Besetzung)
      */
     public void intensity(double value) {
-        intensityTarget = Math.max(0, Math.min(1, value));
+        soundtrack.intensity(value);
     }
 
     /**
@@ -102,7 +98,7 @@ public final class MusicEngine implements AutoCloseable {
      * @param factor Tempofaktor, 1 ist das notierte Tempo
      */
     public void tempo(double factor) {
-        tempoTarget = Math.max(.5, Math.min(1.5, factor));
+        soundtrack.tempo(factor);
     }
 
     /**
@@ -144,8 +140,7 @@ public final class MusicEngine implements AutoCloseable {
      * @return gerade gespieltes Stück oder {@code null}
      */
     public String playing() {
-        var player = current;
-        return player == null ? null : player.song.id;
+        return soundtrack.playing();
     }
 
     /**
@@ -169,36 +164,10 @@ public final class MusicEngine implements AutoCloseable {
         java.util.Arrays.fill(effectsL, 0, n, 0);
         java.util.Arrays.fill(effectsR, 0, n, 0);
         double seconds = n * Dsp.DT;
-        String wanted = cue;
-        var song = songs.get(wanted);
-        if (song != null && (current == null || !current.song.id.equals(wanted))) {
-            boolean first = current == null;
-            if (current != null) {
-                current.fade(0, 2.2);
-                if (fading.size() >= 3) fading.removeFirst();
-                fading.add(current);
-            }
-            current = new SongPlayer(song, BLOCK);
-            current.fade(1, first ? 0 : 1.4);
-        }
-        double target = intensityTarget;
-        if (intensity < 0) intensity = target;
-        double tau = target > intensity ? .5 : 3.5;
-        intensity += (target - intensity) * (1 - Math.exp(-seconds / tau));
-        tempo += (tempoTarget - tempo) * (1 - Math.exp(-seconds / 1.5));
+        soundtrack.update(seconds);
         bus.smooth(seconds);
         // Stumm geschaltete Musik kostet nichts; die Klänge laufen trotzdem weiter.
-        if (bus.audible()) {
-            if (current != null) {
-                current.tempo = tempo;
-                current.render(left, right, n, intensity);
-            }
-            for (int i = fading.size() - 1; i >= 0; i--) {
-                var player = fading.get(i);
-                player.render(left, right, n, intensity);
-                if (player.silent()) fading.remove(i);
-            }
-        }
+        if (bus.audible()) soundtrack.render(left, right, n);
         effects.render(effectsL, effectsR, n);
         bus.process(left, right, effectsL, effectsR, n);
     }
