@@ -44,7 +44,7 @@ public final class GameRun {
     final List<Hazard> hazards = new ArrayList<>();
     final List<Pickup> pickups = new ArrayList<>();
     final List<SupplyCrate> crates = new ArrayList<>();
-    final List<GameEvent> events = new ArrayList<>();
+    private final EventLog eventLog = new EventLog();
     final Combat combat = new Combat(this);
     final PlayerMotor motor = new PlayerMotor(this);
     final Arsenal arsenal = new Arsenal(this);
@@ -258,7 +258,7 @@ public final class GameRun {
         run.route.addAll(saved.route().subList(0, saved.depth()));
         run.enterRoom(run.generator.room(saved.depth(), saved.branch()));
         run.levelOffers = p.pendingLevelUps > 0 ? run.rollLevelOffers() : List.of();
-        run.events.clear();
+        run.eventLog.discardAll();
         return run;
     }
 
@@ -1210,7 +1210,7 @@ public final class GameRun {
     }
 
     void emit(GameEvent event) {
-        events.add(event);
+        eventLog.add(event);
     }
 
     void countKill() {
@@ -1545,8 +1545,6 @@ public final class GameRun {
      * @return Ereignisse in Entstehungsreihenfolge
      */
     public List<GameEvent> drainEvents() {
-        var copy = List.copyOf(events);
-        events.clear();
-        return copy;
+        return eventLog.drain();
     }
 }
