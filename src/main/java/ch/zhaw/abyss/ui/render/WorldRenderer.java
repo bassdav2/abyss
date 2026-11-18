@@ -1,5 +1,8 @@
 package ch.zhaw.abyss.ui.render;
 
+import static ch.zhaw.abyss.ui.render.WorldUnits.PIXELS_PER_UNIT;
+import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
+
 import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.domain.Enemy;
@@ -52,8 +55,6 @@ public final class WorldRenderer {
      * Höhe der Oberflächenebene für HUD und Menüs. Leitet weiter an {@link Viewport#HEIGHT_UI_PX}.
      */
     public static final int UH = Viewport.HEIGHT_UI_PX;
-
-    private static final double PX = RoomArt.PX;
 
     private final Frame frame = new Frame(W, H);
 
@@ -172,7 +173,7 @@ public final class WorldRenderer {
      * @return Position im Bild in Pixeln
      */
     public double screenX(double worldX) {
-        return worldX * PX - camera.left();
+        return worldX * PIXELS_PER_UNIT - camera.left();
     }
 
     /**
@@ -268,7 +269,7 @@ public final class WorldRenderer {
                         && run.phase() == GameRun.Phase.RUNNING;
         if (run.room() != lastRoom) {
             lastRoom = run.room();
-            camera.snap(run.player().x() * PX, room.width(), W);
+            camera.snap(run.player().x() * PIXELS_PER_UNIT, room.width(), W);
             fx.clear();
             fadeIn = .45;
             power = dark ? 0 : 1;
@@ -279,7 +280,7 @@ public final class WorldRenderer {
         }
         var p = run.player();
         camera.follow(
-                p.x() * PX,
+                p.x() * PIXELS_PER_UNIT,
                 p.facing(),
                 room.width(),
                 W,
@@ -292,8 +293,8 @@ public final class WorldRenderer {
                 feel.dashGhost = .03;
                 fx.ghost(
                         actors.playerSprite(run),
-                        (int) Math.round(p.x() * PX),
-                        (int) Math.round(p.y() * PX),
+                        (int) Math.round(p.x() * PIXELS_PER_UNIT),
+                        (int) Math.round(p.y() * PIXELS_PER_UNIT),
                         p.facing() < 0,
                         Pal.TEAL_5,
                         .25);
@@ -321,7 +322,7 @@ public final class WorldRenderer {
         int floor = RoomArt.FLOOR + camY;
         for (var h : run.hazards()) {
             if (h.kind() != Hazard.Kind.STEAM) continue;
-            int x = px(h.x()) - camX + 16;
+            int x = toPixels(h.x()) - camX + 16;
             if (x < -16 || x > W + 16) continue;
             for (int y = 22 + camY; y < floor; y++) {
                 double phase = (time * 110 + y + x) % 11;
@@ -346,7 +347,7 @@ public final class WorldRenderer {
                 if (h.kind() == Hazard.Kind.STEAM && r.nextDouble() < dt * 14)
                     fx.burst(
                             Effects.Kind.GOO,
-                            h.x() * PX + 16,
+                            h.x() * PIXELS_PER_UNIT + 16,
                             RoomArt.FLOOR - 1,
                             2,
                             40,
@@ -366,8 +367,8 @@ public final class WorldRenderer {
         if (p.statuses().active(Status.BURN) && r.nextDouble() < dt * 25)
             fx.burst(
                     Effects.Kind.FLAME,
-                    p.x() * PX,
-                    p.centerY() * PX,
+                    p.x() * PIXELS_PER_UNIT,
+                    p.centerY() * PIXELS_PER_UNIT,
                     1,
                     20,
                     -Math.PI / 2,
@@ -376,8 +377,8 @@ public final class WorldRenderer {
         if (p.overdriveTime() > 0 && r.nextDouble() < dt * 20)
             fx.burst(
                     Effects.Kind.SPARK,
-                    p.x() * PX,
-                    p.centerY() * PX,
+                    p.x() * PIXELS_PER_UNIT,
+                    p.centerY() * PIXELS_PER_UNIT,
                     1,
                     60,
                     r.nextDouble() * 6.3,
@@ -385,7 +386,7 @@ public final class WorldRenderer {
                     Pal.RUST_6);
         for (var e : run.enemies()) {
             if (!e.alive()) continue;
-            double ex = e.x() * PX, ey = e.centerY() * PX;
+            double ex = e.x() * PIXELS_PER_UNIT, ey = e.centerY() * PIXELS_PER_UNIT;
             if (e.statuses().active(Status.BURN) && r.nextDouble() < dt * 18)
                 fx.burst(Effects.Kind.FLAME, ex, ey, 1, 20, -Math.PI / 2, 1, Pal.RUST_6);
             if (e.affix().elite() && r.nextDouble() < dt * 8)
@@ -416,7 +417,7 @@ public final class WorldRenderer {
                     fx.burst(
                             Effects.Kind.FLAME,
                             nozzle,
-                            e.y() * PX - 18,
+                            e.y() * PIXELS_PER_UNIT - 18,
                             1,
                             220,
                             e.facing() > 0 ? 0 : Math.PI,
@@ -427,7 +428,7 @@ public final class WorldRenderer {
                 fx.burst(
                         Effects.Kind.SMOKE,
                         ex + r.nextInt(20) - 10,
-                        e.y() * PX - e.height() * PX,
+                        e.y() * PIXELS_PER_UNIT - e.height() * PIXELS_PER_UNIT,
                         1,
                         15,
                         -Math.PI / 2,
@@ -435,7 +436,7 @@ public final class WorldRenderer {
                         0xFF2A2828);
         }
         for (var h : run.hazards()) {
-            double hx = h.x() * PX;
+            double hx = h.x() * PIXELS_PER_UNIT;
             if (h.kind() == Hazard.Kind.STEAM
                     && (h.active() || h.warning() && r.nextDouble() < .2)
                     && r.nextDouble() < dt * (h.active() ? 60 : 8))
@@ -451,7 +452,9 @@ public final class WorldRenderer {
             if (h.kind() == Hazard.Kind.FIRE && r.nextDouble() < dt * 30)
                 fx.burst(
                         Effects.Kind.FLAME,
-                        hx + r.nextInt((int) Math.max(2, h.width() * PX)) - h.width() * PX / 2,
+                        hx
+                                + r.nextInt((int) Math.max(2, h.width() * PIXELS_PER_UNIT))
+                                - h.width() * PIXELS_PER_UNIT / 2,
                         RoomArt.FLOOR - 1,
                         1,
                         40,
@@ -511,12 +514,13 @@ public final class WorldRenderer {
             if (!crate.intact()) continue;
             int shake = crate.hitTime() > 0 ? (int) Math.round(Math.sin(time * 90) * 1.5) : 0;
             var sprite = PropArt.crate(crate.kind());
-            frame.draw(sprite, px(crate.x()) - camX + shake, px(crate.y()) + camY, false);
+            frame.draw(
+                    sprite, toPixels(crate.x()) - camX + shake, toPixels(crate.y()) + camY, false);
             if (sprite.glow() != null)
                 emissive.drawAdd(
                         sprite.glow(),
-                        px(crate.x()) - camX + shake,
-                        px(crate.y()) + camY,
+                        toPixels(crate.x()) - camX + shake,
+                        toPixels(crate.y()) + camY,
                         false,
                         .8);
         }
@@ -614,10 +618,6 @@ public final class WorldRenderer {
                 }
             frame.fill(side == 0 ? edge : edge - 1, 0, 2, H, Pal.OUTLINE);
         }
-    }
-
-    private static int px(double units) {
-        return (int) Math.round(units * PX);
     }
 
     private static int[] grade(int sector) {
@@ -722,7 +722,7 @@ public final class WorldRenderer {
 
     private void drawFixtures(GameRun run, int camX, int camY) {
         var layout = run.layout();
-        int rx = px(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
+        int rx = toPixels(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
         int frameIndex = (int) (time * 5) % 4;
         switch (run.room().kind()) {
             case MERCHANT -> drawSprite(PropArt.merchant(frameIndex), rx, floor, false, 0, 0);
@@ -740,7 +740,7 @@ public final class WorldRenderer {
                         if (fx.random().nextDouble() < .05)
                             fx.burst(
                                     Effects.Kind.BUBBLE,
-                                    px(layout.rewardX()),
+                                    toPixels(layout.rewardX()),
                                     RoomArt.FLOOR - 20,
                                     1,
                                     20,
@@ -756,7 +756,7 @@ public final class WorldRenderer {
                         ? Math.min(4, (int) (run.roomTime() * 6) % 100)
                         : 0;
         if (run.phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = 4;
-        int dx = px(layout.width()) - 15 - camX;
+        int dx = toPixels(layout.width()) - 15 - camX;
         drawSprite(PropArt.door(doorOpen), dx, floor, false, 0, 0);
         if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
             int ax = dx - 26 + (int) Math.round(Math.sin(time * 5) * 3);
@@ -775,8 +775,8 @@ public final class WorldRenderer {
     }
 
     private void drawHazard(Hazard h, int camX, int camY) {
-        int x = px(h.x()) - camX,
-                w = (int) Math.round(h.width() * PX),
+        int x = toPixels(h.x()) - camX,
+                w = (int) Math.round(h.width() * PIXELS_PER_UNIT),
                 floor = RoomArt.FLOOR + camY;
         int left = x - w / 2;
         switch (h.kind()) {
@@ -825,8 +825,8 @@ public final class WorldRenderer {
                         if (blink) emissive.add(i, floor - 1, Pal.RED_4, .8);
                     }
                 } else if (h.active() && detonated.add(h)) {
-                    fx.explosion(px(h.x()), RoomArt.FLOOR - 8, w * .6, false);
-                    fx.bolt(px(h.x()), 0, px(h.x()), RoomArt.FLOOR, .12, Pal.RUST_6);
+                    fx.explosion(toPixels(h.x()), RoomArt.FLOOR - 8, w * .6, false);
+                    fx.bolt(toPixels(h.x()), 0, toPixels(h.x()), RoomArt.FLOOR, .12, Pal.RUST_6);
                     camera.shake(.15);
                 }
             }
@@ -840,10 +840,10 @@ public final class WorldRenderer {
         int color = blink ? Pal.RED_4 : Pal.RED_3;
         switch (t.shape()) {
             case AIM -> {
-                int x1 = px(t.x1()) - camX,
-                        y1 = px(t.y1()) + camY,
-                        x2 = px(t.x2()) - camX,
-                        y2 = px(t.y2()) + camY;
+                int x1 = toPixels(t.x1()) - camX,
+                        y1 = toPixels(t.y1()) + camY,
+                        x2 = toPixels(t.x2()) - camX,
+                        y2 = toPixels(t.y2()) + camY;
                 double len = Math.hypot(x2 - x1, y2 - y1);
                 for (int i = 0; i < len; i += 2) {
                     if ((i / 4) % 2 == 1) continue;
@@ -856,9 +856,9 @@ public final class WorldRenderer {
                 emissive.add(x2, y2, Pal.RED_4, 1);
             }
             case FLOOR -> {
-                int a = px(Math.min(t.x1(), t.x2())) - camX,
-                        b = px(Math.max(t.x1(), t.x2())) - camX;
-                int y = px(t.y1() > 0 ? t.y1() : GameRun.FLOOR) + camY;
+                int a = toPixels(Math.min(t.x1(), t.x2())) - camX,
+                        b = toPixels(Math.max(t.x1(), t.x2())) - camX;
+                int y = toPixels(t.y1() > 0 ? t.y1() : GameRun.FLOOR) + camY;
                 for (int x = a; x <= b; x++) {
                     boolean stripe = ((x + (int) (time * 20)) / 3) % 2 == 0;
                     frame.pixel(x, y - 1, stripe ? color : Frame.alpha(Pal.RED_2, .6));
@@ -867,8 +867,8 @@ public final class WorldRenderer {
                 }
             }
             case CIRCLE -> {
-                int r = (int) Math.round(t.x2() * PX);
-                int cx = px(t.x1()) - camX, cy = px(t.y1()) + camY;
+                int r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
+                int cx = toPixels(t.x1()) - camX, cy = toPixels(t.y1()) + camY;
                 int steps = Math.max(16, r * 5);
                 for (int i = 0; i < steps; i += 2) {
                     double ang = i * Math.PI * 2 / steps + time;
@@ -879,7 +879,7 @@ public final class WorldRenderer {
                 }
             }
             case BEAM -> {
-                int y = px(t.y1()) + camY;
+                int y = toPixels(t.y1()) + camY;
                 double progress = 1 - Math.max(0, e.stateTime()) / 1.1;
                 for (int x = 0; x < W; x++) {
                     if (((x + (int) (time * 30)) / 4) % 2 == 0) frame.pixel(x, y, color);
@@ -890,7 +890,7 @@ public final class WorldRenderer {
                 }
             }
             case COLUMN -> {
-                int x = px(t.x1()) - camX, r = (int) Math.round(t.x2() * PX);
+                int x = toPixels(t.x1()) - camX, r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
                 for (int yy = 20; yy < RoomArt.FLOOR; yy += 3) {
                     frame.pixel(x - r, yy + camY, Frame.alpha(Pal.RED_4, .5));
                     frame.pixel(x + r, yy + camY, Frame.alpha(Pal.RED_4, .5));
@@ -904,7 +904,7 @@ public final class WorldRenderer {
     }
 
     private void drawProjectile(Projectile q, GameRun run, int camX, int camY) {
-        int x = px(q.x()) - camX, y = px(q.y()) + camY;
+        int x = toPixels(q.x()) - camX, y = toPixels(q.y()) + camY;
         boolean right = q.vx() >= 0;
         switch (q.kind()) {
             case BOLT -> {
@@ -967,7 +967,7 @@ public final class WorldRenderer {
             case BLADE -> {
                 // Druckklinge: sichelförmiger Bogen, der mit dem Alter verblasst
                 int dir = right ? 1 : -1;
-                int h = Math.max(3, (int) Math.round(q.radius() * PX * 1.4));
+                int h = Math.max(3, (int) Math.round(q.radius() * PIXELS_PER_UNIT * 1.4));
                 double fade = Math.max(.35, 1 - q.age() * 1.2);
                 for (int k = -h; k <= h; k++) {
                     int bend = (int) Math.round((1 - (k * k) / (double) (h * h)) * 3) * dir;
@@ -1002,7 +1002,7 @@ public final class WorldRenderer {
                 if (fx.random().nextDouble() < .5)
                     fx.burst(
                             Effects.Kind.DUST,
-                            px(q.x()),
+                            toPixels(q.x()),
                             RoomArt.FLOOR - 1,
                             1,
                             30,
@@ -1026,8 +1026,8 @@ public final class WorldRenderer {
                 if (fx.random().nextDouble() < .6)
                     fx.burst(
                             Effects.Kind.BUBBLE,
-                            px(q.x()) - (right ? 5 : -5),
-                            px(q.y()),
+                            toPixels(q.x()) - (right ? 5 : -5),
+                            toPixels(q.y()),
                             1,
                             20,
                             right ? Math.PI : 0,
@@ -1086,8 +1086,8 @@ public final class WorldRenderer {
             if (progress > .8 && blink) alpha = 1;
             double cos = Math.cos(lance.angle()), sin = Math.sin(lance.angle());
             double reach = Math.max(width, GameRun.HEIGHT) + 200;
-            int x0 = px(lance.x()) - camX, y0 = px(lance.y()) + camY;
-            int steps = (int) (reach * PX);
+            int x0 = toPixels(lance.x()) - camX, y0 = toPixels(lance.y()) + camY;
+            int steps = (int) (reach * PIXELS_PER_UNIT);
             int stride = progress > .3 ? 1 : 2;
             for (int i = 0; i < steps; i += stride) {
                 int x = (int) Math.round(x0 + cos * i), y = (int) Math.round(y0 + sin * i);
@@ -1116,13 +1116,16 @@ public final class WorldRenderer {
     /** Lichtstrahlen: dünne Vorwarnlinien, im Einsatz ein gleissender Strahl mit Farbsaum. */
     private void drawBeams(GameRun run, int camX, int camY) {
         for (var beam : run.beams()) {
-            int x0 = px(beam.x1()) - camX, y0 = px(beam.y1()) + camY;
-            int x1 = px(beam.x2()) - camX, y1 = px(beam.y2()) + camY;
+            int x0 = toPixels(beam.x1()) - camX, y0 = toPixels(beam.y1()) + camY;
+            int x1 = toPixels(beam.x2()) - camX, y1 = toPixels(beam.y2()) + camY;
             double length = Math.hypot(x1 - x0, y1 - y0);
             if (length < 1) continue;
             double nx = -(y1 - y0) / length, ny = (x1 - x0) / length;
             int color = Pal.prism(beam.hue() + time * .2);
-            int half = beam.live() ? Math.max(1, (int) Math.round(beam.width() * PX / 2)) : 0;
+            int half =
+                    beam.live()
+                            ? Math.max(1, (int) Math.round(beam.width() * PIXELS_PER_UNIT / 2))
+                            : 0;
             for (int i = 0; i < length; i++) {
                 double t = i / length;
                 double cx = x0 + (x1 - x0) * t, cy = y0 + (y1 - y0) * t;
@@ -1150,7 +1153,7 @@ public final class WorldRenderer {
      * der Zeit durch den Regenbogen drehen.
      */
     private void drawEmpressAura(Enemy e, int camX, int camY) {
-        int cx = px(e.x()) - camX, cy = px(e.y() - e.height() * .6) + camY;
+        int cx = toPixels(e.x()) - camX, cy = toPixels(e.y() - e.height() * .6) + camY;
         double beat = Math.sin(time * 3) * .12;
         double alpha = e.untargetable() ? .45 : 1;
         for (int wing = 0; wing < 4; wing++) {
@@ -1181,7 +1184,7 @@ public final class WorldRenderer {
     }
 
     private void drawPickup(Pickup pickup, int camX, int camY) {
-        int x = px(pickup.x()) - camX, y = px(pickup.y()) + camY - 2;
+        int x = toPixels(pickup.x()) - camX, y = toPixels(pickup.y()) + camY - 2;
         if (pickup.kind() == Pickup.Kind.SHARD) {
             drawShard(pickup, x, y);
             return;
@@ -1204,7 +1207,7 @@ public final class WorldRenderer {
     private void drawOrbitals(GameRun run, int camX, int camY) {
         var blades = run.orbitals();
         for (int i = 0; i < blades.length; i += 2) {
-            int x = px(blades[i]) - camX, y = px(blades[i + 1]) + camY;
+            int x = toPixels(blades[i]) - camX, y = toPixels(blades[i + 1]) + camY;
             double a = time * 16 + i;
             for (int k = -3; k <= 3; k++) {
                 int bx = x + (int) Math.round(Math.cos(a) * k);
@@ -1303,7 +1306,7 @@ public final class WorldRenderer {
                     .16);
         }
         var p = run.player();
-        int px = px(p.x()) - camX, py = px(p.y());
+        int px = toPixels(p.x()) - camX, py = toPixels(p.y());
         lights.point(px, py - 18, 72, 0xFFFFE0B0, .5);
         double headY = py - 32;
         lights.cone(
@@ -1318,7 +1321,7 @@ public final class WorldRenderer {
         int swarmLights = 0;
         for (var e : run.enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN) continue;
-            int ex = px(e.x()) - camX, ey = px(e.y() - e.height() * .7);
+            int ex = toPixels(e.x()) - camX, ey = toPixels(e.y() - e.height() * .7);
             if (e.kind().swarm()) {
                 // Schwärme: kleine Augenlichter, bei grossen Horden nur ein Teil davon
                 if (ex < -20 || ex > W + 20 || ++swarmLights > 90) continue;
@@ -1363,7 +1366,7 @@ public final class WorldRenderer {
         machines.light(run, lights, camX);
         int shotLights = 0;
         for (var q : run.projectiles()) {
-            int sx = px(q.x()) - camX;
+            int sx = toPixels(q.x()) - camX;
             if (sx < -30 || sx > W + 30 || ++shotLights > 160) continue;
             int color =
                     switch (q.kind()) {
@@ -1376,8 +1379,8 @@ public final class WorldRenderer {
                         default -> Pal.RUST_6;
                     };
             lights.point(
-                    px(q.x()) - camX,
-                    px(q.y()),
+                    toPixels(q.x()) - camX,
+                    toPixels(q.y()),
                     q.kind() == Projectile.Kind.ARC ? 50 : 24,
                     color,
                     .6);
@@ -1385,14 +1388,14 @@ public final class WorldRenderer {
         for (var h : run.hazards()) {
             if (h.kind() == Hazard.Kind.ELECTRIC && h.active())
                 lights.point(
-                        px(h.x()) - camX,
+                        toPixels(h.x()) - camX,
                         RoomArt.FLOOR - 6,
                         50,
                         Pal.TEAL_5,
                         .7 + .3 * Math.sin(time * 30));
             if (h.kind() == Hazard.Kind.FIRE || h.kind() == Hazard.Kind.ACID)
                 lights.point(
-                        px(h.x()) - camX,
+                        toPixels(h.x()) - camX,
                         RoomArt.FLOOR - 6,
                         40,
                         h.kind() == Hazard.Kind.FIRE ? Pal.RUST_5 : Pal.GREEN_4,
@@ -1403,14 +1406,19 @@ public final class WorldRenderer {
                 for (int i = 1; i <= 4; i++) {
                     double along = i / 5.0;
                     lights.point(
-                            px(beam.x1() + (beam.x2() - beam.x1()) * along) - camX,
-                            px(beam.y1() + (beam.y2() - beam.y1()) * along),
+                            toPixels(beam.x1() + (beam.x2() - beam.x1()) * along) - camX,
+                            toPixels(beam.y1() + (beam.y2() - beam.y1()) * along),
                             40,
                             Pal.prism(beam.hue()),
                             .5);
                 }
         if (run.phase() == GameRun.Phase.ROOM_CLEARED && run.rewardAvailable())
-            lights.point(px(run.layout().rewardX()) - camX, RoomArt.FLOOR - 16, 40, Pal.TEAL_5, .5);
+            lights.point(
+                    toPixels(run.layout().rewardX()) - camX,
+                    RoomArt.FLOOR - 16,
+                    40,
+                    Pal.TEAL_5,
+                    .5);
         fx.light(lights, camX);
     }
 
@@ -1466,17 +1474,17 @@ public final class WorldRenderer {
                             ui,
                             interaction.key(),
                             m.consoleEffect(),
-                            (px(m.x()) - camX) * UI,
+                            (toPixels(m.x()) - camX) * UI,
                             (RoomArt.FLOOR - 40 + camY + bob) * UI);
                 }
             return;
         }
         int x, y;
         if (interaction == Interaction.EXIT) {
-            x = px(run.layout().width()) - 40 - camX;
+            x = toPixels(run.layout().width()) - 40 - camX;
             y = RoomArt.FLOOR - 82 + camY;
         } else {
-            x = px(run.layout().rewardX()) - camX;
+            x = toPixels(run.layout().rewardX()) - camX;
             y =
                     RoomArt.FLOOR
                             - (run.room().kind() == RoomPlan.Kind.SHRINE
@@ -1491,9 +1499,9 @@ public final class WorldRenderer {
     private void drawOffscreenMarkers(GameRun run, int camX) {
         for (var e : run.enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN || e.kind().swarm()) continue;
-            int x = px(e.x()) - camX;
+            int x = toPixels(e.x()) - camX;
             if (x >= -4 && x <= W + 4) continue;
-            int y = Math.max(40, Math.min(RoomArt.FLOOR - 6, px(e.centerY())));
+            int y = Math.max(40, Math.min(RoomArt.FLOOR - 6, toPixels(e.centerY())));
             int edge = x < 0 ? 3 : W - 4;
             int dir = x < 0 ? -1 : 1;
             int color = e.kind().boss() ? Pal.RUST_6 : Pal.RED_4;
