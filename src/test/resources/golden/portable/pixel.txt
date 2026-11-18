@@ -1,0 +1,340 @@
+bild neu 48x36 6899be0a2794f1f8
+bild leeren frei=2ac995e7a8c9c049 ausschnitt=2ac995e7a8c9c049
+bild ausschnitt-leer frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild ausschnitt-zurueck frei=fd14b65a2f26b3a9 ausschnitt=fd14b65a2f26b3a9
+bild ausschnitt-uebergross frei=057cb921ddfecf91 ausschnitt=057cb921ddfecf91
+bild punkt frei=30ecadf6957c7e82 ausschnitt=2ca8165bb3be2346
+bild licht frei=8d64442454a3d7fb ausschnitt=f74d33648766172d
+bild flaeche-deckend frei=67334b69b71f8e8d ausschnitt=3882d8d4981ac922
+bild flaeche-halb frei=dc53ccd2dc26bf1d ausschnitt=a6dc79875163d245
+bild flaeche-durchsichtig frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild flaeche-ueber-rand frei=3be3985ea51f21c6 ausschnitt=a3cb6e98eb8be90f
+bild flaeche-ohne-groesse frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild lichtflaeche frei=52245c71ab241e1f ausschnitt=45fe664eae9c6e39
+bild rahmen frei=18994a0b23943b65 ausschnitt=44f7338a05e1901f
+bild rahmen-schmal frei=d2e25b4ece5aca39 ausschnitt=52b8521d7298b943
+bild linie-stern frei=cf5c836a1f288c34 ausschnitt=92f48e76f3879406
+bild linie-punkt frei=9f7747d68890cff7 ausschnitt=9f7747d68890cff7
+bild linie-endlos frei=33375c6f7436a7fb ausschnitt=f68a03c4d9d6be7a
+bild lichtlinie-stern frei=c43aa056fcdc6106 ausschnitt=a3315655e0bb1dbe
+bild lichtlinie-endlos frei=fae387d076bd0a5e ausschnitt=abea429c46797c1f
+bild scheibe frei=de909e6fcb48e587 ausschnitt=2653ac2222d980e0
+bild scheibe-gross frei=6fa9dfad906aba1f ausschnitt=74443bf2de8c2e4f
+bild scheibe-ueber-rand frei=3738f8d0bdcb8d9d ausschnitt=3f30e1a887e19e86
+bild kreis frei=af6868bbb42b21d7 ausschnitt=b7fb860b8ba60c8c
+bild kreis-gross frei=8e65345b3311b3b8 ausschnitt=694d7cf6731bdf9c
+bild kreis-ueber-rand frei=1c50c86526365f14 ausschnitt=60d9368ecf6374d7
+bild schein frei=f1b1ce0b7f919d7d ausschnitt=2903906d331a3269
+bild schein-gross frei=bcac2ecbcdb359c9 ausschnitt=738f02d42c80a1fa
+bild schein-ohne-radius frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild figur frei=4417fcfb188f7b53 ausschnitt=1ecbe3505468f8d8
+bild figur-gespiegelt frei=43c3b862c82157b5 ausschnitt=7b9d9b199905f7f0
+bild figur-fehlt frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild figur-getoent frei=dcf41d59d373a20d ausschnitt=fc262fd148a8d267
+bild figur-durchscheinend frei=f0ef54a5124a6cea ausschnitt=cae85d19364b5e4b
+bild figur-schatten frei=1016928aea011284 ausschnitt=323b8696534234a0
+bild figur-schatten-fehlt frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild figur-licht frei=bec4aad56255d511 ausschnitt=1249bdc4f0442971
+bild figur-licht-fehlt frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild figur-vergroessert-1 frei=2ded240d2de99cdb ausschnitt=728f31beefcae190
+bild figur-vergroessert-2 frei=33c2c5473aef9970 ausschnitt=a8180daa24d490c3
+bild figur-vergroessert-3 frei=f2f7c1194c4532ac ausschnitt=974e1565a7246aeb
+bild figur-vergroessert-ueberdeckt frei=7106f43f0584b871 ausschnitt=6f320438c892afc7
+bild figur-vergroessert-nichts frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+bild vergroessern-1 frei=1964443ea26656a7 ausschnitt=1964443ea26656a7
+bild vergroessern-2 frei=7fe46272d0736366 ausschnitt=7fe46272d0736366
+bild vergroessern-3 frei=09a5e43a98c2adcf ausschnitt=09a5e43a98c2adcf
+bild vergroessern-4 frei=f2d9ee2857d23b8b ausschnitt=f2d9ee2857d23b8b
+bild vergroessern-zu-gross frei=0d74606d9a83c654 ausschnitt=0d74606d9a83c654
+bild streifen frei=4236a6937855f60a ausschnitt=4236a6937855f60a
+bild streifen-links-ueber frei=e52d32d917a78c3e ausschnitt=e52d32d917a78c3e
+bild streifen-rechts-ueber frei=acd23794b18c37ef ausschnitt=acd23794b18c37ef
+bild streifen-oben-ueber frei=6223ee4d5c7102d1 ausschnitt=6223ee4d5c7102d1
+bild streifen-ohne-zeilen frei=3f30e1a887e19e86 ausschnitt=3f30e1a887e19e86
+farbe mischen 434820c8c4936e7c
+farbe addieren afc403be8a5fd0b8
+farbe ueberblenden 6128319ca6e2ff6d
+farbe deckkraft 35d5b02b894fad35
+farbe beispiele ff808080 ff889098 ff485058 80102030
+einzelbild mass 9x7@4,6 d2075c7b1857f5cf/3fbd6ea749a92c51
+einzelbild abfragen 5084418fe1d1e089
+einzelbild kopie abfrage-liefert-kopie=ja
+einzelbild leuchtebene anfangs-ohne=ja setzen-liefert-dasselbe=ja danach=2x2@0,1 25ec953488e5f1bc/334d9f551ed16976
+einzelbild falsche-pixelzahl abgelehnt
+einzelbild skaliert faktor=0.01 1x1@0,0 aceddc1f1bca6ad4/bff505a95f898b23
+einzelbild skaliert faktor=0.3 3x2@1,2 a6fa3a48fed328b9/b259b9b94b164b26
+einzelbild skaliert faktor=0.5 5x4@2,3 4c8db533affc9897/f3cdc42586615efb
+einzelbild skaliert faktor=1.0 9x7@4,6 d2075c7b1857f5cf/3fbd6ea749a92c51
+einzelbild skaliert faktor=1.45 13x10@6,9 e8d17edded3b5f1e/7dd0c3677673c638
+einzelbild skaliert faktor=2.0 18x14@8,12 de1364222fd12de6/f2a41738a3a7e230
+einzelbild skaliert faktor=2.5 23x18@10,15 145f1babe85fbfed/373a9e353b9a887c
+einzelbild skaliert faktor=3.3 30x23@13,20 924421a08959dda3/cefcd64e6581f668
+schrift zeilenhoehe 11
+schrift zeichen U+0041 breite=5 punkte=ef42f36b345e3a36
+schrift zeichen U+0042 breite=5 punkte=82ea594da59ebcc4
+schrift zeichen U+0043 breite=5 punkte=bbbe0c04d2c539a0
+schrift zeichen U+0044 breite=5 punkte=8fa75e12c1d507e8
+schrift zeichen U+0045 breite=5 punkte=851e8e4b0b336e8c
+schrift zeichen U+0046 breite=5 punkte=f6d2564d0b612b94
+schrift zeichen U+0047 breite=5 punkte=9df5cd7257ac55a2
+schrift zeichen U+0048 breite=5 punkte=ab8e8a92b8ec69f5
+schrift zeichen U+0049 breite=3 punkte=c98266fae1fd782b
+schrift zeichen U+004A breite=5 punkte=32116ff4742d0b59
+schrift zeichen U+004B breite=5 punkte=d470430225fb8f5a
+schrift zeichen U+004C breite=5 punkte=44aab46b560d9216
+schrift zeichen U+004D breite=5 punkte=14258ed578a0684d
+schrift zeichen U+004E breite=5 punkte=2728da768890fd70
+schrift zeichen U+004F breite=5 punkte=79b0572d05a017f7
+schrift zeichen U+0050 breite=5 punkte=dd341d8327dda8cd
+schrift zeichen U+0051 breite=5 punkte=03f5ac62e31b4a9e
+schrift zeichen U+0052 breite=5 punkte=14693ea0ebc08d97
+schrift zeichen U+0053 breite=5 punkte=bc114bb1e8648d26
+schrift zeichen U+0054 breite=5 punkte=7cdfd9da817184f4
+schrift zeichen U+0055 breite=5 punkte=85f5f597e7a90c3c
+schrift zeichen U+0056 breite=5 punkte=0e193053a45b8c3d
+schrift zeichen U+0057 breite=5 punkte=f34f393a4a0da38d
+schrift zeichen U+0058 breite=5 punkte=0b1385d0a0dc0c82
+schrift zeichen U+0059 breite=5 punkte=d0d2d9d3ffe76aa7
+schrift zeichen U+005A breite=5 punkte=a695ac68f54aeccc
+schrift zeichen U+0061 breite=5 punkte=05f397bba4b39b6e
+schrift zeichen U+0062 breite=5 punkte=af1148195387f6ec
+schrift zeichen U+0063 breite=5 punkte=8bbe40ece1a24bf0
+schrift zeichen U+0064 breite=5 punkte=e2c33441452a3a70
+schrift zeichen U+0065 breite=5 punkte=f79c2a71c6b52942
+schrift zeichen U+0066 breite=4 punkte=c60ed1c99f042814
+schrift zeichen U+0067 breite=5 punkte=99a8284fa5b0d4f0
+schrift zeichen U+0068 breite=5 punkte=bc8c55da6d98cb16
+schrift zeichen U+0069 breite=1 punkte=15a38b10eee0fb63
+schrift zeichen U+006A breite=3 punkte=b9860f21cc610e7b
+schrift zeichen U+006B breite=4 punkte=215a268e31e523ff
+schrift zeichen U+006C breite=2 punkte=3911f80c05b4c862
+schrift zeichen U+006D breite=5 punkte=90a2c8cff1d588bb
+schrift zeichen U+006E breite=5 punkte=d167faee2836a970
+schrift zeichen U+006F breite=5 punkte=a2de5b3bb096b384
+schrift zeichen U+0070 breite=5 punkte=b4d983633f320992
+schrift zeichen U+0071 breite=5 punkte=b3915d746bc6728d
+schrift zeichen U+0072 breite=4 punkte=e16587b66f6e3f0d
+schrift zeichen U+0073 breite=5 punkte=151827d9122bd226
+schrift zeichen U+0074 breite=4 punkte=70bbabab5fb28733
+schrift zeichen U+0075 breite=5 punkte=4615138d0ed15909
+schrift zeichen U+0076 breite=5 punkte=97d3a739963d9a77
+schrift zeichen U+0077 breite=5 punkte=aed8dd1ca1d5dad7
+schrift zeichen U+0078 breite=5 punkte=c5cc2f726822c2f3
+schrift zeichen U+0079 breite=5 punkte=b647196b826b43a3
+schrift zeichen U+007A breite=5 punkte=ff1c516efb7ad6b5
+schrift zeichen U+00C4 breite=5 punkte=4b0b6cfcbccd521b
+schrift zeichen U+00D6 breite=5 punkte=f2f0cbc77bb4c308
+schrift zeichen U+00DC breite=5 punkte=62d0570bf96ca20b
+schrift zeichen U+00E4 breite=5 punkte=a4e24bc092e439f8
+schrift zeichen U+00F6 breite=5 punkte=f2f0cbc77bb4c308
+schrift zeichen U+00FC breite=5 punkte=8ea2beb3cea1fd9a
+schrift zeichen U+00DF breite=5 punkte=b5061667ec477c57
+schrift zeichen U+00E9 breite=5 punkte=9dc965c732014230
+schrift zeichen U+0030 breite=5 punkte=8b66616e44542a9c
+schrift zeichen U+0031 breite=3 punkte=4cce55b11477267c
+schrift zeichen U+0032 breite=5 punkte=5fa167557a3ba4ba
+schrift zeichen U+0033 breite=5 punkte=610706efaa082e59
+schrift zeichen U+0034 breite=5 punkte=0f9605457da06977
+schrift zeichen U+0035 breite=5 punkte=c4983ff56a0808ce
+schrift zeichen U+0036 breite=5 punkte=1259c492f8aac5d3
+schrift zeichen U+0037 breite=5 punkte=766b856ceb9bc693
+schrift zeichen U+0038 breite=5 punkte=e465e52efd6c42ba
+schrift zeichen U+0039 breite=5 punkte=a182b33352f81e4d
+schrift zeichen U+002E breite=1 punkte=22d861b801f045ef
+schrift zeichen U+002C breite=2 punkte=0d10f4cada253a05
+schrift zeichen U+003A breite=1 punkte=0a178da8c15c1ba6
+schrift zeichen U+003B breite=2 punkte=9a532d4a6203ecd4
+schrift zeichen U+0021 breite=1 punkte=410658a46bc00f96
+schrift zeichen U+003F breite=5 punkte=5ce598a8de63fa8d
+schrift zeichen U+002D breite=4 punkte=52364d330b70f31c
+schrift zeichen U+2013 breite=5 punkte=07daa8d985967135
+schrift zeichen U+002B breite=5 punkte=8b763e03f3808568
+schrift zeichen U+002F breite=5 punkte=f974bea78cebc35b
+schrift zeichen U+0025 breite=5 punkte=33c0fb6a6f582868
+schrift zeichen U+0028 breite=3 punkte=d53fa65e59f9bb84
+schrift zeichen U+0029 breite=3 punkte=eaf636b2503fc1cf
+schrift zeichen U+005B breite=2 punkte=eabf1793f3d45a9b
+schrift zeichen U+005D breite=2 punkte=0587597961bb8b02
+schrift zeichen U+0027 breite=1 punkte=8e80dba3e612150c
+schrift zeichen U+0022 breite=3 punkte=5c112b8ba97626d8
+schrift zeichen U+00B7 breite=1 punkte=22d85cb801f1da60
+schrift zeichen U+00D7 breite=5 punkte=11dfca47e537f6b7
+schrift zeichen U+2192 breite=5 punkte=b8d99316d8ee8f26
+schrift zeichen U+2190 breite=5 punkte=6e2c6845cf691d55
+schrift zeichen U+2191 breite=5 punkte=bcaa78de926205fb
+schrift zeichen U+2193 breite=5 punkte=bbbd802614361420
+schrift zeichen U+003C breite=4 punkte=2c398118b250ae43
+schrift zeichen U+003E breite=4 punkte=4d64175692acfbd8
+schrift zeichen U+003D breite=4 punkte=da447f9ca4f357fa
+schrift zeichen U+0023 breite=5 punkte=159c8702277cdc7c
+schrift zeichen U+002A breite=5 punkte=2e3e5b08893d8963
+schrift zeichen U+005F breite=5 punkte=679ffe207df9f0b4
+schrift zeichen U+0026 breite=5 punkte=77ef78f617b07080
+schrift zeichen U+2666 breite=5 punkte=eaae2d0c711df19e
+schrift zeichen U+2665 breite=5 punkte=b412a71337bb5466
+schrift zeichen U+2161 breite=5 punkte=ad034e648b9b00d3
+schrift zeichen U+2026 breite=5 punkte=122c9bd8bc8d83ac
+schrift zeichen U+201E breite=2 punkte=4aec91d0fc8f2ddb
+schrift zeichen U+201C breite=2 punkte=98aba4dc34e5ab84
+schrift zeichen U+201D breite=2 punkte=98aba4dc34e5ab84
+schrift zeichen U+0020 breite=3 punkte=cbf29ce484222325
+schrift ersatz U+2171 breite=5 punkte=ad034e648b9b00d3
+schrift ersatz U+2212 breite=4 punkte=52364d330b70f31c
+schrift ersatz U+2010 breite=4 punkte=52364d330b70f31c
+schrift ersatz U+2011 breite=4 punkte=52364d330b70f31c
+schrift ersatz U+2014 breite=5 punkte=07daa8d985967135
+schrift ersatz U+2019 breite=1 punkte=8e80dba3e612150c
+schrift ersatz U+2018 breite=1 punkte=8e80dba3e612150c
+schrift ersatz U+201A breite=1 punkte=8e80dba3e612150c
+schrift ersatz U+00BB breite=4 punkte=4d64175692acfbd8
+schrift ersatz U+203A breite=4 punkte=4d64175692acfbd8
+schrift ersatz U+00AB breite=4 punkte=2c398118b250ae43
+schrift ersatz U+2039 breite=4 punkte=2c398118b250ae43
+schrift ersatz U+00A0 breite=3 punkte=cbf29ce484222325
+schrift ersatz U+0040 breite=5 punkte=5ce598a8de63fa8d
+schrift ersatz U+00E0 breite=5 punkte=5ce598a8de63fa8d
+schrift ersatz U+20AC breite=5 punkte=5ce598a8de63fa8d
+schrift ersatz U+1F600 breite=5 punkte=5ce598a8de63fa8d
+schrift breite text=[] 1=0 2=0 3=0 7=0 punkte=cbf29ce484222325
+schrift breite text=[ ] 1=3 2=6 3=9 7=21 punkte=cbf29ce484222325
+schrift breite text=[A] 1=5 2=10 3=15 7=35 punkte=5857095e16006858
+schrift breite text=[ABYSS] 1=29 2=58 3=87 7=203 punkte=b3dc3c68088d4a49
+schrift breite text=[Tiefe 12 · 3/5] 1=66 2=132 3=198 7=462 punkte=d7e09bf2a93f623a
+schrift breite text=[VOM HECK BIS ZUR BRÜCKE] 1=127 2=254 3=381 7=889 punkte=325e928ffb2b8d6a
+schrift breite text=[a€b] 1=17 2=34 3=51 7=119 punkte=1db8e48c2ffae7a4
+schrift zeichnen-1 frei=afeff6351671ba8e ausschnitt=201345aacf5f988a
+schrift zeichnen-2 frei=a17690245fbda26d ausschnitt=6689ca7d8fcdff13
+schrift zeichnen-3 frei=20bce8dccb9006dc ausschnitt=8d9df580ffb7579e
+schrift schatten-1 frei=4fcf0d06f48f5098 ausschnitt=8b55bc543bf88ebe
+schrift schatten-2 frei=3295118277fe3c57 ausschnitt=0395cea4e5122f9b
+schrift mittig-1 frei=4d97cc50a5698ca4 ausschnitt=c6bd230ccb74e66e
+schrift mittig-2 frei=de2640bab600238e ausschnitt=138ae1f7e37e5657
+schrift kontur-1 frei=a7d8c175f8bd385e ausschnitt=12f6cbf0b4d98054
+schrift kontur-2 frei=a19050e6737e7bbf ausschnitt=880facccd6edd03e
+schrift umbruch text=0 breite=0 zeilen=7 [Die|Pumpen|laufen|wieder.|Weiter|zur|Brücke!]
+schrift umbruch text=0 breite=30 zeilen=7 [Die|Pumpen|laufen|wieder.|Weiter|zur|Brücke!]
+schrift umbruch text=0 breite=60 zeilen=5 [Die Pumpen|laufen|wieder.|Weiter zur|Brücke!]
+schrift umbruch text=0 breite=120 zeilen=3 [Die Pumpen laufen|wieder. Weiter zur|Brücke!]
+schrift umbruch text=0 breite=1000 zeilen=1 [Die Pumpen laufen wieder. Weiter zur Brücke!]
+schrift umbruch text=1 breite=0 zeilen=10 [Erste|Zeile|Zweite|etwas|längere|Zeile||Nach|der|Leerzeile]
+schrift umbruch text=1 breite=30 zeilen=10 [Erste|Zeile|Zweite|etwas|längere|Zeile||Nach|der|Leerzeile]
+schrift umbruch text=1 breite=60 zeilen=8 [Erste Zeile|Zweite|etwas|längere|Zeile||Nach der|Leerzeile]
+schrift umbruch text=1 breite=120 zeilen=5 [Erste Zeile|Zweite etwas längere|Zeile||Nach der Leerzeile]
+schrift umbruch text=1 breite=1000 zeilen=4 [Erste Zeile|Zweite etwas längere Zeile||Nach der Leerzeile]
+schrift umbruch text=2 breite=0 zeilen=2 [Unzertrennlicheslangeswort|kurz]
+schrift umbruch text=2 breite=30 zeilen=2 [Unzertrennlicheslangeswort|kurz]
+schrift umbruch text=2 breite=60 zeilen=2 [Unzertrennlicheslangeswort|kurz]
+schrift umbruch text=2 breite=120 zeilen=2 [Unzertrennlicheslangeswort|kurz]
+schrift umbruch text=2 breite=1000 zeilen=1 [Unzertrennlicheslangeswort kurz]
+schrift umbruch text=3 breite=0 zeilen=1 []
+schrift umbruch text=3 breite=30 zeilen=1 []
+schrift umbruch text=3 breite=60 zeilen=1 []
+schrift umbruch text=3 breite=120 zeilen=1 []
+schrift umbruch text=3 breite=1000 zeilen=1 []
+schrift umbruch text=4 breite=0 zeilen=2 [doppelte|Leerzeichen]
+schrift umbruch text=4 breite=30 zeilen=2 [doppelte|Leerzeichen]
+schrift umbruch text=4 breite=60 zeilen=2 [doppelte |Leerzeichen]
+schrift umbruch text=4 breite=120 zeilen=1 [doppelte  Leerzeichen]
+schrift umbruch text=4 breite=1000 zeilen=1 [doppelte  Leerzeichen]
+schrift umbruch grenze breite=52 zeilen=6 [Die|Pumpen|laufen|wieder.|Weiter zur|Brücke!]
+schrift umbruch grenze breite=53 zeilen=5 [Die Pumpen|laufen|wieder.|Weiter zur|Brücke!]
+schrift umbruch grenze breite=54 zeilen=5 [Die Pumpen|laufen|wieder.|Weiter zur|Brücke!]
+schrift eigene-quelle breite=25 punkte=9a16869329fef5cf
+palette farben tinte ff070a12 ff05070d
+palette farben tiefe ff0a1020 ff0f1a2e ff16263d ff1f3550 ff2b4766 ff3a5d80
+palette farben stahl ff121417 ff1d2126 ff2a3037 ff3b434b ff525c66 ff6e7a85 ff95a1ab ffc4ccd2
+palette farben rost ff2a1208 ff45200e ff6b3414 ff94501c ffc07426 ffe09b3a fff5c45e ffffe29a
+palette farben tuerkis ff0b2b2e ff114448 ff1a6166 ff268a8a ff3fb5ad ff6fe0d0 ffb4fff0
+palette farben rot ff3a0b12 ff6a1420 ffa3222c ffd8403a ffff6b4f ffff9f80
+palette farben gruen ff0e2a14 ff1b4a22 ff2e6e30 ff4f9a3c ff86c95a ffc6ef8a
+palette farben violett ff1e0f33 ff3a1a5c ff5e2f8a ff8f52c2 ffc48cf0 ffebcbff
+palette farben hell fff4f1e8 ffd9d4c3 ffffffff ffff8ae6
+palette regenbogen 0c9ae480514e9b7e
+palette regenbogen-standard ffb061ff ff61ffff ffff61b0 ffff6161 ffffb061 ffffff61 ffb0ff61 ff61ff61 ff61ffff ff6161ff ffb061ff ffff61ff ffff6162 ffff6161 ff61ffff ffdfff61
+palette aufhellen 6d2294066df44f9c beispiele ff693f14 fff0912f 80ffff72
+palette mischen 7dfc65976918ba31 beispiele ff9a7a3f 80e0ba93 ff6fe0d0
+palette rampe-aus ffe0a526 ff604919 ffe0a526 ffffd347 fffffa7e
+palette rampe-aus ff43345e ff1f1a30 ff43345e ff6d5b83 ff9a8cb5
+palette rampe-aus ffc07426 ff533419 ffc07426 fff29f47 ffffca7e
+palette rampe-aus ff6e7a85 ff313741 ff6e7a85 ff9ba5ac ffc5d0db
+palette rampe-aus ff268a8a ff133d42 ff268a8a ff4eb6b1 ff7ee0e0
+palette rampe-aus ff4f9a3c ff244423 ff4f9a3c ff7ac75f ffa6ef94
+palette rampe-aus ff000000 ff04050a ff000000 ff26241f ff595959
+palette rampe-aus ffffffff ff6d6e73 ffffffff fffffdf8 ffffffff
+palette rampe-aus 80c07426 80533419 80c07426 80f29f47 80ffca7e
+pinsel mass 24x20 gesetzt=ffd8403a leer=00000000 ausserhalb=00000000/00000000
+pinsel punkt 24x20@3,5 9bed0e70619472f8/-
+pinsel leuchtpunkt 24x20@3,5 d94d0355a2ebde06/ef924d6cd0688674
+pinsel rechteck 24x20@3,5 ec0ab84c010f7f02/-
+pinsel leuchtrechteck 24x20@3,5 2850c15bfa61ccba/2850c15bfa61ccba
+pinsel kasten 24x20@3,5 8c94d80e2aab5d62/-
+pinsel ellipse 24x20@3,5 5d7c92c71147b04f/-
+pinsel kugel-3 24x20@3,5 76453199602a7cba/-
+pinsel kugel-4 24x20@3,5 1a0db69b19329f4a/-
+pinsel kugel-klein 24x20@3,5 2a67af8982b06444/-
+pinsel vieleck 24x20@3,5 fb96136a8b548db7/-
+pinsel strich 24x20@3,5 eca5edd9bd5964df/-
+pinsel linie 24x20@3,5 47a5db2128e38b6f/-
+pinsel linie-endlos 24x20@3,5 628e5be238761038/-
+pinsel bitmuster 24x20@3,5 55c05e2ef9664b7b/0b0485f905d3f086
+pinsel kontur 24x20@3,5 543b150fc7de8601/5f20e60e518d5f56
+pinsel randlicht 24x20@3,5 404d4a021fbe0f1d/9464a419d9ded64e
+pinsel ersetzen 24x20@3,5 a86711e68b1ebf52/-
+pinsel loeschen 24x20@3,5 3a3ae2aaf34ac8b2/-
+pinsel einzelbild-ohne-leuchten 24x20@12,19 652cc3866d611928/-
+pinsel einzelbild-ist-kopie ja
+lichtkarte dunkel raster=1 b0fdb2f81f688705
+lichtkarte grundlicht raster=1 67f806b27974e33c
+lichtkarte grundlicht-ueberhell raster=1 01b6fc6a9d9f2f1b
+lichtkarte punktlicht raster=1 088361a00fea2a56
+lichtkarte lichtschacht raster=1 2f59a61f95b620c8
+lichtkarte dunkel raster=2 b0fdb2f81f688705
+lichtkarte grundlicht raster=2 67f806b27974e33c
+lichtkarte grundlicht-ueberhell raster=2 01b6fc6a9d9f2f1b
+lichtkarte punktlicht raster=2 6222730c70251b75
+lichtkarte lichtschacht raster=2 a44c11457c9d529b
+lichtkarte dunkel raster=3 b0fdb2f81f688705
+lichtkarte grundlicht raster=3 67f806b27974e33c
+lichtkarte grundlicht-ueberhell raster=3 01b6fc6a9d9f2f1b
+lichtkarte punktlicht raster=3 5e669917e3b1954c
+lichtkarte lichtschacht raster=3 d11076d05e6e463e
+lichtkarte leuchtebene ab-zeile=-3 8d41d7bb3d4cc409
+lichtkarte leuchtebene ab-zeile=0 8d41d7bb3d4cc409
+lichtkarte leuchtebene ab-zeile=7 2deffb0538e1ae18
+lichtkarte leuchtebene ab-zeile=100 b7ec063f9264f369
+lichtkarte karte-kleiner-als-bild e4d36fbf4e6e7c20
+nachbearbeitung schein staerke=0.0 b7ec063f9264f369
+nachbearbeitung schein staerke=0.8 4c5b34f8080f3fde
+nachbearbeitung schein staerke=0.85 7b26c747e15b5c49
+nachbearbeitung schein staerke=0.9 9a0ccc344da12488
+nachbearbeitung schein staerke=2.0 7327576cc448eea4
+nachbearbeitung schein-zweimal 7afb2d2fa314e060
+nachbearbeitung schein-ungerade-groesse ddd92bd8b763af9e
+nachbearbeitung stimmung staerke=0.0 0a498038e15ebdbc
+nachbearbeitung stimmung staerke=0.7 2808e65a50bae674
+nachbearbeitung stimmung staerke=0.8 2c470cc649c624a3
+nachbearbeitung stimmung staerke=1.0 cbefbaab8ee38c0b
+nachbearbeitung stimmung ab-zeile=-3 95519dee8b7b6452
+nachbearbeitung stimmung ab-zeile=0 95519dee8b7b6452
+nachbearbeitung stimmung ab-zeile=7 65d783c7f29cf992
+nachbearbeitung stimmung ab-zeile=100 b7ec063f9264f369
+nachbearbeitung stimmung-tabelle neue-farben nach-anderer=f63558827fc299b5 allein=f63558827fc299b5
+nachbearbeitung stimmung-tabelle feinere-staerke nach-anderer=2c470cc649c624a3 allein=efc242def4209006
+nachbearbeitung stimmung-tabelle gleicher-schluessel nach-anderer=3ce284c856041345 allein=15bd55f2fb4c0f89
+nachbearbeitung rand staerke=-1.0 b7ec063f9264f369
+nachbearbeitung rand staerke=0.0 b7ec063f9264f369
+nachbearbeitung rand staerke=0.3 57ad93895849cbe7
+nachbearbeitung rand staerke=0.55 32c81e581dcc1a46
+nachbearbeitung rand staerke=0.85 d4acf796624bb79f
+nachbearbeitung rand staerke=1.0 7ce93d2ced78951d
+nachbearbeitung blitz anteil=-1.0 b7ec063f9264f369
+nachbearbeitung blitz anteil=0.0 b7ec063f9264f369
+nachbearbeitung blitz anteil=0.3 0fd385adeab07316
+nachbearbeitung blitz anteil=0.6 f8284a7b6e094c75
+nachbearbeitung blitz anteil=1.0 0da9febf8d3929b2
+nachbearbeitung blitz anteil=2.0 2b01b93ac3cb976e
+nachbearbeitung farbsaum versatz=-1 b7ec063f9264f369
+nachbearbeitung farbsaum versatz=0 b7ec063f9264f369
+nachbearbeitung farbsaum versatz=1 08aaceb3ce32ab03
+nachbearbeitung farbsaum versatz=2 5c011e44a7b8092c
+nachbearbeitung farbsaum versatz=60 d1c2852f016a74ca
