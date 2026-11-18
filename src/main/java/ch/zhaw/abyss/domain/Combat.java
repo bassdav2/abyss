@@ -41,9 +41,11 @@ final class Combat {
     private final GameRun run;
     private final ArrayDeque<Blast> blasts = new ArrayDeque<>();
     private int blastDepth;
+    private final ChainLightning chainLightning;
 
     Combat(GameRun run) {
         this.run = run;
+        this.chainLightning = new ChainLightning(run, this);
     }
 
     /**
@@ -488,7 +490,7 @@ final class Combat {
     }
 
     /**
-     * Kettenblitz über mehrere Sprünge; jeder Gegner wird höchstens einmal getroffen.
+     * Leitet weiter an {@link ChainLightning#chain(Enemy, double, double, int)}.
      *
      * @param origin Ausgangsgegner
      * @param damage Schaden je Sprung
@@ -496,42 +498,6 @@ final class Combat {
      * @param jumps Anzahl Sprünge
      */
     void chain(Enemy origin, double damage, double range, int jumps) {
-        var visited = new java.util.HashSet<Long>();
-        visited.add(origin.id);
-        var from = origin;
-        for (int jump = 0; jump < jumps; jump++) {
-            Enemy target = null;
-            double best = range;
-            for (var e : run.grid().around(from.x, from.centerY(), range)) {
-                if (visited.contains(e.id) || !e.alive() || e.untargetable()) continue;
-                double d = Math.hypot(e.x - from.x, e.centerY() - from.centerY());
-                if (d < best) {
-                    best = d;
-                    target = e;
-                }
-            }
-            if (target == null) return;
-            visited.add(target.id);
-            link(from, target, damage);
-            from = target;
-        }
-    }
-
-    /**
-     * Zeichnet einen Blitz von Gegner zu Gegner und trifft das Ziel.
-     *
-     * @param origin Ausgangspunkt
-     * @param target Ziel
-     * @param damage Schaden
-     */
-    private void link(Enemy origin, Enemy target, double damage) {
-        run.emit(
-                GameEvent.link(
-                        GameEvent.Type.CHAIN,
-                        origin.x,
-                        origin.centerY(),
-                        target.x,
-                        target.centerY()));
-        hitEnemy(target, damage, Source.CHAIN, 60, origin.x);
+        chainLightning.chain(origin, damage, range, jumps);
     }
 }
