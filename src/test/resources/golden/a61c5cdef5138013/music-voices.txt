@@ -1,0 +1,141 @@
+abschnitt bausteine: Synthesizer von unten nach oben
+grund sinus hash=4af09cb0a64b7c55 viertel=1.0
+grund tonhoehe hash=9e2b515c5332baae a4=440.0 c4=261.6255653005986
+grund sprungkorrektur hash=4d261039c75235a7
+grund saettigung hash=cf4cba075c1acd0b bei1=0.7777777777777778 bei3=1.0
+grund glaettung hash=e2b640d51fb0d646 ohne_zeit=1.0
+grund rauschen hash=b52943abdea9e308 erster=-0.9999999998826601
+huellkurve=0.005/0.2/0.8/0.2 gehalten=0.8 ausklang=17646 hash=b2805ba5919f3a47
+huellkurve=0.001/0.4/0.0/0.25 gehalten=0.0032203497538301033 ausklang=22023 hash=3181b3aacd170c42
+huellkurve=0.9/1.5/0.85/1.8 gehalten=0.5555555555553101 ausklang=148768 hash=b2d48fd5e27dc768
+huellkurve=0.0/0.1/0.5/0.1 gehalten=0.5 ausklang=8769 hash=ccb244e0ef703f9d
+huellkurve=0.001/0.0/1.0/0.0 gehalten=1.0 ausklang=41 hash=823658348199b14e
+filter ohne einstellung hash=22b3826f58cad211
+filter=8.0/0.1 hash=986aea87ac8bd44e
+filter=28.0/0.7 hash=a556c5eda7bd6908
+filter=500.0/0.707 hash=d0977c33e7241deb
+filter=2600.0/0.7 hash=8dbca61085651e02
+filter=230.0/5.5 hash=efd56134c8038970
+filter=30000.0/1.0 hash=d38dd533a9fa1108
+filter wandernd hash=76ca7bf51ab443cb
+echo=0.5357142857142857/0.45 hash=f839dec4a57b86cf
+echo=0.23809523809523808/0.25 hash=42ae772d7b860c4f
+echo=0.001/0.8 hash=5ddf7aa5d0020b06
+hall=1.2/3.2/0.45 hash=592c3d62a03559b0
+hall=1.6/5.0/0.45 hash=70fd920d1e1bc610
+hall=0.4/0.1/1.0 hash=90c47d303ac611fd
+schlag=KICK art=0 stimmung=1.0 dauer=24256/24256 hash=1e17c2c8c634b812
+schlag=KICK art=0 stimmung=0.7 dauer=24256/24256 hash=af504109bbd3bbcc
+schlag=BOOM art=1 stimmung=1.0 dauer=97024/97024 hash=df9f01b420dcb804
+schlag=BOOM art=1 stimmung=0.7 dauer=97024/97024 hash=2311746adbfab51b
+schlag=SNARE art=2 stimmung=1.0 dauer=19872/19872 hash=2bcf200be8c89140
+schlag=SNARE art=2 stimmung=0.7 dauer=19872/19872 hash=e456350972630d99
+schlag=CLAP art=3 stimmung=1.0 dauer=24256/24256 hash=e0e6f0a67ae7238c
+schlag=CLAP art=3 stimmung=0.7 dauer=24256/24256 hash=fb028ec425393631
+schlag=HAT art=4 stimmung=1.0 dauer=8480/8480 hash=e239895bd8ce0e93
+schlag=HAT art=4 stimmung=0.7 dauer=8480/8480 hash=b971bc234ef11e6d
+schlag=OPEN_HAT art=5 stimmung=1.0 dauer=63520/63520 hash=e1949dacba259778
+schlag=OPEN_HAT art=5 stimmung=0.7 dauer=63520/63520 hash=2ac0746783714d24
+schlag=RIDE art=6 stimmung=1.0 dauer=97024/97024 hash=baab64264a67d0aa
+schlag=RIDE art=6 stimmung=0.7 dauer=97024/97024 hash=f9a847dd4b4f52d8
+schlag=CRASH art=7 stimmung=1.0 dauer=141152/141152 hash=f4cc9241f4813f8f
+schlag=CRASH art=7 stimmung=0.7 dauer=141152/141152 hash=9ad2f369198b1769
+schlag=TOM art=8 stimmung=1.0 dauer=39712/39712 hash=33b34dd692845148
+schlag=TOM art=8 stimmung=0.7 dauer=39712/39712 hash=7b1dd973011a1035
+schlag=RIM art=9 stimmung=1.0 dauer=5312/5312 hash=668f0536a62c43cb
+schlag=RIM art=9 stimmung=0.7 dauer=5312/5312 hash=30eb084a7d42e434
+schlag=SHAKER art=10 stimmung=1.0 dauer=9728/9728 hash=a17516a80037bead
+schlag=SHAKER art=10 stimmung=0.7 dauer=9728/9728 hash=37eda792e712e2fc
+schlag=CLANK art=11 stimmung=1.0 dauer=61760/61760 hash=3cd79c1cfde9613f
+schlag=CLANK art=11 stimmung=0.7 dauer=61760/61760 hash=8cc4182634aca93c
+schlag=RISER art=12 stimmung=1.0 dauer=22080/88224 hash=ad57454dc9add25c
+schlag=RISER art=12 stimmung=0.7 dauer=22080/88224 hash=ad57454dc9add25c
+schlag=IMPACT art=13 stimmung=1.0 dauer=132320/132320 hash=fd85a2f479b9715e
+schlag=IMPACT art=13 stimmung=0.7 dauer=132320/132320 hash=fd85a2f479b9715e
+stimme=Sinusbass ausklang=10624 hash=1aa5831e80b50165
+stimme=Reesebass ausklang=22080 hash=dbdc5a6a83162805
+stimme=Pulsbass ausklang=4608 hash=e1c046344288320b
+stimme=Saeurebass ausklang=4096 hash=84a4ca5bf4f77ee7
+stimme=Weichbass ausklang=16992 hash=80c3384d879dd70b
+stimme=Zupfer ausklang=11072 hash=4179e75c32074f41
+stimme=Laufsaege ausklang=0 hash=3d5e02eb93f5d92c
+stimme=Glocke ausklang=94240 hash=ad8b03e41e02c512
+stimme=Glasanschlag ausklang=56544 hash=7de89d0d917444a5
+stimme=Elektroklavier ausklang=40768 hash=4e17ea737a9f9302
+stimme=Flaeche ausklang=156960 hash=3a7eecd17cbd178a
+stimme=Dunkelflaeche ausklang=185760 hash=d6af9908845c6520
+stimme=Hellflaeche ausklang=121856 hash=2a56ec2066d14f8a
+stimme=Glasflaeche ausklang=212352 hash=6d826ff98a48fcc9
+stimme=Chor ausklang=140352 hash=a4b5bed9a1624b02
+stimme=Singstimme ausklang=26048 hash=144e3af993861626
+stimme=Saegestimme ausklang=21696 hash=10b5907e20260556
+stimme=Hymnenstimme ausklang=26208 hash=dbddfabe68dc0d66
+stimme=Glasstimme ausklang=33984 hash=37aae5df90cf4e69
+stimme=Blaeser ausklang=25856 hash=57968620a0b3f761
+stimme=Streicher ausklang=10528 hash=800614898cbf11c0
+stimme=Akkordschlag ausklang=15040 hash=d5bb2dfcfa3639e2
+stimme=Chipstimme ausklang=5152 hash=c67952d7aee03184
+stimme=Chipduenn ausklang=4256 hash=ef787a4f29b86d93
+stimme=Chipbass ausklang=2592 hash=755cd89a468eea93
+stimme=Chiplauf ausklang=1664 hash=7e0ef1513158980c
+stimme=Sonar ausklang=120448 hash=a4b8cb29b450a7a3
+stimme=Turbine ausklang=232192 hash=6f5212eb85bbd1e7
+stimme=rauschanteil ausklang=17248 hash=83fcc70d54822254
+stimme=tonfall ausklang=17248 hash=7b52e404c521e7eb
+stimme=pegel ausklang=17248 hash=ba80c12e58b08d9f
+stimme=hochpass ausklang=17248 hash=00175dad22003946
+stimme=bandpass-weich ausklang=17248 hash=22c487d70dfcc3ec
+stimme=ohne-welle ausklang=17248 hash=f910ccf3da82dccb
+stimme=dreieck-gleitend ausklang=17248 hash=f0c5b8dd75a78527
+stimme=puls-moduliert ausklang=17248 hash=53d46e385dd55413
+stimme=fm-breit ausklang=17248 hash=49f680498c3d3bb7
+stimme=formant-einzeln ausklang=17248 hash=4f3aa971fd0acaac
+klangbank geladen=29 namen=29 unbekannt=-1 ausserhalb_leer=ja
+klangdatei=hit nummer=00 werte=15876 hash=02f0e95d3a127185
+klangdatei=hurt nummer=01 werte=26460 hash=13a9f901e001ddbe
+klangdatei=swing nummer=02 werte=14994 hash=f24928fdf32a3564
+klangdatei=dash nummer=03 werte=24696 hash=69eb4f0ce4cc4295
+klangdatei=jump nummer=04 werte=15876 hash=05faf1fbe187d4ee
+klangdatei=shot nummer=05 werte=15876 hash=b0f1910ba5098e22
+klangdatei=down nummer=06 werte=38808 hash=2f742d596aece8e6
+klangdatei=click nummer=07 werte=6174 hash=0de1560d889c6b67
+klangdatei=upgrade nummer=08 werte=211680 hash=10bb1ed9d41254e3
+klangdatei=clear nummer=09 werte=211680 hash=351f064bc7300771
+klangdatei=victory nummer=10 werte=211680 hash=f59d22022b44f500
+klangdatei=defeat nummer=11 werte=211680 hash=e44f2d91c3110dba
+klangdatei=pulse nummer=12 werte=74970 hash=c180a2c42d4da758
+klangdatei=warning nummer=13 werte=26460 hash=18939c8e7b477201
+klangdatei=ambience nummer=14 werte=1411200 hash=5b754e5bbef95f5f
+klangdatei=crit nummer=15 werte=22050 hash=02ed579fd00c8f43
+klangdatei=block nummer=16 werte=30870 hash=11827d063f57276d
+klangdatei=explosion nummer=17 werte=88200 hash=683cc85889114ee8
+klangdatei=zap nummer=18 werte=28224 hash=1b3ff4cfcc5e5f7a
+klangdatei=freeze nummer=19 werte=61740 hash=bbc47a5dc49eb9f3
+klangdatei=spawn nummer=20 werte=37044 hash=c8fe7ec22a9d723b
+klangdatei=harpoon nummer=21 werte=26460 hash=e1e7ea19077a9e88
+klangdatei=land nummer=22 werte=12348 hash=9b5e5df386922b68
+klangdatei=crate nummer=23 werte=19404 hash=30aca3ff14954fd0
+klangdatei=pickup nummer=24 werte=7938 hash=bfe808e8f6751b8c
+klangdatei=core nummer=25 werte=28224 hash=b0ac2bf5e6b44ce0
+klangdatei=door nummer=26 werte=70560 hash=977121b7c6702adb
+klangdatei=roar nummer=27 werte=123480 hash=77edd00bd3c233ae
+klangdatei=curse nummer=28 werte=70560 hash=83a1ff5c656d8b7f
+mischer ohne klangbank: angenommen=0 verworfen=0 wartend=0 stimmen=0 davon_erster_klang=0 hash=cde8c8ec9ebe975a
+mischer runde 020: angenommen=2560 verworfen=5440 wartend=0 stimmen=24 davon_erster_klang=1 hash=b3771a98821141d2
+mischer runde 040: angenommen=5120 verworfen=10880 wartend=0 stimmen=24 davon_erster_klang=1 hash=d89fa427ce648850
+mischer runde 060: angenommen=7680 verworfen=16320 wartend=0 stimmen=24 davon_erster_klang=1 hash=e699cd7b1218c9c1
+mischer runde 080: angenommen=10240 verworfen=21760 wartend=0 stimmen=24 davon_erster_klang=1 hash=1d2eabc8ba59ed5e
+mischer runde 100: angenommen=12800 verworfen=27200 wartend=0 stimmen=24 davon_erster_klang=1 hash=4e655d6ed44fd3f6
+mischer kopien: klingend=1,2,3,3,3 stimmen=3 hash=06011202e56cdf29
+abspieler=probe lage=0.9370748299330373 hash=76af20257245df48
+abspieler=title lage=5.585904761904429/7.33149999999941 still=ja hash=eb3db9c6ee4f500f
+abspieler=hold lage=6.6498866213144225/8.727976190475783 still=ja hash=d8d51d5500b31692
+abspieler=engine lage=7.84686621315151/10.29901190476052 still=ja hash=f5e55a266c8c3ab4
+abspieler=research lage=7.1818775510198245/9.426214285712955 still=ja hash=5b3d78b7e4208d8e
+abspieler=command lage=8.378857142857164/10.997249999999102 still=ja hash=25dafbdada713422
+abspieler=boss lage=9.309841269840831/12.219166666665444 still=ja hash=9633e63cc453b91b
+abspieler=lotse lage=8.378857142857164/10.997249999999102 still=ja hash=5b33a131e576596f
+abspieler=empress lage=10.373823129251258/13.615642857141797 still=ja hash=2814c5719cdba2d6
+abspieler=abyss lage=11.570802721087778/15.186678571427493 still=ja hash=7a2e88dbb0805426
+abspieler=haven lage=5.053913832199328/6.633261904761347 still=ja hash=7fa1f282e134e506
+abspieler=ending lage=6.3838911564624/8.378857142857068 still=ja hash=5c1ebc009d9e89f9

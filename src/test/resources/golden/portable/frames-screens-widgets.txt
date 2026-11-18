@@ -1,0 +1,233 @@
+masse breite=355 breiteLeer=0 passtGross=2/1 umbruch=22/22/44 zeile=11 kopf=52
+farben STEEL=ff95a1ab AMBER=fff5c45e TEAL=ff6fe0d0 RED=ffff6b4f VIOLET=ffc48cf0 QUIET=ff95a1ab text=fff4f1e8 gedaempft=ff8fa3b0 blass=ff55646f
+bedienung/001 ohne-eingabe | fokus=messing ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/002 bestaetigen | fokus=messing ausgeloest=messing schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/003 RECHTS | fokus=tuerkis ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/004 RECHTS | fokus=rot ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/005 RECHTS | fokus=violett ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/006 RECHTS | fokus=violett ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/007 RUNTER | fokus=flaeche ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/008 bestaetigen | fokus=flaeche ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/009 LINKS | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/010 bestaetigen | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/011 LINKS | fokus=karte2 ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/012 bestaetigen | fokus=karte2 ausgeloest=karte2 schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/013 LINKS | fokus=karte1 ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/014 bestaetigen | fokus=karte1 ausgeloest=karte1 schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/015 RUNTER | fokus=schalter ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/016 bestaetigen | fokus=schalter ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/017 RUNTER | fokus=kipp ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/018 bestaetigen | fokus=kipp ausgeloest=kipp schalter=0 regler=0.5 kipp=ja feld=- klicks=1
+bedienung/019 RECHTS | fokus=feld ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/020 bestaetigen | fokus=feld ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/021 RUNTER | fokus=feld ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/022 bestaetigen | fokus=feld ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/023 LINKS | fokus=kipp ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/024 bestaetigen | fokus=kipp ausgeloest=kipp schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/025 HOCH | fokus=schalter ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/026 bestaetigen | fokus=schalter ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/027 HOCH | fokus=karte1 ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/028 bestaetigen | fokus=karte1 ausgeloest=karte1 schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/029 RECHTS | fokus=karte2 ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/030 bestaetigen | fokus=karte2 ausgeloest=karte2 schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/031 RECHTS | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/032 bestaetigen | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/033 HOCH | fokus=gross ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/034 bestaetigen | fokus=gross ausgeloest=gross schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/035 HOCH | fokus=tuerkis ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/036 bestaetigen | fokus=tuerkis ausgeloest=tuerkis schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/037 LINKS | fokus=messing ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/038 bestaetigen | fokus=messing ausgeloest=messing schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/039 RUNTER | fokus=gesperrt ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/040 bestaetigen | fokus=gesperrt ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/041 RUNTER | fokus=karte2 ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/042 bestaetigen | fokus=karte2 ausgeloest=karte2 schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/043 RUNTER | fokus=schalter ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/044 bestaetigen | fokus=schalter ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/045 RUNTER | fokus=kipp ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/046 bestaetigen | fokus=kipp ausgeloest=kipp schalter=0 regler=0.5 kipp=ja feld=- klicks=1
+bedienung/047 RUNTER | fokus=kipp ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/048 bestaetigen | fokus=kipp ausgeloest=kipp schalter=0 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/049 RUNTER | fokus=kipp ausgeloest=- schalter=0 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/050 bestaetigen | fokus=kipp ausgeloest=kipp schalter=0 regler=0.5 kipp=ja feld=- klicks=1
+bedienung/051 RECHTS | fokus=feld ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/052 bestaetigen | fokus=feld ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/053 HOCH | fokus=regler ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/054 bestaetigen | fokus=regler ausgeloest=- schalter=0 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/055 RECHTS | fokus=regler ausgeloest=regler schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/056 bestaetigen | fokus=regler ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/057 HOCH | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/058 bestaetigen | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/059 maus(330,205) | fokus=karte2 ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/060 bestaetigen | fokus=karte2 ausgeloest=karte2 schalter=0 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/061 druecken(110,82) | fokus=stahl ausgeloest=stahl schalter=0 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/062 loslassen | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/063 druecken(270,122) | fokus=gesperrt ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/064 loslassen | fokus=gesperrt ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/065 druecken(530,205) | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/066 loslassen | fokus=karteGesperrt ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/067 druecken(720,205) | fokus=flaeche ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/068 loslassen | fokus=flaeche ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/069 druecken(900,400) | fokus=flaeche ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/070 loslassen | fokus=flaeche ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/071 druecken(430,82) | fokus=tuerkis ausgeloest=tuerkis schalter=0 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/072 halten | fokus=tuerkis ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/073 wegziehen(590,82) | fokus=rot ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/074 loslassen | fokus=rot ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/075 klick-und-bestaetigen | fokus=stahl ausgeloest=stahl schalter=0 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/076 loslassen | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/077 zeiger-aus | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/078 zeiger-an | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/079 maus(-5,100) | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/080 maus(959.9,539.9) | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/081 maus(960,540) | fokus=stahl ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/082 druecken(52,290) | fokus=schalter ausgeloest=schalter- schalter=-1 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/083 loslassen | fokus=schalter ausgeloest=- schalter=-1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/084 druecken(328,290) | fokus=schalter ausgeloest=schalter+ schalter=0 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/085 loslassen | fokus=schalter ausgeloest=- schalter=0 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/086 druecken(328,290) | fokus=schalter ausgeloest=schalter+ schalter=1 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/087 loslassen | fokus=schalter ausgeloest=- schalter=1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/088 druecken(190,290) | fokus=schalter ausgeloest=- schalter=1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/089 loslassen | fokus=schalter ausgeloest=- schalter=1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/090 LINKS | fokus=schalter ausgeloest=schalter- schalter=0 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/091 RECHTS | fokus=schalter ausgeloest=schalter+ schalter=1 regler=0.6 kipp=ja feld=- klicks=1
+bedienung/092 HOCH | fokus=karte1 ausgeloest=- schalter=1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/093 maus(500,285) | fokus=regler ausgeloest=- schalter=1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/094 RECHTS | fokus=regler ausgeloest=regler schalter=1 regler=0.7 kipp=ja feld=- klicks=0
+bedienung/095 RECHTS | fokus=regler ausgeloest=regler schalter=1 regler=0.8 kipp=ja feld=- klicks=0
+bedienung/096 RECHTS | fokus=regler ausgeloest=regler schalter=1 regler=0.9 kipp=ja feld=- klicks=0
+bedienung/097 RECHTS | fokus=regler ausgeloest=regler schalter=1 regler=1.0 kipp=ja feld=- klicks=0
+bedienung/098 RECHTS | fokus=regler ausgeloest=- schalter=1 regler=1.0 kipp=ja feld=- klicks=0
+bedienung/099 RECHTS | fokus=regler ausgeloest=- schalter=1 regler=1.0 kipp=ja feld=- klicks=0
+bedienung/100 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.9 kipp=ja feld=- klicks=0
+bedienung/101 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.8 kipp=ja feld=- klicks=0
+bedienung/102 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.7 kipp=ja feld=- klicks=0
+bedienung/103 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.6 kipp=ja feld=- klicks=0
+bedienung/104 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.5 kipp=ja feld=- klicks=0
+bedienung/105 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.4 kipp=ja feld=- klicks=0
+bedienung/106 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.3 kipp=ja feld=- klicks=0
+bedienung/107 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.2 kipp=ja feld=- klicks=0
+bedienung/108 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.1 kipp=ja feld=- klicks=0
+bedienung/109 LINKS | fokus=regler ausgeloest=regler schalter=1 regler=0.0 kipp=ja feld=- klicks=0
+bedienung/110 LINKS | fokus=regler ausgeloest=- schalter=1 regler=0.0 kipp=ja feld=- klicks=0
+bedienung/111 LINKS | fokus=regler ausgeloest=- schalter=1 regler=0.0 kipp=ja feld=- klicks=0
+bedienung/112 druecken(475,285) | fokus=regler ausgeloest=regler schalter=1 regler=0.25 kipp=ja feld=- klicks=0
+bedienung/113 ziehen(613,285) | fokus=regler ausgeloest=regler schalter=1 regler=0.7 kipp=ja feld=- klicks=0
+bedienung/114 ziehen(699,292) | fokus=regler ausgeloest=regler schalter=1 regler=1.0 kipp=ja feld=- klicks=0
+bedienung/115 ziehen(720,292) | fokus=regler ausgeloest=- schalter=1 regler=1.0 kipp=ja feld=- klicks=0
+bedienung/116 ziehen(398,276) | fokus=regler ausgeloest=regler schalter=1 regler=0.0 kipp=ja feld=- klicks=0
+bedienung/117 ziehen(398,275) | fokus=regler ausgeloest=- schalter=1 regler=0.0 kipp=ja feld=- klicks=0
+bedienung/118 loslassen | fokus=regler ausgeloest=- schalter=1 regler=0.0 kipp=ja feld=- klicks=0
+bedienung/119 druecken(60,340) | fokus=kipp ausgeloest=kipp schalter=1 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/120 loslassen | fokus=kipp ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/121 bestaetigen | fokus=kipp ausgeloest=kipp schalter=1 regler=0.0 kipp=ja feld=- klicks=1
+bedienung/122 bestaetigen | fokus=kipp ausgeloest=kipp schalter=1 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/123 tippen(77) | fokus=kipp ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/124 druecken(500,340) | fokus=feld ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/125 loslassen | fokus=feld ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/126 tippen(12ab34) | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=1234 klicks=0
+bedienung/127 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=123 klicks=0
+bedienung/128 tippen(5)+loeschen | fokus=feld ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=123 klicks=0
+bedienung/129 tippen(9876543210123) | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=123987654321 klicks=0
+bedienung/130 tippen(nichts) | fokus=feld ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=123987654321 klicks=0
+bedienung/131 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=12398765432 klicks=0
+bedienung/132 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=1239876543 klicks=0
+bedienung/133 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=123987654 klicks=0
+bedienung/134 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=12398765 klicks=0
+bedienung/135 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=1239876 klicks=0
+bedienung/136 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=123987 klicks=0
+bedienung/137 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=12398 klicks=0
+bedienung/138 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=1239 klicks=0
+bedienung/139 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=123 klicks=0
+bedienung/140 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=12 klicks=0
+bedienung/141 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=1 klicks=0
+bedienung/142 loeschen | fokus=feld ausgeloest=feld schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/143 loeschen | fokus=feld ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/144 bestaetigen | fokus=feld ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/145 warten x70 | fokus=feld
+bedienung/146 druecken(40,70) | fokus=stahl ausgeloest=stahl schalter=1 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/147 loslassen | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/148 druecken(179,93) | fokus=stahl ausgeloest=stahl schalter=1 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/149 loslassen | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/150 druecken(180,82) | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/151 loslassen | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/152 druecken(39,82) | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/153 loslassen | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/154 druecken(110,94) | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/155 loslassen | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/156 druecken(110,69) | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/157 loslassen | fokus=stahl ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/158 druecken(63,290) | fokus=schalter ausgeloest=schalter- schalter=0 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/159 loslassen | fokus=schalter ausgeloest=- schalter=0 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/160 druecken(64,290) | fokus=schalter ausgeloest=- schalter=0 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/161 loslassen | fokus=schalter ausgeloest=- schalter=0 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/162 druecken(316,290) | fokus=schalter ausgeloest=schalter+ schalter=1 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/163 loslassen | fokus=schalter ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/164 druecken(315,290) | fokus=schalter ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/165 loslassen | fokus=schalter ausgeloest=- schalter=1 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/166 druecken(339,290) | fokus=schalter ausgeloest=schalter+ schalter=2 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/167 loslassen | fokus=schalter ausgeloest=- schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/168 druecken(340,290) | fokus=schalter ausgeloest=- schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/169 loslassen | fokus=schalter ausgeloest=- schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/170 druecken(702,285) | fokus=regler ausgeloest=regler schalter=2 regler=1.0 kipp=nein feld=- klicks=0
+bedienung/171 loslassen | fokus=regler ausgeloest=- schalter=2 regler=1.0 kipp=nein feld=- klicks=0
+bedienung/172 druecken(703,285) | fokus=regler ausgeloest=- schalter=2 regler=1.0 kipp=nein feld=- klicks=0
+bedienung/173 loslassen | fokus=regler ausgeloest=- schalter=2 regler=1.0 kipp=nein feld=- klicks=0
+bedienung/174 druecken(397,285) | fokus=regler ausgeloest=regler schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/175 loslassen | fokus=regler ausgeloest=- schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/176 druecken(396,285) | fokus=regler ausgeloest=- schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/177 loslassen | fokus=regler ausgeloest=- schalter=2 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/178 druecken(328,290) | fokus=schalter ausgeloest=schalter+ schalter=3 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/179 loslassen | fokus=schalter ausgeloest=- schalter=3 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/180 RUNTER | fokus=kipp ausgeloest=- schalter=3 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/181 klick-ohne-bewegung+bestaetigen | fokus=kipp ausgeloest=schalter+ schalter=4 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/182 loslassen | fokus=kipp ausgeloest=- schalter=4 regler=0.0 kipp=nein feld=- klicks=0
+bedienung/183 fokus(stahl)+bestaetigen+druecken(550,285) | fokus=regler ausgeloest=stahl schalter=4 regler=0.0 kipp=nein feld=- klicks=1
+bedienung/184 halten | fokus=regler ausgeloest=regler schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/185 loslassen | fokus=regler ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/186 fokus(rot) | fokus=rot ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/187 fokus(unbekannt) | fokus=messing ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/188 zuruecksetzen | fokus=messing ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/189 bestaetigen | fokus=messing ausgeloest=messing schalter=4 regler=0.5 kipp=nein feld=- klicks=1
+bedienung/190 vorzug(karte2) | fokus=messing ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/191 zuruecksetzen | fokus=karte2 ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/192 zuruecksetzen | fokus=stahl ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/193 HOCH+verworfen | fokus=stahl ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+bedienung/194 RUNTER,dann RECHTS | fokus=messing ausgeloest=- schalter=4 regler=0.5 kipp=nein feld=- klicks=0
+zeit=401188888888887d klicks=35
+waage HOCH | luecke 90 (283) vor abstand 284 | gewinnt=zweite
+waage HOCH | abstand 282 vor luecke 90 (283) | gewinnt=erste
+waage HOCH | versatz 99 (9.9) vor abstand 10 | gewinnt=zweite
+waage HOCH | abstand 10 vor versatz 101 (10.1) | gewinnt=erste
+waage HOCH | ueberlappung zaehlt als abstand 0 | gewinnt=erste
+waage HOCH | ueberdeckung zaehlt als luecke 0 | gewinnt=zweite
+waage HOCH | mitte genau 1 weiter zaehlt nicht | gewinnt=keine
+waage HOCH | mitte 1.5 weiter zaehlt | gewinnt=erste
+waage HOCH | gleichstand: zuerst gezeichnete | gewinnt=erste
+waage RUNTER | luecke 90 (283) vor abstand 284 | gewinnt=zweite
+waage RUNTER | abstand 282 vor luecke 90 (283) | gewinnt=erste
+waage RUNTER | versatz 99 (9.9) vor abstand 10 | gewinnt=zweite
+waage RUNTER | abstand 10 vor versatz 101 (10.1) | gewinnt=erste
+waage RUNTER | ueberlappung zaehlt als abstand 0 | gewinnt=erste
+waage RUNTER | ueberdeckung zaehlt als luecke 0 | gewinnt=zweite
+waage RUNTER | mitte genau 1 weiter zaehlt nicht | gewinnt=keine
+waage RUNTER | mitte 1.5 weiter zaehlt | gewinnt=erste
+waage RUNTER | gleichstand: zuerst gezeichnete | gewinnt=erste
+waage LINKS | luecke 90 (283) vor abstand 284 | gewinnt=zweite
+waage LINKS | abstand 282 vor luecke 90 (283) | gewinnt=erste
+waage LINKS | versatz 99 (9.9) vor abstand 10 | gewinnt=zweite
+waage LINKS | abstand 10 vor versatz 101 (10.1) | gewinnt=erste
+waage LINKS | ueberlappung zaehlt als abstand 0 | gewinnt=erste
+waage LINKS | ueberdeckung zaehlt als luecke 0 | gewinnt=zweite
+waage LINKS | mitte genau 1 weiter zaehlt nicht | gewinnt=keine
+waage LINKS | mitte 1.5 weiter zaehlt | gewinnt=erste
+waage LINKS | gleichstand: zuerst gezeichnete | gewinnt=erste
+waage RECHTS | luecke 90 (283) vor abstand 284 | gewinnt=zweite
+waage RECHTS | abstand 282 vor luecke 90 (283) | gewinnt=erste
+waage RECHTS | versatz 99 (9.9) vor abstand 10 | gewinnt=zweite
+waage RECHTS | abstand 10 vor versatz 101 (10.1) | gewinnt=erste
+waage RECHTS | ueberlappung zaehlt als abstand 0 | gewinnt=erste
+waage RECHTS | ueberdeckung zaehlt als luecke 0 | gewinnt=zweite
+waage RECHTS | mitte genau 1 weiter zaehlt nicht | gewinnt=keine
+waage RECHTS | mitte 1.5 weiter zaehlt | gewinnt=erste
+waage RECHTS | gleichstand: zuerst gezeichnete | gewinnt=erste

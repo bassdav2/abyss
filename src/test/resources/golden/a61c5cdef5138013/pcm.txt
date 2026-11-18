@@ -1,0 +1,953 @@
+bordaudio stuecke=title,hold,engine,research,command,boss,lotse,empress,abyss,haven,ending klangdateien=29 abtastrate=44100
+bordaudio ohne tonausgabe bereit=nein spielt=-
+abschnitt klaenge: jeder Klang einzeln bei stummer Musik
+klang=hit nummer=00 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.473410040140152 pcm=963c0f72d641d842
+klang=hurt nummer=01 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.401632696390152 pcm=c21b719e5e6130b7
+klang=swing nummer=02 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.5022918581962585 pcm=cd3e392148908c8a
+klang=dash nummer=03 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.45159912109375 pcm=7d6dc42b2c67181b
+klang=jump nummer=04 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.2889038026332855 pcm=e25bf095e43fc5ed
+klang=shot nummer=05 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.355255126953125 pcm=74d80552ea5e1dcc
+klang=down nummer=06 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.5057311654090881 pcm=87cc0c8eac3d64d0
+klang=click nummer=07 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.12909241020679474 pcm=fc4e0b7cfd17bb59
+klang=upgrade nummer=08 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.1854248046875 pcm=eddab14de2d8c4b4
+klang=clear nummer=09 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.16846312582492828 pcm=6e976776b1011cd9
+klang=victory nummer=10 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.21379394829273224 pcm=e4a0e2fed5989f29
+klang=defeat nummer=11 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.18401488661766052 pcm=caf2a70fcbcd2f81
+klang=pulse nummer=12 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.37892454862594604 pcm=c33336b8f922b0bf
+klang=warning nummer=13 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.06998290866613388 pcm=f169d24faeb53cf2
+klang=ambience nummer=14 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.23814697563648224 pcm=6fe0b4e4d59124c2
+klang=crit nummer=15 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=2e7c4ab876eb2391
+klang=block nummer=16 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=df237d02c4361d9a
+klang=explosion nummer=17 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=c8a1931a2d29c51d
+klang=zap nummer=18 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=0f07f7ad22b757b5
+klang=freeze nummer=19 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=c670707dcafbf133
+klang=spawn nummer=20 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=9af978e25b6800f3
+klang=harpoon nummer=21 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=47b6fe798f7396a8
+klang=land nummer=22 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=3cf18fff91ddb7ba
+klang=crate nummer=23 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=24f6ccafa628ca0d
+klang=pickup nummer=24 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=6dff7f6d1b9fdbd1
+klang=core nummer=25 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=66e35f5282cd8000
+klang=door nummer=26 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=7f9f0e4c6244b390
+klang=roar nummer=27 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=adc244038c8319e7
+klang=curse nummer=28 pegel=0.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.629974365234375 pcm=c102a854e4b8abdf
+klang=hit nummer=00 pegel=1.0 angenommen=ja puffer=44100 aufrufe=3 spitze=0.676300048828125 pcm=1ad46d4a3e658d70
+klang=hit nummer=00 pegel=1.7 angenommen=ja puffer=44100 aufrufe=3 spitze=0.676300048828125 pcm=1ad46d4a3e658d70
+klang=hit nummer=00 pegel=0.0 angenommen=ja puffer=44100 aufrufe=3 spitze=0.0 pcm=2f966d351e631fba
+klang=hit nummer=00 pegel=-1.0 angenommen=ja puffer=44100 aufrufe=3 spitze=0.0 pcm=2f966d351e631fba
+klang=gibt-es-nicht nummer=-1 pegel=0.7 angenommen=nein puffer=44100 aufrufe=3 spitze=0.0 pcm=2f966d351e631fba
+abschnitt atmosphaere: Unterwasser-Atmosphaere bei stummer Musik
+szene=atmosphaere schritt=00 puffer=44100 aufrufe=4 wechsel: lautstaerke=0.0 atmosphaere=0.3 spielt=title spitze=0.10206298828125007 pcm=938c611960981cce
+szene=atmosphaere schritt=01 puffer=44100 aufrufe=6 wechsel: atmosphaere=0.6 spielt=title spitze=0.20564575195312376 pcm=f7215d4b2472b6e1
+szene=atmosphaere schritt=02 puffer=44100 aufrufe=4 wechsel: atmosphaere=1.5 spielt=title spitze=0.3465881347656159 pcm=32b5ced670fa2a01
+szene=atmosphaere schritt=03 puffer=44100 aufrufe=4 wechsel: atmosphaere=0.3 spielt=title spitze=0.1885890960693359 pcm=062459b03ec93969
+szene=atmosphaere schritt=04 puffer=44100 aufrufe=2 wechsel: atmosphaere=0.0 spielt=title spitze=0.08199119567871055 pcm=6eedd8eceb492474
+szene=atmosphaere schritt=05 puffer=44100 aufrufe=1 wechsel: atmosphaere=-1.0 spielt=title spitze=0.0 pcm=2313c4d7e4230c91
+szene=atmosphaere schritt=06 puffer=44100 aufrufe=1 wechsel: atmosphaere=0.3 spielt=title spitze=0.10206298828125006 pcm=6aeb6e2f235e7773
+abschnitt klangkopien: derselbe Klang mehrmals kurz nacheinander
+szene=klangkopien schritt=00 puffer=512 aufrufe=9 wechsel: lautstaerke=0.0 klang=upgrade:0.7:ja spielt=title spitze=0.08376159518957138 pcm=2fdab2feaa03decc
+szene=klangkopien schritt=01 puffer=512 aufrufe=9 wechsel: klang=upgrade:0.7:ja spielt=title spitze=0.232635498046875 pcm=0c3a82882299bca1
+szene=klangkopien schritt=02 puffer=512 aufrufe=9 wechsel: klang=upgrade:0.7:ja spielt=title spitze=0.38907165080308914 pcm=a548c7e852e9d93a
+szene=klangkopien schritt=03 puffer=512 aufrufe=9 wechsel: klang=upgrade:0.7:ja spielt=title spitze=0.38907165080308914 pcm=a548c7e852e9d93a
+szene=klangkopien schritt=04 puffer=512 aufrufe=9 wechsel: klang=upgrade:0.7:ja spielt=title spitze=0.38907165080308914 pcm=a548c7e852e9d93a
+szene=klangkopien schritt=05 puffer=512 aufrufe=258 wechsel: - spielt=title spitze=0.4339752122759819 pcm=e1263a0d9d308b35
+abschnitt klangflut: je Runde 400 Klaenge reihum, dann ein Aufruf
+szene=klangflut runden=020 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9999980040462454 pcm=2a71f97bae35d494
+szene=klangflut runden=040 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965943076107175 pcm=745231bc984dd1dc
+szene=klangflut runden=060 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931386409468 pcm=c9a19d7649449aa1
+szene=klangflut runden=080 puffer=512 aufrufe=20 klaenge=8000 spitze=0.996593138538618 pcm=44d44be39ae7ba12
+szene=klangflut runden=100 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931385386091 pcm=cac2f522968ca5de
+szene=klangflut runden=120 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931385386091 pcm=cac2f522968ca5de
+szene=klangflut runden=140 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931385386091 pcm=cac2f522968ca5de
+szene=klangflut runden=160 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931385386091 pcm=cac2f522968ca5de
+szene=klangflut runden=180 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931385386091 pcm=cac2f522968ca5de
+szene=klangflut runden=200 puffer=512 aufrufe=20 klaenge=8000 spitze=0.9965931385386091 pcm=cac2f522968ca5de
+abschnitt stueck=title schleife=92 ausklang=12 sekunden=104 puffer=44100 lautstaerke=1.0
+stueck=title sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4356218646888757 pcm=f9734de85cdcdeff
+stueck=title sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.42987139630131377 pcm=dba990a23b8ce71a
+stueck=title sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.44598831004045003 pcm=59d362dbca8fa17c
+stueck=title sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3152026512678804 pcm=666c5bfbf6c8fa2a
+stueck=title sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.36671502241891163 pcm=43443246862b2f3a
+stueck=title sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.35014669859978864 pcm=345786b827985463
+stueck=title sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3528224610623995 pcm=458908e75c03c480
+stueck=title sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3275432258516948 pcm=2f8b057787bb6d1c
+stueck=title sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.31244637869692404 pcm=032d201d2d26c7ae
+stueck=title sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3558153819274453 pcm=8ec80ef17c76d057
+stueck=title sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3940879499269188 pcm=6a615dc5ac341993
+stueck=title sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4077097653301081 pcm=b0f9b49d3a6d0de7
+stueck=title sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.47387189121767437 pcm=549d8ccb8ed62f7d
+stueck=title sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4776855525728666 pcm=104236ef10fc1655
+stueck=title sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.40476384030098117 pcm=f33505f010516e2f
+stueck=title sekunde=015 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.39132073080666924 pcm=d12d762f3ef0587d
+stueck=title sekunde=016 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3532788543062013 pcm=15f21447749282c3
+stueck=title sekunde=017 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4102664103678908 pcm=5f3f4e6153a17f8d
+stueck=title sekunde=018 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4560534871883587 pcm=f975833a81be7ca1
+stueck=title sekunde=019 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4116787224870442 pcm=62ce7db7d7e7a5f7
+stueck=title sekunde=020 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4406192135698978 pcm=5b1ddd81a9c2c964
+stueck=title sekunde=021 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.43194103147463037 pcm=e36eb6d7f2111d71
+stueck=title sekunde=022 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=title spitze=0.7049761646946391 pcm=ba7215e79ab7ce7f
+stueck=title sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5001240824934142 pcm=c5cdd7fbbb26cb85
+stueck=title sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5529071825485055 pcm=3c397ec979324ddf
+stueck=title sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6850880468753768 pcm=27fd2edbdf4aebc4
+stueck=title sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5164099554975219 pcm=337e0d335ad170b7
+stueck=title sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.62796662669038 pcm=549412904e6311c4
+stueck=title sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6082620700899165 pcm=2fdf251e927d709d
+stueck=title sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.48558316258708517 pcm=0c5b34ed047c6256
+stueck=title sekunde=030 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5432855758676526 pcm=37b0400b2f71d5e8
+stueck=title sekunde=031 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6254829330990471 pcm=bcb8ad4a444d3376
+stueck=title sekunde=032 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.555375914119163 pcm=83f3095ecd9fa3f7
+stueck=title sekunde=033 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5717244757734757 pcm=f499327584ecb2df
+stueck=title sekunde=034 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.728997091112426 pcm=ac0e3f547368a2ac
+stueck=title sekunde=035 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5198303509928744 pcm=2ba616a3402ee127
+stueck=title sekunde=036 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.7179566389878855 pcm=272a392dc3b5a3ed
+stueck=title sekunde=037 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6507297932826762 pcm=9df193992465b5b9
+stueck=title sekunde=038 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5204395799188783 pcm=19f707b9579142ba
+stueck=title sekunde=039 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4861889709471834 pcm=c378b6cf22ab4455
+stueck=title sekunde=040 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6767573852106068 pcm=2ea4a80b353f09b5
+stueck=title sekunde=041 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.56983109730436 pcm=c05acbeeae3c77ec
+stueck=title sekunde=042 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6434340389529314 pcm=c15934a3ca3cd4a5
+stueck=title sekunde=043 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.5506021432904281 pcm=963cdd90f4ca0db0
+stueck=title sekunde=044 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.6026050296564965 pcm=48952abe1256adfc
+stueck=title sekunde=045 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=title spitze=0.8839587772395795 pcm=c46ce7e8f0cdb129
+stueck=title sekunde=046 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.6275576895174021 pcm=5510e333c8efd0f2
+stueck=title sekunde=047 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.5024569546602724 pcm=31d11b23a1b241f0
+stueck=title sekunde=048 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.5317123962942527 pcm=fbc1edfdf46238ac
+stueck=title sekunde=049 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.4527234458056368 pcm=3ef9cc8526cdba88
+stueck=title sekunde=050 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.4585147421936259 pcm=15c1b2e6972df0db
+stueck=title sekunde=051 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.49724637275516725 pcm=16df75ffb0827b65
+stueck=title sekunde=052 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.4420983658118216 pcm=9a6f176f031d8e2d
+stueck=title sekunde=053 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.5604192721843008 pcm=c77b215590e72441
+stueck=title sekunde=054 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.4902809277851358 pcm=82ce383bdffe9d7c
+stueck=title sekunde=055 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.4172984359805472 pcm=f2ae0c849b438853
+stueck=title sekunde=056 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.5233993391089983 pcm=7cac1607b8b9569f
+stueck=title sekunde=057 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=title spitze=0.4666729535627471 pcm=dc9eb01e87486a98
+stueck=title sekunde=058 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.5081886608578902 pcm=f9b6ff8ca8daa653
+stueck=title sekunde=059 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.5493141645683061 pcm=0efd34fe40427697
+stueck=title sekunde=060 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.5431603675028837 pcm=cabcc8136dba06c4
+stueck=title sekunde=061 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.5051286353078979 pcm=783ed9787ab97825
+stueck=title sekunde=062 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.6213996223763054 pcm=59d37ca1f49ac6f5
+stueck=title sekunde=063 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.4568518888459618 pcm=cfb8325a74d95cb7
+stueck=title sekunde=064 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.5054946390134543 pcm=5c8471a15faf02ee
+stueck=title sekunde=065 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.49121078731523093 pcm=9d8d6511c913927e
+stueck=title sekunde=066 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.45582390102322545 pcm=0eae40e3ae2c032e
+stueck=title sekunde=067 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.4431079749598982 pcm=7ea3f9ad8a79ffea
+stueck=title sekunde=068 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=title spitze=0.5214247322154981 pcm=72041584b8dc6f93
+stueck=title sekunde=069 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.8061873263535152 pcm=10c4acd925eac4a3
+stueck=title sekunde=070 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.8990947224154281 pcm=cb7ad79b1480dee9
+stueck=title sekunde=071 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.8840351401929464 pcm=7f051b206abc34cb
+stueck=title sekunde=072 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.6773955294557287 pcm=318f71b5c5c13768
+stueck=title sekunde=073 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.9278662912878219 pcm=cbff6f0a4dd8b1ba
+stueck=title sekunde=074 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.7473615184626372 pcm=e4117d1e91300ed1
+stueck=title sekunde=075 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.9481704403394842 pcm=7b34d8fd0d74aead
+stueck=title sekunde=076 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.9065263054188107 pcm=22c128201d5e892f
+stueck=title sekunde=077 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.9274568374803065 pcm=7b00e8795291f395
+stueck=title sekunde=078 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.894358009330133 pcm=29af29a108715282
+stueck=title sekunde=079 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.7053100518462876 pcm=e1ffeeca64f060bc
+stueck=title sekunde=080 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=title spitze=0.868395465813401 pcm=7c456965624a0311
+stueck=title sekunde=081 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.8902411741323779 pcm=4da5b31e3013fa43
+stueck=title sekunde=082 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.7809644979995926 pcm=36207a7b2a0486b6
+stueck=title sekunde=083 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.7449459844858811 pcm=62ccf721802dc3ff
+stueck=title sekunde=084 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.868170661478291 pcm=e9b50cb201228de0
+stueck=title sekunde=085 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.8806486755190729 pcm=7268811328c062bd
+stueck=title sekunde=086 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.9315643543409625 pcm=ea2ddfe5e657c343
+stueck=title sekunde=087 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.42477052934000753 pcm=f058ef397b38327b
+stueck=title sekunde=088 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3964793723650303 pcm=6821ccf05b0b2d55
+stueck=title sekunde=089 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.481509694268492 pcm=5aa500661f0564ff
+stueck=title sekunde=090 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.312879571070046 pcm=0951121c96ac86ca
+stueck=title sekunde=091 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.37369922444861325 pcm=0a7ea43b262f82bb
+stueck=title sekunde=092 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.35523040270102046 pcm=fd4aae3dadfba43f
+stueck=title sekunde=093 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.357257377840477 pcm=01faf3928422d83c
+stueck=title sekunde=094 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.34818532071446895 pcm=c192aa6a19376e0c
+stueck=title sekunde=095 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3584456559603549 pcm=159466c247bee610
+stueck=title sekunde=096 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.3941953481097969 pcm=d4f943e5062f998e
+stueck=title sekunde=097 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.38227945454601653 pcm=611997ccb115a149
+stueck=title sekunde=098 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.38302242479996335 pcm=7fcf80915808de0f
+stueck=title sekunde=099 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4627263814780193 pcm=d1e5038ab40635e2
+stueck=title sekunde=100 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4413460464604419 pcm=b39a869a9ea359c3
+stueck=title sekunde=101 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4080660708119919 pcm=929771d605437b70
+stueck=title sekunde=102 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.4504318408325957 pcm=24d705e785aa2797
+stueck=title sekunde=103 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=title spitze=0.43266803324757747 pcm=89c9b669f7348414
+abschnitt stueck=hold schleife=77 ausklang=12 sekunden=89 puffer=44100 lautstaerke=1.0
+stueck=hold sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6738356421944784 pcm=47e8fadeb0f75487
+stueck=hold sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6054355932234992 pcm=1983e1921789bd2a
+stueck=hold sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.581603989812371 pcm=eb8bacf185fdde07
+stueck=hold sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6556224095378991 pcm=669f1d6161813d3c
+stueck=hold sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6429210160189306 pcm=64778a3f93d5636f
+stueck=hold sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6595604883745485 pcm=e7ebf5b6f82e59c9
+stueck=hold sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7748824018619503 pcm=1e5ac11b307c39a8
+stueck=hold sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6411576551705804 pcm=542b5b78d10e2d74
+stueck=hold sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7010315046646028 pcm=3356e6207913ecfb
+stueck=hold sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7378523525526439 pcm=ded6daa570ed63b0
+stueck=hold sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.561575971812453 pcm=ba55a43c527bdee8
+stueck=hold sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6709287629819366 pcm=bd657fec1864d32b
+stueck=hold sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7204820315257376 pcm=15c9666df670be30
+stueck=hold sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.9515898089617907 pcm=88cff0d377c1716e
+stueck=hold sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7375798271202333 pcm=5e2346e9350bae86
+stueck=hold sekunde=015 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6163002241421858 pcm=b0d9fbc4da38fae9
+stueck=hold sekunde=016 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.5985628413982557 pcm=e82101d7ffff35fd
+stueck=hold sekunde=017 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6953380234443354 pcm=106aad20b9a73261
+stueck=hold sekunde=018 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6657097181731534 pcm=254016389ff1fbd9
+stueck=hold sekunde=019 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7065235434694324 pcm=93fa719e8631c4f8
+stueck=hold sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6345981623805645 pcm=d1bbef90f51568c2
+stueck=hold sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6518010793107276 pcm=b9300ea6db4f5d44
+stueck=hold sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7805776453777068 pcm=88c9bdfaef52efde
+stueck=hold sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7000731411554 pcm=0081aaa7fc743601
+stueck=hold sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8681282668737981 pcm=bdfc40152a657f2b
+stueck=hold sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8658854184547714 pcm=d0c4267f2df89ce7
+stueck=hold sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6616868585167476 pcm=913701216a03ea06
+stueck=hold sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7996447102491431 pcm=e3e81240223d1fa2
+stueck=hold sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7294384690625284 pcm=ee49ff55ccf2756a
+stueck=hold sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6721960763605335 pcm=8b5513d507cf4f8b
+stueck=hold sekunde=030 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7882634890734181 pcm=ff5fab003f1b7b31
+stueck=hold sekunde=031 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7332370587728952 pcm=c845c3a23e6c5403
+stueck=hold sekunde=032 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.765734680990631 pcm=94f8d0ca4334c74a
+stueck=hold sekunde=033 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7688012428786194 pcm=613b4bccb35c441f
+stueck=hold sekunde=034 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7301394126324309 pcm=bd697d62fa849d80
+stueck=hold sekunde=035 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8059159091901582 pcm=f9f645e49eb72380
+stueck=hold sekunde=036 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7575809625759421 pcm=8539c811d188349e
+stueck=hold sekunde=037 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7999297439404319 pcm=3ca568a994d7859d
+stueck=hold sekunde=038 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.9112235925639445 pcm=29cc1fa39d642201
+stueck=hold sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.749012672250376 pcm=de35827c0a8e11da
+stueck=hold sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.419594810253391 pcm=7f729d11cce38c3d
+stueck=hold sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.4687665863880379 pcm=6b40e5155940515e
+stueck=hold sekunde=042 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.5809741562293887 pcm=3dd4bb684117b983
+stueck=hold sekunde=043 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.561114803847797 pcm=05fb62586b31b558
+stueck=hold sekunde=044 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.5391294972894988 pcm=bf60e770a05b4321
+stueck=hold sekunde=045 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.5478242541028919 pcm=bb962bab6134202b
+stueck=hold sekunde=046 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.5948383612421966 pcm=ac4eaa361ff1b26d
+stueck=hold sekunde=047 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.511507473714408 pcm=091933cdb7667971
+stueck=hold sekunde=048 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=hold spitze=0.6338799397447262 pcm=aef31acf0879a0d9
+stueck=hold sekunde=049 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.6004191958570197 pcm=eaf7b9d8d8170463
+stueck=hold sekunde=050 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.5955411364346889 pcm=2bcbaa73e1c87c3e
+stueck=hold sekunde=051 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.6578938163024507 pcm=7f4d4200a2f87801
+stueck=hold sekunde=052 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.6171116871951212 pcm=6c042b298e091bab
+stueck=hold sekunde=053 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.6390292751371278 pcm=3e7252ec45a627ae
+stueck=hold sekunde=054 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.5498805025303325 pcm=45b99e30ee7d4472
+stueck=hold sekunde=055 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.5031315889527361 pcm=98830f0f8c372e5f
+stueck=hold sekunde=056 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.63129845933094 pcm=acb9b0ca9b6749d8
+stueck=hold sekunde=057 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=hold spitze=0.5312843135321693 pcm=d6d00be3257940c1
+stueck=hold sekunde=058 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.6928924453969088 pcm=2de44b90a2ef13f2
+stueck=hold sekunde=059 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.8998039907740163 pcm=bbc5a38dd240ce8e
+stueck=hold sekunde=060 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.8390751520778487 pcm=b3f30288e7885eb7
+stueck=hold sekunde=061 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.8267163066865558 pcm=46ddce51514be1fd
+stueck=hold sekunde=062 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.7122772207689229 pcm=ff7bdaefb733ed5b
+stueck=hold sekunde=063 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.973186730644407 pcm=7ec10e9c43c08f56
+stueck=hold sekunde=064 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.8751276677729152 pcm=104f8233c124bc06
+stueck=hold sekunde=065 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.9444239942659745 pcm=dd1f45ed43810397
+stueck=hold sekunde=066 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.8352022329862382 pcm=afb15f04f9953f79
+stueck=hold sekunde=067 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=hold spitze=0.8624942970241047 pcm=0be4d427373665ee
+stueck=hold sekunde=068 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8595897771672772 pcm=b8da34d9c9694b43
+stueck=hold sekunde=069 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7787214344199357 pcm=423184e763380584
+stueck=hold sekunde=070 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8436545604634555 pcm=0885da7a3d38007d
+stueck=hold sekunde=071 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.889562088258723 pcm=7b0b938109d381a3
+stueck=hold sekunde=072 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.9783330601533087 pcm=e3f1d1baa0067831
+stueck=hold sekunde=073 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.967182582867541 pcm=5ba9ab3f06924b61
+stueck=hold sekunde=074 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7041914779623275 pcm=0b753ba6bbbdd67f
+stueck=hold sekunde=075 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6207644070961186 pcm=639f15a15acc9fca
+stueck=hold sekunde=076 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8346046715918041 pcm=73c7b53a16100c12
+stueck=hold sekunde=077 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.895162040556765 pcm=2a8bcd2f900a0545
+stueck=hold sekunde=078 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8350179574118171 pcm=d0236b057e4c5e37
+stueck=hold sekunde=079 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8096878733291464 pcm=2d4cc4cc6b773c4c
+stueck=hold sekunde=080 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.6710416054249808 pcm=060fa7b51888e59a
+stueck=hold sekunde=081 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.8769760191936691 pcm=90f502f9bd157195
+stueck=hold sekunde=082 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.7207716641931449 pcm=e777a6c7f8cd6b39
+stueck=hold sekunde=083 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.4446862788381945 pcm=689338ebc480a75d
+stueck=hold sekunde=084 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.36387857616656943 pcm=2ca18a146f12d850
+stueck=hold sekunde=085 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.2544518342293241 pcm=1f30ee05bb9e2ba9
+stueck=hold sekunde=086 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.3491305214913866 pcm=ab873ab27e7f4cc0
+stueck=hold sekunde=087 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.561453016890557 pcm=67676e8631ac7ea1
+stueck=hold sekunde=088 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=hold spitze=0.38904426980219015 pcm=c3b8a3e2018ffc7a
+abschnitt stueck=engine schleife=66 ausklang=12 sekunden=78 puffer=44100 lautstaerke=1.0
+stueck=engine sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.48498645734805196 pcm=a2412ab4ede7f744
+stueck=engine sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5403711109064901 pcm=a849871efe308bb0
+stueck=engine sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.47015541231934044 pcm=7f3464a048aa7b5f
+stueck=engine sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.632790525138161 pcm=795357ee475cd109
+stueck=engine sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5224827815213928 pcm=e250f74e05d2e6f0
+stueck=engine sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5358597708240083 pcm=5b3cab38d1cbc203
+stueck=engine sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.59362768647925 pcm=851e6b48b7d2d49d
+stueck=engine sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5445777333002955 pcm=71bf5f23df6cad54
+stueck=engine sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.46863586979294497 pcm=ee7a11c192d70b21
+stueck=engine sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.47203356781855055 pcm=0af4336450dc2973
+stueck=engine sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5011555274531635 pcm=701aa8a00e286804
+stueck=engine sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.49054351709334465 pcm=e2fcd682beb8b8df
+stueck=engine sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5268674797430466 pcm=3bf8719287cc3500
+stueck=engine sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5838560122408959 pcm=20a2904273527c1c
+stueck=engine sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5113605316268177 pcm=9c7e59311dd8c35a
+stueck=engine sekunde=015 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5549826347786944 pcm=5c703d3e6f9462fa
+stueck=engine sekunde=016 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.49432620626520263 pcm=34423fae6d85e8c2
+stueck=engine sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.488334350421638 pcm=0f0d94c46a2e77b0
+stueck=engine sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7004524904027936 pcm=31989098f71a184a
+stueck=engine sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7701764945040546 pcm=8557bfe7c0273c46
+stueck=engine sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8964205020663154 pcm=07ce695fb8c9547e
+stueck=engine sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7670661998141342 pcm=ddef2f2e3a8e2a57
+stueck=engine sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7296518211352476 pcm=2c76cb1ca51eba46
+stueck=engine sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.777982695519324 pcm=3f4a047a73b85503
+stueck=engine sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7897774025372797 pcm=d63c4dbe7128e415
+stueck=engine sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7680548667595213 pcm=892df6faa00e1f7e
+stueck=engine sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7657141804929758 pcm=970c0fac3d63cf9f
+stueck=engine sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.819369957706015 pcm=7bbe88b72f1f6322
+stueck=engine sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.9309471374125442 pcm=28315c5075d70202
+stueck=engine sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7283207516244763 pcm=9661cefd8e54d02f
+stueck=engine sekunde=030 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8373624925646924 pcm=4956439c7fa5580a
+stueck=engine sekunde=031 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7271975603407913 pcm=2c3f2de10a5b1ba4
+stueck=engine sekunde=032 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7748286173491019 pcm=e1cfc27ab7d6d0fb
+stueck=engine sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.6489275008322334 pcm=1607b585890c33d2
+stueck=engine sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.4214732251549645 pcm=93de25d95f879491
+stueck=engine sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.49931577432575297 pcm=269fd0372990361e
+stueck=engine sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.42697566889633937 pcm=36b3c3b24ce93617
+stueck=engine sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.43691310831899144 pcm=c87fbd7874d29424
+stueck=engine sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.5693113697308834 pcm=a6be82ab7d0363e0
+stueck=engine sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.45718676422089044 pcm=d7ebabdb97862839
+stueck=engine sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.44266163084872917 pcm=d81f4e908f36b4bb
+stueck=engine sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=engine spitze=0.42874365504665773 pcm=c38b2e1743394100
+stueck=engine sekunde=042 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.4335809192093241 pcm=18c6862b9f8837bc
+stueck=engine sekunde=043 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.4772698313296708 pcm=566d76aa08ba5e5a
+stueck=engine sekunde=044 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.4483873163385429 pcm=827eae68e72d71ef
+stueck=engine sekunde=045 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.43566564457275225 pcm=af7f1cd891ed0e3d
+stueck=engine sekunde=046 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.4425349674169082 pcm=472e782e355cb7c9
+stueck=engine sekunde=047 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.5141718931887882 pcm=226e2cef532c7b3d
+stueck=engine sekunde=048 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.6061154047749312 pcm=ba26ae2d082aafc8
+stueck=engine sekunde=049 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=engine spitze=0.4275738793455986 pcm=4d4c6268556793fe
+stueck=engine sekunde=050 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.7946065251363826 pcm=78a53d111384e108
+stueck=engine sekunde=051 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.829948337466072 pcm=e4721cb6608680b8
+stueck=engine sekunde=052 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.7876035508305947 pcm=36d79810a49c38b4
+stueck=engine sekunde=053 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.8592940385073755 pcm=16f729f21903e657
+stueck=engine sekunde=054 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.790914905484735 pcm=942ebeaec0837b44
+stueck=engine sekunde=055 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.8609218254403948 pcm=9e75dd46b0ffdc70
+stueck=engine sekunde=056 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.8054037893072201 pcm=016c8ad8647d7c65
+stueck=engine sekunde=057 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=engine spitze=0.8107336969138348 pcm=d4821d8206debd59
+stueck=engine sekunde=058 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8588935511447201 pcm=ada6c7f372f9d802
+stueck=engine sekunde=059 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8541421475020867 pcm=727df06f109a40f5
+stueck=engine sekunde=060 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8070354159497891 pcm=c3f1c8aa1f626da7
+stueck=engine sekunde=061 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8141629247463151 pcm=68a8bf323f778f49
+stueck=engine sekunde=062 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8024833735707685 pcm=3dd57fb9d06b381e
+stueck=engine sekunde=063 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8680581530792143 pcm=ba6b65b09e3bcd84
+stueck=engine sekunde=064 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.8474952133042175 pcm=8789ed5c441408f1
+stueck=engine sekunde=065 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.9061842435291343 pcm=ae818a169f01efa0
+stueck=engine sekunde=066 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7432467847216166 pcm=1b7dc1e28954d57a
+stueck=engine sekunde=067 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.774303312507707 pcm=c5bee0317fb5cc4e
+stueck=engine sekunde=068 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.9053976226264568 pcm=c1274b70efa7038f
+stueck=engine sekunde=069 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7084069447923554 pcm=72c7eea6b943a73b
+stueck=engine sekunde=070 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.7085256034847512 pcm=330c33ae067a1069
+stueck=engine sekunde=071 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5614844618620062 pcm=127d577b23f986eb
+stueck=engine sekunde=072 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.5614693114119236 pcm=b30e72e3154f8aa2
+stueck=engine sekunde=073 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.3289480102622642 pcm=e6d13db7d66e9ae3
+stueck=engine sekunde=074 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.29570997123811804 pcm=234140419556ced9
+stueck=engine sekunde=075 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.3733893847038876 pcm=2c0e183ddfa1a331
+stueck=engine sekunde=076 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.2951623929385226 pcm=af923f80b66fa49b
+stueck=engine sekunde=077 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=engine spitze=0.2981429703178106 pcm=ddb7b4e5a6cd71d2
+abschnitt stueck=research schleife=72 ausklang=12 sekunden=84 puffer=44100 lautstaerke=1.0
+stueck=research sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5048457949799594 pcm=c8dd1efc546d5a75
+stueck=research sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4701134834089276 pcm=6f9707cc3b51bf28
+stueck=research sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4159737394385231 pcm=eb99c45f6af55896
+stueck=research sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5191797632111048 pcm=1a2df047dd281e72
+stueck=research sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.459605809382782 pcm=6526ec379a16ce43
+stueck=research sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.486150746916279 pcm=f1849addfe7784a8
+stueck=research sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.6023238622467348 pcm=443457eed8336461
+stueck=research sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5189588096424624 pcm=1bb98f9a2ca960db
+stueck=research sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5735903719428892 pcm=dc197c77730d2f5f
+stueck=research sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4096261844356612 pcm=3c0d73d935c5e89e
+stueck=research sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5503720250708961 pcm=aed01c242d91819f
+stueck=research sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4015607858323128 pcm=9296ec6a2734f260
+stueck=research sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5300202319868814 pcm=442a38ac585f6419
+stueck=research sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4289755611812254 pcm=df47388304e43c27
+stueck=research sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5407165123113757 pcm=f83e4fa2fbd98caa
+stueck=research sekunde=015 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5299045374850702 pcm=c00a5a201cbda222
+stueck=research sekunde=016 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.40827118561281994 pcm=3d75d348f12d4e7a
+stueck=research sekunde=017 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5231594053370023 pcm=f9e328c336ba3a53
+stueck=research sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5248929370752078 pcm=023bc375b2fba193
+stueck=research sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5805370387739412 pcm=80a3bf829edec946
+stueck=research sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.7347982160261552 pcm=1e345c6e9068e256
+stueck=research sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8676557335688171 pcm=1689f9f1dec10b05
+stueck=research sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.7102678908881568 pcm=ff48301de63c43aa
+stueck=research sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8369656057103042 pcm=845b6e40b5889dd4
+stueck=research sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.7628629516636638 pcm=5649b26a55323399
+stueck=research sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8254096003879641 pcm=881bf48c55dee6e2
+stueck=research sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8224778866174635 pcm=313df63d5801f69e
+stueck=research sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.7866055895029002 pcm=ddc9785ccef0bb87
+stueck=research sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.899439887427312 pcm=e683ec4c1ec9a1ce
+stueck=research sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.7947771435399374 pcm=7a7a081501843e86
+stueck=research sekunde=030 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9717685631808266 pcm=beb96d8155f6cec8
+stueck=research sekunde=031 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9313533967481122 pcm=374078e062650bd6
+stueck=research sekunde=032 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8068463463713641 pcm=a620b59950b13ea2
+stueck=research sekunde=033 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8222782340527051 pcm=692638c47a88c078
+stueck=research sekunde=034 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8109977532238817 pcm=995e18417e334db0
+stueck=research sekunde=035 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9570242491292389 pcm=c64940b8d922d347
+stueck=research sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.6309719734505563 pcm=12664b4d9482918f
+stueck=research sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.5010159093422141 pcm=d2502ecd3a6ee442
+stueck=research sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.46788249066099424 pcm=260c9b7f2fd7a8e7
+stueck=research sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.5981570400955757 pcm=51e26ba81eb534fb
+stueck=research sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.7382074234156597 pcm=d78face32118f37e
+stueck=research sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.6335323193786544 pcm=28a226d658c8d737
+stueck=research sekunde=042 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.57456862385261 pcm=a657a2df6e3c521b
+stueck=research sekunde=043 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.5321596709898547 pcm=44fee4100b59f61e
+stueck=research sekunde=044 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=research spitze=0.5944457279328058 pcm=627551f6dd7358c8
+stueck=research sekunde=045 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5650368869062214 pcm=7723ede125834a4a
+stueck=research sekunde=046 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5504402018171937 pcm=8a353d508a423ab1
+stueck=research sekunde=047 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5337842130542535 pcm=ead527a3e3bb2161
+stueck=research sekunde=048 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.6801714107520718 pcm=033f938b3e64a202
+stueck=research sekunde=049 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5011009634431435 pcm=9fee1fe3175ef152
+stueck=research sekunde=050 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5892958384010084 pcm=0d02f8157ad43039
+stueck=research sekunde=051 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5251854020848252 pcm=ba49518f7283e80c
+stueck=research sekunde=052 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.5024992043753116 pcm=c107b600a66ff017
+stueck=research sekunde=053 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=research spitze=0.4593570804129651 pcm=e12549d3e982cb16
+stueck=research sekunde=054 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.7867140377641778 pcm=1bbe332f29aa3b92
+stueck=research sekunde=055 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.9416710528078021 pcm=cb3b4117855f2a6e
+stueck=research sekunde=056 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.7875326708799945 pcm=ffb21c8c08d43f47
+stueck=research sekunde=057 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.9329376207154101 pcm=5e4b8b9c841c8858
+stueck=research sekunde=058 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.809624915761467 pcm=bd76ad153197615f
+stueck=research sekunde=059 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.8381868121794234 pcm=475b49620035c68f
+stueck=research sekunde=060 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.8887077062830275 pcm=68060a8a1bbe7934
+stueck=research sekunde=061 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.8615231194607743 pcm=3c9942e15a79b169
+stueck=research sekunde=062 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=research spitze=0.9573498390301185 pcm=ab0e61629f57b7ce
+stueck=research sekunde=063 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9742986954087667 pcm=6ad6dc11d09d60e6
+stueck=research sekunde=064 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9585174380550807 pcm=e107295ca5269948
+stueck=research sekunde=065 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8948328291543097 pcm=91a170c3309fb282
+stueck=research sekunde=066 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8562189018503628 pcm=ef75cf4436b5adbb
+stueck=research sekunde=067 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9040386342817075 pcm=a3e00ee1dfe60553
+stueck=research sekunde=068 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8577749634309343 pcm=92b7f74797a8522a
+stueck=research sekunde=069 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.903224785394211 pcm=8a9a5876cef77a66
+stueck=research sekunde=070 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9171364418591392 pcm=fc1863a0ae0bb65e
+stueck=research sekunde=071 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8871895455292893 pcm=3142406ee20b2209
+stueck=research sekunde=072 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9117676540519702 pcm=b278374a153bc788
+stueck=research sekunde=073 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.9136929380482526 pcm=48e41a605dc9a6e4
+stueck=research sekunde=074 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8894899519915194 pcm=6654cacd94b2229e
+stueck=research sekunde=075 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.951587595800452 pcm=2fcf38fcd2c0c701
+stueck=research sekunde=076 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.8349339590846768 pcm=7872d5b31c42c97e
+stueck=research sekunde=077 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.45985835023950483 pcm=fa90063f980ab23c
+stueck=research sekunde=078 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.5066581781796066 pcm=8cbf5f044c87f939
+stueck=research sekunde=079 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.35705244750807075 pcm=66386e4df7cd1830
+stueck=research sekunde=080 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4368640883664384 pcm=63f71ababab821f5
+stueck=research sekunde=081 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4369350190991379 pcm=12687b762d2c06dd
+stueck=research sekunde=082 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4293081293907005 pcm=13aeb1d8e9f0bd45
+stueck=research sekunde=083 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=research spitze=0.4335515299615369 pcm=472486205402bc26
+abschnitt stueck=command schleife=61 ausklang=12 sekunden=73 puffer=44100 lautstaerke=1.0
+stueck=command sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.45783142269556215 pcm=8a2b4feceb2360c1
+stueck=command sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4756333993867633 pcm=a9d69634a4b036d5
+stueck=command sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.45948390129530825 pcm=ba370bf7e7c13b7b
+stueck=command sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.5499568517628657 pcm=17d76729328d3354
+stueck=command sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4391916205943542 pcm=ed8c5bd4e4a9dec8
+stueck=command sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.5278361017555585 pcm=70756ad84d4ef7d2
+stueck=command sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4504880522830046 pcm=8dd80a8f46f9ff10
+stueck=command sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.5471758849588221 pcm=f78ec7209b243c32
+stueck=command sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.41019336466275774 pcm=1dd226d402c21e8f
+stueck=command sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4679554876267876 pcm=fb5c73ed383382ff
+stueck=command sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4312648776093318 pcm=87b427c46ab1ae7a
+stueck=command sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.3987352068244622 pcm=3a0720d26752c85a
+stueck=command sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4375852804376328 pcm=6bf721746ccff5bd
+stueck=command sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.46279106403732984 pcm=3b538d6aa44f0fbe
+stueck=command sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.45973889357991826 pcm=9c474fafee5fd4ad
+stueck=command sekunde=015 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=command spitze=0.4741013847287972 pcm=a14eec60d9afcee4
+stueck=command sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.43991090834133556 pcm=2ba26d5bd5ec011c
+stueck=command sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9606525266942121 pcm=c29561eb1c6515a9
+stueck=command sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.7687345634813192 pcm=fc3f75238d8cc9f4
+stueck=command sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8213549096928254 pcm=a668701253db52d7
+stueck=command sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8589698464070851 pcm=575b9d55ad5e0c1c
+stueck=command sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8250095898031686 pcm=813fd6097e9f4e6d
+stueck=command sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8876018871457079 pcm=e6b80bb3d0c2fc4a
+stueck=command sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8163959331056894 pcm=77e412f2262e6a49
+stueck=command sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8639472061517959 pcm=035759d301420dbc
+stueck=command sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8703257675645222 pcm=eeb6e4eb17770f9d
+stueck=command sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.7967839160562347 pcm=5a355451139a50e8
+stueck=command sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8888646167205305 pcm=94c34cde4e96e5af
+stueck=command sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9371235016659654 pcm=c214c2c8c1c9ace9
+stueck=command sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.894813822371159 pcm=96f06028594fefa5
+stueck=command sekunde=030 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9237643548801207 pcm=536730088751d8bb
+stueck=command sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.5042867497887092 pcm=2a834e1f8130a022
+stueck=command sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.5261863886422021 pcm=874d6fd07a29c111
+stueck=command sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.4822945098460896 pcm=21e6c7d15fd84a5b
+stueck=command sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.5271076210537274 pcm=f63ad79a9a9a1dc0
+stueck=command sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.49832580823388445 pcm=46c92324ca013ccd
+stueck=command sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.5874639324543737 pcm=cec378ad1f02208b
+stueck=command sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.5840802452365761 pcm=e3aa99fb32c5b55d
+stueck=command sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=command spitze=0.5798957666551727 pcm=d7188662ae769d33
+stueck=command sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.6360407744878303 pcm=284867ca62281213
+stueck=command sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.5183670227026124 pcm=fdec00dd9a4c6323
+stueck=command sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.6195834267634096 pcm=9d3a1c8e271eeaa6
+stueck=command sekunde=042 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.47784385262071183 pcm=3aa427481aa250f1
+stueck=command sekunde=043 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.5488834534702998 pcm=5ab3b8cd10b0eb0e
+stueck=command sekunde=044 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.6363322141689771 pcm=0f66867c9a9f1264
+stueck=command sekunde=045 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=command spitze=0.5834317380872454 pcm=07ff2b9fd5c14936
+stueck=command sekunde=046 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.8301905283973029 pcm=de400e6da7704a82
+stueck=command sekunde=047 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.8737140618022227 pcm=acdfd26bd5732b90
+stueck=command sekunde=048 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.9502267416432102 pcm=c21f664573e65525
+stueck=command sekunde=049 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.9492842918070457 pcm=c4ba41fcc056a70e
+stueck=command sekunde=050 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.9804947344843595 pcm=e9f31e1e542591ed
+stueck=command sekunde=051 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.9035967656115353 pcm=9d824c30afa88ed1
+stueck=command sekunde=052 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.9889148394744687 pcm=c19bf6eeefa8854d
+stueck=command sekunde=053 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=command spitze=0.9165212269348784 pcm=bbe8491ac4e17400
+stueck=command sekunde=054 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.891300784748418 pcm=cb3f2d15ec21a3a1
+stueck=command sekunde=055 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8477667679814972 pcm=47e4dc566b025c35
+stueck=command sekunde=056 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8734652443055961 pcm=02bb0a7c05a6acb5
+stueck=command sekunde=057 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9758650028998374 pcm=315a033c5caddbbf
+stueck=command sekunde=058 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8556312805724736 pcm=ef0a336ebd2bd389
+stueck=command sekunde=059 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9737115448933694 pcm=7e1534d08384c0f4
+stueck=command sekunde=060 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9506267131281283 pcm=406d1ed20553cce7
+stueck=command sekunde=061 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9296326576454309 pcm=22ed0e153fa806b9
+stueck=command sekunde=062 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8673473012255271 pcm=f5961c2a595270f7
+stueck=command sekunde=063 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.8467401490344318 pcm=be21ea3dd7254f64
+stueck=command sekunde=064 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.843127012052189 pcm=40dd4934b424736d
+stueck=command sekunde=065 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.9026702294332197 pcm=2c7b080b2d5fa1dc
+stueck=command sekunde=066 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.47991700850499336 pcm=8f285d8f81d58dfd
+stueck=command sekunde=067 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.5791682000217331 pcm=254560619ae64069
+stueck=command sekunde=068 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.2842390655168247 pcm=8b9ebc6a306bac9e
+stueck=command sekunde=069 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.2519338938898876 pcm=118c51ce7d6eef13
+stueck=command sekunde=070 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.36152905144697095 pcm=d44db646950ac0d6
+stueck=command sekunde=071 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.3278201673160834 pcm=0ecf880714b61840
+stueck=command sekunde=072 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=command spitze=0.2886984320882826 pcm=8d64f34ce49af79c
+abschnitt stueck=boss schleife=55 ausklang=12 sekunden=67 puffer=44100 lautstaerke=1.0
+stueck=boss sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.45802547379076336 pcm=4f430a2f31ee282b
+stueck=boss sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5047147109965618 pcm=af81976633c87655
+stueck=boss sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.4664804438939894 pcm=5b437ddb3bb227e7
+stueck=boss sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5116073235455314 pcm=90bc5ad15e02c0f4
+stueck=boss sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.4884496423028787 pcm=0a5b85de2b277916
+stueck=boss sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5927273521662085 pcm=34942cc1d40a9185
+stueck=boss sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5231562428733009 pcm=c4c7e0e1609aa2f6
+stueck=boss sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5451356504702969 pcm=f1fc59d432182bb0
+stueck=boss sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5822781761179013 pcm=728b8f2860e945e7
+stueck=boss sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.51944466950148 pcm=a67a0dc83880452f
+stueck=boss sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5682005527693906 pcm=a34f05a4efec536a
+stueck=boss sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.5483414682048104 pcm=f6282a9873502c05
+stueck=boss sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.45064034267998304 pcm=09543e8ba62e5f24
+stueck=boss sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.48276091083060885 pcm=d93c62f2b878378d
+stueck=boss sekunde=014 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.41928342710226124 pcm=b636bc45bb584df5
+stueck=boss sekunde=015 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7222088716651177 pcm=b1b6477902d07485
+stueck=boss sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7117450196778101 pcm=d373ade8f72a2675
+stueck=boss sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7597381557713289 pcm=c914486d5052dcbf
+stueck=boss sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7168792840164319 pcm=0dde9a5f936b61ce
+stueck=boss sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7009504485760171 pcm=58376e5424d9d73a
+stueck=boss sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.8160475262799276 pcm=7db2d6a4392fe8f6
+stueck=boss sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7698230749910946 pcm=513cbe84ac340474
+stueck=boss sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.8146221196337929 pcm=8feb27fe9a6a1725
+stueck=boss sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.8544695589160889 pcm=74fab8a11d534e2f
+stueck=boss sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.6713051147124874 pcm=d14b33a4172bf363
+stueck=boss sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.9644727353308123 pcm=2152cd2d4d39ded0
+stueck=boss sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.6290340960274019 pcm=499cea73727404c8
+stueck=boss sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.8201869535484237 pcm=91f2bc2f04030310
+stueck=boss sekunde=028 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.47673985623962734 pcm=6da41ffbbeca83ad
+stueck=boss sekunde=029 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.5035824915150584 pcm=536e278d4be42558
+stueck=boss sekunde=030 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.4891474834558439 pcm=5e9d0b7ea44785d3
+stueck=boss sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.44698894710185416 pcm=570e18b6c35ecf53
+stueck=boss sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.3873459816638258 pcm=7ae6c2e04a7e3397
+stueck=boss sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.44342407413524726 pcm=bbdf1b5b75d7f2c9
+stueck=boss sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=boss spitze=0.476427118129449 pcm=c6ea28e2bd318e5e
+stueck=boss sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.4149286144677564 pcm=eab0cd7fd4f33a84
+stueck=boss sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.4246293078057619 pcm=61c01df6bbc7cb56
+stueck=boss sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.4669367234944361 pcm=945952fd9428d6fd
+stueck=boss sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.46269751232335193 pcm=a46395417f9bf8e7
+stueck=boss sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.3728168600869163 pcm=3bef2b648b318ac0
+stueck=boss sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.49962253338521945 pcm=c794c355a2b74115
+stueck=boss sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=boss spitze=0.4569015725433071 pcm=e072ba74ba7f394e
+stueck=boss sekunde=042 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.6379161362842368 pcm=30977a5049b390ec
+stueck=boss sekunde=043 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.8126825047288394 pcm=cba029f3c072c5c7
+stueck=boss sekunde=044 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.8706519897976759 pcm=c4925dc9e066c264
+stueck=boss sekunde=045 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.775794617452224 pcm=a80a5edfe872ef4f
+stueck=boss sekunde=046 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.8324563495632494 pcm=f12430187f24543a
+stueck=boss sekunde=047 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.7945160313052987 pcm=80b0da733ab1a091
+stueck=boss sekunde=048 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=boss spitze=0.8634350353025358 pcm=70945eb575f7fcba
+stueck=boss sekunde=049 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.848609343207556 pcm=5167a8de3b0db93e
+stueck=boss sekunde=050 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.940110742109601 pcm=0f6ff1669c03a200
+stueck=boss sekunde=051 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.6747267416024927 pcm=d6bee1e8adc38262
+stueck=boss sekunde=052 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.9595430589169907 pcm=0c28248026d20f24
+stueck=boss sekunde=053 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.8313180565810923 pcm=e45d9b484c55d8b4
+stueck=boss sekunde=054 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.9141622264940714 pcm=d8ff7682b34b5cd8
+stueck=boss sekunde=055 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7655956039522059 pcm=1bec16f23358d423
+stueck=boss sekunde=056 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.7975552184429319 pcm=af4a0e6fa2269b2e
+stueck=boss sekunde=057 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.8204813033865098 pcm=2029bc9771b51ede
+stueck=boss sekunde=058 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.6928233726707804 pcm=79efe01f8a18fc92
+stueck=boss sekunde=059 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.6598679653751282 pcm=ef035d57a542ee94
+stueck=boss sekunde=060 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.4048941447747516 pcm=894c76067fecb521
+stueck=boss sekunde=061 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.361844221421559 pcm=e9c96c5ee78cce1a
+stueck=boss sekunde=062 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.3037782495778267 pcm=45ff6087fec18768
+stueck=boss sekunde=063 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.28459231466125684 pcm=99c0225c80a15811
+stueck=boss sekunde=064 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.32021143354842724 pcm=2e06d61e397d2539
+stueck=boss sekunde=065 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.36981628938185557 pcm=61c9bdc1abb86bc4
+stueck=boss sekunde=066 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=boss spitze=0.35369068517571695 pcm=70a293288a491412
+abschnitt stueck=lotse schleife=61 ausklang=12 sekunden=73 puffer=44100 lautstaerke=1.0
+stueck=lotse sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.589617395912662 pcm=e9227f5134103027
+stueck=lotse sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5775849466601367 pcm=72445f1358d3bd06
+stueck=lotse sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6831245901339513 pcm=cd4fa5a3654c8e94
+stueck=lotse sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5000986289209611 pcm=869509015dfdf111
+stueck=lotse sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5889789117048116 pcm=cbc3a4b8f4e05e53
+stueck=lotse sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.557272797674369 pcm=f8b0f65582a5d0b8
+stueck=lotse sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.661785811694175 pcm=8157ada97eac710c
+stueck=lotse sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6429231871110639 pcm=7a449ec5bb39a080
+stueck=lotse sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6035358184308489 pcm=314b5fe0e34632a9
+stueck=lotse sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5665009387907476 pcm=c8eb9ff362f39807
+stueck=lotse sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6908137191631839 pcm=9e4879f3c9d80ab2
+stueck=lotse sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6130774907312728 pcm=e41ff14ac1bae36a
+stueck=lotse sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5773781690595496 pcm=1d736f580c9ccf0a
+stueck=lotse sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5597994448460035 pcm=69217359319cc707
+stueck=lotse sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7111755434101201 pcm=af702e8ba5afb44e
+stueck=lotse sekunde=015 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5813353751631647 pcm=e66929fc908f39fb
+stueck=lotse sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5988369968805907 pcm=11e34d09fb1918d7
+stueck=lotse sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6668298347915714 pcm=6883794776218158
+stueck=lotse sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8309310764895073 pcm=5f7c4779cfc9bf68
+stueck=lotse sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7662878621464185 pcm=98b3eca85b25a38d
+stueck=lotse sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7748272744737384 pcm=75dbaaf09ce29f71
+stueck=lotse sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7419037467946568 pcm=468b6995edd158cc
+stueck=lotse sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8174666661752494 pcm=5628bca3d8fdbedb
+stueck=lotse sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7738661929856747 pcm=977a7e88698f46af
+stueck=lotse sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7072061369248196 pcm=47e4fbe3b94fec7c
+stueck=lotse sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7937790659560182 pcm=5afab2db52b9f139
+stueck=lotse sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8114737642663514 pcm=db90e3e074adcf4d
+stueck=lotse sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7410887744962789 pcm=5c08f07e821b6653
+stueck=lotse sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8354243992815439 pcm=bb7b8a32b30d58c3
+stueck=lotse sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8175960577834098 pcm=775ba5e868c4e0dd
+stueck=lotse sekunde=030 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8154888764555319 pcm=0ef28c2b5a492b51
+stueck=lotse sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.6143258857195529 pcm=0d713af78db85956
+stueck=lotse sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.4428271275178073 pcm=3cfbae15892303bc
+stueck=lotse sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.5472824675275008 pcm=8c645b1688a38557
+stueck=lotse sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.4755177953304779 pcm=6bc6cd4cc9d7175b
+stueck=lotse sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.47901468648637835 pcm=73a7420b4b75a5bc
+stueck=lotse sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.4643994873100264 pcm=8f84a490c7c39b22
+stueck=lotse sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.4411101787702166 pcm=82c8db5ff5041ebf
+stueck=lotse sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=lotse spitze=0.4560793003758789 pcm=f5aabf59a5e98b1c
+stueck=lotse sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.48674972638675135 pcm=03ef5d0a774e583c
+stueck=lotse sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.4665166772117865 pcm=68968ebb9e4ce127
+stueck=lotse sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.43841648522502663 pcm=17ebc6bbc6224be6
+stueck=lotse sekunde=042 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.43838778789215255 pcm=93dee68fd364528e
+stueck=lotse sekunde=043 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.49536804110672666 pcm=cbf60fd09c409fa5
+stueck=lotse sekunde=044 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.5154365949162122 pcm=68649302f0a39d96
+stueck=lotse sekunde=045 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=lotse spitze=0.48468239253549117 pcm=c5a0fa9c2b6270ce
+stueck=lotse sekunde=046 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.7911746180775049 pcm=0620431c572df004
+stueck=lotse sekunde=047 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.8408544027129893 pcm=4ebe7019adc31fbc
+stueck=lotse sekunde=048 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.8435393593543671 pcm=7aa0b1e76bdf9151
+stueck=lotse sekunde=049 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.8570185594422202 pcm=5a224a11374bc31e
+stueck=lotse sekunde=050 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.8789236809160411 pcm=da5d6d909b73be01
+stueck=lotse sekunde=051 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.9258838234582515 pcm=b288382f3e0dc7d3
+stueck=lotse sekunde=052 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.8909768220754227 pcm=d39b1491d0648641
+stueck=lotse sekunde=053 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=lotse spitze=0.8564413494756877 pcm=a862d7a85c312864
+stueck=lotse sekunde=054 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8113575364110004 pcm=cc46ac8bbc6c214f
+stueck=lotse sekunde=055 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8573466548572108 pcm=b3cd2ff962b0f518
+stueck=lotse sekunde=056 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.9858694692992235 pcm=f1c568e17a167122
+stueck=lotse sekunde=057 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.9005291461083673 pcm=6b13f40aaff8e8a0
+stueck=lotse sekunde=058 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8382886692703744 pcm=0dae92ec1616efab
+stueck=lotse sekunde=059 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8199033091418174 pcm=8b9f5efb6fd4afaa
+stueck=lotse sekunde=060 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8268897939825762 pcm=82c774f5ca21b87d
+stueck=lotse sekunde=061 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8239831615306763 pcm=45b945a27b960b89
+stueck=lotse sekunde=062 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7970242026429126 pcm=b57eb174d4092b43
+stueck=lotse sekunde=063 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.7546266129781939 pcm=bf51352fbaa4a111
+stueck=lotse sekunde=064 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.813787862557899 pcm=1c91d1c0976a6f18
+stueck=lotse sekunde=065 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.8433987630413178 pcm=0b518a09ce0d47cd
+stueck=lotse sekunde=066 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.6366397548454547 pcm=03895a9c2e5c6d79
+stueck=lotse sekunde=067 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5333568244438092 pcm=6952d61485faf651
+stueck=lotse sekunde=068 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.4786896660916514 pcm=266d7daa84b633fb
+stueck=lotse sekunde=069 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5063983665360166 pcm=716f3074d9f509de
+stueck=lotse sekunde=070 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.5203798174502808 pcm=18ab06986200b413
+stueck=lotse sekunde=071 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.4341419617961516 pcm=bff67c728ca6df63
+stueck=lotse sekunde=072 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=lotse spitze=0.4911315723225876 pcm=17d7fa84440824cd
+abschnitt stueck=empress schleife=50 ausklang=12 sekunden=62 puffer=44100 lautstaerke=1.0
+stueck=empress sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.4359136516126932 pcm=11e7454459e61916
+stueck=empress sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.4810385835807946 pcm=64cc2d921bfd4c7b
+stueck=empress sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5174177789277868 pcm=848337dd04abc326
+stueck=empress sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.47287854812914537 pcm=38152d91dafc64f0
+stueck=empress sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5098582221868159 pcm=2263185eb833dbed
+stueck=empress sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5384744926421754 pcm=f374730825bd2a5d
+stueck=empress sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.49564702514361536 pcm=d051b9f47ffce393
+stueck=empress sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5510267992036966 pcm=275043f1ec1848ee
+stueck=empress sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5106441982931408 pcm=67341b7c9c530c7d
+stueck=empress sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.4591059830442981 pcm=27c5aaac2200b3a2
+stueck=empress sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.45094806360346124 pcm=7a8700a8e05b5d66
+stueck=empress sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.4203211459973277 pcm=d7cf5556ea5f1d9d
+stueck=empress sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5080701245398156 pcm=30ba103d72b741eb
+stueck=empress sekunde=013 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5072192695149818 pcm=175bbf43dfead06d
+stueck=empress sekunde=014 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7007240926843465 pcm=4180ef1711e17247
+stueck=empress sekunde=015 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.6986174719905006 pcm=9b06dbf119ee0564
+stueck=empress sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7245191313022187 pcm=0480c20517e5ea9c
+stueck=empress sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7952405104175158 pcm=9e319390cf88c428
+stueck=empress sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7515713252508182 pcm=b00be8788d09bdac
+stueck=empress sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7232560449005923 pcm=34c5d07325678f08
+stueck=empress sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7310230784052858 pcm=1d0cda431fee0bd1
+stueck=empress sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7393966335474901 pcm=2b78f238bb108609
+stueck=empress sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7182932156844859 pcm=292f2ce95e3a644f
+stueck=empress sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.658378615383763 pcm=7927bf86c0540b14
+stueck=empress sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7614163897444929 pcm=636af7e3088d0856
+stueck=empress sekunde=025 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.6621815198424074 pcm=dd7a649408640369
+stueck=empress sekunde=026 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.4089735530432619 pcm=b5f08f9739d21867
+stueck=empress sekunde=027 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.46305606009954337 pcm=358b7ce07ea700e8
+stueck=empress sekunde=028 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.41283622186463803 pcm=8b194f7889b37b74
+stueck=empress sekunde=029 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.39821189117240635 pcm=8a704af79da54f84
+stueck=empress sekunde=030 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.5250318484808312 pcm=07d8d47e60eacd6c
+stueck=empress sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=empress spitze=0.4520768521751619 pcm=cb0d1b88302df8a4
+stueck=empress sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=empress spitze=0.4779988833699803 pcm=db0c29557006deba
+stueck=empress sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=empress spitze=0.4754653564289362 pcm=34dfe85a4b95eb52
+stueck=empress sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=empress spitze=0.44935744985226284 pcm=fe3bfc62ea9b8153
+stueck=empress sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=empress spitze=0.5169867744961026 pcm=2ab7b50a92ea4d75
+stueck=empress sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=empress spitze=0.590884441587229 pcm=7008c23d291fc452
+stueck=empress sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=empress spitze=0.45224810931762083 pcm=460080d53727b98d
+stueck=empress sekunde=038 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=empress spitze=0.768755755989522 pcm=34e5b0dfaaac6028
+stueck=empress sekunde=039 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=empress spitze=0.8374502470812374 pcm=296a9371c5519ea0
+stueck=empress sekunde=040 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=empress spitze=0.8724551432015429 pcm=99c8b62b03154b17
+stueck=empress sekunde=041 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=empress spitze=0.9378224988196113 pcm=707035c049011d2b
+stueck=empress sekunde=042 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=empress spitze=0.846662156158277 pcm=4083edee41fb7d6e
+stueck=empress sekunde=043 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=empress spitze=0.9095538354823208 pcm=19f3daa6b42ed685
+stueck=empress sekunde=044 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.8738083466071046 pcm=f48f0da0482d9c83
+stueck=empress sekunde=045 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.8579466910742255 pcm=565034b8b8206d19
+stueck=empress sekunde=046 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.9635592993050909 pcm=c8a76c88778d48af
+stueck=empress sekunde=047 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.7449820680621213 pcm=3ae74fa8948f54bd
+stueck=empress sekunde=048 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.8879303216295067 pcm=cb05220092e39847
+stueck=empress sekunde=049 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.796409142194671 pcm=37f33f0718179b91
+stueck=empress sekunde=050 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.8374518218422695 pcm=f7c2fd5a0aea32af
+stueck=empress sekunde=051 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.8619524146312164 pcm=050ec7d7e82037ad
+stueck=empress sekunde=052 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.6776481373204672 pcm=ff9e7bc62ea8af00
+stueck=empress sekunde=053 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.5431877180450582 pcm=ee1a1a812840276e
+stueck=empress sekunde=054 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.467629812351567 pcm=0e268ea8b189269e
+stueck=empress sekunde=055 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.4853241246849982 pcm=13f7a710993bbe1a
+stueck=empress sekunde=056 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.4000698029433932 pcm=d7413360a8be0d07
+stueck=empress sekunde=057 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.3599546270185628 pcm=fe960594247e6c7f
+stueck=empress sekunde=058 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.31690744892195516 pcm=53676cd0b74f8405
+stueck=empress sekunde=059 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.3929373949945572 pcm=65dc6dff73f4658e
+stueck=empress sekunde=060 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.3808244883165967 pcm=6d8f7ad367ae2207
+stueck=empress sekunde=061 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=empress spitze=0.3789680789017775 pcm=3bd916b0111eb895
+abschnitt stueck=abyss schleife=45 ausklang=12 sekunden=57 puffer=44100 lautstaerke=1.0
+stueck=abyss sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4948355302262846 pcm=a20f464947cf2a4f
+stueck=abyss sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.45067929544396473 pcm=7736d5d8ab8962e5
+stueck=abyss sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4952347366296613 pcm=532d0fa421914a5c
+stueck=abyss sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.5056182446322841 pcm=8a45bd7f7ddd2dc1
+stueck=abyss sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.505436009190515 pcm=bbe642b341d4d6ae
+stueck=abyss sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4463897904595329 pcm=53c18619247b8a45
+stueck=abyss sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.5130526559501857 pcm=84fee3aaf56e258d
+stueck=abyss sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.45048340579214413 pcm=7f25de3f9898a619
+stueck=abyss sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4050082153227837 pcm=472f78a5ce20c2ba
+stueck=abyss sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.5001783425915367 pcm=a31af09a51928244
+stueck=abyss sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.45095444098217785 pcm=d523bbda0a66ba39
+stueck=abyss sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.48022031517581715 pcm=30e73d16de1ecce9
+stueck=abyss sekunde=012 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4995229777662312 pcm=90caf1482a7bf6cd
+stueck=abyss sekunde=013 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.5632328740285434 pcm=14c8b70ce8547a08
+stueck=abyss sekunde=014 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7409200052082943 pcm=7e2eacecd2222b69
+stueck=abyss sekunde=015 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.5899037288945309 pcm=95456dd3bb1e8c4f
+stueck=abyss sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7212433803429886 pcm=a9f645acbbdc594d
+stueck=abyss sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.6505100827605024 pcm=c64eb822dbc07282
+stueck=abyss sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7192281211542882 pcm=1d2db60e8de8c947
+stueck=abyss sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.6960174592068428 pcm=46c8d6a68440f5c9
+stueck=abyss sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.6562876264712503 pcm=ecd1e2b583f37567
+stueck=abyss sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.6316104127509826 pcm=497842e86a2b8a28
+stueck=abyss sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.688085043855927 pcm=b47eed00b2375ceb
+stueck=abyss sekunde=023 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=abyss spitze=0.6222103471857765 pcm=1b7c80bc7f99385e
+stueck=abyss sekunde=024 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=abyss spitze=0.45127494611973673 pcm=23ca7b8c69e80680
+stueck=abyss sekunde=025 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=abyss spitze=0.43359956188080706 pcm=59d5de7aa714cf21
+stueck=abyss sekunde=026 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=abyss spitze=0.4628935176549825 pcm=51c817a3ae240ffc
+stueck=abyss sekunde=027 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=abyss spitze=0.4535299743493219 pcm=fc78eee59fbe263d
+stueck=abyss sekunde=028 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=abyss spitze=0.4887205270486617 pcm=6299079e99a2022f
+stueck=abyss sekunde=029 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=abyss spitze=0.5030956053489143 pcm=708a1df566ad4e8b
+stueck=abyss sekunde=030 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=abyss spitze=0.48602167395814455 pcm=3a5f8b2d49ce30e4
+stueck=abyss sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=abyss spitze=0.42100562897563454 pcm=a45e645579a82d36
+stueck=abyss sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=abyss spitze=0.4813035826213382 pcm=d076bf7d5da3167b
+stueck=abyss sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=abyss spitze=0.5120560959586115 pcm=7b069cce15585ec3
+stueck=abyss sekunde=034 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=abyss spitze=0.8719118095445106 pcm=4280a65a306ddda7
+stueck=abyss sekunde=035 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=abyss spitze=0.8731189252558641 pcm=3cd5491e00be22be
+stueck=abyss sekunde=036 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=abyss spitze=0.8837011178929931 pcm=e1efc53789e2a378
+stueck=abyss sekunde=037 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=abyss spitze=0.8411572555538676 pcm=93ceaeb80de5cc51
+stueck=abyss sekunde=038 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=abyss spitze=0.7601633335413351 pcm=34a458b04e7c5ed7
+stueck=abyss sekunde=039 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=abyss spitze=0.8803625455807447 pcm=060464968168dc84
+stueck=abyss sekunde=040 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7678639639062582 pcm=4ba11d4e7b676206
+stueck=abyss sekunde=041 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.9440710478224543 pcm=8bb1f251a6d1fcdb
+stueck=abyss sekunde=042 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.9534344129024379 pcm=4e1eb565a398bb39
+stueck=abyss sekunde=043 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.8119560181046764 pcm=b4ae9deb7afea170
+stueck=abyss sekunde=044 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7739613836884863 pcm=8ea0fa3f8953c342
+stueck=abyss sekunde=045 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7703066186543925 pcm=6f6457012011879b
+stueck=abyss sekunde=046 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.6971246413895429 pcm=a37d9148178cdb51
+stueck=abyss sekunde=047 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.7621376620470007 pcm=4e8b1ab522473ece
+stueck=abyss sekunde=048 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.6627145203468469 pcm=770f13bb2c2e1f0d
+stueck=abyss sekunde=049 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4163003576295022 pcm=96d1114852c1b647
+stueck=abyss sekunde=050 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.4397143542577326 pcm=e5c746d32493f5de
+stueck=abyss sekunde=051 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.30812906180329364 pcm=76e2a24ae9348bf5
+stueck=abyss sekunde=052 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.28028509250730965 pcm=d88bdf59f1908ab5
+stueck=abyss sekunde=053 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.31257879452750353 pcm=9fe24cac6c1308e0
+stueck=abyss sekunde=054 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.355147110825351 pcm=5e7706cb302926b3
+stueck=abyss sekunde=055 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.31392066933181234 pcm=934453028e06f020
+stueck=abyss sekunde=056 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=abyss spitze=0.33042918372144453 pcm=a3034ac1518e81b1
+abschnitt stueck=haven schleife=51 ausklang=12 sekunden=63 puffer=44100 lautstaerke=1.0
+stueck=haven sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9424762350164371 pcm=bb77a87736e73aee
+stueck=haven sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6531496939366458 pcm=e0b1435d47b901ed
+stueck=haven sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.7227942583195877 pcm=fd7d9dc468e7c8f2
+stueck=haven sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9811660858375211 pcm=3015a90cd02999fd
+stueck=haven sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6676138940843428 pcm=cebd1a27988a5c30
+stueck=haven sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.7244721750589875 pcm=e3644d43c61ed839
+stueck=haven sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.8698232476293404 pcm=6b7711c6df549822
+stueck=haven sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6541632309336614 pcm=d596a42ff70a0530
+stueck=haven sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6593837219129123 pcm=07e7c808bb1829e6
+stueck=haven sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.8664691029921966 pcm=593c1ca376aa8eab
+stueck=haven sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6768067756229615 pcm=5b655078b5f40ff2
+stueck=haven sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6115703247981019 pcm=a427e11f6e0ede00
+stueck=haven sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9153223919624773 pcm=c44b25f968d1542c
+stueck=haven sekunde=013 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.608842716245584 pcm=69bd636b629953c6
+stueck=haven sekunde=014 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.65124250769854 pcm=fe05c6802f878c3b
+stueck=haven sekunde=015 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.8500086776071705 pcm=05d93b29b9d3dca5
+stueck=haven sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6748602307241517 pcm=28f97a53774bd1eb
+stueck=haven sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6456724133893353 pcm=cf96a29c6839bb6b
+stueck=haven sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9729560818032835 pcm=1af5604325369ab1
+stueck=haven sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.7267829780599431 pcm=0c9a8934a7d648e5
+stueck=haven sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6041904335377635 pcm=1e3e6eda7dce4f3f
+stueck=haven sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.5877237456394311 pcm=6c4bbba75cfd257e
+stueck=haven sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.8922945562622123 pcm=af0bff56fe383c96
+stueck=haven sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.5651943509405787 pcm=4f82db3bd9b386e8
+stueck=haven sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.5314827722373269 pcm=b57d9553756bfb0f
+stueck=haven sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9151896362291521 pcm=6d8e99ac91d1dd23
+stueck=haven sekunde=026 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=haven spitze=0.5144722645278769 pcm=d9705a6e1a734a58
+stueck=haven sekunde=027 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=haven spitze=0.38391958727057923 pcm=c6b6ba73510012bb
+stueck=haven sekunde=028 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=haven spitze=0.6123390581849355 pcm=6c809ec3c4d55a1d
+stueck=haven sekunde=029 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=haven spitze=0.4495087885848011 pcm=9637aabc752a313a
+stueck=haven sekunde=030 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=haven spitze=0.42066051224698636 pcm=fd94f1dd68e54e5e
+stueck=haven sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=haven spitze=0.6538692221635114 pcm=7b1b40b48d9dae01
+stueck=haven sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.4215135635729234 pcm=3a0e1d2d8c8351b7
+stueck=haven sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.4085026433659145 pcm=521484ae83964aa2
+stueck=haven sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.6403483350992458 pcm=28c786e22522b1c4
+stueck=haven sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.45807958267787713 pcm=bf9721bdff3bf177
+stueck=haven sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.410013902651744 pcm=64d683809cfe71c9
+stueck=haven sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.5819957448339628 pcm=bd872c1d22137cf3
+stueck=haven sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=haven spitze=0.46992742811024935 pcm=572cc9fcc3a6009a
+stueck=haven sekunde=039 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=haven spitze=0.9408044570559346 pcm=d8b9feff31416e65
+stueck=haven sekunde=040 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=haven spitze=0.5731490534198268 pcm=6ecd766ce06dc5c1
+stueck=haven sekunde=041 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=haven spitze=0.6554902409294037 pcm=884f07cb2f6e7aa1
+stueck=haven sekunde=042 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=haven spitze=0.8012028912985901 pcm=05d034a31bea6ef6
+stueck=haven sekunde=043 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=haven spitze=0.6487508873298183 pcm=47d2b9d66fbb30b4
+stueck=haven sekunde=044 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=haven spitze=0.5882527692437102 pcm=1b8c5c807ba6bfaa
+stueck=haven sekunde=045 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9400411695468035 pcm=7fdc1d6ddf0606b2
+stueck=haven sekunde=046 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6204335221482814 pcm=0b4abf83b6edf95e
+stueck=haven sekunde=047 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9645032255674323 pcm=31c61a3040f80760
+stueck=haven sekunde=048 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.7374993980380105 pcm=b25a3066e131cbae
+stueck=haven sekunde=049 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.5782445200613028 pcm=7d7a16febd879789
+stueck=haven sekunde=050 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.7565177217279028 pcm=bff11e0b1707871d
+stueck=haven sekunde=051 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.939379034259775 pcm=63bc61a9f1be3210
+stueck=haven sekunde=052 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.8371332862190328 pcm=d565e6f565f0ca59
+stueck=haven sekunde=053 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.7142705369594325 pcm=31156ee253196358
+stueck=haven sekunde=054 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.8840808214626096 pcm=67e02b03389f53ad
+stueck=haven sekunde=055 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6314896554316185 pcm=0ae2aa0f1fc75c75
+stueck=haven sekunde=056 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.5941323760092216 pcm=2ec3df6c79594922
+stueck=haven sekunde=057 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9291027569395662 pcm=de92f5a1e6a4fbbe
+stueck=haven sekunde=058 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6650787778462715 pcm=c48c045330e4d280
+stueck=haven sekunde=059 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6163736319360675 pcm=bfab1fc1a952901e
+stueck=haven sekunde=060 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.9967215361891724 pcm=944f533ea44ef93d
+stueck=haven sekunde=061 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6296195059937362 pcm=95a66caa46212413
+stueck=haven sekunde=062 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=haven spitze=0.6194105372938322 pcm=34f3b52f66067d1f
+abschnitt stueck=ending schleife=60 ausklang=12 sekunden=72 puffer=44100 lautstaerke=1.0
+stueck=ending sekunde=000 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4489694922546374 pcm=60c0cfcbdfa3b319
+stueck=ending sekunde=001 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.48189601526688614 pcm=ad6b6309dec04358
+stueck=ending sekunde=002 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4368864897276228 pcm=807df5f326f515c3
+stueck=ending sekunde=003 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5255333719939606 pcm=a4ae369825d8dacc
+stueck=ending sekunde=004 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4354070322238343 pcm=20f7e8c8fe250d01
+stueck=ending sekunde=005 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4307639274649615 pcm=f11337d541963be3
+stueck=ending sekunde=006 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.428289302414498 pcm=796280bb7551cf85
+stueck=ending sekunde=007 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.49207872113525003 pcm=4bee037ea3c8be49
+stueck=ending sekunde=008 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4208517116073973 pcm=ac3fa78a64e4709f
+stueck=ending sekunde=009 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.39357069333944206 pcm=532f992071e7f364
+stueck=ending sekunde=010 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4735072361124005 pcm=581b894ec565322c
+stueck=ending sekunde=011 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5335226525077037 pcm=39ae0ced10c5152c
+stueck=ending sekunde=012 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4669810520995842 pcm=f859c699b5785af7
+stueck=ending sekunde=013 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5172605059585366 pcm=00d0a1711a002282
+stueck=ending sekunde=014 intensitaet=0.3 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.47497782456689236 pcm=d1734a0423003f52
+stueck=ending sekunde=015 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5168628811541566 pcm=32240c6af7d7a81e
+stueck=ending sekunde=016 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.45483932709260766 pcm=8dda23b3b3421b5b
+stueck=ending sekunde=017 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5004360103771346 pcm=41d4b31b0de8a014
+stueck=ending sekunde=018 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4859074542196758 pcm=eb70d4633a061eb2
+stueck=ending sekunde=019 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.6350192759473497 pcm=896ee0d112f9d540
+stueck=ending sekunde=020 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8541384398318291 pcm=8ec6a32b4b0f30b9
+stueck=ending sekunde=021 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.9423193295746334 pcm=44430decc8b8c32b
+stueck=ending sekunde=022 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.858337428953364 pcm=ecff765afe6d202a
+stueck=ending sekunde=023 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8503237476964802 pcm=6bd54225b15c7e2c
+stueck=ending sekunde=024 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.9459253804237772 pcm=9a789c3051837826
+stueck=ending sekunde=025 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8750340260841782 pcm=7b6d7b52355b981a
+stueck=ending sekunde=026 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8837828669948756 pcm=a0a7e7f915f1e724
+stueck=ending sekunde=027 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8609469270529424 pcm=405c579de194504d
+stueck=ending sekunde=028 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8417474110482083 pcm=6a4e52df0c8b7274
+stueck=ending sekunde=029 intensitaet=0.55 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.9076953436278137 pcm=568e18b2a9f386de
+stueck=ending sekunde=030 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.8257430264619348 pcm=a7f4fed053046742
+stueck=ending sekunde=031 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.5623003655317217 pcm=08288eba317e646f
+stueck=ending sekunde=032 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.5126927909989565 pcm=eb5724b0603007b4
+stueck=ending sekunde=033 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.49464869073493833 pcm=f7a329966253f94b
+stueck=ending sekunde=034 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.5851182966838319 pcm=13e7bc00bd5dd61e
+stueck=ending sekunde=035 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.6182706873439037 pcm=c297514eed032030
+stueck=ending sekunde=036 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.563228676340123 pcm=c9096055624418da
+stueck=ending sekunde=037 intensitaet=1.0 daempfung=0.8 tempo=1.0 spielt=ending spitze=0.5718745512308319 pcm=975050d80430d2f0
+stueck=ending sekunde=038 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.5776663428683231 pcm=6c0be84ae74c04f9
+stueck=ending sekunde=039 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.6892703562866561 pcm=37d38bacbcf1ab9a
+stueck=ending sekunde=040 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.5703075177969228 pcm=4a6feb26250748de
+stueck=ending sekunde=041 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.5493204519444461 pcm=c90cfc87c96771a4
+stueck=ending sekunde=042 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.5855517451960183 pcm=794b6e505e7e7092
+stueck=ending sekunde=043 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.6224428609215428 pcm=13678f5cf8bb3fe2
+stueck=ending sekunde=044 intensitaet=1.0 daempfung=0.8 tempo=1.2 spielt=ending spitze=0.6920277001720536 pcm=749880c68ee0a38f
+stueck=ending sekunde=045 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.8948836032617459 pcm=bf767b2033d194b2
+stueck=ending sekunde=046 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.928404675474542 pcm=cb62cd7fad2dde21
+stueck=ending sekunde=047 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.9235740398330144 pcm=c7e6409f41d2688f
+stueck=ending sekunde=048 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.9778849177620047 pcm=4d5dae32fe0d1289
+stueck=ending sekunde=049 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.949011159764547 pcm=cf77b51fd5e79bd1
+stueck=ending sekunde=050 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.8998396302298218 pcm=7afe3b4438705db5
+stueck=ending sekunde=051 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.9594674745151002 pcm=0ebd5d400e82e61d
+stueck=ending sekunde=052 intensitaet=1.0 daempfung=0.0 tempo=1.2 spielt=ending spitze=0.8504188368409202 pcm=2aa2e2e909133e19
+stueck=ending sekunde=053 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8993717012613267 pcm=43c35eb93b3932b0
+stueck=ending sekunde=054 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8581056962713551 pcm=447a34dc0d08a4c1
+stueck=ending sekunde=055 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.8879720414118107 pcm=1f26d13d826563dd
+stueck=ending sekunde=056 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.7608437231491793 pcm=7f3a495d1fcf1453
+stueck=ending sekunde=057 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.673304212436375 pcm=6fd3f9c0beb80fbf
+stueck=ending sekunde=058 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4928662787812869 pcm=e1f0054661f70110
+stueck=ending sekunde=059 intensitaet=1.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4670158454995021 pcm=5e3b6e7e15ee9d96
+stueck=ending sekunde=060 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.42104499629753245 pcm=695ebbb9c757767d
+stueck=ending sekunde=061 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4145180177628662 pcm=bca9fe810bf3579d
+stueck=ending sekunde=062 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.44957626257036365 pcm=f29fd96d3b212c01
+stueck=ending sekunde=063 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4252341219489446 pcm=a6435cf7f4c7d223
+stueck=ending sekunde=064 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.45753364339202357 pcm=7a898bf8a1c38913
+stueck=ending sekunde=065 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4414286412672468 pcm=849fe397b8cdc727
+stueck=ending sekunde=066 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.4633747082693172 pcm=4d463365537676e0
+stueck=ending sekunde=067 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.48902596189847636 pcm=d01085c5bba2fa80
+stueck=ending sekunde=068 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5039749159465118 pcm=e2b1d8d105ea8569
+stueck=ending sekunde=069 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.49318325980867045 pcm=d29f479d1c7dfe8f
+stueck=ending sekunde=070 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5343814945813425 pcm=c6c689c69e44a8fa
+stueck=ending sekunde=071 intensitaet=0.0 daempfung=0.0 tempo=1.0 spielt=ending spitze=0.5240660274069328 pcm=445e88637d04494d
+abschnitt ohne stueck: unbekannte Kennung vor dem ersten Aufruf
+szene=ohne-stueck schritt=00 puffer=512 aufrufe=43 wechsel: lautstaerke=1.0 stueck=gibt-es-nicht spielt=- spitze=0.0 pcm=996ccaaffde70b40
+szene=ohne-stueck schritt=01 puffer=512 aufrufe=43 wechsel: klang=hit:0.7:ja spielt=- spitze=0.473410040140152 pcm=9ed41fe9abd3f16c
+szene=ohne-stueck schritt=02 puffer=512 aufrufe=86 wechsel: stueck=hold spielt=hold spitze=0.7581120520030391 pcm=22f8ee2b52c19000
+abschnitt ueberblendung: Stueckwechsel mit der Pufferlaenge der Tonausgabe
+szene=ueberblendung schritt=00 puffer=512 aufrufe=172 wechsel: lautstaerke=0.8 intensitaet=1.0 tempo=1.2 stueck=hold spielt=hold spitze=0.797276330203903 pcm=d0b8ac466697e09e
+szene=ueberblendung schritt=01 puffer=512 aufrufe=43 wechsel: stueck=boss tempo=1.0 spielt=boss spitze=0.5384688484205244 pcm=0d6d342e8dc0c962
+szene=ueberblendung schritt=02 puffer=512 aufrufe=215 wechsel: - spielt=boss spitze=0.6270741438088845 pcm=b6fc0e4bee1756a1
+szene=ueberblendung schritt=03 puffer=512 aufrufe=345 wechsel: stueck=empress spielt=empress spitze=0.6948421748252943 pcm=5287953ad30e95ba
+szene=ueberblendung schritt=04 puffer=512 aufrufe=43 wechsel: stueck=gibt-es-nicht spielt=empress spitze=0.6055786332184065 pcm=6223de07469e9367
+szene=ueberblendung schritt=05 puffer=512 aufrufe=43 wechsel: stueck=ohne spielt=empress spitze=0.6975360264626234 pcm=e42e1c3c492a8715
+szene=ueberblendung schritt=06 puffer=512 aufrufe=43 wechsel: stueck=empress spielt=empress spitze=0.6634584587531416 pcm=37cad178e5c5f764
+szene=ueberblendung schritt=07 puffer=512 aufrufe=22 wechsel: stueck=title spielt=title spitze=0.5903842794985069 pcm=fc28fd8fddb3c734
+szene=ueberblendung schritt=08 puffer=512 aufrufe=22 wechsel: stueck=haven spielt=haven spitze=0.4902618623458575 pcm=9320829a7934887c
+szene=ueberblendung schritt=09 puffer=512 aufrufe=22 wechsel: stueck=abyss spielt=abyss spitze=0.43289696275026385 pcm=530d94b3d56299dc
+szene=ueberblendung schritt=10 puffer=512 aufrufe=22 wechsel: stueck=lotse spielt=lotse spitze=0.17497431430699156 pcm=ba2b18ffc4b66697
+szene=ueberblendung schritt=11 puffer=512 aufrufe=22 wechsel: stueck=engine spielt=engine spitze=0.14124326331413353 pcm=a66165706b7ba148
+szene=ueberblendung schritt=12 puffer=512 aufrufe=431 wechsel: - spielt=engine spitze=0.706922933886912 pcm=7cb269568cb8242f
+abschnitt regiefahrt: alle Stellgroessen mit der Pufferlaenge eines Bildes
+szene=regiefahrt schritt=00 puffer=735 aufrufe=60 wechsel: - spielt=title spitze=0.11152171592436712 pcm=0ec432ce62807043
+szene=regiefahrt schritt=01 puffer=735 aufrufe=120 wechsel: stueck=boss spielt=boss spitze=0.2693802907562172 pcm=81ada959ca9e3ed8
+szene=regiefahrt schritt=02 puffer=735 aufrufe=240 wechsel: intensitaet=1.0 spielt=boss spitze=0.25244575714666984 pcm=d10dc13cbc8cb7c0
+szene=regiefahrt schritt=03 puffer=735 aufrufe=720 wechsel: intensitaet=0.1 spielt=boss spitze=0.2621319777566716 pcm=abb1bbf0d4ecb776
+szene=regiefahrt schritt=04 puffer=735 aufrufe=240 wechsel: intensitaet=0.55 spielt=boss spitze=0.23428781308250693 pcm=5ff15a9baea82a32
+szene=regiefahrt schritt=05 puffer=735 aufrufe=840 wechsel: intensitaet=0.455 spielt=boss spitze=0.28241925690463404 pcm=42b5dae732ce30a6
+szene=regiefahrt schritt=06 puffer=735 aufrufe=480 wechsel: intensitaet=0.4 spielt=boss spitze=0.21888016645813493 pcm=027190f9e616fbdc
+szene=regiefahrt schritt=07 puffer=735 aufrufe=240 wechsel: intensitaet=1.0 spielt=boss spitze=0.2533736960760116 pcm=d6d13db493c5438e
+szene=regiefahrt schritt=08 puffer=735 aufrufe=120 wechsel: daempfung=1.0 spielt=boss spitze=0.23101004982057888 pcm=759f388eca62568f
+szene=regiefahrt schritt=09 puffer=735 aufrufe=60 wechsel: daempfung=0.3 spielt=boss spitze=0.18167253555289264 pcm=30697a1d94880a63
+szene=regiefahrt schritt=10 puffer=735 aufrufe=60 wechsel: daempfung=0.0 spielt=boss spitze=0.21892422142223286 pcm=429374b05bb4b755
+szene=regiefahrt schritt=11 puffer=735 aufrufe=120 wechsel: tempo=1.5 spielt=boss spitze=0.2874308753972344 pcm=d08ce2c0733ee116
+szene=regiefahrt schritt=12 puffer=735 aufrufe=60 wechsel: tempo=9.0 spielt=boss spitze=0.31357379282854914 pcm=38efc2c813cd7dee
+szene=regiefahrt schritt=13 puffer=735 aufrufe=180 wechsel: tempo=0.1 spielt=boss spitze=0.2558834542308994 pcm=63a2367af220258a
+szene=regiefahrt schritt=14 puffer=735 aufrufe=60 wechsel: tempo=1.0 spielt=boss spitze=0.25948995445341455 pcm=dfd47159e06d1351
+szene=regiefahrt schritt=15 puffer=735 aufrufe=120 wechsel: lautstaerke=0.0 spielt=boss spitze=0.10905462533839348 pcm=201ad72b5c055697
+szene=regiefahrt schritt=16 puffer=735 aufrufe=60 wechsel: stueck=abyss spielt=abyss spitze=2.1918806200336715E-52 pcm=1a93c959570cf964
+szene=regiefahrt schritt=17 puffer=735 aufrufe=60 wechsel: stueck=empress spielt=empress spitze=3.0831849477420635E-110 pcm=b5a85980006ae69e
+szene=regiefahrt schritt=18 puffer=735 aufrufe=240 wechsel: lautstaerke=1.0 spielt=empress spitze=0.8907994727153294 pcm=d0bf833ca1221360
+szene=regiefahrt schritt=19 puffer=735 aufrufe=60 wechsel: intensitaet=1.7 daempfung=2.0 lautstaerke=3.0 spielt=empress spitze=0.6629174468121164 pcm=122fea1bb32d5561
+szene=regiefahrt schritt=20 puffer=735 aufrufe=60 wechsel: intensitaet=-0.2 daempfung=-1.0 spielt=empress spitze=0.7447094771894511 pcm=a6279afeb7be9209
+szene=regiefahrt schritt=21 puffer=735 aufrufe=60 wechsel: lautstaerke=-1.0 spielt=empress spitze=0.5378820814645865 pcm=c7fc7b7e1a8deb19
+szene=regiefahrt schritt=22 puffer=735 aufrufe=120 wechsel: lautstaerke=0.6 intensitaet=0.8 atmosphaere=0.3 klang=explosion:0.7:ja klang=roar:1.0:ja spielt=empress spitze=0.974280729999108 pcm=da3af71070056a7f
+szene=regiefahrt schritt=23 puffer=735 aufrufe=60 wechsel: klang=hit:1.7:ja klang=click:-1.0:ja klang=gibt-es-nicht:0.7:nein spielt=empress spitze=0.8026961640717724 pcm=4e7c5ff828459ada
+abschnitt pufferlaengen: derselbe Ausschnitt, andere Blockteilung
+puffer=1 aufrufe=88200 abtastwerte=88200 leeraufrufe=0 spielt=boss spitze=0.9269612249892402 pcm=90a414968ed128f5
+puffer=31 aufrufe=2845 abtastwerte=88195 leeraufrufe=0 spielt=boss spitze=0.9127521197564923 pcm=4e54e3d0281f137e
+puffer=32 aufrufe=2756 abtastwerte=88192 leeraufrufe=0 spielt=boss spitze=0.9122523941296277 pcm=cb9026c092e1c584
+puffer=33 aufrufe=2672 abtastwerte=88176 leeraufrufe=0 spielt=boss spitze=0.9432410288194863 pcm=3f1b3933e8552dd6
+puffer=511 aufrufe=172 abtastwerte=87892 leeraufrufe=0 spielt=boss spitze=0.9384290448593784 pcm=b71786411bb2321f
+puffer=512 aufrufe=172 abtastwerte=88064 leeraufrufe=0 spielt=boss spitze=0.9122523941296277 pcm=d16c7779bd7ff4ae
+puffer=513 aufrufe=171 abtastwerte=87723 leeraufrufe=0 spielt=boss spitze=0.9335911333153668 pcm=e920817b1ff9ca3f
+puffer=735 aufrufe=120 abtastwerte=88200 leeraufrufe=0 spielt=boss spitze=0.957644419542186 pcm=0c5bf575194b2b0b
+puffer=1470 aufrufe=60 abtastwerte=88200 leeraufrufe=0 spielt=boss spitze=0.9499167620250819 pcm=8f24dec93157e24b
+puffer=11025 aufrufe=8 abtastwerte=88200 leeraufrufe=0 spielt=boss spitze=0.9383772791673971 pcm=0c98456bdf3b7c39
+puffer=44100 aufrufe=2 abtastwerte=88200 leeraufrufe=0 spielt=boss spitze=0.9122523941296277 pcm=fdcafa357f34a783
+puffer=88200 aufrufe=1 abtastwerte=88200 leeraufrufe=0 spielt=boss spitze=0.9122523941296277 pcm=009abb7fbb18bd49
+puffer=44100 aufrufe=2 abtastwerte=88200 leeraufrufe=2 spielt=boss spitze=0.9122523941296277 pcm=fdcafa357f34a783

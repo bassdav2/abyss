@@ -1,0 +1,54 @@
+taste=SHIFT druck=[ausweichen]/ziel0/033e06f044ba98de gehalten=[]/ziel0/5aa8ac149323e91b losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=SPACE druck=[sprung,sprungGehalten]/ziel0/81fd4e68401688c9 gehalten=[sprungGehalten]/ziel0/3b05eb8c8b1e7d35 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=LEFT druck=[links]/ziel0/d6859224e719b9c4 gehalten=[links]/ziel0/d6859224e719b9c4 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=UP druck=[sprung,sprungGehalten]/ziel0/81fd4e68401688c9 gehalten=[sprungGehalten]/ziel0/3b05eb8c8b1e7d35 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=RIGHT druck=[rechts]/ziel0/b8ffa05fb2e5e86f gehalten=[rechts]/ziel0/b8ffa05fb2e5e86f losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=DOWN druck=[unten]/ziel0/fbf4e8ac50a323a7 gehalten=[unten]/ziel0/fbf4e8ac50a323a7 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=A druck=[links]/ziel0/d6859224e719b9c4 gehalten=[links]/ziel0/d6859224e719b9c4 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=D druck=[rechts]/ziel0/b8ffa05fb2e5e86f gehalten=[rechts]/ziel0/b8ffa05fb2e5e86f losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=J druck=[angriff]/ziel0/01bc9a54063f71c9 gehalten=[angriff]/ziel0/01bc9a54063f71c9 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=K druck=[faehigkeit]/ziel0/ffd55d10b471b3d6 gehalten=[]/ziel0/5aa8ac149323e91b losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=L druck=[ausweichen]/ziel0/033e06f044ba98de gehalten=[]/ziel0/5aa8ac149323e91b losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=Q druck=[medkit]/ziel0/5aa8a9149323cc22 gehalten=[]/ziel0/5aa8ac149323e91b losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=S druck=[unten]/ziel0/fbf4e8ac50a323a7 gehalten=[unten]/ziel0/fbf4e8ac50a323a7 losgelassen=[]/ziel0/5aa8ac149323e91b
+taste=W druck=[sprung,sprungGehalten]/ziel0/81fd4e68401688c9 gehalten=[sprungGehalten]/ziel0/3b05eb8c8b1e7d35 losgelassen=[]/ziel0/5aa8ac149323e91b
+tasten ohne wirkung=210
+wiederholung/01 SPACE unten | [sprung,sprungGehalten]/ziel0/81fd4e68401688c9
+wiederholung/02 SPACE unten (Wiederholung des Betriebssystems) | [sprungGehalten]/ziel0/3b05eb8c8b1e7d35
+wiederholung/03 SPACE oben und sofort unten | [sprung,sprungGehalten]/ziel0/81fd4e68401688c9
+wiederholung/04 SPACE oben | []/ziel0/5aa8ac149323e91b
+wiederholung/05 SHIFT unten und oben im selben Schritt | [ausweichen]/ziel0/033e06f044ba98de
+wiederholung/06 kein Ereignis | []/ziel0/5aa8ac149323e91b
+wiederholung/07 K unten, K oben, K unten | [faehigkeit]/ziel0/ffd55d10b471b3d6
+wiederholung/08 Q unten | [medkit]/ziel0/5aa8a9149323cc22
+wiederholung/09 Q unten (Wiederholung) | []/ziel0/5aa8ac149323e91b
+wiederholung/10 W oben (war nie unten) | []/ziel0/5aa8ac149323e91b
+kombination/01 A unten, LEFT unten | [links]/ziel0/d6859224e719b9c4
+kombination/02 A oben | [links]/ziel0/d6859224e719b9c4
+kombination/03 D unten | [links,rechts]/ziel0/2a7499a28069299f
+kombination/04 LEFT oben | [rechts]/ziel0/b8ffa05fb2e5e86f
+kombination/05 S unten, SPACE unten | [rechts,unten,sprung,sprungGehalten]/ziel0/50f7812920e55064
+kombination/06 W unten, UP unten | [rechts,unten,sprung,sprungGehalten]/ziel0/50f7812920e55064
+kombination/07 SPACE oben | [rechts,unten,sprungGehalten]/ziel0/7b56c2be2f3d7d85
+kombination/08 W oben | [rechts,unten,sprungGehalten]/ziel0/7b56c2be2f3d7d85
+kombination/09 UP oben | [rechts,unten]/ziel0/03d8324cacee6c1e
+kombination/10 J unten, SHIFT unten, L unten | [rechts,unten,ausweichen,angriff]/ziel0/23c5255b3fab1484
+kombination/11 SHIFT oben | [rechts,unten,angriff]/ziel0/d3d83cf06dfdc128
+kombination/12 L oben, L unten | [rechts,unten,ausweichen,angriff]/ziel0/23c5255b3fab1484
+maus/01 Angriff ohne Zeiger | [angriff]/ziel0/01bc9a54063f71c9
+maus/02 Zeiger 40 | [angriff]/ziel-1/117cc86c8037853f
+maus/03 Zeiger 170 (auf der Figur) | [angriff]/ziel1/01b87e540612360c
+maus/04 Zeiger 169.9 | [angriff]/ziel-1/117cc86c8037853f
+maus/05 Zeiger 0 | [angriff]/ziel-1/117cc86c8037853f
+maus/06 Zeiger -0.5 | [angriff]/ziel0/01bc9a54063f71c9
+maus/07 Angriff los | []/ziel0/5aa8ac149323e91b
+maus/08 Zeiger 400, Fähigkeit | [faehigkeit]/ziel1/ffd14310b45b98af
+maus/09 kein Ereignis | []/ziel0/5aa8ac149323e91b
+maus/10 Fähigkeit, Angriff | [angriff,faehigkeit]/ziel1/e95abf7d4bcf2ca1
+maus/11 kein Ereignis | [angriff]/ziel1/01b87e540612360c
+maus/12 Fähigkeit aus vor dem Schritt | [angriff]/ziel1/01b87e540612360c
+maus/13 J unten, Angriff los | [angriff]/ziel0/01bc9a54063f71c9
+leeren/01 D, J, SPACE, Q unten, Angriff, Fähigkeit, dann leeren | []/ziel0/5aa8ac149323e91b
+leeren/02 D unten nach dem Leeren | [rechts]/ziel0/b8ffa05fb2e5e86f
+leeren/03 leeren im gehaltenen Zustand | []/ziel0/5aa8ac149323e91b
+leeren/04 D unten (Taste war nie oben) | [rechts]/ziel0/b8ffa05fb2e5e86f

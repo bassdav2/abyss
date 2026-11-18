@@ -1,0 +1,303 @@
+== titel: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+titel/01 oeffnen | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel/02 weg=bestaetigen | ansicht=vorbereitung aufrufe=vorbereitung aenderung=- klicks=1
+titel/03 weg=RECHTS,bestaetigen | ansicht=archiv aufrufe=archiv(reiter=0) aenderung=- klicks=1
+titel/04 weg=RECHTS,RECHTS,bestaetigen | ansicht=garderobe aufrufe=garderobe aenderung=- klicks=1
+titel/05 weg=RECHTS,RECHTS,RECHTS,bestaetigen | ansicht=optionen aufrufe=optionen(imTauchgang=false) aenderung=- klicks=1
+titel/06 weg=RECHTS,RECHTS,RECHTS,RECHTS,bestaetigen | ansicht=optionen aufrufe=optionen(imTauchgang=false) aenderung=- klicks=1
+titel/07 weg=LINKS,bestaetigen | ansicht=vorbereitung aufrufe=vorbereitung aenderung=- klicks=1
+titel/08 weg=HOCH,bestaetigen | ansicht=vorbereitung aufrufe=vorbereitung aenderung=- klicks=1
+titel/09 weg=RUNTER,bestaetigen | ansicht=laufbahn aufrufe=laufbahn aenderung=- klicks=1
+titel/10 weg=RUNTER,RECHTS,bestaetigen | ansicht=steuerung aufrufe=steuerung(imTauchgang=false) aenderung=- klicks=1
+titel/11 weg=RUNTER,RECHTS,RECHTS,bestaetigen | ansicht=titel aufrufe=beenden aenderung=- klicks=1
+titel/12 weg=RUNTER,RECHTS,RECHTS,HOCH,bestaetigen | ansicht=garderobe aufrufe=garderobe aenderung=- klicks=1
+titel/13 weg=RUNTER,HOCH,bestaetigen | ansicht=archiv aufrufe=archiv(reiter=0) aenderung=- klicks=1
+titel/14 bestaetigen-im-ersten-bild | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel/15 maus(650,462),bestaetigen | ansicht=titel aufrufe=beenden aenderung=- klicks=1
+titel/16 oeffnen | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel/17 klick(511,462) | ansicht=steuerung aufrufe=steuerung(imTauchgang=false) aenderung=- klicks=1
+titel/18 oeffnen | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel/19 klick(480,200) | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel/20 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=titel aufrufe=- aenderung=- klicks=0
+== titel-mit-spielstand: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=zyklus0/raum0/02c32bad9e626552 kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+titel-mit-spielstand/01 oeffnen | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel-mit-spielstand/02 weg=bestaetigen | ansicht=titel aufrufe=fortsetzen aenderung=- klicks=1
+titel-mit-spielstand/03 weg=RECHTS,bestaetigen | ansicht=vorbereitung aufrufe=vorbereitung aenderung=- klicks=1
+titel-mit-spielstand/04 weg=LINKS,bestaetigen | ansicht=titel aufrufe=fortsetzen aenderung=- klicks=1
+titel-mit-spielstand/05 weg=RECHTS,RECHTS,RECHTS,RECHTS,bestaetigen | ansicht=optionen aufrufe=optionen(imTauchgang=false) aenderung=- klicks=1
+titel-mit-spielstand/06 weg=RUNTER,bestaetigen | ansicht=laufbahn aufrufe=laufbahn aenderung=- klicks=1
+titel-mit-spielstand/07 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=titel aufrufe=- aenderung=- klicks=0
+== titel-voll: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/HARPOON/SONAR/2/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+titel-voll/01 oeffnen | ansicht=titel aufrufe=- aenderung=- klicks=0
+titel-voll/02 weg=RUNTER,bestaetigen | ansicht=laufbahn aufrufe=laufbahn aenderung=- klicks=1
+titel-voll/03 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=titel aufrufe=- aenderung=- klicks=0
+== vorbereitung: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/02 bestaetigen | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung/03 klick(190,434) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/04 tippen(42a4-2) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/05 loeschen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/06 tippen(2) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/07 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=false startwert=4242) aenderung=- klicks=1
+vorbereitung/08 tippen(99999999999999) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/09 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=false startwert=4242) aenderung=- klicks=1
+vorbereitung/10 klick(190,434) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/11 tippen(99999999999999) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/12 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=false startwert=424299999999) aenderung=- klicks=1
+vorbereitung/13 klick(195,160) | ansicht=vorbereitung aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=1
+vorbereitung/14 klick(306,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung/15 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=KNIVES modul=PULSE druckstufe=0 entdecker=false startwert=424299999999) aenderung=- klicks=1
+vorbereitung/16 klick(30,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung/17 klick(30,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung/18 klick(618,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung/19 klick(930,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung/20 klick(60,392) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung/21 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=KNIVES modul=PULSE druckstufe=0 entdecker=true startwert=424299999999) aenderung=- klicks=1
+vorbereitung/22 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=MECHANIC/KNIVES/PULSE/0/ja speicher=profil:1,raum:0,weg:0 klicks=1
+vorbereitung/23 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung/24 klick(262,510) | ansicht=garderobe aufrufe=garderobe aenderung=speicher=profil:2,raum:0,weg:0 klicks=1
+vorbereitung/25 klick(86,512) | ansicht=vorbereitung aufrufe=vorbereitung aenderung=- klicks=1
+vorbereitung/26 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=vorbereitung aufrufe=- aenderung=- klicks=3
+vorbereitung/27 bestaetigen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+== vorbereitung-kauf: kerne=40 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung-kauf/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-kauf/02 klick(195,160) | ansicht=vorbereitung aufrufe=meldung(Der Harpunier freigeschaltet) aenderung=kerne=28 frei=[+diver:HARPOONER] speicher=profil:1,raum:0,weg:0 klicks=1
+vorbereitung-kauf/03 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=HARPOON modul=SONAR druckstufe=0 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-kauf/04 klick(439,160) | ansicht=vorbereitung aufrufe=meldung(Der Koloss freigeschaltet) aenderung=kerne=6 frei=[+diver:TITAN] speicher=profil:2,raum:0,weg:0 klicks=1
+vorbereitung-kauf/05 klick(561,160) | ansicht=vorbereitung aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=1
+vorbereitung-kauf/06 klick(73,160) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-kauf/07 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-kauf/08 klick(439,160) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-kauf/09 weg=HOCH,HOCH,bestaetigen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-kauf/10 weg=LINKS,bestaetigen | ansicht=vorbereitung aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=1
+vorbereitung-kauf/11 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=TITAN waffe=ANCHOR modul=TORPEDO druckstufe=0 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-kauf/12 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=TITAN/ANCHOR/TORPEDO/0/nein speicher=profil:3,raum:0,weg:0 klicks=1
+== vorbereitung-voll: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/HARPOON/SONAR/2/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung-voll/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-voll/02 klick(306,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/03 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=GRAPPLE modul=SONAR druckstufe=2 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/04 klick(306,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/05 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=WRENCH modul=SONAR druckstufe=2 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/06 klick(30,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/07 klick(30,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/08 klick(30,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/09 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=SONAR druckstufe=2 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/10 klick(618,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/11 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=CRYO druckstufe=2 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/12 klick(618,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/13 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=PULSE druckstufe=2 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/14 klick(342,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/15 klick(342,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/16 klick(342,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/17 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=AEGIS druckstufe=2 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/18 klick(930,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/19 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=AEGIS druckstufe=3 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/20 klick(930,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/21 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=AEGIS druckstufe=0 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/22 klick(654,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/23 klick(654,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/24 klick(654,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/25 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=HARPOONER waffe=TORCH_LANCE modul=AEGIS druckstufe=1 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/26 klick(317,160) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-voll/27 klick(561,160) | ansicht=vorbereitung aufrufe=meldung(Die Funkerin freigeschaltet) aenderung=kerne=36 frei=[+diver:SPARK] speicher=profil:1,raum:0,weg:0 klicks=1
+vorbereitung-voll/28 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=SPARK waffe=TESLA modul=DRONE druckstufe=1 entdecker=false startwert=systemzeit) aenderung=- klicks=1
+vorbereitung-voll/29 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=vorbereitung aufrufe=- aenderung=- klicks=3
+vorbereitung-voll/30 bestaetigen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-voll/31 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=SPARK/TORCH_LANCE/DRONE/0/nein speicher=profil:2,raum:0,weg:0 klicks=1
+== vorbereitung-fremde-klasse: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=SPARK/TESLA/DRONE/4/ja optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung-fremde-klasse/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-fremde-klasse/02 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=MECHANIC/WRENCH/PULSE/0/ja speicher=profil:1,raum:0,weg:0 klicks=1
+== vorbereitung-fremde-ausruestung: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/SCYTHE/OVERDRIVE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung-fremde-ausruestung/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-fremde-ausruestung/02 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=MECHANIC/WRENCH/PULSE/0/nein speicher=profil:1,raum:0,weg:0 klicks=1
+== vorbereitung-druck-eins-zu-hoch: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/GRAPPLE/CRYO/4/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung-druck-eins-zu-hoch/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-druck-eins-zu-hoch/02 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=HARPOONER/GRAPPLE/CRYO/3/nein speicher=profil:1,raum:0,weg:0 klicks=1
+== vorbereitung-tagestauchgang: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+vorbereitung-tagestauchgang/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+vorbereitung-tagestauchgang/02 klick(462,435) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+vorbereitung-tagestauchgang/03 klick(792,424) | ansicht=vorbereitung aufrufe=tauchgang(klasse=MECHANIC waffe=WRENCH modul=PULSE druckstufe=0 entdecker=false startwert=tagestauchgang) aenderung=- klicks=1
+== garderobe: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+garderobe/01 oeffnen | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/02 RECHTS | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/03 klick(844,511) | ansicht=titel aufrufe=meldung(Aussehen gespeichert);titel aenderung=aussehen=1/0/0/1 speicher=profil:1,raum:0,weg:0 klicks=1
+garderobe/04 oeffnen | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/05 RECHTS | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/06 klick(840,121) | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/07 klick(844,511) | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/08 LINKS x2 | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/09 klick(844,511) | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/10 oeffnen | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/11 klick(382,393) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/12 klick(844,511) | ansicht=titel aufrufe=meldung(Aussehen gespeichert);titel aenderung=aussehen=1/0/0/0 speicher=profil:2,raum:0,weg:0 klicks=1
+garderobe/13 oeffnen | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe/14 klick(930,205) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/15 klick(930,205) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/16 klick(718,205) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/17 klick(718,205) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe/18 klick(844,511) | ansicht=titel aufrufe=meldung(Aussehen gespeichert);titel aenderung=speicher=profil:3,raum:0,weg:0 klicks=1
+garderobe/19 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=garderobe aufrufe=- aenderung=- klicks=5
+garderobe/20 klick(86,512) | ansicht=titel aufrufe=titel aenderung=- klicks=1
+== garderobe-aus-vorbereitung: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/HARPOON/SONAR/2/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+garderobe-aus-vorbereitung/01 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+garderobe-aus-vorbereitung/02 klick(262,510) | ansicht=garderobe aufrufe=garderobe aenderung=speicher=profil:1,raum:0,weg:0 klicks=1
+garderobe-aus-vorbereitung/03 klick(930,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-aus-vorbereitung/04 klick(718,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-aus-vorbereitung/05 klick(718,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-aus-vorbereitung/06 klick(844,511) | ansicht=vorbereitung aufrufe=meldung(Aussehen gespeichert);vorbereitung aenderung=aussehen=5/1/3/2 speicher=profil:2,raum:0,weg:0 klicks=1
+== garderobe-kauf: kerne=10 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+garderobe-kauf/01 oeffnen | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe-kauf/02 klick(930,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/03 klick(930,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/04 klick(718,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/05 klick(382,111) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/06 klick(840,121) | ansicht=garderobe aufrufe=meldung(Freigeschaltet) aenderung=kerne=7 frei=[+cosmetic:suit:2] speicher=profil:1,raum:0,weg:0 klicks=1
+garderobe-kauf/07 klick(382,205) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/08 klick(840,215) | ansicht=garderobe aufrufe=meldung(Freigeschaltet) aenderung=kerne=4 frei=[+cosmetic:helmet:3] speicher=profil:2,raum:0,weg:0 klicks=1
+garderobe-kauf/09 klick(930,299) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/10 klick(930,299) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/11 klick(840,309) | ansicht=garderobe aufrufe=meldung(Freigeschaltet) aenderung=kerne=1 frei=[+cosmetic:visor:2] speicher=profil:3,raum:0,weg:0 klicks=1
+garderobe-kauf/12 klick(930,393) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/13 klick(930,393) | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe-kauf/14 klick(840,403) | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe-kauf/15 klick(844,511) | ansicht=garderobe aufrufe=- aenderung=- klicks=0
+garderobe-kauf/16 klick(382,393) | ansicht=garderobe aufrufe=- aenderung=- klicks=1
+garderobe-kauf/17 klick(844,511) | ansicht=titel aufrufe=meldung(Aussehen gespeichert);titel aenderung=aussehen=2/3/2/1 speicher=profil:4,raum:0,weg:0 klicks=1
+== archiv-ohne-kerne: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+archiv-ohne-kerne/01 oeffnen | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-ohne-kerne/02 klick(312,101) | ansicht=archiv aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=1
+archiv-ohne-kerne/03 weg=RECHTS,bestaetigen | ansicht=archiv aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=1
+archiv-ohne-kerne/04 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-ohne-kerne/05 klick(86,512) | ansicht=titel aufrufe=titel aenderung=- klicks=1
+== archiv-voll: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/HARPOON/SONAR/2/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+archiv-voll/01 oeffnen | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-voll/02 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-voll/03 klick(112,97) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-voll/04 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-voll/05 klick(672,101) | ansicht=archiv aufrufe=meldung(Der Koloss freigeschaltet) aenderung=kerne=42 frei=[+diver:TITAN] speicher=profil:1,raum:0,weg:0 klicks=1
+archiv-voll/06 klick(852,101) | ansicht=archiv aufrufe=meldung(Die Funkerin freigeschaltet) aenderung=kerne=14 frei=[+diver:SPARK] speicher=profil:2,raum:0,weg:0 klicks=1
+archiv-voll/07 klick(86,512) | ansicht=titel aufrufe=titel aenderung=- klicks=1
+== archiv-kauf: kerne=100 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+archiv-kauf/01 oeffnen | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-kauf/02 klick(112,97) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/03 klick(312,101) | ansicht=archiv aufrufe=meldung(Der Harpunier freigeschaltet) aenderung=kerne=88 frei=[+diver:HARPOONER] speicher=profil:1,raum:0,weg:0 klicks=1
+archiv-kauf/04 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/05 klick(112,141) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/06 klick(312,101) | ansicht=archiv aufrufe=meldung(Schweisslanze freigeschaltet) aenderung=kerne=78 frei=[+weapon:TORCH_LANCE] speicher=profil:2,raum:0,weg:0 klicks=1
+archiv-kauf/07 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/08 klick(112,185) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/09 klick(312,101) | ansicht=archiv aufrufe=meldung(Lichtbogen freigeschaltet) aenderung=kerne=72 frei=[+module:ARC] speicher=profil:3,raum:0,weg:0 klicks=1
+archiv-kauf/10 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/11 klick(112,229) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/12 klick(312,101) | ansicht=archiv aufrufe=meldung(Kettenreaktion freigeschaltet) aenderung=kerne=65 frei=[+item:CHAIN_REACTION] speicher=profil:4,raum:0,weg:0 klicks=1
+archiv-kauf/13 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/14 klick(112,273) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/15 klick(312,101) | ansicht=archiv aufrufe=meldung(Verstärkter Anzug I freigeschaltet) aenderung=kerne=59 frei=[+perk:hull1] speicher=profil:5,raum:0,weg:0 klicks=1
+archiv-kauf/16 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/17 klick(112,317) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/18 klick(312,101) | ansicht=archiv aufrufe=meldung(Anzugfarbe 3 freigeschaltet) aenderung=kerne=56 frei=[+cosmetic:suit:2] speicher=profil:6,raum:0,weg:0 klicks=1
+archiv-kauf/19 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/20 klick(112,273) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/21 klick(672,101) | ansicht=archiv aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=1
+archiv-kauf/22 klick(492,101) | ansicht=archiv aufrufe=meldung(Verstärkter Anzug II freigeschaltet) aenderung=kerne=46 frei=[+perk:hull2] speicher=profil:7,raum:0,weg:0 klicks=1
+archiv-kauf/23 klick(672,101) | ansicht=archiv aufrufe=meldung(Verstärkter Anzug III freigeschaltet) aenderung=kerne=31 frei=[+perk:hull3] speicher=profil:8,raum:0,weg:0 klicks=1
+archiv-kauf/24 klick(852,101) | ansicht=archiv aufrufe=meldung(Notfallvorrat freigeschaltet) aenderung=kerne=21 frei=[+perk:kit] speicher=profil:9,raum:0,weg:0 klicks=1
+archiv-kauf/25 klick(312,157) | ansicht=archiv aufrufe=meldung(Schrottsucher freigeschaltet) aenderung=kerne=13 frei=[+perk:scrap] speicher=profil:10,raum:0,weg:0 klicks=1
+archiv-kauf/26 klick(112,361) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/27 weg=RECHTS,RECHTS,RUNTER,bestaetigen | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/28 klick(112,405) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/29 weg=RECHTS,RECHTS,RUNTER,bestaetigen | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/30 klick(112,449) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/31 weg=RECHTS,RECHTS,RUNTER,bestaetigen | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/32 klick(112,141) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+archiv-kauf/33 weg=HOCH,bestaetigen,RECHTS,RECHTS,bestaetigen | ansicht=archiv aufrufe=meldung(Nicht genug Kerne) aenderung=- klicks=2
+== archiv-reitergrenzen: kerne=100 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+archiv-reitergrenzen/01 oeffnen | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-reitergrenzen/02 klick(312,101) | ansicht=archiv aufrufe=meldung(Der Harpunier freigeschaltet) aenderung=kerne=88 frei=[+diver:HARPOONER] speicher=profil:1,raum:0,weg:0 klicks=1
+archiv-reitergrenzen/03 oeffnen | ansicht=archiv aufrufe=- aenderung=- klicks=0
+archiv-reitergrenzen/04 klick(312,101) | ansicht=archiv aufrufe=- aenderung=- klicks=1
+== laufbahn-reitergrenzen: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/HARPOON/SONAR/2/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+laufbahn-reitergrenzen/01 oeffnen | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-reitergrenzen/02 klick(404,319) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-reitergrenzen/03 klick(836,448) | ansicht=laufbahn aufrufe=meldung(Druckfeld freigeschaltet) aenderung=knoten=[+d.area] speicher=profil:1,raum:0,weg:0 klicks=1
+laufbahn-reitergrenzen/04 oeffnen | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-reitergrenzen/05 klick(96,155) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-reitergrenzen/06 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+== laufbahn: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+laufbahn/01 oeffnen | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn/02 klick(96,155) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn/03 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn/04 klick(168,77) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn/05 klick(96,155) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn/06 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn/07 klick(896,77) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn/08 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn/09 klick(86,512) | ansicht=titel aufrufe=titel aenderung=- klicks=1
+== laufbahn-waffe: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[m.1,m.2,m.3,m.4,m.5,m.6,m.7] klassen=[MECHANIC:24400] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+laufbahn-waffe/01 oeffnen | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-waffe/02 klick(558,237) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-waffe/03 klick(836,448) | ansicht=laufbahn aufrufe=meldung(Tiefenbohrer freigeschaltet · in der Vorbereitung wählbar) aenderung=knoten=[+m.cap] speicher=profil:1,raum:0,weg:0 klicks=1
+laufbahn-waffe/04 klick(86,512) | ansicht=titel aufrufe=titel aenderung=- klicks=1
+laufbahn-waffe/05 oeffnen | ansicht=vorbereitung aufrufe=- aenderung=- klicks=0
+laufbahn-waffe/06 klick(30,309) | ansicht=vorbereitung aufrufe=- aenderung=- klicks=1
+laufbahn-waffe/07 klick(86,512) | ansicht=titel aufrufe=titel aenderung=auswahl=MECHANIC/DRILL/PULSE/0/nein speicher=profil:2,raum:0,weg:0 klicks=1
+== laufbahn-voll: kerne=64 tauchgaenge=37 siege=4 weitester=24/2 abschuesse=5821 druckstufen=3 frei=[cosmetic:helmet:2,cosmetic:suit:2,cosmetic:suit:5,cosmetic:trim:2,cosmetic:visor:3,diver:HARPOONER,diver:WELDER,item:CHAIN_REACTION,item:COMPASS,item:LANTERN,item:NOVA,module:AEGIS,module:ARC,module:CRYO,module:SONAR,perk:hull1,perk:hull2,perk:kit,weapon:GRAPPLE,weapon:HARPOON,weapon:TORCH_LANCE] entdeckt=[SERVO,PLATING,CAPACITOR,MEDICAL,COOLANT,LANCE,OVERCLOCK,THRUSTER,MAGNET,LENS,IGNITER,TOOLBELT,AREA,ARC_COIL,JETPACK,NANITES,BARRIER,SHIELD_CELL,CRIT_DAMAGE,ORBITAL,MULTISHOT,SECOND_HEART,OVERCHARGE,GLASS_HULL,FEVER,STORM_BLADES,DEATH_EYE] erfolge=[FIRST_ROOM,WARDEN,REACTOR,BROOD,BRIDGE,CYCLE,COLLECTOR,HUNTER,WIN_MECHANIC,WIN_HARPOONER,ABYSS,TRIAL,UNLEASHED] aussehen=2/1/3/2 auswahl=HARPOONER/HARPOON/SONAR/2/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=39560/rang20 knoten=[a.forge1,a.master,a.rotor,b.cores1,d.armor1,d.crit,d.dmg1,d.dmg2,d.hp1,d.magnet,d.speed,d.xp1,d.xp2,h.1,h.2,h.3,h.4,h.6,m.1,m.2,m.6,w.1] klassen=[MECHANIC:5000,HARPOONER:9100,WELDER:1000] meisterschaft=[WRENCH:12000,KNIVES:500,TORCH_LANCE:100,HARPOON:2500,DRILL:900] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+laufbahn-voll/01 oeffnen | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-voll/02 klick(404,319) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/03 klick(836,448) | ansicht=laufbahn aufrufe=meldung(Druckfeld freigeschaltet) aenderung=knoten=[+d.area] speicher=profil:1,raum:0,weg:0 klicks=1
+laufbahn-voll/04 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-voll/05 klick(558,319) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/06 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-voll/07 klick(376,77) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/08 klick(250,319) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/09 klick(836,448) | ansicht=laufbahn aufrufe=meldung(Notreparatur freigeschaltet) aenderung=knoten=[+m.7] speicher=profil:2,raum:0,weg:0 klicks=1
+laufbahn-voll/10 klick(404,155) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/11 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-voll/12 klick(688,77) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/13 klick(96,155) | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/14 klick(836,448) | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-voll/15 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+laufbahn-voll/16 bestaetigen | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/17 weg=RECHTS,RECHTS,RUNTER,RUNTER,bestaetigen | ansicht=laufbahn aufrufe=- aenderung=- klicks=1
+laufbahn-voll/18 weg=RECHTS x4,RUNTER x2,bestaetigen | ansicht=laufbahn aufrufe=- aenderung=- klicks=0
+== optionen: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+optionen/01 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/02 LINKS | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/03 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=0.55;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja);titel aenderung=optionen=laut=0.55;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja speicher=profil:1,raum:0,weg:0 klicks=1
+optionen/04 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/05 RECHTS x8 | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/06 weg=RUNTER,LINKS x10 | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/07 weg=RUNTER,RECHTS | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/08 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=1.0;musik=0.0;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=ja;zahlen=ja);titel aenderung=optionen=laut=1.0;musik=0.0;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=ja;zahlen=ja speicher=profil:2,raum:0,weg:0 klicks=1
+optionen/09 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/10 klick(170,246) | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/11 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=1.0;musik=0.0;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=ja);titel aenderung=optionen=laut=1.0;musik=0.0;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=ja speicher=profil:3,raum:0,weg:0 klicks=1
+optionen/12 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/13 klick(170,286) | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/14 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=1.0;musik=0.0;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=nein);titel aenderung=optionen=laut=1.0;musik=0.0;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=nein speicher=profil:4,raum:0,weg:0 klicks=1
+optionen/15 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/16 klick(170,326) | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/17 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=1.0;musik=0.0;ruhig=ja;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=nein);titel aenderung=optionen=laut=1.0;musik=0.0;ruhig=ja;vollbild=nein;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=nein speicher=profil:5,raum:0,weg:0 klicks=1
+optionen/18 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/19 klick(170,366) | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/20 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=1.0;musik=0.0;ruhig=ja;vollbild=ja;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=nein);titel aenderung=optionen=laut=1.0;musik=0.0;ruhig=ja;vollbild=ja;entdecker=nein;wackeln=0.9;roehre=nein;zahlen=nein speicher=profil:6,raum:0,weg:0 klicks=1
+optionen/21 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/22 klick(170,406) | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/23 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=1.0;musik=0.0;ruhig=ja;vollbild=ja;entdecker=ja;wackeln=0.9;roehre=nein;zahlen=nein);titel aenderung=optionen=laut=1.0;musik=0.0;ruhig=ja;vollbild=ja;entdecker=ja;wackeln=0.9;roehre=nein;zahlen=nein speicher=profil:7,raum:0,weg:0 klicks=1
+optionen/24 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/25 weg=RUNTER x3,bestaetigen | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/26 weg=RUNTER,bestaetigen | ansicht=optionen aufrufe=- aenderung=- klicks=1
+optionen/27 klick(86,512) | ansicht=titel aufrufe=titel aenderung=- klicks=1
+optionen/28 oeffnen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/29 ziehen(495,113>689,113>779,113) | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/30 ziehen(570,151>360,151) | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/31 klick(519,189) | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/32 klick(844,511) | ansicht=titel aufrufe=einstellungen(laut=0.9;musik=0.5;ruhig=ja;vollbild=ja;entdecker=ja;wackeln=0.35;roehre=nein;zahlen=nein);titel aenderung=optionen=laut=0.9;musik=0.5;ruhig=ja;vollbild=ja;entdecker=ja;wackeln=0.35;roehre=nein;zahlen=nein speicher=profil:8,raum:0,weg:0 klicks=1
+optionen/33 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=optionen aufrufe=- aenderung=- klicks=0
+optionen/34 bestaetigen | ansicht=optionen aufrufe=- aenderung=- klicks=0
+== steuerung: kerne=0 tauchgaenge=0 siege=0 weitester=0/0 abschuesse=0 druckstufen=0 frei=[] entdeckt=[] erfolge=[] aussehen=0/0/0/1 auswahl=MECHANIC/WRENCH/PULSE/0/nein optionen=laut=0.65;musik=0.45;ruhig=nein;vollbild=nein;entdecker=nein;wackeln=0.8;roehre=ja;zahlen=ja laufbahn=0/rang0 knoten=[] klassen=[] meisterschaft=[] speicher=profil:0,raum:0,weg:0 gesichert=- kernlohn=0 bericht=0/rang0+0/klasse0+0/[] tauchgang=keiner
+steuerung/01 oeffnen | ansicht=steuerung aufrufe=- aenderung=- klicks=0
+steuerung/02 rundgang=RUNTER,RUNTER,RECHTS,RECHTS,HOCH,LINKS,RUNTER,RUNTER,RUNTER,RECHTS,HOCH,HOCH,LINKS,LINKS | ansicht=steuerung aufrufe=- aenderung=- klicks=0
+steuerung/03 bestaetigen | ansicht=titel aufrufe=titel aenderung=- klicks=1
+steuerung/04 oeffnen | ansicht=steuerung aufrufe=- aenderung=- klicks=0
+steuerung/05 klick(844,511) | ansicht=titel aufrufe=titel aenderung=- klicks=1

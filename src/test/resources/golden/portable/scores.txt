@@ -1,0 +1,297 @@
+abschnitt notenschrift: Tonnamen, Akkorde, Harmonie, Muster, Begleitung
+ton c-1=0.0 c0=12.0 c4=60.0 c#4=61.0 cb4=59.0 c9=120.0
+ton d-1=2.0 d0=14.0 d4=62.0 d#4=63.0 db4=61.0 d9=122.0
+ton e-1=4.0 e0=16.0 e4=64.0 e#4=65.0 eb4=63.0 e9=124.0
+ton f-1=5.0 f0=17.0 f4=65.0 f#4=66.0 fb4=64.0 f9=125.0
+ton g-1=7.0 g0=19.0 g4=67.0 g#4=68.0 gb4=66.0 g9=127.0
+ton a-1=9.0 a0=21.0 a4=69.0 a#4=70.0 ab4=68.0 a9=129.0
+ton b-1=11.0 b0=23.0 b4=71.0 b#4=72.0 bb4=70.0 b9=131.0
+akkord=C 0[0.4.7] toene=0.4.7 enthaelt7=ja
+akkord=Cm 0[0.3.7] toene=0.3.7 enthaelt7=ja
+akkord=C5 0[0.7] toene=0.7 enthaelt7=ja
+akkord=C7 0[0.4.7.10] toene=0.4.7.10 enthaelt7=ja
+akkord=Cmaj7 0[0.4.7.11] toene=0.4.7.11 enthaelt7=ja
+akkord=Cm7 0[0.3.7.10] toene=0.3.7.10 enthaelt7=ja
+akkord=C6 0[0.4.7.9] toene=0.4.7.9 enthaelt7=ja
+akkord=Cm6 0[0.3.7.9] toene=0.3.7.9 enthaelt7=ja
+akkord=Csus2 0[0.2.7] toene=0.2.7 enthaelt7=ja
+akkord=Csus4 0[0.5.7] toene=0.5.7 enthaelt7=ja
+akkord=C7sus4 0[0.5.7.10] toene=0.5.7.10 enthaelt7=ja
+akkord=Cadd9 0[0.4.7.14] toene=0.4.7.2 enthaelt7=ja
+akkord=Cmadd9 0[0.3.7.14] toene=0.3.7.2 enthaelt7=ja
+akkord=Cm9 0[0.3.7.10.14] toene=0.3.7.10.2 enthaelt7=ja
+akkord=Cmaj9 0[0.4.7.11.14] toene=0.4.7.11.2 enthaelt7=ja
+akkord=Cdim 0[0.3.6] toene=0.3.6 enthaelt7=nein
+akkord=Caug 0[0.4.8] toene=0.4.8 enthaelt7=nein
+akkord=Bbmaj7 10[0.4.7.11] toene=10.2.5.9 enthaelt7=nein
+akkord=F#m 6[0.3.7] toene=6.9.1 enthaelt7=nein
+akkord=Cb 11[0.4.7] toene=11.3.6 enthaelt7=nein
+akkord=B# 0[0.4.7] toene=0.4.7 enthaelt7=ja
+akkord=C/E 0[0.4.7]/4 toene=0.4.7 enthaelt7=ja
+akkord=Dm/F# 2[0.3.7]/6 toene=2.5.9 enthaelt7=nein
+akkord=Ab/Eb 8[0.4.7]/3 toene=8.0.3 enthaelt7=nein
+akkord=E#7/B# 5[0.4.7.10]/0 toene=5.9.0.3 enthaelt7=nein
+harmoniefolge harmonie=9 hash=bbabf189565d4a8d folge: 2[0.3.7]x4.0 2[0.3.7]x4.0 0[0.4.7]x2.0 7[0.4.7]x2.0 5[0.4.7]/9x4.0 9[0.3.7]x1.0 7[0.4.7]x1.0 5[0.4.7]x1.0 4[0.4.7]x1.0
+akkord am schlag: 0.0=2[0.3.7] 3.999999999=2[0.3.7] 4.0=2[0.3.7] 9.0=0[0.4.7] 10.0=7[0.4.7] 15.5=5[0.4.7]/9 16.0=9[0.3.7] 21.0=2[0.3.7] -1.0=4[0.4.7]
+schritte mit taktstrich: [d5, -, -, ., x, -, ., ., a, -, -, b]
+schritte ohne taktstrich: [a, -, b, ., -, c, -, -]
+schritte mit leerem takt: [a, b, c, d, e, -, -, -]
+melodie noten=7 hash=eac5d6b05c6d1bb2 0.0+3.0:74.0:0.8 3.0+1.0:77.0:0.8 4.0+0.5:76.0:0.8 4.75+0.25:72.0:1.0 4.75+0.25:76.0:1.0 6.0+0.25:58.0:0.5 6.25+1.75:61.0:0.8
+melodie in achteln noten=5 hash=aa7fad6cb607e0b6 0.0+1.0:69.0:0.8 1.0+0.5:72.0:0.8 1.0+0.5:76.0:0.8 1.0+0.5:79.0:0.8 2.0+2.0:71.0:0.5
+schlaege noten=6 hash=3e4164f297e3be1b 0.0+0.5:60.0:0.8 0.5+0.5:60.0:1.0 1.0+0.5:60.0:0.42 2.5+0.5:60.0:0.8 4.0+0.5:60.0:1.0 6.0+0.5:60.0:0.42
+flaeche um 62 noten=14 hash=a7e44772c93acc4f 0.0+4.0:57.0:0.8 0.0+4.0:62.0:0.8 0.0+4.0:65.0:0.8 4.0+4.0:55.0:0.8 4.0+4.0:60.0:0.8 4.0+4.0:64.0:0.8 8.0+4.0:57.0:0.8 8.0+4.0:58.0:0.8 8.0+4.0:62.0:0.8 8.0+4.0:65.0:0.8 12.0+4.0:55.0:0.8 12.0+4.0:57.0:0.8 ...
+flaeche um 50.5 noten=14 hash=b90cc937ec64d24c 0.0+4.0:45.0:0.6 0.0+4.0:50.0:0.6 0.0+4.0:53.0:0.6 4.0+4.0:43.0:0.6 4.0+4.0:48.0:0.6 4.0+4.0:52.0:0.6 8.0+4.0:46.0:0.6 8.0+4.0:50.0:0.6 8.0+4.0:53.0:0.6 8.0+4.0:57.0:0.6 12.0+4.0:45.0:0.6 12.0+4.0:49.0:0.6 ...
+grundtoene ab 26 noten=4 hash=db0923ec811a48ee 0.0+4.0:26.0:0.85 4.0+4.0:28.0:0.85 8.0+4.0:34.0:0.85 12.0+4.0:33.0:0.85
+bassfigur ab 38 noten=36 hash=753b1a89e7ce14b5 0.0+0.25:38.0:0.8 0.5+0.25:50.0:0.8 0.75+0.25:45.0:0.8 1.0+0.25:41.0:0.8 1.25+0.25:48.0:0.8 1.5+0.25:38.0:1.0 1.75+0.75:50.0:0.5 2.5+0.25:38.0:0.8 3.5+0.5:38.0:0.8 4.0+0.25:40.0:0.8 4.5+0.25:52.0:0.8 4.75+0.25:47.0:0.8 ...
+arpeggio ab 57 noten=32 hash=8bc7816a18f66fec 0.0+0.5:57.0:0.8 0.5+0.5:62.0:0.8 1.0+0.5:65.0:0.8 1.5+0.5:69.0:0.8 2.0+0.5:74.0:0.8 2.5+0.5:77.0:0.8 3.0+0.5:93.0:0.8 3.5+0.5:57.0:0.8 4.0+0.5:60.0:0.8 4.5+0.5:64.0:0.8 5.0+0.5:67.0:0.8 5.5+0.5:72.0:0.8 ...
+lage Dm um 60: [57, 62, 65] frei um 71.5: [69, 74, 77] basston ab 36: 38
+lage C/E um 60: [55, 60, 64] frei um 71.5: [67, 72, 76] basston ab 36: 40
+lage Bbmaj7 um 60: [57, 58, 62, 65] frei um 71.5: [69, 70, 74, 77] basston ab 36: 46
+lage A7 um 60: [55, 57, 61, 64] frei um 71.5: [67, 69, 73, 76] basston ab 36: 45
+lage Cm9 um 60: [55, 58, 60, 62, 63] frei um 71.5: [67, 70, 72, 74, 75] basston ab 36: 36
+lage C5 um 60: [55, 60] frei um 71.5: [67, 72] basston ab 36: 36
+bassschritte ueber C5: x=36.0 o=48.0 5=43.0 3=43.0 7=46.0 O=48.0 ueber C7: x=36.0 o=48.0 5=43.0 3=40.0 7=46.0 O=48.0
+lage Eb um 60 nach hoher Lage: [63, 67, 70]
+lage Eb um 60 nach tiefer Lage: [51, 55, 58]
+gekachelt bis 7 noten=9 hash=44885cec7b721d96 0.0+0.5:60.0:0.8 1.0+0.5:60.0:1.0 1.5+0.5:60.0:0.8 2.5+0.5:60.0:0.8 3.0+0.5:60.0:1.0 4.0+0.5:60.0:0.8 5.0+0.5:60.0:1.0 5.5+0.5:60.0:0.8 6.5+0.5:60.0:0.8
+nur takt 2 noten=5 hash=ef3ed6048ce58185 4.0+0.5:60.0:0.8 5.0+0.5:60.0:1.0 5.5+0.5:60.0:0.8 6.5+0.5:60.0:0.8 7.0+0.5:60.0:1.0
+nur takte 1-2,4 noten=15 hash=ad738e0e28c57184 0.0+0.5:60.0:0.8 1.0+0.5:60.0:1.0 1.5+0.5:60.0:0.8 2.5+0.5:60.0:0.8 3.0+0.5:60.0:1.0 4.0+0.5:60.0:0.8 5.0+0.5:60.0:1.0 5.5+0.5:60.0:0.8 6.5+0.5:60.0:0.8 7.0+0.5:60.0:1.0 12.0+0.5:60.0:0.8 13.0+0.5:60.0:1.0 ...
+fehler ton h4: Unbekannter Ton: h4
+fehler ton c: Unbekannter Ton: c
+fehler akkord Hmaj7: Unbekannter Akkord: Hmaj7
+fehler akkord Cxyz: Unbekannte Akkordart: Cxyz
+fehler takt zu kurz: Takt mit 3 statt 4 Schritten: a b c
+fehler kein vielfaches: 3 Schritte sind kein Vielfaches von 4: a b c
+fehler schlag y: Unbekannter Schlag: y
+fehler basston q: Unbekannter Basston: q
+fehler harmonie zu kurz: probe: Harmonie dauert 2.0 statt 4 Takte
+probestueck harmonie=4 hash=4f78fa1037f53317 folge: 2[0.3.7]x4.0 0[0.4.7]/4x4.0 10[0.4.7.11]x4.0 9[0.4.7.10]x4.0
+probe flaeche noten=14 hash=a7e44772c93acc4f 0.0+4.0:57.0:0.8 0.0+4.0:62.0:0.8 0.0+4.0:65.0:0.8 4.0+4.0:55.0:0.8 4.0+4.0:60.0:0.8 4.0+4.0:64.0:0.8 8.0+4.0:57.0:0.8 8.0+4.0:58.0:0.8 8.0+4.0:62.0:0.8 8.0+4.0:65.0:0.8 12.0+4.0:55.0:0.8 12.0+4.0:57.0:0.8 ...
+probe grundtoene noten=4 hash=db0923ec811a48ee 0.0+4.0:26.0:0.85 4.0+4.0:28.0:0.85 8.0+4.0:34.0:0.85 12.0+4.0:33.0:0.85
+probe bass noten=36 hash=753b1a89e7ce14b5 0.0+0.25:38.0:0.8 0.5+0.25:50.0:0.8 0.75+0.25:45.0:0.8 1.0+0.25:41.0:0.8 1.25+0.25:48.0:0.8 1.5+0.25:38.0:1.0 1.75+0.75:50.0:0.5 2.5+0.25:38.0:0.8 3.5+0.5:38.0:0.8 4.0+0.25:40.0:0.8 4.5+0.25:52.0:0.8 4.75+0.25:47.0:0.8 ...
+probe bass in achteln noten=24 hash=78a16054e37e4f2b 0.0+0.5:38.0:0.8 1.0+0.5:50.0:0.8 1.5+0.5:45.0:0.8 2.0+0.5:41.0:0.8 2.5+0.5:48.0:0.8 3.0+1.0:38.0:1.0 4.0+0.5:40.0:0.8 5.0+0.5:52.0:0.8 5.5+0.5:47.0:0.8 6.0+0.5:44.0:0.8 6.5+0.5:50.0:0.8 7.0+1.0:40.0:1.0 ...
+probe arpeggio noten=56 hash=06b598c33a784f11 0.0+0.25:57.0:0.8 0.25+0.25:62.0:0.8 0.5+0.25:65.0:0.8 0.75+0.25:69.0:0.8 1.0+0.25:74.0:0.8 1.25+0.25:69.0:0.8 1.5+0.25:65.0:0.8 1.75+0.25:62.0:0.8 2.0+0.25:57.0:0.8 2.5+0.5:65.0:0.8 3.0+0.25:74.0:0.8 3.25+0.25:77.0:0.8 ...
+probe arpeggio in achteln noten=32 hash=8bc7816a18f66fec 0.0+0.5:57.0:0.8 0.5+0.5:62.0:0.8 1.0+0.5:65.0:0.8 1.5+0.5:69.0:0.8 2.0+0.5:74.0:0.8 2.5+0.5:77.0:0.8 3.0+0.5:93.0:0.8 3.5+0.5:57.0:0.8 4.0+0.5:60.0:0.8 4.5+0.5:64.0:0.8 5.0+0.5:67.0:0.8 5.5+0.5:72.0:0.8 ...
+probe akkordschlaege noten=84 hash=d8e44f32c956c885 0.0+0.25:57.0:0.8 0.0+0.25:62.0:0.8 0.0+0.25:65.0:0.8 0.75+0.25:57.0:1.0 0.75+0.25:62.0:1.0 0.75+0.25:65.0:1.0 1.5+0.25:57.0:0.8 1.5+0.25:62.0:0.8 1.5+0.25:65.0:0.8 2.0+0.25:57.0:0.8 2.0+0.25:62.0:0.8 2.0+0.25:65.0:0.8 ...
+probe akkordschlaege in achteln noten=70 hash=18372699a2f6b5ca 0.0+0.5:57.0:0.8 0.0+0.5:62.0:0.8 0.0+0.5:65.0:0.8 1.0+0.5:57.0:1.0 1.0+0.5:62.0:1.0 1.0+0.5:65.0:1.0 1.5+0.5:57.0:0.8 1.5+0.5:62.0:0.8 1.5+0.5:65.0:0.8 2.5+0.5:57.0:0.8 2.5+0.5:62.0:0.8 2.5+0.5:65.0:0.8 ...
+probe melodie ab takt 2 noten=3 hash=4302c44cfb68ddff 4.0+2.0:74.0:0.8 6.0+1.0:77.0:0.8 7.0+1.0:81.0:0.8
+probe melodie in achteln ab takt 3 noten=3 hash=c37b2b265d9f5d5d 8.0+2.0:74.0:0.8 10.0+0.5:77.0:0.8 11.0+1.0:81.0:0.8
+probe schleife noten=2 hash=e4aa68dc49944f11 0.0+1.0:86.0:0.8 8.0+1.0:86.0:0.8
+probe anstiege noten=2 hash=2fd164e292a7041d 4.0+4.0:60.0:0.9 12.0+4.0:60.0:0.9
+probe schlaege noten=28 hash=fef1d03a412a8481 0.0+0.25:60.0:1.0 1.0+0.25:60.0:0.8 1.5+0.25:60.0:0.42 2.0+0.25:60.0:1.0 3.0+0.25:60.0:0.8 3.25+0.25:60.0:0.8 3.5+0.25:60.0:0.42 4.0+0.25:60.0:1.0 5.0+0.25:60.0:0.8 5.5+0.25:60.0:0.42 6.0+0.25:60.0:1.0 7.0+0.25:60.0:0.8 ...
+probe schlaege in achteln noten=20 hash=10e79d9aae707514 0.0+0.5:60.0:0.8 1.0+0.5:60.0:1.0 1.5+0.5:60.0:0.8 2.5+0.5:60.0:0.8 3.0+0.5:60.0:1.0 4.0+0.5:60.0:0.8 5.0+0.5:60.0:1.0 5.5+0.5:60.0:0.8 6.5+0.5:60.0:0.8 7.0+0.5:60.0:1.0 8.0+0.5:60.0:0.8 9.0+0.5:60.0:1.0 ...
+probe schlaege in takten 2-3 noten=18 hash=b4d7a81e887b49d1 4.0+0.25:60.0:1.0 4.5+0.25:60.0:0.8 5.0+0.25:60.0:1.0 5.5+0.25:60.0:0.8 6.0+0.25:60.0:1.0 6.5+0.25:60.0:0.8 7.0+0.25:60.0:1.0 7.5+0.25:60.0:0.8 7.75+0.25:60.0:0.42 8.0+0.25:60.0:1.0 8.5+0.25:60.0:0.8 9.0+0.25:60.0:1.0 ...
+probe stimme name=probe klang=ja schlag=- stimmung=1.0 schicht=0.5 pegel=0.4 pan=-0.3 echo=0.2 hall=0.6 druck=0.7 pumpt=nein noten=49 hash=5c64c1072d4dbdfb 0.0+1.0:72.0:0.8 0.0+0.25:72.0:0.8 0.25+0.25:72.0:0.8 0.5+0.25:72.0:0.8 0.75+0.25:72.0:0.8 1.0+1.0:74.0:0.8 1.0+0.25:72.0:0.8 1.25+0.25:72.0:0.8 1.5+0.25:72.0:0.8 1.75+0.25:72.0:0.8 2.0+1.0:76.0:0.8 2.0+0.25:72.0:0.8 ...
+probe stimme mit swing noten=49 hash=2235b37e4622f1c8 0.0+1.0:72.0:0.8 0.0+0.25:72.0:0.8 0.32+0.25:72.0:0.8 0.5+0.25:72.0:0.8 0.8200000000000001+0.25:72.0:0.8 1.0+1.0:74.0:0.8 1.0+0.25:72.0:0.8 1.32+0.25:72.0:0.8 1.5+0.25:72.0:0.8 1.82+0.25:72.0:0.8 2.0+1.0:76.0:0.8 2.0+0.25:72.0:0.8 ...
+probe schlagstimme name=schlag klang=nein schlag=BOOM stimmung=1.3 schicht=0.0 pegel=0.6 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja stimmen=2
+abschnitt klangpalette: jede Klangeinstellung mit allen Werten
+klang=Sinusbass wellen=SINE+TRIANGLE*0.25/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/500.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.004/0.3/1.0/0.12 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=7ce6d59cf8e72cf4
+klang=Reesebass wellen=SAW+SAW*0.7/-0.11 sub=0.3 rauschen=0.0 puls=0.5/0.0 unisono=2/0.32/0.25 fm=0.0/0.0/0.3/0.0 filter=LOW/420.0/0.9 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.18/0.55/0.0 formanten=0.0/0.0 huelle=0.01/0.4/1.0/0.25 gleiten=0.03 vibrato=0.0/5.2/0.35 verzerrung=0.35 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=74149ade3652083c
+klang=Pulsbass wellen=SAW+SQUARE*0.45/-12.0 sub=0.3 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/240.0/1.3 filterweg=3.1/0.0/0.0 filterhuelle=0.001/0.13/0.0/0.1 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/0.2/0.3/0.06 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.25 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=a1775d224cf21416
+klang=Saeurebass wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/230.0/5.5 filterweg=3.5/0.0/1.7 filterhuelle=0.001/0.19/0.0/0.1 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/0.25/0.5/0.05 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.5 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=d2a1795b8c8a0048
+klang=Weichbass wellen=TRIANGLE+SINE*0.6/-12.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/900.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.01/0.5/0.7/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=df28d52cf7ea52df
+klang=Zupfer wellen=SAW+SQUARE*0.45/0.08 sub=0.0 rauschen=0.0 puls=0.3/0.0 unisono=2/0.1/0.5 fm=0.0/0.0/0.3/0.0 filter=LOW/520.0/1.1 filterweg=3.8/0.4/0.0 filterhuelle=0.001/0.17/0.0/0.15 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.001/0.4/0.0/0.25 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=c2eeef96d6c7f37d
+klang=Laufsaege wellen=SAW+SAW*0.5/12.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/1800.0/1.2 filterweg=2.5/0.0/0.0 filterhuelle=0.001/0.1/0.0/0.1 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.001/0.18/0.0/0.1 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=6 hash=a5e2f4199d02a41e
+klang=Glocke wellen=SINE+SINE*0.2/12.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=3.5/3.0/0.35/0.08 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/1.8/0.0/1.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=10 hash=5c7e417a3bb51783
+klang=Glasanschlag wellen=SINE+SINE*0.22/19.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=7.0/2.2/0.07/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.001/1.0/0.0/0.8 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=3e812e04bebc2ce6
+klang=Elektroklavier wellen=SINE+SINE*0.1/24.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=1.0/1.8/0.5/0.12 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.003/2.2/0.1/0.5 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=10 hash=42399c87a288af75
+klang=Flaeche wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=7/0.32/0.9 fm=0.0/0.0/0.3/0.0 filter=LOW/2600.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.11/0.45/0.0 formanten=0.0/0.0 huelle=0.9/1.5/0.85/1.8 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=12 hash=5545b7e02f975499
+klang=Dunkelflaeche wellen=SAW+SQUARE*0.35/-12.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=5/0.22/0.8 fm=0.0/0.0/0.3/0.0 filter=LOW/1050.0/0.9 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.07/0.5/0.0 formanten=0.0/0.0 huelle=1.2/1.5/0.9/2.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=10 hash=421415ccd96b7120
+klang=Hellflaeche wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=7/0.38/1.0 fm=0.0/0.0/0.3/0.0 filter=LOW/4200.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.13/0.3/0.0 formanten=0.0/0.0 huelle=0.35/1.0/0.85/1.4 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=12 hash=2d0faf9c4527e90f
+klang=Glasflaeche wellen=TRIANGLE+SINE*0.3/12.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=5/0.18/0.9 fm=0.0/0.0/0.3/0.0 filter=LOW/3200.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=1.6/2.0/0.9/2.6 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=10 hash=9ceebd9fdd14710a
+klang=Chor wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=5/0.2/0.8 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=730.0/1090.0 huelle=0.6/1.0/0.9/1.6 gleiten=0.0 vibrato=0.12/5.0/0.2 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=10 hash=c297960153c85632
+klang=Singstimme wellen=SQUARE+SAW*0.6/0.08 sub=0.0 rauschen=0.0 puls=0.38/0.25 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/2900.0/1.0 filterweg=1.0/0.0/0.0 filterhuelle=0.005/0.35/0.4/0.3 lfo=0.4/0.0/0.0 formanten=0.0/0.0 huelle=0.008/0.3/0.85/0.3 gleiten=0.045 vibrato=0.18/5.5/0.35 verzerrung=0.2 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=183b40725ac13144
+klang=Saegestimme wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=3/0.14/0.5 fm=0.0/0.0/0.3/0.0 filter=LOW/4200.0/0.9 filterweg=0.8/0.0/0.0 filterhuelle=0.005/0.3/0.5/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.3/0.85/0.25 gleiten=0.0 vibrato=0.2/5.8/0.3 verzerrung=0.45 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=07223045f2cda292
+klang=Hymnenstimme wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=5/0.25/0.7 fm=0.0/0.0/0.3/0.0 filter=LOW/5000.0/0.8 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.3/0.9/0.3 gleiten=0.03 vibrato=0.15/5.5/0.3 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=0b0d2784370ffb0a
+klang=Glasstimme wellen=SINE+TRIANGLE*0.3/12.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=2.0/1.2/0.4/0.3 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.01/0.5/0.7/0.4 gleiten=0.04 vibrato=0.15/5.0/0.3 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=5a5a94d31037f853
+klang=Blaeser wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=3/0.12/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/700.0/1.0 filterweg=2.2/0.0/0.0 filterhuelle=0.07/0.45/0.45/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.03/0.35/0.8/0.3 gleiten=0.0 vibrato=0.1/5.0/0.5 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=601ebc0a0b66732c
+klang=Streicher wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=4/0.16/0.8 fm=0.0/0.0/0.3/0.0 filter=LOW/2400.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.008/0.2/0.25/0.14 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=10 hash=dcb504fff2fbabdd
+klang=Akkordschlag wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=5/0.28/0.9 fm=0.0/0.0/0.3/0.0 filter=LOW/1300.0/1.0 filterweg=2.4/0.0/0.0 filterhuelle=0.001/0.22/0.15/0.2 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/0.3/0.25/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=12 hash=107e407117d578d6
+klang=Chipstimme wellen=SQUARE+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.25/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/9000.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/0.12/0.75/0.06 gleiten=0.0 vibrato=0.12/6.0/0.25 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=81684bce7956c550
+klang=Chipduenn wellen=SQUARE+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.125/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/8000.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/0.1/0.7/0.05 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=197959b1fb9b9e00
+klang=Chipbass wellen=TRIANGLE+SQUARE*0.25/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/2600.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/0.1/0.8/0.03 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=1 hash=1c7c4dc8c44b4a6f
+klang=Chiplauf wellen=SQUARE+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.125/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/7000.0/0.7 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.001/0.06/0.5/0.02 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=4 hash=76a4d349e45e1b48
+klang=Sonar wellen=SINE+SINE*0.2/12.02 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.002/2.2/0.0/1.5 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=3 hash=596da2f291590d58
+klang=Turbine wellen=NOISE+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=BAND/700.0/3.0 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.15/1.3/0.0 formanten=0.0/0.0 huelle=2.5/1.0/1.0/3.0 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=2 hash=8cfdd57bf0b962a1
+abschnitt klangbaukasten: Vorgaben, Grenzen und unbenutzte Einstellungen
+baukasten=vorgabe wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=79b284fe4d9397e1
+baukasten=rauschen wellen=NOISE+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=fdae346e52a9a159
+baukasten=rauschanteil-fall-pegel wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.3 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=12.0/0.05 pegel=0.8 mono=nein stimmen=8 hash=ae312f67638a41f3
+baukasten=unisono-0 wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.1/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=b896d315ffcf4372
+baukasten=unisono-9 wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=7/0.2/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=cd9b4f555011781a
+baukasten=hochpass wellen=SQUARE+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=HIGH/900.0/2.0 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.0 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=nein stimmen=8 hash=fc01be4b95c3424e
+baukasten=mono-dann-poly wellen=SAW+NONE*0.0/0.0 sub=0.0 rauschen=0.0 puls=0.5/0.0 unisono=1/0.0/0.6 fm=0.0/0.0/0.3/0.0 filter=LOW/16000.0/0.707 filterweg=0.0/0.0/0.0 filterhuelle=0.001/0.3/0.0/0.3 lfo=0.0/0.0/0.0 formanten=0.0/0.0 huelle=0.005/0.2/0.8/0.2 gleiten=0.1 vibrato=0.0/5.2/0.35 verzerrung=0.0 fall=0.0/0.04 pegel=1.0 mono=ja stimmen=4 hash=d90e920ecb9eca4a
+abschnitt stuecke=title,hold,engine,research,command,boss,lotse,empress,abyss,haven,ending
+stueck=title tempo=84.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.45 hall=1.6/5.0/0.45 pegel=0.76 stimmen=15 titel: Abyss
+stueck=title harmonie=32 hash=8e45002086f3051f folge: 10[0.4.7.11]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 9[0.4.7.10]x4.0 7[0.3.7]x4.0 10[0.4.7]x4.0 2[0.3.7]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 10[0.4.7]x4.0 9[0.4.7]x4.0 9[0.4.7]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 9[0.4.7.10]x4.0
+stueck=title stimme=00 name=pad klang=Flaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.134 pan=0.0 echo=0.0 hall=0.5 druck=0.0 pumpt=nein noten=108 gespielt=48d68682138e806f raster=48d68682138e806f
+stueck=title stimme=01 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.131 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=28 gespielt=d86d66807f10ee55 raster=d86d66807f10ee55
+stueck=title stimme=02 name=sonar klang=Sonar art=-1 stimmung=1.0 schicht=0.0 pegel=0.16 pan=0.0 echo=0.5 hall=0.6 druck=0.0 pumpt=nein noten=16 gespielt=5be0c9a960f31924 raster=5be0c9a960f31924
+stueck=title stimme=03 name=bells klang=Glocke art=-1 stimmung=1.0 schicht=0.0 pegel=0.128 pan=0.0 echo=0.35 hall=0.35 druck=0.0 pumpt=nein noten=128 gespielt=b19b8247720b5e4b raster=b19b8247720b5e4b
+stueck=title stimme=04 name=arp klang=Zupfer art=-1 stimmung=1.0 schicht=0.0 pegel=0.14 pan=0.0 echo=0.3 hall=0.25 druck=0.4 pumpt=nein noten=128 gespielt=8e3c2168a7b5f17d raster=8e3c2168a7b5f17d
+stueck=title stimme=05 name=lead klang=Singstimme art=-1 stimmung=1.0 schicht=0.0 pegel=0.312 pan=0.0 echo=0.35 hall=0.35 druck=0.0 pumpt=nein noten=62 gespielt=3c5e02ea6dd86dba raster=3c5e02ea6dd86dba
+stueck=title stimme=06 name=echo klang=Glocke art=-1 stimmung=1.0 schicht=0.0 pegel=0.06 pan=0.0 echo=0.4 hall=0.4 druck=0.0 pumpt=nein noten=21 gespielt=ccd7161381f7085b raster=ccd7161381f7085b
+stueck=title stimme=07 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.0 pegel=0.2 pan=0.0 echo=0.0 hall=0.5 druck=0.0 pumpt=nein noten=24 gespielt=e61ddba3b1e2341e raster=e61ddba3b1e2341e
+stueck=title stimme=08 name=bass klang=Pulsbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.493 pan=0.0 echo=0.0 hall=0.0 druck=0.5 pumpt=nein noten=128 gespielt=765b424c66e5c12a raster=765b424c66e5c12a
+stueck=title stimme=09 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.0 pegel=0.385 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=48 gespielt=2d36a1f6b040a636 raster=2d36a1f6b040a636
+stueck=title stimme=10 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.0 pegel=0.383 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=16 gespielt=791c9037e9acf866 raster=791c9037e9acf866
+stueck=title stimme=11 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.0 pegel=0.896 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=128 gespielt=06d0df149cb4ae6d raster=06d0df149cb4ae6d
+stueck=title stimme=12 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.0 pegel=0.28 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=2 gespielt=64c87cd5fdb731a3 raster=64c87cd5fdb731a3
+stueck=title stimme=13 name=riser schlag=RISER art=12 stimmung=1.0 schicht=0.0 pegel=0.22 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=1 gespielt=6380dd1e2ebc105c raster=6380dd1e2ebc105c
+stueck=title stimme=14 name=tom schlag=TOM art=8 stimmung=1.0 schicht=0.0 pegel=0.228 pan=0.0 echo=0.0 hall=0.25 druck=0.0 pumpt=nein noten=5 gespielt=4340f2056b355d8b raster=4340f2056b355d8b
+stueck=hold tempo=100.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.4 hall=1.3/3.5/0.35 pegel=0.72 stimmen=16 titel: Rost im Heck
+stueck=hold harmonie=32 hash=038be509d2379a4b folge: 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 9[0.4.7]x4.0 7[0.3.7]x4.0 7[0.3.7]x4.0 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 9[0.4.7.10]x4.0 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 9[0.4.7]x4.0
+stueck=hold stimme=00 name=pad klang=Dunkelflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.135 pan=0.0 echo=0.0 hall=0.4 druck=0.0 pumpt=nein noten=100 gespielt=97e6a75fc6c30ca9 raster=97e6a75fc6c30ca9
+stueck=hold stimme=01 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.125 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=a795c38f38ced4e1 raster=a795c38f38ced4e1
+stueck=hold stimme=02 name=clank schlag=CLANK art=11 stimmung=1.0 schicht=0.0 pegel=0.3 pan=0.0 echo=0.3 hall=0.5 druck=0.0 pumpt=nein noten=32 gespielt=08e497003072b63e raster=08e497003072b63e
+stueck=hold stimme=03 name=sonar klang=Sonar art=-1 stimmung=1.0 schicht=0.0 pegel=0.12 pan=0.0 echo=0.5 hall=0.6 druck=0.0 pumpt=nein noten=8 gespielt=9833d3b1317c679c raster=9833d3b1317c679c
+stueck=hold stimme=04 name=bass klang=Pulsbass art=-1 stimmung=1.0 schicht=0.3 pegel=0.551 pan=0.0 echo=0.0 hall=0.0 druck=0.45 pumpt=nein noten=320 gespielt=7dfab1570d72eb99 raster=7dfab1570d72eb99
+stueck=hold stimme=05 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.3 pegel=1.12 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=128 gespielt=d24f09285ff78ea9 raster=d24f09285ff78ea9
+stueck=hold stimme=06 name=shaker schlag=SHAKER art=10 stimmung=1.0 schicht=0.3 pegel=0.39 pan=0.3 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=017da70b5a02f5ec raster=017da70b5a02f5ec
+stueck=hold stimme=07 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.44 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=112 gespielt=4db428af47c17d78 raster=4db428af47c17d78
+stueck=hold stimme=08 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.5 pegel=0.425 pan=0.0 echo=0.0 hall=0.25 druck=0.0 pumpt=nein noten=64 gespielt=0297d8a1fcd4cd1f raster=0297d8a1fcd4cd1f
+stueck=hold stimme=09 name=clang schlag=CLANK art=11 stimmung=1.6 schicht=0.5 pegel=0.16 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=64 gespielt=ec622040c63b6886 raster=ec622040c63b6886
+stueck=hold stimme=10 name=arp klang=Zupfer art=-1 stimmung=1.0 schicht=0.5 pegel=0.16 pan=0.0 echo=0.35 hall=0.2 druck=0.4 pumpt=nein noten=512 gespielt=2ae318306b6aff05 raster=2ae318306b6aff05
+stueck=hold stimme=11 name=bells klang=Glocke art=-1 stimmung=1.0 schicht=0.5 pegel=0.085 pan=0.0 echo=0.3 hall=0.3 druck=0.0 pumpt=nein noten=21 gespielt=3c46e1726cb86990 raster=3c46e1726cb86990
+stueck=hold stimme=12 name=riff klang=Saegestimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.336 pan=0.0 echo=0.3 hall=0.25 druck=0.0 pumpt=nein noten=117 gespielt=5f83dc1489433e83 raster=5f83dc1489433e83
+stueck=hold stimme=13 name=theme klang=Singstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.39 pan=0.0 echo=0.35 hall=0.3 druck=0.0 pumpt=nein noten=21 gespielt=3c46e1726cb86990 raster=3c46e1726cb86990
+stueck=hold stimme=14 name=tom schlag=TOM art=8 stimmung=1.0 schicht=0.75 pegel=0.21 pan=0.0 echo=0.0 hall=0.25 druck=0.0 pumpt=nein noten=20 gespielt=3e8486676b843342 raster=3e8486676b843342
+stueck=hold stimme=15 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.75 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=4 gespielt=2c6e81cf983a34a1 raster=2c6e81cf983a34a1
+stueck=engine tempo=118.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.38 hall=1.2/2.8/0.45 pegel=0.77 stimmen=13 titel: Turbinenherz
+stueck=engine harmonie=32 hash=9c4bfbbc4ed1dc6d folge: 4[0.3.7]x4.0 0[0.4.7]x4.0 7[0.4.7]x4.0 2[0.4.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 9[0.3.7]x4.0 11[0.4.7]x4.0 0[0.4.7.11]x4.0 2[0.4.7]x4.0 4[0.3.7]x4.0 11[0.4.7.10]x4.0 0[0.4.7.11]x4.0 2[0.4.7]x4.0 9[0.3.7]x4.0 11[0.4.7.10]x4.0 9[0.3.7]x4.0 9[0.3.7]x4.0 0[0.4.7]x4.0 0[0.4.7]x4.0 4[0.3.7]x4.0 4[0.3.7]x4.0 2[0.4.7]x4.0 11[0.4.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 7[0.4.7]x4.0 2[0.4.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 9[0.3.7]x4.0 11[0.4.7]x4.0
+stueck=engine stimme=00 name=pad klang=Flaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.109 pan=0.0 echo=0.0 hall=0.4 druck=0.55 pumpt=nein noten=100 gespielt=6d85dd67ee3e83ce raster=6d85dd67ee3e83ce
+stueck=engine stimme=01 name=turbine klang=Turbine art=-1 stimmung=1.0 schicht=0.0 pegel=0.36 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=8 gespielt=5466a49962ab771a raster=5466a49962ab771a
+stueck=engine stimme=02 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.119 pan=0.0 echo=0.0 hall=0.0 druck=0.5 pumpt=nein noten=32 gespielt=70f4a8fb53479893 raster=70f4a8fb53479893
+stueck=engine stimme=03 name=acid klang=Saeurebass art=-1 stimmung=1.0 schicht=0.3 pegel=0.345 pan=0.0 echo=0.15 hall=0.05 druck=0.4 pumpt=nein noten=448 gespielt=b6b23872f70ec5c1 raster=b6b23872f70ec5c1
+stueck=engine stimme=04 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.3 pegel=0.672 pan=-0.2 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=3e62314f429303bd raster=3e62314f429303bd
+stueck=engine stimme=05 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.468 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=128 gespielt=6e0b475cdfacb2f8 raster=6e0b475cdfacb2f8
+stueck=engine stimme=06 name=clap schlag=CLAP art=3 stimmung=1.0 schicht=0.5 pegel=0.6 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=64 gespielt=0297d8a1fcd4cd1f raster=0297d8a1fcd4cd1f
+stueck=engine stimme=07 name=open schlag=OPEN_HAT art=5 stimmung=1.0 schicht=0.5 pegel=0.39 pan=0.2 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=128 gespielt=d24f09285ff78ea9 raster=d24f09285ff78ea9
+stueck=engine stimme=08 name=arp klang=Zupfer art=-1 stimmung=1.0 schicht=0.5 pegel=0.14 pan=0.0 echo=0.3 hall=0.2 druck=0.5 pumpt=nein noten=512 gespielt=295577f97f922124 raster=295577f97f922124
+stueck=engine stimme=09 name=riff klang=Saegestimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.308 pan=0.0 echo=0.3 hall=0.25 druck=0.0 pumpt=nein noten=97 gespielt=aa0d4932e0b9639e raster=aa0d4932e0b9639e
+stueck=engine stimme=10 name=theme klang=Singstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.39 pan=0.0 echo=0.35 hall=0.3 druck=0.0 pumpt=nein noten=21 gespielt=cfbd6bf504894aad raster=cfbd6bf504894aad
+stueck=engine stimme=11 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.75 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=4 gespielt=2c6e81cf983a34a1 raster=2c6e81cf983a34a1
+stueck=engine stimme=12 name=riser schlag=RISER art=12 stimmung=1.0 schicht=0.75 pegel=0.2 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=4 gespielt=4f779583ae119255 raster=4f779583ae119255
+stueck=research tempo=108.0 takte=32 schlaege=128.0 swing=0.0 echo=1.5/0.45 hall=1.5/4.2/0.6 pegel=0.83 stimmen=15 titel: Glasgarten
+stueck=research harmonie=32 hash=c90651ef903fa463 folge: 5[0.3.7]x4.0 5[0.3.7]x4.0 1[0.4.7.11]x4.0 1[0.4.7.11]x4.0 10[0.3.7]x4.0 10[0.3.7]x4.0 0[0.4.7]x4.0 0[0.4.7]x4.0 1[0.4.7.11]x4.0 3[0.4.7]x4.0 5[0.3.7]x4.0 0[0.4.7.10]x4.0 1[0.4.7.11]x4.0 3[0.4.7]x4.0 10[0.3.7]x4.0 0[0.4.7.10]x4.0 6[0.4.7.11]x4.0 5[0.3.7]x4.0 6[0.4.7.11]x4.0 5[0.3.7]x4.0 3[0.3.7]x4.0 1[0.4.7.11]x4.0 0[0.4.7]x4.0 0[0.4.7]x4.0 5[0.3.7]x4.0 5[0.3.7]x4.0 1[0.4.7.11]x4.0 1[0.4.7.11]x4.0 10[0.3.7]x4.0 10[0.3.7]x4.0 0[0.4.7]x4.0 0[0.4.7]x4.0
+stueck=research stimme=00 name=pad klang=Glasflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.126 pan=0.0 echo=0.0 hall=0.5 druck=0.0 pumpt=nein noten=107 gespielt=28face2d36ffc242 raster=28face2d36ffc242
+stueck=research stimme=01 name=bells klang=Glasanschlag art=-1 stimmung=1.0 schicht=0.0 pegel=0.126 pan=0.0 echo=0.45 hall=0.4 druck=0.0 pumpt=nein noten=192 gespielt=49ac04ec0c066731 raster=49ac04ec0c066731
+stueck=research stimme=02 name=sonar klang=Sonar art=-1 stimmung=1.0 schicht=0.0 pegel=0.1 pan=0.0 echo=0.5 hall=0.6 druck=0.0 pumpt=nein noten=8 gespielt=89a29036382c57fd raster=89a29036382c57fd
+stueck=research stimme=03 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.119 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=893f6c291b6dfb05 raster=893f6c291b6dfb05
+stueck=research stimme=04 name=rim schlag=RIM art=9 stimmung=1.0 schicht=0.3 pegel=0.26 pan=0.25 echo=0.25 hall=0.2 druck=0.0 pumpt=nein noten=96 gespielt=cb66c2e713665b35 raster=cb66c2e713665b35
+stueck=research stimme=05 name=shaker schlag=SHAKER art=10 stimmung=1.0 schicht=0.3 pegel=0.325 pan=-0.3 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=f1a5ff5dd54e4936 raster=f1a5ff5dd54e4936
+stueck=research stimme=06 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.429 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=80 gespielt=6bb6a5a1b07f7b5b raster=6bb6a5a1b07f7b5b
+stueck=research stimme=07 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.5 pegel=0.383 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=160 gespielt=567a1c91a173304b raster=567a1c91a173304b
+stueck=research stimme=08 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.5 pegel=0.672 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=774fe5cfb16b5c5a raster=774fe5cfb16b5c5a
+stueck=research stimme=09 name=arp klang=Zupfer art=-1 stimmung=1.0 schicht=0.5 pegel=0.13 pan=0.0 echo=0.35 hall=0.25 druck=0.35 pumpt=nein noten=512 gespielt=36c1997ff28ab599 raster=36c1997ff28ab599
+stueck=research stimme=10 name=riff klang=Glasstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.21 pan=0.0 echo=0.4 hall=0.35 druck=0.0 pumpt=nein noten=68 gespielt=f5bad19cbb88ab14 raster=f5bad19cbb88ab14
+stueck=research stimme=11 name=theme klang=Glasstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.21 pan=0.0 echo=0.4 hall=0.35 druck=0.0 pumpt=nein noten=21 gespielt=0e0f96f678f3fb3f raster=0e0f96f678f3fb3f
+stueck=research stimme=12 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.75 pegel=0.18 pan=0.0 echo=0.0 hall=0.5 druck=0.0 pumpt=nein noten=27 gespielt=ca48145648158335 raster=ca48145648158335
+stueck=research stimme=13 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.75 pegel=0.2 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=2 gespielt=6ca67587408eddfa raster=6ca67587408eddfa
+stueck=research stimme=14 name=riser schlag=RISER art=12 stimmung=1.0 schicht=0.75 pegel=0.2 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=2 gespielt=d8525da4d263e94a raster=d8525da4d263e94a
+stueck=command tempo=126.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.35 hall=1.3/3.4/0.45 pegel=0.68 stimmen=13 titel: Kommandobrücke
+stueck=command harmonie=32 hash=ba204dc0cd41c9bc folge: 7[0.3.7]x4.0 3[0.4.7]x4.0 10[0.4.7]x4.0 5[0.4.7]x4.0 7[0.3.7]x4.0 3[0.4.7]x4.0 0[0.3.7]x4.0 2[0.4.7]x4.0 3[0.4.7.11]x4.0 5[0.4.7]x4.0 7[0.3.7]x4.0 2[0.4.7.10]x4.0 3[0.4.7.11]x4.0 5[0.4.7]x4.0 0[0.3.7]x4.0 2[0.4.7.10]x4.0 0[0.3.7]x4.0 0[0.3.7]x4.0 3[0.4.7]x4.0 3[0.4.7]x4.0 7[0.3.7]x4.0 7[0.3.7]x4.0 2[0.4.7]x4.0 2[0.4.7]x4.0 3[0.4.7.11]x4.0 5[0.4.7]x4.0 7[0.3.7]x4.0 2[0.4.7.10]x4.0 3[0.4.7.11]x4.0 5[0.4.7]x4.0 0[0.3.7]x4.0 2[0.4.7.10]x4.0
+stueck=command stimme=00 name=strings klang=Streicher art=-1 stimmung=1.0 schicht=0.0 pegel=0.2 pan=0.0 echo=0.0 hall=0.3 druck=0.3 pumpt=nein noten=256 gespielt=d2f2010d44ba1833 raster=d2f2010d44ba1833
+stueck=command stimme=01 name=pad klang=Dunkelflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.099 pan=0.0 echo=0.0 hall=0.4 druck=0.0 pumpt=nein noten=104 gespielt=5216178a73e4a478 raster=5216178a73e4a478
+stueck=command stimme=02 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.119 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=bea20c609d8e21d9 raster=bea20c609d8e21d9
+stueck=command stimme=03 name=bass klang=Pulsbass art=-1 stimmung=1.0 schicht=0.3 pegel=0.493 pan=0.0 echo=0.0 hall=0.0 druck=0.4 pumpt=nein noten=256 gespielt=e8aaa9dc75c954ea raster=e8aaa9dc75c954ea
+stueck=command stimme=04 name=timpani schlag=TOM art=8 stimmung=0.7 schicht=0.3 pegel=0.228 pan=0.0 echo=0.0 hall=0.35 druck=0.0 pumpt=nein noten=64 gespielt=8c4da23dbcfc8394 raster=8c4da23dbcfc8394
+stueck=command stimme=05 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.44 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=128 gespielt=6e0b475cdfacb2f8 raster=6e0b475cdfacb2f8
+stueck=command stimme=06 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.5 pegel=0.357 pan=0.0 echo=0.0 hall=0.25 druck=0.0 pumpt=nein noten=240 gespielt=4fd5d4531b41357e raster=4fd5d4531b41357e
+stueck=command stimme=07 name=brass klang=Blaeser art=-1 stimmung=1.0 schicht=0.5 pegel=0.176 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=208 gespielt=5d968fc77c398fd6 raster=5d968fc77c398fd6
+stueck=command stimme=08 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.5 pegel=0.672 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=256 gespielt=b1c53132c175be02 raster=b1c53132c175be02
+stueck=command stimme=09 name=riff klang=Saegestimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.336 pan=0.0 echo=0.3 hall=0.25 druck=0.0 pumpt=nein noten=40 gespielt=11650b00d1ca8d96 raster=11650b00d1ca8d96
+stueck=command stimme=10 name=theme klang=Singstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.312 pan=0.0 echo=0.35 hall=0.3 druck=0.0 pumpt=nein noten=42 gespielt=1d1207b71822df26 raster=1d1207b71822df26
+stueck=command stimme=11 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.75 pegel=0.16 pan=0.0 echo=0.0 hall=0.5 druck=0.0 pumpt=nein noten=52 gespielt=a66869c0597076d5 raster=a66869c0597076d5
+stueck=command stimme=12 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.75 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=4 gespielt=2c6e81cf983a34a1 raster=2c6e81cf983a34a1
+stueck=boss tempo=140.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.3 hall=1.1/2.8/0.4 pegel=0.68 stimmen=15 titel: Wächter
+stueck=boss harmonie=32 hash=26e2c8af7798a8c9 folge: 0[0.3.7]x4.0 0[0.3.7]x4.0 1[0.4.7]x4.0 1[0.4.7]x4.0 0[0.3.7]x4.0 0[0.3.7]x4.0 8[0.4.7]x4.0 7[0.4.7]x4.0 8[0.4.7.11]x4.0 10[0.4.7]x4.0 0[0.3.7]x4.0 7[0.4.7.10]x4.0 8[0.4.7.11]x4.0 10[0.4.7]x4.0 5[0.3.7]x4.0 7[0.4.7.10]x4.0 5[0.3.7]x4.0 5[0.3.7]x4.0 1[0.4.7]x4.0 1[0.4.7]x4.0 0[0.3.7]x4.0 0[0.3.7]x4.0 7[0.4.7]x4.0 7[0.4.7]x4.0 0[0.3.7]x4.0 0[0.3.7]x4.0 1[0.4.7]x4.0 1[0.4.7]x4.0 8[0.4.7]x4.0 10[0.4.7]x4.0 7[0.4.7]x4.0 7[0.4.7]x4.0
+stueck=boss stimme=00 name=reese klang=Reesebass art=-1 stimmung=1.0 schicht=0.0 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=eefd172e0983b69c raster=eefd172e0983b69c
+stueck=boss stimme=01 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.109 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=875e05f1d52b43dc raster=875e05f1d52b43dc
+stueck=boss stimme=02 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.0 pegel=0.18 pan=0.0 echo=0.0 hall=0.45 druck=0.0 pumpt=nein noten=100 gespielt=710d268dac4de7c1 raster=710d268dac4de7c1
+stueck=boss stimme=03 name=toms schlag=TOM art=8 stimmung=0.8 schicht=0.0 pegel=0.21 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=64 gespielt=46b7bffc0ed0c381 raster=46b7bffc0ed0c381
+stueck=boss stimme=04 name=gallop klang=Pulsbass art=-1 stimmung=1.0 schicht=0.3 pegel=0.435 pan=0.0 echo=0.0 hall=0.0 druck=0.35 pumpt=nein noten=384 gespielt=07889b02097f4bdd raster=07889b02097f4bdd
+stueck=boss stimme=05 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.3 pegel=0.56 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=356cf8312ad602e5 raster=356cf8312ad602e5
+stueck=boss stimme=06 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.328 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=176 gespielt=1b182c323817b9d2 raster=1b182c323817b9d2
+stueck=boss stimme=07 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.5 pegel=0.425 pan=0.0 echo=0.0 hall=0.2 druck=0.0 pumpt=nein noten=64 gespielt=0297d8a1fcd4cd1f raster=0297d8a1fcd4cd1f
+stueck=boss stimme=08 name=clap schlag=CLAP art=3 stimmung=1.0 schicht=0.5 pegel=0.375 pan=0.0 echo=0.0 hall=0.25 druck=0.0 pumpt=nein noten=64 gespielt=0297d8a1fcd4cd1f raster=0297d8a1fcd4cd1f
+stueck=boss stimme=09 name=riff klang=Saegestimme art=-1 stimmung=1.0 schicht=0.72 pegel=0.336 pan=0.0 echo=0.25 hall=0.2 druck=0.0 pumpt=nein noten=89 gespielt=d9360104fc74dac7 raster=d9360104fc74dac7
+stueck=boss stimme=10 name=theme klang=Singstimme art=-1 stimmung=1.0 schicht=0.72 pegel=0.39 pan=0.0 echo=0.3 hall=0.25 druck=0.0 pumpt=nein noten=21 gespielt=957d21316d68cd45 raster=957d21316d68cd45
+stueck=boss stimme=11 name=arp klang=Laufsaege art=-1 stimmung=1.0 schicht=0.9 pegel=0.11 pan=0.0 echo=0.2 hall=0.15 druck=0.4 pumpt=nein noten=512 gespielt=cb2e5be81a91162f raster=cb2e5be81a91162f
+stueck=boss stimme=12 name=stabs klang=Chor art=-1 stimmung=1.0 schicht=0.9 pegel=0.49 pan=0.0 echo=0.0 hall=0.4 druck=0.0 pumpt=nein noten=200 gespielt=6566247343e01c55 raster=6566247343e01c55
+stueck=boss stimme=13 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.9 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=8 gespielt=d1adad240a452507 raster=d1adad240a452507
+stueck=boss stimme=14 name=impact schlag=IMPACT art=13 stimmung=1.0 schicht=0.9 pegel=0.4 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=2 gespielt=0b7f3d68fe44948e raster=0b7f3d68fe44948e
+stueck=lotse tempo=126.0 takte=32 schlaege=128.0 swing=0.0 echo=0.5/0.25 hall=0.8/1.3/0.6 pegel=0.7 stimmen=10 titel: Letzte Order
+stueck=lotse harmonie=32 hash=ad8551c78fb659fb folge: 4[0.3.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 2[0.4.7]x4.0 4[0.3.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 11[0.4.7]x4.0 0[0.4.7.11]x4.0 2[0.4.7]x4.0 4[0.3.7]x4.0 11[0.4.7.10]x4.0 0[0.4.7.11]x4.0 2[0.4.7]x4.0 9[0.3.7]x4.0 11[0.4.7.10]x4.0 9[0.3.7]x4.0 9[0.3.7]x4.0 4[0.3.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 0[0.4.7]x4.0 2[0.4.7]x4.0 11[0.4.7]x4.0 4[0.3.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 2[0.4.7]x4.0 4[0.3.7]x4.0 4[0.3.7]x4.0 0[0.4.7]x4.0 11[0.4.7]x4.0
+stueck=lotse stimme=00 name=bass klang=Chipbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.3 pan=0.0 echo=0.0 hall=0.0 druck=0.25 pumpt=nein noten=256 gespielt=8843e7ace2843408 raster=8843e7ace2843408
+stueck=lotse stimme=01 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.0 pegel=0.45 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=128 gespielt=747afbdf88460709 raster=747afbdf88460709
+stueck=lotse stimme=02 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.3 pegel=0.7 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=3e62314f429303bd raster=3e62314f429303bd
+stueck=lotse stimme=03 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.5 pegel=0.4 pan=0.0 echo=0.0 hall=0.15 druck=0.0 pumpt=nein noten=64 gespielt=0297d8a1fcd4cd1f raster=0297d8a1fcd4cd1f
+stueck=lotse stimme=04 name=riff klang=Chipstimme art=-1 stimmung=1.0 schicht=0.5 pegel=0.3 pan=0.0 echo=0.15 hall=0.1 druck=0.0 pumpt=nein noten=183 gespielt=ddad213c5d46fc39 raster=ddad213c5d46fc39
+stueck=lotse stimme=05 name=theme klang=Chipstimme art=-1 stimmung=1.0 schicht=0.5 pegel=0.3 pan=0.0 echo=0.2 hall=0.12 druck=0.0 pumpt=nein noten=21 gespielt=cfbd6bf504894aad raster=cfbd6bf504894aad
+stueck=lotse stimme=06 name=arp klang=Chiplauf art=-1 stimmung=1.0 schicht=0.72 pegel=0.14 pan=0.25 echo=0.15 hall=0.05 druck=0.0 pumpt=nein noten=512 gespielt=a2f2f518d772ab7d raster=a2f2f518d772ab7d
+stueck=lotse stimme=07 name=double klang=Chipduenn art=-1 stimmung=1.0 schicht=0.9 pegel=0.11 pan=-0.3 echo=0.15 hall=0.05 druck=0.0 pumpt=nein noten=183 gespielt=185e51cc2b2e333e raster=185e51cc2b2e333e
+stueck=lotse stimme=08 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.9 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=4 gespielt=2c6e81cf983a34a1 raster=2c6e81cf983a34a1
+stueck=lotse stimme=09 name=roll schlag=SNARE art=2 stimmung=1.0 schicht=0.9 pegel=0.3 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=40 gespielt=2840fd58e17ba03e raster=2840fd58e17ba03e
+stueck=empress tempo=156.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.42 hall=1.4/3.0/0.7 pegel=0.68 stimmen=17 titel: Prismenkaiserin
+stueck=empress harmonie=32 hash=7f23635c5f8f5f30 folge: 5[0.4.7]x4.0 7[0.4.7]x4.0 4[0.3.7]x4.0 9[0.3.7]x4.0 5[0.4.7]x4.0 7[0.4.7]x4.0 9[0.3.7]x4.0 9[0.3.7]x4.0 5[0.4.7.11]x4.0 7[0.4.7]x4.0 9[0.3.7]x4.0 4[0.4.7.10]x4.0 5[0.4.7.11]x4.0 7[0.4.7]x4.0 2[0.3.7]x4.0 4[0.4.7.10]x4.0 9[0.3.7]x4.0 5[0.4.7]x4.0 0[0.4.7]x4.0 7[0.4.7]x4.0 9[0.3.7]x4.0 5[0.4.7]x4.0 7[0.4.7]x4.0 4[0.4.7]x4.0 5[0.4.7.11]x4.0 7[0.4.7]x4.0 9[0.3.7]x4.0 4[0.4.7.10]x4.0 5[0.4.7.11]x4.0 7[0.4.7]x4.0 2[0.3.7]x4.0 4[0.4.7.10]x4.0
+stueck=empress stimme=00 name=pad klang=Hellflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.11 pan=0.0 echo=0.0 hall=0.4 druck=0.6 pumpt=nein noten=104 gespielt=c4f4f46be3b983be raster=c4f4f46be3b983be
+stueck=empress stimme=01 name=bells klang=Glocke art=-1 stimmung=1.0 schicht=0.0 pegel=0.102 pan=0.0 echo=0.3 hall=0.3 druck=0.0 pumpt=nein noten=512 gespielt=93047f0a3bec8592 raster=93047f0a3bec8592
+stueck=empress stimme=02 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.112 pan=0.0 echo=0.0 hall=0.0 druck=0.55 pumpt=nein noten=32 gespielt=2e46af063cf73e79 raster=2e46af063cf73e79
+stueck=empress stimme=03 name=bass klang=Pulsbass art=-1 stimmung=1.0 schicht=0.3 pegel=0.464 pan=0.0 echo=0.0 hall=0.0 druck=0.3 pumpt=nein noten=128 gespielt=c46a5f25afae53d6 raster=c46a5f25afae53d6
+stueck=empress stimme=04 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.3 pegel=0.56 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=3e62314f429303bd raster=3e62314f429303bd
+stueck=empress stimme=05 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.468 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=128 gespielt=6e0b475cdfacb2f8 raster=6e0b475cdfacb2f8
+stueck=empress stimme=06 name=clap schlag=CLAP art=3 stimmung=1.0 schicht=0.5 pegel=0.57 pan=0.0 echo=0.0 hall=0.25 druck=0.0 pumpt=nein noten=64 gespielt=0297d8a1fcd4cd1f raster=0297d8a1fcd4cd1f
+stueck=empress stimme=07 name=open schlag=OPEN_HAT art=5 stimmung=1.0 schicht=0.5 pegel=0.364 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=128 gespielt=d24f09285ff78ea9 raster=d24f09285ff78ea9
+stueck=empress stimme=08 name=stab klang=Akkordschlag art=-1 stimmung=1.0 schicht=0.5 pegel=0.16 pan=0.0 echo=0.2 hall=0.25 druck=0.45 pumpt=nein noten=520 gespielt=85088ce45ba3454d raster=85088ce45ba3454d
+stueck=empress stimme=09 name=hymn klang=Hymnenstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.299 pan=0.0 echo=0.3 hall=0.3 druck=0.0 pumpt=nein noten=71 gespielt=274390ca81b8a607 raster=274390ca81b8a607
+stueck=empress stimme=10 name=theme klang=Hymnenstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.299 pan=0.0 echo=0.3 hall=0.3 druck=0.0 pumpt=nein noten=42 gespielt=c7fc822b83e174ca raster=c7fc822b83e174ca
+stueck=empress stimme=11 name=low klang=Zupfer art=-1 stimmung=1.0 schicht=0.75 pegel=0.21 pan=0.0 echo=0.3 hall=0.2 druck=0.0 pumpt=nein noten=21 gespielt=5105aeaaaedeadc3 raster=5105aeaaaedeadc3
+stueck=empress stimme=12 name=high klang=Laufsaege art=-1 stimmung=1.0 schicht=0.9 pegel=0.09 pan=0.0 echo=0.2 hall=0.2 druck=0.4 pumpt=nein noten=512 gespielt=6b140771aa9246af raster=6b140771aa9246af
+stueck=empress stimme=13 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.9 pegel=0.16 pan=0.0 echo=0.0 hall=0.45 druck=0.0 pumpt=nein noten=104 gespielt=c4f4f46be3b983be raster=c4f4f46be3b983be
+stueck=empress stimme=14 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.9 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=8 gespielt=d1adad240a452507 raster=d1adad240a452507
+stueck=empress stimme=15 name=roll schlag=SNARE art=2 stimmung=1.0 schicht=0.9 pegel=0.297 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=40 gespielt=2840fd58e17ba03e raster=2840fd58e17ba03e
+stueck=empress stimme=16 name=riser schlag=RISER art=12 stimmung=1.0 schicht=0.9 pegel=0.2 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=4 gespielt=4f779583ae119255 raster=4f779583ae119255
+stueck=abyss tempo=174.0 takte=32 schlaege=128.0 swing=0.0 echo=0.75/0.4 hall=1.5/3.6/0.35 pegel=0.64 stimmen=17 titel: Abgrund
+stueck=abyss harmonie=32 hash=f637f06a27a3457d folge: 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 10[0.4.7]x4.0 7[0.3.7]x4.0 7[0.3.7]x4.0 9[0.4.7]x4.0 9[0.4.7]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 9[0.4.7.10]x4.0 2[0.3.7]x4.0 2[0.3.7]x4.0 10[0.4.7]x4.0 10[0.4.7]x4.0 7[0.3.7]x4.0 7[0.3.7]x4.0 9[0.4.7]x4.0 9[0.4.7]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 2[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7.11]x4.0 0[0.4.7]x4.0 7[0.3.7]x4.0 9[0.4.7.10]x4.0
+stueck=abyss stimme=00 name=pad klang=Dunkelflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.117 pan=0.0 echo=0.0 hall=0.45 druck=0.0 pumpt=nein noten=104 gespielt=fed7808ae4b32212 raster=fed7808ae4b32212
+stueck=abyss stimme=01 name=drone klang=Reesebass art=-1 stimmung=1.0 schicht=0.0 pegel=0.16 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=14097e2e67e492c3 raster=14097e2e67e492c3
+stueck=abyss stimme=02 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.094 pan=0.0 echo=0.0 hall=0.0 druck=0.4 pumpt=nein noten=32 gespielt=828dcdbd4815ee85 raster=828dcdbd4815ee85
+stueck=abyss stimme=03 name=sonar klang=Sonar art=-1 stimmung=1.0 schicht=0.0 pegel=0.1 pan=0.0 echo=0.5 hall=0.6 druck=0.0 pumpt=nein noten=16 gespielt=097fd891f7312da3 raster=097fd891f7312da3
+stueck=abyss stimme=04 name=reese klang=Reesebass art=-1 stimmung=1.0 schicht=0.3 pegel=0.26 pan=0.0 echo=0.0 hall=0.0 druck=0.3 pumpt=nein noten=96 gespielt=ad9753291a9ab4c5 raster=ad9753291a9ab4c5
+stueck=abyss stimme=05 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.3 pegel=0.56 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=320 gespielt=cac3b3c73d472cea raster=cac3b3c73d472cea
+stueck=abyss stimme=06 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.5 pegel=0.468 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=80 gespielt=6bb6a5a1b07f7b5b raster=6bb6a5a1b07f7b5b
+stueck=abyss stimme=07 name=snare schlag=SNARE art=2 stimmung=1.0 schicht=0.5 pegel=0.442 pan=0.0 echo=0.0 hall=0.2 druck=0.0 pumpt=nein noten=144 gespielt=46efb7a72534bd1d raster=46efb7a72534bd1d
+stueck=abyss stimme=08 name=ride schlag=RIDE art=6 stimmung=1.0 schicht=0.5 pegel=0.12 pan=0.3 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=256 gespielt=b1c53132c175be02 raster=b1c53132c175be02
+stueck=abyss stimme=09 name=theme klang=Singstimme art=-1 stimmung=1.0 schicht=0.75 pegel=0.39 pan=0.0 echo=0.3 hall=0.3 druck=0.0 pumpt=nein noten=42 gespielt=ec97e3349d757619 raster=ec97e3349d757619
+stueck=abyss stimme=10 name=stab klang=Akkordschlag art=-1 stimmung=1.0 schicht=0.75 pegel=0.14 pan=0.0 echo=0.2 hall=0.25 druck=0.4 pumpt=nein noten=240 gespielt=eb160b8996b631be raster=eb160b8996b631be
+stueck=abyss stimme=11 name=arp klang=Laufsaege art=-1 stimmung=1.0 schicht=0.75 pegel=0.1 pan=0.0 echo=0.2 hall=0.15 druck=0.4 pumpt=nein noten=256 gespielt=e0667228ae877239 raster=e0667228ae877239
+stueck=abyss stimme=12 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.9 pegel=0.16 pan=0.0 echo=0.0 hall=0.45 druck=0.0 pumpt=nein noten=104 gespielt=df20be085d5c32a3 raster=df20be085d5c32a3
+stueck=abyss stimme=13 name=shaker schlag=SHAKER art=10 stimmung=1.0 schicht=0.9 pegel=0.26 pan=-0.3 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=512 gespielt=3e62314f429303bd raster=3e62314f429303bd
+stueck=abyss stimme=14 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.9 pegel=0.22 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=4 gespielt=2c6e81cf983a34a1 raster=2c6e81cf983a34a1
+stueck=abyss stimme=15 name=impact schlag=IMPACT art=13 stimmung=1.0 schicht=0.9 pegel=0.35 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=2 gespielt=0b7f3d68fe44948e raster=0b7f3d68fe44948e
+stueck=abyss stimme=16 name=roll schlag=SNARE art=2 stimmung=1.0 schicht=0.9 pegel=0.272 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=40 gespielt=2840fd58e17ba03e raster=2840fd58e17ba03e
+stueck=haven tempo=76.0 takte=16 schlaege=64.0 swing=0.07 echo=0.75/0.35 hall=1.3/3.8/0.4 pegel=1.08 stimmen=8 titel: Atempause
+stueck=haven harmonie=16 hash=ca7e5a07cdcaa56f folge: 10[0.4.7.11]x4.0 9[0.3.7.10]x4.0 7[0.3.7.10]x4.0 0[0.5.7.10]x4.0 10[0.4.7.11]x4.0 9[0.3.7.10]x4.0 2[0.3.7.10]x4.0 0[0.4.7.10]x4.0 10[0.4.7.11]x4.0 9[0.3.7.10]x4.0 7[0.3.7.10]x4.0 0[0.5.7.10]x4.0 5[0.4.7.11]x4.0 2[0.3.7.10]x4.0 7[0.3.7.10]x4.0 0[0.4.7.10]x4.0
+stueck=haven stimme=00 name=keys klang=Elektroklavier art=-1 stimmung=1.0 schicht=0.0 pegel=0.14 pan=0.0 echo=0.2 hall=0.35 druck=0.0 pumpt=nein noten=128 gespielt=bac51d5734b35f99 raster=bac51d5734b35f99
+stueck=haven stimme=01 name=bass klang=Weichbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.21 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=48 gespielt=e8747d5c90c52c39 raster=70d46f22fe3d45ca
+stueck=haven stimme=02 name=kick schlag=KICK art=0 stimmung=0.9 schicht=0.0 pegel=0.248 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=32 gespielt=802554cfba64dd56 raster=802554cfba64dd56
+stueck=haven stimme=03 name=snare schlag=SNARE art=2 stimmung=0.8 schicht=0.0 pegel=0.204 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=32 gespielt=60bb4cb9aa92e38e raster=60bb4cb9aa92e38e
+stueck=haven stimme=04 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.0 pegel=0.56 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=128 gespielt=b5947f057d6874fe raster=b5947f057d6874fe
+stueck=haven stimme=05 name=melody klang=Glocke art=-1 stimmung=1.0 schicht=0.0 pegel=0.153 pan=0.0 echo=0.35 hall=0.35 druck=0.0 pumpt=nein noten=14 gespielt=06c82b7e1ad3cc84 raster=06c82b7e1ad3cc84
+stueck=haven stimme=06 name=sonar klang=Sonar art=-1 stimmung=1.0 schicht=0.0 pegel=0.08 pan=0.0 echo=0.5 hall=0.6 druck=0.0 pumpt=nein noten=4 gespielt=bac9b309af5529b3 raster=bac9b309af5529b3
+stueck=haven stimme=07 name=pad klang=Glasflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.063 pan=0.0 echo=0.0 hall=0.4 druck=0.0 pumpt=nein noten=64 gespielt=45aa68c00a00980e raster=45aa68c00a00980e
+stueck=ending tempo=96.0 takte=24 schlaege=96.0 swing=0.0 echo=0.75/0.4 hall=1.5/4.0/0.6 pegel=0.93 stimmen=12 titel: Auftauchen
+stueck=ending harmonie=24 hash=a6166a465eaec07b folge: 7[0.4.7]x4.0 9[0.4.7]x4.0 2[0.4.7]x4.0 2[0.4.7]x4.0 7[0.4.7]x4.0 9[0.4.7]x4.0 11[0.3.7]x4.0 9[0.4.7]x4.0 7[0.4.7]x4.0 9[0.4.7]x4.0 2[0.4.7]x4.0 9[0.4.7.10]x4.0 7[0.4.7]x4.0 9[0.4.7]x4.0 4[0.3.7]x4.0 9[0.4.7.10]x4.0 10[0.4.7]x4.0 0[0.4.7]x4.0 2[0.4.7]x4.0 2[0.4.7]x4.0 10[0.4.7]x4.0 0[0.4.7]x4.0 2[0.4.7]x4.0 2[0.4.7]x4.0
+stueck=ending stimme=00 name=pad klang=Hellflaeche art=-1 stimmung=1.0 schicht=0.0 pegel=0.12 pan=0.0 echo=0.0 hall=0.4 druck=0.4 pumpt=nein noten=74 gespielt=f7138497e92d952f raster=f7138497e92d952f
+stueck=ending stimme=01 name=bells klang=Glocke art=-1 stimmung=1.0 schicht=0.0 pegel=0.085 pan=0.0 echo=0.3 hall=0.3 druck=0.0 pumpt=nein noten=384 gespielt=26dddf878786bc1c raster=26dddf878786bc1c
+stueck=ending stimme=02 name=sub klang=Sinusbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.109 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=24 gespielt=21964e68cf45ad86 raster=21964e68cf45ad86
+stueck=ending stimme=03 name=bass klang=Pulsbass art=-1 stimmung=1.0 schicht=0.0 pegel=0.377 pan=0.0 echo=0.0 hall=0.0 druck=0.4 pumpt=nein noten=128 gespielt=4c8c50b0e3946e88 raster=4c8c50b0e3946e88
+stueck=ending stimme=04 name=kick schlag=KICK art=0 stimmung=1.0 schicht=0.0 pegel=0.385 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=ja noten=64 gespielt=df18f8d15e2efea6 raster=df18f8d15e2efea6
+stueck=ending stimme=05 name=clap schlag=CLAP art=3 stimmung=1.0 schicht=0.0 pegel=0.45 pan=0.0 echo=0.0 hall=0.3 druck=0.0 pumpt=nein noten=16 gespielt=5630892c83a9922c raster=5630892c83a9922c
+stueck=ending stimme=06 name=hat schlag=HAT art=4 stimmung=1.0 schicht=0.0 pegel=0.672 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=64 gespielt=ccdbd66b94459a01 raster=ccdbd66b94459a01
+stueck=ending stimme=07 name=intro klang=Glocke art=-1 stimmung=1.0 schicht=0.0 pegel=0.136 pan=0.0 echo=0.35 hall=0.4 druck=0.0 pumpt=nein noten=13 gespielt=6cbd42238faeded2 raster=6cbd42238faeded2
+stueck=ending stimme=08 name=lead klang=Hymnenstimme art=-1 stimmung=1.0 schicht=0.0 pegel=0.322 pan=0.0 echo=0.35 hall=0.35 druck=0.0 pumpt=nein noten=41 gespielt=e85e77f4faadcfce raster=e85e77f4faadcfce
+stueck=ending stimme=09 name=choir klang=Chor art=-1 stimmung=1.0 schicht=0.0 pegel=0.16 pan=0.0 echo=0.0 hall=0.5 druck=0.0 pumpt=nein noten=24 gespielt=7b15d5938e8a97e9 raster=7b15d5938e8a97e9
+stueck=ending stimme=10 name=crash schlag=CRASH art=7 stimmung=1.0 schicht=0.0 pegel=0.25 pan=0.0 echo=0.0 hall=0.0 druck=0.0 pumpt=nein noten=2 gespielt=45bcbf2f8c0bfdd9 raster=45bcbf2f8c0bfdd9
+stueck=ending stimme=11 name=riser schlag=RISER art=12 stimmung=1.0 schicht=0.0 pegel=0.2 pan=0.0 echo=0.2 hall=0.3 druck=0.0 pumpt=nein noten=2 gespielt=36a60dab46fe3b2c raster=36a60dab46fe3b2c
