@@ -1,7 +1,5 @@
 package ch.zhaw.abyss.domain;
 
-import java.util.ArrayDeque;
-
 /**
  * Schadensregeln des Tauchgangs: Treffer auf Gegner mit Kritik, Panzerung, Zuständen und
  * Modul-Auslösern; Treffer auf die Figur mit Schild, Barriere und Wiederbelebung; Explosionen und
@@ -24,28 +22,14 @@ final class Combat {
         ORBIT
     }
 
-    /** Wartende Explosion; Kettenreaktionen laufen iterativ statt rekursiv. */
-    private record Blast(
-            double x,
-            double y,
-            double radius,
-            double damage,
-            boolean hurtsPlayer,
-            boolean hurtsEnemies,
-            Status status,
-            Source source) {}
-
-    /** Höchstzahl ausgewerteter Explosionen pro Simulationsschritt; der Rest folgt danach. */
-    static final int BLASTS_PER_STEP = 160;
-
     private final GameRun run;
-    private final ArrayDeque<Blast> blasts = new ArrayDeque<>();
-    private int blastDepth;
     private final ChainLightning chainLightning;
+    private final BlastQueue blastQueue;
 
     Combat(GameRun run) {
         this.run = run;
         this.chainLightning = new ChainLightning(run, this);
+        this.blastQueue = new BlastQueue(run, this);
     }
 
     /**
@@ -410,7 +394,8 @@ final class Combat {
     }
 
     /**
-     * Explosion mit wählbarer Schadensherkunft, etwa Werkzeugschaden für Plasmakugeln.
+     * Leitet weiter an {@link BlastQueue#explode(double, double, double, double, boolean, boolean,
+     * Status, Source)}.
      *
      * @param x Mittelpunkt
      * @param y Mittelpunkt
@@ -430,52 +415,12 @@ final class Combat {
             boolean hurtsEnemies,
             Status status,
             Source source) {
-        blasts.add(new Blast(x, y, radius, damage, hurtsPlayer, hurtsEnemies, status, source));
-        if (blastDepth == 0) flush();
+        blastQueue.explode(x, y, radius, damage, hurtsPlayer, hurtsEnemies, status, source);
     }
 
-    /**
-     * Wertet wartende Explosionen aus. Explosionen, die währenddessen durch Abschüsse entstehen,
-     * werden angehängt statt verschachtelt ausgeführt; mehr als {@value #BLASTS_PER_STEP} pro
-     * Schritt werden auf den nächsten Schritt verschoben.
-     */
+    /** Leitet weiter an {@link BlastQueue#flush()}. */
     void flush() {
-        if (blastDepth > 0) return;
-        blastDepth++;
-        try {
-            int budget = BLASTS_PER_STEP;
-            while (!blasts.isEmpty() && budget-- > 0) detonate(blasts.poll());
-        } finally {
-            blastDepth--;
-        }
-    }
-
-    private void detonate(Blast b) {
-        double x = b.x(), y = b.y(), radius = b.radius(), damage = b.damage();
-        boolean hurtsPlayer = b.hurtsPlayer(), hurtsEnemies = b.hurtsEnemies();
-        Status status = b.status();
-        run.emit(
-                new GameEvent(
-                        status == Status.FREEZE ? GameEvent.Type.FREEZE : GameEvent.Type.EXPLOSION,
-                        x,
-                        y,
-                        radius,
-                        hurtsPlayer ? "hostile" : "friendly"));
-        if (hurtsEnemies) {
-            for (var e : run.grid().around(x, y, radius + 120)) {
-                if (!e.alive() || e.untargetable()) continue;
-                if (Math.hypot(e.x - x, e.centerY() - y) > radius + e.width / 2) continue;
-                if (status != null) applyStatus(e, status, status == Status.FREEZE ? 2.2 : 3);
-                hitEnemy(e, damage, b.source(), 260, x);
-            }
-            for (var crate : run.crates)
-                if (crate.intact()
-                        && Math.hypot(crate.x() - x, crate.y() - 24 - y) < radius + 26
-                        && crate.hit(999)) run.breakCrate(crate);
-        }
-        if (hurtsPlayer
-                && Math.hypot(run.player.x - x, run.player.centerY() - y)
-                        < radius + run.player.width / 2) hurtPlayer(damage, x, null, false);
+        blastQueue.flush();
     }
 
     /**
