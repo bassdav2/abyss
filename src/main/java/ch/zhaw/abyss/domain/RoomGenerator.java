@@ -19,7 +19,7 @@ public final class RoomGenerator {
     public static final int ROOM_COUNT = RouteMap.ROOM_COUNT;
 
     /** Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Zyklus. */
-    public static final int ESCALATION_START = 19;
+    public static final int ESCALATION_START = Escalation.START_DEPTH;
 
     private static final double LOW = 470, HIGH = 335, SKY = 215;
     private final long seed;
@@ -55,7 +55,7 @@ public final class RoomGenerator {
      * @return Eskalationsstufe ab 0
      */
     public static int escalation(int cycle, int depth) {
-        return Math.max(0, cycle * ROOM_COUNT + depth - ESCALATION_START + 1);
+        return Escalation.level(cycle, depth);
     }
 
     /**
@@ -65,7 +65,7 @@ public final class RoomGenerator {
      * @return Faktor ab 1
      */
     public static double surge(int escalation) {
-        return 1 + .22 * escalation + .007 * escalation * escalation;
+        return Escalation.surge(escalation);
     }
 
     /**
@@ -73,7 +73,7 @@ public final class RoomGenerator {
      * @return Höchstzahl fest platzierter Gegner pro Welle
      */
     public static int maxCore(int escalation) {
-        return Math.min(26, MAX_CORE + Math.max(0, escalation - 2) / 2);
+        return Escalation.maxCore(escalation);
     }
 
     /**
@@ -256,9 +256,6 @@ public final class RoomGenerator {
         var options = Threat.values();
         return options[1 + random.nextInt(options.length - 1)];
     }
-
-    /** Höchstzahl fest platzierter Gegner pro Welle; Schwärme kommen zusätzlich. */
-    static final int MAX_CORE = 10;
 
     /**
      * Schwarmkontingente je Welle. Sie wachsen mit Raumtiefe, Zyklus und Druckstufe: früh begleiten
