@@ -31,158 +31,163 @@ abstract class Brain implements EnemyBehavior {
     }
 
     @Override
-    public final void update(Enemy e, GameRun run, double dt) {
-        e.actionCooldown = Math.max(0, e.actionCooldown - dt);
-        if (!e.flying()) e.vx = 0;
-        tick(e, run, dt);
-        if (e.hasPhases() && e.state != State.SPAWNING) checkPhase(e, run);
-        STATES.get(e.state).update(this, e, run, dt);
+    public final void update(Enemy enemy, GameRun run, double seconds) {
+        enemy.actionCooldown = Math.max(0, enemy.actionCooldown - seconds);
+        if (!enemy.flying()) enemy.vx = 0;
+        tick(enemy, run, seconds);
+        if (enemy.hasPhases() && enemy.state != State.SPAWNING) checkPhase(enemy, run);
+        STATES.get(enemy.state).update(this, enemy, run, seconds);
     }
 
     /** Startet das Ausholen mit Zielwahl und Vorwarnung. */
-    final void beginWindup(Enemy e, GameRun run) {
-        Steering.face(e, run);
-        e.targetX = run.player.x;
-        e.targetY = run.player.centerY();
-        choose(e, run);
-        e.state = State.WINDUP;
-        e.stateTime = windupTime(e) * (e.affix == Affix.SWIFT ? .7 : 1);
-        e.telegraph = telegraph(e, run);
-        run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, e.x, e.y - e.height));
+    final void beginWindup(Enemy enemy, GameRun run) {
+        Steering.face(enemy, run);
+        enemy.targetX = run.player.x;
+        enemy.targetY = run.player.centerY();
+        choose(enemy, run);
+        enemy.state = State.WINDUP;
+        enemy.stateTime = windupTime(enemy) * (enemy.affix == Affix.SWIFT ? .7 : 1);
+        enemy.telegraph = telegraph(enemy, run);
+        run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, enemy.x, enemy.y - enemy.height));
     }
 
-    final void finishStrike(Enemy e, GameRun run) {
-        e.state = State.RECOVER;
-        e.stateTime = recoverTime(e) * (e.enraged ? .85 : 1);
-        e.actionCooldown = cooldown(e) * (e.affix == Affix.SWIFT ? .7 : 1);
-        e.attacks++;
-        e.telegraph = null;
-        strikeEnd(e, run);
+    final void finishStrike(Enemy enemy, GameRun run) {
+        enemy.state = State.RECOVER;
+        enemy.stateTime = recoverTime(enemy) * (enemy.enraged ? .85 : 1);
+        enemy.actionCooldown = cooldown(enemy) * (enemy.affix == Affix.SWIFT ? .7 : 1);
+        enemy.attacks++;
+        enemy.telegraph = null;
+        strikeEnd(enemy, run);
     }
 
-    private void checkPhase(Enemy e, GameRun run) {
-        int next = e.healthRatio() < 1 / 3.0 ? 2 : e.healthRatio() < 2 / 3.0 ? 1 : 0;
-        if (next > e.phase) {
-            e.phase = next;
-            e.enraged = true;
+    private void checkPhase(Enemy enemy, GameRun run) {
+        int phaseByHealth =
+                enemy.healthRatio() < 1 / 3.0 ? 2 : enemy.healthRatio() < 2 / 3.0 ? 1 : 0;
+        if (phaseByHealth > enemy.phase) {
+            enemy.phase = phaseByHealth;
+            enemy.enraged = true;
             run.emit(
                     new GameEvent(
-                            GameEvent.Type.BOSS_PHASE, e.x, e.y - e.height, next, e.kind.title()));
-            phaseChanged(e, run);
+                            GameEvent.Type.BOSS_PHASE,
+                            enemy.x,
+                            enemy.y - enemy.height,
+                            phaseByHealth,
+                            enemy.kind.title()));
+            phaseChanged(enemy, run);
         }
     }
 
     // --- Einstiegspunkte der Schablone ---------------------------------------------------------
 
-    void idle(Enemy e, GameRun run, double dt) {
-        if (e.flying()) {
-            e.vx *= .9;
-            e.vy *= .9;
+    void idle(Enemy enemy, GameRun run, double seconds) {
+        if (enemy.flying()) {
+            enemy.vx *= .9;
+            enemy.vy *= .9;
         }
     }
 
-    void spawned(Enemy e, GameRun run) {}
+    void spawned(Enemy enemy, GameRun run) {}
 
     /** Wird jeden Schritt vor der Zustandsmaschine aufgerufen, etwa für Deckung und Zeitgeber. */
-    void tick(Enemy e, GameRun run, double dt) {}
+    void tick(Enemy enemy, GameRun run, double seconds) {}
 
     /** Wird beim Wechsel in eine neue Bossphase aufgerufen. */
-    void phaseChanged(Enemy e, GameRun run) {}
+    void phaseChanged(Enemy enemy, GameRun run) {}
 
-    abstract void approach(Enemy e, GameRun run, double dt);
+    abstract void approach(Enemy enemy, GameRun run, double seconds);
 
-    abstract boolean ready(Enemy e, GameRun run);
+    abstract boolean ready(Enemy enemy, GameRun run);
 
-    void choose(Enemy e, GameRun run) {
-        e.pattern = 0;
+    void choose(Enemy enemy, GameRun run) {
+        enemy.pattern = 0;
     }
 
-    abstract double windupTime(Enemy e);
+    abstract double windupTime(Enemy enemy);
 
-    Telegraph telegraph(Enemy e, GameRun run) {
+    Telegraph telegraph(Enemy enemy, GameRun run) {
         return null;
     }
 
-    void windup(Enemy e, GameRun run, double dt) {
-        idle(e, run, dt);
+    void windup(Enemy enemy, GameRun run, double seconds) {
+        idle(enemy, run, seconds);
     }
 
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .16;
     }
 
-    void strikeStart(Enemy e, GameRun run) {}
+    void strikeStart(Enemy enemy, GameRun run) {}
 
-    void strike(Enemy e, GameRun run, double dt) {}
+    void strike(Enemy enemy, GameRun run, double seconds) {}
 
-    void strikeEnd(Enemy e, GameRun run) {}
+    void strikeEnd(Enemy enemy, GameRun run) {}
 
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .8;
     }
 
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return .9;
     }
 
-    void recover(Enemy e, GameRun run, double dt) {
-        idle(e, run, dt);
+    void recover(Enemy enemy, GameRun run, double seconds) {
+        idle(enemy, run, seconds);
     }
 
-    void hidden(Enemy e, GameRun run, double dt) {
-        e.state = State.APPROACH;
+    void hidden(Enemy enemy, GameRun run, double seconds) {
+        enemy.state = State.APPROACH;
     }
 
     // --- Übergang: Weiterleitungen für Unterklassen, die noch die alten Namen rufen ------------
 
     /** Übergang: leitet weiter an {@link Steering#speed(Enemy)}. */
-    static double speed(Enemy e) {
-        return Steering.speed(e);
+    static double speed(Enemy enemy) {
+        return Steering.speed(enemy);
     }
 
     /** Übergang: leitet weiter an {@link Steering#dx(Enemy, GameRun)}. */
-    static double dx(Enemy e, GameRun run) {
-        return Steering.dx(e, run);
+    static double dx(Enemy enemy, GameRun run) {
+        return Steering.dx(enemy, run);
     }
 
     /** Übergang: leitet weiter an {@link Steering#dy(Enemy, GameRun)}. */
-    static double dy(Enemy e, GameRun run) {
-        return Steering.dy(e, run);
+    static double dy(Enemy enemy, GameRun run) {
+        return Steering.dy(enemy, run);
     }
 
     /** Übergang: leitet weiter an {@link Steering#face(Enemy, GameRun)}. */
-    static void face(Enemy e, GameRun run) {
-        Steering.face(e, run);
+    static void face(Enemy enemy, GameRun run) {
+        Steering.face(enemy, run);
     }
 
     /** Übergang: leitet weiter an {@link Steering#close(Enemy, GameRun, double)}. */
-    static void close(Enemy e, GameRun run, double distance) {
-        Steering.close(e, run, distance);
+    static void close(Enemy enemy, GameRun run, double distance) {
+        Steering.close(enemy, run, distance);
     }
 
     /** Übergang: leitet weiter an {@link Steering#followDown(Enemy, GameRun)}. */
-    static void followDown(Enemy e, GameRun run) {
-        Steering.followDown(e, run);
+    static void followDown(Enemy enemy, GameRun run) {
+        Steering.followDown(enemy, run);
     }
 
     /** Übergang: leitet weiter an {@link Steering#keepDistance(Enemy, GameRun, double, double)}. */
-    static void keepDistance(Enemy e, GameRun run, double min, double max) {
-        Steering.keepDistance(e, run, min, max);
+    static void keepDistance(Enemy enemy, GameRun run, double min, double max) {
+        Steering.keepDistance(enemy, run, min, max);
     }
 
     /** Übergang: leitet weiter an {@link Steering#flyTo(Enemy, double, double, double)}. */
-    static void flyTo(Enemy e, double x, double y, double speed) {
-        Steering.flyTo(e, x, y, speed);
+    static void flyTo(Enemy enemy, double x, double y, double speed) {
+        Steering.flyTo(enemy, x, y, speed);
     }
 
     /** Übergang: leitet weiter an {@link Strikes#melee(Enemy, GameRun, double, double, double)}. */
-    static boolean melee(Enemy e, GameRun run, double reach, double height, double damage) {
-        return Strikes.melee(e, run, reach, height, damage);
+    static boolean melee(Enemy enemy, GameRun run, double reach, double height, double damage) {
+        return Strikes.melee(enemy, run, reach, height, damage);
     }
 
     /** Übergang: leitet weiter an {@link Strikes#contact(Enemy, GameRun, double)}. */
-    static boolean contact(Enemy e, GameRun run, double damage) {
-        return Strikes.contact(e, run, damage);
+    static boolean contact(Enemy enemy, GameRun run, double damage) {
+        return Strikes.contact(enemy, run, damage);
     }
 
     /**
@@ -190,19 +195,25 @@ abstract class Brain implements EnemyBehavior {
      * double, double)}.
      */
     static void shootAt(
-            Enemy e, GameRun run, double offset, double speed, double damage, double x, double y) {
-        Strikes.shootAt(e, run, offset, speed, damage, x, y);
+            Enemy enemy,
+            GameRun run,
+            double offset,
+            double speed,
+            double damage,
+            double x,
+            double y) {
+        Strikes.shootAt(enemy, run, offset, speed, damage, x, y);
     }
 
     /** Übergang: leitet weiter an {@link Steering#atWall(Enemy, GameRun)}. */
-    static boolean atWall(Enemy e, GameRun run) {
-        return Steering.atWall(e, run);
+    static boolean atWall(Enemy enemy, GameRun run) {
+        return Steering.atWall(enemy, run);
     }
 
     /**
      * @return Anzahl lebender Begleiter dieses Gegners
      */
-    static long minions(Enemy e, GameRun run) {
-        return run.enemies.stream().filter(m -> m.alive() && e.children.contains(m.id)).count();
+    static long minions(Enemy enemy, GameRun run) {
+        return run.enemies.stream().filter(m -> m.alive() && enemy.children.contains(m.id)).count();
     }
 }
