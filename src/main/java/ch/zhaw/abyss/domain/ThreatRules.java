@@ -52,4 +52,33 @@ final class ThreatRules {
             run.hazards.add(new Hazard(x, 110, Hazard.Kind.BARRAGE, -1.1 - i * .07, 1.5));
         }
     }
+
+    /** Wendet die Bedrohung des Raums auf einen neuen Gegner an. */
+    void fortify(Enemy enemy) {
+        if (run.room().threat() == Threat.ARMORED && !enemy.kind.boss()) enemy.plated = true;
+    }
+
+    void enlargeColossus(Enemy enemy, EnemyKind kind) {
+        if (run.room().threat() == Threat.COLOSSUS && !kind.boss()) {
+            enemy.maxHealth *= 4;
+            enemy.health = enemy.maxHealth;
+            enemy.eliteShield *= 4;
+            enemy.size = 1.45;
+            enemy.width *= 1.45;
+            enemy.height *= 1.45;
+        }
+    }
+
+    void regenerate(Enemy e, double dt) {
+        if (run.room().threat() == Threat.REGEN
+                && e.regenDelay <= 2.8
+                && !e.statuses.active(Status.BURN)
+                && !e.statuses.active(Status.CHILL)
+                && !e.statuses.active(Status.FREEZE))
+            e.health = Math.min(e.maxHealth, e.health + e.maxHealth * .09 * dt);
+    }
+
+    double swarmHealthFactor() {
+        return run.room().threat() == Threat.FLOOD ? .5 : 1;
+    }
 }

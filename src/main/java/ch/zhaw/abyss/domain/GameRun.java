@@ -347,12 +347,7 @@ public final class GameRun {
             e.regenDelay -= dt;
             if (e.affix == Affix.REGENERATING && e.regenDelay <= 0)
                 e.health = Math.min(e.maxHealth, e.health + e.maxHealth * .05 * dt);
-            if (room.threat() == Threat.REGEN
-                    && e.regenDelay <= 2.8
-                    && !e.statuses.active(Status.BURN)
-                    && !e.statuses.active(Status.CHILL)
-                    && !e.statuses.active(Status.FREEZE))
-                e.health = Math.min(e.maxHealth, e.health + e.maxHealth * .09 * dt);
+            threats.regenerate(e, dt);
             if (e.affix == Affix.SHIELDED && e.regenDelay <= 0)
                 e.eliteShield = Math.min(e.maxHealth * .35, e.eliteShield + e.maxHealth * .1 * dt);
             if (e.statuses.active(Status.FREEZE)) {
@@ -623,15 +618,8 @@ public final class GameRun {
             var enemy =
                     Enemy.create(
                             nextId++, spawn.kind(), spawn.affix(), x, y, strength, 1.1 + i * .35);
-            fortify(enemy);
-            if (room.threat() == Threat.COLOSSUS && !spawn.kind().boss()) {
-                enemy.maxHealth *= 4;
-                enemy.health = enemy.maxHealth;
-                enemy.eliteShield *= 4;
-                enemy.size = 1.45;
-                enemy.width *= 1.45;
-                enemy.height *= 1.45;
-            }
+            threats.fortify(enemy);
+            threats.enlargeColossus(enemy, spawn.kind());
             enemies.add(enemy);
             emit(new GameEvent(GameEvent.Type.SPAWN, x, y, spawn.kind().ordinal(), ""));
             if (spawn.kind().boss())
@@ -782,14 +770,9 @@ public final class GameRun {
                             ey,
                             swarmHealth(),
                             .2 + rng.nextDouble() * .6);
-            fortify(enemy);
+            threats.fortify(enemy);
             enemies.add(enemy);
         }
-    }
-
-    /** Wendet die Bedrohung des Raums auf einen neuen Gegner an. */
-    private void fortify(Enemy enemy) {
-        if (room.threat() == Threat.ARMORED && !enemy.kind.boss()) enemy.plated = true;
     }
 
     /**
@@ -923,7 +906,7 @@ public final class GameRun {
                         y,
                         (kind.swarm() ? swarmHealth() : enemyHealth()) * .8,
                         .9);
-        fortify(enemy);
+        threats.fortify(enemy);
         enemy.parentId = parent.id;
         enemies.add(enemy);
         parent.children.add(enemy.id);
@@ -1226,7 +1209,7 @@ public final class GameRun {
      * @return Stärke der Schwarmgegner; die Flutwelle halbiert sie
      */
     double swarmHealth() {
-        return enemyHealth() * (1 + .015 * escalation()) * (room.threat() == Threat.FLOOD ? .5 : 1);
+        return enemyHealth() * (1 + .015 * escalation()) * threats.swarmHealthFactor();
     }
 
     /**
