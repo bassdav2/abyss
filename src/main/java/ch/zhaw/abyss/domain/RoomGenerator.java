@@ -126,24 +126,17 @@ public final class RoomGenerator {
                 || branch > 1
                 || branch == 1 && fixed(depth))
             throw new IllegalArgumentException("Ungültiger Raum");
-        var random = random(depth, branch);
+        var streams = new RoomStreams(seed, cycle, pressure, depth, branch);
+        var random = streams.main();
         int sector = depth / SECTOR_ROOMS;
         int escalation = escalation(cycle, depth);
         var kind = kind(depth, branch);
         var theme = theme(kind, sector, random);
-        var layout =
-                layout(kind, sector, random, escalation, cycle, random(depth, branch).nextLong());
+        var layout = layout(kind, sector, random, escalation, cycle, streams.skyDeck());
         // Eigener Zufallsstrom, damit Raumzustände die übrigen Raumdaten nicht verschieben.
-        var special = new Random(random(depth, branch).nextLong() ^ 0x5DEECE66DL);
+        var special = streams.condition();
         var condition = condition(kind, depth, sector, special);
-        var threat =
-                threat(
-                        kind,
-                        depth,
-                        sector,
-                        escalation,
-                        condition,
-                        new Random(random(depth, branch).nextLong() ^ 0x7E4EA7L));
+        var threat = threat(kind, depth, sector, escalation, condition, streams.threat());
         var waves = waves(kind, depth, sector, layout, random, escalation, threat);
         var hazards = new ArrayList<RoomPlan.HazardSlot>();
         if (sector > 0 && (kind == RoomPlan.Kind.COMBAT || kind == RoomPlan.Kind.ELITE)) {
@@ -167,7 +160,7 @@ public final class RoomGenerator {
                     default -> 0;
                 };
         // Gelegentlich flieht eine Schmugglerdrohne mit Beute durch den Raum.
-        var smuggler = new Random(random(depth, branch).nextLong() ^ 0x5A5A5A5AL);
+        var smuggler = streams.smuggler();
         if (kind == RoomPlan.Kind.COMBAT
                 && depth >= 2
                 && condition != RoomCondition.BREACH
@@ -236,22 +229,8 @@ public final class RoomGenerator {
                 crates,
                 salvage,
                 condition,
-                fixtures(
-                        kind,
-                        depth,
-                        sector,
-                        cycle,
-                        layout,
-                        hazards,
-                        random(depth, branch).nextLong()),
-                hordes(
-                        kind,
-                        depth,
-                        sector,
-                        waves.size(),
-                        condition,
-                        threat,
-                        random(depth, branch).nextLong()),
+                fixtures(kind, depth, sector, cycle, layout, hazards, streams.fixtures()),
+                hordes(kind, depth, sector, waves.size(), condition, threat, streams.hordes()),
                 threat);
     }
 
@@ -292,9 +271,8 @@ public final class RoomGenerator {
             int waveCount,
             RoomCondition condition,
             Threat threat,
-            long seed) {
+            Random random) {
         var result = new ArrayList<List<RoomPlan.Horde>>();
-        var random = new Random(seed ^ 0x6D1E5A11L);
         int escalation = escalation(cycle, depth);
         // Über die Zyklen zählt die Tiefe weiter; die Eskalation übernimmt das Wachstum.
         int reach = Math.min(cycle * ROOM_COUNT + depth, ROOM_COUNT - 1);
@@ -456,7 +434,7 @@ public final class RoomGenerator {
             int cycle,
             RoomLayout layout,
             List<RoomPlan.HazardSlot> hazards,
-            long stream) {
+            Random random) {
         var result = new ArrayList<RoomPlan.FixtureSlot>();
         if (kind == RoomPlan.Kind.BRIDGE && cycle > 0) {
             // Thronsaal der Prismenkaiserin: Dampfdüsen tragen über die Lanzenreihen.
@@ -492,7 +470,6 @@ public final class RoomGenerator {
             return result;
         }
         if (depth < 1 || kind != RoomPlan.Kind.COMBAT && kind != RoomPlan.Kind.ELITE) return result;
-        var random = new Random(stream ^ 0xC0FFEE11L);
         Fixture.Kind[] pool;
         int[] weights;
         switch (sector) {
@@ -597,15 +574,6 @@ public final class RoomGenerator {
         return options.get(random.nextInt(options.size()));
     }
 
-    private Random random(int depth, int branch) {
-        return new Random(
-                seed
-                        ^ 0x9E3779B97F4A7C15L * (depth + 1)
-                        ^ branch * 8191L
-                        ^ cycle * 31337L
-                        ^ pressure * 7_777_777L);
-    }
-
     private RoomPlan.Kind kind(int depth, int branch) {
         if (depth == ROOM_COUNT - 1) return RoomPlan.Kind.BRIDGE;
         if (bossDepth(depth)) return RoomPlan.Kind.BOSS;
@@ -651,7 +619,12 @@ public final class RoomGenerator {
     }
 
     private static RoomLayout layout(
-            RoomPlan.Kind kind, int sector, Random random, int escalation, int cycle, long stream) {
+            RoomPlan.Kind kind,
+            int sector,
+            Random random,
+            int escalation,
+            int cycle,
+            Random skyDeckRandom) {
         // Im Endgame wachsen die Kampfräume um bis zu drei Bildschirmbreiten.
         double extra = 400 * Math.min(6, escalation / 4);
         double width =
@@ -668,7 +641,7 @@ public final class RoomGenerator {
                     if (span < 550) break;
                     addTemplate(platforms, random.nextInt(5), start, span);
                 }
-                if (escalation >= 4) skyDeck(platforms, width, new Random(stream ^ 0x5CA1AB1EL));
+                if (escalation >= 4) skyDeck(platforms, width, skyDeckRandom);
             }
             case BRIDGE -> {
                 platforms.add(new Platform(150, LOW, 230));
