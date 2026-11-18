@@ -1,0 +1,1014 @@
+gegnerart=SCUTTLER szene=1 ordnung=0 dauer=30s
+gegnerart=SCUTTLER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=8 abzweig=0 weg=0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SCUTTLER szene=1 raum: zyklus=0 raum=08 abzweig=0 art=COMBAT eingangshash=06cf2d8ec345dd5c
+gegnerart=SCUTTLER szene=1 sekunde=001 schritte=120 lebend=3 gegner=8473b6f23f10211d zustand=06987dae3cc581a0 ereignisse=8e88685dd7f5e655 eingaben=deb3b7bde796fd38
+gegnerart=SCUTTLER szene=1 sekunde=002 schritte=120 lebend=3 gegner=9a67c30ecbf7b838 zustand=5f02896c0cd11e72 ereignisse=02f138bdf92c92e4 eingaben=89b79dea8287cb66
+gegnerart=SCUTTLER szene=1 sekunde=003 schritte=120 lebend=3 gegner=059fb53fa5fad7de zustand=52a9591c35f29233 ereignisse=a832b1ed9fbd0b29 eingaben=22ae55605a9c10b8
+gegnerart=SCUTTLER szene=1 sekunde=004 schritte=120 lebend=3 gegner=664a7f7222b94f95 zustand=f074c3ace38ba3e9 ereignisse=8fc9b6c14f8adb94 eingaben=d28ac6a281483cc7
+gegnerart=SCUTTLER szene=1 sekunde=005 schritte=120 lebend=3 gegner=c06e5fb267fd9cd8 zustand=efb8b83982e27ed8 ereignisse=bde65f0cda018048 eingaben=299a673725a91b18
+gegnerart=SCUTTLER szene=1 sekunde=006 schritte=120 lebend=3 gegner=5af76db4b27f7f3e zustand=7c9997db7825f983 ereignisse=d916aa6fcfaac992 eingaben=2bf889acb3fb4928
+gegnerart=SCUTTLER szene=1 sekunde=007 schritte=120 lebend=3 gegner=16b195aab1f197d2 zustand=e48b669dd7f95c54 ereignisse=ab4b998857c62dde eingaben=e7549a39065bc594
+gegnerart=SCUTTLER szene=1 sekunde=008 schritte=120 lebend=3 gegner=a0099ae12240af8d zustand=321a1d3fbba4907f ereignisse=4dc1ced4372df356 eingaben=9c5ecbefeef7deff
+gegnerart=SCUTTLER szene=1 sekunde=009 schritte=120 lebend=3 gegner=d6e8bfc731475a9a zustand=f67ba00aef127a05 ereignisse=31d5565f6628a83a eingaben=ffb94795df2bb14e
+gegnerart=SCUTTLER szene=1 sekunde=010 schritte=120 lebend=3 gegner=4fc94146a1a9043c zustand=076b51073bd9d0f4 ereignisse=245dd3c793f040a0 eingaben=dd1fe03c3054d144
+gegnerart=SCUTTLER szene=1 sekunde=011 schritte=120 lebend=3 gegner=329551c78081aa68 zustand=07508fb6b15c40ae ereignisse=715d7ffdcf120d2b eingaben=4e402d4b4e9a5b7a
+gegnerart=SCUTTLER szene=1 sekunde=012 schritte=120 lebend=3 gegner=c8c3068a095423e0 zustand=ce32e6eef40e63ec ereignisse=1ff6aa51099635f1 eingaben=a81d0f8469b32880
+gegnerart=SCUTTLER szene=1 sekunde=013 schritte=120 lebend=3 gegner=1f8c4cc77ddf9917 zustand=c5038f0cded69777 ereignisse=c15b29891e045e8e eingaben=a46933552ee53976
+gegnerart=SCUTTLER szene=1 sekunde=014 schritte=120 lebend=3 gegner=ae8b698a9dfdcae6 zustand=a6faaaeb0fd8d273 ereignisse=a69b0b4ec14428f1 eingaben=81f4b8491c36d8b8
+gegnerart=SCUTTLER szene=1 sekunde=015 schritte=120 lebend=3 gegner=d6b795ac928971c9 zustand=dd750c70a5beaf2f ereignisse=ba28ff9b627ad5dc eingaben=8f08d28ab02653c6
+gegnerart=SCUTTLER szene=1 sekunde=016 schritte=120 lebend=3 gegner=90e6b20891c4ca22 zustand=8d5ec532bba83d3f ereignisse=46129c5ecc5b7e3d eingaben=c74ba4433f05b469
+gegnerart=SCUTTLER szene=1 sekunde=017 schritte=120 lebend=3 gegner=a299afe43ea8ec40 zustand=19ac89796a819c97 ereignisse=647f37fb78229bd2 eingaben=2092e9171cdf2eff
+gegnerart=SCUTTLER szene=1 sekunde=018 schritte=120 lebend=3 gegner=97a420301f1ffe9e zustand=ecab7d02242bded8 ereignisse=d00644e96e9cb32a eingaben=a29ad4ae33753171
+gegnerart=SCUTTLER szene=1 sekunde=019 schritte=120 lebend=3 gegner=3c28e9ad2adb0204 zustand=be2a5dd9fc3b739d ereignisse=2f89880783c92c19 eingaben=a84dfe38e8ce956f
+gegnerart=SCUTTLER szene=1 sekunde=020 schritte=120 lebend=3 gegner=f39c4cb1cf45fc7c zustand=c6493c9e67a7b048 ereignisse=e6e91fa804bee2a7 eingaben=e492c06527811949
+gegnerart=SCUTTLER szene=1 sekunde=021 schritte=120 lebend=0 gegner=884f81736e4e9783 zustand=460635e0815681db ereignisse=9f822e8312eff957 eingaben=cf8ca316bb9b5882
+gegnerart=SCUTTLER szene=1 sekunde=022 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=5156e3703732e9f5 ereignisse=b76167c41f41f443 eingaben=328efda03b8c22aa
+gegnerart=SCUTTLER szene=1 sekunde=023 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=88ba5b29c52a6836 ereignisse=91257c67c414bd47 eingaben=d748dcca4284f08d
+gegnerart=SCUTTLER szene=1 sekunde=024 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4dbfcf95e72d6eac ereignisse=57b1cb3abb47d785 eingaben=a110113bf9dd7cbf
+gegnerart=SCUTTLER szene=1 sekunde=025 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=34ff272c80eacf4b ereignisse=7290293e25faeae9 eingaben=82d8f2902f3ae5be
+gegnerart=SCUTTLER szene=1 sekunde=026 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=5362eabcbea91a8a ereignisse=9b9237bee07a9854 eingaben=e4f7025e3fce2199
+gegnerart=SCUTTLER szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=677fe8f371c117c8 ereignisse=10ae358b1243e979 eingaben=063063fc9100090e
+gegnerart=SCUTTLER szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=28894327a0292ed6 ereignisse=3293a337d3963df9 eingaben=3d60e6feb384198a
+gegnerart=SCUTTLER szene=1 sekunde=029 schritte=120 lebend=2 gegner=f1d817e66ea622bb zustand=b9e1d4128b110833 ereignisse=26c9966201d2f4d9 eingaben=1cf909573bd25660
+gegnerart=SCUTTLER szene=1 sekunde=030 schritte=120 lebend=2 gegner=06d009857b5ea70a zustand=e008d003aa1904b4 ereignisse=8b7a9862bfb8b931 eingaben=31977268c987e675
+gegnerart=SCUTTLER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=08 abschuesse=18 tauchzeit=29.999999999998938 stufe=20 leben=3977.6993472960507 aufgetreten=5 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=SCUTTLER szene=2 ordnung=0 dauer=30s
+gegnerart=SCUTTLER szene=2 eingang: startwert=4242 zyklus=1 druckstufe=1 raum=7 abzweig=0 weg=0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=50 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SCUTTLER szene=2 raum: zyklus=1 raum=07 abzweig=0 art=COMBAT eingangshash=088db0db47d8e0d6
+gegnerart=SCUTTLER szene=2 sekunde=001 schritte=120 lebend=3 gegner=e871a73cbd2ca84d zustand=0bf5420d002b8578 ereignisse=57251ce46e778e37 eingaben=eb4ae4083ae3f434
+gegnerart=SCUTTLER szene=2 sekunde=002 schritte=120 lebend=3 gegner=8118117577984ec7 zustand=f32ee55745d3ac73 ereignisse=fed18d7385a76a25 eingaben=c937452926989577
+gegnerart=SCUTTLER szene=2 sekunde=003 schritte=120 lebend=3 gegner=94e23c818c6cde60 zustand=c2553a6d49d5badb ereignisse=fd62842254b13b4f eingaben=c500603731d93d0e
+gegnerart=SCUTTLER szene=2 sekunde=004 schritte=120 lebend=3 gegner=a94292564f2a1210 zustand=740718c5291ee941 ereignisse=7fb91a5a877b26a4 eingaben=83059a3675e2f049
+gegnerart=SCUTTLER szene=2 sekunde=005 schritte=120 lebend=3 gegner=d95470c3f23afbe3 zustand=7fad9267973c19d1 ereignisse=0561ec932022c0eb eingaben=e9e935920ab432b4
+gegnerart=SCUTTLER szene=2 sekunde=006 schritte=120 lebend=3 gegner=a83b0ac65392652e zustand=9037114d13fe36bc ereignisse=a8fc33cd7b55685f eingaben=8e26408c0a37a283
+gegnerart=SCUTTLER szene=2 sekunde=007 schritte=120 lebend=3 gegner=30ae6f6834ae566f zustand=d061843435121e58 ereignisse=81a8374a3721a85b eingaben=e1412139f8a36685
+gegnerart=SCUTTLER szene=2 sekunde=008 schritte=120 lebend=3 gegner=b4dc6bcbe464373d zustand=937a67d2b4b8686e ereignisse=882c308ab1e16868 eingaben=7473a90433ac2f2c
+gegnerart=SCUTTLER szene=2 sekunde=009 schritte=120 lebend=3 gegner=f017e5ec778f69be zustand=123d74b249b36477 ereignisse=b1d4af446324ced8 eingaben=da683284a33ac1dd
+gegnerart=SCUTTLER szene=2 sekunde=010 schritte=120 lebend=3 gegner=02dc5784fe3827ff zustand=c9561530a13b8152 ereignisse=557258a93128449c eingaben=34669ce8b8f4f2f7
+gegnerart=SCUTTLER szene=2 sekunde=011 schritte=120 lebend=3 gegner=a5a952bc022517f5 zustand=faca55293ebf25a8 ereignisse=5620aad0bbcde7fd eingaben=4d47c63889cf2001
+gegnerart=SCUTTLER szene=2 sekunde=012 schritte=120 lebend=3 gegner=c4394a3994fc686d zustand=52f63e6932d48bb3 ereignisse=21fcc7a10f7f0f06 eingaben=47eb3c234bb34ff2
+gegnerart=SCUTTLER szene=2 sekunde=013 schritte=120 lebend=3 gegner=e1b95000d34e7993 zustand=8dbd2b6770536dc0 ereignisse=8d408fb57b834f2a eingaben=8f8a5a845f6b7dcd
+gegnerart=SCUTTLER szene=2 sekunde=014 schritte=120 lebend=3 gegner=11a4957fc710ee17 zustand=ed8b9e6619d5262d ereignisse=a8cd4c1115f443dc eingaben=28261a73a7170dfb
+gegnerart=SCUTTLER szene=2 sekunde=015 schritte=120 lebend=3 gegner=109359937096427b zustand=c61b44fa5bbe2471 ereignisse=7229b28943ff2945 eingaben=52b72ab642c4a9d9
+gegnerart=SCUTTLER szene=2 sekunde=016 schritte=120 lebend=3 gegner=ceafd518e0b43cd7 zustand=047b92f0e4e5aa43 ereignisse=d05257085b2b7a85 eingaben=3e5a40d96292a8ed
+gegnerart=SCUTTLER szene=2 sekunde=017 schritte=120 lebend=3 gegner=a876e4d1eca8e155 zustand=fccfa276c5d0933b ereignisse=35b76b4709ecbd74 eingaben=4bd9de9905a3eeb1
+gegnerart=SCUTTLER szene=2 sekunde=018 schritte=120 lebend=3 gegner=f5500c362cd436b1 zustand=47caedea3c8d20f0 ereignisse=27d48a8cafc156ea eingaben=475e682f9a614091
+gegnerart=SCUTTLER szene=2 sekunde=019 schritte=120 lebend=3 gegner=22579a70fa1521d9 zustand=9dba7f0363f3e4ce ereignisse=82f093687a557b4d eingaben=ae03af679527c6fe
+gegnerart=SCUTTLER szene=2 sekunde=020 schritte=120 lebend=3 gegner=6316e7da4d5d0864 zustand=b0bcb21449c34400 ereignisse=e58d825615be37ca eingaben=5455bb0de7a1a239
+gegnerart=SCUTTLER szene=2 sekunde=021 schritte=120 lebend=3 gegner=54b5e7f11d7a1835 zustand=812305d2a9e400dd ereignisse=001c395dbc7d3426 eingaben=a29dbde26945e977
+gegnerart=SCUTTLER szene=2 sekunde=022 schritte=120 lebend=3 gegner=6e19d7115e70adb1 zustand=746869d0a69509d7 ereignisse=bd9a2064e8ffbae7 eingaben=09e8f442d4196f0e
+gegnerart=SCUTTLER szene=2 sekunde=023 schritte=120 lebend=3 gegner=0b2276193e793d02 zustand=d8f24f64af843051 ereignisse=e3bb25e13610457f eingaben=e40997fefeeed6f7
+gegnerart=SCUTTLER szene=2 sekunde=024 schritte=120 lebend=3 gegner=c96de867f1f38e20 zustand=82b008a3ed3c5a3c ereignisse=230ade00dfda6492 eingaben=5cb5ca3129498870
+gegnerart=SCUTTLER szene=2 sekunde=025 schritte=120 lebend=3 gegner=f89bde047d068ad6 zustand=420b2d8e60482408 ereignisse=a91fa155d289d369 eingaben=820e0a118f4f6268
+gegnerart=SCUTTLER szene=2 sekunde=026 schritte=120 lebend=3 gegner=bb24a2956296cfaa zustand=0360c1cb539a2815 ereignisse=63187cbe8de8e811 eingaben=d3fb80644e59974c
+gegnerart=SCUTTLER szene=2 sekunde=027 schritte=120 lebend=3 gegner=27d645dacb5c68b9 zustand=06b6e0353e6c7e34 ereignisse=4d99fd2a9f6565fd eingaben=fa4370865de06701
+gegnerart=SCUTTLER szene=2 sekunde=028 schritte=120 lebend=3 gegner=1fe6d1f10f0eb893 zustand=0e66add04d0a5807 ereignisse=eaf27f658a489dc1 eingaben=af9f41d0521c0547
+gegnerart=SCUTTLER szene=2 sekunde=029 schritte=120 lebend=3 gegner=82e984b9c591e30b zustand=b2c91776c273df04 ereignisse=b453bfaa32c83775 eingaben=1f641c7221d88c7f
+gegnerart=SCUTTLER szene=2 sekunde=030 schritte=120 lebend=3 gegner=fd7d9c88c0f3bba1 zustand=fe137e27768fd015 ereignisse=ee6e69dd239cec3b eingaben=6e366ad84c079d31
+gegnerart=SCUTTLER szene=2 abschluss: schritte=3600 ende=RUNNING zyklus=1 raum=07 abschuesse=0 tauchzeit=29.999999999998938 stufe=50 leben=3288.4631661098997 aufgetreten=3 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=DRONE szene=1 ordnung=1 dauer=30s
+gegnerart=DRONE szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=1 abzweig=0 weg=0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=DRONE szene=1 raum: zyklus=0 raum=01 abzweig=0 art=COMBAT eingangshash=3b539df360cd43a2
+gegnerart=DRONE szene=1 sekunde=001 schritte=120 lebend=1 gegner=e8ccc7adebdc1ffb zustand=020b043e60c6486a ereignisse=35b816e1c01e4d5f eingaben=f61e2a7d1e8620db
+gegnerart=DRONE szene=1 sekunde=002 schritte=120 lebend=1 gegner=474de584616ec261 zustand=0896c0b002e13807 ereignisse=afdf230b7ca883dc eingaben=9c0cb2c84f8f3cd8
+gegnerart=DRONE szene=1 sekunde=003 schritte=120 lebend=1 gegner=17b676e268b05fa8 zustand=de01255ca685f34e ereignisse=6b38936e55c827aa eingaben=7d32a1dd44dd753c
+gegnerart=DRONE szene=1 sekunde=004 schritte=120 lebend=1 gegner=71e7edc52690108c zustand=b49cdff948c10fe9 ereignisse=0ec7edd999ec215b eingaben=15a9987b2b8d69e5
+gegnerart=DRONE szene=1 sekunde=005 schritte=120 lebend=1 gegner=c1194ff4ca0ff379 zustand=c7d896ebb3bb023c ereignisse=87e3f1215bfe9dcd eingaben=933776034c3e30a9
+gegnerart=DRONE szene=1 sekunde=006 schritte=120 lebend=1 gegner=7c6ddbf90550e34c zustand=f090faa93cc8395a ereignisse=3f318904f804016f eingaben=cffb28f2010676a1
+gegnerart=DRONE szene=1 sekunde=007 schritte=120 lebend=1 gegner=c9c2b5f83cefe78e zustand=06231901d18256cc ereignisse=0ef414b523d4b05c eingaben=d4706d04839723ba
+gegnerart=DRONE szene=1 sekunde=008 schritte=120 lebend=1 gegner=91d32c7340f29b90 zustand=d32ee86abcc7a509 ereignisse=527fdd27cefd2a3c eingaben=28300daa29916192
+gegnerart=DRONE szene=1 sekunde=009 schritte=120 lebend=1 gegner=4acf7d42bd7ca7e6 zustand=c605050e3f246da8 ereignisse=3a4034e5343f05e2 eingaben=26dcc0752411d36e
+gegnerart=DRONE szene=1 sekunde=010 schritte=120 lebend=1 gegner=0b2afe1935c81ff7 zustand=8dbd4dc13b217d5b ereignisse=f123758d72e2220c eingaben=d6afb4f445b5f13d
+gegnerart=DRONE szene=1 sekunde=011 schritte=120 lebend=1 gegner=8c53ca3a9094e29f zustand=b4d6951d2dfbd052 ereignisse=464988818786c8d1 eingaben=e4b60a934aa5503f
+gegnerart=DRONE szene=1 sekunde=012 schritte=120 lebend=1 gegner=40757edc6edb4c1a zustand=b49a2823cd536f4b ereignisse=4a5216e95cd13553 eingaben=fc3d6832bee6b59a
+gegnerart=DRONE szene=1 sekunde=013 schritte=120 lebend=1 gegner=33966c520b8460eb zustand=03c531bc2dceb5a5 ereignisse=651494fa0e50f906 eingaben=dfdd7710132ad890
+gegnerart=DRONE szene=1 sekunde=014 schritte=120 lebend=1 gegner=c6b609727cb7327e zustand=dc8eb7e615078c18 ereignisse=2c9cdbea832b0424 eingaben=2c173a81e72e1caf
+gegnerart=DRONE szene=1 sekunde=015 schritte=120 lebend=1 gegner=2330694e8c2f0c90 zustand=2ac85c5ecff13f69 ereignisse=fb4b7862e4820466 eingaben=e50dfe9ea3bfdf1d
+gegnerart=DRONE szene=1 sekunde=016 schritte=120 lebend=1 gegner=7635bf27feed7b1d zustand=598afe66984ed703 ereignisse=7048417f7e996873 eingaben=85bd5e5801aacb66
+gegnerart=DRONE szene=1 sekunde=017 schritte=120 lebend=1 gegner=df15cd2fa4d92df2 zustand=a2ef2fc4a526a1fa ereignisse=8109dd38625ec870 eingaben=74c35d2fafa80c59
+gegnerart=DRONE szene=1 sekunde=018 schritte=120 lebend=1 gegner=5509043ea60f027d zustand=f84f7eb885a96f61 ereignisse=998aa9eeee5e3849 eingaben=00ae70a94ff4bce8
+gegnerart=DRONE szene=1 sekunde=019 schritte=120 lebend=1 gegner=44b7a5edafe98cd2 zustand=21f8ca01537bfc6b ereignisse=44f505ffd010bae9 eingaben=c5222e5aab33a280
+gegnerart=DRONE szene=1 sekunde=020 schritte=120 lebend=1 gegner=d6e50370cd39faba zustand=bcd4efb78a67f62f ereignisse=8878bdf2fe5a352d eingaben=5ebbe4aaeb412ba4
+gegnerart=DRONE szene=1 sekunde=021 schritte=120 lebend=1 gegner=1d752a051572fbbc zustand=ff28fa6e1125142f ereignisse=365852f22f0ff34e eingaben=8888f61c93594579
+gegnerart=DRONE szene=1 sekunde=022 schritte=120 lebend=1 gegner=1cd2b7a5aed222e0 zustand=c387548ef17264cd ereignisse=7ccb35a3d3f6d63d eingaben=ee46ddd81aa22a54
+gegnerart=DRONE szene=1 sekunde=023 schritte=120 lebend=1 gegner=6ddda9aa49cc2c24 zustand=a2c707f0f7771941 ereignisse=16e0a70fed80229d eingaben=6404860427ea2b20
+gegnerart=DRONE szene=1 sekunde=024 schritte=120 lebend=1 gegner=5e0913f54f038068 zustand=7799a24fa04dec44 ereignisse=596aeaea49141c82 eingaben=f14cd052cf59e41f
+gegnerart=DRONE szene=1 sekunde=025 schritte=120 lebend=1 gegner=dc7f03c4a3a2b44e zustand=a76fb8ea9eefc5ab ereignisse=55a85eaa3b07da82 eingaben=3271be0f557906e3
+gegnerart=DRONE szene=1 sekunde=026 schritte=120 lebend=1 gegner=94f636c9c9a54c9d zustand=24aa36321c34579b ereignisse=3887e09e2703c053 eingaben=efe8ccaed21b8003
+gegnerart=DRONE szene=1 sekunde=027 schritte=43 lebend=0 gegner=cb8e66919cf5bdd6 zustand=94259090d0cc834e ereignisse=cbc457af4f6fd49a eingaben=3627c98bc2f0ba76
+gegnerart=DRONE szene=1 abschluss: schritte=3163 ende=ROOM_CLEARED zyklus=0 raum=01 abschuesse=8 tauchzeit=26.358333333332478 stufe=20 leben=4057.1549999999993 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=SENTINEL szene=1 ordnung=2 dauer=30s
+gegnerart=SENTINEL szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=2 abzweig=0 weg=0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SENTINEL szene=1 raum: zyklus=0 raum=02 abzweig=0 art=COMBAT eingangshash=bfc28ceba6377e96
+gegnerart=SENTINEL szene=1 sekunde=001 schritte=120 lebend=1 gegner=96a03fbfeb94c1c6 zustand=47cb64875364dbf8 ereignisse=64f57cdcae6360a9 eingaben=e2a93e65069aaab7
+gegnerart=SENTINEL szene=1 sekunde=002 schritte=120 lebend=1 gegner=944422071b850ef6 zustand=b2f144aa1deea6b7 ereignisse=8ab58980c7ccb2b8 eingaben=8e113b09daab0a72
+gegnerart=SENTINEL szene=1 sekunde=003 schritte=120 lebend=1 gegner=c8041b81251663f6 zustand=b9255e08878fedb4 ereignisse=d425b41cfd089c88 eingaben=9c1e2a3a3f8740e9
+gegnerart=SENTINEL szene=1 sekunde=004 schritte=120 lebend=1 gegner=61f6d871f536b329 zustand=4891f0656ea8a000 ereignisse=3bc665e950d3da81 eingaben=045fa5137d279483
+gegnerart=SENTINEL szene=1 sekunde=005 schritte=120 lebend=1 gegner=5333aed3d7a593aa zustand=1853be1ef91d59d0 ereignisse=71311218a027b4af eingaben=4a2352074a6dbd3b
+gegnerart=SENTINEL szene=1 sekunde=006 schritte=120 lebend=1 gegner=be271cbdcb65637a zustand=25513d5226978a67 ereignisse=845e297af20b775d eingaben=a74d321e591e18ec
+gegnerart=SENTINEL szene=1 sekunde=007 schritte=120 lebend=1 gegner=6633dde2e37d6e7c zustand=1366ec47d0a575b4 ereignisse=3a7c03db8c268437 eingaben=3488bd3c513c61ce
+gegnerart=SENTINEL szene=1 sekunde=008 schritte=120 lebend=1 gegner=374395941b4c74f5 zustand=602595eef5709972 ereignisse=9a7a29651bb92975 eingaben=f2119a35d7241b91
+gegnerart=SENTINEL szene=1 sekunde=009 schritte=120 lebend=1 gegner=5c162da24e998958 zustand=0f440ab26bcc531c ereignisse=18ee070761bb172b eingaben=bdcb110d27e18f18
+gegnerart=SENTINEL szene=1 sekunde=010 schritte=120 lebend=1 gegner=18b3e79fa1c779c3 zustand=2985d1bcc5088a4c ereignisse=09dfdbe416f52fba eingaben=4f24f0400b300285
+gegnerart=SENTINEL szene=1 sekunde=011 schritte=120 lebend=1 gegner=4f73f1a965e853b6 zustand=5b31b5856f04e40d ereignisse=28cadf43fd8568d3 eingaben=58eb2397a609d033
+gegnerart=SENTINEL szene=1 sekunde=012 schritte=120 lebend=1 gegner=c030bc3ee9ad1b46 zustand=03407bb56bc674dc ereignisse=cbf29ce484222325 eingaben=916ec9b2a2d07ea6
+gegnerart=SENTINEL szene=1 sekunde=013 schritte=120 lebend=1 gegner=049a1a3747d23ee0 zustand=8b74d674ce44d648 ereignisse=36eeb7b077ea93fc eingaben=bf9f11c7002ce75c
+gegnerart=SENTINEL szene=1 sekunde=014 schritte=120 lebend=1 gegner=6135a83194f841e2 zustand=0c1894a49ee2a66d ereignisse=614d4db53d275828 eingaben=7c87d15a8fca9b49
+gegnerart=SENTINEL szene=1 sekunde=015 schritte=120 lebend=1 gegner=d060cc8bbe515a99 zustand=491a6ca4c9043b60 ereignisse=34b2987332f288ce eingaben=dde88b97b8bd6cca
+gegnerart=SENTINEL szene=1 sekunde=016 schritte=120 lebend=1 gegner=4c39f4f32bc6307a zustand=d8b6a890bee05c3a ereignisse=7ddfba50bfbce6e4 eingaben=f84ff46d528b2d1e
+gegnerart=SENTINEL szene=1 sekunde=017 schritte=120 lebend=1 gegner=3bc025ed47e7dbd3 zustand=0db563d955618e1e ereignisse=fc13ca432d141347 eingaben=5d049dca7173155d
+gegnerart=SENTINEL szene=1 sekunde=018 schritte=120 lebend=1 gegner=2a04d0eddaef9e2b zustand=b1cca491c322b111 ereignisse=7d76ab430621f8de eingaben=bbb32d681cf1653b
+gegnerart=SENTINEL szene=1 sekunde=019 schritte=120 lebend=1 gegner=4b0aadbec39ffd01 zustand=fb75e06303e133ce ereignisse=2643e8dd68b1b36e eingaben=fc3d6832bee6b59a
+gegnerart=SENTINEL szene=1 sekunde=020 schritte=120 lebend=1 gegner=768ccfca17fb9e9a zustand=7f71d6805b7cd58b ereignisse=a1ff986eda2adb20 eingaben=e627b030049d2a29
+gegnerart=SENTINEL szene=1 sekunde=021 schritte=120 lebend=1 gegner=bac61efd5fa6b668 zustand=5a5ae68dad16a9cb ereignisse=7d1b1dd112a45d46 eingaben=4cd1c8a9d1abacbc
+gegnerart=SENTINEL szene=1 sekunde=022 schritte=120 lebend=1 gegner=87cbe3415ba6bf75 zustand=7a52ff817301cb20 ereignisse=c4e01a9b14e2edde eingaben=fd348fbc274b92a3
+gegnerart=SENTINEL szene=1 sekunde=023 schritte=120 lebend=1 gegner=774fbaeb5bea5455 zustand=53e31f7f0d3d4e9f ereignisse=cbf29ce484222325 eingaben=2ee3fbaadbffc548
+gegnerart=SENTINEL szene=1 sekunde=024 schritte=120 lebend=1 gegner=c39403142737ed6b zustand=aa8887019428d8e0 ereignisse=03858053718541b3 eingaben=8e9df1318fa23d7c
+gegnerart=SENTINEL szene=1 sekunde=025 schritte=120 lebend=1 gegner=9139e1d97b33933e zustand=c85d64e215c1f832 ereignisse=cbf29ce484222325 eingaben=2e0cec12514a772b
+gegnerart=SENTINEL szene=1 sekunde=026 schritte=120 lebend=1 gegner=afc381f2a3d378eb zustand=0af0557b7caba9b8 ereignisse=7d09fba94a49e263 eingaben=a9b85255430dfe33
+gegnerart=SENTINEL szene=1 sekunde=027 schritte=80 lebend=0 gegner=d3faaacb9403ff9a zustand=1807dcda8658cf34 ereignisse=3c8fad3072fae961 eingaben=75c9f721be5ccd2a
+gegnerart=SENTINEL szene=1 abschluss: schritte=3200 ende=ROOM_CLEARED zyklus=0 raum=02 abschuesse=7 tauchzeit=26.666666666665794 stufe=20 leben=4061.7791250000005 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=BOMBER szene=1 ordnung=3 dauer=30s
+gegnerart=BOMBER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=3 abzweig=0 weg=0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=BOMBER szene=1 raum: zyklus=0 raum=03 abzweig=0 art=COMBAT eingangshash=db8aea5a3853c5bd
+gegnerart=BOMBER szene=1 sekunde=001 schritte=120 lebend=1 gegner=1566071f4936b7eb zustand=1c9f0557338f0900 ereignisse=a8c1d0d73f6cdc1c eingaben=32b0c95f5936fdcb
+gegnerart=BOMBER szene=1 sekunde=002 schritte=120 lebend=1 gegner=cb6c99ca3e94b123 zustand=8e5de9b918878208 ereignisse=724442786c0c8ddf eingaben=9625faec41ff1fea
+gegnerart=BOMBER szene=1 sekunde=003 schritte=120 lebend=0 gegner=48ed12ba449c276b zustand=bc33e8bbaed60d55 ereignisse=be0e5459269b3fc5 eingaben=14aa320bdf41ac9c
+gegnerart=BOMBER szene=1 sekunde=004 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c244e163eca39fcc ereignisse=16f62ec0d3f332b9 eingaben=6ae1d4e8d07170a5
+gegnerart=BOMBER szene=1 sekunde=005 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=915337c8ccad1610 ereignisse=bb5577c854e566cd eingaben=be8b6b3502c97333
+gegnerart=BOMBER szene=1 sekunde=006 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=843d6544578c23f3 ereignisse=d8f3d94eef7410c9 eingaben=4794f57ba95b6e45
+gegnerart=BOMBER szene=1 sekunde=007 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f6aba9fc52534f6e ereignisse=3def4ba8fbb6b6be eingaben=e60dc4631e5c8b50
+gegnerart=BOMBER szene=1 sekunde=008 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=85744d9e86a3b658 ereignisse=c9f55e01f862a0ee eingaben=fc02bda37226d6b0
+gegnerart=BOMBER szene=1 sekunde=009 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=6e88110f254eb0de ereignisse=0cc2510753af0fbc eingaben=dca996be08535ad0
+gegnerart=BOMBER szene=1 sekunde=010 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c77c626daf24ffd7 ereignisse=d190ab49c3302138 eingaben=843249a7670c5acd
+gegnerart=BOMBER szene=1 sekunde=011 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ab44ca1de7ab1fa5 ereignisse=131890bab6330b03 eingaben=fbe65a89a4a2c271
+gegnerart=BOMBER szene=1 sekunde=012 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=58fae233a8ab26d6 ereignisse=a2f852816f1a4317 eingaben=492ef56ffa5520c2
+gegnerart=BOMBER szene=1 sekunde=013 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=264f1768dcd9095a ereignisse=89c8a38c0e919b59 eingaben=a28222ba3bd59e39
+gegnerart=BOMBER szene=1 sekunde=014 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4a8b88263cbb4ad3 ereignisse=0f1ff14bf9978206 eingaben=c5b780680573f1ec
+gegnerart=BOMBER szene=1 sekunde=015 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=2a3a7a349fa0eac5 ereignisse=cd530eec14c209e7 eingaben=8320735400d94eeb
+gegnerart=BOMBER szene=1 sekunde=016 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1bd2d501793df053 ereignisse=781776341e678cb1 eingaben=97c9f7e658b8b592
+gegnerart=BOMBER szene=1 sekunde=017 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=0ebd676ccb9cf274 ereignisse=b2ad7a04bcd2f1cd eingaben=60d2e6ceeff6771f
+gegnerart=BOMBER szene=1 sekunde=018 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ffd7f302ce01cdd8 ereignisse=5cbff623d62f7f7c eingaben=54381427863a00d8
+gegnerart=BOMBER szene=1 sekunde=019 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=b9036e67c39752d8 ereignisse=2d01c1a4d388c704 eingaben=b9ad730d1f9fcdbb
+gegnerart=BOMBER szene=1 sekunde=020 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4cbc58446b8dbbbf ereignisse=64107c429eb19e16 eingaben=7fa6e53b1d98fc30
+gegnerart=BOMBER szene=1 sekunde=021 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ae5ab13ef7abe323 ereignisse=7ab1a887a9e4e175 eingaben=e256fddf49b72946
+gegnerart=BOMBER szene=1 sekunde=022 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=fea7a0d1c074b93b ereignisse=cbf29ce484222325 eingaben=3d60e6feb384198a
+gegnerart=BOMBER szene=1 sekunde=023 schritte=120 lebend=3 gegner=7cf8c13b03855607 zustand=d7ab454ee9a82b3c ereignisse=3972dee3f1dae2dc eingaben=7dae182e2684f449
+gegnerart=BOMBER szene=1 sekunde=024 schritte=120 lebend=2 gegner=f6e45eff88af6791 zustand=1d6a18b6bc43f349 ereignisse=56bf09e8120fdb93 eingaben=69005cec2b2ab63a
+gegnerart=BOMBER szene=1 sekunde=025 schritte=120 lebend=1 gegner=d9e845318c78a2df zustand=ca3da3123811e49a ereignisse=a497c4fc9ccd975b eingaben=ad7423b3207177ca
+gegnerart=BOMBER szene=1 sekunde=026 schritte=120 lebend=0 gegner=4dd441ed4729289c zustand=812c93226ff37aee ereignisse=441cde49c3902aea eingaben=f71ee467e4db9093
+gegnerart=BOMBER szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=a12c9e1bbeac80a4 ereignisse=8fc644abf80341cd eingaben=095de5bd38377463
+gegnerart=BOMBER szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=97c8fe530d71cf4f ereignisse=54fac0eafdce69e9 eingaben=1a2f19ad36dd6bd7
+gegnerart=BOMBER szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=5334fd8bac8c97c8 ereignisse=5b7e2856ae1c16c1 eingaben=b7a227df42991514
+gegnerart=BOMBER szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4e737fb2fd015bd4 ereignisse=5e3747aa279b3798 eingaben=18fb84053430b6e0
+gegnerart=BOMBER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=03 abschuesse=17 tauchzeit=29.999999999998938 stufe=20 leben=4005.283211625 aufgetreten=4 zustaende=SPAWNING,APPROACH,WINDUP
+gegnerart=WELDER szene=1 ordnung=4 dauer=30s
+gegnerart=WELDER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=6 abzweig=0 weg=0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=WELDER szene=1 raum: zyklus=0 raum=06 abzweig=0 art=COMBAT eingangshash=f67f0ba52e474ad0
+gegnerart=WELDER szene=1 sekunde=001 schritte=120 lebend=1 gegner=143cce2bf77c2c5a zustand=b84c8e3ce9a61d47 ereignisse=687ed1e9e7ed6a80 eingaben=5be82baf3e1e197c
+gegnerart=WELDER szene=1 sekunde=002 schritte=120 lebend=1 gegner=fd441e804532fca9 zustand=7eb133b86ecd9fe9 ereignisse=0e6ddd9473b88cb9 eingaben=579b6e5a3d522b57
+gegnerart=WELDER szene=1 sekunde=003 schritte=120 lebend=1 gegner=6d48bcb53c77ec84 zustand=abc7726e8e3ee9b1 ereignisse=27ed843a76fc2662 eingaben=a2eae6cb429ad050
+gegnerart=WELDER szene=1 sekunde=004 schritte=120 lebend=1 gegner=6bb862e86edacd1c zustand=ecac8b7d85fe83be ereignisse=f9907bad869c3fec eingaben=6477e7283ae72439
+gegnerart=WELDER szene=1 sekunde=005 schritte=120 lebend=1 gegner=60bccf8b6ff1059b zustand=422f4c1c5af08a00 ereignisse=6fc72dd4ef7ddc8e eingaben=db707a8cefa87339
+gegnerart=WELDER szene=1 sekunde=006 schritte=120 lebend=1 gegner=3281bdb6e4e9e202 zustand=e1621a98572cf8b4 ereignisse=e9d294ed1a6d0e35 eingaben=661ee68667a64937
+gegnerart=WELDER szene=1 sekunde=007 schritte=120 lebend=1 gegner=9b6790fb64d45f3f zustand=5e87c94ffaad2536 ereignisse=9274c9dab2762c2a eingaben=41bd9052f8e71c64
+gegnerart=WELDER szene=1 sekunde=008 schritte=120 lebend=1 gegner=b4be8cc9dd5867fe zustand=5637ae1341262001 ereignisse=33b98360caaf2043 eingaben=2ddeff34002c1068
+gegnerart=WELDER szene=1 sekunde=009 schritte=120 lebend=1 gegner=efac374c4b490740 zustand=9d3bb89f05b48e8f ereignisse=fa78620e3c6bfd92 eingaben=74db122e441d6e70
+gegnerart=WELDER szene=1 sekunde=010 schritte=120 lebend=1 gegner=6cdee6dd36af80c3 zustand=29d9bba317aa1942 ereignisse=d2af7d4e040f4fb6 eingaben=2d8d30ed079f0872
+gegnerart=WELDER szene=1 sekunde=011 schritte=120 lebend=1 gegner=3ff56d0046966e4f zustand=6a624d5501167b51 ereignisse=1bf99b168617f8e0 eingaben=1ab8a5c9d54ce7f2
+gegnerart=WELDER szene=1 sekunde=012 schritte=120 lebend=1 gegner=753a97eaa63e335f zustand=659ccaf6f772033b ereignisse=f8f782178bf1496d eingaben=1910f830c4c0a7fb
+gegnerart=WELDER szene=1 sekunde=013 schritte=120 lebend=1 gegner=58da6b66e8bfb56f zustand=2821d0fbc5511bde ereignisse=242ca89f717170ee eingaben=a208ff2115cc4309
+gegnerart=WELDER szene=1 sekunde=014 schritte=120 lebend=1 gegner=154445a193042edf zustand=795cc3609686ce7c ereignisse=a57048c3bc9e10d3 eingaben=0d85d1252cddd522
+gegnerart=WELDER szene=1 sekunde=015 schritte=120 lebend=1 gegner=b89c81fec8645387 zustand=60f27234a1d63bd6 ereignisse=975f6247e7190f96 eingaben=5a11d6fbd5e1ab0f
+gegnerart=WELDER szene=1 sekunde=016 schritte=120 lebend=1 gegner=ccb1e0a78887b3f1 zustand=9109cb8b92e663ca ereignisse=373974f221b1bbae eingaben=50b44fd48ffa4044
+gegnerart=WELDER szene=1 sekunde=017 schritte=120 lebend=1 gegner=86c024334850a219 zustand=7a09a03820038463 ereignisse=80029ade887ca95e eingaben=fc3d6832bee6b59a
+gegnerart=WELDER szene=1 sekunde=018 schritte=120 lebend=1 gegner=549ae563432959f7 zustand=0cd6742f8a1a1d23 ereignisse=7faeae705e93d72d eingaben=fc3d6832bee6b59a
+gegnerart=WELDER szene=1 sekunde=019 schritte=120 lebend=1 gegner=682f9627d0edc1ab zustand=89a08091a7e3b7d4 ereignisse=8f043f8548b5d575 eingaben=88715f5874179d84
+gegnerart=WELDER szene=1 sekunde=020 schritte=120 lebend=1 gegner=efecea4838d29628 zustand=e9a3021613893126 ereignisse=3db63d4c1e556e40 eingaben=347b8892fce3fab3
+gegnerart=WELDER szene=1 sekunde=021 schritte=120 lebend=1 gegner=a48c5cd3aace58d7 zustand=17b772cfaef0fc49 ereignisse=a69633a2ba9af96e eingaben=4aaf9dba09aa0211
+gegnerart=WELDER szene=1 sekunde=022 schritte=120 lebend=1 gegner=df7d751da7204583 zustand=f14ec601c5c9ec24 ereignisse=bf8ef32a59927eed eingaben=ad518f08eb2313f9
+gegnerart=WELDER szene=1 sekunde=023 schritte=120 lebend=1 gegner=849a57c35296ab7c zustand=d1571b66e5614c89 ereignisse=1d83357f5cc31a23 eingaben=67ee72d335e79af9
+gegnerart=WELDER szene=1 sekunde=024 schritte=120 lebend=1 gegner=5c95597fefdabc0b zustand=5612497d868092ca ereignisse=cbf29ce484222325 eingaben=467d16b8092be63e
+gegnerart=WELDER szene=1 sekunde=025 schritte=120 lebend=1 gegner=f0aa46c600bde8a6 zustand=a49722fd0cd34306 ereignisse=4a57752346e7d2a4 eingaben=14c2dd1f39ddb72f
+gegnerart=WELDER szene=1 sekunde=026 schritte=120 lebend=1 gegner=b71a627974ce9c97 zustand=6515af7a29e1eca7 ereignisse=6bf34b438edbc866 eingaben=f66ed3b2145998bf
+gegnerart=WELDER szene=1 sekunde=027 schritte=120 lebend=1 gegner=8abacd51f062187e zustand=64f94461e0290a7f ereignisse=072a46442153a792 eingaben=b58fce723b527e74
+gegnerart=WELDER szene=1 sekunde=028 schritte=120 lebend=1 gegner=5c67fa8e07f94ee0 zustand=9fea2b3356b544e2 ereignisse=7384028b07911edc eingaben=d0daff80a855e6c6
+gegnerart=WELDER szene=1 sekunde=029 schritte=120 lebend=1 gegner=cb20abbe57ba8c5b zustand=182e3f1b09415f07 ereignisse=3b11cdb28b073bef eingaben=059c46f1203e5e58
+gegnerart=WELDER szene=1 sekunde=030 schritte=120 lebend=1 gegner=6f119db3076171df zustand=6c2624bc3948277f ereignisse=8db3bdb795fb3e1b eingaben=343afd879a814e97
+gegnerart=WELDER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=06 abschuesse=14 tauchzeit=29.999999999998938 stufe=20 leben=3906.136876080983 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=TURRET szene=1 ordnung=5 dauer=30s
+gegnerart=TURRET szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=7 abzweig=1 weg=0,0,0,0,0,0,0,1 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=TURRET szene=1 raum: zyklus=0 raum=07 abzweig=1 art=ELITE eingangshash=3303bdd7488b74f5
+gegnerart=TURRET szene=1 sekunde=001 schritte=120 lebend=1 gegner=e22ecce725423ee8 zustand=222e6a62c6e880c8 ereignisse=2c56482df51861a0 eingaben=cd8c69e52b4e4eda
+gegnerart=TURRET szene=1 sekunde=002 schritte=120 lebend=1 gegner=0709dcc09e1fb2eb zustand=c6c3ab93b1a40e1a ereignisse=a6e9228d26528738 eingaben=7d49b553bbf6722b
+gegnerart=TURRET szene=1 sekunde=003 schritte=120 lebend=1 gegner=e3b70b4084bb54d0 zustand=497fa105ed375b36 ereignisse=48f9274b6ae2f5e9 eingaben=5b6450b0b953193d
+gegnerart=TURRET szene=1 sekunde=004 schritte=120 lebend=1 gegner=8e1f5939fe581a10 zustand=4de71b7387aef640 ereignisse=6e59d9885496a74d eingaben=c2f7760d965c0b2a
+gegnerart=TURRET szene=1 sekunde=005 schritte=120 lebend=1 gegner=a5ff4f5d45e94afc zustand=2d40c1f823b87371 ereignisse=6c79bd13d32f09e3 eingaben=b6d2f65ac619ec9a
+gegnerart=TURRET szene=1 sekunde=006 schritte=120 lebend=1 gegner=e7a96d43b100fd64 zustand=f1a96fbee9e10a74 ereignisse=8b5a628c91523bda eingaben=39828a0369cae440
+gegnerart=TURRET szene=1 sekunde=007 schritte=120 lebend=1 gegner=043fa36e6012d61c zustand=7e24808fe307ea73 ereignisse=7502e3c7102f2aea eingaben=99e503921971eb12
+gegnerart=TURRET szene=1 sekunde=008 schritte=120 lebend=1 gegner=0e804a3d597970e2 zustand=a3f9f095402c40f6 ereignisse=b54030ab08e3cda4 eingaben=607aee96fe06f00a
+gegnerart=TURRET szene=1 sekunde=009 schritte=120 lebend=1 gegner=03b05bdaec229d6e zustand=31e30d61e59fe681 ereignisse=5ad48b3589ad04f3 eingaben=2032f085d929b803
+gegnerart=TURRET szene=1 sekunde=010 schritte=120 lebend=1 gegner=a3e559337c027584 zustand=35b8eeddf4bd9621 ereignisse=9b80ab43cb1673cf eingaben=5a2900f4f9904e63
+gegnerart=TURRET szene=1 sekunde=011 schritte=120 lebend=1 gegner=8d5e1639ca84e6ab zustand=f20245ede1023e2d ereignisse=292be97f903a3c51 eingaben=15984df08c1cc206
+gegnerart=TURRET szene=1 sekunde=012 schritte=120 lebend=1 gegner=6a569b232efef76b zustand=19db5f2e8dbf73cb ereignisse=8486cfd918b46175 eingaben=c1b4399eb8c7d864
+gegnerart=TURRET szene=1 sekunde=013 schritte=120 lebend=1 gegner=d9ada519772985ba zustand=5657d6a7ef92b342 ereignisse=e0d3b720cfd5d732 eingaben=4c3f76a9d0a20a55
+gegnerart=TURRET szene=1 sekunde=014 schritte=120 lebend=1 gegner=b69ec84026b96126 zustand=84e920550297c6f5 ereignisse=74461d91047916f9 eingaben=19e5ee58be471264
+gegnerart=TURRET szene=1 sekunde=015 schritte=120 lebend=1 gegner=a27e19e31a3aa7c7 zustand=d6eaf6d8a52a2b2b ereignisse=9bdc451e264a5b65 eingaben=12f8a6708c2b3cf4
+gegnerart=TURRET szene=1 sekunde=016 schritte=120 lebend=1 gegner=95ab03fc840bec0d zustand=77071c44f49f8b2c ereignisse=5a7d4c145d6617f8 eingaben=1ce4cf760b12509d
+gegnerart=TURRET szene=1 sekunde=017 schritte=120 lebend=1 gegner=6b69056be30285d0 zustand=e5bfe2a57eb0f01b ereignisse=60a94c9b0f736912 eingaben=0234f0d3601ac4e7
+gegnerart=TURRET szene=1 sekunde=018 schritte=120 lebend=1 gegner=927d39d3a3ccf031 zustand=7ec8a445f650166e ereignisse=d481fe3a0f2f2f66 eingaben=8f2bbcc09a55acd4
+gegnerart=TURRET szene=1 sekunde=019 schritte=120 lebend=1 gegner=35edea7c337d7285 zustand=736267646092cd1b ereignisse=250236bd5e80571a eingaben=adf53e07c256f359
+gegnerart=TURRET szene=1 sekunde=020 schritte=120 lebend=1 gegner=dc855c73b6e06b37 zustand=187b80741a1c845f ereignisse=c812ac035cf6f00a eingaben=9f392a23df2ea7fa
+gegnerart=TURRET szene=1 sekunde=021 schritte=120 lebend=1 gegner=557538eb380bc860 zustand=ca8b63c67d0994af ereignisse=30d6a56b3761060f eingaben=dcbcc793b15b7394
+gegnerart=TURRET szene=1 sekunde=022 schritte=120 lebend=1 gegner=0dc6a78b9ca5be73 zustand=8fe0adf6ca610275 ereignisse=575c623fc9bc59b5 eingaben=22db51756e5c3e98
+gegnerart=TURRET szene=1 sekunde=023 schritte=120 lebend=1 gegner=85ba452195ed7688 zustand=1cd6b42398bccb55 ereignisse=1b109ee919dd51f7 eingaben=65d4da6150bad4a4
+gegnerart=TURRET szene=1 sekunde=024 schritte=120 lebend=1 gegner=1063f0d364481951 zustand=1875ffa21b7bb265 ereignisse=8469c9e27549a839 eingaben=5722e8f30914991e
+gegnerart=TURRET szene=1 sekunde=025 schritte=120 lebend=1 gegner=ae09158a72af453a zustand=2e0241ddcd36a7c7 ereignisse=c4244568be790963 eingaben=3679da3aa19207bb
+gegnerart=TURRET szene=1 sekunde=026 schritte=120 lebend=1 gegner=d91881eeba1681a5 zustand=a288b7e3338e6117 ereignisse=55aaadf703fcabca eingaben=e497394426fe0bb1
+gegnerart=TURRET szene=1 sekunde=027 schritte=120 lebend=1 gegner=760b77e64a419c0b zustand=7fcb74aa3cdd4062 ereignisse=e3ef6e88fe8a9412 eingaben=c2d1639e9edbe002
+gegnerart=TURRET szene=1 sekunde=028 schritte=120 lebend=1 gegner=3bb403b5b4855c5d zustand=9244aafadb66dcc6 ereignisse=78deb736de4e4cf8 eingaben=d51e1d48ccd2e66a
+gegnerart=TURRET szene=1 sekunde=029 schritte=120 lebend=1 gegner=f80fd77d96fc9ea4 zustand=b78860cbdb9670a8 ereignisse=c39201cbb546f7c6 eingaben=1d60269bf10ac059
+gegnerart=TURRET szene=1 sekunde=030 schritte=120 lebend=1 gegner=687c623a90bc61d4 zustand=6592d33929e4c800 ereignisse=e20d26d8a9bf4e2f eingaben=6fcfb2585ef6151c
+gegnerart=TURRET szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=07 abschuesse=21 tauchzeit=29.999999999998938 stufe=20 leben=3878.4063319390984 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=MINELAYER szene=1 ordnung=6 dauer=30s
+gegnerart=MINELAYER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=9 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=MINELAYER szene=1 raum: zyklus=0 raum=09 abzweig=0 art=COMBAT eingangshash=e6b37e0188636b74
+gegnerart=MINELAYER szene=1 sekunde=001 schritte=120 lebend=1 gegner=9685617b0e7c20b6 zustand=955cf919ecc034f7 ereignisse=34fddbd793955162 eingaben=b333eb5426290d1d
+gegnerart=MINELAYER szene=1 sekunde=002 schritte=120 lebend=1 gegner=207c92f96d63a0e0 zustand=b10b2392930e8c10 ereignisse=74594590538cd8a6 eingaben=0305e61d8a8130eb
+gegnerart=MINELAYER szene=1 sekunde=003 schritte=120 lebend=1 gegner=11b712a0c59cc129 zustand=564860e1fdf0da93 ereignisse=8dcd16264f032e75 eingaben=8bcf2e1c84b654b2
+gegnerart=MINELAYER szene=1 sekunde=004 schritte=120 lebend=1 gegner=3c7806ac863bd3bc zustand=d6bd5070a199499f ereignisse=9e53676a46f0b4de eingaben=e2eebc11db3adfc6
+gegnerart=MINELAYER szene=1 sekunde=005 schritte=120 lebend=1 gegner=604c3f64b2653f4e zustand=ad17e529672fd252 ereignisse=c3e21b97845e6b12 eingaben=e7847cbc9c9bc8e5
+gegnerart=MINELAYER szene=1 sekunde=006 schritte=120 lebend=1 gegner=f5c74ca2b1ed8e3c zustand=f3d429e0add28865 ereignisse=4386df3dd43d7cfd eingaben=531e5aa4031a28df
+gegnerart=MINELAYER szene=1 sekunde=007 schritte=120 lebend=1 gegner=0d498fda138a390b zustand=2dc8b1e322602261 ereignisse=4df3ec4416d7f4cc eingaben=276a61e22afe9b2b
+gegnerart=MINELAYER szene=1 sekunde=008 schritte=120 lebend=1 gegner=5dbcac442beb73cf zustand=7ea29b31c52926a5 ereignisse=28bdcd52b9f4d891 eingaben=85fab15a9714b6cf
+gegnerart=MINELAYER szene=1 sekunde=009 schritte=120 lebend=1 gegner=02be154d808703b1 zustand=95750788111042a6 ereignisse=3701918d3816ac6c eingaben=36e8612d10bcf725
+gegnerart=MINELAYER szene=1 sekunde=010 schritte=120 lebend=1 gegner=d750b8c9143f954f zustand=126f1a5956bf1b71 ereignisse=91e37d1d9ef3913a eingaben=caa2b7c3669bfc42
+gegnerart=MINELAYER szene=1 sekunde=011 schritte=120 lebend=1 gegner=b48b282c1e119aad zustand=07cf89183e375f3b ereignisse=2d5d976be0982aeb eingaben=f13c739d5199a9e4
+gegnerart=MINELAYER szene=1 sekunde=012 schritte=120 lebend=1 gegner=a17f7a48d4219285 zustand=9c2bf4619fe596d2 ereignisse=5fe85493c20622dc eingaben=b4e388f65866d386
+gegnerart=MINELAYER szene=1 sekunde=013 schritte=120 lebend=1 gegner=08f5c970eb2beb8d zustand=262fcbe4a2b9949b ereignisse=9a01a362a6103df8 eingaben=b468a27ff4880304
+gegnerart=MINELAYER szene=1 sekunde=014 schritte=120 lebend=1 gegner=e7b4fb798e60cfa1 zustand=09ce9eeeba39227e ereignisse=c44004448a695489 eingaben=3f493d7b3951a6e2
+gegnerart=MINELAYER szene=1 sekunde=015 schritte=120 lebend=1 gegner=ee5def07a1928a0b zustand=7c2824e96e6e0625 ereignisse=5cc0031d0c65dc50 eingaben=0305531d59ac44d9
+gegnerart=MINELAYER szene=1 sekunde=016 schritte=120 lebend=1 gegner=0b4fb545a10966aa zustand=dc589df8fd71dcb1 ereignisse=c733eeeec6051b54 eingaben=43427ae6a9615275
+gegnerart=MINELAYER szene=1 sekunde=017 schritte=120 lebend=1 gegner=414eba0c67ba2494 zustand=e650fe768315e44d ereignisse=5c5e3e6d7517441a eingaben=bd798f0a39174a29
+gegnerart=MINELAYER szene=1 sekunde=018 schritte=120 lebend=1 gegner=972fdfc6ed44051a zustand=40afad48ac469023 ereignisse=65824bf8e391468b eingaben=151822bd5afcaff5
+gegnerart=MINELAYER szene=1 sekunde=019 schritte=120 lebend=2 gegner=a2ba68bbd8997975 zustand=870e45bc06d86c97 ereignisse=77be9273b016a151 eingaben=76ca43dde9d5e8e0
+gegnerart=MINELAYER szene=1 sekunde=020 schritte=120 lebend=2 gegner=2aac68c1079aeebd zustand=ad485a817d1e03bf ereignisse=b0b8b3a4377147fc eingaben=e7a5d942dcec3569
+gegnerart=MINELAYER szene=1 sekunde=021 schritte=120 lebend=2 gegner=5f6a8c558d0a7b22 zustand=367dd0e746b8f4ca ereignisse=8f4c481189528fd8 eingaben=52d8aa5b9623aa7d
+gegnerart=MINELAYER szene=1 sekunde=022 schritte=120 lebend=2 gegner=8e0abac55845cd37 zustand=6917366b32721e12 ereignisse=035ddf4a9dcae089 eingaben=a3fca103aa0a175a
+gegnerart=MINELAYER szene=1 sekunde=023 schritte=120 lebend=2 gegner=cd42b033cb579f19 zustand=074be679ae62b1dd ereignisse=c131358e7c7982ff eingaben=8f9c896971d67140
+gegnerart=MINELAYER szene=1 sekunde=024 schritte=120 lebend=2 gegner=186020a7fdb75392 zustand=8fb19625eceed6da ereignisse=4d6192469f88fe00 eingaben=4c2954080d0ddd15
+gegnerart=MINELAYER szene=1 sekunde=025 schritte=120 lebend=2 gegner=a18d99dd1e0ae819 zustand=f7c5ea681e276cb8 ereignisse=0dd6aa6ceeb37bf3 eingaben=5f638ae6f48fe21f
+gegnerart=MINELAYER szene=1 sekunde=026 schritte=120 lebend=2 gegner=c09104f722f5c8a5 zustand=85375529ee90d94a ereignisse=1a69bbb8d0120314 eingaben=40422e7a7b52f499
+gegnerart=MINELAYER szene=1 sekunde=027 schritte=120 lebend=2 gegner=e618dd435ecfe7bf zustand=d6661f140bab2bc7 ereignisse=66bf0ee74ce3d659 eingaben=176a67ceffdc74db
+gegnerart=MINELAYER szene=1 sekunde=028 schritte=120 lebend=2 gegner=78418fb8151c2e01 zustand=1d0bfc694efb090c ereignisse=162c6ee3b1a94b77 eingaben=9aa6d1a708cb9b43
+gegnerart=MINELAYER szene=1 sekunde=029 schritte=120 lebend=2 gegner=b7494c5141c8da46 zustand=b5db9eeb84b883cd ereignisse=7fb9079e337d6d18 eingaben=4d81bdee5ef2e277
+gegnerart=MINELAYER szene=1 sekunde=030 schritte=120 lebend=2 gegner=e26e7539a8384324 zustand=703c93b79649e174 ereignisse=f5623e2b4dbef4f8 eingaben=b671de53c6ace0f9
+gegnerart=MINELAYER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=09 abschuesse=28 tauchzeit=29.999999999998938 stufe=20 leben=3909.730285522312 aufgetreten=2 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=JELLY szene=1 ordnung=7 dauer=30s
+gegnerart=JELLY szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=12 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=JELLY szene=1 raum: zyklus=0 raum=12 abzweig=0 art=COMBAT eingangshash=543101399638e35c
+gegnerart=JELLY szene=1 sekunde=001 schritte=120 lebend=2 gegner=f129b9bd76100ea5 zustand=bc356dfd7c7eb12e ereignisse=824218b9b6a4f028 eingaben=f61e2a7d1e8620db
+gegnerart=JELLY szene=1 sekunde=002 schritte=120 lebend=2 gegner=270dcc7edb1e3914 zustand=8c32d8e2148619a4 ereignisse=c3fd309b13f1be04 eingaben=a619dca89522580b
+gegnerart=JELLY szene=1 sekunde=003 schritte=120 lebend=2 gegner=e02f4615eead9cb1 zustand=6b7d4576a91d715b ereignisse=76ed95bdbe482be0 eingaben=dccb5b12e61f93b5
+gegnerart=JELLY szene=1 sekunde=004 schritte=120 lebend=2 gegner=5ddb1d699f55e620 zustand=73692a64ce07a24d ereignisse=777333ed22918260 eingaben=c0e3c6321d64496a
+gegnerart=JELLY szene=1 sekunde=005 schritte=120 lebend=2 gegner=477a9ddcb1fc6ccc zustand=97ec72cc130cc760 ereignisse=fb2a1056960deba9 eingaben=84373685a11132c3
+gegnerart=JELLY szene=1 sekunde=006 schritte=120 lebend=2 gegner=fa089191ab9bdf09 zustand=226a80817a25041f ereignisse=1942689cb786f27e eingaben=2d66745f89f7dc8a
+gegnerart=JELLY szene=1 sekunde=007 schritte=120 lebend=2 gegner=e37af4f52deb7e54 zustand=9d48c3cefef938dd ereignisse=fab3795c951d8732 eingaben=50891887b33947e2
+gegnerart=JELLY szene=1 sekunde=008 schritte=120 lebend=2 gegner=0de8910c9a80e000 zustand=99423c3d32c7d9cf ereignisse=8482fdb032b9afd0 eingaben=38dd33f39780a2e4
+gegnerart=JELLY szene=1 sekunde=009 schritte=120 lebend=2 gegner=4a4138ec4b706dc1 zustand=0c7cdd4162cbac1b ereignisse=6f707891a6ca1f05 eingaben=852b59d841ee7545
+gegnerart=JELLY szene=1 sekunde=010 schritte=120 lebend=2 gegner=c07fdfe721198afd zustand=ca668d636bdbb7fd ereignisse=4ba04256b029146a eingaben=6e4ce07dade384f6
+gegnerart=JELLY szene=1 sekunde=011 schritte=120 lebend=2 gegner=63d80b7a58a7a120 zustand=3bef72421b999560 ereignisse=43a3b86f06a9d071 eingaben=8483dd3963e38065
+gegnerart=JELLY szene=1 sekunde=012 schritte=120 lebend=2 gegner=9bf63fadc41955cd zustand=26b93b87dcdd4367 ereignisse=4690dc8a0e514e90 eingaben=51dc13b4e5dc5bb1
+gegnerart=JELLY szene=1 sekunde=013 schritte=120 lebend=2 gegner=6657e0cd01901326 zustand=a40847426ffbbc44 ereignisse=f4362c4555145103 eingaben=f3ce350ff27e6b52
+gegnerart=JELLY szene=1 sekunde=014 schritte=120 lebend=2 gegner=a34eef29081f8f17 zustand=863e2fa6bcd863c0 ereignisse=413260c9f90bdc90 eingaben=20665e402d54d184
+gegnerart=JELLY szene=1 sekunde=015 schritte=120 lebend=2 gegner=3d112afa5ca8501b zustand=981e44a0e0f93e53 ereignisse=1aa6c7ee5f120cf4 eingaben=2b0d85a6aa15ba80
+gegnerart=JELLY szene=1 sekunde=016 schritte=120 lebend=2 gegner=d217db6f4f25d3d2 zustand=87f879dce0ba7ce0 ereignisse=3a05551803d5553c eingaben=3a751b27805f2c8f
+gegnerart=JELLY szene=1 sekunde=017 schritte=120 lebend=2 gegner=b8b264fb9a98f010 zustand=d637346d31f1b4f5 ereignisse=061eef059edf8a38 eingaben=e3fddc6c2972c067
+gegnerart=JELLY szene=1 sekunde=018 schritte=120 lebend=2 gegner=dcdd718b7a2e38a2 zustand=e700f67408bd9a73 ereignisse=bd0c8e5e4e8473e6 eingaben=07222d76deb2e613
+gegnerart=JELLY szene=1 sekunde=019 schritte=120 lebend=2 gegner=a22d8234505713d5 zustand=81be436db9f9d279 ereignisse=00ae589ef80f7dd8 eingaben=a30561e2ef0ed173
+gegnerart=JELLY szene=1 sekunde=020 schritte=120 lebend=1 gegner=02c10fdfe596d2b2 zustand=42cfbdf93f349328 ereignisse=f98230778aa0ba07 eingaben=02c8e5c936e1fcd4
+gegnerart=JELLY szene=1 sekunde=021 schritte=120 lebend=1 gegner=dc370b7b6db91a6f zustand=1d02000b79fa0db5 ereignisse=924edf34ef41ef46 eingaben=03f553d89290c3f5
+gegnerart=JELLY szene=1 sekunde=022 schritte=120 lebend=1 gegner=fa4c8431865e75aa zustand=2984f3901c572858 ereignisse=0ada72a0907a2ba8 eingaben=4e4c9e93773d09c8
+gegnerart=JELLY szene=1 sekunde=023 schritte=120 lebend=1 gegner=5d37487f5ac617a4 zustand=a1690477edd27275 ereignisse=808df5727cc908ee eingaben=033a78494bf55339
+gegnerart=JELLY szene=1 sekunde=024 schritte=120 lebend=1 gegner=094b5f5b27210696 zustand=b4514eaf431fa335 ereignisse=91440a0b1488af21 eingaben=6e4cfdffc3a5e6c7
+gegnerart=JELLY szene=1 sekunde=025 schritte=120 lebend=1 gegner=ecf30ef85dea070f zustand=f258fca9672d0730 ereignisse=94ab7d7a5f5398cf eingaben=d617f85edd906235
+gegnerart=JELLY szene=1 sekunde=026 schritte=120 lebend=1 gegner=b1349695587bb048 zustand=826d61e9b303d06a ereignisse=45e288cb2d7f4ff6 eingaben=d2e173009216e1a4
+gegnerart=JELLY szene=1 sekunde=027 schritte=120 lebend=0 gegner=d37082f736da24e9 zustand=73f492d87e3f9f27 ereignisse=eaedc12190565315 eingaben=f6229d1b9172d7cd
+gegnerart=JELLY szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ad3b477f0b3c0513 ereignisse=072eb9449cbd5016 eingaben=bce18a60c5bbc3b8
+gegnerart=JELLY szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=fa88295753802b5c ereignisse=ad29411e39b61598 eingaben=a9bfb23992f38e57
+gegnerart=JELLY szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=7a1850018c8b4417 ereignisse=8689b984e043db30 eingaben=1ecbd1e982a5a5cb
+gegnerart=JELLY szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=12 abschuesse=22 tauchzeit=29.999999999998938 stufe=20 leben=3881.231295172946 aufgetreten=2 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=EEL szene=1 ordnung=8 dauer=30s
+gegnerart=EEL szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=13 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=EEL szene=1 raum: zyklus=0 raum=13 abzweig=0 art=COMBAT eingangshash=81a72f2e92ec5bca
+gegnerart=EEL szene=1 sekunde=001 schritte=120 lebend=2 gegner=4c4bcbcbea04acfe zustand=78ffa98806511579 ereignisse=97db0815e6d24261 eingaben=da68061c456e7562
+gegnerart=EEL szene=1 sekunde=002 schritte=120 lebend=2 gegner=0d4ebc7286caea4b zustand=4ce59f50ee85555f ereignisse=f9231993befa2270 eingaben=9c73385deb047073
+gegnerart=EEL szene=1 sekunde=003 schritte=120 lebend=2 gegner=912936a205e381e1 zustand=cc751be3fcb4e5cb ereignisse=484dd909b7aef388 eingaben=3fe60d862f0c19f4
+gegnerart=EEL szene=1 sekunde=004 schritte=120 lebend=2 gegner=46715a3e09a9ccf0 zustand=06e1e312befa0364 ereignisse=32f1d5af00da0c4f eingaben=39c53cb377443043
+gegnerart=EEL szene=1 sekunde=005 schritte=120 lebend=2 gegner=ab1e8352ea177a80 zustand=b96046e835cbd9a8 ereignisse=782ce031678b01bb eingaben=aacbbd94475a93d1
+gegnerart=EEL szene=1 sekunde=006 schritte=120 lebend=2 gegner=8f9e36b5d11e61c1 zustand=0cc7c25ad00e0a98 ereignisse=40e4876050f68dfe eingaben=9b7e45b3e5a8e7d3
+gegnerart=EEL szene=1 sekunde=007 schritte=120 lebend=2 gegner=57576d844dce5d2b zustand=b139267e68b80009 ereignisse=fb3c845165579cc4 eingaben=e519ddba05e34d1b
+gegnerart=EEL szene=1 sekunde=008 schritte=120 lebend=2 gegner=fb134b514ce78ee1 zustand=a7b0365a8f9a76dd ereignisse=4f2d144a17465555 eingaben=034ce2e05ad6b659
+gegnerart=EEL szene=1 sekunde=009 schritte=120 lebend=2 gegner=06d177838fad6682 zustand=f5ab5634242d6100 ereignisse=1cbf5af95c6e8625 eingaben=77fde6519144bbac
+gegnerart=EEL szene=1 sekunde=010 schritte=120 lebend=2 gegner=2fd24bad5e2c7e1f zustand=1454f8507884b100 ereignisse=ba744e7ce08091ed eingaben=2189da79a8cb7b92
+gegnerart=EEL szene=1 sekunde=011 schritte=120 lebend=2 gegner=4248b05cdd12e781 zustand=048e9c2284c60bfb ereignisse=23f008a6e12b58d2 eingaben=8b0bb6f956c79a38
+gegnerart=EEL szene=1 sekunde=012 schritte=120 lebend=2 gegner=481257804ce3f4f1 zustand=1239faf788be6cb8 ereignisse=271e0162f2bbbb37 eingaben=a97da130a57f6e2a
+gegnerart=EEL szene=1 sekunde=013 schritte=120 lebend=2 gegner=3cae0222cff2e899 zustand=d3df307ac776b3b9 ereignisse=4ab066d5ef7f3387 eingaben=9100f07e9db202c0
+gegnerart=EEL szene=1 sekunde=014 schritte=120 lebend=2 gegner=b1bf246e3cb5f409 zustand=67247f0e23874481 ereignisse=a08e9e5f8bfdb648 eingaben=4939c7223f0f5639
+gegnerart=EEL szene=1 sekunde=015 schritte=120 lebend=2 gegner=245b2fec6aa01a17 zustand=338402c136e4aeaa ereignisse=2a1864a51a900a98 eingaben=d5649a1c05ec09b0
+gegnerart=EEL szene=1 sekunde=016 schritte=120 lebend=2 gegner=35f26a45b4468ee9 zustand=8be5ee11ba23dbb6 ereignisse=a2d11d3b6eaa6315 eingaben=a662d2ca295597bf
+gegnerart=EEL szene=1 sekunde=017 schritte=120 lebend=2 gegner=e7fad3dcd410bd81 zustand=4603e7e1664d48e0 ereignisse=8bddd195220605be eingaben=a3e1b4fd13f04062
+gegnerart=EEL szene=1 sekunde=018 schritte=120 lebend=2 gegner=ac1db9f749519297 zustand=341c04441e801c75 ereignisse=dc1f4caef7a0b82d eingaben=f361c03c16122c89
+gegnerart=EEL szene=1 sekunde=019 schritte=120 lebend=2 gegner=7ef369f3fc6ab224 zustand=3c18e087ff5f4843 ereignisse=892421f276c6ad37 eingaben=0a16be8824bac12f
+gegnerart=EEL szene=1 sekunde=020 schritte=120 lebend=2 gegner=f20aab0f770fd3b9 zustand=b2ec3bdea45de4ca ereignisse=b9d88471cc221718 eingaben=d7c643b2568948a8
+gegnerart=EEL szene=1 sekunde=021 schritte=120 lebend=0 gegner=556932f3569954ef zustand=1bbdc319fc461c66 ereignisse=83b789dfe81692c6 eingaben=17d489033044ef6f
+gegnerart=EEL szene=1 sekunde=022 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=54388cd1176611ee ereignisse=43000153484986ec eingaben=6f6b6679193636a3
+gegnerart=EEL szene=1 sekunde=023 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=0e49406959dfe174 ereignisse=cbf29ce484222325 eingaben=bc96a205c7b51e65
+gegnerart=EEL szene=1 sekunde=024 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=a5d9c58928819703 ereignisse=794e77335dd3d665 eingaben=d4ce9012b2498d67
+gegnerart=EEL szene=1 sekunde=025 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=6181f47284a9c526 ereignisse=6115e96b7e2b6ec2 eingaben=8b31943cd6f7ea7f
+gegnerart=EEL szene=1 sekunde=026 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f7a5a0abe3673243 ereignisse=d8d2d375702e4a70 eingaben=a01ceb4befbaf28a
+gegnerart=EEL szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=38f2c38a5558dd4a ereignisse=e253869ce6609749 eingaben=bce5a05c35d9c577
+gegnerart=EEL szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=2fd242eb9fc7d33e ereignisse=4f0f7b37919ac6be eingaben=95cce5c688718433
+gegnerart=EEL szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=fe4a22e760b69c58 ereignisse=cb0757a77dac8450 eingaben=cb568fdf05452bfd
+gegnerart=EEL szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c428dae34d292975 ereignisse=2cb9651c81866b2b eingaben=3fb2c0ad79d35e9e
+gegnerart=EEL szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=13 abschuesse=26 tauchzeit=29.999999999998938 stufe=20 leben=3832.3983893163972 aufgetreten=2 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED,HIDDEN
+gegnerart=SHIELDBEARER szene=1 ordnung=9 dauer=30s
+gegnerart=SHIELDBEARER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=19 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SHIELDBEARER szene=1 raum: zyklus=0 raum=19 abzweig=0 art=COMBAT eingangshash=59823d2ef006619e
+gegnerart=SHIELDBEARER szene=1 sekunde=001 schritte=120 lebend=1 gegner=29ab481aea45ccae zustand=a4d48df2f0bbbaf6 ereignisse=c74a19d360e90857 eingaben=deb3b7bde796fd38
+gegnerart=SHIELDBEARER szene=1 sekunde=002 schritte=120 lebend=1 gegner=01a2d6c03c1c093d zustand=923736df0a299fa3 ereignisse=36b95e378aebe0fe eingaben=b140ffd5541fae1d
+gegnerart=SHIELDBEARER szene=1 sekunde=003 schritte=120 lebend=1 gegner=c1ad03933cf84293 zustand=4e7e0ca75251cbe6 ereignisse=f2852c653f70a8b4 eingaben=fc3d6832bee6b59a
+gegnerart=SHIELDBEARER szene=1 sekunde=004 schritte=120 lebend=1 gegner=19d3d95bc8f33b7b zustand=1241264f4569b025 ereignisse=f4c2e6486bc34759 eingaben=d2d2bdab6b1f8b1c
+gegnerart=SHIELDBEARER szene=1 sekunde=005 schritte=120 lebend=1 gegner=400b7a14daba7b5f zustand=0e957099d241fbee ereignisse=47483cf0388a758d eingaben=6f60de34e2e8564e
+gegnerart=SHIELDBEARER szene=1 sekunde=006 schritte=120 lebend=1 gegner=73c4f7558e329fcb zustand=b70c4c9d8e01890a ereignisse=c58ecf3ad5e68aa1 eingaben=67767c741ef9d6ff
+gegnerart=SHIELDBEARER szene=1 sekunde=007 schritte=120 lebend=1 gegner=9723d16db59a09c8 zustand=cca0b7bc941a6c5b ereignisse=f8cbc3770f709778 eingaben=aa94d2cf7b91e5de
+gegnerart=SHIELDBEARER szene=1 sekunde=008 schritte=120 lebend=1 gegner=241ab3f4b0c5d562 zustand=a9b4d7201d086905 ereignisse=030d4b1a121bf618 eingaben=a9dc66c7fd0bfab5
+gegnerart=SHIELDBEARER szene=1 sekunde=009 schritte=120 lebend=1 gegner=462c8449b96e79e8 zustand=8c2dc057fd339b27 ereignisse=9bd81c16f836175e eingaben=a5b2a9b873975982
+gegnerart=SHIELDBEARER szene=1 sekunde=010 schritte=120 lebend=1 gegner=3e4d6faf8d3b74a5 zustand=a9cdce711584496b ereignisse=cccf72e8b6b1c85b eingaben=c83e4e2585fa3f39
+gegnerart=SHIELDBEARER szene=1 sekunde=011 schritte=120 lebend=1 gegner=c3fb4d58c9f2996e zustand=23c4c64b15a219b3 ereignisse=648e875dc02b2c7e eingaben=218feb800ee61a4a
+gegnerart=SHIELDBEARER szene=1 sekunde=012 schritte=120 lebend=1 gegner=30556580523f77b9 zustand=cfdc18ff2045aa7d ereignisse=594e5b3277297d40 eingaben=5c9f9de3dd84e50b
+gegnerart=SHIELDBEARER szene=1 sekunde=013 schritte=120 lebend=1 gegner=e8e992b2e34567ae zustand=26daee098159255d ereignisse=77dbdefc05d0d633 eingaben=b5890fd27feb49e8
+gegnerart=SHIELDBEARER szene=1 sekunde=014 schritte=120 lebend=1 gegner=f1f1b43d0462d934 zustand=0680ae5366ab948d ereignisse=c243cce7552a4754 eingaben=9333174bd73f89cc
+gegnerart=SHIELDBEARER szene=1 sekunde=015 schritte=120 lebend=1 gegner=775fa6ce7f901f2f zustand=ef5af60e1bc6c69f ereignisse=712f841bd6f0b742 eingaben=0ae359edc91a5d3f
+gegnerart=SHIELDBEARER szene=1 sekunde=016 schritte=120 lebend=1 gegner=e0d662e1a4456226 zustand=f5d48841e0491f75 ereignisse=795f55aa224835f7 eingaben=3ca76b2b7945c805
+gegnerart=SHIELDBEARER szene=1 sekunde=017 schritte=120 lebend=1 gegner=bd27ad9d985225d0 zustand=384a470dbe35399a ereignisse=071ce41904ea974b eingaben=5e1a4e1b79e1d0cf
+gegnerart=SHIELDBEARER szene=1 sekunde=018 schritte=120 lebend=1 gegner=462809fe963cdbb2 zustand=3a0fed485fee2850 ereignisse=031cbb650d5c77ed eingaben=dc0892d75ee82815
+gegnerart=SHIELDBEARER szene=1 sekunde=019 schritte=120 lebend=1 gegner=85ba2ad275ab2284 zustand=7586638e88e38999 ereignisse=f5c7a765708d87fc eingaben=7ddc57bdd96e3252
+gegnerart=SHIELDBEARER szene=1 sekunde=020 schritte=120 lebend=1 gegner=4267e521e553b513 zustand=41b1d3b5d6f7b28b ereignisse=21853dbec0d8525b eingaben=f97ece4e23ecb680
+gegnerart=SHIELDBEARER szene=1 sekunde=021 schritte=120 lebend=1 gegner=370e5ee6ea65b18a zustand=d5293e8a09ca6cdd ereignisse=d80a46d50e569812 eingaben=a68d9d516821562e
+gegnerart=SHIELDBEARER szene=1 sekunde=022 schritte=120 lebend=1 gegner=cc6ad10458b98c30 zustand=e5809719fc473c76 ereignisse=7f9b6999413073b8 eingaben=1f0f366e5e641e7d
+gegnerart=SHIELDBEARER szene=1 sekunde=023 schritte=120 lebend=1 gegner=1b87bc8a62d2fba2 zustand=a53313636eb13ab9 ereignisse=9d87dba147461a96 eingaben=61a329e979ab6195
+gegnerart=SHIELDBEARER szene=1 sekunde=024 schritte=120 lebend=1 gegner=25270c3d54dbdce4 zustand=d2f0eb2e1225a97d ereignisse=dcacf40799dac29e eingaben=e125439a3b6f5c21
+gegnerart=SHIELDBEARER szene=1 sekunde=025 schritte=120 lebend=1 gegner=85ff00e43adf0f7d zustand=f072d17f6c75af47 ereignisse=204de553ef259d2b eingaben=49f373b0f7b83f2f
+gegnerart=SHIELDBEARER szene=1 sekunde=026 schritte=120 lebend=1 gegner=3610b48fe01ef17c zustand=4e0d7e7dd2ca24f4 ereignisse=3aaf85efd6d7a204 eingaben=8cd1586634d63a3b
+gegnerart=SHIELDBEARER szene=1 sekunde=027 schritte=120 lebend=1 gegner=1756e13f2c87305f zustand=fbb59b066dda8e62 ereignisse=acb076df0b5015f0 eingaben=b21c70d01db05e23
+gegnerart=SHIELDBEARER szene=1 sekunde=028 schritte=120 lebend=1 gegner=b786bd3002d89aa0 zustand=ac43100034f79552 ereignisse=05069e76faf7d797 eingaben=06f9af680f0c8d64
+gegnerart=SHIELDBEARER szene=1 sekunde=029 schritte=120 lebend=1 gegner=5fb5e2518ba6a255 zustand=5f3193ab3fb3694b ereignisse=61637ffeec174a0b eingaben=25fdbaa1d914ffda
+gegnerart=SHIELDBEARER szene=1 sekunde=030 schritte=120 lebend=1 gegner=b0b78ed9e58443d0 zustand=059258c75161f9eb ereignisse=507d0c8f575e29a3 eingaben=6d3317cd29443779
+gegnerart=SHIELDBEARER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=19 abschuesse=30 tauchzeit=29.999999999998938 stufe=20 leben=3801.0397753325947 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=ENFORCER szene=1 ordnung=10 dauer=30s
+gegnerart=ENFORCER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=20 abzweig=1 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=ENFORCER szene=1 raum: zyklus=0 raum=20 abzweig=1 art=ELITE eingangshash=ba0288181e01579a
+gegnerart=ENFORCER szene=1 sekunde=001 schritte=120 lebend=2 gegner=5af9a854e2cbf31c zustand=9048b3df34ae767b ereignisse=d6733fe4c505568a eingaben=79764256f538cc07
+gegnerart=ENFORCER szene=1 sekunde=002 schritte=120 lebend=2 gegner=7b05658bf482e164 zustand=1c5251e15b419476 ereignisse=8587fa8221523792 eingaben=f190f33c92e52182
+gegnerart=ENFORCER szene=1 sekunde=003 schritte=120 lebend=2 gegner=2f22b3e7b27bf7a1 zustand=58b72f77f2cd7f9e ereignisse=080902d2ec40e2f5 eingaben=e7273179fbfc0c9a
+gegnerart=ENFORCER szene=1 sekunde=004 schritte=120 lebend=2 gegner=1a8da17b6defa08a zustand=1c3208cad91c4f7d ereignisse=740f9947a8ce635f eingaben=0a8b9a834c449d10
+gegnerart=ENFORCER szene=1 sekunde=005 schritte=120 lebend=2 gegner=7bf32853f0844f12 zustand=fa6473f8dfdbe368 ereignisse=6571ed1c597513be eingaben=9c1092beb78a7a0a
+gegnerart=ENFORCER szene=1 sekunde=006 schritte=120 lebend=2 gegner=5e628e55867af22d zustand=c1bf0319f5ac64d3 ereignisse=d9bab74ffa608a0e eingaben=ec55759ef6ffda64
+gegnerart=ENFORCER szene=1 sekunde=007 schritte=120 lebend=2 gegner=e86f60e638536d2c zustand=0e0817ce8b2ba1ce ereignisse=e989a53acb2d2fba eingaben=df368c066f92ffe2
+gegnerart=ENFORCER szene=1 sekunde=008 schritte=120 lebend=2 gegner=e0c4eaae1ef7eeca zustand=9fea77674d371788 ereignisse=792f70ada763b67e eingaben=5b5edb0c0cccaa42
+gegnerart=ENFORCER szene=1 sekunde=009 schritte=120 lebend=2 gegner=e00d7d4c8db82b8d zustand=c1b81d1ff07abe8f ereignisse=bbface6470fceeb5 eingaben=43e301332b2b226f
+gegnerart=ENFORCER szene=1 sekunde=010 schritte=120 lebend=2 gegner=f027b616a76b54a7 zustand=9f746bc302b8353e ereignisse=de92a04c089143a3 eingaben=f01a7be9e9736e37
+gegnerart=ENFORCER szene=1 sekunde=011 schritte=120 lebend=2 gegner=c08638ea7e236980 zustand=54b0a7fd46e5bcfc ereignisse=9d7adbccc08e9ae1 eingaben=ff10c1410ff2f0f3
+gegnerart=ENFORCER szene=1 sekunde=012 schritte=120 lebend=2 gegner=ed5277c40a80c01f zustand=0965e1d562f49ae8 ereignisse=14bbe8fd7be1743e eingaben=4aa6097fae626341
+gegnerart=ENFORCER szene=1 sekunde=013 schritte=120 lebend=2 gegner=a3d2355ad154fb96 zustand=0e16599189a5a688 ereignisse=c3f0ee1019567168 eingaben=435e301dee85e627
+gegnerart=ENFORCER szene=1 sekunde=014 schritte=120 lebend=2 gegner=34a8f117a1053bb5 zustand=fe589fa3deaf91c1 ereignisse=a4496c67a2bd5007 eingaben=a418f97a9d423476
+gegnerart=ENFORCER szene=1 sekunde=015 schritte=120 lebend=2 gegner=3383d79801de872e zustand=ef247ca3834fe3f9 ereignisse=292d9425ce3e95cf eingaben=d8d3d24eee9ebe56
+gegnerart=ENFORCER szene=1 sekunde=016 schritte=120 lebend=2 gegner=8192596162a4b068 zustand=516aefff6c079819 ereignisse=d54723121cb227a7 eingaben=5f2d0a57ecc7d3a2
+gegnerart=ENFORCER szene=1 sekunde=017 schritte=120 lebend=2 gegner=9857a5e3145bc7ca zustand=279817cfaacf9446 ereignisse=1550b403c0692803 eingaben=f7885b6d5e14e8f2
+gegnerart=ENFORCER szene=1 sekunde=018 schritte=120 lebend=2 gegner=01591193af874e07 zustand=af6795c37e700fbc ereignisse=4b844865dec2d17f eingaben=2e1a6762fc9e86e6
+gegnerart=ENFORCER szene=1 sekunde=019 schritte=120 lebend=2 gegner=64ad52a095099210 zustand=671dd3b036fe0e41 ereignisse=a0de46ac75768ffd eingaben=cf41420492a44bdf
+gegnerart=ENFORCER szene=1 sekunde=020 schritte=120 lebend=2 gegner=3f3a6ebbfa89dd6c zustand=1406caad58a966de ereignisse=a22bc9f3052c53ca eingaben=2e635cb9cc1c054e
+gegnerart=ENFORCER szene=1 sekunde=021 schritte=120 lebend=2 gegner=c8532841eb8d97a9 zustand=a5b1562a98ad375b ereignisse=25dfc96601b923d4 eingaben=c7cac63b7325472e
+gegnerart=ENFORCER szene=1 sekunde=022 schritte=120 lebend=2 gegner=2a343bfd151e423f zustand=815c3a0ca6793ec4 ereignisse=d2d183e2237cfc76 eingaben=c19793ab88b730e0
+gegnerart=ENFORCER szene=1 sekunde=023 schritte=120 lebend=2 gegner=2d87b521121e8a4b zustand=66e4a34ba9af35c5 ereignisse=6bbda255800ae23a eingaben=76dabfdc6ac9c12d
+gegnerart=ENFORCER szene=1 sekunde=024 schritte=120 lebend=2 gegner=37374eeb501b475a zustand=80f2b4ccac2364cb ereignisse=e57a40eae909e75b eingaben=4a555b5edf8c65d8
+gegnerart=ENFORCER szene=1 sekunde=025 schritte=120 lebend=2 gegner=a213504e27ee2244 zustand=556f231fb7a1bc4c ereignisse=e35cd70cefc9053c eingaben=fba6158f85cf4036
+gegnerart=ENFORCER szene=1 sekunde=026 schritte=120 lebend=2 gegner=9499337211c9c8f9 zustand=3f252fc3db7f7f99 ereignisse=ebbf9cad6c457b8a eingaben=201bbdb6284002d5
+gegnerart=ENFORCER szene=1 sekunde=027 schritte=120 lebend=2 gegner=b493995169f360cf zustand=4948d6e8ef21d75c ereignisse=37658fc04a14cdcc eingaben=83209a429738d48a
+gegnerart=ENFORCER szene=1 sekunde=028 schritte=120 lebend=2 gegner=8f61fac3f0a138cb zustand=461b7bcc77bb9818 ereignisse=35cd8c725b982286 eingaben=6e9de0ec4b5036bc
+gegnerart=ENFORCER szene=1 sekunde=029 schritte=120 lebend=2 gegner=05d136751c751aaa zustand=ba08bbc74895350a ereignisse=a1c8728c8c9ed636 eingaben=eac49d09badc7452
+gegnerart=ENFORCER szene=1 sekunde=030 schritte=120 lebend=2 gegner=2e404c41e315393e zustand=89cae2d372ac235a ereignisse=8159c9305710ede6 eingaben=43a163a05f323567
+gegnerart=ENFORCER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=20 abschuesse=30 tauchzeit=29.999999999998938 stufe=20 leben=3628.4616738637915 aufgetreten=2 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=SEEKER szene=1 ordnung=11 dauer=30s
+gegnerart=SEEKER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=18 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SEEKER szene=1 raum: zyklus=0 raum=18 abzweig=0 art=COMBAT eingangshash=9a88c2ed604d4fde
+gegnerart=SEEKER szene=1 sekunde=001 schritte=120 lebend=2 gegner=8081eb750de4a850 zustand=a953f7d887ab60ce ereignisse=420345e6865d8f19 eingaben=deb3b7bde796fd38
+gegnerart=SEEKER szene=1 sekunde=002 schritte=120 lebend=2 gegner=738537c3dbc964c9 zustand=fa6e668445dc6d92 ereignisse=34d572f34ac0b586 eingaben=4e02bc9a6a382105
+gegnerart=SEEKER szene=1 sekunde=003 schritte=120 lebend=2 gegner=332c3f3c0f436c83 zustand=1dfa81bf1f8123bc ereignisse=dc41c3e50d74979f eingaben=b0acd969bfee3d3a
+gegnerart=SEEKER szene=1 sekunde=004 schritte=120 lebend=2 gegner=3f6c3023ad8da542 zustand=9382c8dd6358c9ec ereignisse=bdb4a88f7f5cd816 eingaben=3ada7fcf76b24172
+gegnerart=SEEKER szene=1 sekunde=005 schritte=120 lebend=2 gegner=83cfcc78b37b66cb zustand=d36295146eade2da ereignisse=38678ae91d9bdafc eingaben=b3fb96614398f8d2
+gegnerart=SEEKER szene=1 sekunde=006 schritte=120 lebend=2 gegner=7e61fc8717cb1688 zustand=13690b921697b31b ereignisse=3fcc7bd2f054ef41 eingaben=4652db1ce16f7686
+gegnerart=SEEKER szene=1 sekunde=007 schritte=120 lebend=2 gegner=9220ab7483af1b52 zustand=a290b8a46f70f85f ereignisse=45349ab813b91973 eingaben=58453fd95897e80d
+gegnerart=SEEKER szene=1 sekunde=008 schritte=120 lebend=2 gegner=26076813a08a2933 zustand=a657bc400d18f566 ereignisse=bbf74d3caa1b5a2f eingaben=d4be22e464c74f93
+gegnerart=SEEKER szene=1 sekunde=009 schritte=120 lebend=2 gegner=1e4ed382345f81fb zustand=287fdeac1ed89f43 ereignisse=f6c6d40d02bb71cd eingaben=6b771689b79c3140
+gegnerart=SEEKER szene=1 sekunde=010 schritte=120 lebend=2 gegner=6fb110fdd65e4f1e zustand=f5924eb2015cd9f4 ereignisse=c78b13b3d52d48a5 eingaben=85638cc568eff0d4
+gegnerart=SEEKER szene=1 sekunde=011 schritte=120 lebend=2 gegner=3ccc0e1768d8ceb9 zustand=62a7595243d88d1f ereignisse=eea1f436a5687474 eingaben=f5cad0012af8c2f5
+gegnerart=SEEKER szene=1 sekunde=012 schritte=120 lebend=2 gegner=dcfd1931fa440545 zustand=ee00eda6ce4e62d1 ereignisse=89a845d5f0e0a888 eingaben=ce4b6e42e14084f1
+gegnerart=SEEKER szene=1 sekunde=013 schritte=120 lebend=2 gegner=847df3c0e5413c2f zustand=b5ac829f0bf88435 ereignisse=96f05fa3deec441e eingaben=2eed6a3adb4ed711
+gegnerart=SEEKER szene=1 sekunde=014 schritte=120 lebend=2 gegner=4514b273aa922790 zustand=a278365393568df3 ereignisse=db348f0c9570a887 eingaben=5927e4f9fe9684f5
+gegnerart=SEEKER szene=1 sekunde=015 schritte=120 lebend=2 gegner=a60bd9a352dce043 zustand=de42df53e6efd669 ereignisse=cdd9d96f37bf5eb0 eingaben=1c4d1a8bee57fb3a
+gegnerart=SEEKER szene=1 sekunde=016 schritte=120 lebend=2 gegner=8c408b097c88a9f9 zustand=1887aaa40146e86c ereignisse=d7517d8920a774ea eingaben=cd2b4041cdee72d1
+gegnerart=SEEKER szene=1 sekunde=017 schritte=120 lebend=2 gegner=e7ab5f57ea1c7eab zustand=c76566f619094cb9 ereignisse=1d5a1e9b780da795 eingaben=540809ecafe8e1b0
+gegnerart=SEEKER szene=1 sekunde=018 schritte=120 lebend=2 gegner=bdbef411bf175db4 zustand=3214dfadc79123e5 ereignisse=556a72acef000777 eingaben=6edbd7a941fff84d
+gegnerart=SEEKER szene=1 sekunde=019 schritte=120 lebend=2 gegner=ecac76e39824a1d3 zustand=35c409e04f1f5c53 ereignisse=6a50fb221584b88c eingaben=9ecaee0854f54965
+gegnerart=SEEKER szene=1 sekunde=020 schritte=120 lebend=2 gegner=3d2a8d5376bd20e5 zustand=efee21d80fd0afef ereignisse=b6eb7a9173969555 eingaben=6440e0b758bd4d1f
+gegnerart=SEEKER szene=1 sekunde=021 schritte=120 lebend=2 gegner=252b35585d147171 zustand=89c728e2e05ba890 ereignisse=cb0dafc0df6afeb9 eingaben=440a2401e11ecaf6
+gegnerart=SEEKER szene=1 sekunde=022 schritte=120 lebend=2 gegner=0457417c3e4371f2 zustand=a9e99f1b054a3a85 ereignisse=696b443a47eb5dd0 eingaben=61a3e4b6867f629b
+gegnerart=SEEKER szene=1 sekunde=023 schritte=120 lebend=2 gegner=54f8f0c8aed3aa13 zustand=846e207c7e82b07a ereignisse=0aaad8b954c57602 eingaben=ffd906a3aa0e9885
+gegnerart=SEEKER szene=1 sekunde=024 schritte=120 lebend=2 gegner=da2ea032a026c118 zustand=649bb0dce33aed07 ereignisse=e9d3542dd4741950 eingaben=f2695dceba192805
+gegnerart=SEEKER szene=1 sekunde=025 schritte=120 lebend=2 gegner=218ed2bfac92bfb1 zustand=8ed433c1a351b8ca ereignisse=7dfcbfa408363cb8 eingaben=e5ca182e14851a78
+gegnerart=SEEKER szene=1 sekunde=026 schritte=120 lebend=2 gegner=605943620257f75c zustand=da1f5c4b22bc0098 ereignisse=5ea8003043db3ae1 eingaben=8e4845a9372ed9b2
+gegnerart=SEEKER szene=1 sekunde=027 schritte=120 lebend=2 gegner=d721a12a7891a8fa zustand=ca3e61c17c123167 ereignisse=de8e5ab55b6abac6 eingaben=829695933d9c395a
+gegnerart=SEEKER szene=1 sekunde=028 schritte=120 lebend=2 gegner=b51aa77225dd8383 zustand=82d5f6aa2f559c57 ereignisse=38d6491ffa1609e4 eingaben=ca537e6ef6a83165
+gegnerart=SEEKER szene=1 sekunde=029 schritte=120 lebend=2 gegner=5cb52e09aa79c4c7 zustand=251bc8e92de67129 ereignisse=d3b1b54d6ac3e154 eingaben=7d74ddd006f4593d
+gegnerart=SEEKER szene=1 sekunde=030 schritte=120 lebend=2 gegner=3c279c016e5cb7cd zustand=8089b3559d5ae49e ereignisse=32f3116d7dbc110a eingaben=1777c05824325640
+gegnerart=SEEKER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=18 abschuesse=18 tauchzeit=29.999999999998938 stufe=20 leben=3715.724694652863 aufgetreten=2 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
+gegnerart=SMUGGLER szene=1 ordnung=12 dauer=30s
+gegnerart=SMUGGLER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=7 abzweig=0 weg=0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SMUGGLER szene=1 raum: zyklus=0 raum=07 abzweig=0 art=COMBAT eingangshash=5fa8cb790e5df8a5
+gegnerart=SMUGGLER szene=1 sekunde=001 schritte=120 lebend=1 gegner=9a99f7415627eaff zustand=2ae85e59754b2549 ereignisse=707c8048f06a7caa eingaben=f418f1211c2e3eee
+gegnerart=SMUGGLER szene=1 sekunde=002 schritte=120 lebend=1 gegner=e358dcea25217659 zustand=40606afb04d8da94 ereignisse=6e7f5114a3d2d7a1 eingaben=dcf3571bf2136152
+gegnerart=SMUGGLER szene=1 sekunde=003 schritte=120 lebend=1 gegner=a2edfb51eaec40b2 zustand=04257d6234c084b9 ereignisse=f67c10b8b507b2bc eingaben=19b1af33163ed5cf
+gegnerart=SMUGGLER szene=1 sekunde=004 schritte=120 lebend=1 gegner=d387bd3851c3663b zustand=a13a708094b04987 ereignisse=a6eebe556c9f80c1 eingaben=606adc38c9ad27b6
+gegnerart=SMUGGLER szene=1 sekunde=005 schritte=120 lebend=1 gegner=385bd806b9aaf905 zustand=1dbde880c886ed3a ereignisse=21fcc04669f1a714 eingaben=309c65e541e4a02b
+gegnerart=SMUGGLER szene=1 sekunde=006 schritte=120 lebend=1 gegner=ddd67124664dafa5 zustand=3145d972621fa75a ereignisse=f17994b3f5199c86 eingaben=7d7cb7561c5ac1ee
+gegnerart=SMUGGLER szene=1 sekunde=007 schritte=120 lebend=1 gegner=3e9dca9ec0ee8883 zustand=165d58a840fd26ab ereignisse=dbc3cc486797d133 eingaben=4f852b6ccb596e4f
+gegnerart=SMUGGLER szene=1 sekunde=008 schritte=120 lebend=1 gegner=f0120198cc6f8a9e zustand=dffa0f5412333703 ereignisse=4c7d8d2f01b2f73c eingaben=1b30c91a2f386fb7
+gegnerart=SMUGGLER szene=1 sekunde=009 schritte=120 lebend=1 gegner=1bfb4f4fab4248ef zustand=8ba11908ad266c0e ereignisse=29f6857dbc5ebc23 eingaben=22db51756e5c3e98
+gegnerart=SMUGGLER szene=1 sekunde=010 schritte=120 lebend=1 gegner=476f0e45924417df zustand=183397545d1786f5 ereignisse=92534042a3772cef eingaben=adb10b8612544313
+gegnerart=SMUGGLER szene=1 sekunde=011 schritte=120 lebend=1 gegner=65179a4ebad6e176 zustand=a77c340d3aa690f0 ereignisse=5fe547ec142dd4b0 eingaben=a21daf5036d645a2
+gegnerart=SMUGGLER szene=1 sekunde=012 schritte=120 lebend=1 gegner=f8bdef3e9a395fa1 zustand=746e965db7859601 ereignisse=599487f47abcacf0 eingaben=ad518f08eb2313f9
+gegnerart=SMUGGLER szene=1 sekunde=013 schritte=120 lebend=1 gegner=358828f6e5916678 zustand=2173a6492faae69d ereignisse=cf3164e612f1a1f5 eingaben=29aeed95ac0b4d5e
+gegnerart=SMUGGLER szene=1 sekunde=014 schritte=120 lebend=1 gegner=71d6cb142b120099 zustand=9e063c6caf737748 ereignisse=52d16815c6ffdbd1 eingaben=4005ad5515e55282
+gegnerart=SMUGGLER szene=1 sekunde=015 schritte=120 lebend=1 gegner=a457240d56b80153 zustand=7efab34d15846f6a ereignisse=f463736d5e24b395 eingaben=9d2dc4fa05c5824c
+gegnerart=SMUGGLER szene=1 sekunde=016 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=315939809ca59446 ereignisse=6c8aec17f5b887dc eingaben=83398b44c68572aa
+gegnerart=SMUGGLER szene=1 sekunde=017 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=5923ae60907ced18 ereignisse=88e87cbca9ff196b eingaben=6592248f1b868325
+gegnerart=SMUGGLER szene=1 sekunde=018 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=8b0fb0954441d2d7 ereignisse=6bb95c10a1cf276a eingaben=ae004b7017d86852
+gegnerart=SMUGGLER szene=1 sekunde=019 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=6a65ced52b281a88 ereignisse=4de2ef977ae378be eingaben=dde88b97b8bd6cca
+gegnerart=SMUGGLER szene=1 sekunde=020 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=cc972e0a8d12b290 ereignisse=7a0f657f04962a08 eingaben=0a71acae2240b539
+gegnerart=SMUGGLER szene=1 sekunde=021 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=cb5dbcaf4e07c397 ereignisse=daa0918468230e8b eingaben=ac643bbfa1056e6d
+gegnerart=SMUGGLER szene=1 sekunde=022 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=2ac3fe8cd432f09c ereignisse=578e5c5dc1ccc9e4 eingaben=9693ab07596e9607
+gegnerart=SMUGGLER szene=1 sekunde=023 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=5e9223d7936cbcac ereignisse=5b227ef4b035bdd9 eingaben=7f016dd1d196d6e8
+gegnerart=SMUGGLER szene=1 sekunde=024 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=367fc007b78ed99b ereignisse=cbf29ce484222325 eingaben=fc3d6832bee6b59a
+gegnerart=SMUGGLER szene=1 sekunde=025 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=53a5a23365ffd503 ereignisse=cbf29ce484222325 eingaben=fc3d6832bee6b59a
+gegnerart=SMUGGLER szene=1 sekunde=026 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=df45e52b867826ae ereignisse=147a6d75f598c1e2 eingaben=764cdd1ee1f6df67
+gegnerart=SMUGGLER szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=91d88c327abcb960 ereignisse=29f35c213b046742 eingaben=e1b3d48ccd4f85f3
+gegnerart=SMUGGLER szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=bc53f5f9d057fddb ereignisse=4dd579e5e8a9a738 eingaben=3d60e6feb384198a
+gegnerart=SMUGGLER szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c42242e68acf1720 ereignisse=efae279078280392 eingaben=4076f99b8284afb7
+gegnerart=SMUGGLER szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=e5044fe425affad4 ereignisse=4168db5830012001 eingaben=40ddaf1baf5e381d
+gegnerart=SMUGGLER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=07 abschuesse=14 tauchzeit=29.999999999998938 stufe=20 leben=3867.0204546241803 aufgetreten=1 zustaende=SPAWNING,APPROACH
+gegnerart=MITE szene=1 ordnung=13 dauer=30s
+gegnerart=MITE szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=20 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=MITE szene=1 raum: zyklus=0 raum=20 abzweig=0 art=COMBAT eingangshash=f5daded803985316
+gegnerart=MITE szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ef57ec02f3faaa08 ereignisse=671ded8b1866dce7 eingaben=f012929c0506e850
+gegnerart=MITE szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=24ec1b1430b63b70 ereignisse=def9e41a5bf4a017 eingaben=f1b80c3fc65c8355
+gegnerart=MITE szene=1 sekunde=003 schritte=120 lebend=4 gegner=425adf01e6970016 zustand=a7ec40309e2ad99f ereignisse=8b5a5bf812891649 eingaben=573a4828c7362cb0
+gegnerart=MITE szene=1 sekunde=004 schritte=120 lebend=4 gegner=54ba63ae6b601791 zustand=bf2d6dd66afef3b4 ereignisse=0099dde93d10b78f eingaben=ea9460085d011336
+gegnerart=MITE szene=1 sekunde=005 schritte=120 lebend=7 gegner=6c2eb513b2b04418 zustand=e6a315abcd5bced5 ereignisse=5a9c7aa638041232 eingaben=da66722ae22eedb0
+gegnerart=MITE szene=1 sekunde=006 schritte=120 lebend=9 gegner=966cce76766bbcf3 zustand=ba6695c08745e6c1 ereignisse=0d552360bfa11ee2 eingaben=e998985d4ef068aa
+gegnerart=MITE szene=1 sekunde=007 schritte=120 lebend=9 gegner=48bda77e55324e13 zustand=93b46d6048b7b49d ereignisse=01b38d2d8316830f eingaben=6b3cc63268a5c1ce
+gegnerart=MITE szene=1 sekunde=008 schritte=120 lebend=9 gegner=d8b3e803dd52c14f zustand=8d6a5bc02a45e552 ereignisse=406ee2324c080d70 eingaben=58ead8b6d773e2c5
+gegnerart=MITE szene=1 sekunde=009 schritte=120 lebend=9 gegner=281b6926befa932d zustand=0bb6e60ca6c01f1e ereignisse=0b9ad1132cb1cd7e eingaben=0e9441da6616ba14
+gegnerart=MITE szene=1 sekunde=010 schritte=120 lebend=9 gegner=794aa54c086528c5 zustand=3e99798873df3fe4 ereignisse=a8e997312981fd48 eingaben=b9bafec5b4445663
+gegnerart=MITE szene=1 sekunde=011 schritte=120 lebend=9 gegner=17c479682bc98c36 zustand=f3fc0c8cb6e754eb ereignisse=cea3716c468d8980 eingaben=c1f287f09889ac70
+gegnerart=MITE szene=1 sekunde=012 schritte=120 lebend=9 gegner=4b1c5c944a516d6c zustand=94b2119ac1a58b6a ereignisse=f5b25fb72c136ccd eingaben=f6e0e9ebbfed6efa
+gegnerart=MITE szene=1 sekunde=013 schritte=120 lebend=9 gegner=9ab74a54b595f826 zustand=d4da0c6a44c4b1c6 ereignisse=15ba97adebfb6a91 eingaben=8f08a9510c6bf4a9
+gegnerart=MITE szene=1 sekunde=014 schritte=120 lebend=5 gegner=bd8d029d9c26e519 zustand=2689bd0cb6458765 ereignisse=6dbaaefaa61377b5 eingaben=108be26b4ad1a8cc
+gegnerart=MITE szene=1 sekunde=015 schritte=120 lebend=5 gegner=26581713606aeb81 zustand=953301dcd66b477d ereignisse=7b79589d3bc4f86c eingaben=969424b63fa223a4
+gegnerart=MITE szene=1 sekunde=016 schritte=120 lebend=5 gegner=1caa7be5107938f2 zustand=81584666ea0a61ee ereignisse=2b86bc95ea0b421b eingaben=03b7c8f6db4c7d98
+gegnerart=MITE szene=1 sekunde=017 schritte=120 lebend=5 gegner=e92ce500c77f4171 zustand=9d27b65d2c48682a ereignisse=d4d444c33649caa4 eingaben=2ec75040e4ead567
+gegnerart=MITE szene=1 sekunde=018 schritte=120 lebend=5 gegner=83984191e6e6bff9 zustand=e1a38eb702c342c6 ereignisse=25d2235e0ac6e938 eingaben=6257e27703ea1ff7
+gegnerart=MITE szene=1 sekunde=019 schritte=120 lebend=5 gegner=f0b37543bd3d6f95 zustand=4c8e7d9a4f1e219a ereignisse=ef8404ab131cbb44 eingaben=41671d2267cb9cc6
+gegnerart=MITE szene=1 sekunde=020 schritte=120 lebend=5 gegner=f7d26d45856e62bb zustand=e6a53200005d92ff ereignisse=9f7d0ee9fa7f09d2 eingaben=1fa896e670b5037f
+gegnerart=MITE szene=1 sekunde=021 schritte=120 lebend=3 gegner=be1107d5c85513b1 zustand=f320ff29c60abebf ereignisse=fec25d014a16a7d2 eingaben=d8842586f698e615
+gegnerart=MITE szene=1 sekunde=022 schritte=120 lebend=3 gegner=35a6361cb884a7f7 zustand=abb2f93114639761 ereignisse=85504e5d5f2b22e7 eingaben=8b4eb4c12bb60d42
+gegnerart=MITE szene=1 sekunde=023 schritte=120 lebend=3 gegner=236952ec547b18c2 zustand=1c1b11611f5cac8f ereignisse=286d9051415c3a84 eingaben=b74df29bd8e62f5d
+gegnerart=MITE szene=1 sekunde=024 schritte=120 lebend=3 gegner=84fa6ad9a9049455 zustand=ebe8eaddadfef002 ereignisse=bacf849bcf4c83be eingaben=9e61817edef02201
+gegnerart=MITE szene=1 sekunde=025 schritte=120 lebend=3 gegner=ce646603b07ddd83 zustand=2a2415fe6c28169a ereignisse=4168568996e1024c eingaben=cbe7732c8117f17b
+gegnerart=MITE szene=1 sekunde=026 schritte=120 lebend=3 gegner=029e66e1df224eec zustand=5b94e0cc43058553 ereignisse=a0867242c7d77b27 eingaben=69f1ab87bac4bdee
+gegnerart=MITE szene=1 sekunde=027 schritte=120 lebend=0 gegner=fa7a3b3a2b08a143 zustand=c9db162efcf9f991 ereignisse=972a20379dd9dd6f eingaben=5df5f241036f8149
+gegnerart=MITE szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4be451c9fd144e31 ereignisse=48e3ca5d27fa2611 eingaben=2fc3f1904760ee5b
+gegnerart=MITE szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f3c82adafdee84a8 ereignisse=5f8ef8294acfe637 eingaben=7c4fbe0f768a4e37
+gegnerart=MITE szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=61d37a995c747cbb ereignisse=2bb9c1b28a22f2de eingaben=43877f5dd5321523
+gegnerart=MITE szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=20 abschuesse=28 tauchzeit=29.999999999998938 stufe=20 leben=3743.8380728120123 aufgetreten=9 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=GLOWFISH szene=1 ordnung=14 dauer=30s
+gegnerart=GLOWFISH szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=13 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=GLOWFISH szene=1 raum: zyklus=0 raum=13 abzweig=0 art=COMBAT eingangshash=81a72f2e92ec5bca
+gegnerart=GLOWFISH szene=1 sekunde=001 schritte=120 lebend=3 gegner=1df6f6866d68aec3 zustand=78ffa98806511579 ereignisse=97db0815e6d24261 eingaben=da68061c456e7562
+gegnerart=GLOWFISH szene=1 sekunde=002 schritte=120 lebend=6 gegner=2dd957e98e20c07d zustand=4ce59f50ee85555f ereignisse=f9231993befa2270 eingaben=9c73385deb047073
+gegnerart=GLOWFISH szene=1 sekunde=003 schritte=120 lebend=6 gegner=2043d7db7cd1f1e5 zustand=cc751be3fcb4e5cb ereignisse=484dd909b7aef388 eingaben=3fe60d862f0c19f4
+gegnerart=GLOWFISH szene=1 sekunde=004 schritte=120 lebend=8 gegner=4d8b9179c527616a zustand=06e1e312befa0364 ereignisse=32f1d5af00da0c4f eingaben=39c53cb377443043
+gegnerart=GLOWFISH szene=1 sekunde=005 schritte=120 lebend=8 gegner=eebbfca85eca7360 zustand=b96046e835cbd9a8 ereignisse=782ce031678b01bb eingaben=aacbbd94475a93d1
+gegnerart=GLOWFISH szene=1 sekunde=006 schritte=120 lebend=8 gegner=f95a74038a845df9 zustand=0cc7c25ad00e0a98 ereignisse=40e4876050f68dfe eingaben=9b7e45b3e5a8e7d3
+gegnerart=GLOWFISH szene=1 sekunde=007 schritte=120 lebend=10 gegner=68cff7893666f95a zustand=b139267e68b80009 ereignisse=fb3c845165579cc4 eingaben=e519ddba05e34d1b
+gegnerart=GLOWFISH szene=1 sekunde=008 schritte=120 lebend=3 gegner=8c02153f50cbbcdc zustand=a7b0365a8f9a76dd ereignisse=4f2d144a17465555 eingaben=034ce2e05ad6b659
+gegnerart=GLOWFISH szene=1 sekunde=009 schritte=120 lebend=3 gegner=08ad1aeff826805a zustand=f5ab5634242d6100 ereignisse=1cbf5af95c6e8625 eingaben=77fde6519144bbac
+gegnerart=GLOWFISH szene=1 sekunde=010 schritte=120 lebend=3 gegner=183bfbf88a08abf9 zustand=1454f8507884b100 ereignisse=ba744e7ce08091ed eingaben=2189da79a8cb7b92
+gegnerart=GLOWFISH szene=1 sekunde=011 schritte=120 lebend=3 gegner=2d1f14f984069b42 zustand=048e9c2284c60bfb ereignisse=23f008a6e12b58d2 eingaben=8b0bb6f956c79a38
+gegnerart=GLOWFISH szene=1 sekunde=012 schritte=120 lebend=3 gegner=2f654424b3594a6a zustand=1239faf788be6cb8 ereignisse=271e0162f2bbbb37 eingaben=a97da130a57f6e2a
+gegnerart=GLOWFISH szene=1 sekunde=013 schritte=120 lebend=3 gegner=ade0ab05002f9daa zustand=d3df307ac776b3b9 ereignisse=4ab066d5ef7f3387 eingaben=9100f07e9db202c0
+gegnerart=GLOWFISH szene=1 sekunde=014 schritte=120 lebend=0 gegner=4465d75fa7ef1820 zustand=67247f0e23874481 ereignisse=a08e9e5f8bfdb648 eingaben=4939c7223f0f5639
+gegnerart=GLOWFISH szene=1 sekunde=015 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=338402c136e4aeaa ereignisse=2a1864a51a900a98 eingaben=d5649a1c05ec09b0
+gegnerart=GLOWFISH szene=1 sekunde=016 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=8be5ee11ba23dbb6 ereignisse=a2d11d3b6eaa6315 eingaben=a662d2ca295597bf
+gegnerart=GLOWFISH szene=1 sekunde=017 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4603e7e1664d48e0 ereignisse=8bddd195220605be eingaben=a3e1b4fd13f04062
+gegnerart=GLOWFISH szene=1 sekunde=018 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=341c04441e801c75 ereignisse=dc1f4caef7a0b82d eingaben=f361c03c16122c89
+gegnerart=GLOWFISH szene=1 sekunde=019 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=3c18e087ff5f4843 ereignisse=892421f276c6ad37 eingaben=0a16be8824bac12f
+gegnerart=GLOWFISH szene=1 sekunde=020 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=b2ec3bdea45de4ca ereignisse=b9d88471cc221718 eingaben=d7c643b2568948a8
+gegnerart=GLOWFISH szene=1 sekunde=021 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1bbdc319fc461c66 ereignisse=83b789dfe81692c6 eingaben=17d489033044ef6f
+gegnerart=GLOWFISH szene=1 sekunde=022 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=54388cd1176611ee ereignisse=43000153484986ec eingaben=6f6b6679193636a3
+gegnerart=GLOWFISH szene=1 sekunde=023 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=0e49406959dfe174 ereignisse=cbf29ce484222325 eingaben=bc96a205c7b51e65
+gegnerart=GLOWFISH szene=1 sekunde=024 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=a5d9c58928819703 ereignisse=794e77335dd3d665 eingaben=d4ce9012b2498d67
+gegnerart=GLOWFISH szene=1 sekunde=025 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=6181f47284a9c526 ereignisse=6115e96b7e2b6ec2 eingaben=8b31943cd6f7ea7f
+gegnerart=GLOWFISH szene=1 sekunde=026 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f7a5a0abe3673243 ereignisse=d8d2d375702e4a70 eingaben=a01ceb4befbaf28a
+gegnerart=GLOWFISH szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=38f2c38a5558dd4a ereignisse=e253869ce6609749 eingaben=bce5a05c35d9c577
+gegnerart=GLOWFISH szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=2fd242eb9fc7d33e ereignisse=4f0f7b37919ac6be eingaben=95cce5c688718433
+gegnerart=GLOWFISH szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=fe4a22e760b69c58 ereignisse=cb0757a77dac8450 eingaben=cb568fdf05452bfd
+gegnerart=GLOWFISH szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c428dae34d292975 ereignisse=2cb9651c81866b2b eingaben=3fb2c0ad79d35e9e
+gegnerart=GLOWFISH szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=13 abschuesse=26 tauchzeit=29.999999999998938 stufe=20 leben=3832.3983893163972 aufgetreten=10 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
+gegnerart=NANODRONE szene=1 ordnung=15 dauer=30s
+gegnerart=NANODRONE szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=21 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=NANODRONE szene=1 raum: zyklus=0 raum=21 abzweig=0 art=COMBAT eingangshash=82098a235add53b9
+gegnerart=NANODRONE szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=72cb800b984834d3 ereignisse=38f224b54ce9f807 eingaben=71e350d4b29ad006
+gegnerart=NANODRONE szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=140cc0fc52eba52b ereignisse=e436be7bd52a0853 eingaben=8a7a97b8cd44cbcc
+gegnerart=NANODRONE szene=1 sekunde=003 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f98cf476932d80a9 ereignisse=74d39e35eeb02517 eingaben=9bffaff0b6497994
+gegnerart=NANODRONE szene=1 sekunde=004 schritte=120 lebend=4 gegner=b640e78de3225067 zustand=c7b76aec6edb8d0a ereignisse=de2a1ceca3334433 eingaben=b1b861a4a9600759
+gegnerart=NANODRONE szene=1 sekunde=005 schritte=120 lebend=4 gegner=19d7ecb8a0be30fe zustand=723b09ffb59539d6 ereignisse=d0742a25b662d992 eingaben=46fe04016f457538
+gegnerart=NANODRONE szene=1 sekunde=006 schritte=120 lebend=4 gegner=5a4f9b7bcc1447fe zustand=593cc1a204ed5c64 ereignisse=0d59e47c42e5d5d7 eingaben=25b567edca6b16f6
+gegnerart=NANODRONE szene=1 sekunde=007 schritte=120 lebend=6 gegner=2e5b6a8baa92c0f7 zustand=e55a5dbb2a9783ae ereignisse=a598584911e41f2f eingaben=605e4f95059ab4e3
+gegnerart=NANODRONE szene=1 sekunde=008 schritte=120 lebend=6 gegner=535b27ede92db8f5 zustand=2ff5532d8b58e4e0 ereignisse=ca8292748857a042 eingaben=c1be94fe43c81fe0
+gegnerart=NANODRONE szene=1 sekunde=009 schritte=120 lebend=8 gegner=3c3f22b2c79c3918 zustand=0dc3c75a958c02f6 ereignisse=ed015453e895ab43 eingaben=2d93a1ab59dacf22
+gegnerart=NANODRONE szene=1 sekunde=010 schritte=120 lebend=8 gegner=4bee31ad75fa23b1 zustand=3d6468dd24b76bcb ereignisse=593945c66cd06b3c eingaben=4aed4b5cbc070f69
+gegnerart=NANODRONE szene=1 sekunde=011 schritte=120 lebend=8 gegner=673f810d71b4d85a zustand=c7c5a671a4ff8c3b ereignisse=faea0afd46e118fb eingaben=a3487a4c901befd5
+gegnerart=NANODRONE szene=1 sekunde=012 schritte=120 lebend=8 gegner=90c40f74eb5c1ae3 zustand=7bcc88fe4f5038fd ereignisse=4f8b93d30a9e13e7 eingaben=fe3f8329ef3c06d0
+gegnerart=NANODRONE szene=1 sekunde=013 schritte=120 lebend=8 gegner=511e22f8e691bcc0 zustand=4c6288c2e0c3f777 ereignisse=66ab111f528c99b7 eingaben=11b082561e499429
+gegnerart=NANODRONE szene=1 sekunde=014 schritte=120 lebend=8 gegner=08ecac87250032e3 zustand=3562b3c4242fcd02 ereignisse=65f006c16e23a426 eingaben=4470fc1e76cb71bb
+gegnerart=NANODRONE szene=1 sekunde=015 schritte=120 lebend=8 gegner=2615e46d16d95019 zustand=0f6f0e6bda6ec75d ereignisse=dd892de1614d84b3 eingaben=2aa8d655b51e27bf
+gegnerart=NANODRONE szene=1 sekunde=016 schritte=120 lebend=8 gegner=ed312ba853a74550 zustand=d0abc0b74a19d1e6 ereignisse=63fff04cf0861e22 eingaben=3d3fe4f1a6cdb5ce
+gegnerart=NANODRONE szene=1 sekunde=017 schritte=120 lebend=8 gegner=e5f2b041433d4843 zustand=ddbc9ea9777ef2d0 ereignisse=e1267c49c1290611 eingaben=2c7d5769ac0e6d3c
+gegnerart=NANODRONE szene=1 sekunde=018 schritte=120 lebend=8 gegner=54475d955e38043d zustand=318ef2ebd03e364c ereignisse=5487ada6c7104021 eingaben=0115fd30cf00e15f
+gegnerart=NANODRONE szene=1 sekunde=019 schritte=120 lebend=8 gegner=2ed2756e454b59a5 zustand=fc8ba83966eb60d4 ereignisse=52a8797b32b76bcd eingaben=fbac1ebeb5d1b0a3
+gegnerart=NANODRONE szene=1 sekunde=020 schritte=120 lebend=8 gegner=ffe89dd0fabb3721 zustand=06f4e4ea0106309e ereignisse=96273d3079c52a25 eingaben=1b5bea852635a6e2
+gegnerart=NANODRONE szene=1 sekunde=021 schritte=120 lebend=8 gegner=a9cb0d59142f5904 zustand=76d4e30005f35879 ereignisse=bca9bc2e0fbf0bd9 eingaben=813d6c732f40b72e
+gegnerart=NANODRONE szene=1 sekunde=022 schritte=120 lebend=8 gegner=e3fd337af41cf4b1 zustand=0902bf5cfe77088b ereignisse=d48b744d9b1fd68b eingaben=0604ffd1d6187e2b
+gegnerart=NANODRONE szene=1 sekunde=023 schritte=120 lebend=8 gegner=29eb7e2337ed7802 zustand=1bcbbf9db72b6000 ereignisse=3b931d2e4fa274bf eingaben=b93f24d1ff6aded7
+gegnerart=NANODRONE szene=1 sekunde=024 schritte=120 lebend=8 gegner=7abd627e0fd2e1a0 zustand=19bde957021001eb ereignisse=5b8a76b80c9a5e1f eingaben=181f7266aefac939
+gegnerart=NANODRONE szene=1 sekunde=025 schritte=120 lebend=8 gegner=0fb0f6f0baf3664c zustand=ea40cfbede9de638 ereignisse=a9f4762201364efb eingaben=1c0256ef83c7db94
+gegnerart=NANODRONE szene=1 sekunde=026 schritte=120 lebend=8 gegner=d2bf2c28b2f3fa48 zustand=546f0db09b37f582 ereignisse=d5f685587d01c5cd eingaben=1f78cbb8dd5ee9a4
+gegnerart=NANODRONE szene=1 sekunde=027 schritte=120 lebend=8 gegner=1ac130ebf8d08e15 zustand=e7c27fd7b2713db9 ereignisse=13aef8efb79dbb66 eingaben=7448dde88a91c3af
+gegnerart=NANODRONE szene=1 sekunde=028 schritte=120 lebend=8 gegner=eba7c1da42f5e4a6 zustand=be54a850fece1458 ereignisse=7437d10817a50f94 eingaben=aac8098f62302b35
+gegnerart=NANODRONE szene=1 sekunde=029 schritte=120 lebend=8 gegner=718bbcaac145926c zustand=bdf7090913c6d73c ereignisse=4ea83424843c4dab eingaben=61f61b6d9a0443ab
+gegnerart=NANODRONE szene=1 sekunde=030 schritte=120 lebend=8 gegner=c9fdcd2774833855 zustand=00c1d9bb439eaebc ereignisse=d9657fda7467ade2 eingaben=4de62cc2c694fc21
+gegnerart=NANODRONE szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=21 abschuesse=14 tauchzeit=29.999999999998938 stufe=20 leben=3576.394697438773 aufgetreten=8 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=SPITTER szene=1 ordnung=16 dauer=30s
+gegnerart=SPITTER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=15 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=SPITTER szene=1 raum: zyklus=0 raum=15 abzweig=0 art=COMBAT eingangshash=52c984d8e977b3a1
+gegnerart=SPITTER szene=1 sekunde=001 schritte=120 lebend=3 gegner=c18a6aec8a667408 zustand=2b5d23682312af60 ereignisse=f727ee0ef405ae62 eingaben=deb3b7bde796fd38
+gegnerart=SPITTER szene=1 sekunde=002 schritte=120 lebend=6 gegner=e9c176f38bfb55a9 zustand=466540161cf7c974 ereignisse=00ebb6c1f8a6256a eingaben=3cb190cd89a0f0c4
+gegnerart=SPITTER szene=1 sekunde=003 schritte=120 lebend=6 gegner=6d6aef96a8c62bae zustand=33ad933e7f47aec5 ereignisse=56cd987956f7f5f4 eingaben=23421a5fbeda40fc
+gegnerart=SPITTER szene=1 sekunde=004 schritte=120 lebend=8 gegner=50bfaef064db0d62 zustand=908b14d46d544232 ereignisse=b0e8a8c7042df84d eingaben=147c4dd58bda7acb
+gegnerart=SPITTER szene=1 sekunde=005 schritte=120 lebend=10 gegner=62d64b036bced1ff zustand=6c28595a69f5001a ereignisse=fe150a59b7a4b082 eingaben=6571050493089a9e
+gegnerart=SPITTER szene=1 sekunde=006 schritte=120 lebend=10 gegner=9f29de4c9781c939 zustand=d21f25363e7f6ba8 ereignisse=8929de5e896b7736 eingaben=4aa30ab1819393e0
+gegnerart=SPITTER szene=1 sekunde=007 schritte=120 lebend=10 gegner=975b212071519c31 zustand=bb756e07d810069a ereignisse=9af42b6bff19e861 eingaben=0014836bc8de2d89
+gegnerart=SPITTER szene=1 sekunde=008 schritte=120 lebend=9 gegner=df2ec771a69da49e zustand=527948ecb796b45b ereignisse=cea1be8992406020 eingaben=1fa8a238452943f6
+gegnerart=SPITTER szene=1 sekunde=009 schritte=120 lebend=9 gegner=7ca6a94436eb24f2 zustand=aa67b1efe1a34a6f ereignisse=ac4415a8e1c76c02 eingaben=425c0a7be6daedc6
+gegnerart=SPITTER szene=1 sekunde=010 schritte=120 lebend=9 gegner=58c213e27856e6f5 zustand=9ba5f692cd067866 ereignisse=3e52c3cf29efba67 eingaben=5c05c81109cdbece
+gegnerart=SPITTER szene=1 sekunde=011 schritte=120 lebend=9 gegner=1ed482204e850f48 zustand=50ddeab1c5e403dc ereignisse=93e744f7e3b0d702 eingaben=f1c4a0b01ba422e9
+gegnerart=SPITTER szene=1 sekunde=012 schritte=120 lebend=9 gegner=a1e8559317782276 zustand=7a5a8f0fa2795cc1 ereignisse=362ee007a989b44f eingaben=b13c8ddb7164da1c
+gegnerart=SPITTER szene=1 sekunde=013 schritte=120 lebend=9 gegner=385bd2476215cb18 zustand=d1c242d08c49a383 ereignisse=202474581bc60b20 eingaben=053891db28ce2fcd
+gegnerart=SPITTER szene=1 sekunde=014 schritte=120 lebend=9 gegner=1cea22f35b6b4394 zustand=e7d1625b17c33185 ereignisse=f7758ba38bb98f8d eingaben=d52ababc5777ddbf
+gegnerart=SPITTER szene=1 sekunde=015 schritte=120 lebend=9 gegner=c2d1a280bc911770 zustand=4b9dde18ff58bdc0 ereignisse=607a04d0f7f79e55 eingaben=d2c8b0541a8958b7
+gegnerart=SPITTER szene=1 sekunde=016 schritte=120 lebend=9 gegner=dd9f84a701346931 zustand=22d903d3bd2d1ddb ereignisse=ead2be5348fd5458 eingaben=0d3fbbb8c16c4c98
+gegnerart=SPITTER szene=1 sekunde=017 schritte=120 lebend=9 gegner=da6f1cf17e667b80 zustand=d7a78cb97ee76d23 ereignisse=dea292fe345a5ead eingaben=547d8ac2c9d96d82
+gegnerart=SPITTER szene=1 sekunde=018 schritte=120 lebend=9 gegner=1168d1a81cbfb6d9 zustand=d988c0730b44c9ca ereignisse=8f3fe738d87abcf0 eingaben=72d45062caac2286
+gegnerart=SPITTER szene=1 sekunde=019 schritte=120 lebend=9 gegner=20e7019814def774 zustand=d5e83a7f55d32e6b ereignisse=70052dd4ee0dba8e eingaben=2ef3dac4d0eed27f
+gegnerart=SPITTER szene=1 sekunde=020 schritte=120 lebend=9 gegner=409611004a628fa5 zustand=166174f9e8fc59c2 ereignisse=cd5af0014b33bb95 eingaben=a3e57edde1c5c451
+gegnerart=SPITTER szene=1 sekunde=021 schritte=120 lebend=7 gegner=121def3ea27e374f zustand=9ab4143d51763f4f ereignisse=d062c9e0a8d80bb4 eingaben=cc15f63535789d9c
+gegnerart=SPITTER szene=1 sekunde=022 schritte=120 lebend=7 gegner=2561b9c6d24e6bb7 zustand=eb803aee36b77396 ereignisse=d1b04da355c36e25 eingaben=00061d412bc5c944
+gegnerart=SPITTER szene=1 sekunde=023 schritte=120 lebend=7 gegner=27f5cfb7a66472af zustand=daa9333e4c12b5f5 ereignisse=1076226964f2667e eingaben=d07a9740a13bf394
+gegnerart=SPITTER szene=1 sekunde=024 schritte=120 lebend=7 gegner=b7e7ebea48e29ec3 zustand=659f604718e6a7c0 ereignisse=273d36a04c08800e eingaben=292c76ec1c120b50
+gegnerart=SPITTER szene=1 sekunde=025 schritte=120 lebend=7 gegner=0779e6cde382c2e9 zustand=2f2053d9fd26a18a ereignisse=6436556bf08a2733 eingaben=175c64423d2ca3c9
+gegnerart=SPITTER szene=1 sekunde=026 schritte=120 lebend=7 gegner=3e9ded45f998ad2b zustand=ca02474c0b945ed3 ereignisse=8d20130825f1a754 eingaben=a2a953abad90389b
+gegnerart=SPITTER szene=1 sekunde=027 schritte=120 lebend=7 gegner=ffd17d96f43e6d4d zustand=f68740f2c67b1a85 ereignisse=972ca9aeaf568973 eingaben=cdb95fec26f69f64
+gegnerart=SPITTER szene=1 sekunde=028 schritte=120 lebend=7 gegner=d69cc014ddeda6d7 zustand=d48593bba6861218 ereignisse=38abec4d8111aa9b eingaben=ebc94f8611a1acc8
+gegnerart=SPITTER szene=1 sekunde=029 schritte=120 lebend=7 gegner=912e6fa4d06d6d8d zustand=5376ecce126b46f6 ereignisse=8fa6c0439c151a53 eingaben=50012ad8be660794
+gegnerart=SPITTER szene=1 sekunde=030 schritte=120 lebend=7 gegner=557e42cb228fac65 zustand=761bcee2063f6538 ereignisse=34c70e340e5fcc98 eingaben=4e52757a5ed605f6
+gegnerart=SPITTER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=15 abschuesse=15 tauchzeit=29.999999999998938 stufe=20 leben=3805.7725592353227 aufgetreten=11 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=FUSE szene=1 ordnung=17 dauer=30s
+gegnerart=FUSE szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=20 abzweig=1 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=FUSE szene=1 raum: zyklus=0 raum=20 abzweig=1 art=ELITE eingangshash=ba0288181e01579a
+gegnerart=FUSE szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=9048b3df34ae767b ereignisse=d6733fe4c505568a eingaben=79764256f538cc07
+gegnerart=FUSE szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1c5251e15b419476 ereignisse=8587fa8221523792 eingaben=f190f33c92e52182
+gegnerart=FUSE szene=1 sekunde=003 schritte=120 lebend=4 gegner=799bdbd0a7e6f028 zustand=58b72f77f2cd7f9e ereignisse=080902d2ec40e2f5 eingaben=e7273179fbfc0c9a
+gegnerart=FUSE szene=1 sekunde=004 schritte=120 lebend=4 gegner=a60f5ad64579a217 zustand=1c3208cad91c4f7d ereignisse=740f9947a8ce635f eingaben=0a8b9a834c449d10
+gegnerart=FUSE szene=1 sekunde=005 schritte=120 lebend=0 gegner=210a22c60c32a869 zustand=fa6473f8dfdbe368 ereignisse=6571ed1c597513be eingaben=9c1092beb78a7a0a
+gegnerart=FUSE szene=1 sekunde=006 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c1bf0319f5ac64d3 ereignisse=d9bab74ffa608a0e eingaben=ec55759ef6ffda64
+gegnerart=FUSE szene=1 sekunde=007 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=0e0817ce8b2ba1ce ereignisse=e989a53acb2d2fba eingaben=df368c066f92ffe2
+gegnerart=FUSE szene=1 sekunde=008 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=9fea77674d371788 ereignisse=792f70ada763b67e eingaben=5b5edb0c0cccaa42
+gegnerart=FUSE szene=1 sekunde=009 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c1b81d1ff07abe8f ereignisse=bbface6470fceeb5 eingaben=43e301332b2b226f
+gegnerart=FUSE szene=1 sekunde=010 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=9f746bc302b8353e ereignisse=de92a04c089143a3 eingaben=f01a7be9e9736e37
+gegnerart=FUSE szene=1 sekunde=011 schritte=120 lebend=2 gegner=0224a12f56f00996 zustand=54b0a7fd46e5bcfc ereignisse=9d7adbccc08e9ae1 eingaben=ff10c1410ff2f0f3
+gegnerart=FUSE szene=1 sekunde=012 schritte=120 lebend=2 gegner=083145e90978b0a2 zustand=0965e1d562f49ae8 ereignisse=14bbe8fd7be1743e eingaben=4aa6097fae626341
+gegnerart=FUSE szene=1 sekunde=013 schritte=120 lebend=1 gegner=a8446d7bfc88c3f6 zustand=0e16599189a5a688 ereignisse=c3f0ee1019567168 eingaben=435e301dee85e627
+gegnerart=FUSE szene=1 sekunde=014 schritte=120 lebend=1 gegner=cea206be526bd5b0 zustand=fe589fa3deaf91c1 ereignisse=a4496c67a2bd5007 eingaben=a418f97a9d423476
+gegnerart=FUSE szene=1 sekunde=015 schritte=120 lebend=1 gegner=7602d5ad22cb5fca zustand=ef247ca3834fe3f9 ereignisse=292d9425ce3e95cf eingaben=d8d3d24eee9ebe56
+gegnerart=FUSE szene=1 sekunde=016 schritte=120 lebend=0 gegner=eb9bf204867a7d1c zustand=516aefff6c079819 ereignisse=d54723121cb227a7 eingaben=5f2d0a57ecc7d3a2
+gegnerart=FUSE szene=1 sekunde=017 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=279817cfaacf9446 ereignisse=1550b403c0692803 eingaben=f7885b6d5e14e8f2
+gegnerart=FUSE szene=1 sekunde=018 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=af6795c37e700fbc ereignisse=4b844865dec2d17f eingaben=2e1a6762fc9e86e6
+gegnerart=FUSE szene=1 sekunde=019 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=671dd3b036fe0e41 ereignisse=a0de46ac75768ffd eingaben=cf41420492a44bdf
+gegnerart=FUSE szene=1 sekunde=020 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1406caad58a966de ereignisse=a22bc9f3052c53ca eingaben=2e635cb9cc1c054e
+gegnerart=FUSE szene=1 sekunde=021 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=a5b1562a98ad375b ereignisse=25dfc96601b923d4 eingaben=c7cac63b7325472e
+gegnerart=FUSE szene=1 sekunde=022 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=815c3a0ca6793ec4 ereignisse=d2d183e2237cfc76 eingaben=c19793ab88b730e0
+gegnerart=FUSE szene=1 sekunde=023 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=66e4a34ba9af35c5 ereignisse=6bbda255800ae23a eingaben=76dabfdc6ac9c12d
+gegnerart=FUSE szene=1 sekunde=024 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=80f2b4ccac2364cb ereignisse=e57a40eae909e75b eingaben=4a555b5edf8c65d8
+gegnerart=FUSE szene=1 sekunde=025 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=556f231fb7a1bc4c ereignisse=e35cd70cefc9053c eingaben=fba6158f85cf4036
+gegnerart=FUSE szene=1 sekunde=026 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=3f252fc3db7f7f99 ereignisse=ebbf9cad6c457b8a eingaben=201bbdb6284002d5
+gegnerart=FUSE szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4948d6e8ef21d75c ereignisse=37658fc04a14cdcc eingaben=83209a429738d48a
+gegnerart=FUSE szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=461b7bcc77bb9818 ereignisse=35cd8c725b982286 eingaben=6e9de0ec4b5036bc
+gegnerart=FUSE szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ba08bbc74895350a ereignisse=a1c8728c8c9ed636 eingaben=eac49d09badc7452
+gegnerart=FUSE szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=89cae2d372ac235a ereignisse=8159c9305710ede6 eingaben=43a163a05f323567
+gegnerart=FUSE szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=20 abschuesse=30 tauchzeit=29.999999999998938 stufe=20 leben=3628.4616738637915 aufgetreten=8 zustaende=SPAWNING,APPROACH,WINDUP,STUNNED
+gegnerart=PRISM szene=1 ordnung=18 dauer=30s
+gegnerart=PRISM szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=18 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=PRISM szene=1 raum: zyklus=0 raum=18 abzweig=0 art=COMBAT eingangshash=9a88c2ed604d4fde
+gegnerart=PRISM szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=a953f7d887ab60ce ereignisse=420345e6865d8f19 eingaben=deb3b7bde796fd38
+gegnerart=PRISM szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=fa6e668445dc6d92 ereignisse=34d572f34ac0b586 eingaben=4e02bc9a6a382105
+gegnerart=PRISM szene=1 sekunde=003 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1dfa81bf1f8123bc ereignisse=dc41c3e50d74979f eingaben=b0acd969bfee3d3a
+gegnerart=PRISM szene=1 sekunde=004 schritte=120 lebend=5 gegner=eac3415a0595c90f zustand=9382c8dd6358c9ec ereignisse=bdb4a88f7f5cd816 eingaben=3ada7fcf76b24172
+gegnerart=PRISM szene=1 sekunde=005 schritte=120 lebend=5 gegner=0a91171881f0ddc1 zustand=d36295146eade2da ereignisse=38678ae91d9bdafc eingaben=b3fb96614398f8d2
+gegnerart=PRISM szene=1 sekunde=006 schritte=120 lebend=7 gegner=cf13082df9dbcf16 zustand=13690b921697b31b ereignisse=3fcc7bd2f054ef41 eingaben=4652db1ce16f7686
+gegnerart=PRISM szene=1 sekunde=007 schritte=120 lebend=7 gegner=d67b35429886269a zustand=a290b8a46f70f85f ereignisse=45349ab813b91973 eingaben=58453fd95897e80d
+gegnerart=PRISM szene=1 sekunde=008 schritte=120 lebend=9 gegner=2450ae955a422e43 zustand=a657bc400d18f566 ereignisse=bbf74d3caa1b5a2f eingaben=d4be22e464c74f93
+gegnerart=PRISM szene=1 sekunde=009 schritte=120 lebend=9 gegner=b8d277430c9f7187 zustand=287fdeac1ed89f43 ereignisse=f6c6d40d02bb71cd eingaben=6b771689b79c3140
+gegnerart=PRISM szene=1 sekunde=010 schritte=120 lebend=9 gegner=129a57faa4300142 zustand=f5924eb2015cd9f4 ereignisse=c78b13b3d52d48a5 eingaben=85638cc568eff0d4
+gegnerart=PRISM szene=1 sekunde=011 schritte=120 lebend=9 gegner=5e4169ce42b07ffb zustand=62a7595243d88d1f ereignisse=eea1f436a5687474 eingaben=f5cad0012af8c2f5
+gegnerart=PRISM szene=1 sekunde=012 schritte=120 lebend=9 gegner=12b7c33897495a9a zustand=ee00eda6ce4e62d1 ereignisse=89a845d5f0e0a888 eingaben=ce4b6e42e14084f1
+gegnerart=PRISM szene=1 sekunde=013 schritte=120 lebend=9 gegner=04340d4ee3dac2ec zustand=b5ac829f0bf88435 ereignisse=96f05fa3deec441e eingaben=2eed6a3adb4ed711
+gegnerart=PRISM szene=1 sekunde=014 schritte=120 lebend=9 gegner=92283e4f16154491 zustand=a278365393568df3 ereignisse=db348f0c9570a887 eingaben=5927e4f9fe9684f5
+gegnerart=PRISM szene=1 sekunde=015 schritte=120 lebend=9 gegner=2deacdb4070f98b6 zustand=de42df53e6efd669 ereignisse=cdd9d96f37bf5eb0 eingaben=1c4d1a8bee57fb3a
+gegnerart=PRISM szene=1 sekunde=016 schritte=120 lebend=9 gegner=9692df375e83721d zustand=1887aaa40146e86c ereignisse=d7517d8920a774ea eingaben=cd2b4041cdee72d1
+gegnerart=PRISM szene=1 sekunde=017 schritte=120 lebend=9 gegner=9d4e2f4cf9fdb055 zustand=c76566f619094cb9 ereignisse=1d5a1e9b780da795 eingaben=540809ecafe8e1b0
+gegnerart=PRISM szene=1 sekunde=018 schritte=120 lebend=9 gegner=d2cdb93cefa59da3 zustand=3214dfadc79123e5 ereignisse=556a72acef000777 eingaben=6edbd7a941fff84d
+gegnerart=PRISM szene=1 sekunde=019 schritte=120 lebend=9 gegner=947b64ca96624363 zustand=35c409e04f1f5c53 ereignisse=6a50fb221584b88c eingaben=9ecaee0854f54965
+gegnerart=PRISM szene=1 sekunde=020 schritte=120 lebend=9 gegner=dd3cd5ed1c262e96 zustand=efee21d80fd0afef ereignisse=b6eb7a9173969555 eingaben=6440e0b758bd4d1f
+gegnerart=PRISM szene=1 sekunde=021 schritte=120 lebend=9 gegner=db53d8c8f69d7611 zustand=89c728e2e05ba890 ereignisse=cb0dafc0df6afeb9 eingaben=440a2401e11ecaf6
+gegnerart=PRISM szene=1 sekunde=022 schritte=120 lebend=9 gegner=4f21bc613ffe6b15 zustand=a9e99f1b054a3a85 ereignisse=696b443a47eb5dd0 eingaben=61a3e4b6867f629b
+gegnerart=PRISM szene=1 sekunde=023 schritte=120 lebend=9 gegner=410064e09cf9f88b zustand=846e207c7e82b07a ereignisse=0aaad8b954c57602 eingaben=ffd906a3aa0e9885
+gegnerart=PRISM szene=1 sekunde=024 schritte=120 lebend=9 gegner=fc778a1294daa82b zustand=649bb0dce33aed07 ereignisse=e9d3542dd4741950 eingaben=f2695dceba192805
+gegnerart=PRISM szene=1 sekunde=025 schritte=120 lebend=9 gegner=2a94f13d97333260 zustand=8ed433c1a351b8ca ereignisse=7dfcbfa408363cb8 eingaben=e5ca182e14851a78
+gegnerart=PRISM szene=1 sekunde=026 schritte=120 lebend=9 gegner=080964e7ed6eecb7 zustand=da1f5c4b22bc0098 ereignisse=5ea8003043db3ae1 eingaben=8e4845a9372ed9b2
+gegnerart=PRISM szene=1 sekunde=027 schritte=120 lebend=9 gegner=b7aabd0e80528582 zustand=ca3e61c17c123167 ereignisse=de8e5ab55b6abac6 eingaben=829695933d9c395a
+gegnerart=PRISM szene=1 sekunde=028 schritte=120 lebend=9 gegner=b395f850bdd86642 zustand=82d5f6aa2f559c57 ereignisse=38d6491ffa1609e4 eingaben=ca537e6ef6a83165
+gegnerart=PRISM szene=1 sekunde=029 schritte=120 lebend=9 gegner=d1681cea60ed4e0d zustand=251bc8e92de67129 ereignisse=d3b1b54d6ac3e154 eingaben=7d74ddd006f4593d
+gegnerart=PRISM szene=1 sekunde=030 schritte=120 lebend=9 gegner=68b075bccee784ea zustand=8089b3559d5ae49e ereignisse=32f3116d7dbc110a eingaben=1777c05824325640
+gegnerart=PRISM szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=18 abschuesse=18 tauchzeit=29.999999999998938 stufe=20 leben=3715.724694652863 aufgetreten=9 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=LANCER szene=1 ordnung=19 dauer=30s
+gegnerart=LANCER szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=12 abzweig=1 weg=0,0,0,0,0,0,0,0,0,0,0,0,1 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=LANCER szene=1 raum: zyklus=0 raum=12 abzweig=1 art=ELITE eingangshash=deb5673b0b3ba50a
+gegnerart=LANCER szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=d27c69c7a9e3b3e5 ereignisse=30ff3b3d3d7b1f01 eingaben=deb3b7bde796fd38
+gegnerart=LANCER szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f6011c334b0bbb10 ereignisse=cab90f9a54de3862 eingaben=9ad5045de2c18c64
+gegnerart=LANCER szene=1 sekunde=003 schritte=120 lebend=5 gegner=8ec854fb114ec0bb zustand=6db7cd394731a546 ereignisse=8b12a0ff9d659743 eingaben=d7bf2ade806e2f13
+gegnerart=LANCER szene=1 sekunde=004 schritte=120 lebend=5 gegner=27d655e6083b1127 zustand=1a9e5e4aba7350d3 ereignisse=0beb73c3bc278cb5 eingaben=ca0a1b44321a5213
+gegnerart=LANCER szene=1 sekunde=005 schritte=120 lebend=5 gegner=da7436a7f09e69cd zustand=c16d7dafabc92e4b ereignisse=df9f66caf561f6ca eingaben=e15be4f64da01fdd
+gegnerart=LANCER szene=1 sekunde=006 schritte=120 lebend=5 gegner=abffbf15038da5bc zustand=301a53b0094a83f6 ereignisse=ea9509ae69a4b290 eingaben=8ff66a5bb8a23f43
+gegnerart=LANCER szene=1 sekunde=007 schritte=120 lebend=5 gegner=511a160714942be0 zustand=bec56a152dc1d542 ereignisse=dd7b611381327c23 eingaben=5541d4bc21840068
+gegnerart=LANCER szene=1 sekunde=008 schritte=120 lebend=5 gegner=6119e2b07791877f zustand=273e734696530c37 ereignisse=6f2959b0846593cc eingaben=31a7760273cb3aab
+gegnerart=LANCER szene=1 sekunde=009 schritte=120 lebend=5 gegner=70d880a2c7582fcc zustand=c66f04a7fb3c2e95 ereignisse=ceefb96b2cfca82c eingaben=027bfecf91c25b50
+gegnerart=LANCER szene=1 sekunde=010 schritte=120 lebend=5 gegner=116f5bc7f91fc2d2 zustand=68f03826688081b8 ereignisse=ffd9eb44918e8c06 eingaben=fa166ec893490692
+gegnerart=LANCER szene=1 sekunde=011 schritte=120 lebend=5 gegner=872b0d99046c6c38 zustand=d8af2bd4540baa34 ereignisse=d6d0617f91b6d49b eingaben=3a36e960d5692f63
+gegnerart=LANCER szene=1 sekunde=012 schritte=120 lebend=5 gegner=49db880237adcc30 zustand=cb47210bfe8b9de8 ereignisse=0dbb50238f22abe8 eingaben=f3eb4651dedf5e2b
+gegnerart=LANCER szene=1 sekunde=013 schritte=120 lebend=5 gegner=e80157f4f98e613c zustand=a02f88cbf55c14fc ereignisse=79b6318e480afe68 eingaben=8ac6fce308554ea4
+gegnerart=LANCER szene=1 sekunde=014 schritte=120 lebend=5 gegner=b961a7a76f67f88a zustand=cc2d128294cbd49a ereignisse=b7e1ddb852eb570e eingaben=54ae303d7bd14632
+gegnerart=LANCER szene=1 sekunde=015 schritte=120 lebend=5 gegner=944357554adf7498 zustand=de8a88dd770910f6 ereignisse=4fb57fd882fdb939 eingaben=95cce5c688718433
+gegnerart=LANCER szene=1 sekunde=016 schritte=120 lebend=5 gegner=2f7a0b3de7aef0d1 zustand=346fef4f1ffd7e41 ereignisse=33324bf037858d4c eingaben=09cf72375e792370
+gegnerart=LANCER szene=1 sekunde=017 schritte=120 lebend=5 gegner=93d42fe848b22e78 zustand=11f0f7ff78d54633 ereignisse=86657dbde7d959aa eingaben=5c2d25a16ef95ff5
+gegnerart=LANCER szene=1 sekunde=018 schritte=120 lebend=5 gegner=608b85f65b823d9a zustand=e00a5d87299f535f ereignisse=fe25d13c2ea91628 eingaben=ea97ccb0002eb217
+gegnerart=LANCER szene=1 sekunde=019 schritte=120 lebend=5 gegner=efc07cb7fd3a6774 zustand=be73b6c23d74d301 ereignisse=8cd40196f2580a6f eingaben=40835fe13c102603
+gegnerart=LANCER szene=1 sekunde=020 schritte=120 lebend=5 gegner=1060abc09af76af0 zustand=44e3a5142e0b7808 ereignisse=729ecd783862e44a eingaben=e78dfc84501c1a5d
+gegnerart=LANCER szene=1 sekunde=021 schritte=120 lebend=4 gegner=a4c525e193ab7bc6 zustand=7a2ef00bceee1da8 ereignisse=8969ce26823dff0d eingaben=b48593f662d3a29d
+gegnerart=LANCER szene=1 sekunde=022 schritte=120 lebend=4 gegner=4022844308e721bb zustand=bbe9447934711da7 ereignisse=bd1e3030ed69bbc0 eingaben=4cc4a07873ccd09e
+gegnerart=LANCER szene=1 sekunde=023 schritte=120 lebend=4 gegner=33e2ae5ed6b6d71b zustand=b21b45a71f258e71 ereignisse=b536f7fd1448c584 eingaben=249ec3cdc6b8c730
+gegnerart=LANCER szene=1 sekunde=024 schritte=120 lebend=4 gegner=4b8bc33b7cf01ffd zustand=564dda4e24736c04 ereignisse=1fd9601151a0757a eingaben=4828d2ec3a1cc3d9
+gegnerart=LANCER szene=1 sekunde=025 schritte=120 lebend=4 gegner=65c644d15babcb9e zustand=7c4a80d9ccbe5455 ereignisse=c938e1b6fcf10445 eingaben=43047a8c0bdd6e21
+gegnerart=LANCER szene=1 sekunde=026 schritte=120 lebend=4 gegner=c70f1fbb0a43d933 zustand=89aaed781a1734d3 ereignisse=e25ef749a60c5f08 eingaben=a2a037b0715cc152
+gegnerart=LANCER szene=1 sekunde=027 schritte=120 lebend=3 gegner=6d8de1774683dccd zustand=41510c7bec1b3cbe ereignisse=b1379f8187b8ce3e eingaben=59ecd5ce73e16605
+gegnerart=LANCER szene=1 sekunde=028 schritte=120 lebend=3 gegner=8cba7802c5eb7312 zustand=5d45d8b5122413a6 ereignisse=11def3841796d3d6 eingaben=7c47f7ecb88cf2db
+gegnerart=LANCER szene=1 sekunde=029 schritte=120 lebend=3 gegner=3f01e6d86b003135 zustand=e1df23061e668468 ereignisse=a0ecdbd1ecfc8f37 eingaben=752775d52ac83619
+gegnerart=LANCER szene=1 sekunde=030 schritte=120 lebend=3 gegner=fb57d3396c35a77c zustand=1a1c91a463ea72a0 ereignisse=088c269ce6af38f9 eingaben=09cc5aee1ab7e39b
+gegnerart=LANCER szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=12 abschuesse=29 tauchzeit=29.999999999998938 stufe=20 leben=3850.705429383125 aufgetreten=5 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=CRAB szene=1 ordnung=20 dauer=30s
+gegnerart=CRAB szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=14 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=CRAB szene=1 raum: zyklus=0 raum=14 abzweig=0 art=COMBAT eingangshash=0f9e333cfb02682f
+gegnerart=CRAB szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=6f28ca607b98a865 ereignisse=33eb1a6145b57f8b eingaben=4c571ee82002beb4
+gegnerart=CRAB szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=00f8d923278a6866 ereignisse=f112c3bd45517140 eingaben=a514fceb13f2f1ea
+gegnerart=CRAB szene=1 sekunde=003 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1814fe5e5ff6e48d ereignisse=a902a66aa4a0717e eingaben=302123e85d4d4e8e
+gegnerart=CRAB szene=1 sekunde=004 schritte=120 lebend=2 gegner=99007c4eea4ae847 zustand=27ee861816c04211 ereignisse=386e5da1db56baac eingaben=f8e698ca02b0febf
+gegnerart=CRAB szene=1 sekunde=005 schritte=120 lebend=2 gegner=2447408c0c9876e7 zustand=c72a71b0d4abd37b ereignisse=0130d845c25d0de4 eingaben=e7eb4d5e3109a1cd
+gegnerart=CRAB szene=1 sekunde=006 schritte=120 lebend=2 gegner=8c3632304ff6a688 zustand=310bb3c443496739 ereignisse=7af50488e65e47b9 eingaben=ae2dfd4802c8cd22
+gegnerart=CRAB szene=1 sekunde=007 schritte=120 lebend=2 gegner=8b1414b78df297c9 zustand=6481a52b2b928180 ereignisse=2693672c5bc82bce eingaben=586ecb9c42bff231
+gegnerart=CRAB szene=1 sekunde=008 schritte=120 lebend=2 gegner=4fbab9f243e1cc75 zustand=d4524f260957bfa0 ereignisse=ffda95e2d252d84e eingaben=1911a07b225b251a
+gegnerart=CRAB szene=1 sekunde=009 schritte=120 lebend=2 gegner=bdeb8c8462b41791 zustand=40f0875999ae7a7d ereignisse=2d225dd9de74887c eingaben=dde88b97b8bd6cca
+gegnerart=CRAB szene=1 sekunde=010 schritte=120 lebend=2 gegner=c6dcbeef26cb2812 zustand=7d7a36e7d38cfb4c ereignisse=ab66b2c35a773c98 eingaben=0a77624f715a1e9f
+gegnerart=CRAB szene=1 sekunde=011 schritte=120 lebend=2 gegner=1b3362c1885486d0 zustand=b16507c1ed444787 ereignisse=c728cffe19aac682 eingaben=e9bc6a20e5f36b41
+gegnerart=CRAB szene=1 sekunde=012 schritte=120 lebend=2 gegner=5fbddc8b075bcc9a zustand=b290179d8011e344 ereignisse=5f4145d1da232129 eingaben=9cf6f40b8b1d8ca5
+gegnerart=CRAB szene=1 sekunde=013 schritte=120 lebend=2 gegner=9ed8026b77cb30aa zustand=c21f310ed0b04d78 ereignisse=ca38c999e9257512 eingaben=1b241e1f475a1043
+gegnerart=CRAB szene=1 sekunde=014 schritte=120 lebend=4 gegner=ad67ecc04ab98d44 zustand=b8b128e697289998 ereignisse=ded2b23be0c1ae8b eingaben=44815f184a03305f
+gegnerart=CRAB szene=1 sekunde=015 schritte=120 lebend=4 gegner=06cf8eaf719fad11 zustand=b17a7f93de96ecce ereignisse=1f23b1efdd73e1e4 eingaben=e243c5cbcadbc8f5
+gegnerart=CRAB szene=1 sekunde=016 schritte=120 lebend=4 gegner=6777c605d00505c7 zustand=e9b764f39c079478 ereignisse=3669de8f45150e29 eingaben=44f2135cd53f56b7
+gegnerart=CRAB szene=1 sekunde=017 schritte=120 lebend=4 gegner=ef2d6a79917ec7ac zustand=1513be11985efe50 ereignisse=8d3fb2501eda2645 eingaben=7a81bf1939d9da79
+gegnerart=CRAB szene=1 sekunde=018 schritte=120 lebend=4 gegner=84423bac667fe2fc zustand=1f09a38334cb44dd ereignisse=f9cbe83828a7acff eingaben=1e015e9d9c676b1a
+gegnerart=CRAB szene=1 sekunde=019 schritte=120 lebend=4 gegner=fc93d8021a26852d zustand=e3c9a83e890eb594 ereignisse=2693dbd97b7b67dc eingaben=d5073809aeaf085f
+gegnerart=CRAB szene=1 sekunde=020 schritte=120 lebend=4 gegner=61b68cfe4ace2514 zustand=a1b7f352ac1006e3 ereignisse=c78e98ad586ea9d7 eingaben=834355351b214d81
+gegnerart=CRAB szene=1 sekunde=021 schritte=120 lebend=3 gegner=e827ed0595867e9e zustand=0004eb1b4e204339 ereignisse=ec51871fb2535801 eingaben=fbf8688453f9e4b4
+gegnerart=CRAB szene=1 sekunde=022 schritte=120 lebend=3 gegner=fb4cb5a2bc7582b9 zustand=74797c4f1146e7d2 ereignisse=a0c297aea47c4caa eingaben=a313e5cf350271fa
+gegnerart=CRAB szene=1 sekunde=023 schritte=120 lebend=3 gegner=a359c9bfa5cfdf18 zustand=08a3d5ce09145c86 ereignisse=d27f0d73651c16be eingaben=db45ef21693c0ca3
+gegnerart=CRAB szene=1 sekunde=024 schritte=120 lebend=5 gegner=2d5fc17f4c519516 zustand=9c5338e63a6f4d0a ereignisse=654c911d2c577769 eingaben=543c19bd077e473e
+gegnerart=CRAB szene=1 sekunde=025 schritte=120 lebend=5 gegner=cda3181821e803fb zustand=68aa84363e717377 ereignisse=f322f25e12dfcb0d eingaben=f7f7968d4d10abe0
+gegnerart=CRAB szene=1 sekunde=026 schritte=120 lebend=5 gegner=cfa3c938323797c6 zustand=4e2230fdeb6c7834 ereignisse=7c9d38df4f6c75ca eingaben=ec32b0537ff572b9
+gegnerart=CRAB szene=1 sekunde=027 schritte=120 lebend=4 gegner=a77a2384601f4757 zustand=4e1e6261faec1dae ereignisse=c68f494fb97079e7 eingaben=72f07b8b6222b929
+gegnerart=CRAB szene=1 sekunde=028 schritte=120 lebend=4 gegner=72a47fc65029e8d6 zustand=1f9b6e28e410073f ereignisse=18d5b5dfb390a0ce eingaben=e4afe31a025cad21
+gegnerart=CRAB szene=1 sekunde=029 schritte=120 lebend=4 gegner=f3584fbb3f0445c3 zustand=50c7c14f7c65bd58 ereignisse=0a856b9249f18349 eingaben=1b75fb73b282998a
+gegnerart=CRAB szene=1 sekunde=030 schritte=120 lebend=6 gegner=6a17df9e4be7f59c zustand=a95f03ec2d4ed16a ereignisse=0a2771f430779047 eingaben=f7805401292556ca
+gegnerart=CRAB szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=14 abschuesse=33 tauchzeit=29.999999999998938 stufe=20 leben=3866.6549398760903 aufgetreten=8 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=HIVE szene=1 ordnung=21 dauer=30s
+gegnerart=HIVE szene=1 eingang: startwert=4242 zyklus=1 druckstufe=0 raum=18 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=50 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=HIVE szene=1 raum: zyklus=1 raum=18 abzweig=0 art=COMBAT eingangshash=4b1ccff3d20eb243
+gegnerart=HIVE szene=1 sekunde=001 schritte=120 lebend=4 gegner=8c8a2acfee3d922f zustand=8fbf3471b1dcb363 ereignisse=9f9f2c9b873db31a eingaben=b333eb5426290d1d
+gegnerart=HIVE szene=1 sekunde=002 schritte=120 lebend=4 gegner=4e5b922d682fd7bb zustand=619ae53e74979c70 ereignisse=3db665ee21f74bda eingaben=7fa4b5445271b4eb
+gegnerart=HIVE szene=1 sekunde=003 schritte=120 lebend=4 gegner=6ec7bafee4549cdb zustand=34da63cad06d3205 ereignisse=3cf1b6c6f6c5716f eingaben=782d3ee3f6811241
+gegnerart=HIVE szene=1 sekunde=004 schritte=120 lebend=4 gegner=97fbfc4be2415281 zustand=e2efd5e7b5c67ec8 ereignisse=76bf86c95998d530 eingaben=e31139160b912124
+gegnerart=HIVE szene=1 sekunde=005 schritte=120 lebend=4 gegner=8d7b3e90ea26adf6 zustand=80e414bab60d2d19 ereignisse=6f7b8b402671cc2f eingaben=0f885c4f5540a50e
+gegnerart=HIVE szene=1 sekunde=006 schritte=120 lebend=4 gegner=0f645530e85d1362 zustand=3a4012cdd2ca85b0 ereignisse=042ee00341cd3653 eingaben=4826a20598f5195e
+gegnerart=HIVE szene=1 sekunde=007 schritte=120 lebend=4 gegner=2281fa20edca7913 zustand=eec7baa4030eaa1b ereignisse=ca2e35b35eb837bf eingaben=a4f7beedaa7d8c2c
+gegnerart=HIVE szene=1 sekunde=008 schritte=120 lebend=4 gegner=4252c261c8e8f364 zustand=8d429d597626215c ereignisse=50328eea23976f27 eingaben=d975defcc4607852
+gegnerart=HIVE szene=1 sekunde=009 schritte=120 lebend=4 gegner=47e89f8c3a1150d7 zustand=64826c76a1c16c4a ereignisse=6b4dca5cd1b01100 eingaben=58d31a94d143de41
+gegnerart=HIVE szene=1 sekunde=010 schritte=120 lebend=4 gegner=404d1e78941529b5 zustand=d6de75264c4ed307 ereignisse=89ab4e152501ea56 eingaben=b19670a25648cbd7
+gegnerart=HIVE szene=1 sekunde=011 schritte=120 lebend=4 gegner=7c827750b9802350 zustand=92735fc215af4958 ereignisse=34b56af828ff3ecf eingaben=552bf5c5085c5a3f
+gegnerart=HIVE szene=1 sekunde=012 schritte=120 lebend=4 gegner=541359cf599f0b2b zustand=5f61821cee4f18f7 ereignisse=5b89bfefc2d7a29b eingaben=207cffcff91f9b9f
+gegnerart=HIVE szene=1 sekunde=013 schritte=120 lebend=4 gegner=f4140418d7452b5c zustand=d591d7ab896d1e04 ereignisse=1fef3434624b1ab9 eingaben=22a813a1f225f8d7
+gegnerart=HIVE szene=1 sekunde=014 schritte=120 lebend=4 gegner=c06fad99651087e0 zustand=560484ba088500e3 ereignisse=463334cd1b48274a eingaben=6219fc8010c1ca66
+gegnerart=HIVE szene=1 sekunde=015 schritte=120 lebend=4 gegner=eaaabab5d41c1aa0 zustand=98c39d90d60fafb1 ereignisse=d2a095252e468f13 eingaben=45eaeb6d0b4b8b49
+gegnerart=HIVE szene=1 sekunde=016 schritte=120 lebend=4 gegner=8bfd406cbdc0f247 zustand=93ba82d994e627bc ereignisse=a6f2152d24797828 eingaben=d0b8162e3ad74a55
+gegnerart=HIVE szene=1 sekunde=017 schritte=120 lebend=4 gegner=323a343d6edd5fc3 zustand=63aebcb043d47851 ereignisse=6ea4447562581f17 eingaben=dc8c858cd9a3c6f6
+gegnerart=HIVE szene=1 sekunde=018 schritte=120 lebend=4 gegner=7704c35434593ed7 zustand=5de484760eb774f8 ereignisse=41eebe9264cb48a2 eingaben=096111ce6c31c385
+gegnerart=HIVE szene=1 sekunde=019 schritte=120 lebend=4 gegner=c0deaf04993d8326 zustand=bcfd8c3718d3205d ereignisse=bacaf882918a1e56 eingaben=b66634ca2a51ad0a
+gegnerart=HIVE szene=1 sekunde=020 schritte=120 lebend=4 gegner=bbc12330b9023a7d zustand=06f58d83b0d6ae29 ereignisse=f02f7fadc517f518 eingaben=d1b21cab22ee3172
+gegnerart=HIVE szene=1 sekunde=021 schritte=120 lebend=4 gegner=c3558c00e97c2f41 zustand=176c6ae24d598c52 ereignisse=de518bccd967f747 eingaben=bf7bc9d0c31108e9
+gegnerart=HIVE szene=1 sekunde=022 schritte=120 lebend=4 gegner=f6e5d7ba1e6586fb zustand=e35c35041c956077 ereignisse=449aa141ebd4a774 eingaben=1a52827e4d2eb840
+gegnerart=HIVE szene=1 sekunde=023 schritte=120 lebend=4 gegner=385fcdf980961b85 zustand=e816016423ddf3e0 ereignisse=9cb3f4879964d41a eingaben=1c545c95585a3c76
+gegnerart=HIVE szene=1 sekunde=024 schritte=120 lebend=4 gegner=e0c4059cf2dd02c2 zustand=caebe98857a7843d ereignisse=d09bd7374b12a051 eingaben=ec8ca5362fd36f45
+gegnerart=HIVE szene=1 sekunde=025 schritte=120 lebend=4 gegner=aa33543735de43d6 zustand=19512db2dcb0482f ereignisse=61c4131f5e8dcc84 eingaben=d5d5ef1b5e0096e5
+gegnerart=HIVE szene=1 sekunde=026 schritte=120 lebend=4 gegner=e5c790fdd6d75e8e zustand=5731a3fa55f6afa5 ereignisse=2437121f1e62e08f eingaben=fdad3664f4cb460e
+gegnerart=HIVE szene=1 sekunde=027 schritte=120 lebend=4 gegner=39f9ef57c11ee8f8 zustand=77b0e3dcc712d59a ereignisse=3eb7163b1b42cc23 eingaben=afb6459f8e3da8d6
+gegnerart=HIVE szene=1 sekunde=028 schritte=120 lebend=4 gegner=4d800f0caf97bad9 zustand=5a2fe21fde374629 ereignisse=bf03e9782763a1c7 eingaben=bf1e2ed0b5c7f830
+gegnerart=HIVE szene=1 sekunde=029 schritte=120 lebend=4 gegner=17ae19113ad12705 zustand=fff740b6f1c1764e ereignisse=832d53ba12b96a51 eingaben=bfdf5b1041cc327d
+gegnerart=HIVE szene=1 sekunde=030 schritte=120 lebend=4 gegner=2b4c3270e7bdc2b3 zustand=250c3aa99dc02969 ereignisse=3f1c5212fc4624c9 eingaben=1cf67e8cfd40b8e0
+gegnerart=HIVE szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=1 raum=18 abschuesse=0 tauchzeit=29.999999999998938 stufe=50 leben=2817.4215394772355 aufgetreten=4 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=HIVE szene=2 ordnung=21 dauer=30s
+gegnerart=HIVE szene=2 eingang: startwert=4242 zyklus=0 druckstufe=1 raum=8 abzweig=0 weg=0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=HIVE szene=2 raum: zyklus=0 raum=08 abzweig=0 art=COMBAT eingangshash=8cadbe515ee36ada
+gegnerart=HIVE szene=2 sekunde=001 schritte=120 lebend=2 gegner=18a8b3c9a4354f10 zustand=7cc10ece868670ed ereignisse=9ab4eeae77d965ec eingaben=deb3b7bde796fd38
+gegnerart=HIVE szene=2 sekunde=002 schritte=120 lebend=2 gegner=3d14b9322e178fbe zustand=eeffaa2939b3cfec ereignisse=5c78f84b861d7c37 eingaben=278bde18b7ba9341
+gegnerart=HIVE szene=2 sekunde=003 schritte=120 lebend=2 gegner=d4eb83602bdb933d zustand=1b0a82332523309c ereignisse=ee4de190dfac43bc eingaben=aaedfc609ce0e5dc
+gegnerart=HIVE szene=2 sekunde=004 schritte=120 lebend=2 gegner=cc3dbd72399c5635 zustand=81174e510adb1b39 ereignisse=62186e13f934e975 eingaben=6d2cf2a279dfd5b7
+gegnerart=HIVE szene=2 sekunde=005 schritte=120 lebend=2 gegner=38c1fd418321bb94 zustand=46c022426135bc2e ereignisse=be386638b34f8ba9 eingaben=8af132e394ff370e
+gegnerart=HIVE szene=2 sekunde=006 schritte=120 lebend=2 gegner=61cfddc709c09ffd zustand=f01b33cdbc45866e ereignisse=24fc5e7a459d849c eingaben=ddc0abedf0410343
+gegnerart=HIVE szene=2 sekunde=007 schritte=120 lebend=2 gegner=48db3c7af54e1f9b zustand=8949286fcaa5dfa9 ereignisse=7572c6be03a48696 eingaben=51d4942e8cbde63d
+gegnerart=HIVE szene=2 sekunde=008 schritte=120 lebend=2 gegner=56c5de10300f5cc4 zustand=a40189a10476a220 ereignisse=262d3d6946506413 eingaben=690c527bae1d1e3c
+gegnerart=HIVE szene=2 sekunde=009 schritte=120 lebend=2 gegner=9611993e6dee3330 zustand=0f68ad3813857777 ereignisse=38f47f48702429af eingaben=087e7c9c0c597d66
+gegnerart=HIVE szene=2 sekunde=010 schritte=120 lebend=2 gegner=a7a502b7ac28b7de zustand=e6c0235b5f7c9906 ereignisse=777fa341452738c0 eingaben=2ae5062cbfdbf17c
+gegnerart=HIVE szene=2 sekunde=011 schritte=120 lebend=2 gegner=a9855650472838fb zustand=dc31a7cc601ebf94 ereignisse=586afd7a843bf759 eingaben=a71398090de5bfcf
+gegnerart=HIVE szene=2 sekunde=012 schritte=120 lebend=2 gegner=f77efa8cbe8f0019 zustand=8f22507a6236b13c ereignisse=df215d14799c249e eingaben=883ae8d2bbcaec85
+gegnerart=HIVE szene=2 sekunde=013 schritte=120 lebend=2 gegner=c3a2a9e603ef9ec2 zustand=18d9f3be879d23ae ereignisse=6d2cdf39de45ca8e eingaben=6cd5d6f0c927c331
+gegnerart=HIVE szene=2 sekunde=014 schritte=120 lebend=2 gegner=d9ea906f0f42a7d0 zustand=0e2f692a7afe37b5 ereignisse=c14e12e7e7cbd1cc eingaben=21022f27beabf5ec
+gegnerart=HIVE szene=2 sekunde=015 schritte=120 lebend=2 gegner=579737b9748f4810 zustand=3be9eb66656ed0e6 ereignisse=195a5cf5f845f065 eingaben=8545d089c2ba8a47
+gegnerart=HIVE szene=2 sekunde=016 schritte=120 lebend=2 gegner=54e7b84e37c25107 zustand=0ba4f529b17f402d ereignisse=8c2e5ab3a576784b eingaben=3cb0dbef7c20a961
+gegnerart=HIVE szene=2 sekunde=017 schritte=120 lebend=2 gegner=465538b5eed672be zustand=32a79260b8700884 ereignisse=93dd96680f0808f2 eingaben=424b8153afb25aa0
+gegnerart=HIVE szene=2 sekunde=018 schritte=120 lebend=2 gegner=62bce49a782f0a14 zustand=7756dd2d374ca3a5 ereignisse=8cc638ed56689135 eingaben=36b26c3f3b4cf11d
+gegnerart=HIVE szene=2 sekunde=019 schritte=120 lebend=2 gegner=14946f7bb49cbdd8 zustand=e462a68d22201ffb ereignisse=a457e61aa87c47ef eingaben=eac32593b05876fa
+gegnerart=HIVE szene=2 sekunde=020 schritte=120 lebend=1 gegner=ada85eaa6587749d zustand=c372118a60e71453 ereignisse=5b6d2465020a3114 eingaben=6d32a9120e71c1c7
+gegnerart=HIVE szene=2 sekunde=021 schritte=120 lebend=1 gegner=ce3eb00f42f5e5d5 zustand=d3152946b348eddb ereignisse=55232f8ad59c717a eingaben=52cab20abb3422ee
+gegnerart=HIVE szene=2 sekunde=022 schritte=120 lebend=1 gegner=ed9730ad0ae05ab4 zustand=53bb77833ce1411b ereignisse=c00dbc157b1c199b eingaben=0c2c44aafcbfa08f
+gegnerart=HIVE szene=2 sekunde=023 schritte=120 lebend=1 gegner=5cb5bfcfae6a7b15 zustand=bf3d956bea119bbb ereignisse=44ec01f049fe0e0e eingaben=7359c519a71fadfa
+gegnerart=HIVE szene=2 sekunde=024 schritte=120 lebend=1 gegner=bda2ecb56a2fd88e zustand=27de5a08b71925cc ereignisse=5326d7b7f84c9bd9 eingaben=2b22e75c7766ee15
+gegnerart=HIVE szene=2 sekunde=025 schritte=120 lebend=1 gegner=092a13f25fc1c10a zustand=05805d98894a6023 ereignisse=115aaad5ae5d5717 eingaben=1a1b413a04d0cc5e
+gegnerart=HIVE szene=2 sekunde=026 schritte=120 lebend=1 gegner=02e7845ec2e7df50 zustand=a4770269261b5159 ereignisse=fcef527b493820b9 eingaben=e5b973eb013958f1
+gegnerart=HIVE szene=2 sekunde=027 schritte=120 lebend=1 gegner=2696622129033e97 zustand=0ccf359ef10a9072 ereignisse=b4c5ea67292bce05 eingaben=ffe019d9680acffc
+gegnerart=HIVE szene=2 sekunde=028 schritte=120 lebend=1 gegner=ce96a884ae57f98f zustand=a8c553bd22b2bbf9 ereignisse=0176b85363bed38d eingaben=6f2630176c9c26be
+gegnerart=HIVE szene=2 sekunde=029 schritte=120 lebend=1 gegner=a22598fcd0fab091 zustand=860579db86a90f87 ereignisse=14ba249acec3ea8f eingaben=7829380459984bc0
+gegnerart=HIVE szene=2 sekunde=030 schritte=120 lebend=1 gegner=ed424f2c3c3a6ddd zustand=978ab6fef2c92f85 ereignisse=529a3e15e1a5d99c eingaben=ac9bdbd3988a8d4c
+gegnerart=HIVE szene=2 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=08 abschuesse=21 tauchzeit=29.999999999998938 stufe=20 leben=3921.668583150289 aufgetreten=2 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER,STUNNED
+gegnerart=EGG szene=1 ordnung=22 dauer=30s
+gegnerart=EGG szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=16 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=EGG szene=1 raum: zyklus=0 raum=16 abzweig=0 art=BOSS eingangshash=15b10b3e3685c779
+gegnerart=EGG szene=1 sekunde=001 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=b53f218627eb995f ereignisse=71bee92dad92843e eingaben=b333eb5426290d1d
+gegnerart=EGG szene=1 sekunde=002 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=8752c1a665040c4e ereignisse=476ef2b61ebe00ed eingaben=9e04d50063d4b122
+gegnerart=EGG szene=1 sekunde=003 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4deff020ab0c749a ereignisse=74dee334bea51284 eingaben=722ff8cb1f3a23d5
+gegnerart=EGG szene=1 sekunde=004 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=9250deeb63af0136 ereignisse=8936c13b9d15220b eingaben=fc3d6832bee6b59a
+gegnerart=EGG szene=1 sekunde=005 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=1cd93d862af29103 ereignisse=ed21c23ea376fe58 eingaben=f562d2b039aaa115
+gegnerart=EGG szene=1 sekunde=006 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=91f607a19159334a ereignisse=af499ee324465154 eingaben=06e949b241e0622f
+gegnerart=EGG szene=1 sekunde=007 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=c3e175e3da425c70 ereignisse=4c142440df665fff eingaben=e98583c5962afdef
+gegnerart=EGG szene=1 sekunde=008 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=8a54fcf834b46abf ereignisse=ba0744388311d418 eingaben=845783f80c594e17
+gegnerart=EGG szene=1 sekunde=009 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=f38cea8be81f494a ereignisse=2de5b5d7cc00d8e1 eingaben=53b3a61f6cdb4c55
+gegnerart=EGG szene=1 sekunde=010 schritte=120 lebend=3 gegner=789ff0fad8166d4c zustand=11be9a956e3e3b75 ereignisse=6e5bb4d8a2c2a10c eingaben=830a7cc8e2982b0d
+gegnerart=EGG szene=1 sekunde=011 schritte=120 lebend=3 gegner=7bf928a07d208cf6 zustand=9f3416d373d4141c ereignisse=00d6177c3b478b24 eingaben=dde88b97b8bd6cca
+gegnerart=EGG szene=1 sekunde=012 schritte=120 lebend=3 gegner=31a4584d617f3a65 zustand=acabe51d380ac3be ereignisse=1232f370c9d01e98 eingaben=52fb95234e3e6415
+gegnerart=EGG szene=1 sekunde=013 schritte=120 lebend=0 gegner=a0cb60aca37ca4cf zustand=f9f8ae3af00bde9b ereignisse=b0ca2945e4fde543 eingaben=26703ce75f8f865f
+gegnerart=EGG szene=1 sekunde=014 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4df76dfb965a51ce ereignisse=df2c29203c4486e2 eingaben=b79e700c3aeb63c5
+gegnerart=EGG szene=1 sekunde=015 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=bba045e5ae45dc55 ereignisse=582f9e1ceaeb51d3 eingaben=1dc40363252d6c69
+gegnerart=EGG szene=1 sekunde=016 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=36a36a6cc5ac6e99 ereignisse=0e3ab93f095d82a3 eingaben=0a6cf8751e684b89
+gegnerart=EGG szene=1 sekunde=017 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=9cf0abc5ea158abf ereignisse=c48eadda73154fec eingaben=b98a2cd97e3fb475
+gegnerart=EGG szene=1 sekunde=018 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4c74353f91d2098b ereignisse=b40bafa9f9ebe3aa eingaben=cf2384af6f6c88b6
+gegnerart=EGG szene=1 sekunde=019 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=50f0112ce8bad974 ereignisse=7003f20aa00971c5 eingaben=df8470e42e8421c4
+gegnerart=EGG szene=1 sekunde=020 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=b328a7a821ae9673 ereignisse=5a64e2a3155a1e18 eingaben=c82321ffe485f130
+gegnerart=EGG szene=1 sekunde=021 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=4a5af5a5edc7c05c ereignisse=c39953354b3016ff eingaben=a4935f36c99aae67
+gegnerart=EGG szene=1 sekunde=022 schritte=120 lebend=3 gegner=abf5598b933d0fd2 zustand=5131839152cb76f8 ereignisse=4a389e3428a442a0 eingaben=d45a0e9fe9d548ee
+gegnerart=EGG szene=1 sekunde=023 schritte=120 lebend=3 gegner=27dda90124c8dafb zustand=5e45d4b0c81b7e63 ereignisse=a95cf31e19b97ccb eingaben=060efa5c6190d781
+gegnerart=EGG szene=1 sekunde=024 schritte=120 lebend=3 gegner=8300a0bffaaecc22 zustand=3ef15196c2945d50 ereignisse=24f4d92b94cc3cec eingaben=740e73d7e66a9ceb
+gegnerart=EGG szene=1 sekunde=025 schritte=120 lebend=0 gegner=93b4a8029accc5fd zustand=5d0eb53e2064ef4a ereignisse=1f97ed9f91265828 eingaben=fb36a35411c606b0
+gegnerart=EGG szene=1 sekunde=026 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=888be675fe630e27 ereignisse=21c2ffb8f6cd9fa5 eingaben=a02b70fbf55baa9a
+gegnerart=EGG szene=1 sekunde=027 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=597030d3fc1d01f2 ereignisse=c35447901dca45a8 eingaben=2cc53ef2e0585236
+gegnerart=EGG szene=1 sekunde=028 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=50180dff1f658ed2 ereignisse=683d52b4d829e48a eingaben=6cdd1a7777e4a94f
+gegnerart=EGG szene=1 sekunde=029 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=b3ff3a189bf23441 ereignisse=d314d404fc010e02 eingaben=eb343d144c67400b
+gegnerart=EGG szene=1 sekunde=030 schritte=120 lebend=0 gegner=32cb6187afc448e1 zustand=ca86d8a847782c8e ereignisse=07158a6b2e25c56e eingaben=9a8725f522052e08
+gegnerart=EGG szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=16 abschuesse=31 tauchzeit=29.999999999998938 stufe=20 leben=3893.7182443909137 aufgetreten=6 zustaende=SPAWNING
+gegnerart=WARDEN szene=1 ordnung=23 dauer=30s
+gegnerart=WARDEN szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=4 abzweig=0 weg=0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=WARDEN szene=1 raum: zyklus=0 raum=04 abzweig=0 art=BOSS eingangshash=5ddbc5b1239383c1
+gegnerart=WARDEN szene=1 sekunde=001 schritte=120 lebend=1 gegner=81c6fe6fdbdc16c9 zustand=8ff9d94bf023443f ereignisse=c011a3cea1a29049 eingaben=b333eb5426290d1d
+gegnerart=WARDEN szene=1 sekunde=002 schritte=120 lebend=1 gegner=3efc4108c55184e5 zustand=6095bddd60efbb98 ereignisse=81f045cb164d807a eingaben=058e2db936bd18b6
+gegnerart=WARDEN szene=1 sekunde=003 schritte=120 lebend=1 gegner=e22f94ef79f0fcf8 zustand=1c5ec7fb53d4d13b ereignisse=865cd74816ac89e4 eingaben=6b7087df5b972a55
+gegnerart=WARDEN szene=1 sekunde=004 schritte=120 lebend=1 gegner=e532a4fbf8e8edfc zustand=5e2318a224aee513 ereignisse=94033cd1f3b1365e eingaben=90a9027f4139d097
+gegnerart=WARDEN szene=1 sekunde=005 schritte=120 lebend=1 gegner=99f50e1b7df7e729 zustand=e326b1e5e878d39d ereignisse=c6f25013c846c7bf eingaben=bf0b027b15c44aeb
+gegnerart=WARDEN szene=1 sekunde=006 schritte=120 lebend=1 gegner=8f1b086c725cb5de zustand=2163e2cea4c30cb4 ereignisse=81f045cb164d807a eingaben=95cce5c688718433
+gegnerart=WARDEN szene=1 sekunde=007 schritte=120 lebend=1 gegner=5df1e93d9205d1ed zustand=9472c25883851f5c ereignisse=cbf29ce484222325 eingaben=83f05b967c9ca3e0
+gegnerart=WARDEN szene=1 sekunde=008 schritte=120 lebend=1 gegner=bcac9da9f915a053 zustand=9a76380941dbfab6 ereignisse=aa350fff1325b489 eingaben=14c2dd1f39ddb72f
+gegnerart=WARDEN szene=1 sekunde=009 schritte=120 lebend=1 gegner=610dd67a434a1c3f zustand=66c2779da5ff07a6 ereignisse=2b8bf105287f8dbe eingaben=a38176cea0c3dc82
+gegnerart=WARDEN szene=1 sekunde=010 schritte=120 lebend=1 gegner=f714d28f8c5ccad8 zustand=bcf1a8036ded106b ereignisse=90589d30b18a9ef3 eingaben=fc3d6832bee6b59a
+gegnerart=WARDEN szene=1 sekunde=011 schritte=120 lebend=1 gegner=5b97257c65c5010b zustand=50831225eae14f1d ereignisse=75aed4b1c2696b21 eingaben=90aa404a0c79e188
+gegnerart=WARDEN szene=1 sekunde=012 schritte=120 lebend=1 gegner=de2cd1565e8bfb2b zustand=5ac96a6521f13a87 ereignisse=05b9b99e5526bdd7 eingaben=dde88b97b8bd6cca
+gegnerart=WARDEN szene=1 sekunde=013 schritte=120 lebend=1 gegner=4e8deb6caf3f10c4 zustand=14704e0f483a8d4e ereignisse=7e7f59da62bf8849 eingaben=dc064f7ff4d0bf49
+gegnerart=WARDEN szene=1 sekunde=014 schritte=120 lebend=1 gegner=e337e5743ba61a6d zustand=5b9c275a73420e74 ereignisse=c011a3cea1a29049 eingaben=dde88b97b8bd6cca
+gegnerart=WARDEN szene=1 sekunde=015 schritte=120 lebend=1 gegner=7419e059d8f5026d zustand=cb93ab1d63844b55 ereignisse=041dcffe44f61258 eingaben=dde88b97b8bd6cca
+gegnerart=WARDEN szene=1 sekunde=016 schritte=120 lebend=1 gegner=9db050e082e7c048 zustand=326c314456f8d845 ereignisse=57ab302765a2dbfb eingaben=d136d95e7d574d7c
+gegnerart=WARDEN szene=1 sekunde=017 schritte=120 lebend=1 gegner=d793859a7301a32b zustand=c20737ecfbb227fc ereignisse=cd8fb8e686328ca0 eingaben=dde88b97b8bd6cca
+gegnerart=WARDEN szene=1 sekunde=018 schritte=120 lebend=1 gegner=c4aeee18079fcbd9 zustand=b53f1a374ba19ca3 ereignisse=2254db8fe968ea2d eingaben=dde88b97b8bd6cca
+gegnerart=WARDEN szene=1 sekunde=019 schritte=120 lebend=1 gegner=90e82b6536076b79 zustand=0660cb3d4b138d5a ereignisse=6e0676ae4e4e81e4 eingaben=a8ec09ec8b08f2c3
+gegnerart=WARDEN szene=1 sekunde=020 schritte=120 lebend=1 gegner=95e491c7ff0ab6b8 zustand=4729067911d0fb9f ereignisse=8521a9cab5fc6f61 eingaben=b333eb5426290d1d
+gegnerart=WARDEN szene=1 sekunde=021 schritte=120 lebend=1 gegner=e68bb74f18d41076 zustand=f5425231b06d4b68 ereignisse=ce4169d4ab5053fd eingaben=b333eb5426290d1d
+gegnerart=WARDEN szene=1 sekunde=022 schritte=120 lebend=1 gegner=c1fffad39ee4a6dd zustand=c638504091bdca83 ereignisse=eef9864c2fd31d05 eingaben=cd8c69e52b4e4eda
+gegnerart=WARDEN szene=1 sekunde=023 schritte=120 lebend=1 gegner=2875bddb200324a5 zustand=a56eb5c992f66d0a ereignisse=4a25efa43e2806d9 eingaben=02c37843bd2b5616
+gegnerart=WARDEN szene=1 sekunde=024 schritte=120 lebend=1 gegner=2435667802fcca29 zustand=f1c9b22940457c39 ereignisse=fa0d4669f55c30a8 eingaben=b41a2194fdf2c619
+gegnerart=WARDEN szene=1 sekunde=025 schritte=120 lebend=1 gegner=74f3f82182b74221 zustand=672cac773e60da81 ereignisse=dd143052d6810c04 eingaben=dde88b97b8bd6cca
+gegnerart=WARDEN szene=1 sekunde=026 schritte=120 lebend=1 gegner=32a3cdc8c3c7e9ef zustand=eb66d5a1023c08b3 ereignisse=b2c4d0398bcf342b eingaben=ef0a6973b8c7699e
+gegnerart=WARDEN szene=1 sekunde=027 schritte=120 lebend=1 gegner=7fb7ca5c4e8df062 zustand=ef59d2ccb379d016 ereignisse=ffc280f2855b2ca5 eingaben=3dfd1977bfc92dc4
+gegnerart=WARDEN szene=1 sekunde=028 schritte=120 lebend=1 gegner=8ef971f3a1609880 zustand=ed25381c88d6fb8f ereignisse=fcdfdaa1ba3ab46f eingaben=467aa47597c4342f
+gegnerart=WARDEN szene=1 sekunde=029 schritte=120 lebend=1 gegner=3b808600debf9385 zustand=17c7b64b77646902 ereignisse=21cb0489c0c99630 eingaben=c1cf22e6e4fcfc16
+gegnerart=WARDEN szene=1 sekunde=030 schritte=120 lebend=1 gegner=3cf240a848a2488e zustand=dd940c8e856d035f ereignisse=cbf29ce484222325 eingaben=fc3d6832bee6b59a
+gegnerart=WARDEN szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=04 abschuesse=0 tauchzeit=29.999999999998938 stufe=20 leben=4076.1496279875 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
+gegnerart=REACTOR szene=1 ordnung=24 dauer=30s
+gegnerart=REACTOR szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=10 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=REACTOR szene=1 raum: zyklus=0 raum=10 abzweig=0 art=BOSS eingangshash=b6b1781aa5ccbfaf
+gegnerart=REACTOR szene=1 sekunde=001 schritte=120 lebend=1 gegner=70c5cbd9230e19f7 zustand=39f434d5821fd5a2 ereignisse=fbf10fc80f114eb1 eingaben=deb3b7bde796fd38
+gegnerart=REACTOR szene=1 sekunde=002 schritte=120 lebend=1 gegner=aa2f66eb086dc2e3 zustand=bb3de445fa5631ab ereignisse=47fc287d3bfe092a eingaben=7909852807e43e8f
+gegnerart=REACTOR szene=1 sekunde=003 schritte=120 lebend=1 gegner=cc59dcc11fc2bcc6 zustand=0af6e6da907cfb60 ereignisse=0ba70613da01b864 eingaben=fc3d6832bee6b59a
+gegnerart=REACTOR szene=1 sekunde=004 schritte=120 lebend=1 gegner=b3ff520d9d2993b3 zustand=4a7e42fbba581522 ereignisse=4d1ea84c38f4ab2d eingaben=fc3d6832bee6b59a
+gegnerart=REACTOR szene=1 sekunde=005 schritte=120 lebend=1 gegner=2888134436665df1 zustand=8e951ef139fe547e ereignisse=aa3bf4085d051449 eingaben=514deadca684d199
+gegnerart=REACTOR szene=1 sekunde=006 schritte=120 lebend=1 gegner=d1fdbd7e38e23ff7 zustand=8c58d2c4ffb2d254 ereignisse=ef029d4b4a0af121 eingaben=d4a21036fc75a9c0
+gegnerart=REACTOR szene=1 sekunde=007 schritte=120 lebend=1 gegner=3f8c7320ee692de8 zustand=8457c727b9dd6c88 ereignisse=37fe4230e378c86d eingaben=55945951e32dee31
+gegnerart=REACTOR szene=1 sekunde=008 schritte=120 lebend=1 gegner=05e5a20871c423ad zustand=cbec51b29d25094b ereignisse=25df5d3034b0cca0 eingaben=59c406c793ca89fc
+gegnerart=REACTOR szene=1 sekunde=009 schritte=120 lebend=1 gegner=31b6e4abe8ea6850 zustand=f3ce7d5bb6184a1a ereignisse=c1ef4e7390fb6962 eingaben=70bd2be82bc813de
+gegnerart=REACTOR szene=1 sekunde=010 schritte=120 lebend=1 gegner=0ffbc1fd36d29fcd zustand=e9339f635f6fbba8 ereignisse=e1626ab8829b8fbd eingaben=f302e5d1704dd387
+gegnerart=REACTOR szene=1 sekunde=011 schritte=120 lebend=1 gegner=9b1d6e695cecf937 zustand=765a7d6cebaa5760 ereignisse=6d2a71f63de7011b eingaben=30811ce4e084b952
+gegnerart=REACTOR szene=1 sekunde=012 schritte=120 lebend=1 gegner=5ac985dcd45bc969 zustand=f09878f8df33f2c2 ereignisse=d7f3cbd21afc0971 eingaben=fc466843c50c73e4
+gegnerart=REACTOR szene=1 sekunde=013 schritte=120 lebend=1 gegner=aaf4ed7bb4d5a7b9 zustand=b44a727ba4e91495 ereignisse=815a2660ea13da05 eingaben=823175688c046b32
+gegnerart=REACTOR szene=1 sekunde=014 schritte=120 lebend=1 gegner=d2f32ea7d60de897 zustand=b80200103a94e864 ereignisse=11eb21c18bb38ce2 eingaben=396e411f1567bfe7
+gegnerart=REACTOR szene=1 sekunde=015 schritte=120 lebend=1 gegner=afbccc3381a475bf zustand=f348a1b0e7000da4 ereignisse=7666ddd8ebb01047 eingaben=3126db3faa34855a
+gegnerart=REACTOR szene=1 sekunde=016 schritte=120 lebend=1 gegner=2e613b3151549601 zustand=8ceaaa550a55523b ereignisse=80089f9165ff33ce eingaben=15f83ec8edf27d9b
+gegnerart=REACTOR szene=1 sekunde=017 schritte=120 lebend=1 gegner=a5c161a605b92ff0 zustand=78dfc046c2adad2f ereignisse=1a3bab71b75beb80 eingaben=e148fe9b71ad9b91
+gegnerart=REACTOR szene=1 sekunde=018 schritte=120 lebend=1 gegner=eec04a48c5ee85b4 zustand=026f9b1318b9a0ff ereignisse=76e93a50bac83922 eingaben=790c9e0ebeabb55b
+gegnerart=REACTOR szene=1 sekunde=019 schritte=120 lebend=1 gegner=f071c45867a72c22 zustand=5997b2e0c4134e29 ereignisse=83d4b51758ff89c5 eingaben=6edabe92e7c98ccb
+gegnerart=REACTOR szene=1 sekunde=020 schritte=120 lebend=1 gegner=52390db4205f2d1d zustand=2ace29e18b952d38 ereignisse=1bec636175a4ec67 eingaben=d5c740ded561a882
+gegnerart=REACTOR szene=1 sekunde=021 schritte=120 lebend=1 gegner=3e69f440afea2813 zustand=9f6e781e99610024 ereignisse=4846ee08238aca55 eingaben=053482df6e798f84
+gegnerart=REACTOR szene=1 sekunde=022 schritte=120 lebend=1 gegner=9caa06c88e683d70 zustand=a5ed7b676dea7212 ereignisse=329eda14fc7b356e eingaben=c58e9aa71a1bbd52
+gegnerart=REACTOR szene=1 sekunde=023 schritte=120 lebend=1 gegner=17fc8156eab6905a zustand=34e8126bb7a4fd98 ereignisse=9cacd59dec331cca eingaben=ea90dbe06bd326a9
+gegnerart=REACTOR szene=1 sekunde=024 schritte=120 lebend=1 gegner=bafb4eba2ce4385c zustand=cca345b53a6de951 ereignisse=b6becb23cfe843fa eingaben=0302495309417ab8
+gegnerart=REACTOR szene=1 sekunde=025 schritte=120 lebend=1 gegner=d49d8a948221be42 zustand=e82fe1f096d8bc06 ereignisse=f67be9660df6dee0 eingaben=e7bcbf85b4885ddb
+gegnerart=REACTOR szene=1 sekunde=026 schritte=120 lebend=1 gegner=23d6151b235f45cf zustand=5f173ae3ab684451 ereignisse=9b372f09e60c3c54 eingaben=0f877a0d0f7a3ba6
+gegnerart=REACTOR szene=1 sekunde=027 schritte=120 lebend=1 gegner=186f36dedca25bab zustand=c24dc5d6275ff503 ereignisse=e94b9ef5993d00c8 eingaben=4f4be89ba57d4788
+gegnerart=REACTOR szene=1 sekunde=028 schritte=120 lebend=1 gegner=41a4102e4c2b47a2 zustand=e3e6e1d0deced455 ereignisse=e7e62e486df460ea eingaben=732c1c0558d3c348
+gegnerart=REACTOR szene=1 sekunde=029 schritte=120 lebend=1 gegner=302727334d375352 zustand=95f659fbcea5d3f9 ereignisse=e86da0f5590b9ff6 eingaben=4e753e576702a4e1
+gegnerart=REACTOR szene=1 sekunde=030 schritte=120 lebend=1 gegner=22ad46f80db7b54b zustand=c4b70435e4f475ce ereignisse=d89e916d796449d2 eingaben=c4f6c8c541efdabf
+gegnerart=REACTOR szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=10 abschuesse=9 tauchzeit=29.999999999998938 stufe=20 leben=3950.9149355136424 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
+gegnerart=BROOD szene=1 ordnung=25 dauer=30s
+gegnerart=BROOD szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=16 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=BROOD szene=1 raum: zyklus=0 raum=16 abzweig=0 art=BOSS eingangshash=15b10b3e3685c779
+gegnerart=BROOD szene=1 sekunde=001 schritte=120 lebend=1 gegner=3407998657e2201f zustand=b53f218627eb995f ereignisse=71bee92dad92843e eingaben=b333eb5426290d1d
+gegnerart=BROOD szene=1 sekunde=002 schritte=120 lebend=1 gegner=a2b7693761025ab1 zustand=8752c1a665040c4e ereignisse=476ef2b61ebe00ed eingaben=9e04d50063d4b122
+gegnerart=BROOD szene=1 sekunde=003 schritte=120 lebend=1 gegner=b311c06ecfbe0a9d zustand=4deff020ab0c749a ereignisse=74dee334bea51284 eingaben=722ff8cb1f3a23d5
+gegnerart=BROOD szene=1 sekunde=004 schritte=120 lebend=1 gegner=a844117c0885ab3c zustand=9250deeb63af0136 ereignisse=8936c13b9d15220b eingaben=fc3d6832bee6b59a
+gegnerart=BROOD szene=1 sekunde=005 schritte=120 lebend=1 gegner=2ee8904c5902e311 zustand=1cd93d862af29103 ereignisse=ed21c23ea376fe58 eingaben=f562d2b039aaa115
+gegnerart=BROOD szene=1 sekunde=006 schritte=120 lebend=1 gegner=4bad76a309ee3e1c zustand=91f607a19159334a ereignisse=af499ee324465154 eingaben=06e949b241e0622f
+gegnerart=BROOD szene=1 sekunde=007 schritte=120 lebend=1 gegner=7874a2e45e295577 zustand=c3e175e3da425c70 ereignisse=4c142440df665fff eingaben=e98583c5962afdef
+gegnerart=BROOD szene=1 sekunde=008 schritte=120 lebend=1 gegner=40038b7dd61f7442 zustand=8a54fcf834b46abf ereignisse=ba0744388311d418 eingaben=845783f80c594e17
+gegnerart=BROOD szene=1 sekunde=009 schritte=120 lebend=1 gegner=bd671d9e9e559f5d zustand=f38cea8be81f494a ereignisse=2de5b5d7cc00d8e1 eingaben=53b3a61f6cdb4c55
+gegnerart=BROOD szene=1 sekunde=010 schritte=120 lebend=1 gegner=dd9c2caf5225d448 zustand=11be9a956e3e3b75 ereignisse=6e5bb4d8a2c2a10c eingaben=830a7cc8e2982b0d
+gegnerart=BROOD szene=1 sekunde=011 schritte=120 lebend=1 gegner=aa0570fea23210d0 zustand=9f3416d373d4141c ereignisse=00d6177c3b478b24 eingaben=dde88b97b8bd6cca
+gegnerart=BROOD szene=1 sekunde=012 schritte=120 lebend=1 gegner=71d2afd25741234a zustand=acabe51d380ac3be ereignisse=1232f370c9d01e98 eingaben=52fb95234e3e6415
+gegnerart=BROOD szene=1 sekunde=013 schritte=120 lebend=1 gegner=c9ca6247abf9ce8e zustand=f9f8ae3af00bde9b ereignisse=b0ca2945e4fde543 eingaben=26703ce75f8f865f
+gegnerart=BROOD szene=1 sekunde=014 schritte=120 lebend=1 gegner=1598368ace06f33e zustand=4df76dfb965a51ce ereignisse=df2c29203c4486e2 eingaben=b79e700c3aeb63c5
+gegnerart=BROOD szene=1 sekunde=015 schritte=120 lebend=1 gegner=be413ae9e12eb3a6 zustand=bba045e5ae45dc55 ereignisse=582f9e1ceaeb51d3 eingaben=1dc40363252d6c69
+gegnerart=BROOD szene=1 sekunde=016 schritte=120 lebend=1 gegner=1d83b0f1b0255502 zustand=36a36a6cc5ac6e99 ereignisse=0e3ab93f095d82a3 eingaben=0a6cf8751e684b89
+gegnerart=BROOD szene=1 sekunde=017 schritte=120 lebend=1 gegner=4407efbc085a9f55 zustand=9cf0abc5ea158abf ereignisse=c48eadda73154fec eingaben=b98a2cd97e3fb475
+gegnerart=BROOD szene=1 sekunde=018 schritte=120 lebend=1 gegner=0ea74b9020deb788 zustand=4c74353f91d2098b ereignisse=b40bafa9f9ebe3aa eingaben=cf2384af6f6c88b6
+gegnerart=BROOD szene=1 sekunde=019 schritte=120 lebend=1 gegner=7c7db3a50ab8cd86 zustand=50f0112ce8bad974 ereignisse=7003f20aa00971c5 eingaben=df8470e42e8421c4
+gegnerart=BROOD szene=1 sekunde=020 schritte=120 lebend=1 gegner=d9094042030e2aca zustand=b328a7a821ae9673 ereignisse=5a64e2a3155a1e18 eingaben=c82321ffe485f130
+gegnerart=BROOD szene=1 sekunde=021 schritte=120 lebend=1 gegner=c474c71711ac084c zustand=4a5af5a5edc7c05c ereignisse=c39953354b3016ff eingaben=a4935f36c99aae67
+gegnerart=BROOD szene=1 sekunde=022 schritte=120 lebend=1 gegner=e949f7428b247692 zustand=5131839152cb76f8 ereignisse=4a389e3428a442a0 eingaben=d45a0e9fe9d548ee
+gegnerart=BROOD szene=1 sekunde=023 schritte=120 lebend=1 gegner=62df08ec37bbae74 zustand=5e45d4b0c81b7e63 ereignisse=a95cf31e19b97ccb eingaben=060efa5c6190d781
+gegnerart=BROOD szene=1 sekunde=024 schritte=120 lebend=1 gegner=0ea9f32b34223ca7 zustand=3ef15196c2945d50 ereignisse=24f4d92b94cc3cec eingaben=740e73d7e66a9ceb
+gegnerart=BROOD szene=1 sekunde=025 schritte=120 lebend=1 gegner=6d6bca439336aed9 zustand=5d0eb53e2064ef4a ereignisse=1f97ed9f91265828 eingaben=fb36a35411c606b0
+gegnerart=BROOD szene=1 sekunde=026 schritte=120 lebend=1 gegner=d0f66fbb236f6643 zustand=888be675fe630e27 ereignisse=21c2ffb8f6cd9fa5 eingaben=a02b70fbf55baa9a
+gegnerart=BROOD szene=1 sekunde=027 schritte=120 lebend=1 gegner=139e82d00dc42753 zustand=597030d3fc1d01f2 ereignisse=c35447901dca45a8 eingaben=2cc53ef2e0585236
+gegnerart=BROOD szene=1 sekunde=028 schritte=120 lebend=1 gegner=1195cfbc431960ca zustand=50180dff1f658ed2 ereignisse=683d52b4d829e48a eingaben=6cdd1a7777e4a94f
+gegnerart=BROOD szene=1 sekunde=029 schritte=120 lebend=1 gegner=bdeef6b2a15332b6 zustand=b3ff3a189bf23441 ereignisse=d314d404fc010e02 eingaben=eb343d144c67400b
+gegnerart=BROOD szene=1 sekunde=030 schritte=120 lebend=1 gegner=3831aea20143a0e3 zustand=ca86d8a847782c8e ereignisse=07158a6b2e25c56e eingaben=9a8725f522052e08
+gegnerart=BROOD szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=16 abschuesse=31 tauchzeit=29.999999999998938 stufe=20 leben=3893.7182443909137 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
+gegnerart=CAPTAIN szene=1 ordnung=26 dauer=30s
+gegnerart=CAPTAIN szene=1 eingang: startwert=4242 zyklus=0 druckstufe=0 raum=23 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=20 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=CAPTAIN szene=1 raum: zyklus=0 raum=23 abzweig=0 art=BRIDGE eingangshash=03734b7cd06f0645
+gegnerart=CAPTAIN szene=1 sekunde=001 schritte=120 lebend=1 gegner=aacff702fe841a29 zustand=0b8ab704a795d7d4 ereignisse=398abfe83bf560c3 eingaben=deb3b7bde796fd38
+gegnerart=CAPTAIN szene=1 sekunde=002 schritte=120 lebend=1 gegner=370d9eba4f5731d4 zustand=934f1441f82155b6 ereignisse=4dda5a3b6c45b175 eingaben=f8edb486418b69c6
+gegnerart=CAPTAIN szene=1 sekunde=003 schritte=120 lebend=1 gegner=227c8ffb2f52b2a9 zustand=0bf5a4d6d8dbd34e ereignisse=0200f66e7563dbf1 eingaben=6a76a8ed1439d588
+gegnerart=CAPTAIN szene=1 sekunde=004 schritte=120 lebend=1 gegner=f3ae4a674da7248c zustand=0a8172eb0e24520e ereignisse=648272c700288ac7 eingaben=f4b1bd42863d2e64
+gegnerart=CAPTAIN szene=1 sekunde=005 schritte=120 lebend=1 gegner=9639dedf6db9ff8f zustand=135310f9c557d843 ereignisse=7796e3bfd34bba2e eingaben=1381a8fabbf3093d
+gegnerart=CAPTAIN szene=1 sekunde=006 schritte=120 lebend=1 gegner=78a0031d1abb7c4f zustand=a79bca58b5f012cf ereignisse=23a373d5c638b8be eingaben=1d9a39ed8cca6645
+gegnerart=CAPTAIN szene=1 sekunde=007 schritte=120 lebend=1 gegner=bb91744d72d0f193 zustand=9a410fa41bcb474e ereignisse=1c3a3193443ffd18 eingaben=d221bd6cac865de7
+gegnerart=CAPTAIN szene=1 sekunde=008 schritte=120 lebend=1 gegner=89eefdf4bac580f9 zustand=8324960ef12afe92 ereignisse=1dac5bf0267b2f6e eingaben=0ef6c616b874cea3
+gegnerart=CAPTAIN szene=1 sekunde=009 schritte=120 lebend=1 gegner=de38907901fe7bc1 zustand=32f28bf7f499e498 ereignisse=42c75ab7c272e1af eingaben=9acf6846eb2f2bbc
+gegnerart=CAPTAIN szene=1 sekunde=010 schritte=120 lebend=1 gegner=98805d23f871d317 zustand=d941594221350d09 ereignisse=bc9f4b1c64f27688 eingaben=d34b0d665d069a9d
+gegnerart=CAPTAIN szene=1 sekunde=011 schritte=120 lebend=1 gegner=dfcfc355730273ba zustand=c6b926c354fe8e25 ereignisse=6cd4b13847edc226 eingaben=d37398e227af83b6
+gegnerart=CAPTAIN szene=1 sekunde=012 schritte=120 lebend=1 gegner=15feb4415d5fc816 zustand=0ee5d0037954224f ereignisse=8069df76b316492e eingaben=3be0a0606e728812
+gegnerart=CAPTAIN szene=1 sekunde=013 schritte=120 lebend=1 gegner=d4afd9cf2755a593 zustand=fe85c8faf498e2fd ereignisse=bdb65a8be980771b eingaben=cee3d10a69eb66d0
+gegnerart=CAPTAIN szene=1 sekunde=014 schritte=120 lebend=1 gegner=ba270ea9efc76630 zustand=f131c89d218374e7 ereignisse=f720347812b933c2 eingaben=9d5580c15f1ed11d
+gegnerart=CAPTAIN szene=1 sekunde=015 schritte=120 lebend=1 gegner=60db5db1f2aa5da9 zustand=623c5432f73dd504 ereignisse=816fe45c513c5f19 eingaben=d3ad7c39d6f69de7
+gegnerart=CAPTAIN szene=1 sekunde=016 schritte=120 lebend=1 gegner=9b1278882ed3eac5 zustand=c5aa3cdccf5b70c2 ereignisse=7619bb8fcfa17f76 eingaben=545cc3074b3d36d0
+gegnerart=CAPTAIN szene=1 sekunde=017 schritte=120 lebend=1 gegner=565b8cb0fe8b3605 zustand=b3e930453e6ff0fb ereignisse=560dd26c0da51672 eingaben=6e3635991bfa0f76
+gegnerart=CAPTAIN szene=1 sekunde=018 schritte=120 lebend=1 gegner=780a41dbe1cbf972 zustand=dc77226cad71a763 ereignisse=4a05962c73223cb5 eingaben=a70ba83bf7ebce0b
+gegnerart=CAPTAIN szene=1 sekunde=019 schritte=120 lebend=1 gegner=9138967c1ee93d34 zustand=e071716089fa8f19 ereignisse=a6e79dcefeb4dbf8 eingaben=04bf555f97b71fa1
+gegnerart=CAPTAIN szene=1 sekunde=020 schritte=120 lebend=1 gegner=34094ec1a59e11a8 zustand=b07aa709f991683e ereignisse=14ac35fd5970f81a eingaben=3409411002849820
+gegnerart=CAPTAIN szene=1 sekunde=021 schritte=120 lebend=1 gegner=552559e4bab4c820 zustand=ea1d6cd71a315762 ereignisse=986c991a0bcbacc6 eingaben=4440289476ff7cb4
+gegnerart=CAPTAIN szene=1 sekunde=022 schritte=120 lebend=1 gegner=7c93289c4d2398fd zustand=41d58e3dd9bd027d ereignisse=9b8ee0f76cfc286a eingaben=693d6b1f0bfe35f8
+gegnerart=CAPTAIN szene=1 sekunde=023 schritte=120 lebend=1 gegner=6b500cb646aaff9e zustand=8e705daba8c6ba13 ereignisse=858eb3127e6aa5d6 eingaben=829c0790b515e4d2
+gegnerart=CAPTAIN szene=1 sekunde=024 schritte=120 lebend=1 gegner=40acb8fa2756c766 zustand=49a9b95373f26768 ereignisse=23116f99ec0d6fb7 eingaben=0251b5f360b76365
+gegnerart=CAPTAIN szene=1 sekunde=025 schritte=120 lebend=1 gegner=bc102a85affc2f0c zustand=2a9b07269fb765bc ereignisse=0aa39be57cb4e6e0 eingaben=f349cce68e663554
+gegnerart=CAPTAIN szene=1 sekunde=026 schritte=120 lebend=1 gegner=38c33d1509047366 zustand=2ddbe4f06b601fbc ereignisse=362eeaf07b0d27e7 eingaben=b9ad730d1f9fcdbb
+gegnerart=CAPTAIN szene=1 sekunde=027 schritte=120 lebend=1 gegner=1c142ef868026dca zustand=a8e4f16f7c30c39a ereignisse=aad5d15dc4380028 eingaben=a55bca24a568c6ea
+gegnerart=CAPTAIN szene=1 sekunde=028 schritte=120 lebend=1 gegner=af8d2665c5b419fa zustand=2d56761434a1d25b ereignisse=d46a5e1bd5514535 eingaben=7c8bdcc3146677fb
+gegnerart=CAPTAIN szene=1 sekunde=029 schritte=120 lebend=1 gegner=08a7b5f05f082fac zustand=784354ae193c7bd4 ereignisse=188f37d079236db8 eingaben=6c5c2218bfd5b542
+gegnerart=CAPTAIN szene=1 sekunde=030 schritte=120 lebend=1 gegner=d23fe207b1f2dfee zustand=6d2008e39d7a61a0 ereignisse=81400692b398b9ad eingaben=b4883ed72179169c
+gegnerart=CAPTAIN szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=0 raum=23 abschuesse=10 tauchzeit=29.999999999998938 stufe=20 leben=3449.112658619516 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
+gegnerart=EMPRESS szene=1 ordnung=27 dauer=30s
+gegnerart=EMPRESS szene=1 eingang: startwert=4242 zyklus=1 druckstufe=0 raum=23 abzweig=0 weg=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 klasse=MECHANIC waffe=PLASMA waffenstufe=0 modul=PULSE entdecker=nein leben=4100.0 energie=50.0 schrott=0 sets=2 kerne=0 abschuesse=0 tauchzeit=0.0 stufe=50 erfahrung=0.0 aufstiege=0 notkapsel=nein rausch=0 opfer=0.0 zusatzleben=4000.0 module=-
+gegnerart=EMPRESS szene=1 raum: zyklus=1 raum=23 abzweig=0 art=BRIDGE eingangshash=c6b6f79c83bd23de
+gegnerart=EMPRESS szene=1 sekunde=001 schritte=120 lebend=1 gegner=c5e1831877bef347 zustand=8e8e8311e3d87b66 ereignisse=e72ed06c0564edb6 eingaben=91cd06f47bb2a517
+gegnerart=EMPRESS szene=1 sekunde=002 schritte=120 lebend=1 gegner=ae3579d311b84557 zustand=e92f705d8660c265 ereignisse=35631ed5a19f154e eingaben=c4be859f886766dd
+gegnerart=EMPRESS szene=1 sekunde=003 schritte=120 lebend=1 gegner=abdef07669cb616a zustand=bcf865ecd0af413d ereignisse=cb88c3501d2ea8f6 eingaben=c98738fc3801bc21
+gegnerart=EMPRESS szene=1 sekunde=004 schritte=120 lebend=1 gegner=f9efbafb39805287 zustand=eafcb07daf3dd9e4 ereignisse=8812af91eb1791d6 eingaben=6201df5cb6235156
+gegnerart=EMPRESS szene=1 sekunde=005 schritte=120 lebend=1 gegner=786219eca1ee17d3 zustand=1380a8e1bacca0b8 ereignisse=dd2f4cda083856d2 eingaben=95ee6c195dec3126
+gegnerart=EMPRESS szene=1 sekunde=006 schritte=120 lebend=1 gegner=ccb6e46d9f3c1676 zustand=8245f66123c66221 ereignisse=aec7761bcc247d08 eingaben=0345b002b95a8b4d
+gegnerart=EMPRESS szene=1 sekunde=007 schritte=120 lebend=1 gegner=b9b168cfc81b0cfb zustand=a67cf170d6a9e6cc ereignisse=7ca88751f03b6166 eingaben=ee412d291f5df50e
+gegnerart=EMPRESS szene=1 sekunde=008 schritte=120 lebend=1 gegner=adfd62bf663e3210 zustand=f6fe5da0edc274d1 ereignisse=2fbf9c7fca8adf12 eingaben=6a732472df5c146a
+gegnerart=EMPRESS szene=1 sekunde=009 schritte=120 lebend=1 gegner=5d15f7987c5711b7 zustand=5db2f04d81d595f9 ereignisse=3a5c4688aabf27e4 eingaben=e84517c01c1f5cfb
+gegnerart=EMPRESS szene=1 sekunde=010 schritte=120 lebend=1 gegner=4f4c8ad8a83d5991 zustand=fe8767ba76599f47 ereignisse=87503c728c3310f2 eingaben=0502ead0e7653a2e
+gegnerart=EMPRESS szene=1 sekunde=011 schritte=120 lebend=1 gegner=0aa87a757540d23c zustand=fcb1db23f2f5459b ereignisse=a7c50e36faa197b2 eingaben=baa9f623bc8d2b0d
+gegnerart=EMPRESS szene=1 sekunde=012 schritte=120 lebend=1 gegner=35f040ae34351a60 zustand=71b63d5e5a882f8a ereignisse=da4209ba54c22534 eingaben=6446a7b5aaebb504
+gegnerart=EMPRESS szene=1 sekunde=013 schritte=120 lebend=1 gegner=11d46803259693be zustand=6b9bc392f1fdbb23 ereignisse=703666840d38aba6 eingaben=da199373e0e7eab7
+gegnerart=EMPRESS szene=1 sekunde=014 schritte=120 lebend=1 gegner=c87ae96c88b25910 zustand=61f677148dea33b3 ereignisse=021eb3f845c2a216 eingaben=0c04cc98233cd534
+gegnerart=EMPRESS szene=1 sekunde=015 schritte=120 lebend=1 gegner=72bb771339cd6144 zustand=ce7093e4d1e25709 ereignisse=a1968ec50f9bcca4 eingaben=4e88c3eda2e4fc92
+gegnerart=EMPRESS szene=1 sekunde=016 schritte=120 lebend=1 gegner=1676c3cab18ab967 zustand=326f2268fe9d7184 ereignisse=66df099922115370 eingaben=1d398dff3ae9bd3d
+gegnerart=EMPRESS szene=1 sekunde=017 schritte=120 lebend=1 gegner=ef13105e32699d4e zustand=a45bc6f1164fbe7d ereignisse=c0c8a25250ebcbb7 eingaben=545b6f0d3fceaba4
+gegnerart=EMPRESS szene=1 sekunde=018 schritte=120 lebend=1 gegner=13f94b4adace3c85 zustand=e641ce0e5c655d43 ereignisse=149bfff3c43dd8ec eingaben=8da9228160f40c74
+gegnerart=EMPRESS szene=1 sekunde=019 schritte=120 lebend=1 gegner=0e7163d238eead03 zustand=d2297943c797cd16 ereignisse=9d5da8278b1c88cf eingaben=e707ce9ab5b88ec2
+gegnerart=EMPRESS szene=1 sekunde=020 schritte=120 lebend=1 gegner=affaf074e6d1c2bb zustand=7fe702f30129b3c7 ereignisse=6db13f8e7e9004e9 eingaben=60ee77328a68825e
+gegnerart=EMPRESS szene=1 sekunde=021 schritte=120 lebend=1 gegner=62fcb658ff5a743f zustand=1a4dce62ee7725b4 ereignisse=fdd443e4fae51ec9 eingaben=12aeee3d793d2acc
+gegnerart=EMPRESS szene=1 sekunde=022 schritte=120 lebend=1 gegner=01e525e7e1ac3813 zustand=a214a9c19739a7ed ereignisse=1f03459380b0072b eingaben=2b6e3cf7e7a0bf90
+gegnerart=EMPRESS szene=1 sekunde=023 schritte=120 lebend=1 gegner=c6022a88a63ec49d zustand=3c9259e7f297d42f ereignisse=85e2a35ddf856c67 eingaben=0677d7256a2aa00a
+gegnerart=EMPRESS szene=1 sekunde=024 schritte=120 lebend=1 gegner=23656b338a9b7c3f zustand=f621ccaf6c710eb3 ereignisse=9fc40cc38a56c8c3 eingaben=eb7937643a855bea
+gegnerart=EMPRESS szene=1 sekunde=025 schritte=120 lebend=1 gegner=afc43b5448c5e5dd zustand=40787ab8ce5879b1 ereignisse=26c2a87b7df346f5 eingaben=292a49eb6e198e5f
+gegnerart=EMPRESS szene=1 sekunde=026 schritte=120 lebend=1 gegner=af90e770c284c9b9 zustand=29f1773f152ef443 ereignisse=d585ac6f3f73ac2e eingaben=cbe5361fe648e829
+gegnerart=EMPRESS szene=1 sekunde=027 schritte=120 lebend=1 gegner=d582811897b6f6f5 zustand=3bdc8ef565421ca6 ereignisse=b64c4c7544c5d206 eingaben=c8d01d7b0bca8c33
+gegnerart=EMPRESS szene=1 sekunde=028 schritte=120 lebend=1 gegner=fdd11cdc1d86ce77 zustand=e0a3a06b6007c885 ereignisse=c2ca13e59c694381 eingaben=3db70155476b4396
+gegnerart=EMPRESS szene=1 sekunde=029 schritte=120 lebend=1 gegner=ebf5332a9daeb3e9 zustand=bbcd5250ce6bdbab ereignisse=0b592f1dc3baa828 eingaben=740d0215cc786930
+gegnerart=EMPRESS szene=1 sekunde=030 schritte=120 lebend=1 gegner=9da1bd5430d3e264 zustand=9110fdc42269fb7d ereignisse=e57b766c62ef69c0 eingaben=4790e6e7def250ba
+gegnerart=EMPRESS szene=1 abschluss: schritte=3600 ende=RUNNING zyklus=1 raum=23 abschuesse=0 tauchzeit=29.999999999998938 stufe=50 leben=2620.666553110051 aufgetreten=1 zustaende=SPAWNING,APPROACH,WINDUP,STRIKE,RECOVER
