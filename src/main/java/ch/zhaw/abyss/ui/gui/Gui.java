@@ -81,7 +81,7 @@ public final class Gui {
     public static final int LINE = PixelFont.LINE;
 
     /** Höhe der Kopfzeile eines Bildschirms. */
-    public static final int HEADER = 52;
+    public static final int HEADER = UiMetrics.HEADER_HEIGHT_UI_PX;
 
     private static final String[] CURSOR = {
         "X.......",
@@ -529,7 +529,7 @@ public final class Gui {
     public void panel(int x, int y, int w, int h) {
         f.fill(x, y, w, h, 0xF40D141B);
         f.rect(x, y, w, h, Pal.OUTLINE);
-        f.fill(x + 1, y + 1, w - 2, 1, 0xFF3A4654);
+        f.fill(x + 1, y + 1, w - 2, 1, GuiColors.PLATE_EDGE_LIGHT);
         f.fill(x + 1, y + 2, 1, h - 3, 0xFF232D38);
         f.fill(x + 1, y + h - 2, w - 2, 1, 0xFF05080C);
         f.fill(x + w - 2, y + 2, 1, h - 3, 0xFF05080C);
@@ -541,9 +541,9 @@ public final class Gui {
 
     private void rivet(int x, int y) {
         f.pixel(x, y, 0xFF6E7A85);
-        f.pixel(x + 1, y, 0xFF3E4A56);
-        f.pixel(x, y + 1, 0xFF3E4A56);
-        f.pixel(x + 1, y + 1, 0xFF151B22);
+        f.pixel(x + 1, y, GuiColors.STEEL_LIGHT);
+        f.pixel(x, y + 1, GuiColors.STEEL_LIGHT);
+        f.pixel(x + 1, y + 1, GuiColors.STEEL_SHADE);
     }
 
     /**
@@ -557,8 +557,8 @@ public final class Gui {
      */
     public void screen(int x, int y, int w, int h, Tone tone) {
         f.fill(x, y, w, h, 0xF6040A0E);
-        f.fill(x, y, w, 1, 0xFF000000);
-        f.fill(x, y, 1, h, 0xFF000000);
+        f.fill(x, y, w, 1, GuiColors.OPAQUE_BLACK);
+        f.fill(x, y, 1, h, GuiColors.OPAQUE_BLACK);
         f.fill(x, y + h - 1, w, 1, 0xFF26323C);
         f.fill(x + w - 1, y, 1, h, 0xFF26323C);
         for (int yy = y + 2; yy < y + h - 1; yy += 2)
@@ -573,9 +573,9 @@ public final class Gui {
      * @param tone Farbe der Kennung
      */
     public void header(String kicker, String title, Tone tone) {
-        f.fill(0, 0, f.width(), HEADER, 0xF0070B10);
-        f.fill(0, HEADER, f.width(), 2, 0xFF2A3440);
-        f.fill(0, HEADER + 2, f.width(), 1, 0xFF000000);
+        f.fill(0, 0, f.width(), HEADER, GuiColors.HEADER_BACKGROUND);
+        f.fill(0, HEADER, f.width(), 2, GuiColors.DIVIDER);
+        f.fill(0, HEADER + 2, f.width(), 1, GuiColors.OPAQUE_BLACK);
         for (int x = 0; x < 24; x++)
             for (int y = 0; y < HEADER; y++) if (((x + y) / 6) % 2 == 0) f.pixel(x, y, 0xFF3A2A10);
         text(38, 9, kicker, tone.glow);
@@ -605,7 +605,7 @@ public final class Gui {
         boolean pressed = enabled && mouseDown && inside(x, y, w, h);
         if (tone == Tone.QUIET) {
             int color = !enabled ? DIM : focused ? TEXT : MUTED;
-            center(x + w / 2, y + (h - 7) / 2, label, color);
+            center(x + w / 2, y + (h - GuiMetrics.GLYPH_HEIGHT_PX) / 2, label, color);
             if (focused) {
                 int lw = width(label) + 6;
                 f.fill(x + w / 2 - lw / 2, y + h - 2, lw, 1, Frame.alpha(Pal.RUST_6, .8));
@@ -615,14 +615,14 @@ public final class Gui {
         var t = enabled ? tone : Tone.STEEL;
         int sink = pressed ? 1 : 0;
         f.fill(x, y + 1, w, h, Pal.OUTLINE);
-        f.fill(x + 1, y + h - 1, w - 2, 1, 0xFF000000);
+        f.fill(x + 1, y + h - 1, w - 2, 1, GuiColors.OPAQUE_BLACK);
         int top = y + sink;
-        f.fill(x + 1, top, w - 2, h - 2, enabled ? t.base : 0xFF151B22);
+        f.fill(x + 1, top, w - 2, h - 2, enabled ? t.base : GuiColors.STEEL_SHADE);
         f.fill(x + 1, top, w - 2, 1, enabled ? t.light : 0xFF232B33);
         f.fill(x + 1, top + h - 3, w - 2, 1, enabled ? t.dark : 0xFF0C1015);
         f.rect(x, top - 1, w, h, Pal.OUTLINE);
         if (focused && enabled) {
-            double pulse = .55 + .45 * Math.sin(time * 6);
+            double pulse = .55 + .45 * Math.sin(time * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND);
             f.rect(x - 1, top - 2, w + 2, h + 2, Frame.alpha(t.glow, pulse));
             f.fill(x + 1, top, w - 2, 1, Pal.mix(t.light, Pal.WHITE, .35));
             chevron(x - 5, top + h / 2 - 3, t.glow, false);
@@ -632,7 +632,7 @@ public final class Gui {
         if (focused && enabled && tone == Tone.STEEL) color = Pal.RUST_7;
         // Hohe Tasten bekommen grosse Schrift, sofern sie hineinpasst.
         int scale = h >= 30 && width(label) * 2 <= w - 16 ? 2 : 1;
-        int ly = top + (h - 2 - 7 * scale) / 2;
+        int ly = top + (h - 2 - GuiMetrics.GLYPH_HEIGHT_PX * scale) / 2;
         font.draw(f, label, x + w / 2 - width(label) * scale / 2, ly, color, scale);
         return hit;
     }
@@ -713,7 +713,15 @@ public final class Gui {
         int color = focused ? Pal.RUST_6 : Pal.STEEL_5;
         arrow(x + 8, y + h / 2 - 3, color, true);
         arrow(x + w - 12, y + h / 2 - 3, color, false);
-        if (focused) f.rect(x, y, w, h, Frame.alpha(Pal.RUST_6, .45 + .3 * Math.sin(time * 6)));
+        if (focused)
+            f.rect(
+                    x,
+                    y,
+                    w,
+                    h,
+                    Frame.alpha(
+                            Pal.RUST_6,
+                            .45 + .3 * Math.sin(time * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND)));
         if (delta != 0) onConfirm.run();
         return delta;
     }
@@ -771,7 +779,7 @@ public final class Gui {
         boolean next = hit != value;
         boolean focused = focused(id);
         f.fill(x, y, 26, 12, Pal.OUTLINE);
-        f.fill(x + 1, y + 1, 24, 10, next ? Pal.TEAL_1 : 0xFF151B22);
+        f.fill(x + 1, y + 1, 24, 10, next ? Pal.TEAL_1 : GuiColors.STEEL_SHADE);
         int knob = next ? x + 14 : x + 1;
         f.fill(knob, y + 1, 11, 10, next ? Pal.TEAL_5 : Pal.STEEL_4);
         f.fill(knob, y + 1, 11, 2, next ? Pal.TEAL_6 : Pal.STEEL_6);
