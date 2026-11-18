@@ -18,25 +18,22 @@ import javax.sound.sampled.SourceDataLine;
  */
 public final class MusicEngine implements AutoCloseable {
     private static final int BLOCK = 512;
-    private static final double CEILING = .89;
 
     private final Map<String, Song> songs;
     private final List<SongPlayer> fading = new ArrayList<>(4);
     private final double[] left = new double[BLOCK], right = new double[BLOCK];
     private final double[] effectsL = new double[BLOCK], effectsR = new double[BLOCK];
     private final SoundMixer effects = new SoundMixer();
-    private final Svf highL = new Svf(), highR = new Svf(), lowL = new Svf(), lowR = new Svf();
+    private final MasterBus bus = new MasterBus();
     private volatile String cue = "title";
-    private volatile double intensityTarget = .5, muffleTarget, tempoTarget = 1, volumeTarget = .3;
+    private volatile double intensityTarget = .5, tempoTarget = 1;
     private volatile boolean running, ready;
     private SongPlayer current;
-    private double intensity = -1, muffle, tempo = 1, volume = -1, limiter = 1, cutoff = 20000;
+    private double intensity = -1, tempo = 1;
     private Thread thread;
 
     private MusicEngine(Map<String, Song> songs) {
         this.songs = songs;
-        highL.set(28, .7);
-        highR.set(28, .7);
     }
 
     /**
@@ -98,7 +95,7 @@ public final class MusicEngine implements AutoCloseable {
      * @param value Unterwasserdämpfung 0 (klar) bis 1 (stark gedämpft)
      */
     public void muffle(double value) {
-        muffleTarget = Math.max(0, Math.min(1, value));
+        bus.muffle(value);
     }
 
     /**
@@ -112,7 +109,7 @@ public final class MusicEngine implements AutoCloseable {
      * @param value Lautstärke 0 bis 1
      */
     public void volume(double value) {
-        volumeTarget = Math.max(0, Math.min(1, value));
+        bus.volume(value);
     }
 
     /**
@@ -189,11 +186,9 @@ public final class MusicEngine implements AutoCloseable {
         double tau = target > intensity ? .5 : 3.5;
         intensity += (target - intensity) * (1 - Math.exp(-seconds / tau));
         tempo += (tempoTarget - tempo) * (1 - Math.exp(-seconds / 1.5));
-        muffle += (muffleTarget - muffle) * (1 - Math.exp(-seconds / .25));
-        if (volume < 0) volume = volumeTarget;
-        volume += (volumeTarget - volume) * (1 - Math.exp(-seconds / .15));
+        bus.smooth(seconds);
         // Stumm geschaltete Musik kostet nichts; die Klänge laufen trotzdem weiter.
-        if (volumeTarget > 0 || volume > 1e-4) {
+        if (bus.audible()) {
             if (current != null) {
                 current.tempo = tempo;
                 current.render(left, right, n, intensity);
@@ -205,41 +200,7 @@ public final class MusicEngine implements AutoCloseable {
             }
         }
         effects.render(effectsL, effectsR, n);
-        master(n);
-    }
-
-    private void master(int n) {
-        double wanted = 20000 * Math.pow(500 / 20000.0, muffle);
-        cutoff += (wanted - cutoff) * .3;
-        boolean filtered = cutoff < 17000;
-        if (filtered) {
-            lowL.set(cutoff, .8);
-            lowR.set(cutoff, .8);
-        }
-        double gain = volume * (1 - .3 * muffle);
-        double attack = Dsp.smoothing(.0015, 1), release = Dsp.smoothing(.25, 1);
-        for (int s = 0; s < n; s++) {
-            highL.process(left[s]);
-            highR.process(right[s]);
-            double l = highL.high, r = highR.high;
-            if (filtered) {
-                l = lowL.process(l);
-                r = lowR.process(r);
-            }
-            l = l * gain + effectsL[s];
-            r = r * gain + effectsR[s];
-            double peak = Math.max(Math.abs(l), Math.abs(r));
-            double wantedGain = peak * limiter > CEILING ? CEILING / peak : 1;
-            limiter += (wantedGain - limiter) * (wantedGain < limiter ? attack : release);
-            left[s] = clip(l * limiter);
-            right[s] = clip(r * limiter);
-        }
-    }
-
-    private static double clip(double x) {
-        double a = Math.abs(x);
-        if (a <= .8) return x;
-        return Math.signum(x) * (.8 + .2 * Math.tanh((a - .8) / .2));
+        bus.process(left, right, effectsL, effectsR, n);
     }
 
     private void loop() {
