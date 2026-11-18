@@ -133,7 +133,7 @@ abstract class Brain implements EnemyBehavior {
         e.state = State.APPROACH;
     }
 
-    // --- Hilfsfunktionen -----------------------------------------------------------------------
+    // --- Übergang: Weiterleitungen für Unterklassen, die noch die alten Namen rufen ------------
 
     /** Übergang: leitet weiter an {@link Steering#speed(Enemy)}. */
     static double speed(Enemy e) {
@@ -175,45 +175,23 @@ abstract class Brain implements EnemyBehavior {
         Steering.flyTo(e, x, y, speed);
     }
 
-    /**
-     * Prüft einen einmaligen Nahkampftreffer vor dem Gegner.
-     *
-     * @return {@code true}, wenn getroffen wurde
-     */
+    /** Übergang: leitet weiter an {@link Strikes#melee(Enemy, GameRun, double, double, double)}. */
     static boolean melee(Enemy e, GameRun run, double reach, double height, double damage) {
-        if (e.strikeHit) return false;
-        double left = e.facing > 0 ? e.x - 30 : e.x - reach;
-        var zone = new Bounds(left, e.y - height, reach + 30, height);
-        if (!zone.intersects(run.player.bounds())) return false;
-        e.strikeHit = true;
-        run.combat.hurtPlayer(damage * run.enemyDamage(), e.x, e, true);
-        return true;
+        return Strikes.melee(e, run, reach, height, damage);
     }
 
-    /** Prüft einmaligen Schaden bei Körperkontakt. */
+    /** Übergang: leitet weiter an {@link Strikes#contact(Enemy, GameRun, double)}. */
     static boolean contact(Enemy e, GameRun run, double damage) {
-        if (e.strikeHit || !e.bounds().intersects(run.player.bounds())) return false;
-        e.strikeHit = true;
-        run.combat.hurtPlayer(damage * run.enemyDamage(), e.x, e, true);
-        return true;
+        return Strikes.contact(e, run, damage);
     }
 
-    /** Feuert ein gezieltes Energiegeschoss. */
+    /**
+     * Übergang: leitet weiter an {@link Strikes#shootAt(Enemy, GameRun, double, double, double,
+     * double, double)}.
+     */
     static void shootAt(
             Enemy e, GameRun run, double offset, double speed, double damage, double x, double y) {
-        double originY = e.y - e.height * .55;
-        double angle = Math.atan2(y - originY, x - e.x) + offset;
-        run.shoot(
-                Projectile.Kind.BOLT,
-                false,
-                e.x + e.facing * 26,
-                originY,
-                Math.cos(angle) * speed,
-                Math.sin(angle) * speed,
-                damage * run.enemyDamage(),
-                9,
-                4);
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, originY));
+        Strikes.shootAt(e, run, offset, speed, damage, x, y);
     }
 
     /** Übergang: leitet weiter an {@link Steering#atWall(Enemy, GameRun)}. */
