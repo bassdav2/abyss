@@ -12,6 +12,42 @@ import java.util.EnumMap;
  */
 abstract class Brain implements EnemyBehavior {
 
+    /** Faktor auf Aushol- und Abklingzeit eines Elitegegners «Flink» ({@value}). */
+    private static final double SWIFT_TEMPO_FACTOR = .7;
+
+    /** Faktor auf die Erholungszeit eines Bosses ab dem ersten Phasenwechsel ({@value}). */
+    private static final double ENRAGED_RECOVER_FACTOR = .85;
+
+    /** Anteil des Lebens, unter dem die mittlere Bossphase beginnt (zwei Drittel). */
+    private static final double MIDDLE_PHASE_BELOW_HEALTH_SHARE = 2 / 3.0;
+
+    /** Anteil des Lebens, unter dem die letzte Bossphase beginnt (ein Drittel). */
+    private static final double FINAL_PHASE_BELOW_HEALTH_SHARE = 1 / 3.0;
+
+    /** Nummer der ersten Bossphase bei vollem Leben ({@value}). */
+    private static final int OPENING_PHASE = 0;
+
+    /** Nummer der mittleren Bossphase ({@value}). */
+    private static final int MIDDLE_PHASE = 1;
+
+    /** Nummer der letzten Bossphase ({@value}). */
+    private static final int FINAL_PHASE = 2;
+
+    /** Dämpfung des Tempos eines ruhenden Fliegers je Schritt, nicht je Sekunde ({@value}). */
+    private static final double IDLE_DRIFT_FACTOR_PER_STEP = .9;
+
+    /** Mustercode für Arten, die nur ein Angriffsmuster kennen ({@value}). */
+    private static final int DEFAULT_PATTERN = 0;
+
+    /** Angriffsdauer in Sekunden, wenn die Art keine eigene festlegt ({@value}). */
+    private static final double DEFAULT_STRIKE_SECONDS = .16;
+
+    /** Erholungszeit in Sekunden, wenn die Art keine eigene festlegt ({@value}). */
+    private static final double DEFAULT_RECOVER_SECONDS = .8;
+
+    /** Abklingzeit in Sekunden, wenn die Art keine eigene festlegt ({@value}). */
+    private static final double DEFAULT_COOLDOWN_SECONDS = .9;
+
     /** Zustandstabelle des Kampfzyklus: je Zustandskennung das eine, geteilte Zustandsobjekt. */
     private static final EnumMap<State, BrainState> STATES = new EnumMap<>(State.class);
 
@@ -46,15 +82,16 @@ abstract class Brain implements EnemyBehavior {
         enemy.targetY = run.player.centerY();
         choose(enemy, run);
         enemy.state = State.WINDUP;
-        enemy.stateTime = windupTime(enemy) * (enemy.affix == Affix.SWIFT ? .7 : 1);
+        enemy.stateTime = windupTime(enemy) * (enemy.affix == Affix.SWIFT ? SWIFT_TEMPO_FACTOR : 1);
         enemy.telegraph = telegraph(enemy, run);
         run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, enemy.x, enemy.y - enemy.height));
     }
 
     final void finishStrike(Enemy enemy, GameRun run) {
         enemy.state = State.RECOVER;
-        enemy.stateTime = recoverTime(enemy) * (enemy.enraged ? .85 : 1);
-        enemy.actionCooldown = cooldown(enemy) * (enemy.affix == Affix.SWIFT ? .7 : 1);
+        enemy.stateTime = recoverTime(enemy) * (enemy.enraged ? ENRAGED_RECOVER_FACTOR : 1);
+        enemy.actionCooldown =
+                cooldown(enemy) * (enemy.affix == Affix.SWIFT ? SWIFT_TEMPO_FACTOR : 1);
         enemy.attacks++;
         enemy.telegraph = null;
         strikeEnd(enemy, run);
@@ -62,7 +99,11 @@ abstract class Brain implements EnemyBehavior {
 
     private void checkPhase(Enemy enemy, GameRun run) {
         int phaseByHealth =
-                enemy.healthRatio() < 1 / 3.0 ? 2 : enemy.healthRatio() < 2 / 3.0 ? 1 : 0;
+                enemy.healthRatio() < FINAL_PHASE_BELOW_HEALTH_SHARE
+                        ? FINAL_PHASE
+                        : enemy.healthRatio() < MIDDLE_PHASE_BELOW_HEALTH_SHARE
+                                ? MIDDLE_PHASE
+                                : OPENING_PHASE;
         if (phaseByHealth > enemy.phase) {
             enemy.phase = phaseByHealth;
             enemy.enraged = true;
@@ -81,8 +122,8 @@ abstract class Brain implements EnemyBehavior {
 
     void idle(Enemy enemy, GameRun run, double seconds) {
         if (enemy.flying()) {
-            enemy.vx *= .9;
-            enemy.vy *= .9;
+            enemy.vx *= IDLE_DRIFT_FACTOR_PER_STEP;
+            enemy.vy *= IDLE_DRIFT_FACTOR_PER_STEP;
         }
     }
 
@@ -99,7 +140,7 @@ abstract class Brain implements EnemyBehavior {
     abstract boolean ready(Enemy enemy, GameRun run);
 
     void choose(Enemy enemy, GameRun run) {
-        enemy.pattern = 0;
+        enemy.pattern = DEFAULT_PATTERN;
     }
 
     abstract double windupTime(Enemy enemy);
@@ -113,7 +154,7 @@ abstract class Brain implements EnemyBehavior {
     }
 
     double strikeTime(Enemy enemy) {
-        return .16;
+        return DEFAULT_STRIKE_SECONDS;
     }
 
     void strikeStart(Enemy enemy, GameRun run) {}
@@ -123,11 +164,11 @@ abstract class Brain implements EnemyBehavior {
     void strikeEnd(Enemy enemy, GameRun run) {}
 
     double recoverTime(Enemy enemy) {
-        return .8;
+        return DEFAULT_RECOVER_SECONDS;
     }
 
     double cooldown(Enemy enemy) {
-        return .9;
+        return DEFAULT_COOLDOWN_SECONDS;
     }
 
     void recover(Enemy enemy, GameRun run, double seconds) {
