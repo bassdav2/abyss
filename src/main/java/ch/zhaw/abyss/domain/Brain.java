@@ -2,11 +2,33 @@ package ch.zhaw.abyss.domain;
 
 import ch.zhaw.abyss.domain.Enemy.State;
 
+import java.util.EnumMap;
+
 /**
  * Schablonenmethode für die gemeinsame Kampf-Zustandsmaschine: Annähern, Ausholen mit Vorwarnung,
  * Angriff, Erholung. Unterklassen überschreiben nur die Stellen, an denen sich Arten unterscheiden.
+ *
+ * <p>Muster: Schablonenmethode (Gerüst) und State (Kontext), Mitspieler {@link BrainState}.
  */
 abstract class Brain implements EnemyBehavior {
+
+    /** Zustandstabelle des Kampfzyklus: je Zustandskennung das eine, geteilte Zustandsobjekt. */
+    private static final EnumMap<State, BrainState> STATES = new EnumMap<>(State.class);
+
+    static {
+        STATES.put(State.SPAWNING, new SpawningState());
+        STATES.put(State.APPROACH, new ApproachState());
+        STATES.put(State.WINDUP, new WindupState());
+        STATES.put(State.STRIKE, new StrikeState());
+        STATES.put(State.RECOVER, new RecoverState());
+        STATES.put(State.STUNNED, new StunnedState());
+        STATES.put(State.HIDDEN, new HiddenState());
+        for (State state : State.values()) {
+            if (!STATES.containsKey(state)) {
+                throw new IllegalStateException("Kein BrainState für " + state);
+            }
+        }
+    }
 
     @Override
     public final void update(Enemy e, GameRun run, double dt) {
@@ -14,49 +36,7 @@ abstract class Brain implements EnemyBehavior {
         if (!e.flying()) e.vx = 0;
         tick(e, run, dt);
         if (e.hasPhases() && e.state != State.SPAWNING) checkPhase(e, run);
-        switch (e.state) {
-            case SPAWNING -> {
-                e.stateTime -= dt;
-                idle(e, run, dt);
-                if (e.stateTime <= 0) {
-                    e.state = State.APPROACH;
-                    spawned(e, run);
-                }
-            }
-            case STUNNED -> {
-                e.stateTime -= dt;
-                idle(e, run, dt);
-                if (e.stateTime <= 0) e.state = State.APPROACH;
-            }
-            case RECOVER -> {
-                e.stateTime -= dt;
-                recover(e, run, dt);
-                if (e.stateTime <= 0) e.state = State.APPROACH;
-            }
-            case HIDDEN -> hidden(e, run, dt);
-            case WINDUP -> {
-                e.stateTime -= dt;
-                windup(e, run, dt);
-                if (e.stateTime <= 0) {
-                    e.state = State.STRIKE;
-                    e.stateTime = strikeTime(e);
-                    e.strikeHit = false;
-                    e.fired = false;
-                    e.burst = 0;
-                    strikeStart(e, run);
-                }
-            }
-            case STRIKE -> {
-                strike(e, run, dt);
-                e.stateTime -= dt;
-                if (e.stateTime <= 0 && e.state == State.STRIKE) finishStrike(e, run);
-            }
-            case APPROACH -> {
-                approach(e, run, dt);
-                if (e.state == State.APPROACH && e.actionCooldown <= 0 && ready(e, run))
-                    beginWindup(e, run);
-            }
-        }
+        STATES.get(e.state).update(this, e, run, dt);
     }
 
     /** Startet das Ausholen mit Zielwahl und Vorwarnung. */
@@ -71,7 +51,7 @@ abstract class Brain implements EnemyBehavior {
         run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, e.x, e.y - e.height));
     }
 
-    private void finishStrike(Enemy e, GameRun run) {
+    final void finishStrike(Enemy e, GameRun run) {
         e.state = State.RECOVER;
         e.stateTime = recoverTime(e) * (e.enraged ? .85 : 1);
         e.actionCooldown = cooldown(e) * (e.affix == Affix.SWIFT ? .7 : 1);
