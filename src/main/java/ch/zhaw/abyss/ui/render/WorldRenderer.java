@@ -304,7 +304,8 @@ public final class WorldRenderer {
     }
 
     /** Hüllenbruch: Wasser steigt über den Boden und wird nach dem Abdichten abgepumpt. */
-    private void drawFlood(GameRun run, int camY) {
+    private void drawFlood(GameRun run, FrameView view) {
+        int camY = view.camY();
         double level = run.breachLevel();
         if (level <= 0) return;
         int floor = RoomArt.FLOOR + camY, depth = (int) Math.round(level * 22);
@@ -317,7 +318,8 @@ public final class WorldRenderer {
     }
 
     /** Druckleck: Wasserstrahlen von der Decke über den zusätzlichen Dampfaustritten. */
-    private void drawLeaks(GameRun run, int camX, int camY) {
+    private void drawLeaks(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         if (run.room().condition() != RoomCondition.LEAK) return;
         int floor = RoomArt.FLOOR + camY;
         for (var h : run.hazards()) {
@@ -501,14 +503,15 @@ public final class WorldRenderer {
         actors.prepare(time, look);
         boolean calm = settings.reducedMotion();
         int camX = camera.left(), camY = calm ? 0 : camera.offsetY();
+        var view = new FrameView(camX, camY, time, calm);
         emissive.clear(0);
         ocean.draw(frame, emissive, camX, run.room().sector(), calm);
         frame.copyStrip(room.pixels(), room.width(), camX, camY, RoomArt.HEIGHT);
-        drawProps(room, camX, camY, calm);
+        drawProps(room, view);
         fx.drawDecals(frame, camX, camY);
-        for (var h : run.hazards()) drawHazard(h, camX, camY);
-        drawLeaks(run, camX, camY);
-        drawFixtures(run, camX, camY);
+        for (var h : run.hazards()) drawHazard(h, view);
+        drawLeaks(run, view);
+        drawFixtures(run, view);
         machines.drawBack(run, camX, camY, calm ? 0 : time);
         for (var crate : run.crates()) {
             if (!crate.intact()) continue;
@@ -524,24 +527,24 @@ public final class WorldRenderer {
                         false,
                         .8);
         }
-        for (var e : run.enemies()) if (e.alive()) drawTelegraph(e, run, camX, camY);
-        drawLances(run, camX, camY);
+        for (var e : run.enemies()) if (e.alive()) drawTelegraph(e, view);
+        drawLances(run, view);
         for (var e : run.enemies())
-            if (e.alive() && e.kind() == EnemyKind.EMPRESS) drawEmpressAura(e, camX, camY);
+            if (e.alive() && e.kind() == EnemyKind.EMPRESS) drawEmpressAura(e, view);
         for (var e : run.enemies()) if (e.alive()) actors.drawEnemy(e, camX, camY);
         actors.drawPlayer(run, camX, camY);
-        drawOrbitals(run, camX, camY);
-        drawBeams(run, camX, camY);
-        for (var q : run.projectiles()) drawProjectile(q, run, camX, camY);
-        for (var pickup : run.pickups()) drawPickup(pickup, camX, camY);
+        drawOrbitals(run, view);
+        drawBeams(run, view);
+        for (var q : run.projectiles()) drawProjectile(q, run, view);
+        for (var pickup : run.pickups()) drawPickup(pickup, view);
         actors.drawSmear(run.player(), camX, camY);
         machines.drawFront(run, camX, camY, time);
-        drawFlood(run, camY);
+        drawFlood(run, view);
         fx.draw(frame, emissive, camX, camY);
 
         lightScene(run, room, camX, calm);
         lights.apply(frame, emissive, 0);
-        drawForeground(room, camX, camY);
+        drawForeground(room, view);
         post.bloom(frame, emissive, .85);
         int sector = run.room().sector();
         int[] grade = grade(sector);
@@ -564,8 +567,8 @@ public final class WorldRenderer {
         if (fadeIn > 0) bulkhead(Math.min(1, fadeIn / .45), calm);
         compose();
         fx.drawTexts(ui, font, camX, camY, UI);
-        drawPrompts(run, camX, camY);
-        drawOffscreenMarkers(run, camX);
+        drawPrompts(run, view);
+        drawOffscreenMarkers(run, view);
         if (showHud) hud.draw(ui, run, time);
     }
 
@@ -629,8 +632,9 @@ public final class WorldRenderer {
         };
     }
 
-    private void drawProps(RoomArt room, int camX, int camY, boolean calm) {
-        double t = calm ? 0 : time;
+    private void drawProps(RoomArt room, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
+        double t = view.motionTime();
         for (var prop : room.props()) {
             int x = prop.x() - camX, y = prop.y() + camY;
             if (x + prop.w() < -4 || x > W + 4) continue;
@@ -720,7 +724,8 @@ public final class WorldRenderer {
         }
     }
 
-    private void drawFixtures(GameRun run, int camX, int camY) {
+    private void drawFixtures(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         var layout = run.layout();
         int rx = toPixels(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
         int frameIndex = (int) (time * 5) % 4;
@@ -774,7 +779,8 @@ public final class WorldRenderer {
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
     }
 
-    private void drawHazard(Hazard h, int camX, int camY) {
+    private void drawHazard(Hazard h, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         int x = toPixels(h.x()) - camX,
                 w = (int) Math.round(h.width() * PIXELS_PER_UNIT),
                 floor = RoomArt.FLOOR + camY;
@@ -833,7 +839,8 @@ public final class WorldRenderer {
         }
     }
 
-    private void drawTelegraph(Enemy e, GameRun run, int camX, int camY) {
+    private void drawTelegraph(Enemy e, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         var t = e.telegraph();
         if (t == null) return;
         boolean blink = ((int) (time * 14)) % 2 == 0;
@@ -903,7 +910,8 @@ public final class WorldRenderer {
         }
     }
 
-    private void drawProjectile(Projectile q, GameRun run, int camX, int camY) {
+    private void drawProjectile(Projectile q, GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         int x = toPixels(q.x()) - camX, y = toPixels(q.y()) + camY;
         boolean right = q.vx() >= 0;
         switch (q.kind()) {
@@ -1076,7 +1084,8 @@ public final class WorldRenderer {
     }
 
     /** Warnlinien der Lichtlanzen: werden dichter und heller, kurz vor dem Schuss blinken sie. */
-    private void drawLances(GameRun run, int camX, int camY) {
+    private void drawLances(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         double width = run.layout().width();
         boolean blink = ((int) (time * 18)) % 2 == 0;
         for (var lance : run.lances()) {
@@ -1114,7 +1123,8 @@ public final class WorldRenderer {
     }
 
     /** Lichtstrahlen: dünne Vorwarnlinien, im Einsatz ein gleissender Strahl mit Farbsaum. */
-    private void drawBeams(GameRun run, int camX, int camY) {
+    private void drawBeams(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         for (var beam : run.beams()) {
             int x0 = toPixels(beam.x1()) - camX, y0 = toPixels(beam.y1()) + camY;
             int x1 = toPixels(beam.x2()) - camX, y1 = toPixels(beam.y2()) + camY;
@@ -1152,7 +1162,8 @@ public final class WorldRenderer {
      * Aura der Prismenkaiserin: vier schillernde Flügel aus Lichtfächern und ein Halo, die sich mit
      * der Zeit durch den Regenbogen drehen.
      */
-    private void drawEmpressAura(Enemy e, int camX, int camY) {
+    private void drawEmpressAura(Enemy e, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         int cx = toPixels(e.x()) - camX, cy = toPixels(e.y() - e.height() * .6) + camY;
         double beat = Math.sin(time * 3) * .12;
         double alpha = e.untargetable() ? .45 : 1;
@@ -1183,7 +1194,8 @@ public final class WorldRenderer {
         emissive.glow(cx, cy, 30, Pal.prism(time * .2), .5 * alpha);
     }
 
-    private void drawPickup(Pickup pickup, int camX, int camY) {
+    private void drawPickup(Pickup pickup, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         int x = toPixels(pickup.x()) - camX, y = toPixels(pickup.y()) + camY - 2;
         if (pickup.kind() == Pickup.Kind.SHARD) {
             drawShard(pickup, x, y);
@@ -1204,7 +1216,8 @@ public final class WorldRenderer {
     }
 
     /** Kreiselmesser: rotierende Stahlklingen auf ihrer Bahn um die Figur. */
-    private void drawOrbitals(GameRun run, int camX, int camY) {
+    private void drawOrbitals(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         var blades = run.orbitals();
         for (int i = 0; i < blades.length; i += 2) {
             int x = toPixels(blades[i]) - camX, y = toPixels(blades[i + 1]) + camY;
@@ -1422,7 +1435,8 @@ public final class WorldRenderer {
         fx.light(lights, camX);
     }
 
-    private void drawForeground(RoomArt room, int camX, int camY) {
+    private void drawForeground(RoomArt room, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         double parallax = 1.35;
         int dark = 0xFF03050A;
         int rim = Pal.mix(room.accent(), dark, .75);
@@ -1463,7 +1477,8 @@ public final class WorldRenderer {
         }
     }
 
-    private void drawPrompts(GameRun run, int camX, int camY) {
+    private void drawPrompts(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
         var interaction = run.interaction();
         if (interaction == Interaction.NONE || interaction == Interaction.LOCKED) return;
         if (interaction == Interaction.CONSOLE) {
@@ -1496,7 +1511,8 @@ public final class WorldRenderer {
         hud.keyPrompt(ui, interaction.key(), interaction.label(), x * UI, y * UI);
     }
 
-    private void drawOffscreenMarkers(GameRun run, int camX) {
+    private void drawOffscreenMarkers(GameRun run, FrameView view) {
+        int camX = view.camX();
         for (var e : run.enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN || e.kind().swarm()) continue;
             int x = toPixels(e.x()) - camX;
