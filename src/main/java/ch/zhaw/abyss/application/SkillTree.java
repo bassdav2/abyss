@@ -205,46 +205,5 @@ public enum SkillTree {
         public static Optional<SkillNode> find(String id) {
             return SkillCatalog.find(id);
         }
-
-        static SkillNode node(
-                String id,
-                SkillTree tree,
-                String title,
-                String effect,
-                int cost,
-                int column,
-                int row,
-                Perk perk,
-                double amount,
-                String... requires) {
-            return new SkillNode(
-                    id,
-                    tree,
-                    title,
-                    effect,
-                    cost,
-                    List.of(requires),
-                    column,
-                    row,
-                    perk,
-                    amount,
-                    null);
-        }
-
-        static SkillNode weapon(
-                String id, SkillTree tree, Weapon weapon, int cost, String... requires) {
-            return new SkillNode(
-                    id,
-                    tree,
-                    weapon.title(),
-                    "Neue Waffe: " + weapon.description(),
-                    cost,
-                    List.of(requires),
-                    3,
-                    1,
-                    Perk.WEAPON,
-                    1,
-                    weapon);
-        }
     }
 }
