@@ -10,6 +10,12 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * <p>Muster: State (konkreter Zustand), Mitspieler {@link Brain}, {@link BrainState}.
  */
 final class WindupState implements BrainState {
+    /**
+     * Zählt zuerst die Ausholzeit herunter und ruft dann {@link Brain#windup}. Bei Ablauf, in
+     * dieser Folge: Wechsel in den Angriff, {@link Brain#strikeTime}, Treffermerker und
+     * Salvenzähler leeren, {@link Brain#strikeStart}. Der erste Schritt des Angriffs läuft erst im
+     * nächsten Simulationsschritt.
+     */
     @Override
     public void update(Brain brain, Enemy enemy, GameRun run, double seconds) {
         enemy.stateTime -= seconds;

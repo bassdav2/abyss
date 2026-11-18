@@ -10,6 +10,9 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * <p>Muster: State (konkreter Zustand), Mitspieler {@link Brain}, {@link BrainState}.
  */
 final class StunnedState implements BrainState {
+    /**
+     * Zählt die Betäubung herunter, ruft {@link Brain#idle} und wechselt bei Ablauf ins Annähern.
+     */
     @Override
     public void update(Brain brain, Enemy enemy, GameRun run, double seconds) {
         enemy.stateTime -= seconds;

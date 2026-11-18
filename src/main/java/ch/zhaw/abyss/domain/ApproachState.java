@@ -10,6 +10,11 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * <p>Muster: State (konkreter Zustand), Mitspieler {@link Brain}, {@link BrainState}.
  */
 final class ApproachState implements BrainState {
+    /**
+     * Ruft {@link Brain#approach}. {@link Brain#ready} wird nur gefragt, wenn der Gegner danach
+     * noch im Annähern ist und die Abklingzeit abgelaufen ist (der Haken darf Nebenwirkungen
+     * haben); bei {@code true} beginnt das Ausholen.
+     */
     @Override
     public void update(Brain brain, Enemy enemy, GameRun run, double seconds) {
         brain.approach(enemy, run, seconds);
