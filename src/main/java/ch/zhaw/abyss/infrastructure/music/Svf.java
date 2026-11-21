@@ -3,6 +3,9 @@ package ch.zhaw.abyss.infrastructure.music;
 /**
  * Zustandsvariablenfilter in Trapez-Topologie (nach Zavalishin und Simper). Stabil auch bei schnell
  * modulierter Grenzfrequenz; liefert Tief-, Band- und Hochpass aus einem Durchlauf.
+ *
+ * <p>Die kurzen Namen {@code ic1}, {@code ic2}, {@code a1} bis {@code a3}, {@code k} und {@code v0}
+ * bis {@code v3} folgen der Herleitung von Andrew Simper (Cytomic, «SvfLinearTrapOptimised2»).
  */
 final class Svf {
     /** Dämpfung vor dem ersten Einstellen (ungefähr 1 / 0,707, neutrale Güte). */
@@ -17,10 +20,21 @@ final class Svf {
     /** Kleinste Güte. */
     private static final double MIN_Q = .3;
 
-    private double ic1, ic2, a1, a2, a3, k = INITIAL_DAMPING;
+    /** Zustände der beiden Integratoren. */
+    private double ic1, ic2;
+
+    /** Koeffizienten aus Grenzfrequenz und Dämpfung. */
+    private double a1, a2, a3;
+
+    /** Dämpfung, der Kehrwert der Güte. */
+    private double k = INITIAL_DAMPING;
+
+    /** Tief-, Band- und Hochpassausgang des letzten Abtastwerts; Stimmen und Motor lesen sie. */
     double low, band, high;
 
     /**
+     * Stellt Grenzfrequenz und Güte ein, begrenzt auf den stabilen Bereich; der Zustand bleibt.
+     *
      * @param cutoff Grenzfrequenz in Hertz
      * @param q Güte (0.5 weich, 0.707 neutral, über 4 stark resonant)
      */
@@ -35,6 +49,9 @@ final class Svf {
 
     /**
      * Verarbeitet einen Abtastwert und gibt den Tiefpass zurück; Band und Hoch liegen in Feldern.
+     *
+     * @param v0 Eingang
+     * @return Tiefpassausgang
      */
     double process(double v0) {
         double v3 = v0 - ic2;
@@ -48,6 +65,7 @@ final class Svf {
         return v2;
     }
 
+    /** Setzt Zustand und Ausgänge auf 0; die Einstellung bleibt. */
     void reset() {
         ic1 = ic2 = low = band = high = 0;
     }
