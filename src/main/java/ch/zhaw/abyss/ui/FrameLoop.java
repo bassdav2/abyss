@@ -13,6 +13,21 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
  */
 final class FrameLoop {
+    /** Länge des Auftakts in Sekunden, nach der er von selbst endet. */
+    private static final int INTRO_LENGTH_SECONDS = 9;
+
+    /** Länge der Siegesszene in Sekunden, nach der sie von selbst endet. */
+    private static final int ENDING_LENGTH_SECONDS = 10;
+
+    /** Abdunkeln der Welt unter dem Ergebnis (0 bis 1). */
+    private static final double OUTCOME_DIM_SHARE = .78;
+
+    /** Abdunkeln der angehaltenen Welt unter den übrigen Bildschirmen des Tauchgangs (0 bis 1). */
+    private static final double PAUSED_DIM_SHARE = .6;
+
+    /** Abdunkeln der Titelszene unter einem Menü (0 bis 1). */
+    private static final double MENU_DIM_SHARE = .62;
+
     private final GameWindow window;
     private final SimulationClock clock;
     private final RunSession session;
@@ -50,7 +65,7 @@ final class FrameLoop {
         session.intro().advance(dt);
         renderer.update(dt, null, settings);
         renderer.renderIntro(session.intro().seconds(), settings);
-        if (session.intro().seconds() > 9) window.skipIntro();
+        if (session.intro().seconds() > INTRO_LENGTH_SECONDS) window.skipIntro();
     }
 
     private void simulate(double dt, Settings settings) {
@@ -76,7 +91,7 @@ final class FrameLoop {
             session.ending().advance(dt);
             renderer.update(dt, null, settings);
             renderer.renderEnding(session.ending().seconds(), settings);
-            if (session.ending().seconds() > 10) session.finishEnding();
+            if (session.ending().seconds() > ENDING_LENGTH_SECONDS) session.finishEnding();
         } else if (window.screen() == Screen.MAP) {
             renderer.update(dt, null, settings);
             renderer.renderMap(session.run());
@@ -84,7 +99,7 @@ final class FrameLoop {
         } else {
             renderer.update(dt, session.run(), settings);
             renderer.render(session.run(), settings, false);
-            renderer.dim(window.screen() == Screen.OUTCOME ? .78 : .6);
+            renderer.dim(window.screen() == Screen.OUTCOME ? OUTCOME_DIM_SHARE : PAUSED_DIM_SHARE);
             window.drawScreen(dt);
         }
     }
@@ -93,7 +108,7 @@ final class FrameLoop {
         clock.resetAccumulator();
         renderer.update(dt, null, settings);
         renderer.renderTitle(settings, window.screen() == Screen.TITLE);
-        if (window.screen() != Screen.TITLE) renderer.dim(.62);
+        if (window.screen() != Screen.TITLE) renderer.dim(MENU_DIM_SHARE);
         window.drawScreen(dt);
     }
 
