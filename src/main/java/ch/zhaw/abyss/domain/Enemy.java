@@ -79,7 +79,7 @@ public class Enemy extends Actor {
                 kind.health * strength * (affix.elite() ? 1.7 : 1));
         this.kind = kind;
         this.affix = affix;
-        this.behavior = kind.behavior();
+        this.behavior = EnemyBehaviors.of(kind);
         this.actionCooldown = delay;
         this.facing = -1;
         this.stateTime = kind.swarm() ? .3 : kind == EnemyKind.EGG ? 3.2 : .55;

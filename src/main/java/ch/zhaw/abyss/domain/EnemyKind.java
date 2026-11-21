@@ -195,40 +195,14 @@ public enum EnemyKind {
     }
 
     /**
-     * Simple Factory für das Verhalten. Jede Instanz ist zustandslos; Zustand liegt am Gegner.
+     * Leitet weiter an {@link EnemyBehaviors#of}.
+     *
+     * <p>Übergang: Ohne Aufrufer; bleibt, solange Kommentare anderer Klassen auf diese Methode
+     * verweisen.
      *
      * @return Verhaltensstrategie
      */
     EnemyBehavior behavior() {
-        return switch (this) {
-            case SCUTTLER -> Behaviors.SCUTTLER;
-            case DRONE -> Behaviors.DRONE;
-            case SENTINEL -> Behaviors.SENTINEL;
-            case BOMBER -> Behaviors.BOMBER;
-            case WELDER -> Behaviors.WELDER;
-            case TURRET -> Behaviors.TURRET;
-            case MINELAYER -> Behaviors.MINELAYER;
-            case JELLY -> Behaviors.JELLY;
-            case EEL -> Behaviors.EEL;
-            case SHIELDBEARER -> Behaviors.SHIELDBEARER;
-            case ENFORCER -> Behaviors.ENFORCER;
-            case SEEKER -> Behaviors.SEEKER;
-            case SMUGGLER -> Behaviors.SMUGGLER;
-            case MITE -> Behaviors.MITE;
-            case GLOWFISH -> Behaviors.GLOWFISH;
-            case NANODRONE -> Behaviors.NANODRONE;
-            case SPITTER -> Behaviors.SPITTER;
-            case FUSE -> Behaviors.FUSE;
-            case PRISM -> Behaviors.PRISM;
-            case LANCER -> Behaviors.LANCER;
-            case CRAB -> Behaviors.CRAB;
-            case HIVE -> Behaviors.HIVE;
-            case EGG -> Behaviors.EGG;
-            case WARDEN -> Behaviors.WARDEN;
-            case REACTOR -> Behaviors.REACTOR;
-            case BROOD -> Behaviors.BROOD;
-            case CAPTAIN -> Behaviors.CAPTAIN;
-            case EMPRESS -> Behaviors.EMPRESS;
-        };
+        return EnemyBehaviors.of(this);
     }
 }
