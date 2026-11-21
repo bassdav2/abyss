@@ -54,12 +54,25 @@ public final class GameRun {
     final List<Fixture> fixtures = new ArrayList<>();
     final Machinery machinery = new Machinery(this);
     final ThreatRules threats = new ThreatRules(this);
+
+    /** Formeln für Leben, Schaden, Schwarmgrenze und Brut der Gegner. */
     final EnemyScaling scaling = new EnemyScaling(this);
+
+    /** Erzeugt die Gegner für Welle, Pulk und Beschwörung. */
     final EnemySpawner spawner = new EnemySpawner(this);
+
+    /** Kontingente und Schubtakt der Schwärme des Raums. */
     final HordeSpawner hordes = new HordeSpawner(this);
+
+    /** Wellenfolge des Raums; Einstieg auch für den Hüllenbruch. */
     final WaveSequence waves = new WaveSequence(this);
+
+    /** Raumzustand Hüllenbruch. */
     final HullBreach hullBreach = new HullBreach(this);
+
+    /** Raumzustand Schlagseite. */
     private final ShipListing listing = new ShipListing(this);
+
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -87,7 +100,7 @@ public final class GameRun {
     private int cycle, kills;
     int smugglersCaught;
 
-    /** Dauer eines Hüllenbruchs in Sekunden. */
+    /** Dauer eines Hüllenbruchs in Sekunden. Leitet weiter an {@link HullBreach}. */
     public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
 
     private long nextId = 10;
@@ -430,6 +443,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link ShipListing#tilt()}.
+     *
      * @return Neigung des Bootes -1 bis 1 während einer Krängung, sonst 0
      */
     public double listTilt() {
@@ -437,6 +452,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link HullBreach#remaining()}.
+     *
      * @return verbleibende Sekunden eines Hüllenbruchs, sonst 0
      */
     public double breachRemaining() {
@@ -444,6 +461,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link HullBreach#level()}.
+     *
      * @return Wasserstand eines Hüllenbruchs 0 bis 1; nach dem Abdichten wird abgepumpt
      */
     public double breachLevel() {
@@ -475,18 +494,26 @@ public final class GameRun {
         return grid;
     }
 
-    /** Entfernt ausstehende Schwärme ohne Abschuss, etwa für Tests und Raumwechsel. */
+    /**
+     * Entfernt ausstehende Schwärme ohne Abschuss. Leitet weiter an {@link HordeSpawner#clear()}.
+     * In {@code src/main} ohne Aufrufer; bleibt wegen der Tests.
+     */
     void clearHordes() {
         hordes.clear();
     }
 
-    /** Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. */
+    /**
+     * Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. Leitet weiter an {@link
+     * HordeSpawner#cancel()}.
+     */
     void cancelHordes() {
         hordes.cancel();
     }
 
     /**
-     * @return Schwarmgegner, die in dieser Welle noch nachströmen
+     * Leitet weiter an {@link HordeSpawner#remaining()}.
+     *
+     * @return Schwarmgegner, die in diesem Raum noch nachströmen
      */
     public int hordeRemaining() {
         return hordes.remaining();
@@ -619,7 +646,7 @@ public final class GameRun {
     }
 
     /**
-     * Ruft einen Begleiter eines Gegners herbei.
+     * Ruft einen Begleiter eines Gegners herbei. Leitet weiter an {@link EnemySpawner#summon}.
      *
      * @param kind Art des Begleiters
      * @param x horizontale Position
@@ -631,6 +658,13 @@ public final class GameRun {
         return spawner.summon(kind, x, y, parent);
     }
 
+    /**
+     * Sichert den Raum: räumt feindliche Geschosse, Lanzen und vorübergehende Gefahren ab, heilt
+     * die Figur und öffnet die Belohnung; auf der Brücke endet der Tauchgang mit dem Sieg.
+     *
+     * <p>Paketintern, weil {@link WaveSequence} und {@link HullBreach} den Raum mitten im Schritt
+     * sichern; die Phase wechselt dabei sofort.
+     */
     void clearRoom() {
         projectiles.removeIf(q -> !q.friendly);
         hostileShots = 0;
@@ -1111,6 +1145,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link WaveSequence#wave()}.
+     *
      * @return aktuelle Welle ab 0
      */
     public int wave() {
@@ -1118,6 +1154,9 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link WaveSequence#waveDelay()}. In {@code src/main} ohne Aufrufer; bleibt
+     * wegen der öffentlichen Signatur.
+     *
      * @return verbleibende Zeit bis zur nächsten Welle oder -1
      */
     public double waveDelay() {
