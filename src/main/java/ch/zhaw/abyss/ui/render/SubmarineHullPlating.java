@@ -71,10 +71,22 @@ final class SubmarineHullPlating {
 
     private final Frame frame;
 
+    /**
+     * Merkt sich die Farbebene.
+     *
+     * @param frame Farbebene
+     */
     SubmarineHullPlating(Frame frame) {
         this.frame = frame;
     }
 
+    /**
+     * Zeichnet Plattennähte mit Nieten, die zwei Längslinien und die Ballastschlitze.
+     *
+     * @param placement Lage und Grösse des Rumpfs
+     * @param stern Länge des Hecks in Pixeln
+     * @param bow Länge des Bugs in Pixeln
+     */
     void drawSeams(Placement placement, int stern, int bow) {
         int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Plattennähte, Nieten, Ballastschlitze
@@ -94,6 +106,13 @@ final class SubmarineHullPlating {
         }
     }
 
+    /**
+     * Zeichnet die Rostspuren unter den Nähten.
+     *
+     * @param placement Lage und Grösse des Rumpfs
+     * @param stern Länge des Hecks in Pixeln
+     * @param bow Länge des Bugs in Pixeln
+     */
     void drawRust(Placement placement, int stern, int bow) {
         int x = placement.x(), cy = placement.cy(), w = placement.w();
         // Rostspuren unter den Nähten
