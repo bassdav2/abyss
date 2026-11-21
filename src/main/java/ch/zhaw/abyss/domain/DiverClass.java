@@ -1,10 +1,16 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Spielbare Taucherinnen und Taucher. Die Klasse legt Grundwerte, Startausrüstung und eine
- * dauerhafte Eigenheit fest; alles Weitere entsteht im Run.
+ * Katalog der fünf spielbaren Klassen: Grundwerte, Startausrüstung, Freischaltpreis und eine
+ * dauerhafte Eigenheit; alles Weitere entsteht im Tauchgang.
+ *
+ * <p>Spalten: Titel, Beschreibung, Grundleben in Lebenspunkten, Tempofaktor (1 = unverändert),
+ * Startwaffe, Startfähigkeit, Freischaltpreis in Kernen. Die Eigenheiten stehen als Abfragen mit
+ * neutralem Standard am Ende; die Zahlen der Beschreibung wiederholen deren Konstanten. Namen und
+ * Reihenfolge sind Speichervertrag und ändern sich nie.
  */
 public enum DiverClass {
+    /** Mechanikerin: billigere Werkstatt, ein Medkit-Platz und ein Start-Medkit mehr. */
     MECHANIC(
             "Die Mechanikerin",
             "Ausgewogen. Werkstätten kosten sie 25 % weniger, dazu ein Medkit mehr.",
@@ -13,6 +19,7 @@ public enum DiverClass {
             Weapon.WRENCH,
             ActiveModule.PULSE,
             0),
+    /** Harpunier: höhere Krit-Chance, weniger Leben. */
     HARPOONER(
             "Der Harpunier",
             "Kämpft auf Distanz. +10 % Krit-Chance, aber weniger Leben.",
@@ -21,6 +28,7 @@ public enum DiverClass {
             Weapon.HARPOON,
             ActiveModule.SONAR,
             12),
+    /** Schweisserin: höhere Brandchance, doppelte Brandstärke. */
     WELDER(
             "Die Schweisserin",
             "Setzt alles in Brand. +20 % Brandchance, Brand wirkt doppelt so stark.",
@@ -29,6 +37,7 @@ public enum DiverClass {
             Weapon.TORCH_LANCE,
             ActiveModule.AEGIS,
             16),
+    /** Koloss: viel Leben, weniger erlittener Schaden, langsamer. */
     TITAN(
             "Der Koloss",
             "Schwerer Panzeranzug: 150 Leben und 20 % weniger Schaden, aber langsamer.",
@@ -37,6 +46,7 @@ public enum DiverClass {
             Weapon.ANCHOR,
             ActiveModule.TORPEDO,
             22),
+    /** Funkerin: mehr Energie, doppelte Energierückgewinnung. */
     SPARK(
             "Die Funkerin",
             "Energiequelle auf zwei Beinen: +40 Energie, doppelte Energierückgewinnung.",
@@ -88,6 +98,15 @@ public enum DiverClass {
     private final ActiveModule module;
     private final int unlockCost;
 
+    /**
+     * @param title angezeigter Name
+     * @param description Beschreibung der Eigenheit
+     * @param health Grundleben in Lebenspunkten
+     * @param speed Faktor auf das Lauftempo (1 = unverändert)
+     * @param weapon Startwaffe
+     * @param module Startfähigkeit
+     * @param unlockCost Freischaltpreis in Kernen; 0 bedeutet von Beginn an spielbar
+     */
     DiverClass(
             String title,
             String description,
@@ -120,14 +139,14 @@ public enum DiverClass {
     }
 
     /**
-     * @return Grundintegrität
+     * @return Grundleben in Lebenspunkten
      */
     public double health() {
         return health;
     }
 
     /**
-     * @return Faktor für das Lauftempo
+     * @return Faktor auf das Lauftempo (1 = unverändert)
      */
     public double speed() {
         return speed;
@@ -141,22 +160,22 @@ public enum DiverClass {
     }
 
     /**
-     * @return empfohlenes Startmodul
+     * @return empfohlene Startfähigkeit
      */
     public ActiveModule module() {
         return module;
     }
 
     /**
-     * @return Kosten in Datenkernen; 0 bedeutet von Beginn an spielbar
+     * @return Kosten in Kernen; 0 bedeutet von Beginn an spielbar
      */
     public int unlockCost() {
         return unlockCost;
     }
 
-    // --- Eigenheiten: je Abfrage weicht genau eine Klasse vom neutralen Wert ab ---------------
-    // Noch ohne Aufrufer; Angebote für StatSheet, Player und OfferGenerator, die heute dieselben
-    // Ausdrücke «diver == X ? Wert : neutral» selbst schreiben.
+    // Eigenheiten: Je Abfrage weicht genau eine Klasse vom neutralen Wert ab. Ohne Aufrufer; sie
+    // bleiben als Angebot für StatSheet, Player und OfferGenerator, die heute dieselben Ausdrücke
+    // «diver == X ? Wert : neutral» selbst schreiben.
 
     /**
      * @return zusätzliche maximale Energie; nur die Funkerin weicht ab
