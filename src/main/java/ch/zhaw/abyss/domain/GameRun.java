@@ -393,6 +393,10 @@ public final class GameRun {
     /** Spielstand des aktuellen Raumeingangs. */
     private RunCheckpoint checkpoint;
 
+    // ---------------------------------------------------------------------------------------------
+    // Erzeugen, Spielstand und Wiederherstellen
+    // ---------------------------------------------------------------------------------------------
+
     /**
      * Beginnt einen neuen Tauchgang im Heck: erzeugt die Figur aus den Startbedingungen, betritt
      * Raum 0, wendet danach die Startvorteile der Talente an ({@link CareerStart}) und hält erst
@@ -553,6 +557,49 @@ public final class GameRun {
     }
 
     /**
+     * Hält den aktuellen Stand als Spielstand fest (Memento, Urheber). Gerufen beim Raumeintritt
+     * nach dem Zurücksetzen der Figur und vor den Ansagen und der ersten Welle; im Konstruktor ein
+     * zweites Mal nach den Startvorteilen.
+     *
+     * @return unveränderlicher Spielstand mit 26 Werten in der Reihenfolge des Records
+     */
+    private RunCheckpoint snapshot() {
+        var figure = player;
+        var current = room;
+        return new RunCheckpoint(
+                setup.seed(),
+                cycle,
+                setup.pressure(),
+                current.depth(),
+                current.branch(),
+                figure.diver,
+                figure.weapon,
+                figure.weaponLevel,
+                figure.module,
+                figure.explorer,
+                figure.health,
+                figure.energy,
+                figure.salvage,
+                figure.repairKits,
+                figure.items,
+                kills,
+                elapsed,
+                route,
+                figure.cores,
+                figure.reviveUsed,
+                figure.rushStacks,
+                figure.healthPenalty,
+                setup.bonusHealth(),
+                figure.level,
+                figure.xp,
+                figure.pendingLevelUps);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Simulationsschritt
+    // ---------------------------------------------------------------------------------------------
+
+    /**
      * Führt einen Simulationsschritt aus. Ohne Wirkung bei nicht positiver oder nicht endlicher
      * Schrittweite und nach Niederlage oder Sieg.
      *
@@ -680,6 +727,10 @@ public final class GameRun {
             emit(GameEvent.at(GameEvent.Type.DEFEAT, player.x, player.y));
         }
     }
+
+    // ---------------------------------------------------------------------------------------------
+    // Raumeintritt, Raumabschluss und Route
+    // ---------------------------------------------------------------------------------------------
 
     /**
      * Betritt einen Raum.
@@ -824,215 +875,6 @@ public final class GameRun {
     }
 
     /**
-     * Hält den aktuellen Stand als Spielstand fest (Memento, Urheber). Gerufen beim Raumeintritt
-     * nach dem Zurücksetzen der Figur und vor den Ansagen und der ersten Welle; im Konstruktor ein
-     * zweites Mal nach den Startvorteilen.
-     *
-     * @return unveränderlicher Spielstand mit 26 Werten in der Reihenfolge des Records
-     */
-    private RunCheckpoint snapshot() {
-        var figure = player;
-        var current = room;
-        return new RunCheckpoint(
-                setup.seed(),
-                cycle,
-                setup.pressure(),
-                current.depth(),
-                current.branch(),
-                figure.diver,
-                figure.weapon,
-                figure.weaponLevel,
-                figure.module,
-                figure.explorer,
-                figure.health,
-                figure.energy,
-                figure.salvage,
-                figure.repairKits,
-                figure.items,
-                kills,
-                elapsed,
-                route,
-                figure.cores,
-                figure.reviveUsed,
-                figure.rushStacks,
-                figure.healthPenalty,
-                setup.bonusHealth(),
-                figure.level,
-                figure.xp,
-                figure.pendingLevelUps);
-    }
-
-    /**
-     * Leitet weiter an {@link ShipListing#tilt()}.
-     *
-     * @return Neigung des Bootes -1 bis 1 während einer Krängung, sonst 0
-     */
-    public double listTilt() {
-        return listing.tilt();
-    }
-
-    /**
-     * Leitet weiter an {@link HullBreach#remaining()}.
-     *
-     * @return verbleibende Sekunden eines Hüllenbruchs, sonst 0
-     */
-    public double breachRemaining() {
-        return hullBreach.remaining();
-    }
-
-    /**
-     * Leitet weiter an {@link HullBreach#level()}.
-     *
-     * @return Wasserstand eines Hüllenbruchs 0 bis 1; nach dem Abdichten wird abgepumpt
-     */
-    public double breachLevel() {
-        return hullBreach.level();
-    }
-
-    /**
-     * Liefert die Zahl der abgeschossenen Schmugglerdrohnen.
-     *
-     * @return abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen des Tauchgangs
-     */
-    public int smugglersCaught() {
-        return smugglersCaught;
-    }
-
-    /**
-     * Räumliches Raster der Gegner. Innerhalb eines Schritts gilt der Stand vom Schrittbeginn;
-     * ändert sich die Gegnerliste oder wird ausserhalb eines Schritts abgefragt, wird neu gebaut.
-     * Leitet weiter an {@link GridCache#current()}.
-     *
-     * @return aktuelles Raster
-     */
-    EnemyGrid grid() {
-        return gridCache.current();
-    }
-
-    /**
-     * Entfernt ausstehende Schwärme ohne Abschuss. Leitet weiter an {@link HordeSpawner#clear()}.
-     * In {@code src/main} ohne Aufrufer; bleibt wegen der Tests.
-     */
-    void clearHordes() {
-        hordes.clear();
-    }
-
-    /**
-     * Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. Leitet weiter an {@link
-     * HordeSpawner#cancel()}.
-     */
-    void cancelHordes() {
-        hordes.cancel();
-    }
-
-    /**
-     * Leitet weiter an {@link HordeSpawner#remaining()}.
-     *
-     * @return Schwarmgegner, die in diesem Raum noch nachströmen
-     */
-    public int hordeRemaining() {
-        return hordes.remaining();
-    }
-
-    /**
-     * Leitet weiter an {@link EnemyScaling#hordeCap()}.
-     *
-     * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
-     */
-    public int hordeCap() {
-        return scaling.hordeCap();
-    }
-
-    /**
-     * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
-     *
-     * @return Höchstzahl lebender Milben je Brutnest
-     */
-    int hiveBrood() {
-        return scaling.hiveBrood();
-    }
-
-    /**
-     * Leitet weiter an {@link LevelUps#xpToNext(int)}.
-     *
-     * @param level aktuelles Level
-     * @return benötigte XP bis zum nächsten Level
-     */
-    public static double xpToNext(int level) {
-        return LevelUps.xpToNext(level);
-    }
-
-    /**
-     * Verbucht XP aus Energiesplittern und löst Level-Ups aus. Leitet weiter an {@link
-     * LevelUps#gainXp(double)}.
-     *
-     * @param amount Rohwert der Splitter
-     */
-    void gainXp(double amount) {
-        levelUps.gainXp(amount);
-    }
-
-    /**
-     * Liefert die Abschüsse je Waffe als unveränderliche Kopie.
-     *
-     * @return Abschüsse je Waffe seit Beginn oder Fortsetzen des Tauchgangs
-     */
-    public java.util.Map<Weapon, Integer> weaponKills() {
-        return java.util.Map.copyOf(weaponKills);
-    }
-
-    /**
-     * Leitet weiter an {@link Arsenal} mit der aktuellen Tauchzeit.
-     *
-     * @return Positionen der Kreiselmesser als Paare (x, y), leer ohne Kreiselmesser
-     */
-    public double[] orbitals() {
-        return arsenal.orbitals(elapsed);
-    }
-
-    /**
-     * Liefert die Zahl der Level-Ups, deren Wahl noch aussteht.
-     *
-     * @return offene Level-Ups
-     */
-    public int pendingLevelUps() {
-        return player.pendingLevelUps;
-    }
-
-    /**
-     * Leitet weiter an {@link LevelUps#offers()}.
-     *
-     * @return Auswahl des nächsten offenen Level-Ups, leer ohne offene Level-Ups
-     */
-    public List<Offer> levelOffers() {
-        return levelUps.offers();
-    }
-
-    /**
-     * Wählt die Belohnung eines Level-Ups. Die Figur ist danach kurz unverwundbar, weil die Auswahl
-     * mitten im Kampf erscheinen kann. Leitet weiter an {@link LevelUps#choose(Offer)}.
-     *
-     * @param offer eine der {@link #levelOffers()}
-     * @return {@code true}, wenn die Belohnung verbucht wurde
-     */
-    public boolean chooseLevelUp(Offer offer) {
-        return levelUps.choose(offer);
-    }
-
-    /**
-     * Ruft einen Begleiter eines Gegners herbei. Leitet weiter an {@link EnemySpawner#summon}.
-     *
-     * @param kind Art des Begleiters
-     * @param x horizontale Position
-     * @param y Fusshöhe
-     * @param parent rufender Gegner
-     * @return neuer Gegner
-     */
-    Enemy summon(EnemyKind kind, double x, double y, Enemy parent) {
-        return spawner.summon(kind, x, y, parent);
-    }
-
-    /**
      * Sichert den Raum: räumt feindliche Reste ab, heilt die Figur je Stufe des Reparaturschwarms
      * und beendet auf der Brücke den Tauchgang mit dem Sieg. Sonst wechselt die Phase auf {@code
      * ROOM_CLEARED}, eine bestandene Bedrohung wird belohnt, der Schrott des Raums fällt, die
@@ -1110,6 +952,55 @@ public final class GameRun {
     }
 
     /**
+     * Liefert die Räume, die nach dem aktuellen gewählt werden können.
+     *
+     * @return wählbare nächste Räume, leer auf der Brücke
+     */
+    public List<RoomPlan> nextRooms() {
+        return room.depth() < RoomGenerator.ROOM_COUNT - 1
+                ? generator.choices(room.depth() + 1)
+                : List.of();
+    }
+
+    /**
+     * Betritt den gewählten nächsten Raum; liegende Fundstücke werden vorher gutgeschrieben. Nur
+     * nach dem Sichern des aktuellen Raums möglich.
+     *
+     * @param branch Index in {@link #nextRooms()}
+     * @return {@code true}, wenn der Raum gewechselt wurde
+     */
+    public boolean chooseNextRoom(int branch) {
+        if (phase != Phase.ROOM_CLEARED) return false;
+        var choices = nextRooms();
+        if (branch < 0 || branch >= choices.size()) return false;
+        loot.collectAll();
+        enterRoom(choices.get(branch));
+        return true;
+    }
+
+    /**
+     * Beginnt nach einem Sieg einen schwereren Durchlauf mit dem aktuellen Build: neuer Generator,
+     * die Figur erhält die Hälfte ihres Höchstlebens und volle Energie, die Route beginnt neu in
+     * Raum 0.
+     *
+     * @return {@code true}, wenn ein neuer Durchlauf begann
+     */
+    public boolean nextCycle() {
+        if (phase != Phase.VICTORY) return false;
+        if (cycle < MAX_RUN_CYCLE) cycle++;
+        generator = new RoomGenerator(setup.seed(), cycle, setup.pressure());
+        player.heal(player.maxHealth * NEXT_RUN_CYCLE_HEAL_SHARE);
+        player.energy = player.maxEnergy();
+        route.clear();
+        enterRoom(generator.room(0, 0));
+        return true;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Kommandos im Raum
+    // ---------------------------------------------------------------------------------------------
+
+    /**
      * Nimmt ein Angebot an und meldet danach neu vervollständigte Synergien. Beuteangebote
      * schliessen die übrigen; gekaufte Ware des Schwarzmarkts verschwindet einzeln. Leitet weiter
      * an {@link Rewards}.
@@ -1155,6 +1046,15 @@ public final class GameRun {
     }
 
     /**
+     * Kostenlose Reparatur der Werkstatt, einmal je Werkstatt. Leitet weiter an {@link Rewards}.
+     *
+     * @return {@code true}, wenn repariert wurde
+     */
+    public boolean repair() {
+        return rewards.repair();
+    }
+
+    /**
      * Setzt ein Medkit ein: heilt die Figur und meldet {@code SUPPLY}. Möglich, solange der Raum
      * läuft oder gesichert ist, die Figur lebt, ein Medkit hat und ihr Leben fehlt.
      *
@@ -1179,12 +1079,23 @@ public final class GameRun {
     }
 
     /**
-     * Kostenlose Reparatur der Werkstatt, einmal je Werkstatt. Leitet weiter an {@link Rewards}.
+     * Bedient den Notschalter in Reichweite der Figur. Leitet weiter an {@link Machinery}.
      *
-     * @return {@code true}, wenn repariert wurde
+     * @return {@code true}, wenn ein Effekt ausgelöst wurde
      */
-    public boolean repair() {
-        return rewards.repair();
+    public boolean useConsole() {
+        return machinery.use();
+    }
+
+    /**
+     * Wählt die Belohnung eines Level-Ups. Die Figur ist danach kurz unverwundbar, weil die Auswahl
+     * mitten im Kampf erscheinen kann. Leitet weiter an {@link LevelUps#choose(Offer)}.
+     *
+     * @param offer eine der {@link #levelOffers()}
+     * @return {@code true}, wenn die Belohnung verbucht wurde
+     */
+    public boolean chooseLevelUp(Offer offer) {
+        return levelUps.choose(offer);
     }
 
     /**
@@ -1215,49 +1126,27 @@ public final class GameRun {
         };
     }
 
+    // ---------------------------------------------------------------------------------------------
+    // Dienste für die Mitarbeiter (paketintern)
+    // ---------------------------------------------------------------------------------------------
+
     /**
-     * Liefert die Räume, die nach dem aktuellen gewählt werden können.
+     * Meldet ein Ereignis; einziger Eingang in das {@link EventLog}.
      *
-     * @return wählbare nächste Räume, leer auf der Brücke
+     * @param event Ereignis
      */
-    public List<RoomPlan> nextRooms() {
-        return room.depth() < RoomGenerator.ROOM_COUNT - 1
-                ? generator.choices(room.depth() + 1)
-                : List.of();
+    void emit(GameEvent event) {
+        eventLog.add(event);
     }
 
     /**
-     * Betritt den gewählten nächsten Raum; liegende Fundstücke werden vorher gutgeschrieben. Nur
-     * nach dem Sichern des aktuellen Raums möglich.
+     * Verbraucht die nächste freie Kennung. Alle Erzeuger des Raums benutzen diesen einen Zähler;
+     * die Reihenfolge der Aufrufe ist Verhalten.
      *
-     * @param branch Index in {@link #nextRooms()}
-     * @return {@code true}, wenn der Raum gewechselt wurde
+     * @return Kennung, eindeutig innerhalb des Raums
      */
-    public boolean chooseNextRoom(int branch) {
-        if (phase != Phase.ROOM_CLEARED) return false;
-        var choices = nextRooms();
-        if (branch < 0 || branch >= choices.size()) return false;
-        loot.collectAll();
-        enterRoom(choices.get(branch));
-        return true;
-    }
-
-    /**
-     * Beginnt nach einem Sieg einen schwereren Durchlauf mit dem aktuellen Build: neuer Generator,
-     * die Figur erhält die Hälfte ihres Höchstlebens und volle Energie, die Route beginnt neu in
-     * Raum 0.
-     *
-     * @return {@code true}, wenn ein neuer Durchlauf begann
-     */
-    public boolean nextCycle() {
-        if (phase != Phase.VICTORY) return false;
-        if (cycle < MAX_RUN_CYCLE) cycle++;
-        generator = new RoomGenerator(setup.seed(), cycle, setup.pressure());
-        player.heal(player.maxHealth * NEXT_RUN_CYCLE_HEAL_SHARE);
-        player.energy = player.maxEnergy();
-        route.clear();
-        enterRoom(generator.room(0, 0));
-        return true;
+    long nextId() {
+        return nextId++;
     }
 
     /**
@@ -1299,12 +1188,56 @@ public final class GameRun {
     }
 
     /**
+     * Schickt zwei feindliche Druckwellen am Boden los, eine nach links und eine nach rechts.
+     * Verbraucht zwei Kennungen, zuerst für die linke Welle.
+     *
+     * @param x Ursprung, horizontal
+     * @param damage Schaden je Welle
+     * @param speed Tempo in Welteinheiten je Sekunde
+     */
+    void shockwaves(double x, double damage, double speed) {
+        for (int side : new int[] {-1, 1})
+            shoot(
+                    Projectile.Kind.SHOCKWAVE,
+                    false,
+                    x + side * SHOCKWAVE_OFFSET,
+                    FLOOR - SHOCKWAVE_HEIGHT,
+                    side * speed,
+                    0,
+                    damage,
+                    SHOCKWAVE_RADIUS,
+                    SHOCKWAVE_LIFE_SECONDS);
+    }
+
+    /**
      * Setzt eine Lichtlanze mit Warnlinie. Leitet weiter an {@link LanceLauncher#queue(Lance)}.
      *
      * @param lance Lanze
      */
     void lance(Lance lance) {
         lanceLauncher.queue(lance);
+    }
+
+    /**
+     * Fügt dem Raum eine Gefahr hinzu, etwa den Einschlag eines Bossangriffs.
+     *
+     * @param hazard Gefahr
+     */
+    void addHazard(Hazard hazard) {
+        hazards.add(hazard);
+    }
+
+    /**
+     * Ruft einen Begleiter eines Gegners herbei. Leitet weiter an {@link EnemySpawner#summon}.
+     *
+     * @param kind Art des Begleiters
+     * @param x horizontale Position
+     * @param y Fusshöhe
+     * @param parent rufender Gegner
+     * @return neuer Gegner
+     */
+    Enemy summon(EnemyKind kind, double x, double y, Enemy parent) {
+        return spawner.summon(kind, x, y, parent);
     }
 
     /**
@@ -1330,48 +1263,29 @@ public final class GameRun {
     }
 
     /**
-     * Schickt zwei feindliche Druckwellen am Boden los, eine nach links und eine nach rechts.
-     * Verbraucht zwei Kennungen, zuerst für die linke Welle.
+     * Räumliches Raster der Gegner. Innerhalb eines Schritts gilt der Stand vom Schrittbeginn;
+     * ändert sich die Gegnerliste oder wird ausserhalb eines Schritts abgefragt, wird neu gebaut.
+     * Leitet weiter an {@link GridCache#current()}.
      *
-     * @param x Ursprung, horizontal
-     * @param damage Schaden je Welle
-     * @param speed Tempo in Welteinheiten je Sekunde
+     * @return aktuelles Raster
      */
-    void shockwaves(double x, double damage, double speed) {
-        for (int side : new int[] {-1, 1})
-            shoot(
-                    Projectile.Kind.SHOCKWAVE,
-                    false,
-                    x + side * SHOCKWAVE_OFFSET,
-                    FLOOR - SHOCKWAVE_HEIGHT,
-                    side * speed,
-                    0,
-                    damage,
-                    SHOCKWAVE_RADIUS,
-                    SHOCKWAVE_LIFE_SECONDS);
-    }
-
-    /**
-     * Fügt dem Raum eine Gefahr hinzu, etwa den Einschlag eines Bossangriffs.
-     *
-     * @param hazard Gefahr
-     */
-    void addHazard(Hazard hazard) {
-        hazards.add(hazard);
-    }
-
-    /**
-     * Meldet ein Ereignis; einziger Eingang in das {@link EventLog}.
-     *
-     * @param event Ereignis
-     */
-    void emit(GameEvent event) {
-        eventLog.add(event);
+    EnemyGrid grid() {
+        return gridCache.current();
     }
 
     /** Zählt einen Abschuss; gerufen von {@link Combat}. */
     void countKill() {
         kills++;
+    }
+
+    /**
+     * Verbucht XP aus Energiesplittern und löst Level-Ups aus. Leitet weiter an {@link
+     * LevelUps#gainXp(double)}.
+     *
+     * @param amount Rohwert der Splitter
+     */
+    void gainXp(double amount) {
+        levelUps.gainXp(amount);
     }
 
     /**
@@ -1409,13 +1323,28 @@ public final class GameRun {
     }
 
     /**
-     * Verbraucht die nächste freie Kennung. Alle Erzeuger des Raums benutzen diesen einen Zähler;
-     * die Reihenfolge der Aufrufe ist Verhalten.
-     *
-     * @return Kennung, eindeutig innerhalb des Raums
+     * Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. Leitet weiter an {@link
+     * HordeSpawner#cancel()}.
      */
-    long nextId() {
-        return nextId++;
+    void cancelHordes() {
+        hordes.cancel();
+    }
+
+    /**
+     * Entfernt ausstehende Schwärme ohne Abschuss. Leitet weiter an {@link HordeSpawner#clear()}.
+     * In {@code src/main} ohne Aufrufer; bleibt wegen der Tests.
+     */
+    void clearHordes() {
+        hordes.clear();
+    }
+
+    /**
+     * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
+     *
+     * @return Höchstzahl lebender Milben je Brutnest
+     */
+    int hiveBrood() {
+        return scaling.hiveBrood();
     }
 
     /**
@@ -1448,68 +1377,9 @@ public final class GameRun {
         return WorldGeometry.clamp(value, min, max);
     }
 
-    /**
-     * @return spielende Figur
-     */
-    public Player player() {
-        return player;
-    }
-
-    /**
-     * @return lebende und gerade besiegte Gegner (nur lesend)
-     */
-    public List<Enemy> enemies() {
-        return Collections.unmodifiableList(enemies);
-    }
-
-    /**
-     * @return aktive Geschosse (nur lesend)
-     */
-    public List<Projectile> projectiles() {
-        return Collections.unmodifiableList(projectiles);
-    }
-
-    /**
-     * @return Vorratskisten (nur lesend)
-     */
-    public List<SupplyCrate> crates() {
-        return Collections.unmodifiableList(crates);
-    }
-
-    /**
-     * @return Raumgefahren (nur lesend)
-     */
-    public List<Hazard> hazards() {
-        return Collections.unmodifiableList(hazards);
-    }
-
-    /**
-     * @return liegende Fundstücke (nur lesend)
-     */
-    public List<Pickup> pickups() {
-        return Collections.unmodifiableList(pickups);
-    }
-
-    /**
-     * @return aktueller Raumplan
-     */
-    public RoomPlan room() {
-        return room;
-    }
-
-    /**
-     * @return Geometrie des aktuellen Raums
-     */
-    public RoomLayout layout() {
-        return room.layout();
-    }
-
-    /**
-     * @return Ablaufphase
-     */
-    public Phase phase() {
-        return phase;
-    }
+    // ---------------------------------------------------------------------------------------------
+    // Leseabfragen für Anwendung, Darstellung und Klang
+    // ---------------------------------------------------------------------------------------------
 
     /**
      * @return Startbedingungen
@@ -1540,56 +1410,42 @@ public final class GameRun {
     }
 
     /**
-     * @return Raumposition über alle Durchläufe ab 0
+     * @return Ablaufphase
      */
-    public int globalDepth() {
-        return cycle * RoomGenerator.ROOM_COUNT + room.depth();
+    public Phase phase() {
+        return phase;
     }
 
     /**
-     * @return Eskalationsstufe: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum
+     * @return Tauchzeit in Sekunden
      */
-    public int escalation() {
-        return RoomGenerator.escalation(cycle, room.depth());
+    public double elapsed() {
+        return elapsed;
     }
 
     /**
-     * @return wartende Lichtlanzen mit Warnlinie (nur lesend)
+     * @return Abschüsse im Tauchgang
      */
-    public List<Lance> lances() {
-        return Collections.unmodifiableList(lances);
+    public int kills() {
+        return kills;
     }
 
     /**
-     * @return aktuelle Lichtstrahlen (nur lesend)
-     */
-    public List<Beam> beams() {
-        return Collections.unmodifiableList(beams);
-    }
-
-    /**
-     * Leitet weiter an {@link RoomEffects#inkStrength()}.
+     * Liefert die Abschüsse je Waffe als unveränderliche Kopie.
      *
-     * @return Stärke der Tintenwolke 0 bis 1
+     * @return Abschüsse je Waffe seit Beginn oder Fortsetzen des Tauchgangs
      */
-    public double ink() {
-        return roomEffects.inkStrength();
+    public java.util.Map<Weapon, Integer> weaponKills() {
+        return java.util.Map.copyOf(weaponKills);
     }
 
     /**
-     * Bedient den Notschalter in Reichweite der Figur. Leitet weiter an {@link Machinery}.
+     * Liefert die Zahl der abgeschossenen Schmugglerdrohnen.
      *
-     * @return {@code true}, wenn ein Effekt ausgelöst wurde
+     * @return abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen des Tauchgangs
      */
-    public boolean useConsole() {
-        return machinery.use();
-    }
-
-    /**
-     * @return eingebaute Raumtechnik des aktuellen Raums
-     */
-    public List<Fixture> fixtures() {
-        return Collections.unmodifiableList(fixtures);
+    public int smugglersCaught() {
+        return smugglersCaught;
     }
 
     /**
@@ -1607,10 +1463,61 @@ public final class GameRun {
     }
 
     /**
-     * @return Abschüsse im Tauchgang
+     * @return Spielstand des aktuellen Raumeingangs
      */
-    public int kills() {
-        return kills;
+    public RunCheckpoint checkpoint() {
+        return checkpoint;
+    }
+
+    /**
+     * @return Kopie der gewählten Abzweige vom Raum 0 bis zum aktuellen Raum
+     */
+    public List<Integer> route() {
+        return List.copyOf(route);
+    }
+
+    /**
+     * @return veränderliche Kopie der Upgrades, die in der Beute auftauchen können
+     */
+    public Set<Item> itemPool() {
+        return setup.itemPool().isEmpty()
+                ? EnumSet.noneOf(Item.class)
+                : EnumSet.copyOf(setup.itemPool());
+    }
+
+    /**
+     * @return aktueller Raumplan
+     */
+    public RoomPlan room() {
+        return room;
+    }
+
+    /**
+     * @return Geometrie des aktuellen Raums
+     */
+    public RoomLayout layout() {
+        return room.layout();
+    }
+
+    /**
+     * @return Raumposition über alle Durchläufe ab 0
+     */
+    public int globalDepth() {
+        return cycle * RoomGenerator.ROOM_COUNT + room.depth();
+    }
+
+    /**
+     * @return Eskalationsstufe: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum
+     */
+    public int escalation() {
+        return RoomGenerator.escalation(cycle, room.depth());
+    }
+
+    /**
+     * @return Zeit im aktuellen Raum in Sekunden
+     */
+    public double roomTime() {
+        return roomTime;
     }
 
     /**
@@ -1633,17 +1540,137 @@ public final class GameRun {
     }
 
     /**
-     * @return Tauchzeit in Sekunden
+     * Leitet weiter an {@link HordeSpawner#remaining()}.
+     *
+     * @return Schwarmgegner, die in diesem Raum noch nachströmen
      */
-    public double elapsed() {
-        return elapsed;
+    public int hordeRemaining() {
+        return hordes.remaining();
     }
 
     /**
-     * @return Zeit im aktuellen Raum in Sekunden
+     * Leitet weiter an {@link EnemyScaling#hordeCap()}.
+     *
+     * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
      */
-    public double roomTime() {
-        return roomTime;
+    public int hordeCap() {
+        return scaling.hordeCap();
+    }
+
+    /**
+     * Leitet weiter an {@link ShipListing#tilt()}.
+     *
+     * @return Neigung des Bootes -1 bis 1 während einer Krängung, sonst 0
+     */
+    public double listTilt() {
+        return listing.tilt();
+    }
+
+    /**
+     * Leitet weiter an {@link HullBreach#remaining()}.
+     *
+     * @return verbleibende Sekunden eines Hüllenbruchs, sonst 0
+     */
+    public double breachRemaining() {
+        return hullBreach.remaining();
+    }
+
+    /**
+     * Leitet weiter an {@link HullBreach#level()}.
+     *
+     * @return Wasserstand eines Hüllenbruchs 0 bis 1; nach dem Abdichten wird abgepumpt
+     */
+    public double breachLevel() {
+        return hullBreach.level();
+    }
+
+    /**
+     * Leitet weiter an {@link RoomEffects#inkStrength()}.
+     *
+     * @return Stärke der Tintenwolke 0 bis 1
+     */
+    public double ink() {
+        return roomEffects.inkStrength();
+    }
+
+    /**
+     * @return spielende Figur
+     */
+    public Player player() {
+        return player;
+    }
+
+    /**
+     * @return lebende und gerade besiegte Gegner (nur lesend)
+     */
+    public List<Enemy> enemies() {
+        return Collections.unmodifiableList(enemies);
+    }
+
+    /**
+     * @return erster lebender Boss des Raums in Listenreihenfolge oder {@code null}
+     */
+    public Enemy boss() {
+        for (var enemy : enemies) if (enemy.kind.boss() && enemy.alive()) return enemy;
+        return null;
+    }
+
+    /**
+     * @return aktive Geschosse (nur lesend)
+     */
+    public List<Projectile> projectiles() {
+        return Collections.unmodifiableList(projectiles);
+    }
+
+    /**
+     * @return Raumgefahren (nur lesend)
+     */
+    public List<Hazard> hazards() {
+        return Collections.unmodifiableList(hazards);
+    }
+
+    /**
+     * @return liegende Fundstücke (nur lesend)
+     */
+    public List<Pickup> pickups() {
+        return Collections.unmodifiableList(pickups);
+    }
+
+    /**
+     * @return Vorratskisten (nur lesend)
+     */
+    public List<SupplyCrate> crates() {
+        return Collections.unmodifiableList(crates);
+    }
+
+    /**
+     * @return eingebaute Raumtechnik des aktuellen Raums
+     */
+    public List<Fixture> fixtures() {
+        return Collections.unmodifiableList(fixtures);
+    }
+
+    /**
+     * @return wartende Lichtlanzen mit Warnlinie (nur lesend)
+     */
+    public List<Lance> lances() {
+        return Collections.unmodifiableList(lances);
+    }
+
+    /**
+     * @return aktuelle Lichtstrahlen (nur lesend)
+     */
+    public List<Beam> beams() {
+        return Collections.unmodifiableList(beams);
+    }
+
+    /**
+     * Leitet weiter an {@link Arsenal} mit der aktuellen Tauchzeit.
+     *
+     * @return Positionen der Kreiselmesser als Paare (x, y), leer ohne Kreiselmesser
+     */
+    public double[] orbitals() {
+        return arsenal.orbitals(elapsed);
     }
 
     /**
@@ -1682,34 +1709,31 @@ public final class GameRun {
     }
 
     /**
-     * @return Spielstand des aktuellen Raumeingangs
+     * Liefert die Zahl der Level-Ups, deren Wahl noch aussteht.
+     *
+     * @return offene Level-Ups
      */
-    public RunCheckpoint checkpoint() {
-        return checkpoint;
+    public int pendingLevelUps() {
+        return player.pendingLevelUps;
     }
 
     /**
-     * @return Kopie der gewählten Abzweige vom Raum 0 bis zum aktuellen Raum
+     * Leitet weiter an {@link LevelUps#offers()}.
+     *
+     * @return Auswahl des nächsten offenen Level-Ups, leer ohne offene Level-Ups
      */
-    public List<Integer> route() {
-        return List.copyOf(route);
+    public List<Offer> levelOffers() {
+        return levelUps.offers();
     }
 
     /**
-     * @return erster lebender Boss des Raums in Listenreihenfolge oder {@code null}
+     * Leitet weiter an {@link LevelUps#xpToNext(int)}.
+     *
+     * @param level aktuelles Level
+     * @return benötigte XP bis zum nächsten Level
      */
-    public Enemy boss() {
-        for (var enemy : enemies) if (enemy.kind.boss() && enemy.alive()) return enemy;
-        return null;
-    }
-
-    /**
-     * @return veränderliche Kopie der Upgrades, die in der Beute auftauchen können
-     */
-    public Set<Item> itemPool() {
-        return setup.itemPool().isEmpty()
-                ? EnumSet.noneOf(Item.class)
-                : EnumSet.copyOf(setup.itemPool());
+    public static double xpToNext(int level) {
+        return LevelUps.xpToNext(level);
     }
 
     /**
