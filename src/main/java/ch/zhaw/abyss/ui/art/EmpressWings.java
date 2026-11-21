@@ -26,21 +26,28 @@ final class EmpressWings {
 
     void paint() {
         for (int side = -1; side <= 1; side += 2) {
-            for (int k = 0; k < 5; k++) {
-                double sx = cx + side * 7, sy = 42 + lift;
-                double ex = cx + side * (24 + k * 5),
-                        ey = 14 + k * 5 + raise + k * (spread ? -1 : 0);
-                int color = Pal.prism(.55 + k * .08 + (side > 0 ? .3 : 0), .25);
-                p.thick(sx, sy, ex, ey, 2, Pal.shade(color, .8));
-                p.glowOnly((int) ex, (int) ey, Pal.prism(k / 5.0 + (side > 0 ? .5 : 0)));
-                p.px((int) ex, (int) ey, Pal.WHITE);
-            }
-            for (int k = 0; k < 3; k++) {
-                double sx = cx + side * 6, sy = 54 + lift;
-                double ex = cx + side * (20 + k * 5), ey = 62 + k * 4 - raise * .5;
-                p.thick(sx, sy, ex, ey, 2, Pal.shade(Pal.prism(.7 + k * .1, .25), .7));
-                p.glowOnly((int) ex, (int) ey, Pal.prism(.7 + k * .1));
-            }
+            upperFeathers(side);
+            lowerFeathers(side);
+        }
+    }
+
+    private void upperFeathers(int side) {
+        for (int k = 0; k < 5; k++) {
+            double sx = cx + side * 7, sy = 42 + lift;
+            double ex = cx + side * (24 + k * 5), ey = 14 + k * 5 + raise + k * (spread ? -1 : 0);
+            int color = Pal.prism(.55 + k * .08 + (side > 0 ? .3 : 0), .25);
+            p.thick(sx, sy, ex, ey, 2, Pal.shade(color, .8));
+            p.glowOnly((int) ex, (int) ey, Pal.prism(k / 5.0 + (side > 0 ? .5 : 0)));
+            p.px((int) ex, (int) ey, Pal.WHITE);
+        }
+    }
+
+    private void lowerFeathers(int side) {
+        for (int k = 0; k < 3; k++) {
+            double sx = cx + side * 6, sy = 54 + lift;
+            double ex = cx + side * (20 + k * 5), ey = 62 + k * 4 - raise * .5;
+            p.thick(sx, sy, ex, ey, 2, Pal.shade(Pal.prism(.7 + k * .1, .25), .7));
+            p.glowOnly((int) ex, (int) ey, Pal.prism(.7 + k * .1));
         }
     }
 }
