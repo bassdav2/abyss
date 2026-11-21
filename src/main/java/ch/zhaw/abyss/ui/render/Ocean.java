@@ -117,6 +117,7 @@ public final class Ocean {
     private final int[] rocks;
     private final OceanScenery scenery;
     private final OceanCreatures creatures;
+    private final OceanGlowCreatures glowCreatures;
     private int sector = -1;
     private double time;
 
@@ -129,6 +130,7 @@ public final class Ocean {
         this.height = height;
         scenery = new OceanScenery(width, height);
         creatures = new OceanCreatures(width, height);
+        glowCreatures = new OceanGlowCreatures(width);
         gradient = new int[width * height];
         var random = new Random(DECOR_SEED);
         snowX = new double[SNOW_FLAKE_COUNT];
@@ -181,7 +183,7 @@ public final class Ocean {
         scenery.drawKelp(frame, camX, t, far);
         creatures.drawLeviathan(frame, emissive, t, calm, far);
         creatures.drawFishSchools(frame, camX, t, far);
-        creatures.drawGlowCreatures(frame, emissive, camX, t, far);
+        glowCreatures.drawGlowCreatures(frame, emissive, camX, t, far);
         drawMarineSnow(frame, camX, t);
     }
 
