@@ -12,6 +12,42 @@ import java.util.Map;
  * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
  */
 final class RareUpgradeIcons {
+    /** Zahl der Windungen der Bogenspule. */
+    private static final int ARC_COIL_TURN_COUNT = 5;
+
+    /** Zahl der Abgasstreifen des Nachbrenners. */
+    private static final int AFTERBURNER_STREAK_COUNT = 3;
+
+    /** Zahl der Speichen des Ventilrads. */
+    private static final int VALVE_SPOKE_COUNT = 4;
+
+    /** Drehung der Ventilspeichen gegen die Achsen in Radiant. */
+    private static final double VALVE_SPOKE_OFFSET_RADIANS = .4;
+
+    /** Zahl der Naniten. */
+    private static final int NANITE_COUNT = 7;
+
+    /** Kantenlänge des Felds, über das die Naniten verstreut sind, in Pixeln. */
+    private static final int NANITE_SCATTER_PX = 10;
+
+    /** Zahl der Seiten des Barriere-Sechsecks. */
+    private static final int BARRIER_SIDE_COUNT = 6;
+
+    /** Zahl der Klingen der Klingenwelle. */
+    private static final int BLADE_WAVE_COUNT = 3;
+
+    /** Index der hell leuchtenden, vordersten Klinge der Klingenwelle. */
+    private static final int BLADE_WAVE_FRONT_INDEX = 2;
+
+    /** Zahl der Arme des Orbitals. */
+    private static final int ORBITAL_ARM_COUNT = 3;
+
+    /** Knick der Klinge am Ende eines Orbitalarms in Radiant. */
+    private static final double ORBITAL_BLADE_ANGLE_RADIANS = 1.6;
+
+    /** Zahl der Pfeile des Mehrfachschusses. */
+    private static final int MULTISHOT_ARROW_COUNT = 3;
+
     private RareUpgradeIcons() {}
 
     /**
@@ -42,7 +78,7 @@ final class RareUpgradeIcons {
     }
 
     private static void arcCoil(Painter p) {
-        for (int i = 0; i < 5; i++) p.rect(5, 3 + i * 2, 6, 1, Pal.RUST_4);
+        for (int i = 0; i < ARC_COIL_TURN_COUNT; i++) p.rect(5, 3 + i * 2, 6, 1, Pal.RUST_4);
         p.rect(7, 2, 2, 11, Pal.STEEL_3);
         IconMotifs.bolt(p, 11, 2, Pal.TEAL_6);
     }
@@ -71,7 +107,8 @@ final class RareUpgradeIcons {
     }
 
     private static void afterburner(Painter p) {
-        for (int i = 0; i < 3; i++) p.thick(2 + i, 4 + i * 3, 9, 4 + i * 3, 1.5, Pal.RUST_4);
+        for (int i = 0; i < AFTERBURNER_STREAK_COUNT; i++)
+            p.thick(2 + i, 4 + i * 3, 9, 4 + i * 3, 1.5, Pal.RUST_4);
         IconMotifs.flame(p, 12, 12, .7);
     }
 
@@ -83,8 +120,8 @@ final class RareUpgradeIcons {
     private static void valve(Painter p) {
         p.ellipse(8, 8, 6, 6, Pal.RED_2);
         p.ellipse(8, 8, 4, 4, Pal.INK);
-        for (int k = 0; k < 4; k++) {
-            double a = k * Math.PI / 2 + .4;
+        for (int k = 0; k < VALVE_SPOKE_COUNT; k++) {
+            double a = k * Math.PI / 2 + VALVE_SPOKE_OFFSET_RADIANS;
             p.line(
                     8,
                     8,
@@ -102,15 +139,15 @@ final class RareUpgradeIcons {
     }
 
     private static void nanites(Painter p) {
-        for (int i = 0; i < 7; i++) {
-            int x = 3 + (i * 5) % 10, y = 3 + (i * 7) % 10;
+        for (int i = 0; i < NANITE_COUNT; i++) {
+            int x = 3 + (i * 5) % NANITE_SCATTER_PX, y = 3 + (i * 7) % NANITE_SCATTER_PX;
             p.rect(x, y, 2, 2, Pal.STEEL_5);
             p.light(x, y, Pal.GREEN_4);
         }
     }
 
     private static void barrier(Painter p) {
-        for (int k = 0; k < 6; k++) {
+        for (int k = 0; k < BARRIER_SIDE_COUNT; k++) {
             double a = k * Math.PI / 3;
             p.line(
                     (int) Math.round(8 + Math.cos(a) * 6),
@@ -152,18 +189,30 @@ final class RareUpgradeIcons {
     }
 
     private static void bladeWave(Painter p) {
-        for (int k = 0; k < 3; k++)
-            p.thick(3 + k * 3, 14, 7 + k * 3, 2, 1.6, k == 2 ? Pal.TEAL_6 : Pal.TEAL_4);
+        for (int k = 0; k < BLADE_WAVE_COUNT; k++)
+            p.thick(
+                    3 + k * 3,
+                    14,
+                    7 + k * 3,
+                    2,
+                    1.6,
+                    k == BLADE_WAVE_FRONT_INDEX ? Pal.TEAL_6 : Pal.TEAL_4);
         p.light(13, 2, Pal.WHITE);
     }
 
     private static void orbital(Painter p) {
         p.ellipse(8, 8, 2.5, 2.5, Pal.STEEL_5);
-        for (int k = 0; k < 3; k++) {
-            double a = k * Math.PI * 2 / 3;
+        for (int k = 0; k < ORBITAL_ARM_COUNT; k++) {
+            double a = k * Math.PI * 2 / ORBITAL_ARM_COUNT;
             double bx = 8 + Math.cos(a) * 5.5, by = 8 + Math.sin(a) * 5.5;
             p.thick(8, 8, bx, by, 1, Pal.STEEL_3);
-            p.thick(bx, by, bx + Math.cos(a + 1.6) * 3, by + Math.sin(a + 1.6) * 3, 2, Pal.STEEL_7);
+            p.thick(
+                    bx,
+                    by,
+                    bx + Math.cos(a + ORBITAL_BLADE_ANGLE_RADIANS) * 3,
+                    by + Math.sin(a + ORBITAL_BLADE_ANGLE_RADIANS) * 3,
+                    2,
+                    Pal.STEEL_7);
         }
     }
 
@@ -176,7 +225,7 @@ final class RareUpgradeIcons {
     }
 
     private static void multishot(Painter p) {
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < MULTISHOT_ARROW_COUNT; k++) {
             int y = 3 + k * 4;
             p.thick(2, y + 1, 11, y + 1, 1.4, Pal.STEEL_5);
             p.poly(new double[] {11, 15, 11}, new double[] {y - 1, y + 1, y + 3}, Pal.STEEL_7);
