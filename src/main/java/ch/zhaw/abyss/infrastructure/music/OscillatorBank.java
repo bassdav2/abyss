@@ -7,6 +7,33 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Pure Fabrication (aus {@link SynthVoice} gelöst), Mitspieler {@link Noise}.
  */
 final class OscillatorBank {
+    /** Leistungsfaktor der Unisono-Summe: Quadratwurzel daraus durch die Wurzel der Stimmenzahl. */
+    private static final int STEREO_POWER_FACTOR = 2;
+
+    /** Mitte der Unisono-Positionen 0 bis 1, damit die Verstimmung symmetrisch liegt. */
+    private static final double SPREAD_CENTER = .5;
+
+    /** Frequenzverhältnis einer Oktave. */
+    private static final int OCTAVE_RATIO = 2;
+
+    /** Halbtöne je Oktave. */
+    private static final int SEMITONES_PER_OCTAVE = 12;
+
+    /** Kleinster Panoramabetrag einer äusseren Unisono-Stimme bei Breite 1. */
+    private static final double UNISON_PAN_OFFSET = .35;
+
+    /** Frequenzverhältnis des Suboszillators zur Grundfrequenz (eine Oktave tiefer). */
+    private static final double SUB_OCTAVE_RATIO = .5;
+
+    /** Pulsbreite des Suboszillators als Anteil der Periode. */
+    private static final double SUB_PULSE_WIDTH = .5;
+
+    /** Steigung des Dreiecks über eine Periode (von -1 bis 1 und zurück). */
+    private static final int TRIANGLE_SLOPE = 4;
+
+    /** Phase des Dreieckgipfels als Anteil der Periode. */
+    private static final double TRIANGLE_PEAK_PHASE = .5;
+
     private final Patch p;
     private final int voices;
     private final double[] phase = new double[Patch.MAX_UNISON];
@@ -23,18 +50,22 @@ final class OscillatorBank {
         noise = new Noise(seed);
         int n = patch.unison;
         voices = n;
-        double norm = Math.sqrt(2) / Math.sqrt(n);
+        double norm = Math.sqrt(STEREO_POWER_FACTOR) / Math.sqrt(n);
         for (int i = 0; i < n; i++) {
-            double position = n == 1 ? 0 : i / (n - 1.0) - .5;
-            ratio[i] = Math.pow(2, position * patch.spread / 12);
+            double position = n == 1 ? 0 : i / (n - 1.0) - SPREAD_CENTER;
+            ratio[i] = Math.pow(OCTAVE_RATIO, position * patch.spread / SEMITONES_PER_OCTAVE);
             double pan =
-                    n == 1 ? 0 : (i % 2 == 0 ? -1 : 1) * patch.width * (.35 + Math.abs(position));
+                    n == 1
+                            ? 0
+                            : (i % 2 == 0 ? -1 : 1)
+                                    * patch.width
+                                    * (UNISON_PAN_OFFSET + Math.abs(position));
             pan = Math.max(-1, Math.min(1, pan));
             gainL[i] = Math.cos((pan + 1) * Math.PI / 4) * norm;
             gainR[i] = Math.sin((pan + 1) * Math.PI / 4) * norm;
             phase[i] = (noise.next() + 1) / 2;
         }
-        ratio2 = Math.pow(2, patch.detune2 / 12);
+        ratio2 = Math.pow(OCTAVE_RATIO, patch.detune2 / SEMITONES_PER_OCTAVE);
     }
 
     void restartModulator() {
@@ -66,10 +97,10 @@ final class OscillatorBank {
             center += p.mix2 * wave(p.wave2, phase2, step, pw, 0);
         }
         if (p.sub > 0) {
-            double step = inc * .5;
+            double step = inc * SUB_OCTAVE_RATIO;
             phaseSub += step;
             if (phaseSub >= 1) phaseSub -= 1;
-            center += p.sub * wave(Patch.Wave.SQUARE, phaseSub, step, .5, 0);
+            center += p.sub * wave(Patch.Wave.SQUARE, phaseSub, step, SUB_PULSE_WIDTH, 0);
         }
         if (p.noise > 0) {
             center += p.noise * noise.next();
@@ -100,7 +131,7 @@ final class OscillatorBank {
                 if (t2 < 0) t2 += 1;
                 return (ph < pw ? 1 : -1) + Dsp.blep(ph, dt) - Dsp.blep(t2, dt);
             case TRIANGLE:
-                return 4 * Math.abs(ph - .5) - 1;
+                return TRIANGLE_SLOPE * Math.abs(ph - TRIANGLE_PEAK_PHASE) - 1;
             case SINE:
                 return Dsp.sin(ph + modulation);
             case NOISE:
