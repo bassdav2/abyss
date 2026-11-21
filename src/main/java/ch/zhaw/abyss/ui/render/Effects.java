@@ -40,7 +40,7 @@ public final class Effects {
         }
     }
 
-    private final EffectList<Ring> rings = new EffectList<>(80);
+    private final EffectList<Ring> rings = new EffectList<>(Ring.MAX_COUNT);
     private final EffectList<Bolt> bolts = new EffectList<>(90);
     private final EffectList<FloatingText> texts = new EffectList<>(41);
     private final EffectList<AfterImage> ghosts = new EffectList<>(Integer.MAX_VALUE);
