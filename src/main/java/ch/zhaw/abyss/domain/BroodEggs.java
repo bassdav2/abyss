@@ -27,16 +27,22 @@ final class BroodEggs implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.1;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Wirft die Eier in einer Reihe um die Körpermitte aus, auch wenn schon Begleiter leben.
+     * Verbraucht je Ei eine Kennung und meldet je Ei {@code SPAWN}, am Ende einmal {@code SHOT}.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         // Eierregen: die Eier fallen aus dem Körper und schlüpfen nach kurzer Zeit.
@@ -50,6 +56,7 @@ final class BroodEggs implements BossAttack {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
