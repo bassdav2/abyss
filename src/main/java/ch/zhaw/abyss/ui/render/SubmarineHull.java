@@ -11,7 +11,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  *
  * <p>Zeichnungsdaten: Ursprung ist die linke Kante des Rumpfs auf seiner vertikalen Mitte.
  *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst).
+ * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst), Mitspieler {@link
+ * SubmarineHullFittings}, {@link SubmarineHullPlating} und {@link SubmarineRoomWindows}.
  */
 final class SubmarineHull {
     /** Raumtiefe für {@code current}, die keinen Raum als Position markiert. */
@@ -94,6 +95,7 @@ final class SubmarineHull {
     /** Radius des Bugscheinwerfers in Pixeln. */
     private static final int HEADLIGHT_GLOW_RADIUS_PX = 5;
 
+    /** Farbrampe des Rumpfs von dunkel (unten) nach hell (oben); geteilt mit den Anbauten. */
     static final int[] HULL_RAMP = {
         0xFF0C1118,
         0xFF141C26,
@@ -104,6 +106,7 @@ final class SubmarineHull {
         0xFF587088,
         0xFF7890A6
     };
+
     private final Frame frame, emissive;
     private final SubmarineRoomWindows windows;
     private final SubmarineHullFittings fittings;
@@ -119,6 +122,14 @@ final class SubmarineHull {
      */
     record Placement(int x, int cy, int w, int h) {}
 
+    /**
+     * Baut den Rumpf samt Anbauten und Raumfenstern.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param lights Lichtkarte für das Licht der Räume
+     * @param font Schrift für die Kennung am Bug
+     */
     SubmarineHull(Frame frame, Frame emissive, LightMap lights, PixelFont font) {
         this.frame = frame;
         this.emissive = emissive;
@@ -128,13 +139,15 @@ final class SubmarineHull {
     }
 
     /**
-     * Zeichnet den Rumpf mit 24 Räumen.
+     * Zeichnet den Rumpf mit 24 Räumen: Propeller, Leitwerk, Rumpf, Nähte, Rost, Turm, Bugruder,
+     * Raumfenster, Scheinwerfer und Blasen, in dieser Reihenfolge.
      *
      * @param placement Lage und Grösse des Rumpfs
-     * @param time Zeit
-     * @param current markierte Raumtiefe oder -1
-     * @param marks 1 markiert Bosse
-     * @param calm ruhige Darstellung
+     * @param time Zeit in Sekunden
+     * @param current markierte Raumtiefe oder {@link #NO_ROOM}
+     * @param marks {@link #MARKS_SHOWN} markiert die Tiefen der Wächter, {@link #MARKS_HIDDEN} und
+     *     {@link #MARKS_NONE} nicht
+     * @param calm ruhige Darstellung ohne Bewegung und Flackern
      */
     void draw(Placement placement, double time, int current, int marks, boolean calm) {
         int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
@@ -153,6 +166,13 @@ final class SubmarineHull {
         fittings.drawBubbles(x, cy, time, calm);
     }
 
+    /**
+     * Zeichnet das Leitwerk am Heck: oberes und unteres Ruder.
+     *
+     * @param placement Lage und Grösse des Rumpfs
+     * @param stern Länge des Hecks in Pixeln
+     * @param bow Länge des Bugs in Pixeln
+     */
     private void drawTailFins(Placement placement, int stern, int bow) {
         int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Leitwerk am Heck: Ruder oben und unten, Tiefenruder seitlich
@@ -168,6 +188,13 @@ final class SubmarineHull {
         }
     }
 
+    /**
+     * Zeichnet den zylindrisch schattierten Rumpf mit Raster, Umriss und Kanten.
+     *
+     * @param placement Lage und Grösse des Rumpfs
+     * @param stern Länge des Hecks in Pixeln
+     * @param bow Länge des Bugs in Pixeln
+     */
     private void drawHullBody(Placement placement, int stern, int bow) {
         int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Rumpf: zylindrisch schattiert mit Bayer-Raster
@@ -205,6 +232,17 @@ final class SubmarineHull {
         }
     }
 
+    /**
+     * Halbmesser des Rumpfs an einer Stelle: wachsend über das Heck, gerade in der Mitte, rund am
+     * Bug.
+     *
+     * @param offset Abstand von der linken Kante in Pixeln
+     * @param w Länge des Rumpfs in Pixeln
+     * @param h Höhe des Rumpfs in Pixeln
+     * @param stern Länge des Hecks in Pixeln
+     * @param bow Länge des Bugs in Pixeln
+     * @return Halbmesser in Pixeln
+     */
     static int radius(int offset, int w, int h, int stern, int bow) {
         double half = h / 2.0;
         if (offset < stern) {
