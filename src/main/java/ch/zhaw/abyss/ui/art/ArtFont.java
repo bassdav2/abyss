@@ -4,6 +4,12 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 
 /** Schablonenschrift für Beschriftungen, die direkt in Raumgrafiken gemalt werden. */
 final class ArtFont {
+    /** Massstab der Schrift: ein Schriftpixel je Bildpixel. */
+    private static final int STENCIL_SCALE = 1;
+
+    /** Glyphenzeile ab Oberkante, die als Steg der Schablone ungemalt bleibt. */
+    private static final int BRIDGE_ROW = 3;
+
     private static final ArtFont INSTANCE = new ArtFont(PixelFont.load());
     private final PixelFont font;
 
@@ -29,9 +35,9 @@ final class ArtFont {
                 text,
                 x,
                 y,
-                1,
+                STENCIL_SCALE,
                 (px, py) -> {
-                    if ((py - y) != 3) p.px(px, py, color);
+                    if ((py - y) != BRIDGE_ROW) p.px(px, py, color);
                 });
     }
 }
