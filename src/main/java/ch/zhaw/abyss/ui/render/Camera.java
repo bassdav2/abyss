@@ -3,6 +3,9 @@ package ch.zhaw.abyss.ui.render;
 /**
  * Seitlich folgende Kamera in Pixelkoordinaten mit Vorausblick und Wackeln nach dem Trauma-Modell.
  * Rein darstellend; die Kamera beeinflusst keine Spielregeln.
+ *
+ * <p>Muster: Information Expert (kennt Lage, Ziel und Trauma und leitet daraus den Bildausschnitt
+ * ab).
  */
 public final class Camera {
     /** Vorausblick in Blickrichtung in Pixeln. */
@@ -40,6 +43,9 @@ public final class Camera {
 
     private double x, target, trauma, time;
     private double shakeX, shakeY;
+
+    /** Baut eine Kamera an der linken Raumkante, ohne Trauma und ohne Wackeln. */
+    public Camera() {}
 
     /**
      * Folgt einer Zielposition weich.
@@ -90,6 +96,8 @@ public final class Camera {
     }
 
     /**
+     * Erhöht das Trauma, gedeckelt bei 1; das Wackeln wächst mit dem Quadrat des Traumas.
+     *
      * @param amount zusätzliches Trauma 0 bis 1
      */
     public void shake(double amount) {
@@ -97,26 +105,42 @@ public final class Camera {
     }
 
     /**
-     * @return linke Kante inklusive Wackeln, gerundet
+     * Linke Kante des Bildausschnitts für das Zeichnen.
+     *
+     * @return linke Kante inklusive Wackeln in Pixeln, gerundet
      */
     public int left() {
         return (int) Math.round(x + shakeX);
     }
 
     /**
-     * @return vertikaler Wackelversatz
+     * Senkrechter Versatz des Bildes durch das Wackeln.
+     *
+     * @return vertikaler Wackelversatz in Pixeln, gerundet
      */
     public int offsetY() {
         return (int) Math.round(shakeY);
     }
 
     /**
-     * @return ungerundete linke Kante ohne Wackeln
+     * Linke Kante des Bildausschnitts ohne Wackeln.
+     *
+     * <p>Ohne Aufrufer; bleibt wegen der öffentlichen Signatur.
+     *
+     * @return ungerundete linke Kante ohne Wackeln in Pixeln
      */
     public double exact() {
         return x;
     }
 
+    /**
+     * Begrenzt einen Wert auf einen Bereich; zuerst nach oben, dann nach unten.
+     *
+     * @param v Wert
+     * @param min untere Grenze
+     * @param max obere Grenze
+     * @return begrenzter Wert
+     */
     private static double clamp(double v, double min, double max) {
         return Math.max(min, Math.min(max, v));
     }
