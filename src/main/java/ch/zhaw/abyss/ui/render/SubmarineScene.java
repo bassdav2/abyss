@@ -10,6 +10,9 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
  * Das Boot im Längsschnitt: für den Titelbildschirm langsam durch die Tiefe gleitend, für die
  * Bootskarte mit markierter Position. Vom Heck (links) bis zur Brücke (rechts) liegen 24
  * beleuchtete Räume in vier farbig gekennzeichneten Sektionen.
+ *
+ * <p>Muster: Fassade (Szenen des Boots), Mitspieler {@link SubmarineTitle}, {@link SubmarineIntro},
+ * {@link SubmarineEnding} und {@link SubmarineHull}.
  */
 public final class SubmarineScene {
     /** Tempo, mit dem das Meer hinter der Bootskarte vorbeizieht, in Pixeln je Sekunde. */
@@ -51,7 +54,9 @@ public final class SubmarineScene {
     /** Anzahl der Stufen der Rastermatrix {@link #BAYER}. */
     static final double BAYER_LEVELS = 16.0;
 
+    /** Geordnete 4 x 4-Rastermatrix (Bayer), Werte 0 bis 15; geteilt von Rumpf und Siegesszene. */
     static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+
     private final Frame frame, emissive;
     private final LightMap lights;
     private final PostProcess post;
@@ -71,6 +76,16 @@ public final class SubmarineScene {
      */
     record Stage(Frame frame, Frame emissive, LightMap lights, PostProcess post) {}
 
+    /**
+     * Baut Rumpf und Szenen; alle zeichnen in die Puffer, die {@link WorldRenderer} übergibt.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param lights Lichtkarte
+     * @param post Nachbearbeitung
+     * @param ocean Meer hinter dem Boot; seine Zeit zählt {@link WorldRenderer} weiter
+     * @param font Schrift für Schriftzüge und Kennung
+     */
     SubmarineScene(
             Frame frame,
             Frame emissive,
@@ -125,9 +140,9 @@ public final class SubmarineScene {
     /**
      * Bootskarte mit Position und Route.
      *
-     * @param time Zeit
-     * @param current aktuelle Raumtiefe
-     * @param bossDepths ob Bosspositionen markiert werden
+     * @param time Zeit in Sekunden
+     * @param current aktuelle Raumtiefe oder {@link SubmarineHull#NO_ROOM}
+     * @param bossDepths ob die Tiefen der Wächter markiert werden
      */
     void map(double time, int current, boolean bossDepths) {
         emissive.clear(0);
