@@ -142,7 +142,6 @@ final class KillFeedback {
      */
     private void enemyDown(EventContext context) {
         GameEvent e = context.event();
-        double x = context.x(), y = context.y();
         double shake = context.shake();
         var down = kind(e.amount());
         if (down.swarm() || down == EnemyKind.EGG) {
@@ -150,6 +149,24 @@ final class KillFeedback {
             return;
         }
         var kind = down;
+        scatterRemains(context, kind);
+        camera.shake(
+                (e.type() == GameEvent.Type.ELITE_DOWN
+                                ? ELITE_DOWN_SHAKE_TRAUMA
+                                : ENEMY_DOWN_SHAKE_TRAUMA)
+                        * shake);
+        feel.hitStop = Math.max(feel.hitStop, ENEMY_DOWN_HIT_STOP_SECONDS);
+        if (e.type() == GameEvent.Type.ELITE_DOWN)
+            hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
+    }
+
+    /**
+     * Lässt einen Gegner ausserhalb des Schwarms zerfliessen (organische Arten) oder mit Trümmern,
+     * Rauch und Explosion zerbersten; ein Elitegegner explodiert grösser.
+     */
+    private void scatterRemains(EventContext context, EnemyKind kind) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
         boolean organic =
                 kind == EnemyKind.JELLY
                         || kind == EnemyKind.EEL
@@ -179,14 +196,6 @@ final class KillFeedback {
                             : ENEMY_EXPLOSION_RADIUS_PX,
                     false);
         }
-        camera.shake(
-                (e.type() == GameEvent.Type.ELITE_DOWN
-                                ? ELITE_DOWN_SHAKE_TRAUMA
-                                : ENEMY_DOWN_SHAKE_TRAUMA)
-                        * shake);
-        feel.hitStop = Math.max(feel.hitStop, ENEMY_DOWN_HIT_STOP_SECONDS);
-        if (e.type() == GameEvent.Type.ELITE_DOWN)
-            hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
     }
 
     /** Schwarmgegner und Eier zerplatzen klein; ab dem Budget je Bild gar nicht mehr. */
