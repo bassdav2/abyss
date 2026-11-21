@@ -8,6 +8,27 @@ package ch.zhaw.abyss.domain;
  * StrikeZone}, {@link BladeWaves}.
  */
 final class SlamStrike {
+    /** Anteil des Trefferfensters, bei dem die Schlagzeit im Fall stehen bleibt ({@value}). */
+    private static final double FALL_WINDOW_SHARE = .5;
+
+    /** Radius des Aufschlags vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int IMPACT_RADIUS = 170;
+
+    /** Höhe der Suchmitte über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int SEARCH_CENTER_HEIGHT = 60;
+
+    /** Zuschlag auf den Radius für die Rastersuche in Welteinheiten ({@value}). */
+    private static final int GRID_SEARCH_MARGIN = 120;
+
+    /** Senkrechte Reichweite des Aufschlags in Welteinheiten ({@value}). */
+    private static final int IMPACT_HEIGHT_REACH = 140;
+
+    /** Feste waagrechte Reichweite für Kisten in Welteinheiten, ohne Flächenfaktor ({@value}). */
+    private static final int CRATE_BREAK_REACH = 170;
+
+    /** Schaden an einer Kiste, der sie sicher bricht ({@value}). */
+    private static final int CRATE_BREAK_DAMAGE = 999;
+
     private final GameRun run;
     private final StrikeZone strikeZone;
     private final BladeWaves bladeWaves;
@@ -34,7 +55,9 @@ final class SlamStrike {
      */
     void update(Swing swing) {
         var p = run.player;
-        if (p.slamming) p.swingTime = Math.min(p.swingTime, swing.windup() + swing.active() * .5);
+        if (p.slamming)
+            p.swingTime =
+                    Math.min(p.swingTime, swing.windup() + swing.active() * FALL_WINDOW_SHARE);
         if (p.slamming && run.phase() == GameRun.Phase.RUNNING) strikeZone.hit(swing, true);
     }
 
@@ -45,22 +68,24 @@ final class SlamStrike {
         p.slamming = false;
         if (swing == null) return;
         p.swingTime = swing.windup() + swing.active();
-        double radius = 170 * p.stats.area();
+        double radius = IMPACT_RADIUS * p.stats.area();
         run.emit(new GameEvent(GameEvent.Type.SLAM, p.x, p.y, radius, "player"));
         if (run.phase() != GameRun.Phase.RUNNING) return;
         if (p.stacks(Item.BLADE_WAVE) > 0) {
             bladeWaves.fire(swing, -1);
             bladeWaves.fire(swing, 1);
         }
-        for (var e : run.grid().around(p.x, p.y - 60, radius + 120)) {
+        for (var e :
+                run.grid().around(p.x, p.y - SEARCH_CENTER_HEIGHT, radius + GRID_SEARCH_MARGIN)) {
             if (e.alive()
                     && !e.untargetable()
                     && Math.abs(e.x - p.x) < radius + e.width / 2
-                    && Math.abs(e.y - p.y) < 140)
+                    && Math.abs(e.y - p.y) < IMPACT_HEIGHT_REACH)
                 run.combat.hitEnemy(e, swing.damage(), Combat.Source.MELEE, swing.knockback(), p.x);
         }
         for (var crate : run.crates)
-            if (crate.intact() && Math.abs(crate.x() - p.x) < 170 && crate.hit(999))
-                run.loot.breakCrate(crate);
+            if (crate.intact()
+                    && Math.abs(crate.x() - p.x) < CRATE_BREAK_REACH
+                    && crate.hit(CRATE_BREAK_DAMAGE)) run.loot.breakCrate(crate);
     }
 }
