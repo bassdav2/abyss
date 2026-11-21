@@ -57,6 +57,7 @@ final class RoomArtBuilder {
     private final HullPainter hull;
     private final CeilingPainter ceilingPainter;
     private final DeckPainter deck;
+    private final CatwalkPainter catwalks;
     private final RoomDetailPainter details;
     private final RoomDecor decor;
     private final Random random;
@@ -79,6 +80,7 @@ final class RoomArtBuilder {
         hull = new HullPainter(canvas);
         ceilingPainter = new CeilingPainter(canvas);
         deck = new DeckPainter(canvas);
+        catwalks = new CatwalkPainter(canvas);
         details = new RoomDetailPainter(canvas);
         decor = new RoomDecor(canvas);
     }
@@ -111,7 +113,7 @@ final class RoomArtBuilder {
         decor.props(p, r, plan);
         details.signage(p, r, plan);
         deck.floor(p, r);
-        for (Platform platform : plan.layout().platforms()) deck.catwalk(p, platform, r);
+        for (Platform platform : plan.layout().platforms()) catwalks.catwalk(p, platform, r);
         hull.leftDoor(p);
         hull.rightFrame(p);
         details.grime(p, r, plan);
