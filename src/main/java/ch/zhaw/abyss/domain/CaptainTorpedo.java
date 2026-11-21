@@ -50,11 +50,13 @@ final class CaptainTorpedo implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.6;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündung zur Stelle, an der die Figur beim Ausholen stand. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -65,12 +67,18 @@ final class CaptainTorpedo implements BossAttack {
                 enemy.targetY);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
-    /** Torpedofächer: langsame, zielsuchende Torpedos, die auch den Lotsen selbst treffen. */
+    /**
+     * Feuert den Fächer nach oben, gleichmässig um die Senkrechte verteilt und mit etwas Schub in
+     * Blickrichtung, und meldet {@code TORPEDO}. Jeder Torpedo sucht nach kurzer Verzögerung sein
+     * Ziel und explodiert im Umkreis; er trifft auch Gegner, und wer ihn in den Lotsen zurücklenkt,
+     * betäubt diesen. Verbraucht je Torpedo eine Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         int count = OPENING_TORPEDO_COUNT + enemy.phase;
@@ -97,6 +105,7 @@ final class CaptainTorpedo implements BossAttack {
         run.emit(GameEvent.at(GameEvent.Type.TORPEDO, enemy.x, y));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
