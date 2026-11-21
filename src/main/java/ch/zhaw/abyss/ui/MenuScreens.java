@@ -3,7 +3,6 @@ package ch.zhaw.abyss.ui;
 import static ch.zhaw.abyss.ui.IconStyle.silhouette;
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
-import static ch.zhaw.abyss.ui.ScreenChrome.H;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
@@ -20,7 +19,6 @@ import ch.zhaw.abyss.domain.ActiveModule;
 import ch.zhaw.abyss.domain.DiverClass;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Rarity;
-import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.domain.RunSetup;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.domain.Weapon;
@@ -55,6 +53,7 @@ final class MenuScreens {
     };
 
     private final Navigator nav;
+    private final TitleScreen titleScreen;
     private Loadout loadout;
     private Cosmetics look;
     private Settings draft;
@@ -65,6 +64,7 @@ final class MenuScreens {
 
     MenuScreens(Navigator nav) {
         this.nav = nav;
+        this.titleScreen = new TitleScreen(nav);
     }
 
     // --- Öffnen: setzt den Auswahlzustand zurück -------------------------------------------------
@@ -108,53 +108,13 @@ final class MenuScreens {
 
     // --- Titel -----------------------------------------------------------------------------------
 
+    /**
+     * Leitet weiter an {@link TitleScreen#draw(Gui)}.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void title(Gui g) {
-        var service = nav.service();
-        var profile = service.profile();
-        boolean saved = service.saved().isPresent();
-        int count = saved ? 5 : 4, w = saved ? 172 : 200, gap = 10;
-        int x = CX - (count * w + (count - 1) * gap) / 2, y = 400;
-        g.prefer(saved ? "resume" : "new");
-        if (saved) {
-            if (g.button("resume", x, y, w, 36, "FORTSETZEN", Tone.AMBER, true)) nav.resume();
-            x += w + gap;
-        }
-        if (g.button("new", x, y, w, 36, "NEUER TAUCHGANG", saved ? Tone.STEEL : Tone.AMBER, true))
-            nav.loadout();
-        if (g.button("archive", x + (w + gap), y, w, 36, "FREISCHALTEN", Tone.STEEL, true))
-            nav.archive(0);
-        if (g.button("wardrobe", x + 2 * (w + gap), y, w, 36, "AUSSEHEN", Tone.STEEL, true))
-            nav.wardrobe();
-        if (g.button("settings", x + 3 * (w + gap), y, w, 36, "OPTIONEN", Tone.STEEL, true))
-            nav.settings(false);
-        if (g.button(
-                "career",
-                CX - 250,
-                448,
-                200,
-                28,
-                "TALENTE · RANG " + profile.career().rank(),
-                Tone.VIOLET,
-                true)) nav.career();
-        if (g.button("help", CX - 34, 452, 130, 20, "STEUERUNG", Tone.QUIET, true)) nav.help(false);
-        if (g.button("quit", CX + 110, 452, 120, 20, "BEENDEN", Tone.QUIET, true)) nav.quit();
-        g.center(
-                CX,
-                500,
-                "♦ "
-                        + profile.cores()
-                        + "   ·   "
-                        + profile.runs()
-                        + " TAUCHGÄNGE   ·   "
-                        + profile.wins()
-                        + " BRÜCKEN   ·   BESTER RAUM "
-                        + profile.bestRoom()
-                        + "/"
-                        + RoomGenerator.ROOM_COUNT
-                        + "   ·   RANG "
-                        + profile.career().rank(),
-                Gui.MUTED);
-        g.right(W - 12, H - 16, "V1.7", 0xFF3A4654);
+        titleScreen.draw(g);
     }
 
     // --- Laufbahn: Ränge, Skill-Bäume, Waffenmeisterschaft ---------------------------------------
