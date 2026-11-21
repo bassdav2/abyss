@@ -15,6 +15,12 @@ import java.util.Map;
  * Erzeugt die animierte Taucherfigur als Pixelgrafik aus einem kleinen Skelett: Posen legen Hüfte,
  * Hände und Füsse fest, Knie und Ellbogen folgen per Zweigelenk-Kinematik. Aussehen und Waffe sind
  * frei kombinierbar, weil jede Kombination beim Start neu gemalt wird.
+ *
+ * <p>Nicht zuständig für die Posen ({@code DiverPoses}), das Malen eines Einzelbilds ({@code
+ * DiverFigure}), Helme ({@code HelmetStyle}) und Waffen ({@code WeaponStamps}).
+ *
+ * <p>Muster: Fassade (vor der Figurenzeichnung), Mitspieler {@code DiverPoses}, {@code
+ * DiverFigure}.
  */
 public final class DiverArt {
     /** Anzugfarbe «Signalgelb». */
@@ -59,13 +65,19 @@ public final class DiverArt {
     /** Visierfarbe «Weiss». */
     private static final int VISOR_WHITE = 0xFFF4F7FF;
 
-    /** Kantenlänge eines Einzelbilds. */
+    /** Kantenlänge eines quadratischen Einzelbilds in Pixeln. */
     public static final int SIZE = 48;
 
-    /** Ankerpunkt: Fussmitte. */
-    public static final int ANCHOR_X = 24, ANCHOR_Y = 44;
+    /** Ankerpunkt der Figur (Fussmitte), Spalte in Pixeln. */
+    public static final int ANCHOR_X = 24;
 
-    /** Anzugfarben der Garderobe. */
+    /** Ankerpunkt der Figur (Fussmitte), Zeile in Pixeln. */
+    public static final int ANCHOR_Y = 44;
+
+    /**
+     * Grundfarben der Anzüge (ARGB); der Index ist der gespeicherte Anzug des Aussehens, die Namen
+     * stehen in {@link #SUIT_NAMES}. Reihenfolge nie ändern.
+     */
     public static final int[] SUITS = {
         SUIT_SIGNAL_YELLOW,
         SUIT_DEEP_ORANGE,
@@ -77,7 +89,7 @@ public final class DiverArt {
         SUIT_INK_VIOLET
     };
 
-    /** Namen der Anzugfarben. */
+    /** Anzeigenamen der Anzugfarben in der Reihenfolge von {@link #SUITS}. */
     public static final String[] SUIT_NAMES = {
         "Signalgelb",
         "Tieforange",
@@ -89,52 +101,71 @@ public final class DiverArt {
         "Tintenviolett"
     };
 
-    /** Visierfarben. */
+    /**
+     * Visierfarben (ARGB); der Index ist das gespeicherte Visier des Aussehens, die Namen stehen in
+     * {@link #VISOR_NAMES}. Reihenfolge nie ändern.
+     */
     public static final int[] VISORS = {
         VISOR_CYAN, VISOR_AMBER, VISOR_ALGAE_GREEN, VISOR_ALARM_RED, VISOR_VIOLET, VISOR_WHITE
     };
 
-    /** Namen der Visierfarben. */
+    /** Anzeigenamen der Visierfarben in der Reihenfolge von {@link #VISORS}. */
     public static final String[] VISOR_NAMES = {
         "Cyan", "Bernstein", "Algengrün", "Alarmrot", "Violett", "Weiss"
     };
 
-    /** Namen der Helmformen. */
+    /** Anzeigenamen der Helmformen; der Index ist die gespeicherte Helmform. */
     public static final String[] HELMET_NAMES = {
         "Rundhelm", "Glaskuppel", "Panzerhelm", "Laternenhelm"
     };
 
-    /** Namen der Metalltöne. */
+    /** Anzeigenamen der Metalltöne; der Index ist der gespeicherte Metallton. */
     public static final String[] TRIM_NAMES = {"Messing", "Stahl", "Kupfer", "Brüniert"};
 
-    /** Animationsarten der Figur. */
+    /** Animationen der Figur; Namen und Reihenfolge der Konstanten nie ändern. */
     public enum Anim {
+        /** Ruhe, vier Bilder. */
         IDLE,
+        /** Laufen, acht Bilder. */
         RUN,
+        /** Sprung aufwärts, ein Bild. */
         JUMP,
+        /** Fallen, ein Bild. */
         FALL,
+        /** Sprint, zwei Bilder. */
         DASH,
+        /** Treffer, zwei Bilder. */
         HURT,
+        /** Niederlage, zusammengesunken am Boden, ein Bild. */
         DOWN,
+        /** Waagrechter Hieb, drei Bilder. */
         SLASH,
+        /** Schlag von oben, drei Bilder. */
         OVERHEAD,
+        /** Stoss, drei Bilder. */
         THRUST,
+        /** Faustschlag, drei Bilder. */
         PUNCH,
+        /** Aufwärtshaken, drei Bilder. */
         UPPERCUT,
+        /** Schuss, drei Bilder. */
         SHOOT,
+        /** Hieb in der Luft, drei Bilder. */
         AIR_SLASH,
+        /** Stampfer aus der Luft, zwei Bilder. */
         SLAM
     }
 
     private DiverArt() {}
 
     /**
-     * Malt alle Animationen einer Kombination.
+     * Malt alle Animationen einer Kombination, je Animation die Bilder in der Folge ihrer Posen.
      *
      * @param look Aussehen
      * @param weapon Waffe in der Hand
-     * @param diver Klasse, bestimmt die Statur
-     * @return Einzelbilder je Animation
+     * @param diver Klasse, bestimmt Statur und Zubehör
+     * @return Einzelbilder je Animation in der Reihenfolge von {@link Anim}, jede Liste
+     *     unveränderlich
      */
     public static Map<Anim, List<Sprite>> build(Cosmetics look, Weapon weapon, DiverClass diver) {
         var result = new EnumMap<Anim, List<Sprite>>(Anim.class);
@@ -148,8 +179,10 @@ public final class DiverArt {
     }
 
     /**
+     * Liefert die Angriffsanimation zu einer Angriffsart der Domäne.
+     *
      * @param style Angriffsart aus der Domäne
-     * @return passende Animation
+     * @return Animation mit gleichem Namen
      */
     public static Anim of(Swing.Style style) {
         return switch (style) {
