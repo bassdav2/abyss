@@ -125,7 +125,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                     }
                 };
         loop.start();
-        automation();
+        new StartupAutomation(this, options, controls).perform();
     }
 
     /** Zeichnet das Bordsystem des aktuellen Bildschirms über das fertige Weltbild. */
@@ -550,54 +550,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
     @Override
     public SpriteBank bank() {
         return bank;
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    // Automatisierung für QA-Bildschirmfotos
-    // ---------------------------------------------------------------------------------------------
-
-    private void automation() {
-        if (options.startRequested()) startRun(service.profile().loadout(), options.seed());
-        if (options.resumeRequested()) resume();
-        if (options.qaScreenRequested()) {
-            switch (options.qaScreen()) {
-                case "loadout" -> loadout();
-                case "wardrobe" -> wardrobe();
-                case "archive" -> archive(options.archiveTab());
-                case "settings" -> settings(false);
-                case "help" -> help(false);
-                case "inventory" -> {
-                    if (session.run() != null) inventory();
-                }
-                case "map" -> {
-                    if (session.run() != null) map();
-                }
-                case "pause" -> {
-                    if (session.run() != null) pause();
-                }
-                case "route" -> {
-                    if (session.run() != null
-                            && session.run().phase() == GameRun.Phase.ROOM_CLEARED) route();
-                }
-                case "reward" -> {
-                    if (session.run() != null
-                            && session.run().phase() == GameRun.Phase.ROOM_CLEARED) reward();
-                }
-                default -> {}
-            }
-        }
-        if (options.captureRequested()) {
-            controls.afterSeconds(
-                    options.captureDelaySeconds(),
-                    () -> {
-                        try {
-                            capture(options.captureFile());
-                        } catch (IOException error) {
-                            error.printStackTrace();
-                        }
-                        if (options.exitAfterCapture()) controls.quit();
-                    });
-        }
     }
 
     /**
