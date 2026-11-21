@@ -3,9 +3,15 @@ package ch.zhaw.abyss.domain;
 import java.util.List;
 
 /**
- * Beute des Raums: Schrott, Heilung, Energie und Datenkerne fallen, springen und werden vom
- * Sammelradius angezogen; Kisten zerbrechen in Beute oder explodieren. Jeder Wert wird genau einmal
- * gutgeschrieben.
+ * Führt die Fundstücke des Raums: Schrott, Heilung, Energie, Kerne und Splitter fallen, springen
+ * und werden vom Sammelradius angezogen; Kisten zerbrechen in Fundstücke oder explodieren. Jeder
+ * Wert wird genau einmal gutgeschrieben.
+ *
+ * <p>Nicht zuständig für die Auslage nach dem Kampf ({@link Rewards}). Die Fundstücke liegen in der
+ * Liste von {@link GameRun}; Figur und Zufallsstrom werden bei jedem Aufruf neu gelesen.
+ *
+ * <p>Muster: Pure Fabrication (Mitarbeiter von {@link GameRun}), Mitspieler {@link Pickup}, {@link
+ * SupplyCrate}.
  */
 final class Loot {
     /** Zeit nach dem Sichern des Raums, ab der alle Beute angezogen wird, in Sekunden. */
@@ -91,14 +97,18 @@ final class Loot {
 
     private final GameRun run;
 
+    /**
+     * @param run laufender Tauchgang, beim Bau noch ohne Figur
+     */
     Loot(GameRun run) {
         this.run = run;
     }
 
     /**
-     * Bewegt liegende Beute und sammelt sie in Reichweite ein.
+     * Bewegt liegende Fundstücke und sammelt sie in Reichweite ein; zählt im gesicherten Raum die
+     * Zeit seit dem Sichern hoch, nach der alles angezogen wird.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     void update(double dt) {
         var p = run.player;
@@ -142,12 +152,18 @@ final class Loot {
         run.pickups.removeIf(pickup -> pickup.collected);
     }
 
-    /** Schreibt alle liegende Beute sofort gut, etwa beim Raumwechsel oder Sieg. */
+    /** Schreibt alle liegenden Fundstücke sofort gut, etwa beim Raumwechsel oder Sieg. */
     void collectAll() {
         for (var pickup : List.copyOf(run.pickups)) collect(pickup);
         run.pickups.clear();
     }
 
+    /**
+     * Schreibt ein Fundstück genau einmal gut und meldet es; Splitter geben XP und können ein
+     * Level-Up auslösen.
+     *
+     * @param pickup Fundstück, das noch nicht oder schon gesammelt ist
+     */
     private void collect(Pickup pickup) {
         if (pickup.collected) return;
         var p = run.player;
@@ -171,11 +187,11 @@ final class Loot {
     }
 
     /**
-     * Verteilt Schrott auf mehrere Beutestücke.
+     * Verteilt Schrott auf mehrere Fundstücke; das letzte nimmt den Rest der ganzzahligen Teilung.
      *
-     * @param x Ursprung
-     * @param y Ursprung
-     * @param value Gesamtwert
+     * @param x Ursprung in Welteinheiten
+     * @param y Ursprung in Welteinheiten
+     * @param value Gesamtwert in Schrott
      */
     void dropScrap(double x, double y, int value) {
         int orbs =
@@ -189,12 +205,14 @@ final class Loot {
     }
 
     /**
-     * Lässt ein Beutestück mit zufälligem Schwung fallen.
+     * Lässt ein Fundstück mit zufälligem Schwung fallen. Bei voller Liste verschmilzt Schrott oder
+     * ein Splitter mit dem nächsten gleichartigen Stück, ohne Zug und ohne Kennung; sonst zieht der
+     * Wurf zwei Zufallswerte (Winkel, Tempo) und verbraucht eine Kennung.
      *
      * @param kind Art
-     * @param value Wert
-     * @param x Ursprung
-     * @param y Ursprung
+     * @param value Wert in der Einheit der Art
+     * @param x Ursprung in Welteinheiten
+     * @param y Ursprung in Welteinheiten
      */
     void drop(Pickup.Kind kind, double value, double x, double y) {
         if (run.pickups.size() >= MAX_PICKUPS && merge(kind, value, x, y)) return;
@@ -214,6 +232,16 @@ final class Loot {
     /** Ab dieser Menge liegender Beute verschmelzen neue Splitter und Schrott mit alter Beute. */
     static final int MAX_PICKUPS = 220;
 
+    /**
+     * Schlägt den Wert dem nächsten ungesammelten Stück gleicher Art zu, gemessen im Abstand über
+     * beide Achsen.
+     *
+     * @param kind Art; nur Schrott und Splitter verschmelzen
+     * @param value Wert
+     * @param x Ursprung in Welteinheiten
+     * @param y Ursprung in Welteinheiten
+     * @return {@code true}, wenn verschmolzen
+     */
     private boolean merge(Pickup.Kind kind, double value, double x, double y) {
         if (kind != Pickup.Kind.SHARD && kind != Pickup.Kind.SCRAP) return false;
         Pickup best = null;
@@ -232,7 +260,8 @@ final class Loot {
     }
 
     /**
-     * Öffnet eine Kiste: Beute fällt heraus oder Sprengstoff explodiert.
+     * Öffnet eine Kiste: ein Fundstück fällt heraus oder Sprengstoff explodiert und verletzt die
+     * Figur in der Nähe.
      *
      * @param crate zerstörte Kiste
      */
