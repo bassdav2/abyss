@@ -38,59 +38,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Schweissroboter mit kurzem Flammenstrahl, der entzündet. */
-    static final class Welder extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            Brain.close(e, run, 150);
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 180 && Math.abs(dy(e, run)) < 70;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .6;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 215, e.y);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return 1.0;
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            run.emit(GameEvent.at(GameEvent.Type.FLAME, e.x + e.facing * 60, e.y - 50));
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            double left = e.facing > 0 ? e.x + 20 : e.x - 215;
-            var flame = new Bounds(left, e.y - 80, 195, 60);
-            if (flame.intersects(run.player.bounds())) {
-                if (run.combat.hurtPlayer(6 * run.enemyDamage(), e.x, e, false))
-                    run.player.statuses.ignite(2.5, 4 * run.enemyDamage());
-            }
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .9;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.3;
-        }
-    }
-
     /** Deckenmontierter Geschützturm, feuert Dreiersalven. */
     static final class Turret extends Brain {
         @Override
