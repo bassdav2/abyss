@@ -10,6 +10,24 @@ final class HullBreach {
     /** Dauer eines Hüllenbruchs in Sekunden. */
     static final double DURATION_SECONDS = 40;
 
+    /** Betrag der Ereignisse, die keinen Zahlenwert tragen. */
+    private static final int NO_EVENT_AMOUNT = 0;
+
+    /** Abstand in Sekunden, in dem während des Hüllenbruchs eine weitere Welle eindringt. */
+    private static final int WAVE_INTERVAL_SECONDS = 9;
+
+    /**
+     * Sekunden seit dem letzten Nachschub, nach denen in einen leeren Raum sofort die nächste Welle
+     * eindringt.
+     */
+    private static final int EMPTY_ROOM_WAVE_DELAY_SECONDS = 3;
+
+    /** Ausstehende Schwarmgegner, ab denen keine weitere Welle eindringt. */
+    private static final int PENDING_SWARM_LIMIT = 30;
+
+    /** Dauer in Sekunden, in der das Wasser nach dem Abdichten abgepumpt wird. */
+    private static final int DRAIN_SECONDS = 3;
+
     private final GameRun run;
     private double breach, lastBreachSpawn;
 
@@ -31,20 +49,26 @@ final class HullBreach {
             return;
         }
         long alive = run.enemies.stream().filter(Enemy::alive).count();
-        boolean tick = Math.floor(before / 9) != Math.floor(breach / 9);
-        if ((tick || alive == 0 && breach - lastBreachSpawn > 3) && run.hordeRemaining() < 30)
-            sendNextWave();
+        boolean tick =
+                Math.floor(before / WAVE_INTERVAL_SECONDS)
+                        != Math.floor(breach / WAVE_INTERVAL_SECONDS);
+        if ((tick || alive == 0 && breach - lastBreachSpawn > EMPTY_ROOM_WAVE_DELAY_SECONDS)
+                && run.hordeRemaining() < PENDING_SWARM_LIMIT) sendNextWave();
     }
 
     private void seal() {
         for (var e : run.enemies)
             if (e.alive()) {
                 e.escaped = true;
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, 0, "FLEE"));
+                run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, NO_EVENT_AMOUNT, "FLEE"));
             }
         run.emit(
                 new GameEvent(
-                        GameEvent.Type.MACHINE, run.player.x, WorldGeometry.FLOOR, 0, "SEALED"));
+                        GameEvent.Type.MACHINE,
+                        run.player.x,
+                        WorldGeometry.FLOOR,
+                        NO_EVENT_AMOUNT,
+                        "SEALED"));
         run.clearRoom();
     }
 
@@ -78,6 +102,6 @@ final class HullBreach {
         if (run.room().condition() != RoomCondition.BREACH) return 0;
         return run.phase() == GameRun.Phase.RUNNING
                 ? Math.min(1, breach / DURATION_SECONDS)
-                : Math.max(0, 1 - run.clearTime / 3);
+                : Math.max(0, 1 - run.clearTime / DRAIN_SECONDS);
     }
 }
