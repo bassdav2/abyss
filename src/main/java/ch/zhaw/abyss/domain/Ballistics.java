@@ -4,8 +4,13 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Flugbahnen und Treffer aller Geschosse: Schwerkraft, Zielsuche, Landung von Minen, Säure und
- * Granaten, Durchschlag und Explosionen beim Aufprall oder Ablauf.
+ * Führt den Flug aller Geschosse: Alter, Zielsuche, Beschleunigung, Zuschnellen, Schwerkraft,
+ * Landung von Minen, Säure und Granaten sowie Explosionen beim Ablauf.
+ *
+ * <p>Nicht zuständig für Treffer an Gegnern, Kisten und Figur ({@link ProjectileHits}). Hält nur
+ * {@code run} und liest Liste, Figur und Raster bei jedem Aufruf neu.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link ProjectileHits}, {@link Combat}.
  */
 final class Ballistics {
     /** Abstand der Figur in Welteinheiten, ab dem eine scharfe Mine zündet ({@value}). */
@@ -58,18 +63,27 @@ final class Ballistics {
     private final GameRun run;
     private final ProjectileHits hits;
 
+    /**
+     * Legt die Flugführung an; liest nichts aus dem Lauf, weil sie als Feldinitialisierer von
+     * {@link GameRun} entsteht.
+     *
+     * @param run laufender Tauchgang
+     */
     Ballistics(GameRun run) {
         this.run = run;
         this.hits = new ProjectileHits(run);
     }
 
     /**
-     * Bewegt alle Geschosse und wertet Treffer aus.
+     * Bewegt alle Geschosse und wertet Treffer aus, zündet danach abgelaufene Sprenggeschosse,
+     * entfernt verbrauchte und zählt die feindlichen neu. Treffer und Explosionen ziehen Zufall und
+     * verbrauchen Kennungen über {@link Combat} und {@link Loot}.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     void update(double dt) {
         var projectiles = run.projectiles;
+        // Bitgenau (V4): Indexschleife, weil Treffer neue Geschosse an die Liste anhängen.
         for (int i = 0; i < projectiles.size(); i++) fly(projectiles.get(i), dt);
         detonateExpired(projectiles);
         removeSpent(projectiles);
@@ -81,7 +95,7 @@ final class Ballistics {
      * aus. Eine liegende Mine fliegt nicht; sie wird nur scharf und zündet bei Nähe der Figur.
      *
      * @param q Geschoss
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     private void fly(Projectile q, double dt) {
         q.age += dt;
@@ -112,13 +126,21 @@ final class Ballistics {
         else if (run.phase() == GameRun.Phase.RUNNING) hits.collideHostile(q);
     }
 
-    /** Zündet abgelaufene Sprenggeschosse; durchläuft eine Kopie, weil Explosionen anhängen. */
+    /**
+     * Zündet abgelaufene Sprenggeschosse; durchläuft eine Kopie, weil Explosionen anhängen.
+     *
+     * @param projectiles Geschossliste des Laufs
+     */
     private void detonateExpired(List<Projectile> projectiles) {
         for (var q : List.copyOf(projectiles))
             if (q.life <= 0 && q.explosionRadius > 0) detonate(q);
     }
 
-    /** Entfernt abgelaufene Geschosse und solche weit ausserhalb des Raums. */
+    /**
+     * Entfernt abgelaufene Geschosse und solche weit ausserhalb des Raums.
+     *
+     * @param projectiles Geschossliste des Laufs
+     */
     private void removeSpent(List<Projectile> projectiles) {
         projectiles.removeIf(
                 q ->
@@ -129,14 +151,22 @@ final class Ballistics {
                                 || q.y > GameRun.FLOOR + DESPAWN_MARGIN_BOTTOM);
     }
 
-    /** Zählt die feindlichen Geschosse neu für die Obergrenze beim Abfeuern. */
+    /**
+     * Zählt die feindlichen Geschosse neu für die Obergrenze beim Abfeuern.
+     *
+     * @param projectiles Geschossliste des Laufs
+     */
     private void countHostile(List<Projectile> projectiles) {
         int hostile = 0;
         for (var q : projectiles) if (!q.friendly) hostile++;
         run.hostileShots = hostile;
     }
 
-    /** Ein schwebendes Prismageschoss schnellt auf die aktuelle Position der Figur zu. */
+    /**
+     * Lässt ein schwebendes Prismageschoss auf die aktuelle Position der Figur zuschnellen.
+     *
+     * @param q Geschoss
+     */
     private void surge(Projectile q) {
         q.surgeAt = Projectile.NO_SURGE;
         q.accel = Projectile.UNIFORM_SPEED_FACTOR;
@@ -146,6 +176,13 @@ final class Ballistics {
         q.vy = Math.sin(angle) * q.surgeSpeed;
     }
 
+    /**
+     * Dreht einen Zielsucher höchstens um die Drehrate auf sein Ziel: eigene Geschosse auf den
+     * nächsten Gegner vor sich, feindliche auf die Figur.
+     *
+     * @param q Geschoss
+     * @param dt Schrittweite in Sekunden
+     */
     private void steer(Projectile q, double dt) {
         double speed = Math.hypot(q.vx, q.vy);
         if (speed < MIN_STEER_SPEED) return;
@@ -172,6 +209,13 @@ final class Ballistics {
         q.vy = Math.sin(current + turn) * speed;
     }
 
+    /**
+     * Lässt ein fallendes Geschoss am Boden landen: Mine bleibt liegen, Säure hinterlässt eine
+     * Pfütze, Kryogranate setzt auf, Säureklumpen zerplatzt, alle anderen enden.
+     *
+     * @param q Geschoss
+     * @param surface Höhe des Bodens unter dem Geschoss in Welteinheiten
+     */
     private void land(Projectile q, double surface) {
         switch (q.kind) {
             case MINE -> {
@@ -210,6 +254,12 @@ final class Ballistics {
         }
     }
 
+    /**
+     * Zündet ein Sprenggeschoss genau einmal: eigene Explosionen treffen nur Gegner, feindliche nur
+     * die Figur. Plasma explodiert als Kettenquelle.
+     *
+     * @param q Geschoss
+     */
     private void detonate(Projectile q) {
         if (q.explosionRadius <= 0) return;
         double radius = q.explosionRadius;
