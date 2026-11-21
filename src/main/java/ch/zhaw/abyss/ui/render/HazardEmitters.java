@@ -74,8 +74,14 @@ final class HazardEmitters {
     /** Streuung der Säureblasen in Bogenmass. */
     private static final int ACID_BUBBLE_SPREAD = 1;
 
+    /** Effekte, in die die Partikel gehen. */
     private final Effects fx;
 
+    /**
+     * Legt die Quelle der Gefahren an.
+     *
+     * @param fx Effekte, in die die Partikel gehen
+     */
     HazardEmitters(Effects fx) {
         this.fx = fx;
     }
