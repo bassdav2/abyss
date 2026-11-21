@@ -9,6 +9,8 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class MachineArt {
@@ -62,8 +64,14 @@ final class MachineArt {
 
     private MachineArt() {}
 
-    // --- Schweissroboter -----------------------------------------------------------------------
-
+    /**
+     * Malt den Schweissroboter: Rostrumpf auf Laufrädern mit Stahlkopf und ausfahrendem
+     * Schweissarm.
+     *
+     * @param p Leinwand 44 x 38 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void welder(Painter p, Anim anim, int f) {
         int bob = Gait.bob(anim, f);
         p.box(9, 28, 24, 7, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_3});
@@ -93,8 +101,13 @@ final class MachineArt {
         if (hot) p.light(nx + 3, 20 + bob, Pal.WHITE);
     }
 
-    // --- Geschützturm an der Decke ---------------------------------------------------------------
-
+    /**
+     * Malt den Geschützturm, der von der Decke hängt.
+     *
+     * @param p Leinwand 34 x 44 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void turret(Painter p, Anim anim, int f) {
         p.box(8, 0, 18, 4, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
         p.rect(15, 4, 4, 16, Pal.STEEL_2);
@@ -117,8 +130,13 @@ final class MachineArt {
         }
     }
 
-    // --- Minenleger ----------------------------------------------------------------------------
-
+    /**
+     * Malt den Minenleger: olivgrüner Aufbau auf Laufrädern mit Minen auf dem Heck und Werfer.
+     *
+     * @param p Leinwand 46 x 34 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void minelayer(Painter p, Anim anim, int f) {
         int bob = Gait.bob(anim, f);
         p.box(5, 24, 36, 7, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_3});
