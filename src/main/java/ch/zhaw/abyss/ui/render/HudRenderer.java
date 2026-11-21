@@ -5,6 +5,8 @@ import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
+import java.util.List;
+
 /**
  * HUD auf der Oberflächenebene in doppelter Auflösung (960 × 540): Integrität, Energie, Schild,
  * Reparatursets und Überladung oben links, Raum und Ressourcen oben rechts, eine einzige
@@ -23,13 +25,8 @@ public final class HudRenderer {
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
-    private final BossBar bossBar;
-    private final TutorialHints hints;
-    private final UpgradeGrid upgrades;
-    private final LoadoutPanel loadout;
-    private final StatusLine status;
     private final RunInfoPanel runInfo;
-    private final VitalsPanel vitals;
+    private final List<HudElement> elements;
     private double time;
 
     /**
@@ -38,14 +35,17 @@ public final class HudRenderer {
     public HudRenderer(PixelFont font) {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
-        this.bossBar = new BossBar(font, messages);
         this.widgets = new HudWidgets(font);
-        this.hints = new TutorialHints(font);
-        this.upgrades = new UpgradeGrid(font);
-        this.loadout = new LoadoutPanel(font, widgets);
-        this.status = new StatusLine(font);
         this.runInfo = new RunInfoPanel(font);
-        this.vitals = new VitalsPanel(font);
+        this.elements =
+                List.of(
+                        new VitalsPanel(font),
+                        runInfo,
+                        new StatusLine(font),
+                        new LoadoutPanel(font, widgets),
+                        new UpgradeGrid(font),
+                        new TutorialHints(font),
+                        new BossBar(font, messages));
     }
 
     /**
@@ -126,13 +126,7 @@ public final class HudRenderer {
      * @param clock Zeit für Animationen
      */
     public void draw(Frame f, GameRun run, double clock) {
-        vitals.draw(f, run, time);
-        runInfo.draw(f, run, time);
-        status.draw(f, run, time);
-        loadout.draw(f, run, time);
-        upgrades.draw(f, run, time);
-        hints.draw(f, run, time);
-        bossBar.draw(f, run, time);
+        for (HudElement element : elements) element.draw(f, run, time);
         overlay.drawMessages(f);
         overlay.drawBossIntro(f);
     }
