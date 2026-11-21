@@ -78,6 +78,20 @@ final class LegacyCheckpoint {
             throw new IllegalArgumentException("Ungültige alte Route");
         int depth = first ? FORMAT_1_ROOM_INDEX[oldDepth] : oldDepth;
         depth = Math.min(depth, DEEPEST_MIGRATED_ROOM);
+        var route = migratedRoute(oldRoute, depth, first);
+        p.setProperty(KEY_DEPTH, "" + depth);
+        p.setProperty(KEY_BRANCH, "" + route.getLast());
+        p.setProperty(
+                KEY_ROUTE,
+                route.stream().map(String::valueOf).collect(Collectors.joining(LIST_SEPARATOR)));
+        p.setProperty(KEY_DIVER, DiverClass.MECHANIC.name());
+        p.setProperty(KEY_WEAPON, Weapon.WRENCH.name());
+        migrateUpgrades(p);
+        capResources(p);
+    }
+
+    private static ArrayList<Integer> migratedRoute(
+            List<Integer> oldRoute, int depth, boolean first) {
         var route = new ArrayList<Integer>();
         for (int i = 0; i <= depth; i++) {
             int value = i < oldRoute.size() && !first ? oldRoute.get(i) : MAIN_BRANCH;
@@ -86,13 +100,10 @@ final class LegacyCheckpoint {
                             ? MAIN_BRANCH
                             : Math.max(MAIN_BRANCH, Math.min(LAST_BRANCH, value)));
         }
-        p.setProperty(KEY_DEPTH, "" + depth);
-        p.setProperty(KEY_BRANCH, "" + route.getLast());
-        p.setProperty(
-                KEY_ROUTE,
-                route.stream().map(String::valueOf).collect(Collectors.joining(LIST_SEPARATOR)));
-        p.setProperty(KEY_DIVER, DiverClass.MECHANIC.name());
-        p.setProperty(KEY_WEAPON, Weapon.WRENCH.name());
+        return route;
+    }
+
+    private static void migrateUpgrades(Properties p) {
         for (String key : List.copyOf(p.stringPropertyNames())) {
             if (!key.startsWith(KEY_UPGRADE_PREFIX)) continue;
             var item = Item.parse(key.substring(KEY_UPGRADE_PREFIX.length()));
@@ -102,6 +113,9 @@ final class LegacyCheckpoint {
                         "" + Math.min(item.maxStacks(), integer(p, key, 0)));
             p.remove(key);
         }
+    }
+
+    private static void capResources(Properties p) {
         double health = number(p, KEY_HEALTH, DEFAULT_HEALTH);
         p.setProperty(
                 KEY_HEALTH,
