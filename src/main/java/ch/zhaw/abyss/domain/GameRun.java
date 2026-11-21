@@ -56,10 +56,9 @@ public final class GameRun {
     final ThreatRules threats = new ThreatRules(this);
     final EnemyScaling scaling = new EnemyScaling(this);
     final EnemySpawner spawner = new EnemySpawner(this);
+    final HordeSpawner hordes = new HordeSpawner(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
-    private final EnumMap<EnemyKind, Integer> hordeLeft = new EnumMap<>(EnemyKind.class);
-    private double hordeTimer;
     private List<Offer> levelOffers = List.of();
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
     final List<Lance> lances = new ArrayList<>();
@@ -252,7 +251,7 @@ public final class GameRun {
             ballistics.update(seconds);
             combat.flush();
             enemies.removeIf(e -> !e.alive());
-            updateHordes(seconds);
+            hordes.update(seconds);
             updateWaves(seconds);
         } else {
             beams.clear();
@@ -372,8 +371,7 @@ public final class GameRun {
         listSide = 1;
         wave = 0;
         waveDelay = -1;
-        hordeLeft.clear();
-        hordeTimer = 0;
+        hordes.enterRoom();
         lances.clear();
         beams.clear();
         ink = 0;
@@ -561,21 +559,12 @@ public final class GameRun {
 
     private void spawnWave() {
         spawner.spawnWave(wave);
-        if (wave < room.hordes().size()) queueHordes(room.hordes().get(wave));
+        if (wave < room.hordes().size()) hordes.queue(room.hordes().get(wave));
     }
 
     // ---------------------------------------------------------------------------------------------
     // Schwärme
     // ---------------------------------------------------------------------------------------------
-
-    private void queueHordes(List<RoomPlan.Horde> hordes) {
-        double factor = setup.meta().hordes();
-        for (var horde : hordes) {
-            int count = (int) Math.round(horde.count() * factor);
-            if (count > 0) hordeLeft.merge(horde.kind(), count, Integer::sum);
-        }
-        if (!hordes.isEmpty()) hordeTimer = Math.max(hordeTimer, .6);
-    }
 
     /**
      * Räumliches Raster der Gegner. Innerhalb eines Schritts gilt der Stand vom Schrittbeginn;
@@ -593,28 +582,19 @@ public final class GameRun {
 
     /** Entfernt ausstehende Schwärme ohne Abschuss, etwa für Tests und Raumwechsel. */
     void clearHordes() {
-        hordeLeft.clear();
+        hordes.clear();
     }
 
     /** Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. */
     void cancelHordes() {
-        hordeLeft.clear();
-        for (var e : enemies)
-            if (e.alive() && e.kind.swarm()) {
-                e.health = 0;
-                emit(
-                        new GameEvent(
-                                GameEvent.Type.ENEMY_DOWN, e.x, e.centerY(), e.kind.ordinal(), ""));
-            }
+        hordes.cancel();
     }
 
     /**
      * @return Schwarmgegner, die in dieser Welle noch nachströmen
      */
     public int hordeRemaining() {
-        int sum = 0;
-        for (int count : hordeLeft.values()) sum += count;
-        return sum;
+        return hordes.remaining();
     }
 
     /**
@@ -628,41 +608,6 @@ public final class GameRun {
 
     /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
     public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
-
-    /** Lässt Schwarmgegner im Takt aus Schotts und Lüftungen nachströmen. */
-    private void updateHordes(double dt) {
-        int remaining = hordeRemaining();
-        if (remaining == 0 || !player.alive()) return;
-        int alive = 0;
-        for (var e : enemies) if (e.alive()) alive++;
-        int cap = hordeCap();
-        // Schübe: jede Lüftung speit gleich einen Pulk aus, grosse Horden kommen als Flut.
-        int e = escalation();
-        double rate = Math.min(14 + Math.min(16, e * .5), 1.2 + remaining / 40.0);
-        hordeTimer -= dt;
-        int guard = 0;
-        while (hordeTimer <= 0 && alive < cap && remaining > 0 && guard++ < 4) {
-            int roll = rng.nextInt(remaining);
-            EnemyKind kind = null;
-            for (var entry : hordeLeft.entrySet()) {
-                roll -= entry.getValue();
-                if (roll < 0) {
-                    kind = entry.getKey();
-                    break;
-                }
-            }
-            int pack =
-                    Math.min(
-                            Math.min(hordeLeft.get(kind), cap - alive),
-                            2 + (int) Math.min(22 + Math.min(40, e), remaining / 15.0));
-            spawner.spawnPack(kind, pack);
-            if (hordeLeft.merge(kind, -pack, Integer::sum) <= 0) hordeLeft.remove(kind);
-            remaining -= pack;
-            alive += pack;
-            hordeTimer += 1 / rate;
-        }
-        hordeTimer = Math.max(hordeTimer, -.25);
-    }
 
     /**
      * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
