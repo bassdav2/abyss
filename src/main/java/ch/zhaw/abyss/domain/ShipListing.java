@@ -42,25 +42,43 @@ final class ShipListing {
     /** Kreisfrequenz des Knarzens in Radiant je Sekunde. */
     private static final int CREAK_RADIANS_PER_SECOND = 40;
 
+    /** Tauchgang, dessen Raum, Phase, Figur, Zufallsstrom und Gefahren die Schlagseite nutzt. */
     private final GameRun run;
 
     /**
-     * Schlagseite: laufende Sekunden seit Raumbeginn; der Takt ergibt sich modulo PERIOD_SECONDS.
+     * Sekunden der Schlagseite seit Raumbeginn; zählt nur im laufenden Raum mit diesem Zustand. Der
+     * Takt ergibt sich modulo {@link #PERIOD_SECONDS}.
      */
     private double clockSeconds;
 
+    /** Seite der nächsten oder laufenden Krängung: 1 oder -1; wechselt mit jeder Warnung. */
     private int side = 1;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     ShipListing(GameRun run) {
         this.run = run;
     }
 
+    /** Stellt Uhr und Seite der Schlagseite für den neu betretenen Raum zurück. */
     void enterRoom() {
         clockSeconds = 0;
         side = 1;
     }
 
-    /** Schlagseite: Jeden Takt krängt das Boot einmal, vorher knarzt und warnt es. */
+    /**
+     * Zählt die Uhr der Schlagseite: Jeden Takt krängt das Boot einmal, vorher knarzt und warnt es.
+     *
+     * <p>Beim Überschreiten der Warnzeit wechselt die Seite, {@link GameEvent.Type#MACHINE} meldet
+     * «LIST_WARN» und {@value #DEBRIS_COUNT} Trümmer fallen (je ein Zufallszug für die Position).
+     * Beim Überschreiten der Krängzeit meldet {@link GameEvent.Type#MACHINE} «LIST». Der Betrag
+     * beider Ereignisse ist die Seite. Der Aufrufer ruft nur im laufenden Raum mit Schlagseite.
+     *
+     * @param seconds Schrittweite in Sekunden
+     */
     void update(double seconds) {
         double before = clockSeconds % PERIOD_SECONDS;
         clockSeconds += seconds;
@@ -99,7 +117,10 @@ final class ShipListing {
     }
 
     /**
-     * @return Neigung des Bootes -1 bis 1 während einer Krängung, sonst 0
+     * Liefert die Neigung des Bootes: während der Krängung ein Sinusbogen zur laufenden Seite,
+     * während der Warnung ein schwaches Knarzen, sonst 0.
+     *
+     * @return Neigung -1 bis 1; 0 ausserhalb eines laufenden Raums mit Schlagseite
      */
     double tilt() {
         if (run.room().condition() != RoomCondition.LIST || run.phase() != GameRun.Phase.RUNNING)
