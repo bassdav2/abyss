@@ -81,7 +81,7 @@ final class OrbitalBlades {
     /** Rückstoss einer geworfenen Klinge in Einheiten pro Sekunde ({@value}). */
     private static final int FLUNG_BLADE_KNOCKBACK = 120;
 
-    /** Umlaufgeschwindigkeit der Kreiselmesser in Radiant pro Sekunde. */
+    /** Umlaufgeschwindigkeit der Kreiselmesser in Radiant pro Sekunde ({@value}). */
     static final double ORBIT_SPEED = 3.4;
 
     private final GameRun run;
@@ -96,8 +96,11 @@ final class OrbitalBlades {
     }
 
     /**
+     * Bahnradius der Kreiselmesser: wächst mit ihrer Zahl bis zur Obergrenze und mit dem
+     * Flächenfaktor.
+     *
      * @param p Figur
-     * @return Bahnradius der Kreiselmesser
+     * @return Bahnradius des inneren Rings in Welteinheiten
      */
     static double orbitRadius(Player p) {
         return (BASE_RADIUS + RADIUS_PER_BLADE * Math.min(RADIUS_BLADE_CAP_COUNT, orbitalCount(p)))
@@ -105,13 +108,21 @@ final class OrbitalBlades {
     }
 
     /**
+     * Zahl der Kreiselmesser aus Modulstufen, Laufbahn und Klingensturm.
+     *
      * @param p Figur
-     * @return Kreiselmesser aus Modulen und Laufbahn
+     * @return Kreiselmesser aus Modulen und Laufbahn, 0 ohne Kreiselmesser
      */
     static int orbitalCount(Player p) {
         return p.stacks(Item.ORBITAL) + p.meta.orbitals() + (storm(p) ? STORM_BLADE_COUNT : 0);
     }
 
+    /**
+     * Ob der Klingensturm wirkt.
+     *
+     * @param p Figur
+     * @return {@code true} ab einer Stufe des Klingensturms
+     */
     private static boolean storm(Player p) {
         return p.stacks(Item.STORM_BLADES) > 0;
     }
@@ -119,8 +130,8 @@ final class OrbitalBlades {
     /**
      * Positionen der Kreiselmesser als Paare (x, y).
      *
-     * @param time Tauchzeit
-     * @return Koordinaten, leer ohne Kreiselmesser
+     * @param time Tauchzeit in Sekunden
+     * @return Koordinaten in Welteinheiten, je Klinge x und y; leer ohne Kreiselmesser
      */
     double[] orbitals(double time) {
         var p = run.player;
@@ -184,7 +195,13 @@ final class OrbitalBlades {
         }
     }
 
-    /** Klingensturm: eine Kreiselklinge löst sich und fliegt nach aussen. */
+    /**
+     * Klingensturm: eine Kreiselklinge löst sich und fliegt von der Figur weg nach aussen;
+     * verbraucht eine Kennung.
+     *
+     * @param bx x-Lage der Klinge in Welteinheiten
+     * @param by y-Lage der Klinge in Welteinheiten
+     */
     private void fling(double bx, double by) {
         var p = run.player;
         double angle = Math.atan2(by - p.centerY(), bx - p.x);
