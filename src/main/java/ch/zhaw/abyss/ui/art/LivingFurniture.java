@@ -73,6 +73,15 @@ final class LivingFurniture {
     /** Belegte Breite der Bank in Pixeln. */
     private static final int PEW_WIDTH_PX = 36;
 
+    /**
+     * Malt ein Regal mit Brettern voller Bücher; zieht je Buch erst Höhe und Farbe, danach den
+     * Abstand zum nächsten Buch.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int shelf(Painter p, int x, Random r) {
         int w = 28, h = 46;
         p.rect(x, FLOOR - h, 2, h, Pal.STEEL_2);
@@ -95,6 +104,14 @@ final class LivingFurniture {
         return w;
     }
 
+    /**
+     * Malt Spinde nebeneinander; zieht ihre Zahl.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int locker(Painter p, int x, Random r) {
         int n = MIN_LOCKERS + r.nextInt(LOCKER_COUNT_RANGE);
         for (int i = 0; i < n; i++) {
@@ -107,6 +124,13 @@ final class LivingFurniture {
         return n * LOCKER_PITCH_PX;
     }
 
+    /**
+     * Malt eine Koje mit zwei Liegen; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int bunk(Painter p, int x) {
         int w = 44;
         p.rect(x, FLOOR - 44, 2, 44, Pal.STEEL_2);
@@ -120,6 +144,13 @@ final class LivingFurniture {
         return w;
     }
 
+    /**
+     * Malt einen Tisch mit zwei Hockern; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int table(Painter p, int x) {
         int w = 40;
         p.rect(x, FLOOR - 16, w, 3, Pal.RUST_2);
@@ -133,6 +164,13 @@ final class LivingFurniture {
         return w + TABLE_STOOL_OVERHANG_PX;
     }
 
+    /**
+     * Malt ein Krankenbett mit Infusionsständer und Sanitätszeichen; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int medBed(Painter p, int x) {
         p.rect(x, FLOOR - 14, 40, 3, Pal.STEEL_5);
         p.rect(x + 2, FLOOR - 17, 36, 3, Pal.BONE);
@@ -146,6 +184,13 @@ final class LivingFurniture {
         return MED_BED_WIDTH_PX;
     }
 
+    /**
+     * Malt eine Kirchenbank; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int pew(Painter p, int x) {
         p.rect(x, FLOOR - 12, 36, 3, Pal.RUST_1);
         p.rect(x, FLOOR - 24, 3, 24, Pal.RUST_1);
