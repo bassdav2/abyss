@@ -25,6 +25,10 @@ record GrantMedkit() implements Reward {
     public void announce(GameRun run, Player player) {
         run.emit(
                 new GameEvent(
-                        GameEvent.Type.SUPPLY, player.x, player.y - 65, 0, "Medkit eingesteckt"));
+                        GameEvent.Type.SUPPLY,
+                        player.x,
+                        player.y - MEDKIT_MESSAGE_OFFSET_Y,
+                        0,
+                        "Medkit eingesteckt"));
     }
 }
