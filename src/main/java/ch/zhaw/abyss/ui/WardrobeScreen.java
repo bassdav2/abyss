@@ -17,6 +17,10 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
+import ch.zhaw.abyss.ui.pixel.Sprite;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
@@ -62,6 +66,11 @@ final class WardrobeScreen {
         f.addRect(80, 96, 208, 256, 0xFFB8E0FF, .05);
         var idle = anims.get(DiverArt.Anim.IDLE);
         g.sprite(idle.get(((int) (g.time() * 4)) % idle.size()), 184, 352, 6);
+        previews(g, anims, weapon);
+    }
+
+    /** Zeichnet unter dem Spiegel die kleinen Vorschauen für Angriff, Laufen und Springen. */
+    private static void previews(Gui g, Map<DiverArt.Anim, List<Sprite>> anims, Weapon weapon) {
         var attack = anims.get(DiverArt.of(weapon.combo().getFirst().style()));
         var run = anims.get(DiverArt.Anim.RUN);
         var jump = anims.get(DiverArt.Anim.JUMP);
@@ -85,11 +94,9 @@ final class WardrobeScreen {
             String id = Cosmetics.unlockId(categories[c], values[c]);
             boolean owned = profile.owns(id);
             allOwned &= owned;
-            int delta = g.stepper("look." + c, 370, y + 2, owned ? 572 : 360, 82);
-            if (delta != 0) look = cycle(look, c, delta, names[c].length);
+            stepSlot(g, c, y, owned, names[c]);
             g.text(404, y + 16, titles[c], Pal.TEAL_5);
-            g.big(404, y + 40, names[c][values[c]].toUpperCase(), owned ? Gui.TEXT : Gui.MUTED, 2);
-            g.text(660, y + 16, (values[c] + 1) + "/" + names[c].length, Gui.DIM);
+            valueLabel(g, y, names[c], values[c], owned);
             if (!owned) {
                 var unlock = Unlock.find(id).orElseThrow();
                 g.text(748, y + 16, "GESPERRT", Pal.RED_4);
@@ -107,6 +114,18 @@ final class WardrobeScreen {
             }
         }
         return allOwned;
+    }
+
+    /** Zeichnet den Wahlschalter einer Kategorie und blättert das Aussehen beim Auslösen um. */
+    private void stepSlot(Gui g, int c, int y, boolean owned, String[] names) {
+        int delta = g.stepper("look." + c, 370, y + 2, owned ? 572 : 360, 82);
+        if (delta != 0) look = cycle(look, c, delta, names.length);
+    }
+
+    /** Zeichnet den gewählten Namen einer Kategorie und seine Nummer von allen. */
+    private static void valueLabel(Gui g, int y, String[] names, int value, boolean owned) {
+        g.big(404, y + 40, names[value].toUpperCase(), owned ? Gui.TEXT : Gui.MUTED, 2);
+        g.text(660, y + 16, (value + 1) + "/" + names.length, Gui.DIM);
     }
 
     private void footerButtons(Gui g, GameService service, boolean allOwned) {
