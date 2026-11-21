@@ -313,45 +313,7 @@ final class RouteScreen {
         var run = nav.run();
         var f = g.frame();
         g.header("NAVIGATION", "DEIN WEG NACH VORN.", Tone.TEAL);
-        // Routenleiste
-        int count = RoomGenerator.ROOM_COUNT;
-        int step = (W - BAR_INSETS_UI_PX) / (count - 1);
-        for (int i = 0; i < count; i++) {
-            int x = BAR_LEFT_UI_PX + i * step;
-            boolean passed = i <= run.room().depth();
-            boolean next = i == run.room().depth() + 1;
-            boolean boss = RoomGenerator.bossDepth(i);
-            if (i < count - 1)
-                f.fill(
-                        x + LINK_GAP_UI_PX,
-                        LINK_Y_UI_PX,
-                        step - LINK_GAP_UI_PX,
-                        LINK_THICKNESS_UI_PX,
-                        i < run.room().depth() ? Pal.RUST_3 : LINK_AHEAD);
-            int color = next ? Pal.TEAL_5 : passed ? Pal.RUST_6 : boss ? Pal.RED_2 : DOT_AHEAD;
-            if (boss) {
-                f.fill(x - 1, BOSS_MARK_Y_UI_PX, BOSS_MARK_UI_PX, BOSS_MARK_UI_PX, color);
-                f.fill(
-                        x + BOSS_SPIKE_OFFSET_UI_PX,
-                        BOSS_SPIKE_Y_UI_PX,
-                        BOSS_SPIKE_WIDTH_UI_PX,
-                        BOSS_SPIKE_HEIGHT_UI_PX,
-                        color);
-            } else f.fill(x + 1, DOT_Y_UI_PX, DOT_UI_PX, DOT_UI_PX, color);
-            if (next && ((int) (g.time() * BLINK_PER_SECOND)) % 2 == 0)
-                f.rect(
-                        x - CURSOR_OFFSET_UI_PX,
-                        CURSOR_Y_UI_PX,
-                        CURSOR_UI_PX,
-                        CURSOR_UI_PX,
-                        Pal.TEAL_5);
-            if (i % SECTOR == 0)
-                g.text(
-                        x,
-                        SECTOR_LABEL_Y_UI_PX,
-                        RoomPlan.sectorName(i / SECTOR).substring(0, SECTOR_LABEL_CHARS),
-                        i / SECTOR == run.room().sector() ? Pal.RUST_6 : Gui.DIM);
-        }
+        drawRouteBar(g, f, run);
         var choices = run.nextRooms();
         int w = CARD_WIDTH_UI_PX, gap = CARD_GAP_UI_PX;
         int left = CX - (choices.size() * w + (choices.size() - 1) * gap) / 2;
@@ -369,6 +331,52 @@ final class RouteScreen {
                 Tone.QUIET,
                 true)) nav.play();
         g.right(W - MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "[1] / [2] ODER ENTER", Gui.DIM);
+    }
+
+    private static void drawRouteBar(Gui g, Frame f, GameRun run) {
+        // Routenleiste
+        int count = RoomGenerator.ROOM_COUNT;
+        int step = (W - BAR_INSETS_UI_PX) / (count - 1);
+        for (int i = 0; i < count; i++) {
+            int x = BAR_LEFT_UI_PX + i * step;
+            boolean passed = i <= run.room().depth();
+            boolean next = i == run.room().depth() + 1;
+            boolean boss = RoomGenerator.bossDepth(i);
+            if (i < count - 1)
+                f.fill(
+                        x + LINK_GAP_UI_PX,
+                        LINK_Y_UI_PX,
+                        step - LINK_GAP_UI_PX,
+                        LINK_THICKNESS_UI_PX,
+                        i < run.room().depth() ? Pal.RUST_3 : LINK_AHEAD);
+            int color = next ? Pal.TEAL_5 : passed ? Pal.RUST_6 : boss ? Pal.RED_2 : DOT_AHEAD;
+            drawRoomMark(f, x, boss, color);
+            if (next && ((int) (g.time() * BLINK_PER_SECOND)) % 2 == 0)
+                f.rect(
+                        x - CURSOR_OFFSET_UI_PX,
+                        CURSOR_Y_UI_PX,
+                        CURSOR_UI_PX,
+                        CURSOR_UI_PX,
+                        Pal.TEAL_5);
+            if (i % SECTOR == 0)
+                g.text(
+                        x,
+                        SECTOR_LABEL_Y_UI_PX,
+                        RoomPlan.sectorName(i / SECTOR).substring(0, SECTOR_LABEL_CHARS),
+                        i / SECTOR == run.room().sector() ? Pal.RUST_6 : Gui.DIM);
+        }
+    }
+
+    private static void drawRoomMark(Frame f, int x, boolean boss, int color) {
+        if (boss) {
+            f.fill(x - 1, BOSS_MARK_Y_UI_PX, BOSS_MARK_UI_PX, BOSS_MARK_UI_PX, color);
+            f.fill(
+                    x + BOSS_SPIKE_OFFSET_UI_PX,
+                    BOSS_SPIKE_Y_UI_PX,
+                    BOSS_SPIKE_WIDTH_UI_PX,
+                    BOSS_SPIKE_HEIGHT_UI_PX,
+                    color);
+        } else f.fill(x + 1, DOT_Y_UI_PX, DOT_UI_PX, DOT_UI_PX, color);
     }
 
     private static final int SECTOR = RoomGenerator.SECTOR_ROOMS;
@@ -464,7 +472,12 @@ final class RouteScreen {
     }
 
     private static void drawBanners(Gui g, Frame f, RoomPlan room, Threat threat, Monitor m) {
-        int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
+        drawThreatBanner(g, f, threat, m);
+        drawConditionBanner(g, f, room, m);
+    }
+
+    private static void drawThreatBanner(Gui g, Frame f, Threat threat, Monitor m) {
+        int mx = m.left(), my = m.top(), mw = m.width();
         if (threat != Threat.NONE) {
             f.fill(
                     mx + BANNER_INSET_UI_PX,
@@ -484,6 +497,10 @@ final class RouteScreen {
                     "BEDROHUNG · " + threat.title().toUpperCase(),
                     Pal.MYTHIC);
         }
+    }
+
+    private static void drawConditionBanner(Gui g, Frame f, RoomPlan room, Monitor m) {
+        int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         if (room.condition() != RoomCondition.NONE) {
             f.fill(
                     mx + BANNER_INSET_UI_PX,
@@ -529,30 +546,7 @@ final class RouteScreen {
 
     private static void drawRoomDetails(
             Gui g, GameRun run, RoomPlan room, Threat threat, int x, int dy, int w) {
-        if (threat != Threat.NONE) {
-            dy +=
-                    g.wrap(
-                                    x + TEXT_INSET_UI_PX,
-                                    dy,
-                                    w - TEXT_INSETS_UI_PX,
-                                    threat.description(),
-                                    Pal.RED_4,
-                                    DETAIL_MAX_LINES)
-                            + DETAIL_GAP_UI_PX;
-            boolean ready = threat.prepared(run.player());
-            dy +=
-                    g.wrap(
-                                    x + TEXT_INSET_UI_PX,
-                                    dy,
-                                    w - TEXT_INSETS_UI_PX,
-                                    (ready
-                                                    ? "DEIN BUILD IST BEREIT"
-                                                    : "UNVORBEREITET · HILFT: " + threat.counter())
-                                            .toUpperCase(),
-                                    ready ? Pal.GREEN_4 : Pal.RUST_6,
-                                    DETAIL_MAX_LINES)
-                            + DETAIL_GAP_UI_PX;
-        }
+        if (threat != Threat.NONE) dy = drawThreatDetails(g, run, threat, x, dy, w);
         if (room.condition() != RoomCondition.NONE)
             g.wrap(
                     x + TEXT_INSET_UI_PX,
@@ -569,6 +563,32 @@ final class RouteScreen {
                     room.description(),
                     Gui.MUTED,
                     DESCRIPTION_MAX_LINES);
+    }
+
+    private static int drawThreatDetails(Gui g, GameRun run, Threat threat, int x, int dy, int w) {
+        dy +=
+                g.wrap(
+                                x + TEXT_INSET_UI_PX,
+                                dy,
+                                w - TEXT_INSETS_UI_PX,
+                                threat.description(),
+                                Pal.RED_4,
+                                DETAIL_MAX_LINES)
+                        + DETAIL_GAP_UI_PX;
+        boolean ready = threat.prepared(run.player());
+        dy +=
+                g.wrap(
+                                x + TEXT_INSET_UI_PX,
+                                dy,
+                                w - TEXT_INSETS_UI_PX,
+                                (ready
+                                                ? "DEIN BUILD IST BEREIT"
+                                                : "UNVORBEREITET · HILFT: " + threat.counter())
+                                        .toUpperCase(),
+                                ready ? Pal.GREEN_4 : Pal.RUST_6,
+                                DETAIL_MAX_LINES)
+                        + DETAIL_GAP_UI_PX;
+        return dy;
     }
 
     /**
