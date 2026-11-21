@@ -21,6 +21,18 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
         SUPPLIES
     }
 
+    /** Leben, das eine gekaufte Heilung heilt; der Text in {@link #effect()} nennt es. */
+    private static final int HEAL_OFFER_HEALTH = 40;
+
+    /** Leben aus den Vorräten; der Text in {@link #effect()} nennt es. */
+    private static final int SUPPLIES_HEALTH = 25;
+
+    /** Energie aus den Vorräten; der Text in {@link #effect()} nennt sie. */
+    private static final int SUPPLIES_ENERGY = 35;
+
+    /** Schrott aus den Vorräten, ohne Schrottfaktor; der Text in {@link #effect()} nennt ihn. */
+    private static final int SUPPLIES_SCRAP = 10;
+
     /** Stellt sicher, dass Art und Nutzlast zusammenpassen. */
     public Offer {
         if (price < 0) throw new IllegalArgumentException("Negativer Preis");
@@ -91,15 +103,15 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
             case ITEM -> new InstallUpgrade(item);
             case WEAPON -> new EquipWeapon(weapon);
             case REPAIR_KIT -> new GrantMedkit();
-            case HEAL -> new Heal(40);
+            case HEAL -> new Heal(HEAL_OFFER_HEALTH);
             case WEAPON_UPGRADE -> new RaiseWeaponLevel();
             case SUPPLIES ->
                     new Reward.Bundle(
                             GameEvent.Type.HEAL,
                             List.of(
-                                    new Heal(25),
-                                    new GrantEnergy(35),
-                                    new GrantScrap(10),
+                                    new Heal(SUPPLIES_HEALTH),
+                                    new GrantEnergy(SUPPLIES_ENERGY),
+                                    new GrantScrap(SUPPLIES_SCRAP),
                                     new GrantMedkit()));
         };
     }
