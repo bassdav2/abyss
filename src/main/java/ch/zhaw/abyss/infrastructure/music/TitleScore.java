@@ -23,11 +23,24 @@ final class TitleScore {
     /** Titel: weite Flächen, Sonar, das Leitmotiv zum ersten Mal. */
     static Song build() {
         var s = new Song(SongIds.TITLE, "Abyss", 84, 32);
+        room(s);
+        s.harmony(THEME_CHORDS + " " + THEME_CHORDS + " Gm Bb Dm C Gm Bb A A " + THEME_CHORDS);
+        surfaces(s);
+        melody(s);
+        rhythm(s);
+        return s;
+    }
+
+    /** Setzt Pegel, Hall und Echo des Stücks. */
+    private static void room(Song s) {
         s.gain = .76;
         s.reverbSize = 1.6;
         s.reverbSeconds = 5;
         s.delayFeedback = .45;
-        s.harmony(THEME_CHORDS + " " + THEME_CHORDS + " Gm Bb Dm C Gm Bb A A " + THEME_CHORDS);
+    }
+
+    /** Legt Flächen, Grundtöne, Sonar, Glocken und Arpeggio an. */
+    private static void surfaces(Song s) {
         s.synth("pad", Instruments.pad()).add(s.pad(62)).gain(.134).sends(0, .5);
         s.synth("sub", Instruments.sub()).add(s.roots(26)).bars("5-32").gain(.131);
         s.synth("sonar", Instruments.sonar())
@@ -45,6 +58,10 @@ final class TitleScore {
                 .gain(.14)
                 .sends(.3, .25)
                 .duck(.4);
+    }
+
+    /** Legt das Leitmotiv, sein Echo und den Chor an. */
+    private static void melody(Song s) {
         s.synth("lead", Instruments.lead())
                 .add(s.melody(9, THEME))
                 .add(
@@ -62,6 +79,10 @@ final class TitleScore {
                 .gain(.06)
                 .sends(.4, .4);
         s.synth("choir", Instruments.choir()).add(s.pad(60)).bars("17-24").gain(.2).sends(0, .5);
+    }
+
+    /** Legt Bass und Schlagzeug an, die erst ab Takt 9 oder 17 einsetzen. */
+    private static void rhythm(Song s) {
         s.synth("bass", Instruments.pulseBass())
                 .add(s.bass(38, "x . x . x . x . x . x . x . x ."))
                 .bars("17-32")
@@ -79,6 +100,5 @@ final class TitleScore {
         s.drum("crash", CRASH).add(s.hits("17,25", ONE)).gain(.28).sends(0, .3);
         s.drum("riser", RISER).add(s.swells("16")).gain(.22).sends(.2, .3);
         s.drum("tom", TOM).add(s.hits("32", FILL)).gain(.228).sends(0, .25);
-        return s;
     }
 }
