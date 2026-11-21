@@ -123,38 +123,9 @@ final class ForegroundPainter {
             switch (f.kind()) {
                 case KIND_GIRDER -> drawGirder(f, x, camY, dark, rim);
                 case KIND_PILLAR -> drawPillar(x, camY, dark, rim);
-                case KIND_STAIRS -> {
-                    for (int i = 0; i < STAIRS_LENGTH_PX; i++)
-                        frame.fill(
-                                x + i,
-                                HEIGHT_PX - STAIRS_BASE_HEIGHT_PX - i / 2 + camY,
-                                STAIRS_BLOCK_PX,
-                                STAIRS_BLOCK_PX,
-                                dark);
-                }
-                case KIND_BLOCK -> {
-                    frame.fill(
-                            x,
-                            HEIGHT_PX - BLOCK_HEIGHT_PX + camY,
-                            BLOCK_WIDTH_PX,
-                            BLOCK_HEIGHT_PX,
-                            dark);
-                    frame.fill(
-                            x + BLOCK_TOP_OFFSET_PX,
-                            HEIGHT_PX - BLOCK_TOP_HEIGHT_PX + camY,
-                            BLOCK_TOP_WIDTH_PX,
-                            BLOCK_TOP_PIECE_HEIGHT_PX,
-                            dark);
-                    frame.fill(x, HEIGHT_PX - BLOCK_HEIGHT_PX + camY, BLOCK_WIDTH_PX, 1, rim);
-                }
-                default -> {
-                    for (int y = 0;
-                            y < CHAIN_BASE_LENGTH_PX + f.size() * 2;
-                            y += CHAIN_LINK_SPACING_PX) {
-                        frame.fill(x, y + camY, CHAIN_LINK_PX, CHAIN_LINK_PX, dark);
-                        frame.pixel(x + 1, y + 1 + camY, dark);
-                    }
-                }
+                case KIND_STAIRS -> drawStairs(x, camY, dark);
+                case KIND_BLOCK -> drawBlock(x, camY, dark, rim);
+                default -> drawChain(f, x, camY, dark);
             }
         }
     }
@@ -181,5 +152,33 @@ final class ForegroundPainter {
                     PILLAR_BAND_WIDTH_PX,
                     PILLAR_BAND_HEIGHT_PX,
                     dark);
+    }
+
+    private void drawStairs(int x, int camY, int dark) {
+        for (int i = 0; i < STAIRS_LENGTH_PX; i++)
+            frame.fill(
+                    x + i,
+                    HEIGHT_PX - STAIRS_BASE_HEIGHT_PX - i / 2 + camY,
+                    STAIRS_BLOCK_PX,
+                    STAIRS_BLOCK_PX,
+                    dark);
+    }
+
+    private void drawBlock(int x, int camY, int dark, int rim) {
+        frame.fill(x, HEIGHT_PX - BLOCK_HEIGHT_PX + camY, BLOCK_WIDTH_PX, BLOCK_HEIGHT_PX, dark);
+        frame.fill(
+                x + BLOCK_TOP_OFFSET_PX,
+                HEIGHT_PX - BLOCK_TOP_HEIGHT_PX + camY,
+                BLOCK_TOP_WIDTH_PX,
+                BLOCK_TOP_PIECE_HEIGHT_PX,
+                dark);
+        frame.fill(x, HEIGHT_PX - BLOCK_HEIGHT_PX + camY, BLOCK_WIDTH_PX, 1, rim);
+    }
+
+    private void drawChain(RoomArt.Foreground f, int x, int camY, int dark) {
+        for (int y = 0; y < CHAIN_BASE_LENGTH_PX + f.size() * 2; y += CHAIN_LINK_SPACING_PX) {
+            frame.fill(x, y + camY, CHAIN_LINK_PX, CHAIN_LINK_PX, dark);
+            frame.pixel(x + 1, y + 1 + camY, dark);
+        }
     }
 }
