@@ -1,14 +1,29 @@
 package ch.zhaw.abyss.infrastructure.music;
 
-/** Gemeinsame Grundbausteine der Klangerzeugung: Abtastrate, Sinustabelle, Antialiasing. */
+/**
+ * Gemeinsame Grundbausteine der Klangerzeugung: Abtastrate, Sinustabelle, Antialiasing.
+ *
+ * <p>Nicht zuständig für den Zustand des Rauschens; den hält {@link Noise}.
+ *
+ * <p>Muster: Pure Fabrication.
+ */
 final class Dsp {
+    /** Abtastrate in Hertz; bleibt {@code int}, weil Aufrufer mit ihr in {@code float} teilen. */
     static final int RATE = 44100;
+
+    /** Dauer eines Abtastwerts in Sekunden. */
     static final double DT = 1.0 / RATE;
 
-    /** Steuerblock: Filter, Hüllkurven der Filter und Sequenzer laufen in diesem Takt. */
+    /**
+     * Steuerblock in Abtastwerten: Filter, Hüllkurven der Filter und Sequenzer laufen in diesem
+     * Takt.
+     */
     static final int CONTROL = 32;
 
+    /** Stützstellen der Sinustabelle je Umdrehung. */
     private static final int TABLE = 4096;
+
+    /** Sinustabelle über eine Umdrehung mit einer Stützstelle mehr für die Interpolation. */
     private static final float[] SINE = new float[TABLE + 1];
 
     /** Kammerton A4 in Hertz. */
@@ -53,19 +68,36 @@ final class Dsp {
 
     private Dsp() {}
 
-    /** Sinus über eine Phase in Umdrehungen (beliebiger Wert, auch negativ). */
+    /**
+     * Sinus über eine Phase in Umdrehungen (beliebiger Wert, auch negativ), linear aus der Tabelle
+     * interpoliert.
+     *
+     * @param phase Phase in Umdrehungen
+     * @return Sinuswert in [-1, 1]
+     */
     static double sin(double phase) {
         double p = (phase - Math.floor(phase)) * TABLE;
         int i = (int) p;
         return SINE[i] + (SINE[i + 1] - SINE[i]) * (p - i);
     }
 
-    /** MIDI-Tonhöhe in Hertz (69 = A4 = 440 Hz). */
+    /**
+     * Rechnet eine MIDI-Tonhöhe in Hertz um (69 = A4 = 440 Hz).
+     *
+     * @param midi MIDI-Tonhöhe, auch gebrochen
+     * @return Frequenz in Hertz
+     */
     static double freq(double midi) {
         return A4_HZ * Math.pow(OCTAVE_RATIO, (midi - A4_MIDI) / SEMITONES_PER_OCTAVE);
     }
 
-    /** PolyBLEP-Korrektur an einer Sprungstelle; t ist die Phase, dt der Phasenschritt. */
+    /**
+     * PolyBLEP-Korrektur an einer Sprungstelle.
+     *
+     * @param t Phase in Umdrehungen von 0 bis 1
+     * @param dt Phasenschritt je Abtastwert in Umdrehungen
+     * @return Korrektur, 0 abseits der Sprungstelle
+     */
     static double blep(double t, double dt) {
         if (t < dt) {
             t /= dt;
@@ -78,7 +110,12 @@ final class Dsp {
         return 0;
     }
 
-    /** Weiche Sättigung (rationale tanh-Näherung), begrenzt auf ±1. */
+    /**
+     * Weiche Sättigung (rationale tanh-Näherung), begrenzt auf ±1.
+     *
+     * @param x Eingang
+     * @return gesättigter Wert in [-1, 1]
+     */
     static double soft(double x) {
         if (x > SATURATION_LIMIT) return 1;
         if (x < -SATURATION_LIMIT) return -1;
@@ -86,12 +123,24 @@ final class Dsp {
         return x * (TANH_CONSTANT + x2) / (TANH_CONSTANT + TANH_DENOMINATOR_FACTOR * x2);
     }
 
-    /** Koeffizient eines Einpolfilters für eine Zeitkonstante in Sekunden bei n Abtastwerten. */
+    /**
+     * Koeffizient eines Einpolfilters für eine Zeitkonstante bei einer Zahl von Abtastwerten.
+     *
+     * @param seconds Zeitkonstante in Sekunden; 0 oder weniger heisst sofort
+     * @param samples Abtastwerte, über die geglättet wird
+     * @return Anteil von 0 bis 1, um den sich der Wert dem Ziel nähert
+     */
     static double smoothing(double seconds, int samples) {
         return seconds <= 0 ? 1 : 1 - Math.exp(-samples * DT / seconds);
     }
 
-    /** Deterministisches Rauschen (xorshift); Zustand liegt beim Aufrufer. */
+    /**
+     * Ein Schritt des deterministischen Xorshift-Generators; den Zustand hält der Aufrufer, in den
+     * Stimmen {@link Noise}.
+     *
+     * @param seed bisheriger Zustand, nie 0
+     * @return nächster Zustand
+     */
     static long next(long seed) {
         seed ^= seed << XORSHIFT_FIRST;
         seed ^= seed >>> XORSHIFT_SECOND;
@@ -99,7 +148,12 @@ final class Dsp {
         return seed;
     }
 
-    /** Rauschwert in [-1, 1) aus einem Zustand von {@link #next(long)}. */
+    /**
+     * Rauschwert aus einem Zustand von {@link #next(long)}.
+     *
+     * @param seed Zustand
+     * @return Rauschwert in [-1, 1)
+     */
     static double noise(long seed) {
         return (seed >>> NOISE_DROPPED_BITS) * NOISE_SCALE - 1;
     }
