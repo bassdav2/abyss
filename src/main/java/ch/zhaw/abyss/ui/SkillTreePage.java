@@ -3,13 +3,11 @@ package ch.zhaw.abyss.ui;
 import static ch.zhaw.abyss.ui.CareerScreen.PAGE_WIDTH_UI_PX;
 import static ch.zhaw.abyss.ui.CareerScreen.PAGE_X_UI_PX;
 import static ch.zhaw.abyss.ui.CareerScreen.PAGE_Y_UI_PX;
-import static ch.zhaw.abyss.ui.ScreenChrome.BIG_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.ScreenChrome.DETAIL_HEIGHT_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.DETAIL_Y_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.ICON_SCALE;
 
 import ch.zhaw.abyss.application.Career;
-import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.ui.art.IconArt;
@@ -18,7 +16,6 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -82,53 +79,13 @@ final class SkillTreePage {
     /** Höchstzahl Zeilen der Wirkung auf der Karte: {@value}. */
     private static final int NODE_EFFECT_MAX_LINES = 2;
 
-    /** Linke Kante der Texte im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int DETAIL_TEXT_X_UI_PX = 24;
-
-    /** Oberkante des Schriftzugs GESPERRT im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int LOCKED_TITLE_Y_UI_PX = 388;
-
-    /** Oberkante der Freischaltbedingung im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int LOCKED_REQUIREMENT_Y_UI_PX = 416;
-
-    /** Rechte Kante des Punktestands im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int POINTS_RIGHT_X_UI_PX = 940;
-
-    /** Oberkante des Punktestands im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int POINTS_Y_UI_PX = 386;
-
-    /** Oberkante des Knotennamens im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int DETAIL_TITLE_Y_UI_PX = 386;
-
-    /** Oberkante der Wirkung im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int DETAIL_EFFECT_Y_UI_PX = 414;
-
-    /** Umbruchbreite der Wirkung im Detailfeld in Oberflächenpixeln: {@value}. */
-    private static final int DETAIL_EFFECT_WIDTH_UI_PX = 640;
-
-    /** Höchstzahl Zeilen der Wirkung im Detailfeld: {@value}. */
-    private static final int DETAIL_EFFECT_MAX_LINES = 3;
-
-    /** Oberkante der Zeile mit fehlenden Vorstufen in Oberflächenpixeln: {@value}. */
-    private static final int DETAIL_REQUIRES_Y_UI_PX = 460;
-
-    /** Linke Kante der Kauftaste in Oberflächenpixeln: {@value}. */
-    private static final int BUY_BUTTON_X_UI_PX = 732;
-
-    /** Oberkante der Kauftaste in Oberflächenpixeln: {@value}. */
-    private static final int BUY_BUTTON_Y_UI_PX = 430;
-
-    /** Breite der Kauftaste in Oberflächenpixeln: {@value}. */
-    private static final int BUY_BUTTON_WIDTH_UI_PX = 208;
-
-    /** Höhe der Kauftaste in Oberflächenpixeln: {@value}. */
-    private static final int BUY_BUTTON_HEIGHT_UI_PX = 36;
-
     private final Navigator nav;
+    private final SkillNodeDetail detail;
     private String careerNode;
 
     SkillTreePage(Navigator nav) {
         this.nav = nav;
+        this.detail = new SkillNodeDetail(nav);
     }
 
     void clearSelection() {
@@ -146,15 +103,14 @@ final class SkillTreePage {
         SkillTree.SkillNode shown = nodeCards(g, profile, career, open, nodes);
         if (shown == null && !nodes.isEmpty()) shown = nodes.getFirst();
         g.screen(PAGE_X_UI_PX, DETAIL_Y_UI_PX, PAGE_WIDTH_UI_PX, DETAIL_HEIGHT_UI_PX, Tone.VIOLET);
-        pointsLine(g, career, tree);
+        SkillNodeDetail.pointsLine(g, career, tree);
         if (!open) {
-            g.big(DETAIL_TEXT_X_UI_PX, LOCKED_TITLE_Y_UI_PX, "GESPERRT", Pal.RED_4, BIG_TEXT_SCALE);
-            g.text(DETAIL_TEXT_X_UI_PX, LOCKED_REQUIREMENT_Y_UI_PX, tree.requirement(), Gui.MUTED);
+            SkillNodeDetail.locked(g, tree);
             return;
         }
         if (shown == null) return;
-        nodeDetail(g, career, shown);
-        buyButton(g, service, profile, career, shown);
+        SkillNodeDetail.nodeDetail(g, career, shown);
+        detail.buyButton(g, service, profile, career, shown);
     }
 
     /** Linke Kante einer Knotenkarte in der gegebenen Spalte. */
@@ -236,69 +192,5 @@ final class SkillTreePage {
                         NODE_EFFECT_MAX_LINES);
         }
         return shown;
-    }
-
-    private static void pointsLine(Gui g, Career career, SkillTree tree) {
-        String points =
-                tree.classTree()
-                        ? tree.diver().title().toUpperCase()
-                                + " · RANG "
-                                + career.rank(tree.diver())
-                                + " · "
-                                + career.points(tree)
-                                + " P"
-                        : "KONTO · RANG " + career.rank() + " · " + career.points(tree) + " P";
-        g.right(POINTS_RIGHT_X_UI_PX, POINTS_Y_UI_PX, points, Pal.VIOLET_5);
-    }
-
-    private static void nodeDetail(Gui g, Career career, SkillTree.SkillNode shown) {
-        g.big(
-                DETAIL_TEXT_X_UI_PX,
-                DETAIL_TITLE_Y_UI_PX,
-                shown.title().toUpperCase(),
-                Gui.TEXT,
-                BIG_TEXT_SCALE);
-        g.wrap(
-                DETAIL_TEXT_X_UI_PX,
-                DETAIL_EFFECT_Y_UI_PX,
-                DETAIL_EFFECT_WIDTH_UI_PX,
-                shown.effect(),
-                Pal.RUST_6,
-                DETAIL_EFFECT_MAX_LINES);
-        if (!shown.requires().isEmpty() && !career.reachable(shown)) {
-            var names = new ArrayList<String>();
-            for (String id : shown.requires())
-                if (!career.nodes().contains(id))
-                    names.add(SkillTree.SkillNode.find(id).orElseThrow().title());
-            g.text(
-                    DETAIL_TEXT_X_UI_PX,
-                    DETAIL_REQUIRES_Y_UI_PX,
-                    "Benötigt: " + String.join(", ", names),
-                    Gui.DIM);
-        }
-    }
-
-    private void buyButton(
-            Gui g, GameService service, Profile profile, Career career, SkillTree.SkillNode shown) {
-        boolean owned = career.nodes().contains(shown.id());
-        boolean buyable = career.canBuy(shown, profile);
-        String label = owned ? "AKTIV" : "FREISCHALTEN · " + shown.cost() + " P";
-        if (g.button(
-                "buy",
-                BUY_BUTTON_X_UI_PX,
-                BUY_BUTTON_Y_UI_PX,
-                BUY_BUTTON_WIDTH_UI_PX,
-                BUY_BUTTON_HEIGHT_UI_PX,
-                label,
-                Tone.VIOLET,
-                buyable && !owned)) {
-            if (service.purchase(shown)) {
-                nav.toast(
-                        shown.weapon() != null
-                                ? shown.weapon().title()
-                                        + " freigeschaltet · in der Vorbereitung wählbar"
-                                : shown.title() + " freigeschaltet");
-            } else nav.toast("Nicht genug Punkte");
-        }
     }
 }
