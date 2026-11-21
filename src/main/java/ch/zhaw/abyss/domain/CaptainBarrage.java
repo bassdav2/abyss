@@ -74,8 +74,11 @@ final class CaptainBarrage implements BossAttack {
     private static final double RECOVER_SECONDS = 1.6;
 
     /**
-     * Sperrfeuer: In der letzten Phase zwei versetzte Reihen im Schachbrettmuster. Wer nach der
-     * ersten Reihe in deren Einschlagstellen wechselt, steht sicher.
+     * Setzt die Einschläge schon beim Ansagen. Vor der letzten Phase fallen fünf Einschläge um die
+     * Figur, von der Mitte nach aussen verzögert. In der letzten Phase fallen zwei versetzte Reihen
+     * im Schachbrettmuster über die Raumbreite: Wer nach der ersten Reihe in deren Einschlagstellen
+     * wechselt, steht sicher. Zieht nur in der letzten Phase einen Zufallswert, die Lage des
+     * Schachbretts.
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
@@ -97,6 +100,7 @@ final class CaptainBarrage implements BossAttack {
             }
             return;
         }
+        // Bitgenau (V1): Der Zug fällt nur in der letzten Phase.
         double offset = run.rng.nextInt(GRID_SHIFT_CHOICE_COUNT) * GRID_ROW_SHIFT;
         for (int round = 0; round < GRID_ROW_COUNT; round++)
             for (double x = GRID_START_X + offset + round * GRID_ROW_SHIFT;
@@ -111,16 +115,22 @@ final class CaptainBarrage implements BossAttack {
                                 IMPACT_LIFETIME_SECONDS + round));
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /**
+     * Angriffsdauer in Sekunden; der Angriff selbst tut nichts mehr, die Einschläge fallen von
+     * allein.
+     */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
