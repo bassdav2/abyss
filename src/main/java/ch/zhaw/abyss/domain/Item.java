@@ -6,10 +6,17 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Passive Module eines Tauchgangs. Werte-Module wirken über {@link StatSheet}; Auslöser-Module
- * werden an klar benannten Stellen im Kampf ({@link Combat}) abgefragt.
+ * Katalog der 62 Upgrades eines Tauchgangs mit Texten, Seltenheit, Höchststufe, Freischaltstatus
+ * und Evolutionsrezept. Werte-Upgrades wirken über {@link StatSheet}; Auslöser-Upgrades werden an
+ * benannten Stellen im Kampf ({@link Combat}) abgefragt.
+ *
+ * <p>Datentabelle: Spalten Titel, Wirkung je Stufe (zeilenweise), Stimmungstext, Seltenheit,
+ * Höchststufe in Stufen (ohne Angabe die Vorgabe der Seltenheit), anfangs freigeschaltet (ohne
+ * Angabe ja). Namen und Reihenfolge sind Speicher- und Zugvertrag (Spielstände, Kandidatenfolge der
+ * Beute) und ändern sich nie; Evolutionen stehen hinter ihren Zutaten.
  */
 public enum Item {
+    // --- Standard ---
     SERVO(
             "Servoverstärker",
             "+15 % Waffenschaden",
@@ -112,6 +119,7 @@ public enum Item {
             "Abschüsse beschleunigen\nAngriffe kurzzeitig",
             "Je mehr fallen, desto schneller wirst du.",
             Rarity.COMMON),
+    // --- Selten ---
     ARC_COIL(
             "Teslaspule",
             "Dritter Treffer: Kettenblitz\n15 Schaden, +1 Sprung je Stufe",
@@ -214,6 +222,7 @@ public enum Item {
             "Ein Magazin mit zu vielen Kammern.",
             Rarity.RARE,
             4),
+    // --- Legendär ---
     COMPASS(
             "Messingkompass",
             "+1 Auswahl bei\njeder Beute",
@@ -261,6 +270,7 @@ public enum Item {
             Rarity.LEGENDARY,
             3,
             false),
+    // --- Verflucht ---
     GLASS_HULL(
             "Gläserner Rumpf",
             "+40 % Schaden\n−30 % max. Leben",
@@ -280,7 +290,7 @@ public enum Item {
             Rarity.CURSED,
             1),
 
-    /** Grenzbrecher: hebt die Höchststufe aller Standard- und Seltenmodule. */
+    /** Grenzbrecher: hebt die Höchststufe aller Standard- und seltenen Upgrades. */
     LIMIT_BREAK(
             "Grenzbrecher",
             "+2 Höchststufe für alle\nStandard- und seltenen Upgrades",
@@ -289,7 +299,7 @@ public enum Item {
             Limits.LIMIT_BREAK_STACKS,
             false),
 
-    // --- Entfesselungen: ein ausgereiztes Modul verschmilzt mit seinem Partner -----------------
+    // --- Evolutionen: ein ausgereiztes Upgrade verschmilzt mit seinem Partner -------------------
 
     /** Kreiselmesser und Druckkammer. */
     STORM_BLADES(
@@ -397,6 +407,7 @@ public enum Item {
 
     /** Rezepte der elf Evolutionen; die Tabelle entsteht träge nach allen Konstanten. */
     private static final class Recipes {
+        /** Rezept je Evolution; nur gelesen, nie durchlaufen. */
         static final Map<Item, EvolutionRecipe> BY_EVOLUTION = table();
 
         private Recipes() {}
@@ -418,14 +429,17 @@ public enum Item {
         }
     }
 
+    /** Upgrade mit der Vorgabe-Höchststufe seiner Seltenheit, anfangs freigeschaltet. */
     Item(String title, String effect, String description, Rarity rarity) {
         this(title, effect, description, rarity, rarity.defaultMaxStacks(), true);
     }
 
+    /** Upgrade mit eigener Höchststufe in Stufen, anfangs freigeschaltet. */
     Item(String title, String effect, String description, Rarity rarity, int maxStacks) {
         this(title, effect, description, rarity, maxStacks, true);
     }
 
+    /** Upgrade mit allen Spalten; Bedeutung und Einheit im Klassenkommentar. */
     Item(
             String title,
             String effect,
@@ -477,28 +491,29 @@ public enum Item {
     }
 
     /**
-     * @return {@code true}, wenn das Modul ohne Freischaltung im Bergungspool liegt
+     * @return {@code true}, wenn das Upgrade ohne Freischaltung in der Beute liegt
      */
     public boolean startsUnlocked() {
         return startsUnlocked;
     }
 
     /**
-     * @return {@code true} für Module, die nur über Druckkapellen erhältlich sind
+     * @return {@code true} für Upgrades, die nur über den Schrein erhältlich sind
      */
     public boolean cursed() {
         return rarity == Rarity.CURSED;
     }
 
     /**
-     * @return Kosten in Datenkernen für die dauerhafte Freischaltung
+     * @return Kosten in Kernen für die dauerhafte Freischaltung; die Spalte der Seltenheit
      */
     public int unlockCost() {
         return rarity.unlockCost();
     }
 
     /**
-     * @return alle Module, die im normalen Bergungspool auftauchen können
+     * @return alle Upgrades der normalen Beute in Katalogreihenfolge: ohne Verfluchte, Evolutionen,
+     *     Überladungskern und Grenzbrecher; die Liste entsteht je Aufruf neu
      */
     public static List<Item> lootable() {
         return Arrays.stream(values())
@@ -512,7 +527,7 @@ public enum Item {
     }
 
     /**
-     * @return {@code true} für Entfesselungen, die nur aus einem Rezept entstehen
+     * @return {@code true} für Evolutionen, die nur aus einem Rezept entstehen
      */
     public boolean evolution() {
         return rarity == Rarity.MYTHIC;
@@ -528,7 +543,7 @@ public enum Item {
     }
 
     /**
-     * @return Modul, das ausgereizt sein muss, oder {@code null} ausser bei Entfesselungen
+     * @return Upgrade, das ausgereizt sein muss, oder {@code null} ausser bei Evolutionen
      */
     public Item base() {
         var recipe = recipe();
@@ -536,7 +551,7 @@ public enum Item {
     }
 
     /**
-     * @return Partnermodul, das mindestens einmal installiert sein muss, oder {@code null}
+     * @return Partner, der mindestens einmal installiert sein muss, oder {@code null}
      */
     public Item partner() {
         var recipe = recipe();
@@ -544,17 +559,18 @@ public enum Item {
     }
 
     /**
-     * @return alle Entfesselungen in Katalogreihenfolge
+     * @return alle Evolutionen in Katalogreihenfolge
      */
     public static List<Item> evolutions() {
         return Arrays.stream(values()).filter(Item::evolution).toList();
     }
 
     /**
-     * Entfesselung, die ein Modul als Grundlage hat.
+     * Evolution, die ein Upgrade als Grundlage hat. Für {@code null} liefert die Suche das erste
+     * Upgrade ohne Rezept ({@link #SERVO}).
      *
-     * @param base ausgereiztes Modul
-     * @return Entfesselung oder {@code null}
+     * @param base ausgereiztes Upgrade
+     * @return Evolution oder {@code null}
      */
     public static Item evolutionOf(Item base) {
         for (var item : values()) if (item.base() == base) return item;
@@ -562,10 +578,10 @@ public enum Item {
     }
 
     /**
-     * Sucht ein Modul tolerant nach Namen, damit alte Spielstände nicht an Umbenennungen scheitern.
+     * Sucht ein Upgrade nach seinem exakten Enum-Namen; unbekannte Namen ergeben {@code null}.
      *
      * @param name gespeicherter Enum-Name
-     * @return passendes Modul oder {@code null}
+     * @return passendes Upgrade oder {@code null}
      */
     public static Item parse(String name) {
         for (Item item : values()) if (item.name().equals(name)) return item;
