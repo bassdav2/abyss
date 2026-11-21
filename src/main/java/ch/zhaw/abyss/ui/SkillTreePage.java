@@ -1,12 +1,17 @@
 package ch.zhaw.abyss.ui;
 
+import ch.zhaw.abyss.application.Career;
+import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Zeichnet eine Seite der Talente mit einem Skill-Baum: Verbindungen, Knotenkarten, Detailfeld und
@@ -26,22 +31,46 @@ final class SkillTreePage {
         careerNode = null;
     }
 
-    void draw(Gui g, ch.zhaw.abyss.application.Profile profile, SkillTree tree) {
+    void draw(Gui g, Profile profile, SkillTree tree) {
         var service = nav.service();
         var career = profile.career();
         var f = g.frame();
         boolean open = tree.open(profile);
         g.panel(8, 108, 944, 260);
         var nodes = tree.nodes();
+        links(f, career, nodes);
+        SkillTree.SkillNode shown = nodeCards(g, profile, career, open, nodes);
+        if (shown == null && !nodes.isEmpty()) shown = nodes.getFirst();
+        g.screen(8, 376, 944, 106, Tone.VIOLET);
+        pointsLine(g, career, tree);
+        if (!open) {
+            g.big(24, 388, "GESPERRT", Pal.RED_4, 2);
+            g.text(24, 416, tree.requirement(), Gui.MUTED);
+            return;
+        }
+        if (shown == null) return;
+        nodeDetail(g, career, shown);
+        buyButton(g, service, profile, career, shown);
+    }
+
+    /** Linke Kante einer Knotenkarte in der gegebenen Spalte. */
+    private static int nodeX(int column) {
+        return 24 + column * 154;
+    }
+
+    /** Oberkante einer Knotenkarte in der gegebenen Zeile. */
+    private static int nodeY(int row) {
+        return 120 + row * 82;
+    }
+
+    private static void links(Frame f, Career career, List<SkillTree.SkillNode> nodes) {
         int w = 144, h = 70;
-        java.util.function.IntUnaryOperator nx = c -> 24 + c * 154;
-        java.util.function.IntUnaryOperator ny = r -> 120 + r * 82;
         // Verbindungen zuerst, damit Karten darüber liegen
         for (var node : nodes)
             for (String id : node.requires()) {
                 var from = SkillTree.SkillNode.find(id).orElseThrow();
-                int x0 = nx.applyAsInt(from.column()) + w, y0 = ny.applyAsInt(from.row()) + h / 2;
-                int x1 = nx.applyAsInt(node.column()), y1 = ny.applyAsInt(node.row()) + h / 2;
+                int x0 = nodeX(from.column()) + w, y0 = nodeY(from.row()) + h / 2;
+                int x1 = nodeX(node.column()), y1 = nodeY(node.row()) + h / 2;
                 int color =
                         career.nodes().contains(id)
                                 ? career.nodes().contains(node.id()) ? Pal.TEAL_5 : Pal.VIOLET_4
@@ -51,9 +80,14 @@ final class SkillTreePage {
                 f.fill(mid, Math.min(y0, y1), 2, Math.abs(y1 - y0) + 2, color);
                 f.fill(mid, y1, x1 - mid, 2, color);
             }
+    }
+
+    private SkillTree.SkillNode nodeCards(
+            Gui g, Profile profile, Career career, boolean open, List<SkillTree.SkillNode> nodes) {
+        int w = 144, h = 70;
         SkillTree.SkillNode shown = null;
         for (var node : nodes) {
-            int x = nx.applyAsInt(node.column()), y = ny.applyAsInt(node.row());
+            int x = nodeX(node.column()), y = nodeY(node.row());
             boolean owned = career.nodes().contains(node.id());
             boolean buyable = career.canBuy(node, profile);
             boolean reachable = open && career.reachable(node);
@@ -81,8 +115,10 @@ final class SkillTreePage {
                     2);
             if (node.weapon() == null) g.wrap(x + 8, y + 46, w - 16, node.effect(), Gui.DIM, 2);
         }
-        if (shown == null && !nodes.isEmpty()) shown = nodes.getFirst();
-        g.screen(8, 376, 944, 106, Tone.VIOLET);
+        return shown;
+    }
+
+    private static void pointsLine(Gui g, Career career, SkillTree tree) {
         String points =
                 tree.classTree()
                         ? tree.diver().title().toUpperCase()
@@ -93,12 +129,9 @@ final class SkillTreePage {
                                 + " P"
                         : "KONTO · RANG " + career.rank() + " · " + career.points(tree) + " P";
         g.right(940, 386, points, Pal.VIOLET_5);
-        if (!open) {
-            g.big(24, 388, "GESPERRT", Pal.RED_4, 2);
-            g.text(24, 416, tree.requirement(), Gui.MUTED);
-            return;
-        }
-        if (shown == null) return;
+    }
+
+    private static void nodeDetail(Gui g, Career career, SkillTree.SkillNode shown) {
         g.big(24, 386, shown.title().toUpperCase(), Gui.TEXT, 2);
         g.wrap(24, 414, 640, shown.effect(), Pal.RUST_6, 3);
         if (!shown.requires().isEmpty() && !career.reachable(shown)) {
@@ -108,6 +141,10 @@ final class SkillTreePage {
                     names.add(SkillTree.SkillNode.find(id).orElseThrow().title());
             g.text(24, 460, "Benötigt: " + String.join(", ", names), Gui.DIM);
         }
+    }
+
+    private void buyButton(
+            Gui g, GameService service, Profile profile, Career career, SkillTree.SkillNode shown) {
         boolean owned = career.nodes().contains(shown.id());
         boolean buyable = career.canBuy(shown, profile);
         String label = owned ? "AKTIV" : "FREISCHALTEN · " + shown.cost() + " P";
