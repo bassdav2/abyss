@@ -122,21 +122,21 @@ final class Controls {
     }
 
     /**
-     * Registriert eine Fläche und prüft, ob sie ausgelöst wurde. Löst sie aus, verbraucht sie Klick
-     * und Bestätigung, erhält den Fokus und führt die Rückmeldung aus.
+     * Registriert eine auslösbare Fläche und prüft, ob sie ausgelöst wurde. Löst sie aus,
+     * verbraucht sie Klick und Bestätigung, erhält den Fokus und führt die Rückmeldung aus.
      *
      * @param id eindeutiger Name im Bildschirm
      * @param x linke Kante in Oberflächenpixeln
      * @param y obere Kante in Oberflächenpixeln
      * @param w Breite in Oberflächenpixeln
      * @param h Höhe in Oberflächenpixeln
-     * @param enabled auslösbar
      * @return {@code true} bei Klick oder Bestätigung mit Fokus, sofern in diesem Bild noch nichts
      *     ausgelöst hat
+     * @see #inactive
      */
-    boolean activated(String id, int x, int y, int w, int h, boolean enabled) {
+    boolean activated(String id, int x, int y, int w, int h) {
         gui.target(id, x, y, w, h);
-        if (!enabled || fired) return false;
+        if (fired) return false;
         boolean hit =
                 input.clicked() && input.inside(x, y, w, h)
                         || input.confirmed() && focusMap.focused(id);
@@ -148,6 +148,22 @@ final class Controls {
             onConfirm.run();
         }
         return hit;
+    }
+
+    /**
+     * Registriert eine gesperrte Fläche; sie bleibt Fokusziel, löst aber nie aus.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @return immer {@code false}
+     * @see #activated
+     */
+    boolean inactive(String id, int x, int y, int w, int h) {
+        gui.target(id, x, y, w, h);
+        return false;
     }
 
     /**
@@ -165,7 +181,7 @@ final class Controls {
      */
     boolean button(
             String id, int x, int y, int w, int h, String label, Gui.Tone tone, boolean enabled) {
-        boolean hit = activated(id, x, y, w, h, enabled);
+        boolean hit = enabled ? activated(id, x, y, w, h) : inactive(id, x, y, w, h);
         boolean focused = gui.focused(id);
         boolean pressed = enabled && input.mouseDown() && input.inside(x, y, w, h);
         if (tone == Gui.Tone.QUIET) {

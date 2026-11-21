@@ -106,7 +106,8 @@ final class HologramCard {
      * @return {@code true}, wenn die Karte in diesem Bild ausgelöst wurde
      */
     boolean card(String id, int x, int y, int w, int h, int accent, boolean enabled) {
-        boolean hit = controls.activated(id, x, y, w, h, enabled);
+        boolean hit =
+                enabled ? controls.activated(id, x, y, w, h) : controls.inactive(id, x, y, w, h);
         boolean focused = gui.focused(id);
         f().fill(x, y, w, h, CARD_BACKGROUND);
         for (int yy = y + 1; yy < y + h - 1; yy += CARD_SCANLINE_SPACING_UI_PX)

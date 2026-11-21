@@ -69,7 +69,7 @@ final class ToggleSwitch {
      * @return neuer Zustand, umgeschaltet beim Auslösen
      */
     boolean toggle(String id, int x, int y, int w, String label, boolean value) {
-        boolean hit = controls.activated(id, x - 4, y - 4, w, TOGGLE_ROW_HEIGHT_UI_PX, true);
+        boolean hit = controls.activated(id, x - 4, y - 4, w, TOGGLE_ROW_HEIGHT_UI_PX);
         boolean next = hit != value;
         boolean focused = gui.focused(id);
         f().fill(x, y, TOGGLE_TRACK_WIDTH_UI_PX, TOGGLE_TRACK_HEIGHT_UI_PX, Pal.OUTLINE);
