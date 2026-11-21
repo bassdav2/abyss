@@ -26,6 +26,21 @@ final class StrikeZone {
      * @param slam {@code true} für den fallenden Stampfer mit eigener Zone und halbem Schaden
      */
     void hit(Swing swing, boolean slam) {
+        Bounds zone = zone(swing, slam);
+        double damage = swing.damage() * (slam ? .5 : 1);
+        hitCrates(zone, damage);
+        hitEnemies(swing, zone, damage);
+    }
+
+    /**
+     * Bestimmt die Trefferzone: eigene Zonen für den fallenden Stampfer, den Luftschlag und den
+     * Rundumschwung der Sense, sonst vor der Figur in Blickrichtung.
+     *
+     * @param swing laufender Schlag
+     * @param slam {@code true} für den fallenden Stampfer
+     * @return Zone in Weltkoordinaten
+     */
+    private Bounds zone(Swing swing, boolean slam) {
         var p = run.player;
         double area = p.stats.area();
         double reach = swing.reach() * p.stats.reach() * area;
@@ -49,7 +64,18 @@ final class StrikeZone {
                             p.y - height - 4,
                             reach,
                             height);
-        double damage = swing.damage() * (slam ? .5 : 1);
+        return zone;
+    }
+
+    /**
+     * Trifft jede noch heile Kiste in der Zone einmal je Schlag; bricht sie, fällt ihre Beute.
+     * Läuft vor den Gegnertreffern.
+     *
+     * @param zone Trefferzone
+     * @param damage Schaden vor dem Schadensfaktor der Figur
+     */
+    private void hitCrates(Bounds zone, double damage) {
+        var p = run.player;
         for (var crate : run.crates)
             if (crate.intact()
                     && !p.swingCrates.contains(crate)
@@ -57,6 +83,18 @@ final class StrikeZone {
                 p.swingCrates.add(crate);
                 if (crate.hit(damage * p.stats.damage())) run.loot.breakCrate(crate);
             }
+    }
+
+    /**
+     * Trifft lebende, treffbare Gegner in der Zone einmal je Schlag; am ersten getroffenen Gegner
+     * des Schlags springen die Kettenblitze der Waffe und der Teslaspule über.
+     *
+     * @param swing laufender Schlag
+     * @param zone Trefferzone
+     * @param damage Schaden des Schlags
+     */
+    private void hitEnemies(Swing swing, Bounds zone, double damage) {
+        var p = run.player;
         var candidates =
                 run.grid()
                         .query(
