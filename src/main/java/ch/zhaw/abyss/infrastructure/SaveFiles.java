@@ -14,6 +14,33 @@ import java.util.Set;
 
 /** Liest und schreibt die Dateien eines Speicherverzeichnisses sicher. */
 final class SaveFiles {
+    /** Dateischlüssel des Formatstempels. */
+    static final String KEY_VERSION = "version";
+
+    /** Formatstempel des Formats 1. */
+    static final String FORMAT_1 = "1";
+
+    /** Formatstempel des Formats 2. */
+    private static final String FORMAT_2 = "2";
+
+    /** Formatstempel des aktuellen Formats; geschrieben wird immer dieses. */
+    static final String CURRENT_FORMAT = "3";
+
+    /** Kopfzeile jeder geschriebenen Datei. */
+    private static final String FILE_COMMENT = "ABYSS local save";
+
+    /** Teil des Namens einer Sicherungskopie zwischen Dateiname und Zufallsteil. */
+    private static final String BACKUP_INFIX = ".recovered-";
+
+    /** Endung einer Sicherungskopie. */
+    private static final String BACKUP_SUFFIX = ".bak";
+
+    /** Anfang des Namens einer Zwischendatei. */
+    private static final String TEMPORARY_PREFIX = ".abyss-";
+
+    /** Endung einer Zwischendatei. */
+    private static final String TEMPORARY_SUFFIX = ".tmp";
+
     private static final long MAX_FILE_BYTES = 64 * 1024;
     private final Path directory;
     private final Set<Path> preserveBeforeReplace = new HashSet<>();
@@ -87,10 +114,10 @@ final class SaveFiles {
             throw new IOException("Spielstand ist unerwartet gross.");
         var p = new Properties();
         p.load(new StringReader(Files.readString(path, StandardCharsets.UTF_8)));
-        String version = p.getProperty("version");
-        if (!"1".equals(version)
-                && !"2".equals(version)
-                && !FileGameRepository.VERSION.equals(version))
+        String version = p.getProperty(KEY_VERSION);
+        if (!FORMAT_1.equals(version)
+                && !FORMAT_2.equals(version)
+                && !CURRENT_FORMAT.equals(version))
             throw new IOException("Unbekannte Spielstand-Version.");
         return p;
     }
@@ -107,7 +134,8 @@ final class SaveFiles {
         Files.createDirectories(directory);
         if (preserveBeforeReplace.contains(target) && Files.exists(target)) {
             Path backup =
-                    Files.createTempFile(directory, target.getFileName() + ".recovered-", ".bak");
+                    Files.createTempFile(
+                            directory, target.getFileName() + BACKUP_INFIX, BACKUP_SUFFIX);
             try {
                 Files.copy(target, backup, StandardCopyOption.REPLACE_EXISTING);
             } catch (IOException error) {
@@ -116,10 +144,10 @@ final class SaveFiles {
             }
             preserveBeforeReplace.remove(target);
         }
-        p.setProperty("version", FileGameRepository.VERSION);
+        p.setProperty(KEY_VERSION, CURRENT_FORMAT);
         var text = new StringWriter();
-        p.store(text, "ABYSS local save");
-        Path temporary = Files.createTempFile(directory, ".abyss-", ".tmp");
+        p.store(text, FILE_COMMENT);
+        Path temporary = Files.createTempFile(directory, TEMPORARY_PREFIX, TEMPORARY_SUFFIX);
         try {
             Files.writeString(temporary, text.toString(), StandardCharsets.UTF_8);
             try {
