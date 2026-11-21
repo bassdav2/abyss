@@ -13,6 +13,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.UiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
+import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
  * Zeichnet die Spinde der Vorbereitung, je einen pro Taucherklasse, und wählt oder kauft eine
@@ -181,33 +182,8 @@ final class DiverLockers {
             if (g.focused(id)) shown = diver;
             // Spindrückwand, Lampe, Figur
             lockerBack(f, x, y, selected);
-            var sprite =
-                    nav.bank()
-                            .diver(profile.cosmetics(), diver.weapon(), diver)
-                            .get(DiverArt.Anim.IDLE)
-                            .get(
-                                    selected
-                                            ? ((int) (g.time() * IDLE_FRAMES_PER_SECOND))
-                                                    % IDLE_FRAME_COUNT
-                                            : 0);
-            if (owned)
-                g.sprite(
-                        sprite,
-                        x + LOCKER_CENTER_OFFSET_X_UI_PX,
-                        y + FIGURE_FOOT_OFFSET_Y_UI_PX,
-                        ICON_SCALE);
-            else {
-                g.sprite(
-                        silhouette(sprite),
-                        x + LOCKER_CENTER_OFFSET_X_UI_PX,
-                        y + FIGURE_FOOT_OFFSET_Y_UI_PX,
-                        ICON_SCALE);
-                g.icon(
-                        IconArt.misc("lock"),
-                        x + LOCK_OFFSET_X_UI_PX,
-                        y + LOCK_OFFSET_Y_UI_PX,
-                        ICON_SCALE);
-            }
+            var sprite = idleSprite(g, profile, diver, selected);
+            figure(g, sprite, x, y, owned);
             f.fill(
                     x + NAME_PLATE_INSET_X_UI_PX,
                     y + NAME_PLATE_OFFSET_Y_UI_PX,
@@ -221,6 +197,34 @@ final class DiverLockers {
                     selected ? Pal.RUST_6 : Gui.DIM);
         }
         return shown;
+    }
+
+    private Sprite idleSprite(Gui g, Profile profile, DiverClass diver, boolean selected) {
+        return nav.bank()
+                .diver(profile.cosmetics(), diver.weapon(), diver)
+                .get(DiverArt.Anim.IDLE)
+                .get(selected ? ((int) (g.time() * IDLE_FRAMES_PER_SECOND)) % IDLE_FRAME_COUNT : 0);
+    }
+
+    private static void figure(Gui g, Sprite sprite, int x, int y, boolean owned) {
+        if (owned)
+            g.sprite(
+                    sprite,
+                    x + LOCKER_CENTER_OFFSET_X_UI_PX,
+                    y + FIGURE_FOOT_OFFSET_Y_UI_PX,
+                    ICON_SCALE);
+        else {
+            g.sprite(
+                    silhouette(sprite),
+                    x + LOCKER_CENTER_OFFSET_X_UI_PX,
+                    y + FIGURE_FOOT_OFFSET_Y_UI_PX,
+                    ICON_SCALE);
+            g.icon(
+                    IconArt.misc("lock"),
+                    x + LOCK_OFFSET_X_UI_PX,
+                    y + LOCK_OFFSET_Y_UI_PX,
+                    ICON_SCALE);
+        }
     }
 
     private static void lockerBack(Frame f, int x, int y, boolean selected) {
