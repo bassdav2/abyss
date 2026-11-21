@@ -4,14 +4,13 @@ import ch.zhaw.abyss.domain.SupplyCrate;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Pixelgrafiken für interaktive Objekte: Kisten, Bergungskapsel, Händlerin, Kapelle, Werkbank,
  * Ausgangsschott, Beute und Geschosse. Einmal gemalt und zwischengespeichert.
  */
 public final class PropArt {
-    private static final Map<String, Sprite> CACHE = new HashMap<>();
+    private static final SpriteCache<String> CACHE = new SpriteCache<>(new HashMap<>());
     private static final SpriteSpec CRATE = new SpriteSpec(20, 22, 10, 20);
     private static final SpriteSpec POD = new SpriteSpec(30, 30, 15, 28);
     private static final SpriteSpec MERCHANT = new SpriteSpec(40, 50, 20, 48);
@@ -27,7 +26,7 @@ public final class PropArt {
      * @return Kistengrafik, Anker unten Mitte
      */
     public static Sprite crate(SupplyCrate.Kind kind) {
-        return cached("crate-" + kind, () -> paintCrate(kind));
+        return CACHE.get("crate-" + kind, key -> paintCrate(kind));
     }
 
     /**
@@ -36,7 +35,7 @@ public final class PropArt {
      * @return Bergungskapsel
      */
     public static Sprite pod(boolean open, int frame) {
-        return cached("pod-" + open + frame, () -> paintPod(open, frame));
+        return CACHE.get("pod-" + open + frame, key -> paintPod(open, frame));
     }
 
     /**
@@ -44,7 +43,7 @@ public final class PropArt {
      * @return Händlerin mit Laterne
      */
     public static Sprite merchant(int frame) {
-        return cached("merchant-" + frame, () -> paintMerchant(frame));
+        return CACHE.get("merchant-" + frame, key -> paintMerchant(frame));
     }
 
     /**
@@ -53,7 +52,7 @@ public final class PropArt {
      * @return Altar der Druckkapelle
      */
     public static Sprite shrine(int frame, boolean spent) {
-        return cached("shrine-" + frame + spent, () -> paintShrine(frame, spent));
+        return CACHE.get("shrine-" + frame + spent, key -> paintShrine(frame, spent));
     }
 
     /**
@@ -61,7 +60,7 @@ public final class PropArt {
      * @return Werkbank mit Roboterarm
      */
     public static Sprite workbench(int frame) {
-        return cached("bench-" + frame, () -> paintBench(frame));
+        return CACHE.get("bench-" + frame, key -> paintBench(frame));
     }
 
     /**
@@ -69,7 +68,7 @@ public final class PropArt {
      * @return Ausgangsschott
      */
     public static Sprite door(int open) {
-        return cached("door-" + open, () -> paintDoor(open));
+        return CACHE.get("door-" + open, key -> paintDoor(open));
     }
 
     /**
@@ -79,17 +78,7 @@ public final class PropArt {
      * @return kleine Grafik, Anker in der Mitte
      */
     public static Sprite small(String name) {
-        return cached("small-" + name, () -> paintSmall(name));
-    }
-
-    private static synchronized Sprite cached(
-            String key, java.util.function.Supplier<Sprite> painter) {
-        var sprite = CACHE.get(key);
-        if (sprite == null) {
-            sprite = painter.get();
-            CACHE.put(key, sprite);
-        }
-        return sprite;
+        return CACHE.get("small-" + name, key -> paintSmall(name));
     }
 
     private static Sprite paintCrate(SupplyCrate.Kind kind) {

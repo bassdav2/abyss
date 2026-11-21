@@ -7,7 +7,7 @@ import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 import java.util.EnumMap;
-import java.util.Map;
+import java.util.HashMap;
 
 /**
  * Eigene 16x16-Pixelsymbole für Module, Waffen, aktive Fähigkeiten und Ressourcen. Keine
@@ -19,10 +19,12 @@ public final class IconArt {
 
     private static final SpriteSpec SPEC = new SpriteSpec(SIZE, SIZE, SIZE / 2, SIZE / 2);
 
-    private static final Map<Item, Sprite> ITEMS = new EnumMap<>(Item.class);
-    private static final Map<Weapon, Sprite> WEAPONS = new EnumMap<>(Weapon.class);
-    private static final Map<ActiveModule, Sprite> MODULES = new EnumMap<>(ActiveModule.class);
-    private static final Map<String, Sprite> MISC = new java.util.HashMap<>();
+    private static final SpriteCache<Item> ITEMS = new SpriteCache<>(new EnumMap<>(Item.class));
+    private static final SpriteCache<Weapon> WEAPONS =
+            new SpriteCache<>(new EnumMap<>(Weapon.class));
+    private static final SpriteCache<ActiveModule> MODULES =
+            new SpriteCache<>(new EnumMap<>(ActiveModule.class));
+    private static final SpriteCache<String> MISC = new SpriteCache<>(new HashMap<>());
 
     private IconArt() {}
 
@@ -30,24 +32,24 @@ public final class IconArt {
      * @param item Modul
      * @return Symbol
      */
-    public static synchronized Sprite item(Item item) {
-        return ITEMS.computeIfAbsent(item, IconArt::paintItem);
+    public static Sprite item(Item item) {
+        return ITEMS.get(item, IconArt::paintItem);
     }
 
     /**
      * @param weapon Waffe
      * @return Symbol
      */
-    public static synchronized Sprite weapon(Weapon weapon) {
-        return WEAPONS.computeIfAbsent(weapon, IconArt::paintWeapon);
+    public static Sprite weapon(Weapon weapon) {
+        return WEAPONS.get(weapon, IconArt::paintWeapon);
     }
 
     /**
      * @param module aktives Modul
      * @return Symbol
      */
-    public static synchronized Sprite module(ActiveModule module) {
-        return MODULES.computeIfAbsent(module, IconArt::paintModule);
+    public static Sprite module(ActiveModule module) {
+        return MODULES.get(module, IconArt::paintModule);
     }
 
     /**
@@ -56,8 +58,8 @@ public final class IconArt {
      *     workshop}, {@code cache}, {@code elite}, {@code boss}, {@code combat}
      * @return Symbol
      */
-    public static synchronized Sprite misc(String name) {
-        return MISC.computeIfAbsent(name, IconArt::paintMisc);
+    public static Sprite misc(String name) {
+        return MISC.get(name, IconArt::paintMisc);
     }
 
     /**
