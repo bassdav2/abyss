@@ -5,26 +5,43 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Reproduzierbare Route durch vier Sektionen mit je einem Wächter. Seed, Zyklus und Druckstufe
- * bestimmen Raumarten, Geometrie, Gegnerwellen und Kisten; der Weg nach vorn existiert immer.
+ * Erzeugt reproduzierbar den Raumplan jeder Position einer Route durch vier Sektionen mit je einem
+ * Wächter. Seed, Zyklus und Druckstufe bestimmen Raumarten, Geometrie, Gegnerwellen und Kisten; der
+ * Weg nach vorn existiert immer.
+ *
+ * <p>Nicht zuständig für den Aufbau der Route ({@link RouteMap}), die Ableitung der Zufallsströme
+ * ({@link RoomStreams}) und die Formeln der Eskalation ({@link Escalation}).
+ *
+ * <p>Muster: Fassade (ruft die Schritte der Raumerzeugung ausgeschrieben in fester Folge),
+ * Mitspieler {@link RoomContext}, {@link RoomDraft}, {@link SectorProfile}.
  */
 public final class RoomGenerator {
-    /** Anzahl Sektionen des Bootes. */
+    /** Anzahl Sektionen des Bootes; Wert aus {@link RouteMap#SECTORS}. */
     public static final int SECTORS = RouteMap.SECTORS;
 
-    /** Räume pro Sektion. */
+    /** Räume pro Sektion; Wert aus {@link RouteMap#SECTOR_ROOMS}. */
     public static final int SECTOR_ROOMS = RouteMap.SECTOR_ROOMS;
 
     /** Gesamtzahl der Raumpositionen vom Heck bis zur Brücke. */
     public static final int ROOM_COUNT = RouteMap.ROOM_COUNT;
 
-    /** Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Zyklus. */
+    /**
+     * Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Zyklus. Ohne Aufrufer
+     * ausserhalb; bleibt wegen der öffentlichen Schnittstelle.
+     */
     public static final int ESCALATION_START = Escalation.START_DEPTH;
 
     /** Obergrenze der Schwarmgegner pro Welle. */
     static final int MAX_HORDE = 4000;
 
-    private static final double LOW = 470, HIGH = 335, SKY = 215;
+    /** Höhe der unteren Stege in Welteinheiten. */
+    private static final double LOW = 470;
+
+    /** Höhe der hohen Stege in Welteinheiten. */
+    private static final double HIGH = 335;
+
+    /** Höhe der obersten Stege des Oberdecks in Welteinheiten. */
+    private static final double SKY = 215;
 
     /** Kennung des Nebenabzweigs; der Hauptweg hat die Kennung 0. */
     private static final int SIDE_BRANCH = 1;
@@ -563,8 +580,16 @@ public final class RoomGenerator {
     /** Anzahl der Kisteninhalte, aus denen gezogen wird. */
     private static final int CRATE_CONTENT_COUNT = 4;
 
+    /** Routen-Seed. */
     private final long seed;
-    private final int cycle, pressure;
+
+    /** Zyklus ab 0. */
+    private final int cycle;
+
+    /** Druckstufe ab 0. */
+    private final int pressure;
+
+    /** Aufbau der Route für Seed und Zyklus. */
     private final RouteMap route;
 
     /**
@@ -580,6 +605,8 @@ public final class RoomGenerator {
     }
 
     /**
+     * Generator ohne Druckstufe.
+     *
      * @param seed Routen-Seed
      * @param cycle Zyklus ab 0
      */
@@ -594,6 +621,7 @@ public final class RoomGenerator {
      * @param cycle Zyklus ab 0
      * @param depth Raumposition
      * @return Eskalationsstufe ab 0
+     *     <p>Übergang: Leitet weiter an {@link Escalation#level(int, int)}.
      */
     public static int escalation(int cycle, int depth) {
         return Escalation.level(cycle, depth);
@@ -604,12 +632,15 @@ public final class RoomGenerator {
      *
      * @param escalation Eskalationsstufe
      * @return Faktor ab 1
+     *     <p>Übergang: Leitet weiter an {@link Escalation#surge(int)}.
      */
     public static double surge(int escalation) {
         return Escalation.surge(escalation);
     }
 
     /**
+     * Übergang: Leitet weiter an {@link Escalation#maxCore(int)}.
+     *
      * @param escalation Eskalationsstufe
      * @return Höchstzahl fest platzierter Gegner pro Welle
      */
@@ -618,6 +649,8 @@ public final class RoomGenerator {
     }
 
     /**
+     * Übergang: Leitet weiter an {@link RouteMap#fixed(int)}.
+     *
      * @param depth Raumposition
      * @return {@code true}, wenn es an dieser Position keine Wahl gibt
      */
@@ -626,6 +659,8 @@ public final class RoomGenerator {
     }
 
     /**
+     * Übergang: Leitet weiter an {@link RouteMap#bossDepth(int)}.
+     *
      * @param depth Raumposition
      * @return {@code true} für Sektorwächter und Brücke
      */
@@ -634,6 +669,8 @@ public final class RoomGenerator {
     }
 
     /**
+     * Übergang: Leitet weiter an {@link RouteMap#workshopDepth(int)}.
+     *
      * @param depth Raumposition
      * @return {@code true} für Werkstätten
      */
@@ -644,6 +681,7 @@ public final class RoomGenerator {
     /**
      * @param depth Raumposition
      * @return wählbare Räume, einer oder zwei
+     * @throws IllegalArgumentException bei einer Raumposition ausserhalb der Route
      */
     public List<RoomPlan> choices(int depth) {
         if (depth < 0 || depth >= ROOM_COUNT)
@@ -655,11 +693,15 @@ public final class RoomGenerator {
     }
 
     /**
-     * Erzeugt einen Raum deterministisch.
+     * Erzeugt einen Raum deterministisch. Die Schritte laufen in fester Folge; der Hauptstrom zieht
+     * Thema, Breite, Stegvorlagen, Wellen, Gefahren, Kisten und zuletzt die Variante, jeder übrige
+     * Schritt hat einen eigenen Strom aus {@link RoomStreams}.
      *
      * @param depth Raumposition
      * @param branch Abzweig
      * @return Raumplan
+     * @throws IllegalArgumentException bei ungültiger Position oder einem Nebenabzweig an fester
+     *     Position
      */
     public RoomPlan room(int depth, int branch) {
         if (depth < 0
@@ -720,6 +762,11 @@ public final class RoomGenerator {
         }
     }
 
+    /**
+     * @param kind Raumart
+     * @param sector Sektorindex
+     * @return Schrott beim Sichern vor dem Faktor des Raumzustands
+     */
     private static int baseSalvage(RoomPlan.Kind kind, int sector) {
         return switch (kind) {
             case COMBAT -> COMBAT_SALVAGE + COMBAT_SALVAGE_PER_SECTOR * sector;
@@ -768,6 +815,10 @@ public final class RoomGenerator {
         }
     }
 
+    /**
+     * Alarm: Jede Welle unter der Obergrenze bekommt einen Gegner mehr, gewählt und platziert aus
+     * dem Strom des Raumzustands.
+     */
     private void reinforce(RoomDraft draft, Random special) {
         var reinforced = new ArrayList<List<RoomPlan.Spawn>>();
         for (var wave : draft.waves()) {
@@ -786,6 +837,10 @@ public final class RoomGenerator {
         draft.waves(reinforced);
     }
 
+    /**
+     * Leck: zwei Dampflecks aus dem Strom des Raumzustands, je ein Zug, und zwei Notkisten ohne
+     * Zug.
+     */
     private static void addLeaks(RoomDraft draft, Random special) {
         for (int i = 0; i < LEAK_COUNT; i++) {
             draft.hazards()
@@ -869,6 +924,13 @@ public final class RoomGenerator {
         return result;
     }
 
+    /**
+     * @param context Eckdaten des Raums
+     * @param reach erreichte Raumposition über alle Zyklen, höchstens die letzte Position
+     * @param condition Raumzustand
+     * @param threat Bedrohung
+     * @return Grundmenge der Schwarmgegner einer Welle vor Skalierung und Wachstum
+     */
     private double hordeBase(
             RoomContext context, int reach, RoomCondition condition, Threat threat) {
         double base =
@@ -897,12 +959,23 @@ public final class RoomGenerator {
     }
 
     /**
-     * @return Vervielfacher der Schwarmgrösse aus der Druckstufe
+     * Ohne Aufrufer ausserhalb; paketintern wie bisher.
+     *
+     * @return Vervielfacher der Schwarmgrösse aus der Druckstufe, ab 1
      */
     double hordeScale() {
         return 1 + HORDE_SCALE_PER_PRESSURE * pressure;
     }
 
+    /**
+     * Wählt die Schwarmmischung nach Bedrohung, Endgame oder Sektion und teilt die Gesamtzahl auf.
+     *
+     * @param context Eckdaten des Raums
+     * @param threat Bedrohung
+     * @param total Schwarmgegner der Welle, positiv
+     * @param random Strom der Schwärme, einer für alle Wellen des Raums
+     * @return Kontingente je Art, ohne leere
+     */
     private static List<RoomPlan.Horde> split(
             RoomContext context, Threat threat, int total, Random random) {
         EnemyKind[] kinds;
@@ -1061,6 +1134,10 @@ public final class RoomGenerator {
         return result;
     }
 
+    /**
+     * Wählt den Raumzustand eines Kampfraums ab Position 2: erst ein Prozentzug, dann die Auswahl.
+     * Frühe Rückgabe ohne Zug.
+     */
     private RoomCondition condition(RoomContext context, Random random) {
         if (context.depth() < CONDITION_MIN_DEPTH
                 || context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
@@ -1093,6 +1170,7 @@ public final class RoomGenerator {
         return options.get(random.nextInt(options.size()));
     }
 
+    /** Wählt das Raumthema; zieht nur in Kampfräumen einen Wert aus dem Hauptstrom. */
     private static RoomTheme theme(RoomContext context, Random random) {
         return switch (context.kind()) {
             case WORKSHOP -> RoomTheme.WORKSHOP;
@@ -1108,6 +1186,14 @@ public final class RoomGenerator {
         };
     }
 
+    /**
+     * Baut die Geometrie: Breite (Zug nur in Kampfräumen), Stege und Lage der Beute.
+     *
+     * @param context Eckdaten des Raums
+     * @param random Hauptstrom
+     * @param skyDeckRandom Strom des Oberdecks
+     * @return begehbare Geometrie
+     */
     private static RoomLayout layout(RoomContext context, Random random, Random skyDeckRandom) {
         // Im Endgame wachsen die Kampfräume um bis zu drei Bildschirmbreiten.
         double extra =
@@ -1134,6 +1220,12 @@ public final class RoomGenerator {
         return new RoomLayout(width, platforms, reward);
     }
 
+    /**
+     * Stege je Raumart; Kampfräume ziehen je Abschnitt eine Vorlage, das Oberdeck aus seinem Strom.
+     *
+     * @param width Raumbreite in Welteinheiten
+     * @return Stege in der Reihenfolge ihres Entstehens
+     */
     private static List<Platform> platforms(
             RoomContext context, double width, Random random, Random skyDeckRandom) {
         var platforms = new ArrayList<Platform>();
@@ -1190,6 +1282,13 @@ public final class RoomGenerator {
         }
     }
 
+    /**
+     * Setzt die Stege einer Vorlage in einen Abschnitt; Vorlage 0 setzt keinen Steg.
+     *
+     * @param template Vorlage 0 bis 4
+     * @param x Beginn des Abschnitts in Welteinheiten
+     * @param span Breite des Abschnitts in Welteinheiten
+     */
     private static void addTemplate(List<Platform> out, int template, double x, double span) {
         switch (template) {
             case 1 -> out.add(new Platform(x + span * .35, LOW, span * .3));
@@ -1210,6 +1309,10 @@ public final class RoomGenerator {
         }
     }
 
+    /**
+     * Wellen fest platzierter Gegner: der Wächter in Arena und Brücke, sonst je Welle der Elite-Zug
+     * (nur wo der Kurzschluss ihn erreicht) vor ihren Gegnern.
+     */
     private List<List<RoomPlan.Spawn>> waves(
             RoomContext context, RoomLayout layout, Random random, Threat threat) {
         var waves = new ArrayList<List<RoomPlan.Spawn>>();
@@ -1246,6 +1349,9 @@ public final class RoomGenerator {
         return waves;
     }
 
+    /**
+     * @return Anzahl Wellen eines Kampfraums
+     */
     private int waveCount(RoomContext context) {
         return context.kind() == RoomPlan.Kind.ELITE
                 ? ELITE_WAVES + (context.escalation() >= ELITE_EXTRA_WAVE_ESCALATION ? 1 : 0)
@@ -1260,6 +1366,10 @@ public final class RoomGenerator {
                         + (context.escalation() >= SECOND_EXTRA_WAVE_ESCALATION ? 1 : 0);
     }
 
+    /**
+     * Füllt eine Welle bis Budget oder Obergrenze. Je Gegner: Art, Champion-Zug nur ohne festen
+     * Champion im Endgame, Affix nur für Champions, dann die Platzierung; Brutnester zuletzt.
+     */
     private List<RoomPlan.Spawn> wave(
             RoomContext context,
             int wave,
@@ -1306,6 +1416,10 @@ public final class RoomGenerator {
         return spawns;
     }
 
+    /**
+     * @return Budget einer Welle in Bedrohungspunkten; die Summanden werden von links nach rechts
+     *     addiert
+     */
     private double waveBudget(RoomContext context, int wave) {
         return BUDGET_BASE
                 + context.sector() * BUDGET_PER_SECTOR
@@ -1316,6 +1430,9 @@ public final class RoomGenerator {
                 + Math.min(BUDGET_ESCALATION_MAX, context.escalation() * BUDGET_PER_ESCALATION);
     }
 
+    /**
+     * @return Obergrenze fest platzierter Gegner einer Welle, bei Kolossen und Flut gesenkt
+     */
     private static int coreCap(int escalation, Threat threat) {
         int cap = maxCore(escalation);
         if (threat == Threat.COLOSSUS || threat == Threat.FLOOD)
@@ -1363,6 +1480,13 @@ public final class RoomGenerator {
         return pool.get(random.nextInt(pool.size()));
     }
 
+    /**
+     * Wählt eine Gegnerart. Bei Bedrohung Himmel aus den Fliegern; im Endgame mit wachsender Chance
+     * aus der Besatzung einer zufälligen Sektion, bei der Tiefe des aktuellen Raums.
+     *
+     * @param random Strom, aus dem gezogen wird: Hauptstrom für Wellen, Strom des Raumzustands für
+     *     den Alarm
+     */
     private EnemyKind pick(RoomContext context, Random random, Threat threat) {
         if (threat == Threat.SKY) {
             var pool = new ArrayList<EnemyKind>(List.of(EnemyKind.DRONE, EnemyKind.DRONE));
@@ -1379,10 +1503,15 @@ public final class RoomGenerator {
         return pick(context.sector(), context.depth(), random);
     }
 
+    /** Zieht eine Gegnerart aus der Auswahl der Sektion; genau ein Zug. */
     private static EnemyKind pick(int sector, int depth, Random random) {
         return SectorProfile.of(sector).crew(depth).pick(random);
     }
 
+    /**
+     * Platziert einen Gegner: ein Zug für die Lage, Flieger einen für die Höhe, Bodengegner ausser
+     * Aal bei vorhandenen Stegen einen Zug für die Stegchance und bei Erfolg einen für den Steg.
+     */
     private static RoomPlan.Spawn place(
             EnemyKind kind, Affix affix, int index, RoomLayout layout, Random random) {
         double min = SPAWN_MIN_X, max = layout.width() - SPAWN_RIGHT_MARGIN;
@@ -1414,6 +1543,11 @@ public final class RoomGenerator {
         return new RoomPlan.Spawn(kind, affix, x, y);
     }
 
+    /**
+     * Verteilt Kisten: erst die Anzahl, dann je Kiste Lage, Steg-Züge nur bei vorhandenen Stegen
+     * und der Inhalt; die erste Kiste eines Versorgungsraums ist ohne Inhaltszug eine
+     * Reparaturkiste.
+     */
     private static List<RoomPlan.CrateSlot> crates(
             RoomPlan.Kind kind, RoomLayout layout, Random random) {
         var crates = new ArrayList<RoomPlan.CrateSlot>();
@@ -1450,14 +1584,18 @@ public final class RoomGenerator {
     }
 
     /**
+     * Ohne Aufrufer; bleibt wegen der öffentlichen Schnittstelle.
+     *
      * @param sector Sektorindex
-     * @return Wächter des Sektors
+     * @return Wächter des Sektors im ersten Zyklus
      */
     public static EnemyKind boss(int sector) {
         return boss(sector, 0);
     }
 
     /**
+     * Übergang: Leitet weiter an {@link SectorProfile#boss(int)}.
+     *
      * @param sector Sektorindex
      * @param cycle Zyklus ab 0
      * @return Wächter des Sektors; auf der Brücke ab dem zweiten Zyklus die Prismenkaiserin
@@ -1466,6 +1604,7 @@ public final class RoomGenerator {
         return SectorProfile.of(sector).boss(cycle);
     }
 
+    /** Kurzbeschreibung für die Routenwahl. */
     private static String description(RoomContext context) {
         return switch (context.kind()) {
             case COMBAT -> "Besiege alle Gegner, hol dir ein Upgrade und zerschlag Kisten.";
