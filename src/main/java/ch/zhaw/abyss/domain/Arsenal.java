@@ -7,10 +7,12 @@ package ch.zhaw.abyss.domain;
 final class Arsenal {
     private final GameRun run;
     private final DroneCompanion droneCompanion;
+    private final Bloodrush bloodrush;
 
     Arsenal(GameRun run) {
         this.run = run;
         this.droneCompanion = new DroneCompanion(run);
+        this.bloodrush = new Bloodrush(run);
     }
 
     /**
@@ -37,17 +39,19 @@ final class Arsenal {
 
     private double attackSpeed() {
         var p = run.player;
-        return p.stats.attackSpeed() * (p.overdriveTime > 0 ? 1.4 : 1) * (1 + frenzyBonus(p));
+        return p.stats.attackSpeed()
+                * (p.overdriveTime > 0 ? 1.4 : 1)
+                * (1 + Bloodrush.frenzyBonus(p));
     }
 
     /**
+     * Leitet weiter an {@link Bloodrush#frenzyBonus(Player)}.
+     *
      * @param p Figur
      * @return Angriffstempo-Bonus des Blutrauschs
      */
     static double frenzyBonus(Player p) {
-        int stacks = p.stacks(Item.BLOODRUSH);
-        if (stacks == 0 || p.frenzy == 0) return 0;
-        return Math.min(.25 + .1 * stacks, p.frenzy * (.015 + .005 * stacks));
+        return Bloodrush.frenzyBonus(p);
     }
 
     private void startSwing() {
@@ -398,13 +402,7 @@ final class Arsenal {
      */
     void updateHordeWeapons(double dt) {
         var p = run.player;
-        if (p.frenzy > 0) {
-            p.frenzyTime -= dt;
-            if (p.frenzyTime <= 0) {
-                p.frenzy = Math.max(0, p.frenzy - 3);
-                p.frenzyTime = .5;
-            }
-        }
+        bloodrush.update(dt);
         int orbitals = orbitalCount(p);
         if (orbitals > 0) {
             var blades = orbitals(run.elapsed());
