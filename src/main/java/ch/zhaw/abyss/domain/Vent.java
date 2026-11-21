@@ -7,24 +7,58 @@ package ch.zhaw.abyss.domain;
  * Machinery}. Zustandslos.
  */
 final class Vent implements FixtureMechanism {
+    /**
+     * Senkrechte Startgeschwindigkeit der Figur in Welteinheiten pro Sekunde (negativ: nach oben).
+     */
+    private static final int PLAYER_LAUNCH_VELOCITY = -1320;
+
+    /**
+     * Senkrechte Startgeschwindigkeit eines Gegners in Welteinheiten pro Sekunde (negativ: nach
+     * oben).
+     */
+    private static final int ENEMY_LAUNCH_VELOCITY = -950;
+
+    /** Ruhezeit der Düse nach einem Start in Sekunden. */
+    private static final double COOLDOWN_SECONDS = .9;
+
+    /**
+     * Zahlwert des Ereignisses {@code "VENT"}, wenn die Figur startet (die Oberfläche schüttelt).
+     */
+    private static final int PLAYER_EVENT_AMOUNT = 1;
+
+    /** Zahlwert des Ereignisses {@code "VENT"}, wenn ein Gegner startet. */
+    private static final int ENEMY_EVENT_AMOUNT = 0;
+
     @Override
     public void update(Fixture m, GameRun run) {
         if (!m.active()) return;
         var p = run.player;
         if (p.grounded && p.platform == null && m.covers(p.x) && p.vy >= 0) {
-            p.vy = -1320;
+            p.vy = PLAYER_LAUNCH_VELOCITY;
             p.grounded = false;
             p.slamming = false;
-            m.cooldown = .9;
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, 1, "VENT"));
+            m.cooldown = COOLDOWN_SECONDS;
+            run.emit(
+                    new GameEvent(
+                            GameEvent.Type.MACHINE,
+                            m.x(),
+                            GameRun.FLOOR,
+                            PLAYER_EVENT_AMOUNT,
+                            "VENT"));
             return;
         }
         for (var e : run.enemies)
             if (e.alive() && !e.flying() && e.grounded && e.platform == null && m.covers(e.x)) {
-                e.vy = -950;
+                e.vy = ENEMY_LAUNCH_VELOCITY;
                 e.grounded = false;
-                m.cooldown = .9;
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, 0, "VENT"));
+                m.cooldown = COOLDOWN_SECONDS;
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.MACHINE,
+                                m.x(),
+                                GameRun.FLOOR,
+                                ENEMY_EVENT_AMOUNT,
+                                "VENT"));
                 return;
             }
     }
