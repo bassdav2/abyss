@@ -86,21 +86,23 @@ final class EnemySpawner {
         }
         x = WorldGeometry.clamp(x, min, max);
         run.emit(new GameEvent(GameEvent.Type.SPAWN, x, y, kind.ordinal(), "vent"));
-        for (int i = 0; i < count; i++) {
-            double ex = WorldGeometry.clamp(x + (run.rng.nextDouble() - .5) * 90, min, max);
-            double ey = kind.flying() ? y + (run.rng.nextDouble() - .5) * 70 : y;
-            var enemy =
-                    Enemy.create(
-                            run.nextId(),
-                            kind,
-                            Affix.NONE,
-                            ex,
-                            ey,
-                            run.scaling.swarmHealth(),
-                            .2 + run.rng.nextDouble() * .6);
-            run.threats.fortify(enemy);
-            run.enemies.add(enemy);
-        }
+        for (int i = 0; i < count; i++) spawnPackMember(kind, x, y, min, max);
+    }
+
+    private void spawnPackMember(EnemyKind kind, double x, double y, double min, double max) {
+        double ex = WorldGeometry.clamp(x + (run.rng.nextDouble() - .5) * 90, min, max);
+        double ey = kind.flying() ? y + (run.rng.nextDouble() - .5) * 70 : y;
+        var enemy =
+                Enemy.create(
+                        run.nextId(),
+                        kind,
+                        Affix.NONE,
+                        ex,
+                        ey,
+                        run.scaling.swarmHealth(),
+                        .2 + run.rng.nextDouble() * .6);
+        run.threats.fortify(enemy);
+        run.enemies.add(enemy);
     }
 
     /**
