@@ -46,36 +46,14 @@ final class Notation {
         return ChordSymbols.chord(symbol);
     }
 
-    /** Harmoniefolge, ein Symbol pro Takt. */
+    /** Leitet weiter an {@link Harmony#parse(String, double)}. */
     static List<Span> harmony(String text, double barBeats) {
-        var spans = new ArrayList<Span>();
-        double beat = 0;
-        for (String token : text.trim().split("\\s+")) {
-            if (token.equals("|")) continue;
-            int repeat = 1;
-            int star = token.indexOf('*');
-            if (star > 0) {
-                repeat = Integer.parseInt(token.substring(star + 1));
-                token = token.substring(0, star);
-            }
-            String[] parts = token.split(",");
-            for (int r = 0; r < repeat; r++)
-                for (String part : parts) {
-                    double length = barBeats / parts.length;
-                    spans.add(new Span(beat, length, chord(part)));
-                    beat += length;
-                }
-        }
-        return spans;
+        return Harmony.parse(text, barBeats);
     }
 
+    /** Leitet weiter an {@link Harmony#chordAt(List, double)}. */
     static Chord chordAt(List<Span> harmony, double beat) {
-        double total = harmony.getLast().beat() + harmony.getLast().length();
-        double b = beat % total;
-        for (var span : harmony)
-            if (b >= span.beat() - 1e-9 && b < span.beat() + span.length() - 1e-9)
-                return span.chord();
-        return harmony.getLast().chord();
+        return Harmony.chordAt(harmony, beat);
     }
 
     /** Schritte eines Musters; prüft, dass jeder Takt genau {@code res} Schritte hat. */
