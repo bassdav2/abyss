@@ -13,6 +13,50 @@ public final class Player extends Actor {
     /** Standardhöhe der Trefferzone. */
     public static final double HEIGHT = 112;
 
+    /** Kennung der Figur im Raum; Gegner und Geschosse zählen je Raum ab 10. */
+    private static final int PLAYER_ID = 1;
+
+    /**
+     * Horizontale Startposition beim Erzeugen in Welteinheiten; wertgleich mit dem Raumeintritt in
+     * {@link GameRun}.
+     */
+    private static final int START_X = 170;
+
+    /** Breite der Trefferzone in Welteinheiten. */
+    private static final int HIT_WIDTH = 48;
+
+    /** Platzhalter für die Integrität, bis {@link #recompute()} das Maximum setzt. */
+    private static final int PLACEHOLDER_HEALTH = 100;
+
+    /** Zusätzliche Grundintegrität im Entdeckermodus. */
+    private static final int EXPLORER_BONUS_HEALTH = 50;
+
+    /** Medkits zum Start für die Klasse Mechaniker. */
+    private static final int MECHANIC_START_REPAIR_KITS = 2;
+
+    /** Medkits zum Start für alle übrigen Klassen. */
+    private static final int START_REPAIR_KITS = 1;
+
+    /** Sofortheilung beim Einbau einer Stufe Medizinmodul, in Integrität. */
+    private static final int MEDICAL_HEAL = 30;
+
+    /** Sofortenergie beim Einbau einer Stufe Kondensator. */
+    private static final int CAPACITOR_ENERGY = 20;
+
+    /** Obergrenze des Schrotts im Tauchgang; wertgleich in {@link GameRun} und {@link Rewards}. */
+    private static final int MAX_SALVAGE = 9999;
+
+    /** Zusätzliche Höchststufen je Grenzbrecher für Standard- und Seltenmodule. */
+    private static final int STACKS_PER_LIMIT_BREAK = 2;
+
+    /** Schadensfaktor im Entdeckermodus; wertgleich mit {@link DamageFactors}. */
+    private static final double EXPLORER_DAMAGE_FACTOR = 1.2;
+
+    /**
+     * Startwert der Zeit seit dem letzten Treffer in Sekunden: so gross wie «noch nie getroffen».
+     */
+    private static final int NO_HIT_YET_SECONDS = 99;
+
     final DiverClass diver;
     final ActiveModule module;
     final boolean explorer;
@@ -69,7 +113,7 @@ public final class Player extends Actor {
     double dashTime, dashCooldown, invulnerableTime, abilityCooldown;
     double shieldTime, overdriveTime, droneTime, droneCooldown, shieldRegenDelay;
     boolean slamming, jumpCut;
-    double lastHitTime = 99;
+    double lastHitTime = NO_HIT_YET_SECONDS;
 
     Player(DiverClass diver, Weapon weapon, ActiveModule module, boolean explorer, double bonus) {
         this(diver, weapon, module, explorer, bonus, MetaBonus.NONE);
@@ -82,18 +126,18 @@ public final class Player extends Actor {
             boolean explorer,
             double bonus,
             MetaBonus meta) {
-        super(1, 170, GameRun.FLOOR, 48, HEIGHT, 100);
+        super(PLAYER_ID, START_X, GameRun.FLOOR, HIT_WIDTH, HEIGHT, PLACEHOLDER_HEALTH);
         this.meta = meta;
         this.diver = diver;
         this.weapon = weapon;
         this.module = module;
         this.explorer = explorer;
-        this.bonusHealth = bonus + (explorer ? 50 : 0);
+        this.bonusHealth = bonus + (explorer ? EXPLORER_BONUS_HEALTH : 0);
         recompute();
         health = maxHealth;
         energy = stats.maxEnergy();
         shield = stats.maxShield();
-        repairKits = diver == DiverClass.MECHANIC ? 2 : 1;
+        repairKits = diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
     }
 
     /** Berechnet abgeleitete Werte neu und hält Ressourcen in gültigen Grenzen. */
@@ -120,8 +164,8 @@ public final class Player extends Actor {
             throw new IllegalStateException("Upgrade bereits auf Höchststufe");
         items.put(item, current + 1);
         recompute();
-        if (item == Item.MEDICAL) heal(30);
-        if (item == Item.CAPACITOR) energy = Math.min(stats.maxEnergy(), energy + 20);
+        if (item == Item.MEDICAL) heal(MEDICAL_HEAL);
+        if (item == Item.CAPACITOR) energy = Math.min(stats.maxEnergy(), energy + CAPACITOR_ENERGY);
         if (item == Item.TOOLBELT) repairKits = Math.min(stats.maxRepairKits(), repairKits + 1);
         if (item == Item.SHIELD_CELL) shield = stats.maxShield();
     }
@@ -150,7 +194,7 @@ public final class Player extends Actor {
      */
     int addSalvage(double amount) {
         int gained = (int) Math.round(amount * stats.scrapGain());
-        salvage = Math.min(9999, salvage + gained);
+        salvage = Math.min(MAX_SALVAGE, salvage + gained);
         return gained;
     }
 
@@ -292,7 +336,7 @@ public final class Player extends Actor {
      */
     static int maxStacks(Item item, int breaks) {
         boolean breakable = item.rarity() == Rarity.COMMON || item.rarity() == Rarity.RARE;
-        return item.maxStacks() + (breakable ? 2 * breaks : 0);
+        return item.maxStacks() + (breakable ? STACKS_PER_LIMIT_BREAK * breaks : 0);
     }
 
     /**
@@ -398,7 +442,7 @@ public final class Player extends Actor {
      */
     public double attackDamage() {
         var next = weapon.combo().get(comboStep % weapon.combo().size());
-        return next.damage() * stats.damage() * (explorer ? 1.2 : 1);
+        return next.damage() * stats.damage() * (explorer ? EXPLORER_DAMAGE_FACTOR : 1);
     }
 
     /**
