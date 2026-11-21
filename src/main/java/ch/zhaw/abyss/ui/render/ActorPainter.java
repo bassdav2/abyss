@@ -5,7 +5,6 @@ import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.Status;
-import ch.zhaw.abyss.ui.art.EnemyArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -21,6 +20,7 @@ final class ActorPainter {
     private final Frame frame, emissive;
     private final SpriteBank bank;
     private final PixelFont font;
+    private final EnemyAnimator enemyAnimator;
     private final DiverAnimator diverAnimator;
     private final PlayerPainter players;
     private final SwingSmearPainter smears;
@@ -32,6 +32,7 @@ final class ActorPainter {
         this.emissive = emissive;
         this.bank = bank;
         this.font = font;
+        this.enemyAnimator = new EnemyAnimator(bank);
         this.diverAnimator = new DiverAnimator(bank);
         this.players = new PlayerPainter(frame, emissive, diverAnimator);
         this.smears = new SwingSmearPainter(frame, emissive);
@@ -52,25 +53,7 @@ final class ActorPainter {
 
     void drawEnemy(Enemy e, int camX, int camY) {
         if (e.state() == Enemy.State.HIDDEN) return;
-        var anims = e.size() > 1.2 ? bank.giant(e.kind()) : bank.enemy(e.kind());
-        EnemyArt.Anim anim;
-        switch (e.state()) {
-            case WINDUP -> anim = EnemyArt.Anim.WINDUP;
-            case STRIKE -> anim = EnemyArt.Anim.STRIKE;
-            case RECOVER -> anim = EnemyArt.Anim.RECOVER;
-            case STUNNED -> anim = EnemyArt.Anim.HURT;
-            default -> anim = Math.abs(e.vx()) > 8 ? EnemyArt.Anim.MOVE : EnemyArt.Anim.IDLE;
-        }
-        if (e.hurtTime() > .06 && !e.kind().boss()) anim = EnemyArt.Anim.HURT;
-        var frames = anims.get(anim);
-        int index =
-                (int)
-                                (e.animationTime()
-                                        * (anim == EnemyArt.Anim.MOVE
-                                                ? 10
-                                                : anim == EnemyArt.Anim.WINDUP ? 12 : 5))
-                        % frames.size();
-        var sprite = frames.get(index);
+        var sprite = enemyAnimator.sprite(e);
         int x = px(e.x()) - camX, y = px(e.y()) + camY;
         boolean flip = e.facing() < 0;
         double alpha = 1;
