@@ -1,0 +1,121 @@
+package ch.zhaw.abyss.ui;
+
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BAR;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.H;
+import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+
+import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.gui.Gui.Tone;
+
+/**
+ * Zeichnet die Fusszeile des Ergebnisbildschirms mit den Wegen zurück ins Hauptmenü, zu Talenten
+ * und Freischaltungen und der Haupttaste für den nächsten Durchlauf oder einen neuen Tauchgang.
+ * Jede Taste wechselt den Bildschirm sofort; danach liest die Fusszeile nichts neu.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link OutcomeScreen} gelöst).
+ */
+final class OutcomeFooter {
+    /** Um so viel beginnt die Fusszeile dieses Bildschirms höher in Oberflächenpixeln: {@value}. */
+    private static final int FOOT_RAISE_UI_PX = 6;
+
+    /** Abstand der Taste zum Hauptmenü von der Fusszeilenkante in Oberflächenpixeln: {@value}. */
+    private static final int MENU_BUTTON_TOP_UI_PX = 12;
+
+    /** Breite der Taste zum Hauptmenü in Oberflächenpixeln: {@value}. */
+    private static final int MENU_BUTTON_WIDTH_UI_PX = 170;
+
+    /** Höhe der Taste zum Hauptmenü in Oberflächenpixeln: {@value}. */
+    private static final int MENU_BUTTON_HEIGHT_UI_PX = 24;
+
+    /** Linke Kante der Taste TALENTE in Oberflächenpixeln: {@value}. */
+    private static final int CAREER_BUTTON_X_UI_PX = 300;
+
+    /** Linke Kante der Taste FREISCHALTEN in Oberflächenpixeln: {@value}. */
+    private static final int ARCHIVE_BUTTON_X_UI_PX = 494;
+
+    /**
+     * Abstand der Tasten TALENTE und FREISCHALTEN von der Fusszeilenkante in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int SIDE_BUTTON_TOP_UI_PX = 6;
+
+    /** Breite der Tasten TALENTE und FREISCHALTEN in Oberflächenpixeln: {@value}. */
+    private static final int SIDE_BUTTON_WIDTH_UI_PX = 180;
+
+    /** Höhe der Tasten TALENTE und FREISCHALTEN in Oberflächenpixeln: {@value}. */
+    private static final int SIDE_BUTTON_HEIGHT_UI_PX = 32;
+
+    /** Breite der Haupttaste in Oberflächenpixeln: {@value}. */
+    private static final int PRIMARY_BUTTON_WIDTH_UI_PX = 256;
+
+    /** Höhe der Haupttaste in Oberflächenpixeln: {@value}. */
+    private static final int PRIMARY_BUTTON_HEIGHT_UI_PX = 40;
+
+    private final Navigator nav;
+
+    OutcomeFooter(Navigator nav) {
+        this.nav = nav;
+    }
+
+    void drawFooter(Gui g, GameService service, boolean won) {
+        var fb = g.frame();
+        fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, H - FOOT + FOOT_RAISE_UI_PX, FOOT_BAR);
+        fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        drawMenuButtons(g);
+        if (won) {
+            if (g.button(
+                    "primary",
+                    W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                    FOOT,
+                    PRIMARY_BUTTON_WIDTH_UI_PX,
+                    PRIMARY_BUTTON_HEIGHT_UI_PX,
+                    "NÄCHSTER DURCHLAUF  →",
+                    Tone.AMBER,
+                    true)) nav.nextCycle();
+        } else if (g.button(
+                "primary",
+                W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                FOOT,
+                PRIMARY_BUTTON_WIDTH_UI_PX,
+                PRIMARY_BUTTON_HEIGHT_UI_PX,
+                "ERNEUT TAUCHEN [R]",
+                Tone.AMBER,
+                true)) nav.startRun(service.profile().loadout(), System.nanoTime());
+        g.prefer("primary");
+    }
+
+    private void drawMenuButtons(Gui g) {
+        if (g.button(
+                "menu",
+                MARGIN_UI_PX,
+                FOOT + MENU_BUTTON_TOP_UI_PX,
+                MENU_BUTTON_WIDTH_UI_PX,
+                MENU_BUTTON_HEIGHT_UI_PX,
+                "ZUM HAUPTMENÜ",
+                Tone.QUIET,
+                true)) nav.title();
+        if (g.button(
+                "career",
+                CAREER_BUTTON_X_UI_PX,
+                FOOT + SIDE_BUTTON_TOP_UI_PX,
+                SIDE_BUTTON_WIDTH_UI_PX,
+                SIDE_BUTTON_HEIGHT_UI_PX,
+                "TALENTE",
+                Tone.VIOLET,
+                true)) nav.career();
+        if (g.button(
+                "archive",
+                ARCHIVE_BUTTON_X_UI_PX,
+                FOOT + SIDE_BUTTON_TOP_UI_PX,
+                SIDE_BUTTON_WIDTH_UI_PX,
+                SIDE_BUTTON_HEIGHT_UI_PX,
+                "FREISCHALTEN",
+                Tone.STEEL,
+                true)) nav.archive(0);
+    }
+}
