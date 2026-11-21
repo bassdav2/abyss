@@ -93,6 +93,11 @@ final class DiverDossier {
                                 Gui.MUTED,
                                 DESCRIPTION_MAX_LINES)
                         + PARAGRAPH_GAP_UI_PX;
+        careerAndStartLines(g, profile, shown, dy);
+        diverStatus(g, profile, shown);
+    }
+
+    private void careerAndStartLines(Gui g, Profile profile, DiverClass shown, int dy) {
         var career = profile.career();
         g.text(
                 TEXT_X_UI_PX,
@@ -108,7 +113,6 @@ final class DiverDossier {
                 dy + LINE_STEP_UI_PX,
                 "START: " + shown.weapon().title() + " · " + shown.module().title(),
                 Gui.DIM);
-        diverStatus(g, profile, shown);
     }
 
     private void diverStatus(Gui g, Profile profile, DiverClass shown) {
