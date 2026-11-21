@@ -11,6 +11,96 @@ import java.util.Random;
  * Alles mit eigener Parallaxe, damit das Boot sich zu bewegen scheint.
  */
 public final class Ocean {
+    /** Saat des Zufallsstroms für Meeresschnee und Felsprofil; Wert nie ändern. */
+    private static final int DECOR_SEED = 99;
+
+    /** Anzahl der Flocken des Meeresschnees. */
+    private static final int SNOW_FLAKE_COUNT = 90;
+
+    /** Geringster Tempofaktor einer Flocke; der Zufallsanteil kommt dazu. */
+    private static final double SNOW_MIN_SPEED_FACTOR = .3;
+
+    /** Breite des Felsprofils als Vielfaches der Bildbreite. */
+    private static final int ROCK_PROFILE_WIDTH_FACTOR = 3;
+
+    /** Anfangshöhe des Felsprofils in Pixeln. */
+    private static final int ROCK_START_HEIGHT_PX = 40;
+
+    /** Grösste Höhenänderung des Felsprofils je Pixelspalte in Pixeln. */
+    private static final int ROCK_STEP_PX = 6;
+
+    /** Geringste Grundhöhe des Felsprofils in Pixeln. */
+    private static final int ROCK_MIN_HEIGHT_PX = 10;
+
+    /** Grösste Grundhöhe des Felsprofils in Pixeln. */
+    private static final int ROCK_MAX_HEIGHT_PX = 90;
+
+    /** Frequenz der grossen Felswellen in Bogenmass je Pixelspalte. */
+    private static final double ROCK_SWELL_RADIANS_PER_PX = .02;
+
+    /** Höhe der grossen Felswellen in Pixeln. */
+    private static final int ROCK_SWELL_HEIGHT_PX = 40;
+
+    /** Abstand der Felsnadeln im Profil in Pixeln. */
+    private static final int SPIRE_PERIOD_PX = 97;
+
+    /** Breite einer Felsnadel in Pixeln. */
+    private static final int SPIRE_WIDTH_PX = 6;
+
+    /** Zusätzliche Höhe einer Felsnadel in Pixeln. */
+    private static final int SPIRE_HEIGHT_PX = 30;
+
+    /** Index der letzten Sektion in der Farbtabelle. */
+    private static final int LAST_SECTOR = 3;
+
+    /** Index der fernen, dunkelsten Farbe einer Sektion. */
+    private static final int FAR_COLOR_INDEX = 2;
+
+    /** Schwarz zum Abdunkeln der Felsen. */
+    private static final int BLACK = 0xFF000000;
+
+    /** Anteil Schwarz in der Farbe der Felsnadeln. */
+    private static final double ROCK_DARKEN_SHARE = .3;
+
+    /** Parallaxe der Felsnadeln als Anteil der Kamerabewegung. */
+    private static final double ROCK_PARALLAX_FACTOR = .15;
+
+    /** Waagrechte Drift des Meeresschnees in Pixeln je Sekunde und Tempofaktor. */
+    private static final int SNOW_DRIFT_PX_PER_SECOND = 14;
+
+    /** Sinken des Meeresschnees in Pixeln je Sekunde und Tempofaktor. */
+    private static final int SNOW_SINK_PX_PER_SECOND = 3;
+
+    /** Tempofaktor, über dem eine Flocke hell erscheint. */
+    private static final int SNOW_BRIGHT_MIN_SPEED_FACTOR = 1;
+
+    /** Farbe einer schnellen, nahen Flocke. */
+    private static final int SNOW_BRIGHT = 0xFF9FC4CC;
+
+    /** Farbe einer langsamen, fernen Flocke. */
+    private static final int SNOW_DIM = 0xFF5E8490;
+
+    /** Anzahl der Farbstufen des Verlaufs von oben nach unten. */
+    private static final int GRADIENT_STEPS = 6;
+
+    /** Anzahl der Stufen der Rastermatrix. */
+    private static final double BAYER_LEVELS = 16.0;
+
+    /** Mitte der auf 0 bis 1 abgebildeten Rasterstufe. */
+    private static final double DITHER_CENTER = .5;
+
+    /** Seitenlänge der Rastermatrix in Pixeln. */
+    private static final int BAYER_SIZE = 4;
+
+    /** Maske für die Lage eines Pixels in der Rastermatrix. */
+    private static final int BAYER_MASK = 3;
+
+    /** Stufe des Verlaufs, an der die mittlere Farbe der Sektion erreicht ist. */
+    private static final int GRADIENT_MID_STEP = 3;
+
+    /** Stufe {@link #GRADIENT_MID_STEP} als Gleitkommazahl. */
+    private static final double GRADIENT_MID_STEP_D = GRADIENT_MID_STEP;
+
     private static final int[][] SECTOR_COLORS = {
         {0xFF12303A, 0xFF0A1C26, 0xFF040B12},
         {0xFF0E3432, 0xFF08201F, 0xFF030C0C},
@@ -40,21 +130,28 @@ public final class Ocean {
         scenery = new OceanScenery(width, height);
         creatures = new OceanCreatures(width, height);
         gradient = new int[width * height];
-        var random = new Random(99);
-        snowX = new double[90];
-        snowY = new double[90];
-        snowSpeed = new double[90];
+        var random = new Random(DECOR_SEED);
+        snowX = new double[SNOW_FLAKE_COUNT];
+        snowY = new double[SNOW_FLAKE_COUNT];
+        snowSpeed = new double[SNOW_FLAKE_COUNT];
         for (int i = 0; i < snowX.length; i++) {
             snowX[i] = random.nextDouble() * width;
             snowY[i] = random.nextDouble() * height;
-            snowSpeed[i] = .3 + random.nextDouble();
+            snowSpeed[i] = SNOW_MIN_SPEED_FACTOR + random.nextDouble();
         }
-        rocks = new int[width * 3];
-        double h = 40;
+        rocks = new int[width * ROCK_PROFILE_WIDTH_FACTOR];
+        double h = ROCK_START_HEIGHT_PX;
         for (int x = 0; x < rocks.length; x++) {
-            h += (random.nextDouble() - .5) * 6;
-            h = Math.max(10, Math.min(90, h));
-            rocks[x] = (int) (h + Math.max(0, Math.sin(x * .02) * 40) + (x % 97 < 6 ? 30 : 0));
+            h += (random.nextDouble() - .5) * ROCK_STEP_PX;
+            h = Math.max(ROCK_MIN_HEIGHT_PX, Math.min(ROCK_MAX_HEIGHT_PX, h));
+            rocks[x] =
+                    (int)
+                            (h
+                                    + Math.max(
+                                            0,
+                                            Math.sin(x * ROCK_SWELL_RADIANS_PER_PX)
+                                                    * ROCK_SWELL_HEIGHT_PX)
+                                    + (x % SPIRE_PERIOD_PX < SPIRE_WIDTH_PX ? SPIRE_HEIGHT_PX : 0));
         }
     }
 
@@ -79,7 +176,7 @@ public final class Ocean {
         System.arraycopy(gradient, 0, frame.pixels(), 0, gradient.length);
         double t = calm ? 0 : time;
         scenery.drawLightShafts(frame, camX, t);
-        int far = SECTOR_COLORS[Math.max(0, Math.min(3, sector))][2];
+        int far = SECTOR_COLORS[Math.max(0, Math.min(LAST_SECTOR, sector))][FAR_COLOR_INDEX];
         drawRockNeedles(frame, camX, far);
         scenery.drawKelp(frame, camX, t, far);
         creatures.drawLeviathan(frame, emissive, t, calm, far);
@@ -90,9 +187,9 @@ public final class Ocean {
 
     private void drawRockNeedles(Frame frame, double camX, int far) {
         // Ferne Felsnadeln
-        int rockColor = Pal.mix(far, 0xFF000000, .3);
+        int rockColor = Pal.mix(far, BLACK, ROCK_DARKEN_SHARE);
         for (int x = 0; x < width; x++) {
-            int index = (int) ((x + camX * .15) % rocks.length);
+            int index = (int) ((x + camX * ROCK_PARALLAX_FACTOR) % rocks.length);
             if (index < 0) index += rocks.length;
             int top = height - rocks[index];
             frame.fill(x, top, 1, height - top, rockColor);
@@ -103,25 +200,41 @@ public final class Ocean {
         // Meeresschnee driftet nach hinten
         for (int i = 0; i < snowX.length; i++) {
             double x =
-                    ((snowX[i] - t * 14 * snowSpeed[i] - camX * .5 * snowSpeed[i]) % width + width)
+                    ((snowX[i]
+                                                    - t * SNOW_DRIFT_PX_PER_SECOND * snowSpeed[i]
+                                                    - camX * .5 * snowSpeed[i])
+                                            % width
+                                    + width)
                             % width;
-            double y = ((snowY[i] - t * 3 * snowSpeed[i]) % height + height) % height;
-            frame.pixel((int) x, (int) y, snowSpeed[i] > 1 ? 0xFF9FC4CC : 0xFF5E8490);
+            double y =
+                    ((snowY[i] - t * SNOW_SINK_PX_PER_SECOND * snowSpeed[i]) % height + height)
+                            % height;
+            frame.pixel(
+                    (int) x,
+                    (int) y,
+                    snowSpeed[i] > SNOW_BRIGHT_MIN_SPEED_FACTOR ? SNOW_BRIGHT : SNOW_DIM);
         }
     }
 
     private void buildGradient(int sector) {
         this.sector = sector;
-        int[] c = SECTOR_COLORS[Math.max(0, Math.min(3, sector))];
+        int[] c = SECTOR_COLORS[Math.max(0, Math.min(LAST_SECTOR, sector))];
         for (int y = 0; y < height; y++) {
             double t = y / (double) height;
             for (int x = 0; x < width; x++) {
-                double v = t * 6 + (BAYER[(y & 3) * 4 + (x & 3)] / 16.0 - .5);
-                int step = (int) Math.max(0, Math.min(6, Math.floor(v)));
+                double v =
+                        t * GRADIENT_STEPS
+                                + (BAYER[(y & BAYER_MASK) * BAYER_SIZE + (x & BAYER_MASK)]
+                                                / BAYER_LEVELS
+                                        - DITHER_CENTER);
+                int step = (int) Math.max(0, Math.min(GRADIENT_STEPS, Math.floor(v)));
                 int color =
-                        step < 3
-                                ? Pal.mix(c[0], c[1], step / 3.0)
-                                : Pal.mix(c[1], c[2], (step - 3) / 3.0);
+                        step < GRADIENT_MID_STEP
+                                ? Pal.mix(c[0], c[1], step / GRADIENT_MID_STEP_D)
+                                : Pal.mix(
+                                        c[1],
+                                        c[2],
+                                        (step - GRADIENT_MID_STEP) / GRADIENT_MID_STEP_D);
                 gradient[y * width + x] = color;
             }
         }
