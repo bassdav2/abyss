@@ -47,64 +47,15 @@ final class ParticleSystem {
             p.vy = Math.sin(a) * s;
             p.color = spec.color();
             p.size = 1;
-            switch (spec.kind()) {
-                case SPARK -> {
-                    p.life = .18 + random.nextDouble() * .25;
-                    p.gravity = 260;
-                    p.glow = true;
-                }
-                case EMBER -> {
-                    p.life = .6 + random.nextDouble() * .8;
-                    p.gravity = -30;
-                    p.glow = true;
-                }
-                case SMOKE -> {
-                    p.life = .6 + random.nextDouble() * .7;
-                    p.gravity = -25;
-                    p.size = 2 + random.nextInt(3);
-                }
-                case DUST -> {
-                    p.life = .3 + random.nextDouble() * .3;
-                    p.gravity = 40;
-                    p.size = 1 + random.nextInt(2);
-                }
-                case BUBBLE -> {
-                    p.life = .8 + random.nextDouble() * 1.2;
-                    p.gravity = -60;
-                    p.size = random.nextInt(3) == 0 ? 2 : 1;
-                }
-                case DEBRIS -> {
-                    p.life = 1.4 + random.nextDouble();
-                    p.gravity = 520;
-                    p.size = 1 + random.nextInt(2);
-                }
-                case GOO -> {
-                    p.life = 1.0 + random.nextDouble() * .6;
-                    p.gravity = 420;
-                    p.glow = true;
-                    p.size = 1 + random.nextInt(2);
-                }
-                case ICE -> {
-                    p.life = .4 + random.nextDouble() * .4;
-                    p.gravity = 300;
-                    p.glow = true;
-                }
-                case PLUS, STAR -> {
-                    p.life = .7 + random.nextDouble() * .4;
-                    p.gravity = -20;
-                    p.glow = true;
-                }
-                case STEAM -> {
-                    p.life = .5 + random.nextDouble() * .5;
-                    p.gravity = -80;
-                    p.size = 2 + random.nextInt(3);
-                }
-                case FLAME -> {
-                    p.life = .25 + random.nextDouble() * .3;
-                    p.gravity = -120;
-                    p.glow = true;
-                    p.size = 1 + random.nextInt(2);
-                }
+            Kind kind = spec.kind();
+            p.life = kind.minLife + random.nextDouble() * kind.lifeSpread;
+            p.gravity = kind.gravity;
+            p.glow = kind.glow;
+            switch (kind) {
+                case SMOKE, STEAM -> p.size = 2 + random.nextInt(3);
+                case DUST, DEBRIS, GOO, FLAME -> p.size = 1 + random.nextInt(2);
+                case BUBBLE -> p.size = random.nextInt(3) == 0 ? 2 : 1;
+                default -> {}
             }
             p.max = p.life;
             particles.add(p);

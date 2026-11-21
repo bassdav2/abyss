@@ -16,18 +16,30 @@ import java.util.Random;
 public final class Effects {
     /** Partikelarten mit eigener Physik und Darstellung. */
     public enum Kind {
-        SPARK,
-        EMBER,
-        SMOKE,
-        DUST,
-        BUBBLE,
-        DEBRIS,
-        GOO,
-        ICE,
-        PLUS,
-        STAR,
-        STEAM,
-        FLAME
+        SPARK(.18, .25, 260, true),
+        EMBER(.6, .8, -30, true),
+        SMOKE(.6, .7, -25, false),
+        DUST(.3, .3, 40, false),
+        BUBBLE(.8, 1.2, -60, false),
+        DEBRIS(1.4, 1, 520, false),
+        GOO(1.0, .6, 420, true),
+        ICE(.4, .4, 300, true),
+        PLUS(.7, .4, -20, true),
+        STAR(.7, .4, -20, true),
+        STEAM(.5, .5, -80, false),
+        FLAME(.25, .3, -120, true);
+
+        final double minLife;
+        final double lifeSpread;
+        final double gravity;
+        final boolean glow;
+
+        Kind(double minLife, double lifeSpread, double gravity, boolean glow) {
+            this.minLife = minLife;
+            this.lifeSpread = lifeSpread;
+            this.gravity = gravity;
+            this.glow = glow;
+        }
     }
 
     private final EffectList<Ring> rings = new EffectList<>(80);
