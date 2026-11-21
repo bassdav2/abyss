@@ -103,10 +103,25 @@ final class TitleScreen {
                 nav.resume();
             x += w + gap;
         }
+        menuButtons(g, saved, x, w, gap);
+        secondRow(g, profile);
+        statsLine(g, profile);
+        g.right(
+                W - VERSION_RIGHT_MARGIN_UI_PX,
+                H - VERSION_BOTTOM_MARGIN_UI_PX,
+                "V1.7",
+                GuiColors.PLATE_EDGE_LIGHT);
+    }
+
+    /**
+     * Zeichnet die vier Tasten der Hauptreihe ab NEUER TAUCHGANG; ihre Oberkante ist {@link
+     * #MAIN_ROW_Y_UI_PX}.
+     */
+    private void menuButtons(Gui g, boolean saved, int x, int w, int gap) {
         if (g.button(
                 "new",
                 x,
-                y,
+                MAIN_ROW_Y_UI_PX,
                 w,
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "NEUER TAUCHGANG",
@@ -115,7 +130,7 @@ final class TitleScreen {
         if (g.button(
                 "archive",
                 x + (w + gap),
-                y,
+                MAIN_ROW_Y_UI_PX,
                 w,
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "FREISCHALTEN",
@@ -124,7 +139,7 @@ final class TitleScreen {
         if (g.button(
                 "wardrobe",
                 x + WARDROBE_SLOT_OFFSET * (w + gap),
-                y,
+                MAIN_ROW_Y_UI_PX,
                 w,
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "AUSSEHEN",
@@ -133,19 +148,12 @@ final class TitleScreen {
         if (g.button(
                 "settings",
                 x + SETTINGS_SLOT_OFFSET * (w + gap),
-                y,
+                MAIN_ROW_Y_UI_PX,
                 w,
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "OPTIONEN",
                 Tone.STEEL,
                 true)) nav.settings(false);
-        secondRow(g, profile);
-        statsLine(g, profile);
-        g.right(
-                W - VERSION_RIGHT_MARGIN_UI_PX,
-                H - VERSION_BOTTOM_MARGIN_UI_PX,
-                "V1.7",
-                GuiColors.PLATE_EDGE_LIGHT);
     }
 
     private void secondRow(Gui g, Profile profile) {
