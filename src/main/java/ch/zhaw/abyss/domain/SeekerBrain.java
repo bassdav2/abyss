@@ -10,51 +10,59 @@ package ch.zhaw.abyss.domain;
  */
 final class SeekerBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.face(e, run);
-        double y = GameRun.FLOOR - 215 + Math.sin(run.elapsed() * 1.7 + e.id) * 18;
-        double d = Math.abs(Steering.dx(e, run));
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.face(enemy, run);
+        double y = GameRun.FLOOR - 215 + Math.sin(run.elapsed() * 1.7 + enemy.id) * 18;
+        double distance = Math.abs(Steering.dx(enemy, run));
         double targetX =
-                d > 520 ? run.player.x - e.facing * 420 : d < 260 ? e.x - e.facing * 220 : e.x;
-        Steering.flyTo(e, targetX, y, Steering.speed(e));
+                distance > 520
+                        ? run.player.x - enemy.facing * 420
+                        : distance < 260 ? enemy.x - enemy.facing * 220 : enemy.x;
+        Steering.flyTo(enemy, targetX, y, Steering.speed(enemy));
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 650;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 650;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .9;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.AIM, e.x, e.y - e.height * .55, e.targetX, e.targetY);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.AIM,
+                enemy.x,
+                enemy.y - enemy.height * .55,
+                enemy.targetX,
+                enemy.targetY);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .42;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        int due = e.stateTime > .3 ? 1 : e.stateTime > .16 ? 2 : 3;
-        while (e.burst < due) {
-            Strikes.shootAt(e, run, (e.burst - 1) * .05, 900, 7, e.targetX, e.targetY);
-            e.burst++;
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        int shotsDue = enemy.stateTime > .3 ? 1 : enemy.stateTime > .16 ? 2 : 3;
+        while (enemy.burst < shotsDue) {
+            Strikes.shootAt(
+                    enemy, run, (enemy.burst - 1) * .05, 900, 7, enemy.targetX, enemy.targetY);
+            enemy.burst++;
         }
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .6;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 2.0;
     }
 }
