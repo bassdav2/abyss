@@ -5,7 +5,8 @@ import java.util.Random;
 /**
  * Wählt die Bedrohung eines Kampfraums aus dem eigenen Strom der Bedrohung.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
+ * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomContext}.
+ * Zustandslos.
  */
 final class ThreatPicker {
     /** Höchste Chance einer Bedrohung im Endgame in Prozent. */
@@ -43,7 +44,13 @@ final class ThreatPicker {
 
     /**
      * Wählt die Bedrohung eines Kampfraums. Im ersten Zyklus selten und erst ab dem Maschinendeck,
-     * im Endgame fast immer.
+     * im Endgame fast immer. Frühe Rückgaben ziehen nicht, sonst erst ein Prozentzug, dann die
+     * Auswahl.
+     *
+     * @param context Eckdaten des Raums
+     * @param condition bereits gewählter Raumzustand; ein Hüllenbruch schliesst eine Bedrohung aus
+     * @param random Strom der Bedrohung
+     * @return Bedrohung, {@link Threat#NONE} ohne Bedrohung
      */
     Threat threat(RoomContext context, RoomCondition condition, Random random) {
         if (context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
