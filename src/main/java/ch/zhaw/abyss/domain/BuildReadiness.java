@@ -13,78 +13,78 @@ final class BuildReadiness {
      * dass ein breiter Allround-Build sie selten erfüllt.
      *
      * @param threat Bedrohung des Raums
-     * @param p Figur mit aktuellem Build
+     * @param player Figur mit aktuellem Build
      * @return {@code true}, wenn der Build die passende Stärke mitbringt
      */
-    static boolean prepared(Threat threat, Player p) {
-        var s = p.stats();
+    static boolean prepared(Threat threat, Player player) {
+        var stats = player.stats();
         return switch (threat) {
             case NONE -> true;
-            case ARMORED -> armored(p, s);
-            case FLOOD -> flood(p);
-            case COLOSSUS -> colossus(s);
-            case SKY -> sky(p);
-            case NESTS -> nests(p, s);
-            case BARRAGE -> barrage(p);
-            case REGEN -> regen(s);
+            case ARMORED -> armored(player, stats);
+            case FLOOD -> flood(player);
+            case COLOSSUS -> colossus(stats);
+            case SKY -> sky(player);
+            case NESTS -> nests(player, stats);
+            case BARRAGE -> barrage(player);
+            case REGEN -> regen(stats);
         };
     }
 
-    private static boolean armored(Player p, StatSheet s) {
-        return s.critChance() >= .35
-                || s.burnChance() >= .3
-                || p.stacks(Item.CHAIN_REACTION) >= 2
-                || p.stacks(Item.ARC_COIL) >= 3;
+    private static boolean armored(Player player, StatSheet stats) {
+        return stats.critChance() >= .35
+                || stats.burnChance() >= .3
+                || player.stacks(Item.CHAIN_REACTION) >= 2
+                || player.stacks(Item.ARC_COIL) >= 3;
     }
 
-    private static boolean flood(Player p) {
-        return p.stacks(Item.ORBITAL)
-                        + p.stacks(Item.TESLA_FIELD)
-                        + p.stacks(Item.CHAIN_REACTION)
-                        + p.stacks(Item.NOVA)
-                        + p.stacks(Item.BLADE_WAVE)
-                        + p.stacks(Item.AREA)
-                        + 3 * evolved(p)
+    private static boolean flood(Player player) {
+        return player.stacks(Item.ORBITAL)
+                        + player.stacks(Item.TESLA_FIELD)
+                        + player.stacks(Item.CHAIN_REACTION)
+                        + player.stacks(Item.NOVA)
+                        + player.stacks(Item.BLADE_WAVE)
+                        + player.stacks(Item.AREA)
+                        + 3 * evolved(player)
                 >= 5;
     }
 
-    private static boolean colossus(StatSheet s) {
-        return s.damage() * (1 + s.critChance() * (s.critDamage() - 1)) >= 4;
+    private static boolean colossus(StatSheet stats) {
+        return stats.damage() * (1 + stats.critChance() * (stats.critDamage() - 1)) >= 4;
     }
 
-    private static boolean sky(Player p) {
-        return p.weapon() == Weapon.HARPOON
-                || p.weapon() == Weapon.PLASMA
-                || p.stacks(Item.MULTISHOT)
-                                + p.stacks(Item.HOMING)
-                                + p.stacks(Item.TESLA_FIELD)
-                                + p.stacks(Item.ORBITAL)
-                                + p.stacks(Item.JETPACK)
+    private static boolean sky(Player player) {
+        return player.weapon() == Weapon.HARPOON
+                || player.weapon() == Weapon.PLASMA
+                || player.stacks(Item.MULTISHOT)
+                                + player.stacks(Item.HOMING)
+                                + player.stacks(Item.TESLA_FIELD)
+                                + player.stacks(Item.ORBITAL)
+                                + player.stacks(Item.JETPACK)
                         >= 4;
     }
 
-    private static boolean nests(Player p, StatSheet s) {
-        return s.damage() >= 3 || p.weaponLevel() >= 5;
+    private static boolean nests(Player player, StatSheet stats) {
+        return stats.damage() >= 3 || player.weaponLevel() >= 5;
     }
 
-    private static boolean barrage(Player p) {
-        return p.stacks(Item.SHIELD_CELL)
-                                + p.stacks(Item.BARRIER)
-                                + p.stacks(Item.PLATING)
-                                + p.stacks(Item.THRUSTER)
-                                + p.stacks(Item.COOLANT)
+    private static boolean barrage(Player player) {
+        return player.stacks(Item.SHIELD_CELL)
+                                + player.stacks(Item.BARRIER)
+                                + player.stacks(Item.PLATING)
+                                + player.stacks(Item.THRUSTER)
+                                + player.stacks(Item.COOLANT)
                         >= 5
-                || p.module() == ActiveModule.PULSE
-                || p.module() == ActiveModule.AEGIS;
+                || player.module() == ActiveModule.PULSE
+                || player.module() == ActiveModule.AEGIS;
     }
 
-    private static boolean regen(StatSheet s) {
-        return s.burnChance() >= .3 || s.chillChance() >= .3;
+    private static boolean regen(StatSheet stats) {
+        return stats.burnChance() >= .3 || stats.chillChance() >= .3;
     }
 
-    private static int evolved(Player p) {
+    private static int evolved(Player player) {
         int count = 0;
-        for (var item : Item.values()) if (item.evolution() && p.stacks(item) > 0) count++;
+        for (var item : Item.values()) if (item.evolution() && player.stacks(item) > 0) count++;
         return count;
     }
 }

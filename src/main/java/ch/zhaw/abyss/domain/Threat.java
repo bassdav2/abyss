@@ -76,10 +76,10 @@ public enum Threat {
     /**
      * Leitet weiter an {@link BuildReadiness#prepared}.
      *
-     * @param p Figur mit aktuellem Build
+     * @param player Figur mit aktuellem Build
      * @return {@code true}, wenn der Build die passende Stärke mitbringt
      */
-    public boolean prepared(Player p) {
-        return BuildReadiness.prepared(this, p);
+    public boolean prepared(Player player) {
+        return BuildReadiness.prepared(this, player);
     }
 }
