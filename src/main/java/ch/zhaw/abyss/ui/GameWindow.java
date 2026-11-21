@@ -13,12 +13,8 @@ import ch.zhaw.abyss.ui.render.SpriteBank;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 import javafx.animation.AnimationTimer;
-import javafx.animation.PauseTransition;
-import javafx.application.Platform;
-import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.image.PixelFormat;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
@@ -26,9 +22,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -75,6 +69,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final MenuScreens menus;
     private final RunScreens runScreens;
     private final Scene scene;
+    private final WindowControls controls;
     private Screen screen = Screen.TITLE;
     private final SimulationClock clock = new SimulationClock();
     private final RunSession session;
@@ -107,13 +102,11 @@ public final class GameWindow implements AutoCloseable, Navigator {
         stage.setMinWidth(960);
         stage.setMinHeight(560);
         stage.setFullScreenExitHint("");
-        stage.focusedProperty()
-                .addListener(
-                        (o, was, focused) -> {
-                            if (!focused
-                                    && screen == Screen.PLAY
-                                    && !arguments.containsKey("capture")) pause();
-                        });
+        controls = new WindowControls(stage, scene, canvas);
+        controls.onFocusLost(
+                () -> {
+                    if (screen == Screen.PLAY && !arguments.containsKey("capture")) pause();
+                });
         renderer.look(service.profile().cosmetics());
         installInput();
         audio.settings(service.profile().settings());
@@ -124,7 +117,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public void show() {
         title();
         stage.show();
-        stage.setFullScreen(service.profile().settings().fullscreen());
+        controls.fullScreen(service.profile().settings().fullscreen());
         audio.start();
         loop =
                 new AnimationTimer() {
@@ -218,7 +211,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private void keyPressed(KeyEvent event) {
         var code = event.getCode();
         if (code == KeyCode.F11) {
-            stage.setFullScreen(!stage.isFullScreen());
+            controls.toggleFullScreen();
             event.consume();
             return;
         }
@@ -341,7 +334,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         input.clear();
         gui.reset();
         gui.cursor(next != Screen.PLAY);
-        scene.setCursor(next == Screen.PLAY ? Cursor.CROSSHAIR : Cursor.NONE);
+        controls.aimCursor(next == Screen.PLAY);
     }
 
     @Override
@@ -389,7 +382,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         if (session.run() == null) return;
         setScreen(Screen.PLAY);
         inGameModal = false;
-        canvas.requestFocus();
+        controls.focusGame();
     }
 
     @Override
@@ -505,7 +498,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public void applySettings(Settings settings) {
         service.settings(settings);
         audio.settings(settings);
-        stage.setFullScreen(settings.fullscreen());
+        controls.fullScreen(settings.fullscreen());
     }
 
     @Override
@@ -515,7 +508,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     @Override
     public void quit() {
-        Platform.exit();
+        controls.quit();
     }
 
     @Override
@@ -603,20 +596,16 @@ public final class GameWindow implements AutoCloseable, Navigator {
             }
         }
         if (arguments.containsKey("capture")) {
-            var delay =
-                    new PauseTransition(
-                            Duration.seconds(
-                                    Double.parseDouble(arguments.getOrDefault("after", "2"))));
-            delay.setOnFinished(
-                    event -> {
+            controls.afterSeconds(
+                    Double.parseDouble(arguments.getOrDefault("after", "2")),
+                    () -> {
                         try {
                             capture(Path.of(arguments.get("capture")));
                         } catch (IOException error) {
                             error.printStackTrace();
                         }
-                        if (arguments.containsKey("exit")) Platform.exit();
+                        if (arguments.containsKey("exit")) controls.quit();
                     });
-            delay.play();
         }
     }
 
@@ -627,13 +616,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @throws IOException bei Schreibfehlern
      */
     public void capture(Path file) throws IOException {
-        var snapshot = scene.getRoot().snapshot(null, null);
-        int w = (int) snapshot.getWidth(), h = (int) snapshot.getHeight();
-        int[] pixels = new int[w * h];
-        snapshot.getPixelReader()
-                .getPixels(0, 0, w, h, PixelFormat.getIntArgbInstance(), pixels, 0, w);
-        var buffered = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-        buffered.setRGB(0, 0, w, h, pixels, 0, w);
+        var buffered = controls.snapshot();
         if (file.toAbsolutePath().getParent() != null)
             Files.createDirectories(file.toAbsolutePath().getParent());
         ImageIO.write(buffered, "png", file.toFile());
