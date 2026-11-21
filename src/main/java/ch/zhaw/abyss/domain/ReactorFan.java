@@ -45,11 +45,13 @@ final class ReactorFan implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.3;
 
+    /** Ausholzeit in Sekunden; kürzer ab dem ersten Phasenwechsel. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return enemy.enraged ? ENRAGED_WINDUP_SECONDS : WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündung zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -60,11 +62,16 @@ final class ReactorFan implements BossAttack {
                 enemy.targetY);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Feuert den Fächer auf das gemerkte Ziel und ab der mittleren Phase danach den zweiten,
+     * versetzten Fächer. Verbraucht je Bolzen eine Kennung und meldet je Bolzen {@code SHOT}.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         int spread =
@@ -90,6 +97,7 @@ final class ReactorFan implements BossAttack {
                         enemy.targetY);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
