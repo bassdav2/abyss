@@ -141,6 +141,40 @@ public final class Hazard {
         return new Hazard(x, 120, kind, -3, Double.POSITIVE_INFINITY);
     }
 
+    /**
+     * Erzeugt einen Sperrfeuer-Einschlag. Verzögerung und Lebenszeit bleiben getrennt: Ist die
+     * Lebenszeit kürzer als Verzögerung plus Wirkdauer, wirkt der Einschlag kürzer oder gar nicht.
+     *
+     * <p>Ohne Aufrufer; Angebot an die Besitzer der äusseren Konstruktoraufrufe mit {@link
+     * Kind#BARRAGE}.
+     *
+     * @param x horizontale Mitte
+     * @param width Breite in Welteinheiten
+     * @param delay Verzögerung bis zum Einschlag in Sekunden, grösser als 0 (die Startzeit ist ihr
+     *     Negativ)
+     * @param life Lebenszeit ab Erzeugung in Sekunden
+     * @return Einschlag
+     */
+    static Hazard impact(double x, double width, double delay, double life) {
+        return new Hazard(x, width, Kind.BARRAGE, -delay, life);
+    }
+
+    /**
+     * Erzeugt eine liegende Gefahr ohne Verzögerung, die wirkt, solange sie lebt.
+     *
+     * <p>Ohne Aufrufer; Angebot an die Besitzer der äusseren Konstruktoraufrufe mit {@link
+     * Kind#ACID}.
+     *
+     * @param x horizontale Mitte
+     * @param width Breite in Welteinheiten
+     * @param kind Feuer oder Säure
+     * @param life Lebenszeit in Sekunden
+     * @return liegende Gefahr
+     */
+    static Hazard lingering(double x, double width, Kind kind, double life) {
+        return new Hazard(x, width, kind, 0, life);
+    }
+
     void update(double dt) {
         time += dt;
         life -= dt;
