@@ -308,6 +308,30 @@ final class OutcomeScreen {
         var fb = g.frame();
         fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, H - FOOT + FOOT_RAISE_UI_PX, FOOT_BAR);
         fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        drawMenuButtons(g);
+        if (won) {
+            if (g.button(
+                    "primary",
+                    W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                    FOOT,
+                    PRIMARY_BUTTON_WIDTH_UI_PX,
+                    PRIMARY_BUTTON_HEIGHT_UI_PX,
+                    "NÄCHSTER DURCHLAUF  →",
+                    Tone.AMBER,
+                    true)) nav.nextCycle();
+        } else if (g.button(
+                "primary",
+                W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                FOOT,
+                PRIMARY_BUTTON_WIDTH_UI_PX,
+                PRIMARY_BUTTON_HEIGHT_UI_PX,
+                "ERNEUT TAUCHEN [R]",
+                Tone.AMBER,
+                true)) nav.startRun(service.profile().loadout(), System.nanoTime());
+        g.prefer("primary");
+    }
+
+    private void drawMenuButtons(Gui g) {
         if (g.button(
                 "menu",
                 MARGIN_UI_PX,
@@ -335,25 +359,5 @@ final class OutcomeScreen {
                 "FREISCHALTEN",
                 Tone.STEEL,
                 true)) nav.archive(0);
-        if (won) {
-            if (g.button(
-                    "primary",
-                    W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
-                    FOOT,
-                    PRIMARY_BUTTON_WIDTH_UI_PX,
-                    PRIMARY_BUTTON_HEIGHT_UI_PX,
-                    "NÄCHSTER DURCHLAUF  →",
-                    Tone.AMBER,
-                    true)) nav.nextCycle();
-        } else if (g.button(
-                "primary",
-                W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
-                FOOT,
-                PRIMARY_BUTTON_WIDTH_UI_PX,
-                PRIMARY_BUTTON_HEIGHT_UI_PX,
-                "ERNEUT TAUCHEN [R]",
-                Tone.AMBER,
-                true)) nav.startRun(service.profile().loadout(), System.nanoTime());
-        g.prefer("primary");
     }
 }
