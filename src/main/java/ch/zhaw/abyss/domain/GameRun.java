@@ -1118,6 +1118,17 @@ public final class GameRun {
             return phase == Phase.ROOM_CLEARED ? Interaction.EXIT : Interaction.LOCKED;
         if (phase != Phase.ROOM_CLEARED || Math.abs(x - layout().rewardX()) > REWARD_REACH)
             return Interaction.NONE;
+        return rewardInteraction();
+    }
+
+    /**
+     * Ordnet der Raumart des gesicherten Raums ihre Interaktion an der Belohnung zu: Werkstatt,
+     * Schwarzmarkt, Schrein (solange dort nicht gehandelt wurde), sonst die Beute (solange sie
+     * offen ist).
+     *
+     * @return Interaktion an der Belohnung, {@code NONE}, wenn sie verbraucht ist
+     */
+    private Interaction rewardInteraction() {
         return switch (room.kind()) {
             case WORKSHOP -> Interaction.WORKSHOP;
             case MERCHANT -> Interaction.MERCHANT;
