@@ -7,6 +7,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.gui.UiMetrics;
 
 /**
  * Zeichnet den Bildschirm Freischalten mit neun Reitern und der Seite des gewählten Reiters:
@@ -15,6 +16,78 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
 final class ArchiveScreen {
+    /** Reiter der Seite Sammlung: {@value}. */
+    private static final int COLLECTION_TAB = 6;
+
+    /** Reiter der Seite Erfolge: {@value}. */
+    private static final int ACHIEVEMENT_TAB = 7;
+
+    /** Reiter der Seite Synergien: {@value}. */
+    private static final int SYNERGY_TAB = 8;
+
+    /** Oberkante der Platte mit den Reitern in Oberflächenpixeln: {@value}. */
+    private static final int TAB_PANEL_Y_UI_PX = 66;
+
+    /** Breite der Platte mit den Reitern in Oberflächenpixeln: {@value}. */
+    private static final int TAB_PANEL_WIDTH_UI_PX = 192;
+
+    /** Höhe der Platte mit den Reitern in Oberflächenpixeln: {@value}. */
+    private static final int TAB_PANEL_HEIGHT_UI_PX = 416;
+
+    /** Linke Kante der Reitertasten in Oberflächenpixeln: {@value}. */
+    private static final int TAB_X_UI_PX = 28;
+
+    /** Oberkante der ersten Reitertaste in Oberflächenpixeln: {@value}. */
+    private static final int TAB_Y_UI_PX = 80;
+
+    /** Abstand von Reitertaste zu Reitertaste in Oberflächenpixeln: {@value}. */
+    private static final int TAB_STEP_UI_PX = 44;
+
+    /** Breite einer Reitertaste in Oberflächenpixeln: {@value}. */
+    private static final int TAB_WIDTH_UI_PX = 168;
+
+    /** Höhe einer Reitertaste in Oberflächenpixeln: {@value}. */
+    private static final int TAB_HEIGHT_UI_PX = 34;
+
+    /**
+     * Überstand der Platte des Inhaltsbereichs links über den Inhalt in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int CONTENT_FRAME_INSET_UI_PX = 4;
+
+    /**
+     * Mehrbreite der Platte des Inhaltsbereichs gegenüber dem Inhalt in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int CONTENT_FRAME_EXTRA_WIDTH_UI_PX = 8;
+
+    /**
+     * Einzug der Kennzahlenzeile einer Seite ab der linken Kante des Inhaltsbereichs in
+     * Oberflächenpixeln: {@value}.
+     */
+    static final int SUMMARY_INSET_X_UI_PX = 8;
+
+    /**
+     * Abstand der Kennzahlenzeile einer Seite von der Oberkante des Inhaltsbereichs in
+     * Oberflächenpixeln: {@value}.
+     */
+    static final int SUMMARY_INSET_Y_UI_PX = 10;
+
+    /**
+     * Einzug der Texte im Detailfeld einer Seite ab der linken Kante des Inhaltsbereichs in
+     * Oberflächenpixeln: {@value}.
+     */
+    static final int DETAIL_INSET_X_UI_PX = 16;
+
+    /** Oberkante des Namens im Detailfeld einer Seite in Oberflächenpixeln: {@value}. */
+    static final int DETAIL_TITLE_Y_UI_PX = 388;
+
+    /**
+     * Summe der Ränder links und rechts eines Beschreibungstexts im Detailfeld in
+     * Oberflächenpixeln: {@value}.
+     */
+    static final int DETAIL_TEXT_MARGINS_UI_PX = 32;
+
     private static final String[] TABS = {
         "TAUCHER",
         "WAFFEN",
@@ -54,15 +127,19 @@ final class ArchiveScreen {
         var profile = nav.service().profile();
         g.header("FREISCHALTEN", "WAS DU FINDEST, BLEIBT.", Tone.TEAL);
         cores(g, profile.cores());
-        g.panel(16, 66, 192, 416);
+        g.panel(
+                UiMetrics.SCREEN_MARGIN_UI_PX,
+                TAB_PANEL_Y_UI_PX,
+                TAB_PANEL_WIDTH_UI_PX,
+                TAB_PANEL_HEIGHT_UI_PX);
         for (int i = 0; i < TABS.length; i++) {
             boolean active = i == archiveTab;
             if (g.button(
                     "tab." + i,
-                    28,
-                    80 + i * 44,
-                    168,
-                    34,
+                    TAB_X_UI_PX,
+                    TAB_Y_UI_PX + i * TAB_STEP_UI_PX,
+                    TAB_WIDTH_UI_PX,
+                    TAB_HEIGHT_UI_PX,
                     TABS[i],
                     active ? Tone.AMBER : Tone.STEEL,
                     true)) {
@@ -73,11 +150,11 @@ final class ArchiveScreen {
         g.prefer("tab." + archiveTab);
         foot(g);
         if (backButton(g)) nav.title();
-        g.panel(AX - 4, AY, AW + 8, AH);
+        g.panel(AX - CONTENT_FRAME_INSET_UI_PX, AY, AW + CONTENT_FRAME_EXTRA_WIDTH_UI_PX, AH);
         switch (archiveTab) {
-            case 6 -> collection.draw(g);
-            case 7 -> achievements.draw(g);
-            case 8 -> synergies.draw(g);
+            case COLLECTION_TAB -> collection.draw(g);
+            case ACHIEVEMENT_TAB -> achievements.draw(g);
+            case SYNERGY_TAB -> synergies.draw(g);
             default -> unlocks.draw(g, Unlock.Category.values()[archiveTab]);
         }
     }
