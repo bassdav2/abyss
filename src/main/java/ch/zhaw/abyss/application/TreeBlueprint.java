@@ -27,11 +27,23 @@ final class TreeBlueprint {
     /** Stärke eines Waffenknotens; seine Wirkung ist die Waffe selbst. */
     private static final int WEAPON_AMOUNT = 1;
 
+    /** Baum, dem alle Knoten dieses Bauplans gehören. */
     private final SkillTree tree;
+
+    /** Bisher gebaute Knoten in Katalogfolge. */
     private final List<SkillNode> nodes = new ArrayList<>();
+
+    /** Kennung des letzten Knotens je Ast, in der Reihenfolge der Äste; Index ist die Zeile. */
     private final List<String> branchEnds = new ArrayList<>();
+
+    /** Knotenzahl des längsten bisherigen Asts; zugleich die Spalte des Schlussknotens. */
     private int longestBranch;
 
+    /**
+     * Legt einen leeren Bauplan an.
+     *
+     * @param tree Baum, dem alle Knoten gehören
+     */
     private TreeBlueprint(SkillTree tree) {
         this.tree = tree;
     }
@@ -114,6 +126,14 @@ final class TreeBlueprint {
         return List.copyOf(nodes);
     }
 
+    /**
+     * Baut einen Knoten aus seinen Angaben und seiner Lage und hängt ihn an.
+     *
+     * @param spec Angaben zum Knoten
+     * @param column Spalte in der Darstellung, ab 0
+     * @param row Zeile in der Darstellung, ab 0
+     * @param requires Kennungen, die vorher gekauft sein müssen
+     */
     private void add(NodeSpec spec, int column, int row, List<String> requires) {
         nodes.add(
                 new SkillNode(
