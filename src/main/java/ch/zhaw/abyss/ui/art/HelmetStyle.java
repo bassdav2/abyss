@@ -10,6 +10,33 @@ package ch.zhaw.abyss.ui.art;
  * <p>Muster: Strategie (je Helmform ein geteiltes Exemplar), Mitspieler {@link DiverArt}.
  */
 final class HelmetStyle {
+    /** Gespeicherter Index der Glaskuppel. */
+    private static final int GLASS_DOME_INDEX = 1;
+
+    /** Gespeicherter Index des Panzerhelms. */
+    private static final int ARMORED_INDEX = 2;
+
+    /** Gespeicherter Index des Laternenhelms. */
+    private static final int LANTERN_INDEX = 3;
+
+    /** Anteil Tinte im dunklen Visierglas. */
+    private static final double VISOR_DARK_INK_SHARE = .45;
+
+    /** Anteil Weiss im Glanzlicht des Visiers von Glaskuppel und Panzerhelm. */
+    private static final double VISOR_GLINT_WHITE_SHARE = .4;
+
+    /** Anteil Weiss im Glanzlicht des Bullauges am Rundhelm. */
+    private static final double ROUND_VISOR_GLINT_WHITE_SHARE = .5;
+
+    /** Anteil Tinte im Glas des seitlichen Bullauges am Rundhelm. */
+    private static final double SIDE_PORT_INK_SHARE = .3;
+
+    /** Länge des leuchtenden Sehschlitzes am Panzerhelm in Pixeln. */
+    private static final int SLIT_LENGTH_PX = 8;
+
+    /** Spalte im Sehschlitz, nach der das Glanzlicht beginnt, in Pixeln ab dem Schlitzanfang. */
+    private static final int SLIT_GLINT_AFTER_PX = 5;
+
     /** Klassischer Rundhelm, gespeicherter Index 0 und Rückfall für jeden unbekannten Index. */
     private static final HelmetStyle ROUND = new HelmetStyle(HelmetStyle::roundHelmet);
 
@@ -31,9 +58,9 @@ final class HelmetStyle {
 
     static HelmetStyle of(int index) {
         return switch (index) {
-            case 1 -> GLASS_DOME;
-            case 2 -> ARMORED;
-            case 3 -> LANTERN;
+            case GLASS_DOME_INDEX -> GLASS_DOME;
+            case ARMORED_INDEX -> ARMORED;
+            case LANTERN_INDEX -> LANTERN;
             default -> ROUND;
         };
     }
@@ -44,7 +71,7 @@ final class HelmetStyle {
 
     private static void roundHelmet(Painter p, double cx, double cy, int[] trim, int visor) {
         // Klassischer Rundhelm mit Frontbullauge, Nieten und Halsring.
-        int visorDark = Pal.mix(visor, Pal.INK, .45);
+        int visorDark = Pal.mix(visor, Pal.INK, VISOR_DARK_INK_SHARE);
         p.rect((int) cx - 6, (int) cy + 4, 13, 3, trim[0]);
         p.rect((int) cx - 5, (int) cy + 4, 11, 1, trim[1]);
         p.sphere(cx, cy - .5, 7.5, 7.5, trim);
@@ -52,11 +79,11 @@ final class HelmetStyle {
         p.ellipse(cx + 3.5, cy, 2.4, 2.4, visorDark);
         p.light((int) cx + 3, (int) cy - 1, visor);
         p.light((int) cx + 4, (int) cy - 1, visor);
-        p.light((int) cx + 4, (int) cy, Pal.mix(visor, Pal.WHITE, .5));
+        p.light((int) cx + 4, (int) cy, Pal.mix(visor, Pal.WHITE, ROUND_VISOR_GLINT_WHITE_SHARE));
         p.light((int) cx + 3, (int) cy, visor);
         p.px((int) cx - 4, (int) cy + 1, trim[0]);
         p.ellipse(cx - 4, cy - 1, 1.5, 1.8, trim[0]);
-        p.px((int) cx - 4, (int) cy - 2, Pal.mix(visor, Pal.INK, .3));
+        p.px((int) cx - 4, (int) cy - 2, Pal.mix(visor, Pal.INK, SIDE_PORT_INK_SHARE));
         p.px((int) cx, (int) cy - 6, trim[3]);
         p.px((int) cx - 3, (int) cy - 5, trim[3]);
         lamp(p, cx + 2, cy - 8);
@@ -64,14 +91,14 @@ final class HelmetStyle {
 
     private static void glassDome(Painter p, double cx, double cy, int[] trim, int visor) {
         // Glaskuppel: dunkles Glas mit Glanzlicht, darin das leuchtende Gesichtsfeld.
-        int visorDark = Pal.mix(visor, Pal.INK, .45);
+        int visorDark = Pal.mix(visor, Pal.INK, VISOR_DARK_INK_SHARE);
         p.rect((int) cx - 6, (int) cy + 4, 13, 3, trim[1]);
         p.rect((int) cx - 6, (int) cy + 6, 13, 1, trim[0]);
         p.sphere(cx, cy - 1, 7.5, 7, new int[] {Pal.TEAL_0, Pal.TEAL_1, Pal.TEAL_2, Pal.TEAL_5});
         p.ellipse(cx + 1.5, cy, 3.5, 3, visorDark);
         p.light((int) cx + 2, (int) cy - 1, visor);
         p.light((int) cx + 3, (int) cy - 1, visor);
-        p.light((int) cx + 2, (int) cy, Pal.mix(visor, Pal.WHITE, .4));
+        p.light((int) cx + 2, (int) cy, Pal.mix(visor, Pal.WHITE, VISOR_GLINT_WHITE_SHARE));
         p.px((int) cx - 3, (int) cy - 5, Pal.TEAL_6);
         p.px((int) cx - 4, (int) cy - 4, Pal.TEAL_5);
         p.px((int) cx - 2, (int) cy - 6, Pal.TEAL_5);
@@ -86,8 +113,13 @@ final class HelmetStyle {
         p.rect((int) cx - 7, (int) cy - 6, 12, 1, trim[2]);
         p.rect((int) cx - 7, (int) cy + 4, 15, 2, trim[0]);
         p.rect((int) cx - 1, (int) cy - 2, 9, 3, Pal.INK);
-        for (int x = 0; x < 8; x++)
-            p.light((int) cx + x, (int) cy - 1, x > 5 ? Pal.mix(visor, Pal.WHITE, .4) : visor);
+        for (int x = 0; x < SLIT_LENGTH_PX; x++)
+            p.light(
+                    (int) cx + x,
+                    (int) cy - 1,
+                    x > SLIT_GLINT_AFTER_PX
+                            ? Pal.mix(visor, Pal.WHITE, VISOR_GLINT_WHITE_SHARE)
+                            : visor);
         p.px((int) cx - 5, (int) cy - 3, trim[3]);
         p.px((int) cx - 5, (int) cy + 1, trim[3]);
         lamp(p, cx - 2, cy - 8);
@@ -95,7 +127,7 @@ final class HelmetStyle {
 
     private static void lanternHelmet(Painter p, double cx, double cy, int[] trim, int visor) {
         // Laternenhelm: kleiner Rundhelm mit Köderlampe an einer Antenne.
-        int visorDark = Pal.mix(visor, Pal.INK, .45);
+        int visorDark = Pal.mix(visor, Pal.INK, VISOR_DARK_INK_SHARE);
         p.rect((int) cx - 5, (int) cy + 4, 11, 2, trim[0]);
         p.sphere(cx, cy, 6.5, 6.5, trim);
         p.ellipse(cx + 3, cy, 2.6, 2.6, trim[0]);
