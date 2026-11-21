@@ -31,9 +31,17 @@ final class AudioOutput {
     /** Wartezeit auf das Ende des Threads beim Schliessen in Millisekunden. */
     private static final int JOIN_MILLIS = 400;
 
+    /** {@code running}: der Thread soll weiterlaufen; {@code ready}: das Gerät ist offen. */
     private volatile boolean running, ready;
+
     private Thread thread;
 
+    /**
+     * Startet den Audio-Thread als Dämon mit höchster Priorität.
+     *
+     * @param task Arbeit des Threads, typisch Laden und dann {@link #run(Runnable, double[],
+     *     double[])}
+     */
     void start(Runnable task) {
         running = true;
         thread = new Thread(task, "abyss-music");
@@ -42,14 +50,29 @@ final class AudioOutput {
         thread.start();
     }
 
+    /** Bittet den Thread, nach dem laufenden Block zu enden, ohne auf ihn zu warten. */
     void stop() {
         running = false;
     }
 
+    /**
+     * Meldet, ob das Ausgabegerät offen ist.
+     *
+     * @return {@code true}, solange die Tonausgabe läuft
+     */
     boolean ready() {
         return ready;
     }
 
+    /**
+     * Schreibt Block für Block auf das Ausgabegerät, bis {@link #stop()} oder {@link #close()}
+     * kommt. Fällt das Gerät weg, meldet der Thread das einmal und versucht es nach einer Pause von
+     * {@code RETRY_PAUSE_COUNT * RETRY_PAUSE_MILLIS} Millisekunden erneut.
+     *
+     * @param nextBlock füllt {@code left} und {@code right} mit dem nächsten Block
+     * @param left linker Kanal des Blocks, {@link MusicEngine#BLOCK} lang
+     * @param right rechter Kanal des Blocks, {@link MusicEngine#BLOCK} lang
+     */
     void run(Runnable nextBlock, double[] left, double[] right) {
         var format = new AudioFormat(Dsp.RATE, SAMPLE_BITS, CHANNELS, true, false);
         byte[] bytes = new byte[MusicEngine.BLOCK * BYTES_PER_FRAME];
@@ -88,6 +111,7 @@ final class AudioOutput {
         }
     }
 
+    /** Hält den Thread an und wartet höchstens {@link #JOIN_MILLIS} Millisekunden auf ihn. */
     void close() {
         running = false;
         if (thread != null)
