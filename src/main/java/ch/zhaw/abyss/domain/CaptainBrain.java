@@ -38,9 +38,6 @@ final class CaptainBrain extends BossBrain {
 
     static final double CLOSED_RATE = .004, CLOSED_CAP = .012;
 
-    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
-    private static final BossAttack LEGACY = new CaptainLegacyAttack();
-
     /** Angriffsmuster des Lotsen, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new CaptainHarpoon(),
@@ -55,7 +52,7 @@ final class CaptainBrain extends BossBrain {
         new CaptainAnchors(),
         new CaptainBeams(),
         new CaptainBlink(),
-        LEGACY // RINGS
+        new CaptainRings()
     };
 
     // --- Deckung und Blinzeln ------------------------------------------------------------------
@@ -188,75 +185,5 @@ final class CaptainBrain extends BossBrain {
     /** Leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun, boolean)}. */
     static void anchors(Enemy enemy, GameRun run, boolean transition) {
         CaptainAnchors.drop(enemy, run, transition);
-    }
-
-    /** Sonarringe: Geschossringe mit einer Lücke, unterschiedlich schnell. */
-    static void rings(Enemy enemy, GameRun run) {
-        int count = enemy.phase >= 2 ? 18 : 14;
-        int rings = enemy.phase >= 2 ? 3 : 2;
-        double y = enemy.y - enemy.height * .55;
-        for (int ring = 0; ring < rings; ring++) {
-            int gap = run.rng.nextInt(count);
-            for (int i = 0; i < count; i++) {
-                int distance = Math.floorMod(i - gap, count);
-                if (distance <= 1 || distance == count - 1) continue;
-                double angle = (i + ring * .5) / count * Math.PI * 2;
-                double speed = 210 + ring * 80;
-                run.shoot(
-                        Projectile.Kind.BOLT,
-                        false,
-                        enemy.x,
-                        y,
-                        Math.cos(angle) * speed,
-                        Math.sin(angle) * speed,
-                        9 * run.enemyDamage(),
-                        9,
-                        4.5);
-            }
-        }
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, y));
-    }
-
-    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
-    static double legacyWindupTime(Enemy enemy) {
-        return switch (enemy.pattern) {
-            case RINGS -> .7;
-            default -> 1.0;
-        };
-    }
-
-    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
-    static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
-        return switch (enemy.pattern) {
-            case RINGS ->
-                    new Telegraph(
-                            Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .55, 90, 0);
-            default -> null;
-        };
-    }
-
-    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
-    static double legacyStrikeTime(Enemy enemy) {
-        return switch (enemy.pattern) {
-            case RINGS -> 1.0;
-            default -> .2;
-        };
-    }
-
-    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
-    static void legacyStrikeStart(Enemy enemy, GameRun run) {
-        switch (enemy.pattern) {
-            case RINGS -> rings(enemy, run);
-            default -> {}
-        }
-    }
-
-    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
-    static double legacyRecoverTime(Enemy enemy) {
-        // Die Pausen sind die Fenster für Schaden; nach schweren Mustern dauern sie länger.
-        return switch (enemy.pattern) {
-            case RINGS -> 2.0;
-            default -> .9;
-        };
     }
 }
