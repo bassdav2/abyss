@@ -6,6 +6,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet den eigenen Pixel-Mauszeiger der Oberfläche.
  *
+ * <p>Zeichnungsdaten: Raster 8 × 11, Ursprung oben links an der Zeigerspitze.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui}.
  */
 final class PixelCursor {
@@ -18,6 +20,7 @@ final class PixelCursor {
     /** Anzahl oberster Zeilen, deren Füllung weiss statt knochenfarben leuchtet: {@value}. */
     private static final int HIGHLIGHT_ROWS_COUNT = 3;
 
+    /** Raster des Zeigers, Zeile für Zeile: {@code X} Kontur, {@code o} Füllung, {@code .} frei. */
     private static final String[] CURSOR = {
         "X.......",
         "XX......",
@@ -34,6 +37,11 @@ final class PixelCursor {
 
     private final Gui gui;
 
+    /**
+     * Erzeugt den Zeichner des Mauszeigers.
+     *
+     * @param gui Oberfläche, deren aktuelles Zielbild beschrieben wird
+     */
     PixelCursor(Gui gui) {
         this.gui = gui;
     }
@@ -42,6 +50,12 @@ final class PixelCursor {
         return gui.frame();
     }
 
+    /**
+     * Zeichnet den Zeiger mit der Spitze an der Mausposition.
+     *
+     * @param x Spitze in Oberflächenpixeln
+     * @param y Spitze in Oberflächenpixeln
+     */
     void draw(int x, int y) {
         for (int row = 0; row < CURSOR.length; row++)
             for (int col = 0; col < CURSOR[row].length(); col++) {
