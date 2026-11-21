@@ -1,58 +1,91 @@
 package ch.zhaw.abyss.ui.art;
 
+import ch.zhaw.abyss.domain.Item;
+
+import java.util.Map;
+
 /**
  * Symbole der Standard-Upgrades.
  *
  * <p>Zeichnungsdaten: Raster 16 x 16 Pixel, Ursprung oben links.
  *
- * <p>Muster: Strategie (je Symbol eine Zeichnung), Mitspieler {@link IconArt}.
+ * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
  */
 final class CommonUpgradeIcons {
     private CommonUpgradeIcons() {}
 
-    static void servo(Painter p) {
+    /**
+     * Trägt die Zeichnungen dieser Tabelle ein.
+     *
+     * @param table Zuordnung Upgrade zu Zeichnung, wird ergänzt
+     */
+    static void register(Map<Item, Drawing> table) {
+        table.put(Item.SERVO, CommonUpgradeIcons::servo);
+        table.put(Item.PLATING, CommonUpgradeIcons::plating);
+        table.put(Item.CAPACITOR, CommonUpgradeIcons::capacitor);
+        table.put(Item.MEDICAL, CommonUpgradeIcons::medical);
+        table.put(Item.COOLANT, CommonUpgradeIcons::coolant);
+        table.put(Item.RECOVERY, CommonUpgradeIcons::recovery);
+        table.put(Item.LANCE, CommonUpgradeIcons::lance);
+        table.put(Item.OVERCLOCK, CommonUpgradeIcons::overclock);
+        table.put(Item.THRUSTER, CommonUpgradeIcons::thruster);
+        table.put(Item.SIPHON, CommonUpgradeIcons::siphon);
+        table.put(Item.REGEN, CommonUpgradeIcons::regen);
+        table.put(Item.MAGNET, CommonUpgradeIcons::magnet);
+        table.put(Item.LENS, CommonUpgradeIcons::lens);
+        table.put(Item.BALLAST, CommonUpgradeIcons::ballast);
+        table.put(Item.IGNITER, CommonUpgradeIcons::igniter);
+        table.put(Item.CRYO_COIL, CommonUpgradeIcons::cryoCoil);
+        table.put(Item.TOOLBELT, CommonUpgradeIcons::toolbelt);
+        table.put(Item.SPIKES, CommonUpgradeIcons::spikes);
+        table.put(Item.AREA, CommonUpgradeIcons::area);
+        table.put(Item.CHARGER, CommonUpgradeIcons::charger);
+        table.put(Item.BLOODRUSH, CommonUpgradeIcons::bloodrush);
+    }
+
+    private static void servo(Painter p) {
         IconMotifs.gear(p, 8, 8, 5.5, IconMotifs.r(Pal.RUST_4));
         p.ellipse(8, 8, 2, 2, Pal.INK);
     }
 
-    static void plating(Painter p) {
+    private static void plating(Painter p) {
         IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_5), Pal.STEEL_7);
     }
 
-    static void capacitor(Painter p) {
+    private static void capacitor(Painter p) {
         p.box(4, 3, 8, 11, IconMotifs.r(Pal.TEAL_3));
         p.rect(6, 1, 4, 2, Pal.STEEL_5);
         IconMotifs.bolt(p, 8, 5, Pal.TEAL_6);
     }
 
-    static void medical(Painter p) {
+    private static void medical(Painter p) {
         IconMotifs.cross(p, Pal.RED_3, Pal.RED_5);
     }
 
-    static void coolant(Painter p) {
+    private static void coolant(Painter p) {
         p.box(3, 3, 10, 10, IconMotifs.r(0xFF3A7ABF));
         IconMotifs.snowflake(p, 8, 8, Pal.TEAL_6);
     }
 
-    static void recovery(Painter p) {
+    private static void recovery(Painter p) {
         p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.GREEN_3));
         p.rect(7, 5, 2, 6, Pal.BONE);
         p.rect(5, 7, 6, 2, Pal.BONE);
     }
 
-    static void lance(Painter p) {
+    private static void lance(Painter p) {
         p.thick(2, 14, 13, 3, 2, Pal.STEEL_5);
         p.poly(new double[] {11, 15, 13}, new double[] {1, 1, 5}, Pal.STEEL_7);
     }
 
-    static void overclock(Painter p) {
+    private static void overclock(Painter p) {
         p.ellipse(8, 8, 6, 6, Pal.RED_2);
         p.ellipse(8, 8, 4.5, 4.5, Pal.INK);
         p.line(8, 8, 11, 5, Pal.RED_4);
         p.px(8, 8, Pal.BONE);
     }
 
-    static void thruster(Painter p) {
+    private static void thruster(Painter p) {
         p.poly(new double[] {3, 11, 11}, new double[] {8, 4, 12}, Pal.STEEL_4);
         p.rect(11, 5, 3, 7, Pal.STEEL_5);
         p.light(1, 7, Pal.RUST_6);
@@ -60,21 +93,21 @@ final class CommonUpgradeIcons {
         p.light(1, 9, Pal.RUST_5);
     }
 
-    static void siphon(Painter p) {
+    private static void siphon(Painter p) {
         p.thick(3, 3, 8, 8, 2, Pal.TEAL_3);
         p.thick(8, 8, 13, 13, 2, Pal.TEAL_4);
         p.ellipse(8, 8, 3, 3, Pal.TEAL_2);
         p.light(8, 8, Pal.TEAL_6);
     }
 
-    static void regen(Painter p) {
+    private static void regen(Painter p) {
         for (int i = 0; i < 3; i++) {
             p.ellipse(4 + i * 4, 6 + (i % 2) * 4, 2, 1.5, Pal.STEEL_5);
             p.light(4 + i * 4, 6 + (i % 2) * 4, Pal.GREEN_4);
         }
     }
 
-    static void magnet(Painter p) {
+    private static void magnet(Painter p) {
         p.thick(4, 3, 4, 10, 3, Pal.RED_3);
         p.thick(12, 3, 12, 10, 3, Pal.RED_3);
         p.thick(4, 10, 12, 10, 3, Pal.RED_3);
@@ -82,44 +115,44 @@ final class CommonUpgradeIcons {
         p.rect(11, 2, 3, 2, Pal.STEEL_6);
     }
 
-    static void lens(Painter p) {
+    private static void lens(Painter p) {
         p.ellipse(7, 7, 5, 5, Pal.STEEL_4);
         p.ellipse(7, 7, 3.5, 3.5, Pal.TEAL_2);
         p.light(6, 6, Pal.TEAL_6);
         p.thick(10, 10, 14, 14, 2, Pal.RUST_3);
     }
 
-    static void ballast(Painter p) {
+    private static void ballast(Painter p) {
         p.box(3, 6, 10, 8, IconMotifs.r(Pal.STEEL_3));
         p.rect(6, 3, 4, 3, Pal.STEEL_4);
         p.rect(5, 9, 6, 2, Pal.STEEL_1);
     }
 
-    static void igniter(Painter p) {
+    private static void igniter(Painter p) {
         IconMotifs.flame(p, 8, 13, 1);
     }
 
-    static void cryoCoil(Painter p) {
+    private static void cryoCoil(Painter p) {
         for (int i = 0; i < 4; i++)
             p.thick(3, 3 + i * 3, 13, 4 + i * 3, 1.5, i % 2 == 0 ? Pal.TEAL_4 : Pal.TEAL_5);
         IconMotifs.snowflake(p, 8, 8, Pal.WHITE);
     }
 
-    static void toolbelt(Painter p) {
+    private static void toolbelt(Painter p) {
         p.rect(1, 7, 14, 3, Pal.RUST_2);
         p.rect(3, 9, 4, 5, Pal.RUST_3);
         p.rect(9, 9, 4, 5, Pal.RUST_3);
         p.rect(7, 7, 2, 3, Pal.RUST_6);
     }
 
-    static void spikes(Painter p) {
+    private static void spikes(Painter p) {
         IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_3), Pal.STEEL_5);
         for (int i = 0; i < 4; i++) p.px(3 + i * 3, 1, Pal.STEEL_7);
         p.px(1, 6, Pal.STEEL_7);
         p.px(14, 6, Pal.STEEL_7);
     }
 
-    static void area(Painter p) {
+    private static void area(Painter p) {
         p.ellipse(8, 8, 6.5, 6.5, Pal.STEEL_3);
         p.ellipse(8, 8, 4.5, 4.5, Pal.INK);
         p.ellipse(8, 8, 2.5, 2.5, Pal.RUST_4);
@@ -129,14 +162,14 @@ final class CommonUpgradeIcons {
         }
     }
 
-    static void charger(Painter p) {
+    private static void charger(Painter p) {
         p.poly(new double[] {8, 13, 8, 3}, new double[] {1, 8, 15, 8}, Pal.VIOLET_2);
         p.poly(new double[] {8, 11, 8, 5}, new double[] {4, 8, 12, 8}, Pal.VIOLET_4);
         p.light(8, 6, Pal.VIOLET_5);
         p.light(8, 7, Pal.WHITE);
     }
 
-    static void bloodrush(Painter p) {
+    private static void bloodrush(Painter p) {
         p.ellipse(8, 9, 5, 5, Pal.RED_2);
         p.poly(new double[] {3, 13, 8}, new double[] {9, 9, 15}, Pal.RED_2);
         p.thick(4, 12, 12, 4, 2, Pal.RUST_6);

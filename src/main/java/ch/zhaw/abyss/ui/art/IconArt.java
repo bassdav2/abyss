@@ -8,6 +8,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Eigene 16x16-Pixelsymbole für Module, Waffen, aktive Fähigkeiten und Ressourcen. Keine
@@ -25,6 +26,8 @@ public final class IconArt {
     private static final SpriteCache<ActiveModule> MODULES =
             new SpriteCache<>(new EnumMap<>(ActiveModule.class));
     private static final SpriteCache<String> MISC = new SpriteCache<>(new HashMap<>());
+
+    private static final Map<Item, Drawing> ITEM_DRAWINGS = itemDrawings();
 
     private IconArt() {}
 
@@ -76,82 +79,19 @@ public final class IconArt {
         };
     }
 
-    private static Sprite paintItem(Item item) {
-        var p = SPEC.canvas();
-        switch (item) {
-            case SERVO -> CommonUpgradeIcons.servo(p);
-            case PLATING -> CommonUpgradeIcons.plating(p);
-            case CAPACITOR -> CommonUpgradeIcons.capacitor(p);
-            case MEDICAL -> CommonUpgradeIcons.medical(p);
-            case COOLANT -> CommonUpgradeIcons.coolant(p);
-            case RECOVERY -> CommonUpgradeIcons.recovery(p);
-            case LANCE -> CommonUpgradeIcons.lance(p);
-            case OVERCLOCK -> CommonUpgradeIcons.overclock(p);
-            case THRUSTER -> CommonUpgradeIcons.thruster(p);
-            case SIPHON -> CommonUpgradeIcons.siphon(p);
-            case REGEN -> CommonUpgradeIcons.regen(p);
-            case MAGNET -> CommonUpgradeIcons.magnet(p);
-            case LENS -> CommonUpgradeIcons.lens(p);
-            case BALLAST -> CommonUpgradeIcons.ballast(p);
-            case IGNITER -> CommonUpgradeIcons.igniter(p);
-            case CRYO_COIL -> CommonUpgradeIcons.cryoCoil(p);
-            case TOOLBELT -> CommonUpgradeIcons.toolbelt(p);
-            case SPIKES -> CommonUpgradeIcons.spikes(p);
-            case ARC_COIL -> RareUpgradeIcons.arcCoil(p);
-            case JETPACK -> RareUpgradeIcons.jetpack(p);
-            case ADRENALINE -> RareUpgradeIcons.adrenaline(p);
-            case AMBUSH -> RareUpgradeIcons.ambush(p);
-            case AFTERBURNER -> RareUpgradeIcons.afterburner(p);
-            case DASH_BLADE -> RareUpgradeIcons.dashBlade(p);
-            case VALVE -> RareUpgradeIcons.valve(p);
-            case CHAIN_REACTION -> RareUpgradeIcons.chainReaction(p);
-            case NANITES -> RareUpgradeIcons.nanites(p);
-            case BARRIER -> RareUpgradeIcons.barrier(p);
-            case LANTERN -> RareUpgradeIcons.lantern(p);
-            case DEPTH_RUSH -> RareUpgradeIcons.depthRush(p);
-            case SHIELD_CELL -> RareUpgradeIcons.shieldCell(p);
-            case HOMING -> RareUpgradeIcons.homing(p);
-            case CRIT_DAMAGE -> RareUpgradeIcons.critDamage(p);
-            case COMPASS -> LegendaryAndCursedIcons.compass(p);
-            case SECOND_HEART -> LegendaryAndCursedIcons.secondHeart(p);
-            case PHASE_CORE -> LegendaryAndCursedIcons.phaseCore(p);
-            case SINGULARITY -> LegendaryAndCursedIcons.singularity(p);
-            case LEVIATHAN_TOOTH -> LegendaryAndCursedIcons.leviathanTooth(p);
-            case GLASS_HULL -> LegendaryAndCursedIcons.glassHull(p);
-            case GREED -> LegendaryAndCursedIcons.greed(p);
-            case FEVER -> LegendaryAndCursedIcons.fever(p);
-            case AREA -> CommonUpgradeIcons.area(p);
-            case CHARGER -> CommonUpgradeIcons.charger(p);
-            case BLOODRUSH -> CommonUpgradeIcons.bloodrush(p);
-            case BLADE_WAVE -> RareUpgradeIcons.bladeWave(p);
-            case ORBITAL -> RareUpgradeIcons.orbital(p);
-            case TESLA_FIELD -> RareUpgradeIcons.teslaField(p);
-            case MULTISHOT -> RareUpgradeIcons.multishot(p);
-            case OVERCHARGE -> LegendaryAndCursedIcons.overcharge(p);
-            case NOVA -> LegendaryAndCursedIcons.nova(p);
-            case LIMIT_BREAK -> LegendaryAndCursedIcons.limitBreak(p);
-            default -> evolution(p, item);
-        }
-        return SPEC.finish(p);
+    private static Map<Item, Drawing> itemDrawings() {
+        var table = new EnumMap<Item, Drawing>(Item.class);
+        CommonUpgradeIcons.register(table);
+        RareUpgradeIcons.register(table);
+        LegendaryAndCursedIcons.register(table);
+        EvolutionIcons.register(table);
+        return table;
     }
 
-    /** Entfesselungen: ein schillernder Ring um ein eigenes Emblem. */
-    private static void evolution(Painter p, Item item) {
-        EvolutionIcons.ring(p);
-        switch (item) {
-            case STORM_BLADES -> EvolutionIcons.stormBlades(p);
-            case THUNDERHEAD -> EvolutionIcons.thunderhead(p);
-            case SUPERNOVA -> EvolutionIcons.supernova(p);
-            case TEMPEST -> EvolutionIcons.tempest(p);
-            case MISSILE_SWARM -> EvolutionIcons.missileSwarm(p);
-            case DEATH_EYE -> EvolutionIcons.deathEye(p);
-            case BASTION -> EvolutionIcons.bastion(p);
-            case INFERNO -> EvolutionIcons.inferno(p);
-            case ABSOLUTE_ZERO -> EvolutionIcons.absoluteZero(p);
-            case BLOOD_PACT -> EvolutionIcons.bloodPact(p);
-            case PHASE_STORM -> EvolutionIcons.phaseStorm(p);
-            default -> {}
-        }
+    private static Sprite paintItem(Item item) {
+        var p = SPEC.canvas();
+        ITEM_DRAWINGS.getOrDefault(item, EvolutionIcons::ring).draw(p);
+        return SPEC.finish(p);
     }
 
     private static Sprite paintWeapon(Weapon weapon) {
