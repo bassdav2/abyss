@@ -13,6 +13,19 @@ import java.util.regex.Pattern;
 final class ChordSymbols {
     private static final Pattern SYMBOL =
             Pattern.compile("([A-G])([#b]?)([^/]*)(?:/([A-G][#b]?))?");
+
+    /** Gruppe des Grundtonbuchstabens in {@link #SYMBOL}. */
+    private static final int ROOT_GROUP = 1;
+
+    /** Gruppe des Vorzeichens am Grundton in {@link #SYMBOL}. */
+    private static final int ACCIDENTAL_GROUP = 2;
+
+    /** Gruppe der Akkordart, Schlüssel in {@link #QUALITIES}. */
+    private static final int QUALITY_GROUP = 3;
+
+    /** Gruppe des Basstons nach dem Schrägstrich in {@link #SYMBOL}; fehlt ohne Schrägstrich. */
+    private static final int BASS_GROUP = 4;
+
     private static final Map<String, int[]> QUALITIES =
             Map.ofEntries(
                     Map.entry("", new int[] {0, 4, 7}),
@@ -39,10 +52,16 @@ final class ChordSymbols {
     static Chord chord(String symbol) {
         var m = SYMBOL.matcher(symbol);
         if (!m.matches()) throw new IllegalArgumentException("Unbekannter Akkord: " + symbol);
-        int[] intervals = QUALITIES.get(m.group(3));
+        int[] intervals = QUALITIES.get(m.group(QUALITY_GROUP));
         if (intervals == null)
             throw new IllegalArgumentException("Unbekannte Akkordart: " + symbol);
-        int bass = m.group(4) == null ? Chord.NO_BASS : PitchNames.pitchClass(m.group(4));
-        return new Chord(PitchNames.pitchClass(m.group(1) + m.group(2)), intervals, bass);
+        int bass =
+                m.group(BASS_GROUP) == null
+                        ? Chord.NO_BASS
+                        : PitchNames.pitchClass(m.group(BASS_GROUP));
+        return new Chord(
+                PitchNames.pitchClass(m.group(ROOT_GROUP) + m.group(ACCIDENTAL_GROUP)),
+                intervals,
+                bass);
     }
 }
