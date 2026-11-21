@@ -5,6 +5,8 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.H;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
 import ch.zhaw.abyss.domain.Item;
+import ch.zhaw.abyss.domain.Player;
+import ch.zhaw.abyss.domain.StatSheet;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.DiverArt;
@@ -15,6 +17,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -38,6 +41,21 @@ final class InventoryScreen {
         var f = g.frame();
         g.header("AUSRÜSTUNG", p.diver().title().toUpperCase(), Tone.TEAL);
         // Figur und Werte
+        drawFigure(g, f, p, s);
+        // Waffe und Modul
+        drawGear(g, p);
+        // Modulraster
+        var items = new ArrayList<Item>();
+        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
+        Item shown = drawGrid(g, f, p, items);
+        drawDetail(g, p, shown);
+        drawSynergies(g, p);
+        g.prefer(items.isEmpty() ? "resume" : "item." + items.getFirst().name());
+        if (g.button("resume", W - 16 - 160, FOOT + 10, 160, 30, "WEITER  →", Tone.AMBER, true))
+            nav.play();
+    }
+
+    private void drawFigure(Gui g, Frame f, Player p, StatSheet s) {
         g.panel(16, 66, 300, 414);
         g.screen(28, 78, 276, 124, Tone.TEAL);
         var look = nav.service().profile().cosmetics();
@@ -69,7 +87,9 @@ final class InventoryScreen {
             g.text(30, y, stats[i][0], Gui.DIM);
             g.right(302, y, stats[i][1], Pal.RUST_6);
         }
-        // Waffe und Modul
+    }
+
+    private static void drawGear(Gui g, Player p) {
         g.panel(328, 66, 302, 60);
         g.icon(IconArt.weapon(p.weapon()), 340, 78, 2);
         g.big(384, 78, p.weapon().title().toUpperCase(), Gui.TEXT, 2);
@@ -78,9 +98,9 @@ final class InventoryScreen {
         g.icon(IconArt.module(p.module()), 654, 78, 2);
         g.big(698, 78, p.module().title().toUpperCase(), Gui.TEXT, 2);
         g.text(698, 100, p.module().cost() + " ENERGIE", Pal.TEAL_5);
-        // Modulraster
-        var items = new ArrayList<Item>();
-        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
+    }
+
+    private static Item drawGrid(Gui g, Frame f, Player p, List<Item> items) {
         g.panel(328, 134, 616, 180);
         Item shown = null;
         for (int i = 0; i < Math.min(items.size(), 60); i++) {
@@ -96,6 +116,10 @@ final class InventoryScreen {
                 g.font().draw(f, n, x + 34 - g.width(n) - 1, y + 26, Pal.RUST_6, 1);
             }
         }
+        return shown;
+    }
+
+    private static void drawDetail(Gui g, Player p, Item shown) {
         g.screen(328, 322, 616, 158, Tone.TEAL);
         if (shown == null) {
             g.wrap(
@@ -123,6 +147,9 @@ final class InventoryScreen {
             ty += g.wrap(340, ty, 588, shown.description(), Gui.MUTED, 1) + 6;
             evolutionHint(g, p, shown, 340, ty);
         }
+    }
+
+    private static void drawSynergies(Gui g, Player p) {
         var resonances = Synergy.activeIn(p.items());
         var text = new StringBuilder();
         for (var synergy : resonances)
@@ -133,9 +160,6 @@ final class InventoryScreen {
         fb.fill(0, FOOT, W, 2, 0xFF2A3440);
         if (!text.isEmpty()) g.wrap(16, FOOT + 12, 740, text.toString(), Pal.VIOLET_4, 2);
         else g.text(16, FOOT + 18, "Noch keine Synergie aktiv.", Gui.DIM);
-        g.prefer(items.isEmpty() ? "resume" : "item." + items.getFirst().name());
-        if (g.button("resume", W - 16 - 160, FOOT + 10, 160, 30, "WEITER  →", Tone.AMBER, true))
-            nav.play();
     }
 
     /** Zeigt, wohin ein Modul führt: die Entfesselung, ihr Partner und wie weit der Build ist. */
