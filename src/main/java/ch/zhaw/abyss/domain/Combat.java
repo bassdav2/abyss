@@ -6,6 +6,9 @@ package ch.zhaw.abyss.domain;
  * Kettenblitze. Wird ausschliesslich von {@link GameRun} und den Gegnerstrategien benutzt.
  */
 final class Combat {
+    /** Sprünge eines Kettenblitzes ohne Angabe ({@value}). */
+    private static final int DEFAULT_CHAIN_JUMP_COUNT = 1;
+
     /** Herkunft eines Treffers. Bestimmt, welche Faktoren und Auslöser gelten. */
     enum Source {
         MELEE,
@@ -139,7 +142,7 @@ final class Combat {
      * @param range maximale Reichweite
      */
     void chain(Enemy origin, double damage, double range) {
-        chain(origin, damage, range, 1);
+        chain(origin, damage, range, DEFAULT_CHAIN_JUMP_COUNT);
     }
 
     /**
