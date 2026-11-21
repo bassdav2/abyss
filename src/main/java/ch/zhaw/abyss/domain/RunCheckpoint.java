@@ -4,35 +4,38 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Gespeichert wird ein Raum-Einstieg, nicht eine beliebige Kampfmomentaufnahme. Alle Werte gelten
+ * Spielstand eines Raumeingangs, nicht eine beliebige Kampfmomentaufnahme. Alle Werte gelten
  * unmittelbar beim Betreten des Raums, vor dessen Belohnungen.
  *
- * @param seed Routen-Seed
- * @param cycle Zyklus
- * @param pressure Druckstufe
- * @param depth Raumposition
- * @param branch gewählter Abzweig
+ * <p>Muster: Memento (Memento; die Anwendungsschicht verwahrt und speichert es, ohne es zu deuten),
+ * Mitspieler {@link GameRun} (Urheber).
+ *
+ * @param seed Seed der Route
+ * @param cycle Durchlauf, ab 0
+ * @param pressure Schwierigkeit, 0 bis {@value RunSetup#MAX_PRESSURE}
+ * @param depth Raumposition, ab 0
+ * @param branch gewählter Abzweig dieses Raums
  * @param diver Klasse
  * @param weapon Waffe
- * @param weaponLevel Werkstattstufe der Waffe
- * @param module aktives Modul
+ * @param weaponLevel Waffenstufe aus der Werkstatt
+ * @param module Fähigkeit
  * @param explorer Entdeckermodus
- * @param health Integrität
+ * @param health Leben
  * @param energy Energie
  * @param salvage Schrott
- * @param repairKits Reparatursets
- * @param items Module mit Stufen
- * @param kills Abschüsse
+ * @param repairKits Medkits
+ * @param items Upgrades mit Stufen
+ * @param kills Abschüsse des Tauchgangs
  * @param elapsed Tauchzeit in Sekunden
  * @param route gewählte Abzweige bis einschliesslich dieses Raums
- * @param cores im Run gesammelte Datenkerne
+ * @param cores im Tauchgang gesammelte Kerne
  * @param reviveUsed Notfallkapsel bereits verbraucht
  * @param rushStacks Stufen des Tiefenrauschs
- * @param healthPenalty dauerhafte Integritätsopfer aus Druckkapellen
- * @param bonusHealth dauerhafte Bonusintegrität aus dem Archiv
- * @param level Überladungsstufe
- * @param xp Überladung zur nächsten Stufe
- * @param pendingLevelUps offene Levelaufstiege
+ * @param healthPenalty dauerhaft geopfertes Leben aus Schreinen
+ * @param bonusHealth dauerhaftes Zusatzleben aus Freischaltungen
+ * @param level Level
+ * @param xp XP zum nächsten Level
+ * @param pendingLevelUps offene Level-Ups
  */
 public record RunCheckpoint(
         long seed,
@@ -61,7 +64,7 @@ public record RunCheckpoint(
         int level,
         double xp,
         int pendingLevelUps) {
-    /** Kopiert Sammlungen unveränderlich. */
+    /** Kopiert Upgrades und Route unveränderlich. */
     public RunCheckpoint {
         items = Map.copyOf(items);
         route = List.copyOf(route);
