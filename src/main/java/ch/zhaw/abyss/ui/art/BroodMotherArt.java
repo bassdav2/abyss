@@ -10,16 +10,42 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class BroodMotherArt {
-    private BroodMotherArt() {}
+    private final Painter p;
+    private final double wave;
+    private final boolean open;
+    private final boolean resting;
+    private final double cx;
+    private final double cy;
+    private final int[] body;
+
+    private BroodMotherArt(Painter p, Anim anim, int f) {
+        this.p = p;
+        this.wave = Math.sin(f / (anim == Anim.MOVE ? 6.0 : 4.0) * Math.PI * 2);
+        this.open = anim == Anim.WINDUP || anim == Anim.STRIKE;
+        this.resting = anim == Anim.RECOVER;
+        this.cx = 52;
+        this.cy = 44 + (resting ? 6 : wave);
+        this.body = new int[] {Pal.VIOLET_0, 0xFF2A1640, Pal.VIOLET_1, Pal.VIOLET_2};
+    }
 
     // --- Die Brutmutter: Anglerfisch mit Leuchtköder ------------------------------------------
 
     static void draw(Painter p, Anim anim, int f) {
-        double wave = Math.sin(f / (anim == Anim.MOVE ? 6.0 : 4.0) * Math.PI * 2);
-        boolean open = anim == Anim.WINDUP || anim == Anim.STRIKE;
-        boolean resting = anim == Anim.RECOVER;
-        double cx = 52, cy = 44 + (resting ? 6 : wave);
-        int[] body = {Pal.VIOLET_0, 0xFF2A1640, Pal.VIOLET_1, Pal.VIOLET_2};
+        new BroodMotherArt(p, anim, f).paint();
+    }
+
+    private void paint() {
+        tail();
+        spines();
+        body();
+        mouth();
+        eye();
+        pectoralFin();
+        glowSpots();
+        lure();
+    }
+
+    private void tail() {
         // Schwanzflosse
         double tailY = cy + wave * 4;
         p.poly(
@@ -30,11 +56,17 @@ final class BroodMotherArt {
                 new double[] {cx - 28, cx - 40, cx - 38},
                 new double[] {cy, tailY - 9, tailY},
                 Pal.VIOLET_1);
+    }
+
+    private void spines() {
         // Rückenstacheln
         for (int i = 0; i < 5; i++) {
             double x = cx - 16 + i * 7;
             p.thick(x, cy - 17, x - 3, cy - 26 + Math.abs(i - 2), 2, Pal.VIOLET_1);
         }
+    }
+
+    private void body() {
         // Körper
         p.sphere(cx, cy, 30, 20, body);
         p.sphere(
@@ -43,6 +75,9 @@ final class BroodMotherArt {
                 22,
                 9,
                 new int[] {0xFF2A1640, Pal.VIOLET_1, Pal.VIOLET_2, Pal.VIOLET_3});
+    }
+
+    private void mouth() {
         // Maul
         double jaw = open ? 12 : resting ? 3 : 6;
         p.poly(
@@ -60,19 +95,31 @@ final class BroodMotherArt {
             p.px(tx + 1, (int) (cy + jaw - 1), Pal.BONE);
             p.px(tx + 1, (int) (cy + jaw - 2), Pal.PAPER);
         }
+    }
+
+    private void eye() {
         // Auge
         p.ellipse(cx + 12, cy - 9, 3, 3, Pal.INK);
         p.light((int) cx + 13, (int) cy - 10, open ? Pal.RED_5 : Pal.RUST_6);
         p.light((int) cx + 12, (int) cy - 10, Pal.RUST_5);
+    }
+
+    private void pectoralFin() {
         // Brustflosse
         double fin = wave * 5;
         p.poly(
                 new double[] {cx - 2, cx - 16, cx - 8},
                 new double[] {cy + 4, cy + 14 + fin, cy + 16 + fin},
                 Pal.VIOLET_2);
+    }
+
+    private void glowSpots() {
         // Leuchtpunkte
         int[][] spots = {{-18, -6}, {-10, -12}, {-2, -15}, {6, -14}, {-20, 4}, {-12, 12}, {0, 13}};
         for (int[] s : spots) p.light((int) cx + s[0], (int) cy + s[1], Pal.TEAL_5);
+    }
+
+    private void lure() {
         // Köder an der Angel
         double stalkX = cx + 8, stalkY = cy - 19;
         double lureX = cx + 34 + wave * 2, lureY = cy - 34 + (resting ? 16 : 0);
