@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.application;
 
 /**
- * Unveränderliche Benutzereinstellungen.
+ * Unveränderliche Benutzereinstellungen für Ton, Darstellung und den Entdeckermodus als Vorgabe.
  *
  * @param masterVolume Gesamtlautstärke 0 bis 1
  * @param musicVolume Musiklautstärke 0 bis 1
@@ -21,11 +21,16 @@ public record Settings(
         double screenShake,
         boolean retroFilter,
         boolean damageNumbers) {
-    /** Vorgabe für neue Profile. */
+    /** Vorgabe für neue Profile; die Datei liest fehlende Werte mit eigenen Rückfallwerten. */
     public static final Settings DEFAULT =
             new Settings(.65, .45, false, false, false, .8, true, true);
 
-    /** Prüft Wertebereiche. */
+    /**
+     * Prüft die Wertebereiche der drei Anteile.
+     *
+     * @throws IllegalArgumentException wenn eine Lautstärke oder das Wackeln nicht endlich ist oder
+     *     ausserhalb von 0 bis 1 liegt
+     */
     public Settings {
         if (!Double.isFinite(masterVolume)
                 || !Double.isFinite(musicVolume)
@@ -39,6 +44,8 @@ public record Settings(
     }
 
     /**
+     * Ändert die Vorgabe für den Entdeckermodus.
+     *
      * @param value neue Entdecker-Vorgabe
      * @return Kopie mit geänderter Vorgabe
      */
