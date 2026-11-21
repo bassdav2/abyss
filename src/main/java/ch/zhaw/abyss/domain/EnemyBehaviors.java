@@ -80,7 +80,7 @@ final class EnemyBehaviors {
     // --- Brut ---
 
     /** Verhalten des Brutnests ({@link EnemyKind#HIVE}). */
-    static final EnemyBehavior HIVE = new Behaviors.Hive();
+    static final EnemyBehavior HIVE = new HiveBrain();
 
     /** Verhalten des Bruteis ({@link EnemyKind#EGG}). */
     static final EnemyBehavior EGG = new Behaviors.Egg();
