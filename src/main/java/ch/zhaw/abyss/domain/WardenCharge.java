@@ -21,21 +21,29 @@ final class WardenCharge implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 2.2;
 
+    /** Ausholzeit in Sekunden; dieselbe wie bei der Finte. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WardenBrain.chargeWindupSeconds(enemy);
     }
 
+    /** Bodenlinie vom Standort bis vor die Wand in Blickrichtung. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return WardenBrain.chargeTelegraph(enemy, run);
     }
 
+    /** Längste Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Stürmt in Blickrichtung, in dieser Folge: Tempo setzen, Nahkampftreffer prüfen, dann die
+     * Wand. Der Treffer kann sofort auf den Schottmeister zurückwirken; deshalb steht er vor der
+     * Wandprüfung. An der Wand meldet er den Aufprall und beendet den Angriff.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -52,6 +60,7 @@ final class WardenCharge implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden: die lange Blösse nach dem Aufprall. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
