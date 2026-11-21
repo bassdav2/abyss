@@ -15,7 +15,13 @@ import java.util.Optional;
  */
 public final class FileGameRepository implements GameRepository {
     /** Aktuelle Formatversion. */
-    public static final String VERSION = "3";
+    public static final String VERSION = SaveFiles.CURRENT_FORMAT;
+
+    /** Dateiname des Profils im Speicherverzeichnis. */
+    private static final String PROFILE_FILE = "profile.properties";
+
+    /** Dateiname des Spielstands im Speicherverzeichnis. */
+    private static final String CHECKPOINT_FILE = "checkpoint.properties";
 
     private final SaveFiles files;
 
@@ -47,11 +53,11 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public Profile loadProfile() throws IOException {
-        var path = files.path("profile.properties");
+        var path = files.path(PROFILE_FILE);
         if (!files.exists(path)) return Profile.fresh();
         try {
             var p = files.read(path);
-            String version = p.getProperty("version");
+            String version = p.getProperty(SaveFiles.KEY_VERSION);
             if (!VERSION.equals(version)) {
                 files.preserveOriginal(path);
                 return LegacyProfile.read(p, version);
@@ -67,11 +73,11 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public Optional<RunCheckpoint> loadCheckpoint() throws IOException {
-        var path = files.path("checkpoint.properties");
+        var path = files.path(CHECKPOINT_FILE);
         if (!files.exists(path)) return Optional.empty();
         try {
             var p = files.read(path);
-            if (!VERSION.equals(p.getProperty("version"))) {
+            if (!VERSION.equals(p.getProperty(SaveFiles.KEY_VERSION))) {
                 LegacyCheckpoint.migrate(p);
                 files.preserveOriginal(path);
             }
@@ -88,17 +94,17 @@ public final class FileGameRepository implements GameRepository {
     @Override
     public void saveProfile(Profile profile) throws IOException {
         var p = ProfileCodec.write(profile);
-        files.write(files.path("profile.properties"), p);
+        files.write(files.path(PROFILE_FILE), p);
     }
 
     @Override
     public void saveCheckpoint(RunCheckpoint c) throws IOException {
         var p = CheckpointCodec.write(c);
-        files.write(files.path("checkpoint.properties"), p);
+        files.write(files.path(CHECKPOINT_FILE), p);
     }
 
     @Override
     public void clearCheckpoint() throws IOException {
-        files.delete(files.path("checkpoint.properties"));
+        files.delete(files.path(CHECKPOINT_FILE));
     }
 }
