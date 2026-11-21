@@ -4,6 +4,9 @@ package ch.zhaw.abyss.domain;
  * Wertet die Treffer fliegender Geschosse aus: eigene Geschosse an Gegnern und Kisten, feindliche
  * an der Figur samt umgelenktem Torpedo und Anker.
  *
+ * <p>Nicht zuständig für Flug, Landung und Zünden abgelaufener Sprenggeschosse ({@link
+ * Ballistics}). Hält nur {@code run} und liest Raster, Figur und Kisten bei jedem Aufruf neu.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Ballistics} gelöst), Mitspieler {@link Combat}.
  */
 final class ProjectileHits {
@@ -30,10 +33,23 @@ final class ProjectileHits {
 
     private final GameRun run;
 
+    /**
+     * Legt die Trefferauswertung an; liest nichts aus dem Lauf.
+     *
+     * @param run laufender Tauchgang
+     */
     ProjectileHits(GameRun run) {
         this.run = run;
     }
 
+    /**
+     * Wertet ein eigenes Geschoss gegen Gegner im Raster und danach gegen Kisten aus. Ein
+     * Sprenggeschoss endet beim ersten berührten Gegner ohne Schaden und ohne Kistenprüfung; die
+     * Explosion folgt beim Zünden. Durchschlag n erlaubt n + 1 Treffer. Treffer und Kistenbruch
+     * ziehen Zufall und verbrauchen Kennungen.
+     *
+     * @param q eigenes Geschoss mit Restlebenszeit über 0
+     */
     void collideFriendly(Projectile q) {
         var zone = q.bounds();
         var candidates =
@@ -70,6 +86,13 @@ final class ProjectileHits {
             }
     }
 
+    /**
+     * Wertet ein feindliches Geschoss gegen die Figur aus: zuerst die Umlenkung eines Torpedos,
+     * dann den Treffer; Minen treffen die Figur nie direkt. Stosswellen und Lichtlanzen fliegen
+     * nach dem Treffer weiter. Nur im laufenden Tauchgang gerufen.
+     *
+     * @param q feindliches Geschoss mit Restlebenszeit über 0
+     */
     void collideHostile(Projectile q) {
         var player = run.player;
         if (q.wreck && q.age > WRECK_ARM_SECONDS && wreck(q)) return;
@@ -89,6 +112,9 @@ final class ProjectileHits {
      * Feindlicher Torpedo, den die Figur in einen Gegner lenkt: er explodiert dort, durchschlägt
      * die Panzerung und betäubt einen Wächter. So lässt sich der Lotse mit seinen eigenen Waffen
      * schlagen.
+     *
+     * @param q feindlicher Torpedo
+     * @return {@code true}, wenn er einen Gegner getroffen hat und damit endet
      */
     private boolean wreck(Projectile q) {
         for (var e : run.grid().around(q.x, q.y, q.radius + WRECK_SEARCH_MARGIN)) {
@@ -105,7 +131,11 @@ final class ProjectileHits {
         return false;
     }
 
-    /** Anker: zieht die Figur zum Schützen, der sofort mit einem Stampfer nachsetzt. */
+    /**
+     * Anker: zieht die Figur zum Schützen, der sofort mit einem Stampfer nachsetzt.
+     *
+     * @param q Anker, der die Figur getroffen hat
+     */
     private void hook(Projectile q) {
         var p = run.player;
         for (var e : run.enemies)
