@@ -4,9 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Belohnungen eines gesicherten Raums: Bergungsangebote nach Seltenheit, Schwarzmarkt, Werkstatt,
- * Versorgung und Druckkapelle. Prüft Preise, Stufengrenzen und dass jede Wahl genau einmal
- * abgerechnet wird.
+ * Führt die Auslage eines gesicherten Raums: öffnet sie nach Raumart, rechnet jede Wahl genau
+ * einmal ab und schliesst oder füllt sie danach.
+ *
+ * <p>Nicht zuständig für das Erzeugen der Angebote ({@link OfferGenerator}), die Ziehung der
+ * Upgrades ({@link UpgradeRoller}) und die Wirkung einer Belohnung ({@link Reward}).
+ *
+ * <p>Muster: Fassade (des Belohnungsteilsystems für {@link GameRun}), Mitspieler {@link
+ * OfferGenerator}, {@link UpgradeRoller}, {@link Reward}, {@link Sacrifice}.
  */
 final class Rewards {
     /** Anteil des maximalen Lebens, den die Beute eines Bosses sofort heilt. */
@@ -21,17 +26,37 @@ final class Rewards {
     private final GameRun run;
     private final UpgradeRoller roller;
     private final OfferGenerator generator;
-    boolean available, repaired, dealTaken;
+
+    /**
+     * Die Auslage ist offen: Beute noch nicht genommen, Laden geöffnet oder Schrein noch ohne
+     * Handel. Gelesen von {@link GameRun}, in Tests auch gesetzt.
+     */
+    boolean available;
+
+    /** Die kostenlose Werkstattreparatur dieses Raums ist verbraucht. */
+    boolean repaired;
+
+    /** Im Schrein dieses Raums wurde schon ein Handel geschlossen. */
+    boolean dealTaken;
+
+    /** Ausliegende Angebote, unveränderlich; leer nach genommener Beute. In Tests auch gesetzt. */
     List<Offer> offers = List.of();
+
+    /** Angebotene Schreinhandel, unveränderlich; bleiben nach einem Handel gesperrt sichtbar. */
     List<ShrineDeal> deals = List.of();
 
+    /**
+     * Hält nur den Tauchgang; Figur, Raum und Zufallsstrom werden bei jedem Aufruf neu gelesen.
+     *
+     * @param run laufender Tauchgang, beim Bau noch ohne Figur und Raum
+     */
     Rewards(GameRun run) {
         this.run = run;
         this.roller = new UpgradeRoller(run);
         this.generator = new OfferGenerator(run, roller);
     }
 
-    /** Setzt alles für einen neuen Raum zurück. */
+    /** Setzt die Auslage für einen neuen Raum zurück. */
     void reset() {
         available = false;
         repaired = false;
@@ -41,9 +66,9 @@ final class Rewards {
     }
 
     /**
-     * Öffnet die Belohnung passend zur Raumart.
+     * Öffnet die Auslage passend zur Raumart; die Beute eines Bosses heilt zusätzlich.
      *
-     * @param room gesicherter Raum
+     * @param room gesicherter Raum; ein Raum ohne Belohnung (Brücke) erreicht diese Methode nie
      */
     void open(RoomPlan room) {
         available = true;
@@ -72,7 +97,8 @@ final class Rewards {
     /**
      * Leitet weiter an {@link OfferGenerator#evolution()}.
      *
-     * @return eine jetzt mögliche Entfesselung oder {@code null}
+     * @return eine jetzt mögliche Evolution oder {@code null}; zieht einen Zufallswert, wenn eine
+     *     möglich ist
      */
     Item evolution() {
         return generator.evolution();
@@ -81,8 +107,8 @@ final class Rewards {
     /**
      * Leitet weiter an {@link OfferGenerator#limitBreakDue()}.
      *
-     * @return {@code true}, wenn ein Grenzbrecher angeboten werden soll: mehrere Module stehen an
-     *     ihrer Grenze
+     * @return {@code true}, wenn ein Grenzbrecher angeboten werden soll: mehrere Upgrades stehen an
+     *     ihrer Grenze; zieht dann einen Zufallswert
      */
     boolean limitBreakDue() {
         return generator.limitBreakDue();
@@ -93,16 +119,18 @@ final class Rewards {
      *
      * @param count gewünschte Anzahl
      * @param minimum Mindestseltenheit; bei {@link Rarity#LEGENDARY} ist nur das erste legendär
-     * @return höchstens {@code count} verschiedene Module
+     * @return höchstens {@code count} verschiedene Upgrades
      */
     List<Item> rollItems(int count, Rarity minimum) {
         return roller.rollItems(count, minimum);
     }
 
     /**
-     * Nimmt ein Angebot an.
+     * Nimmt ein Angebot an: prüft Auslage und Preis, wendet die Belohnung an, bucht ab und meldet
+     * den Kauf. Im Laden bleiben Medkit und Heilung liegen, eine Waffenstufe rückt nach; sonst
+     * schliesst die Auslage.
      *
-     * @param offer Angebot
+     * @param offer Angebot aus {@link #offers}
      * @return {@code true}, wenn angenommen und abgerechnet
      */
     boolean take(Offer offer) {
@@ -130,7 +158,8 @@ final class Rewards {
     }
 
     /**
-     * Verbucht ein Angebot ohne Preis und ohne Raumbedingung, etwa beim Levelaufstieg.
+     * Verbucht ein Angebot ohne Preis und ohne Raumbedingung, etwa beim Level-Up; die Vorbedingung
+     * der Belohnung gilt weiterhin.
      *
      * @param offer Angebot
      * @return {@code true}, wenn es angewendet wurde
@@ -139,19 +168,31 @@ final class Rewards {
         return apply(run.player, offer);
     }
 
+    /**
+     * Gewährt die Belohnung eines Angebots: prüft, wendet an und meldet.
+     *
+     * @param p Figur
+     * @param offer Angebot
+     * @return {@code true}, wenn die Belohnung angewendet wurde
+     */
     private boolean apply(Player p, Offer offer) {
         return offer.reward().grant(run, p);
     }
 
+    /**
+     * @return {@code true} in Schwarzmarkt und Werkstatt, deren Auslage nach einem Kauf offen
+     *     bleibt
+     */
     private boolean shop() {
         var kind = run.room().kind();
         return kind == RoomPlan.Kind.MERCHANT || kind == RoomPlan.Kind.WORKSHOP;
     }
 
     /**
-     * Nimmt einen Kapellenhandel an.
+     * Nimmt einen Schreinhandel an: prüft nur das Opfer, zieht es ab, gewährt den Gewinn und meldet
+     * genau einmal Fluch oder Upgrade.
      *
-     * @param deal Handel
+     * @param deal Handel aus {@link #deals}
      * @return {@code true}, wenn verbucht
      */
     boolean accept(ShrineDeal deal) {
@@ -178,7 +219,7 @@ final class Rewards {
     }
 
     /**
-     * Kostenlose Werkstattreparatur, einmal pro Werkstatt.
+     * Kostenlose Werkstattreparatur, einmal pro Werkstatt: heilt und füllt die Energie.
      *
      * @return {@code true}, wenn repariert
      */
