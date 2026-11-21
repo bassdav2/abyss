@@ -55,11 +55,9 @@ final class CaptainBrain extends BossBrain {
         new CaptainRings()
     };
 
-    // --- Deckung und Blinzeln ------------------------------------------------------------------
-
     @Override
     void tick(Enemy enemy, GameRun run, double seconds) {
-        enemy.blinkCooldown = Math.max(0, enemy.blinkCooldown - seconds);
+        CaptainTeleport.coolDown(enemy, seconds);
         CaptainGuard.refill(enemy, run, seconds);
     }
 
@@ -73,32 +71,8 @@ final class CaptainBrain extends BossBrain {
         Steering.keepDistance(enemy, run, 300, 430);
         // Nahkämpfern blinzelt er davon: Schaden gibt es in seinen Pausen, nicht im Gedränge.
         if (enemy.blinkCooldown <= 0 && Math.abs(Steering.dx(enemy, run)) < 150)
-            blinkAway(enemy, run);
+            CaptainTeleport.blinkAway(enemy, run);
     }
-
-    private static void blinkAway(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
-        double side = run.player.x < width / 2 ? 1 : -1;
-        double x = GameRun.clamp(run.player.x + side * 480, 160, width - 160);
-        if (Math.abs(x - run.player.x) < 300)
-            x = GameRun.clamp(run.player.x - side * 480, 160, width - 160);
-        teleport(enemy, run, x);
-        enemy.blinkCooldown = 2.4 - .5 * enemy.phase;
-        Steering.face(enemy, run);
-    }
-
-    static void teleport(Enemy enemy, GameRun run, double x) {
-        run.emit(
-                new GameEvent(
-                        GameEvent.Type.SPAWN, enemy.x, enemy.y, enemy.kind.ordinal(), "blink"));
-        enemy.x = x;
-        enemy.vx = 0;
-        run.emit(
-                new GameEvent(
-                        GameEvent.Type.SPAWN, enemy.x, enemy.y, enemy.kind.ordinal(), "blink"));
-    }
-
-    // --- Phasenwechsel -------------------------------------------------------------------------
 
     @Override
     void phaseChanged(Enemy enemy, GameRun run) {
@@ -114,14 +88,10 @@ final class CaptainBrain extends BossBrain {
     void hidden(Enemy enemy, GameRun run, double seconds) {
         enemy.stateTime -= seconds;
         if (enemy.stateTime > 0) return;
-        double width = run.layout().width();
-        teleport(enemy, run, run.player.x < width / 2 ? width - 260 : 260);
-        Steering.face(enemy, run);
+        CaptainTeleport.reappear(enemy, run);
         enemy.state = State.APPROACH;
         enemy.actionCooldown = .4;
     }
-
-    // --- Muster --------------------------------------------------------------------------------
 
     @Override
     boolean ready(Enemy enemy, GameRun run) {
