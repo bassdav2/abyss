@@ -6,6 +6,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Hologramm-Karte, eine auswählbare Fläche, deren Inhalt der Aufrufer zeichnet.
  *
+ * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
+ * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls} für das
  * Auslösen.
  */
@@ -74,6 +77,12 @@ final class HologramCard {
     private final Controls controls;
     private final ControlShapes shapes;
 
+    /**
+     * Erzeugt den Kartenzeichner.
+     *
+     * @param gui Oberfläche mit Zielbild, Zeit und Fokusabfrage
+     * @param controls gemeinsamer Bildzustand, über den die Karte auslöst
+     */
     HologramCard(Gui gui, Controls controls) {
         this.gui = gui;
         this.controls = controls;
@@ -84,6 +93,18 @@ final class HologramCard {
         return gui.frame();
     }
 
+    /**
+     * Zeichnet eine Hologramm-Karte und wertet sie aus; siehe {@link Gui#card}.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param accent Rahmenfarbe (ARGB)
+     * @param enabled auslösbar
+     * @return {@code true}, wenn die Karte in diesem Bild ausgelöst wurde
+     */
     boolean card(String id, int x, int y, int w, int h, int accent, boolean enabled) {
         boolean hit = controls.activated(id, x, y, w, h, enabled);
         boolean focused = gui.focused(id);
@@ -117,6 +138,12 @@ final class HologramCard {
         return hit;
     }
 
+    /**
+     * Liefert die Schenkellänge der Eckwinkel; mit Fokus pulsiert sie um bis zu zwei Pixel.
+     *
+     * @param focused ob die Karte den Fokus hat
+     * @return Länge in Oberflächenpixeln
+     */
     private int bracketArm(boolean focused) {
         return CARD_BRACKET_ARM_UI_PX
                 + (focused
@@ -129,6 +156,15 @@ final class HologramCard {
                         : 0);
     }
 
+    /**
+     * Zeichnet den schrägen Lichtstreifen, der über eine fokussierte Karte wandert.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param accent Farbe des Streifens (ARGB)
+     */
     private void drawSweep(int x, int y, int w, int h, int accent) {
         int sweep = (int) ((gui.time() * CARD_SWEEP_UI_PX_PER_SECOND) % (w + h)) - h;
         for (int i = 0; i < h - 2; i++) {
