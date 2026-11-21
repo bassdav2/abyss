@@ -15,6 +15,16 @@ record Stamp(String[] rows, StampLegend legend, double pivotX, double pivotY) {
     /** Abtastpunkt in der Mitte eines Zielpixels, Anteil einer Pixelkante. */
     private static final double PIXEL_CENTER = .5;
 
+    /**
+     * Stempelt die Bitmap gedreht um ihren Drehpunkt (inverse Abbildung, lückenlos): jedes
+     * Zielpixel im Umkreis der Bitmap wird zurückgedreht und in der Bitmap nachgeschlagen.
+     *
+     * @param painter Leinwand, auf die gestempelt wird
+     * @param x Zielposition des Drehpunkts, Spalte in Pixeln
+     * @param y Zielposition des Drehpunkts, Zeile in Pixeln
+     * @param angle Drehung in Radiant
+     * @param flip horizontal gespiegelt; alle Aufrufer der Produktion übergeben {@code false}
+     */
     void paint(Painter painter, double x, double y, double angle, boolean flip) {
         int h = rows.length, w = 0;
         for (String row : rows) w = Math.max(w, row.length());
@@ -33,6 +43,14 @@ record Stamp(String[] rows, StampLegend legend, double pivotX, double pivotY) {
             }
     }
 
+    /**
+     * Stempelt die Bitmap ungedreht mit ihrer linken oberen Ecke an die Zielposition; der Drehpunkt
+     * bleibt unbeachtet.
+     *
+     * @param painter Leinwand, auf die gestempelt wird
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     */
     void paintUpright(Painter painter, int x, int y) {
         for (int yy = 0; yy < rows.length; yy++)
             for (int xx = 0; xx < rows[yy].length(); xx++) {
