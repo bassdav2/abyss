@@ -8,6 +8,9 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
  */
 final class LightFlash extends TimedEffect {
+    /** Höchstzahl gleichzeitig lebender Blitzlichter; das älteste weicht dem neuen. */
+    static final int MAX_COUNT = 40;
+
     final double x, y, radius;
     final int color;
     final double intensity;

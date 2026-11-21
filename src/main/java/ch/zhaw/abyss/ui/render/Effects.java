@@ -45,7 +45,7 @@ public final class Effects {
     private final EffectList<FloatingText> texts = new EffectList<>(FloatingText.MAX_COUNT);
     private final EffectList<AfterImage> ghosts = new EffectList<>(Integer.MAX_VALUE);
     private final EffectList<ExplosionEffect> blasts = new EffectList<>(ExplosionEffect.MAX_COUNT);
-    private final EffectList<LightFlash> flashes = new EffectList<>(40);
+    private final EffectList<LightFlash> flashes = new EffectList<>(LightFlash.MAX_COUNT);
     private final EffectList<Decal> decals = new EffectList<>(31);
     private final Random random = new Random(4711);
     private final ParticleSystem particles = new ParticleSystem(random, this);
