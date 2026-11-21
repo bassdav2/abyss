@@ -9,12 +9,21 @@ import java.util.List;
  * der die Stimme einsetzt; so baut sich jedes Stück mit dem Kampfgeschehen auf.
  */
 final class Part {
+    /** Vorgabepegel einer Stimme. */
+    private static final double DEFAULT_GAIN = .6;
+
+    /** Sechzehntel je Schlag. */
+    private static final int SIXTEENTHS_PER_BEAT = 4;
+
+    /** Abstand in Sechzehnteln, bis zu dem eine Note noch auf dem Raster liegt. */
+    private static final double GRID_TOLERANCE = 1e-6;
+
     final String name;
     final Patch patch;
     final DrumVoice.Kind drum;
     private final double barBeats;
     private final List<Note> notes = new ArrayList<>();
-    double tune = 1, layer, gain = .6, pan, delay, reverb, duck;
+    double tune = 1, layer, gain = DEFAULT_GAIN, pan, delay, reverb, duck;
     boolean sidechain;
 
     Part(String name, Patch patch, DrumVoice.Kind drum, double barBeats) {
@@ -85,9 +94,9 @@ final class Part {
         return notes.stream()
                 .map(
                         note -> {
-                            double sixteenth = note.beat() * 4;
+                            double sixteenth = note.beat() * SIXTEENTHS_PER_BEAT;
                             boolean offbeat =
-                                    Math.abs(sixteenth - Math.rint(sixteenth)) < 1e-6
+                                    Math.abs(sixteenth - Math.rint(sixteenth)) < GRID_TOLERANCE
                                             && Math.floorMod((long) Math.rint(sixteenth), 2) == 1;
                             return swing > 0 && offbeat ? note.shifted(swing) : note;
                         })
