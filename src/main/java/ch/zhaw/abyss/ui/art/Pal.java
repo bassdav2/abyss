@@ -1,10 +1,13 @@
 package ch.zhaw.abyss.ui.art;
 
 /**
- * Gemeinsame Tiefsee-Palette und Farbmathematik. Alle Pixelgrafiken und die Oberfläche verwenden
- * diese Farbrampen, damit Figuren, Räume und Effekte zusammenpassen.
+ * Gemeinsame Tiefsee-Palette: benannte Farben, die alle Pixelgrafiken und die Oberfläche verwenden,
+ * damit Figuren, Räume und Effekte zusammenpassen.
  *
- * <p>Muster: Pure Fabrication (Farbtafel und Farbrechnung für alle Zeichner).
+ * <p>Nicht zuständig für die Farbrechnung ({@link ColorMath}); {@link #prism(double, double)},
+ * {@link #shade}, {@link #mix} und {@link #ramp} leiten dorthin weiter.
+ *
+ * <p>Muster: Pure Fabrication (Farbtafel für alle Zeichner), Mitspieler {@link ColorMath}.
  */
 public final class Pal {
     /** Vorgabesättigung der schillernden Farbe, Anteil 0 bis 1. */
