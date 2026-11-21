@@ -2,9 +2,10 @@ package ch.zhaw.abyss.ui.gui;
 
 /**
  * Sammelt Maus- und Tastatureingaben zwischen zwei Bildern und übernimmt sie einmal pro Bild
- * (doppelter Puffer).
+ * (doppelter Puffer). Die gesammelten Ereignisse hält {@link PendingInput}.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui}.
+ * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui} und {@link
+ * PendingInput}.
  */
 final class GuiInput {
     /**
@@ -19,14 +20,11 @@ final class GuiInput {
      */
     private int mouseX = MOUSE_OUTSIDE_UI_PX, mouseY = MOUSE_OUTSIDE_UI_PX;
 
-    /**
-     * Seit dem letzten Bild gesammelte Ereignisse; {@code mouseDown} ist der aktuelle Zustand der
-     * linken Maustaste.
-     */
-    private boolean mouseMovedPending, mouseDown, clickPending, confirmPending, backspacePending;
+    /** Aktueller Zustand der linken Maustaste; wirkt sofort, ohne Puffer. */
+    private boolean mouseDown;
 
-    private Gui.Nav navPending;
-    private final StringBuilder typedPending = new StringBuilder();
+    /** Seit dem letzten Bild gesammelte Ereignisse. */
+    private final PendingInput pending = new PendingInput();
 
     /**
      * Ereignisse des laufenden Bildes; {@code navUsed} merkt, dass ein Element die Richtung schon
@@ -46,7 +44,7 @@ final class GuiInput {
      */
     void mouse(double x, double y) {
         int nx = (int) Math.floor(x), ny = (int) Math.floor(y);
-        if (nx != mouseX || ny != mouseY) mouseMovedPending = true;
+        if (nx != mouseX || ny != mouseY) pending.markMouseMoved();
         mouseX = nx;
         mouseY = ny;
     }
@@ -58,7 +56,7 @@ final class GuiInput {
      * @param down {@code true}, solange die Taste gedrückt ist
      */
     void mouseButton(boolean down) {
-        if (down && !mouseDown) clickPending = true;
+        if (down && !mouseDown) pending.markClick();
         mouseDown = down;
     }
 
@@ -68,17 +66,17 @@ final class GuiInput {
      * @param direction gedrückte Richtung
      */
     void nav(Gui.Nav direction) {
-        navPending = direction;
+        pending.nav(direction);
     }
 
     /** Merkt eine Bestätigung für das nächste Bild. */
     void confirm() {
-        confirmPending = true;
+        pending.confirm();
     }
 
     /** Merkt das Löschen eines Zeichens für das nächste Bild. */
     void backspace() {
-        backspacePending = true;
+        pending.backspace();
     }
 
     /**
@@ -87,7 +85,7 @@ final class GuiInput {
      * @param text getippte Zeichen; {@code null} wird ignoriert
      */
     void type(String text) {
-        if (text != null) typedPending.append(text);
+        pending.type(text);
     }
 
     /**
@@ -95,23 +93,18 @@ final class GuiInput {
      * eine Mausbewegung und der Zustand der Maustaste bleiben erhalten.
      */
     void clearPending() {
-        clickPending = false;
-        confirmPending = false;
-        navPending = null;
-        typedPending.setLength(0);
+        pending.clear();
     }
 
     /** Übernimmt die gesammelte Eingabe in das laufende Bild und leert den Puffer. */
     void begin() {
-        mouseMoved = mouseMovedPending;
-        click = clickPending;
-        confirm = confirmPending;
-        backspace = backspacePending;
-        nav = navPending;
-        typed = typedPending.toString();
-        mouseMovedPending = clickPending = confirmPending = backspacePending = false;
-        navPending = null;
-        typedPending.setLength(0);
+        mouseMoved = pending.mouseMoved();
+        click = pending.clicked();
+        confirm = pending.confirmed();
+        backspace = pending.backspaced();
+        nav = pending.navigation();
+        typed = pending.typed();
+        pending.reset();
         navUsed = false;
     }
 
