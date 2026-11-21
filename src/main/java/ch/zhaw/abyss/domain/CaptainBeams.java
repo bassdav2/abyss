@@ -51,17 +51,23 @@ final class CaptainBeams implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.8;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden; länger in der letzten Phase mit ihren zusätzlichen Lanzen. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_STRIKE_SECONDS : STRIKE_SECONDS;
     }
 
-    /** Zielstrahlen: Harpunen von der Decke auf die Stelle, an der die Figur gerade steht. */
+    /**
+     * Setzt die Lanzen: Startpunkte in einer Reihe unter der Decke, um die Figur zentriert und
+     * abwechselnd höher und tiefer, alle auf die Stelle gerichtet, an der die Figur jetzt steht,
+     * jede etwas später als die vorige.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -87,6 +93,7 @@ final class CaptainBeams implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
