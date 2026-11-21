@@ -9,6 +9,8 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class DroneArt {
@@ -53,8 +55,13 @@ final class DroneArt {
 
     private DroneArt() {}
 
-    // --- Wachdrohne: Kugel mit Rotor und Linse ---------------------------------------------------
-
+    /**
+     * Malt die Wachdrohne: Kugel mit Rotor und Linse.
+     *
+     * @param p Leinwand 32 x 30 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void drone(Painter p, Anim anim, int f) {
         int bob = anim == Anim.IDLE || anim == Anim.MOVE ? (f % 2) : 0;
         double cx = 16, cy = 17 + bob;
@@ -76,8 +83,13 @@ final class DroneArt {
         if (anim == Anim.HURT) p.light((int) cx - 2, (int) cy - 3, Pal.WHITE);
     }
 
-    // --- Suchlichtsonde: flache Scheibe mit grossem Scheinwerfer --------------------------------
-
+    /**
+     * Malt die Suchlichtsonde: flache Scheibe mit grossem Scheinwerfer.
+     *
+     * @param p Leinwand 34 x 30 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void seeker(Painter p, Anim anim, int f) {
         int bob = anim == Anim.IDLE || anim == Anim.MOVE ? (f % 2) : 0;
         double cx = 16, cy = 14 + bob;
@@ -111,8 +123,13 @@ final class DroneArt {
         if (anim == Anim.HURT) p.light((int) cx - 3, (int) cy - 2, Pal.WHITE);
     }
 
-    // --- Schmugglerdrohne: Rotoren, Frachtkiste, Goldlicht --------------------------------------
-
+    /**
+     * Malt die Schmugglerdrohne: Stahlkugel mit zwei Rotoren und einer Frachtkiste an Seilen.
+     *
+     * @param p Leinwand 38 x 34 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void smuggler(Painter p, Anim anim, int f) {
         int bob = f % 2;
         double cx = 19, cy = 12 + bob;
@@ -135,8 +152,13 @@ final class DroneArt {
         if (anim == Anim.HURT) p.light((int) cx - 3, (int) cy - 2, Pal.WHITE);
     }
 
-    // --- Kugelbombe ------------------------------------------------------------------------------
-
+    /**
+     * Malt die Kugelbombe: dunkle Kugel mit umlaufenden Leuchtbändern, die scharf blinkt.
+     *
+     * @param p Leinwand 26 x 24 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void bomber(Painter p, Anim anim, int f) {
         double cx = 13, cy = 13;
         p.sphere(cx, cy, 7.5, 7.5, EnemyRamps.DARK);
@@ -164,9 +186,13 @@ final class DroneArt {
                         p.light((int) cx + x, (int) cy + y, Pal.RED_3);
     }
 
-    // --- Nanodrohne: Kugel mit zwei Rotorblättern und rotem Auge
-    // ----------------------------------
-
+    /**
+     * Malt die Nanodrohne: Kugel mit zwei Rotorblättern und rotem Auge.
+     *
+     * @param p Leinwand 20 x 18 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void nanodrone(Painter p, Anim anim, int f) {
         int bob = anim == Anim.IDLE || anim == Anim.MOVE ? f % 2 : 0;
         double cx = 10, cy = 10 + bob;
