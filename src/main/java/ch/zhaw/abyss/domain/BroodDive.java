@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Sturz der Brutmutter: fliegt beim Ausholen über den Punkt, an dem die Figur stand, stürzt
+ * Sturz der Brutmutter: steigt beim Ausholen über den Punkt, an dem die Figur stand, stürzt
  * senkrecht herab und schlägt mit Druckwellen nach beiden Seiten auf dem Boden auf. Wer beim
  * Aufschlag in der Sturzzone steht, wird getroffen.
  *
@@ -43,26 +43,34 @@ final class BroodDive implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.8;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Einschlagsäule über dem gemerkten Ziel, so breit wie die Sturzzone. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(Telegraph.Shape.COLUMN, enemy.targetX, 0, IMPACT_RADIUS, 0);
     }
 
+    /** Steigt über das gemerkte Ziel bis knapp unter den oberen Raumrand, statt zu ruhen. */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         Steering.flyTo(enemy, enemy.targetX, enemy.height + ASCENT_TOP_MARGIN, ASCENT_SPEED);
     }
 
+    /** Längste Angriffsdauer in Sekunden; der Aufschlag beendet den Angriff früher. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Versetzt die Brutmutter genau über das gemerkte Ziel, auch wenn der Aufstieg es noch nicht
+     * erreicht hat, und lässt sie senkrecht fallen.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         enemy.x = enemy.targetX;
@@ -70,6 +78,12 @@ final class BroodDive implements BossAttack {
         enemy.vy = DIVE_SPEED;
     }
 
+    /**
+     * Hält das Falltempo, bis die Brutmutter den Boden erreicht. Dann in dieser Folge: anhalten,
+     * Druckwellen nach beiden Seiten (zwei Kennungen), {@code SLAM} melden, die Figur treffen, wenn
+     * sie waagrecht in der Sturzzone ist (ohne Höhenprüfung), Angriff beenden. {@code clockBefore}
+     * bleibt ungenutzt.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -84,11 +98,13 @@ final class BroodDive implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Sinkt an Ort und Stelle zum Boden, statt zur Schwebehöhe zurückzukehren. */
     @Override
     public void recover(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         BroodBrain.sinkToFloor(enemy);
