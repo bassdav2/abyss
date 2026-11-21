@@ -9,9 +9,24 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link BroodBrain}.
  */
 final class BroodSpit implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .7;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .25;
+
+    /** Salven in der ersten Phase ({@value}). */
+    private static final int OPENING_VOLLEY_COUNT = 1;
+
+    /** Salven ab der mittleren Phase ({@value}). */
+    private static final int LATER_VOLLEY_COUNT = 2;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .8;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .7;
+        return WINDUP_SECONDS;
     }
 
     @Override
@@ -21,16 +36,19 @@ final class BroodSpit implements BossAttack {
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .25;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        BroodBrain.spit(enemy, run, enemy.phase >= 1 ? 2 : 1);
+        BroodBrain.spit(
+                enemy,
+                run,
+                enemy.phase >= BossBrain.MIDDLE_PHASE ? LATER_VOLLEY_COUNT : OPENING_VOLLEY_COUNT);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .8;
+        return RECOVER_SECONDS;
     }
 }
