@@ -48,11 +48,13 @@ final class CaptainHarpoon implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .9;
 
+    /** Ausholzeit in Sekunden; kürzer ab dem ersten Phasenwechsel. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return enemy.enraged ? ENRAGED_WINDUP_SECONDS : WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündung zur Stelle, an der die Figur beim Ausholen stand. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -63,11 +65,16 @@ final class CaptainHarpoon implements BossAttack {
                 enemy.targetY);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Feuert den Fächer auf das beim Ausholen gemerkte Ziel, die Harpunen gleichmässig um die
+     * Ziellinie verteilt, und meldet {@code HARPOON}. Verbraucht je Harpune eine Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         double y = enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE;
@@ -89,6 +96,7 @@ final class CaptainHarpoon implements BossAttack {
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, enemy.x, y));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
