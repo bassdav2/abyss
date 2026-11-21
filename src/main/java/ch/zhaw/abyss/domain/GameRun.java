@@ -14,13 +14,13 @@ import java.util.Set;
  * Verhaltensstrategien der {@link EnemyKind}.
  */
 public final class GameRun {
-    /** Breite eines Bildschirms in Welteinheiten. */
+    /** Breite eines Bildschirms in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
     public static final double VIEW_WIDTH = WorldGeometry.VIEW_WIDTH;
 
-    /** Höhe eines Raums in Welteinheiten. */
+    /** Höhe eines Raums in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
     public static final double HEIGHT = WorldGeometry.HEIGHT;
 
-    /** Fusshöhe des Bodens. */
+    /** Fusshöhe des Bodens. Leitet weiter an {@link WorldGeometry}. */
     public static final double FLOOR = WorldGeometry.FLOOR;
 
     /** Sprunggeschwindigkeit der spielenden Figur. */
@@ -644,13 +644,15 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link EnemyScaling#hordeCap()}.
+     *
      * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
      */
     public int hordeCap() {
         return scaling.hordeCap();
     }
 
-    /** Absolute Obergrenze gleichzeitig lebender Gegner. */
+    /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
     public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
 
     /** Lässt Schwarmgegner im Takt aus Schotts und Lüftungen nachströmen. */
@@ -728,6 +730,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
+     *
      * @return Höchstzahl lebender Milben je Brutnest
      */
     int hiveBrood() {
@@ -1119,6 +1123,11 @@ public final class GameRun {
         hazards.add(hazard);
     }
 
+    /**
+     * Meldet ein Ereignis; einziger Eingang in das {@link EventLog}.
+     *
+     * @param event Ereignis
+     */
     void emit(GameEvent event) {
         eventLog.add(event);
     }
@@ -1143,14 +1152,32 @@ public final class GameRun {
         return nextId++;
     }
 
+    /**
+     * Leitet weiter an {@link EnemyScaling#enemyHealth()}.
+     *
+     * @return Faktor auf das Leben der Gegnerart
+     */
     double enemyHealth() {
         return scaling.enemyHealth();
     }
 
+    /**
+     * Leitet weiter an {@link EnemyScaling#enemyDamage()}.
+     *
+     * @return Faktor auf jeden Grundschaden eines Gegners
+     */
     double enemyDamage() {
         return scaling.enemyDamage();
     }
 
+    /**
+     * Leitet weiter an {@link WorldGeometry#clamp(double, double, double)}.
+     *
+     * @param value Wert
+     * @param min untere Grenze
+     * @param max obere Grenze
+     * @return begrenzter Wert
+     */
     static double clamp(double value, double min, double max) {
         return WorldGeometry.clamp(value, min, max);
     }
