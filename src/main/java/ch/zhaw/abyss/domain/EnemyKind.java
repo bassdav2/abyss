@@ -79,6 +79,15 @@ public enum EnemyKind {
     /** Panzerfaktor einer Art ohne Panzerung ({@value}; 1 = unverändert). */
     private static final double UNARMORED = 1;
 
+    /** Dauer des Auftritts eines Schwarmgegners in Sekunden ({@value}). */
+    private static final double SWARM_SPAWN_SECONDS = .3;
+
+    /** Dauer des Auftritts eines Bruteis in Sekunden ({@value}); an ihrem Ende schlüpft es. */
+    private static final double EGG_SPAWN_SECONDS = 3.2;
+
+    /** Dauer des Auftritts aller übrigen Arten in Sekunden ({@value}). */
+    private static final double SPAWN_SECONDS = .55;
+
     final double health, width, height, speed;
     private final String title;
     private final int threat, minSector, salvage;
@@ -149,7 +158,7 @@ public enum EnemyKind {
      * @return Dauer des Auftritts in Sekunden, bevor ein Gegner der Art handelt
      */
     double spawnSeconds() {
-        return swarm() ? .3 : this == EGG ? 3.2 : .55;
+        return swarm() ? SWARM_SPAWN_SECONDS : this == EGG ? EGG_SPAWN_SECONDS : SPAWN_SECONDS;
     }
 
     /**
