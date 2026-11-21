@@ -87,7 +87,7 @@ public final class EnemyArt {
             case HIVE -> new Entry(centered(40, 40, 38), BroodArt::hive);
             case EGG -> new Entry(centered(18, 20, 18), BroodArt::egg);
             case WARDEN -> new Entry(new SpriteSpec(90, 70, 42, 65), WardenArt::draw);
-            case REACTOR -> new Entry(new SpriteSpec(96, 78, 48, 75), BossArt::reactor);
+            case REACTOR -> new Entry(new SpriteSpec(96, 78, 48, 75), ReactorArt::draw);
             case BROOD -> new Entry(new SpriteSpec(110, 84, 52, 66), BossArt::brood);
             case CAPTAIN -> new Entry(new SpriteSpec(76, 70, 36, 65), BossArt::captain);
             case EMPRESS -> new Entry(new SpriteSpec(96, 100, 48, 80), BossArt::empress);
