@@ -18,11 +18,28 @@ public final class Fixture {
         /** Dampfdüse im Boden, schleudert die Figur hoch hinauf. */
         VENT_PAD("Dampfdüse", 64, null),
         /** Turbinenwind, der in Abständen alles in eine Richtung drückt. */
-        FAN("Turbinenwind", 560, new Cycle(FAN_CYCLE, 3, 4, FAN_CYCLE)),
+        FAN(
+                "Turbinenwind",
+                560,
+                new Cycle(FAN_CYCLE, FAN_WARNING_AT_SECONDS, FAN_ACTIVE_AT_SECONDS, FAN_CYCLE)),
         /** Hydraulikpresse, die periodisch auf den Boden stampft. */
-        PRESS("Hydraulikpresse", 96, new Cycle(PRESS_CYCLE, 2.5, 3.3, 3.55)),
+        PRESS(
+                "Hydraulikpresse",
+                96,
+                new Cycle(
+                        PRESS_CYCLE,
+                        PRESS_WARNING_AT_SECONDS,
+                        PRESS_STRIKE_AT_SECONDS,
+                        PRESS_STRIKE_UNTIL_SECONDS)),
         /** Senkrechtes Lasergitter mit Takt. */
-        LASER("Lasergitter", 18, new Cycle(LASER_CYCLE, 2, 2.6, LASER_CYCLE)),
+        LASER(
+                "Lasergitter",
+                18,
+                new Cycle(
+                        LASER_CYCLE,
+                        LASER_WARNING_AT_SECONDS,
+                        LASER_ACTIVE_AT_SECONDS,
+                        LASER_CYCLE)),
         /** Notschalter, der einen Effekt der Sektion auslöst. */
         CONSOLE("Notschalter", 60, null);
 
@@ -84,6 +101,51 @@ public final class Fixture {
 
     /** Abklingzeit eines Notschalters in Sekunden. */
     static final double CONSOLE_COOLDOWN = 14;
+
+    /** Beginn der Warnung des Windes im Takt in Sekunden. */
+    private static final int FAN_WARNING_AT_SECONDS = 3;
+
+    /** Beginn der Wirkung des Windes im Takt in Sekunden; er wirkt bis zum Taktende. */
+    private static final int FAN_ACTIVE_AT_SECONDS = 4;
+
+    /** Beginn der Warnung der Presse im Takt in Sekunden. */
+    private static final double PRESS_WARNING_AT_SECONDS = 2.5;
+
+    /** Beginn des Schlags der Presse im Takt in Sekunden. */
+    private static final double PRESS_STRIKE_AT_SECONDS = 3.3;
+
+    /** Ende des Schlags der Presse im Takt in Sekunden; der Stempel ist dann unten. */
+    private static final double PRESS_STRIKE_UNTIL_SECONDS = 3.55;
+
+    /** Dauer, in der der Stempel herunterfährt, in Sekunden (eigener Wert, nicht abgeleitet). */
+    private static final double PRESS_STRIKE_SECONDS = .25;
+
+    /** Zeitpunkt im Takt, ab dem sich der Stempel wieder hebt, in Sekunden. */
+    private static final double PRESS_LIFT_AT_SECONDS = 3.9;
+
+    /** Dauer, in der sich der Stempel ganz hebt, in Sekunden. */
+    private static final double PRESS_LIFT_SECONDS = .5;
+
+    /** Beginn der Warnung des Lasers im Takt in Sekunden. */
+    private static final int LASER_WARNING_AT_SECONDS = 2;
+
+    /** Beginn der Wirkung des Lasers im Takt in Sekunden; er wirkt bis zum Taktende. */
+    private static final double LASER_ACTIVE_AT_SECONDS = 2.6;
+
+    /** Millisekunden je Sekunde; der Takt rechnet in ganzen Millisekunden. */
+    private static final int MILLISECONDS_PER_SECOND = 1000;
+
+    /** {@link #MILLISECONDS_PER_SECOND} als Gleitkommazahl für die Rückrechnung in Sekunden. */
+    private static final double MILLISECONDS_PER_SECOND_D = MILLISECONDS_PER_SECOND;
+
+    /** Höhe der Trefferzone der Presse über dem Boden in Welteinheiten. */
+    private static final int PRESS_ZONE_HEIGHT = 170;
+
+    /** Oberkante der Trefferzone des Lasers in Welteinheiten von oben. */
+    private static final int LASER_ZONE_TOP = 60;
+
+    /** Höhe der Trefferzone am Boden für die übrigen Arten in Welteinheiten. */
+    private static final int FLOOR_ZONE_HEIGHT = 40;
 
     private final Kind kind;
     private final double x;
@@ -154,7 +216,10 @@ public final class Fixture {
     public double phase() {
         var cycle = kind.cycle();
         if (cycle == null) return time;
-        return Math.floorMod((long) (time * 1000), (long) (cycle.length() * 1000)) / 1000.0;
+        return Math.floorMod(
+                        (long) (time * MILLISECONDS_PER_SECOND),
+                        (long) (cycle.length() * MILLISECONDS_PER_SECOND))
+                / MILLISECONDS_PER_SECOND_D;
     }
 
     /**
@@ -186,10 +251,11 @@ public final class Fixture {
      */
     public double pressHeight() {
         double t = phase();
-        if (t < 3.3) return 1;
-        if (t < 3.55) return 1 - (t - 3.3) / .25;
-        if (t < 3.9) return 0;
-        return Math.min(1, (t - 3.9) / .5);
+        if (t < PRESS_STRIKE_AT_SECONDS) return 1;
+        if (t < PRESS_STRIKE_UNTIL_SECONDS)
+            return 1 - (t - PRESS_STRIKE_AT_SECONDS) / PRESS_STRIKE_SECONDS;
+        if (t < PRESS_LIFT_AT_SECONDS) return 0;
+        return Math.min(1, (t - PRESS_LIFT_AT_SECONDS) / PRESS_LIFT_SECONDS);
     }
 
     /**
@@ -211,9 +277,24 @@ public final class Fixture {
      */
     Bounds strikeZone() {
         return switch (kind) {
-            case PRESS -> new Bounds(x - width() / 2, GameRun.FLOOR - 170, width(), 170);
-            case LASER -> new Bounds(x - width() / 2, 60, width(), GameRun.FLOOR - 60);
-            default -> new Bounds(x - width() / 2, GameRun.FLOOR - 40, width(), 40);
+            case PRESS ->
+                    new Bounds(
+                            x - width() / 2,
+                            GameRun.FLOOR - PRESS_ZONE_HEIGHT,
+                            width(),
+                            PRESS_ZONE_HEIGHT);
+            case LASER ->
+                    new Bounds(
+                            x - width() / 2,
+                            LASER_ZONE_TOP,
+                            width(),
+                            GameRun.FLOOR - LASER_ZONE_TOP);
+            default ->
+                    new Bounds(
+                            x - width() / 2,
+                            GameRun.FLOOR - FLOOR_ZONE_HEIGHT,
+                            width(),
+                            FLOOR_ZONE_HEIGHT);
         };
     }
 
