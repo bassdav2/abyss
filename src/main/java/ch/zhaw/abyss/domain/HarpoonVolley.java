@@ -58,9 +58,12 @@ final class HarpoonVolley {
     }
 
     /**
-     * Feuert die Salve des laufenden Fernschlags.
+     * Feuert die Salve des laufenden Fernschlags: bestimmt Abschusspunkt, Zielwinkel und Zahl der
+     * Geschosse und übergibt bei der Plasmawaffe an {@link PlasmaVolley}; sonst feuert sie Harpunen
+     * als Fächer, setzt den Vorstoss der Figur und meldet den Schuss. Verbraucht je Geschoss eine
+     * Kennung.
      *
-     * @param swing laufender Schlag
+     * @param swing laufender Schlag; liefert Schaden, Rückstoss und Vorstoss
      */
     void fire(Swing swing) {
         var p = run.player;
@@ -100,7 +103,9 @@ final class HarpoonVolley {
     /**
      * Zielhilfe für Fernwaffen: neigt den Schuss bis 35 Grad zum nächsten Gegner in Blickrichtung.
      *
-     * @return vertikaler Winkel in Radiant, positiv nach unten
+     * @param originX x-Lage des Abschusspunkts in Welteinheiten
+     * @param originY y-Lage des Abschusspunkts in Welteinheiten
+     * @return vertikaler Winkel in Radiant, positiv nach unten; 0 ohne Ziel
      */
     private double aimAssist(double originX, double originY) {
         var p = run.player;
