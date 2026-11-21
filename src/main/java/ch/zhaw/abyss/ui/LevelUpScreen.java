@@ -1,7 +1,11 @@
 package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BAR;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.H;
+import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
 import ch.zhaw.abyss.ui.art.Pal;
@@ -15,6 +19,24 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * Musters State; Mitspieler {@link OfferCards}.
  */
 final class LevelUpScreen {
+    /** Zahl offener Levelaufstiege, bei der keine weiteren mehr folgen: {@value}. */
+    private static final int SINGLE_PENDING_CHOICE = 1;
+
+    /** Oberkante der Karten in Oberflächenpixeln: {@value}. */
+    private static final int CARDS_Y_UI_PX = 76;
+
+    /** Abstand der Levelanzeige von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int LEVEL_TEXT_TOP_UI_PX = 16;
+
+    /** Vergrösserung der Levelanzeige: {@value}. */
+    private static final int LEVEL_TEXT_SCALE = 2;
+
+    /** Linke Kante der Statuszeile in der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int STATUS_TEXT_X_UI_PX = 160;
+
+    /** Abstand der Statuszeile von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int STATUS_TEXT_TOP_UI_PX = 20;
+
     private final Navigator nav;
     private final OfferCards cards;
 
@@ -29,19 +51,24 @@ final class LevelUpScreen {
         int shown = p.level() - run.pendingLevelUps() + 1;
         g.header(
                 "LEVEL " + shown,
-                run.pendingLevelUps() > 1
+                run.pendingLevelUps() > SINGLE_PENDING_CHOICE
                         ? "WÄHLE · NOCH " + (run.pendingLevelUps() - 1) + " WEITERE"
                         : "WÄHLE EIN UPGRADE",
                 Tone.VIOLET);
-        cards.cards(g, run.levelOffers(), 76);
+        cards.cards(g, run.levelOffers(), CARDS_Y_UI_PX);
         g.prefer("offer.0");
         var f = g.frame();
-        f.fill(0, FOOT, W, H - FOOT, 0xF0070B10);
-        f.fill(0, FOOT, W, 2, 0xFF2A3440);
-        g.big(16, FOOT + 16, "LEVEL " + p.level(), Pal.VIOLET_4, 2);
+        f.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
+        f.fill(0, FOOT, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        g.big(
+                MARGIN_UI_PX,
+                FOOT + LEVEL_TEXT_TOP_UI_PX,
+                "LEVEL " + p.level(),
+                Pal.VIOLET_4,
+                LEVEL_TEXT_SCALE);
         g.text(
-                160,
-                FOOT + 20,
+                STATUS_TEXT_X_UI_PX,
+                FOOT + STATUS_TEXT_TOP_UI_PX,
                 "UPGRADES "
                         + p.items().values().stream().mapToInt(Integer::intValue).sum()
                         + "   ·   LEBEN "
