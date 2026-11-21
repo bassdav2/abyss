@@ -24,21 +24,28 @@ final class BroodSpit implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .8;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Körpermitte zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return BroodBrain.aimTelegraph(enemy);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Spuckt die Säurefontäne auf das gemerkte Ziel ({@link BroodBrain#spit}): je Salve drei
+     * Klumpen und drei Kennungen, am Ende einmal {@code SHOT}.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         BroodBrain.spit(
@@ -47,6 +54,7 @@ final class BroodSpit implements BossAttack {
                 enemy.phase >= BossBrain.MIDDLE_PHASE ? LATER_VOLLEY_COUNT : OPENING_VOLLEY_COUNT);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
