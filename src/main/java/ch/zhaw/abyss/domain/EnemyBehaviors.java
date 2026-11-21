@@ -10,7 +10,7 @@ package ch.zhaw.abyss.domain;
 final class EnemyBehaviors {
     static final EnemyBehavior SCUTTLER = new ScuttlerBrain();
     static final EnemyBehavior DRONE = new DroneBrain();
-    static final EnemyBehavior SENTINEL = new Behaviors.Sentinel();
+    static final EnemyBehavior SENTINEL = new SentinelBrain();
     static final EnemyBehavior BOMBER = new Behaviors.Bomber();
     static final EnemyBehavior WELDER = new Behaviors.Welder();
     static final EnemyBehavior TURRET = new Behaviors.Turret();
