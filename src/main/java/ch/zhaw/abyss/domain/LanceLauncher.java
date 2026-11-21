@@ -31,27 +31,28 @@ final class LanceLauncher {
     }
 
     /** Lässt Warnlinien ablaufen und feuert fällige Lanzen ab. */
-    void update(double dt) {
+    void update(double seconds) {
         for (int i = 0; i < run.lances.size(); i++) {
-            var l = run.lances.get(i);
-            l.delay -= dt;
-            if (l.delay > 0) continue;
-            double vx = Math.cos(l.angle) * l.speed, vy = Math.sin(l.angle) * l.speed;
+            var lance = run.lances.get(i);
+            lance.delay -= seconds;
+            if (lance.delay > 0) continue;
+            double vx = Math.cos(lance.angle) * lance.speed,
+                    vy = Math.sin(lance.angle) * lance.speed;
             var shot =
                     run.shoot(
                             Projectile.Kind.LANCE,
                             false,
-                            l.x,
-                            l.y,
+                            lance.x,
+                            lance.y,
                             vx,
                             vy,
-                            l.damage,
+                            lance.damage,
                             SHOT_RADIUS,
                             SHOT_LIFE_SECONDS);
-            shot.style = l.style;
-            shot.hue = l.hue;
+            shot.style = lance.style;
+            shot.hue = lance.hue;
         }
-        if (run.lances.removeIf(l -> l.delay <= 0))
+        if (run.lances.removeIf(lance -> lance.delay <= 0))
             run.emit(GameEvent.at(GameEvent.Type.SHOT, run.player.x, run.player.centerY()));
     }
 }
