@@ -66,6 +66,11 @@ final class EmpressDash implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.2;
 
+    /**
+     * Legt schon bei der Wahl die Sturzbahn fest: den Startplatz an der Wand, die der Figur
+     * gegenüberliegt ({@code homeX}), und die Höhe der Figur in diesem Augenblick, begrenzt auf den
+     * Bereich der Sturzbahn ({@code targetY}). Die Vorwarnung liest beides gleich danach.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -77,11 +82,13 @@ final class EmpressDash implements BossAttack {
                         GameRun.FLOOR - LOWEST_PATH_HEIGHT);
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl auf der Höhe der Sturzbahn vom Startplatz bis vor die andere Wand. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -92,22 +99,31 @@ final class EmpressDash implements BossAttack {
                 enemy.targetY);
     }
 
+    /** Fliegt zum Startplatz auf die Höhe der Sturzbahn. */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         Steering.flyTo(enemy, enemy.homeX, enemy.targetY + enemy.height / 2, APPROACH_SPEED);
     }
 
+    /** Angriffsdauer in Sekunden; der Sturz endet früher, sobald er die Wand erreicht. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Richtet den Blick zur anderen Wand und stoppt die senkrechte Bewegung. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         enemy.facing = enemy.homeX < run.layout().width() / 2 ? 1 : -1;
         enemy.vy = 0;
     }
 
+    /**
+     * Stürzt mit festem Tempo in Blickrichtung und hält dabei die Höhe der Sturzbahn. Die Berührung
+     * schadet höchstens einmal je Angriff; im Funkentakt bleibt ein Funke zurück; nach der
+     * Mindestdauer beendet die Wand den Angriff vorzeitig. Die Folge der Anweisungen ist bindend:
+     * Die Berührung kann über die Abwehr der Figur auf die Kaiserin zurückwirken.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -119,7 +135,10 @@ final class EmpressDash implements BossAttack {
         if (Steering.atWall(enemy, run) && enemy.clock > MIN_DASH_SECONDS) enemy.stateTime = 0;
     }
 
-    /** Lichtsturz: hinter der Kaiserin bleibt eine Spur langsam fallender Funken. */
+    /**
+     * Lässt an der Stelle der Kaiserin einen Funken zurück, der langsam fällt; sein Farbton folgt
+     * der Uhr des Angriffs. Verbraucht eine Kennung.
+     */
     private static void trail(Enemy enemy, GameRun run) {
         var spark =
                 run.shoot(
@@ -136,12 +155,14 @@ final class EmpressDash implements BossAttack {
         spark.hue = (enemy.clock * SPARK_HUE_TURNS_PER_SECOND) % 1;
     }
 
+    /** Hält die Kaiserin am Ende des Sturzes an. */
     @Override
     public void end(Enemy enemy, GameRun run) {
         enemy.vx = 0;
         enemy.vy = 0;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
