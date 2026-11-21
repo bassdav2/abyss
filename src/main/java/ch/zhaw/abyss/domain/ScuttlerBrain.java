@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Vierbeiniger Schrottläufer: Ansturm aus kurzer Distanz, springt Stegen hinterher.
+ * Verhalten des Schrottläufers, eines vierbeinigen Bodengegners: rückt heran, springt der Figur auf
+ * Stege nach und stürmt aus kurzer Distanz mit einem Nahkampftreffer vor.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -53,15 +54,21 @@ final class ScuttlerBrain extends Brain {
     /** Schaden des Treffers vor dem Schadensfaktor des Tauchgangs ({@value}). */
     private static final int MELEE_DAMAGE = 10;
 
+    /**
+     * Rückt heran. Steht die Figur höher und nah genug, springt der Läufer ihr vom Boden aus nach;
+     * nur dann zieht der Schritt einen Zufallswert.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
+        // Bitgenau (V1): Der Zufallszug bleibt letzter Operand der Kette.
         if (enemy.grounded
                 && Steering.dy(enemy, run) < -HOP_HEIGHT_GAP
                 && Math.abs(Steering.dx(enemy, run)) < HOP_RANGE
                 && run.rng.nextDouble() < seconds * HOP_CHANCE_PER_SECOND) enemy.vy = -HOP_SPEED;
     }
 
+    /** Holt aus, sobald der Läufer am Boden steht und die Figur in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
@@ -69,11 +76,13 @@ final class ScuttlerBrain extends Brain {
                 && enemy.grounded;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenvorwarnung vom Läufer aus in Blickrichtung. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -84,11 +93,15 @@ final class ScuttlerBrain extends Brain {
                 enemy.y);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Stürmt jeden Schritt in Blickrichtung vor und prüft danach den einmaligen Nahkampftreffer.
+     */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         enemy.vx =
