@@ -12,31 +12,31 @@ final class SmugglerBrain extends Brain {
     static final double ESCAPE_TIME = 15;
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        double away = e.x >= run.player.x ? 1 : -1;
-        double min = RoomLayout.WALL + 80, max = run.layout().width() - RoomLayout.WALL - 80;
-        if (e.x < min + 60) away = 1;
-        if (e.x > max - 60) away = -1;
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        double away = enemy.x >= run.player.x ? 1 : -1;
+        double minX = RoomLayout.WALL + 80, maxX = run.layout().width() - RoomLayout.WALL - 80;
+        if (enemy.x < minX + 60) away = 1;
+        if (enemy.x > maxX - 60) away = -1;
         double targetX =
-                Math.abs(e.x - run.player.x) < 460
-                        ? e.x + away * 220
-                        : e.x + Math.sin(e.animationTime * 1.3) * 120;
-        double y = GameRun.FLOOR - 190 + Math.sin(e.animationTime * 3.1 + e.id) * 40;
-        Steering.flyTo(e, GameRun.clamp(targetX, min, max), y, Steering.speed(e));
-        e.facing = e.vx >= 0 ? 1 : -1;
-        if (e.animationTime > ESCAPE_TIME && !e.escaped) {
-            e.escaped = true;
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, 0, "ESCAPE"));
+                Math.abs(enemy.x - run.player.x) < 460
+                        ? enemy.x + away * 220
+                        : enemy.x + Math.sin(enemy.animationTime * 1.3) * 120;
+        double y = GameRun.FLOOR - 190 + Math.sin(enemy.animationTime * 3.1 + enemy.id) * 40;
+        Steering.flyTo(enemy, GameRun.clamp(targetX, minX, maxX), y, Steering.speed(enemy));
+        enemy.facing = enemy.vx >= 0 ? 1 : -1;
+        if (enemy.animationTime > ESCAPE_TIME && !enemy.escaped) {
+            enemy.escaped = true;
+            run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "ESCAPE"));
         }
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return false;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return 1;
     }
 }
