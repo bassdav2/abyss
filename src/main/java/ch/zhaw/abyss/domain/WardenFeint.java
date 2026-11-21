@@ -4,6 +4,9 @@ package ch.zhaw.abyss.domain;
  * Finte des Schottmeisters: Er stürmt los wie beim Ansturm, bremst nach der halben Strecke, dreht
  * sich zur Figur und stürmt schneller zurück. Wer zu früh ausweicht, läuft in den zweiten Ansturm.
  *
+ * <p>Die Stufe steht als Schrittmarke in {@code step}: ohne Marke stürmt er los, danach {@link
+ * WardenBrain#FEINT_BRAKING}, zuletzt {@link WardenBrain#FEINT_RETURNING}.
+ *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
@@ -30,21 +33,33 @@ final class WardenFeint implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 2.4;
 
+    /** Ausholzeit in Sekunden; dieselbe wie beim Ansturm. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WardenBrain.chargeWindupSeconds(enemy);
     }
 
+    /** Dieselbe Bodenlinie wie beim Ansturm: Die Vorwarnung verrät die Finte nicht. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return WardenBrain.chargeTelegraph(enemy, run);
     }
 
+    /** Längste Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Führt die Stufe aus, die in {@code step} steht. Ohne Marke: stürmen wie beim Ansturm, bis die
+     * Uhr die Dauer des ersten Ansturms überschreitet oder die Wand erreicht ist; dann bremsen, die
+     * Uhr zurücksetzen und {@code TELEGRAPH} melden. Gebremst: stehen, dann zur Figur drehen und
+     * den Treffermerker leeren, damit der Rücksturm erneut treffen kann. Jede andere Marke:
+     * zurückstürmen bis zur Wand, dort den Aufprall melden und den Angriff beenden. Der
+     * Nahkampftreffer steht jeweils vor der Wandprüfung, weil er sofort auf den Schottmeister
+     * zurückwirken kann.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -82,6 +97,7 @@ final class WardenFeint implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
