@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
+import static ch.zhaw.abyss.ui.render.HudMessages.BOSS_INTRO_SECONDS;
+import static ch.zhaw.abyss.ui.render.HudMessages.TOAST_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.render.HudRenderer.H;
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
 import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
@@ -27,7 +29,7 @@ final class MessageOverlay {
     }
 
     void drawMessagesOnly(Frame f) {
-        drawToasts(f, 46);
+        drawToasts(f, TOAST_TOP_UI_PX);
     }
 
     void drawMessagesCompact(Frame f) {
@@ -134,11 +136,12 @@ final class MessageOverlay {
     void drawBossIntro(Frame f) {
         if (messages.bossName() == null) return;
         double t = messages.bossTime();
-        double bars = Math.min(1, t * 3) * Math.min(1, (2.8 - t) * 3);
+        double bars = Math.min(1, t * 3) * Math.min(1, (BOSS_INTRO_SECONDS - t) * 3);
         int h = (int) Math.round(70 * bars);
         f.fill(0, 0, W, h, Pal.INK);
         f.fill(0, H - h, W, h, Pal.INK);
-        double a = Math.min(1, Math.max(0, (t - .3) * 3)) * Math.min(1, (2.8 - t) * 2);
+        double a =
+                Math.min(1, Math.max(0, (t - .3) * 3)) * Math.min(1, (BOSS_INTRO_SECONDS - t) * 2);
         if (a <= 0) return;
         String name = messages.bossName().toUpperCase();
         int scale = font.width(name, 6) > W - 60 ? 5 : 6;

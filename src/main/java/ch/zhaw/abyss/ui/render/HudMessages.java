@@ -15,9 +15,42 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Modell zu {@link HudRenderer}.
  */
 final class HudMessages {
+    /**
+     * Oberkante der ersten Kurzmeldung in Oberflächenpixeln, solange keine Raumkarte steht:
+     * {@value}.
+     */
+    static final int TOAST_TOP_UI_PX = 46;
+
+    /**
+     * Oberkante der ersten Kurzmeldung unter einer sichtbaren Raumkarte in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int TOAST_TOP_BELOW_CARD_UI_PX = 186;
+
+    /** Anzeigedauer einer Kurzmeldung in Sekunden: {@value}. */
+    private static final double TOAST_SECONDS = 2.6;
+
+    /** Höchstzahl gleichzeitig sichtbarer Kurzmeldungen; die älteste weicht: {@value}. */
+    private static final int MAX_TOASTS = 3;
+
+    /** Anzeigedauer der Raumkarte in Sekunden: {@value}. */
+    private static final double ROOM_CARD_SECONDS = 2.8;
+
+    /** Farbe der Raumkarte; ungenutzt, die Ansicht färbt die Karte selbst: {@value}. */
+    private static final int ROOM_CARD_COLOR = 0;
+
+    /** Dauer des Boss-Auftritts in Sekunden: {@value}. */
+    static final double BOSS_INTRO_SECONDS = 2.8;
+
+    /**
+     * Anteil des Wegs zur Zielhöhe, den die Kurzmeldungen je Sekunde gleiten (höchstens alles):
+     * {@value}.
+     */
+    private static final int TOAST_GLIDE_PER_SECOND = 10;
+
     private final List<HudMessage> toasts = new ArrayList<>();
     private HudMessage banner, card;
-    private double toastY = 46;
+    private double toastY = TOAST_TOP_UI_PX;
     private String bossName, bossSubtitle;
     private double bossTime;
 
@@ -28,8 +61,8 @@ final class HudMessages {
                 t.resetAge();
                 return;
             }
-        toasts.add(new HudMessage(text, "", color, 2.6));
-        if (toasts.size() > 3) toasts.removeFirst();
+        toasts.add(new HudMessage(text, "", color, TOAST_SECONDS));
+        if (toasts.size() > MAX_TOASTS) toasts.removeFirst();
     }
 
     void banner(String text, String sub, int color, double seconds) {
@@ -48,8 +81,8 @@ final class HudMessages {
                                 + " · "
                                 + String.format(
                                         "%02d/%d", room.depth() + 1, RoomGenerator.ROOM_COUNT),
-                        0,
-                        2.8);
+                        ROOM_CARD_COLOR,
+                        ROOM_CARD_SECONDS);
         var condition = room.condition();
         if (condition != RoomCondition.NONE)
             toast(
@@ -88,9 +121,10 @@ final class HudMessages {
         boolean cardShown = card != null && bossName == null;
         if (banner != null && !cardShown && banner.addAge(dt) > banner.max()) banner = null;
         if (card != null && card.addAge(dt) > card.max()) card = null;
-        if (bossName != null && (bossTime += dt) > 2.8) bossName = null;
-        double target = card != null && bossName == null ? 186 : 46;
-        toastY += (target - toastY) * Math.min(1, dt * 10);
+        if (bossName != null && (bossTime += dt) > BOSS_INTRO_SECONDS) bossName = null;
+        double target =
+                card != null && bossName == null ? TOAST_TOP_BELOW_CARD_UI_PX : TOAST_TOP_UI_PX;
+        toastY += (target - toastY) * Math.min(1, dt * TOAST_GLIDE_PER_SECOND);
     }
 
     List<HudMessage> toasts() {
