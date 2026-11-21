@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.ScreenChrome.BIG_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
@@ -12,6 +13,7 @@ import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.gui.UiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -21,6 +23,76 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
 final class CareerScreen {
+    /**
+     * Linke Kante der Seitenplatte und des Detailfelds einer Seite in Oberflächenpixeln: {@value}.
+     */
+    static final int PAGE_X_UI_PX = 8;
+
+    /** Oberkante der Seitenplatte unter den Reitern in Oberflächenpixeln: {@value}. */
+    static final int PAGE_Y_UI_PX = 108;
+
+    /** Breite der Seitenplatte und des Detailfelds einer Seite in Oberflächenpixeln: {@value}. */
+    static final int PAGE_WIDTH_UI_PX = 944;
+
+    /** Breite eines Reiters in Oberflächenpixeln: {@value}. */
+    private static final int TAB_WIDTH_UI_PX = 98;
+
+    /** Abstand zwischen zwei Reitern in Oberflächenpixeln: {@value}. */
+    private static final int TAB_GAP_UI_PX = 6;
+
+    /** Oberkante der Reiter in Oberflächenpixeln: {@value}. */
+    private static final int TAB_Y_UI_PX = 64;
+
+    /** Höhe eines Reiters und der Trennstriche in Oberflächenpixeln: {@value}. */
+    private static final int TAB_HEIGHT_UI_PX = 26;
+
+    /** Zahl der Kontobäume vor den Klassenbäumen: {@value}. */
+    private static final int ACCOUNT_TREE_COUNT = 3;
+
+    /** Breite eines Trennstrichs zwischen Reitergruppen in Oberflächenpixeln: {@value}. */
+    private static final int TAB_DIVIDER_WIDTH_UI_PX = 1;
+
+    /** Farbe der Trennstriche zwischen Reitergruppen (ARGB): {@value}. */
+    private static final int TAB_DIVIDER_COLOR = 0xFF3A4654;
+
+    /** Oberkante der Gruppenbeschriftungen KONTO und KLASSEN in Oberflächenpixeln: {@value}. */
+    private static final int GROUP_LABEL_Y_UI_PX = 94;
+
+    /** Linke Kante der Rangleiste in Oberflächenpixeln: {@value}. */
+    private static final int RANK_BAR_X_UI_PX = 420;
+
+    /** Breite der Rangleiste samt Rand in Oberflächenpixeln: {@value}. */
+    private static final int RANK_BAR_WIDTH_UI_PX = 320;
+
+    /** Abstand der Rangangabe links vor der Rangleiste in Oberflächenpixeln: {@value}. */
+    private static final int RANK_LABEL_LEFT_OF_BAR_UI_PX = 120;
+
+    /** Abstand der Rangangabe von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int RANK_LABEL_OFFSET_Y_UI_PX = 12;
+
+    /** Abstand der Rangleiste von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int RANK_BAR_OFFSET_Y_UI_PX = 16;
+
+    /** Höhe der Rangleiste samt Rand in Oberflächenpixeln: {@value}. */
+    private static final int RANK_BAR_HEIGHT_UI_PX = 10;
+
+    /**
+     * Abstand der Füllung der Rangleiste von der Oberkante der Fusszeile in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int RANK_FILL_OFFSET_Y_UI_PX = 17;
+
+    /** Summe der Ränder links und rechts der Rangleiste in Oberflächenpixeln: {@value}. */
+    private static final int RANK_BAR_BORDERS_UI_PX = 2;
+
+    /** Höhe der Füllung der Rangleiste in Oberflächenpixeln: {@value}. */
+    private static final int RANK_FILL_HEIGHT_UI_PX = 8;
+
+    /**
+     * Abstand der Erfahrungspunkte von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}.
+     */
+    private static final int XP_OFFSET_Y_UI_PX = 17;
+
     private final Navigator nav;
     private int careerTab;
     private final SkillTreePage treePage;
@@ -65,21 +137,26 @@ final class CareerScreen {
     }
 
     private void tabs(Gui g, Profile profile, SkillTree[] trees, Frame f) {
-        int tabW = 98, gap = 6;
+        int tabW = TAB_WIDTH_UI_PX, gap = TAB_GAP_UI_PX;
         int left = CX - ((trees.length + 1) * tabW + trees.length * gap) / 2;
         for (int i = 0; i <= trees.length; i++) {
             boolean weapons = i == trees.length;
             String label = weapons ? "WAFFEN" : trees[i].title().toUpperCase();
             boolean open = weapons || trees[i].open(profile);
             boolean active = i == careerTab;
-            if (i == 3 || i == trees.length)
-                f.fill(left + i * (tabW + gap) - gap / 2 - 1, 64, 1, 26, 0xFF3A4654);
+            if (i == ACCOUNT_TREE_COUNT || i == trees.length)
+                f.fill(
+                        left + i * (tabW + gap) - gap / 2 - 1,
+                        TAB_Y_UI_PX,
+                        TAB_DIVIDER_WIDTH_UI_PX,
+                        TAB_HEIGHT_UI_PX,
+                        TAB_DIVIDER_COLOR);
             if (g.button(
                     "ctab." + i,
                     left + i * (tabW + gap),
-                    64,
+                    TAB_Y_UI_PX,
                     tabW,
-                    26,
+                    TAB_HEIGHT_UI_PX,
                     open ? label : "× " + label,
                     active ? Tone.VIOLET : open ? Tone.STEEL : Tone.QUIET,
                     true)) {
@@ -87,21 +164,32 @@ final class CareerScreen {
                 treePage.clearSelection();
             }
         }
-        g.text(left, 94, "KONTO", Gui.DIM);
-        g.text(left + 3 * (tabW + gap), 94, "KLASSEN", Gui.DIM);
+        g.text(left, GROUP_LABEL_Y_UI_PX, "KONTO", Gui.DIM);
+        g.text(left + ACCOUNT_TREE_COUNT * (tabW + gap), GROUP_LABEL_Y_UI_PX, "KLASSEN", Gui.DIM);
     }
 
     private static void rankBar(Gui g, Career career, Frame f) {
         // Rangleiste in der Fusszeile
-        int barX = 420, barW = 320;
-        g.big(barX - 120, FOOT + 12, "RANG " + career.rank(), Pal.VIOLET_5, 2);
-        f.fill(barX, FOOT + 16, barW, 10, Pal.OUTLINE);
+        int barX = RANK_BAR_X_UI_PX, barW = RANK_BAR_WIDTH_UI_PX;
+        g.big(
+                barX - RANK_LABEL_LEFT_OF_BAR_UI_PX,
+                FOOT + RANK_LABEL_OFFSET_Y_UI_PX,
+                "RANG " + career.rank(),
+                Pal.VIOLET_5,
+                BIG_TEXT_SCALE);
+        f.fill(barX, FOOT + RANK_BAR_OFFSET_Y_UI_PX, barW, RANK_BAR_HEIGHT_UI_PX, Pal.OUTLINE);
         f.fill(
                 barX + 1,
-                FOOT + 17,
-                (int) Math.round((barW - 2) * Career.rankProgress(career.xp())),
-                8,
+                FOOT + RANK_FILL_OFFSET_Y_UI_PX,
+                (int)
+                        Math.round(
+                                (barW - RANK_BAR_BORDERS_UI_PX) * Career.rankProgress(career.xp())),
+                RANK_FILL_HEIGHT_UI_PX,
                 Pal.VIOLET_4);
-        g.right(W - 16, FOOT + 17, career.xp() + " EP", Pal.VIOLET_5);
+        g.right(
+                W - UiMetrics.SCREEN_MARGIN_UI_PX,
+                FOOT + XP_OFFSET_Y_UI_PX,
+                career.xp() + " EP",
+                Pal.VIOLET_5);
     }
 }
