@@ -1,6 +1,10 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.ScreenChrome.BIG_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_OFFSET_Y_UI_PX;
+import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_WIDTH_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
@@ -14,6 +18,7 @@ import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.gui.UiMetrics;
 
 /**
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
@@ -22,6 +27,89 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst), Mitspieler {@link LoadoutDraft}.
  */
 final class WardrobeScreen {
+    /** Oberkante der ersten Kategorie unter der Kopfzeile in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_Y_UI_PX = 68;
+
+    /** Zahl der Kategorien des Aussehens: {@value}. */
+    private static final int SLOT_COUNT = 4;
+
+    /** Kategorie Anzugfarbe: {@value}. */
+    private static final int SUIT_CATEGORY = 0;
+
+    /** Kategorie Helmform: {@value}. */
+    private static final int HELMET_CATEGORY = 1;
+
+    /** Kategorie Visierfarbe: {@value}. */
+    private static final int VISOR_CATEGORY = 2;
+
+    /** Abstand von Kategorie zu Kategorie in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_STEP_UI_PX = 94;
+
+    /** Linke Kante der Platte einer Kategorie in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_X_UI_PX = 368;
+
+    /** Breite der Platte einer Kategorie in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_WIDTH_UI_PX = 576;
+
+    /** Höhe der Platte einer Kategorie in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_HEIGHT_UI_PX = 86;
+
+    /** Linke Kante des Wahlschalters in Oberflächenpixeln: {@value}. */
+    private static final int STEPPER_X_UI_PX = 370;
+
+    /** Abstand des Wahlschalters von der Oberkante der Platte in Oberflächenpixeln: {@value}. */
+    private static final int STEPPER_OFFSET_Y_UI_PX = 2;
+
+    /** Breite des Wahlschalters einer besessenen Wahl in Oberflächenpixeln: {@value}. */
+    private static final int STEPPER_WIDTH_UI_PX = 572;
+
+    /**
+     * Breite des Wahlschalters einer gesperrten Wahl, die Platz für die Kauftaste lässt, in
+     * Oberflächenpixeln: {@value}.
+     */
+    private static final int LOCKED_STEPPER_WIDTH_UI_PX = 360;
+
+    /** Höhe des Wahlschalters in Oberflächenpixeln: {@value}. */
+    private static final int STEPPER_HEIGHT_UI_PX = 82;
+
+    /** Linke Kante von Titel und Name einer Kategorie in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_TEXT_X_UI_PX = 404;
+
+    /**
+     * Abstand der Kopfzeile einer Kategorie von der Oberkante der Platte in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int SLOT_LABEL_OFFSET_Y_UI_PX = 16;
+
+    /** Abstand des gewählten Namens von der Oberkante der Platte in Oberflächenpixeln: {@value}. */
+    private static final int SLOT_VALUE_OFFSET_Y_UI_PX = 40;
+
+    /** Linke Kante der Nummer der Wahl in Oberflächenpixeln: {@value}. */
+    private static final int COUNT_X_UI_PX = 660;
+
+    /** Linke Kante von Sperrhinweis und Kauftaste in Oberflächenpixeln: {@value}. */
+    private static final int BUY_X_UI_PX = 748;
+
+    /** Abstand der Kauftaste von der Oberkante der Platte in Oberflächenpixeln: {@value}. */
+    private static final int BUY_OFFSET_Y_UI_PX = 38;
+
+    /** Breite der Kauftaste in Oberflächenpixeln: {@value}. */
+    private static final int BUY_WIDTH_UI_PX = 184;
+
+    /** Höhe der Kauftaste in Oberflächenpixeln: {@value}. */
+    private static final int BUY_HEIGHT_UI_PX = 30;
+
+    /**
+     * Abstand des Hinweises ERST FREISCHALTEN vom rechten Bildrand in Oberflächenpixeln: {@value}.
+     */
+    private static final int LOCK_HINT_RIGHT_MARGIN_UI_PX = 232;
+
+    /**
+     * Abstand des Hinweises ERST FREISCHALTEN von der Oberkante der Fusszeile in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int LOCK_HINT_OFFSET_Y_UI_PX = 16;
+
     private final Navigator nav;
     private final LoadoutDraft draft;
     private final WardrobeMirror mirror;
@@ -62,24 +150,24 @@ final class WardrobeScreen {
         };
         int[] values = {look.suit(), look.helmet(), look.visor(), look.trim()};
         boolean allOwned = true;
-        for (int c = 0; c < 4; c++) {
-            int y = 68 + c * 94;
-            g.panel(368, y, 576, 86);
+        for (int c = 0; c < SLOT_COUNT; c++) {
+            int y = SLOT_Y_UI_PX + c * SLOT_STEP_UI_PX;
+            g.panel(SLOT_X_UI_PX, y, SLOT_WIDTH_UI_PX, SLOT_HEIGHT_UI_PX);
             String id = Cosmetics.unlockId(categories[c], values[c]);
             boolean owned = profile.owns(id);
             allOwned &= owned;
             stepSlot(g, c, y, owned, names[c]);
-            g.text(404, y + 16, titles[c], Pal.TEAL_5);
+            g.text(SLOT_TEXT_X_UI_PX, y + SLOT_LABEL_OFFSET_Y_UI_PX, titles[c], Pal.TEAL_5);
             valueLabel(g, y, names[c], values[c], owned);
             if (!owned) {
                 var unlock = Unlock.find(id).orElseThrow();
-                g.text(748, y + 16, "GESPERRT", Pal.RED_4);
+                g.text(BUY_X_UI_PX, y + SLOT_LABEL_OFFSET_Y_UI_PX, "GESPERRT", Pal.RED_4);
                 if (g.button(
                         "buy." + c,
-                        748,
-                        y + 38,
-                        184,
-                        30,
+                        BUY_X_UI_PX,
+                        y + BUY_OFFSET_Y_UI_PX,
+                        BUY_WIDTH_UI_PX,
+                        BUY_HEIGHT_UI_PX,
                         unlock.cost() + " ♦ KAUFEN",
                         Tone.AMBER,
                         profile.canBuy(unlock))) {
@@ -92,26 +180,53 @@ final class WardrobeScreen {
 
     /** Zeichnet den Wahlschalter einer Kategorie und blättert das Aussehen beim Auslösen um. */
     private void stepSlot(Gui g, int c, int y, boolean owned, String[] names) {
-        int delta = g.stepper("look." + c, 370, y + 2, owned ? 572 : 360, 82);
+        int delta =
+                g.stepper(
+                        "look." + c,
+                        STEPPER_X_UI_PX,
+                        y + STEPPER_OFFSET_Y_UI_PX,
+                        owned ? STEPPER_WIDTH_UI_PX : LOCKED_STEPPER_WIDTH_UI_PX,
+                        STEPPER_HEIGHT_UI_PX);
         if (delta != 0) look = cycle(look, c, delta, names.length);
     }
 
     /** Zeichnet den gewählten Namen einer Kategorie und seine Nummer von allen. */
     private static void valueLabel(Gui g, int y, String[] names, int value, boolean owned) {
-        g.big(404, y + 40, names[value].toUpperCase(), owned ? Gui.TEXT : Gui.MUTED, 2);
-        g.text(660, y + 16, (value + 1) + "/" + names.length, Gui.DIM);
+        g.big(
+                SLOT_TEXT_X_UI_PX,
+                y + SLOT_VALUE_OFFSET_Y_UI_PX,
+                names[value].toUpperCase(),
+                owned ? Gui.TEXT : Gui.MUTED,
+                BIG_TEXT_SCALE);
+        g.text(
+                COUNT_X_UI_PX,
+                y + SLOT_LABEL_OFFSET_Y_UI_PX,
+                (value + 1) + "/" + names.length,
+                Gui.DIM);
     }
 
     private void footerButtons(Gui g, GameService service, boolean allOwned) {
         if (backButton(g)) leaveWardrobe();
         if (g.button(
-                "apply", W - 16 - 200, FOOT + 2, 200, 38, "ÜBERNEHMEN", Tone.AMBER, allOwned)) {
+                "apply",
+                W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
+                PRIMARY_BUTTON_WIDTH_UI_PX,
+                PRIMARY_BUTTON_HEIGHT_UI_PX,
+                "ÜBERNEHMEN",
+                Tone.AMBER,
+                allOwned)) {
             if (service.cosmetics(look)) {
                 nav.toast("Aussehen gespeichert");
                 leaveWardrobe();
             }
         }
-        if (!allOwned) g.right(W - 232, FOOT + 16, "ERST FREISCHALTEN", Pal.RED_4);
+        if (!allOwned)
+            g.right(
+                    W - LOCK_HINT_RIGHT_MARGIN_UI_PX,
+                    FOOT + LOCK_HINT_OFFSET_Y_UI_PX,
+                    "ERST FREISCHALTEN",
+                    Pal.RED_4);
     }
 
     private void leaveWardrobe() {
@@ -122,19 +237,19 @@ final class WardrobeScreen {
 
     private static Cosmetics cycle(Cosmetics look, int category, int delta, int count) {
         return switch (category) {
-            case 0 ->
+            case SUIT_CATEGORY ->
                     new Cosmetics(
                             Math.floorMod(look.suit() + delta, count),
                             look.helmet(),
                             look.visor(),
                             look.trim());
-            case 1 ->
+            case HELMET_CATEGORY ->
                     new Cosmetics(
                             look.suit(),
                             Math.floorMod(look.helmet() + delta, count),
                             look.visor(),
                             look.trim());
-            case 2 ->
+            case VISOR_CATEGORY ->
                     new Cosmetics(
                             look.suit(),
                             look.helmet(),
