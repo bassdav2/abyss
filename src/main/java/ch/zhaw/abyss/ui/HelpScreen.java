@@ -1,12 +1,16 @@
 package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_OFFSET_Y_UI_PX;
+import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_WIDTH_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.gui.UiMetrics;
 
 /**
  * Zeichnet den Bildschirm Steuerung mit der Tastenbelegung für Tauchgang und Menüs.
@@ -14,6 +18,65 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
 final class HelpScreen {
+    /** Linke Kante der Schottplatte in Oberflächenpixeln. */
+    private static final int PANEL_X_UI_PX = 40;
+
+    /** Oberkante der Schottplatte in Oberflächenpixeln. */
+    private static final int PANEL_Y_UI_PX = 70;
+
+    /** Breite der Schottplatte in Oberflächenpixeln. */
+    private static final int PANEL_WIDTH_UI_PX = 880;
+
+    /** Höhe der Schottplatte in Oberflächenpixeln. */
+    private static final int PANEL_HEIGHT_UI_PX = 404;
+
+    /** Linke Kante des eingelassenen Monitors in Oberflächenpixeln. */
+    private static final int MONITOR_X_UI_PX = 56;
+
+    /** Oberkante des eingelassenen Monitors in Oberflächenpixeln. */
+    private static final int MONITOR_Y_UI_PX = 86;
+
+    /** Breite des eingelassenen Monitors in Oberflächenpixeln. */
+    private static final int MONITOR_WIDTH_UI_PX = 848;
+
+    /** Höhe des eingelassenen Monitors in Oberflächenpixeln. */
+    private static final int MONITOR_HEIGHT_UI_PX = 372;
+
+    /** Oberkante der ersten Zeile der Tastenliste in Oberflächenpixeln. */
+    private static final int ROW_TOP_UI_PX = 104;
+
+    /** Zeilenabstand der Tastenliste in Oberflächenpixeln. */
+    private static final int ROW_STEP_UI_PX = 30;
+
+    /** Anzahl Zeilen der Tastenliste; der Warnhinweis steht darunter. */
+    private static final int ROW_COUNT = 11;
+
+    /** Linke Kante der Tastenspalte und des Warnhinweises in Oberflächenpixeln. */
+    private static final int KEY_X_UI_PX = 80;
+
+    /** Vergrösserung der Pixelschrift in der Tastenspalte. */
+    private static final int KEY_TEXT_SCALE = 2;
+
+    /** Linke Kante der Beschreibungsspalte in Oberflächenpixeln. */
+    private static final int DESCRIPTION_X_UI_PX = 400;
+
+    /** Versatz der Beschreibung unter die Oberkante ihrer Zeile in Oberflächenpixeln. */
+    private static final int DESCRIPTION_OFFSET_Y_UI_PX = 4;
+
+    /** Umbruchbreite der Beschreibung in Oberflächenpixeln. */
+    private static final int DESCRIPTION_WIDTH_UI_PX = 488;
+
+    /** Höchstzahl Zeilen einer Beschreibung. */
+    private static final int DESCRIPTION_MAX_LINES = 1;
+
+    /**
+     * Versatz des Warnhinweises unter die Oberkante der Zeile nach der Liste in Oberflächenpixeln.
+     */
+    private static final int WARNING_OFFSET_Y_UI_PX = 4;
+
+    /** Vergrösserung der Pixelschrift im Warnhinweis. */
+    private static final int WARNING_TEXT_SCALE = 1;
+
     private final Navigator nav;
 
     HelpScreen(Navigator nav) {
@@ -38,17 +101,40 @@ final class HelpScreen {
                 "Pfeile oder Maus · Enter/Leertaste wählt · Ziffern wählen Karten · Esc zurück"
             }
         };
-        g.panel(40, 70, 880, 404);
-        g.screen(56, 86, 848, 372, Tone.AMBER);
+        g.panel(PANEL_X_UI_PX, PANEL_Y_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
+        g.screen(
+                MONITOR_X_UI_PX,
+                MONITOR_Y_UI_PX,
+                MONITOR_WIDTH_UI_PX,
+                MONITOR_HEIGHT_UI_PX,
+                Tone.AMBER);
         for (int i = 0; i < controls.length; i++) {
-            int y = 104 + i * 30;
-            g.big(80, y, controls[i][0], Pal.RUST_6, 2);
-            g.wrap(400, y + 4, 488, controls[i][1], Gui.MUTED, 1);
+            int y = ROW_TOP_UI_PX + i * ROW_STEP_UI_PX;
+            g.big(KEY_X_UI_PX, y, controls[i][0], Pal.RUST_6, KEY_TEXT_SCALE);
+            g.wrap(
+                    DESCRIPTION_X_UI_PX,
+                    y + DESCRIPTION_OFFSET_Y_UI_PX,
+                    DESCRIPTION_WIDTH_UI_PX,
+                    controls[i][1],
+                    Gui.MUTED,
+                    DESCRIPTION_MAX_LINES);
         }
-        g.big(80, 104 + 11 * 30 + 4, "ROTE MARKIERUNGEN KÜNDIGEN ANGRIFFE AN.", Pal.RED_4, 1);
+        g.big(
+                KEY_X_UI_PX,
+                ROW_TOP_UI_PX + ROW_COUNT * ROW_STEP_UI_PX + WARNING_OFFSET_Y_UI_PX,
+                "ROTE MARKIERUNGEN KÜNDIGEN ANGRIFFE AN.",
+                Pal.RED_4,
+                WARNING_TEXT_SCALE);
         g.prefer("ok");
         foot(g);
-        if (g.button("ok", W - 16 - 200, FOOT + 2, 200, 38, "VERSTANDEN", Tone.AMBER, true))
-            ScreenChrome.back(nav, inGame);
+        if (g.button(
+                "ok",
+                W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
+                PRIMARY_BUTTON_WIDTH_UI_PX,
+                PRIMARY_BUTTON_HEIGHT_UI_PX,
+                "VERSTANDEN",
+                Tone.AMBER,
+                true)) ScreenChrome.back(nav, inGame);
     }
 }

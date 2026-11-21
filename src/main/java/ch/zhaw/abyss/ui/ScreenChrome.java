@@ -33,6 +33,15 @@ final class ScreenChrome {
     /** Vergrösserung der Pixelschrift in der Kernanzeige. */
     private static final int CORES_TEXT_SCALE = 2;
 
+    /** Breite der Haupttaste unten rechts in der Fusszeile in Oberflächenpixeln. */
+    static final int PRIMARY_BUTTON_WIDTH_UI_PX = 200;
+
+    /** Höhe der Haupttaste unten rechts in der Fusszeile in Oberflächenpixeln. */
+    static final int PRIMARY_BUTTON_HEIGHT_UI_PX = 38;
+
+    /** Abstand der Haupttaste von der Oberkante der Fusszeile in Oberflächenpixeln. */
+    static final int PRIMARY_BUTTON_OFFSET_Y_UI_PX = 2;
+
     private ScreenChrome() {}
 
     /** Dunkle Fusszeile über die ganze Breite. */
