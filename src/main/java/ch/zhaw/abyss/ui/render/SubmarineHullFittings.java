@@ -157,6 +157,17 @@ final class SubmarineHullFittings {
                     Pal.RED_4,
                     BEACON_GLOW_INTENSITY);
         }
+        drawTowerWindows(towerX, towerH, top);
+    }
+
+    /**
+     * Zeichnet die leuchtenden Fenster des Turms.
+     *
+     * @param towerX linke Kante des Turms in Pixeln
+     * @param towerH Höhe des Turms in Pixeln
+     * @param top Oberkante des Rumpfs in Pixeln
+     */
+    private void drawTowerWindows(int towerX, int towerH, int top) {
         for (int k = 0; k < TOWER_WINDOW_COUNT; k++) {
             int wx = towerX + 22 + k * 8, wy = top - towerH + 7;
             frame.fill(wx - 1, wy - 1, 5, 4, Pal.OUTLINE);
