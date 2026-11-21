@@ -18,11 +18,23 @@ public enum Achievement {
     FIRST_ROOM(
             "Erster Schritt", "Sichere den ersten Raum.", 2, context -> context.roomsPassed() >= 1),
     /** Erster Sektorwächter. */
-    WARDEN("Schottbrecher", "Besiege den Schottmeister.", 4, context -> context.roomsPassed() >= 5),
+    WARDEN(
+            "Schottbrecher",
+            "Besiege den Schottmeister.",
+            4,
+            context -> context.roomsPassed() >= Goal.WARDEN_ROOMS),
     /** Zweiter Sektorwächter. */
-    REACTOR("Kernschmelze", "Besiege den Reaktorkern.", 5, context -> context.roomsPassed() >= 11),
+    REACTOR(
+            "Kernschmelze",
+            "Besiege den Reaktorkern.",
+            5,
+            context -> context.roomsPassed() >= Goal.REACTOR_ROOMS),
     /** Dritter Sektorwächter. */
-    BROOD("Brutkasten", "Besiege die Brutmutter.", 6, context -> context.roomsPassed() >= 17),
+    BROOD(
+            "Brutkasten",
+            "Besiege die Brutmutter.",
+            6,
+            context -> context.roomsPassed() >= Goal.BROOD_ROOMS),
     /** Sieg über den Lotsen. */
     BRIDGE("Kommando übernommen", "Erobere die Brücke.", 8, context -> context.victory()),
     /** Zweiter Zyklus. */
@@ -36,13 +48,13 @@ public enum Achievement {
             "Unter Druck",
             "Erobere die Brücke auf Schwierigkeit 3 oder höher.",
             10,
-            context -> context.victory() && context.run().pressure() >= 3),
+            context -> context.victory() && context.run().pressure() >= Goal.PRESSURE_LEVEL),
     /** Viele Module entdeckt. */
     COLLECTOR(
             "Sammler",
             "Entdecke 20 verschiedene Upgrades.",
             5,
-            context -> context.profile().discovered().size() >= 20),
+            context -> context.profile().discovered().size() >= Goal.COLLECTOR_ITEMS),
     /** Alle Module entdeckt. */
     CODEX(
             "Komplette Sammlung",
@@ -58,7 +70,7 @@ public enum Achievement {
                     context.items().stream()
                                     .filter(item -> item.rarity() == Rarity.LEGENDARY)
                                     .count()
-                            >= 3),
+                            >= Goal.LEGENDS_ITEMS),
     /** Sieg mit einem verfluchten Modul. */
     CURSED(
             "Fluch als Werkzeug",
@@ -70,19 +82,21 @@ public enum Achievement {
             "Jäger der Tiefe",
             "Besiege insgesamt 500 Gegner.",
             6,
-            context -> context.profile().totalKills() >= 500),
+            context -> context.profile().totalKills() >= Goal.HUNTER_KILLS),
     /** Viel Schrott auf einmal. */
     HOARDER(
             "Schrottkönig",
             "Besitze 250 Schrott gleichzeitig.",
             4,
-            context -> context.run().player().salvage() >= 250),
+            context -> context.run().player().salvage() >= Goal.HOARDER_SALVAGE),
     /** Drei Resonanzen gleichzeitig. */
     RESONANCE(
             "Im Einklang",
             "Aktiviere drei Synergien in einem Tauchgang.",
             5,
-            context -> Synergy.activeIn(context.run().player().items()).size() >= 3),
+            context ->
+                    Synergy.activeIn(context.run().player().items()).size()
+                            >= Goal.RESONANCE_SYNERGIES),
     /** Hüllenbruch überstanden. */
     SEALED(
             "Dicht gehalten",
@@ -186,14 +200,14 @@ public enum Achievement {
             "Überkritisch",
             "Erreiche mehr als 200 % Krit-Chance.",
             6,
-            context -> context.run().player().stats().critChance() > 2),
+            context -> context.run().player().stats().critChance() > Goal.OVERCRIT_CHANCE),
     /** Tiefe Eskalation. */
     DEEP(
             "Tausend Augen",
             "Sichere einen Raum ab Eskalation 30.",
             10,
             context ->
-                    context.run().escalation() >= 30
+                    context.run().escalation() >= Goal.DEEP_ESCALATION
                             && context.run().phase() == GameRun.Phase.ROOM_CLEARED),
     /** Prismenkaiserin besiegt. */
     EMPRESS(
@@ -201,6 +215,46 @@ public enum Achievement {
             "Besiege die Prismenkaiserin.",
             15,
             context -> context.victory() && context.run().cycle() >= 1);
+
+    /** Schwellen der Bedingungen; geschachtelt, weil die Argumente der Konstanten sie lesen. */
+    private static final class Goal {
+        /** Geschaffte Räume bis einschliesslich des Raums des ersten Bosses. */
+        static final int WARDEN_ROOMS = 5;
+
+        /** Geschaffte Räume bis einschliesslich des Raums des zweiten Bosses. */
+        static final int REACTOR_ROOMS = 11;
+
+        /** Geschaffte Räume bis einschliesslich des Raums des dritten Bosses. */
+        static final int BROOD_ROOMS = 17;
+
+        /** Mindeststufe der Schwierigkeit für {@link Achievement#PRESSURE}. */
+        static final int PRESSURE_LEVEL = 3;
+
+        /** Verschiedene entdeckte Upgrades für {@link Achievement#COLLECTOR}. */
+        static final int COLLECTOR_ITEMS = 20;
+
+        /** Gleichzeitig getragene legendäre Upgrades für {@link Achievement#LEGENDS}. */
+        static final int LEGENDS_ITEMS = 3;
+
+        /** Abschüsse über alle Tauchgänge für {@link Achievement#HUNTER}. */
+        static final int HUNTER_KILLS = 500;
+
+        /** Gleichzeitig getragener Schrott für {@link Achievement#HOARDER}. */
+        static final int HOARDER_SALVAGE = 250;
+
+        /** Gleichzeitig aktive Synergien für {@link Achievement#RESONANCE}. */
+        static final int RESONANCE_SYNERGIES = 3;
+
+        /**
+         * Krit-Chance als Anteil (2 = 200 %), die {@link Achievement#OVERCRIT} übertreffen muss.
+         */
+        static final int OVERCRIT_CHANCE = 2;
+
+        /** Mindeststufe der Eskalation für {@link Achievement#DEEP}. */
+        static final int DEEP_ESCALATION = 30;
+
+        private Goal() {}
+    }
 
     private final String title;
     private final String description;
