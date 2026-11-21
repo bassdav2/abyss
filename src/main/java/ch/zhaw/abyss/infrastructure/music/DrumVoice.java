@@ -30,12 +30,12 @@ final class DrumVoice {
     private final double[] metal = new double[METAL.length];
     private double t, velocity, length, phase, phase2, phase3, phase4;
     private boolean active;
-    private long seed;
+    private final Noise noise;
 
     DrumVoice(Kind kind, double tune, long seed) {
         this.kind = kind;
         this.tune = tune;
-        this.seed = seed | 1;
+        noise = new Noise(seed);
     }
 
     boolean active() {
@@ -97,11 +97,6 @@ final class DrumVoice {
         }
     }
 
-    private double noise() {
-        seed = Dsp.next(seed);
-        return Dsp.noise(seed);
-    }
-
     private double metal() {
         double sum = 0;
         for (int i = 0; i < METAL.length; i++) {
@@ -125,7 +120,7 @@ final class DrumVoice {
                     double f = 46 * tune + 150 * tune * Math.exp(-t / .032);
                     phase += f * Dsp.DT;
                     double body = Dsp.sin(phase) * Math.exp(-t / .2);
-                    double click = noise() * Math.exp(-t / .0025) * .3;
+                    double click = noise.next() * Math.exp(-t / .0025) * .3;
                     return Dsp.soft((body + click) * 1.25);
                 }
             case BOOM:
@@ -141,7 +136,7 @@ final class DrumVoice {
                     phase += 182 * tune * Dsp.DT;
                     phase2 += 331 * tune * Dsp.DT;
                     double body = (Dsp.sin(phase) + .55 * Dsp.sin(phase2)) * Math.exp(-t / .045);
-                    double n = noise();
+                    double n = noise.next();
                     band.process(n);
                     high.process(n);
                     double rattle = (band.band * 1.4 + high.high * .6) * Math.exp(-t / .14);
@@ -156,7 +151,7 @@ final class DrumVoice {
                         if (dt >= 0) env += Math.exp(-dt / .0035);
                     }
                     if (t >= .03) env += .55 * Math.exp(-(t - .03) / .13);
-                    band.process(noise());
+                    band.process(noise.next());
                     return band.band * env * 1.8;
                 }
             case HAT:
@@ -164,7 +159,7 @@ final class DrumVoice {
                 {
                     double decay = kind == Kind.HAT ? .032 : .24;
                     done(decay * 6);
-                    double x = metal() * .7 + noise() * .45;
+                    double x = metal() * .7 + noise.next() * .45;
                     band.process(x);
                     high.process(band.band);
                     return high.high * Math.exp(-t / decay) * 1.6;
@@ -172,7 +167,7 @@ final class DrumVoice {
             case RIDE:
                 {
                     done(2.2);
-                    double x = metal() * .8 + noise() * .2;
+                    double x = metal() * .8 + noise.next() * .2;
                     band.process(x);
                     high.process(band.band);
                     phase += 4100 * tune * Dsp.DT;
@@ -182,7 +177,7 @@ final class DrumVoice {
             case CRASH:
                 {
                     done(3.2);
-                    double x = noise() * .8 + metal() * .4;
+                    double x = noise.next() * .8 + metal() * .4;
                     band.process(x);
                     high.process(band.low + band.band);
                     double attack = Math.min(1, t / .004);
@@ -193,20 +188,20 @@ final class DrumVoice {
                     done(.9);
                     double f = 96 * tune * (1 + .75 * Math.exp(-t / .045));
                     phase += f * Dsp.DT;
-                    double skin = tone.process(noise()) * Math.exp(-t / .02) * .3;
+                    double skin = tone.process(noise.next()) * Math.exp(-t / .02) * .3;
                     return Dsp.soft((Dsp.sin(phase) * Math.exp(-t / .26) + skin) * 1.3);
                 }
             case RIM:
                 {
                     done(.12);
                     phase += 1720 * tune * Dsp.DT;
-                    band.process(noise());
+                    band.process(noise.next());
                     return (Dsp.sin(phase) * .5 + band.band * 1.5) * Math.exp(-t / .011);
                 }
             case SHAKER:
                 {
                     done(.22);
-                    band.process(noise());
+                    band.process(noise.next());
                     high.process(band.band);
                     double env = Math.min(1, t / .012) * Math.exp(-t / .045);
                     return high.high * env * 1.3;
@@ -224,7 +219,7 @@ final class DrumVoice {
                     double partials =
                             Dsp.sin(phase3) * Math.exp(-t / .22) * .5
                                     + Dsp.sin(phase4) * Math.exp(-t / .12) * .3;
-                    band.process(noise());
+                    band.process(noise.next());
                     double hit = band.band * Math.exp(-t / .01) * .8;
                     return (fm * Math.exp(-t / .35) * .7 + partials + hit) * .9;
                 }
@@ -233,7 +228,7 @@ final class DrumVoice {
                     done(length);
                     double progress = Math.min(1, t / length);
                     band.set(250 * Math.pow(36, progress), 2.2);
-                    band.process(noise());
+                    band.process(noise.next());
                     return band.band * progress * progress * 1.5;
                 }
             case IMPACT:
@@ -241,7 +236,7 @@ final class DrumVoice {
                     done(3.0);
                     phase += (36 + 30 * Math.exp(-t / .08)) * Dsp.DT;
                     double boom = Dsp.sin(phase) * Math.exp(-t / 1.1);
-                    double rumble = tone.process(noise()) * Math.exp(-t / .35) * 1.4;
+                    double rumble = tone.process(noise.next()) * Math.exp(-t / .35) * 1.4;
                     return Dsp.soft((boom + rumble) * 1.8) * .9;
                 }
             default:

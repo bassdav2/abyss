@@ -17,7 +17,7 @@ final class SynthVoice {
     private final Svf left = new Svf(), right = new Svf(), left2 = new Svf(), right2 = new Svf();
     private double phase2, phaseSub, phaseFm, lfoPhase, vibratoPhase;
     private double pitch, target, velocity, age;
-    private long seed;
+    private final Noise noise;
 
     /** Absoluter Schlag, an dem der Sequenzer die Stimme loslässt. */
     double endBeat;
@@ -29,7 +29,7 @@ final class SynthVoice {
 
     SynthVoice(Patch patch, long seed) {
         p = patch;
-        this.seed = seed | 1;
+        noise = new Noise(seed);
         stereo = patch.unison > 1;
         formant = patch.formant1 > 0;
         amp.set(patch.attack, patch.decay, patch.sustain, patch.release);
@@ -45,8 +45,7 @@ final class SynthVoice {
             pan = Math.max(-1, Math.min(1, pan));
             gainL[i] = Math.cos((pan + 1) * Math.PI / 4) * norm;
             gainR[i] = Math.sin((pan + 1) * Math.PI / 4) * norm;
-            this.seed = Dsp.next(this.seed);
-            phase[i] = (Dsp.noise(this.seed) + 1) / 2;
+            phase[i] = (noise.next() + 1) / 2;
         }
         ratio2 = Math.pow(2, patch.detune2 / 12);
         driveGain = 1 + patch.drive * 5;
@@ -170,8 +169,7 @@ final class SynthVoice {
                 center += p.sub * wave(Patch.Wave.SQUARE, phaseSub, step, .5, 0);
             }
             if (p.noise > 0) {
-                seed = Dsp.next(seed);
-                center += p.noise * Dsp.noise(seed);
+                center += p.noise * noise.next();
             }
             double yl, yr;
             if (stereo) {
@@ -217,8 +215,7 @@ final class SynthVoice {
             case SINE:
                 return Dsp.sin(ph + modulation);
             case NOISE:
-                seed = Dsp.next(seed);
-                return Dsp.noise(seed);
+                return noise.next();
             default:
                 return 0;
         }
