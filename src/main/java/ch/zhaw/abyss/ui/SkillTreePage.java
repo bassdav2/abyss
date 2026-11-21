@@ -83,15 +83,33 @@ final class SkillTreePage {
     private final SkillNodeDetail detail;
     private String careerNode;
 
+    /**
+     * Erzeugt die Seite Skill-Baum.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     SkillTreePage(Navigator nav) {
         this.nav = nav;
         this.detail = new SkillNodeDetail(nav);
     }
 
+    /**
+     * Hebt die Wahl des angeklickten Knotens auf; das Detailfeld zeigt danach den fokussierten
+     * Knoten.
+     */
     void clearSelection() {
         careerNode = null;
     }
 
+    /**
+     * Zeichnet den Skill-Baum mit Verbindungen, Knotenkarten und Detailfeld. Das Detailfeld zeigt
+     * den angeklickten Knoten, sonst den fokussierten, sonst den ersten; ist der Baum offen, kauft
+     * die Kauftaste diesen Knoten.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param profile Profil mit Talentstand
+     * @param tree gezeigter Skill-Baum
+     */
     void draw(Gui g, Profile profile, SkillTree tree) {
         var service = nav.service();
         var career = profile.career();
