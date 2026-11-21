@@ -11,6 +11,12 @@ import java.util.List;
 
 /** Baut den Katalog der Freischaltungen in fester Reihenfolge aus sechs Quellen. */
 final class UnlockCatalog {
+    /** Grundpreis einer Option des Aussehens in Kernen, vor dem Zuschlag je Stufe. */
+    private static final int COSMETIC_BASE_COST = 2;
+
+    /** Optionen, nach denen der Preis des Aussehens um einen Kern steigt. */
+    private static final int COSMETIC_OPTIONS_PER_COST_STEP = 2;
+
     private UnlockCatalog() {}
 
     /**
@@ -124,14 +130,14 @@ final class UnlockCatalog {
      */
     private static void cosmetics(List<Unlock> list) {
         for (var slot : CosmeticSlot.ALL)
-            for (int i = 2; i < slot.options(); i++)
+            for (int i = Cosmetics.FREE_OPTIONS; i < slot.options(); i++)
                 list.add(
                         new Unlock(
                                 slot.unlockId(i),
                                 Unlock.Category.COSMETIC,
                                 slot.title() + " " + (i + 1),
                                 "Neue Option für dein Aussehen.",
-                                2 + i / 2,
+                                COSMETIC_BASE_COST + i / COSMETIC_OPTIONS_PER_COST_STEP,
                                 null));
     }
 }
