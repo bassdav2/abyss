@@ -6,11 +6,16 @@ import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.application.Cosmetics;
+import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.Unlock;
+import ch.zhaw.abyss.domain.DiverClass;
+import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
@@ -41,6 +46,14 @@ final class WardrobeScreen {
         var diver = draft.current() != null ? draft.current().diver() : profile.loadout().diver();
         var weapon =
                 draft.current() != null ? draft.current().weapon() : profile.loadout().weapon();
+        mirror(g, f, diver, weapon);
+        boolean allOwned = selectors(g, service, profile);
+        foot(g);
+        footerButtons(g, service, allOwned);
+        g.prefer("look.0");
+    }
+
+    private void mirror(Gui g, Frame f, DiverClass diver, Weapon weapon) {
         var anims = nav.bank().diver(look, weapon, diver);
         // Spiegel
         g.panel(16, 68, 336, 412);
@@ -54,6 +67,9 @@ final class WardrobeScreen {
         g.sprite(attack.get(((int) (g.time() * 8)) % attack.size()), 84, 466, 2);
         g.sprite(run.get(((int) (g.time() * 10)) % run.size()), 184, 466, 2);
         g.sprite(jump.get(((int) (g.time() * 3)) % jump.size()), 284, 466, 2);
+    }
+
+    private boolean selectors(Gui g, GameService service, Profile profile) {
         // Wahlschalter
         String[] categories = {"suit", "helmet", "visor", "trim"};
         String[] titles = {"ANZUGFARBE", "HELMFORM", "VISIERFARBE", "METALLTON"};
@@ -89,7 +105,10 @@ final class WardrobeScreen {
                 }
             }
         }
-        foot(g);
+        return allOwned;
+    }
+
+    private void footerButtons(Gui g, GameService service, boolean allOwned) {
         if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) leaveWardrobe();
         if (g.button(
                 "apply", W - 16 - 200, FOOT + 2, 200, 38, "ÜBERNEHMEN", Tone.AMBER, allOwned)) {
@@ -99,7 +118,6 @@ final class WardrobeScreen {
             }
         }
         if (!allOwned) g.right(W - 232, FOOT + 16, "ERST FREISCHALTEN", Pal.RED_4);
-        g.prefer("look.0");
     }
 
     private void leaveWardrobe() {
