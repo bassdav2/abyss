@@ -261,8 +261,7 @@ public final class GameRun {
         if (phase == Phase.DEFEAT || phase == Phase.VICTORY) return;
         elapsed += seconds;
         roomTime += seconds;
-        double burn = player.statuses.update(seconds);
-        if (burn > 0 && phase == Phase.RUNNING) player.health = Math.max(0, player.health - burn);
+        updateStatuses(seconds);
         updatePlayer(seconds, input);
         machinery.update(seconds);
         if (phase == Phase.RUNNING && room.condition() == RoomCondition.LIST)
@@ -286,13 +285,15 @@ public final class GameRun {
             ballistics.update(seconds);
         }
         loot.update(seconds);
-        for (var crate : crates) crate.hitTime = Math.max(0, crate.hitTime - seconds);
+        updateCrates(seconds);
         gridCache.invalidate();
-        if (!player.alive() && phase != Phase.DEFEAT && phase != Phase.VICTORY) {
-            phase = Phase.DEFEAT;
-            player.swing = null;
-            emit(GameEvent.at(GameEvent.Type.DEFEAT, player.x, player.y));
-        }
+        endRunIfPlayerFell();
+    }
+
+    /** Lässt die Zustände der Figur ablaufen; Brand verletzt sie nur, solange der Raum läuft. */
+    private void updateStatuses(double seconds) {
+        double burn = player.statuses.update(seconds);
+        if (burn > 0 && phase == Phase.RUNNING) player.health = Math.max(0, player.health - burn);
     }
 
     private void updatePlayer(double dt, InputFrame input) {
@@ -315,6 +316,20 @@ public final class GameRun {
             }
         }
         hazards.removeIf(Hazard::expired);
+    }
+
+    /** Lässt das Trefferblinken der Vorratskisten abklingen. */
+    private void updateCrates(double seconds) {
+        for (var crate : crates) crate.hitTime = Math.max(0, crate.hitTime - seconds);
+    }
+
+    /** Beendet den Tauchgang mit der Niederlage, sobald die Figur nicht mehr lebt. */
+    private void endRunIfPlayerFell() {
+        if (!player.alive() && phase != Phase.DEFEAT && phase != Phase.VICTORY) {
+            phase = Phase.DEFEAT;
+            player.swing = null;
+            emit(GameEvent.at(GameEvent.Type.DEFEAT, player.x, player.y));
+        }
     }
 
     // ---------------------------------------------------------------------------------------------
