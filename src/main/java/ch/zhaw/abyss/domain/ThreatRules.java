@@ -89,11 +89,11 @@ final class ThreatRules {
     }
 
     /** Bedrohungen mit eigenem Takt: Sperrfeuer lässt Einschläge um die Figur niedergehen. */
-    void update(double dt) {
+    void update(double seconds) {
         if (run.room().threat() == Threat.NONE) return;
         announceOnce();
         if (run.room().threat() != Threat.BARRAGE) return;
-        barrageTimer -= dt;
+        barrageTimer -= seconds;
         if (barrageTimer > 0) return;
         launchVolley();
     }
@@ -159,13 +159,16 @@ final class ThreatRules {
         }
     }
 
-    void regenerate(Enemy e, double dt) {
+    void regenerate(Enemy enemy, double seconds) {
         if (run.room().threat() == Threat.REGEN
-                && e.regenDelay <= REGEN_MAX_DELAY_REMAINING_SECONDS
-                && !e.statuses.active(Status.BURN)
-                && !e.statuses.active(Status.CHILL)
-                && !e.statuses.active(Status.FREEZE))
-            e.health = Math.min(e.maxHealth, e.health + e.maxHealth * REGEN_SHARE_PER_SECOND * dt);
+                && enemy.regenDelay <= REGEN_MAX_DELAY_REMAINING_SECONDS
+                && !enemy.statuses.active(Status.BURN)
+                && !enemy.statuses.active(Status.CHILL)
+                && !enemy.statuses.active(Status.FREEZE))
+            enemy.health =
+                    Math.min(
+                            enemy.maxHealth,
+                            enemy.health + enemy.maxHealth * REGEN_SHARE_PER_SECOND * seconds);
     }
 
     double swarmHealthFactor() {
