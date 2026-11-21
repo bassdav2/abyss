@@ -1,9 +1,13 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Brutnest: speit im Takt Milben aus, bis es zerstört ist.
+ * Verhalten des Brutnests, eines ortsfesten Gegners: speit im Takt Rostmilben aus, in eskalierten
+ * Tauchgängen auch Zündmilben, bis seine Brut vollzählig ist oder es zerstört wird.
  *
- * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
+ * <p>Nicht zuständig für das Ende der Brut: Dass sie mit dem Nest stirbt, regelt {@link Combat}.
+ *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}. Das Mehrzweckfeld {@code
+ * aux} des Gegners hält für das Nest die Eskalation des Tauchgangs beim Erscheinen.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
  */
@@ -38,16 +42,23 @@ final class HiveBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 2.2;
 
+    /** Hält das Nest in jedem Ruhezustand waagrecht an. */
     @Override
     void idle(Enemy enemy, GameRun run, double seconds) {
         enemy.vx = 0;
     }
 
+    /** Dreht das Nest zur Figur; es bewegt sich nicht. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
     }
 
+    /**
+     * Holt aus, solange weniger eigene Brut lebt, als der Tauchgang erlaubt. Ist die Brut
+     * vollzählig, setzt die Abfrage als Nebenwirkung eine kurze Abklingzeit, damit das Nest nicht
+     * jeden Schritt nachzählt.
+     */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         if (minions(enemy, run) < run.hiveBrood()) return true;
@@ -55,11 +66,18 @@ final class HiveBrain extends Brain {
         return false;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /**
+     * Speit zu Beginn des Angriffs einen Gegner neben das Nest auf den Boden, abwechselnd links und
+     * rechts: eine Rostmilbe, in eskalierten Tauchgängen bei jedem dritten Angriff eine Zündmilbe.
+     * Das Beschwören verbraucht eine Kennung des Tauchgangs und meldet selbst {@code SPAWN}; danach
+     * meldet das Nest ein zweites {@code SPAWN} mit dem Zusatz {@code "vent"} für den Auswurf.
+     */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         var kind =
@@ -77,17 +95,23 @@ final class HiveBrain extends Brain {
                         "vent"));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /**
+     * Abklingzeit bis zum nächsten Ausholen in Sekunden; Nester, die bei hoher Eskalation
+     * erschienen sind, brüten schneller.
+     */
     @Override
     double cooldown(Enemy enemy) {
         // aux hält die Eskalation beim Erscheinen: tiefe Nester brüten schneller.
         return enemy.aux > FAST_BROOD_ABOVE_ESCALATION ? FAST_COOLDOWN_SECONDS : COOLDOWN_SECONDS;
     }
 
+    /** Merkt sich am Ende des Auftritts die Eskalation des Tauchgangs im Feld {@code aux}. */
     @Override
     void spawned(Enemy enemy, GameRun run) {
         enemy.aux = run.escalation();
