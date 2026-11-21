@@ -66,11 +66,26 @@ final class ComputerFurniture {
     private final List<Light> lights;
     private final List<Prop> props;
 
+    /**
+     * Übernimmt die Listen für Lichter und animierte Elemente aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     ComputerFurniture(RoomCanvas canvas) {
         lights = canvas.lights();
         props = canvas.props();
     }
 
+    /**
+     * Malt Rechnerschränke nebeneinander, meldet je Einschub eine Blinkleiste und am Ende ein
+     * gemeinsames Licht; zieht zuerst die Zahl der Schränke, dann je Einschub, ob er
+     * bernsteinfarben blinkt.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int serverRack(Painter p, int x, Random r) {
         int n = 1 + r.nextInt(MAX_SERVER_RACKS);
         for (int i = 0; i < n; i++) {
@@ -101,6 +116,15 @@ final class ComputerFurniture {
         return n * SERVER_RACK_PITCH_PX;
     }
 
+    /**
+     * Malt eine Konsole mit Bildschirm und meldet Bildschirm, Blinkleiste und Bildschirmlicht;
+     * zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param screen Leuchtfarbe des Bildschirms (ARGB)
+     * @return belegte Breite in Pixeln
+     */
     int console(Painter p, int x, int screen) {
         p.box(x, FLOOR - 22, 30, 22, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
         p.poly(
