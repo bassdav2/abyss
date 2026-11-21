@@ -1,7 +1,12 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.CareerScreen.PAGE_WIDTH_UI_PX;
+import static ch.zhaw.abyss.ui.CareerScreen.PAGE_X_UI_PX;
+import static ch.zhaw.abyss.ui.CareerScreen.PAGE_Y_UI_PX;
+import static ch.zhaw.abyss.ui.ScreenChrome.BIG_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.ScreenChrome.ICON_SCALE;
 
 import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.domain.Weapon;
@@ -16,6 +21,93 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link CareerScreen} gelöst).
  */
 final class MasteryPage {
+    /** Höhe der Platte der Waffenmeisterschaft in Oberflächenpixeln: {@value}. */
+    private static final int PANEL_HEIGHT_UI_PX = 374;
+
+    /** Zahl der Spalten mit Waffen: {@value}. */
+    private static final int COLUMNS = 2;
+
+    /** Linke Kante der ersten Spalte in Oberflächenpixeln: {@value}. */
+    private static final int ROW_X_UI_PX = 24;
+
+    /** Oberkante der ersten Zeile in Oberflächenpixeln: {@value}. */
+    private static final int ROW_Y_UI_PX = 120;
+
+    /** Abstand von Spalte zu Spalte in Oberflächenpixeln: {@value}. */
+    private static final int COLUMN_STEP_UI_PX = 468;
+
+    /** Abstand von Zeile zu Zeile in Oberflächenpixeln: {@value}. */
+    private static final int ROW_STEP_UI_PX = 70;
+
+    /** Versatz des Waffensymbols unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
+    private static final int ICON_OFFSET_Y_UI_PX = 4;
+
+    /** Lage von Name, Balken und Bonus rechts neben dem Symbol in Oberflächenpixeln: {@value}. */
+    private static final int TEXT_X_UI_PX = 44;
+
+    /** Versatz des Waffennamens unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
+    private static final int TITLE_OFFSET_Y_UI_PX = 2;
+
+    /** Rechte Kante der Stufenanzeige ab der linken Zeilenkante in Oberflächenpixeln: {@value}. */
+    private static final int LEVEL_RIGHT_X_UI_PX = 440;
+
+    /** Versatz der Stufenanzeige unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
+    private static final int LEVEL_OFFSET_Y_UI_PX = 6;
+
+    /**
+     * Höchste Meisterschaftsstufe; Kopie der Länge von {@code Career.MASTERY} und Stufe des grossen
+     * Krit-Bonus: {@value}.
+     */
+    private static final int MAX_LEVEL = 10;
+
+    /**
+     * Schadensbonus je Stufe im Bonustext in Prozent; Kopie der Regel in {@code MetaBonus}:
+     * {@value}.
+     */
+    private static final int DAMAGE_PERCENT_PER_LEVEL = 4;
+
+    /**
+     * Stufe, ab der der Bonustext einen Krit-Bonus nennt; Kopie der Regel in {@code MetaBonus}:
+     * {@value}.
+     */
+    private static final int CRIT_LEVEL = 5;
+
+    /** Krit-Bonus ab {@link #CRIT_LEVEL} im Bonustext in Prozent: {@value}. */
+    private static final int CRIT_PERCENT = 5;
+
+    /** Krit-Bonus ab {@link #MAX_LEVEL} im Bonustext in Prozent: {@value}. */
+    private static final int MAX_CRIT_PERCENT = 10;
+
+    /** Versatz des Bonustexts unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
+    private static final int NOTE_OFFSET_Y_UI_PX = 40;
+
+    /** Versatz der Hinweiszeile rechts der Bildmitte in Oberflächenpixeln: {@value}. */
+    private static final int HINT_RIGHT_OF_CENTER_UI_PX = 80;
+
+    /** Abstand der Hinweiszeile über der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int HINT_ABOVE_FOOT_UI_PX = 22;
+
+    /** Versatz des Fortschrittsbalkens unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
+    private static final int BAR_OFFSET_Y_UI_PX = 24;
+
+    /** Breite des Fortschrittsbalkens samt Rand in Oberflächenpixeln: {@value}. */
+    private static final int BAR_WIDTH_UI_PX = 396;
+
+    /** Höhe des Fortschrittsbalkens samt Rand in Oberflächenpixeln: {@value}. */
+    private static final int BAR_HEIGHT_UI_PX = 8;
+
+    /** Linke Kante der Balkenfüllung ab der linken Zeilenkante in Oberflächenpixeln: {@value}. */
+    private static final int BAR_FILL_X_UI_PX = 45;
+
+    /** Versatz der Balkenfüllung unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
+    private static final int BAR_FILL_OFFSET_Y_UI_PX = 25;
+
+    /** Breite der vollen Balkenfüllung in Oberflächenpixeln: {@value}. */
+    private static final int BAR_FILL_WIDTH_UI_PX = 394;
+
+    /** Höhe der Balkenfüllung in Oberflächenpixeln: {@value}. */
+    private static final int BAR_FILL_HEIGHT_UI_PX = 6;
+
     private final Navigator nav;
 
     MasteryPage(Navigator nav) {
@@ -25,47 +117,63 @@ final class MasteryPage {
     void draw(Gui g, Career career) {
         var profile = nav.service().profile();
         var f = g.frame();
-        g.panel(8, 108, 944, 374);
+        g.panel(PAGE_X_UI_PX, PAGE_Y_UI_PX, PAGE_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
         var weapons = Weapon.values();
         for (int i = 0; i < weapons.length; i++) {
             var weapon = weapons[i];
-            int col = i % 2, row = i / 2;
-            int x = 24 + col * 468, y = 120 + row * 70;
+            int col = i % COLUMNS, row = i / COLUMNS;
+            int x = ROW_X_UI_PX + col * COLUMN_STEP_UI_PX, y = ROW_Y_UI_PX + row * ROW_STEP_UI_PX;
             boolean owned = profile.owns(weapon);
             int level = career.mastery(weapon);
-            g.icon(IconArt.weapon(weapon), x, y + 4, 2);
-            g.big(x + 44, y + 2, weapon.title().toUpperCase(), owned ? Gui.TEXT : Gui.DIM, 2);
+            g.icon(IconArt.weapon(weapon), x, y + ICON_OFFSET_Y_UI_PX, ICON_SCALE);
+            g.big(
+                    x + TEXT_X_UI_PX,
+                    y + TITLE_OFFSET_Y_UI_PX,
+                    weapon.title().toUpperCase(),
+                    owned ? Gui.TEXT : Gui.DIM,
+                    BIG_TEXT_SCALE);
             g.right(
-                    x + 440,
-                    y + 6,
+                    x + LEVEL_RIGHT_X_UI_PX,
+                    y + LEVEL_OFFSET_Y_UI_PX,
                     "STUFE " + level + "/10",
-                    level >= 10 ? Pal.RUST_6 : Pal.VIOLET_5);
+                    level >= MAX_LEVEL ? Pal.RUST_6 : Pal.VIOLET_5);
             masteryBar(f, career, weapon, x, y);
             String note =
                     owned
                             ? "+"
-                                    + (4 * level)
+                                    + (DAMAGE_PERCENT_PER_LEVEL * level)
                                     + " % Schaden"
-                                    + (level >= 5 ? ", +" + (level >= 10 ? 10 : 5) + " % Krit" : "")
+                                    + (level >= CRIT_LEVEL
+                                            ? ", +"
+                                                    + (level >= MAX_LEVEL
+                                                            ? MAX_CRIT_PERCENT
+                                                            : CRIT_PERCENT)
+                                                    + " % Krit"
+                                            : "")
                             : weapon.career()
                                     ? "Talente: letzter Knoten eines Klassenbaums"
                                     : "Freischalten: für Kerne";
-            g.text(x + 44, y + 40, note, owned ? Gui.MUTED : Gui.DIM);
+            g.text(x + TEXT_X_UI_PX, y + NOTE_OFFSET_Y_UI_PX, note, owned ? Gui.MUTED : Gui.DIM);
         }
         g.center(
-                CX + 80,
-                FOOT - 22,
+                CX + HINT_RIGHT_OF_CENTER_UI_PX,
+                FOOT - HINT_ABOVE_FOOT_UI_PX,
                 "Abschüsse mit einer Waffe steigern ihre Meisterschaft.",
                 Gui.DIM);
     }
 
     private static void masteryBar(Frame f, Career career, Weapon weapon, int x, int y) {
-        f.fill(x + 44, y + 24, 396, 8, Pal.OUTLINE);
         f.fill(
-                x + 45,
-                y + 25,
-                (int) Math.round(394 * career.masteryProgress(weapon)),
-                6,
+                x + TEXT_X_UI_PX,
+                y + BAR_OFFSET_Y_UI_PX,
+                BAR_WIDTH_UI_PX,
+                BAR_HEIGHT_UI_PX,
+                Pal.OUTLINE);
+        f.fill(
+                x + BAR_FILL_X_UI_PX,
+                y + BAR_FILL_OFFSET_Y_UI_PX,
+                (int) Math.round(BAR_FILL_WIDTH_UI_PX * career.masteryProgress(weapon)),
+                BAR_FILL_HEIGHT_UI_PX,
                 Pal.VIOLET_4);
     }
 }
