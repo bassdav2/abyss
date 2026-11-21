@@ -1,7 +1,11 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Panzerkrabbe: kneift im Nahkampf; ihre Schale fängt Treffer von vorn fast ganz ab.
+ * Verhalten der Panzerkrabbe, eines Schwarmgegners am Boden: rückt an die Figur heran und kneift im
+ * Nahkampf.
+ *
+ * <p>Nicht zuständig für die Schale: Dass sie Treffer von vorn fast ganz abfängt, regelt {@link
+ * Combat}.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -46,37 +50,47 @@ final class CrabBrain extends Brain {
     /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
     private static final double COOLDOWN_STAGGER_SECONDS = .1;
 
+    /** Rückt an die Figur heran. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
     }
 
+    /** Holt aus, sobald die Figur waagrecht und in der Höhe in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
                 && Math.abs(Steering.dy(enemy, run)) < ATTACK_HEIGHT_GAP;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Prüft jeden Schritt den einmaligen Nahkampftreffer vor der Krabbe. */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         Strikes.melee(enemy, run, MELEE_REACH, MELEE_HEIGHT, MELEE_DAMAGE);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /**
+     * Abklingzeit bis zum nächsten Ausholen in Sekunden; die Kennung staffelt sie, damit ein
+     * Schwarm nicht im Gleichtakt kneift.
+     */
     @Override
     double cooldown(Enemy enemy) {
         return BASE_COOLDOWN_SECONDS
