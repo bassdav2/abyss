@@ -123,16 +123,38 @@ final class RoomLampLights {
     /** Stärke des Deckenkegels als Anteil der Lampenstärke. */
     private static final double CEILING_CONE_INTENSITY_FACTOR = .45;
 
+    /** Lichtkarte, mit dem Renderer und der Bootsszene geteilt. */
     private final LightMap lights;
+
+    /** Leuchtebene der Pixelwelt für den Leuchtpunkt des Drehlichts. */
     private final Frame emissive;
 
+    /**
+     * Legt die Raumlampen an.
+     *
+     * @param lights Lichtkarte, mit dem Renderer geteilt
+     * @param emissive Leuchtebene der Pixelwelt
+     */
     RoomLampLights(LightMap lights, Frame emissive) {
         this.lights = lights;
         this.emissive = emissive;
     }
 
+    /**
+     * Trägt je Lampe im Bild in dieser Folge ein: Notlicht, Drehlicht im Alarm, Lampenlicht mit
+     * Flackern und bei Deckenlampen den Lichtkegel. Die Lichtkarte summiert in {@code float}; die
+     * Folge ist deshalb Verhalten. Zieht keinen Zufall.
+     *
+     * @param room Raumbild mit den Lampen
+     * @param camX linke Bildkante in Pixeln
+     * @param t Uhr des Lichts in Sekunden; bei ruhiger Darstellung 0
+     * @param alarm Alarm im laufenden Kampf; schaltet das Drehlicht der Deckenlampen ein
+     * @param lit Stromstand nach der Tintendämpfung, 0 bis 1; unter 1 brennt das Notlicht
+     */
     void light(RoomArt room, int camX, double t, boolean alarm, double lit) {
         var roomLights = room.lights();
+        // Bitgenau (V4): Indexschleife; der Index zählt auch Lampen ausserhalb des Bildes und
+        // bestimmt, welche Lampe Not- und Drehlicht trägt und mit welcher Phase.
         for (int i = 0; i < roomLights.size(); i++) {
             var l = roomLights.get(i);
             int x = l.x() - camX;
@@ -168,6 +190,16 @@ final class RoomLampLights {
         }
     }
 
+    /**
+     * Rotes, pulsierendes Notlicht an jeder {@value #EMERGENCY_LAMP_EVERY}. Lampe, solange der
+     * Strom nicht voll ist; je schwächer der Strom, desto stärker.
+     *
+     * @param x waagrechte Bildlage der Lampe in Pixeln
+     * @param l Lampe
+     * @param i Index der Lampe im Raumbild
+     * @param t Uhr des Lichts in Sekunden
+     * @param lit Stromstand 0 bis 1
+     */
     private void lightEmergency(int x, RoomArt.Light l, int i, double t, double lit) {
         if (lit < 1 && i % EMERGENCY_LAMP_EVERY == 0)
             lights.point(
@@ -183,6 +215,16 @@ final class RoomLampLights {
                                                     t * EMERGENCY_PULSE_RADIANS_PER_SECOND + i)));
     }
 
+    /**
+     * Drehlicht im Alarm an jeder {@value #ALARM_LAMP_EVERY}. Deckenlampe: Kegel, Rundlicht und
+     * Leuchtpunkt in dieser Folge.
+     *
+     * @param x waagrechte Bildlage der Lampe in Pixeln
+     * @param l Lampe
+     * @param i Index der Lampe im Raumbild; versetzt die Phase der Drehung
+     * @param t Uhr des Lichts in Sekunden
+     * @param alarm Alarm im laufenden Kampf
+     */
     private void lightAlarmBeacon(int x, RoomArt.Light l, int i, double t, boolean alarm) {
         if (alarm && l.y() < CEILING_LAMP_MAX_Y_PX && i % ALARM_LAMP_EVERY == 0) {
             double angle = t * ALARM_SWEEP_RADIANS_PER_SECOND + i * ALARM_SWEEP_OFFSET_PER_LAMP;
@@ -204,6 +246,13 @@ final class RoomLampLights {
         }
     }
 
+    /**
+     * Lichtkegel einer Deckenlampe senkrecht nach unten.
+     *
+     * @param x waagrechte Bildlage der Lampe in Pixeln
+     * @param l Lampe
+     * @param intensity Stärke der Lampe nach Strom und Flackern
+     */
     private void lightCeilingCone(int x, RoomArt.Light l, double intensity) {
         if (l.y() < CEILING_LAMP_MAX_Y_PX)
             lights.cone(
