@@ -135,11 +135,24 @@ final class SubmarineEndingBackdrop {
 
     private final Frame frame, emissive;
 
+    /**
+     * Merkt sich die zwei Zeichenebenen.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     SubmarineEndingBackdrop(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;
     }
 
+    /**
+     * Füllt das Bild zeilenweise: Himmelsverlauf über der Oberfläche, Meeresverlauf darunter,
+     * beides mit Raster.
+     *
+     * @param surface Bildzeile der Wasseroberfläche in Pixeln
+     * @param ease geglätteter Fortschritt des Aufstiegs, 0 bis 1
+     */
     void drawSkyAndSea(int surface, double ease) {
         for (int y = 0; y < frame.height(); y++) {
             int color;
@@ -168,6 +181,11 @@ final class SubmarineEndingBackdrop {
         }
     }
 
+    /**
+     * Zeichnet die Sonne über der Oberfläche, sobald diese tief genug im Bild liegt.
+     *
+     * @param surface Bildzeile der Wasseroberfläche in Pixeln
+     */
     void drawSun(int surface) {
         if (surface > SUN_MIN_SURFACE_PX) {
             int sunY = surface - SUN_LIFT_PX;
@@ -176,6 +194,14 @@ final class SubmarineEndingBackdrop {
         }
     }
 
+    /**
+     * Zeichnet die Lichtstrahlen unter Wasser, die mit dem Aufstieg heller werden.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     * @param calm ruhige Darstellung ohne Schwanken
+     * @param surface Bildzeile der Wasseroberfläche in Pixeln
+     * @param ease geglätteter Fortschritt des Aufstiegs, 0 bis 1
+     */
     void drawRisingShafts(double t, boolean calm, int surface, double ease) {
         for (int k = 0; k < SHAFT_COUNT; k++) {
             double sway = calm ? 0 : Math.sin(t * .5 + k) * SHAFT_SWAY_PX;
@@ -191,6 +217,12 @@ final class SubmarineEndingBackdrop {
         }
     }
 
+    /**
+     * Zeichnet die bewegte Wellenlinie der Oberfläche.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     * @param surface Bildzeile der Wasseroberfläche in Pixeln
+     */
     void drawWaveLine(double t, int surface) {
         for (int x = 0; x < frame.width(); x++) {
             int wy =
@@ -205,6 +237,13 @@ final class SubmarineEndingBackdrop {
         }
     }
 
+    /**
+     * Zeichnet die Gischt am Bug des aufgetauchten Boots.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     * @param subX linke Kante des Rumpfs in Pixeln
+     * @param surface Bildzeile der Wasseroberfläche in Pixeln
+     */
     void drawSpray(double t, int subX, int surface) {
         for (int k = 0; k < SPRAY_COUNT; k++) {
             int fx =
