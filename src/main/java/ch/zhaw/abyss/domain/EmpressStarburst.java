@@ -2,7 +2,7 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Sternenbruch der Prismenkaiserin: drei Ringe aus Prismageschossen nacheinander, jeder mit einer
- * Lücke in Richtung der Figur.
+ * Lücke in Richtung der Figur. Die Kaiserin steuert während des Angriffs nicht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EmpressBrain}.
  *
@@ -33,11 +33,13 @@ final class EmpressStarburst implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .9;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis um die Kaiserin, derselbe wie vor dem Ring der Entrückung. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -48,11 +50,18 @@ final class EmpressStarburst implements BossAttack {
                 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Feuert je einen Ring über {@link EmpressBrain#ring}, sobald die Uhr des Angriffs dessen
+     * Zeitpunkt überschreitet: den ersten im ersten Schritt, die weiteren im Ringtakt. Jeder Ring
+     * ist schneller als der vorige und lässt die Lücke dort, wo die Figur in diesem Augenblick
+     * steht. Weil der Ring um den Uhrstand verdreht ist, liegen die Geschosse jedes Rings anders.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -66,6 +75,7 @@ final class EmpressStarburst implements BossAttack {
                         Math.atan2(run.player.centerY() - enemy.centerY(), run.player.x - enemy.x));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
