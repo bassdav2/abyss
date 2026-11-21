@@ -74,7 +74,7 @@ final class RouteScreen {
     private static final int DOT_UI_PX = 6;
 
     /** Halbperioden des Blinkens von Wahlrahmen und Raumzustand je Sekunde: {@value}. */
-    private static final int BLINK_PER_SECOND = 3;
+    static final int BLINK_PER_SECOND = 3;
 
     /** Abstand des Wahlrahmens links vor dem Raumpunkt in Oberflächenpixeln: {@value}. */
     private static final int CURSOR_OFFSET_UI_PX = 3;
@@ -143,45 +143,6 @@ final class RouteScreen {
 
     /** Anteil Weiss in der Farbe der Gegnerzeile: {@value}. */
     private static final double LABEL_WHITE_SHARE = .2;
-
-    /** Abstand der Banner vom linken Bildrand in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_INSET_UI_PX = 2;
-
-    /** Ränder beider Seiten der Banner zusammen in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_INSETS_UI_PX = 4;
-
-    /** Dicke der Leuchtlinie eines Banners in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_RULE_UI_PX = 1;
-
-    /** Abstand des Bedrohungsbanners vom oberen Bildrand in Oberflächenpixeln: {@value}. */
-    private static final int THREAT_BANNER_Y_UI_PX = 24;
-
-    /** Höhe des Bedrohungsbanners in Oberflächenpixeln: {@value}. */
-    private static final int THREAT_BANNER_HEIGHT_UI_PX = 18;
-
-    /** Grund des Bedrohungsbanners (ARGB). */
-    private static final int THREAT_BANNER = 0xD0400A30;
-
-    /**
-     * Abstand der Leuchtlinie des Bedrohungsbanners vom oberen Bildrand in Oberflächenpixeln:
-     * {@value}.
-     */
-    private static final int THREAT_RULE_Y_UI_PX = 41;
-
-    /** Abstand des Bedrohungstexts vom oberen Bildrand in Oberflächenpixeln: {@value}. */
-    private static final int THREAT_TEXT_Y_UI_PX = 29;
-
-    /** Abstand des Zustandsbanners vom unteren Bildrand in Oberflächenpixeln: {@value}. */
-    private static final int CONDITION_BANNER_BOTTOM_UI_PX = 22;
-
-    /** Höhe des Zustandsbanners in Oberflächenpixeln: {@value}. */
-    private static final int CONDITION_BANNER_HEIGHT_UI_PX = 20;
-
-    /** Grund des Zustandsbanners (ARGB). */
-    private static final int CONDITION_BANNER = 0xD0601008;
-
-    /** Abstand des Zustandstexts vom unteren Bildrand in Oberflächenpixeln: {@value}. */
-    private static final int CONDITION_TEXT_BOTTOM_UI_PX = 16;
 
     /** Abstand des Raumartsymbols vom linken Kartenrand in Oberflächenpixeln: {@value}. */
     private static final int KIND_ICON_X_UI_PX = 10;
@@ -312,7 +273,7 @@ final class RouteScreen {
         RoomCamera.drawCameraPicture(g, f, art, index, new Monitor(mx, my, mw, mh));
         RoomCamera.drawCameraOverlay(g, f, room, index, new Monitor(mx, my, mw, mh));
         var threat = room.threat();
-        drawBanners(g, f, room, threat, new Monitor(mx, my, mw, mh));
+        RouteBanners.drawBanners(g, f, room, threat, new Monitor(mx, my, mw, mh));
         // Beschreibung
         int ty = my + mh + TITLE_GAP_UI_PX;
         drawRoomTitle(g, room, index, x, ty);
@@ -323,60 +284,6 @@ final class RouteScreen {
                 y + h - ENEMY_LINE_BOTTOM_UI_PX,
                 threat(room),
                 Pal.mix(accent, Pal.WHITE, LABEL_WHITE_SHARE));
-    }
-
-    private static void drawBanners(Gui g, Frame f, RoomPlan room, Threat threat, Monitor m) {
-        drawThreatBanner(g, f, threat, m);
-        drawConditionBanner(g, f, room, m);
-    }
-
-    private static void drawThreatBanner(Gui g, Frame f, Threat threat, Monitor m) {
-        int mx = m.left(), my = m.top(), mw = m.width();
-        if (threat != Threat.NONE) {
-            f.fill(
-                    mx + BANNER_INSET_UI_PX,
-                    my + THREAT_BANNER_Y_UI_PX,
-                    mw - BANNER_INSETS_UI_PX,
-                    THREAT_BANNER_HEIGHT_UI_PX,
-                    THREAT_BANNER);
-            f.fill(
-                    mx + BANNER_INSET_UI_PX,
-                    my + THREAT_RULE_Y_UI_PX,
-                    mw - BANNER_INSETS_UI_PX,
-                    BANNER_RULE_UI_PX,
-                    Pal.MYTHIC);
-            g.center(
-                    mx + mw / 2,
-                    my + THREAT_TEXT_Y_UI_PX,
-                    "BEDROHUNG · " + threat.title().toUpperCase(),
-                    Pal.MYTHIC);
-        }
-    }
-
-    private static void drawConditionBanner(Gui g, Frame f, RoomPlan room, Monitor m) {
-        int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
-        if (room.condition() != RoomCondition.NONE) {
-            f.fill(
-                    mx + BANNER_INSET_UI_PX,
-                    my + mh - CONDITION_BANNER_BOTTOM_UI_PX,
-                    mw - BANNER_INSETS_UI_PX,
-                    CONDITION_BANNER_HEIGHT_UI_PX,
-                    CONDITION_BANNER);
-            f.fill(
-                    mx + BANNER_INSET_UI_PX,
-                    my + mh - CONDITION_BANNER_BOTTOM_UI_PX,
-                    mw - BANNER_INSETS_UI_PX,
-                    BANNER_RULE_UI_PX,
-                    Pal.RED_4);
-            boolean blink = ((int) (g.time() * BLINK_PER_SECOND)) % 2 == 0;
-            g.center(
-                    mx + mw / 2,
-                    my + mh - CONDITION_TEXT_BOTTOM_UI_PX,
-                    (blink ? "! " : "  ")
-                            + room.condition().title().toUpperCase()
-                            + (blink ? " !" : "  "),
-                    Pal.RED_5);
-        }
     }
 
     private static void drawRoomTitle(Gui g, RoomPlan room, int index, int x, int ty) {
