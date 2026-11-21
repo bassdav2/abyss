@@ -10,6 +10,27 @@ import javax.sound.sampled.SourceDataLine;
  * <p>Muster: Pure Fabrication (aus {@link MusicEngine} gelöst).
  */
 final class AudioOutput {
+    /** Bit je Abtastwert und Kanal auf dem Ausgabegerät. */
+    private static final int SAMPLE_BITS = 16;
+
+    /** Kanäle auf dem Ausgabegerät (Stereo). */
+    private static final int CHANNELS = 2;
+
+    /** Bytes je Stereo-Abtastwert (zwei Kanäle zu 16 Bit). */
+    private static final int BYTES_PER_FRAME = 4;
+
+    /** Puffer des Ausgabegeräts in Blöcken. */
+    private static final int LINE_BUFFER_BLOCKS = 12;
+
+    /** Pausen vor einem neuen Versuch nach einem Geräteausfall. */
+    private static final int RETRY_PAUSE_COUNT = 20;
+
+    /** Länge einer Pause vor dem neuen Versuch in Millisekunden. */
+    private static final int RETRY_PAUSE_MILLIS = 100;
+
+    /** Wartezeit auf das Ende des Threads beim Schliessen in Millisekunden. */
+    private static final int JOIN_MILLIS = 400;
+
     private volatile boolean running, ready;
     private Thread thread;
 
@@ -30,14 +51,14 @@ final class AudioOutput {
     }
 
     void run(Runnable nextBlock, double[] left, double[] right) {
-        var format = new AudioFormat(Dsp.RATE, 16, 2, true, false);
-        byte[] bytes = new byte[MusicEngine.BLOCK * 4];
+        var format = new AudioFormat(Dsp.RATE, SAMPLE_BITS, CHANNELS, true, false);
+        byte[] bytes = new byte[MusicEngine.BLOCK * BYTES_PER_FRAME];
         boolean reported = false;
         while (running) {
             SourceDataLine line = null;
             try {
                 line = javax.sound.sampled.AudioSystem.getSourceDataLine(format);
-                line.open(format, MusicEngine.BLOCK * 4 * 12);
+                line.open(format, MusicEngine.BLOCK * BYTES_PER_FRAME * LINE_BUFFER_BLOCKS);
                 line.start();
                 ready = true;
                 System.out.println("ABYSS_MUSIC_READY Tonausgabe offen");
@@ -57,9 +78,9 @@ final class AudioOutput {
                 }
             }
             // Ausgabegerät weg (etwa Kopfhörer gezogen): nach einer Pause neu versuchen.
-            for (int wait = 0; wait < 20 && running; wait++)
+            for (int wait = 0; wait < RETRY_PAUSE_COUNT && running; wait++)
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(RETRY_PAUSE_MILLIS);
                 } catch (InterruptedException interrupted) {
                     Thread.currentThread().interrupt();
                     running = false;
@@ -71,7 +92,7 @@ final class AudioOutput {
         running = false;
         if (thread != null)
             try {
-                thread.join(400);
+                thread.join(JOIN_MILLIS);
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
             }
