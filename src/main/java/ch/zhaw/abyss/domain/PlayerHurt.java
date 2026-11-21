@@ -73,16 +73,25 @@ final class PlayerHurt {
     private final GameRun run;
     private final Combat combat;
 
+    /**
+     * Merkt sich Tauchgang und Fassade; die Figur wird bei jedem Treffer neu gelesen.
+     *
+     * @param run laufender Tauchgang
+     * @param combat Fassade für Vergeltung und Explosionen
+     */
     PlayerHurt(GameRun run, Combat combat) {
         this.run = run;
         this.combat = combat;
     }
 
     /**
-     * Fügt der spielenden Figur Schaden zu.
+     * Fügt der spielenden Figur Schaden zu. Abgelehnt wird der Treffer, wenn die Figur tot oder
+     * unverwundbar ist, der Raum nicht läuft oder eine Barriere ihn schluckt. Bricht der Schild und
+     * löst das Bollwerk aus, gilt der Treffer als angenommen, ohne Schaden, Trefferereignis und
+     * Rückstoss.
      *
      * @param amount bereits skalierter Schaden
-     * @param sourceX Herkunft für den Rückstoss
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für den Rückstoss
      * @param source angreifender Gegner oder {@code null}
      * @param melee {@code true} für Nahkampf, relevant für Dornenpanzer und Druckschild
      * @return {@code true}, wenn der Treffer angenommen wurde
