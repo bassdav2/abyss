@@ -10,6 +10,30 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link DroneEffect}.
  */
 final class DroneCompanion {
+    /** Abstand der Drohne hinter der Figur in Welteinheiten ({@value}). */
+    private static final int DRONE_OFFSET_X = 40;
+
+    /** Höhe der Drohne über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int DRONE_HEIGHT = 150;
+
+    /** Zielreichweite um die Figurmitte in Welteinheiten ({@value}). */
+    private static final int TARGET_RANGE = 720;
+
+    /** Tempo eines Drohnenschusses in Einheiten pro Sekunde ({@value}). */
+    private static final int SHOT_SPEED = 900;
+
+    /** Schaden eines Drohnenschusses ({@value}). */
+    private static final int SHOT_DAMAGE = 9;
+
+    /** Trefferradius eines Drohnenschusses in Welteinheiten ({@value}). */
+    private static final int SHOT_RADIUS = 7;
+
+    /** Lebensdauer eines Drohnenschusses in Sekunden ({@value}). */
+    private static final double SHOT_LIFE_SECONDS = 1.2;
+
+    /** Abklingzeit nach einer Salve in Sekunden ({@value}). */
+    private static final double FIRE_INTERVAL_SECONDS = .42;
+
     private final GameRun run;
 
     /**
@@ -32,8 +56,9 @@ final class DroneCompanion {
         p.droneTime = Math.max(0, p.droneTime - dt);
         p.droneCooldown -= dt;
         if (p.droneCooldown > 0 || run.phase() != GameRun.Phase.RUNNING) return;
-        double originX = p.x - p.facing * 40, originY = p.y - 150;
-        var targets = run.grid().nearest(p.x, p.centerY(), 720, 1 + p.stats.extraProjectiles());
+        double originX = p.x - p.facing * DRONE_OFFSET_X, originY = p.y - DRONE_HEIGHT;
+        var targets =
+                run.grid().nearest(p.x, p.centerY(), TARGET_RANGE, 1 + p.stats.extraProjectiles());
         for (var e : targets) {
             double angle = Math.atan2(e.centerY() - originY, e.x - originX);
             run.shoot(
@@ -41,12 +66,12 @@ final class DroneCompanion {
                     true,
                     originX,
                     originY,
-                    Math.cos(angle) * 900,
-                    Math.sin(angle) * 900,
-                    9,
-                    7,
-                    1.2);
-            p.droneCooldown = .42;
+                    Math.cos(angle) * SHOT_SPEED,
+                    Math.sin(angle) * SHOT_SPEED,
+                    SHOT_DAMAGE,
+                    SHOT_RADIUS,
+                    SHOT_LIFE_SECONDS);
+            p.droneCooldown = FIRE_INTERVAL_SECONDS;
         }
     }
 }
