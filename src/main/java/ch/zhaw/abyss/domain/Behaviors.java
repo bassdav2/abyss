@@ -38,54 +38,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Leuchtqualle: treibt heran und entlädt einen Stromstoss. */
-    static final class Jelly extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            face(e, run);
-            double bob = Math.sin(run.elapsed() * 1.7 + e.id) * 20;
-            flyTo(e, run.player.x, run.player.y - 40 + bob, speed(e));
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.hypot(dx(e, run), run.player.centerY() - e.centerY()) < 175;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .8;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 165, 0);
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            run.emit(new GameEvent(GameEvent.Type.SHOCK, e.x, e.centerY(), 165, ""));
-            if (Math.hypot(dx(e, run), run.player.centerY() - e.centerY()) < 165
-                    && run.combat.hurtPlayer(12 * run.enemyDamage(), e.x, e, false))
-                run.player.statuses.apply(Status.SHOCK, 1.0);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .25;
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return 1.0;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.4;
-        }
-    }
-
     /**
      * Sicherheitsautomat des Kommandodecks: hält mittleren Abstand und stösst dann mit dem
      * Schockstab weit nach vorn. Ein Treffer verlangsamt durch Schock.
