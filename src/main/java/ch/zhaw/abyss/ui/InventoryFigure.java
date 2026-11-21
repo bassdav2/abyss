@@ -82,10 +82,23 @@ final class InventoryFigure {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Figurentafel.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     InventoryFigure(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet die Figur in Ruheanimation und ihre Werte. Das Aussehen liest sie aus dem Profil.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param p Figur des Tauchgangs
+     * @param s Werteblatt der Figur, am Anfang des Bildes gelesen
+     */
     void drawFigure(Gui g, Frame f, Player p, StatSheet s) {
         g.panel(
                 MARGIN_UI_PX,
@@ -115,6 +128,13 @@ final class InventoryFigure {
         drawStats(g, p, s);
     }
 
+    /**
+     * Zeichnet die Werte der Figur als Zeilen aus Name und Wert.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     * @param s Werteblatt der Figur, am Anfang des Bildes gelesen
+     */
     private static void drawStats(Gui g, Player p, StatSheet s) {
         String[][] stats = {
             {"LEBEN", Math.round(p.health()) + " / " + Math.round(p.maxHealth())},
@@ -143,6 +163,12 @@ final class InventoryFigure {
         }
     }
 
+    /**
+     * Formt einen Faktor in eine ganze Prozentzahl um.
+     *
+     * @param factor Faktor, 1 = 100 %
+     * @return Prozentzahl mit Prozentzeichen
+     */
     private static String pct(double factor) {
         return Math.round(factor * 100) + " %";
     }

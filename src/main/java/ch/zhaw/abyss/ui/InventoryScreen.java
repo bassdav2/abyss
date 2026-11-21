@@ -27,7 +27,8 @@ import java.util.ArrayList;
  * Upgrade-Raster mit Detail und Evolutionshinweis sowie die aktiven Synergien.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State.
+ * Musters State; Mitspieler {@link InventoryFigure}, {@link InventoryGrid} und {@link
+ * InventoryDetail}.
  */
 final class InventoryScreen {
     /**
@@ -98,11 +99,22 @@ final class InventoryScreen {
     private final Navigator nav;
     private final InventoryFigure figure;
 
+    /**
+     * Erzeugt den Ausrüstungsbildschirm mit seiner Figurentafel.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     InventoryScreen(Navigator nav) {
         this.nav = nav;
         this.figure = new InventoryFigure(nav);
     }
 
+    /**
+     * Zeichnet Figur, Ausrüstung, Upgrade-Raster mit Detail und die aktiven Synergien. Tauchgang,
+     * Figur und Werteblatt werden einmal am Anfang gelesen.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var p = run.player();
@@ -131,6 +143,12 @@ final class InventoryScreen {
                 true)) nav.play();
     }
 
+    /**
+     * Zeichnet die Tafeln für Waffe und Fähigkeit.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     */
     private static void drawGear(Gui g, Player p) {
         g.panel(
                 RIGHT_COLUMN_X_UI_PX,
@@ -164,6 +182,12 @@ final class InventoryScreen {
         g.text(MODULE_TEXT_X_UI_PX, GEAR_LINE_Y_UI_PX, p.module().cost() + " ENERGIE", Pal.TEAL_5);
     }
 
+    /**
+     * Zeichnet die Fusszeile mit den aktiven Synergien.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     */
     private static void drawSynergies(Gui g, Player p) {
         var resonances = Synergy.activeIn(p.items());
         var text = new StringBuilder();

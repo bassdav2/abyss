@@ -82,6 +82,15 @@ final class InventoryGrid {
 
     private InventoryGrid() {}
 
+    /**
+     * Zeichnet das Upgrade-Raster mit Stapelzahlen.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param p Figur des Tauchgangs
+     * @param items vorhandene Upgrades in Katalogreihenfolge
+     * @return fokussiertes Upgrade, sonst das erste; {@code null} ohne Upgrades
+     */
     static Item drawGrid(Gui g, Frame f, Player p, List<Item> items) {
         g.panel(
                 RIGHT_COLUMN_X_UI_PX,
@@ -116,6 +125,15 @@ final class InventoryGrid {
         return shown;
     }
 
+    /**
+     * Zeichnet die Stapelzahl unten rechts in ein Rasterfeld.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param n Stapelzahl als Text
+     * @param x linke Kante des Felds in Oberflächenpixeln
+     * @param y Oberkante des Felds in Oberflächenpixeln
+     */
     private static void drawStackBadge(Gui g, Frame f, String n, int x, int y) {
         f.fill(
                 x + BADGE_RIGHT_UI_PX - g.width(n) - BADGE_PAD_LEFT_UI_PX,

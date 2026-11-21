@@ -83,6 +83,13 @@ final class InventoryDetail {
 
     private InventoryDetail() {}
 
+    /**
+     * Zeichnet den Detailmonitor zum gezeigten Upgrade oder den Hinweis ohne Upgrades.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     * @param shown gezeigtes Upgrade oder {@code null}
+     */
     static void drawDetail(Gui g, Player p, Item shown) {
         g.screen(
                 RIGHT_COLUMN_X_UI_PX,
@@ -109,6 +116,14 @@ final class InventoryDetail {
         }
     }
 
+    /**
+     * Zeichnet Symbol, Name, Seltenheit mit Stufe, Wirkung, Beschreibung und den Evolutionshinweis
+     * des gezeigten Upgrades.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     * @param shown gezeigtes Upgrade
+     */
     private static void drawItemDetail(Gui g, Player p, Item shown) {
         g.icon(IconArt.item(shown), DETAIL_X_UI_PX, DETAIL_ICON_Y_UI_PX, DETAIL_ICON_SCALE);
         g.big(
@@ -148,9 +163,16 @@ final class InventoryDetail {
         evolutionHint(g, p, shown, DETAIL_X_UI_PX, ty);
     }
 
-    /** Zeigt, wohin ein Modul führt: die Entfesselung, ihr Partner und wie weit der Build ist. */
-    private static void evolutionHint(
-            Gui g, ch.zhaw.abyss.domain.Player p, Item item, int x, int y) {
+    /**
+     * Zeigt, wohin ein Modul führt: die Entfesselung, ihr Partner und wie weit der Build ist.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     * @param item gezeigtes Upgrade
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     */
+    private static void evolutionHint(Gui g, Player p, Item item, int x, int y) {
         Item evolution = item.evolution() ? null : Item.evolutionOf(item);
         Item fromPartner = null;
         for (var candidate : Item.evolutions())
