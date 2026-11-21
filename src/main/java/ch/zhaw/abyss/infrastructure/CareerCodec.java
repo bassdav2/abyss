@@ -13,7 +13,18 @@ import java.util.HashSet;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
-/** Bildet die Talente auf die Einträge der Profildatei ab und zurück. */
+/**
+ * Bildet die Talente auf die Einträge der Profildatei ab und zurück; alle Schlüssel der Talente
+ * stehen hier.
+ *
+ * <p>Nicht zuständig für das übrige Profil ({@link ProfileCodec}) und für Datei-E/A ({@link
+ * SaveFiles}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Data Mapper (Abbildung Talente zu Datei), Mitspieler {@link ProfileCodec}, {@link
+ * PropertyReader}.
+ */
 final class CareerCodec {
     /** Dateischlüssel: XP des Kontos. */
     private static final String KEY_CAREER_XP = "career.xp";
@@ -29,7 +40,13 @@ final class CareerCodec {
 
     private CareerCodec() {}
 
-    /** Liest die Laufbahn; fehlende Werte älterer Profile beginnen bei null. */
+    /**
+     * Liest die Talente nachsichtig; wirft nie. Fehlende oder unlesbare Werte älterer Profile
+     * beginnen bei 0, negative XP werden auf 0 gehoben.
+     *
+     * @param p Einträge der Profildatei
+     * @return gelesene Talente mit XP je Klasse und Waffe in der Folge der Enum-Konstanten
+     */
     static Career read(Properties p) {
         var divers = new EnumMap<DiverClass, Long>(DiverClass.class);
         for (var diver : DiverClass.values())
