@@ -125,45 +125,19 @@ final class SongPlayer {
     }
 
     private void play(Track track, Note note) {
-        if (track.drums.length > 0) {
-            var drum = track.drums[(int) (track.counter++ % track.drums.length)];
-            drum.trigger(note.velocity(), note.length() * 60 / (song.bpm * tempo));
-            if (track.part.sidechain)
-                duckHold =
-                        Math.max(duckHold, note.velocity() * Math.max(track.level, track.target));
-            return;
-        }
-        var patch = track.part.patch;
-        SynthVoice voice;
-        boolean legato = false;
-        if (patch.mono) {
-            voice = track.voices[0];
-            legato =
-                    patch.glide > 0
-                            && voice.held
-                            && voice.endBeat >= clock - 1e-6
-                            && voice.active();
-        } else voice = free(track);
-        voice.start(note.pitch(), note.velocity(), legato);
-        voice.endBeat = clock + note.length() - 1e-6;
-        voice.order = track.counter++;
+        track.voices.play(track, note, this);
     }
 
-    private static SynthVoice free(Track track) {
-        SynthVoice oldest = null, oldestReleased = null;
-        for (var voice : track.voices) {
-            if (!voice.active()) return voice;
-            if (!voice.held && (oldestReleased == null || voice.order < oldestReleased.order))
-                oldestReleased = voice;
-            if (oldest == null || voice.order < oldest.order) oldest = voice;
-        }
-        return oldestReleased != null ? oldestReleased : oldest;
+    double clock() {
+        return clock;
+    }
+
+    void pump(double amount) {
+        duckHold = Math.max(duckHold, amount);
     }
 
     private void release() {
-        for (var track : tracks)
-            for (var voice : track.voices)
-                if (voice.held && voice.endBeat <= clock) voice.release();
+        for (var track : tracks) track.voices.releaseDue(clock);
     }
 
     private void mix(Track track, int offset, int m, double beats) {
@@ -172,31 +146,18 @@ final class SongPlayer {
         else if (track.level > track.target)
             track.level = Math.max(track.target, track.level - fadeOut);
         if (track.level <= 0 && track.applied <= 0) {
-            if (track.sounding()) {
-                for (var voice : track.voices) voice.kill();
-                for (var drum : track.drums) drum.stop();
-            }
+            if (track.voices.sounding()) track.voices.silence();
             return;
         }
         java.util.Arrays.fill(busL, 0, m, 0);
         java.util.Arrays.fill(busR, 0, m, 0);
-        boolean any = false;
-        for (var voice : track.voices)
-            if (voice.active()) {
-                voice.render(busL, busR, 0, m);
-                any = true;
-            }
-        for (var drum : track.drums)
-            if (drum.active()) {
-                drum.render(busL, 0, m);
-                any = true;
-            }
+        boolean any = track.voices.render(busL, busR, m);
         var part = track.part;
         double next = part.gain * track.level * (1 - part.duck * duck);
         double previous = track.applied;
         track.applied = next;
         if (!any) return;
-        boolean mono = track.drums.length > 0;
+        boolean mono = track.voices.mono();
         double step = (next - previous) / m;
         for (int s = 0; s < m; s++) {
             double g = previous + step * (s + 1);
