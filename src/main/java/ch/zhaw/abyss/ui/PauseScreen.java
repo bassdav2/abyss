@@ -111,10 +111,21 @@ final class PauseScreen {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt den Pause-Bildschirm.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     PauseScreen(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet Menü und Übersicht. Der Tauchgang wird einmal am Anfang gelesen, weil «ZUM
+     * HAUPTMENÜ» ihn mitten im Bild beendet; die Übersicht zeichnet danach aus dem gelesenen Stand.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var p = run.player();
@@ -147,6 +158,12 @@ final class PauseScreen {
                 Gui.DIM);
     }
 
+    /**
+     * Zeichnet die Menütafel mit fünf Tasten und der Taste zum Hauptmenü; eine ausgelöste Taste
+     * wechselt den Bildschirm sofort, das Bild zeichnet trotzdem zu Ende.
+     *
+     * @param g Oberfläche des Bildes
+     */
     private void drawMenu(Gui g) {
         g.panel(CX - MENU_HALF_WIDTH_UI_PX, PANEL_Y_UI_PX, MENU_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
         g.screen(
@@ -183,6 +200,14 @@ final class PauseScreen {
         g.prefer("pause.0");
     }
 
+    /**
+     * Zeichnet die Kennzahlen des Tauchgangs als Zeilen aus Name und Wert.
+     *
+     * @param g Oberfläche des Bildes
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     * @param p Figur des Tauchgangs
+     * @param x linke Kante der Übersichtstafel in Oberflächenpixeln
+     */
     private static void drawFacts(Gui g, GameRun run, Player p, int x) {
         String[][] facts = {
             {"RAUM", String.format("%02d/%d", run.room().depth() + 1, RoomGenerator.ROOM_COUNT)},
