@@ -13,6 +13,21 @@ import javax.sound.sampled.UnsupportedAudioFileException;
  * <p>Muster: Pure Fabrication (aus {@link SoundBank} gelöst). Zustandslos.
  */
 final class WavDecoder {
+    /** Einzige unterstützte Bittiefe der Klangdateien. */
+    private static final int SAMPLE_BITS = 16;
+
+    /** Kanäle der dekodierten Klänge (Stereo). */
+    private static final int STEREO_CHANNELS = 2;
+
+    /** Maske für das niederwertige Byte ohne Vorzeichen. */
+    private static final int BYTE_MASK = 0xFF;
+
+    /** Bit je Byte; das höherwertige Byte steht um so viel verschoben. */
+    private static final int BYTE_BITS = 8;
+
+    /** Teiler, der einen 16-Bit-Abtastwert auf den Bereich -1 bis 1 bringt. */
+    private static final float FULL_SCALE = 32768f;
+
     private WavDecoder() {}
 
     static float[] read(String name) {
@@ -30,7 +45,7 @@ final class WavDecoder {
 
     private static float[] decode(AudioInputStream in) throws IOException {
         AudioFormat format = in.getFormat();
-        if (format.getSampleSizeInBits() != 16
+        if (format.getSampleSizeInBits() != SAMPLE_BITS
                 || format.getEncoding() != AudioFormat.Encoding.PCM_SIGNED)
             throw new IOException("nur 16-Bit-PCM wird unterstützt");
         byte[] bytes = in.readAllBytes();
@@ -42,10 +57,11 @@ final class WavDecoder {
         float[] out = new float[length * 2];
         for (int i = 0; i < length; i++) {
             int frame = Math.min(frames - 1, (int) (i * step));
-            for (int c = 0; c < 2; c++) {
+            for (int c = 0; c < STEREO_CHANNELS; c++) {
                 int index = (frame * channels + Math.min(c, channels - 1)) * 2;
-                int lo = bytes[index + (big ? 1 : 0)] & 0xFF, hi = bytes[index + (big ? 0 : 1)];
-                out[i * 2 + c] = (short) (hi << 8 | lo) / 32768f;
+                int lo = bytes[index + (big ? 1 : 0)] & BYTE_MASK,
+                        hi = bytes[index + (big ? 0 : 1)];
+                out[i * 2 + c] = (short) (hi << BYTE_BITS | lo) / FULL_SCALE;
             }
         }
         return out;
