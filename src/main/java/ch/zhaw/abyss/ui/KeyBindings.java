@@ -11,7 +11,7 @@ import javafx.scene.input.KeyEvent;
  *
  * <p>Muster: Adapter (aus {@link GameWindow} gelöst).
  */
-final class KeyBindings {
+final class KeyBindings implements KeyRouter.Press {
     private final KeyEvent event;
     private final KeyCode code;
     private final InputController input;
@@ -22,18 +22,22 @@ final class KeyBindings {
         this.input = input;
     }
 
+    @Override
     public boolean togglesFullScreen() {
         return code == KeyCode.F11;
     }
 
+    @Override
     public boolean takesScreenshot() {
         return code == KeyCode.F12;
     }
 
+    @Override
     public boolean escapes() {
         return code == KeyCode.ESCAPE;
     }
 
+    @Override
     public int digit() {
         String text = event.getText();
         if (text != null && text.length() == 1 && Character.isDigit(text.charAt(0)))
@@ -49,27 +53,33 @@ final class KeyBindings {
         };
     }
 
+    @Override
     public boolean togglesInventory() {
         return code == KeyCode.I || code == KeyCode.TAB;
     }
 
+    @Override
     public boolean togglesMap() {
         return code == KeyCode.M;
     }
 
+    @Override
     public boolean interacts() {
         return code == KeyCode.E;
     }
 
+    @Override
     public boolean skipsEnding() {
         return code == KeyCode.SPACE || code == KeyCode.ENTER || code == KeyCode.E;
     }
 
+    @Override
     public boolean restarts() {
         return code == KeyCode.R;
     }
 
     /** Übersetzt Tasten in Eingaben für das Bordsystem. */
+    @Override
     public void sendToMenu(Gui gui) {
         switch (event.getCode()) {
             case UP, W -> gui.nav(Gui.Nav.UP);
@@ -83,10 +93,12 @@ final class KeyBindings {
         event.consume();
     }
 
+    @Override
     public void holdInRun() {
         input.down(code);
     }
 
+    @Override
     public void consume() {
         event.consume();
     }

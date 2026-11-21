@@ -66,6 +66,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final RunScreens runScreens;
     private final Scene scene;
     private final WindowControls controls;
+    private final KeyRouter keys;
     private Screen screen = Screen.TITLE;
     private final SimulationClock clock = new SimulationClock();
     private final ScreenshotWriter screenshots = new ScreenshotWriter(clock);
@@ -104,6 +105,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 () -> {
                     if (screen == Screen.PLAY && !options.keepsRunningUnfocused()) pause();
                 });
+        keys = new KeyRouter(this, session, controls);
         renderer.look(service.profile().cosmetics());
         installInput();
         audio.settings(service.profile().settings());
@@ -171,10 +173,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
         };
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // Eingabe
-    // ---------------------------------------------------------------------------------------------
-
     private void installInput() {
         scene.addEventFilter(KeyEvent.KEY_PRESSED, this::keyPressed);
         scene.addEventFilter(KeyEvent.KEY_RELEASED, event -> input.up(event.getCode()));
@@ -206,87 +204,8 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     private void keyPressed(KeyEvent event) {
-        var key = new KeyBindings(event, input);
-        if (key.togglesFullScreen()) {
-            controls.toggleFullScreen();
-            key.consume();
-            return;
-        }
-        if (key.takesScreenshot()) {
-            try {
-                capture(ScreenshotWriter.desktopFile());
-                toast("Bildschirmfoto gespeichert");
-            } catch (IOException e) {
-                toast("Bildschirmfoto fehlgeschlagen");
-            }
-            key.consume();
-            return;
-        }
-        if (key.escapes()) {
-            switch (screen) {
-                case PLAY -> {
-                    if (session.introPlaying()) skipIntro();
-                    else pause();
-                }
-                case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> play();
-                case LEVEL_UP -> pause();
-                case SETTINGS, HELP -> {
-                    if (inGameModal) pause();
-                    else title();
-                }
-                case OUTCOME -> {
-                    if (session.endingPlaying()) session.finishEnding();
-                }
-                default -> title();
-            }
-            key.consume();
-            return;
-        }
-        int digit = key.digit();
-        if (screen != Screen.PLAY && !(screen == Screen.OUTCOME && session.endingPlaying()))
-            key.sendToMenu(gui);
-        switch (screen) {
-            case PLAY -> {
-                if (session.introPlaying()) skipIntro();
-                else if (key.togglesInventory()) inventory();
-                else if (key.togglesMap()) map();
-                else if (key.interacts()) session.interact();
-                else key.holdInRun();
-                key.consume();
-            }
-            case REWARD -> {
-                if (digit >= 0) runScreens.choose(digit);
-            }
-            case LEVEL_UP -> {
-                if (digit >= 0) runScreens.chooseLevel(digit);
-            }
-            case SHRINE -> {
-                if (digit >= 0) runScreens.acceptDeal(digit);
-            }
-            case ROUTE -> {
-                if (digit >= 0) runScreens.chooseRoute(digit);
-            }
-            case INVENTORY -> {
-                if (key.togglesInventory()) play();
-                key.consume();
-            }
-            case MAP -> {
-                if (key.togglesMap()) play();
-            }
-            case OUTCOME -> {
-                if (session.endingPlaying() && key.skipsEnding()) session.finishEnding();
-                else if (key.restarts()
-                        && session.run() != null
-                        && session.run().phase() == GameRun.Phase.DEFEAT)
-                    startRun(service.profile().loadout(), System.nanoTime());
-            }
-            default -> {}
-        }
+        keys.route(new KeyBindings(event, input));
     }
-
-    // ---------------------------------------------------------------------------------------------
-    // Navigation
-    // ---------------------------------------------------------------------------------------------
 
     void setScreen(Screen next) {
         boolean wasInRun = screen == Screen.PLAY || inGameScreen();
@@ -505,6 +424,14 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     Screen screen() {
         return screen;
+    }
+
+    boolean inGameModal() {
+        return inGameModal;
+    }
+
+    RunScreens runScreens() {
+        return runScreens;
     }
 
     void audioEvent(GameEvent event) {
