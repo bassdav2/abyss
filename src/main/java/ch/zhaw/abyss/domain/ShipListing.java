@@ -8,13 +8,13 @@ package ch.zhaw.abyss.domain;
  */
 final class ShipListing {
     /** Taktlänge der Schlagseite in Sekunden. */
-    private static final double LIST_CYCLE = 11;
+    private static final double PERIOD_SECONDS = 11;
 
     /** Sekunde im Takt, ab der das Boot knarzt und warnt. */
-    private static final double LIST_WARNING_AT = 7.5;
+    private static final double WARNING_AT_SECONDS = 7.5;
 
     /** Sekunde im Takt, ab der das Boot krängt; die Krängung dauert bis zum Taktende. */
-    private static final double LIST_TILT_AT = 9;
+    private static final double TILT_AT_SECONDS = 9;
 
     /** Trümmer, die mit jeder Warnung von der Decke fallen. */
     private static final int DEBRIS_COUNT = 3;
@@ -44,33 +44,35 @@ final class ShipListing {
 
     private final GameRun run;
 
-    /** Schlagseite: laufende Sekunden seit Raumbeginn; der Takt ergibt sich modulo LIST_CYCLE. */
-    private double listClock;
+    /**
+     * Schlagseite: laufende Sekunden seit Raumbeginn; der Takt ergibt sich modulo PERIOD_SECONDS.
+     */
+    private double clockSeconds;
 
-    private int listSide = 1;
+    private int side = 1;
 
     ShipListing(GameRun run) {
         this.run = run;
     }
 
     void enterRoom() {
-        listClock = 0;
-        listSide = 1;
+        clockSeconds = 0;
+        side = 1;
     }
 
     /** Schlagseite: Jeden Takt krängt das Boot einmal, vorher knarzt und warnt es. */
-    void update(double dt) {
-        double before = listClock % LIST_CYCLE;
-        listClock += dt;
-        double now = listClock % LIST_CYCLE;
-        if (before < LIST_WARNING_AT && now >= LIST_WARNING_AT) {
-            listSide = -listSide;
+    void update(double seconds) {
+        double before = clockSeconds % PERIOD_SECONDS;
+        clockSeconds += seconds;
+        double now = clockSeconds % PERIOD_SECONDS;
+        if (before < WARNING_AT_SECONDS && now >= WARNING_AT_SECONDS) {
+            side = -side;
             run.emit(
                     new GameEvent(
                             GameEvent.Type.MACHINE,
                             run.player.x,
                             WorldGeometry.FLOOR,
-                            listSide,
+                            side,
                             "LIST_WARN"));
             for (int i = 0; i < DEBRIS_COUNT; i++) {
                 double x =
@@ -86,13 +88,13 @@ final class ShipListing {
                                 DEBRIS_IMPACT_LIFE_SECONDS));
             }
         }
-        if (before < LIST_TILT_AT && now >= LIST_TILT_AT)
+        if (before < TILT_AT_SECONDS && now >= TILT_AT_SECONDS)
             run.emit(
                     new GameEvent(
                             GameEvent.Type.MACHINE,
                             run.player.x,
                             WorldGeometry.FLOOR,
-                            listSide,
+                            side,
                             "LIST"));
     }
 
@@ -102,12 +104,13 @@ final class ShipListing {
     double tilt() {
         if (run.room().condition() != RoomCondition.LIST || run.phase() != GameRun.Phase.RUNNING)
             return 0;
-        double now = listClock % LIST_CYCLE;
-        if (now >= LIST_TILT_AT)
-            return listSide
-                    * Math.sin((now - LIST_TILT_AT) / (LIST_CYCLE - LIST_TILT_AT) * Math.PI);
-        if (now >= LIST_WARNING_AT)
-            return listSide * CREAK_TILT_SHARE * Math.sin(now * CREAK_RADIANS_PER_SECOND);
+        double now = clockSeconds % PERIOD_SECONDS;
+        if (now >= TILT_AT_SECONDS)
+            return side
+                    * Math.sin(
+                            (now - TILT_AT_SECONDS) / (PERIOD_SECONDS - TILT_AT_SECONDS) * Math.PI);
+        if (now >= WARNING_AT_SECONDS)
+            return side * CREAK_TILT_SHARE * Math.sin(now * CREAK_RADIANS_PER_SECOND);
         return 0;
     }
 }
