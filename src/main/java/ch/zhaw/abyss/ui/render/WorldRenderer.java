@@ -335,6 +335,14 @@ public final class WorldRenderer {
         boolean calm = settings.reducedMotion();
         int camX = camera.left(), camY = calm ? 0 : camera.offsetY();
         var view = new FrameView(camX, camY, time, calm);
+        drawWorld(run, room, view);
+        lightAndFinish(run, room, view);
+        drawUiLayer(run, view, showHud);
+    }
+
+    private void drawWorld(GameRun run, RoomArt room, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
+        boolean calm = view.calm();
         emissive.clear(0);
         ocean.draw(frame, emissive, camX, run.room().sector(), calm);
         frame.copyStrip(room.pixels(), room.width(), camX, camY, RoomArt.HEIGHT);
@@ -359,12 +367,20 @@ public final class WorldRenderer {
         machines.drawFront(run, camX, camY, time);
         water.drawFlood(run, view);
         fx.draw(frame, emissive, camX, camY);
+    }
 
+    private void lightAndFinish(GameRun run, RoomArt room, FrameView view) {
+        int camX = view.camX();
+        boolean calm = view.calm();
         lightScene(run, room, camX, calm);
         lights.apply(frame, emissive, 0);
         foreground.draw(room, view);
         finish.apply(run, calm);
         transition.draw(calm);
+    }
+
+    private void drawUiLayer(GameRun run, FrameView view, boolean showHud) {
+        int camX = view.camX(), camY = view.camY();
         compose();
         fx.drawTexts(ui, font, camX, camY, UI);
         overlay.drawPrompts(run, view);
