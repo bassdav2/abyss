@@ -38,62 +38,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Deckenmontierter Geschützturm, feuert Dreiersalven. */
-    static final class Turret extends Brain {
-        @Override
-        void idle(Enemy e, GameRun run, double dt) {
-            e.vx = 0;
-            e.vy = 0;
-        }
-
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            idle(e, run, dt);
-            face(e, run);
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 720;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .8;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(
-                    Telegraph.Shape.AIM, e.x, e.y - e.height * .55, e.targetX, e.targetY);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .5;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            idle(e, run, dt);
-            if (e.burst < 3 && e.stateTime <= .5 - e.burst * .15) {
-                face(e, run);
-                shootAt(e, run, 0, 600, 8, run.player.x, run.player.centerY());
-                e.burst++;
-            }
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .3;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.9;
-        }
-    }
-
     /** Langsamer Minenleger, der scharfe Minen in die Laufwege wirft. */
     static final class MineLayer extends Brain {
         @Override
