@@ -34,20 +34,7 @@ final class DeckPainter {
     }
 
     void floor(Painter p, Random r) {
-        int[] f = scheme.floor();
-        p.rect(0, FLOOR, width, 2, f[4]);
-        p.rect(0, FLOOR + 2, width, 1, f[3]);
-        p.rect(0, FLOOR + 3, width, 8, f[2]);
-        for (int x = 0; x < width; x += 4) {
-            p.rect(x + 1, FLOOR + 4, 2, 5, f[0]);
-        }
-        p.rect(0, FLOOR + 10, width, 1, f[1]);
-        p.rect(0, FLOOR + 11, width, HEIGHT - FLOOR - 11, Pal.INK);
-        for (int x = r.nextInt(30); x < width; x += 40 + r.nextInt(20)) {
-            p.rect(x, FLOOR + 11, 6, HEIGHT - FLOOR - 11, f[0]);
-            p.rect(x, FLOOR + 11, 1, HEIGHT - FLOOR - 11, f[1]);
-            for (int k = 0; k < 6; k++) p.px(x + k, FLOOR + 12 + k, f[1]);
-        }
+        grating(p, r);
         canvas.pipe(FLOOR + 30, 4, RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .6)), false);
         canvas.pipe(FLOOR + 48, 2, RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .5)), false);
         // Bilge: trübes Wasser im Unterdeck, nach unten dunkler
@@ -64,6 +51,29 @@ final class DeckPainter {
                     4 + r.nextInt(8),
                     1,
                     Pal.mix(scheme.accent(), Pal.INK, .6));
+        underfloorLamps(p, r);
+        for (int x = r.nextInt(80); x < width; x += 90 + r.nextInt(80))
+            props.add(new Prop(PropKind.WATER, x, bilge, 40 + r.nextInt(40), 6, scheme.accent()));
+    }
+
+    private void grating(Painter p, Random r) {
+        int[] f = scheme.floor();
+        p.rect(0, FLOOR, width, 2, f[4]);
+        p.rect(0, FLOOR + 2, width, 1, f[3]);
+        p.rect(0, FLOOR + 3, width, 8, f[2]);
+        for (int x = 0; x < width; x += 4) {
+            p.rect(x + 1, FLOOR + 4, 2, 5, f[0]);
+        }
+        p.rect(0, FLOOR + 10, width, 1, f[1]);
+        p.rect(0, FLOOR + 11, width, HEIGHT - FLOOR - 11, Pal.INK);
+        for (int x = r.nextInt(30); x < width; x += 40 + r.nextInt(20)) {
+            p.rect(x, FLOOR + 11, 6, HEIGHT - FLOOR - 11, f[0]);
+            p.rect(x, FLOOR + 11, 1, HEIGHT - FLOOR - 11, f[1]);
+            for (int k = 0; k < 6; k++) p.px(x + k, FLOOR + 12 + k, f[1]);
+        }
+    }
+
+    private void underfloorLamps(Painter p, Random r) {
         // Unterflurlampen machen Rohre und Streben sichtbar
         for (int x = 60 + r.nextInt(60); x < width - 20; x += 150 + r.nextInt(70)) {
             p.rect(x - 3, FLOOR + 12, 7, 2, Pal.STEEL_2);
@@ -72,8 +82,6 @@ final class DeckPainter {
             p.light(x - 1, FLOOR + 15, Pal.mix(scheme.accent(), Pal.INK, .3));
             lights.add(new Light(x, FLOOR + 18, 48, scheme.accent(), .42, 2));
         }
-        for (int x = r.nextInt(80); x < width; x += 90 + r.nextInt(80))
-            props.add(new Prop(PropKind.WATER, x, bilge, 40 + r.nextInt(40), 6, scheme.accent()));
     }
 
     void catwalk(Painter p, Platform platform, Random r) {
