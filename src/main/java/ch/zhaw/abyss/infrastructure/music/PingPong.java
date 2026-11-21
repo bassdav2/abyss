@@ -16,13 +16,22 @@ final class PingPong {
     /** Kleiner Versatz gegen denormale Zahlen im Filterzustand. */
     private static final double ANTI_DENORMAL = 1e-20;
 
+    /** Ringpuffer je Kanal. */
     private final float[] left, right;
+
+    /** Rückkopplung 0 bis 0.8 und Koeffizienten von Tief- und Hochpass je Abtastwert. */
     private final double feedback, lowCoef, highCoef;
+
+    /** Gemeinsame Lese- und Schreibposition. */
     private int position;
+
+    /** Zustände von Tief- und Hochpass je Kanal. */
     private double lowL, lowR, highL, highR;
 
     /**
-     * @param seconds Verzögerung
+     * Baut das Echo mit leeren Puffern.
+     *
+     * @param seconds Verzögerung in Sekunden
      * @param feedback Rückkopplung 0 bis 0.8
      */
     PingPong(double seconds, double feedback) {
@@ -34,6 +43,16 @@ final class PingPong {
         highCoef = 1 - Math.exp(-2 * Math.PI * FEEDBACK_HIGHPASS_HZ / Dsp.RATE);
     }
 
+    /**
+     * Liest die Sendepuffer, addiert das Echo in die Ausgänge und speist die Mitte links ein; die
+     * Rückkopplung kreuzt die Kanäle.
+     *
+     * @param inL linker Sendepuffer
+     * @param inR rechter Sendepuffer
+     * @param outL linker Ausgang
+     * @param outR rechter Ausgang
+     * @param n Abtastwerte
+     */
     void process(double[] inL, double[] inR, double[] outL, double[] outR, int n) {
         for (int s = 0; s < n; s++) {
             double dl = left[position], dr = right[position];

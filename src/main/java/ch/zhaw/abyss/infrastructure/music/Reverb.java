@@ -1,12 +1,20 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Hall aus einem Feedback-Delay-Netz mit acht Leitungen und Hadamard-Mischung: Vorverzögerung, zwei
+ * Hall aus einem Feedback-Delay-Netz mit acht Leitungen und Hadamard-Mischung: Vorverzögerung, vier
  * Diffusoren, frequenzabhängige Dämpfung pro Leitung. Klingt wie ein grosser Stahlraum.
+ *
+ * <p>Die Leitungsnummern 0 bis 7 in {@link #process} sind die Indizes des Hadamard-Schmetterlings
+ * (drei Stufen aus Summe und Differenz) und bleiben deshalb als Zahlen stehen.
  */
 final class Reverb {
+    /** Länge je Verzögerungsleitung in Abtastwerten bei Raumgrösse 1 (44,1 kHz). */
     private static final int[] LENGTHS = {1557, 1617, 1491, 1422, 1277, 1356, 1188, 1116};
+
+    /** Länge je Allpass-Diffusor in Abtastwerten bei Raumgrösse 1 (44,1 kHz). */
     private static final int[] DIFFUSERS = {556, 441, 341, 225};
+
+    /** Kleiner Versatz gegen denormale Zahlen im Dämpfungszustand. */
     private static final double ANTI_DENORMAL = 1e-20;
 
     /** Anzahl der Verzögerungsleitungen; gleich der Länge von {@link #LENGTHS}. */
@@ -39,18 +47,35 @@ final class Reverb {
     /** Pegel des Halls im Ausgang. */
     private static final double WET_GAIN = .3;
 
+    /** Ringpuffer der Verzögerungsleitungen. */
     private final float[][] lines = new float[LINE_COUNT][];
+
+    /** Lese- und Schreibposition je Leitung. */
     private final int[] positions = new int[LINE_COUNT];
+
+    /** Rückkopplungsfaktor je Leitung und Zustand ihres Dämpfungstiefpasses. */
     private final double[] feedback = new double[LINE_COUNT], damped = new double[LINE_COUNT];
+
+    /** Ringpuffer der Allpass-Diffusoren. */
     private final float[][] diffusers = new float[DIFFUSERS.length][];
+
+    /** Position je Diffusor. */
     private final int[] diffuserPositions = new int[DIFFUSERS.length];
+
+    /** Ringpuffer der Vorverzögerung. */
     private final float[] predelay;
+
+    /** Koeffizient des Dämpfungstiefpasses je Abtastwert. */
     private final double damping;
+
+    /** Position in der Vorverzögerung. */
     private int predelayPosition;
 
     /**
+     * Baut den Hall mit leeren Leitungen.
+     *
      * @param size Raumgrösse 0.5 bis 2
-     * @param seconds Nachhallzeit (RT60)
+     * @param seconds Nachhallzeit (RT60) in Sekunden
      * @param brightness 0 dunkel bis 1 hell
      */
     Reverb(double size, double seconds, double brightness) {
@@ -70,7 +95,15 @@ final class Reverb {
         damping = 1 - Math.exp(-2 * Math.PI * cutoff / Dsp.RATE);
     }
 
-    /** Liest die Sendepuffer und addiert den Hall in die Ausgänge. */
+    /**
+     * Liest die Sendepuffer und addiert den Hall in die Ausgänge.
+     *
+     * @param inL linker Sendepuffer
+     * @param inR rechter Sendepuffer
+     * @param outL linker Ausgang
+     * @param outR rechter Ausgang
+     * @param n Abtastwerte
+     */
     void process(double[] inL, double[] inR, double[] outL, double[] outR, int n) {
         final double scale = 1 / Math.sqrt(LINE_COUNT);
         for (int s = 0; s < n; s++) {
@@ -107,12 +140,24 @@ final class Reverb {
         }
     }
 
+    /**
+     * Liest eine Leitung, dämpft sie und wendet die Rückkopplung an.
+     *
+     * @param i Leitungsnummer
+     * @return gedämpfter, abgeschwächter Wert
+     */
     private double tap(int i) {
         double raw = lines[i][positions[i]];
         damped[i] += damping * (raw - damped[i]) + ANTI_DENORMAL;
         return damped[i] * feedback[i];
     }
 
+    /**
+     * Schreibt in eine Leitung und rückt ihre Position vor.
+     *
+     * @param i Leitungsnummer
+     * @param value Wert
+     */
     private void write(int i, double value) {
         lines[i][positions[i]] = (float) value;
         positions[i] = (positions[i] + 1) % lines[i].length;
