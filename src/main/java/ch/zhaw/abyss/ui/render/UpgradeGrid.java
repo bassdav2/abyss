@@ -22,11 +22,15 @@ import java.util.Comparator;
 /**
  * Zeichnet unten rechts die Upgrades als Raster, Evolutionen zuerst, dann die stärksten.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
+ * HudElement}. Zustandslos.
  */
 final class UpgradeGrid implements HudElement {
-    /** Module, die unten rechts höchstens sichtbar sind; der Rest steht unter Tab. */
-    static final int UPGRADE_COLUMNS = 14, UPGRADE_ROWS = 2;
+    /** Spalten des Rasters; mehr Upgrades als Spalten mal Zeilen stehen nur unter Tab: {@value}. */
+    static final int UPGRADE_COLUMNS = 14;
+
+    /** Zeilen des Rasters: {@value}. */
+    static final int UPGRADE_ROWS = 2;
 
     /** Rasterweite einer Kachel samt Fuge in Oberflächenpixeln: {@value}. */
     private static final int CELL_SIZE_UI_PX = 20;
@@ -70,12 +74,21 @@ final class UpgradeGrid implements HudElement {
     /** Halbdurchsichtige Füllung einer Kachel. */
     private static final int TILE_FILL = 0xC00A0F18;
 
+    /** Pixelschrift. */
     private final PixelFont font;
 
+    /**
+     * Baut das Upgrade-Raster.
+     *
+     * @param font Pixelschrift
+     */
     UpgradeGrid(PixelFont font) {
         this.font = font;
     }
 
+    /**
+     * Zeichnet die sichtbaren Upgrades als Kacheln und bei Überlauf die Kachel mit der Restzahl.
+     */
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
@@ -123,6 +136,10 @@ final class UpgradeGrid implements HudElement {
         }
     }
 
+    /**
+     * Sammelt die Upgrades der Figur: Evolutionen zuerst, dann nach Seltenheit und Stufenzahl
+     * absteigend.
+     */
     private static ArrayList<Item> sortedUpgrades(Player p) {
         var items = new ArrayList<Item>();
         for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
