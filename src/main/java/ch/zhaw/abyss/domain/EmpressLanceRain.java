@@ -53,8 +53,10 @@ final class EmpressLanceRain implements BossAttack {
     private static final double RECOVER_SECONDS = 1.6;
 
     /**
-     * Lanzenregen: drei Salven senkrechter Lanzen um die Figur, jede um eine halbe Lücke versetzt.
-     * Wer nach jeder Salve einen halben Schritt zur Seite macht, steht in der nächsten Lücke.
+     * Setzt schon bei der Wahl alle Salven als Lanzen mit eigener Warnlinie; das Muster zeigt
+     * deshalb keine weitere Vorwarnung. Das Raster liegt mittig um die Stelle, an der die Figur in
+     * diesem Augenblick steht; jede zweite Salve ist um einen halben Lanzenabstand versetzt und
+     * jede Salve fällt später als die vorige. Lanzen zu nah am Raumrand entfallen. Kein Zufallszug.
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
@@ -77,22 +79,26 @@ final class EmpressLanceRain implements BossAttack {
             }
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden; die Lanzen fallen unabhängig davon nach ihrer Vorwarnzeit. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Schwebt im Ruheverhalten der Kaiserin. */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         brain.idle(enemy, run, seconds);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
