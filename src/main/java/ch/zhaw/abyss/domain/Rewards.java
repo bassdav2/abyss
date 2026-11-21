@@ -9,6 +9,15 @@ import java.util.List;
  * abgerechnet wird.
  */
 final class Rewards {
+    /** Anteil des maximalen Lebens, den die Beute eines Bosses sofort heilt. */
+    private static final double BOSS_HEAL_SHARE = .3;
+
+    /** Preis der Vorräte in einem Versorgungsraum: kostenlos. */
+    private static final int CACHE_PRICE = 0;
+
+    /** Leben, das die kostenlose Werkstattreparatur heilt. */
+    private static final int WORKSHOP_REPAIR_HEALTH = 40;
+
     private final GameRun run;
     private final UpgradeRoller roller;
     private final OfferGenerator generator;
@@ -50,9 +59,9 @@ final class Rewards {
             case ELITE -> offers = generator.rewardOffers(Rarity.RARE);
             case BOSS -> {
                 offers = generator.rewardOffers(Rarity.LEGENDARY);
-                run.player.heal(run.player.maxHealth * .3);
+                run.player.heal(run.player.maxHealth * BOSS_HEAL_SHARE);
             }
-            case CACHE -> offers = List.of(Offer.service(Offer.Type.SUPPLIES, 0));
+            case CACHE -> offers = List.of(Offer.service(Offer.Type.SUPPLIES, CACHE_PRICE));
             case MERCHANT -> offers = generator.merchantOffers(room);
             case WORKSHOP -> offers = generator.workshopOffers();
             case SHRINE -> deals = generator.shrineDeals();
@@ -177,7 +186,7 @@ final class Rewards {
         if (run.room().kind() != RoomPlan.Kind.WORKSHOP
                 || run.phase() != GameRun.Phase.ROOM_CLEARED
                 || repaired) return false;
-        run.player.heal(40);
+        run.player.heal(WORKSHOP_REPAIR_HEALTH);
         run.player.energy = run.player.maxEnergy();
         repaired = true;
         run.emit(GameEvent.at(GameEvent.Type.HEAL, run.player.x, run.player.y));
