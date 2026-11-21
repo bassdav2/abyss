@@ -131,61 +131,7 @@ final class Rewards {
     }
 
     private boolean apply(Player p, Offer offer) {
-        switch (offer.type()) {
-            case ITEM -> {
-                var item = offer.item();
-                if (p.stacks(item) >= p.maxStacks(item)) return false;
-                if (item.evolution() && !OfferGenerator.evolvable(p, item)) return false;
-                p.install(item);
-                run.emit(
-                        new GameEvent(
-                                item.evolution()
-                                        ? GameEvent.Type.EVOLUTION
-                                        : GameEvent.Type.UPGRADE,
-                                p.x,
-                                p.y,
-                                0,
-                                item.title()));
-            }
-            case WEAPON -> {
-                p.weapon = offer.weapon();
-                p.comboStep = 0;
-                p.recompute();
-                run.emit(new GameEvent(GameEvent.Type.WEAPON, p.x, p.y, 0, offer.weapon().title()));
-            }
-            case REPAIR_KIT -> {
-                if (p.repairKits >= p.stats.maxRepairKits()) return false;
-                p.repairKits++;
-                run.emit(
-                        new GameEvent(
-                                GameEvent.Type.SUPPLY, p.x, p.y - 65, 0, "Medkit eingesteckt"));
-            }
-            case HEAL -> {
-                if (p.health >= p.maxHealth) return false;
-                p.heal(40);
-                run.emit(GameEvent.at(GameEvent.Type.HEAL, p.x, p.y));
-            }
-            case WEAPON_UPGRADE -> {
-                if (p.weaponLevel >= Weapon.MAX_LEVEL) return false;
-                p.weaponLevel++;
-                p.recompute();
-                run.emit(
-                        new GameEvent(
-                                GameEvent.Type.UPGRADE,
-                                p.x,
-                                p.y,
-                                0,
-                                p.weapon.title() + " Stufe " + p.weaponLevel));
-            }
-            case SUPPLIES -> {
-                p.heal(25);
-                p.addEnergy(35);
-                p.salvage = Math.min(9999, p.salvage + 10);
-                p.repairKits = Math.min(p.stats.maxRepairKits(), p.repairKits + 1);
-                run.emit(GameEvent.at(GameEvent.Type.HEAL, p.x, p.y));
-            }
-        }
-        return true;
+        return offer.reward().grant(run, p);
     }
 
     private boolean shop() {
