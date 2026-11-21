@@ -21,6 +21,78 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class SceneLighting {
+    /** Zusätzliches Umgebungslicht in einem geräumten Raum (Anteil 0 bis 1). */
+    private static final double CLEARED_AMBIENT_BONUS = .06;
+
+    /** Abzug am Umgebungslicht in Wächterraum und Brücke (Anteil 0 bis 1). */
+    private static final double BOSS_AMBIENT_PENALTY = .04;
+
+    /** Anteil des Umgebungslichts, der auch ohne Strom bleibt. */
+    private static final double AMBIENT_UNPOWERED_SHARE = .3;
+
+    /** Anteil des Umgebungslichts, der am Strom hängt. */
+    private static final double AMBIENT_POWERED_SHARE = .7;
+
+    /** Anteil des Umgebungslichts, den eine volle Tintenwolke löscht. */
+    private static final double INK_AMBIENT_LOSS = .85;
+
+    /** Anteil des Lampenlichts, den eine volle Tintenwolke löscht. */
+    private static final double INK_LAMP_LOSS = .9;
+
+    /** Rot, zu dem das Umgebungslicht im Alarm mischt. */
+    private static final int ALARM_AMBIENT_RED = 0xFFFF2A1A;
+
+    /** Grundanteil der roten Alarmtönung. */
+    private static final double ALARM_TINT_BASE = .3;
+
+    /** Ausschlag der roten Alarmtönung. */
+    private static final double ALARM_TINT_SWING = .15;
+
+    /** Kreisfrequenz der Alarmtönung in Bogenmass je Sekunde. */
+    private static final int ALARM_PULSE_RADIANS_PER_SECOND = 5;
+
+    /** Rand ausserhalb des Bildes, in dem Fenster noch leuchten, in Pixeln. */
+    private static final int WINDOW_LIGHT_MARGIN_PX = 40;
+
+    /** Radius des Fensterlichts als Vielfaches der längeren Fensterseite. */
+    private static final double WINDOW_GLOW_RADIUS_FACTOR = 1.1;
+
+    /** Farbe des Fensterlichts. */
+    private static final int WINDOW_GLOW_COLOR = 0xFF4A9AB8;
+
+    /** Stärke des Fensterlichts bei vollem Strom. */
+    private static final double WINDOW_GLOW_INTENSITY = .35;
+
+    /** Anteil des Fensterlichts, der auch ohne Strom bleibt. */
+    private static final double WINDOW_GLOW_UNPOWERED_SHARE = .6;
+
+    /** Anteil des Fensterlichts, der am Strom hängt. */
+    private static final double WINDOW_GLOW_POWERED_SHARE = .4;
+
+    /** Einzug des Lichtschachts als Anteil der Fensterbreite. */
+    private static final double SHAFT_INSET_SHARE = .2;
+
+    /** Zusätzlicher Einzug des Lichtschachts in Pixeln. */
+    private static final int SHAFT_INSET_PX = 8;
+
+    /** Breite des Lichtschachts als Anteil der Fensterbreite. */
+    private static final double SHAFT_WIDTH_SHARE = .6;
+
+    /** Farbe des Lichtschachts. */
+    private static final int SHAFT_COLOR = 0xFF5AA8C8;
+
+    /** Stärke des Lichtschachts. */
+    private static final double SHAFT_INTENSITY = .16;
+
+    /** Höhe des Lichts der Beutekapsel über der Bodenkante in Pixeln. */
+    private static final int REWARD_LIGHT_HEIGHT_PX = 16;
+
+    /** Radius des Lichts der Beutekapsel in Pixeln. */
+    private static final int REWARD_LIGHT_RADIUS = 40;
+
+    /** Stärke des Lichts der Beutekapsel. */
+    private static final double REWARD_LIGHT_INTENSITY = .5;
+
     private final LightMap lights;
     private final PowerSupply supply;
     private final Effects fx;
@@ -35,21 +107,29 @@ final class SceneLighting {
 
     void lightRoom(GameRun run, RoomArt room, int camX, boolean calm, double time) {
         double ambient =
-                room.ambientLevel() + (run.phase() == GameRun.Phase.ROOM_CLEARED ? .06 : 0);
+                room.ambientLevel()
+                        + (run.phase() == GameRun.Phase.ROOM_CLEARED ? CLEARED_AMBIENT_BONUS : 0);
         if (run.room().kind() == RoomPlan.Kind.BOSS || run.room().kind() == RoomPlan.Kind.BRIDGE)
-            ambient -= .04;
+            ambient -= BOSS_AMBIENT_PENALTY;
         double t = calm ? 0 : time;
         boolean alarm =
                 run.room().condition() == RoomCondition.ALARM
                         && run.phase() == GameRun.Phase.RUNNING;
         double lit = supply.level(t, calm);
-        ambient *= .3 + .7 * lit;
+        ambient *= AMBIENT_UNPOWERED_SHARE + AMBIENT_POWERED_SHARE * lit;
         // Tintenwolke: fast alles Licht erlischt, nur Köder und Stirnlampe bleiben.
         double ink = run.ink();
-        ambient *= 1 - .85 * ink;
-        lit *= 1 - .9 * ink;
+        ambient *= 1 - INK_AMBIENT_LOSS * ink;
+        lit *= 1 - INK_LAMP_LOSS * ink;
         int ambientColor = room.ambient();
-        if (alarm) ambientColor = Pal.mix(ambientColor, 0xFFFF2A1A, .3 + .15 * Math.sin(t * 5));
+        if (alarm)
+            ambientColor =
+                    Pal.mix(
+                            ambientColor,
+                            ALARM_AMBIENT_RED,
+                            ALARM_TINT_BASE
+                                    + ALARM_TINT_SWING
+                                            * Math.sin(t * ALARM_PULSE_RADIANS_PER_SECOND));
         lights.ambient(ambientColor, ambient);
         lamps.light(room, camX, t, alarm, lit);
         lightWindows(room, camX, lit);
@@ -58,20 +138,22 @@ final class SceneLighting {
     private void lightWindows(RoomArt room, int camX, double lit) {
         for (var w : room.windows()) {
             int x = w.x() - camX;
-            if (x + w.w() < -40 || x > WIDTH_PX + 40) continue;
+            if (x + w.w() < -WINDOW_LIGHT_MARGIN_PX || x > WIDTH_PX + WINDOW_LIGHT_MARGIN_PX)
+                continue;
             lights.point(
                     x + w.w() / 2.0,
                     w.y() + w.h() / 2.0,
-                    Math.max(w.w(), w.h()) * 1.1,
-                    0xFF4A9AB8,
-                    .35 * (.6 + .4 * lit));
+                    Math.max(w.w(), w.h()) * WINDOW_GLOW_RADIUS_FACTOR,
+                    WINDOW_GLOW_COLOR,
+                    WINDOW_GLOW_INTENSITY
+                            * (WINDOW_GLOW_UNPOWERED_SHARE + WINDOW_GLOW_POWERED_SHARE * lit));
             lights.shaft(
-                    x + w.w() * .2 + 8,
+                    x + w.w() * SHAFT_INSET_SHARE + SHAFT_INSET_PX,
                     w.y() + w.h(),
-                    w.w() * .6,
+                    w.w() * SHAFT_WIDTH_SHARE,
                     RoomArt.FLOOR - w.y() - w.h(),
-                    0xFF5AA8C8,
-                    .16);
+                    SHAFT_COLOR,
+                    SHAFT_INTENSITY);
         }
     }
 
@@ -79,10 +161,10 @@ final class SceneLighting {
         if (run.phase() == GameRun.Phase.ROOM_CLEARED && run.rewardAvailable())
             lights.point(
                     toPixels(run.layout().rewardX()) - camX,
-                    RoomArt.FLOOR - 16,
-                    40,
+                    RoomArt.FLOOR - REWARD_LIGHT_HEIGHT_PX,
+                    REWARD_LIGHT_RADIUS,
                     Pal.TEAL_5,
-                    .5);
+                    REWARD_LIGHT_INTENSITY);
         fx.light(lights, camX);
     }
 }
