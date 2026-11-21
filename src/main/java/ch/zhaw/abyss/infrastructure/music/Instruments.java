@@ -6,7 +6,12 @@ import static ch.zhaw.abyss.infrastructure.music.Patch.Wave.SINE;
 import static ch.zhaw.abyss.infrastructure.music.Patch.Wave.SQUARE;
 import static ch.zhaw.abyss.infrastructure.music.Patch.Wave.TRIANGLE;
 
-/** Die Klangpalette des Soundtracks: Bässe, Flächen, Leads, Glocken und Effektklänge. */
+/**
+ * Die Klangpalette des Soundtracks: Bässe, Flächen, Leads, Glocken und Effektklänge.
+ *
+ * <p>Datentabelle: je Klang eine Fabrikmethode in Baukastenschreibweise; die Zahlen sind Argumente
+ * der Setter von {@link Patch} und tragen dort ihre Einheit.
+ */
 final class Instruments {
     private Instruments() {}
 
