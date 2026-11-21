@@ -15,6 +15,69 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class LootPainter {
+    /** Kreisfrequenz des Wackelns einer getroffenen Kiste in Bogenmass je Sekunde. */
+    private static final int CRATE_SHAKE_RADIANS_PER_SECOND = 90;
+
+    /** Ausschlag des Wackelns einer getroffenen Kiste in Pixeln. */
+    private static final double CRATE_SHAKE_AMPLITUDE_PX = 1.5;
+
+    /** Stärke der Leuchtgrafik einer Kiste. */
+    private static final double CRATE_GLOW_INTENSITY = .8;
+
+    /** Wie weit Beute über ihrer Weltlage gezeichnet wird, in Pixeln. */
+    private static final int PICKUP_LIFT_PX = 2;
+
+    /** Bildwechsel des Schrotts je Sekunde. */
+    private static final int SCRAP_FRAMES_PER_SECOND = 8;
+
+    /** Radius des Leuchtens um einen Kern in Pixeln. */
+    private static final int CORE_GLOW_RADIUS_PX = 8;
+
+    /** Grundstärke des Leuchtens um einen Kern. */
+    private static final double CORE_GLOW_BASE_INTENSITY = .5;
+
+    /** Pulsanteil des Leuchtens um einen Kern. */
+    private static final double CORE_GLOW_PULSE_INTENSITY = .3;
+
+    /** Pulsfrequenz des Kernleuchtens in Bogenmass je Sekunde. */
+    private static final int CORE_GLOW_PULSE_RADIANS_PER_SECOND = 6;
+
+    /** Wert, ab dem ein Energiesplitter gross gezeichnet wird. */
+    private static final int SHARD_LARGE_VALUE = 25;
+
+    /** Halbe Grösse eines grossen Energiesplitters in Pixeln. */
+    private static final int SHARD_LARGE_SIZE_PX = 3;
+
+    /** Wert, ab dem ein Energiesplitter mittel gezeichnet wird. */
+    private static final int SHARD_MEDIUM_VALUE = 6;
+
+    /** Halbe Grösse eines mittleren Energiesplitters in Pixeln. */
+    private static final int SHARD_MEDIUM_SIZE_PX = 2;
+
+    /** Halbe Grösse eines kleinen Energiesplitters in Pixeln. */
+    private static final int SHARD_SMALL_SIZE_PX = 1;
+
+    /** Takt des Funkelns eines Energiesplitters in Schritten je Sekunde. */
+    private static final int SHARD_BLINK_STEPS_PER_SECOND = 10;
+
+    /** Jeder wievielte Takt einen Energiesplitter weiss aufblitzen lässt. */
+    private static final int SHARD_BLINK_PERIOD_STEPS = 6;
+
+    /** Wie weit der Energiesplitter über seinem Ankerpunkt schwebt, in Pixeln. */
+    private static final int SHARD_LIFT_PX = 3;
+
+    /** Grundradius des Leuchtens um einen Energiesplitter in Pixeln. */
+    private static final int SHARD_GLOW_BASE_RADIUS_PX = 3;
+
+    /** Grundstärke des Leuchtens um einen Energiesplitter. */
+    private static final double SHARD_GLOW_BASE_INTENSITY = .55;
+
+    /** Pulsanteil des Leuchtens um einen Energiesplitter. */
+    private static final double SHARD_GLOW_PULSE_INTENSITY = .2;
+
+    /** Pulsfrequenz des Splitterleuchtens in Bogenmass je Sekunde. */
+    private static final int SHARD_GLOW_PULSE_RADIANS_PER_SECOND = 7;
+
     private final Frame frame;
     private final Frame emissive;
 
@@ -28,7 +91,12 @@ final class LootPainter {
         for (var crate : run.crates()) {
             if (!crate.intact()) continue;
             int shake =
-                    crate.hitTime() > 0 ? (int) Math.round(Math.sin(view.time() * 90) * 1.5) : 0;
+                    crate.hitTime() > 0
+                            ? (int)
+                                    Math.round(
+                                            Math.sin(view.time() * CRATE_SHAKE_RADIANS_PER_SECOND)
+                                                    * CRATE_SHAKE_AMPLITUDE_PX)
+                            : 0;
             var sprite = PropArt.crate(crate.kind());
             frame.draw(
                     sprite, toPixels(crate.x()) - camX + shake, toPixels(crate.y()) + camY, false);
@@ -38,13 +106,13 @@ final class LootPainter {
                         toPixels(crate.x()) - camX + shake,
                         toPixels(crate.y()) + camY,
                         false,
-                        .8);
+                        CRATE_GLOW_INTENSITY);
         }
     }
 
     void drawPickup(Pickup pickup, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        int x = toPixels(pickup.x()) - camX, y = toPixels(pickup.y()) + camY - 2;
+        int x = toPixels(pickup.x()) - camX, y = toPixels(pickup.y()) + camY - PICKUP_LIFT_PX;
         if (pickup.kind() == Pickup.Kind.SHARD) {
             drawShard(pickup, x, y, view);
             return;
@@ -52,7 +120,9 @@ final class LootPainter {
         String name =
                 switch (pickup.kind()) {
                     case SCRAP ->
-                            ((int) (view.time() * 8 + pickup.id())) % 2 == 0 ? "scrap0" : "scrap1";
+                            ((int) (view.time() * SCRAP_FRAMES_PER_SECOND + pickup.id())) % 2 == 0
+                                    ? "scrap0"
+                                    : "scrap1";
                     case HEALTH -> "health";
                     case ENERGY -> "energy";
                     case CORE, SHARD -> "core";
@@ -61,15 +131,30 @@ final class LootPainter {
         frame.draw(sprite, x, y, false);
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, false, 1);
         if (pickup.kind() == Pickup.Kind.CORE)
-            emissive.glow(x, y, 8, Pal.TEAL_5, .5 + .3 * Math.sin(view.time() * 6));
+            emissive.glow(
+                    x,
+                    y,
+                    CORE_GLOW_RADIUS_PX,
+                    Pal.TEAL_5,
+                    CORE_GLOW_BASE_INTENSITY
+                            + CORE_GLOW_PULSE_INTENSITY
+                                    * Math.sin(view.time() * CORE_GLOW_PULSE_RADIANS_PER_SECOND));
     }
 
     /** Energiesplitter: kleiner Kristall, der mit seinem Wert wächst und pulsiert. */
     private void drawShard(Pickup pickup, int x, int y, FrameView view) {
-        int size = pickup.value() >= 25 ? 3 : pickup.value() >= 6 ? 2 : 1;
-        boolean blink = ((int) (view.time() * 10 + pickup.id())) % 6 == 0;
+        int size =
+                pickup.value() >= SHARD_LARGE_VALUE
+                        ? SHARD_LARGE_SIZE_PX
+                        : pickup.value() >= SHARD_MEDIUM_VALUE
+                                ? SHARD_MEDIUM_SIZE_PX
+                                : SHARD_SMALL_SIZE_PX;
+        boolean blink =
+                ((int) (view.time() * SHARD_BLINK_STEPS_PER_SECOND + pickup.id()))
+                                % SHARD_BLINK_PERIOD_STEPS
+                        == 0;
         int core = blink ? Pal.WHITE : Pal.VIOLET_5;
-        int cy = y - 3 - size;
+        int cy = y - SHARD_LIFT_PX - size;
         for (int dy = -size; dy <= size; dy++) {
             int half = size - Math.abs(dy);
             for (int dx = -half; dx <= half; dx++)
@@ -79,8 +164,12 @@ final class LootPainter {
         emissive.glow(
                 x,
                 cy,
-                3 + size * 2,
+                SHARD_GLOW_BASE_RADIUS_PX + size * 2,
                 Pal.VIOLET_4,
-                .55 + .2 * Math.sin(view.time() * 7 + pickup.id()));
+                SHARD_GLOW_BASE_INTENSITY
+                        + SHARD_GLOW_PULSE_INTENSITY
+                                * Math.sin(
+                                        view.time() * SHARD_GLOW_PULSE_RADIANS_PER_SECOND
+                                                + pickup.id()));
     }
 }
