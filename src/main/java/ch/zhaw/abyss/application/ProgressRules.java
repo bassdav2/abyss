@@ -4,13 +4,17 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomGenerator;
 
 /**
- * Belohnungsregeln eines Tauchgangs als reine Funktionen: Erfahrung aus Abschüssen und, beim
- * Abschluss, aus Tiefe und Sieg.
+ * Belohnungsregeln eines Tauchgangs als reine Funktionen: Erfahrung der Talente aus Abschüssen und,
+ * beim Abschluss, aus Tiefe und Sieg sowie die Kerne der Abschlussprämie.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link GameService}.
+ * <p>Nicht zuständig dafür, was von einem Tauchgang schon verbucht ist ({@link ProgressLedger}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProgressLedger}.
  */
 final class ProgressRules {
-    /** Abschüsse pro Tauchgang, die voll in die Laufbahn zählen. */
+    /** Abschüsse je Tauchgang, die voll als Erfahrung zählen: {@value}. */
     static final int KILL_CREDIT_FULL = 500;
 
     /** Erfahrung je Quadratwurzel der Abschüsse über der vollen Anrechnung. */
@@ -43,14 +47,15 @@ final class ProgressRules {
     /** Erfahrung für einen Sieg. */
     private static final int VICTORY_XP = 600;
 
+    /** Nur statische Regeln, keine Exemplare. */
     private ProgressRules() {}
 
     /**
-     * Laufbahnwert der Abschüsse eines Tauchgangs. Die ersten 500 zählen voll, danach wächst der
-     * Wert mit der Wurzel: Endgame-Schwärme mit zehntausenden Abschüssen bringen viel, aber nicht
-     * die ganze Laufbahn auf einmal.
+     * Erfahrung der Talente für die Abschüsse eines Tauchgangs. Die ersten {@link
+     * #KILL_CREDIT_FULL} zählen voll, danach wächst der Wert mit der Wurzel: Endgame-Schwärme mit
+     * zehntausenden Abschüssen bringen viel, aber nicht alle Ränge auf einmal.
      *
-     * @param kills Abschüsse im Tauchgang
+     * @param kills Abschüsse im Tauchgang; negative zählen 0
      * @return Erfahrung dafür
      */
     static long killCredit(int kills) {
@@ -79,17 +84,21 @@ final class ProgressRules {
     }
 
     /**
+     * Faktor auf die Erfahrung einer Verbuchung: mehr je Durchlauf und je Stufe der Schwierigkeit.
+     *
      * @param run laufender oder beendeter Tauchgang
-     * @return Faktor auf die Laufbahnerfahrung nach Durchlauf und Schwierigkeit (1 = unverändert)
+     * @return Faktor auf die Erfahrung nach Durchlauf und Schwierigkeit (1 = unverändert)
      */
     static double xpMultiplier(GameRun run) {
         return 1 + XP_SHARE_PER_CYCLE * run.cycle() + XP_SHARE_PER_PRESSURE * run.pressure();
     }
 
     /**
+     * Erfahrung für den Abschluss eines Tauchgangs aus Tiefe, vollständigen Sektionen und Sieg.
+     *
      * @param reached erreichte Räume
      * @param win {@code true} bei einem Sieg
-     * @return Laufbahnerfahrung für den Abschluss vor dem Faktor
+     * @return Erfahrung für den Abschluss vor dem Faktor aus {@link #xpMultiplier}
      */
     static long completionXp(int reached, boolean win) {
         return COMPLETION_XP
