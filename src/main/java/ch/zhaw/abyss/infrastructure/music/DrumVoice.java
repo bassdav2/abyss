@@ -22,12 +22,10 @@ final class DrumVoice {
         IMPACT
     }
 
-    private static final double[] METAL = {205.3, 304.4, 369.6, 522.7, 540.0, 800.0};
-
     private final Kind kind;
     private final double tune;
     private final Svf band = new Svf(), high = new Svf(), tone = new Svf();
-    private final double[] metal = new double[METAL.length];
+    private final MetalOscillators metal;
     private double t, velocity, length, phase, phase2, phase3, phase4;
     private boolean active;
     private final Noise noise;
@@ -36,6 +34,7 @@ final class DrumVoice {
         this.kind = kind;
         this.tune = tune;
         noise = new Noise(seed);
+        metal = new MetalOscillators(tune);
     }
 
     boolean active() {
@@ -97,16 +96,6 @@ final class DrumVoice {
         }
     }
 
-    private double metal() {
-        double sum = 0;
-        for (int i = 0; i < METAL.length; i++) {
-            metal[i] += METAL[i] * tune * 1.55 * Dsp.DT;
-            if (metal[i] >= 1) metal[i] -= 1;
-            sum += metal[i] < .5 ? 1 : -1;
-        }
-        return sum / METAL.length;
-    }
-
     private double done(double limit) {
         if (t > limit) active = false;
         return 0;
@@ -159,7 +148,7 @@ final class DrumVoice {
                 {
                     double decay = kind == Kind.HAT ? .032 : .24;
                     done(decay * 6);
-                    double x = metal() * .7 + noise.next() * .45;
+                    double x = metal.next() * .7 + noise.next() * .45;
                     band.process(x);
                     high.process(band.band);
                     return high.high * Math.exp(-t / decay) * 1.6;
@@ -167,7 +156,7 @@ final class DrumVoice {
             case RIDE:
                 {
                     done(2.2);
-                    double x = metal() * .8 + noise.next() * .2;
+                    double x = metal.next() * .8 + noise.next() * .2;
                     band.process(x);
                     high.process(band.band);
                     phase += 4100 * tune * Dsp.DT;
@@ -177,7 +166,7 @@ final class DrumVoice {
             case CRASH:
                 {
                     done(3.2);
-                    double x = noise.next() * .8 + metal() * .4;
+                    double x = noise.next() * .8 + metal.next() * .4;
                     band.process(x);
                     high.process(band.low + band.band);
                     double attack = Math.min(1, t / .004);
