@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Schwebende Wachdrohne: hält Abstand und feuert gezielte Energiegeschosse.
+ * Verhalten der Wachdrohne, eines schwebenden Schützen: hält waagrecht Abstand, wippt auf ihrer
+ * Flughöhe und feuert ein gezieltes Energiegeschoss.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -63,6 +64,10 @@ final class DroneBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.6;
 
+    /**
+     * Schwebt wippend auf Flughöhe und hält waagrecht Abstand: schliesst auf, wenn die Figur fern
+     * ist, und weicht zurück, wenn sie zu nah kommt.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
@@ -82,16 +87,19 @@ final class DroneBrain extends Brain {
         Steering.flyTo(enemy, targetX, y, Steering.speed(enemy));
     }
 
+    /** Holt aus, sobald die Figur waagrecht in Schussweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündung zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -102,6 +110,7 @@ final class DroneBrain extends Brain {
                 enemy.targetY);
     }
 
+    /** Feuert ein Energiegeschoss auf das gemerkte Ziel; verbraucht eine Kennung. */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         Strikes.shootAt(
@@ -114,11 +123,13 @@ final class DroneBrain extends Brain {
                 enemy.targetY);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
