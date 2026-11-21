@@ -8,7 +8,7 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Simple Factory (Fabrik), Mitspieler {@link EnemyBehavior}, {@link EnemyKind}.
  */
 final class EnemyBehaviors {
-    static final EnemyBehavior SCUTTLER = new Behaviors.Scuttler();
+    static final EnemyBehavior SCUTTLER = new ScuttlerBrain();
     static final EnemyBehavior DRONE = new Behaviors.Drone();
     static final EnemyBehavior SENTINEL = new Behaviors.Sentinel();
     static final EnemyBehavior BOMBER = new Behaviors.Bomber();

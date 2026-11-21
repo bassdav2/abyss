@@ -38,44 +38,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Vierbeiniger Schrottläufer: Ansturm aus kurzer Distanz, springt Stegen hinterher. */
-    static final class Scuttler extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            Brain.close(e, run, 190);
-            if (e.grounded
-                    && dy(e, run) < -90
-                    && Math.abs(dx(e, run)) < 280
-                    && run.rng.nextDouble() < dt * 1.6) e.vy = -830;
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 240 && Math.abs(dy(e, run)) < 80 && e.grounded;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .6;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 270, e.y);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .32;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            e.vx = e.facing * 680 * (e.affix == Affix.SWIFT ? 1.2 : 1);
-            melee(e, run, 72, 60, 10);
-        }
-    }
-
     /** Schwebende Wachdrohne: hält Abstand und feuert gezielte Energiegeschosse. */
     static final class Drone extends Brain {
         @Override
