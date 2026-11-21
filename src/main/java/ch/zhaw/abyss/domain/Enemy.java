@@ -82,7 +82,7 @@ public class Enemy extends Actor {
         this.behavior = EnemyBehaviors.of(kind);
         this.actionCooldown = delay;
         this.facing = -1;
-        this.stateTime = kind.swarm() ? .3 : kind == EnemyKind.EGG ? 3.2 : .55;
+        this.stateTime = kind.spawnSeconds();
         this.homeX = x;
         this.homeY = y;
         if (affix == Affix.SHIELDED) eliteShield = maxHealth * .35;

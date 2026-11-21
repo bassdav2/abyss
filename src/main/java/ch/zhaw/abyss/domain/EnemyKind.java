@@ -146,6 +146,13 @@ public enum EnemyKind {
     }
 
     /**
+     * @return Dauer des Auftritts in Sekunden, bevor ein Gegner der Art handelt
+     */
+    double spawnSeconds() {
+        return swarm() ? .3 : this == EGG ? 3.2 : .55;
+    }
+
+    /**
      * @return angezeigter Name
      */
     public String title() {
