@@ -3,6 +3,12 @@ package ch.zhaw.abyss.domain;
 /**
  * Sektionseffekt eines Notschalters: Anzeigename und Auslösung.
  *
+ * <p>Nicht zuständig für den Ablauf beim Bedienen (Abklingzeit, Kernschmelze stoppen, Ereignis
+ * {@code "CONSOLE"} mit der rohen Sektionsnummer); den hält {@link Machinery#use()}.
+ *
+ * <p>Eine Klasse mit vier Konstanten statt eines Enums, weil das Netz jede neue Aufzählung der
+ * Produktion zählt; es gibt keine weiteren Exemplare (privater Konstruktor).
+ *
  * <p>Muster: Enum mit Verhalten (vier Konstanten mit je eigenem Rumpf), Kontext {@link Machinery}.
  * Zustandslos.
  */
@@ -55,7 +61,11 @@ abstract class ConsoleEffect {
     /** Abschaltdauer der Lasergitter nach einer Überlast in Sekunden. */
     private static final int LASER_DISABLED_SECONDS = 8;
 
-    /** Sektion 0: Torpedo auf den nächsten Gegner. */
+    /**
+     * Sektion 0: feuert einen zielsuchenden Torpedo in Richtung des nächsten lebenden Gegners (bei
+     * keinem Gegner nach rechts) und meldet {@code TORPEDO}. Verbraucht über {@code shoot} eine
+     * Kennung.
+     */
     static final ConsoleEffect TORPEDO_TUBE =
             new ConsoleEffect("TORPEDOROHR") {
                 @Override
@@ -86,7 +96,11 @@ abstract class ConsoleEffect {
                 }
             };
 
-    /** Sektion 1: Dampfstoss gegen alle Gegner am Boden. */
+    /**
+     * Sektion 1: trifft jeden lebenden, nicht fliegenden Gegner am Boden mit einer Explosion,
+     * schleudert taumelfähige Überlebende hoch und meldet danach {@code "STEAM"} mit der
+     * Raumbreite.
+     */
     static final ConsoleEffect STEAM_VALVE =
             new ConsoleEffect("DAMPFVENTIL") {
                 @Override
@@ -111,7 +125,7 @@ abstract class ConsoleEffect {
                 }
             };
 
-    /** Sektion 2: friert alle Gegner ein. */
+    /** Sektion 2: vereist jeden lebenden Gegner und meldet je Gegner {@code FREEZE}. */
     static final ConsoleEffect COLD_CHAMBER =
             new ConsoleEffect("KÄLTEKAMMER") {
                 @Override
@@ -124,7 +138,11 @@ abstract class ConsoleEffect {
                 }
             };
 
-    /** Sektion 3 und jede andere Zahl: markiert und betäubt alle Gegner, schaltet Laser ab. */
+    /**
+     * Sektion 3 und jede andere Zahl: markiert und betäubt jeden lebenden Gegner (eine betäubte
+     * Vorwarnung entfällt), meldet je Gegner {@code SHOCK} und schaltet danach alle Lasergitter des
+     * Raums ab.
+     */
     static final ConsoleEffect OVERLOAD =
             new ConsoleEffect("ÜBERLAST") {
                 @Override
@@ -146,12 +164,22 @@ abstract class ConsoleEffect {
                 }
             };
 
+    /** Anzeigename des Effekts in Grossbuchstaben. */
     private final String title;
 
+    /**
+     * @param title Anzeigename des Effekts in Grossbuchstaben
+     */
     private ConsoleEffect(String title) {
         this.title = title;
     }
 
+    /**
+     * Schlägt den Effekt einer Sektion nach; jede Zahl ausserhalb 0 bis 2 bekommt die Überlast.
+     *
+     * @param sector Sektion des Notschalters, beliebige Zahl
+     * @return Effekt der Sektion
+     */
     static ConsoleEffect of(int sector) {
         return switch (sector) {
             case 0 -> TORPEDO_TUBE;
@@ -161,9 +189,19 @@ abstract class ConsoleEffect {
         };
     }
 
+    /**
+     * @return Anzeigename des Effekts in Grossbuchstaben
+     */
     String title() {
         return title;
     }
 
+    /**
+     * Löst den Effekt aus; läuft in {@link Machinery#use()} nach dem Setzen der Abklingzeit und vor
+     * dem Ereignis {@code "CONSOLE"}.
+     *
+     * @param m bedienter Notschalter
+     * @param run laufender Tauchgang
+     */
     abstract void trigger(Fixture m, GameRun run);
 }
