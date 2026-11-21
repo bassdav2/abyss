@@ -8,6 +8,42 @@ import java.util.Arrays;
  * JavaFX nicht und ist damit ohne Fenster testbar.
  */
 public final class Frame {
+    /** Bitversatz des Alphakanals in einer gepackten ARGB-Farbe. */
+    static final int ALPHA_SHIFT = 24;
+
+    /** Bitversatz des Rotkanals in einer gepackten ARGB-Farbe. */
+    static final int RED_SHIFT = 16;
+
+    /** Bitversatz des Grünkanals in einer gepackten ARGB-Farbe. */
+    static final int GREEN_SHIFT = 8;
+
+    /** Maske für einen Farbkanal, nachdem er an die niedrigsten Bits geschoben wurde. */
+    static final int CHANNEL_MASK = 0xFF;
+
+    /** Höchstwert eines Farbkanals; als Alpha bedeutet er voll deckend. */
+    static final int CHANNEL_MAX = 255;
+
+    /** {@link #CHANNEL_MAX} als Gleitkommazahl für Teilungen in {@code double}. */
+    static final double CHANNEL_MAX_D = CHANNEL_MAX;
+
+    /** Alphabits einer voll deckenden Farbe; mit {@code |} gesetzt wird jede Farbe deckend. */
+    static final int OPAQUE_ALPHA = 0xFF000000;
+
+    /** Maske der drei Farbkanäle ohne Alpha. */
+    static final int RGB_MASK = 0xFFFFFF;
+
+    /** Höchstzahl gesetzter Pixel einer Linie; schützt vor endlosen Schleifen bei Ausreissern. */
+    private static final int MAX_LINE_PIXELS = 4096;
+
+    /** Zuschlag zum Radius unter der Wurzel, der die Kreisscheibe an den Rändern rundet. */
+    private static final double DISC_EDGE_BIAS = .8;
+
+    /** Zahl der Zeilen, die Ober- und Unterkante eines Rahmens belegen. */
+    private static final int TOP_AND_BOTTOM_ROWS = 2;
+
+    /** Farbe der Spalten ausserhalb der Quelle in {@link #copyStrip}: deckendes Schwarz. */
+    private static final int OUTSIDE_SOURCE_COLOR = 0xFF000000;
+
     final int width, height;
     final int[] pixels;
     private int clipX0, clipY0, clipX1, clipY1;
@@ -71,7 +107,7 @@ public final class Frame {
      * @param argb Farbe für die gesamte Fläche
      */
     public void clear(int argb) {
-        Arrays.fill(pixels, argb | 0xFF000000);
+        Arrays.fill(pixels, argb | OPAQUE_ALPHA);
     }
 
     /**
@@ -83,10 +119,10 @@ public final class Frame {
      */
     public void pixel(int x, int y, int argb) {
         if (x < clipX0 || y < clipY0 || x >= clipX1 || y >= clipY1) return;
-        int a = argb >>> 24;
+        int a = argb >>> ALPHA_SHIFT;
         if (a == 0) return;
         int i = y * width + x;
-        pixels[i] = a == 255 ? argb : blend(pixels[i], argb, a);
+        pixels[i] = a == CHANNEL_MAX ? argb : blend(pixels[i], argb, a);
     }
 
     /**
@@ -115,11 +151,11 @@ public final class Frame {
     public void fill(int x, int y, int w, int h, int argb) {
         int x0 = Math.max(clipX0, x), y0 = Math.max(clipY0, y);
         int x1 = Math.min(clipX1, x + w), y1 = Math.min(clipY1, y + h);
-        int a = argb >>> 24;
+        int a = argb >>> ALPHA_SHIFT;
         if (a == 0 || x0 >= x1 || y0 >= y1) return;
         for (int yy = y0; yy < y1; yy++) {
             int row = yy * width;
-            if (a == 255) Arrays.fill(pixels, row + x0, row + x1, argb);
+            if (a == CHANNEL_MAX) Arrays.fill(pixels, row + x0, row + x1, argb);
             else
                 for (int xx = x0; xx < x1; xx++)
                     pixels[row + xx] = blend(pixels[row + xx], argb, a);
@@ -158,8 +194,8 @@ public final class Frame {
     public void rect(int x, int y, int w, int h, int argb) {
         fill(x, y, w, 1, argb);
         fill(x, y + h - 1, w, 1, argb);
-        fill(x, y + 1, 1, h - 2, argb);
-        fill(x + w - 1, y + 1, 1, h - 2, argb);
+        fill(x, y + 1, 1, h - TOP_AND_BOTTOM_ROWS, argb);
+        fill(x + w - 1, y + 1, 1, h - TOP_AND_BOTTOM_ROWS, argb);
     }
 
     /**
@@ -174,7 +210,7 @@ public final class Frame {
     public void line(int x0, int y0, int x1, int y1, int argb) {
         int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
         int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
-        for (int guard = 0; guard < 4096; guard++) {
+        for (int guard = 0; guard < MAX_LINE_PIXELS; guard++) {
             pixel(x0, y0, argb);
             if (x0 == x1 && y0 == y1) return;
             int e2 = 2 * err;
@@ -202,7 +238,7 @@ public final class Frame {
     public void lineAdd(int x0, int y0, int x1, int y1, int rgb, double intensity) {
         int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
         int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
-        for (int guard = 0; guard < 4096; guard++) {
+        for (int guard = 0; guard < MAX_LINE_PIXELS; guard++) {
             add(x0, y0, rgb, intensity);
             if (x0 == x1 && y0 == y1) return;
             int e2 = 2 * err;
@@ -227,7 +263,7 @@ public final class Frame {
      */
     public void disc(int cx, int cy, int r, int argb) {
         for (int y = -r; y <= r; y++) {
-            int span = (int) Math.sqrt(r * r - y * y + r * .8);
+            int span = (int) Math.sqrt(r * r - y * y + r * DISC_EDGE_BIAS);
             fill(cx - span, cy + y, span * 2 + 1, 1, argb);
         }
     }
@@ -311,19 +347,19 @@ public final class Frame {
         int top = y - s.anchorY;
         int x0 = Math.max(clipX0, left), y0 = Math.max(clipY0, top);
         int x1 = Math.min(clipX1, left + s.width), y1 = Math.min(clipY1, top + s.height);
-        int ta = (int) Math.round(Math.max(0, Math.min(1, tintAmount)) * 255);
-        int globalAlpha = (int) Math.round(Math.min(1, alpha) * 255);
+        int ta = (int) Math.round(Math.max(0, Math.min(1, tintAmount)) * CHANNEL_MAX);
+        int globalAlpha = (int) Math.round(Math.min(1, alpha) * CHANNEL_MAX);
         for (int yy = y0; yy < y1; yy++) {
             int srcRow = (yy - top) * s.width, dstRow = yy * width;
             for (int xx = x0; xx < x1; xx++) {
                 int sx = xx - left;
                 int c = s.pixels[srcRow + (flip ? s.width - 1 - sx : sx)];
-                int a = c >>> 24;
+                int a = c >>> ALPHA_SHIFT;
                 if (a == 0) continue;
                 if (ta > 0) c = blend(c, tint, ta);
-                a = a * globalAlpha / 255;
+                a = a * globalAlpha / CHANNEL_MAX;
                 int i = dstRow + xx;
-                pixels[i] = a >= 255 ? c | 0xFF000000 : blend(pixels[i], c, a);
+                pixels[i] = a >= CHANNEL_MAX ? c | OPAQUE_ALPHA : blend(pixels[i], c, a);
             }
         }
     }
@@ -340,13 +376,18 @@ public final class Frame {
      */
     public void drawScaled(Sprite s, int x, int y, int scale, double alpha) {
         if (s == null || alpha <= 0 || scale < 1) return;
-        int globalAlpha = (int) Math.round(Math.min(1, alpha) * 255);
+        int globalAlpha = (int) Math.round(Math.min(1, alpha) * CHANNEL_MAX);
         for (int sy = 0; sy < s.height; sy++)
             for (int sx = 0; sx < s.width; sx++) {
                 int c = s.pixels[sy * s.width + sx];
-                int a = (c >>> 24) * globalAlpha / 255;
+                int a = (c >>> ALPHA_SHIFT) * globalAlpha / CHANNEL_MAX;
                 if (a == 0) continue;
-                fill(x + sx * scale, y + sy * scale, scale, scale, (a << 24) | (c & 0xFFFFFF));
+                fill(
+                        x + sx * scale,
+                        y + sy * scale,
+                        scale,
+                        scale,
+                        (a << ALPHA_SHIFT) | (c & RGB_MASK));
             }
     }
 
@@ -368,7 +409,7 @@ public final class Frame {
                 continue;
             }
             for (int x = 0; x < w; x++)
-                pixels[out + x] = source.pixels[row + x / factor] | 0xFF000000;
+                pixels[out + x] = source.pixels[row + x / factor] | OPAQUE_ALPHA;
         }
     }
 
@@ -392,9 +433,10 @@ public final class Frame {
             for (int xx = x0; xx < x1; xx++) {
                 int sx = xx - left;
                 int c = s.pixels[srcRow + (flip ? s.width - 1 - sx : sx)];
-                int a = c >>> 24;
+                int a = c >>> ALPHA_SHIFT;
                 if (a == 0) continue;
-                pixels[dstRow + xx] = addColor(pixels[dstRow + xx], c, intensity * a / 255.0);
+                pixels[dstRow + xx] =
+                        addColor(pixels[dstRow + xx], c, intensity * a / CHANNEL_MAX_D);
             }
         }
     }
@@ -415,7 +457,7 @@ public final class Frame {
         for (int yy = 0; yy < s.height; yy++)
             for (int xx = 0; xx < s.width; xx++) {
                 int c = s.pixels[yy * s.width + (flip ? s.width - 1 - xx : xx)];
-                if (c >>> 24 != 0) pixel(left + xx, top + yy, argb);
+                if (c >>> ALPHA_SHIFT != 0) pixel(left + xx, top + yy, argb);
             }
     }
 
@@ -435,9 +477,12 @@ public final class Frame {
             if (dy < 0) continue;
             for (int x = 0; x < width; x++) {
                 int sx = sourceX + x;
-                int c = sx < 0 || sx >= sourceWidth ? 0xFF000000 : source[y * sourceWidth + sx];
-                int a = c >>> 24;
-                if (a == 255) pixels[dy * width + x] = c;
+                int c =
+                        sx < 0 || sx >= sourceWidth
+                                ? OUTSIDE_SOURCE_COLOR
+                                : source[y * sourceWidth + sx];
+                int a = c >>> ALPHA_SHIFT;
+                if (a == CHANNEL_MAX) pixels[dy * width + x] = c;
                 else if (a > 0) pixels[dy * width + x] = blend(pixels[dy * width + x], c, a);
             }
         }
@@ -452,11 +497,16 @@ public final class Frame {
      * @return deckende Mischfarbe
      */
     public static int blend(int dst, int src, int a) {
-        int ia = 255 - a;
-        int r = (((src >> 16) & 255) * a + ((dst >> 16) & 255) * ia) / 255;
-        int g = (((src >> 8) & 255) * a + ((dst >> 8) & 255) * ia) / 255;
-        int b = ((src & 255) * a + (dst & 255) * ia) / 255;
-        return 0xFF000000 | r << 16 | g << 8 | b;
+        int ia = CHANNEL_MAX - a;
+        int r =
+                (((src >> RED_SHIFT) & CHANNEL_MASK) * a + ((dst >> RED_SHIFT) & CHANNEL_MASK) * ia)
+                        / CHANNEL_MAX;
+        int g =
+                (((src >> GREEN_SHIFT) & CHANNEL_MASK) * a
+                                + ((dst >> GREEN_SHIFT) & CHANNEL_MASK) * ia)
+                        / CHANNEL_MAX;
+        int b = ((src & CHANNEL_MASK) * a + (dst & CHANNEL_MASK) * ia) / CHANNEL_MAX;
+        return OPAQUE_ALPHA | r << RED_SHIFT | g << GREEN_SHIFT | b;
     }
 
     /**
@@ -468,10 +518,21 @@ public final class Frame {
      * @return Ergebnis
      */
     public static int addColor(int dst, int rgb, double intensity) {
-        int r = Math.min(255, ((dst >> 16) & 255) + (int) (((rgb >> 16) & 255) * intensity));
-        int g = Math.min(255, ((dst >> 8) & 255) + (int) (((rgb >> 8) & 255) * intensity));
-        int b = Math.min(255, (dst & 255) + (int) ((rgb & 255) * intensity));
-        return 0xFF000000 | r << 16 | g << 8 | b;
+        int r =
+                Math.min(
+                        CHANNEL_MAX,
+                        ((dst >> RED_SHIFT) & CHANNEL_MASK)
+                                + (int) (((rgb >> RED_SHIFT) & CHANNEL_MASK) * intensity));
+        int g =
+                Math.min(
+                        CHANNEL_MAX,
+                        ((dst >> GREEN_SHIFT) & CHANNEL_MASK)
+                                + (int) (((rgb >> GREEN_SHIFT) & CHANNEL_MASK) * intensity));
+        int b =
+                Math.min(
+                        CHANNEL_MAX,
+                        (dst & CHANNEL_MASK) + (int) ((rgb & CHANNEL_MASK) * intensity));
+        return OPAQUE_ALPHA | r << RED_SHIFT | g << GREEN_SHIFT | b;
     }
 
     /**
@@ -483,7 +544,7 @@ public final class Frame {
      * @return Mischfarbe mit voller Deckkraft
      */
     public static int mix(int a, int b, double t) {
-        return blend(a, b, (int) Math.round(Math.max(0, Math.min(1, t)) * 255));
+        return blend(a, b, (int) Math.round(Math.max(0, Math.min(1, t)) * CHANNEL_MAX));
     }
 
     /**
@@ -492,6 +553,7 @@ public final class Frame {
      * @return Farbe mit gesetztem Alpha
      */
     public static int alpha(int argb, double alpha) {
-        return ((int) Math.round(Math.max(0, Math.min(1, alpha)) * 255) << 24) | (argb & 0xFFFFFF);
+        return ((int) Math.round(Math.max(0, Math.min(1, alpha)) * CHANNEL_MAX) << ALPHA_SHIFT)
+                | (argb & RGB_MASK);
     }
 }
