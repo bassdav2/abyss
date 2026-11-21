@@ -133,14 +133,27 @@ final class UnlockPage {
     private final Navigator nav;
     private int archivePage;
 
+    /**
+     * Erzeugt die Seite der Freischaltungen.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     UnlockPage(Navigator nav) {
         this.nav = nav;
     }
 
+    /** Schlägt die erste Seite auf. */
     void firstPage() {
         archivePage = 0;
     }
 
+    /**
+     * Zeichnet die Freischaltungen der Kategorie auf der aufgeschlagenen Seite und kauft beim
+     * Auslösen. Die aufgeschlagene Seite wird dabei auf die vorhandenen Seiten begrenzt.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param category Kategorie des Reiters
+     */
     void draw(Gui g, Unlock.Category category) {
         var service = nav.service();
         var profile = service.profile();
