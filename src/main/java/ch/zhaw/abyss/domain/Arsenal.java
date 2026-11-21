@@ -9,12 +9,14 @@ final class Arsenal {
     private final DroneCompanion droneCompanion;
     private final Bloodrush bloodrush;
     private final OrbitalBlades orbitalBlades;
+    private final MissileSwarm missileSwarm;
 
     Arsenal(GameRun run) {
         this.run = run;
         this.droneCompanion = new DroneCompanion(run);
         this.bloodrush = new Bloodrush(run);
         this.orbitalBlades = new OrbitalBlades(run);
+        this.missileSwarm = new MissileSwarm(run);
     }
 
     /**
@@ -376,13 +378,7 @@ final class Arsenal {
         var p = run.player;
         bloodrush.update(dt);
         orbitalBlades.update(dt);
-        if (p.stacks(Item.MISSILE_SWARM) > 0) {
-            p.missileTime -= dt;
-            if (p.missileTime <= 0) {
-                p.missileTime = 1.2;
-                missiles(p);
-            }
-        }
+        missileSwarm.update(dt);
         if (p.stacks(Item.ABSOLUTE_ZERO) > 0) {
             p.frostTime -= dt;
             if (p.frostTime <= 0) {
@@ -418,28 +414,5 @@ final class Arsenal {
                 }
             }
         }
-    }
-
-    /** Raketenschwarm: zielsuchende Minitorpedos fächern über der Figur auf. */
-    private void missiles(Player p) {
-        int count = 6 + p.stats.extraProjectiles();
-        for (int i = 0; i < count; i++) {
-            double angle = -Math.PI / 2 + (i - (count - 1) / 2.0) * .32;
-            var missile =
-                    run.shoot(
-                            Projectile.Kind.MISSILE,
-                            true,
-                            p.x,
-                            p.y - 90,
-                            Math.cos(angle) * 520,
-                            Math.sin(angle) * 520,
-                            26,
-                            9,
-                            2.4);
-            missile.homing = true;
-            missile.steerStart = .15;
-            missile.explosionRadius = 90 * p.stats.area();
-        }
-        run.emit(GameEvent.at(GameEvent.Type.TORPEDO, p.x, p.y - 90));
     }
 }
