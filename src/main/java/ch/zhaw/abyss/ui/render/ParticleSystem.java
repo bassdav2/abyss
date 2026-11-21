@@ -35,28 +35,20 @@ final class ParticleSystem {
         particles.clear();
     }
 
-    void burst(
-            Kind kind,
-            double x,
-            double y,
-            int count,
-            double speed,
-            double angle,
-            double spread,
-            int color) {
-        int n = (int) Math.ceil(count * budget);
+    void burst(ParticleSpec spec, double x, double y) {
+        int n = (int) Math.ceil(spec.count() * budget);
         for (int i = 0; i < n && particles.size() < 900; i++) {
             var p = new Particle();
-            p.kind = kind;
+            p.kind = spec.kind();
             p.x = x + (random.nextDouble() - .5) * 2;
             p.y = y + (random.nextDouble() - .5) * 2;
-            double a = angle + (random.nextDouble() - .5) * spread;
-            double s = speed * (.35 + random.nextDouble() * .9);
+            double a = spec.angle() + (random.nextDouble() - .5) * spec.spread();
+            double s = spec.speed() * (.35 + random.nextDouble() * .9);
             p.vx = Math.cos(a) * s;
             p.vy = Math.sin(a) * s;
-            p.color = color;
+            p.color = spec.color();
             p.size = 1;
-            switch (kind) {
+            switch (spec.kind()) {
                 case SPARK -> {
                     p.life = .18 + random.nextDouble() * .25;
                     p.gravity = 260;

@@ -87,7 +87,7 @@ public final class Effects {
             double angle,
             double spread,
             int color) {
-        particles.burst(kind, x, y, count, speed, angle, spread, color);
+        particles.burst(new ParticleSpec(kind, count, speed, angle, spread, color), x, y);
     }
 
     /**
