@@ -65,13 +65,6 @@ public final class DiverArt {
     /** Namen der Metalltöne. */
     public static final String[] TRIM_NAMES = {"Messing", "Stahl", "Kupfer", "Brüniert"};
 
-    private static final int[][] TRIMS = {
-        {Pal.RUST_3, Pal.RUST_5, Pal.RUST_6, Pal.RUST_7},
-        {Pal.STEEL_3, Pal.STEEL_5, Pal.STEEL_6, Pal.STEEL_7},
-        {Pal.RUST_2, 0xFFB5582E, 0xFFDA8352, 0xFFF6B889},
-        {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5}
-    };
-
     /** Animationsarten der Figur. */
     public enum Anim {
         IDLE,
@@ -132,9 +125,10 @@ public final class DiverArt {
     private static Sprite paint(
             Cosmetics look, Weapon weapon, DiverClass diver, Pose pose, Anim anim) {
         var p = new Painter(SIZE, SIZE);
-        int[] suit = Pal.ramp(SUITS[look.suit()]);
-        int[] trim = TRIMS[look.trim()];
-        int visor = VISORS[look.visor()];
+        DiverLooks colors = DiverLooks.of(look);
+        int[] suit = colors.suit();
+        int[] trim = colors.trim();
+        int visor = colors.visor();
         boolean heavy = diver == DiverClass.TITAN;
         double hipX = 24 + pose.lean(), hipY = 31 + pose.bob();
         if (anim == Anim.DOWN) return down(p, suit, trim, visor);
