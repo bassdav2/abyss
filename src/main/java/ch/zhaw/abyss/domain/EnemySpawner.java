@@ -105,12 +105,12 @@ final class EnemySpawner {
         }
     }
 
-    private double flankX(int i) {
-        int side = i % 2 == 0 ? 1 : -1;
+    private double flankX(int index) {
+        int side = index % 2 == 0 ? 1 : -1;
         if (run.player.x + side * FLANK_PROBE_DISTANCE > run.layout().width() - FLANK_WALL_MARGIN
                 || run.player.x + side * FLANK_PROBE_DISTANCE < FLANK_WALL_MARGIN) side = -side;
         return WorldGeometry.clamp(
-                run.player.x + side * (FLANK_BASE_DISTANCE + FLANK_DISTANCE_PER_PAIR * (i / 2)),
+                run.player.x + side * (FLANK_BASE_DISTANCE + FLANK_DISTANCE_PER_PAIR * (index / 2)),
                 FLANK_WALL_MARGIN,
                 run.layout().width() - FLANK_WALL_MARGIN);
     }
@@ -130,43 +130,48 @@ final class EnemySpawner {
     /** Ein Pulk Schwarmgegner quillt aus einer Lüftung oder einem Schott. */
     void spawnPack(EnemyKind kind, int count) {
         double width = run.layout().width();
-        double min = RoomLayout.WALL + PACK_WALL_MARGIN,
-                max = width - RoomLayout.WALL - PACK_WALL_MARGIN;
+        double minX = RoomLayout.WALL + PACK_WALL_MARGIN,
+                maxX = width - RoomLayout.WALL - PACK_WALL_MARGIN;
         double x, y;
         if (kind.flying()) {
-            x = min + run.rng.nextDouble() * (max - min);
+            x = minX + run.rng.nextDouble() * (maxX - minX);
             y =
                     WorldGeometry.FLOOR
                             - FLYING_PACK_MIN_ALTITUDE
                             - run.rng.nextDouble() * FLYING_PACK_ALTITUDE_SPREAD;
         } else if (run.rng.nextInt(PACK_ENTRY_ROLL_BOUND) > 0) {
-            x = run.rng.nextBoolean() ? min : max;
+            x = run.rng.nextBoolean() ? minX : maxX;
             y = WorldGeometry.FLOOR;
         } else {
-            x = min + run.rng.nextDouble() * (max - min);
+            x = minX + run.rng.nextDouble() * (maxX - minX);
             y = WorldGeometry.FLOOR;
         }
         if (Math.abs(x - run.player.x) < PACK_MIN_PLAYER_DISTANCE) {
             double away = x < run.player.x ? -1 : 1;
             x = run.player.x + away * PACK_MIN_PLAYER_DISTANCE;
-            if (x < min || x > max) x = run.player.x - away * PACK_MIN_PLAYER_DISTANCE;
+            if (x < minX || x > maxX) x = run.player.x - away * PACK_MIN_PLAYER_DISTANCE;
         }
-        x = WorldGeometry.clamp(x, min, max);
+        x = WorldGeometry.clamp(x, minX, maxX);
         run.emit(new GameEvent(GameEvent.Type.SPAWN, x, y, kind.ordinal(), "vent"));
-        for (int i = 0; i < count; i++) spawnPackMember(kind, x, y, min, max);
+        for (int i = 0; i < count; i++) spawnPackMember(kind, x, y, minX, maxX);
     }
 
-    private void spawnPackMember(EnemyKind kind, double x, double y, double min, double max) {
-        double ex =
-                WorldGeometry.clamp(x + (run.rng.nextDouble() - .5) * PACK_SPREAD_WIDTH, min, max);
-        double ey = kind.flying() ? y + (run.rng.nextDouble() - .5) * FLYING_PACK_SPREAD_HEIGHT : y;
+    private void spawnPackMember(
+            EnemyKind kind, double packX, double packY, double minX, double maxX) {
+        double x =
+                WorldGeometry.clamp(
+                        packX + (run.rng.nextDouble() - .5) * PACK_SPREAD_WIDTH, minX, maxX);
+        double y =
+                kind.flying()
+                        ? packY + (run.rng.nextDouble() - .5) * FLYING_PACK_SPREAD_HEIGHT
+                        : packY;
         var enemy =
                 Enemy.create(
                         run.nextId(),
                         kind,
                         Affix.NONE,
-                        ex,
-                        ey,
+                        x,
+                        y,
                         run.scaling.swarmHealth(),
                         PACK_MIN_ATTACK_DELAY_SECONDS
                                 + run.rng.nextDouble() * PACK_ATTACK_DELAY_SPREAD_SECONDS);
