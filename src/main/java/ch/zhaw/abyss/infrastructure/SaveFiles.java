@@ -12,7 +12,17 @@ import java.util.HashSet;
 import java.util.Properties;
 import java.util.Set;
 
-/** Liest und schreibt die Dateien eines Speicherverzeichnisses sicher. */
+/**
+ * Liest und schreibt die Dateien eines Speicherverzeichnisses sicher: Grössengrenze, Prüfung des
+ * Formatstempels, Schreiben über eine Zwischendatei und Sicherungskopie vorgemerkter Originale.
+ *
+ * <p>Nicht zuständig für den Inhalt der Einträge (Codecs) und dafür, wann ein Original vorgemerkt
+ * wird ({@link FileGameRepository}). Je Repository gibt es genau ein Exemplar; die Vormerkungen
+ * gelten nur für dieses Exemplar.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
+ * FileGameRepository}.
+ */
 final class SaveFiles {
     /** Dateischlüssel des Formatstempels. */
     static final String KEY_VERSION = "version";
@@ -41,8 +51,16 @@ final class SaveFiles {
     /** Endung einer Zwischendatei. */
     private static final String TEMPORARY_SUFFIX = ".tmp";
 
+    /** Grösste lesbare Datei in Bytes (64 KiB); grössere werden abgelehnt. */
     private static final long MAX_FILE_BYTES = 64 * 1024;
+
+    /** Speicherverzeichnis für Profil und Spielstand. */
     private final Path directory;
+
+    /**
+     * Pfade, deren Original vor dem nächsten Überschreiben kopiert wird; ein Eintrag fällt erst
+     * nach dieser Kopie weg.
+     */
     private final Set<Path> preserveBeforeReplace = new HashSet<>();
 
     /**
@@ -84,7 +102,7 @@ final class SaveFiles {
     }
 
     /**
-     * Löscht eine Datei, falls vorhanden.
+     * Löscht eine Datei, falls vorhanden. Eine Vormerkung des Pfads bleibt bestehen.
      *
      * @param path Pfad aus {@link #path(String)}
      * @throws IOException wenn das Löschen scheitert
@@ -95,6 +113,7 @@ final class SaveFiles {
 
     /**
      * Merkt das Original einer Datei vor, damit vor dem nächsten Überschreiben eine Kopie entsteht.
+     * Die Vormerkung gilt nur für dieses Exemplar.
      *
      * @param path Pfad aus {@link #path(String)}
      */
@@ -103,11 +122,12 @@ final class SaveFiles {
     }
 
     /**
-     * Liest eine Datei der Formate 1 bis 3.
+     * Liest eine Datei der Formate 1 bis 3. Die Meldungen sprechen auch beim Profil vom Spielstand.
      *
      * @param path Pfad aus {@link #path(String)}
-     * @return gelesene Einträge
-     * @throws IOException wenn die Datei zu gross, unlesbar oder in unbekanntem Format ist
+     * @return gelesene Einträge samt Formatstempel
+     * @throws IOException wenn die Datei fehlt, grösser als {@value #MAX_FILE_BYTES} Bytes,
+     *     unlesbar oder in unbekanntem Format ist
      */
     Properties read(Path path) throws IOException {
         if (Files.size(path) > MAX_FILE_BYTES)
@@ -124,10 +144,10 @@ final class SaveFiles {
 
     /**
      * Schreibt Einträge im aktuellen Format über eine Zwischendatei; ein vorgemerktes Original wird
-     * vorher kopiert.
+     * vorher in eine Sicherungskopie kopiert. Verschoben wird atomar, wo das Dateisystem es kann.
      *
      * @param target Pfad aus {@link #path(String)}
-     * @param p Einträge ohne Formatstempel
+     * @param p Einträge ohne Formatstempel; der Stempel {@value #CURRENT_FORMAT} wird hineingesetzt
      * @throws IOException wenn Kopie oder Schreiben scheitert
      */
     void write(Path target, Properties p) throws IOException {
