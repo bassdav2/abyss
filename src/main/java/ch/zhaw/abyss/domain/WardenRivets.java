@@ -1,9 +1,9 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Nietenring des Schottmeisters ab dem zweiten Durchlauf: ein Stampfer, aus dem Bolzen sternförmig
- * nach oben fliegen, mit einer Lücke über der Figur; kurz darauf folgt ein zweites Paar Druckwellen
- * in Sprunghöhe.
+ * Nietenring des Schottmeisters ab dem zweiten Durchlauf: ein Stampfer, aus dem Bolzen im Halbkreis
+ * nach oben fliegen, mit einer Lücke in Richtung der Figur. Kurz darauf folgt ein zweites Paar
+ * Druckwellen in Sprunghöhe: erst springen, dann stehen bleiben.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *
@@ -67,28 +67,40 @@ final class WardenRivets implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.3;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Dieselbe Bodenzone wie beim Stampfer. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return WardenBrain.slamTelegraph(run);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Stampft zuerst ({@link WardenBrain#slam}, zwei Kennungen) und feuert danach den Nietenring.
+     * Die Folge ist bindend: Der Treffer des Stampfers kann sofort auf den Schottmeister
+     * zurückwirken.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         WardenBrain.slam(enemy, run, SHOCKWAVE_DAMAGE);
         rivets(enemy, run);
     }
 
-    /** Nietenring: Bolzen fliegen sternförmig aus dem Stampfer, mit einer Lücke über der Figur. */
+    /**
+     * Nietenring: Bolzen fliegen im Halbkreis nach oben aus dem Stampfer, gleichmässig von links
+     * nach rechts verteilt. Plätze, die näher als die halbe Lückenbreite an der Richtung zur Figur
+     * liegen, bleiben leer. Verbraucht je Bolzen eine Kennung.
+     */
     private static void rivets(Enemy enemy, GameRun run) {
         int count = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_RIVET_COUNT : RIVET_COUNT;
         double toward = Math.atan2(run.player.centerY() - enemy.centerY(), run.player.x - enemy.x);
@@ -109,6 +121,12 @@ final class WardenRivets implements BossAttack {
         }
     }
 
+    /**
+     * Schickt einmal je Angriff, sobald die Uhr den Startzeitpunkt überschreitet, je eine
+     * Druckwelle in Sprunghöhe nach links und rechts (zwei Kennungen) und setzt dafür die
+     * Schrittmarke {@link WardenBrain#UPPER_WAVE_FIRED}. Steht beim Angriffsbeginn schon eine
+     * Marke, etwa nach einem abgebrochenen Angriff, bleiben die oberen Druckwellen aus.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -129,6 +147,7 @@ final class WardenRivets implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
