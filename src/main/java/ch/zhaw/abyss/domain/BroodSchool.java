@@ -63,6 +63,12 @@ final class BroodSchool implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .8;
 
+    /**
+     * Setzt schon bei der Wahl, also vor dem Ausholen, beide Züge als Lanzen mit Vorwarnung. Zieht
+     * zuerst zwei Zufallswerte: die freie Höhe des ersten Zugs und, aus den zwei übrigen Höhen, die
+     * des zweiten. Der erste Zug kommt von der Seite, die der Figur gegenüberliegt, der zweite von
+     * der anderen. Der Boss selbst wird nicht gelesen.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -90,16 +96,19 @@ final class BroodSchool implements BossAttack {
         }
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden; die Fische fliegen unabhängig davon nach ihrer Vorwarnzeit. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
