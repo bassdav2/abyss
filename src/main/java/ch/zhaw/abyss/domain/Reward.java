@@ -5,9 +5,14 @@ import java.util.List;
 /**
  * Wirkung einer Belohnung auf die Figur: prüfen, anwenden und melden in dieser Reihenfolge.
  *
+ * <p>Nicht zuständig für Auslage und Preis ({@link Rewards}) und für das Opfer eines Handels
+ * ({@link Sacrifice}).
+ *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Schablonenmethode ({@link #grant} ist das Gerüst, Haken {@link #refusedBy}, {@link
  * #applyTo}, {@link #announce}) und Polymorphie statt Verzweigung über die Angebotsart, Mitspieler
- * {@link Offer}, {@link Rewards}.
+ * {@link Offer}, {@link Rewards}, {@link ShrineDeal}.
  */
 sealed interface Reward
         permits InstallUpgrade,
@@ -74,8 +79,8 @@ sealed interface Reward
     default void announce(GameRun run, Player player) {}
 
     /**
-     * Mehrere Wirkungen als eine Belohnung; die Teile wirken still in Listenreihenfolge, das Bündel
-     * meldet selbst.
+     * Mehrere Wirkungen als eine Belohnung: die Vorräte und zwei Gewinne von Schreinhandeln. Die
+     * Teile wirken still in Listenreihenfolge, das Bündel scheitert nie und meldet selbst.
      *
      * <p>Muster: Kompositum (Kompositum), Blätter sind die übrigen Belohnungen.
      *
@@ -84,11 +89,23 @@ sealed interface Reward
      * @param parts Teile in Anwendungsreihenfolge
      */
     record Bundle(GameEvent.Type announcement, List<Reward> parts) implements Reward {
+        /**
+         * Wendet alle Teile still in Listenreihenfolge an.
+         *
+         * @param run laufender Tauchgang
+         * @param player Figur
+         */
         @Override
         public void applyTo(GameRun run, Player player) {
             for (var part : parts) part.applyAsPart(run, player);
         }
 
+        /**
+         * Meldet das Bündel einmal an der Figur.
+         *
+         * @param run laufender Tauchgang; Ereigniskanal
+         * @param player Figur
+         */
         @Override
         public void announce(GameRun run, Player player) {
             run.emit(GameEvent.at(announcement, player.x, player.y));

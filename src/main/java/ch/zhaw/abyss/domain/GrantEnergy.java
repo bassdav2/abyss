@@ -8,6 +8,12 @@ package ch.zhaw.abyss.domain;
  * @param amount zusätzliche Energie
  */
 record GrantEnergy(double amount) implements Reward {
+    /**
+     * Füllt die Energie auf, gedeckelt auf das Maximum.
+     *
+     * @param run laufender Tauchgang
+     * @param player Figur
+     */
     @Override
     public void applyTo(GameRun run, Player player) {
         player.addEnergy(amount);

@@ -11,6 +11,12 @@ record GrantScrap(int amount) implements Reward {
     /** Obergrenze des Schrottvorrats; derselbe Wert steht in {@link Player}. */
     private static final int MAX_SALVAGE = 9999;
 
+    /**
+     * Schreibt den Schrott gut, gedeckelt auf {@value #MAX_SALVAGE}.
+     *
+     * @param run laufender Tauchgang
+     * @param player Figur
+     */
     @Override
     public void applyTo(GameRun run, Player player) {
         player.salvage = Math.min(MAX_SALVAGE, player.salvage + amount);

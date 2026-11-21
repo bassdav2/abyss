@@ -3,24 +3,49 @@ package ch.zhaw.abyss.domain;
 /**
  * Belohnung, die ein Medkit in den Vorrat legt.
  *
- * <p>Muster: Schablonenmethode (konkreter Haken von {@link Reward}).
+ * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); Blatt von {@link
+ * Reward.Bundle}.
  */
 record GrantMedkit() implements Reward {
+    /**
+     * Lehnt ab, wenn der Medkit-Vorrat voll ist.
+     *
+     * @param player Figur
+     * @return {@code true}, wenn abgelehnt
+     */
     @Override
     public boolean refusedBy(Player player) {
         return player.repairKits >= player.stats.maxRepairKits();
     }
 
+    /**
+     * Legt ein Medkit dazu; nach bestandener Prüfung ist Platz dafür.
+     *
+     * @param run laufender Tauchgang
+     * @param player Figur
+     */
     @Override
     public void applyTo(GameRun run, Player player) {
         player.repairKits++;
     }
 
+    /**
+     * Legt ein Medkit dazu, gedeckelt auf die Kapazität; scheitert nie.
+     *
+     * @param run laufender Tauchgang
+     * @param player Figur
+     */
     @Override
     public void applyAsPart(GameRun run, Player player) {
         player.repairKits = Math.min(player.stats.maxRepairKits(), player.repairKits + 1);
     }
 
+    /**
+     * Meldet das eingesteckte Medkit über der Figur.
+     *
+     * @param run laufender Tauchgang; Ereigniskanal
+     * @param player Figur
+     */
     @Override
     public void announce(GameRun run, Player player) {
         run.emit(
