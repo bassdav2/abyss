@@ -3,11 +3,18 @@ package ch.zhaw.abyss.ui;
 import ch.zhaw.abyss.ui.gui.Gui;
 
 /**
- * Bildschirme während eines Tauchgangs, gezeichnet über der angehaltenen Welt auf der
- * Oberflächenebene in 960 × 540: Pause, Bergung als Hologramm-Karten, Händler und Werkstatt,
- * Druckkapelle, Routenwahl mit Kamerabildern, Ausrüstung, Bootskarte und Ergebnis. Sie zeigen
+ * Leitet die Bildschirme eines Tauchgangs an ihre eigenen Klassen weiter: Pause, Bergung mit
+ * Händler und Werkstatt, Levelaufstieg, Schrein, Routenwahl, Ausrüstung, Bootskarte und Ergebnis.
+ * Die Bildschirme zeichnen über der angehaltenen Welt auf der Oberflächenebene in 960 × 540, zeigen
  * Domänenwerte an und rufen nur öffentliche Domänenaktionen auf; Preise und Regeln prüft die
  * Domäne.
+ *
+ * <p>Übergang: {@link GameWindow} und die Leseklasse des Netzes rufen die Bildschirme noch über
+ * diese Klasse auf; sie besteht nur aus einzeiligen Weiterleitungen.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link PauseScreen}, {@link RewardScreen}, {@link LevelUpScreen},
+ * {@link ShrineScreen}, {@link RouteScreen}, {@link InventoryScreen}, {@link MapScreen} und {@link
+ * OutcomeScreen}.
  */
 final class RunScreens {
     private final Navigator nav;
@@ -20,6 +27,11 @@ final class RunScreens {
     private final RewardScreen rewardScreen;
     private final LevelUpScreen levelUpScreen;
 
+    /**
+     * Erzeugt alle Bildschirme des Tauchgangs einmal; sie leben so lange wie das Fenster.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     RunScreens(Navigator nav) {
         this.nav = nav;
         this.pauseScreen = new PauseScreen(nav);
