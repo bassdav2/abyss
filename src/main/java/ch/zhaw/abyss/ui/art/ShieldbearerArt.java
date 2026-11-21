@@ -45,8 +45,14 @@ final class ShieldbearerArt {
 
     private ShieldbearerArt() {}
 
-    // --- Schildträger ----------------------------------------------------------------------------
-
+    /**
+     * Malt den Schildträger: Wache in Lederrüstung, die einen genieteten Stahlschild mit
+     * Warnstreifen vorhält; beim Stoss schiebt sie ihn vor, in der Erholung senkt sie ihn.
+     *
+     * @param p Leinwand 52 x 48 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void shieldbearer(Painter p, Anim anim, int f) {
         int bob = Gait.bob(anim, f);
         double hipX = 22, hipY = 31 + bob;
