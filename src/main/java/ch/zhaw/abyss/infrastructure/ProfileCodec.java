@@ -21,7 +21,18 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Bildet ein Profil auf die Einträge der Datei im Format 3 ab und zurück. */
+/**
+ * Bildet ein Profil auf die Einträge der Datei im Format 3 ab und zurück; die Schlüssel von
+ * Statistik, Sammlungen, Aussehen und Vorbereitung stehen hier.
+ *
+ * <p>Nicht zuständig für Einstellungen ({@link SettingsCodec}), Talente ({@link CareerCodec}), die
+ * Formate 1 und 2 ({@link LegacyProfile}) und Datei-E/A ({@link SaveFiles}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Data Mapper (Abbildung Profil zu Datei), Mitspieler {@link Profile}, {@link
+ * SettingsCodec}, {@link CareerCodec}, {@link PropertyReader}.
+ */
 final class ProfileCodec {
     /** Dateischlüssel: begonnene Tauchgänge. */
     static final String KEY_RUNS = "runs";
@@ -87,6 +98,11 @@ final class ProfileCodec {
      *
      * @param p Einträge im Format 3
      * @return gelesenes Profil
+     * @throws NumberFormatException wenn eine Zahl unlesbar ist
+     * @throws IllegalArgumentException wenn Klasse, Waffe oder Fähigkeit der Vorbereitung unbekannt
+     *     sind oder ein Wert ausserhalb des Profils liegt
+     * @throws NullPointerException wenn die Vorbereitung eine Klasse, aber keine Waffe oder keine
+     *     Fähigkeit nennt; der Adapter fängt sie nicht
      */
     static Profile read(Properties p) {
         var unlocks = new HashSet<String>();
@@ -104,6 +120,11 @@ final class ProfileCodec {
      * @param cores verfügbare Kerne
      * @param unlocks Kennungen gekaufter Freischaltungen
      * @return gelesenes Profil
+     * @throws NumberFormatException wenn eine Zahl unlesbar ist
+     * @throws IllegalArgumentException wenn Klasse, Waffe oder Fähigkeit der Vorbereitung unbekannt
+     *     sind oder ein Wert ausserhalb des Profils liegt
+     * @throws NullPointerException wenn die Vorbereitung eine Klasse, aber keine Waffe oder keine
+     *     Fähigkeit nennt; der Adapter fängt sie nicht
      */
     static Profile read(Properties p, int bestRoom, int cores, Set<String> unlocks) {
         var discovered = discovered(p);
@@ -145,6 +166,12 @@ final class ProfileCodec {
         return p;
     }
 
+    /**
+     * Liest die entdeckten Upgrades; unbekannte Namen fallen weg.
+     *
+     * @param p Einträge
+     * @return entdeckte Upgrades
+     */
     private static EnumSet<Item> discovered(Properties p) {
         var discovered = EnumSet.noneOf(Item.class);
         for (String name : list(p, KEY_DISCOVERED)) {
@@ -154,6 +181,12 @@ final class ProfileCodec {
         return discovered;
     }
 
+    /**
+     * Liest die erreichten Erfolge; unbekannte Namen fallen weg.
+     *
+     * @param p Einträge
+     * @return erreichte Erfolge
+     */
     private static EnumSet<Achievement> achievements(Properties p) {
         var achievements = EnumSet.noneOf(Achievement.class);
         for (String name : list(p, KEY_ACHIEVEMENTS))
@@ -162,7 +195,14 @@ final class ProfileCodec {
         return achievements;
     }
 
+    /**
+     * Liest das Aussehen; fehlende Stellen fallen auf 0 zurück.
+     *
+     * @param p Einträge
+     * @return gelesenes Aussehen
+     */
     private static Cosmetics cosmetics(Properties p) {
+        // Bitgenau (V26): trim fällt auf 0 zurück, obwohl Cosmetics.DEFAULT den Metallton 1 hat.
         return new Cosmetics(
                 integer(p, KEY_SUIT, 0),
                 integer(p, KEY_HELMET, 0),
@@ -170,8 +210,16 @@ final class ProfileCodec {
                 integer(p, KEY_TRIM, 0));
     }
 
+    /**
+     * Liest die letzte Vorbereitung; ohne Klasse gilt {@code Loadout.DEFAULT}.
+     *
+     * @param p Einträge
+     * @return gelesene Vorbereitung
+     */
     private static Loadout loadout(Properties p) {
         var loadout = Loadout.DEFAULT;
+        // Bitgenau (V26): Fehlen Waffe oder Fähigkeit, wirft valueOf(null) eine
+        // NullPointerException.
         if (p.getProperty(KEY_LOADOUT_DIVER) != null)
             loadout =
                     new Loadout(
