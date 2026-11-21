@@ -22,6 +22,12 @@ final class GuiText {
     private final Gui gui;
     private final PixelFont font;
 
+    /**
+     * Erzeugt den Textzeichner.
+     *
+     * @param gui Oberfläche, deren aktuelles Zielbild beschrieben wird
+     * @param font Pixelschrift
+     */
     GuiText(Gui gui, PixelFont font) {
         this.gui = gui;
         this.font = font;
@@ -31,30 +37,94 @@ final class GuiText {
         return gui.frame();
     }
 
+    /**
+     * Misst einen Text in einfacher Schriftgrösse.
+     *
+     * @param text Text
+     * @return Breite in Oberflächenpixeln
+     */
     int width(String text) {
         return font.width(text, SINGLE_TEXT_SCALE);
     }
 
+    /**
+     * Zeichnet Text in einfacher Grösse mit Schlagschatten.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     */
     void text(int x, int y, String text, int color) {
         font.drawShadow(f(), text, x, y, color, TEXT_SHADOW, SINGLE_TEXT_SCALE);
     }
 
+    /**
+     * Zeichnet vergrösserten Text mit Kontur.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     * @param scale Vergrösserung, ganzzahlig
+     */
     void big(int x, int y, String text, int color, int scale) {
         font.drawOutlined(f(), text, x, y, color, Pal.OUTLINE, scale);
     }
 
+    /**
+     * Zeichnet Text mit Schatten, waagrecht um eine Mitte zentriert.
+     *
+     * @param cx Mitte in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     */
     void center(int cx, int y, String text, int color) {
         text(cx - width(text) / 2, y, text, color);
     }
 
+    /**
+     * Zeichnet Text mit Schatten, rechtsbündig an einer Kante.
+     *
+     * @param right rechte Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     */
     void right(int right, int y, String text, int color) {
         text(right - width(text), y, text, color);
     }
 
+    /**
+     * Bricht Text in einfacher Grösse um; siehe {@link #wrap(int, int, int, String, int, int,
+     * int)}.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w höchste Breite in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     * @param maxLines höchstens so viele Zeilen
+     * @return benutzte Höhe in Oberflächenpixeln
+     */
     int wrap(int x, int y, int w, String text, int color, int maxLines) {
         return wrap(x, y, w, text, color, maxLines, SINGLE_TEXT_SCALE);
     }
 
+    /**
+     * Bricht Text um und zeichnet höchstens {@code maxLines} Zeilen mit Schatten; ist mehr Text da,
+     * wird die letzte Zeile gekürzt und endet mit Auslassungspunkten.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w höchste Breite in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     * @param maxLines höchstens so viele Zeilen
+     * @param scale Schriftgrösse, ganzzahlig
+     * @return benutzte Höhe in Oberflächenpixeln
+     */
     int wrap(int x, int y, int w, String text, int color, int maxLines, int scale) {
         var lines = font.wrap(text, w / scale);
         int count = Math.min(lines.size(), maxLines);
@@ -70,10 +140,29 @@ final class GuiText {
         return count * Gui.LINE * scale;
     }
 
+    /**
+     * Zeichnet vergrösserten Text mit Kontur, waagrecht zentriert.
+     *
+     * @param cx Mitte in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param text Text
+     * @param color Farbe (ARGB)
+     * @param scale Vergrösserung, ganzzahlig
+     */
     void bigCenter(int cx, int y, String text, int color, int scale) {
         big(cx - font.width(text, scale) / 2, y, text, color, scale);
     }
 
+    /**
+     * Wählt die grösste Schrift, in der ein umbrochener Text höchstens {@code maxLines} Zeilen
+     * braucht.
+     *
+     * @param text Text
+     * @param w verfügbare Breite in Oberflächenpixeln
+     * @param maxLines höchstens so viele Zeilen
+     * @return {@link #DOUBLE_TEXT_SCALE}, wenn der Text doppelt gross passt, sonst {@link
+     *     #SINGLE_TEXT_SCALE}
+     */
     int fit(String text, int w, int maxLines) {
         return font.wrap(text, w / DOUBLE_TEXT_SCALE).size() <= maxLines
                 ? DOUBLE_TEXT_SCALE
