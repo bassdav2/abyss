@@ -6,7 +6,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet die animierten Geräte unter den Requisiten eines Raums: Lüfter, Bildschirme,
- * Blinkleisten und Reaktorkern.
+ * Blinkleisten und Reaktorkern. Zieht keinen Zufall; die Bewegungsuhr steht bei ruhiger Darstellung
+ * still.
  *
  * <p>Muster: Pure Fabrication (aus {@link RoomPropPainter} gelöst).
  */
@@ -92,11 +93,22 @@ final class DevicePropPainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     DevicePropPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
     }
 
+    /**
+     * Lüfter: gekrümmte Blätter drehen um eine Nabe in der Mitte der Requisite.
+     *
+     * @param prop Requisite mit Grösse, Farbe und Lage im Raumbild in Pixeln
+     * @param x linke Kante im Bild in Pixeln der Pixelwelt
+     * @param y obere Kante im Bild in Pixeln der Pixelwelt
+     * @param t Bewegungsuhr in Sekunden ({@link FrameView#motionTime()})
+     */
     void drawFan(RoomArt.Prop prop, int x, int y, double t) {
         int cx = x + prop.w() / 2, cy = y + prop.h() / 2, r = prop.w() / 2 - 1;
         for (int b = 0; b < FAN_BLADE_COUNT; b++) {
@@ -116,6 +128,14 @@ final class DevicePropPainter {
         frame.disc(cx, cy, FAN_HUB_RADIUS_PX, Pal.STEEL_5);
     }
 
+    /**
+     * Bildschirm: wandernde Bildzeilen und ein laufendes Zeichenmuster; helle Pixel leuchten.
+     *
+     * @param prop Requisite mit Grösse, Farbe und Lage im Raumbild in Pixeln
+     * @param x linke Kante im Bild in Pixeln der Pixelwelt
+     * @param y obere Kante im Bild in Pixeln der Pixelwelt
+     * @param t Bewegungsuhr in Sekunden ({@link FrameView#motionTime()})
+     */
     void drawScreen(RoomArt.Prop prop, int x, int y, double t) {
         for (int yy = 0; yy < prop.h(); yy++)
             for (int xx = 0; xx < prop.w(); xx++) {
@@ -135,6 +155,14 @@ final class DevicePropPainter {
             }
     }
 
+    /**
+     * Blinkleiste: eine Reihe Lämpchen, die gegeneinander versetzt an- und ausgehen.
+     *
+     * @param prop Requisite mit Grösse, Farbe und Lage im Raumbild in Pixeln
+     * @param x linke Kante im Bild in Pixeln der Pixelwelt
+     * @param y obere Kante im Bild in Pixeln der Pixelwelt
+     * @param t Bewegungsuhr in Sekunden ({@link FrameView#motionTime()})
+     */
     void drawBlinkLights(RoomArt.Prop prop, int x, int y, double t) {
         for (int xx = 0; xx < prop.w(); xx += BLINK_LAMP_SPACING_PX) {
             boolean on =
@@ -145,6 +173,14 @@ final class DevicePropPainter {
         }
     }
 
+    /**
+     * Reaktorkern: grüne Welle, die von oben nach unten läuft und zur Mitte hin heller wird.
+     *
+     * @param prop Requisite mit Grösse, Farbe und Lage im Raumbild in Pixeln
+     * @param x linke Kante im Bild in Pixeln der Pixelwelt
+     * @param y obere Kante im Bild in Pixeln der Pixelwelt
+     * @param t Bewegungsuhr in Sekunden ({@link FrameView#motionTime()})
+     */
     void drawCore(RoomArt.Prop prop, int x, int y, double t) {
         for (int yy = 0; yy < prop.h(); yy++) {
             double wave =
