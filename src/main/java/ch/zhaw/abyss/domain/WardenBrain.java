@@ -13,16 +13,22 @@ final class WardenBrain extends BossBrain {
     /** Schrittmarke: der Anker hat getroffen, der nächste Angriff ist ein Stampfer. */
     static final int HOOKED = 1;
 
-    private static final int[][] CYCLES = {
-        {CHARGE, SLAM, ANCHOR, CHARGE, SLAM},
-        {FEINT, SLAM, SUMMON, LEAP, ANCHOR, RAIN},
-        {RAIN, FEINT, LEAP, SLAM, CHARGE, SUMMON, LEAP}
-    };
-    private static final int[][] UNLEASHED = {
-        {CHARGE, RIVETS, ANCHOR, FEINT, SLAM},
-        {FEINT, RIVETS, SUMMON, LEAP, ANCHOR, RAIN, RIVETS},
-        {RAIN, FEINT, RIVETS, LEAP, SLAM, CHARGE, RIVETS, SUMMON, LEAP}
-    };
+    /**
+     * Rotation der Muster je Phase: ein Satz für den ersten Durchlauf, ein zweiter mit dem
+     * Nietenring ab dem zweiten.
+     */
+    private static final AttackRotation ROTATION =
+            AttackRotation.of(
+                    new int[][] {
+                        {CHARGE, SLAM, ANCHOR, CHARGE, SLAM},
+                        {FEINT, SLAM, SUMMON, LEAP, ANCHOR, RAIN},
+                        {RAIN, FEINT, LEAP, SLAM, CHARGE, SUMMON, LEAP}
+                    },
+                    new int[][] {
+                        {CHARGE, RIVETS, ANCHOR, FEINT, SLAM},
+                        {FEINT, RIVETS, SUMMON, LEAP, ANCHOR, RAIN, RIVETS},
+                        {RAIN, FEINT, RIVETS, LEAP, SLAM, CHARGE, RIVETS, SUMMON, LEAP}
+                    });
 
     /** Angriffsmuster des Schottmeisters, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
@@ -60,8 +66,7 @@ final class WardenBrain extends BossBrain {
             return;
         }
         e.aux = 0;
-        var cycle = (run.cycle() > 0 ? UNLEASHED : CYCLES)[e.phase];
-        e.pattern = cycle[e.attacks % cycle.length];
+        e.pattern = ROTATION.patternAt(e.phase, e.attacks, run.cycle());
     }
 
     @Override
