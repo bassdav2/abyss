@@ -20,6 +20,54 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class WorldOverlay {
+    /** Abstand zum Notschalter, in dem sein Tastenhinweis erscheint, in Welteinheiten. */
+    private static final int CONSOLE_PROMPT_RANGE = 80;
+
+    /** Kreisfrequenz des Wippens der Tastenhinweise in Bogenmass je Sekunde. */
+    private static final int PROMPT_BOB_RADIANS_PER_SECOND = 4;
+
+    /** Ausschlag des Wippens der Tastenhinweise in Pixeln der Pixelwelt. */
+    private static final double PROMPT_BOB_AMPLITUDE_PX = 1.5;
+
+    /** Höhe des Hinweises am Notschalter über dem Boden in Pixeln der Pixelwelt. */
+    private static final int CONSOLE_PROMPT_HEIGHT_PX = 40;
+
+    /** Abstand des Ausgangshinweises vor dem rechten Raumende in Pixeln der Pixelwelt. */
+    private static final int EXIT_PROMPT_INSET_PX = 40;
+
+    /** Höhe des Ausgangshinweises über dem Boden in Pixeln der Pixelwelt. */
+    private static final int EXIT_PROMPT_HEIGHT_PX = 82;
+
+    /** Höhe des Hinweises am Schrein über dem Boden in Pixeln der Pixelwelt. */
+    private static final int SHRINE_PROMPT_HEIGHT_PX = 70;
+
+    /** Höhe des Hinweises an der Händlerin über dem Boden in Pixeln der Pixelwelt. */
+    private static final int MERCHANT_PROMPT_HEIGHT_PX = 62;
+
+    /** Höhe des Hinweises an der übrigen Station über dem Boden in Pixeln der Pixelwelt. */
+    private static final int STATION_PROMPT_HEIGHT_PX = 48;
+
+    /** Rand ausserhalb des Bildes, in dem ein Gegner noch als sichtbar gilt, in Pixeln. */
+    private static final int MARKER_VISIBLE_MARGIN_PX = 4;
+
+    /** Oberste Lage einer Randmarke in Pixeln der Pixelwelt. */
+    private static final int MARKER_TOP_PX = 40;
+
+    /** Kleinster Abstand einer Randmarke über dem Boden in Pixeln der Pixelwelt. */
+    private static final int MARKER_FLOOR_GAP_PX = 6;
+
+    /** Lage der Randmarkenspitze am linken Bildrand in Pixeln der Pixelwelt. */
+    private static final int MARKER_LEFT_EDGE_PX = 3;
+
+    /** Abstand der Randmarkenspitze vom rechten Bildrand in Pixeln der Pixelwelt. */
+    private static final int MARKER_RIGHT_INSET_PX = 4;
+
+    /** Anzahl der Pixel je Schenkel einer Randmarke. */
+    private static final int MARKER_ARM_PIXELS = 3;
+
+    /** Halbe Höhe der Randmarke an ihrer offenen Seite in Pixeln der Pixelwelt. */
+    private static final int MARKER_HALF_HEIGHT_PX = 2;
+
     private final Frame ui;
     private final HudRenderer hud;
 
@@ -34,31 +82,42 @@ final class WorldOverlay {
         if (interaction == Interaction.NONE || interaction == Interaction.LOCKED) return;
         if (interaction == Interaction.CONSOLE) {
             for (var m : run.fixtures())
-                if (m.kind() == Fixture.Kind.CONSOLE && Math.abs(m.x() - run.player().x()) < 80) {
-                    int bob = (int) Math.round(Math.sin(view.time() * 4) * 1.5);
+                if (m.kind() == Fixture.Kind.CONSOLE
+                        && Math.abs(m.x() - run.player().x()) < CONSOLE_PROMPT_RANGE) {
+                    int bob =
+                            (int)
+                                    Math.round(
+                                            Math.sin(view.time() * PROMPT_BOB_RADIANS_PER_SECOND)
+                                                    * PROMPT_BOB_AMPLITUDE_PX);
                     hud.keyPrompt(
                             ui,
                             interaction.key(),
                             m.consoleEffect(),
                             (toPixels(m.x()) - camX) * UI_SCALE,
-                            (RoomArt.FLOOR - 40 + camY + bob) * UI_SCALE);
+                            (RoomArt.FLOOR - CONSOLE_PROMPT_HEIGHT_PX + camY + bob) * UI_SCALE);
                 }
             return;
         }
         int x, y;
         if (interaction == Interaction.EXIT) {
-            x = toPixels(run.layout().width()) - 40 - camX;
-            y = RoomArt.FLOOR - 82 + camY;
+            x = toPixels(run.layout().width()) - EXIT_PROMPT_INSET_PX - camX;
+            y = RoomArt.FLOOR - EXIT_PROMPT_HEIGHT_PX + camY;
         } else {
             x = toPixels(run.layout().rewardX()) - camX;
             y =
                     RoomArt.FLOOR
                             - (run.room().kind() == RoomPlan.Kind.SHRINE
-                                    ? 70
-                                    : run.room().kind() == RoomPlan.Kind.MERCHANT ? 62 : 48)
+                                    ? SHRINE_PROMPT_HEIGHT_PX
+                                    : run.room().kind() == RoomPlan.Kind.MERCHANT
+                                            ? MERCHANT_PROMPT_HEIGHT_PX
+                                            : STATION_PROMPT_HEIGHT_PX)
                             + camY;
         }
-        y += (int) Math.round(Math.sin(view.time() * 4) * 1.5);
+        y +=
+                (int)
+                        Math.round(
+                                Math.sin(view.time() * PROMPT_BOB_RADIANS_PER_SECOND)
+                                        * PROMPT_BOB_AMPLITUDE_PX);
         hud.keyPrompt(ui, interaction.key(), interaction.label(), x * UI_SCALE, y * UI_SCALE);
     }
 
@@ -67,21 +126,25 @@ final class WorldOverlay {
         for (var e : run.enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN || e.kind().swarm()) continue;
             int x = toPixels(e.x()) - camX;
-            if (x >= -4 && x <= WIDTH_PX + 4) continue;
-            int y = Math.max(40, Math.min(RoomArt.FLOOR - 6, toPixels(e.centerY())));
-            int edge = x < 0 ? 3 : WIDTH_PX - 4;
+            if (x >= -MARKER_VISIBLE_MARGIN_PX && x <= WIDTH_PX + MARKER_VISIBLE_MARGIN_PX)
+                continue;
+            int y =
+                    Math.max(
+                            MARKER_TOP_PX,
+                            Math.min(RoomArt.FLOOR - MARKER_FLOOR_GAP_PX, toPixels(e.centerY())));
+            int edge = x < 0 ? MARKER_LEFT_EDGE_PX : WIDTH_PX - MARKER_RIGHT_INSET_PX;
             int dir = x < 0 ? -1 : 1;
             int color = e.kind().boss() ? Pal.RUST_6 : Pal.RED_4;
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < MARKER_ARM_PIXELS; i++) {
                 ui.fill(
                         (edge + dir * i) * UI_SCALE,
-                        (y - (2 - i)) * UI_SCALE,
+                        (y - (MARKER_HALF_HEIGHT_PX - i)) * UI_SCALE,
                         UI_SCALE,
                         UI_SCALE,
                         color);
                 ui.fill(
                         (edge + dir * i) * UI_SCALE,
-                        (y + (2 - i)) * UI_SCALE,
+                        (y + (MARKER_HALF_HEIGHT_PX - i)) * UI_SCALE,
                         UI_SCALE,
                         UI_SCALE,
                         color);
