@@ -15,7 +15,6 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -207,23 +206,23 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     private void keyPressed(KeyEvent event) {
-        var code = event.getCode();
-        if (code == KeyCode.F11) {
+        var key = new KeyBindings(event, input);
+        if (key.togglesFullScreen()) {
             controls.toggleFullScreen();
-            event.consume();
+            key.consume();
             return;
         }
-        if (code == KeyCode.F12) {
+        if (key.takesScreenshot()) {
             try {
                 capture(ScreenshotWriter.desktopFile());
                 toast("Bildschirmfoto gespeichert");
             } catch (IOException e) {
                 toast("Bildschirmfoto fehlgeschlagen");
             }
-            event.consume();
+            key.consume();
             return;
         }
-        if (code == KeyCode.ESCAPE) {
+        if (key.escapes()) {
             switch (screen) {
                 case PLAY -> {
                     if (session.introPlaying()) skipIntro();
@@ -240,20 +239,20 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 }
                 default -> title();
             }
-            event.consume();
+            key.consume();
             return;
         }
-        int digit = digit(event);
+        int digit = key.digit();
         if (screen != Screen.PLAY && !(screen == Screen.OUTCOME && session.endingPlaying()))
-            menuKey(event);
+            key.sendToMenu(gui);
         switch (screen) {
             case PLAY -> {
                 if (session.introPlaying()) skipIntro();
-                else if (code == KeyCode.I || code == KeyCode.TAB) inventory();
-                else if (code == KeyCode.M) map();
-                else if (code == KeyCode.E) session.interact();
-                else input.down(code);
-                event.consume();
+                else if (key.togglesInventory()) inventory();
+                else if (key.togglesMap()) map();
+                else if (key.interacts()) session.interact();
+                else key.holdInRun();
+                key.consume();
             }
             case REWARD -> {
                 if (digit >= 0) runScreens.choose(digit);
@@ -268,52 +267,21 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 if (digit >= 0) runScreens.chooseRoute(digit);
             }
             case INVENTORY -> {
-                if (code == KeyCode.I || code == KeyCode.TAB) play();
-                event.consume();
+                if (key.togglesInventory()) play();
+                key.consume();
             }
             case MAP -> {
-                if (code == KeyCode.M) play();
+                if (key.togglesMap()) play();
             }
             case OUTCOME -> {
-                if (session.endingPlaying()
-                        && (code == KeyCode.SPACE || code == KeyCode.ENTER || code == KeyCode.E))
-                    session.finishEnding();
-                else if (code == KeyCode.R
+                if (session.endingPlaying() && key.skipsEnding()) session.finishEnding();
+                else if (key.restarts()
                         && session.run() != null
                         && session.run().phase() == GameRun.Phase.DEFEAT)
                     startRun(service.profile().loadout(), System.nanoTime());
             }
             default -> {}
         }
-    }
-
-    /** Übersetzt Tasten in Eingaben für das Bordsystem. */
-    private void menuKey(KeyEvent event) {
-        switch (event.getCode()) {
-            case UP, W -> gui.nav(Gui.Nav.UP);
-            case DOWN, S -> gui.nav(Gui.Nav.DOWN);
-            case LEFT, A -> gui.nav(Gui.Nav.LEFT);
-            case RIGHT, D -> gui.nav(Gui.Nav.RIGHT);
-            case ENTER, SPACE, E -> gui.confirm();
-            case BACK_SPACE, DELETE -> gui.backspace();
-            default -> gui.type(event.getText());
-        }
-        event.consume();
-    }
-
-    private static int digit(KeyEvent event) {
-        String text = event.getText();
-        if (text != null && text.length() == 1 && Character.isDigit(text.charAt(0)))
-            return text.charAt(0) - '1';
-        return switch (event.getCode()) {
-            case DIGIT1, NUMPAD1 -> 0;
-            case DIGIT2, NUMPAD2 -> 1;
-            case DIGIT3, NUMPAD3 -> 2;
-            case DIGIT4, NUMPAD4 -> 3;
-            case DIGIT5, NUMPAD5 -> 4;
-            case DIGIT6, NUMPAD6 -> 5;
-            default -> -1;
-        };
     }
 
     // ---------------------------------------------------------------------------------------------
