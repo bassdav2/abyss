@@ -52,11 +52,21 @@ final class RewardScreen {
     private final Navigator nav;
     private final OfferCards cards;
 
+    /**
+     * Erzeugt den Bildschirm für Bergung, Schwarzmarkt und Werkstatt.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     RewardScreen(Navigator nav) {
         this.nav = nav;
         this.cards = new OfferCards(nav, this::choose);
     }
 
+    /**
+     * Zeichnet Kopfzeile nach Raumart, die Angebote und die Fusszeile.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var p = run.player();
@@ -92,6 +102,14 @@ final class RewardScreen {
         drawFooter(g, p, offers, shop);
     }
 
+    /**
+     * Setzt die Angebote als grosse Karten oder, im Laden und ab fünf Angeboten, als kompaktes
+     * Raster.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offers Angebote, einmal am Anfang des Bildes gelesen
+     * @param shop ob der Raum ein Händler oder eine Werkstatt ist
+     */
     private void drawOffers(Gui g, List<Offer> offers, boolean shop) {
         if (shop || offers.size() > MAX_LARGE_CARDS) {
             int columns = GRID_COLUMNS,
@@ -111,6 +129,14 @@ final class RewardScreen {
         } else cards.cards(g, offers, CARDS_Y_UI_PX);
     }
 
+    /**
+     * Zeichnet die Ressourcen-Fusszeile und die Taste zum Gehen.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     * @param offers Angebote, einmal am Anfang des Bildes gelesen
+     * @param shop ob der Raum ein Händler oder eine Werkstatt ist
+     */
     private void drawFooter(Gui g, Player p, List<Offer> offers, boolean shop) {
         footer(
                 g,
