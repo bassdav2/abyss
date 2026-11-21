@@ -95,6 +95,19 @@ final class BannerOverlay {
                         (Math.min(1, messages.banner().age() * BANNER_GROW_PER_SECOND)
                                 * (w / 2 + BANNER_PLATE_OVERHANG_UI_PX));
         int top = BANNER_TOP_UI_PX;
+        drawPlate(f, a, grow, top);
+        font.drawOutlined(
+                f,
+                messages.banner().text(),
+                W / 2 - w / 2,
+                top + BANNER_TEXT_CENTER_UI_PX - GLYPH_HEIGHT_PX * scale / 2 - 1,
+                Frame.alpha(messages.banner().color(), a),
+                Frame.alpha(SHADOW, a),
+                scale);
+        drawSubtitle(f, a, top);
+    }
+
+    private void drawPlate(Frame f, double a, int grow, int top) {
         f.fill(
                 W / 2 - grow,
                 top,
@@ -113,14 +126,9 @@ final class BannerOverlay {
                 grow * 2,
                 BANNER_EDGE_HEIGHT_UI_PX,
                 Frame.alpha(messages.banner().color(), a));
-        font.drawOutlined(
-                f,
-                messages.banner().text(),
-                W / 2 - w / 2,
-                top + BANNER_TEXT_CENTER_UI_PX - GLYPH_HEIGHT_PX * scale / 2 - 1,
-                Frame.alpha(messages.banner().color(), a),
-                Frame.alpha(SHADOW, a),
-                scale);
+    }
+
+    private void drawSubtitle(Frame f, double a, int top) {
         if (!messages.banner().sub().isEmpty()) {
             int sub =
                     font.width(messages.banner().sub(), LARGE_TEXT_SCALE)
