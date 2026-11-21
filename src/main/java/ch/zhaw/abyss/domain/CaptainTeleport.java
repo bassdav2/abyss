@@ -39,10 +39,24 @@ final class CaptainTeleport {
 
     private CaptainTeleport() {}
 
+    /**
+     * Zählt die Abklingzeit des Wegblinzelns für einen Schritt herunter, nie unter null.
+     *
+     * @param enemy Lotse
+     * @param seconds bereits um Kälte verlangsamte Schrittweite in Sekunden
+     */
     static void coolDown(Enemy enemy, double seconds) {
         enemy.blinkCooldown = Math.max(0, enemy.blinkCooldown - seconds);
     }
 
+    /**
+     * Blinzelt von der Figur weg: auf festen Abstand in Richtung der Wand, die von der Figur weiter
+     * entfernt ist; lässt die Wand dort zu wenig Abstand zu, auf die Gegenseite. Setzt danach die
+     * Abklingzeit, die mit jeder Phase schrumpft, und dreht den Lotsen zur Figur.
+     *
+     * @param enemy Lotse
+     * @param run laufender Tauchgang
+     */
     static void blinkAway(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         double side = run.player.x < width / 2 ? 1 : -1;
@@ -63,6 +77,13 @@ final class CaptainTeleport {
         Steering.face(enemy, run);
     }
 
+    /**
+     * Kehrt nach dem Verschwinden zurück: nahe der Wand der Raumhälfte, in der die Figur nicht
+     * steht, mit Blick zur Figur.
+     *
+     * @param enemy Lotse
+     * @param run laufender Tauchgang
+     */
     static void reappear(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         jumpTo(
@@ -72,6 +93,14 @@ final class CaptainTeleport {
         Steering.face(enemy, run);
     }
 
+    /**
+     * Versetzt den Lotsen waagrecht an eine neue Stelle und hält ihn dort an. Meldet {@code SPAWN}
+     * mit dem Text «blink» am alten und danach am neuen Ort.
+     *
+     * @param enemy Lotse
+     * @param run laufender Tauchgang
+     * @param x neue waagrechte Lage in Welteinheiten
+     */
     static void jumpTo(Enemy enemy, GameRun run, double x) {
         run.emit(
                 new GameEvent(
