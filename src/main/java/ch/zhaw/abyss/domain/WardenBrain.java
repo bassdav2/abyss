@@ -1,13 +1,52 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Der Schottmeister, Wächter der Hecksektion. Ansturm gegen die Wand, Bodenstampfer und Ankerwurf;
- * später Finten, Verstärkung, Sprungangriffe und der Schottfall, bei dem Schotts in einer Welle
- * durch die Arena krachen. Ab dem zweiten Zyklus entfesselt: Nietenringe und doppelte Druckwellen
- * auf zwei Höhen. Nach einem Ansturm in die Wand ist sein Kern lange offen.
+ * Verhalten des Schottmeisters, des Bosses der Hecksektion: rückt der Figur nach, wählt das nächste
+ * Angriffsmuster aus der Rotation und setzt nach einem Ankertreffer sofort mit einem Stampfer nach.
+ *
+ * <p>Die acht Muster stehen je in einer eigenen Klasse: Ansturm ({@link WardenCharge}), Stampfer
+ * ({@link WardenSlam}) und Ankerwurf ({@link WardenAnchor}); ab der mittleren Phase Finte ({@link
+ * WardenFeint}), Verstärkung ({@link WardenSummon}), Sprung ({@link WardenLeap}) und Schottfall
+ * ({@link WardenBulkheadFall}). Ab dem zweiten Durchlauf kommt der Nietenring ({@link
+ * WardenRivets}) dazu, und die Finte steht schon in der ersten Phase.
+ *
+ * <p>Was mehrere Muster teilen, bleibt hier, damit kein Muster ein anderes ruft: der Stampfer
+ * selbst ({@link #slam}) für Stampfer, Sprung und Nietenring, Ausholzeit und Vorwarnung des
+ * Ansturms für Ansturm und Finte, die Bodenvorwarnung für Stampfer und Nietenring.
+ *
+ * <p>Arbeitsfelder am Gegner: {@code clock} zählt die Sekunden seit Angriffsbeginn (die Finte setzt
+ * sie beim Bremsen zurück). {@code step} trägt die Schrittmarke; alle Werte stehen hier, weil eine
+ * Marke einen abgebrochenen Angriff überlebt und dann vom nächsten Muster gelesen wird. {@code aux}
+ * sagt, ob der Angriff aus der Rotation stammt oder vom Anker erzwungen ist.
+ *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
+ *
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link BossBrain},
+ * {@link BossAttack}, {@link AttackRotation}.
  */
 final class WardenBrain extends BossBrain {
-    static final int CHARGE = 0, SLAM = 1, SUMMON = 2, LEAP = 3, FEINT = 4, ANCHOR = 5, RAIN = 6;
+    /** Mustercode des Ansturms ({@value}). Die Zahlenwerte der Codes lesen auch Tests und QA. */
+    static final int CHARGE = 0;
+
+    /** Mustercode des Stampfers ({@value}). */
+    static final int SLAM = 1;
+
+    /** Mustercode der Verstärkung ({@value}). */
+    static final int SUMMON = 2;
+
+    /** Mustercode des Sprungs ({@value}). */
+    static final int LEAP = 3;
+
+    /** Mustercode der Finte ({@value}). */
+    static final int FEINT = 4;
+
+    /** Mustercode des Ankerwurfs ({@value}). Nur bei diesem Muster zählt ein Ankertreffer. */
+    static final int ANCHOR = 5;
+
+    /** Mustercode des Schottfalls ({@value}). */
+    static final int RAIN = 6;
+
+    /** Mustercode des Nietenrings ({@value}). */
     static final int RIVETS = 7;
 
     /**
@@ -16,7 +55,10 @@ final class WardenBrain extends BossBrain {
      */
     static final int UNMARKED = 0;
 
-    /** Schrittmarke: der Anker hat getroffen, der nächste Angriff ist ein Stampfer. */
+    /**
+     * Schrittmarke: Der Anker hat getroffen, der nächste Angriff ist ein Stampfer ({@value}). Sie
+     * wird ausserhalb gesetzt, in {@link Ballistics}, sobald der Anker die Figur erreicht.
+     */
     static final int HOOKED = 1;
 
     /** Schrittmarke des Nietenrings: Die Druckwellen in Sprunghöhe sind gefeuert ({@value}). */
@@ -114,21 +156,29 @@ final class WardenBrain extends BossBrain {
         new WardenRivets()
     };
 
+    /** Rückt der Figur nach, bis sie in Angriffsnähe ist. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
     }
 
+    /** Holt aus, sobald die Abklingzeit abgelaufen ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
+    /** Liefert die acht Muster des Schottmeisters, Index = Mustercode. */
     @Override
     BossAttack[] attacks() {
         return ATTACKS;
     }
 
+    /**
+     * Wählt das Muster. Hat der Anker getroffen, ist es der erzwungene Stampfer: Er löscht die
+     * Marke und belegt den nächsten Platz der Rotation, das dort eingetragene Muster entfällt.
+     * Sonst ist es das Muster, das in der Rotation der laufenden Phase an der Reihe ist.
+     */
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
         if (enemy.step == HOOKED) {
@@ -141,22 +191,34 @@ final class WardenBrain extends BossBrain {
         enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
+    /** Setzt vor jedem Angriff die Uhr zurück. */
     @Override
     void beforeBegin(Enemy enemy, GameRun run) {
         enemy.clock = 0;
     }
 
+    /**
+     * Schreibt die Uhr vor jedem Angriffsschritt fort.
+     *
+     * @return Uhrstand in Sekunden nach dem Fortschreiben; die Muster lesen ihn direkt am Gegner
+     */
     @Override
     double beforeStrike(Enemy enemy, GameRun run, double seconds) {
         enemy.clock += seconds;
         return enemy.clock;
     }
 
+    /**
+     * Löscht nach einem abgeschlossenen Angriff die Schrittmarke, ausser der Anker hat getroffen:
+     * Diese Marke braucht die nächste Wahl. Nach einem abgebrochenen Angriff läuft der Haken nicht,
+     * die Marke von Finte oder Nietenring bleibt dann stehen.
+     */
     @Override
     void beforeEnd(Enemy enemy, GameRun run) {
         if (enemy.step != HOOKED) enemy.step = UNMARKED;
     }
 
+    /** Abklingzeit in Sekunden, für alle Muster gleich. */
     @Override
     double cooldownSeconds(Enemy enemy) {
         return COOLDOWN_SECONDS;
@@ -167,7 +229,8 @@ final class WardenBrain extends BossBrain {
      * Ansturm zu unterscheiden ist.
      *
      * @param enemy gesteuerter Schottmeister
-     * @return Ausholzeit in Sekunden, vor dem Faktor für «Flink»
+     * @return Ausholzeit in Sekunden, vor dem Faktor für «Flink»; kürzer ab dem ersten
+     *     Phasenwechsel
      */
     static double chargeWindupSeconds(Enemy enemy) {
         return enemy.enraged ? ENRAGED_CHARGE_WINDUP_SECONDS : CHARGE_WINDUP_SECONDS;
@@ -210,6 +273,17 @@ final class WardenBrain extends BossBrain {
                 0);
     }
 
+    /**
+     * Stampft auf den Boden, in dieser Folge: Druckwellen nach beiden Seiten (zwei Kennungen),
+     * Ereignis {@code SLAM}, dann der Treffer an der Figur, wenn sie in Reichweite am Boden steht.
+     * Der Treffer zählt als Nahkampf und kann über Dornenpanzer und Schild der Figur sofort auf den
+     * Schottmeister zurückwirken. Baustein von Stampfer, Sprung und Nietenring.
+     *
+     * @param enemy gesteuerter Schottmeister
+     * @param run laufender Tauchgang
+     * @param damage Schaden einer Druckwelle vor dem Schadensfaktor des Tauchgangs; der Schaden des
+     *     Treffers an der Figur hängt nicht davon ab
+     */
     static void slam(Enemy enemy, GameRun run, double damage) {
         run.shockwaves(
                 enemy.x,
