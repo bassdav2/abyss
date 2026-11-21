@@ -433,29 +433,7 @@ public final class Effects {
             }
         }
         for (var r : rings) r.draw(frame, emissive, camX, camY);
-        for (var b : bolts) drawBolt(frame, emissive, b, camX, camY);
-    }
-
-    private void drawBolt(Frame frame, Frame emissive, Bolt b, int camX, int camY) {
-        double t = b.progress();
-        double x = b.x1, y = b.y1;
-        int segments = Math.max(3, (int) (Math.hypot(b.x2 - b.x1, b.y2 - b.y1) / 7));
-        for (int i = 1; i <= segments; i++) {
-            double f = i / (double) segments;
-            double nx =
-                    b.x1 + (b.x2 - b.x1) * f + (i == segments ? 0 : (random.nextDouble() - .5) * 8);
-            double ny =
-                    b.y1 + (b.y2 - b.y1) * f + (i == segments ? 0 : (random.nextDouble() - .5) * 8);
-            int x0 = (int) x - camX,
-                    y0 = (int) y + camY,
-                    x1 = (int) nx - camX,
-                    y1 = (int) ny + camY;
-            frame.line(x0, y0, x1, y1, Pal.WHITE);
-            emissive.lineAdd(x0, y0, x1, y1, b.color, 1 - t);
-            emissive.lineAdd(x0 + 1, y0, x1 + 1, y1, b.color, .4 * (1 - t));
-            x = nx;
-            y = ny;
-        }
+        for (var b : bolts) b.draw(frame, emissive, camX, camY, random);
     }
 
     private void drawBlast(Frame frame, Frame emissive, ExplosionEffect b, int camX, int camY) {
