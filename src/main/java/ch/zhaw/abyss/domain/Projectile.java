@@ -35,6 +35,12 @@ public final class Projectile extends Body {
         MISSILE
     }
 
+    /** Geschwindigkeitsfaktor je Sekunde einer gleichförmigen Bewegung ({@value}). */
+    static final int UNIFORM_SPEED_FACTOR = 1;
+
+    /** Wert von {@code surgeAt} für ein Geschoss, das nicht zuschnellt ({@value}). */
+    static final int NO_SURGE = -1;
+
     final Kind kind;
     final boolean friendly;
     double life, age;
@@ -54,7 +60,7 @@ public final class Projectile extends Body {
     boolean wreck;
 
     /** Geschwindigkeitsfaktor pro Sekunde, 1 für gleichförmige Bewegung. */
-    double accel = 1;
+    double accel = UNIFORM_SPEED_FACTOR;
 
     /** Zielsuche nur zwischen diesen Altern; ausserhalb fliegt das Geschoss geradeaus. */
     double steerStart, steerEnd = Double.MAX_VALUE;
@@ -66,7 +72,7 @@ public final class Projectile extends Body {
      * Alter, in dem ein schwebendes Geschoss auf die Figur zuschnellt, sonst negativ; danach fliegt
      * es mit {@link #surgeSpeed} geradeaus.
      */
-    double surgeAt = -1, surgeSpeed;
+    double surgeAt = NO_SURGE, surgeSpeed;
 
     /** Darstellung einer Lichtlanze, sonst {@code null}. */
     Lance.Style style;
