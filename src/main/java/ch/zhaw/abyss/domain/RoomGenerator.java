@@ -509,20 +509,10 @@ public final class RoomGenerator {
                 weights = new int[] {4, 2, 2, 1};
             }
         }
+        var table = new WeightedTable<>(pool, weights);
         int count = sector == 0 ? 1 + (random.nextInt(3) == 0 ? 1 : 0) : 1 + random.nextInt(3);
         for (int attempt = 0; attempt < 30 && result.size() < count; attempt++) {
-            int total = 0;
-            for (int w : weights) total += w;
-            int roll = random.nextInt(total);
-            var chosen = pool[0];
-            for (int i = 0; i < pool.length; i++) {
-                roll -= weights[i];
-                if (roll < 0) {
-                    chosen = pool[i];
-                    break;
-                }
-            }
-            final var candidate = chosen;
+            final var candidate = table.pick(random);
             if ((candidate == Fixture.Kind.CONSOLE || candidate == Fixture.Kind.FAN)
                     && result.stream().anyMatch(f -> f.kind() == candidate)) continue;
             double half = candidate.width() / 2;
@@ -858,14 +848,7 @@ public final class RoomGenerator {
                 weights = new int[] {4, 4, 2, 2, 1, 2, 1, 2, 1};
             }
         }
-        int total = 0;
-        for (int weight : weights) total += weight;
-        int roll = random.nextInt(total);
-        for (int i = 0; i < pool.length; i++) {
-            roll -= weights[i];
-            if (roll < 0) return pool[i];
-        }
-        return pool[0];
+        return new WeightedTable<>(pool, weights).pick(random);
     }
 
     private static RoomPlan.Spawn place(
