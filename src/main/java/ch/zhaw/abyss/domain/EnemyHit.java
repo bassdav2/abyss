@@ -3,11 +3,14 @@ package ch.zhaw.abyss.domain;
 import ch.zhaw.abyss.domain.Combat.Source;
 
 /**
- * Berechnet und bucht den Schaden eines Treffers der Figur auf einen Gegner in fester Reihenfolge
- * der Faktoren.
+ * Führt einen Treffer der Figur auf einen Gegner aus: Schaden in fester Reihenfolge der Faktoren
+ * rechnen, buchen, Folgen auslösen und den Abschuss prüfen.
+ *
+ * <p>Nicht zuständig für die einzelnen Faktoren ({@link DamageFactors}) und die Rückstossregeln
+ * ({@link HitReactions}).
  *
  * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}, {@link
- * HitReactions}, {@link EnemyDefeat}.
+ * DamageFactors}, {@link HitReactions}, {@link EnemyDefeat}.
  */
 final class EnemyHit {
     /** Regenerationssperre des Gegners nach einem Treffer in Sekunden ({@value}). */
@@ -42,13 +45,13 @@ final class EnemyHit {
 
     /**
      * Unveränderliche Angaben eines laufenden Treffers. Entsteht je Aufruf von {@link
-     * EnemyHit#apply}, damit verschachtelte Treffer einander nicht überschreiben (V28).
+     * EnemyHit#apply}, damit verschachtelte Treffer einander nicht überschreiben.
      *
      * @param target getroffener Gegner
      * @param base Grundschaden vor Faktoren
      * @param source Herkunft
      * @param knockback Rückstoss in Einheiten pro Sekunde
-     * @param sourceX Herkunft des Treffers für Richtung und Frontalblock
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für Richtung und Frontalblock
      * @param player Figur, einmal zu Beginn des Treffers gelesen
      * @param stats Werte der Figur, einmal zu Beginn des Treffers gelesen
      * @param direct {@code true} für Nahkampf und Geschoss
@@ -69,6 +72,14 @@ final class EnemyHit {
     private final EnemyDefeat defeat;
     private final DamageFactors factors;
 
+    /**
+     * Merkt sich Tauchgang und Mitspieler und baut die Faktorkette.
+     *
+     * @param run laufender Tauchgang
+     * @param combat Fassade für Kettenblitz und Explosion
+     * @param reactions Rückstoss und Zustände nach dem Treffer
+     * @param defeat Folgen eines Abschusses
+     */
     EnemyHit(GameRun run, Combat combat, HitReactions reactions, EnemyDefeat defeat) {
         this.run = run;
         this.combat = combat;
@@ -78,13 +89,15 @@ final class EnemyHit {
     }
 
     /**
-     * Fügt einem Gegner Schaden der spielenden Figur zu.
+     * Fügt einem Gegner Schaden der spielenden Figur zu. Direkte Treffer und Drohnentreffer ziehen
+     * den Kritikwurf, auch bei Kritikchance 0. Wiedereintrittsfähig: Kettenblitz und Explosion aus
+     * den Folgen rufen verschachtelt neue Treffer auf. Die Abschussprüfung steht hinter den Folgen.
      *
      * @param e Ziel
      * @param base Grundschaden vor Faktoren
      * @param source Herkunft
      * @param knockback Rückstoss in Einheiten pro Sekunde
-     * @param sourceX Herkunft des Treffers für Richtung und Frontalblock
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für Richtung und Frontalblock
      * @return tatsächlich zugefügter Schaden
      */
     double apply(Enemy e, double base, Source source, double knockback, double sourceX) {
