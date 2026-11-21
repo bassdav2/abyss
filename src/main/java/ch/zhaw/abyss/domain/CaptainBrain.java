@@ -49,9 +49,9 @@ final class CaptainBrain extends BossBrain {
         new CaptainHarpoon(),
         new CaptainCharge(),
         new CaptainWave(),
-        LEGACY, // DRONES
-        LEGACY, // BARRAGE
-        LEGACY, // TORPEDO
+        new CaptainDrones(),
+        new CaptainBarrage(),
+        new CaptainTorpedo(),
         LEGACY, // CROSSFIRE
         LEGACY, // BOARDING
         LEGACY, // RHYTHM
@@ -174,7 +174,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
     static void legacyChosen(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case BARRAGE -> barrage(enemy, run);
             case CROSSFIRE -> crossfire(run);
             case BLINK -> {
                 // Erscheint hinter der Figur, mit Blick auf sie.
@@ -187,27 +186,6 @@ final class CaptainBrain extends BossBrain {
             }
             default -> {}
         }
-    }
-
-    /**
-     * Sperrfeuer: In der letzten Phase zwei versetzte Reihen im Schachbrettmuster. Wer nach der
-     * ersten Reihe in deren Einschlagstellen wechselt, steht sicher.
-     */
-    private static void barrage(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
-        if (enemy.phase < 2) {
-            for (int k = -2; k <= 2; k++) {
-                double x = GameRun.clamp(run.player.x + k * 190, 90, width - 90);
-                run.addHazard(
-                        new Hazard(x, 110, Hazard.Kind.BARRAGE, -1.05 - Math.abs(k) * .08, 1.6));
-            }
-            return;
-        }
-        double offset = run.rng.nextInt(2) * 160;
-        for (int round = 0; round < 2; round++)
-            for (double x = 100 + offset + round * 160; x < width - 60; x += 320)
-                run.addHazard(
-                        new Hazard(x, 140, Hazard.Kind.BARRAGE, -1.05 - round * .85, 1.6 + round));
     }
 
     /**
@@ -330,8 +308,7 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case DRONES, BOARDING -> .7;
-            case TORPEDO -> .8;
+            case BOARDING -> .7;
             case CROSSFIRE, RINGS -> .7;
             case RHYTHM, ANCHORS -> .6;
             case BEAMS -> .5;
@@ -344,13 +321,6 @@ final class CaptainBrain extends BossBrain {
     static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         return switch (enemy.pattern) {
-            case TORPEDO ->
-                    new Telegraph(
-                            Telegraph.Shape.AIM,
-                            enemy.x,
-                            enemy.y - enemy.height * .6,
-                            enemy.targetX,
-                            enemy.targetY);
             case BLINK ->
                     new Telegraph(
                             Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, 175, 0);
@@ -374,12 +344,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case DRONES -> {
-                if (Brain.minions(enemy, run) < 3) {
-                    run.summon(EnemyKind.DRONE, enemy.x - 200, GameRun.FLOOR - 220, enemy);
-                    run.summon(EnemyKind.DRONE, enemy.x + 200, GameRun.FLOOR - 220, enemy);
-                }
-            }
             case BOARDING -> {
                 if (Brain.minions(enemy, run) < 3) {
                     run.summon(EnemyKind.ENFORCER, 140, GameRun.FLOOR, enemy);
@@ -389,7 +353,6 @@ final class CaptainBrain extends BossBrain {
                             new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "BOARDING"));
                 }
             }
-            case TORPEDO -> torpedoes(enemy, run);
             case RHYTHM -> rhythm(enemy, run);
             case ANCHORS -> {
                 anchors(enemy, run, false);
@@ -405,39 +368,12 @@ final class CaptainBrain extends BossBrain {
         }
     }
 
-    /** Torpedofächer: langsame, zielsuchende Torpedos, die auch den Lotsen selbst treffen. */
-    private static void torpedoes(Enemy enemy, GameRun run) {
-        int count = 2 + enemy.phase;
-        double y = enemy.y - enemy.height * .6;
-        for (int i = 0; i < count; i++) {
-            double angle = -Math.PI / 2 + (i - (count - 1) / 2.0) * .55;
-            var torpedo =
-                    run.shoot(
-                            Projectile.Kind.TORPEDO,
-                            false,
-                            enemy.x,
-                            y,
-                            Math.cos(angle) * 300 + enemy.facing * 80,
-                            Math.sin(angle) * 300,
-                            15 * run.enemyDamage(),
-                            16,
-                            7);
-            torpedo.homing = true;
-            torpedo.steerStart = .35;
-            torpedo.explosionRadius = 110;
-            torpedo.wreck = true;
-            torpedo.owner = enemy.id;
-        }
-        run.emit(GameEvent.at(GameEvent.Type.TORPEDO, enemy.x, y));
-    }
-
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy enemy) {
         // Die Pausen sind die Fenster für Schaden; nach schweren Mustern dauern sie länger.
         return switch (enemy.pattern) {
-            case DRONES, BOARDING -> 1.0;
-            case TORPEDO -> 1.6;
-            case CROSSFIRE, BARRAGE -> 1.6;
+            case BOARDING -> 1.0;
+            case CROSSFIRE -> 1.6;
             case RHYTHM -> 2.4;
             case ANCHORS -> 2.2;
             case BEAMS -> 1.8;
