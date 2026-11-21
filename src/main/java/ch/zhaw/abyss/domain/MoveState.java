@@ -7,6 +7,10 @@ import java.util.Set;
  * Sprung- und Ausweichgedächtnis der Figur: Koyotezeit, Sprungpuffer, verbrauchte Luftsprünge, das
  * Luftausweichen und die Gegner, die der Klingenrumpf im laufenden Ausweichen schon getroffen hat.
  *
+ * <p>Nicht zuständig für Ausweichdauer, Abklingzeit, Vorwärtsschub und Nachbrenner; diese Felder
+ * bleiben in {@link Player}, weil Dateien ausserhalb der Bewegung sie lesen. Je Figur ein Exemplar;
+ * der Raumeintritt setzt nichts davon zurück.
+ *
  * <p>Muster: Information Expert (Zustandsobjekt der Figur), Mitspieler {@link Player}, {@link
  * PlayerMotor}.
  */
@@ -17,11 +21,28 @@ final class MoveState {
     /** Dauer, die ein gedrückter Sprung gepuffert bleibt, in Sekunden. */
     private static final double JUMP_BUFFER_SECONDS = .13;
 
-    private double coyoteTime, jumpBuffer;
+    /** Restliche Koyotezeit in Sekunden; 0 heisst, ein Bodensprung gilt nicht mehr. */
+    private double coyoteTime;
+
+    /** Restdauer des gepufferten Sprungs in Sekunden; 0 heisst, kein Sprung wartet. */
+    private double jumpBuffer;
+
+    /** Seit der letzten Bodenberührung verbrauchte Luftsprünge, ab 0. */
     private int airJumps;
+
+    /** {@code true}, sobald seit der letzten Bodenberührung in der Luft ausgewichen wurde. */
     private boolean airDashUsed;
+
+    /** Kennungen der Gegner, die der Klingenrumpf im laufenden Ausweichen getroffen hat. */
     private final Set<Long> dashHits = new HashSet<>();
 
+    /**
+     * Frischt am Boden Koyotezeit, Luftsprünge und Luftausweichen auf; in der Luft läuft die
+     * Koyotezeit bis 0 ab.
+     *
+     * @param grounded {@code true}, wenn die Figur auf Boden oder Steg steht
+     * @param dt Schrittweite in Sekunden
+     */
     void updateGroundContact(boolean grounded, double dt) {
         if (grounded) {
             coyoteTime = COYOTE_SECONDS;
@@ -30,52 +51,96 @@ final class MoveState {
         } else coyoteTime = Math.max(0, coyoteTime - dt);
     }
 
+    /**
+     * Puffert einen gedrückten Sprung für {@value #JUMP_BUFFER_SECONDS} Sekunden; sonst läuft der
+     * Puffer bis 0 ab.
+     *
+     * @param pressed {@code true}, wenn Sprung in diesem Schritt gedrückt ist
+     * @param dt Schrittweite in Sekunden
+     */
     void updateJumpBuffer(boolean pressed, double dt) {
         jumpBuffer = pressed ? JUMP_BUFFER_SECONDS : Math.max(0, jumpBuffer - dt);
     }
 
+    /**
+     * Sagt, ob ein gepufferter Sprung wartet.
+     *
+     * @return {@code true}, solange der Puffer über 0 liegt
+     */
     boolean jumpBuffered() {
         return jumpBuffer > 0;
     }
 
+    /**
+     * Sagt, ob ein Bodensprung noch gilt.
+     *
+     * @return {@code true}, solange die Koyotezeit über 0 liegt
+     */
     boolean withinCoyoteTime() {
         return coyoteTime > 0;
     }
 
+    /**
+     * Sagt, ob noch ein Luftsprung übrig ist.
+     *
+     * @param extraJumps erlaubte Luftsprünge aus den Kampfwerten
+     * @return {@code true}, solange weniger Luftsprünge verbraucht als erlaubt sind
+     */
     boolean airJumpLeft(int extraJumps) {
         return airJumps < extraJumps;
     }
 
+    /** Verwirft den gepufferten Sprung, etwa beim Abtauchen durch einen Steg. */
     void clearJumpBuffer() {
         jumpBuffer = 0;
     }
 
+    /** Verbraucht Koyotezeit und Puffer für einen Sprung vom Boden. */
     void consumeGroundJump() {
         coyoteTime = 0;
         jumpBuffer = 0;
     }
 
+    /** Zählt einen Luftsprung und verbraucht den Puffer. */
     void consumeAirJump() {
         airJumps++;
         jumpBuffer = 0;
     }
 
+    /**
+     * Sagt, ob seit der letzten Bodenberührung schon in der Luft ausgewichen wurde.
+     *
+     * @return {@code true} nach einem Luftausweichen
+     */
     boolean airDashUsed() {
         return airDashUsed;
     }
 
+    /** Merkt ein Ausweichen in der Luft bis zur nächsten Bodenberührung. */
     void useAirDash() {
         airDashUsed = true;
     }
 
+    /** Vergisst die Treffer des Klingenrumpfs zu Beginn eines Ausweichens. */
     void clearDashHits() {
         dashHits.clear();
     }
 
+    /**
+     * Sagt, ob der Klingenrumpf einen Gegner in diesem Ausweichen schon getroffen hat.
+     *
+     * @param enemyId Kennung des Gegners
+     * @return {@code true}, wenn der Gegner schon getroffen ist
+     */
     boolean hitByDash(long enemyId) {
         return dashHits.contains(enemyId);
     }
 
+    /**
+     * Merkt einen Gegner als vom Klingenrumpf getroffen; wird vor dem Treffer gerufen.
+     *
+     * @param enemyId Kennung des Gegners
+     */
     void rememberDashHit(long enemyId) {
         dashHits.add(enemyId);
     }
