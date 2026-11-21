@@ -12,6 +12,66 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class CrawlerArt {
+    /** Zahl der Beine des Schrottläufers. */
+    private static final int SCUTTLER_LEG_COUNT = 4;
+
+    /** Beine je Seite des Schrottläufers und des Säurespuckers; die ersten zeigen nach links. */
+    private static final int LEGS_PER_SIDE = 2;
+
+    /** Zahl der Beinpaare der Rostmilbe. */
+    private static final int MITE_LEG_PAIRS = 3;
+
+    /** Zahl der Beinpaare der Zündmilbe. */
+    private static final int FUSE_LEG_PAIRS = 3;
+
+    /** Zahl der Beinpaare der Panzerkrabbe. */
+    private static final int CRAB_LEG_PAIRS = 3;
+
+    /** Phasenversatz je Beinpaar als Anteil des Laufzyklus. */
+    private static final double LEG_PAIR_PHASE_SHARE = .33;
+
+    /** Index des mittleren Beinpaars, das heller gemalt wird. */
+    private static final int MIDDLE_PAIR = 1;
+
+    /** Schritt von der linken Seite (-1) zur rechten (+1). */
+    private static final int SIDE_STEP = 2;
+
+    /** Aufblähung des Säurespuckers beim Ausholen in Pixeln. */
+    private static final double SPITTER_CHARGED_SWELL_PX = 1.6;
+
+    /** Aufblähung des Säurespuckers beim Spucken in Pixeln (er schrumpft). */
+    private static final double SPITTER_STRIKE_SWELL_PX = -.6;
+
+    /** Phasenschritt des Atmens des Säurespuckers je Animationsbild in Radiant. */
+    private static final double SPITTER_BREATH_RADIANS_PER_FRAME = .9;
+
+    /** Ausschlag des Atmens des Säurespuckers in Pixeln. */
+    private static final double SPITTER_BREATH_PX = .4;
+
+    /** Zahl der Stummelbeine des Säurespuckers. */
+    private static final int SPITTER_LEG_COUNT = 4;
+
+    /** Phasenversatz je Stummelbein als Anteil des Laufzyklus. */
+    private static final double SPITTER_LEG_PHASE_SHARE = .25;
+
+    /** Schrittweite der Stummelbeine in Pixeln. */
+    private static final double SPITTER_STRIDE_PX = 1.5;
+
+    /** Oberste Zeile des Glühfadens über der Sprengsackmitte, Versatz in Pixeln. */
+    private static final int FUSE_GLOW_TOP_DY = -4;
+
+    /** Unterste Zeile des Glühfadens, Versatz in Pixeln. */
+    private static final int FUSE_GLOW_BOTTOM_DY = 1;
+
+    /** Stufe der Sprengsackrampe, in der der Glühfaden leuchtet. */
+    private static final int FUSE_GLOW_STEP = 2;
+
+    /** Halbe Breite der Nietenreihe auf dem Krabbenpanzer in Pixeln. */
+    private static final int CRAB_RIVET_REACH_PX = 9;
+
+    /** Abstand der Nieten auf dem Krabbenpanzer in Pixeln. */
+    private static final int CRAB_RIVET_SPACING_PX = 3;
+
     private CrawlerArt() {}
 
     // --- Schrottläufer: rostige Kuppel auf vier Beinen ------------------------------------------
@@ -21,9 +81,9 @@ final class CrawlerArt {
         double lunge = anim == Anim.STRIKE ? 3 : anim == Anim.WINDUP ? -2 : 0;
         double cx = 17 + lunge, cy = 13 + bob + (anim == Anim.WINDUP ? 2 : 0);
         double[] attach = {cx - 6, cx - 2.5, cx + 2.5, cx + 6};
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < SCUTTLER_LEG_COUNT; i++) {
             double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .5) : 0;
-            double side = i < 2 ? -1 : 1;
+            double side = i < LEGS_PER_SIDE ? -1 : 1;
             double footX = attach[i] + side * 5 + phase * 2.5;
             double footY = 23 - Math.max(0, phase) * 2;
             double kneeX = attach[i] + side * 4, kneeY = cy - 3 - Math.abs(phase);
@@ -55,12 +115,17 @@ final class CrawlerArt {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         double lunge = anim == Anim.STRIKE ? 2 : anim == Anim.WINDUP ? -1 : 0;
         double cx = 11 + lunge, cy = 9 - bob + (anim == Anim.WINDUP ? 1 : 0);
-        for (int i = 0; i < 3; i++) {
-            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .33) : 0;
-            for (int side = -1; side <= 1; side += 2) {
+        for (int i = 0; i < MITE_LEG_PAIRS; i++) {
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * LEG_PAIR_PHASE_SHARE) : 0;
+            for (int side = -1; side <= 1; side += SIDE_STEP) {
                 double hip = cx + (i - 1) * 2.5;
                 double foot = hip + side * 3 + phase * 1.6 * side;
-                p.line((int) hip, (int) cy + 2, (int) foot, 13, i == 1 ? Pal.STEEL_3 : Pal.STEEL_2);
+                p.line(
+                        (int) hip,
+                        (int) cy + 2,
+                        (int) foot,
+                        13,
+                        i == MIDDLE_PAIR ? Pal.STEEL_3 : Pal.STEEL_2);
             }
         }
         p.sphere(cx, cy, 4.8, 3.6, EnemyRamps.RUST);
@@ -79,12 +144,21 @@ final class CrawlerArt {
     static void spitter(Painter p, Anim anim, int f) {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         boolean charged = anim == Anim.WINDUP;
-        double swell = charged ? 1.6 : anim == Anim.STRIKE ? -.6 : Math.sin(f * .9) * .4;
+        double swell =
+                charged
+                        ? SPITTER_CHARGED_SWELL_PX
+                        : anim == Anim.STRIKE
+                                ? SPITTER_STRIKE_SWELL_PX
+                                : Math.sin(f * SPITTER_BREATH_RADIANS_PER_FRAME)
+                                        * SPITTER_BREATH_PX;
         double cx = 12, cy = 11 - bob;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < SPITTER_LEG_COUNT; i++) {
             double hip = cx - 5 + i * 3.3;
-            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .25) * 1.5 : 0;
-            double foot = hip + (i < 2 ? -2 : 2) + phase;
+            double phase =
+                    anim == Anim.MOVE
+                            ? Gait.walkCycle(f, i * SPITTER_LEG_PHASE_SHARE) * SPITTER_STRIDE_PX
+                            : 0;
+            double foot = hip + (i < LEGS_PER_SIDE ? -2 : 2) + phase;
             p.line((int) hip, (int) cy + 3, (int) foot, 19, i % 2 == 0 ? Pal.STEEL_2 : Pal.STEEL_3);
         }
         p.sphere(cx - 1, cy, 7 + swell, 5.5 + swell * .6, ACID);
@@ -108,9 +182,9 @@ final class CrawlerArt {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
         double cx = 11, cy = 10 - bob;
-        for (int i = 0; i < 3; i++) {
-            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .33) : 0;
-            for (int side = -1; side <= 1; side += 2) {
+        for (int i = 0; i < FUSE_LEG_PAIRS; i++) {
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * LEG_PAIR_PHASE_SHARE) : 0;
+            for (int side = -1; side <= 1; side += SIDE_STEP) {
                 double hip = cx + (i - 1) * 2.5;
                 double foot = hip + side * 3 + phase * 1.8 * side;
                 p.line((int) hip, (int) cy + 2, (int) foot, 15, Pal.STEEL_2);
@@ -123,7 +197,8 @@ final class CrawlerArt {
                         ? new int[] {Pal.RED_2, Pal.RED_4, Pal.RED_5, Pal.WHITE}
                         : new int[] {Pal.RUST_3, Pal.RUST_5, Pal.RUST_6, Pal.RUST_7};
         p.sphere(cx - 2, cy - 2, 4.5, 4, bomb);
-        for (int y = -4; y <= 1; y++) p.light((int) cx - 2, (int) cy + y - 1, bomb[2]);
+        for (int y = FUSE_GLOW_TOP_DY; y <= FUSE_GLOW_BOTTOM_DY; y++)
+            p.light((int) cx - 2, (int) cy + y - 1, bomb[FUSE_GLOW_STEP]);
         p.line((int) cx - 2, (int) cy - 6, (int) cx - 4, (int) cy - 8, Pal.STEEL_4);
         p.light((int) cx - 4, (int) cy - 9 + (f % 2), charged ? Pal.WHITE : Pal.RUST_6);
         p.light((int) cx + 6, (int) cy, charged ? Pal.WHITE : Pal.RED_4);
@@ -136,20 +211,22 @@ final class CrawlerArt {
     static void crab(Painter p, Anim anim, int f) {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         double cx = 15, cy = 13 - bob;
-        for (int i = 0; i < 3; i++) {
-            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .33) : 0;
-            for (int side = -1; side <= 1; side += 2) {
+        for (int i = 0; i < CRAB_LEG_PAIRS; i++) {
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * LEG_PAIR_PHASE_SHARE) : 0;
+            for (int side = -1; side <= 1; side += SIDE_STEP) {
                 double hip = cx + side * (3 + i * 2.5);
                 p.line(
                         (int) hip,
                         (int) cy + 2,
                         (int) (hip + side * (3 + phase)),
                         23,
-                        i == 1 ? Pal.STEEL_3 : Pal.STEEL_2);
+                        i == MIDDLE_PAIR ? Pal.STEEL_3 : Pal.STEEL_2);
             }
         }
         p.sphere(cx, cy, 11, 6, EnemyRamps.STEEL);
-        for (int x = (int) cx - 9; x <= cx + 9; x += 3) p.px(x, (int) cy - 4, Pal.STEEL_7);
+        for (int x = (int) cx - CRAB_RIVET_REACH_PX;
+                x <= cx + CRAB_RIVET_REACH_PX;
+                x += CRAB_RIVET_SPACING_PX) p.px(x, (int) cy - 4, Pal.STEEL_7);
         p.rect((int) cx - 10, (int) cy + 3, 21, 1, Pal.STEEL_1);
         p.rect((int) cx - 6, (int) cy - 2, 2, 2, Pal.RUST_3);
         p.rect((int) cx + 3, (int) cy - 1, 2, 2, Pal.RUST_3);
