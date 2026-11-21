@@ -154,6 +154,13 @@ final class DeckPainter {
                 false);
         // Bilge: trübes Wasser im Unterdeck, nach unten dunkler
         int bilge = FLOOR + 60;
+        bilgeGradient(p, bilge);
+        bilgeStreaks(p, r, bilge);
+        underfloorLamps(p, r);
+        waterSurfaces(r, bilge);
+    }
+
+    private void bilgeGradient(Painter p, int bilge) {
         for (int y = bilge; y < HEIGHT; y++) {
             double t = (y - bilge) / (double) (HEIGHT - bilge);
             int c =
@@ -163,6 +170,9 @@ final class DeckPainter {
                             Math.min(1, t * BILGE_DARKENING_FACTOR));
             p.rect(0, y, width, 1, c);
         }
+    }
+
+    private void bilgeStreaks(Painter p, Random r, int bilge) {
         for (int x = r.nextInt(STREAK_START_RANGE_PX);
                 x < width;
                 x += STREAK_SPACING_PX + r.nextInt(STREAK_SPACING_RANGE_PX))
@@ -172,7 +182,9 @@ final class DeckPainter {
                     4 + r.nextInt(STREAK_LENGTH_RANGE_PX),
                     1,
                     Pal.mix(scheme.accent(), Pal.INK, STREAK_INK_SHARE));
-        underfloorLamps(p, r);
+    }
+
+    private void waterSurfaces(Random r, int bilge) {
         for (int x = r.nextInt(WATER_START_RANGE_PX);
                 x < width;
                 x += WATER_SPACING_PX + r.nextInt(WATER_SPACING_RANGE_PX))
