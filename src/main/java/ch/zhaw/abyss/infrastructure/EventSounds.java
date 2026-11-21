@@ -5,11 +5,23 @@ import ch.zhaw.abyss.domain.GameEvent;
 /**
  * Ordnet jedem Domänenereignis den Namen seines Klangs zu.
  *
+ * <p>Der äussere {@code switch} hat kein {@code default}: Eine neue Ereignisart bricht die
+ * Übersetzung, bis sie einen Klang hat. Vier Arten hängen zusätzlich am Text des Ereignisses.
+ * {@code "BURN"} und {@code "ALARM"} sind Enum-Namen der Domäne; ein Brandtreffer ab Stufe 2
+ * ({@code "BURN#2"}) spielt deshalb «hit».
+ *
  * <p>Muster: Pure Fabrication (aus {@link AudioSystem} gelöst). Zustandslos.
  */
 final class EventSounds {
     private EventSounds() {}
 
+    /**
+     * Klangname zu einem Ereignis. Der Zweig {@code SPAWN} mit Text {@code "swarm"} ist heute
+     * unerreicht (die Domäne sendet den Text nie) und bleibt.
+     *
+     * @param event Domänenereignis
+     * @return Name aus der Klangbank oder {@code null} für «kein Klang»
+     */
     static String soundFor(GameEvent event) {
         return switch (event.type()) {
             case SWING -> "swing";
@@ -51,6 +63,13 @@ final class EventSounds {
         };
     }
 
+    /**
+     * Klangname zum Text eines Maschinenereignisses. Unbekannte Texte, auch die tatsächlich
+     * gesendeten {@code "ORDER"}, {@code "CONSOLE"} und {@code "TRIAL:…"}, spielen «pulse».
+     *
+     * @param text Text des Ereignisses
+     * @return Name aus der Klangbank
+     */
     private static String machineSound(String text) {
         return switch (text) {
             case "VENT" -> "jump";

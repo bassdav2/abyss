@@ -10,10 +10,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Übersetzt Spielereignisse in Klänge und den Spielzustand in Musik. Beides spielt das Bordaudio
- * ({@link MusicEngine}) in einem eigenen Thread mit fester Stimmenzahl. Bis 1.6 liefen Klänge über
- * JavaFX-{@code AudioClip}s; deren unbegrenzte Warteschlange liess im Endgame den Ton verstummen
- * und den Spiel-Thread ruckeln. Audio-Ausfall darf den Spielstart nicht verhindern.
+ * Übersetzt Spielereignisse in Klänge und den Spielzustand in Musik für das Bordaudio.
+ *
+ * <p>Beides spielt das Bordaudio ({@link MusicEngine}) in einem eigenen Thread mit fester
+ * Stimmenzahl. Klänge werden je Name gedrosselt und nach Name gepegelt. Ein Ausfall des Audios darf
+ * den Spielstart nicht verhindern: {@link #start()} schaltet sich dann still ab. Der einfache Name
+ * kollidiert mit {@code javax.sound.sampled.AudioSystem}; das Paket {@code music} schreibt jenen
+ * deshalb voll aus.
+ *
+ * <p>Nicht zuständig für die Zuordnung Ereignis zu Klangname ({@link EventSounds}) und die Wahl der
+ * Musik ({@link MusicDirector}).
+ *
+ * <p>Muster: Fassade, Mitspieler {@link MusicEngine}, {@link MusicDirector}, {@link EventSounds}.
  */
 public final class AudioSystem implements AutoCloseable {
     /** Anteil der Gesamtlautstärke für die Unterwasser-Atmosphäre. */
@@ -28,12 +36,19 @@ public final class AudioSystem implements AutoCloseable {
     /** Anteil der Gesamtlautstärke für alle übrigen Klänge. */
     private static final double SOUND_SHARE = .7;
 
+    /** Letzter Abspielzeitpunkt je Klangname in Nanosekunden ({@link System#nanoTime()}). */
     private final Map<String, Long> lastPlayed = new HashMap<>();
+
     private Settings settings = Settings.DEFAULT;
+
+    /** Falsch mit der Systemeigenschaft {@code abyss.silent} oder nach einem Startfehler. */
     private boolean enabled = !Boolean.getBoolean("abyss.silent");
+
     private MusicEngine music;
 
     /**
+     * Übernimmt die Einstellungen und reicht Musik- und Atmosphärenlautstärke an den Motor.
+     *
      * @param value aktuelle Einstellungen (Lautstärken)
      */
     public void settings(Settings value) {
@@ -44,6 +59,11 @@ public final class AudioSystem implements AutoCloseable {
         }
     }
 
+    /**
+     * Musiklautstärke aus Gesamt- und Musikregler.
+     *
+     * @return Lautstärke 0 bis 1
+     */
     private double musicLevel() {
         return settings.masterVolume() * settings.musicVolume();
     }
@@ -77,6 +97,13 @@ public final class AudioSystem implements AutoCloseable {
         music.tempo(cue.tempo());
     }
 
+    /**
+     * Ersatzklang für einen Namen, den die Klangbank nicht kennt. Heute nie wirksam, weil jeder
+     * angefragte Name in der Klangbank steht; bleibt als Rückfall aus der Zeit der Klangdateien.
+     *
+     * @param name Klangname
+     * @return Name eines Grundklangs
+     */
     private static String fallback(String name) {
         return switch (name) {
             case "crit", "block", "crate", "land" -> "hit";
@@ -89,9 +116,10 @@ public final class AudioSystem implements AutoCloseable {
     }
 
     /**
-     * Spielt einen Klang, höchstens alle 60 ms pro Name.
+     * Spielt einen Klang, höchstens alle 60 ms pro Name. Die Drosselung zählt je angefragtem Namen
+     * und vor dem Ersatzklang; bei Gesamtlautstärke 0 wird nichts gezählt.
      *
-     * @param name Dateiname ohne Endung
+     * @param name Klangname der Klangbank, etwa {@code "hit"}
      */
     public void play(String name) {
         if (!enabled || music == null || settings.masterVolume() <= 0) return;
@@ -116,6 +144,7 @@ public final class AudioSystem implements AutoCloseable {
         if (name != null) play(name);
     }
 
+    /** Hält das Bordaudio an und gibt das Ausgabegerät frei. */
     @Override
     public void close() {
         if (music != null) music.close();
