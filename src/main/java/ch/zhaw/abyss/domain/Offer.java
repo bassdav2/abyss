@@ -3,21 +3,31 @@ package ch.zhaw.abyss.domain;
 import java.util.List;
 
 /**
- * Ein wählbares Angebot aus Bergung, Werkstatt oder Schwarzmarkt. Belohnungen haben Preis 0.
+ * Ein wählbares Angebot aus Beute, Werkstatt oder Schwarzmarkt: eine Belohnung zu einem Preis.
+ * Beute und Level-Up haben Preis 0.
+ *
+ * <p>Wertobjekt mit Gleichheit über alle Komponenten; die Wirkung leitet es paketintern aus der Art
+ * ab.
  *
  * @param type Angebotsart
- * @param item Modul bei {@link Type#ITEM}, sonst {@code null}
+ * @param item Upgrade bei {@link Type#ITEM}, sonst {@code null}
  * @param weapon Waffe bei {@link Type#WEAPON}, sonst {@code null}
  * @param price Schrottpreis
  */
 public record Offer(Type type, Item item, Weapon weapon, int price) {
-    /** Angebotsarten. */
+    /** Angebotsarten; Reihenfolge nie ändern. */
     public enum Type {
+        /** Ein Upgrade installieren. */
         ITEM,
+        /** Eine andere Waffe ausrüsten. */
         WEAPON,
+        /** Ein Medkit einstecken. */
         REPAIR_KIT,
+        /** Sofort Leben heilen. */
         HEAL,
+        /** Die getragene Waffe um eine Stufe verbessern. */
         WEAPON_UPGRADE,
+        /** Vorräte: Leben, Energie, Schrott und ein Medkit zugleich. */
         SUPPLIES
     }
 
@@ -33,7 +43,11 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     /** Schrott aus den Vorräten, ohne Schrottfaktor; der Text in {@link #effect()} nennt ihn. */
     private static final int SUPPLIES_SCRAP = 10;
 
-    /** Stellt sicher, dass Art und Nutzlast zusammenpassen. */
+    /**
+     * Stellt sicher, dass Art und Nutzlast zusammenpassen.
+     *
+     * @throws IllegalArgumentException bei negativem Preis oder unpassender Nutzlast
+     */
     public Offer {
         if (price < 0) throw new IllegalArgumentException("Negativer Preis");
         if ((type == Type.ITEM) != (item != null) || (type == Type.WEAPON) != (weapon != null))
@@ -41,9 +55,9 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
-     * @param item Modul
-     * @param price Preis
-     * @return Modulangebot
+     * @param item Upgrade
+     * @param price Preis in Schrott
+     * @return Upgradeangebot
      */
     public static Offer item(Item item, int price) {
         return new Offer(Type.ITEM, item, null, price);
@@ -51,7 +65,7 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
 
     /**
      * @param weapon Waffe
-     * @param price Preis
+     * @param price Preis in Schrott
      * @return Waffenangebot
      */
     public static Offer weapon(Weapon weapon, int price) {
@@ -60,7 +74,7 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
 
     /**
      * @param type Dienstleistung ohne Nutzlast
-     * @param price Preis
+     * @param price Preis in Schrott
      * @return Angebot
      */
     public static Offer service(Type type, int price) {
@@ -96,7 +110,9 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
-     * @return Wirkung des Angebots
+     * Bildet die Art auf ihre Belohnung ab; einziger Verteiler über die Angebotsart in der Wirkung.
+     *
+     * @return neue Belohnung des Angebots
      */
     Reward reward() {
         return switch (type) {
