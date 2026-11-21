@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
 
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Offer;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -20,6 +21,16 @@ import java.util.function.IntConsumer;
  * OfferPresentation}.
  */
 final class OfferCards {
+    /**
+     * Lage und Grösse einer Angebotskarte in Oberflächenpixeln.
+     *
+     * @param x linke Kante
+     * @param y obere Kante
+     * @param width Breite
+     * @param height Höhe
+     */
+    private record CardBounds(int x, int y, int width, int height) {}
+
     private final Navigator nav;
     private final OfferPresentation presentation;
 
@@ -54,23 +65,7 @@ final class OfferCards {
         boolean evolution = offer.type() == Offer.Type.ITEM && offer.item().evolution();
         if (evolution)
             // Entfesselung: schillernder Rahmen, der um die Karte läuft
-            for (int i = 0; i < 2 * (w + h); i += 2) {
-                int px, py;
-                if (i < w) {
-                    px = x + i;
-                    py = y - 2;
-                } else if (i < w + h) {
-                    px = x + w + 1;
-                    py = y + i - w;
-                } else if (i < 2 * w + h) {
-                    px = x + w - (i - w - h);
-                    py = y + h + 1;
-                } else {
-                    px = x - 2;
-                    py = y + h - (i - 2 * w - h);
-                }
-                f.fill(px, py, 2, 2, Pal.prism(i / 160.0 - g.time() * .6));
-            }
+            drawPrismFrame(g, f, new CardBounds(x, y, w, h));
         g.text(x + 10, y + 4, presentation.tag(offer), Pal.mix(accent, Pal.WHITE, .2));
         // Symbolschacht
         int cx = x + w / 2;
@@ -84,6 +79,35 @@ final class OfferCards {
         // Die Wirkung ist das Wichtigste auf der Karte: gross, wenn sie hineinpasst.
         int scale = g.fit(effect, w - 24, 4);
         ty += g.wrap(x + 12, ty, w - 24, effect, Pal.RUST_6, scale == 2 ? 4 : 5, scale) + 8;
+        drawOrigin(g, offer, evolution, x, ty, w);
+        if (offer.type() == Offer.Type.ITEM && !evolution) {
+            drawItemHints(g, f, p, offer, cx, new CardBounds(x, y, w, h));
+        }
+        drawActionLine(g, offer, index, enabled, cx, new CardBounds(x, y, w, h));
+    }
+
+    private static void drawPrismFrame(Gui g, Frame f, CardBounds b) {
+        int x = b.x(), y = b.y(), w = b.width(), h = b.height();
+        for (int i = 0; i < 2 * (w + h); i += 2) {
+            int px, py;
+            if (i < w) {
+                px = x + i;
+                py = y - 2;
+            } else if (i < w + h) {
+                px = x + w + 1;
+                py = y + i - w;
+            } else if (i < 2 * w + h) {
+                px = x + w - (i - w - h);
+                py = y + h + 1;
+            } else {
+                px = x - 2;
+                py = y + h - (i - 2 * w - h);
+            }
+            f.fill(px, py, 2, 2, Pal.prism(i / 160.0 - g.time() * .6));
+        }
+    }
+
+    private static void drawOrigin(Gui g, Offer offer, boolean evolution, int x, int ty, int w) {
         if (evolution)
             g.wrap(
                     x + 12,
@@ -94,24 +118,31 @@ final class OfferCards {
                     3);
         else if (offer.type() == Offer.Type.ITEM)
             g.wrap(x + 12, ty, w - 24, offer.item().description(), Gui.MUTED, 3);
-        if (offer.type() == Offer.Type.ITEM && !evolution) {
-            var completes = Synergy.completedBy(p.items(), offer.item());
-            if (!completes.isEmpty()) {
-                f.fill(x + 2, y + h - 62, w - 4, 18, 0x60401A60);
-                g.center(
-                        cx,
-                        y + h - 57,
-                        "+ SYNERGIE " + completes.getFirst().title().toUpperCase(),
-                        Pal.VIOLET_4);
-            }
-            var next = Item.evolutionOf(offer.item());
-            if (next != null && p.stacks(next) == 0)
-                g.center(
-                        cx,
-                        y + h - 76,
-                        "→ " + next.title().toUpperCase() + " mit " + next.partner().title(),
-                        Frame.alpha(Pal.MYTHIC, .8));
+    }
+
+    private static void drawItemHints(Gui g, Frame f, Player p, Offer offer, int cx, CardBounds b) {
+        int x = b.x(), y = b.y(), w = b.width(), h = b.height();
+        var completes = Synergy.completedBy(p.items(), offer.item());
+        if (!completes.isEmpty()) {
+            f.fill(x + 2, y + h - 62, w - 4, 18, 0x60401A60);
+            g.center(
+                    cx,
+                    y + h - 57,
+                    "+ SYNERGIE " + completes.getFirst().title().toUpperCase(),
+                    Pal.VIOLET_4);
         }
+        var next = Item.evolutionOf(offer.item());
+        if (next != null && p.stacks(next) == 0)
+            g.center(
+                    cx,
+                    y + h - 76,
+                    "→ " + next.title().toUpperCase() + " mit " + next.partner().title(),
+                    Frame.alpha(Pal.MYTHIC, .8));
+    }
+
+    private static void drawActionLine(
+            Gui g, Offer offer, int index, boolean enabled, int cx, CardBounds b) {
+        int y = b.y(), h = b.height();
         String action =
                 "["
                         + (index + 1)
