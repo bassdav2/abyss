@@ -48,544 +48,728 @@ final class EventEffects {
     void apply(GameEvent e, GameRun run, Settings settings) {
         double x = e.x() * PX, y = e.y() * PX;
         double shake = settings.reducedMotion() ? 0 : settings.screenShake();
-        var r = fx.random();
+        var context = new EventContext(e, run, settings, x, y, shake, fx.random());
         switch (e.type()) {
-            case HIT -> {
-                boolean burn = "BURN".equals(e.text());
-                ++hits;
-                if (!burn && hits <= 24) {
-                    fx.burst(
-                            Effects.Kind.SPARK,
-                            x,
-                            y,
-                            hits <= 8 ? 6 : 2,
-                            110,
-                            direction(run, x),
-                            1.6,
-                            Pal.RUST_7);
-                    if (hits <= 2) {
-                        feel.hitStop = Math.max(feel.hitStop, .035);
-                        camera.shake(.06 * shake);
-                    }
-                }
-                // In riesigen Schwärmen nur ein Teil der Zahlen, sonst wird das Bild unlesbar.
-                if (settings.damageNumbers() && (e.amount() >= 1 || !burn) && hits <= 14)
-                    fx.text(
-                            number(e.amount()),
-                            x + r.nextInt(7) - 3,
-                            y - 6,
-                            .6,
-                            burn ? Pal.RUST_5 : Pal.BONE,
-                            1);
-            }
-            case CRIT -> {
-                int tier =
-                        e.text().contains("#") ? e.text().charAt(e.text().length() - 1) - '0' : 1;
-                int color =
-                        tier >= 3
-                                ? Pal.prism(feel.time * 2 + x * .01)
-                                : tier == 2 ? Pal.VIOLET_4 : Pal.RUST_6;
-                if (++hits <= 30) {
-                    fx.burst(Effects.Kind.SPARK, x, y, 12, 170, direction(run, x), 1.9, Pal.RUST_7);
-                    fx.burst(Effects.Kind.STAR, x, y, 3 * tier, 40, -Math.PI / 2, 2, color);
-                    fx.flash(x, y, 40 + 14 * tier, color, .8, .12);
-                }
-                if (hits <= 6) {
-                    feel.hitStop = Math.max(feel.hitStop, .07);
-                    camera.shake(.14 * shake);
-                }
-                if (settings.damageNumbers() && hits <= 20)
-                    fx.text(
-                            number(e.amount()) + (tier >= 3 ? "!!!" : tier == 2 ? "!!" : "!"),
-                            x,
-                            y - 8,
-                            .8,
-                            color,
-                            2);
-            }
-            case PLAYER_HIT -> {
-                fx.burst(Effects.Kind.SPARK, x, y, 10, 120, -Math.PI / 2, 3, Pal.RED_4);
-                fx.burst(Effects.Kind.DEBRIS, x, y, 4, 90, -Math.PI / 2, 2, Pal.STEEL_4);
-                camera.shake(.35 * shake);
-                feel.aberration = .25;
-                feel.flash = .18;
-                feel.flashColor = Pal.RED_3;
-                feel.hitStop = Math.max(feel.hitStop, .06);
-                if (settings.damageNumbers())
-                    fx.text("-" + Math.round(e.amount()), x, y - 10, .8, Pal.RED_4, 1);
-            }
-            case SHIELD_HIT, BLOCK -> {
-                if (++blocks > 3) return;
-                fx.burst(Effects.Kind.SPARK, x, y, 8, 100, -Math.PI / 2, 3, Pal.TEAL_5);
-                fx.ring(x, y, 4, 16, .25, Pal.TEAL_5);
-                if (e.type() == GameEvent.Type.BLOCK
-                        && blocks == 1
-                        && feel.time - lastBlock > .35) {
-                    lastBlock = feel.time;
-                    fx.text("GEBLOCKT", x, y - 12, .6, Pal.TEAL_5, 1);
-                }
-            }
-            case ENEMY_DOWN, ELITE_DOWN -> {
-                var down = kind(e.amount());
-                if (down.swarm() || down == EnemyKind.EGG) {
-                    // Schwarmgegner zerplatzen klein, damit hundert Abschüsse lesbar bleiben
-                    if (++downs > 40) return;
-                    int color =
-                            switch (down) {
-                                case GLOWFISH -> Pal.VIOLET_4;
-                                case PRISM -> Pal.prism(feel.time + x * .02);
-                                case SPITTER -> Pal.GREEN_4;
-                                case LANCER -> Pal.TEAL_5;
-                                case CRAB -> Pal.STEEL_5;
-                                case FUSE -> Pal.RUST_6;
-                                default -> Pal.RUST_4;
-                            };
-                    fx.burst(
-                            Effects.Kind.DEBRIS,
-                            x,
-                            y,
-                            downs <= 12 ? 6 : 3,
-                            120,
-                            -Math.PI / 2,
-                            2.6,
-                            color);
-                    if (downs <= 6) fx.explosion(x, y, 5, false);
-                    if (downs <= 3) camera.shake(.04 * shake);
-                    return;
-                }
-                var kind = down;
-                boolean organic =
-                        kind == EnemyKind.JELLY
-                                || kind == EnemyKind.EEL
-                                || kind == EnemyKind.BROOD
-                                || kind == EnemyKind.HIVE
-                                || kind == EnemyKind.EMPRESS;
-                if (organic) {
-                    fx.burst(
-                            Effects.Kind.GOO,
-                            x,
-                            y,
-                            22,
-                            150,
-                            -Math.PI / 2,
-                            2.6,
-                            kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
-                    fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
-                } else {
-                    fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
-                    fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
-                    fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, 0xFF3A3434);
-                    fx.explosion(x, y, e.type() == GameEvent.Type.ELITE_DOWN ? 18 : 9, false);
-                }
-                camera.shake((e.type() == GameEvent.Type.ELITE_DOWN ? .3 : .12) * shake);
-                feel.hitStop = Math.max(feel.hitStop, .05);
-                if (e.type() == GameEvent.Type.ELITE_DOWN)
-                    hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
-            }
-            case BOSS_DOWN -> {
-                for (int i = 0; i < 6; i++)
-                    fx.explosion(
-                            x + r.nextInt(50) - 25,
-                            y + r.nextInt(40) - 20,
-                            14 + r.nextInt(16),
-                            false);
-                if ((int) e.amount() == EnemyKind.EMPRESS.ordinal())
-                    for (int i = 0; i < 12; i++)
-                        fx.ring(x, y, 3, 40 + i * 18, .6 + i * .08, Pal.prism(i / 12.0));
-                fx.burst(Effects.Kind.DEBRIS, x, y, 40, 220, -Math.PI / 2, 3, Pal.STEEL_4);
-                camera.shake(1.0 * shake);
-                feel.slowMotion = 1.4;
-                feel.flash = .8;
-                feel.flashColor = Pal.WHITE;
-                hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, 3);
-            }
-            case DASH -> {
-                feel.dashGhost = 0;
-                fx.burst(Effects.Kind.DUST, x, y, 6, 60, Math.PI, 1, Pal.STEEL_6);
-            }
-            case JUMP -> fx.burst(Effects.Kind.DUST, x, y, 5, 50, -Math.PI / 2, 2.5, Pal.STEEL_6);
-            case AIR_JUMP -> {
-                fx.ring(x, y, 2, 12, .3, Pal.TEAL_5);
-                fx.burst(Effects.Kind.BUBBLE, x, y, 8, 40, Math.PI / 2, 2, Pal.TEAL_6);
-            }
-            case LAND -> {
-                fx.burst(Effects.Kind.DUST, x - 3, y, 4, 60, Math.PI, .6, Pal.STEEL_6);
-                fx.burst(Effects.Kind.DUST, x + 3, y, 4, 60, 0, .6, Pal.STEEL_6);
-            }
-            case PULSE -> {
-                double radius = Math.abs(e.amount()) * PX;
-                boolean hostile = e.amount() < 0;
-                int color = hostile ? Pal.GREEN_4 : Pal.TEAL_5;
-                fx.ring(x, y, 4, radius, .45, color);
-                fx.ring(x, y, 2, radius * .7, .35, Pal.WHITE);
-                fx.flash(x, y, radius * 1.4, color, 1, .3);
-                camera.shake(.2 * shake);
-            }
-            case ARC -> {
-                if ("beam".equals(e.text())) {
-                    fx.flash(x, y, 200, Pal.GREEN_4, 1.2, .45);
-                    camera.shake(.25 * shake);
-                } else {
-                    fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, Pal.TEAL_6);
-                    fx.flash(x, y, 50, Pal.TEAL_5, .9, .2);
-                }
-            }
-            case CHAIN -> {
-                fx.bolt(e.x2() * PX, e.y2() * PX, x, y, .18, Pal.TEAL_5);
-                fx.flash(x, y, 36, Pal.TEAL_5, .8, .15);
-            }
-            case SHIELD -> fx.ring(x, y, 6, 22, .4, Pal.TEAL_5);
-            case SHOT, HARPOON, TORPEDO -> {
-                fx.burst(Effects.Kind.SPARK, x, y, 4, 80, 0, 6.3, Pal.RUST_6);
-                fx.flash(x, y, 30, Pal.RUST_6, .7, .08);
-            }
-            case EXPLOSION -> {
-                double radius = e.amount() * PX;
-                boolean acid = "acid".equals(e.text());
-                if (acid) {
-                    fx.burst(Effects.Kind.GOO, x, y, 10, 80, -Math.PI / 2, 2, Pal.GREEN_4);
-                    fx.burst(Effects.Kind.SMOKE, x, y, 5, 20, -Math.PI / 2, 1, Pal.GREEN_2);
-                } else {
-                    fx.explosion(x, y, radius, false);
-                    camera.shake(Math.min(.8, radius / 60) * shake);
-                    feel.hitStop = Math.max(feel.hitStop, .04);
-                }
-            }
-            case FREEZE -> {
-                double radius = Math.max(10, e.amount() * PX);
-                if (e.amount() > 0) fx.explosion(x, y, radius, true);
-                else fx.burst(Effects.Kind.ICE, x, y, 6, 60, -Math.PI / 2, 3, Pal.TEAL_6);
-            }
-            case SONAR -> {
-                fx.ring(x, y, 4, 320, 1.2, Pal.TEAL_5);
-                fx.ring(x, y, 2, 220, .9, Pal.TEAL_6);
-                hud.toast("SONAR · ALLE ZIELE MARKIERT", Pal.TEAL_5);
-            }
-            case OVERDRIVE -> {
-                fx.burst(Effects.Kind.SPARK, x, y, 20, 150, 0, 6.3, Pal.RUST_6);
-                fx.flash(x, y, 60, Pal.RUST_6, 1, .3);
-                hud.toast("ÜBERLASTUNG", Pal.RUST_6);
-            }
-            case DRONE -> fx.burst(Effects.Kind.STAR, x, y, 8, 40, 0, 6.3, Pal.TEAL_5);
-            case FLAME -> fx.burst(Effects.Kind.FLAME, x, y, 6, 60, 0, 6.3, Pal.RUST_6);
-            case SHOCK -> {
-                double radius = e.amount() * PX;
-                fx.ring(x, y, 4, radius, .3, Pal.TEAL_6);
-                for (int i = 0; i < 5; i++) {
-                    double a = r.nextDouble() * Math.PI * 2;
-                    fx.bolt(
-                            x,
-                            y,
-                            x + Math.cos(a) * radius,
-                            y + Math.sin(a) * radius,
-                            .2,
-                            Pal.TEAL_5);
-                }
-                fx.flash(x, y, radius * 2, Pal.TEAL_5, 1, .25);
-            }
-            case SLAM -> {
-                double radius = e.amount() * PX;
-                fx.burst(Effects.Kind.DUST, x, y, 16, 140, Math.PI, .5, Pal.STEEL_6);
-                fx.burst(Effects.Kind.DUST, x, y, 16, 140, 0, .5, Pal.STEEL_6);
-                fx.burst(Effects.Kind.DEBRIS, x, y, 6, 120, -Math.PI / 2, 1.5, Pal.STEEL_3);
-                fx.ring(
-                        x,
-                        y - 2,
-                        4,
-                        radius,
-                        .3,
-                        "player".equals(e.text()) ? Pal.TEAL_5 : Pal.RUST_5);
-                camera.shake(.35 * shake);
-            }
-            case SPAWN -> {
-                if ("hatch".equals(e.text())) {
-                    fx.burst(Effects.Kind.GOO, x, y - 4, 10, 70, -Math.PI / 2, 2, Pal.TEAL_4);
-                    return;
-                }
-                if ("vent".equals(e.text())) {
-                    // Lüftung speit einen Schwarm aus
-                    fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, 0xFF3A3434);
-                    fx.burst(Effects.Kind.DEBRIS, x, y - 4, 5, 110, -Math.PI / 2, 2, Pal.STEEL_4);
-                    fx.ring(x, y - 6, 2, 18, .3, Pal.RED_4);
-                    return;
-                }
-                fx.burst(Effects.Kind.BUBBLE, x, y - 6, 10, 40, -Math.PI / 2, 2.4, Pal.TEAL_6);
-                fx.ring(x, y - 8, 2, 14, .35, Pal.RED_4);
-                if ((int) e.amount() == EnemyKind.SMUGGLER.ordinal())
-                    hud.toast("SCHMUGGLERDROHNE MIT BEUTE · 15 SEKUNDEN", Pal.RUST_6);
-            }
-            case LEVEL_UP -> {
-                double px = run.player().x() * PX, py = run.player().centerY() * PX;
-                fx.ring(px, py, 6, 70, .6, Pal.VIOLET_4);
-                fx.ring(px, py, 4, 40, .45, Pal.VIOLET_5);
-                fx.burst(Effects.Kind.STAR, px, py, 24, 110, 0, 6.3, Pal.VIOLET_5);
-                fx.flash(px, py, 60, Pal.VIOLET_4, 1, .25);
-                feel.flash = Math.max(feel.flash, .2);
-                feel.flashColor = Pal.VIOLET_4;
-                hud.banner("LEVEL " + (int) e.amount(), "Wähle ein Upgrade", Pal.VIOLET_4, 1.6);
-            }
-            case NOVA -> {
-                double radius = e.amount() * PX;
-                fx.ring(x, y, 8, radius, .5, Pal.RUST_6);
-                fx.ring(x, y, 4, radius * .7, .4, Pal.WHITE);
-                fx.flash(x, y, radius, Pal.RUST_6, .9, .2);
-                camera.shake(.3 * shake);
-                feel.flash = Math.max(feel.flash, .12);
-                feel.flashColor = Pal.RUST_6;
-            }
-            case ROOM_CLEAR -> {
-                hud.banner("RAUM GESICHERT", "Beute im Raum · Tür rechts offen", Pal.TEAL_5, 2.4);
-                feel.flash = .15;
-                feel.flashColor = Pal.TEAL_5;
-            }
-            case UPGRADE, WEAPON -> {
-                double px = run.player().x() * PX, py = run.player().centerY() * PX;
-                fx.burst(Effects.Kind.STAR, px, py, 18, 70, 0, 6.3, Pal.RUST_6);
-                fx.ring(px, py, 4, 26, .5, Pal.RUST_6);
-                hud.toast(
-                        e.text()
-                                + (e.type() == GameEvent.Type.WEAPON
-                                        ? " ausgerüstet"
-                                        : " installiert"),
-                        Pal.RUST_6);
-            }
-            case SYNERGY -> {
-                double px = run.player().x() * PX, py = run.player().centerY() * PX;
-                fx.burst(Effects.Kind.STAR, px, py, 30, 110, 0, 6.3, Pal.VIOLET_4);
-                fx.ring(px, py, 6, 46, .7, Pal.VIOLET_4);
-                fx.ring(px, py, 2, 30, .5, Pal.WHITE);
-                feel.flash = Math.max(feel.flash, .12);
-                feel.flashColor = Pal.VIOLET_4;
-                String effect = "";
-                for (var synergy : Synergy.values())
-                    if (synergy.title().equals(e.text())) effect = synergy.effect();
-                hud.toast("SYNERGIE: " + e.text() + " · " + effect, Pal.VIOLET_4);
-            }
-            case HEAL -> {
-                double px = run.player().x() * PX, py = run.player().centerY() * PX;
-                fx.burst(Effects.Kind.PLUS, px, py, 12, 40, -Math.PI / 2, 2, Pal.GREEN_4);
-                hud.toast("Reserven aufgefüllt", Pal.GREEN_4);
-            }
-            case PURCHASE ->
-                    fx.burst(
-                            Effects.Kind.STAR,
-                            run.player().x() * PX,
-                            run.player().centerY() * PX,
-                            10,
-                            50,
-                            -Math.PI / 2,
-                            2,
-                            Pal.RUST_6);
-            case CURSE -> {
-                double px = run.player().x() * PX, py = run.player().centerY() * PX;
-                fx.burst(Effects.Kind.SMOKE, px, py, 16, 40, -Math.PI / 2, 3, Pal.VIOLET_2);
-                fx.burst(Effects.Kind.STAR, px, py, 10, 60, 0, 6.3, Pal.VIOLET_4);
-                hud.toast("FLUCH ANGENOMMEN · " + e.text(), Pal.VIOLET_4);
-            }
-            case DEFEAT -> {
-                feel.slowMotion = 1.2;
-                feel.flash = .5;
-                feel.flashColor = Pal.RED_2;
-                camera.shake(.6 * shake);
-            }
-            case VICTORY -> {
-                feel.flash = .9;
-                feel.flashColor = Pal.WHITE;
-            }
-            case REVIVE -> {
-                fx.ring(x, y, 4, 80, .8, Pal.RUST_6);
-                fx.burst(Effects.Kind.STAR, x, y, 30, 120, 0, 6.3, Pal.RUST_6);
-                feel.flash = .6;
-                feel.flashColor = Pal.RUST_7;
-                hud.banner("NOTFALLKAPSEL", "Zweiter Atemzug", Pal.RUST_6, 2);
-            }
-            case BOSS_INTRO -> hud.bossIntro(e.text(), bossSubtitle(e.text()));
-            case BOSS_PHASE -> {
-                feel.flash = .35;
-                feel.flashColor = Pal.RED_3;
-                camera.shake(.5 * shake);
-                hud.banner(
-                        e.amount() >= 2 ? "LETZTE PHASE" : "NOTFALLPROTOKOLL",
-                        e.text(),
-                        Pal.RED_4,
-                        1.8);
-            }
-            case SUPPLY -> hud.toast(e.text(), Pal.GREEN_4);
-            case CRATE_BREAK -> {
-                fx.burst(Effects.Kind.DEBRIS, x, y, 10, 120, -Math.PI / 2, 2.4, Pal.RUST_3);
-                fx.burst(Effects.Kind.DUST, x, y, 6, 50, -Math.PI / 2, 2, Pal.STEEL_6);
-            }
-            case PICKUP -> {
-                int color =
-                        switch (e.text()) {
-                            case "HEALTH" -> Pal.GREEN_4;
-                            case "ENERGY" -> Pal.TEAL_5;
-                            default -> Pal.RUST_6;
-                        };
-                fx.burst(Effects.Kind.STAR, x, y, 2, 30, -Math.PI / 2, 2, color);
-                hud.pickup(e.text(), e.amount());
-            }
-            case CORE -> {
-                fx.burst(Effects.Kind.STAR, x, y, 10, 60, 0, 6.3, Pal.TEAL_5);
-                hud.toast("+" + Math.round(e.amount()) + " KERN", Pal.TEAL_5);
-            }
-            case REINFORCEMENTS ->
-                    hud.banner("VERSTÄRKUNG", "Welle " + Math.round(e.amount()), Pal.RED_4, 1.6);
-            case MACHINE -> {
-                switch (e.text()) {
-                    case "VENT" -> {
-                        fx.burst(
-                                Effects.Kind.STEAM, x, y - 2, 14, 90, -Math.PI / 2, .8, 0xFFE0F0F8);
-                        fx.ring(x, y - 2, 3, 22, .35, Pal.TEAL_6);
-                        if (e.amount() > 0) camera.shake(.25 * shake);
-                    }
-                    case "LASER" -> {
-                        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, 0xFFFF6080);
-                        fx.flash(x, y, 18, 0xFFFF4070, .8, .12);
-                    }
-                    case "STEAM" -> {
-                        for (double sx = 20; sx < e.amount() * PX; sx += 22)
-                            fx.burst(
-                                    Effects.Kind.STEAM,
-                                    sx,
-                                    y - 2,
-                                    3,
-                                    120,
-                                    -Math.PI / 2,
-                                    .6,
-                                    0xFFE8F4F8);
-                        camera.shake(.4 * shake);
-                        hud.toast("DAMPFVENTIL GEÖFFNET", 0xFFE8F4F8);
-                    }
-                    case "ESCAPE", "FLEE" -> {
-                        fx.burst(Effects.Kind.SMOKE, x, y, 8, 40, -Math.PI / 2, 2, Pal.STEEL_5);
-                        if (e.text().equals("ESCAPE"))
-                            hud.toast("SCHMUGGLERDROHNE ENTKOMMEN", Pal.STEEL_6);
-                    }
-                    case "CAUGHT" -> {
-                        fx.burst(Effects.Kind.STAR, x, y, 24, 110, 0, 6.3, Pal.RUST_6);
-                        fx.ring(x, y, 4, 34, .5, Pal.RUST_6);
-                        hud.toast("BEUTE GESICHERT · +1 KERN", Pal.RUST_6);
-                    }
-                    case "LIST_WARN" -> {
-                        hud.toast("SCHLAGSEITE · FESTHALTEN!", Pal.RUST_6);
-                        camera.shake(.15 * shake);
-                    }
-                    case "LIST" -> {
-                        camera.shake(.7 * shake);
-                        for (int k = 0; k < 14; k++)
-                            fx.burst(
-                                    Effects.Kind.DUST,
-                                    camera.left() + r.nextInt(WorldRenderer.W),
-                                    24,
-                                    1,
-                                    40,
-                                    Math.PI / 2,
-                                    .6,
-                                    Pal.STEEL_6);
-                    }
-                    case "EXPOSED" -> {
-                        fx.ring(x, y, 4, 40, .45, Pal.RUST_6);
-                        fx.burst(Effects.Kind.SPARK, x, y, 16, 140, 0, 6.3, Pal.RUST_6);
-                        hud.toast("KERN FREIGELEGT · JETZT ANGREIFEN", Pal.RUST_6);
-                    }
-                    case "SEALED" ->
-                            hud.banner("LECK ABGEDICHTET", "Die Pumpen laufen", Pal.TEAL_5, 2.2);
-                    case "MELTDOWN" -> {
-                        hud.banner(
-                                "KERNSCHMELZE",
-                                "Notschalter kühlt den Kern · sonst im letzten Moment ausweichen",
-                                Pal.RED_4,
-                                3.4);
-                        feel.flash = Math.max(feel.flash, .3);
-                        feel.flashColor = Pal.RED_3;
-                    }
-                    case "VENTED" -> {
-                        fx.burst(Effects.Kind.STEAM, x, y, 30, 140, -Math.PI / 2, 3, 0xFFE8F4F8);
-                        hud.banner(
-                                "KERN GEKÜHLT",
-                                "Der Kern liegt frei · jetzt angreifen",
-                                Pal.TEAL_5,
-                                2.4);
-                    }
-                    case "INK" -> hud.toast("TINTENWOLKE · ACHTE AUF DEN KÖDER", Pal.TEAL_5);
-                    case "BOARDING" -> hud.toast("ENTERKOMMANDO", Pal.RED_4);
-                    case "FURY" -> {
-                        hud.banner(
-                                "DAS LICHT RAST",
-                                "Die Kaiserin verliert die Geduld",
-                                Pal.MYTHIC,
-                                3);
-                        feel.flash = .6;
-                        feel.flashColor = Pal.WHITE;
-                    }
-                    case "CONSOLE" -> {
-                        int color =
-                                switch ((int) e.amount()) {
-                                    case 0 -> Pal.RUST_6;
-                                    case 1 -> 0xFFE8F4F8;
-                                    case 2 -> Pal.TEAL_5;
-                                    default -> Pal.RED_4;
-                                };
-                        fx.ring(x, y - 12, 4, 40, .5, color);
-                        feel.flash = Math.max(feel.flash, .15);
-                        feel.flashColor = color;
-                        switch ((int) e.amount()) {
-                            case 0 -> hud.toast("TORPEDO ABGEFEUERT", color);
-                            case 2 -> hud.toast("KÄLTEKAMMER GEFLUTET", color);
-                            case 3 -> hud.toast("SICHERHEITSNETZ ÜBERLASTET", color);
-                            default -> {}
-                        }
-                    }
-                    default -> {
-                        if (e.text().startsWith("TRIAL:"))
-                            hud.toast(
-                                    "PRÜFUNG BESTANDEN · "
-                                            + e.text().substring(6).toUpperCase()
-                                            + " · +1 KERN",
-                                    Pal.TEAL_5);
-                    }
-                }
-            }
-            case CONDITION -> {
-                if ("ALARM".equals(e.text())) {
-                    feel.flash = Math.max(feel.flash, .22);
-                    feel.flashColor = Pal.RED_3;
-                }
-            }
-            case DOOR -> {
-                if (e.amount() >= 0) hud.roomCard(run.room());
-            }
-            case THREAT -> {
-                if (e.amount() > 0) {
-                    var threat = ch.zhaw.abyss.domain.Threat.valueOf(e.text());
-                    hud.banner(
-                            "BEDROHUNG · " + threat.title().toUpperCase(),
-                            "Hilft: " + threat.counter(),
-                            Pal.RED_4,
-                            2.2);
-                    feel.flash = Math.max(feel.flash, .15);
-                    feel.flashColor = Pal.RED_3;
-                }
-            }
-            case ESCALATION -> {
-                hud.banner("DER ABGRUND ERWACHT", "Ab jetzt eskaliert jeder Raum", Pal.MYTHIC, 3.4);
-                feel.flash = Math.max(feel.flash, .4);
-                feel.flashColor = Pal.MYTHIC;
-                camera.shake(.6 * shake);
-            }
-            case EVOLUTION -> {
-                double px = run.player().x() * PX, py = run.player().centerY() * PX;
-                for (int i = 0; i < 6; i++)
-                    fx.ring(px, py, 3, 20 + i * 16, .5 + i * .1, Pal.prism(i / 6.0));
-                fx.burst(Effects.Kind.STAR, px, py, 40, 140, 0, 6.3, Pal.MYTHIC);
-                feel.flash = Math.max(feel.flash, .5);
-                feel.flashColor = Pal.MYTHIC;
-                camera.shake(.4 * shake);
-                hud.banner("EVOLUTION", e.text().toUpperCase(), Pal.MYTHIC, 2.8);
-            }
+            case HIT -> hit(context);
+            case CRIT -> crit(context);
+            case PLAYER_HIT -> playerHit(context);
+            case SHIELD_HIT, BLOCK -> block(context);
+            case ENEMY_DOWN, ELITE_DOWN -> enemyDown(context);
+            case BOSS_DOWN -> bossDown(context);
+            case DASH -> dash(context);
+            case JUMP -> jump(context);
+            case AIR_JUMP -> airJump(context);
+            case LAND -> land(context);
+            case PULSE -> pulse(context);
+            case ARC -> arc(context);
+            case CHAIN -> chain(context);
+            case SHIELD -> shield(context);
+            case SHOT, HARPOON, TORPEDO -> shot(context);
+            case EXPLOSION -> explosion(context);
+            case FREEZE -> freeze(context);
+            case SONAR -> sonar(context);
+            case OVERDRIVE -> overdrive(context);
+            case DRONE -> drone(context);
+            case FLAME -> flame(context);
+            case SHOCK -> shock(context);
+            case SLAM -> slam(context);
+            case SPAWN -> spawn(context);
+            case LEVEL_UP -> levelUp(context);
+            case NOVA -> nova(context);
+            case ROOM_CLEAR -> roomClear(context);
+            case UPGRADE, WEAPON -> equip(context);
+            case SYNERGY -> synergy(context);
+            case HEAL -> heal(context);
+            case PURCHASE -> purchase(context);
+            case CURSE -> curse(context);
+            case DEFEAT -> defeat(context);
+            case VICTORY -> victory(context);
+            case REVIVE -> revive(context);
+            case BOSS_INTRO -> bossIntro(context);
+            case BOSS_PHASE -> bossPhase(context);
+            case SUPPLY -> supply(context);
+            case CRATE_BREAK -> crateBreak(context);
+            case PICKUP -> pickup(context);
+            case CORE -> coreCollected(context);
+            case REINFORCEMENTS -> reinforcements(context);
+            case MACHINE -> machine(context);
+            case CONDITION -> condition(context);
+            case DOOR -> door(context);
+            case THREAT -> threat(context);
+            case ESCALATION -> escalation(context);
+            case EVOLUTION -> evolution(context);
             case SWING, TELEGRAPH -> {}
         }
+    }
+
+    private void hit(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        var r = context.random();
+        boolean burn = "BURN".equals(e.text());
+        ++hits;
+        if (!burn && hits <= 24) {
+            fx.burst(
+                    Effects.Kind.SPARK,
+                    x,
+                    y,
+                    hits <= 8 ? 6 : 2,
+                    110,
+                    direction(context.run(), x),
+                    1.6,
+                    Pal.RUST_7);
+            if (hits <= 2) {
+                feel.hitStop = Math.max(feel.hitStop, .035);
+                camera.shake(.06 * context.shake());
+            }
+        }
+        // In riesigen Schwärmen nur ein Teil der Zahlen, sonst wird das Bild unlesbar.
+        if (context.settings().damageNumbers() && (e.amount() >= 1 || !burn) && hits <= 14)
+            fx.text(
+                    number(e.amount()),
+                    x + r.nextInt(7) - 3,
+                    y - 6,
+                    .6,
+                    burn ? Pal.RUST_5 : Pal.BONE,
+                    1);
+    }
+
+    private void crit(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        int tier = e.text().contains("#") ? e.text().charAt(e.text().length() - 1) - '0' : 1;
+        int color =
+                tier >= 3
+                        ? Pal.prism(feel.time * 2 + x * .01)
+                        : tier == 2 ? Pal.VIOLET_4 : Pal.RUST_6;
+        if (++hits <= 30) {
+            fx.burst(
+                    Effects.Kind.SPARK,
+                    x,
+                    y,
+                    12,
+                    170,
+                    direction(context.run(), x),
+                    1.9,
+                    Pal.RUST_7);
+            fx.burst(Effects.Kind.STAR, x, y, 3 * tier, 40, -Math.PI / 2, 2, color);
+            fx.flash(x, y, 40 + 14 * tier, color, .8, .12);
+        }
+        if (hits <= 6) {
+            feel.hitStop = Math.max(feel.hitStop, .07);
+            camera.shake(.14 * context.shake());
+        }
+        if (context.settings().damageNumbers() && hits <= 20)
+            fx.text(
+                    number(e.amount()) + (tier >= 3 ? "!!!" : tier == 2 ? "!!" : "!"),
+                    x,
+                    y - 8,
+                    .8,
+                    color,
+                    2);
+    }
+
+    private void playerHit(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, -Math.PI / 2, 3, Pal.RED_4);
+        fx.burst(Effects.Kind.DEBRIS, x, y, 4, 90, -Math.PI / 2, 2, Pal.STEEL_4);
+        camera.shake(.35 * context.shake());
+        feel.aberration = .25;
+        feel.flash = .18;
+        feel.flashColor = Pal.RED_3;
+        feel.hitStop = Math.max(feel.hitStop, .06);
+        if (context.settings().damageNumbers())
+            fx.text("-" + Math.round(e.amount()), x, y - 10, .8, Pal.RED_4, 1);
+    }
+
+    private void block(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        if (++blocks > 3) return;
+        fx.burst(Effects.Kind.SPARK, x, y, 8, 100, -Math.PI / 2, 3, Pal.TEAL_5);
+        fx.ring(x, y, 4, 16, .25, Pal.TEAL_5);
+        if (e.type() == GameEvent.Type.BLOCK && blocks == 1 && feel.time - lastBlock > .35) {
+            lastBlock = feel.time;
+            fx.text("GEBLOCKT", x, y - 12, .6, Pal.TEAL_5, 1);
+        }
+    }
+
+    private void enemyDown(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        double shake = context.shake();
+        var down = kind(e.amount());
+        if (down.swarm() || down == EnemyKind.EGG) {
+            swarmDown(context, down);
+            return;
+        }
+        var kind = down;
+        boolean organic =
+                kind == EnemyKind.JELLY
+                        || kind == EnemyKind.EEL
+                        || kind == EnemyKind.BROOD
+                        || kind == EnemyKind.HIVE
+                        || kind == EnemyKind.EMPRESS;
+        if (organic) {
+            fx.burst(
+                    Effects.Kind.GOO,
+                    x,
+                    y,
+                    22,
+                    150,
+                    -Math.PI / 2,
+                    2.6,
+                    kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
+            fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
+        } else {
+            fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
+            fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
+            fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, 0xFF3A3434);
+            fx.explosion(x, y, e.type() == GameEvent.Type.ELITE_DOWN ? 18 : 9, false);
+        }
+        camera.shake((e.type() == GameEvent.Type.ELITE_DOWN ? .3 : .12) * shake);
+        feel.hitStop = Math.max(feel.hitStop, .05);
+        if (e.type() == GameEvent.Type.ELITE_DOWN)
+            hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
+    }
+
+    /** Schwarmgegner und Eier zerplatzen klein; ab dem Budget je Bild gar nicht mehr. */
+    private void swarmDown(EventContext context, EnemyKind down) {
+        double x = context.x(), y = context.y();
+        double shake = context.shake();
+        // Schwarmgegner zerplatzen klein, damit hundert Abschüsse lesbar bleiben
+        if (++downs > 40) return;
+        int color =
+                switch (down) {
+                    case GLOWFISH -> Pal.VIOLET_4;
+                    case PRISM -> Pal.prism(feel.time + x * .02);
+                    case SPITTER -> Pal.GREEN_4;
+                    case LANCER -> Pal.TEAL_5;
+                    case CRAB -> Pal.STEEL_5;
+                    case FUSE -> Pal.RUST_6;
+                    default -> Pal.RUST_4;
+                };
+        fx.burst(Effects.Kind.DEBRIS, x, y, downs <= 12 ? 6 : 3, 120, -Math.PI / 2, 2.6, color);
+        if (downs <= 6) fx.explosion(x, y, 5, false);
+        if (downs <= 3) camera.shake(.04 * shake);
+    }
+
+    private void bossDown(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        var r = context.random();
+        for (int i = 0; i < 6; i++)
+            fx.explosion(x + r.nextInt(50) - 25, y + r.nextInt(40) - 20, 14 + r.nextInt(16), false);
+        if ((int) e.amount() == EnemyKind.EMPRESS.ordinal())
+            for (int i = 0; i < 12; i++)
+                fx.ring(x, y, 3, 40 + i * 18, .6 + i * .08, Pal.prism(i / 12.0));
+        fx.burst(Effects.Kind.DEBRIS, x, y, 40, 220, -Math.PI / 2, 3, Pal.STEEL_4);
+        camera.shake(1.0 * context.shake());
+        feel.slowMotion = 1.4;
+        feel.flash = .8;
+        feel.flashColor = Pal.WHITE;
+        hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, 3);
+    }
+
+    private void dash(EventContext context) {
+        double x = context.x(), y = context.y();
+        feel.dashGhost = 0;
+        fx.burst(Effects.Kind.DUST, x, y, 6, 60, Math.PI, 1, Pal.STEEL_6);
+    }
+
+    private void jump(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.DUST, x, y, 5, 50, -Math.PI / 2, 2.5, Pal.STEEL_6);
+    }
+
+    private void airJump(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.ring(x, y, 2, 12, .3, Pal.TEAL_5);
+        fx.burst(Effects.Kind.BUBBLE, x, y, 8, 40, Math.PI / 2, 2, Pal.TEAL_6);
+    }
+
+    private void land(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.DUST, x - 3, y, 4, 60, Math.PI, .6, Pal.STEEL_6);
+        fx.burst(Effects.Kind.DUST, x + 3, y, 4, 60, 0, .6, Pal.STEEL_6);
+    }
+
+    private void pulse(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        double radius = Math.abs(e.amount()) * PX;
+        boolean hostile = e.amount() < 0;
+        int color = hostile ? Pal.GREEN_4 : Pal.TEAL_5;
+        fx.ring(x, y, 4, radius, .45, color);
+        fx.ring(x, y, 2, radius * .7, .35, Pal.WHITE);
+        fx.flash(x, y, radius * 1.4, color, 1, .3);
+        camera.shake(.2 * context.shake());
+    }
+
+    private void arc(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        if ("beam".equals(e.text())) {
+            fx.flash(x, y, 200, Pal.GREEN_4, 1.2, .45);
+            camera.shake(.25 * context.shake());
+        } else {
+            fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, Pal.TEAL_6);
+            fx.flash(x, y, 50, Pal.TEAL_5, .9, .2);
+        }
+    }
+
+    private void chain(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        fx.bolt(e.x2() * PX, e.y2() * PX, x, y, .18, Pal.TEAL_5);
+        fx.flash(x, y, 36, Pal.TEAL_5, .8, .15);
+    }
+
+    private void shield(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.ring(x, y, 6, 22, .4, Pal.TEAL_5);
+    }
+
+    private void shot(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.SPARK, x, y, 4, 80, 0, 6.3, Pal.RUST_6);
+        fx.flash(x, y, 30, Pal.RUST_6, .7, .08);
+    }
+
+    private void explosion(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        double radius = e.amount() * PX;
+        boolean acid = "acid".equals(e.text());
+        if (acid) {
+            fx.burst(Effects.Kind.GOO, x, y, 10, 80, -Math.PI / 2, 2, Pal.GREEN_4);
+            fx.burst(Effects.Kind.SMOKE, x, y, 5, 20, -Math.PI / 2, 1, Pal.GREEN_2);
+        } else {
+            fx.explosion(x, y, radius, false);
+            camera.shake(Math.min(.8, radius / 60) * context.shake());
+            feel.hitStop = Math.max(feel.hitStop, .04);
+        }
+    }
+
+    private void freeze(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        double radius = Math.max(10, e.amount() * PX);
+        if (e.amount() > 0) fx.explosion(x, y, radius, true);
+        else fx.burst(Effects.Kind.ICE, x, y, 6, 60, -Math.PI / 2, 3, Pal.TEAL_6);
+    }
+
+    private void sonar(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.ring(x, y, 4, 320, 1.2, Pal.TEAL_5);
+        fx.ring(x, y, 2, 220, .9, Pal.TEAL_6);
+        hud.toast("SONAR · ALLE ZIELE MARKIERT", Pal.TEAL_5);
+    }
+
+    private void overdrive(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.SPARK, x, y, 20, 150, 0, 6.3, Pal.RUST_6);
+        fx.flash(x, y, 60, Pal.RUST_6, 1, .3);
+        hud.toast("ÜBERLASTUNG", Pal.RUST_6);
+    }
+
+    private void drone(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.STAR, x, y, 8, 40, 0, 6.3, Pal.TEAL_5);
+    }
+
+    private void flame(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.FLAME, x, y, 6, 60, 0, 6.3, Pal.RUST_6);
+    }
+
+    private void shock(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        var r = context.random();
+        double radius = e.amount() * PX;
+        fx.ring(x, y, 4, radius, .3, Pal.TEAL_6);
+        for (int i = 0; i < 5; i++) {
+            double a = r.nextDouble() * Math.PI * 2;
+            fx.bolt(x, y, x + Math.cos(a) * radius, y + Math.sin(a) * radius, .2, Pal.TEAL_5);
+        }
+        fx.flash(x, y, radius * 2, Pal.TEAL_5, 1, .25);
+    }
+
+    private void slam(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        double radius = e.amount() * PX;
+        fx.burst(Effects.Kind.DUST, x, y, 16, 140, Math.PI, .5, Pal.STEEL_6);
+        fx.burst(Effects.Kind.DUST, x, y, 16, 140, 0, .5, Pal.STEEL_6);
+        fx.burst(Effects.Kind.DEBRIS, x, y, 6, 120, -Math.PI / 2, 1.5, Pal.STEEL_3);
+        fx.ring(x, y - 2, 4, radius, .3, "player".equals(e.text()) ? Pal.TEAL_5 : Pal.RUST_5);
+        camera.shake(.35 * context.shake());
+    }
+
+    private void nova(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        double radius = e.amount() * PX;
+        fx.ring(x, y, 8, radius, .5, Pal.RUST_6);
+        fx.ring(x, y, 4, radius * .7, .4, Pal.WHITE);
+        fx.flash(x, y, radius, Pal.RUST_6, .9, .2);
+        camera.shake(.3 * context.shake());
+        feel.flash = Math.max(feel.flash, .12);
+        feel.flashColor = Pal.RUST_6;
+    }
+
+    private void spawn(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        if ("hatch".equals(e.text())) {
+            fx.burst(Effects.Kind.GOO, x, y - 4, 10, 70, -Math.PI / 2, 2, Pal.TEAL_4);
+            return;
+        }
+        if ("vent".equals(e.text())) {
+            // Lüftung speit einen Schwarm aus
+            fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, 0xFF3A3434);
+            fx.burst(Effects.Kind.DEBRIS, x, y - 4, 5, 110, -Math.PI / 2, 2, Pal.STEEL_4);
+            fx.ring(x, y - 6, 2, 18, .3, Pal.RED_4);
+            return;
+        }
+        fx.burst(Effects.Kind.BUBBLE, x, y - 6, 10, 40, -Math.PI / 2, 2.4, Pal.TEAL_6);
+        fx.ring(x, y - 8, 2, 14, .35, Pal.RED_4);
+        if ((int) e.amount() == EnemyKind.SMUGGLER.ordinal())
+            hud.toast("SCHMUGGLERDROHNE MIT BEUTE · 15 SEKUNDEN", Pal.RUST_6);
+    }
+
+    private void levelUp(EventContext context) {
+        GameEvent e = context.event();
+        double px = context.playerX(), py = context.playerY();
+        fx.ring(px, py, 6, 70, .6, Pal.VIOLET_4);
+        fx.ring(px, py, 4, 40, .45, Pal.VIOLET_5);
+        fx.burst(Effects.Kind.STAR, px, py, 24, 110, 0, 6.3, Pal.VIOLET_5);
+        fx.flash(px, py, 60, Pal.VIOLET_4, 1, .25);
+        feel.flash = Math.max(feel.flash, .2);
+        feel.flashColor = Pal.VIOLET_4;
+        hud.banner("LEVEL " + (int) e.amount(), "Wähle ein Upgrade", Pal.VIOLET_4, 1.6);
+    }
+
+    private void roomClear(EventContext context) {
+        hud.banner("RAUM GESICHERT", "Beute im Raum · Tür rechts offen", Pal.TEAL_5, 2.4);
+        feel.flash = .15;
+        feel.flashColor = Pal.TEAL_5;
+    }
+
+    private void equip(EventContext context) {
+        GameEvent e = context.event();
+        double px = context.playerX(), py = context.playerY();
+        fx.burst(Effects.Kind.STAR, px, py, 18, 70, 0, 6.3, Pal.RUST_6);
+        fx.ring(px, py, 4, 26, .5, Pal.RUST_6);
+        hud.toast(
+                e.text() + (e.type() == GameEvent.Type.WEAPON ? " ausgerüstet" : " installiert"),
+                Pal.RUST_6);
+    }
+
+    private void synergy(EventContext context) {
+        GameEvent e = context.event();
+        double px = context.playerX(), py = context.playerY();
+        fx.burst(Effects.Kind.STAR, px, py, 30, 110, 0, 6.3, Pal.VIOLET_4);
+        fx.ring(px, py, 6, 46, .7, Pal.VIOLET_4);
+        fx.ring(px, py, 2, 30, .5, Pal.WHITE);
+        feel.flash = Math.max(feel.flash, .12);
+        feel.flashColor = Pal.VIOLET_4;
+        String effect = "";
+        for (var synergy : Synergy.values())
+            if (synergy.title().equals(e.text())) effect = synergy.effect();
+        hud.toast("SYNERGIE: " + e.text() + " · " + effect, Pal.VIOLET_4);
+    }
+
+    private void heal(EventContext context) {
+        double px = context.playerX(), py = context.playerY();
+        fx.burst(Effects.Kind.PLUS, px, py, 12, 40, -Math.PI / 2, 2, Pal.GREEN_4);
+        hud.toast("Reserven aufgefüllt", Pal.GREEN_4);
+    }
+
+    private void purchase(EventContext context) {
+        fx.burst(
+                Effects.Kind.STAR,
+                context.playerX(),
+                context.playerY(),
+                10,
+                50,
+                -Math.PI / 2,
+                2,
+                Pal.RUST_6);
+    }
+
+    private void curse(EventContext context) {
+        GameEvent e = context.event();
+        double px = context.playerX(), py = context.playerY();
+        fx.burst(Effects.Kind.SMOKE, px, py, 16, 40, -Math.PI / 2, 3, Pal.VIOLET_2);
+        fx.burst(Effects.Kind.STAR, px, py, 10, 60, 0, 6.3, Pal.VIOLET_4);
+        hud.toast("FLUCH ANGENOMMEN · " + e.text(), Pal.VIOLET_4);
+    }
+
+    private void defeat(EventContext context) {
+        feel.slowMotion = 1.2;
+        feel.flash = .5;
+        feel.flashColor = Pal.RED_2;
+        camera.shake(.6 * context.shake());
+    }
+
+    private void victory(EventContext context) {
+        feel.flash = .9;
+        feel.flashColor = Pal.WHITE;
+    }
+
+    private void revive(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.ring(x, y, 4, 80, .8, Pal.RUST_6);
+        fx.burst(Effects.Kind.STAR, x, y, 30, 120, 0, 6.3, Pal.RUST_6);
+        feel.flash = .6;
+        feel.flashColor = Pal.RUST_7;
+        hud.banner("NOTFALLKAPSEL", "Zweiter Atemzug", Pal.RUST_6, 2);
+    }
+
+    private void bossIntro(EventContext context) {
+        GameEvent e = context.event();
+        hud.bossIntro(e.text(), bossSubtitle(e.text()));
+    }
+
+    private void bossPhase(EventContext context) {
+        GameEvent e = context.event();
+        feel.flash = .35;
+        feel.flashColor = Pal.RED_3;
+        camera.shake(.5 * context.shake());
+        hud.banner(e.amount() >= 2 ? "LETZTE PHASE" : "NOTFALLPROTOKOLL", e.text(), Pal.RED_4, 1.8);
+    }
+
+    private void supply(EventContext context) {
+        hud.toast(context.event().text(), Pal.GREEN_4);
+    }
+
+    private void crateBreak(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.DEBRIS, x, y, 10, 120, -Math.PI / 2, 2.4, Pal.RUST_3);
+        fx.burst(Effects.Kind.DUST, x, y, 6, 50, -Math.PI / 2, 2, Pal.STEEL_6);
+    }
+
+    private void pickup(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        int color =
+                switch (e.text()) {
+                    case "HEALTH" -> Pal.GREEN_4;
+                    case "ENERGY" -> Pal.TEAL_5;
+                    default -> Pal.RUST_6;
+                };
+        fx.burst(Effects.Kind.STAR, x, y, 2, 30, -Math.PI / 2, 2, color);
+        hud.pickup(e.text(), e.amount());
+    }
+
+    private void coreCollected(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.STAR, x, y, 10, 60, 0, 6.3, Pal.TEAL_5);
+        hud.toast("+" + Math.round(e.amount()) + " KERN", Pal.TEAL_5);
+    }
+
+    private void reinforcements(EventContext context) {
+        GameEvent e = context.event();
+        hud.banner("VERSTÄRKUNG", "Welle " + Math.round(e.amount()), Pal.RED_4, 1.6);
+    }
+
+    private void machine(EventContext context) {
+        GameEvent e = context.event();
+        switch (e.text()) {
+            case "VENT" -> vent(context);
+            case "LASER" -> laser(context);
+            case "STEAM" -> steamValve(context);
+            case "ESCAPE", "FLEE" -> smugglerGone(context);
+            case "CAUGHT" -> smugglerCaught(context);
+            case "LIST_WARN" -> listWarning(context);
+            case "LIST" -> listing(context);
+            case "EXPOSED" -> coreExposed(context);
+            case "SEALED" -> leakSealed(context);
+            case "MELTDOWN" -> meltdown(context);
+            case "VENTED" -> coreVented(context);
+            case "INK" -> ink(context);
+            case "BOARDING" -> boarding(context);
+            case "FURY" -> fury(context);
+            case "CONSOLE" -> console(context);
+            default -> trialPassed(context);
+        }
+    }
+
+    private void vent(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.STEAM, x, y - 2, 14, 90, -Math.PI / 2, .8, 0xFFE0F0F8);
+        fx.ring(x, y - 2, 3, 22, .35, Pal.TEAL_6);
+        if (e.amount() > 0) camera.shake(.25 * context.shake());
+    }
+
+    private void laser(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, 0xFFFF6080);
+        fx.flash(x, y, 18, 0xFFFF4070, .8, .12);
+    }
+
+    private void steamValve(EventContext context) {
+        GameEvent e = context.event();
+        double y = context.y();
+        for (double sx = 20; sx < e.amount() * PX; sx += 22)
+            fx.burst(Effects.Kind.STEAM, sx, y - 2, 3, 120, -Math.PI / 2, .6, 0xFFE8F4F8);
+        camera.shake(.4 * context.shake());
+        hud.toast("DAMPFVENTIL GEÖFFNET", 0xFFE8F4F8);
+    }
+
+    private void smugglerGone(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.SMOKE, x, y, 8, 40, -Math.PI / 2, 2, Pal.STEEL_5);
+        if (e.text().equals("ESCAPE")) hud.toast("SCHMUGGLERDROHNE ENTKOMMEN", Pal.STEEL_6);
+    }
+
+    private void smugglerCaught(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.STAR, x, y, 24, 110, 0, 6.3, Pal.RUST_6);
+        fx.ring(x, y, 4, 34, .5, Pal.RUST_6);
+        hud.toast("BEUTE GESICHERT · +1 KERN", Pal.RUST_6);
+    }
+
+    private void listWarning(EventContext context) {
+        hud.toast("SCHLAGSEITE · FESTHALTEN!", Pal.RUST_6);
+        camera.shake(.15 * context.shake());
+    }
+
+    private void listing(EventContext context) {
+        var r = context.random();
+        camera.shake(.7 * context.shake());
+        for (int k = 0; k < 14; k++)
+            fx.burst(
+                    Effects.Kind.DUST,
+                    camera.left() + r.nextInt(WorldRenderer.W),
+                    24,
+                    1,
+                    40,
+                    Math.PI / 2,
+                    .6,
+                    Pal.STEEL_6);
+    }
+
+    private void coreExposed(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.ring(x, y, 4, 40, .45, Pal.RUST_6);
+        fx.burst(Effects.Kind.SPARK, x, y, 16, 140, 0, 6.3, Pal.RUST_6);
+        hud.toast("KERN FREIGELEGT · JETZT ANGREIFEN", Pal.RUST_6);
+    }
+
+    private void leakSealed(EventContext context) {
+        hud.banner("LECK ABGEDICHTET", "Die Pumpen laufen", Pal.TEAL_5, 2.2);
+    }
+
+    private void meltdown(EventContext context) {
+        hud.banner(
+                "KERNSCHMELZE",
+                "Notschalter kühlt den Kern · sonst im letzten Moment ausweichen",
+                Pal.RED_4,
+                3.4);
+        feel.flash = Math.max(feel.flash, .3);
+        feel.flashColor = Pal.RED_3;
+    }
+
+    private void coreVented(EventContext context) {
+        double x = context.x(), y = context.y();
+        fx.burst(Effects.Kind.STEAM, x, y, 30, 140, -Math.PI / 2, 3, 0xFFE8F4F8);
+        hud.banner("KERN GEKÜHLT", "Der Kern liegt frei · jetzt angreifen", Pal.TEAL_5, 2.4);
+    }
+
+    private void ink(EventContext context) {
+        hud.toast("TINTENWOLKE · ACHTE AUF DEN KÖDER", Pal.TEAL_5);
+    }
+
+    private void boarding(EventContext context) {
+        hud.toast("ENTERKOMMANDO", Pal.RED_4);
+    }
+
+    private void fury(EventContext context) {
+        hud.banner("DAS LICHT RAST", "Die Kaiserin verliert die Geduld", Pal.MYTHIC, 3);
+        feel.flash = .6;
+        feel.flashColor = Pal.WHITE;
+    }
+
+    private void console(EventContext context) {
+        GameEvent e = context.event();
+        double x = context.x(), y = context.y();
+        int color =
+                switch ((int) e.amount()) {
+                    case 0 -> Pal.RUST_6;
+                    case 1 -> 0xFFE8F4F8;
+                    case 2 -> Pal.TEAL_5;
+                    default -> Pal.RED_4;
+                };
+        fx.ring(x, y - 12, 4, 40, .5, color);
+        feel.flash = Math.max(feel.flash, .15);
+        feel.flashColor = color;
+        switch ((int) e.amount()) {
+            case 0 -> hud.toast("TORPEDO ABGEFEUERT", color);
+            case 2 -> hud.toast("KÄLTEKAMMER GEFLUTET", color);
+            case 3 -> hud.toast("SICHERHEITSNETZ ÜBERLASTET", color);
+            default -> {}
+        }
+    }
+
+    private void trialPassed(EventContext context) {
+        GameEvent e = context.event();
+        if (e.text().startsWith("TRIAL:"))
+            hud.toast(
+                    "PRÜFUNG BESTANDEN · " + e.text().substring(6).toUpperCase() + " · +1 KERN",
+                    Pal.TEAL_5);
+    }
+
+    private void condition(EventContext context) {
+        GameEvent e = context.event();
+        if ("ALARM".equals(e.text())) {
+            feel.flash = Math.max(feel.flash, .22);
+            feel.flashColor = Pal.RED_3;
+        }
+    }
+
+    private void door(EventContext context) {
+        GameEvent e = context.event();
+        if (e.amount() >= 0) hud.roomCard(context.run().room());
+    }
+
+    private void threat(EventContext context) {
+        GameEvent e = context.event();
+        if (e.amount() > 0) {
+            var threat = ch.zhaw.abyss.domain.Threat.valueOf(e.text());
+            hud.banner(
+                    "BEDROHUNG · " + threat.title().toUpperCase(),
+                    "Hilft: " + threat.counter(),
+                    Pal.RED_4,
+                    2.2);
+            feel.flash = Math.max(feel.flash, .15);
+            feel.flashColor = Pal.RED_3;
+        }
+    }
+
+    private void escalation(EventContext context) {
+        hud.banner("DER ABGRUND ERWACHT", "Ab jetzt eskaliert jeder Raum", Pal.MYTHIC, 3.4);
+        feel.flash = Math.max(feel.flash, .4);
+        feel.flashColor = Pal.MYTHIC;
+        camera.shake(.6 * context.shake());
+    }
+
+    private void evolution(EventContext context) {
+        GameEvent e = context.event();
+        double px = context.playerX(), py = context.playerY();
+        for (int i = 0; i < 6; i++)
+            fx.ring(px, py, 3, 20 + i * 16, .5 + i * .1, Pal.prism(i / 6.0));
+        fx.burst(Effects.Kind.STAR, px, py, 40, 140, 0, 6.3, Pal.MYTHIC);
+        feel.flash = Math.max(feel.flash, .5);
+        feel.flashColor = Pal.MYTHIC;
+        camera.shake(.4 * context.shake());
+        hud.banner("EVOLUTION", e.text().toUpperCase(), Pal.MYTHIC, 2.8);
     }
 
     private static EnemyKind kind(double ordinal) {
