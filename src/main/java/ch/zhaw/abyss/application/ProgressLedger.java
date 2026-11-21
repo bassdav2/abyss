@@ -57,20 +57,16 @@ final class ProgressLedger {
         lastCoreReward = 0;
         var career = profile.career();
         if (finished) {
-            int bonus = reached / 4 + (win ? 3 + run.pressure() : 0);
-            double factor = 1 + career.sum(SkillTree.Perk.CORES, null);
-            bonus =
-                    (int) Math.round((bonus + run.player().cores()) * factor)
-                            - run.player().cores();
+            int bonus = ProgressRules.completionCores(run, career, reached, win);
             newCores += bonus;
             lastCoreReward = run.player().cores() + bonus;
         }
         // Laufbahn: Abschüsse zählen sofort, Tiefe, Wächter und Sieg beim Abschluss.
-        double multiplier = 1 + .5 * run.cycle() + .2 * run.pressure();
+        double multiplier = ProgressRules.xpMultiplier(run);
         long gained =
                 ProgressRules.killCredit(run.kills())
                         - ProgressRules.killCredit(run.kills() - newKills);
-        if (finished) gained += 50 + reached * 25L + (reached / 6) * 150L + (win ? 600 : 0);
+        if (finished) gained += ProgressRules.completionXp(reached, win);
         gained = Math.round(gained * multiplier);
         var weaponGains = takeWeaponGains(run);
         var diver = run.player().diver();
