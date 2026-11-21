@@ -44,6 +44,9 @@ public final class HudRenderer {
     /** Bausteine für die Felder und den Tastenhinweis. */
     private final HudWidgets widgets;
 
+    /** Zeichnet Tastenhinweise über Objekten. */
+    private final KeyPrompt keyPromptPainter;
+
     /** Feld oben rechts; die Fassade reicht ihm Beute und Zeitschritt weiter. */
     private final RunInfoPanel runInfo;
 
@@ -65,6 +68,7 @@ public final class HudRenderer {
         this.overlay = new MessageOverlay(font, messages);
         this.bossIntroOverlay = new BossIntroOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.keyPromptPainter = new KeyPrompt(font);
         this.runInfo = new RunInfoPanel(font);
         this.elements =
                 List.of(
@@ -193,8 +197,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Zeichnet einen Tastenhinweis über einem Objekt. Leitet weiter an {@link
-     * HudWidgets#keyPrompt}.
+     * Zeichnet einen Tastenhinweis über einem Objekt. Leitet weiter an {@link KeyPrompt#draw}.
      *
      * @param f Ziel auf der Oberflächenebene
      * @param key Beschriftung der Taste
@@ -203,6 +206,6 @@ public final class HudRenderer {
      * @param y Oberkante der Tastenkappe in Oberflächenpixeln
      */
     public void keyPrompt(Frame f, String key, String label, int x, int y) {
-        widgets.keyPrompt(f, key, label, x, y);
+        keyPromptPainter.draw(f, key, label, x, y);
     }
 }
