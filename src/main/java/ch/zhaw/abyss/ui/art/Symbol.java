@@ -45,7 +45,7 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void scrap(Painter p) {
-        IconMotifs.gear(p, 8, 8, 5, IconMotifs.r(Pal.RUST_4));
+        IconMotifs.gear(p, 8, 8, 5, IconMotifs.ramp(Pal.RUST_4));
         p.ellipse(8, 8, 1.5, 1.5, Pal.INK);
     }
 
@@ -56,7 +56,7 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void kit(Painter p) {
-        p.box(3, 4, 10, 9, IconMotifs.r(Pal.RED_2));
+        p.box(3, 4, 10, 9, IconMotifs.ramp(Pal.RED_2));
         p.rect(6, 2, 4, 2, Pal.STEEL_4);
         p.rect(7, 6, 2, 5, Pal.BONE);
         p.rect(5, 7, 6, 2, Pal.BONE);
@@ -77,7 +77,7 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void lock(Painter p) {
-        p.box(3, 7, 10, 8, IconMotifs.r(Pal.STEEL_4));
+        p.box(3, 7, 10, 8, IconMotifs.ramp(Pal.STEEL_4));
         p.thick(5, 7, 5, 3, 2, Pal.STEEL_5);
         p.thick(11, 7, 11, 3, 2, Pal.STEEL_5);
         p.thick(5, 3, 11, 3, 2, Pal.STEEL_5);
@@ -85,15 +85,15 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void skull(Painter p) {
-        p.sphere(8, 7, 5.5, 5, IconMotifs.r(Pal.BONE));
+        p.sphere(8, 7, 5.5, 5, IconMotifs.ramp(Pal.BONE));
         p.rect(5, 11, 6, 3, Pal.PAPER);
         p.rect(5, 6, 2, 2, Pal.INK);
         p.rect(9, 6, 2, 2, Pal.INK);
     }
 
     private static void chest(Painter p) {
-        p.box(2, 6, 12, 8, IconMotifs.r(Pal.RUST_3));
-        p.box(2, 3, 12, 4, IconMotifs.r(Pal.RUST_4));
+        p.box(2, 6, 12, 8, IconMotifs.ramp(Pal.RUST_3));
+        p.box(2, 3, 12, 4, IconMotifs.ramp(Pal.RUST_4));
         p.rect(7, 6, 2, 3, Pal.RUST_6);
     }
 
@@ -106,14 +106,14 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void boss(Painter p) {
-        p.sphere(8, 8, 6, 6, IconMotifs.r(Pal.RED_2));
+        p.sphere(8, 8, 6, 6, IconMotifs.ramp(Pal.RED_2));
         p.light(6, 7, Pal.RUST_7);
         p.light(10, 7, Pal.RUST_7);
         p.rect(5, 11, 6, 1, Pal.INK);
     }
 
     private static void shop(Painter p) {
-        IconMotifs.gear(p, 8, 8, 5, IconMotifs.r(Pal.RUST_5));
+        IconMotifs.gear(p, 8, 8, 5, IconMotifs.ramp(Pal.RUST_5));
         p.rect(7, 4, 2, 8, Pal.INK);
     }
 
@@ -130,7 +130,7 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void cache(Painter p) {
-        p.box(3, 4, 10, 10, IconMotifs.r(Pal.GREEN_2));
+        p.box(3, 4, 10, 10, IconMotifs.ramp(Pal.GREEN_2));
         p.rect(7, 6, 2, 6, Pal.BONE);
         p.rect(5, 8, 6, 2, Pal.BONE);
     }

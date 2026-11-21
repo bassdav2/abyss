@@ -67,7 +67,7 @@ final class WeaponIcons {
     }
 
     private static void tesla(Painter p) {
-        p.sphere(8, 9, 5, 5, IconMotifs.r(Pal.STEEL_3));
+        p.sphere(8, 9, 5, 5, IconMotifs.ramp(Pal.STEEL_3));
         p.rect(4, 4, 8, 2, Pal.RUST_4);
         IconMotifs.bolt(p, 12, 2, Pal.TEAL_6);
     }
@@ -82,14 +82,14 @@ final class WeaponIcons {
 
     private static void drill(Painter p) {
         p.thick(2, 14, 7, 9, 2.5, Pal.RED_2);
-        p.box(6, 6, 4, 4, IconMotifs.r(Pal.RUST_4));
+        p.box(6, 6, 4, 4, IconMotifs.ramp(Pal.RUST_4));
         p.poly(new double[] {9, 15, 11}, new double[] {5, 1, 11}, Pal.STEEL_6);
         p.line(10, 6, 13, 3, Pal.STEEL_7);
         p.line(10, 8, 14, 4, Pal.STEEL_4);
     }
 
     private static void plasma(Painter p) {
-        p.box(2, 7, 9, 4, IconMotifs.r(Pal.STEEL_4));
+        p.box(2, 7, 9, 4, IconMotifs.ramp(Pal.STEEL_4));
         p.rect(4, 11, 2, 3, Pal.RUST_2);
         p.ellipse(12.5, 8.5, 2.5, 2.5, Pal.TEAL_3);
         p.light(12, 8, Pal.TEAL_6);

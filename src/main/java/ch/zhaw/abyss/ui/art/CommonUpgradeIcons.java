@@ -44,16 +44,16 @@ final class CommonUpgradeIcons {
     }
 
     private static void servo(Painter p) {
-        IconMotifs.gear(p, 8, 8, 5.5, IconMotifs.r(Pal.RUST_4));
+        IconMotifs.gear(p, 8, 8, 5.5, IconMotifs.ramp(Pal.RUST_4));
         p.ellipse(8, 8, 2, 2, Pal.INK);
     }
 
     private static void plating(Painter p) {
-        IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_5), Pal.STEEL_7);
+        IconMotifs.shield(p, IconMotifs.ramp(Pal.STEEL_5), Pal.STEEL_7);
     }
 
     private static void capacitor(Painter p) {
-        p.box(4, 3, 8, 11, IconMotifs.r(Pal.TEAL_3));
+        p.box(4, 3, 8, 11, IconMotifs.ramp(Pal.TEAL_3));
         p.rect(6, 1, 4, 2, Pal.STEEL_5);
         IconMotifs.bolt(p, 8, 5, Pal.TEAL_6);
     }
@@ -63,12 +63,12 @@ final class CommonUpgradeIcons {
     }
 
     private static void coolant(Painter p) {
-        p.box(3, 3, 10, 10, IconMotifs.r(0xFF3A7ABF));
+        p.box(3, 3, 10, 10, IconMotifs.ramp(0xFF3A7ABF));
         IconMotifs.snowflake(p, 8, 8, Pal.TEAL_6);
     }
 
     private static void recovery(Painter p) {
-        p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.GREEN_3));
+        p.sphere(8, 8, 5.5, 5.5, IconMotifs.ramp(Pal.GREEN_3));
         p.rect(7, 5, 2, 6, Pal.BONE);
         p.rect(5, 7, 6, 2, Pal.BONE);
     }
@@ -123,7 +123,7 @@ final class CommonUpgradeIcons {
     }
 
     private static void ballast(Painter p) {
-        p.box(3, 6, 10, 8, IconMotifs.r(Pal.STEEL_3));
+        p.box(3, 6, 10, 8, IconMotifs.ramp(Pal.STEEL_3));
         p.rect(6, 3, 4, 3, Pal.STEEL_4);
         p.rect(5, 9, 6, 2, Pal.STEEL_1);
     }
@@ -146,7 +146,7 @@ final class CommonUpgradeIcons {
     }
 
     private static void spikes(Painter p) {
-        IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_3), Pal.STEEL_5);
+        IconMotifs.shield(p, IconMotifs.ramp(Pal.STEEL_3), Pal.STEEL_5);
         for (int i = 0; i < 4; i++) p.px(3 + i * 3, 1, Pal.STEEL_7);
         p.px(1, 6, Pal.STEEL_7);
         p.px(14, 6, Pal.STEEL_7);

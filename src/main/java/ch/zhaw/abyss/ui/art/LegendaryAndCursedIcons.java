@@ -89,7 +89,7 @@ final class LegendaryAndCursedIcons {
     }
 
     private static void overcharge(Painter p) {
-        p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.VIOLET_3));
+        p.sphere(8, 8, 5.5, 5.5, IconMotifs.ramp(Pal.VIOLET_3));
         p.ellipse(8, 8, 3, 3, Pal.VIOLET_5);
         IconMotifs.bolt(p, 5, 3, Pal.WHITE);
         p.light(8, 8, Pal.WHITE);
@@ -98,13 +98,13 @@ final class LegendaryAndCursedIcons {
     private static void nova(Painter p) {
         p.ellipse(8, 8, 7, 7, Pal.RUST_3);
         p.ellipse(8, 8, 5.5, 5.5, Pal.INK);
-        p.sphere(8, 8, 3.5, 3.5, IconMotifs.r(Pal.RUST_5));
+        p.sphere(8, 8, 3.5, 3.5, IconMotifs.ramp(Pal.RUST_5));
         p.light(8, 8, Pal.WHITE);
         p.light(7, 7, Pal.RUST_7);
     }
 
     private static void limitBreak(Painter p) {
-        p.box(3, 4, 10, 9, IconMotifs.r(Pal.STEEL_3));
+        p.box(3, 4, 10, 9, IconMotifs.ramp(Pal.STEEL_3));
         p.thick(4, 13, 12, 3, 2, Pal.RUST_6);
         IconMotifs.bolt(p, 9, 2, Pal.WHITE);
         p.light(12, 3, Pal.RUST_7);

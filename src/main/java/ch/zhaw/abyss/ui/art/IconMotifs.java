@@ -11,8 +11,8 @@ package ch.zhaw.abyss.ui.art;
 final class IconMotifs {
     private IconMotifs() {}
 
-    static int[] r(int c) {
-        return Pal.ramp(c);
+    static int[] ramp(int base) {
+        return Pal.ramp(base);
     }
 
     static void gear(Painter p, double cx, double cy, double radius, int[] ramp) {
