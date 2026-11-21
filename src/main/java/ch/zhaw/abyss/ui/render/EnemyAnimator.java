@@ -35,10 +35,22 @@ final class EnemyAnimator {
 
     private final SpriteBank bank;
 
+    /**
+     * Merkt sich die Ablage der gemalten Grafiken.
+     *
+     * @param bank Ablage der Gegnergrafiken
+     */
     EnemyAnimator(SpriteBank bank) {
         this.bank = bank;
     }
 
+    /**
+     * Wählt das Einzelbild eines Gegners: Animation nach Zustand und Tempo, bei frischem Treffer
+     * die Trefferanimation (nicht bei Bossen), Bild nach Animationszeit und Bildrate.
+     *
+     * @param e Gegner
+     * @return aktuelles Einzelbild, in Kolossgrösse ab Grösse {@value #GIANT_SIZE_THRESHOLD}
+     */
     Sprite sprite(Enemy e) {
         var anims = e.size() > GIANT_SIZE_THRESHOLD ? bank.giant(e.kind()) : bank.enemy(e.kind());
         EnemyArt.Anim anim;
