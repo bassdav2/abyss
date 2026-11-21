@@ -16,6 +16,12 @@ import java.util.stream.Collectors;
 
 /** Überträgt die Einträge eines Spielstands der Formate 1 und 2 in die Einträge des Formats 3. */
 final class LegacyCheckpoint {
+    /**
+     * Raumposition im Format 3 je Raumposition 0 bis 11 im Format 1; nie beschrieben und nie
+     * herausgereicht.
+     */
+    private static final int[] FORMAT_1_ROOM_INDEX = {0, 1, 2, 5, 6, 7, 8, 11, 12, 13, 16, 17};
+
     private LegacyCheckpoint() {}
 
     /**
@@ -24,7 +30,6 @@ final class LegacyCheckpoint {
      */
     static void migrate(Properties p) {
         boolean first = "1".equals(p.getProperty("version"));
-        int[] legacy = {0, 1, 2, 5, 6, 7, 8, 11, 12, 13, 16, 17};
         int oldDepth = integer(p, "depth", 0);
         var oldRoute =
                 Arrays.stream(p.getProperty("route", "0").split(","))
@@ -33,7 +38,7 @@ final class LegacyCheckpoint {
                         .toList();
         if (oldRoute.size() != oldDepth + 1)
             throw new IllegalArgumentException("Ungültige alte Route");
-        int depth = first ? legacy[oldDepth] : oldDepth;
+        int depth = first ? FORMAT_1_ROOM_INDEX[oldDepth] : oldDepth;
         depth = Math.min(depth, 15);
         var route = new ArrayList<Integer>();
         for (int i = 0; i <= depth; i++) {
