@@ -3,6 +3,11 @@ package ch.zhaw.abyss.domain;
 /**
  * Besonderer Zustand eines Kampfraums. Er verändert Regeln und Belohnung und wird bei der
  * Routenwahl angekündigt, damit Risiko und Gewinn abwägbar sind.
+ *
+ * <p>Nicht zuständig für die Regeln selbst: Wahl und Planänderungen stehen in {@link
+ * ConditionRules}, Schwarmfaktoren in {@link HordeGenerator}, das Verhalten im laufenden Raum in
+ * {@link GameRun}. Die Ziffern der Texte (60 %, 40 %, 40 Sekunden, zwei) wiederholen diese
+ * Regelwerte; die Reihenfolge der Konstanten bleibt.
  */
 public enum RoomCondition {
     /** Normaler Raum. */
@@ -18,9 +23,16 @@ public enum RoomCondition {
     /** Das Boot krängt in Abständen; alles rutscht, Trümmer fallen. Mehr Schrott. */
     LIST("Schlagseite", "Das Boot krängt: alles rutscht, Trümmer fallen. +40 % Schrott.");
 
+    /** Anzeigename, leer für {@link #NONE}. */
     private final String title;
+
+    /** Regel und Belohnung in einem Satz, leer für {@link #NONE}. */
     private final String description;
 
+    /**
+     * @param title Anzeigename
+     * @param description Regel und Belohnung in einem Satz
+     */
     RoomCondition(String title, String description) {
         this.title = title;
         this.description = description;
