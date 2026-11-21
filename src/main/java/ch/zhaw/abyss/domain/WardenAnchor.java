@@ -9,9 +9,36 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
  */
 final class WardenAnchor implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .7;
+
+    /** Höhe der Mündung über dem Fusspunkt als Anteil der Körperhöhe ({@value}). */
+    private static final double MUZZLE_HEIGHT_SHARE = .6;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .3;
+
+    /** Abstand der Mündung vor dem Schottmeister in Welteinheiten ({@value}). */
+    private static final int MUZZLE_FORWARD_OFFSET = 50;
+
+    /** Tempo des Ankers in Welteinheiten je Sekunde ({@value}). */
+    private static final int ANCHOR_SPEED = 980;
+
+    /** Schaden des Ankers vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int ANCHOR_DAMAGE = 12;
+
+    /** Radius des Ankers in Welteinheiten ({@value}). */
+    private static final int ANCHOR_RADIUS = 16;
+
+    /** Lebensdauer des Ankers in Sekunden ({@value}). */
+    private static final int ANCHOR_LIFETIME_SECONDS = 2;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .8;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .7;
+        return WINDUP_SECONDS;
     }
 
     @Override
@@ -19,31 +46,31 @@ final class WardenAnchor implements BossAttack {
         return new Telegraph(
                 Telegraph.Shape.AIM,
                 enemy.x,
-                enemy.y - enemy.height * .6,
+                enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE,
                 enemy.targetX,
                 enemy.targetY);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .3;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        double y = enemy.y - enemy.height * .6;
+        double y = enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE;
         double angle = Math.atan2(enemy.targetY - y, enemy.targetX - enemy.x);
         var anchor =
                 run.shoot(
                         Projectile.Kind.ENEMY_HARPOON,
                         false,
-                        enemy.x + enemy.facing * 50,
+                        enemy.x + enemy.facing * MUZZLE_FORWARD_OFFSET,
                         y,
-                        Math.cos(angle) * 980,
-                        Math.sin(angle) * 980,
-                        12 * run.enemyDamage(),
-                        16,
-                        2);
+                        Math.cos(angle) * ANCHOR_SPEED,
+                        Math.sin(angle) * ANCHOR_SPEED,
+                        ANCHOR_DAMAGE * run.enemyDamage(),
+                        ANCHOR_RADIUS,
+                        ANCHOR_LIFETIME_SECONDS);
         anchor.hook = true;
         anchor.owner = enemy.id;
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, enemy.x, y));
@@ -51,6 +78,6 @@ final class WardenAnchor implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .8;
+        return RECOVER_SECONDS;
     }
 }
