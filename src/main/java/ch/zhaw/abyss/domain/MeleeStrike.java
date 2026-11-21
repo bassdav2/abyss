@@ -77,6 +77,13 @@ final class MeleeStrike {
         }
     }
 
+    /**
+     * Ankerhammer: der zweite Schlag schickt je eine Bodenwelle nach links und rechts, zuerst
+     * links, und meldet sie einmal. Setzt {@code swingFired} der Figur, damit die Wellen je Schlag
+     * nur einmal kommen; verbraucht je Welle eine Kennung.
+     *
+     * @param swing laufender Schlag; liefert den Schaden
+     */
     private void anchorWaves(Swing swing) {
         var p = run.player;
         p.swingFired = true;
