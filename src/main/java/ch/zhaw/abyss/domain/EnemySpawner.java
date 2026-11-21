@@ -4,7 +4,10 @@ package ch.zhaw.abyss.domain;
  * Erzeugt die Gegner eines Raums auf drei getrennten Wegen (Welle des Raumplans, Pulk eines
  * Schwarms, Beschwörung), panzert sie und meldet ihr Erscheinen.
  *
- * <p>Nicht zuständig dafür, wann eine Welle oder ein Pulk fällig ist.
+ * <p>Nicht zuständig dafür, wann eine Welle ({@link WaveSequence}) oder ein Pulk ({@link
+ * HordeSpawner}) fällig ist. Die drei Wege unterscheiden sich in Ort, Lebensfaktor, Meldung und
+ * Zufallszügen und bleiben deshalb getrennt. Jeder Gegner verbraucht genau eine Kennung des
+ * Tauchgangs.
  *
  * <p>Muster: Creator (aus {@link GameRun} gelöst), Mitspieler {@link Enemy} und {@link
  * ThreatRules}.
@@ -70,12 +73,31 @@ final class EnemySpawner {
     /** Verzögerung bis zum ersten Angriff eines beschworenen Gegners, in Sekunden. */
     private static final double SUMMON_ATTACK_DELAY_SECONDS = .9;
 
+    /**
+     * Tauchgang, dessen Raum, Figur, Zufallsstrom, Kennungen und Gegnerliste der Erzeuger nutzt.
+     */
     private final GameRun run;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     EnemySpawner(GameRun run) {
         this.run = run;
     }
 
+    /**
+     * Erzeugt die Gegner einer Welle des Raumplans in der Folge des Plans.
+     *
+     * <p>Die erste Welle steht an den Plätzen des Plans. In jeder späteren Welle rücken bewegliche
+     * Gegner ausser Wächtern abwechselnd rechts und links der Figur nach; wer weder fliegt noch ein
+     * Aal ist, steht dabei auf dem Boden. Je Gegner: eine Kennung, Panzerung und Koloss nach der
+     * Bedrohung des Raums, dann {@link GameEvent.Type#SPAWN} und für Wächter {@link
+     * GameEvent.Type#BOSS_INTRO}. Zieht keinen Zufall.
+     *
+     * @param wave Nummer der Welle im Raumplan ab 0
+     */
     void spawnWave(int wave) {
         var spawns = run.room().waves().get(wave);
         for (int i = 0; i < spawns.size(); i++) {
@@ -105,6 +127,13 @@ final class EnemySpawner {
         }
     }
 
+    /**
+     * Liefert den Platz eines Nachrückers: gerade Plätze rechts, ungerade links der Figur, je Paar
+     * weiter aussen. Läge der Prüfpunkt dieser Seite ausserhalb des Raums, wechselt die Seite.
+     *
+     * @param index Platz des Gegners in der Welle ab 0
+     * @return horizontale Position in Welteinheiten, auf den Raum begrenzt
+     */
     private double flankX(int index) {
         int side = index % 2 == 0 ? 1 : -1;
         if (run.player.x + side * FLANK_PROBE_DISTANCE > run.layout().width() - FLANK_WALL_MARGIN
@@ -115,6 +144,14 @@ final class EnemySpawner {
                 run.layout().width() - FLANK_WALL_MARGIN);
     }
 
+    /**
+     * Meldet einen Gegner der Welle mit {@link GameEvent.Type#SPAWN} und einen Wächter danach
+     * zusätzlich mit {@link GameEvent.Type#BOSS_INTRO}.
+     *
+     * @param spawn Eintrag des Raumplans
+     * @param x horizontale Position des Gegners in Welteinheiten
+     * @param y Fusshöhe des Gegners in Welteinheiten
+     */
     private void announce(RoomPlan.Spawn spawn, double x, double y) {
         run.emit(new GameEvent(GameEvent.Type.SPAWN, x, y, spawn.kind().ordinal(), ""));
         if (spawn.kind().boss())
@@ -127,7 +164,17 @@ final class EnemySpawner {
                             spawn.kind().title()));
     }
 
-    /** Ein Pulk Schwarmgegner quillt aus einer Lüftung oder einem Schott. */
+    /**
+     * Lässt einen Pulk Schwarmgegner aus einer Lüftung oder einem Schott quellen.
+     *
+     * <p>Zufallszüge für den Ort: fliegende Arten zwei (Position, Höhe); Arten am Boden einen für
+     * die Wahl zwischen einem Raumende und einer freien Position und einen zweiten für das Ende
+     * oder die Position. Der Ort hält Abstand zur Figur und bleibt im Raum. Danach genau ein {@link
+     * GameEvent.Type#SPAWN} mit dem Text «vent» für den ganzen Pulk, dann die Mitglieder.
+     *
+     * @param kind Schwarmart
+     * @param count Anzahl der Gegner im Pulk
+     */
     void spawnPack(EnemyKind kind, int count) {
         double width = run.layout().width();
         double minX = RoomLayout.WALL + PACK_WALL_MARGIN,
@@ -156,6 +203,19 @@ final class EnemySpawner {
         for (int i = 0; i < count; i++) spawnPackMember(kind, x, y, minX, maxX);
     }
 
+    /**
+     * Erzeugt einen Schwarmgegner eines Pulks und panzert ihn nach der Bedrohung des Raums; er wird
+     * nie zum Koloss und einzeln nicht gemeldet.
+     *
+     * <p>Reihenfolge der Züge und der Kennung: Zug für die Position, bei fliegenden Arten ein Zug
+     * für die Höhe, dann die Kennung, dann ein Zug für die Verzögerung des ersten Angriffs.
+     *
+     * @param kind Schwarmart
+     * @param packX horizontale Mitte des Pulks in Welteinheiten
+     * @param packY Fusshöhe des Pulks in Welteinheiten
+     * @param minX linke Grenze für Pulks in Welteinheiten
+     * @param maxX rechte Grenze für Pulks in Welteinheiten
+     */
     private void spawnPackMember(
             EnemyKind kind, double packX, double packY, double minX, double maxX) {
         double x =
@@ -180,11 +240,16 @@ final class EnemySpawner {
     }
 
     /**
-     * Ruft einen Begleiter eines Gegners herbei.
+     * Ruft einen Begleiter eines Gegners herbei, panzert ihn nach der Bedrohung des Raums, trägt
+     * ihn beim Rufer als Kind ein und meldet ihn mit {@link GameEvent.Type#SPAWN}.
+     *
+     * <p>Verbraucht eine Kennung und zieht keinen Zufall. Der Begleiter hat {@value
+     * #SUMMON_HEALTH_FACTOR} des Lebens seiner Art (Schwarmarten: des Schwarmlebens) und wird nie
+     * zum Koloss.
      *
      * @param kind Art des Begleiters
-     * @param x horizontale Position
-     * @param y Fusshöhe
+     * @param x gewünschte horizontale Position in Welteinheiten; wird auf den Raum begrenzt
+     * @param y Fusshöhe in Welteinheiten
      * @param parent rufender Gegner
      * @return neuer Gegner
      */
