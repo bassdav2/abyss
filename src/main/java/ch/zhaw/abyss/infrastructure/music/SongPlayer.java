@@ -6,9 +6,8 @@ package ch.zhaw.abyss.infrastructure.music;
  *
  * <p>Schichten wechseln nur auf Taktgrenzen, damit Einsätze musikalisch klingen. Die Reihenfolge
  * der Spuren folgt den Stimmen der Partitur und bestimmt Rauschsaat und Summationsfolge. Nach dem
- * Aufbau teilt der Abspieler keinen Speicher mehr zu.
- *
- * <p>Nicht zuständig für das Anschlagen und Rendern der Stimmen einer Spur ({@link TrackVoices}).
+ * Aufbau teilt der Abspieler keinen Speicher mehr zu. Nicht zuständig für das Anschlagen und
+ * Rendern der Stimmen einer Spur ({@link TrackVoices}).
  *
  * <p>Muster: Information Expert, Mitspieler {@link Track}, {@link TrackVoices}.
  */
@@ -34,11 +33,8 @@ final class SongPlayer {
     /** Toleranz in Schlägen, damit eine Note genau auf dem Schleifenanfang nicht verloren geht. */
     private static final double BEAT_EPSILON = 1e-9;
 
-    /** Einblenden einer Schicht in Schlägen. */
-    private static final double FADE_IN_BEATS = .25;
-
-    /** Ausblenden einer Schicht in Schlägen. */
-    private static final double FADE_OUT_BEATS = 1.5;
+    /** Dauer, in der eine Schicht ein- und ausblendet, je in Schlägen. */
+    private static final double FADE_IN_BEATS = .25, FADE_OUT_BEATS = 1.5;
 
     /** Gespieltes Stück; {@link Soundtrack} liest seine Kennung. */
     final Song song;
@@ -55,10 +51,7 @@ final class SongPlayer {
     /** Trockensumme und Sendewege für Echo und Hall, je Kapazität des Abspielers lang. */
     private final double[] dryL, dryR, delayL, delayR, reverbL, reverbR;
 
-    /**
-     * Schlagposition in der Schleife, fortlaufende Schläge seit dem Start, geglättetes Pumpen und
-     * sein Spitzenwert (0 bis 1).
-     */
+    /** Schlagposition, Schläge seit dem Start, geglättetes Pumpen und Spitzenwert (0 bis 1). */
     private double position, clock, duck, duckHold;
 
     /** Falsch bis zum ersten Steuerblock; dann setzen die Schichten ohne Blende ein. */
