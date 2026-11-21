@@ -59,7 +59,7 @@ public record Career(
      * @return Erfahrung vom Rang zum nächsten Rang
      */
     public static long xpForRank(int rank) {
-        return 400 + 150L * rank;
+        return RankCurve.xpForRank(rank);
     }
 
     /**
@@ -67,14 +67,7 @@ public record Career(
      * @return erreichter Rang
      */
     public static int rankFor(long xp) {
-        int rank = 0;
-        long need = xpForRank(0);
-        while (xp >= need && rank < 9999) {
-            xp -= need;
-            rank++;
-            need = xpForRank(rank);
-        }
-        return rank;
+        return RankCurve.rankFor(xp);
     }
 
     /**
@@ -82,14 +75,7 @@ public record Career(
      * @return Anteil 0 bis 1 auf dem Weg zum nächsten Rang
      */
     public static double rankProgress(long xp) {
-        int rank = 0;
-        long need = xpForRank(0);
-        while (xp >= need && rank < 9999) {
-            xp -= need;
-            rank++;
-            need = xpForRank(rank);
-        }
-        return xp / (double) need;
+        return RankCurve.rankProgress(xp);
     }
 
     /**
