@@ -73,6 +73,9 @@ public final class GameRun {
     /** Raumzustand Schlagseite. */
     private final ShipListing listing = new ShipListing(this);
 
+    /** Pflege aller Gegner je Schritt. */
+    private final EnemyUpkeep upkeep = new EnemyUpkeep(this);
+
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -257,7 +260,7 @@ public final class GameRun {
             updateHazards(seconds);
             updateLances(seconds);
             threats.update(seconds);
-            updateEnemies(seconds);
+            upkeep.update(seconds);
             grid().separate(seconds);
             ballistics.update(seconds);
             combat.flush();
@@ -300,36 +303,6 @@ public final class GameRun {
             }
         }
         hazards.removeIf(Hazard::expired);
-    }
-
-    private void updateEnemies(double dt) {
-        for (int i = 0; i < enemies.size(); i++) {
-            var e = enemies.get(i);
-            if (!e.alive()) continue;
-            e.hurtTime = Math.max(0, e.hurtTime - dt);
-            e.animationTime += dt;
-            double burn = e.statuses.update(dt);
-            if (burn > 0) combat.hitEnemy(e, burn, Combat.Source.BURN, 0, e.x);
-            if (!e.alive()) continue;
-            e.regenDelay -= dt;
-            if (e.affix == Affix.REGENERATING && e.regenDelay <= 0)
-                e.health = Math.min(e.maxHealth, e.health + e.maxHealth * .05 * dt);
-            threats.regenerate(e, dt);
-            if (e.affix == Affix.SHIELDED && e.regenDelay <= 0)
-                e.eliteShield = Math.min(e.maxHealth * .35, e.eliteShield + e.maxHealth * .1 * dt);
-            if (e.statuses.active(Status.FREEZE)) {
-                e.vx = 0;
-                if (e.flying()) e.vy = 0;
-            } else if (e.statuses.active(Status.SHOCK) && e.staggerable()) e.vx = 0;
-            else e.behavior.update(e, this, dt * e.statuses.slowFactor());
-            double own = e.vx;
-            if (e.state != Enemy.State.HIDDEN) {
-                e.vx = own + e.knockVx + machinery.push(e);
-                e.move(layout(), dt);
-                e.vx = own;
-            }
-            e.knockVx *= Math.exp(-9 * dt);
-        }
     }
 
     // ---------------------------------------------------------------------------------------------
