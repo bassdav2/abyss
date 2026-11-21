@@ -67,6 +67,11 @@ final class SeaLifeArt {
                                     * (anim == Anim.RECOVER ? 4 : 2.2)
                                     * (i / 11.0 + .2);
         }
+        eelBody(p, xs, ys);
+        eelHead(p, anim, headX, headY);
+    }
+
+    private static void eelBody(Painter p, double[] xs, double[] ys) {
         for (int i = 11; i >= 0; i--) {
             double r = 1.5 + (11 - i) * .38;
             p.sphere(
@@ -75,6 +80,9 @@ final class SeaLifeArt {
         p.thick(xs[11], ys[11], xs[11] - 5, ys[11] - 3, 2, Pal.TEAL_1);
         p.thick(xs[11], ys[11], xs[11] - 5, ys[11] + 3, 2, Pal.TEAL_1);
         for (int i = 2; i < 11; i += 2) p.light((int) xs[i], (int) ys[i] + 2, Pal.GREEN_4);
+    }
+
+    private static void eelHead(Painter p, Anim anim, double headX, double headY) {
         boolean open = anim == Anim.WINDUP || anim == Anim.STRIKE;
         p.sphere(
                 headX + 2,
