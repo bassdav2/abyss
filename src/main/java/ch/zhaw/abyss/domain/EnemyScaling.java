@@ -1,8 +1,12 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Rechnet Stärke, Schaden und Höchstzahlen der Gegner aus Raumtiefe, Zyklus, Eskalation und
- * Druckstufe des Tauchgangs.
+ * Rechnet Leben, Schaden und Höchstzahlen der Gegner aus Raumposition, Durchlauf, Eskalation und
+ * Schwierigkeit des Tauchgangs.
+ *
+ * <p>Nicht zuständig für die Regeln der Bedrohungen: Den Faktor der Flutwelle liefert {@link
+ * ThreatRules}, er geht als letzter Operand in das Leben der Schwarmgegner ein. Die Klasse zieht
+ * keinen Zufall und ändert nichts am Tauchgang.
  *
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link ThreatRules}.
  */
@@ -100,14 +104,25 @@ final class EnemyScaling {
     /** Schadensfaktor der Gegner im Entdeckermodus. */
     private static final double EXPLORER_DAMAGE_FACTOR = .75;
 
+    /**
+     * Tauchgang, dessen Stand in die Formeln eingeht; jeder Wert wird erst beim Rechnen gelesen.
+     */
     private final GameRun run;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     EnemyScaling(GameRun run) {
         this.run = run;
     }
 
     /**
-     * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
+     * Rechnet die Schwarmgrenze des aktuellen Raums.
+     *
+     * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen; höchstens
+     *     {@link #MAX_ALIVE}
      */
     int hordeCap() {
         int escalation = run.escalation();
@@ -122,6 +137,8 @@ final class EnemyScaling {
     }
 
     /**
+     * Rechnet, wie viele Milben ein Brutnest gleichzeitig am Leben hält.
+     *
      * @return Höchstzahl lebender Milben je Brutnest
      */
     int hiveBrood() {
@@ -130,8 +147,14 @@ final class EnemyScaling {
                 HIVE_BROOD_BASE_COUNT + run.escalation() / ESCALATIONS_PER_EXTRA_BROOD);
     }
 
+    /**
+     * Rechnet das Grundleben der Gegner aus Raumposition, Durchlauf und Schwierigkeit.
+     *
+     * @return Faktor auf das Leben der Gegnerart (1 = erster Raum im ersten Durchlauf ohne
+     *     Schwierigkeit)
+     */
     double enemyHealth() {
-        // Exponentiell mit der Raumtiefe, damit Gegner mit dem wachsenden Build Schritt halten.
+        // Exponentiell mit der Raumposition, damit Gegner mit dem wachsenden Build Schritt halten.
         return Math.pow(HEALTH_GROWTH_PER_DEPTH_FACTOR, run.room().depth())
                 * Math.min(
                         HEALTH_RUN_CYCLE_MAX_FACTOR,
@@ -142,14 +165,20 @@ final class EnemyScaling {
     }
 
     /**
-     * @return Stärke fest platzierter Gegner: im Endgame deutlich zäher als der Schwarm
+     * Rechnet das Leben der fest platzierten Gegner einer Welle.
+     *
+     * @return Faktor auf das Leben der Gegnerart; wächst mit der Eskalation stärker als der des
+     *     Schwarms
      */
     double coreHealth() {
         return enemyHealth() * (1 + PLACED_HEALTH_PER_ESCALATION_SHARE * run.escalation());
     }
 
     /**
-     * @return Stärke der Schwarmgegner; die Flutwelle halbiert sie
+     * Rechnet das Leben der Schwarmgegner.
+     *
+     * @return Faktor auf das Leben der Gegnerart; die Bedrohung Flutwelle senkt ihn ({@link
+     *     ThreatRules#swarmHealthFactor()})
      */
     double swarmHealth() {
         return enemyHealth()
@@ -158,12 +187,15 @@ final class EnemyScaling {
     }
 
     /**
-     * @return Stärke der Wächter; im Endgame deutlich zäher als der Rest
+     * Rechnet das Leben der Bosse.
+     *
+     * @return Faktor auf das Leben der Gegnerart; wächst quadratisch mit der Eskalation und über
+     *     Stufe {@value #BOSS_DEEP_ESCALATION_START} zusätzlich
      */
     double bossHealth() {
-        // Wächter halten lange genug, damit jede Phase und Mechanik zu sehen ist.
+        // Bosse halten lange genug, damit jede Phase und Mechanik zu sehen ist.
         int escalation = run.escalation();
-        // Ganz tief wachsen perfekte Builds schneller als quadratisch: dort legen Wächter zu.
+        // Ganz tief wachsen perfekte Builds schneller als quadratisch: dort legen Bosse zu.
         double deepFactor =
                 1
                         + BOSS_DEEP_HEALTH_CURVE
@@ -177,6 +209,13 @@ final class EnemyScaling {
                 * deepFactor;
     }
 
+    /**
+     * Rechnet den Schaden der Gegner aus Raumposition, Durchlauf, Eskalation und Schwierigkeit,
+     * dazu die Faktoren für {@link Item#GREED} und den Entdeckermodus.
+     *
+     * @return Faktor auf jeden Grundschaden eines Gegners (1 = erster Raum im ersten Durchlauf ohne
+     *     Schwierigkeit, Gier und Entdeckermodus)
+     */
     double enemyDamage() {
         return Math.pow(DAMAGE_GROWTH_PER_DEPTH_FACTOR, run.room().depth())
                 * Math.min(
