@@ -36,9 +36,26 @@ final class Decal extends TimedEffect {
     /** Deckkraft der zweiten Pixelzeile zu Beginn (0 bis 1). */
     private static final double LOWER_ROW_OPACITY = .4;
 
-    final double x, y, width;
+    /** Mitte waagrecht in Pixeln der Pixelwelt. */
+    final double x;
+
+    /** Bodenhöhe in Pixeln der Pixelwelt; die oberste Pixelzeile des Flecks. */
+    final double y;
+
+    /** Breite in Pixeln. */
+    final double width;
+
+    /** Farbe ARGB. */
     final int color;
 
+    /**
+     * Legt einen Fleck mit der festen Lebensdauer von {@value #LIFETIME_SECONDS} Sekunden an.
+     *
+     * @param x Mitte in Pixeln der Pixelwelt
+     * @param y Bodenhöhe in Pixeln der Pixelwelt
+     * @param width Breite in Pixeln
+     * @param color Farbe ARGB
+     */
     Decal(double x, double y, double width, int color) {
         super(LIFETIME_SECONDS);
         this.x = x;
@@ -47,11 +64,26 @@ final class Decal extends TimedEffect {
         this.color = color;
     }
 
+    /**
+     * Überschreibt den Haken aus {@link TimedEffect}: Ein Fleck endet erst, wenn die verstrichene
+     * Zeit die Lebensdauer übersteigt, nicht schon, wenn sie sie erreicht.
+     *
+     * @return {@code true}, sobald die verstrichene Zeit grösser als die Lebensdauer ist
+     */
     @Override
     boolean expired() {
         return age > duration;
     }
 
+    /**
+     * Zeichnet den Fleck als Pixelzeile, die zum Rand hin dünner wird und dort einzelne Lücken hat;
+     * die Mitte bekommt eine zweite Zeile darunter. Alles verblasst linear. Zieht keinen Zufall,
+     * die Lücken folgen aus der Lage.
+     *
+     * @param frame Farbebene
+     * @param camX Kameraversatz in Pixeln; wird abgezogen
+     * @param camY vertikaler Versatz in Pixeln; wird addiert
+     */
     void draw(Frame frame, int camX, int camY) {
         double fade = Math.max(0, 1 - progress());
         int half = (int) (width / 2);
