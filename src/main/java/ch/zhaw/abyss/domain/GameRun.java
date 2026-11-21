@@ -85,10 +85,9 @@ public final class GameRun {
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
     private final GridCache gridCache = new GridCache(this);
 
-    /** Würfelt die Angebote eines Levelaufstiegs. */
-    private final LevelOfferRoller offerRoller = new LevelOfferRoller(this);
+    /** Überladung, offene Levelaufstiege und ihre Angebote. */
+    private final LevelUps levelUps = new LevelUps(this);
 
-    private List<Offer> levelOffers = List.of();
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
     final List<Lance> lances = new ArrayList<>();
     final List<Beam> beams = new ArrayList<>();
@@ -154,7 +153,7 @@ public final class GameRun {
         if (meta.startLevel() > 0) {
             p.level += meta.startLevel();
             p.pendingLevelUps += meta.startLevel();
-            levelOffers = rollLevelOffers();
+            levelUps.rollOffers();
         }
         checkpoint = snapshot();
     }
@@ -232,7 +231,7 @@ public final class GameRun {
         run.route.clear();
         run.route.addAll(saved.route().subList(0, saved.depth()));
         run.enterRoom(run.generator.room(saved.depth(), saved.branch()));
-        run.levelOffers = p.pendingLevelUps > 0 ? run.rollLevelOffers() : List.of();
+        run.levelUps.restoreOffers();
         run.eventLog.discardAll();
         return run;
     }
@@ -522,7 +521,7 @@ public final class GameRun {
      * @return benötigte Überladung bis zur nächsten Stufe
      */
     public static double xpToNext(int level) {
-        return 5 + 3 * level + .9 * Math.pow(level, 1.5);
+        return LevelUps.xpToNext(level);
     }
 
     /**
@@ -531,21 +530,7 @@ public final class GameRun {
      * @param amount Rohwert der Splitter
      */
     void gainXp(double amount) {
-        var p = player;
-        p.xp += amount * p.stats.xpGain();
-        boolean leveled = false;
-        while (p.xp >= xpToNext(p.level) && p.level < 999) {
-            p.xp -= xpToNext(p.level);
-            p.level++;
-            p.pendingLevelUps++;
-            leveled = true;
-            emit(new GameEvent(GameEvent.Type.LEVEL_UP, p.x, p.y - 80, p.level, ""));
-        }
-        if (leveled && levelOffers.isEmpty()) levelOffers = rollLevelOffers();
-    }
-
-    private List<Offer> rollLevelOffers() {
-        return offerRoller.roll();
+        levelUps.gainXp(amount);
     }
 
     /**
@@ -573,7 +558,7 @@ public final class GameRun {
      * @return Auswahl des nächsten offenen Levelaufstiegs, leer ohne offene Aufstiege
      */
     public List<Offer> levelOffers() {
-        return levelOffers;
+        return levelUps.offers();
     }
 
     /**
@@ -584,14 +569,7 @@ public final class GameRun {
      * @return {@code true}, wenn die Belohnung verbucht wurde
      */
     public boolean chooseLevelUp(Offer offer) {
-        var p = player;
-        if (p.pendingLevelUps <= 0 || !levelOffers.contains(offer)) return false;
-        if (!rewards.grant(offer) && offer.type() != Offer.Type.HEAL) return false;
-        p.pendingLevelUps--;
-        p.invulnerableTime = Math.max(p.invulnerableTime, 1);
-        levelOffers = p.pendingLevelUps > 0 ? rollLevelOffers() : List.of();
-        announceResonances();
-        return true;
+        return levelUps.choose(offer);
     }
 
     /**
@@ -677,7 +655,7 @@ public final class GameRun {
     }
 
     /** Meldet jede neu vervollständigte Resonanz genau einmal. */
-    private void announceResonances() {
+    void announceResonances() {
         for (var synergy : Synergy.activeIn(player.items))
             if (resonances.add(synergy))
                 emit(new GameEvent(GameEvent.Type.SYNERGY, player.x, player.y, 0, synergy.title()));
