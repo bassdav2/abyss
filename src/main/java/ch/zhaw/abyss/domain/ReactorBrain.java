@@ -14,6 +14,24 @@ final class ReactorBrain extends BossBrain {
     /** Dauer der Vorwarnung einer Kernschmelze. */
     static final double MELTDOWN_TIME = 4.2;
 
+    /** Tempo des Pendelns um die Raummitte in Radiant je Sekunde ({@value}). */
+    private static final double SWAY_RADIANS_PER_SECOND = .3;
+
+    /** Weite des Pendelns beidseits der Raummitte in Welteinheiten ({@value}). */
+    private static final int SWAY_AMPLITUDE = 260;
+
+    /** Abstand zum Pendelziel in Welteinheiten, unter dem der Kern stehen bleibt ({@value}). */
+    private static final int SWAY_TOLERANCE = 30;
+
+    /** Drehrichtung der Kernspirale im Uhrzeigersinn, als Wert von {@code aux} ({@value}). */
+    private static final int CLOCKWISE = 1;
+
+    /** Drehrichtung der Kernspirale im Gegenuhrzeigersinn, als Wert von {@code aux} ({@value}). */
+    private static final int COUNTERCLOCKWISE = -1;
+
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden, für alle Muster gleich ({@value}). */
+    private static final double COOLDOWN_SECONDS = .35;
+
     /** Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. */
     private static final AttackRotation ROTATION =
             AttackRotation.of(
@@ -37,8 +55,11 @@ final class ReactorBrain extends BossBrain {
     @Override
     void approach(Enemy e, GameRun run, double dt) {
         Steering.face(e, run);
-        double target = run.layout().width() / 2 + Math.sin(run.elapsed() * .3) * 260;
-        if (Math.abs(target - e.x) > 30) e.vx = Math.signum(target - e.x) * Steering.speed(e);
+        double target =
+                run.layout().width() / 2
+                        + Math.sin(run.elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
+        if (Math.abs(target - e.x) > SWAY_TOLERANCE)
+            e.vx = Math.signum(target - e.x) * Steering.speed(e);
     }
 
     @Override
@@ -59,7 +80,7 @@ final class ReactorBrain extends BossBrain {
     @Override
     void beforeBegin(Enemy e, GameRun run) {
         e.clock = 0;
-        e.aux = run.rng.nextBoolean() ? 1 : -1;
+        e.aux = run.rng.nextBoolean() ? CLOCKWISE : COUNTERCLOCKWISE;
     }
 
     @Override
@@ -69,7 +90,7 @@ final class ReactorBrain extends BossBrain {
 
     @Override
     double cooldownSeconds(Enemy e) {
-        return .35;
+        return COOLDOWN_SECONDS;
     }
 
     /**
