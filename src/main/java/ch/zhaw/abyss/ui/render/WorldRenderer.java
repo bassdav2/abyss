@@ -26,6 +26,14 @@ import ch.zhaw.abyss.ui.pixel.Viewport;
  * Zeichnet einen Tauchgang in die Pixelauflösung 480 x 270: Meer, Raumstreifen, Requisiten,
  * Figuren, Vorwarnungen, Geschosse und Effekte; danach Licht, Bloom, Farbstimmung und HUD. Liest
  * die Domäne ausschliesslich und übersetzt Ereignisse in Effekte.
+ *
+ * <p>Die Ebenen der Welt zeichnen eigene Mitarbeiter ({@link RoomPropPainter}, {@link
+ * HazardPainter}, {@link ProjectilePainter} und weitere); Licht, Partikel-Emitter und
+ * Nachbearbeitung stehen noch hier. Je Exemplar gibt es genau einen Effektzufall ({@link Effects})
+ * und einen Zufall der Anlagen ({@link MachinePainter}). Den Effektzufall verbrauchen {@link
+ * #update} und {@link #render}, den Zufall der Anlagen nur {@link #update}.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link WorldCanvas}, {@link FrameView}, {@link EventEffects}.
  */
 public final class WorldRenderer {
     /** Bildbreite in Pixeln. Leitet weiter an {@link Viewport#WIDTH_PX}. */
@@ -68,12 +76,15 @@ public final class WorldRenderer {
     /** Anteil der Partikel, die Effekte im Normalfall erzeugen (alle). */
     private static final int FULL_EFFECT_SHARE = 1;
 
+    /** Farbebene der Pixelwelt in 480 × 270; geteilt mit allen Zeichnern und der Bootsszene. */
     private final Frame frame = new Frame(W, H);
 
     /** Oberflächenebene: die vergrösserte Welt plus HUD, Schrift und Menüs in feinem Raster. */
     private final Frame ui = new Frame(UW, UH);
 
+    /** Leuchtebene der Pixelwelt; Quelle für Bloom und die Lichtkarte. */
     private final Frame emissive = new Frame(W, H);
+
     private final WorldCanvas canvas = new WorldCanvas(frame, emissive);
     private final RoomPropPainter roomProps = new RoomPropPainter(canvas);
     private final WaterPainter water = new WaterPainter(canvas);
@@ -100,9 +111,19 @@ public final class WorldRenderer {
     private final WorldOverlay overlay;
     private Cosmetics look = Cosmetics.DEFAULT;
     private RoomPlan lastRoom;
-    private double time, lowHealthPulse, fadeIn;
-    // Stromversorgung im Raum: 0 bei Stromausfall, steigt nach dem Sichern wieder auf 1.
+
+    /** Uhr des Renderers in Sekunden; läuft auch ohne Tauchgang und bei ruhiger Darstellung. */
+    private double time;
+
+    /** Phase des Pulsierens bei niedriger Gesundheit in Bogenmass; steht bei voller Gesundheit. */
+    private double lowHealthPulse;
+
+    /** Restdauer der Schottblende nach einem Raumwechsel in Sekunden. */
+    private double fadeIn;
+
+    /** Stromversorgung im Raum: 0 bei Stromausfall, steigt nach dem Sichern wieder auf 1. */
     private double power = 1;
+
     private final ScreenFeel feel = new ScreenFeel();
 
     /**
@@ -174,6 +195,8 @@ public final class WorldRenderer {
     }
 
     /**
+     * Liefert die Farbebene der Pixelwelt.
+     *
      * @return Pixelwelt in 480 × 270 ohne HUD, etwa für Tests und Bildproben der Welt
      */
     public Frame frame() {
@@ -181,6 +204,8 @@ public final class WorldRenderer {
     }
 
     /**
+     * Liefert das fertige Bild für das Fenster.
+     *
      * @return fertiges Bild der Oberflächenebene in 960 × 540: Welt, HUD und Menüs
      */
     public Frame ui() {
@@ -193,14 +218,18 @@ public final class WorldRenderer {
     }
 
     /**
-     * @param worldX Weltposition
-     * @return Position im Bild in Pixeln
+     * Rechnet eine waagrechte Weltposition mit der Kamera in eine Bildposition um.
+     *
+     * @param worldX Weltposition in Welteinheiten
+     * @return Position im Bild in Pixeln der Pixelwelt, ohne Rundung
      */
     public double screenX(double worldX) {
         return worldX * PIXELS_PER_UNIT - camera.left();
     }
 
     /**
+     * Liefert die Anzeige des Renderers.
+     *
      * @return Anzeige für Meldungen und Banner
      */
     public HudRenderer hud() {
@@ -208,6 +237,8 @@ public final class WorldRenderer {
     }
 
     /**
+     * Setzt das Aussehen der Spielfigur für die folgenden Bilder.
+     *
      * @param value Aussehen der Spielfigur
      */
     public void look(Cosmetics value) {
@@ -215,7 +246,8 @@ public final class WorldRenderer {
     }
 
     /**
-     * Liefert und verbraucht eine angeforderte Trefferpause.
+     * Liefert und verbraucht eine angeforderte Trefferpause. Die Anforderung verfällt auch dann,
+     * wenn das Budget sie ablehnt.
      *
      * @return Pause in Sekunden, während der die Simulation ruht
      */
@@ -233,9 +265,15 @@ public final class WorldRenderer {
     /** Höchster Anteil der Spielzeit, den Trefferpausen anhalten dürfen. */
     static final double HIT_STOP_SHARE = .03;
 
-    private double hitStopReady, hitStopBudget = .12;
+    /** Zeitpunkt der Uhr des Renderers in Sekunden, ab dem die nächste Trefferpause erlaubt ist. */
+    private double hitStopReady;
+
+    /** Verfügbares Budget an Trefferpausen in Sekunden; füllt sich mit der Spielzeit auf. */
+    private double hitStopBudget = .12;
 
     /**
+     * Liefert den Zeitfaktor der Simulation.
+     *
      * @return Zeitfaktor für Zeitlupe, 1 bedeutet normal
      */
     public double timeScale() {
@@ -249,10 +287,6 @@ public final class WorldRenderer {
         hud.clear();
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // Ereignisse
-    // ---------------------------------------------------------------------------------------------
-
     /**
      * Übersetzt ein Domänenereignis in Effekte.
      *
@@ -263,10 +297,6 @@ public final class WorldRenderer {
     public void event(GameEvent e, GameRun run, Settings settings) {
         events.apply(e, run, settings);
     }
-
-    // ---------------------------------------------------------------------------------------------
-    // Zeit
-    // ---------------------------------------------------------------------------------------------
 
     /**
      * Lässt Effekte, Kamera und Anzeigen Zeit vergehen.
@@ -327,6 +357,17 @@ public final class WorldRenderer {
         ambientParticles(run, dt, room);
     }
 
+    /**
+     * Lässt Anlagen, Raumzustand, Figur, Gegner, Gefahren und Requisiten Partikel ausstossen.
+     *
+     * <p>Zieht Zufall: die Anlagen zuerst aus dem Zufall von {@link MachinePainter}, danach jede
+     * Quelle aus {@code Effects.random}, zuerst die Ratenprüfung, dann die Züge in den Argumenten
+     * und in {@link Effects#burst}. Die Reihenfolge der Quellen ist Teil des Zufallsstroms.
+     *
+     * @param run laufender Tauchgang
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param room Raumbild mit den Requisiten
+     */
     private void ambientParticles(GameRun run, double dt, RoomArt room) {
         var r = fx.random();
         machines.particles(run, fx, dt);
@@ -474,12 +515,12 @@ public final class WorldRenderer {
                         0xFFB0C0C4);
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // Zeichnen
-    // ---------------------------------------------------------------------------------------------
-
     /**
      * Zeichnet den Tauchgang samt HUD.
+     *
+     * <p>Zeichnen zieht Zufall und ändert die Effekte: Stromgefahren, Beutekapsel, Geschosse und
+     * Blitze verbrauchen den Effektzufall, ein Sperrfeuer legt beim Einschlag Effekte an und lässt
+     * die Kamera wackeln. Die Reihenfolge der Ebenen ist deshalb Verhalten.
      *
      * @param run laufender Tauchgang
      * @param settings Einstellungen
@@ -546,9 +587,14 @@ public final class WorldRenderer {
         if (showHud) hud.draw(ui, run, time);
     }
 
+    /** Zwischenspeicher der Schlagseite; wächst einmal auf die Grösse der Pixelwelt. */
     private int[] tiltBuffer = new int[0];
 
-    /** Schlagseite: verschiebt die Spalten gegeneinander, das Bild wirkt gekippt. */
+    /**
+     * Schlagseite: verschiebt die Spalten gegeneinander, das Bild wirkt gekippt.
+     *
+     * @param amount Neigung -1 bis 1; am Bildrand verschiebt sie um bis zu sechs Pixel
+     */
     private void tilt(double amount) {
         if (Math.abs(amount) < .02) return;
         int[] px = frame.pixels();
@@ -597,6 +643,12 @@ public final class WorldRenderer {
         }
     }
 
+    /**
+     * Farbstimmung einer Sektion als Paar aus Schatten- und Lichtfarbe.
+     *
+     * @param sector Sektion des Raums; ab 3 gilt die Tiefsee-Stimmung
+     * @return neues Feld je Aufruf, das der Aufrufer verändern darf (Abgrund-Tönung)
+     */
     private static int[] grade(int sector) {
         return switch (sector) {
             case 0 -> new int[] {0xFF301808, 0xFFFFC890};
@@ -623,6 +675,16 @@ public final class WorldRenderer {
         }
     }
 
+    /**
+     * Füllt die Lichtkarte für das aktuelle Bild: Umgebung, Raumlichter, Fenster, Figur, Gegner,
+     * Anlagen, Geschosse, Gefahren, Strahlen, Beutekapsel und Effektlichter in dieser Folge. Die
+     * Lichtkarte summiert in {@code float}; die Folge ist deshalb Verhalten. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param room Raumbild mit Umgebungslicht, Lichtern und Fenstern
+     * @param camX linke Bildkante in Pixeln
+     * @param calm ruhige Darstellung; hält Flackern und Alarmlicht an
+     */
     private void lightScene(GameRun run, RoomArt room, int camX, boolean calm) {
         double ambient =
                 room.ambientLevel() + (run.phase() == GameRun.Phase.ROOM_CLEARED ? .06 : 0);
