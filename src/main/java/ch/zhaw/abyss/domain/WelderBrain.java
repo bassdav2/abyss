@@ -9,52 +9,53 @@ package ch.zhaw.abyss.domain;
  */
 final class WelderBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 150);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 150);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 180 && Math.abs(Steering.dy(e, run)) < 70;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 180 && Math.abs(Steering.dy(enemy, run)) < 70;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .6;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 215, e.y);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.FLOOR, enemy.x, enemy.y, enemy.x + enemy.facing * 215, enemy.y);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return 1.0;
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        run.emit(GameEvent.at(GameEvent.Type.FLAME, e.x + e.facing * 60, e.y - 50));
+    void strikeStart(Enemy enemy, GameRun run) {
+        run.emit(GameEvent.at(GameEvent.Type.FLAME, enemy.x + enemy.facing * 60, enemy.y - 50));
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        double left = e.facing > 0 ? e.x + 20 : e.x - 215;
-        var flame = new Bounds(left, e.y - 80, 195, 60);
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        double left = enemy.facing > 0 ? enemy.x + 20 : enemy.x - 215;
+        var flame = new Bounds(left, enemy.y - 80, 195, 60);
         if (flame.intersects(run.player.bounds())) {
-            if (run.combat.hurtPlayer(6 * run.enemyDamage(), e.x, e, false))
+            if (run.combat.hurtPlayer(6 * run.enemyDamage(), enemy.x, enemy, false))
                 run.player.statuses.ignite(2.5, 4 * run.enemyDamage());
         }
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .9;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 1.3;
     }
 }
