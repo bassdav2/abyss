@@ -4,8 +4,10 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet die Lebewesen der Tiefsee: den gelegentlich vorbeiziehenden Leviathan, Fischschwärme und
- * ferne Leuchtwesen.
+ * Zeichnet die Lebewesen der Tiefsee: den gelegentlich vorbeiziehenden Leviathan und die
+ * Fischschwärme.
+ *
+ * <p>Nicht zuständig für die fernen Leuchtwesen ({@link OceanGlowCreatures}).
  *
  * <p>Muster: Pure Fabrication (aus {@link Ocean} gelöst).
  */
@@ -126,11 +128,27 @@ final class OceanCreatures {
 
     private final int width, height;
 
+    /**
+     * Merkt sich die Bildmasse.
+     *
+     * @param width Bildbreite in Pixeln
+     * @param height Bildhöhe in Pixeln
+     */
     OceanCreatures(int width, int height) {
         this.width = width;
         this.height = height;
     }
 
+    /**
+     * Zeichnet den Leviathan, der alle {@value #LEVIATHAN_PERIOD_SECONDS} Sekunden von rechts nach
+     * links vorbeizieht, samt leuchtendem Auge.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param t Zeit in Sekunden, 0 bei ruhiger Darstellung
+     * @param calm ruhige Darstellung ohne Leviathan
+     * @param far ferne, dunkelste Farbe der Sektion als ARGB
+     */
     void drawLeviathan(Frame frame, Frame emissive, double t, boolean calm, int far) {
         // Leviathan zieht alle 45 Sekunden vorbei
         double cycle = t % LEVIATHAN_PERIOD_SECONDS;
@@ -185,6 +203,14 @@ final class OceanCreatures {
                 LEVIATHAN_EYE_GLINT_INTENSITY);
     }
 
+    /**
+     * Zeichnet die Fischschwärme, die mit eigener Parallaxe durchs Bild ziehen.
+     *
+     * @param frame Farbebene
+     * @param camX Kameraposition in Pixeln
+     * @param t Zeit in Sekunden, 0 bei ruhiger Darstellung
+     * @param far ferne, dunkelste Farbe der Sektion als ARGB
+     */
     void drawFishSchools(Frame frame, double camX, double t, int far) {
         // Fischschwarm
         for (int k = 0; k < SCHOOL_COUNT; k++) {
