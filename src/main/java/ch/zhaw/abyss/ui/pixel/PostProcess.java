@@ -8,8 +8,12 @@ import static ch.zhaw.abyss.ui.pixel.Frame.OPAQUE_ALPHA;
 import static ch.zhaw.abyss.ui.pixel.Frame.RED_SHIFT;
 
 /**
- * Nachbearbeitung des fertigen Pixelbilds: Bloom aus der Leuchtebene, Farbstimmung, Vignette,
- * chromatische Aberration und Bildblitze. Reine Pixelarithmetik ohne JavaFX.
+ * Bearbeitet ein fertiges Pixelbild nach: Bloom aus der Leuchtebene, Farbstimmung, Vignette,
+ * chromatische Aberration, Bildblitz und Wellenverzerrung. Reine Pixelarithmetik ohne JavaFX.
+ *
+ * <p>Nicht zuständig für Reihenfolge und Parameter der Schritte; die wählt der Aufrufer je Bild.
+ * Ein Exemplar gehört zu einer Bildgrösse und hält Arbeitspuffer, die vorberechnete Vignettenmaske
+ * und den Zwischenspeicher der Farbstimmung.
  */
 public final class PostProcess {
     /** Verkleinerungsfaktor des Bloom-Puffers je Achse. */
@@ -80,17 +84,34 @@ public final class PostProcess {
     /** Phasenzuwachs der Welle je Sekunde in Radiant. */
     private static final int RIPPLE_RADIANS_PER_SECOND = 9;
 
-    private final int width, height, bw, bh;
+    /** Breite und Höhe des Bildes, für das dieses Exemplar gebaut ist, in Pixeln. */
+    private final int width, height;
+
+    /** Breite und Höhe des Bloom-Puffers in Pufferpixeln. */
+    private final int bw, bh;
+
+    /** Bloom-Puffer und Zwischenpuffer des Weichzeichners, je {@code bw * bh} RGB-Werte. */
     private final int[] bloom, temp;
+
+    /** Vignettenstärke je Bildpixel, 0 (unberührt) bis 1 (voll abgedunkelt). */
     private final float[] vignette;
+
+    /** Farbtabellen der Farbstimmung je Kanal: Eingangswert 0 bis 255 zu Ausgangswert. */
     private final int[] lutR = new int[LUT_SIZE],
             lutG = new int[LUT_SIZE],
             lutB = new int[LUT_SIZE];
+
+    /**
+     * Schlüssel der zuletzt gebauten Farbtabellen; {@link Integer#MIN_VALUE} heisst «noch keine».
+     * Zwei Farbstimmungen mit gleichem Schlüssel teilen die Tabellen.
+     */
     private int gradeKey = Integer.MIN_VALUE;
 
     /**
-     * @param width Frame-Breite
-     * @param height Frame-Höhe
+     * Legt die Arbeitspuffer an und berechnet die Vignettenmaske für eine Bildgrösse.
+     *
+     * @param width Breite des Bildes in Pixeln
+     * @param height Höhe des Bildes in Pixeln
      */
     public PostProcess(int width, int height) {
         this.width = width;
@@ -115,11 +136,12 @@ public final class PostProcess {
     }
 
     /**
-     * Addiert einen weichen Schein um helle Leuchtpixel.
+     * Addiert einen weichen Schein um helle Leuchtpixel: verkleinern, zweimal waagrecht und
+     * senkrecht weichzeichnen, bilinear vergrössern und gesättigt addieren.
      *
-     * @param frame Ziel
-     * @param emissive Leuchtebene
-     * @param strength Stärke
+     * @param frame Ziel in der Grösse dieses Exemplars
+     * @param emissive Leuchtebene in derselben Grösse
+     * @param strength Faktor auf den Schein, üblich 0 bis 1
      */
     public void bloom(Frame frame, Frame emissive, double strength) {
         downsample(emissive);
@@ -133,7 +155,7 @@ public final class PostProcess {
     /**
      * Verkleinert die Leuchtebene blockweise gemittelt in den Bloom-Puffer.
      *
-     * @param emissive Leuchtebene in Frame-Auflösung
+     * @param emissive Leuchtebene in der Grösse dieses Exemplars
      */
     private void downsample(Frame emissive) {
         int[] e = emissive.pixels;
@@ -162,8 +184,8 @@ public final class PostProcess {
      * Vergrössert den weichgezeichneten Bloom-Puffer bilinear und addiert ihn gesättigt auf das
      * Bild.
      *
-     * @param frame Ziel
-     * @param strength Stärke
+     * @param frame Ziel in der Grösse dieses Exemplars
+     * @param strength Faktor auf den Schein, üblich 0 bis 1
      */
     private void composite(Frame frame, double strength) {
         int[] px = frame.pixels;
@@ -218,11 +240,31 @@ public final class PostProcess {
         }
     }
 
+    /**
+     * Interpoliert bilinear zwischen vier Kanalwerten; erst waagrecht oben und unten, dann
+     * senkrecht.
+     *
+     * @param a Wert oben links
+     * @param b Wert oben rechts
+     * @param c Wert unten links
+     * @param d Wert unten rechts
+     * @param tx waagrechter Anteil 0 bis 1
+     * @param ty senkrechter Anteil 0 bis 1
+     * @return interpolierter Kanalwert
+     */
     private static double lerp2(int a, int b, int c, int d, double tx, double ty) {
         double top = a + (b - a) * tx, bottom = c + (d - c) * tx;
         return top + (bottom - top) * ty;
     }
 
+    /**
+     * Zeichnet den Bloom-Puffer in einer Richtung weich; Pixel ausserhalb des Puffers fallen aus
+     * dem Mittel heraus.
+     *
+     * @param src Quellpuffer
+     * @param dst Zielpuffer
+     * @param horizontal {@code true} waagrecht, sonst senkrecht
+     */
     private void blur(int[] src, int[] dst, boolean horizontal) {
         for (int y = 0; y < bh; y++)
             for (int x = 0; x < bw; x++) {
@@ -243,13 +285,14 @@ public final class PostProcess {
 
     /**
      * Wendet eine Farbstimmung an: Schatten werden in Richtung {@code shadow}, Lichter in Richtung
-     * {@code highlight} verschoben, dazu leicht erhöhter Kontrast.
+     * {@code highlight} verschoben, dazu leicht erhöhter Kontrast. Die Farbtabellen werden nur neu
+     * gebaut, wenn sich der Schlüssel aus Farben und Stärke ändert.
      *
-     * @param frame Ziel
-     * @param shadow Farbe der Schatten
-     * @param highlight Farbe der Lichter
+     * @param frame Ziel in der Grösse dieses Exemplars
+     * @param shadow Farbe der Schatten als RGB
+     * @param highlight Farbe der Lichter als RGB
      * @param amount Stärke 0 bis 1
-     * @param top erste betroffene Zeile
+     * @param top erste betroffene Zeile; alle Aufrufer im Spiel übergeben 0
      */
     public void grade(Frame frame, int shadow, int highlight, double amount, int top) {
         int key =
@@ -281,6 +324,15 @@ public final class PostProcess {
         }
     }
 
+    /**
+     * Füllt die Farbtabelle eines Kanals: Kontrastkurve plus Tönung durch Schatten- und
+     * Lichterfarbe, gerundet und auf 0 bis 255 begrenzt.
+     *
+     * @param lut Ziel mit {@value #LUT_SIZE} Einträgen
+     * @param shadow Kanalwert der Schattenfarbe 0 bis 255
+     * @param highlight Kanalwert der Lichterfarbe 0 bis 255
+     * @param amount Stärke der Tönung 0 bis 1
+     */
     private static void buildLut(int[] lut, int shadow, int highlight, double amount) {
         for (int v = 0; v < LUT_SIZE; v++) {
             double t = v / CHANNEL_MAX_D;
@@ -298,10 +350,10 @@ public final class PostProcess {
     }
 
     /**
-     * Dunkelt die Bildränder ab, optional mit Farbe (etwa Rot bei niedriger Integrität).
+     * Dunkelt die Bildränder ab oder färbt sie ein, etwa Rot bei niedrigem Leben.
      *
-     * @param frame Ziel
-     * @param strength Stärke 0 bis 1
+     * @param frame Ziel in der Grösse dieses Exemplars
+     * @param strength Faktor auf die Vignettenmaske, üblich 0 bis 1
      * @param rgb Farbe am Rand
      */
     public void vignette(Frame frame, double strength, int rgb) {
@@ -321,10 +373,11 @@ public final class PostProcess {
     }
 
     /**
-     * Verschiebt Rot- und Blaukanal gegeneinander.
+     * Verschiebt Rot- und Blaukanal waagrecht gegeneinander; am Bildrand wird das Randpixel
+     * wiederholt.
      *
-     * @param frame Ziel
-     * @param offset Verschiebung in Pixeln
+     * @param frame Ziel in der Grösse dieses Exemplars
+     * @param offset Verschiebung je Kanal in Pixeln; bis 0 ohne Wirkung
      */
     public void aberration(Frame frame, int offset) {
         if (offset <= 0) return;
@@ -342,11 +395,12 @@ public final class PostProcess {
     }
 
     /**
-     * Mischt das ganze Bild mit einer Farbe.
+     * Mischt das ganze Bild mit einer Farbe. Läuft über alle Pixel des Ziels und taugt deshalb auch
+     * für Bilder anderer Grösse, etwa die Oberflächenebene.
      *
-     * @param frame Ziel
-     * @param rgb Farbe
-     * @param amount Anteil 0 bis 1
+     * @param frame Ziel beliebiger Grösse
+     * @param rgb Mischfarbe, Alpha wird ignoriert
+     * @param amount Anteil der Mischfarbe, über 1 wie 1; bis 0 ohne Wirkung
      */
     public void flash(Frame frame, int rgb, double amount) {
         if (amount <= 0) return;
@@ -356,11 +410,14 @@ public final class PostProcess {
     }
 
     /**
-     * Horizontale Wellenverzerrung, etwa bei Druckwellen oder Wassereinbruch.
+     * Verschiebt die Bildzeilen sinusförmig waagrecht, etwa bei Druckwellen oder Wassereinbruch.
      *
-     * @param frame Ziel
+     * <p>Im Spiel ohne Aufrufer; bleibt wegen der öffentlichen Signatur und weil das
+     * Golden-Master-Netz sie prüft.
+     *
+     * @param frame Ziel in der Grösse dieses Exemplars
      * @param time Zeit in Sekunden
-     * @param amplitude Amplitude in Pixeln
+     * @param amplitude grösste Verschiebung in Pixeln; unter einem halben Pixel ohne Wirkung
      */
     public void ripple(Frame frame, double time, double amplitude) {
         if (amplitude < MIN_RIPPLE_AMPLITUDE_PX) return;
