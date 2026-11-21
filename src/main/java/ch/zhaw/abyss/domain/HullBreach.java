@@ -29,38 +29,43 @@ final class HullBreach {
     private static final int DRAIN_SECONDS = 3;
 
     private final GameRun run;
-    private double breach, lastBreachSpawn;
+    private double elapsedSeconds, lastWaveAtSeconds;
 
     HullBreach(GameRun run) {
         this.run = run;
     }
 
     void enterRoom() {
-        breach = 0;
-        lastBreachSpawn = 0;
+        elapsedSeconds = 0;
+        lastWaveAtSeconds = 0;
     }
 
     /** Hüllenbruch: Gegner strömen im Takt nach, bis das Leck nach 40 Sekunden dicht ist. */
-    void update(double dt) {
-        double before = breach;
-        breach += dt;
-        if (breach >= DURATION_SECONDS) {
+    void update(double seconds) {
+        double before = elapsedSeconds;
+        elapsedSeconds += seconds;
+        if (elapsedSeconds >= DURATION_SECONDS) {
             seal();
             return;
         }
         long alive = run.enemies.stream().filter(Enemy::alive).count();
-        boolean tick =
+        boolean intervalPassed =
                 Math.floor(before / WAVE_INTERVAL_SECONDS)
-                        != Math.floor(breach / WAVE_INTERVAL_SECONDS);
-        if ((tick || alive == 0 && breach - lastBreachSpawn > EMPTY_ROOM_WAVE_DELAY_SECONDS)
+                        != Math.floor(elapsedSeconds / WAVE_INTERVAL_SECONDS);
+        if ((intervalPassed
+                        || alive == 0
+                                && elapsedSeconds - lastWaveAtSeconds
+                                        > EMPTY_ROOM_WAVE_DELAY_SECONDS)
                 && run.hordeRemaining() < PENDING_SWARM_LIMIT) sendNextWave();
     }
 
     private void seal() {
-        for (var e : run.enemies)
-            if (e.alive()) {
-                e.escaped = true;
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, NO_EVENT_AMOUNT, "FLEE"));
+        for (var enemy : run.enemies)
+            if (enemy.alive()) {
+                enemy.escaped = true;
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.MACHINE, enemy.x, enemy.y, NO_EVENT_AMOUNT, "FLEE"));
             }
         run.emit(
                 new GameEvent(
@@ -74,7 +79,7 @@ final class HullBreach {
 
     private void sendNextWave() {
         run.waves.advanceWrapping();
-        lastBreachSpawn = breach;
+        lastWaveAtSeconds = elapsedSeconds;
         run.emit(
                 new GameEvent(
                         GameEvent.Type.REINFORCEMENTS,
@@ -91,7 +96,7 @@ final class HullBreach {
     double remaining() {
         return run.room().condition() == RoomCondition.BREACH
                         && run.phase() == GameRun.Phase.RUNNING
-                ? Math.max(0, DURATION_SECONDS - breach)
+                ? Math.max(0, DURATION_SECONDS - elapsedSeconds)
                 : 0;
     }
 
@@ -101,7 +106,7 @@ final class HullBreach {
     double level() {
         if (run.room().condition() != RoomCondition.BREACH) return 0;
         return run.phase() == GameRun.Phase.RUNNING
-                ? Math.min(1, breach / DURATION_SECONDS)
+                ? Math.min(1, elapsedSeconds / DURATION_SECONDS)
                 : Math.max(0, 1 - run.clearTime / DRAIN_SECONDS);
     }
 }
