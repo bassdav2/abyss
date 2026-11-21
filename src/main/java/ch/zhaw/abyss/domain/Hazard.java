@@ -57,17 +57,20 @@ public final class Hazard {
                 new Rhythm() {
                     @Override
                     boolean warning(Hazard h) {
-                        return h.time >= 0 && h.time % 6.5 < 1.15;
+                        return h.time >= 0
+                                && h.time % PULSE_PERIOD_SECONDS < PULSE_WARNING_UNTIL_SECONDS;
                     }
 
                     @Override
                     boolean active(Hazard h) {
-                        return h.time >= 0 && h.time % 6.5 >= 1.15 && h.time % 6.5 < 2.6;
+                        return h.time >= 0
+                                && h.time % PULSE_PERIOD_SECONDS >= PULSE_WARNING_UNTIL_SECONDS
+                                && h.time % PULSE_PERIOD_SECONDS < PULSE_ACTIVE_UNTIL_SECONDS;
                     }
 
                     @Override
                     double phase(Hazard h) {
-                        return Math.max(0, h.time % 6.5);
+                        return Math.max(0, h.time % PULSE_PERIOD_SECONDS);
                     }
                 };
 
@@ -95,7 +98,7 @@ public final class Hazard {
 
                     @Override
                     boolean active(Hazard h) {
-                        return h.time >= 0 && h.time < .3;
+                        return h.time >= 0 && h.time < IMPACT_ACTIVE_SECONDS;
                     }
                 };
 
@@ -109,6 +112,29 @@ public final class Hazard {
             return h.time;
         }
     }
+
+    /** Taktlänge pulsierender Gefahren in Sekunden. */
+    private static final double PULSE_PERIOD_SECONDS = 6.5;
+
+    /**
+     * Ende der Warnung im Takt einer pulsierenden Gefahr in Sekunden, zugleich Beginn der Wirkung.
+     */
+    private static final double PULSE_WARNING_UNTIL_SECONDS = 1.15;
+
+    /** Ende der Wirkung im Takt einer pulsierenden Gefahr in Sekunden. */
+    private static final double PULSE_ACTIVE_UNTIL_SECONDS = 2.6;
+
+    /** Wirkdauer eines Einschlags ab Startzeit 0 in Sekunden. */
+    private static final double IMPACT_ACTIVE_SECONDS = .3;
+
+    /** Breite einer dauerhaften Gefahr in Welteinheiten. */
+    private static final int PERIODIC_WIDTH = 120;
+
+    /** Startzeit einer dauerhaften Gefahr in Sekunden; der erste Takt beginnt 3 Sekunden später. */
+    private static final int PERIODIC_START_SECONDS = -3;
+
+    /** Startzeit einer liegenden Gefahr ohne Verzögerung in Sekunden. */
+    private static final int NO_DELAY_START_SECONDS = 0;
 
     private final double x, width;
     private final Kind kind;
@@ -138,7 +164,8 @@ public final class Hazard {
      * @return Gefahr
      */
     static Hazard periodic(double x, Kind kind) {
-        return new Hazard(x, 120, kind, -3, Double.POSITIVE_INFINITY);
+        return new Hazard(
+                x, PERIODIC_WIDTH, kind, PERIODIC_START_SECONDS, Double.POSITIVE_INFINITY);
     }
 
     /**
@@ -172,7 +199,7 @@ public final class Hazard {
      * @return liegende Gefahr
      */
     static Hazard lingering(double x, double width, Kind kind, double life) {
-        return new Hazard(x, width, kind, 0, life);
+        return new Hazard(x, width, kind, NO_DELAY_START_SECONDS, life);
     }
 
     void update(double dt) {
