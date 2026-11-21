@@ -57,10 +57,8 @@ final class EventEffects {
 
     /** Trägt für jede Ereignisart ihre Reaktion ein; Arten ohne Rückmeldung ausdrücklich leer. */
     private void registerReactions() {
+        new KillFeedback(fx, camera, hud, feel, budget).register(reactions);
         new HitFeedback(fx, camera, feel, budget).register(reactions);
-        reactions.put(GameEvent.Type.ENEMY_DOWN, this::enemyDown);
-        reactions.put(GameEvent.Type.ELITE_DOWN, this::enemyDown);
-        reactions.put(GameEvent.Type.BOSS_DOWN, this::bossDown);
         reactions.put(GameEvent.Type.DASH, this::dash);
         reactions.put(GameEvent.Type.JUMP, this::jump);
         reactions.put(GameEvent.Type.AIR_JUMP, this::airJump);
@@ -108,91 +106,6 @@ final class EventEffects {
         reactions.put(GameEvent.Type.EVOLUTION, this::evolution);
         reactions.put(GameEvent.Type.SWING, EventReaction.NONE);
         reactions.put(GameEvent.Type.TELEGRAPH, EventReaction.NONE);
-    }
-
-    private void enemyDown(EventContext context) {
-        GameEvent e = context.event();
-        double x = context.x(), y = context.y();
-        double shake = context.shake();
-        var down = kind(e.amount());
-        if (down.swarm() || down == EnemyKind.EGG) {
-            swarmDown(context, down);
-            return;
-        }
-        var kind = down;
-        boolean organic =
-                kind == EnemyKind.JELLY
-                        || kind == EnemyKind.EEL
-                        || kind == EnemyKind.BROOD
-                        || kind == EnemyKind.HIVE
-                        || kind == EnemyKind.EMPRESS;
-        if (organic) {
-            fx.burst(
-                    Effects.Kind.GOO,
-                    x,
-                    y,
-                    22,
-                    150,
-                    -Math.PI / 2,
-                    2.6,
-                    kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
-            fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
-        } else {
-            fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
-            fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
-            fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, 0xFF3A3434);
-            fx.explosion(x, y, e.type() == GameEvent.Type.ELITE_DOWN ? 18 : 9, false);
-        }
-        camera.shake((e.type() == GameEvent.Type.ELITE_DOWN ? .3 : .12) * shake);
-        feel.hitStop = Math.max(feel.hitStop, .05);
-        if (e.type() == GameEvent.Type.ELITE_DOWN)
-            hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
-    }
-
-    /** Schwarmgegner und Eier zerplatzen klein; ab dem Budget je Bild gar nicht mehr. */
-    private void swarmDown(EventContext context, EnemyKind down) {
-        double x = context.x(), y = context.y();
-        double shake = context.shake();
-        // Schwarmgegner zerplatzen klein, damit hundert Abschüsse lesbar bleiben
-        if (budget.countSwarmDown() > 40) return;
-        int color =
-                switch (down) {
-                    case GLOWFISH -> Pal.VIOLET_4;
-                    case PRISM -> Pal.prism(feel.time + x * .02);
-                    case SPITTER -> Pal.GREEN_4;
-                    case LANCER -> Pal.TEAL_5;
-                    case CRAB -> Pal.STEEL_5;
-                    case FUSE -> Pal.RUST_6;
-                    default -> Pal.RUST_4;
-                };
-        fx.burst(
-                Effects.Kind.DEBRIS,
-                x,
-                y,
-                budget.swarmDowns() <= 12 ? 6 : 3,
-                120,
-                -Math.PI / 2,
-                2.6,
-                color);
-        if (budget.swarmDowns() <= 6) fx.explosion(x, y, 5, false);
-        if (budget.swarmDowns() <= 3) camera.shake(.04 * shake);
-    }
-
-    private void bossDown(EventContext context) {
-        GameEvent e = context.event();
-        double x = context.x(), y = context.y();
-        var r = context.random();
-        for (int i = 0; i < 6; i++)
-            fx.explosion(x + r.nextInt(50) - 25, y + r.nextInt(40) - 20, 14 + r.nextInt(16), false);
-        if ((int) e.amount() == EnemyKind.EMPRESS.ordinal())
-            for (int i = 0; i < 12; i++)
-                fx.ring(x, y, 3, 40 + i * 18, .6 + i * .08, Pal.prism(i / 12.0));
-        fx.burst(Effects.Kind.DEBRIS, x, y, 40, 220, -Math.PI / 2, 3, Pal.STEEL_4);
-        camera.shake(1.0 * context.shake());
-        feel.slowMotion = 1.4;
-        feel.flash = .8;
-        feel.flashColor = Pal.WHITE;
-        hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, 3);
     }
 
     private void dash(EventContext context) {
@@ -693,11 +606,6 @@ final class EventEffects {
         feel.flashColor = Pal.MYTHIC;
         camera.shake(.4 * context.shake());
         hud.banner("EVOLUTION", e.text().toUpperCase(), Pal.MYTHIC, 2.8);
-    }
-
-    private static EnemyKind kind(double ordinal) {
-        var kinds = EnemyKind.values();
-        return kinds[(int) Math.max(0, Math.min(kinds.length - 1, ordinal))];
     }
 
     private static String bossSubtitle(String name) {
