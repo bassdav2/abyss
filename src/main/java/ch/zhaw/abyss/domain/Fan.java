@@ -14,6 +14,14 @@ final class Fan implements FixtureMechanism {
     /** Schub des Windes auf eine Figur ohne Flug in Welteinheiten pro Sekunde. */
     private static final int WALKER_PUSH_SPEED = 240;
 
+    /**
+     * Schiebt jede Figur in der Wirkzone, solange der Wind wirkt; fliegende Figuren schwächer.
+     *
+     * @param m Turbinenwind
+     * @param a Figur oder Gegner
+     * @param push bisherige Summe des Schubs in Welteinheiten pro Sekunde
+     * @return neue Summe in Welteinheiten pro Sekunde
+     */
     @Override
     public double push(Fixture m, Actor a, double push) {
         if (m.active() && m.covers(a.x))
@@ -21,6 +29,9 @@ final class Fan implements FixtureMechanism {
         return push;
     }
 
+    /**
+     * @return immer {@code true}: der Wind ruht nach dem Sichern
+     */
     @Override
     public boolean restsAfterClear() {
         return true;
