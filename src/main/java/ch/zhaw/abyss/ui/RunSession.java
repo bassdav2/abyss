@@ -18,6 +18,15 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
  */
 final class RunSession {
+    /** Wartezeit nach einem Sieg bis zum Ergebnis, in Sekunden. */
+    private static final double VICTORY_OUTCOME_DELAY_SECONDS = 2.2;
+
+    /** Wartezeit nach einer Niederlage bis zum Ergebnis, in Sekunden. */
+    private static final double DEFEAT_OUTCOME_DELAY_SECONDS = 1.6;
+
+    /** Anzeigedauer des Banners eines neuen Durchlaufs, in Sekunden. */
+    private static final double CYCLE_BANNER_SECONDS = 2.5;
+
     private final GameWindow window;
     private final GameService service;
     private final WorldRenderer renderer;
@@ -66,7 +75,10 @@ final class RunSession {
         }
         if (run.phase() == GameRun.Phase.DEFEAT || run.phase() == GameRun.Phase.VICTORY) {
             outcomeDelay += dt;
-            if (outcomeDelay > (run.phase() == GameRun.Phase.VICTORY ? 2.2 : 1.6)) outcome();
+            if (outcomeDelay
+                    > (run.phase() == GameRun.Phase.VICTORY
+                            ? VICTORY_OUTCOME_DELAY_SECONDS
+                            : DEFEAT_OUTCOME_DELAY_SECONDS)) outcome();
         }
     }
 
@@ -177,7 +189,7 @@ final class RunSession {
                             "DURCHLAUF " + (run.cycle() + 1),
                             "Das Boot taucht tiefer",
                             Pal.RUST_6,
-                            2.5);
+                            CYCLE_BANNER_SECONDS);
             window.play();
         }
     }
