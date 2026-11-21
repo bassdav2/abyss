@@ -17,6 +17,48 @@ import java.util.Map;
  * frei kombinierbar, weil jede Kombination beim Start neu gemalt wird.
  */
 public final class DiverArt {
+    /** Anzugfarbe «Signalgelb». */
+    private static final int SUIT_SIGNAL_YELLOW = 0xFFE0A526;
+
+    /** Anzugfarbe «Tieforange». */
+    private static final int SUIT_DEEP_ORANGE = 0xFFE06A2A;
+
+    /** Anzugfarbe «Rettungsrot». */
+    private static final int SUIT_RESCUE_RED = 0xFFB8322E;
+
+    /** Anzugfarbe «Lagunentürkis». */
+    private static final int SUIT_LAGOON_TURQUOISE = 0xFF2E9C94;
+
+    /** Anzugfarbe «Marineblau». */
+    private static final int SUIT_NAVY_BLUE = 0xFF2F4F8C;
+
+    /** Anzugfarbe «Seetangoliv». */
+    private static final int SUIT_KELP_OLIVE = 0xFF5E7A34;
+
+    /** Anzugfarbe «Polarweiss». */
+    private static final int SUIT_POLAR_WHITE = 0xFFD8D2C2;
+
+    /** Anzugfarbe «Tintenviolett». */
+    private static final int SUIT_INK_VIOLET = 0xFF43345E;
+
+    /** Visierfarbe «Cyan». */
+    private static final int VISOR_CYAN = 0xFF7FF5E6;
+
+    /** Visierfarbe «Bernstein». */
+    private static final int VISOR_AMBER = 0xFFFFC857;
+
+    /** Visierfarbe «Algengrün». */
+    private static final int VISOR_ALGAE_GREEN = 0xFF9CFF6E;
+
+    /** Visierfarbe «Alarmrot». */
+    private static final int VISOR_ALARM_RED = 0xFFFF5E57;
+
+    /** Visierfarbe «Violett». */
+    private static final int VISOR_VIOLET = 0xFFD18CFF;
+
+    /** Visierfarbe «Weiss». */
+    private static final int VISOR_WHITE = 0xFFF4F7FF;
+
     /** Kantenlänge eines Einzelbilds. */
     public static final int SIZE = 48;
 
@@ -25,14 +67,14 @@ public final class DiverArt {
 
     /** Anzugfarben der Garderobe. */
     public static final int[] SUITS = {
-        0xFFE0A526,
-        0xFFE06A2A,
-        0xFFB8322E,
-        0xFF2E9C94,
-        0xFF2F4F8C,
-        0xFF5E7A34,
-        0xFFD8D2C2,
-        0xFF43345E
+        SUIT_SIGNAL_YELLOW,
+        SUIT_DEEP_ORANGE,
+        SUIT_RESCUE_RED,
+        SUIT_LAGOON_TURQUOISE,
+        SUIT_NAVY_BLUE,
+        SUIT_KELP_OLIVE,
+        SUIT_POLAR_WHITE,
+        SUIT_INK_VIOLET
     };
 
     /** Namen der Anzugfarben. */
@@ -49,7 +91,7 @@ public final class DiverArt {
 
     /** Visierfarben. */
     public static final int[] VISORS = {
-        0xFF7FF5E6, 0xFFFFC857, 0xFF9CFF6E, 0xFFFF5E57, 0xFFD18CFF, 0xFFF4F7FF
+        VISOR_CYAN, VISOR_AMBER, VISOR_ALGAE_GREEN, VISOR_ALARM_RED, VISOR_VIOLET, VISOR_WHITE
     };
 
     /** Namen der Visierfarben. */
