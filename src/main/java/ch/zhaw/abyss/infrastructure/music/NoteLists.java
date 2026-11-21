@@ -15,7 +15,14 @@ final class NoteLists {
 
     private NoteLists() {}
 
-    /** Wiederholt ein Muster bis zur Stücklänge. */
+    /**
+     * Wiederholt ein Muster bis zur Stücklänge; Noten ab dem Stückende entfallen.
+     *
+     * @param pattern Noten eines Musters, Schläge ab Musterbeginn
+     * @param patternBeats Musterlänge in Schlägen, grösser als 0
+     * @param totalBeats Stücklänge in Schlägen
+     * @return verschobene Kopien der Noten, Durchgang für Durchgang in Musterfolge
+     */
     static List<Note> repeat(List<Note> pattern, double patternBeats, double totalBeats) {
         var notes = new ArrayList<Note>();
         for (double offset = 0; offset < totalBeats - BEAT_TOLERANCE; offset += patternBeats)
@@ -25,7 +32,14 @@ final class NoteLists {
         return notes;
     }
 
-    /** Behält nur Noten in den angegebenen Takten, zum Beispiel {@code "9-16,25-32"} (ab 1). */
+    /**
+     * Behält nur Noten, die in den angegebenen Takten beginnen.
+     *
+     * @param notes Noten, Schläge ab Stückbeginn
+     * @param bars Taktbereiche wie {@code "9-16,25-32"} oder einzelne Takte, gezählt ab 1
+     * @param barBeats Taktlänge in Schlägen
+     * @return behaltene Noten in ihrer bisherigen Folge
+     */
     static List<Note> inBars(List<Note> notes, String bars, double barBeats) {
         var ranges = new ArrayList<int[]>();
         for (String range : bars.split(",")) {
