@@ -9,6 +9,9 @@ import java.util.Random;
  * Tiefsee hinter den Bullaugen: Farbverlauf mit Raster, Lichtschächte, Felsnadeln, Tang,
  * Meeresschnee, Fischschwärme, ferne Leuchtwesen und gelegentlich ein vorbeiziehender Leviathan.
  * Alles mit eigener Parallaxe, damit das Boot sich zu bewegen scheint.
+ *
+ * <p>Muster: Information Expert (hält Farbverlauf, Meeresschnee, Felsprofil und Zeit), Mitspieler
+ * {@link OceanScenery}, {@link OceanCreatures} und {@link OceanGlowCreatures}.
  */
 public final class Ocean {
     /** Saat des Zufallsstroms für Meeresschnee und Felsprofil; Wert nie ändern. */
@@ -101,6 +104,7 @@ public final class Ocean {
     /** Stufe {@link #GRADIENT_MID_STEP} als Gleitkommazahl. */
     private static final double GRADIENT_MID_STEP_D = GRADIENT_MID_STEP;
 
+    /** Drei Farben je Sektion für den Verlauf: oben, Mitte und unten (die ferne), als ARGB. */
     private static final int[][] SECTOR_COLORS = {
         {0xFF12303A, 0xFF0A1C26, 0xFF040B12},
         {0xFF0E3432, 0xFF08201F, 0xFF030C0C},
@@ -122,8 +126,11 @@ public final class Ocean {
     private double time;
 
     /**
-     * @param width Bildbreite
-     * @param height Bildhöhe
+     * Baut das Meer für eine Bildgrösse. Zieht aus einer {@code Random(DECOR_SEED)} zuerst je
+     * Flocke x, y und Tempo, danach je Spalte das Felsprofil.
+     *
+     * @param width Bildbreite in Pixeln
+     * @param height Bildhöhe in Pixeln
      */
     public Ocean(int width, int height) {
         this.width = width;
@@ -158,7 +165,9 @@ public final class Ocean {
     }
 
     /**
-     * @param dt Sekunden
+     * Lässt die Zeit des Meeres weiterlaufen.
+     *
+     * @param dt Schrittweite in Sekunden
      */
     public void update(double dt) {
         time += dt;
@@ -169,7 +178,7 @@ public final class Ocean {
      *
      * @param frame Farbebene
      * @param emissive Leuchtebene
-     * @param camX Kameraposition für die Parallaxe
+     * @param camX Kameraposition für die Parallaxe in Pixeln
      * @param sector Sektor für die Farbstimmung
      * @param calm ruhige Darstellung ohne bewegte Elemente
      */
@@ -187,6 +196,13 @@ public final class Ocean {
         drawMarineSnow(frame, camX, t);
     }
 
+    /**
+     * Zeichnet das ferne Felsprofil spaltenweise vom Grund aus.
+     *
+     * @param frame Farbebene
+     * @param camX Kameraposition in Pixeln
+     * @param far ferne, dunkelste Farbe der Sektion als ARGB
+     */
     private void drawRockNeedles(Frame frame, double camX, int far) {
         // Ferne Felsnadeln
         int rockColor = Pal.mix(far, BLACK, ROCK_DARKEN_SHARE);
@@ -198,6 +214,13 @@ public final class Ocean {
         }
     }
 
+    /**
+     * Zeichnet den Meeresschnee, der nach hinten treibt und langsam sinkt; schnelle Flocken hell.
+     *
+     * @param frame Farbebene
+     * @param camX Kameraposition in Pixeln
+     * @param t Zeit in Sekunden, 0 bei ruhiger Darstellung
+     */
     private void drawMarineSnow(Frame frame, double camX, double t) {
         // Meeresschnee driftet nach hinten
         for (int i = 0; i < snowX.length; i++) {
@@ -218,6 +241,11 @@ public final class Ocean {
         }
     }
 
+    /**
+     * Berechnet den gerasterten Farbverlauf einer Sektion neu und merkt sich die Sektion.
+     *
+     * @param sector Sektion für die Farbstimmung, ausserhalb 0 bis 3 auf den Rand begrenzt
+     */
     private void buildGradient(int sector) {
         this.sector = sector;
         int[] c = SECTOR_COLORS[Math.max(0, Math.min(LAST_SECTOR, sector))];
