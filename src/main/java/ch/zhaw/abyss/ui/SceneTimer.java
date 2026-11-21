@@ -6,8 +6,11 @@ package ch.zhaw.abyss.ui;
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
  */
 final class SceneTimer {
+    /** Sekundenwert, solange die Szene nicht läuft. */
+    private static final int NOT_PLAYING_SECONDS = -1;
+
     // Sekunden in der Szene; negativ, solange sie nicht läuft.
-    private double seconds = -1;
+    private double seconds = NOT_PLAYING_SECONDS;
 
     boolean playing() {
         return seconds >= 0;
@@ -22,7 +25,7 @@ final class SceneTimer {
     }
 
     void stop() {
-        seconds = -1;
+        seconds = NOT_PLAYING_SECONDS;
     }
 
     void advance(double dt) {
