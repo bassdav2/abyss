@@ -121,6 +121,10 @@ public final class Pal {
                 b = q;
             }
         }
+        return pack(r, g, b);
+    }
+
+    private static int pack(double r, double g, double b) {
         return 0xFF000000
                 | (int) Math.round(r * 255) << 16
                 | (int) Math.round(g * 255) << 8
