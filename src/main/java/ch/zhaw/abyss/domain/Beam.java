@@ -4,20 +4,24 @@ package ch.zhaw.abyss.domain;
  * Ein Lichtstrahl als Strecke, etwa der Sonnentanz der Prismenkaiserin. Die Domäne legt Lage und
  * Zustand fest; Treffer prüft die Bossstrategie, die Darstellung zeichnet ihn.
  *
- * @param x1 Ursprung x
- * @param y1 Ursprung y
- * @param x2 Ende x
- * @param y2 Ende y
- * @param width Breite der Trefferzone
+ * @param x1 Ursprung x in Welteinheiten
+ * @param y1 Ursprung y in Welteinheiten
+ * @param x2 Ende x in Welteinheiten
+ * @param y2 Ende y in Welteinheiten
+ * @param width Breite der Trefferzone in Welteinheiten
  * @param live {@code false} während der Vorwarnung, {@code true} sobald er schadet
  * @param hue Farbton 0 bis 1
  */
 public record Beam(
         double x1, double y1, double x2, double y2, double width, boolean live, double hue) {
     /**
-     * @param px Punkt x
-     * @param py Punkt y
-     * @param radius Radius um den Punkt
+     * Prüft, ob ein Kreis den Strahl berührt: Der Abstand des Mittelpunkts zur Strecke ist
+     * höchstens Radius plus halbe Strahlbreite. Ein Strahl der Länge 0 wirkt wie ein Punkt am
+     * Ursprung.
+     *
+     * @param px Mittelpunkt x in Welteinheiten
+     * @param py Mittelpunkt y in Welteinheiten
+     * @param radius Radius um den Punkt in Welteinheiten
      * @return {@code true}, wenn der Kreis den Strahl berührt
      */
     public boolean touches(double px, double py, double radius) {
