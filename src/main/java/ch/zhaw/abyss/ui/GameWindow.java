@@ -32,6 +32,24 @@ import java.util.Map;
  * GameRun#interaction()}) und ruft dann Anwendungsfälle auf.
  */
 public final class GameWindow implements AutoCloseable, Navigator {
+    /** Startbreite des Fensters in Bildschirmpixeln. */
+    private static final int START_WIDTH_SCREEN_PX = 1280;
+
+    /** Starthöhe des Fensters in Bildschirmpixeln. */
+    private static final int START_HEIGHT_SCREEN_PX = 720;
+
+    /** Kleinste Fensterbreite in Bildschirmpixeln. */
+    private static final int MIN_WIDTH_SCREEN_PX = 960;
+
+    /** Kleinste Fensterhöhe in Bildschirmpixeln. */
+    private static final int MIN_HEIGHT_SCREEN_PX = 560;
+
+    /** Dämpfung der Musik unter Pause, Ausrüstung, Bootskarte und Menüs aus der Pause (0 bis 1). */
+    private static final double PAUSE_MUSIC_DAMPING_SHARE = .72;
+
+    /** Dämpfung der Musik unter den Auswahlbildschirmen des Tauchgangs (0 bis 1). */
+    private static final double CHOICE_MUSIC_DAMPING_SHARE = .45;
+
     enum Screen {
         TITLE,
         LOADOUT,
@@ -57,7 +75,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final PixelFont font = PixelFont.load();
     private final SpriteBank bank = new SpriteBank();
     private final WorldRenderer renderer = new WorldRenderer(font, bank);
-    private final Canvas canvas = new Canvas(1280, 720);
+    private final Canvas canvas = new Canvas(START_WIDTH_SCREEN_PX, START_HEIGHT_SCREEN_PX);
     private final PixelView view = new PixelView(canvas, WorldRenderer.UW, WorldRenderer.UH);
     private final Gui gui = new Gui(font);
     private final InputController input = new InputController();
@@ -90,15 +108,20 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.runScreens = new RunScreens(this);
         gui.onConfirm(() -> audio.play("click"));
         var root = new StackPane(canvas);
-        root.setStyle("-fx-background-color: #020409;");
+        root.setStyle("-fx-background-color: " + PixelView.BACKDROP_CSS_COLOR + ";");
         canvas.widthProperty().bind(root.widthProperty());
         canvas.heightProperty().bind(root.heightProperty());
         canvas.setManaged(false);
-        scene = new Scene(root, 1280, 720, Color.web("#020409"));
+        scene =
+                new Scene(
+                        root,
+                        START_WIDTH_SCREEN_PX,
+                        START_HEIGHT_SCREEN_PX,
+                        Color.web(PixelView.BACKDROP_CSS_COLOR));
         stage.setScene(scene);
         stage.setTitle("ABYSS · Vom Heck bis zur Brücke");
-        stage.setMinWidth(960);
-        stage.setMinHeight(560);
+        stage.setMinWidth(MIN_WIDTH_SCREEN_PX);
+        stage.setMinHeight(MIN_HEIGHT_SCREEN_PX);
         stage.setFullScreenExitHint("");
         controls = new WindowControls(stage, scene, canvas);
         controls.onFocusLost(
@@ -158,9 +181,9 @@ public final class GameWindow implements AutoCloseable, Navigator {
     /** Wie stark die Musik unter einem Bordsystem-Bildschirm gedämpft klingt. */
     double overlay() {
         return switch (screen) {
-            case PAUSE, INVENTORY, MAP -> .72;
-            case SETTINGS, HELP -> inGameModal ? .72 : 0;
-            case LEVEL_UP, REWARD, SHRINE, ROUTE -> .45;
+            case PAUSE, INVENTORY, MAP -> PAUSE_MUSIC_DAMPING_SHARE;
+            case SETTINGS, HELP -> inGameModal ? PAUSE_MUSIC_DAMPING_SHARE : 0;
+            case LEVEL_UP, REWARD, SHRINE, ROUTE -> CHOICE_MUSIC_DAMPING_SHARE;
             default -> 0;
         };
     }
