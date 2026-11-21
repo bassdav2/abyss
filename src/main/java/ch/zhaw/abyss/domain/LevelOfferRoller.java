@@ -37,52 +37,53 @@ final class LevelOfferRoller {
     }
 
     List<Offer> roll() {
-        var p = run.player;
-        int count = BASE_OFFER_COUNT + p.meta.choices() + p.stacks(Item.COMPASS);
+        var player = run.player;
+        int count = BASE_OFFER_COUNT + player.meta.choices() + player.stacks(Item.COMPASS);
         var minimum =
-                (p.level - p.pendingLevelUps + 1) % RARE_LEVEL_INTERVAL == 0
+                (player.level - player.pendingLevelUps + 1) % RARE_LEVEL_INTERVAL == 0
                         ? Rarity.RARE
                         : Rarity.COMMON;
-        var result = new ArrayList<Offer>();
-        addItems(result, count, minimum);
-        swapInLimitBreak(result);
-        addWeaponUpgrade(result, count);
-        fillUp(result, count);
-        return List.copyOf(result);
+        var offers = new ArrayList<Offer>();
+        addItems(offers, count, minimum);
+        swapInLimitBreak(offers);
+        addWeaponUpgrade(offers, count);
+        fillUp(offers, count);
+        return List.copyOf(offers);
     }
 
-    private void addItems(ArrayList<Offer> result, int count, Rarity minimum) {
+    private void addItems(ArrayList<Offer> offers, int count, Rarity minimum) {
         // Eine mögliche Entfesselung liegt immer obenauf.
         var evolution = run.rewards.evolution();
-        if (evolution != null) result.add(Offer.item(evolution, NO_PRICE));
-        for (var item : run.rewards.rollItems(count - result.size(), minimum))
-            result.add(Offer.item(item, NO_PRICE));
+        if (evolution != null) offers.add(Offer.item(evolution, NO_PRICE));
+        for (var item : run.rewards.rollItems(count - offers.size(), minimum))
+            offers.add(Offer.item(item, NO_PRICE));
     }
 
-    private void swapInLimitBreak(ArrayList<Offer> result) {
-        if (run.rewards.limitBreakDue() && result.size() >= LIMIT_BREAK_MIN_OFFER_COUNT) {
-            result.removeLast();
-            result.add(Offer.item(Item.LIMIT_BREAK, NO_PRICE));
+    private void swapInLimitBreak(ArrayList<Offer> offers) {
+        if (run.rewards.limitBreakDue() && offers.size() >= LIMIT_BREAK_MIN_OFFER_COUNT) {
+            offers.removeLast();
+            offers.add(Offer.item(Item.LIMIT_BREAK, NO_PRICE));
         }
     }
 
-    private void addWeaponUpgrade(ArrayList<Offer> result, int count) {
-        var p = run.player;
-        if (p.weaponLevel < Weapon.MAX_LEVEL && run.rng.nextInt(WEAPON_UPGRADE_ROLL_BOUND) == 0) {
-            if (result.size() >= count) result.removeLast();
-            result.add(Offer.service(Offer.Type.WEAPON_UPGRADE, NO_PRICE));
+    private void addWeaponUpgrade(ArrayList<Offer> offers, int count) {
+        var player = run.player;
+        if (player.weaponLevel < Weapon.MAX_LEVEL
+                && run.rng.nextInt(WEAPON_UPGRADE_ROLL_BOUND) == 0) {
+            if (offers.size() >= count) offers.removeLast();
+            offers.add(Offer.service(Offer.Type.WEAPON_UPGRADE, NO_PRICE));
         }
     }
 
-    private void fillUp(ArrayList<Offer> result, int count) {
-        var p = run.player;
+    private void fillUp(ArrayList<Offer> offers, int count) {
+        var player = run.player;
         // Ist der Build ausgereizt, bleiben Grenzbrecher und der unbegrenzte Überladungskern.
-        if (result.size() < Math.min(FILL_UP_BELOW_COUNT, count)
-                && result.stream().noneMatch(o -> o.item() == Item.LIMIT_BREAK)
-                && p.stacks(Item.LIMIT_BREAK) < Item.LIMIT_BREAK.maxStacks())
-            result.add(Offer.item(Item.LIMIT_BREAK, NO_PRICE));
-        if (result.size() < Math.min(FILL_UP_BELOW_COUNT, count))
-            result.add(Offer.item(Item.OVERCHARGE, NO_PRICE));
-        if (result.isEmpty()) result.add(Offer.service(Offer.Type.HEAL, NO_PRICE));
+        if (offers.size() < Math.min(FILL_UP_BELOW_COUNT, count)
+                && offers.stream().noneMatch(offer -> offer.item() == Item.LIMIT_BREAK)
+                && player.stacks(Item.LIMIT_BREAK) < Item.LIMIT_BREAK.maxStacks())
+            offers.add(Offer.item(Item.LIMIT_BREAK, NO_PRICE));
+        if (offers.size() < Math.min(FILL_UP_BELOW_COUNT, count))
+            offers.add(Offer.item(Item.OVERCHARGE, NO_PRICE));
+        if (offers.isEmpty()) offers.add(Offer.service(Offer.Type.HEAL, NO_PRICE));
     }
 }
