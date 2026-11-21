@@ -26,14 +26,32 @@ final class DiverLimbs {
     /** Helligkeit des Glanzpunkts auf dem Stiefel, Faktor auf die Stiefelfarbe. */
     private static final double BOOT_GLINT_SHADE_FACTOR = 1.6;
 
+    /** Leinwand des Einzelbilds, geteilt mit {@link DiverFigure}. */
     private final Painter p;
+
+    /** Schwere Statur: Arme eine Pixelbreite dicker. */
     private final boolean heavy;
 
+    /**
+     * Legt den Maler der Gliedmassen für ein Einzelbild an.
+     *
+     * @param p Leinwand des Einzelbilds
+     * @param heavy schwere Statur des Kolosses
+     */
     DiverLimbs(Painter p, boolean heavy) {
         this.p = p;
         this.heavy = heavy;
     }
 
+    /**
+     * Malt ein Bein von der Hüfte zum Fuss mit gebeugtem Knie und Taucherstiefel.
+     *
+     * @param limb Hüfte bis Sohlenmitte in Pixeln
+     * @param width Breite des Oberschenkels in Pixeln; der Unterschenkel ist ein Pixel schmaler
+     * @param color Anzugfarbe (ARGB)
+     * @param boot Stiefelfarbe (ARGB)
+     * @param trimColor Farbe der Messingkappe (ARGB)
+     */
     void leg(Limb limb, int width, int color, int boot, int trimColor) {
         double hipX = limb.rootX(), hipY = limb.rootY(), footX = limb.endX(), footY = limb.endY();
         double ankleX = footX, ankleY = footY - 3;
@@ -48,6 +66,13 @@ final class DiverLimbs {
         p.px(bx + 1, by, Pal.shade(boot, BOOT_GLINT_SHADE_FACTOR));
     }
 
+    /**
+     * Malt einen Arm von der Schulter zur Hand mit gebeugtem Ellbogen und Manschette.
+     *
+     * @param limb Schulter bis Hand in Pixeln
+     * @param color Anzugfarbe (ARGB)
+     * @param cuff Farbe der Manschette am Handgelenk (ARGB)
+     */
     void arm(Limb limb, int color, int cuff) {
         double shoulderX = limb.rootX(),
                 shoulderY = limb.rootY(),
@@ -67,11 +92,23 @@ final class DiverLimbs {
                 cuff);
     }
 
+    /**
+     * Malt den gewöhnlichen Handschuh.
+     *
+     * @param x Hand, Spalte in Pixeln
+     * @param y Hand, Zeile in Pixeln
+     */
     void glove(double x, double y) {
         p.ellipse(x, y, 1.8, 1.8, Pal.STEEL_2);
         p.px((int) Math.floor(x) - 1, (int) Math.floor(y) - 1, Pal.STEEL_4);
     }
 
+    /**
+     * Malt den Tesla-Handschuh mit leuchtenden Funken; er ersetzt den Waffenstempel.
+     *
+     * @param x Hand, Spalte in Pixeln
+     * @param y Hand, Zeile in Pixeln
+     */
     void teslaGlove(double x, double y) {
         p.ellipse(x, y, 2.6, 2.4, Pal.STEEL_3);
         p.rect((int) x - 2, (int) y - 3, 5, 1, Pal.RUST_5);
@@ -80,5 +117,13 @@ final class DiverLimbs {
         p.light((int) x, (int) y - 4, Pal.TEAL_5);
     }
 
+    /**
+     * Endpunkte eines Glieds aus zwei Segmenten.
+     *
+     * @param rootX Ansatz (Hüfte oder Schulter), Spalte in Pixeln
+     * @param rootY Ansatz, Zeile in Pixeln
+     * @param endX Ende (Sohle oder Hand), Spalte in Pixeln
+     * @param endY Ende, Zeile in Pixeln
+     */
     record Limb(double rootX, double rootY, double endX, double endY) {}
 }
