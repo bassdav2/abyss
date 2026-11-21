@@ -35,10 +35,24 @@ final class DiverAnimator {
 
     private final SpriteBank bank;
 
+    /**
+     * Merkt sich die Ablage der gemalten Grafiken.
+     *
+     * @param bank Ablage der Figurgrafiken
+     */
     DiverAnimator(SpriteBank bank) {
         this.bank = bank;
     }
 
+    /**
+     * Wählt das Einzelbild der Spielfigur in dieser Rangfolge: Niederlage, Treffer, Ausweichen,
+     * Hieb, Sprung oder Fall, Lauf, Stand.
+     *
+     * @param run laufender Tauchgang
+     * @param look Aussehen der Spielfigur
+     * @param time Animationszeit in Sekunden für das Ausweichen
+     * @return aktuelles Einzelbild
+     */
     Sprite sprite(GameRun run, Cosmetics look, double time) {
         var p = run.player();
         var anims = bank.diver(look, p.weapon(), p.diver());
