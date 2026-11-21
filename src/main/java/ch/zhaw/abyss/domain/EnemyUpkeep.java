@@ -28,56 +28,59 @@ final class EnemyUpkeep {
         this.run = run;
     }
 
-    void update(double dt) {
+    void update(double seconds) {
         for (int i = 0; i < run.enemies.size(); i++) {
-            var e = run.enemies.get(i);
-            if (!e.alive()) continue;
-            tickAndBurn(e, dt);
-            if (!e.alive()) continue;
-            regenerate(e, dt);
-            act(e, dt);
-            moveWithKnockback(e, dt);
+            var enemy = run.enemies.get(i);
+            if (!enemy.alive()) continue;
+            tickAndBurn(enemy, seconds);
+            if (!enemy.alive()) continue;
+            regenerate(enemy, seconds);
+            act(enemy, seconds);
+            moveWithKnockback(enemy, seconds);
         }
     }
 
-    private void tickAndBurn(Enemy e, double dt) {
-        e.hurtTime = Math.max(0, e.hurtTime - dt);
-        e.animationTime += dt;
-        double burn = e.statuses.update(dt);
-        if (burn > 0) run.combat.hitEnemy(e, burn, Combat.Source.BURN, NO_KNOCKBACK, e.x);
+    private void tickAndBurn(Enemy enemy, double seconds) {
+        enemy.hurtTime = Math.max(0, enemy.hurtTime - seconds);
+        enemy.animationTime += seconds;
+        double burn = enemy.statuses.update(seconds);
+        if (burn > 0) run.combat.hitEnemy(enemy, burn, Combat.Source.BURN, NO_KNOCKBACK, enemy.x);
     }
 
-    private void regenerate(Enemy e, double dt) {
-        e.regenDelay -= dt;
-        if (e.affix == Affix.REGENERATING && e.regenDelay <= 0)
-            e.health =
+    private void regenerate(Enemy enemy, double seconds) {
+        enemy.regenDelay -= seconds;
+        if (enemy.affix == Affix.REGENERATING && enemy.regenDelay <= 0)
+            enemy.health =
                     Math.min(
-                            e.maxHealth,
-                            e.health + e.maxHealth * REGENERATION_SHARE_PER_SECOND * dt);
-        run.threats.regenerate(e, dt);
-        if (e.affix == Affix.SHIELDED && e.regenDelay <= 0)
-            e.eliteShield =
+                            enemy.maxHealth,
+                            enemy.health
+                                    + enemy.maxHealth * REGENERATION_SHARE_PER_SECOND * seconds);
+        run.threats.regenerate(enemy, seconds);
+        if (enemy.affix == Affix.SHIELDED && enemy.regenDelay <= 0)
+            enemy.eliteShield =
                     Math.min(
-                            e.maxHealth * ELITE_SHIELD_MAX_SHARE,
-                            e.eliteShield
-                                    + e.maxHealth * ELITE_SHIELD_REFILL_SHARE_PER_SECOND * dt);
+                            enemy.maxHealth * ELITE_SHIELD_MAX_SHARE,
+                            enemy.eliteShield
+                                    + enemy.maxHealth
+                                            * ELITE_SHIELD_REFILL_SHARE_PER_SECOND
+                                            * seconds);
     }
 
-    private void act(Enemy e, double dt) {
-        if (e.statuses.active(Status.FREEZE)) {
-            e.vx = 0;
-            if (e.flying()) e.vy = 0;
-        } else if (e.statuses.active(Status.SHOCK) && e.staggerable()) e.vx = 0;
-        else e.behavior.update(e, run, dt * e.statuses.slowFactor());
+    private void act(Enemy enemy, double seconds) {
+        if (enemy.statuses.active(Status.FREEZE)) {
+            enemy.vx = 0;
+            if (enemy.flying()) enemy.vy = 0;
+        } else if (enemy.statuses.active(Status.SHOCK) && enemy.staggerable()) enemy.vx = 0;
+        else enemy.behavior.update(enemy, run, seconds * enemy.statuses.slowFactor());
     }
 
-    private void moveWithKnockback(Enemy e, double dt) {
-        double own = e.vx;
-        if (e.state != Enemy.State.HIDDEN) {
-            e.vx = own + e.knockVx + run.machinery.push(e);
-            e.move(run.layout(), dt);
-            e.vx = own;
+    private void moveWithKnockback(Enemy enemy, double seconds) {
+        double own = enemy.vx;
+        if (enemy.state != Enemy.State.HIDDEN) {
+            enemy.vx = own + enemy.knockVx + run.machinery.push(enemy);
+            enemy.move(run.layout(), seconds);
+            enemy.vx = own;
         }
-        e.knockVx *= Math.exp(-KNOCKBACK_DECAY_PER_SECOND * dt);
+        enemy.knockVx *= Math.exp(-KNOCKBACK_DECAY_PER_SECOND * seconds);
     }
 }
