@@ -9,45 +9,93 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link ReactorBrain}.
  */
 final class ReactorBeam implements BossAttack {
+    /** Plätze des Angriffszählers, über die der Strahl dieselbe Höhe behält ({@value}). */
+    private static final int ATTACKS_PER_HEIGHT = 2;
+
+    /** Anzahl der Strahlhöhen, zwischen denen der Strahl wechselt ({@value}). */
+    private static final int HEIGHT_COUNT = 2;
+
+    /** Wert von {@code burst} für den tiefen Strahl ({@value}); sonst ist der Strahl hoch. */
+    private static final int LOW_BEAM = 0;
+
+    /** Höhe des tiefen Strahls über dem Boden in Welteinheiten ({@value}). */
+    private static final int LOW_BEAM_HEIGHT = 32;
+
+    /** Höhe des hohen Strahls über dem Boden in Welteinheiten ({@value}). */
+    private static final int HIGH_BEAM_HEIGHT = 205;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = 1.1;
+
+    /** Dicke des Strahlbands in Welteinheiten ({@value}). */
+    private static final int BEAM_THICKNESS = 36;
+
+    /** Abstand der Oberkante des Strahlbands über der Strahlhöhe in Welteinheiten ({@value}). */
+    private static final int BEAM_HALF_THICKNESS = 18;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .45;
+
+    /** Betrag im Ereignis {@code ARC}; die Darstellung wertet nur den Text aus ({@value}). */
+    private static final int BEAM_EVENT_AMOUNT = -1;
+
+    /** Schaden des Strahls vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int BEAM_DAMAGE = 18;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.1;
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        enemy.burst = (enemy.attacks / 2) % 2;
-        enemy.targetY = enemy.burst == 0 ? GameRun.FLOOR - 32 : GameRun.FLOOR - 205;
+        enemy.burst = (enemy.attacks / ATTACKS_PER_HEIGHT) % HEIGHT_COUNT;
+        enemy.targetY =
+                enemy.burst == LOW_BEAM
+                        ? GameRun.FLOOR - LOW_BEAM_HEIGHT
+                        : GameRun.FLOOR - HIGH_BEAM_HEIGHT;
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return 1.1;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.BEAM, 0, enemy.targetY, run.layout().width(), 36);
+        return new Telegraph(
+                Telegraph.Shape.BEAM, 0, enemy.targetY, run.layout().width(), BEAM_THICKNESS);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .45;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.emit(new GameEvent(GameEvent.Type.ARC, enemy.x, enemy.targetY, -1, "beam"));
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.ARC, enemy.x, enemy.targetY, BEAM_EVENT_AMOUNT, "beam"));
     }
 
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         if (!enemy.strikeHit) {
-            var beam = new Bounds(0, enemy.targetY - 18, run.layout().width(), 36);
+            var beam =
+                    new Bounds(
+                            0,
+                            enemy.targetY - BEAM_HALF_THICKNESS,
+                            run.layout().width(),
+                            BEAM_THICKNESS);
             if (beam.intersects(run.player.bounds())
-                    && run.combat.hurtPlayer(18 * run.enemyDamage(), enemy.x, enemy, false))
+                    && run.combat.hurtPlayer(
+                            BEAM_DAMAGE * run.enemyDamage(), enemy.x, enemy, false))
                 enemy.strikeHit = true;
         }
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.1;
+        return RECOVER_SECONDS;
     }
 }
