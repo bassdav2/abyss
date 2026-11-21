@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.infrastructure;
 
+import static ch.zhaw.abyss.infrastructure.PropertyReader.LIST_SEPARATOR;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.flag;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.integer;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.list;
@@ -22,6 +23,63 @@ import java.util.stream.Collectors;
 
 /** Bildet ein Profil auf die Einträge der Datei im Format 3 ab und zurück. */
 final class ProfileCodec {
+    /** Dateischlüssel: begonnene Tauchgänge. */
+    static final String KEY_RUNS = "runs";
+
+    /** Dateischlüssel: Siege. */
+    private static final String KEY_WINS = "wins";
+
+    /** Dateischlüssel: weiteste Raumnummer ab 1. */
+    static final String KEY_BEST_ROOM = "bestRoom";
+
+    /** Dateischlüssel: höchster Durchlauf. */
+    private static final String KEY_BEST_CYCLE = "bestCycle";
+
+    /** Dateischlüssel: Abschüsse insgesamt. */
+    private static final String KEY_KILLS = "kills";
+
+    /** Dateischlüssel: verfügbare Kerne. */
+    static final String KEY_CORES = "cores";
+
+    /** Dateischlüssel: höchste wählbare Schwierigkeit. */
+    private static final String KEY_MAX_PRESSURE = "maxPressure";
+
+    /** Dateischlüssel: gekaufte Freischaltungen, kommagetrennt. */
+    private static final String KEY_UNLOCKS = "unlocks";
+
+    /** Dateischlüssel: entdeckte Upgrades, kommagetrennt. */
+    private static final String KEY_DISCOVERED = "discovered";
+
+    /** Dateischlüssel: erreichte Erfolge, kommagetrennt. */
+    private static final String KEY_ACHIEVEMENTS = "achievements";
+
+    /** Dateischlüssel: Anzugfarbe. */
+    private static final String KEY_SUIT = "suit";
+
+    /** Dateischlüssel: Helmform. */
+    private static final String KEY_HELMET = "helmet";
+
+    /** Dateischlüssel: Visierfarbe. */
+    private static final String KEY_VISOR = "visor";
+
+    /** Dateischlüssel: Metallton. */
+    private static final String KEY_TRIM = "trim";
+
+    /** Dateischlüssel: Klasse der letzten Vorbereitung. */
+    private static final String KEY_LOADOUT_DIVER = "loadout.diver";
+
+    /** Dateischlüssel: Waffe der letzten Vorbereitung. */
+    private static final String KEY_LOADOUT_WEAPON = "loadout.weapon";
+
+    /** Dateischlüssel: Fähigkeit der letzten Vorbereitung. */
+    private static final String KEY_LOADOUT_MODULE = "loadout.module";
+
+    /** Dateischlüssel: Schwierigkeit der letzten Vorbereitung. */
+    private static final String KEY_LOADOUT_PRESSURE = "loadout.pressure";
+
+    /** Dateischlüssel: Entdeckermodus der letzten Vorbereitung. */
+    private static final String KEY_LOADOUT_EXPLORER = "loadout.explorer";
+
     private ProfileCodec() {}
 
     /**
@@ -32,9 +90,9 @@ final class ProfileCodec {
      */
     static Profile read(Properties p) {
         var unlocks = new HashSet<String>();
-        int bestRoom = integer(p, "bestRoom", 0);
-        int cores = integer(p, "cores", 0);
-        for (String id : list(p, "unlocks")) if (Unlock.find(id).isPresent()) unlocks.add(id);
+        int bestRoom = integer(p, KEY_BEST_ROOM, 0);
+        int cores = integer(p, KEY_CORES, 0);
+        for (String id : list(p, KEY_UNLOCKS)) if (Unlock.find(id).isPresent()) unlocks.add(id);
         return read(p, bestRoom, cores, unlocks);
     }
 
@@ -54,13 +112,13 @@ final class ProfileCodec {
         var cosmetics = cosmetics(p);
         var loadout = loadout(p);
         return new Profile(
-                integer(p, "runs", 0),
-                integer(p, "wins", 0),
+                integer(p, KEY_RUNS, 0),
+                integer(p, KEY_WINS, 0),
                 bestRoom,
-                integer(p, "bestCycle", 0),
-                integer(p, "kills", 0),
+                integer(p, KEY_BEST_CYCLE, 0),
+                integer(p, KEY_KILLS, 0),
                 cores,
-                integer(p, "maxPressure", 0),
+                integer(p, KEY_MAX_PRESSURE, 0),
                 unlocks,
                 discovered,
                 achievements,
@@ -89,7 +147,7 @@ final class ProfileCodec {
 
     private static EnumSet<Item> discovered(Properties p) {
         var discovered = EnumSet.noneOf(Item.class);
-        for (String name : list(p, "discovered")) {
+        for (String name : list(p, KEY_DISCOVERED)) {
             var item = Item.parse(name);
             if (item != null) discovered.add(item);
         }
@@ -98,7 +156,7 @@ final class ProfileCodec {
 
     private static EnumSet<Achievement> achievements(Properties p) {
         var achievements = EnumSet.noneOf(Achievement.class);
-        for (String name : list(p, "achievements"))
+        for (String name : list(p, KEY_ACHIEVEMENTS))
             for (var achievement : Achievement.values())
                 if (achievement.name().equals(name)) achievements.add(achievement);
         return achievements;
@@ -106,64 +164,65 @@ final class ProfileCodec {
 
     private static Cosmetics cosmetics(Properties p) {
         return new Cosmetics(
-                integer(p, "suit", 0),
-                integer(p, "helmet", 0),
-                integer(p, "visor", 0),
-                integer(p, "trim", 0));
+                integer(p, KEY_SUIT, 0),
+                integer(p, KEY_HELMET, 0),
+                integer(p, KEY_VISOR, 0),
+                integer(p, KEY_TRIM, 0));
     }
 
     private static Loadout loadout(Properties p) {
         var loadout = Loadout.DEFAULT;
-        if (p.getProperty("loadout.diver") != null)
+        if (p.getProperty(KEY_LOADOUT_DIVER) != null)
             loadout =
                     new Loadout(
-                            DiverClass.valueOf(p.getProperty("loadout.diver")),
-                            Weapon.valueOf(p.getProperty("loadout.weapon")),
-                            ActiveModule.valueOf(p.getProperty("loadout.module")),
-                            integer(p, "loadout.pressure", 0),
-                            flag(p, "loadout.explorer", false));
+                            DiverClass.valueOf(p.getProperty(KEY_LOADOUT_DIVER)),
+                            Weapon.valueOf(p.getProperty(KEY_LOADOUT_WEAPON)),
+                            ActiveModule.valueOf(p.getProperty(KEY_LOADOUT_MODULE)),
+                            integer(p, KEY_LOADOUT_PRESSURE, 0),
+                            flag(p, KEY_LOADOUT_EXPLORER, false));
         return loadout;
     }
 
     private static void writeStatistics(Properties p, Profile profile) {
-        p.setProperty("runs", "" + profile.runs());
-        p.setProperty("wins", "" + profile.wins());
-        p.setProperty("bestRoom", "" + profile.bestRoom());
-        p.setProperty("bestCycle", "" + profile.bestCycle());
-        p.setProperty("kills", "" + profile.totalKills());
-        p.setProperty("cores", "" + profile.cores());
-        p.setProperty("maxPressure", "" + profile.maxPressure());
+        p.setProperty(KEY_RUNS, "" + profile.runs());
+        p.setProperty(KEY_WINS, "" + profile.wins());
+        p.setProperty(KEY_BEST_ROOM, "" + profile.bestRoom());
+        p.setProperty(KEY_BEST_CYCLE, "" + profile.bestCycle());
+        p.setProperty(KEY_KILLS, "" + profile.totalKills());
+        p.setProperty(KEY_CORES, "" + profile.cores());
+        p.setProperty(KEY_MAX_PRESSURE, "" + profile.maxPressure());
     }
 
     private static void writeCollections(Properties p, Profile profile) {
         p.setProperty(
-                "unlocks", profile.unlocks().stream().sorted().collect(Collectors.joining(",")));
+                KEY_UNLOCKS,
+                profile.unlocks().stream().sorted().collect(Collectors.joining(LIST_SEPARATOR)));
         p.setProperty(
-                "discovered",
+                KEY_DISCOVERED,
                 profile.discovered().stream()
                         .map(Enum::name)
                         .sorted()
-                        .collect(Collectors.joining(",")));
+                        .collect(Collectors.joining(LIST_SEPARATOR)));
         p.setProperty(
-                "achievements",
+                KEY_ACHIEVEMENTS,
                 profile.achievements().stream()
                         .map(Enum::name)
                         .sorted()
-                        .collect(Collectors.joining(",")));
+                        .collect(Collectors.joining(LIST_SEPARATOR)));
     }
 
     private static void writeCosmetics(Properties p, Cosmetics c) {
-        p.setProperty("suit", "" + c.suit());
-        p.setProperty("helmet", "" + c.helmet());
-        p.setProperty("visor", "" + c.visor());
-        p.setProperty("trim", "" + c.trim());
+        p.setProperty(KEY_SUIT, "" + c.suit());
+        p.setProperty(KEY_HELMET, "" + c.helmet());
+        p.setProperty(KEY_VISOR, "" + c.visor());
+        p.setProperty(KEY_TRIM, "" + c.trim());
     }
 
     private static void writeLoadout(Properties p, Loadout l) {
-        p.setProperty("loadout.diver", l.diver().name());
-        p.setProperty("loadout.weapon", l.weapon().name());
-        p.setProperty("loadout.module", l.module().name());
-        p.setProperty("loadout.pressure", "" + l.pressure());
-        p.setProperty("loadout.explorer", "" + l.explorer());
+        p.setProperty(KEY_LOADOUT_DIVER, l.diver().name());
+        p.setProperty(KEY_LOADOUT_WEAPON, l.weapon().name());
+        p.setProperty(KEY_LOADOUT_MODULE, l.module().name());
+        p.setProperty(KEY_LOADOUT_PRESSURE, "" + l.pressure());
+        p.setProperty(KEY_LOADOUT_EXPLORER, "" + l.explorer());
     }
 }
