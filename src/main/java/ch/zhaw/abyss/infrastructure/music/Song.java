@@ -10,12 +10,48 @@ import java.util.List;
 final class Song {
     static final double BAR = 4;
 
+    /** Vorgabe der Echoverzögerung in Schlägen. */
+    private static final double DEFAULT_DELAY_BEATS = .75;
+
+    /** Vorgabe der Echorückkopplung. */
+    private static final double DEFAULT_DELAY_FEEDBACK = .38;
+
+    /** Vorgabe der Raumgrösse des Halls. */
+    private static final double DEFAULT_REVERB_SIZE = 1.2;
+
+    /** Vorgabe der Nachhallzeit in Sekunden. */
+    private static final double DEFAULT_REVERB_SECONDS = 3.2;
+
+    /** Vorgabe der Hallhelligkeit von 0 dunkel bis 1 hell. */
+    private static final double DEFAULT_REVERB_BRIGHTNESS = .45;
+
+    /** Erlaubte Abweichung zwischen Harmonie- und Stücklänge in Schlägen. */
+    private static final double LENGTH_TOLERANCE_BEATS = 1e-6;
+
+    /** Anschlagstärke der Akkordflächen. */
+    private static final double PAD_VELOCITY = .8;
+
+    /** Anschlagstärke der Grundtöne. */
+    private static final double ROOT_VELOCITY = .85;
+
+    /** Vorgabe der Rasterauflösung: Schritte je Takt (Sechzehntel). */
+    private static final int SIXTEENTH_RESOLUTION = 16;
+
+    /** Tonhöhe der Anstiegsnoten (C4, beim Schlagzeug ohne Bedeutung). */
+    private static final int SWELL_PITCH = 60;
+
+    /** Anschlagstärke der Anstiegsnoten. */
+    private static final double SWELL_VELOCITY = .9;
+
     final String id, title;
     final double bpm;
     final int bars;
     final List<Part> parts = new ArrayList<>();
-    double swing, delayBeats = .75, delayFeedback = .38;
-    double reverbSize = 1.2, reverbSeconds = 3.2, reverbBrightness = .45, gain = 1;
+    double swing, delayBeats = DEFAULT_DELAY_BEATS, delayFeedback = DEFAULT_DELAY_FEEDBACK;
+    double reverbSize = DEFAULT_REVERB_SIZE,
+            reverbSeconds = DEFAULT_REVERB_SECONDS,
+            reverbBrightness = DEFAULT_REVERB_BRIGHTNESS,
+            gain = 1;
     private List<Notation.Span> harmony = List.of();
 
     Song(String id, String title, double bpm, int bars) {
@@ -36,7 +72,7 @@ final class Song {
     Song harmony(String text) {
         harmony = Notation.harmony(text, BAR);
         double length = harmony.getLast().beat() + harmony.getLast().length();
-        if (Math.abs(length - beats()) > 1e-6)
+        if (Math.abs(length - beats()) > LENGTH_TOLERANCE_BEATS)
             throw new IllegalArgumentException(
                     id + ": Harmonie dauert " + length / BAR + " statt " + bars + " Takte");
         return this;
@@ -56,17 +92,17 @@ final class Song {
 
     /** Akkordflächen um die Tonhöhe {@code center}. */
     List<Note> pad(double center) {
-        return Notation.pad(harmony, center, .8);
+        return Notation.pad(harmony, center, PAD_VELOCITY);
     }
 
     /** Grundtöne ab {@code base}. */
     List<Note> roots(int base) {
-        return Notation.roots(harmony, base, .85);
+        return Notation.roots(harmony, base, ROOT_VELOCITY);
     }
 
     /** Bassfigur in Sechzehnteln, taktweise wiederholt. */
     List<Note> bass(int base, String figure) {
-        return bass(base, figure, 16);
+        return bass(base, figure, SIXTEENTH_RESOLUTION);
     }
 
     List<Note> bass(int base, String figure, int res) {
@@ -76,7 +112,7 @@ final class Song {
 
     /** Arpeggio über die Akkordtöne ab {@code center}. */
     List<Note> arp(int center, String figure) {
-        return arp(center, figure, 16);
+        return arp(center, figure, SIXTEENTH_RESOLUTION);
     }
 
     List<Note> arp(int center, String figure, int res) {
@@ -86,7 +122,7 @@ final class Song {
 
     /** Akkordschläge im Rhythmus {@code x}/{@code X}, mit Stimmführung. */
     List<Note> stabs(double center, String rhythm) {
-        return stabs(center, rhythm, 16);
+        return stabs(center, rhythm, SIXTEENTH_RESOLUTION);
     }
 
     List<Note> stabs(double center, String rhythm, int res) {
@@ -108,7 +144,7 @@ final class Song {
 
     /** Melodie ab Takt {@code fromBar} (ab 1) in Sechzehnteln. */
     List<Note> melody(int fromBar, String text) {
-        return melody(fromBar, text, 16);
+        return melody(fromBar, text, SIXTEENTH_RESOLUTION);
     }
 
     List<Note> melody(int fromBar, String text, int res) {
@@ -126,13 +162,13 @@ final class Song {
     List<Note> swells(String bars) {
         var notes = new ArrayList<Note>();
         for (int bar = 1; bar <= this.bars; bar++)
-            notes.add(new Note((bar - 1) * BAR, BAR, 60, .9));
+            notes.add(new Note((bar - 1) * BAR, BAR, SWELL_PITCH, SWELL_VELOCITY));
         return Notation.only(notes, bars, BAR);
     }
 
     /** Schlagzeugmuster in Sechzehnteln, bis zum Stückende wiederholt. */
     List<Note> hits(String text) {
-        return hits(text, 16);
+        return hits(text, SIXTEENTH_RESOLUTION);
     }
 
     List<Note> hits(String text, int res) {
