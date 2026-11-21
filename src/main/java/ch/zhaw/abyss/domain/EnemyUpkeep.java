@@ -7,6 +7,21 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Enemy}.
  */
 final class EnemyUpkeep {
+    /** Rückstoss eines Brandschadens: keiner. */
+    private static final int NO_KNOCKBACK = 0;
+
+    /** Anteil des Höchstlebens, den ein regenerierender Gegner je Sekunde heilt. */
+    private static final double REGENERATION_SHARE_PER_SECOND = .05;
+
+    /** Obergrenze des Elite-Schilds als Anteil des Höchstlebens. */
+    private static final double ELITE_SHIELD_MAX_SHARE = .35;
+
+    /** Anteil des Höchstlebens, um den sich der Elite-Schild je Sekunde auflädt. */
+    private static final double ELITE_SHIELD_REFILL_SHARE_PER_SECOND = .1;
+
+    /** Abklingrate des Rückstosses je Sekunde (Exponent der e-Funktion). */
+    private static final int KNOCKBACK_DECAY_PER_SECOND = 9;
+
     private final GameRun run;
 
     EnemyUpkeep(GameRun run) {
@@ -29,16 +44,23 @@ final class EnemyUpkeep {
         e.hurtTime = Math.max(0, e.hurtTime - dt);
         e.animationTime += dt;
         double burn = e.statuses.update(dt);
-        if (burn > 0) run.combat.hitEnemy(e, burn, Combat.Source.BURN, 0, e.x);
+        if (burn > 0) run.combat.hitEnemy(e, burn, Combat.Source.BURN, NO_KNOCKBACK, e.x);
     }
 
     private void regenerate(Enemy e, double dt) {
         e.regenDelay -= dt;
         if (e.affix == Affix.REGENERATING && e.regenDelay <= 0)
-            e.health = Math.min(e.maxHealth, e.health + e.maxHealth * .05 * dt);
+            e.health =
+                    Math.min(
+                            e.maxHealth,
+                            e.health + e.maxHealth * REGENERATION_SHARE_PER_SECOND * dt);
         run.threats.regenerate(e, dt);
         if (e.affix == Affix.SHIELDED && e.regenDelay <= 0)
-            e.eliteShield = Math.min(e.maxHealth * .35, e.eliteShield + e.maxHealth * .1 * dt);
+            e.eliteShield =
+                    Math.min(
+                            e.maxHealth * ELITE_SHIELD_MAX_SHARE,
+                            e.eliteShield
+                                    + e.maxHealth * ELITE_SHIELD_REFILL_SHARE_PER_SECOND * dt);
     }
 
     private void act(Enemy e, double dt) {
@@ -56,6 +78,6 @@ final class EnemyUpkeep {
             e.move(run.layout(), dt);
             e.vx = own;
         }
-        e.knockVx *= Math.exp(-9 * dt);
+        e.knockVx *= Math.exp(-KNOCKBACK_DECAY_PER_SECOND * dt);
     }
 }
