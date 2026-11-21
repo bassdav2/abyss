@@ -99,12 +99,24 @@ final class DeckPainter {
     /** Helligkeit des Lichts einer Unterflurlampe. */
     private static final double UNDERFLOOR_LAMP_INTENSITY = .42;
 
+    /** Malkontext; liefert die Unterdeckrohre. */
     private final RoomCanvas canvas;
+
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
     private final List<Light> lights;
     private final List<Prop> props;
 
+    /**
+     * Übernimmt Malkontext, Farbstimmung, Breite und die Listen für Lichter und animierte Elemente
+     * aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     DeckPainter(RoomCanvas canvas) {
         this.canvas = canvas;
         scheme = canvas.scheme();
@@ -113,6 +125,16 @@ final class DeckPainter {
         props = canvas.props();
     }
 
+    /**
+     * Malt das Deck in dieser Folge: Bodengitter mit Stützen, zwei Unterdeckrohre, Verlauf und
+     * Schlieren der Bilge, Unterflurlampen und zuletzt die Wasserflächen.
+     *
+     * <p>Gitter, Rohre (über den Malstrom des Malkontexts), Schlieren, Lampen und Wasserflächen
+     * ziehen in dieser Folge aus demselben Malstrom.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     void floor(Painter p, Random r) {
         grating(p, r);
         canvas.pipe(
@@ -133,6 +155,13 @@ final class DeckPainter {
         waterSurfaces(r, bilge);
     }
 
+    /**
+     * Malt das Bilgewasser vom Wasserspiegel bis zum unteren Rand, nach unten dunkler; zieht keinen
+     * Zufall.
+     *
+     * @param p Leinwand
+     * @param bilge Wasserspiegel der Bilge in Pixeln, von oben
+     */
     private void bilgeGradient(Painter p, int bilge) {
         for (int y = bilge; y < HEIGHT; y++) {
             double t = (y - bilge) / (double) (HEIGHT - bilge);
@@ -145,6 +174,14 @@ final class DeckPainter {
         }
     }
 
+    /**
+     * Malt Schlieren im Bilgewasser von links nach rechts; zieht die Lage der ersten, dann je
+     * Schliere Tiefe und Länge und danach den Abstand zur nächsten.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     * @param bilge Wasserspiegel der Bilge in Pixeln, von oben
+     */
     private void bilgeStreaks(Painter p, Random r, int bilge) {
         for (int x = r.nextInt(STREAK_START_RANGE_PX);
                 x < width;
@@ -157,6 +194,13 @@ final class DeckPainter {
                     Pal.mix(scheme.accent(), Pal.INK, STREAK_INK_SHARE));
     }
 
+    /**
+     * Meldet gekräuselte Wasserflächen auf dem Bilgespiegel von links nach rechts; zieht die Lage
+     * der ersten, dann je Fläche die Breite und danach den Abstand zur nächsten.
+     *
+     * @param r Malstrom des Raumbilds
+     * @param bilge Wasserspiegel der Bilge in Pixeln, von oben
+     */
     private void waterSurfaces(Random r, int bilge) {
         for (int x = r.nextInt(WATER_START_RANGE_PX);
                 x < width;
@@ -171,6 +215,13 @@ final class DeckPainter {
                             scheme.accent()));
     }
 
+    /**
+     * Malt das Bodengitter und darunter die Stützen; zieht die Lage der ersten Stütze und je Stütze
+     * den Abstand zur nächsten.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     private void grating(Painter p, Random r) {
         int[] f = scheme.floor();
         p.rect(0, FLOOR, width, 2, f[4]);
@@ -190,6 +241,13 @@ final class DeckPainter {
         }
     }
 
+    /**
+     * Malt Unterflurlampen von links nach rechts und meldet je Lampe ein pulsierendes Licht; zieht
+     * die Lage der ersten und je Lampe den Abstand zur nächsten.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     private void underfloorLamps(Painter p, Random r) {
         // Unterflurlampen machen Rohre und Streben sichtbar
         for (int x = UNDERFLOOR_LAMP_START_PX + r.nextInt(UNDERFLOOR_LAMP_START_RANGE_PX);
