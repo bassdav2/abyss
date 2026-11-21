@@ -88,6 +88,10 @@ final class StationPainter {
     private final Frame emissive;
     private final Effects fx;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     * @param fx Effekte des Renderers; liefert den Zufallsstrom und nimmt die Blasen der Kapsel auf
+     */
     StationPainter(WorldCanvas canvas, Effects fx) {
         this.canvas = canvas;
         this.frame = canvas.frame();
@@ -95,6 +99,16 @@ final class StationPainter {
         this.fx = fx;
     }
 
+    /**
+     * Zeichnet die Station des Raums an der Belohnungsstelle, danach Ausgangsschott und Pfeil. Die
+     * Grafiken laufen mit der Uhr des Renderers, auch bei ruhiger Darstellung.
+     *
+     * <p>Zieht Zufall aus {@code Effects.random}: Solange die Beutekapsel eines geräumten Raums
+     * noch geschlossen ist, ein Zug je Bild und bei Erfolg die Züge von {@link Effects#burst}.
+     *
+     * @param run Tauchgang, gelesen werden Raum, Phase, Belohnung und Raumzeit
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void draw(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         var layout = run.layout();
@@ -120,6 +134,15 @@ final class StationPainter {
         drawExit(run, view, layout, camX, floor);
     }
 
+    /**
+     * Ausgangsschott am rechten Raumende; im geräumten Raum offen und mit pendelndem Pfeil.
+     *
+     * @param run Tauchgang
+     * @param view Uhr dieses Bildes
+     * @param layout Raummasse in Welteinheiten
+     * @param camX linke Bildkante in Pixeln
+     * @param floor Bodenlinie im Bild in Pixeln samt Kameraversatz
+     */
     private void drawExit(GameRun run, FrameView view, RoomLayout layout, int camX, int floor) {
         int doorOpen =
                 run.phase() == GameRun.Phase.ROOM_CLEARED
@@ -147,6 +170,16 @@ final class StationPainter {
         }
     }
 
+    /**
+     * Köder der geschlossenen Beutekapsel: pulsierendes Leuchten und gelegentliche Blasen. Zieht je
+     * Bild einen Zufallswert aus {@code Effects.random}; die Blasen entstehen an der Weltlage der
+     * Kapsel ohne Kameraversatz.
+     *
+     * @param view Uhr dieses Bildes
+     * @param layout Raummasse in Welteinheiten
+     * @param rx Lage der Kapsel im Bild in Pixeln
+     * @param floor Bodenlinie im Bild in Pixeln samt Kameraversatz
+     */
     private void drawClosedPodLure(FrameView view, RoomLayout layout, int rx, int floor) {
         emissive.glow(
                 rx,
