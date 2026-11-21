@@ -12,11 +12,26 @@ import java.util.List;
  *
  * <p>Muster: Strategie (Kontext), Mitspieler {@link StepMapper}, {@link BassFigure}, {@link
  * Arpeggio}.
+ *
+ * <p>Zustandslos.
  */
 final class Accompaniment {
     private Accompaniment() {}
 
-    /** Wendet ein taktweise wiederholtes Muster auf die Harmonie über das ganze Stück an. */
+    /**
+     * Wendet eine taktweise wiederholte Begleitfigur über das ganze Stück auf die Harmonie an. Die
+     * Strategie wird nur für klingende Schritte gerufen, nie für {@code -} und {@code .}, und zwar
+     * in Schrittfolge.
+     *
+     * @param harmony Harmonieabschnitte des Stücks, nicht leer
+     * @param figure Begleitfigur der Notenschrift
+     * @param res Schritte je Takt
+     * @param barBeats Taktlänge in Schlägen
+     * @param totalBeats Stücklänge in Schlägen; die Schrittzahl wird gerundet
+     * @param mapper Strategie, die einen Schritt ohne Akzentzeichen in Töne übersetzt
+     * @return Noten der Begleitung
+     * @throws IllegalArgumentException bei falscher Schrittzahl der Figur
+     */
     static List<Note> follow(
             List<Span> harmony,
             String figure,
@@ -33,6 +48,7 @@ final class Accompaniment {
             String token = tokens.get(i % tokens.size());
             double beat = i * step;
             if (token.equals("-")) {
+                // Bitgenau (V4): Längen wachsen durch wiederholte Addition, nie Anzahl mal Schritt.
                 for (double[] o : open) o[StepPattern.OPEN_LENGTH] += step;
                 continue;
             }
@@ -47,7 +63,14 @@ final class Accompaniment {
         return notes;
     }
 
-    /** Liegende Akkordflächen, ein Akkord pro Harmonieabschnitt. */
+    /**
+     * Legt Akkordflächen, ein Akkord je Harmonieabschnitt, jede Lage nahe der vorherigen.
+     *
+     * @param harmony Harmonieabschnitte des Stücks
+     * @param center Lagenmitte als MIDI-Tonhöhe
+     * @param velocity Anschlagstärke 0 bis 1
+     * @return liegende Akkordnoten, je Abschnitt in aufsteigender Tonhöhe
+     */
     static List<Note> pad(List<Span> harmony, double center, double velocity) {
         var notes = new ArrayList<Note>();
         int[] previous = null;
@@ -60,7 +83,14 @@ final class Accompaniment {
         return notes;
     }
 
-    /** Grundtöne als liegende Noten. */
+    /**
+     * Legt den Basston jedes Harmonieabschnitts als liegende Note.
+     *
+     * @param harmony Harmonieabschnitte des Stücks
+     * @param base tiefste erlaubte MIDI-Tonhöhe
+     * @param velocity Anschlagstärke 0 bis 1
+     * @return eine Note je Abschnitt
+     */
     static List<Note> roots(List<Span> harmony, int base, double velocity) {
         var notes = new ArrayList<Note>();
         for (var span : harmony)
