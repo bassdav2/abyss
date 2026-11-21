@@ -15,7 +15,11 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * Tauchgang im Fenster: einziger Besitzer des laufenden {@link GameRun}, mit Start, Fortsetzen,
  * nächstem Durchlauf, Auftakt, Siegesszene und dem Weg zum Ergebnis.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
+ * <p>Nicht zuständig für den Bildschirm, den das Fenster zeigt; Wechsel laufen über {@link
+ * GameWindow}.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link SceneTimer},
+ * {@link SimulationClock}.
  */
 final class RunSession {
     /** Wartezeit nach einem Sieg bis zum Ergebnis, in Sekunden. */
@@ -34,13 +38,30 @@ final class RunSession {
     private final Gui gui;
     private final SimulationClock clock;
     private GameRun run;
+
+    /**
+     * Sekunden seit Sieg oder Niederlage, bis das Ergebnis öffnet; 0 bei jedem neuen Tauchgang und
+     * Durchlauf.
+     */
     private double outcomeDelay;
+
     // Sekunden in der Siegesszene.
     private final SceneTimer ending = new SceneTimer();
     // Sekunden im Auftakt vor dem ersten Tauchgang.
     private final SceneTimer intro = new SceneTimer();
+
+    /**
+     * Ob die Siegesszene in diesem Tauchgang schon lief; sie läuft je Tauchgang höchstens einmal.
+     */
     private boolean endingSeen;
 
+    /**
+     * Legt die Sitzung ohne Tauchgang an und übernimmt Dienst, Zeichner, Eingabe und Oberfläche des
+     * Fensters.
+     *
+     * @param window Fenster, über das Bildschirme wechseln und Meldungen erscheinen
+     * @param clock Takt des Fensters, dessen Trefferpause ein neuer Tauchgang löscht
+     */
     RunSession(GameWindow window, SimulationClock clock) {
         this.window = window;
         this.service = window.service();
@@ -50,22 +71,44 @@ final class RunSession {
         this.clock = clock;
     }
 
+    /**
+     * Liefert den laufenden Tauchgang.
+     *
+     * @return laufender Tauchgang oder {@code null} ausserhalb eines Tauchgangs
+     */
     GameRun run() {
         return run;
     }
 
+    /** Gibt den laufenden Tauchgang frei, etwa beim Wechsel zum Titel. */
     void clear() {
         run = null;
     }
 
+    /**
+     * Liefert die Uhr des Auftakts für die Bildschleife.
+     *
+     * @return Uhr des Auftakts
+     */
     SceneTimer intro() {
         return intro;
     }
 
+    /**
+     * Liefert die Uhr der Siegesszene für die Bildschleife.
+     *
+     * @return Uhr der Siegesszene
+     */
     SceneTimer ending() {
         return ending;
     }
 
+    /**
+     * Läuft je Spielbild nach den Simulationsschritten: öffnet ein offenes Level-Up mit Klang und
+     * zählt nach Sieg oder Niederlage die Wartezeit bis zum Ergebnis.
+     *
+     * @param dt Bildzeit in Sekunden
+     */
     void update(double dt) {
         if (run.pendingLevelUps() > 0
                 && (run.phase() == GameRun.Phase.RUNNING
@@ -82,6 +125,10 @@ final class RunSession {
         }
     }
 
+    /**
+     * Führt die Interaktionstaste aus: nimmt einzelne Vorräte direkt, repariert in der Werkstatt,
+     * öffnet sonst den passenden Bildschirm oder meldet, warum nichts geschieht.
+     */
     void interact() {
         var interaction = run.interaction();
         switch (interaction) {
@@ -107,6 +154,9 @@ final class RunSession {
         }
     }
 
+    /**
+     * Öffnet das Ergebnis; nach dem ersten Sieg dieses Tauchgangs startet zuerst die Siegesszene.
+     */
     void outcome() {
         window.setScreen(Screen.OUTCOME);
         if (run != null && run.phase() == GameRun.Phase.VICTORY && !endingSeen) {
@@ -118,19 +168,33 @@ final class RunSession {
         ending.stop();
     }
 
+    /** Beendet die Siegesszene und verwirft Klicks, die während der Szene fielen. */
     void finishEnding() {
         ending.stop();
         gui.reset();
     }
 
+    /**
+     * Ob die Siegesszene läuft.
+     *
+     * @return {@code true}, solange die Siegesszene läuft
+     */
     boolean endingPlaying() {
         return ending.playing();
     }
 
+    /** Beendet die Siegesszene, falls sie läuft. */
     void skipEnding() {
         if (ending.playing()) finishEnding();
     }
 
+    /**
+     * Startet einen neuen Tauchgang und wechselt ins Spiel. Lehnt der Dienst ab, erscheint sein
+     * Grund als Meldung. Der Auftakt läuft, bis zum ersten Mal ein Raum gesichert wurde.
+     *
+     * @param loadout Ausrüstung des Tauchgangs
+     * @param seed Startwert des Zufalls
+     */
     void startRun(Loadout loadout, long seed) {
         try {
             run = service.start(loadout, seed);
@@ -144,10 +208,19 @@ final class RunSession {
         if (!service.profile().achievements().contains(Achievement.FIRST_ROOM)) intro.start();
     }
 
+    /**
+     * Ob der Auftakt läuft.
+     *
+     * @return {@code true}, solange der Auftakt vor dem ersten Tauchgang läuft
+     */
     boolean introPlaying() {
         return intro.playing();
     }
 
+    /**
+     * Beendet den Auftakt, vergisst Tasten und zeigt die Raumkarte; ohne laufenden Auftakt
+     * geschieht nichts.
+     */
     void skipIntro() {
         if (intro.stopped()) return;
         intro.stop();
@@ -155,6 +228,7 @@ final class RunSession {
         renderer.hud().roomCard(run.room());
     }
 
+    /** Setzt den gespeicherten Tauchgang fort oder meldet, dass keiner vorliegt. */
     void resume() {
         service.resume()
                 .ifPresentOrElse(
@@ -166,6 +240,10 @@ final class RunSession {
                         () -> window.toast("Kein gültiger Spielstand"));
     }
 
+    /**
+     * Setzt Szenen, Wartezeit und Trefferpause für einen neuen Tauchgang zurück und wechselt ins
+     * Spiel; der Rest des Akkumulators bleibt.
+     */
     private void begin() {
         intro.stop();
         outcomeDelay = 0;
@@ -178,6 +256,10 @@ final class RunSession {
         window.play();
     }
 
+    /**
+     * Beginnt nach einem Sieg den nächsten Durchlauf, wenn der Dienst ihn zulässt, und zeigt sein
+     * Banner.
+     */
     void nextCycle() {
         if (service.nextCycle()) {
             outcomeDelay = 0;
@@ -194,6 +276,11 @@ final class RunSession {
         }
     }
 
+    /**
+     * Ob die Interaktionstaste gerade etwas auslösen würde.
+     *
+     * @return {@code true} mit laufendem Tauchgang und möglicher Interaktion
+     */
     boolean interactionAvailable() {
         return run != null && run.interaction() != Interaction.NONE;
     }
