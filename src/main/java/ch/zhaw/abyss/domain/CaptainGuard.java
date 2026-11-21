@@ -15,11 +15,14 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * <p>Muster: Pure Fabrication (aus {@link CaptainBrain} gelöst).
  */
 final class CaptainGuard {
+    /** Faktor auf das Nachfüllen der Deckung im Entdecker-Modus ({@value}; 1 = unverändert). */
+    private static final double EXPLORER_REFILL_FACTOR = 1.6;
+
     private CaptainGuard() {}
 
     static void refill(Enemy enemy, GameRun run, double seconds) {
         boolean open = enemy.state == State.RECOVER || enemy.state == State.STUNNED;
-        double easy = run.player.explorer ? 1.6 : 1;
+        double easy = run.player.explorer ? EXPLORER_REFILL_FACTOR : 1;
         if (open && !enemy.exposedLast)
             enemy.guard =
                     Math.max(
