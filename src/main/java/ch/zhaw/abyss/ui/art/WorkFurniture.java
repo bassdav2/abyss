@@ -53,10 +53,22 @@ final class WorkFurniture {
 
     private final List<Light> lights;
 
+    /**
+     * Übernimmt die Lichtliste aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     WorkFurniture(RoomCanvas canvas) {
         lights = canvas.lights();
     }
 
+    /**
+     * Malt einen Kartentisch mit Leuchtpunkten und meldet sein Licht; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int mapTable(Painter p, int x) {
         p.rect(x, FLOOR - 20, 48, 4, Pal.RUST_2);
         p.rect(x + 2, FLOOR - 21, 44, 2, Pal.TEAL_1);
@@ -75,6 +87,13 @@ final class WorkFurniture {
         return MAP_TABLE_WIDTH_PX;
     }
 
+    /**
+     * Malt eine Werkbank mit Lochwand und Werkzeug; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int workbench(Painter p, int x) {
         p.rect(x, FLOOR - 18, 50, 4, Pal.RUST_2);
         p.rect(x, FLOOR - 18, 50, 1, Pal.RUST_3);
