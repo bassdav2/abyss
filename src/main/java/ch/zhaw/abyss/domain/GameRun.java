@@ -86,7 +86,7 @@ public final class GameRun {
     private final GridCache gridCache = new GridCache(this);
 
     /** Überladung, offene Levelaufstiege und ihre Angebote. */
-    private final LevelUps levelUps = new LevelUps(this);
+    final LevelUps levelUps = new LevelUps(this);
 
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
     final List<Lance> lances = new ArrayList<>();
@@ -137,24 +137,7 @@ public final class GameRun {
         player.salvage = setup.startSalvage();
         generator = new RoomGenerator(setup.seed(), 0, setup.pressure());
         enterRoom(generator.room(0, 0));
-        applyCareer(setup.meta());
-    }
-
-    /** Startvorteile aus der Laufbahn: Werkstattstufe, seltene Module, Sets und Levelaufstiege. */
-    private void applyCareer(MetaBonus meta) {
-        var p = player;
-        if (meta.startWeaponLevel() > 0) {
-            p.weaponLevel = Math.min(Weapon.MAX_LEVEL, meta.startWeaponLevel());
-            p.recompute();
-        }
-        for (var item : rewards.rollItems(meta.startRare(), Rarity.RARE))
-            if (p.stacks(item) < p.maxStacks(item)) p.install(item);
-        p.repairKits = Math.min(p.stats.maxRepairKits(), p.repairKits + meta.kits());
-        if (meta.startLevel() > 0) {
-            p.level += meta.startLevel();
-            p.pendingLevelUps += meta.startLevel();
-            levelUps.rollOffers();
-        }
+        CareerStart.apply(this, setup.meta());
         checkpoint = snapshot();
     }
 
