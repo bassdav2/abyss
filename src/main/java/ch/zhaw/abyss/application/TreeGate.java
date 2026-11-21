@@ -6,7 +6,9 @@ import java.util.function.Function;
 /**
  * Öffnungsbedingung eines Skill-Baums samt dem Text, der sie dem Spieler nennt.
  *
- * <p>Die vier Bedingungen sind geteilte Exemplare; jeder Baum hält eines davon.
+ * <p>Die vier Bedingungen sind geteilte Exemplare; jeder Baum hält eines davon. Regel und Text
+ * werden bei jedem Aufruf neu ausgewertet, der Text der Klassenbäume also aus dem aktuellen Namen
+ * der Klasse.
  *
  * <p>Muster: Strategie (konkrete Strategien als geteilte Exemplare), Kontext {@link SkillTree}.
  * Zustandslos.
@@ -15,7 +17,7 @@ import java.util.function.Function;
  * @param text nennt für den Baum die Bedingung als Spieltext
  */
 record TreeGate(BiPredicate<SkillTree, Profile> rule, Function<SkillTree, String> text) {
-    /** Siege, ab denen sich der Abgrund öffnet. */
+    /** Anzahl Siege, ab der sich der Abgrund öffnet ({@value}). */
     private static final int REQUIRED_WINS_COUNT = 1;
 
     /** Der Baum steht immer offen. */
