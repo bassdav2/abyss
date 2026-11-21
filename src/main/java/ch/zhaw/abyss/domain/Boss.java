@@ -11,6 +11,13 @@ final class Boss extends Enemy {
     /** Dauer des Auftritts, bevor der Wächter angreift. */
     private static final double ENTRANCE = 2.2;
 
+    /**
+     * Datentabelle der Phasengrenzen: Eintrag {@code i} ist der Anteil der maximalen Lebenspunkte,
+     * unter dem Phase {@code i} endet und Phase {@code i + 1} beginnt (zwei Drittel, ein Drittel).
+     * Die letzte Phase hat keine Grenze.
+     */
+    private static final double[] PHASE_BOUNDARY_HEALTH_SHARES = {2 / 3.0, 1 / 3.0};
+
     Boss(long id, EnemyKind kind, Affix affix, double x, double y, double strength, double delay) {
         super(id, kind, affix, x, y, strength, delay);
         stateTime = ENTRANCE;
@@ -49,8 +56,39 @@ final class Boss extends Enemy {
      * @return Lebenspunkte, bei denen die aktuelle Phase endet
      */
     double phaseFloor() {
-        double share = phase == 0 ? 2 / 3.0 : phase == 1 ? 1 / 3.0 : 0;
+        double share = phaseBoundaryShare(phase);
         return maxHealth * share * (1 - 1e-9);
+    }
+
+    /**
+     * Schlägt die Grenze nach, an der eine Phase endet.
+     *
+     * @param phaseNumber Phasennummer ab 0
+     * @return Anteil der maximalen Lebenspunkte, unter dem die Phase endet; 0 für die letzte Phase
+     *     und für Nummern ausserhalb der Tabelle
+     */
+    static double phaseBoundaryShare(int phaseNumber) {
+        return phaseNumber >= 0 && phaseNumber < PHASE_BOUNDARY_HEALTH_SHARES.length
+                ? PHASE_BOUNDARY_HEALTH_SHARES[phaseNumber]
+                : 0;
+    }
+
+    /**
+     * Phase, die zu einem Lebensanteil gehört. Prüft die Grenzen von der letzten Phase her, also
+     * zuerst gegen ein Drittel, dann gegen zwei Drittel, mit {@code <} wie {@code
+     * Brain.checkPhase}.
+     *
+     * <p>Ohne Aufrufer; bleibt als einzige Quelle der Phasenschwellen, auf die {@code
+     * Brain.checkPhase} umgestellt werden kann (heute wiederholt es die Schwellen als eigene
+     * Konstanten).
+     *
+     * @param healthRatio Anteil der verbleibenden Lebenspunkte, 0 bis 1
+     * @return Phasennummer: 0 bei vollem Leben, 2 im letzten Drittel
+     */
+    static int phaseAt(double healthRatio) {
+        for (int phaseNumber = PHASE_BOUNDARY_HEALTH_SHARES.length; phaseNumber > 0; phaseNumber--)
+            if (healthRatio < PHASE_BOUNDARY_HEALTH_SHARES[phaseNumber - 1]) return phaseNumber;
+        return 0;
     }
 
     /** Wächter frieren nicht ein, sie werden nur länger verlangsamt. */
