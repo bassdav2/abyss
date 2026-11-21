@@ -5,7 +5,9 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 /**
  * Grafiken der Stationen eines Raums: Beutekapsel, Händlerin, Schrein, Werkbank und Ausgangsschott.
  *
- * <p>Zeichnungsdaten: Koordinaten in Pixeln der jeweiligen Leinwand, Ursprung oben links.
+ * <p>Zeichnungsdaten: Koordinaten in Pixeln der jeweiligen Leinwand, Ursprung oben links; die
+ * Leinwand wechselt je Grafik: Beutekapsel 30 x 30, Händlerin 40 x 50, Schrein 44 x 56, Werkbank 54
+ * x 50, Ausgangsschott 30 x 72.
  *
  * <p>Muster: Pure Fabrication (aus {@link PropArt} gelöst), Mitspieler {@link SpriteSpec}.
  */
@@ -88,14 +90,31 @@ final class StationArt {
     /** Spalte, vor der der Warnstreifen endet, in Pixeln. */
     private static final int DOOR_PANEL_RIGHT_X = 26;
 
+    /** Leinwand der Beutekapsel: 30 x 30 Pixel, Anker unten Mitte (15, 28). */
     private static final SpriteSpec POD = new SpriteSpec(30, 30, 15, 28);
+
+    /** Leinwand der Händlerin: 40 x 50 Pixel, Anker unten Mitte (20, 48). */
     private static final SpriteSpec MERCHANT = new SpriteSpec(40, 50, 20, 48);
+
+    /** Leinwand des Schreins: 44 x 56 Pixel, Anker unten Mitte (22, 54). */
     private static final SpriteSpec SHRINE = new SpriteSpec(44, 56, 22, 54);
+
+    /** Leinwand der Werkbank: 54 x 50 Pixel, Anker unten Mitte (27, 48). */
     private static final SpriteSpec BENCH = new SpriteSpec(54, 50, 27, 48);
+
+    /** Leinwand des Ausgangsschotts: 30 x 72 Pixel, Anker unten Mitte (15, 71). */
     private static final SpriteSpec DOOR = new SpriteSpec(30, 72, 15, 71);
 
     private StationArt() {}
 
+    /**
+     * Malt die Beutekapsel: geschlossen eine Kuppel mit pulsierendem Fenster und Lauflicht,
+     * geöffnet mit aufgeklapptem Deckel. Das geöffnete Bild hängt nicht vom Animationsbild ab.
+     *
+     * @param open geöffnet
+     * @param frame Animationsbild 0 bis 3
+     * @return Sprite mit Kontur
+     */
     static Sprite pod(boolean open, int frame) {
         var p = POD.canvas();
         p.box(3, 22, 24, 6, Ramps.STEEL_1_3_4);
@@ -121,6 +140,12 @@ final class StationArt {
         return POD.finish(p);
     }
 
+    /**
+     * Malt die Händlerin des Schwarzmarkts im Kapuzenmantel mit Rucksack und flackernder Laterne.
+     *
+     * @param frame Animationsbild 0 bis 3; ab Bild 2 sinkt die Figur um ein Pixel
+     * @return Sprite mit Kontur
+     */
     static Sprite merchant(int frame) {
         var p = MERCHANT.canvas();
         int bob = frame >= MERCHANT_BOB_FROM_FRAME ? 1 : 0;
@@ -148,6 +173,14 @@ final class StationArt {
         return MERCHANT.finish(p);
     }
 
+    /**
+     * Malt den Schrein: Steinaltar mit zwei Säulenlichtern und einer schwebenden Raute, die nach
+     * dem Handeln fehlt.
+     *
+     * @param frame Animationsbild 0 bis 3
+     * @param spent bereits gehandelt
+     * @return Sprite mit Kontur
+     */
     static Sprite shrine(int frame, boolean spent) {
         var p = SHRINE.canvas();
         p.box(8, 44, 28, 10, new int[] {STONE_DARK, STONE, STONE_LIGHT});
@@ -180,6 +213,13 @@ final class StationArt {
         return SHRINE.finish(p);
     }
 
+    /**
+     * Malt die Werkbank mit Amboss und schwenkendem Roboterarm, in geraden Bildern mit
+     * Schweissfunken.
+     *
+     * @param frame Animationsbild 0 bis 3
+     * @return Sprite mit Kontur
+     */
     static Sprite workbench(int frame) {
         var p = BENCH.canvas();
         p.box(4, 30, 46, 5, new int[] {Pal.RUST_1, Pal.RUST_2, Pal.RUST_4});
@@ -204,6 +244,13 @@ final class StationArt {
         return BENCH.finish(p);
     }
 
+    /**
+     * Malt das Ausgangsschott: Rahmen, ein nach oben fahrendes Blatt mit Warnstreifen und eine
+     * Lampe, rot im geschlossenen Zustand, sonst grün.
+     *
+     * @param open Öffnungsgrad 0 (geschlossen) bis 4 (offen)
+     * @return Sprite mit Kontur
+     */
     static Sprite door(int open) {
         var p = DOOR.canvas();
         int lift = open * DOOR_LIFT_PER_STEP_PX;
