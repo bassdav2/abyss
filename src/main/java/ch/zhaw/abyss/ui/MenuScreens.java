@@ -5,10 +5,16 @@ import ch.zhaw.abyss.domain.Rarity;
 import ch.zhaw.abyss.ui.gui.Gui;
 
 /**
- * Menüs ausserhalb des Tauchgangs, gezeichnet als Bordsysteme auf der Oberflächenebene in 960 ×
- * 540: Titel, Laufbahn, Schleuse (Vorbereitung), Garderobe, Archiv-Terminal,
- * Bordcomputer-Einstellungen und Steuerung. Alle Änderungen laufen über den {@link GameService};
- * hier liegt nur Darstellung und Auswahlzustand.
+ * Bietet dem Fenster die Menüs ausserhalb des Tauchgangs an, gezeichnet als Bordsysteme auf der
+ * Oberflächenebene in 960 × 540: Titel, Talente, Vorbereitung, Aussehen, Freischalten, Optionen und
+ * Steuerung. Alle Änderungen laufen über den {@link GameService}; die Bildschirme halten nur
+ * Darstellung und Auswahlzustand.
+ *
+ * <p>Übergang: Jede Methode leitet in einer Zeile an ihre Bildschirmklasse weiter. Die Namen
+ * bleiben, solange das Fenster, die Golden-Master-Tests und die Tauchgangsbildschirme sie rufen.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link TitleScreen}, {@link CareerScreen}, {@link LoadoutScreen},
+ * {@link WardrobeScreen}, {@link ArchiveScreen}, {@link SettingsScreen} und {@link HelpScreen}.
  */
 final class MenuScreens {
     private final TitleScreen titleScreen;
@@ -20,6 +26,12 @@ final class MenuScreens {
     private final ArchiveScreen archiveScreen;
     private final LoadoutDraft draft = new LoadoutDraft();
 
+    /**
+     * Erzeugt alle Menü-Bildschirme einmal. Sie leben so lange wie das Fenster; Vorbereitung und
+     * Aussehen teilen sich den Entwurf der Vorbereitung.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     MenuScreens(Navigator nav) {
         this.titleScreen = new TitleScreen(nav);
         this.helpScreen = new HelpScreen(nav);
@@ -29,8 +41,6 @@ final class MenuScreens {
         this.careerScreen = new CareerScreen(nav);
         this.archiveScreen = new ArchiveScreen(nav);
     }
-
-    // --- Öffnen: setzt den Auswahlzustand zurück -------------------------------------------------
 
     /** Leitet weiter an {@link LoadoutScreen#open()}. */
     void openLoadout() {
@@ -56,8 +66,6 @@ final class MenuScreens {
         settingsScreen.open();
     }
 
-    // --- Titel -----------------------------------------------------------------------------------
-
     /**
      * Leitet weiter an {@link TitleScreen#draw(Gui)}.
      *
@@ -66,8 +74,6 @@ final class MenuScreens {
     void title(Gui g) {
         titleScreen.draw(g);
     }
-
-    // --- Laufbahn: Ränge, Skill-Bäume, Waffenmeisterschaft ---------------------------------------
 
     /**
      * Leitet weiter an {@link CareerScreen#open(int)}.
@@ -87,8 +93,6 @@ final class MenuScreens {
         careerScreen.draw(g);
     }
 
-    // --- Schleuse: Vorbereitung ------------------------------------------------------------------
-
     /**
      * Leitet weiter an {@link LoadoutScreen#draw(Gui)}.
      *
@@ -98,8 +102,6 @@ final class MenuScreens {
         loadoutScreen.draw(g);
     }
 
-    // --- Garderobe -------------------------------------------------------------------------------
-
     /**
      * Leitet weiter an {@link WardrobeScreen#draw(Gui)}.
      *
@@ -108,8 +110,6 @@ final class MenuScreens {
     void wardrobe(Gui g) {
         wardrobeScreen.draw(g);
     }
-
-    // --- Archiv-Terminal -------------------------------------------------------------------------
 
     /**
      * Leitet weiter an {@link ArchiveScreen#draw(Gui)}.
@@ -129,8 +129,6 @@ final class MenuScreens {
     static int rarityColor(Rarity rarity) {
         return IconStyle.rarityColor(rarity);
     }
-
-    // --- Bordcomputer und Steuerung --------------------------------------------------------------
 
     /**
      * Leitet weiter an {@link SettingsScreen#draw(Gui, boolean)}.
