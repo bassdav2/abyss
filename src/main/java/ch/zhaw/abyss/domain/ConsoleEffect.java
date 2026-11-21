@@ -7,6 +7,54 @@ package ch.zhaw.abyss.domain;
  * Zustandslos.
  */
 abstract class ConsoleEffect {
+    /** Abstand des Torpedostarts vor dem Notschalter in Welteinheiten. */
+    private static final int TORPEDO_OFFSET = 30;
+
+    /** Höhe des Torpedostarts über dem Boden in Welteinheiten. */
+    private static final int TORPEDO_HEIGHT = 60;
+
+    /** Waagrechte Geschwindigkeit des Torpedos in Welteinheiten pro Sekunde. */
+    private static final int TORPEDO_SPEED = 620;
+
+    /** Senkrechte Startgeschwindigkeit des Torpedos: keine. */
+    private static final int TORPEDO_VERTICAL_SPEED = 0;
+
+    /** Schaden des Torpedos. */
+    private static final int TORPEDO_DAMAGE = 90;
+
+    /** Trefferradius des Torpedos in Welteinheiten. */
+    private static final int TORPEDO_RADIUS = 16;
+
+    /** Lebenszeit des Torpedos in Sekunden. */
+    private static final int TORPEDO_LIFE_SECONDS = 4;
+
+    /** Explosionsradius des Torpedos in Welteinheiten. */
+    private static final int TORPEDO_EXPLOSION_RADIUS = 220;
+
+    /** Schaden des Dampfstosses an jedem Gegner am Boden. */
+    private static final int STEAM_DAMAGE = 40;
+
+    /** Rückstoss des Dampfstosses. */
+    private static final int STEAM_KNOCKBACK = 280;
+
+    /** Senkrechte Geschwindigkeit eines hochgeschleuderten Gegners in Welteinheiten pro Sekunde. */
+    private static final int STEAM_LIFT_VELOCITY = -760;
+
+    /** Dauer der Vereisung durch die Kältekammer in Sekunden. */
+    private static final double FREEZE_SECONDS = 2.6;
+
+    /** Dauer der Markierung durch die Überlast in Sekunden. */
+    private static final int MARK_SECONDS = 6;
+
+    /** Dauer der Betäubung durch die Überlast in Sekunden. */
+    private static final double STUN_SECONDS = 1.4;
+
+    /** Radius der Entladung im Ereignis {@code SHOCK} in Welteinheiten. */
+    private static final int SHOCK_RADIUS = 50;
+
+    /** Abschaltdauer der Lasergitter nach einer Überlast in Sekunden. */
+    private static final int LASER_DISABLED_SECONDS = 8;
+
     /** Sektion 0: Torpedo auf den nächsten Gegner. */
     static final ConsoleEffect TORPEDO_TUBE =
             new ConsoleEffect("TORPEDOROHR") {
@@ -23,16 +71,18 @@ abstract class ConsoleEffect {
                             run.shoot(
                                     Projectile.Kind.TORPEDO,
                                     true,
-                                    m.x() + direction * 30,
-                                    GameRun.FLOOR - 60,
-                                    direction * 620,
-                                    0,
-                                    90,
-                                    16,
-                                    4);
+                                    m.x() + direction * TORPEDO_OFFSET,
+                                    GameRun.FLOOR - TORPEDO_HEIGHT,
+                                    direction * TORPEDO_SPEED,
+                                    TORPEDO_VERTICAL_SPEED,
+                                    TORPEDO_DAMAGE,
+                                    TORPEDO_RADIUS,
+                                    TORPEDO_LIFE_SECONDS);
                     shot.homing = true;
-                    shot.explosionRadius = 220;
-                    run.emit(GameEvent.at(GameEvent.Type.TORPEDO, m.x(), GameRun.FLOOR - 60));
+                    shot.explosionRadius = TORPEDO_EXPLOSION_RADIUS;
+                    run.emit(
+                            GameEvent.at(
+                                    GameEvent.Type.TORPEDO, m.x(), GameRun.FLOOR - TORPEDO_HEIGHT));
                 }
             };
 
@@ -43,8 +93,13 @@ abstract class ConsoleEffect {
                 void trigger(Fixture m, GameRun run) {
                     for (var e : run.enemies)
                         if (e.alive() && !e.flying() && e.grounded) {
-                            run.combat.hitEnemy(e, 40, Combat.Source.EXPLOSION, 280, m.x());
-                            if (e.alive() && e.staggerable()) e.vy = -760;
+                            run.combat.hitEnemy(
+                                    e,
+                                    STEAM_DAMAGE,
+                                    Combat.Source.EXPLOSION,
+                                    STEAM_KNOCKBACK,
+                                    m.x());
+                            if (e.alive() && e.staggerable()) e.vy = STEAM_LIFT_VELOCITY;
                         }
                     run.emit(
                             new GameEvent(
@@ -63,7 +118,7 @@ abstract class ConsoleEffect {
                 void trigger(Fixture m, GameRun run) {
                     for (var e : run.enemies)
                         if (e.alive()) {
-                            run.combat.applyStatus(e, Status.FREEZE, 2.6);
+                            run.combat.applyStatus(e, Status.FREEZE, FREEZE_SECONDS);
                             run.emit(GameEvent.at(GameEvent.Type.FREEZE, e.x, e.centerY()));
                         }
                 }
@@ -76,11 +131,18 @@ abstract class ConsoleEffect {
                 void trigger(Fixture m, GameRun run) {
                     for (var e : run.enemies)
                         if (e.alive()) {
-                            e.statuses.apply(Status.MARK, 6);
-                            if (e.stun(1.4)) e.telegraph = null;
-                            run.emit(new GameEvent(GameEvent.Type.SHOCK, e.x, e.centerY(), 50, ""));
+                            e.statuses.apply(Status.MARK, MARK_SECONDS);
+                            if (e.stun(STUN_SECONDS)) e.telegraph = null;
+                            run.emit(
+                                    new GameEvent(
+                                            GameEvent.Type.SHOCK,
+                                            e.x,
+                                            e.centerY(),
+                                            SHOCK_RADIUS,
+                                            ""));
                         }
-                    for (var f : run.fixtures) if (f.kind() == Fixture.Kind.LASER) f.disabled = 8;
+                    for (var f : run.fixtures)
+                        if (f.kind() == Fixture.Kind.LASER) f.disabled = LASER_DISABLED_SECONDS;
                 }
             };
 
