@@ -9,6 +9,8 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class CrawlerArt {
@@ -74,8 +76,13 @@ final class CrawlerArt {
 
     private CrawlerArt() {}
 
-    // --- Schrottläufer: rostige Kuppel auf vier Beinen ------------------------------------------
-
+    /**
+     * Malt den Schrottläufer: rostige Kuppel auf vier Beinen mit Scheren.
+     *
+     * @param p Leinwand 36 x 26 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void scuttler(Painter p, Anim anim, int f) {
         int bob = Gait.bob(anim, f);
         double lunge = anim == Anim.STRIKE ? 3 : anim == Anim.WINDUP ? -2 : 0;
@@ -109,8 +116,13 @@ final class CrawlerArt {
         if (anim == Anim.HURT) p.light((int) cx + 6, (int) cy - 1, Pal.WHITE);
     }
 
-    // --- Rostmilbe: winzige Rostkuppel auf sechs Beinchen ----------------------------------------
-
+    /**
+     * Malt die Rostmilbe: winzige Rostkuppel auf sechs Beinchen.
+     *
+     * @param p Leinwand 22 x 16 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void mite(Painter p, Anim anim, int f) {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         double lunge = anim == Anim.STRIKE ? 2 : anim == Anim.WINDUP ? -1 : 0;
@@ -137,10 +149,16 @@ final class CrawlerArt {
         if (anim == Anim.HURT) p.light((int) cx, (int) cy - 2, Pal.WHITE);
     }
 
-    // --- Säurespucker: aufgeblähter Säuresack auf vier Stummelbeinen ----------------------------
-
+    /** Säurerampe des Säurespuckers von dunkel nach hell (nur gelesen). */
     private static final int[] ACID = {Pal.GREEN_1, Pal.GREEN_2, Pal.GREEN_3, Pal.GREEN_5};
 
+    /**
+     * Malt den Säurespucker: aufgeblähter Säuresack auf vier Stummelbeinen.
+     *
+     * @param p Leinwand 26 x 22 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void spitter(Painter p, Anim anim, int f) {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         boolean charged = anim == Anim.WINDUP;
@@ -176,8 +194,13 @@ final class CrawlerArt {
         if (anim == Anim.HURT) p.light((int) cx - 1, (int) cy - 2, Pal.WHITE);
     }
 
-    // --- Zündmilbe: Rostkäfer mit glühendem Sprengsack und Zündschnur ---------------------------
-
+    /**
+     * Malt die Zündmilbe: Rostkäfer mit glühendem Sprengsack und Zündschnur.
+     *
+     * @param p Leinwand 22 x 18 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void fuse(Painter p, Anim anim, int f) {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
@@ -205,9 +228,13 @@ final class CrawlerArt {
         if (anim == Anim.HURT) p.light((int) cx, (int) cy - 2, Pal.WHITE);
     }
 
-    // --- Panzerkrabbe: breiter Stahlpanzer, grosse Schere vorn
-    // ------------------------------------
-
+    /**
+     * Malt die Panzerkrabbe: breiter Stahlpanzer mit grosser Schere vorn.
+     *
+     * @param p Leinwand 34 x 24 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void crab(Painter p, Anim anim, int f) {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         double cx = 15, cy = 13 - bob;
