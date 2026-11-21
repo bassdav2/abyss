@@ -8,6 +8,9 @@ import java.util.regex.Pattern;
  * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link ChordSymbols}.
  */
 final class PitchNames {
+    /** Halbtöne je Oktave: {@value}; gilt für die ganze Notenschrift. */
+    static final int SEMITONES_PER_OCTAVE = 12;
+
     private static final Pattern NOTE = Pattern.compile("([a-g])([#b]?)(-?\\d)");
     private static final int[] NATURAL = {9, 11, 0, 2, 4, 5, 7};
 
@@ -20,12 +23,12 @@ final class PitchNames {
         int pc = NATURAL[m.group(1).charAt(0) - 'a'];
         if (m.group(2).equals("#")) pc++;
         if (m.group(2).equals("b")) pc--;
-        return 12 * (Integer.parseInt(m.group(3)) + 1) + pc;
+        return SEMITONES_PER_OCTAVE * (Integer.parseInt(m.group(3)) + 1) + pc;
     }
 
     static int pitchClass(String name) {
         int pc = NATURAL[Character.toLowerCase(name.charAt(0)) - 'a'];
         if (name.length() > 1) pc += name.charAt(1) == '#' ? 1 : -1;
-        return Math.floorMod(pc, 12);
+        return Math.floorMod(pc, SEMITONES_PER_OCTAVE);
     }
 }
