@@ -37,7 +37,9 @@ final class RoomDecor {
     /** Anzahl der Möbelplätze je Thema, aus denen ein Zug wählt. */
     private static final int FURNITURE_SLOTS = 4;
 
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
     private final LivingFurniture living;
     private final GlowingFurniture glowing;
     private final CargoFurniture cargo;
@@ -47,6 +49,11 @@ final class RoomDecor {
     private final WorkFurniture work;
     private final Centerpieces centerpieces;
 
+    /**
+     * Legt die Möbelgruppen und die Schaustücke für ein Raumbild an.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     RoomDecor(RoomCanvas canvas) {
         width = canvas.width();
         living = new LivingFurniture();
@@ -59,6 +66,17 @@ final class RoomDecor {
         centerpieces = new Centerpieces(canvas);
     }
 
+    /**
+     * Stellt Möbel von links nach rechts entlang der Wand auf, springt dabei über die Lage der
+     * Belohnung und stellt danach das Schaustück des Themas auf.
+     *
+     * <p>Zieht die Lage des ersten Möbels, dann je Möbel den Platz und die Züge des gewählten
+     * Möbels und erst danach den Abstand zum nächsten; der Sprung über die Belohnung zieht nichts.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     * @param plan Raumplan; liefert Thema und Lage der Belohnung
+     */
     void props(Painter p, Random r, RoomPlan plan) {
         int reward = (int) Math.round(plan.layout().rewardX() * PX);
         int x = 36 + r.nextInt(FIRST_FURNITURE_RANGE_PX);
@@ -82,6 +100,15 @@ final class RoomDecor {
         }
     }
 
+    /**
+     * Wählt mit einem Zug einen von vier Möbelplätzen des Themas und malt nur das gewählte Möbel.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds; ein Zug für den Platz, danach die Züge des Möbels
+     * @param theme Thema des Raums
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite des Möbels in Pixeln
+     */
     private int prop(Painter p, Random r, RoomTheme theme, int x) {
         int choice = r.nextInt(FURNITURE_SLOTS);
         return switch (theme) {
