@@ -10,49 +10,50 @@ package ch.zhaw.abyss.domain;
  */
 final class EnforcerBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 300);
-        if (e.grounded
-                && Steering.dy(e, run) < -90
-                && Math.abs(Steering.dx(e, run)) < 320
-                && run.rng.nextDouble() < dt * 1.2) e.vy = -860;
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 300);
+        if (enemy.grounded
+                && Steering.dy(enemy, run) < -90
+                && Math.abs(Steering.dx(enemy, run)) < 320
+                && run.rng.nextDouble() < seconds * 1.2) enemy.vy = -860;
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 400
-                && Math.abs(Steering.dy(e, run)) < 90
-                && e.grounded;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 400
+                && Math.abs(Steering.dy(enemy, run)) < 90
+                && enemy.grounded;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .65;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 420, e.y);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.FLOOR, enemy.x, enemy.y, enemy.x + enemy.facing * 420, enemy.y);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .34;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        e.vx = e.facing * 1100 * (e.affix == Affix.SWIFT ? 1.15 : 1);
-        if (Strikes.melee(e, run, 95, 115, 14)) run.player.statuses.apply(Status.SHOCK, .8);
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        enemy.vx = enemy.facing * 1100 * (enemy.affix == Affix.SWIFT ? 1.15 : 1);
+        if (Strikes.melee(enemy, run, 95, 115, 14)) run.player.statuses.apply(Status.SHOCK, .8);
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .9;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 1.5;
     }
 }
