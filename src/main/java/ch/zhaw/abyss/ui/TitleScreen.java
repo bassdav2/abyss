@@ -84,10 +84,21 @@ final class TitleScreen {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt den Titelbildschirm.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     TitleScreen(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet den Titelbildschirm und führt die ausgelöste Taste aus. Gibt es einen gesicherten
+     * Tauchgang, steht FORTSETZEN vorn und ist vorgewählt.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var service = nav.service();
         var profile = service.profile();
