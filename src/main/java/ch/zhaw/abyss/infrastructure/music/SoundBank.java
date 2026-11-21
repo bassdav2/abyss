@@ -3,8 +3,14 @@ package ch.zhaw.abyss.infrastructure.music;
 import java.util.List;
 
 /**
- * Alle Spielklänge als Abtastwerte im Speicher (16-Bit-WAV aus {@code /audio}). Jeder Name hat eine
- * feste Nummer, damit der Spiel-Thread Klänge anfordern kann, bevor die Daten geladen sind.
+ * Katalog und Speicher aller Spielklänge als Abtastwerte (16-Bit-WAV aus {@code /audio}).
+ *
+ * <p>Jeder Name hat eine feste Nummer, damit der Spiel-Thread Klänge anfordern kann, bevor die
+ * Daten geladen sind.
+ *
+ * <p>Nicht zuständig für das Lesen der Dateien ({@link WavDecoder}).
+ *
+ * <p>Muster: Information Expert, Mitspieler {@link WavDecoder}, {@link SoundMixer}.
  */
 final class SoundBank {
     /** Bekannte Klänge in fester Reihenfolge; die Position ist die Nummer. */
@@ -56,15 +62,31 @@ final class SoundBank {
         return bank;
     }
 
-    /** Nummer eines Klangs oder -1. */
+    /**
+     * Sucht die Nummer eines Klangs (linear in {@link #NAMES}).
+     *
+     * @param name Klangname
+     * @return Nummer oder -1, wenn der Name unbekannt ist
+     */
     static int id(String name) {
         return NAMES.indexOf(name);
     }
 
+    /**
+     * Abtastwerte eines Klangs, Stereo verschränkt bei 44,1 kHz.
+     *
+     * @param id Klangnummer
+     * @return Abtastwerte oder {@code null} bei unbekannter Nummer oder fehlender Datei
+     */
     float[] samples(int id) {
         return id >= 0 && id < samples.length ? samples[id] : null;
     }
 
+    /**
+     * Zählt die Klänge mit Daten.
+     *
+     * @return Anzahl geladener, nicht leerer Klänge
+     */
     int loaded() {
         int count = 0;
         for (float[] data : samples) if (data != null && data.length > 0) count++;

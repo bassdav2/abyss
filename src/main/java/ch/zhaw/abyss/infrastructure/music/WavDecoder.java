@@ -30,6 +30,13 @@ final class WavDecoder {
 
     private WavDecoder() {}
 
+    /**
+     * Liest den Klang {@code /audio/<name>.wav}; Fehler meldet die Methode auf der Konsole.
+     *
+     * @param name Klangname ohne Endung
+     * @return Abtastwerte Stereo verschränkt bei 44,1 kHz, Pegel -1 bis 1, oder {@code null}, wenn
+     *     die Datei fehlt oder nicht lesbar ist
+     */
     static float[] read(String name) {
         var url = WavDecoder.class.getResource("/audio/" + name + ".wav");
         if (url == null) return null;
@@ -43,6 +50,14 @@ final class WavDecoder {
         }
     }
 
+    /**
+     * Dekodiert 16-Bit-PCM und bringt es durch Auslassen oder Wiederholen von Abtastwerten auf die
+     * Abtastrate des Motors; Mono wird auf beide Kanäle verteilt. Rechnet in {@code float}.
+     *
+     * @param in offener Datenstrom der Datei
+     * @return Abtastwerte Stereo verschränkt, Pegel -1 bis 1
+     * @throws IOException bei anderer Bittiefe oder Kodierung und bei Lesefehlern
+     */
     private static float[] decode(AudioInputStream in) throws IOException {
         AudioFormat format = in.getFormat();
         if (format.getSampleSizeInBits() != SAMPLE_BITS
