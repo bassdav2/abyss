@@ -108,10 +108,21 @@ final class ShrineScreen {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt den Schrein.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     ShrineScreen(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet die Handelskarten des Schreins und die Ressourcen-Fusszeile. Der Tauchgang wird
+     * einmal am Anfang gelesen.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var f = g.frame();
@@ -144,6 +155,12 @@ final class ShrineScreen {
         drawFooter(g, run);
     }
 
+    /**
+     * Zeichnet die Ressourcen-Fusszeile und die Taste zum Gehen.
+     *
+     * @param g Oberfläche des Bildes
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     */
     private void drawFooter(Gui g, GameRun run) {
         var p = run.player();
         footer(
@@ -164,6 +181,15 @@ final class ShrineScreen {
                 true)) nav.play();
     }
 
+    /**
+     * Zeichnet Name, Opfer und Gabe eines Handels untereinander.
+     *
+     * @param g Oberfläche des Bildes
+     * @param deal Handel der Karte
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param y Oberkante der Karte in Oberflächenpixeln
+     * @param w Breite der Karte in Oberflächenpixeln
+     */
     private static void drawDealTexts(Gui g, ShrineDeal deal, int x, int y, int w) {
         int ty = y + TEXT_Y_UI_PX;
         ty +=
@@ -198,6 +224,15 @@ final class ShrineScreen {
                 DEAL_TEXT_MAX_LINES);
     }
 
+    /**
+     * Zeichnet das Schreinsymbol mit violettem Leuchten.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param y Oberkante der Karte in Oberflächenpixeln
+     * @param w Breite der Karte in Oberflächenpixeln
+     */
     private static void drawDealIcon(Gui g, Frame f, int x, int y, int w) {
         g.icon(IconArt.misc("shrine"), x + w / 2 - ICON_HALF_UI_PX, y + ICON_Y_UI_PX, ICON_SCALE);
         f.addRect(
@@ -212,7 +247,7 @@ final class ShrineScreen {
     /**
      * Nimmt einen Kapellenhandel per Index an.
      *
-     * @param index Index
+     * @param index Index des Handels in der Auslage des Schreins
      */
     void acceptDeal(int index) {
         var run = nav.run();
