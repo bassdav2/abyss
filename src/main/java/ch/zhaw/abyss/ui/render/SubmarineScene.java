@@ -12,6 +12,45 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
  * beleuchtete Räume in vier farbig gekennzeichneten Sektionen.
  */
 public final class SubmarineScene {
+    /** Tempo, mit dem das Meer hinter der Bootskarte vorbeizieht, in Pixeln je Sekunde. */
+    private static final int MAP_DRIFT_PX_PER_SECOND = 4;
+
+    /** Sektion, deren Farbstimmung das Meer hinter der Bootskarte zeigt. */
+    private static final int MAP_SEA_SECTOR = 3;
+
+    /** Farbe des Umgebungslichts der Bootskarte. */
+    private static final int MAP_AMBIENT_COLOR = 0xFF7896B4;
+
+    /** Stärke des Umgebungslichts der Bootskarte. */
+    private static final double MAP_AMBIENT_INTENSITY = .9;
+
+    /** Linke Kante des Rumpfs auf der Bootskarte in Pixeln. */
+    private static final int MAP_HULL_X_PX = 20;
+
+    /** Vertikale Mitte des Rumpfs auf der Bootskarte in Pixeln. */
+    private static final int MAP_HULL_CENTER_Y_PX = 138;
+
+    /** Länge des Rumpfs auf der Bootskarte in Pixeln. */
+    private static final int MAP_HULL_LENGTH_PX = 440;
+
+    /** Höhe des Rumpfs auf der Bootskarte in Pixeln. */
+    private static final int MAP_HULL_HEIGHT_PX = 76;
+
+    /** Stärke des Leuchtens auf der Bootskarte. */
+    private static final double MAP_BLOOM_STRENGTH = .8;
+
+    /** Stärke der Randabdunklung auf der Bootskarte. */
+    private static final double MAP_VIGNETTE_STRENGTH = .5;
+
+    /** Seitenlänge der Rastermatrix {@link #BAYER} in Pixeln. */
+    static final int BAYER_SIZE = 4;
+
+    /** Maske für die Lage eines Pixels in der Rastermatrix {@link #BAYER}. */
+    static final int BAYER_MASK = 3;
+
+    /** Anzahl der Stufen der Rastermatrix {@link #BAYER}. */
+    static final double BAYER_LEVELS = 16.0;
+
     static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
     private final Frame frame, emissive;
     private final LightMap lights;
@@ -92,16 +131,20 @@ public final class SubmarineScene {
      */
     void map(double time, int current, boolean bossDepths) {
         emissive.clear(0);
-        ocean.draw(frame, emissive, time * 4, 3, true);
-        lights.ambient(0xFF7896B4, .9);
+        ocean.draw(frame, emissive, time * MAP_DRIFT_PX_PER_SECOND, MAP_SEA_SECTOR, true);
+        lights.ambient(MAP_AMBIENT_COLOR, MAP_AMBIENT_INTENSITY);
         hull.draw(
-                new SubmarineHull.Placement(20, 138, 440, 76),
+                new SubmarineHull.Placement(
+                        MAP_HULL_X_PX,
+                        MAP_HULL_CENTER_Y_PX,
+                        MAP_HULL_LENGTH_PX,
+                        MAP_HULL_HEIGHT_PX),
                 time,
                 current,
                 bossDepths ? 1 : 0,
                 false);
         lights.apply(frame, emissive, 0);
-        post.bloom(frame, emissive, .8);
-        post.vignette(frame, .5, Pal.INK);
+        post.bloom(frame, emissive, MAP_BLOOM_STRENGTH);
+        post.vignette(frame, MAP_VIGNETTE_STRENGTH, Pal.INK);
     }
 }
