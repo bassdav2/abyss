@@ -1,10 +1,16 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Katalog der zustandslosen Verhaltensstrategien regulärer Gegner. Bosse haben wegen ihrer Muster
- * eigene Klassen.
+ * Hält die 28 bisherigen Namen der Verhaltensstrategien als Verweis auf dieselben Exemplare in
+ * {@link EnemyBehaviors} und beherbergt die Verhalten, die noch nicht in eine eigene Datei gezogen
+ * sind: Schildträger sowie die Schwarm- und Brutarten.
+ *
+ * <p>Übergang: Der Katalog ist {@link EnemyBehaviors}. Die Namen hier bleiben, solange {@link
+ * EnemyKind#behavior()} und Tests sie lesen; sie erzeugen kein eigenes Exemplar.
  */
 final class Behaviors {
+    // --- Übergang: Verweise auf die geteilten Exemplare des Katalogs -----------------------------
+
     static final EnemyBehavior SCUTTLER = EnemyBehaviors.SCUTTLER;
     static final EnemyBehavior DRONE = EnemyBehaviors.DRONE;
     static final EnemyBehavior SENTINEL = EnemyBehaviors.SENTINEL;
