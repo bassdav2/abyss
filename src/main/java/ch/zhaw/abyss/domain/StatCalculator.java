@@ -3,9 +3,15 @@ package ch.zhaw.abyss.domain;
 import java.util.Map;
 
 /**
- * Berechnet die Kampfwerte einer Figur aus Klasse, Waffe, Upgrades, Synergien und Talenten.
+ * Berechnet die Grundwerte der Figur selbst aus Klasse, Upgrades und Talenten: Leben, Energie,
+ * Tempo, Abklingzeiten, Schutz, Lebensraub, Schrott, Medkits, Schild und Erfahrung.
  *
- * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatSheet}.
+ * <p>Nicht zuständig für Angriffswerte ({@link AttackStatCalculator}) und für Synergien und
+ * Kappungen ({@link StatAdjustments}). Ein Exemplar entsteht je Berechnung in {@link
+ * StatSheet#compute(DiverClass, Weapon, int, java.util.Map, double, MetaBonus)}; jede Methode
+ * rechnet genau einen Ausdruck in fester Folge der Operanden und zieht keinen Zufall.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatAdjustments}.
  */
 final class StatCalculator {
     /** Höchstleben je Stufe der Notfallreserve ({@value}). */
@@ -77,7 +83,7 @@ final class StatCalculator {
     /** Sammelradius ohne Schrottmagnet in Welteinheiten ({@value}). */
     private static final int BASE_MAGNET_RADIUS = 180;
 
-    /** Sammelradius je Stufe des Magneten in Welteinheiten ({@value}). */
+    /** Sammelradius je Stufe des Schrottmagneten in Welteinheiten ({@value}). */
     private static final int MAGNET_RADIUS_PER_STACK = 90;
 
     /** Erfahrungs-Zuschlag je Stufe des Ladungsverstärkers ({@value}). */
@@ -87,6 +93,13 @@ final class StatCalculator {
     private final MetaBonus meta;
     private final Stacks s;
 
+    /**
+     * Legt den Rechner für eine Berechnung an.
+     *
+     * @param diver gewählte Klasse
+     * @param items installierte Upgrades mit Stufen
+     * @param meta Verstärkungen aus den Talenten
+     */
     StatCalculator(DiverClass diver, Map<Item, Integer> items, MetaBonus meta) {
         this.diver = diver;
         this.meta = meta;
@@ -94,6 +107,8 @@ final class StatCalculator {
     }
 
     /**
+     * Fragt, ob ein Upgrade installiert ist; dient der Kappung des Lebensraubs.
+     *
      * @param item Upgrade
      * @return {@code true}, wenn das Upgrade mindestens einmal installiert ist
      */
@@ -102,8 +117,10 @@ final class StatCalculator {
     }
 
     /**
-     * @param bonusHealth dauerhafte Bonusintegrität aus dem Archiv
-     * @return Höchstleben vor Synergien
+     * Rechnet das Höchstleben aus Klasse, Talenten und Upgrades.
+     *
+     * @param bonusHealth dauerhaftes Zusatzleben aus den Talenten in Lebenspunkten
+     * @return Höchstleben in Lebenspunkten
      */
     double health(double bonusHealth) {
         return (diver.health()
@@ -115,7 +132,9 @@ final class StatCalculator {
     }
 
     /**
-     * @return Höchstenergie vor Synergien
+     * Rechnet die Höchstenergie.
+     *
+     * @return Höchstenergie in Energiepunkten, vor Synergien
      */
     double energy() {
         return BASE_ENERGY
@@ -125,6 +144,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet den Lauftempofaktor.
+     *
      * @return Lauftempofaktor vor Synergien
      */
     double moveSpeed() {
@@ -134,6 +155,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet den Faktor aller Abklingzeiten.
+     *
      * @return Faktor aller Abklingzeiten vor Synergien
      */
     double cooldown() {
@@ -149,6 +172,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet den Faktor auf erlittenen Schaden.
+     *
      * @return Faktor für erlittenen Schaden
      */
     double damageTaken() {
@@ -158,6 +183,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet den Lebensraub.
+     *
      * @return Anteil des Schadens, der heilt, vor Synergien und Kappung
      */
     double lifesteal() {
@@ -166,6 +193,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet die Energieladung je Sekunde.
+     *
      * @return Energie je Sekunde vor Synergien und Kappung
      */
     double energyRegen() {
@@ -175,6 +204,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet den Schrottfaktor.
+     *
      * @return Schrottfaktor vor Synergien
      */
     double scrapGain() {
@@ -184,6 +215,8 @@ final class StatCalculator {
     }
 
     /**
+     * Rechnet die Plätze für Medkits.
+     *
      * @return Plätze für Medkits vor Synergien
      */
     int maxRepairKits() {
@@ -194,7 +227,9 @@ final class StatCalculator {
     }
 
     /**
-     * @return Energieschild vor Synergien
+     * Rechnet den Höchstwert des Energieschilds.
+     *
+     * @return Höchstwert des Energieschilds in Schildpunkten, vor Synergien
      */
     double maxShield() {
         return SHIELD_CELL_SHIELD_PER_STACK * s.of(Item.SHIELD_CELL)
@@ -202,6 +237,8 @@ final class StatCalculator {
     }
 
     /**
+     * Zählt die zusätzlichen Sprünge aus der Druckluftdüse.
+     *
      * @return zusätzliche Sprünge in der Luft
      */
     int extraJumps() {
@@ -209,24 +246,45 @@ final class StatCalculator {
     }
 
     /**
-     * @return Sammelradius für Schrott in Welteinheiten
+     * Rechnet den Sammelradius für Schrott.
+     *
+     * @return Sammelradius in Welteinheiten
      */
     double magnetRadius() {
         return (BASE_MAGNET_RADIUS + MAGNET_RADIUS_PER_STACK * s.of(Item.MAGNET)) * meta.pickup();
     }
 
     /**
+     * Rechnet den Erfahrungsfaktor.
+     *
      * @return Erfahrungsfaktor
      */
     double xpGain() {
         return (1 + CHARGER_XP_SHARE_PER_STACK * s.of(Item.CHARGER)) * meta.xpGain();
     }
 
+    /**
+     * Sicht auf die installierten Upgrades mit ihren Stufen.
+     *
+     * @param items installierte Upgrades mit Stufen
+     */
     record Stacks(Map<Item, Integer> items) {
+        /**
+         * Liest die Stufe eines Upgrades.
+         *
+         * @param item Upgrade
+         * @return Stufe, 0 wenn nicht installiert
+         */
         int of(Item item) {
             return items.getOrDefault(item, 0);
         }
 
+        /**
+         * Fragt, ob ein Upgrade installiert ist.
+         *
+         * @param item Upgrade
+         * @return {@code true} ab Stufe 1
+         */
         boolean has(Item item) {
             return of(item) > 0;
         }
