@@ -1,6 +1,5 @@
 package ch.zhaw.abyss.ui.render;
 
-import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
@@ -139,69 +138,8 @@ final class ParticleSystem {
     }
 
     void draw(Frame frame, Frame emissive, int camX, int camY) {
-        for (var p : particles) {
-            int x = (int) Math.round(p.x) - camX, y = (int) Math.round(p.y) + camY;
-            double t = p.life / p.max;
-            switch (p.kind) {
-                case SPARK, ICE -> {
-                    int tx = (int) Math.round(p.x - p.vx * .02) - camX,
-                            ty = (int) Math.round(p.y - p.vy * .02) + camY;
-                    frame.line(tx, ty, x, y, p.color);
-                    emissive.lineAdd(tx, ty, x, y, p.color, .8 * t);
-                }
-                case EMBER, FLAME -> {
-                    int c = p.kind == Kind.FLAME ? Frame.mix(Pal.RED_3, Pal.RUST_7, t) : p.color;
-                    frame.fill(x, y, (int) p.size, (int) p.size, c);
-                    emissive.addRect(x, y, (int) p.size, (int) p.size, c, .7 * t + .2);
-                }
-                case SMOKE, STEAM -> {
-                    int r = (int) Math.round(p.size + (1 - t) * 3);
-                    int c = Frame.alpha(p.color, (p.kind == Kind.STEAM ? .35 : .55) * t);
-                    for (int yy = -r; yy <= r; yy++)
-                        for (int xx = -r; xx <= r; xx++)
-                            if (xx * xx + yy * yy <= r * r && ((xx + yy + x + y) & 1) == 0)
-                                frame.pixel(x + xx, y + yy, c);
-                }
-                case DUST -> frame.fill(x, y, (int) p.size, 1, Frame.alpha(p.color, .8 * t));
-                case BUBBLE -> {
-                    if (p.size > 1) {
-                        frame.pixel(x, y - 1, Frame.alpha(p.color, .8));
-                        frame.pixel(x - 1, y, Frame.alpha(p.color, .6));
-                        frame.pixel(x + 1, y, Frame.alpha(p.color, .6));
-                        frame.pixel(x, y + 1, Frame.alpha(p.color, .4));
-                    } else frame.pixel(x, y, Frame.alpha(p.color, .7));
-                    emissive.add(x, y, p.color, .15);
-                }
-                case DEBRIS -> {
-                    double a = Math.min(1, t * 3);
-                    frame.fill(x, y, (int) p.size + 1, (int) p.size, Frame.alpha(p.color, a));
-                    frame.pixel(x, y, Frame.alpha(Pal.shade(p.color, 1.5), a));
-                }
-                case GOO -> {
-                    frame.fill(x, y, (int) p.size, (int) p.size, p.color);
-                    emissive.addRect(x, y, (int) p.size, (int) p.size, p.color, .6);
-                }
-                case PLUS -> {
-                    frame.pixel(x, y, p.color);
-                    frame.pixel(x - 1, y, p.color);
-                    frame.pixel(x + 1, y, p.color);
-                    frame.pixel(x, y - 1, p.color);
-                    frame.pixel(x, y + 1, p.color);
-                    emissive.add(x, y, p.color, t);
-                }
-                case STAR -> {
-                    boolean big = t > .5;
-                    emissive.add(x, y, p.color, t);
-                    frame.pixel(x, y, Pal.WHITE);
-                    if (big) {
-                        frame.pixel(x - 1, y, p.color);
-                        frame.pixel(x + 1, y, p.color);
-                        frame.pixel(x, y - 1, p.color);
-                        frame.pixel(x, y + 1, p.color);
-                    }
-                }
-            }
-        }
+        var painters = new ParticlePainters(frame, emissive, camX, camY);
+        for (var p : particles) painters.draw(p);
     }
 
     void light(LightMap lights, int camX) {
