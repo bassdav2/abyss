@@ -1,7 +1,5 @@
 package ch.zhaw.abyss.infrastructure.music;
 
-import java.util.concurrent.atomic.AtomicLong;
-
 /**
  * Effektmischer im Audio-Thread: feste Zahl an Stimmen, höchstens drei gleichzeitige Kopien
  * desselben Klangs, eine begrenzte Warteschlange zwischen Spiel- und Audio-Thread. Wer mehr
@@ -9,18 +7,16 @@ import java.util.concurrent.atomic.AtomicLong;
  * bleiben Kosten und Lautstärke auch bei tausenden Ereignissen pro Sekunde konstant.
  */
 final class SoundMixer {
-    static final int VOICES = 24, PER_SOUND = 3, QUEUE = 128;
+    static final int VOICES = 24, PER_SOUND = 3, QUEUE = SoundQueue.CAPACITY;
 
-    private final int[] queueIds = new int[QUEUE];
-    private final float[] queueGains = new float[QUEUE];
-    private final AtomicLong head = new AtomicLong(), tail = new AtomicLong();
+    private final SoundQueue queue = new SoundQueue();
     private final int[] sound = new int[VOICES], position = new int[VOICES];
     private final float[] gain = new float[VOICES];
     private final long[] started = new long[VOICES];
     private volatile double ambienceTarget;
     private double ambienceLevel;
     private int ambiencePosition;
-    private long counter, dropped;
+    private long counter;
     private SoundBank bank;
 
     SoundMixer() {
@@ -39,16 +35,7 @@ final class SoundMixer {
      */
     boolean trigger(int id, double level) {
         if (id < 0) return false;
-        long t = tail.get();
-        if (t - head.get() >= QUEUE) {
-            dropped++;
-            return false;
-        }
-        int slot = (int) (t % QUEUE);
-        queueIds[slot] = id;
-        queueGains[slot] = (float) level;
-        tail.lazySet(t + 1);
-        return true;
+        return queue.offer(id, level);
     }
 
     /** Lautstärke der Unterwasser-Atmosphäre (Endlosschleife), 0 schaltet sie ab. */
@@ -58,7 +45,7 @@ final class SoundMixer {
 
     /** Wartende Anforderungen (für Tests). */
     int pending() {
-        return (int) (tail.get() - head.get());
+        return queue.pending();
     }
 
     /** Spielende Stimmen (für Tests). */
@@ -77,16 +64,12 @@ final class SoundMixer {
 
     /** Verworfene Anforderungen seit dem Start. */
     long dropped() {
-        return dropped;
+        return queue.dropped();
     }
 
     /** Addiert alle Stimmen in die Puffer. */
     void render(double[] left, double[] right, int n) {
-        for (long h = head.get(), t = tail.get(); h < t; h++) {
-            int slot = (int) (h % QUEUE);
-            if (bank != null) start(queueIds[slot], queueGains[slot]);
-            head.lazySet(h + 1);
-        }
+        queue.drainInto(this);
         if (bank == null) return;
         for (int v = 0; v < VOICES; v++) {
             if (sound[v] < 0) continue;
@@ -120,6 +103,10 @@ final class SoundMixer {
             right[s] += data[ambiencePosition * 2 + 1] * ambienceLevel;
             if (++ambiencePosition >= frames) ambiencePosition = 0;
         }
+    }
+
+    void startQueued(int id, float level) {
+        if (bank != null) start(id, level);
     }
 
     private void start(int id, float level) {
