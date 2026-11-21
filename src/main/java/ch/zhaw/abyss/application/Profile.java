@@ -46,6 +46,8 @@ public record Profile(
         Loadout loadout,
         Settings settings,
         Career career) {
+    /** Stand jedes Zählers im leeren Profil. */
+    private static final int NO_PROGRESS = 0;
 
     /** Prüft Wertebereiche und kopiert Mengen. */
     public Profile {
@@ -72,13 +74,13 @@ public record Profile(
      */
     public static Profile fresh() {
         return new Profile(
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
+                NO_PROGRESS,
+                NO_PROGRESS,
+                NO_PROGRESS,
+                NO_PROGRESS,
+                NO_PROGRESS,
+                NO_PROGRESS,
+                NO_PROGRESS,
                 Set.of(),
                 Set.of(),
                 Set.of(),
@@ -171,21 +173,21 @@ public record Profile(
     public double bonusHealth() {
         int levels = 0;
         for (Gear hull : Gear.HULLS) if (unlocks.contains(hull.id())) levels++;
-        return 10 * levels;
+        return Gear.HULL_HEALTH * levels;
     }
 
     /**
      * @return zusätzliche Reparatursets beim Start
      */
     public int bonusKits() {
-        return unlocks.contains(Gear.KIT.id()) ? 1 : 0;
+        return unlocks.contains(Gear.KIT.id()) ? Gear.KIT_COUNT : 0;
     }
 
     /**
      * @return Startschrott
      */
     public int startSalvage() {
-        return unlocks.contains(Gear.SCRAP.id()) ? 25 : 0;
+        return unlocks.contains(Gear.SCRAP.id()) ? Gear.START_SALVAGE : 0;
     }
 
     /**

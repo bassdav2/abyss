@@ -15,6 +15,15 @@ import java.util.List;
  * @param requires Kennung der Vorstufe oder {@code null}
  */
 record Gear(String id, String title, String description, int cost, String requires) {
+    /** Zusätzliches Leben je gekaufter Anzugverstärkung; der Text der Stufen nennt «+10». */
+    static final int HULL_HEALTH = 10;
+
+    /** Zusätzliche Medkits aus dem Notfallvorrat. */
+    static final int KIT_COUNT = 1;
+
+    /** Startschrott des Schrottsuchers; der Text nennt «25 Schrott». */
+    static final int START_SALVAGE = 25;
+
     /** Erste Anzugverstärkung. */
     static final Gear HULL_1 =
             new Gear(
