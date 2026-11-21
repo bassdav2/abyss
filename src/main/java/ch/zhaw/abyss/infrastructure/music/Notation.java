@@ -36,10 +36,8 @@ final class Notation {
     /** Ein Harmonieabschnitt. */
     record Span(double beat, double length, Chord chord) {}
 
-    private static final Pattern NOTE = Pattern.compile("([a-g])([#b]?)(-?\\d)");
     private static final Pattern SYMBOL =
             Pattern.compile("([A-G])([#b]?)([^/]*)(?:/([A-G][#b]?))?");
-    private static final int[] NATURAL = {9, 11, 0, 2, 4, 5, 7};
     private static final Map<String, int[]> QUALITIES =
             Map.ofEntries(
                     Map.entry("", new int[] {0, 4, 7}),
@@ -62,14 +60,9 @@ final class Notation {
 
     private Notation() {}
 
-    /** Tonname wie {@code c#4} oder {@code bb2} als MIDI-Tonhöhe (c4 = 60). */
+    /** Leitet weiter an {@link PitchNames#pitch(String)}. */
     static double pitch(String name) {
-        var m = NOTE.matcher(name);
-        if (!m.matches()) throw new IllegalArgumentException("Unbekannter Ton: " + name);
-        int pc = NATURAL[m.group(1).charAt(0) - 'a'];
-        if (m.group(2).equals("#")) pc++;
-        if (m.group(2).equals("b")) pc--;
-        return 12 * (Integer.parseInt(m.group(3)) + 1) + pc;
+        return PitchNames.pitch(name);
     }
 
     /** Akkordsymbol wie {@code Bbmaj7}, {@code F#m}, {@code C/E}. */
@@ -79,14 +72,8 @@ final class Notation {
         int[] intervals = QUALITIES.get(m.group(3));
         if (intervals == null)
             throw new IllegalArgumentException("Unbekannte Akkordart: " + symbol);
-        int bass = m.group(4) == null ? -1 : pitchClass(m.group(4));
-        return new Chord(pitchClass(m.group(1) + m.group(2)), intervals, bass);
-    }
-
-    private static int pitchClass(String name) {
-        int pc = NATURAL[Character.toLowerCase(name.charAt(0)) - 'a'];
-        if (name.length() > 1) pc += name.charAt(1) == '#' ? 1 : -1;
-        return Math.floorMod(pc, 12);
+        int bass = m.group(4) == null ? -1 : PitchNames.pitchClass(m.group(4));
+        return new Chord(PitchNames.pitchClass(m.group(1) + m.group(2)), intervals, bass);
     }
 
     /** Harmoniefolge, ein Symbol pro Takt. */
