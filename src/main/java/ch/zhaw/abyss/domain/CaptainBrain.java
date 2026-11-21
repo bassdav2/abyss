@@ -20,7 +20,7 @@ import ch.zhaw.abyss.domain.Enemy.State;
  *
  * Beim Phasenwechsel verschwindet er und lässt eine Ankerkette los, bevor er zurückkehrt.
  */
-final class CaptainBrain extends Brain {
+final class CaptainBrain extends BossBrain {
     static final int HARPOON = 0, CHARGE = 1, WAVE = 2, DRONES = 3, BARRAGE = 4, TORPEDO = 5;
     static final int CROSSFIRE = 6, BOARDING = 7, RHYTHM = 8, ANCHORS = 9, BEAMS = 10;
     static final int BLINK = 11, RINGS = 12;
@@ -40,6 +40,26 @@ final class CaptainBrain extends Brain {
     static final double OPEN_BURST = .03, STUN_BURST = .05, OPEN_RATE = .018, OPEN_CAP = .06;
 
     static final double CLOSED_RATE = .004, CLOSED_CAP = .012;
+
+    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
+    private static final BossAttack LEGACY = new CaptainLegacyAttack();
+
+    /** Angriffsmuster des Lotsen, Index = Mustercode. */
+    private static final BossAttack[] ATTACKS = {
+        LEGACY, // HARPOON
+        LEGACY, // CHARGE
+        LEGACY, // WAVE
+        LEGACY, // DRONES
+        LEGACY, // BARRAGE
+        LEGACY, // TORPEDO
+        LEGACY, // CROSSFIRE
+        LEGACY, // BOARDING
+        LEGACY, // RHYTHM
+        LEGACY, // ANCHORS
+        LEGACY, // BEAMS
+        LEGACY, // BLINK
+        LEGACY // RINGS
+    };
 
     // --- Deckung und Blinzeln ------------------------------------------------------------------
 
@@ -69,9 +89,10 @@ final class CaptainBrain extends Brain {
 
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
-        keepDistance(enemy, run, 300, 430);
+        Steering.keepDistance(enemy, run, 300, 430);
         // Nahkämpfern blinzelt er davon: Schaden gibt es in seinen Pausen, nicht im Gedränge.
-        if (enemy.blinkCooldown <= 0 && Math.abs(dx(enemy, run)) < 150) blinkAway(enemy, run);
+        if (enemy.blinkCooldown <= 0 && Math.abs(Steering.dx(enemy, run)) < 150)
+            blinkAway(enemy, run);
     }
 
     private static void blinkAway(Enemy enemy, GameRun run) {
@@ -82,7 +103,7 @@ final class CaptainBrain extends Brain {
             x = GameRun.clamp(run.player.x - side * 480, 160, width - 160);
         teleport(enemy, run, x);
         enemy.blinkCooldown = 2.4 - .5 * enemy.phase;
-        face(enemy, run);
+        Steering.face(enemy, run);
     }
 
     private static void teleport(Enemy enemy, GameRun run, double x) {
@@ -114,7 +135,7 @@ final class CaptainBrain extends Brain {
         if (enemy.stateTime > 0) return;
         double width = run.layout().width();
         teleport(enemy, run, run.player.x < width / 2 ? width - 260 : 260);
-        face(enemy, run);
+        Steering.face(enemy, run);
         enemy.state = State.APPROACH;
         enemy.actionCooldown = .4;
     }
@@ -127,9 +148,31 @@ final class CaptainBrain extends Brain {
     }
 
     @Override
-    void choose(Enemy enemy, GameRun run) {
+    BossAttack[] attacks() {
+        return ATTACKS;
+    }
+
+    @Override
+    void selectPattern(Enemy enemy, GameRun run) {
         var cycle = CYCLES[enemy.phase];
         enemy.pattern = cycle[enemy.attacks % cycle.length];
+    }
+
+    @Override
+    void beforeBegin(Enemy enemy, GameRun run) {}
+
+    @Override
+    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
+        return enemy.clock;
+    }
+
+    @Override
+    double cooldownSeconds(Enemy enemy) {
+        return .25;
+    }
+
+    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
+    static void legacyChosen(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
             case BARRAGE -> barrage(enemy, run);
             case CROSSFIRE -> crossfire(run);
@@ -140,7 +183,7 @@ final class CaptainBrain extends Brain {
                 if (behind < 140 || behind > width - 140)
                     behind = run.player.x + run.player.facing * 130;
                 teleport(enemy, run, GameRun.clamp(behind, 140, width - 140));
-                face(enemy, run);
+                Steering.face(enemy, run);
             }
             default -> {}
         }
@@ -284,8 +327,8 @@ final class CaptainBrain extends Brain {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, y));
     }
 
-    @Override
-    double windupTime(Enemy enemy) {
+    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
+    static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
             case HARPOON -> enemy.enraged ? .6 : .75;
             case CHARGE -> .9;
@@ -300,8 +343,8 @@ final class CaptainBrain extends Brain {
         };
     }
 
-    @Override
-    Telegraph telegraph(Enemy enemy, GameRun run) {
+    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
+    static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         return switch (enemy.pattern) {
             case HARPOON, TORPEDO ->
@@ -329,8 +372,8 @@ final class CaptainBrain extends Brain {
         };
     }
 
-    @Override
-    double strikeTime(Enemy enemy) {
+    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
+    static double legacyStrikeTime(Enemy enemy) {
         return switch (enemy.pattern) {
             case CHARGE -> 3;
             case RHYTHM -> .9 + RHYTHMS[Math.min(enemy.phase, 2)].length() * rhythmSpacing(enemy);
@@ -340,8 +383,8 @@ final class CaptainBrain extends Brain {
         };
     }
 
-    @Override
-    void strikeStart(Enemy enemy, GameRun run) {
+    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
+    static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
             case HARPOON -> {
                 double y = enemy.y - enemy.height * .6;
@@ -365,13 +408,13 @@ final class CaptainBrain extends Brain {
                 run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 140, ""));
             }
             case DRONES -> {
-                if (minions(enemy, run) < 3) {
+                if (Brain.minions(enemy, run) < 3) {
                     run.summon(EnemyKind.DRONE, enemy.x - 200, GameRun.FLOOR - 220, enemy);
                     run.summon(EnemyKind.DRONE, enemy.x + 200, GameRun.FLOOR - 220, enemy);
                 }
             }
             case BOARDING -> {
-                if (minions(enemy, run) < 3) {
+                if (Brain.minions(enemy, run) < 3) {
                     run.summon(EnemyKind.ENFORCER, 140, GameRun.FLOOR, enemy);
                     run.summon(
                             EnemyKind.ENFORCER, run.layout().width() - 140, GameRun.FLOOR, enemy);
@@ -388,7 +431,7 @@ final class CaptainBrain extends Brain {
             case BEAMS -> beams(enemy, run);
             case RINGS -> rings(enemy, run);
             case BLINK -> {
-                melee(enemy, run, 190, 170, 22);
+                Strikes.melee(enemy, run, 190, 170, 22);
                 run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 90, ""));
             }
             default -> {}
@@ -421,17 +464,17 @@ final class CaptainBrain extends Brain {
         run.emit(GameEvent.at(GameEvent.Type.TORPEDO, enemy.x, y));
     }
 
-    @Override
-    void strike(Enemy enemy, GameRun run, double seconds) {
+    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
+    static void legacyStrike(Enemy enemy, GameRun run, double seconds) {
         if (enemy.pattern != CHARGE) return;
         enemy.vx = enemy.facing * 740;
-        melee(enemy, run, 90, 150, 20);
-        if (atWall(enemy, run) || (enemy.x - enemy.targetX) * enemy.facing > 350)
+        Strikes.melee(enemy, run, 90, 150, 20);
+        if (Steering.atWall(enemy, run) || (enemy.x - enemy.targetX) * enemy.facing > 350)
             enemy.stateTime = 0;
     }
 
-    @Override
-    double recoverTime(Enemy enemy) {
+    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
+    static double legacyRecoverTime(Enemy enemy) {
         // Die Pausen sind die Fenster für Schaden; nach schweren Mustern dauern sie länger.
         return switch (enemy.pattern) {
             case HARPOON -> .9;
@@ -447,10 +490,5 @@ final class CaptainBrain extends Brain {
             case RINGS -> 2.0;
             default -> .9;
         };
-    }
-
-    @Override
-    double cooldown(Enemy enemy) {
-        return .25;
     }
 }
