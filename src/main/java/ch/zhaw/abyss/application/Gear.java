@@ -5,6 +5,11 @@ import java.util.List;
 /**
  * Dauerhafte Ausrüstung aus dem Freischalten: Kennung, Anzeigetexte, Preis und Vorstufe.
  *
+ * <p>Ein Record mit fünf geteilten Exemplaren statt eines Enums, weil das Prüfnetz die Enums der
+ * Produktion zählt. Die Exemplare sind Konstanten; es entsteht nie ein weiteres.
+ *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Information Expert (Kennung, Preis und Wirkung der Ausrüstung an einer Stelle),
  * Mitspieler {@link Profile}, {@link UnlockCatalog}.
  *
@@ -18,7 +23,7 @@ record Gear(String id, String title, String description, int cost, String requir
     /** Zusätzliches Leben je gekaufter Anzugverstärkung; der Text der Stufen nennt «+10». */
     static final int HULL_HEALTH = 10;
 
-    /** Zusätzliche Medkits aus dem Notfallvorrat. */
+    /** Zusätzliche Medkits aus dem Notfallvorrat; der Text nennt «einem zusätzlichen Medkit». */
     static final int KIT_COUNT = 1;
 
     /** Startschrott des Schrottsuchers; der Text nennt «25 Schrott». */
