@@ -85,14 +85,17 @@ public final class GameRun {
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
     private final GridCache gridCache = new GridCache(this);
 
-    /** Überladung, offene Levelaufstiege und ihre Angebote. */
+    /** Verbucht Überladung und führt die Angebote des nächsten offenen Levelaufstiegs. */
     final LevelUps levelUps = new LevelUps(this);
 
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
     final List<Lance> lances = new ArrayList<>();
     final List<Beam> beams = new ArrayList<>();
 
-    /** Tintenwolke der Brutmutter: verbleibende Sekunden Dunkelheit. */
+    /**
+     * Tintenwolke der Brutmutter: verbleibende Sekunden Dunkelheit. Die Brutmutter setzt den Wert,
+     * {@link RoomEffects} lässt ihn abklingen.
+     */
     double ink;
 
     /** Feindliche Geschosse in der Liste; begrenzt Sperrfeuer in riesigen Schwärmen. */
@@ -442,6 +445,7 @@ public final class GameRun {
     /**
      * Räumliches Raster der Gegner. Innerhalb eines Schritts gilt der Stand vom Schrittbeginn;
      * ändert sich die Gegnerliste oder wird ausserhalb eines Schritts abgefragt, wird neu gebaut.
+     * Leitet weiter an {@link GridCache#current()}.
      *
      * @return aktuelles Raster
      */
@@ -500,6 +504,8 @@ public final class GameRun {
     // ---------------------------------------------------------------------------------------------
 
     /**
+     * Leitet weiter an {@link LevelUps#xpToNext(int)}.
+     *
      * @param level aktuelle Überladungsstufe
      * @return benötigte Überladung bis zur nächsten Stufe
      */
@@ -508,7 +514,8 @@ public final class GameRun {
     }
 
     /**
-     * Verbucht Überladung aus Energiesplittern und löst Levelaufstiege aus.
+     * Verbucht Überladung aus Energiesplittern und löst Levelaufstiege aus. Leitet weiter an {@link
+     * LevelUps#gainXp(double)}.
      *
      * @param amount Rohwert der Splitter
      */
@@ -538,6 +545,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link LevelUps#offers()}.
+     *
      * @return Auswahl des nächsten offenen Levelaufstiegs, leer ohne offene Aufstiege
      */
     public List<Offer> levelOffers() {
@@ -546,7 +555,7 @@ public final class GameRun {
 
     /**
      * Wählt die Belohnung eines Levelaufstiegs. Die Figur ist danach kurz unverwundbar, weil die
-     * Auswahl mitten im Kampf erscheinen kann.
+     * Auswahl mitten im Kampf erscheinen kann. Leitet weiter an {@link LevelUps#choose(Offer)}.
      *
      * @param offer eine der {@link #levelOffers()}
      * @return {@code true}, wenn die Belohnung verbucht wurde
@@ -637,7 +646,11 @@ public final class GameRun {
         return accepted;
     }
 
-    /** Meldet jede neu vervollständigte Resonanz genau einmal. */
+    /**
+     * Meldet jede neu vervollständigte Resonanz genau einmal.
+     *
+     * <p>Paketintern, weil {@link LevelUps} damit das Einlösen eines Levelaufstiegs abschliesst.
+     */
     void announceResonances() {
         for (var synergy : Synergy.activeIn(player.items))
             if (resonances.add(synergy))
@@ -765,7 +778,7 @@ public final class GameRun {
     static final int MAX_SHOTS = 2400;
 
     /**
-     * Setzt eine Lichtlanze mit Warnlinie.
+     * Setzt eine Lichtlanze mit Warnlinie. Leitet weiter an {@link LanceLauncher#queue(Lance)}.
      *
      * @param lance Lanze
      */
@@ -774,7 +787,8 @@ public final class GameRun {
     }
 
     /**
-     * Zieht die Figur zu einem Punkt, etwa der Sog der Brutmutter.
+     * Zieht die Figur zu einem Punkt, etwa der Sog der Brutmutter. Leitet weiter an {@link
+     * RoomEffects#pull(double, double, double)}.
      *
      * @param x Zielpunkt
      * @param speed Zuggeschwindigkeit
@@ -785,6 +799,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link RoomEffects#pullOn(Player)}.
+     *
      * @param p Figur
      * @return zusätzliche horizontale Geschwindigkeit durch einen Sog
      */
@@ -993,6 +1009,8 @@ public final class GameRun {
     }
 
     /**
+     * Leitet weiter an {@link RoomEffects#inkStrength()}.
+     *
      * @return Stärke der Tintenwolke 0 bis 1
      */
     public double ink() {
