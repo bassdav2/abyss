@@ -9,6 +9,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -35,12 +36,7 @@ final class UpgradeGrid implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
-        var items = new ArrayList<Item>();
-        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
-        items.sort(
-                Comparator.comparing((Item item) -> !item.evolution())
-                        .thenComparing(item -> -item.rarity().ordinal())
-                        .thenComparing(item -> -p.stacks(item)));
+        var items = sortedUpgrades(p);
         int capacity = MODULE_COLUMNS * MODULE_ROWS;
         int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);
         int cell = 20;
@@ -63,20 +59,32 @@ final class UpgradeGrid implements HudElement {
                 font.drawOutlined(f, n, x + 17 - font.width(n), y + 10, TEXT, SHADOW, 1);
             }
         }
-        if (items.size() > shown) {
-            String more = "+" + (items.size() - shown);
-            int x = right - cell, y = H - 8 - cell;
-            f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
-            f.rect(x, y, cell - 2, cell - 2, Frame.alpha(MUTED, .6));
-            font.drawCentered(f, more, x + 9, y + 6, MUTED, SHADOW, 1);
-            font.drawShadow(
-                    f,
-                    "TAB · ALLE UPGRADES",
-                    right - font.width("TAB · ALLE UPGRADES"),
-                    H - 8 - MODULE_ROWS * cell - 12,
-                    DIM,
-                    SHADOW,
-                    1);
-        }
+        if (items.size() > shown) drawOverflow(f, items, shown, right, cell);
+    }
+
+    private static ArrayList<Item> sortedUpgrades(Player p) {
+        var items = new ArrayList<Item>();
+        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
+        items.sort(
+                Comparator.comparing((Item item) -> !item.evolution())
+                        .thenComparing(item -> -item.rarity().ordinal())
+                        .thenComparing(item -> -p.stacks(item)));
+        return items;
+    }
+
+    private void drawOverflow(Frame f, ArrayList<Item> items, int shown, int right, int cell) {
+        String more = "+" + (items.size() - shown);
+        int x = right - cell, y = H - 8 - cell;
+        f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
+        f.rect(x, y, cell - 2, cell - 2, Frame.alpha(MUTED, .6));
+        font.drawCentered(f, more, x + 9, y + 6, MUTED, SHADOW, 1);
+        font.drawShadow(
+                f,
+                "TAB · ALLE UPGRADES",
+                right - font.width("TAB · ALLE UPGRADES"),
+                H - 8 - MODULE_ROWS * cell - 12,
+                DIM,
+                SHADOW,
+                1);
     }
 }
