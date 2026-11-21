@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.domain;
 
+import java.util.EnumMap;
+
 /**
  * Wirkung der Raumtechnik auf Figur und Gegner. Mitarbeiterklasse von {@link GameRun}: Schub durch
  * Band und Wind, Start von Dampfdüsen, Treffer von Pressen und Lasern sowie die Effekte der
@@ -9,10 +11,27 @@ final class Machinery {
     /** Reichweite, in der die Figur einen Notschalter bedienen kann. */
     static final double CONSOLE_REACH = 70;
 
+    /** Wirkung je Anlagenart; der Notschalter bekommt das Null-Objekt. Nie beschrieben. */
+    private static final EnumMap<Fixture.Kind, FixtureMechanism> MECHANISMS = mechanisms();
+
     private final GameRun run;
 
     Machinery(GameRun run) {
         this.run = run;
+    }
+
+    /**
+     * @return Zuordnung jeder Anlagenart zu ihrer Wirkung
+     */
+    private static EnumMap<Fixture.Kind, FixtureMechanism> mechanisms() {
+        var mechanisms = new EnumMap<Fixture.Kind, FixtureMechanism>(Fixture.Kind.class);
+        mechanisms.put(Fixture.Kind.CONVEYOR, new Conveyor());
+        mechanisms.put(Fixture.Kind.VENT_PAD, new Vent());
+        mechanisms.put(Fixture.Kind.FAN, new Fan());
+        mechanisms.put(Fixture.Kind.PRESS, new Press());
+        mechanisms.put(Fixture.Kind.LASER, new LaserMechanism());
+        mechanisms.put(Fixture.Kind.CONSOLE, FixtureMechanism.NONE);
+        return mechanisms;
     }
 
     /**
@@ -25,18 +44,7 @@ final class Machinery {
         double push = 0;
         double tilt = run.listTilt();
         if (Math.abs(tilt) > .3 && !a.flying() && a.grounded) push += tilt * 300;
-        for (var m : run.fixtures)
-            switch (m.kind()) {
-                case CONVEYOR -> {
-                    if (!a.flying() && a.grounded && a.platform == null && m.covers(a.x))
-                        push += m.direction() * 115;
-                }
-                case FAN -> {
-                    if (m.active() && m.covers(a.x))
-                        push += m.direction() * (a.flying() ? 140 : 240);
-                }
-                default -> {}
-            }
+        for (var m : run.fixtures) push = MECHANISMS.get(m.kind()).push(m, a, push);
         return push;
     }
 
@@ -44,86 +52,10 @@ final class Machinery {
         boolean running = run.phase() == GameRun.Phase.RUNNING;
         for (var m : run.fixtures) {
             m.update(dt);
-            if (!running
-                    && (m.kind() == Fixture.Kind.PRESS
-                            || m.kind() == Fixture.Kind.LASER
-                            || m.kind() == Fixture.Kind.FAN)) m.disabled = Math.max(m.disabled, .5);
-            switch (m.kind()) {
-                case VENT_PAD -> vent(m);
-                case PRESS -> press(m);
-                case LASER -> laser(m);
-                default -> {}
-            }
+            var mechanism = MECHANISMS.get(m.kind());
+            if (!running && mechanism.restsAfterClear()) m.disabled = Math.max(m.disabled, .5);
+            mechanism.update(m, run);
         }
-    }
-
-    private void vent(Fixture m) {
-        if (!m.active()) return;
-        var p = run.player;
-        if (p.grounded && p.platform == null && m.covers(p.x) && p.vy >= 0) {
-            p.vy = -1320;
-            p.grounded = false;
-            p.slamming = false;
-            m.cooldown = .9;
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, 1, "VENT"));
-            return;
-        }
-        for (var e : run.enemies)
-            if (e.alive() && !e.flying() && e.grounded && e.platform == null && m.covers(e.x)) {
-                e.vy = -950;
-                e.grounded = false;
-                m.cooldown = .9;
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, 0, "VENT"));
-                return;
-            }
-    }
-
-    private void press(Fixture m) {
-        if (!m.active()) {
-            m.struck = false;
-            return;
-        }
-        if (m.struck) return;
-        m.struck = true;
-        run.emit(new GameEvent(GameEvent.Type.SLAM, m.x(), GameRun.FLOOR, 70, "press"));
-        var zone = m.strikeZone();
-        if (zone.intersects(run.player.bounds()))
-            run.combat.hurtPlayer(22 * run.enemyDamage(), m.x(), null, false);
-        for (var e : run.enemies)
-            if (e.alive() && !e.flying() && zone.intersects(e.bounds())) {
-                run.combat.hitEnemy(e, 70, Combat.Source.MACHINE, 0, m.x());
-                if (e.alive()) e.stun(.6);
-                expose(e);
-            }
-    }
-
-    private void laser(Fixture m) {
-        if (!m.active()) {
-            m.struck = false;
-            m.hitEnemies.clear();
-            return;
-        }
-        var zone = m.strikeZone();
-        if (!m.struck
-                && zone.intersects(run.player.bounds())
-                && run.combat.hurtPlayer(14 * run.enemyDamage(), m.x(), null, false)) {
-            m.struck = true;
-            run.emit(
-                    new GameEvent(GameEvent.Type.MACHINE, m.x(), run.player.centerY(), 0, "LASER"));
-        }
-        for (var e : run.enemies)
-            if (e.alive() && zone.intersects(e.bounds()) && m.hitEnemies.add(e.id)) {
-                run.combat.hitEnemy(e, 35, Combat.Source.MACHINE, 0, m.x());
-                expose(e);
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), e.centerY(), 0, "LASER"));
-            }
-    }
-
-    /** Ein Treffer der Raumtechnik legt den Kern eines Wächters kurz frei. */
-    private void expose(Enemy e) {
-        if (!e.alive() || e.state == Enemy.State.SPAWNING) return;
-        if (e.expose(Enemy.State.RECOVER, 1.6))
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "EXPOSED"));
     }
 
     /**
