@@ -6,6 +6,50 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Threat} gelöst), Mitspieler {@link Player}.
  */
 final class BuildReadiness {
+    /** Panzerschwarm: kritische Trefferchance, ab der der Build vorbereitet ist ({@value}). */
+    private static final double ARMORED_CRIT_CHANCE = .35;
+
+    /** Panzerschwarm: Brandchance je Treffer, ab der der Build vorbereitet ist ({@value}). */
+    private static final double ARMORED_BURN_CHANCE = .3;
+
+    /** Panzerschwarm: Stufen der Kettenreaktion, ab denen der Build vorbereitet ist ({@value}). */
+    private static final int ARMORED_CHAIN_REACTION_COUNT = 2;
+
+    /** Panzerschwarm: Stufen der Teslaspule, ab denen der Build vorbereitet ist ({@value}). */
+    private static final int ARMORED_ARC_COIL_COUNT = 3;
+
+    /** Flutwelle: Stufen, als die jede Evolution in der Summe der Flächen-Upgrades zählt. */
+    private static final int FLOOD_EVOLUTION_WEIGHT = 3;
+
+    /** Flutwelle: Summe der Stufen der Flächen-Upgrades, ab der der Build vorbereitet ist. */
+    private static final int FLOOD_AREA_COUNT = 5;
+
+    /**
+     * Kolosse: erwarteter Schadensfaktor je Treffer, kritische Treffer eingerechnet, ab dem der
+     * Build vorbereitet ist ({@value}; 1 = Grundschaden).
+     */
+    private static final int COLOSSUS_EXPECTED_DAMAGE_FACTOR = 4;
+
+    /** Luftschlag: Summe der Stufen der Reichweiten-Upgrades, ab der der Build vorbereitet ist. */
+    private static final int SKY_REACH_COUNT = 4;
+
+    /**
+     * Brutnester: Schadensfaktor, ab dem der Build vorbereitet ist ({@value}; 1 = Grundschaden).
+     */
+    private static final int NESTS_DAMAGE_FACTOR = 3;
+
+    /** Brutnester: Werkstattstufe der Waffe, ab der der Build vorbereitet ist ({@value}). */
+    private static final int NESTS_WEAPON_LEVEL = 5;
+
+    /** Sperrfeuer: Summe der Stufen der Schutz-Upgrades, ab der der Build vorbereitet ist. */
+    private static final int BARRAGE_DEFENSE_COUNT = 5;
+
+    /** Regeneration: Brandchance je Treffer, ab der der Build vorbereitet ist ({@value}). */
+    private static final double REGEN_BURN_CHANCE = .3;
+
+    /** Regeneration: Kältechance je Treffer, ab der der Build vorbereitet ist ({@value}). */
+    private static final double REGEN_CHILL_CHANCE = .3;
+
     private BuildReadiness() {}
 
     /**
@@ -31,10 +75,10 @@ final class BuildReadiness {
     }
 
     private static boolean armored(Player player, StatSheet stats) {
-        return stats.critChance() >= .35
-                || stats.burnChance() >= .3
-                || player.stacks(Item.CHAIN_REACTION) >= 2
-                || player.stacks(Item.ARC_COIL) >= 3;
+        return stats.critChance() >= ARMORED_CRIT_CHANCE
+                || stats.burnChance() >= ARMORED_BURN_CHANCE
+                || player.stacks(Item.CHAIN_REACTION) >= ARMORED_CHAIN_REACTION_COUNT
+                || player.stacks(Item.ARC_COIL) >= ARMORED_ARC_COIL_COUNT;
     }
 
     private static boolean flood(Player player) {
@@ -44,12 +88,13 @@ final class BuildReadiness {
                         + player.stacks(Item.NOVA)
                         + player.stacks(Item.BLADE_WAVE)
                         + player.stacks(Item.AREA)
-                        + 3 * evolved(player)
-                >= 5;
+                        + FLOOD_EVOLUTION_WEIGHT * evolved(player)
+                >= FLOOD_AREA_COUNT;
     }
 
     private static boolean colossus(StatSheet stats) {
-        return stats.damage() * (1 + stats.critChance() * (stats.critDamage() - 1)) >= 4;
+        return stats.damage() * (1 + stats.critChance() * (stats.critDamage() - 1))
+                >= COLOSSUS_EXPECTED_DAMAGE_FACTOR;
     }
 
     private static boolean sky(Player player) {
@@ -60,11 +105,11 @@ final class BuildReadiness {
                                 + player.stacks(Item.TESLA_FIELD)
                                 + player.stacks(Item.ORBITAL)
                                 + player.stacks(Item.JETPACK)
-                        >= 4;
+                        >= SKY_REACH_COUNT;
     }
 
     private static boolean nests(Player player, StatSheet stats) {
-        return stats.damage() >= 3 || player.weaponLevel() >= 5;
+        return stats.damage() >= NESTS_DAMAGE_FACTOR || player.weaponLevel() >= NESTS_WEAPON_LEVEL;
     }
 
     private static boolean barrage(Player player) {
@@ -73,13 +118,13 @@ final class BuildReadiness {
                                 + player.stacks(Item.PLATING)
                                 + player.stacks(Item.THRUSTER)
                                 + player.stacks(Item.COOLANT)
-                        >= 5
+                        >= BARRAGE_DEFENSE_COUNT
                 || player.module() == ActiveModule.PULSE
                 || player.module() == ActiveModule.AEGIS;
     }
 
     private static boolean regen(StatSheet stats) {
-        return stats.burnChance() >= .3 || stats.chillChance() >= .3;
+        return stats.burnChance() >= REGEN_BURN_CHANCE || stats.chillChance() >= REGEN_CHILL_CHANCE;
     }
 
     private static int evolved(Player player) {
