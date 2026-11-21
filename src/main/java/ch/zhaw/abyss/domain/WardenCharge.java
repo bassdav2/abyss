@@ -9,6 +9,18 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
  */
 final class WardenCharge implements BossAttack {
+    /** Längste Dauer des Ansturms in Sekunden; an der Wand endet er früher ({@value}). */
+    private static final int STRIKE_SECONDS = 3;
+
+    /** Tempo ab dem ersten Phasenwechsel in Welteinheiten je Sekunde ({@value}). */
+    private static final int ENRAGED_SPEED = 720;
+
+    /** Radius im Ereignis des Aufpralls an der Wand in Welteinheiten ({@value}). */
+    private static final int WALL_IMPACT_RADIUS = 120;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 2.2;
+
     @Override
     public double windupSeconds(Enemy enemy) {
         return WardenBrain.chargeWindupSeconds(enemy);
@@ -21,22 +33,27 @@ final class WardenCharge implements BossAttack {
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return 3;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        enemy.vx = enemy.facing * (enemy.enraged ? 720 : 640);
-        Strikes.melee(enemy, run, 90, 150, 20);
+        enemy.vx = enemy.facing * (enemy.enraged ? ENRAGED_SPEED : WardenBrain.CHARGE_SPEED);
+        Strikes.melee(
+                enemy,
+                run,
+                WardenBrain.CHARGE_REACH,
+                WardenBrain.CHARGE_HEIGHT,
+                WardenBrain.CHARGE_DAMAGE);
         if (Steering.atWall(enemy, run)) {
-            run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 120, ""));
+            run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, WALL_IMPACT_RADIUS, ""));
             enemy.stateTime = 0;
         }
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 2.2;
+        return RECOVER_SECONDS;
     }
 }
