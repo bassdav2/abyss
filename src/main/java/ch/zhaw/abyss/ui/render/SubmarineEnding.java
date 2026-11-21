@@ -94,6 +94,13 @@ final class SubmarineEnding {
     private final SubmarineHull hull;
     private final SubmarineEndingBackdrop backdrop;
 
+    /**
+     * Merkt sich Zeichenziele und Mitarbeiter der Siegesszene.
+     *
+     * @param stage Zeichenziele der Szene (Farb- und Leuchtebene, Lichtkarte, Nachbearbeitung)
+     * @param font Schrift für Schriftzug und Hinweise
+     * @param hull Zeichner des Rumpfs
+     */
     SubmarineEnding(SubmarineScene.Stage stage, PixelFont font, SubmarineHull hull) {
         this.frame = stage.frame();
         this.emissive = stage.emissive();
@@ -104,6 +111,13 @@ final class SubmarineEnding {
         this.backdrop = new SubmarineEndingBackdrop(frame, emissive);
     }
 
+    /**
+     * Zeichnet die Siegesszene: Himmel und Meer, Sonne, Lichtstrahlen, aufsteigendes Boot,
+     * Wellenlinie, Gischt, Licht, Nachbearbeitung und Schrift, in dieser Reihenfolge.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     * @param calm ruhige Darstellung ohne Bewegung und ohne Gischt
+     */
     void draw(double t, boolean calm) {
         emissive.clear(0);
         double rise = Math.min(1, t / RISE_SECONDS);
@@ -129,6 +143,11 @@ final class SubmarineEnding {
         drawEndingTitles(t);
     }
 
+    /**
+     * Blendet Schriftzug und Unterzeile ein und lässt den Hinweis zum Weiterspielen blinken.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     */
     private void drawEndingTitles(double t) {
         double title = Math.max(0, Math.min(1, (t - TITLE_AT_SECONDS) * FADE_IN_PER_SECOND));
         if (title > 0) {
