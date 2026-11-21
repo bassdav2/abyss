@@ -57,6 +57,11 @@ final class ReactorGrid implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.4;
 
+    /**
+     * Setzt schon bei der Wahl beide Reihen als Lanzen mit eigener Warnlinie; das Muster zeigt
+     * deshalb keine weitere Vorwarnung und tut im Angriff nichts mehr. Zieht genau einen
+     * Zufallswert für die Startlage des Gitters.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -77,16 +82,19 @@ final class ReactorGrid implements BossAttack {
                                 LANCE_HUE));
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
