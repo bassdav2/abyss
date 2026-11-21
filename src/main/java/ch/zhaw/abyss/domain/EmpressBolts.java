@@ -2,7 +2,8 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Prismenbolzen der Prismenkaiserin: drei Fächer aus den Flügeln, die kurz in der Luft hängen und
- * dann auf die Position der Figur zuschnellen. Seitwärts laufen genügt, stehen bleiben nicht.
+ * dann auf die Position der Figur zuschnellen. Seitwärts laufen genügt, stehen bleiben nicht. Die
+ * Kaiserin steuert während des Angriffs nicht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EmpressBrain}.
  *
@@ -74,16 +75,22 @@ final class EmpressBolts implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .9;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Feuert je einen Fächer, sobald die Uhr des Angriffs dessen Zeitpunkt überschreitet: den
+     * ersten im ersten Schritt, die weiteren im Fächertakt.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -93,8 +100,14 @@ final class EmpressBolts implements BossAttack {
     }
 
     /**
-     * Prismenbolzen: ein Fächer aus den Flügeln, der kurz in der Luft hängt und dann auf die
-     * Position der Figur zuschnellt. Seitwärts laufen genügt, stehen bleiben nicht.
+     * Feuert einen Fächer: Die Bolzen starten auf einem Halbbogen über der Kaiserin nach oben und
+     * aussen, bremsen ab und hängen kurz in der Luft. Das Zuschnellen auf die Figur, einer nach dem
+     * anderen, steuert danach jedes Geschoss selbst. Verbraucht je Bolzen eine Kennung und meldet
+     * danach einen Schuss.
+     *
+     * @param enemy die Kaiserin
+     * @param run laufender Tauchgang
+     * @param burst Nummer des Fächers ab 0; verdreht den Fächer und verschiebt den Farbton
      */
     private static void bolts(Enemy enemy, GameRun run, int burst) {
         int count = BOLT_COUNT + enemy.phase * EXTRA_BOLT_COUNT_PER_PHASE;
@@ -122,6 +135,7 @@ final class EmpressBolts implements BossAttack {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
