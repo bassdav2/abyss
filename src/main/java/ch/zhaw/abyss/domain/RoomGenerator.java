@@ -133,107 +133,107 @@ public final class RoomGenerator {
         int sector = context.sector();
         int escalation = context.escalation();
         var kind = context.kind();
-        var theme = theme(context, random);
-        var layout = layout(context, random, streams.skyDeck());
+        var draft = new RoomDraft(context);
+        draft.theme(theme(context, random));
+        draft.layout(layout(context, random, streams.skyDeck()));
         // Eigener Zufallsstrom, damit Raumzustände die übrigen Raumdaten nicht verschieben.
         var special = streams.condition();
-        var condition = condition(context, special);
-        var threat = threat(context, condition, streams.threat());
-        var waves = waves(context, layout, random, threat);
-        var hazards = new ArrayList<RoomPlan.HazardSlot>();
+        draft.condition(condition(context, special));
+        draft.threat(threat(context, draft.condition(), streams.threat()));
+        draft.waves(waves(context, draft.layout(), random, draft.threat()));
         if (sector > 0 && (kind == RoomPlan.Kind.COMBAT || kind == RoomPlan.Kind.ELITE)) {
-            int count = layout.width() > 2000 ? 2 : 1;
+            int count = draft.layout().width() > 2000 ? 2 : 1;
             for (int i = 0; i < count; i++)
-                hazards.add(
-                        new RoomPlan.HazardSlot(
-                                520
-                                        + (layout.width() - 900)
-                                                * (i + random.nextDouble() * .6)
-                                                / count,
-                                random.nextBoolean() ? Hazard.Kind.STEAM : Hazard.Kind.ELECTRIC));
+                draft.hazards()
+                        .add(
+                                new RoomPlan.HazardSlot(
+                                        520
+                                                + (draft.layout().width() - 900)
+                                                        * (i + random.nextDouble() * .6)
+                                                        / count,
+                                        random.nextBoolean()
+                                                ? Hazard.Kind.STEAM
+                                                : Hazard.Kind.ELECTRIC));
         }
-        var crates = crates(kind, layout, random);
-        int salvage =
+        draft.crates(crates(kind, draft.layout(), random));
+        draft.salvage(
                 switch (kind) {
                     case COMBAT -> 6 + 2 * sector;
                     case ELITE -> 14 + 3 * sector;
                     case BOSS, BRIDGE -> 30;
                     case CACHE -> 10;
                     default -> 0;
-                };
+                });
         // Gelegentlich flieht eine Schmugglerdrohne mit Beute durch den Raum.
         var smuggler = streams.smuggler();
         if (kind == RoomPlan.Kind.COMBAT
                 && depth >= 2
-                && condition != RoomCondition.BREACH
+                && draft.condition() != RoomCondition.BREACH
                 && smuggler.nextInt(100) < 14
-                && !waves.isEmpty()
-                && waves.getFirst().size() < maxCore(escalation)) {
-            var first = new ArrayList<>(waves.getFirst());
+                && !draft.waves().isEmpty()
+                && draft.waves().getFirst().size() < maxCore(escalation)) {
+            var first = new ArrayList<>(draft.waves().getFirst());
             first.add(
                     new RoomPlan.Spawn(
                             EnemyKind.SMUGGLER,
                             Affix.NONE,
-                            layout.width() * (.55 + smuggler.nextDouble() * .3),
+                            draft.layout().width() * (.55 + smuggler.nextDouble() * .3),
                             GameRun.FLOOR - 190));
-            var copy = new ArrayList<List<RoomPlan.Spawn>>(waves);
+            var copy = new ArrayList<List<RoomPlan.Spawn>>(draft.waves());
             copy.set(0, first);
-            waves = copy;
+            draft.waves(copy);
         }
-        switch (condition) {
-            case BLACKOUT -> salvage = (int) Math.round(salvage * 1.6);
-            case LIST -> salvage = (int) Math.round(salvage * 1.4);
+        switch (draft.condition()) {
+            case BLACKOUT -> draft.salvage((int) Math.round(draft.salvage() * 1.6));
+            case LIST -> draft.salvage((int) Math.round(draft.salvage() * 1.4));
             case ALARM -> {
                 var reinforced = new ArrayList<List<RoomPlan.Spawn>>();
-                for (var wave : waves) {
+                for (var wave : draft.waves()) {
                     var spawns = new ArrayList<>(wave);
-                    if (spawns.size() < maxCore(escalation) && threat != Threat.COLOSSUS)
+                    if (spawns.size() < maxCore(escalation) && draft.threat() != Threat.COLOSSUS)
                         spawns.add(
                                 place(
-                                        pick(context, special, threat),
+                                        pick(context, special, draft.threat()),
                                         Affix.NONE,
                                         spawns.size(),
-                                        layout,
+                                        draft.layout(),
                                         special));
                     reinforced.add(spawns);
                 }
-                waves = reinforced;
+                draft.waves(reinforced);
             }
             case LEAK -> {
                 for (int i = 0; i < 2; i++) {
-                    hazards.add(
-                            new RoomPlan.HazardSlot(
-                                    420
-                                            + (layout.width() - 840)
-                                                    * (i + .25 + special.nextDouble() * .5)
-                                                    / 2,
-                                    Hazard.Kind.STEAM));
-                    crates.add(
-                            new RoomPlan.CrateSlot(
-                                    300 + (layout.width() - 600) * (i + .5) / 2,
-                                    GameRun.FLOOR,
-                                    i == 0 ? SupplyCrate.Kind.REPAIR : SupplyCrate.Kind.ENERGY));
+                    draft.hazards()
+                            .add(
+                                    new RoomPlan.HazardSlot(
+                                            420
+                                                    + (draft.layout().width() - 840)
+                                                            * (i + .25 + special.nextDouble() * .5)
+                                                            / 2,
+                                            Hazard.Kind.STEAM));
+                    draft.crates()
+                            .add(
+                                    new RoomPlan.CrateSlot(
+                                            300 + (draft.layout().width() - 600) * (i + .5) / 2,
+                                            GameRun.FLOOR,
+                                            i == 0
+                                                    ? SupplyCrate.Kind.REPAIR
+                                                    : SupplyCrate.Kind.ENERGY));
                 }
             }
             default -> {}
         }
-        return new RoomPlan(
-                depth,
-                branch,
-                sector,
+        return draft.build(
                 random.nextInt(4),
-                kind,
-                theme,
                 description(context),
-                waves,
-                layout,
-                hazards,
-                crates,
-                salvage,
-                condition,
-                fixtures(context, layout, hazards, streams.fixtures()),
-                hordes(context, waves.size(), condition, threat, streams.hordes()),
-                threat);
+                fixtures(context, draft.layout(), draft.hazards(), streams.fixtures()),
+                hordes(
+                        context,
+                        draft.waves().size(),
+                        draft.condition(),
+                        draft.threat(),
+                        streams.hordes()));
     }
 
     /**
