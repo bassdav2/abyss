@@ -4,7 +4,6 @@ import static ch.zhaw.abyss.ui.render.HudStyle.DIM;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
-import static ch.zhaw.abyss.ui.render.HudWidgets.bar;
 import static ch.zhaw.abyss.ui.render.HudWidgets.icon;
 import static ch.zhaw.abyss.ui.render.HudWidgets.panel;
 
@@ -43,8 +42,8 @@ public final class HudRenderer {
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
+    private final VitalsPanel vitals;
     private double scrapBump, time;
-    private double shownHealth = -1;
 
     /**
      * @param font Pixelschrift
@@ -53,6 +52,7 @@ public final class HudRenderer {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.vitals = new VitalsPanel(font);
     }
 
     /**
@@ -133,7 +133,7 @@ public final class HudRenderer {
      * @param clock Zeit für Animationen
      */
     public void draw(Frame f, GameRun run, double clock) {
-        vitals(f, run);
+        vitals.draw(f, run, time);
         resources(f, run);
         status(f, run);
         loadout(f, run);
@@ -145,70 +145,6 @@ public final class HudRenderer {
     }
 
     // --- Oben links: Integrität, Energie, Sets, Überladung ---------------------------------------
-
-    private void vitals(Frame f, GameRun run) {
-        var p = run.player();
-        // Integrität mit nachlaufender Schadensanzeige
-        if (shownHealth < 0 || shownHealth < p.health()) shownHealth = p.health();
-        shownHealth += (p.health() - shownHealth) * .08;
-        panel(f, 8, 8, 300, 70);
-        icon(f, IconArt.misc("heart"), 24, 22);
-        bar(
-                f,
-                42,
-                16,
-                252,
-                12,
-                p.health() / p.maxHealth(),
-                shownHealth / p.maxHealth(),
-                p.health() < p.maxHealth() * .3 ? Pal.RED_4 : Pal.RED_3,
-                10 / p.maxHealth());
-        if (p.stats().maxShield() > 0) {
-            int w = (int) Math.round(252 * Math.min(1, p.shield() / Math.max(1, p.maxHealth())));
-            f.fill(42, 16, w, 3, Pal.TEAL_5);
-        }
-        String health = Math.round(p.health()) + " / " + Math.round(p.maxHealth());
-        font.drawOutlined(f, health, 168 - font.width(health) / 2, 19, TEXT, SHADOW, 1);
-        icon(f, IconArt.misc("energy"), 24, 41);
-        bar(
-                f,
-                42,
-                38,
-                170,
-                6,
-                p.energy() / p.maxEnergy(),
-                p.energy() / p.maxEnergy(),
-                Pal.TEAL_4,
-                0);
-        font.drawShadow(f, Math.round(p.energy()) + " E", 220, 38, Pal.TEAL_5, SHADOW, 1);
-        // Reparatursets als kleine Kreuze, daneben die Taste
-        int kits = p.stats().maxRepairKits();
-        for (int i = 0; i < kits; i++) {
-            int x = 252 + (i % 4) * 11, y = 36 + (i / 4) * 10;
-            if (i < p.repairKits()) {
-                f.fill(x, y, 9, 8, Pal.RED_2);
-                f.fill(x + 3, y + 1, 3, 6, Pal.BONE);
-                f.fill(x + 1, y + 3, 7, 2, Pal.BONE);
-            } else f.rect(x, y, 9, 8, 0xFF3A4450);
-        }
-        // Überladung: violette Leiste zur nächsten Stufe, Stufe als grosse Zahl
-        double need = GameRun.xpToNext(p.level());
-        boolean pending = run.pendingLevelUps() > 0 && ((int) (time * 6)) % 2 == 0;
-        String level = "" + p.level();
-        font.drawOutlined(
-                f,
-                level,
-                24 - font.width(level, 2) / 2,
-                56,
-                pending ? Pal.WHITE : Pal.VIOLET_5,
-                SHADOW,
-                2);
-        f.fill(42, 60, 252, 8, Pal.OUTLINE);
-        int xpWidth = (int) Math.round(250 * Math.min(1, p.xp() / need));
-        f.fill(43, 61, xpWidth, 6, Pal.VIOLET_3);
-        f.fill(43, 61, xpWidth, 2, Pal.VIOLET_5);
-        font.drawShadow(f, "XP", 46, 50, Frame.alpha(Pal.VIOLET_4, .8), SHADOW, 1);
-    }
 
     // --- Oben rechts: Raum, Zyklus, Eskalation, Schrott, Kerne -----------------------------------
 
