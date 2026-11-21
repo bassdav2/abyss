@@ -75,7 +75,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior LANCER = new LancerBrain();
 
     /** Verhalten der Panzerkrabbe ({@link EnemyKind#CRAB}). */
-    static final EnemyBehavior CRAB = new Behaviors.Crab();
+    static final EnemyBehavior CRAB = new CrabBrain();
 
     // --- Brut ---
 

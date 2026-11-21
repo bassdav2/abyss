@@ -54,44 +54,6 @@ final class Behaviors {
         private Prism() {}
     }
 
-    /** Panzerkrabbe: kneift im Nahkampf; ihre Schale fängt Treffer von vorn fast ganz ab. */
-    static final class Crab extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            close(e, run, 55);
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 85 && Math.abs(dy(e, run)) < 70;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .45;
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .2;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            melee(e, run, 80, 60, 9);
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .55;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return .7 + (e.id % 3) * .1;
-        }
-    }
-
     /** Brutnest: speit im Takt Milben aus, bis es zerstört ist. */
     static final class Hive extends Brain {
         @Override
