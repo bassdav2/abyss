@@ -1,17 +1,46 @@
 package ch.zhaw.abyss.ui.art;
 
+import java.util.List;
+
 /**
- * Kleine Grafiken für Beute und Geschosse, die über ihren Namen gefunden werden.
+ * Eine kleine Grafik für Beute oder Geschosse, die über ihren Namen gefunden wird.
  *
  * <p>Zeichnungsdaten: Leinwand 20 x 12 Pixel, Ursprung oben links.
  *
  * <p>Muster: Strategie (je Grafik eine konkrete {@link Drawing}), Mitspieler {@link PropArt}.
+ *
+ * @param name Name, unter dem ein Aufrufer die Grafik bestellt
+ * @param drawing Zeichnung der Grafik
  */
-final class SmallSprite {
-    private SmallSprite() {}
+record SmallSprite(String name, Drawing drawing) {
+    private static final List<SmallSprite> ALL =
+            List.of(
+                    new SmallSprite("scrap0", p -> scrap(p, false)),
+                    new SmallSprite("scrap1", p -> scrap(p, true)),
+                    new SmallSprite("health", SmallSprite::health),
+                    new SmallSprite("energy", SmallSprite::energy),
+                    new SmallSprite("core", SmallSprite::core),
+                    new SmallSprite("harpoon", SmallSprite::harpoon),
+                    new SmallSprite("eharpoon", SmallSprite::eharpoon),
+                    new SmallSprite("torpedo", SmallSprite::torpedo),
+                    new SmallSprite("mine", SmallSprite::mine),
+                    new SmallSprite("cryo", SmallSprite::cryo),
+                    new SmallSprite("drone0", p -> drone(p, true)),
+                    new SmallSprite("drone1", p -> drone(p, false)));
 
-    static void scrap(Painter p, String name) {
-        boolean turn = name.endsWith("1");
+    /**
+     * Sucht die Zeichnung zu einem Namen; der erste Eintrag mit diesem Namen gewinnt.
+     *
+     * @param name gesuchter Name; bei {@code null} fliegt eine {@link NullPointerException}
+     * @param fallback Zeichnung für einen unbekannten Namen
+     * @return Zeichnung des Eintrags, sonst {@code fallback}
+     */
+    static Drawing drawingFor(String name, Drawing fallback) {
+        for (SmallSprite entry : ALL) if (name.equals(entry.name)) return entry.drawing;
+        return fallback;
+    }
+
+    private static void scrap(Painter p, boolean turn) {
         p.ellipse(10, 6, 3, 3, Pal.RUST_4);
         if (turn) {
             p.px(10, 2, Pal.RUST_5);
@@ -28,38 +57,38 @@ final class SmallSprite {
         p.light(9, 5, Pal.RUST_7);
     }
 
-    static void health(Painter p) {
+    private static void health(Painter p) {
         p.lightRect(9, 3, 2, 6, Pal.GREEN_5);
         p.lightRect(7, 5, 6, 2, Pal.GREEN_5);
         p.px(10, 4, Pal.WHITE);
     }
 
-    static void energy(Painter p) {
+    private static void energy(Painter p) {
         int[][] pts = {{11, 2}, {10, 3}, {9, 4}, {8, 5}, {10, 5}, {11, 5}, {10, 6}, {9, 7}, {8, 8}};
         for (int[] pt : pts) p.light(pt[0], pt[1], Pal.TEAL_5);
     }
 
-    static void core(Painter p) {
+    private static void core(Painter p) {
         p.poly(new double[] {10, 14, 10, 6}, new double[] {1, 6, 11, 6}, Pal.TEAL_3);
         p.light(10, 4, Pal.TEAL_6);
         p.light(10, 5, Pal.WHITE);
         p.light(9, 6, Pal.TEAL_5);
     }
 
-    static void harpoon(Painter p) {
+    private static void harpoon(Painter p) {
         p.rect(2, 5, 13, 1, Pal.STEEL_5);
         p.rect(2, 6, 13, 1, Pal.STEEL_3);
         p.poly(new double[] {14, 19, 14}, new double[] {3, 6, 9}, Pal.STEEL_7);
         p.rect(1, 4, 2, 4, Pal.RUST_4);
     }
 
-    static void eharpoon(Painter p) {
+    private static void eharpoon(Painter p) {
         p.rect(1, 5, 14, 2, Pal.RUST_2);
         p.poly(new double[] {14, 19, 14}, new double[] {2, 6, 10}, Pal.RED_3);
         p.light(17, 6, Pal.RED_4);
     }
 
-    static void torpedo(Painter p) {
+    private static void torpedo(Painter p) {
         p.rect(4, 4, 11, 4, Pal.STEEL_5);
         p.rect(4, 4, 11, 1, Pal.STEEL_7);
         p.ellipse(15, 6, 2.5, 2, Pal.RED_3);
@@ -67,20 +96,19 @@ final class SmallSprite {
         p.light(16, 5, Pal.RED_4);
     }
 
-    static void mine(Painter p) {
+    private static void mine(Painter p) {
         p.sphere(10, 7, 4, 3.5, Ramps.STEEL_1_2_4_5);
         p.px(6, 4, Pal.STEEL_4);
         p.px(14, 4, Pal.STEEL_4);
         p.px(10, 2, Pal.STEEL_4);
     }
 
-    static void cryo(Painter p) {
+    private static void cryo(Painter p) {
         p.sphere(10, 6, 3.5, 3.5, new int[] {0xFF2A5A8A, 0xFF4A8ACF, 0xFF8AC0F0, Pal.WHITE});
         p.light(10, 6, Pal.TEAL_6);
     }
 
-    static void drone(Painter p, String name) {
-        boolean wide = name.endsWith("0");
+    private static void drone(Painter p, boolean wide) {
         p.rect(wide ? 4 : 7, 1, wide ? 12 : 6, 1, Pal.STEEL_6);
         p.rect(9, 2, 2, 2, Pal.STEEL_3);
         p.sphere(10, 7, 4, 3.5, new int[] {Pal.RUST_2, Pal.RUST_4, Pal.RUST_5, Pal.RUST_7});

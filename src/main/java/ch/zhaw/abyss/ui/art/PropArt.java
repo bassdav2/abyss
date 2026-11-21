@@ -14,6 +14,8 @@ public final class PropArt {
     private static final SpriteSpec CRATE = new SpriteSpec(20, 22, 10, 20);
     private static final SpriteSpec SMALL = new SpriteSpec(20, 12, 10, 6);
 
+    private static final Drawing UNKNOWN_SMALL = p -> p.rect(8, 4, 4, 4, Pal.WHITE);
+
     private PropArt() {}
 
     /**
@@ -109,19 +111,7 @@ public final class PropArt {
 
     private static Sprite paintSmall(String name) {
         var p = SMALL.canvas();
-        switch (name) {
-            case "scrap0", "scrap1" -> SmallSprite.scrap(p, name);
-            case "health" -> SmallSprite.health(p);
-            case "energy" -> SmallSprite.energy(p);
-            case "core" -> SmallSprite.core(p);
-            case "harpoon" -> SmallSprite.harpoon(p);
-            case "eharpoon" -> SmallSprite.eharpoon(p);
-            case "torpedo" -> SmallSprite.torpedo(p);
-            case "mine" -> SmallSprite.mine(p);
-            case "cryo" -> SmallSprite.cryo(p);
-            case "drone0", "drone1" -> SmallSprite.drone(p, name);
-            default -> p.rect(8, 4, 4, 4, Pal.WHITE);
-        }
+        SmallSprite.drawingFor(name, UNKNOWN_SMALL).draw(p);
         return SMALL.finish(p);
     }
 }
