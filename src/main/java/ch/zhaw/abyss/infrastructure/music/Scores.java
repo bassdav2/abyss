@@ -152,52 +152,56 @@ final class Scores {
                 .sends(.5, .6);
         s.synth("bass", Instruments.pulseBass())
                 .add(s.bass(38, "x . x x . x . x x . x . x x . x"))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.551)
                 .duck(.45);
-        s.drum("hat", HAT).add(s.hits(OFFBEAT)).layer(.3).gain(1.12);
+        s.drum("hat", HAT).add(s.hits(OFFBEAT)).layer(Layers.CLEARED_ROOM).gain(1.12);
         s.drum("shaker", SHAKER)
                 .add(s.hits("o o x o o o x o o o x o o o x o"))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.39)
                 .pan(.3);
         s.drum("kick", KICK)
                 .add(s.hits("X . . . . . x . X . . . . . . . | X . . . . . x . X . . x . . . ."))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.44)
                 .sidechain();
-        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(.5).gain(.425).sends(0, .25);
+        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.425).sends(0, .25);
         s.drum("clang", CLANK)
                 .tune(1.6)
                 .add(s.hits(". . . . x . . . . . . . x . . ."))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.16)
                 .sends(.2, .3);
         s.synth("arp", Instruments.pluck())
                 .add(s.arp(62, "0 1 2 1 3 2 1 2 0 1 2 1 3 2 4 2"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.16)
                 .sends(.35, .2)
                 .duck(.4);
         s.synth("bells", Instruments.bell())
                 .add(s.melody(17, THEME))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.085)
                 .sends(.3, .3);
         s.synth("riff", Instruments.sawLead())
                 .add(s.melody(1, riffA))
                 .add(s.melody(9, riffB))
                 .add(s.melody(25, riffA))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.336)
                 .sends(.3, .25);
         s.synth("theme", Instruments.lead())
                 .add(s.melody(17, THEME))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.39)
                 .sends(.35, .3);
-        s.drum("tom", TOM).add(s.hits("8,16,24,32", FILL)).layer(.75).gain(.21).sends(0, .25);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(.75).gain(.22);
+        s.drum("tom", TOM)
+                .add(s.hits("8,16,24,32", FILL))
+                .layer(Layers.HEAVY_COMBAT)
+                .gain(.21)
+                .sends(0, .25);
+        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.HEAVY_COMBAT).gain(.22);
         return s;
     }
 
@@ -226,17 +230,17 @@ final class Scores {
         s.synth("sub", Instruments.sub()).add(s.roots(28)).gain(.119).duck(.5);
         s.synth("acid", Instruments.acid())
                 .add(s.bass(40, "X x o x x . 5 x O x . x 5 o x x"))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.345)
                 .duck(.4)
                 .sends(.15, .05);
-        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(.3).gain(.672).pan(-.2);
-        s.drum("kick", KICK).add(s.hits(FOUR)).layer(.5).gain(.468).sidechain();
-        s.drum("clap", CLAP).add(s.hits(BACKBEAT)).layer(.5).gain(.6).sends(0, .3);
-        s.drum("open", OPEN_HAT).add(s.hits(OFFBEAT)).layer(.5).gain(.39).pan(.2);
+        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.672).pan(-.2);
+        s.drum("kick", KICK).add(s.hits(FOUR)).layer(Layers.COMBAT).gain(.468).sidechain();
+        s.drum("clap", CLAP).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.6).sends(0, .3);
+        s.drum("open", OPEN_HAT).add(s.hits(OFFBEAT)).layer(Layers.COMBAT).gain(.39).pan(.2);
         s.synth("arp", Instruments.pluck())
                 .add(s.arp(64, "0 2 1 3 2 4 3 5 4 3 2 1 2 3 1 2"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.14)
                 .sends(.3, .2)
                 .duck(.5);
@@ -244,17 +248,21 @@ final class Scores {
                 .add(s.melody(1, riffA))
                 .add(s.melody(17, riffC))
                 .add(s.melody(25, riffA))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.308)
                 .sends(.3, .25);
         s.synth("theme", Instruments.lead())
                 .add(s.melody(9, THEME))
                 .transpose(2)
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.39)
                 .sends(.35, .3);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(.75).gain(.22);
-        s.drum("riser", RISER).add(s.swells("8,16,24,32")).layer(.75).gain(.2).sends(.2, .3);
+        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.HEAVY_COMBAT).gain(.22);
+        s.drum("riser", RISER)
+                .add(s.swells("8,16,24,32"))
+                .layer(Layers.HEAVY_COMBAT)
+                .gain(.2)
+                .sends(.2, .3);
         return s;
     }
 
@@ -289,25 +297,28 @@ final class Scores {
         s.synth("sub", Instruments.sub()).add(s.roots(29)).gain(.119);
         s.drum("rim", RIM)
                 .add(s.hits(". . . . x . . x . . . . x . . ."))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.26)
                 .sends(.25, .2)
                 .pan(.25);
         s.drum("shaker", SHAKER)
                 .add(s.hits("x o o x o o x o x o o x o o x o"))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.325)
                 .pan(-.3);
-        s.drum("kick", KICK).add(s.hits(BREAK)).layer(.5).gain(.429).sidechain();
+        s.drum("kick", KICK).add(s.hits(BREAK)).layer(Layers.COMBAT).gain(.429).sidechain();
         s.drum("snare", SNARE)
                 .add(s.hits(". . . . X . . o . o . . X . . o"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.383)
                 .sends(0, .3);
-        s.drum("hat", HAT).add(s.hits("x o x o x o x x x o x o x o x x")).layer(.5).gain(.672);
+        s.drum("hat", HAT)
+                .add(s.hits("x o x o x o x x x o x o x o x x"))
+                .layer(Layers.COMBAT)
+                .gain(.672);
         s.synth("arp", Instruments.pluck())
                 .add(s.arp(60, "0 1 2 0 1 2 0 1 2 3 4 3 2 1 2 3"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.13)
                 .sends(.35, .25)
                 .duck(.35);
@@ -315,23 +326,27 @@ final class Scores {
                 .add(s.melody(1, riffA))
                 .add(s.melody(17, riffC))
                 .add(s.melody(25, riffA))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.21)
                 .sends(.4, .35);
         s.synth("theme", Instruments.glassLead())
                 .add(s.melody(9, THEME))
                 .transpose(3)
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.21)
                 .sends(.4, .35);
         s.synth("choir", Instruments.choir())
                 .add(s.pad(60))
                 .bars("17-24")
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.18)
                 .sends(0, .5);
-        s.drum("crash", CRASH).add(s.hits("9,25", ONE)).layer(.75).gain(.2);
-        s.drum("riser", RISER).add(s.swells("8,24")).layer(.75).gain(.2).sends(.2, .3);
+        s.drum("crash", CRASH).add(s.hits("9,25", ONE)).layer(Layers.HEAVY_COMBAT).gain(.2);
+        s.drum("riser", RISER)
+                .add(s.swells("8,24"))
+                .layer(Layers.HEAVY_COMBAT)
+                .gain(.2)
+                .sends(.2, .3);
         return s;
     }
 
@@ -361,51 +376,54 @@ final class Scores {
         s.synth("sub", Instruments.sub()).add(s.roots(31)).gain(.119);
         s.synth("bass", Instruments.pulseBass())
                 .add(s.bass(31, "x o x o x o x o", 8))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.493)
                 .duck(.4);
         s.drum("timpani", TOM)
                 .tune(.7)
                 .add(s.hits("X . . . . . . . x . . . . . . ."))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.228)
                 .sends(0, .35);
-        s.drum("kick", KICK).add(s.hits(FOUR)).layer(.5).gain(.44).sidechain();
+        s.drum("kick", KICK).add(s.hits(FOUR)).layer(Layers.COMBAT).gain(.44).sidechain();
         s.drum("snare", SNARE)
                 .add(
                         s.hits(
                                 ". . . . X . . o . o . . X . o o | . . . . X . . o . o . . X . X o"
                                         + " | . . . . X . . o . o . . X . o o"
                                         + " | . . o . X . o o X o X o X X X X"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.357)
                 .sends(0, .25);
         s.synth("brass", Instruments.brass())
                 .add(s.stabs(60, "X . . . . . . . . . . . . . x ."))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.176)
                 .sends(.2, .3);
-        s.drum("hat", HAT).add(s.hits("x . x . x . x . x . x . x . x .")).layer(.5).gain(.672);
+        s.drum("hat", HAT)
+                .add(s.hits("x . x . x . x . x . x . x . x ."))
+                .layer(Layers.COMBAT)
+                .gain(.672);
         s.synth("riff", Instruments.sawLead())
                 .add(s.melody(1, riffA))
                 .add(s.melody(17, riffC))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.336)
                 .sends(.3, .25);
         s.synth("theme", Instruments.lead())
                 .add(s.melody(9, THEME))
                 .add(s.melody(25, THEME))
                 .transpose(5)
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.312)
                 .sends(.35, .3);
         s.synth("choir", Instruments.choir())
                 .add(s.pad(62))
                 .bars("17-32")
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.16)
                 .sends(0, .5);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(.75).gain(.22);
+        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.HEAVY_COMBAT).gain(.22);
         return s;
     }
 
@@ -444,43 +462,53 @@ final class Scores {
                 .sends(0, .3);
         s.synth("gallop", Instruments.pulseBass())
                 .add(s.bass(36, "x . x x x . x x x . x x x . x x"))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.435)
                 .duck(.35);
-        s.drum("hat", HAT).add(s.hits("X x o x X x o x X x o x X x o x")).layer(.3).gain(.56);
+        s.drum("hat", HAT)
+                .add(s.hits("X x o x X x o x X x o x X x o x"))
+                .layer(Layers.CLEARED_ROOM)
+                .gain(.56);
         s.drum("kick", KICK)
                 .add(s.hits("X . . X . . X . . . X . . X . . | X . . X . . X . . . X . . . X X"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.328)
                 .sidechain();
-        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(.5).gain(.425).sends(0, .2);
-        s.drum("clap", CLAP).add(s.hits(BACKBEAT)).layer(.5).gain(.375).sends(0, .25);
+        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.425).sends(0, .2);
+        s.drum("clap", CLAP).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.375).sends(0, .25);
         s.synth("riff", Instruments.sawLead())
                 .add(s.melody(1, riffA))
                 .add(s.melody(17, riffC))
                 .add(s.melody(25, riffD))
-                .layer(.72)
+                .layer(Layers.SECOND_BOSS_PHASE)
                 .gain(.336)
                 .sends(.25, .2);
         s.synth("theme", Instruments.lead())
                 .add(s.melody(9, THEME))
                 .transpose(-2)
-                .layer(.72)
+                .layer(Layers.SECOND_BOSS_PHASE)
                 .gain(.39)
                 .sends(.3, .25);
         s.synth("arp", Instruments.arpSaw())
                 .add(s.arp(72, "0 1 2 3 2 1 0 1 2 3 4 3 2 1 2 3"))
-                .layer(.9)
+                .layer(Layers.FULL_FORCE)
                 .gain(.11)
                 .duck(.4)
                 .sends(.2, .15);
         s.synth("stabs", Instruments.choir())
                 .add(s.stabs(64, "X . . . . . . . X . . . . . . ."))
-                .layer(.9)
+                .layer(Layers.FULL_FORCE)
                 .gain(.49)
                 .sends(0, .4);
-        s.drum("crash", CRASH).add(s.hits("1,5,9,13,17,21,25,29", ONE)).layer(.9).gain(.22);
-        s.drum("impact", IMPACT).add(s.hits("1,17", ONE)).layer(.9).gain(.4).sends(0, .3);
+        s.drum("crash", CRASH)
+                .add(s.hits("1,5,9,13,17,21,25,29", ONE))
+                .layer(Layers.FULL_FORCE)
+                .gain(.22);
+        s.drum("impact", IMPACT)
+                .add(s.hits("1,17", ONE))
+                .layer(Layers.FULL_FORCE)
+                .gain(.4)
+                .sends(0, .3);
         return s;
     }
 
@@ -519,24 +547,24 @@ final class Scores {
                 .gain(.3)
                 .duck(.25);
         s.drum("kick", KICK).add(s.hits("X . . . . . X . X . . . . . X .")).gain(.45).sidechain();
-        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(.3).gain(.7);
-        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(.5).gain(.4).sends(0, .15);
+        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.7);
+        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.4).sends(0, .15);
         s.synth("riff", Instruments.chipLead())
                 .add(s.melody(1, riff))
                 .add(s.melody(17, climb))
                 .add(s.melody(25, riff))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.3)
                 .sends(.15, .1);
         s.synth("theme", Instruments.chipLead())
                 .add(s.melody(9, THEME))
                 .transpose(2)
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.3)
                 .sends(.2, .12);
         s.synth("arp", Instruments.chipArp())
                 .add(s.arp(76, "0 1 2 3 2 1 0 1 2 3 4 3 2 1 0 1"))
-                .layer(.72)
+                .layer(Layers.SECOND_BOSS_PHASE)
                 .gain(.14)
                 .sends(.15, .05)
                 .pan(.25);
@@ -545,12 +573,12 @@ final class Scores {
                 .add(s.melody(17, climb))
                 .add(s.melody(25, riff))
                 .transpose(12)
-                .layer(.9)
+                .layer(Layers.FULL_FORCE)
                 .gain(.11)
                 .pan(-.3)
                 .sends(.15, .05);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(.9).gain(.22);
-        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(.9).gain(.3);
+        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.FULL_FORCE).gain(.22);
+        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(Layers.FULL_FORCE).gain(.3);
         return s;
     }
 
@@ -582,48 +610,59 @@ final class Scores {
         s.synth("sub", Instruments.sub()).add(s.roots(33)).gain(.112).duck(.55);
         s.synth("bass", Instruments.pulseBass())
                 .add(s.bass(45, OFFBEAT))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.464)
                 .duck(.3);
-        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(.3).gain(.56);
-        s.drum("kick", KICK).add(s.hits(FOUR)).layer(.5).gain(.468).sidechain();
-        s.drum("clap", CLAP).add(s.hits(BACKBEAT)).layer(.5).gain(.57).sends(0, .25);
-        s.drum("open", OPEN_HAT).add(s.hits(OFFBEAT)).layer(.5).gain(.364);
+        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.56);
+        s.drum("kick", KICK).add(s.hits(FOUR)).layer(Layers.COMBAT).gain(.468).sidechain();
+        s.drum("clap", CLAP).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.57).sends(0, .25);
+        s.drum("open", OPEN_HAT).add(s.hits(OFFBEAT)).layer(Layers.COMBAT).gain(.364);
         s.synth("stab", Instruments.stab())
                 .add(s.stabs(64, "X . . X . . X . . . X . . X . ."))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.16)
                 .duck(.45)
                 .sends(.2, .25);
         s.synth("hymn", Instruments.trance())
                 .add(s.melody(1, hymnA))
                 .add(s.melody(17, hymnC))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.299)
                 .sends(.3, .3);
         s.synth("theme", Instruments.trance())
                 .add(s.melody(9, THEME))
                 .add(s.melody(25, THEME))
                 .transpose(7)
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.299)
                 .sends(.3, .3);
         s.synth("low", Instruments.pluck())
                 .add(s.melody(25, THEME))
                 .transpose(-5)
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.21)
                 .sends(.3, .2);
         s.synth("high", Instruments.arpSaw())
                 .add(s.arp(81, "0 1 2 1 0 1 2 1 0 1 2 1 0 1 2 3"))
-                .layer(.9)
+                .layer(Layers.FULL_FORCE)
                 .gain(.09)
                 .duck(.4)
                 .sends(.2, .2);
-        s.synth("choir", Instruments.choir()).add(s.pad(64)).layer(.9).gain(.16).sends(0, .45);
-        s.drum("crash", CRASH).add(s.hits("1,5,9,13,17,21,25,29", ONE)).layer(.9).gain(.22);
-        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(.9).gain(.297);
-        s.drum("riser", RISER).add(s.swells("8,16,24,32")).layer(.9).gain(.2).sends(.2, .3);
+        s.synth("choir", Instruments.choir())
+                .add(s.pad(64))
+                .layer(Layers.FULL_FORCE)
+                .gain(.16)
+                .sends(0, .45);
+        s.drum("crash", CRASH)
+                .add(s.hits("1,5,9,13,17,21,25,29", ONE))
+                .layer(Layers.FULL_FORCE)
+                .gain(.22);
+        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(Layers.FULL_FORCE).gain(.297);
+        s.drum("riser", RISER)
+                .add(s.swells("8,16,24,32"))
+                .layer(Layers.FULL_FORCE)
+                .gain(.2)
+                .sends(.2, .3);
         return s;
     }
 
@@ -646,46 +685,57 @@ final class Scores {
                 .sends(.5, .6);
         s.synth("reese", Instruments.reese())
                 .add(s.bass(38, "x - - - - - x - - - x - - - - -"))
-                .layer(.3)
+                .layer(Layers.CLEARED_ROOM)
                 .gain(.26)
                 .duck(.3);
-        s.drum("hat", HAT).add(s.hits("x . x x x . x . x . x x x . x .")).layer(.3).gain(.56);
-        s.drum("kick", KICK).add(s.hits(BREAK)).layer(.5).gain(.468).sidechain();
+        s.drum("hat", HAT)
+                .add(s.hits("x . x x x . x . x . x x x . x ."))
+                .layer(Layers.CLEARED_ROOM)
+                .gain(.56);
+        s.drum("kick", KICK).add(s.hits(BREAK)).layer(Layers.COMBAT).gain(.468).sidechain();
         s.drum("snare", SNARE)
                 .add(s.hits(". . . . X . . o . o . . X . . . | . . . . X . . o . o . . X . . o"))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.442)
                 .sends(0, .2);
         s.drum("ride", RIDE)
                 .add(s.hits("x . x . x . x . x . x . x . x ."))
-                .layer(.5)
+                .layer(Layers.COMBAT)
                 .gain(.12)
                 .pan(.3);
         s.synth("theme", Instruments.lead())
                 .add(s.melody(9, THEME))
                 .add(s.melody(25, THEME))
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.39)
                 .sends(.3, .3);
         s.synth("stab", Instruments.stab())
                 .add(s.stabs(62, "X . . X . . X . . . X . . X . ."))
                 .bars("1-8,17-24")
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.14)
                 .duck(.4)
                 .sends(.2, .25);
         s.synth("arp", Instruments.arpSaw())
                 .add(s.arp(62, "0 1 2 3 4 3 2 1 0 1 2 3 4 5 4 3"))
                 .bars("1-8,17-24")
-                .layer(.75)
+                .layer(Layers.HEAVY_COMBAT)
                 .gain(.1)
                 .duck(.4)
                 .sends(.2, .15);
-        s.synth("choir", Instruments.choir()).add(s.pad(62)).layer(.9).gain(.16).sends(0, .45);
-        s.drum("shaker", SHAKER).add(s.hits(EIGHTHS)).layer(.9).gain(.26).pan(-.3);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(.9).gain(.22);
-        s.drum("impact", IMPACT).add(s.hits("1,17", ONE)).layer(.9).gain(.35).sends(0, .3);
-        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(.9).gain(.272);
+        s.synth("choir", Instruments.choir())
+                .add(s.pad(62))
+                .layer(Layers.FULL_FORCE)
+                .gain(.16)
+                .sends(0, .45);
+        s.drum("shaker", SHAKER).add(s.hits(EIGHTHS)).layer(Layers.FULL_FORCE).gain(.26).pan(-.3);
+        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.FULL_FORCE).gain(.22);
+        s.drum("impact", IMPACT)
+                .add(s.hits("1,17", ONE))
+                .layer(Layers.FULL_FORCE)
+                .gain(.35)
+                .sends(0, .3);
+        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(Layers.FULL_FORCE).gain(.272);
         return s;
     }
 
