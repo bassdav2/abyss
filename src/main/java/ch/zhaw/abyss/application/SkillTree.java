@@ -13,32 +13,34 @@ import java.util.Optional;
  */
 public enum SkillTree {
     /** Grundlagen für jede Taucherin: Kraft, Überladung, Rumpf. */
-    DEPTH("TIEFE", "Tiefenbaum", null),
+    DEPTH("TIEFE", "Tiefenbaum", null, TreeGate.ALWAYS),
     /** Waffen und Geschosse, öffnet sich nach fünf Knoten im Tiefenbaum. */
-    ARSENAL("ARSENAL", "Arsenal", null),
+    ARSENAL("ARSENAL", "Arsenal", null, TreeGate.DEPTH_NODES),
     /** Endgame-Verstärkungen, öffnet sich nach dem ersten Sieg. */
-    ABYSS("ABGRUND", "Abgrund", null),
+    ABYSS("ABGRUND", "Abgrund", null, TreeGate.FIRST_VICTORY),
     /** Klassenbaum der Mechanikerin. */
-    MECHANIC("MECH", "Mechanikerin", DiverClass.MECHANIC),
+    MECHANIC("MECH", "Mechanikerin", DiverClass.MECHANIC, TreeGate.CLASS_OWNED),
     /** Klassenbaum des Harpuniers. */
-    HARPOONER("HARP", "Harpunier", DiverClass.HARPOONER),
+    HARPOONER("HARP", "Harpunier", DiverClass.HARPOONER, TreeGate.CLASS_OWNED),
     /** Klassenbaum der Schweisserin. */
-    WELDER("SCHW", "Schweisserin", DiverClass.WELDER),
+    WELDER("SCHW", "Schweisserin", DiverClass.WELDER, TreeGate.CLASS_OWNED),
     /** Klassenbaum des Koloss. */
-    TITAN("KOLOSS", "Koloss", DiverClass.TITAN),
+    TITAN("KOLOSS", "Koloss", DiverClass.TITAN, TreeGate.CLASS_OWNED),
     /** Klassenbaum der Funkerin. */
-    SPARK("FUNK", "Funkerin", DiverClass.SPARK);
+    SPARK("FUNK", "Funkerin", DiverClass.SPARK, TreeGate.CLASS_OWNED);
 
     /** Knoten im Tiefenbaum, ab denen sich das Arsenal öffnet. */
     public static final int ARSENAL_GATE = 5;
 
     private final String tab, title;
     private final DiverClass diver;
+    private final TreeGate gate;
 
-    SkillTree(String tab, String title, DiverClass diver) {
+    SkillTree(String tab, String title, DiverClass diver, TreeGate gate) {
         this.tab = tab;
         this.title = title;
         this.diver = diver;
+        this.gate = gate;
     }
 
     /**
@@ -74,24 +76,14 @@ public enum SkillTree {
      * @return {@code true}, wenn der Baum geöffnet ist
      */
     public boolean open(Profile profile) {
-        return switch (this) {
-            case DEPTH -> true;
-            case ARSENAL -> profile.career().owned(DEPTH) >= ARSENAL_GATE;
-            case ABYSS -> profile.wins() >= 1;
-            default -> profile.owns(diver);
-        };
+        return gate.open(this, profile);
     }
 
     /**
      * @return Bedingung, unter der sich der Baum öffnet
      */
     public String requirement() {
-        return switch (this) {
-            case DEPTH -> "Immer offen.";
-            case ARSENAL -> ARSENAL_GATE + " Knoten im Tiefenbaum freischalten.";
-            case ABYSS -> "Einmal die Brücke erobern.";
-            default -> diver.title() + " unter Freischalten kaufen.";
-        };
+        return gate.requirement(this);
     }
 
     /**
