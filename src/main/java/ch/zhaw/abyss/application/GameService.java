@@ -269,12 +269,8 @@ public final class GameService {
      * @return Erfahrung dafür
      */
     static long killCredit(int kills) {
-        if (kills <= KILL_CREDIT_FULL) return Math.max(0, kills);
-        return KILL_CREDIT_FULL + Math.round(18 * Math.sqrt(kills - KILL_CREDIT_FULL));
+        return ProgressRules.killCredit(kills);
     }
-
-    /** Abschüsse pro Tauchgang, die voll in die Laufbahn zählen. */
-    static final int KILL_CREDIT_FULL = 500;
 
     private void updateProgress(boolean win, boolean finished) {
         int reached =
@@ -297,7 +293,9 @@ public final class GameService {
         }
         // Laufbahn: Abschüsse zählen sofort, Tiefe, Wächter und Sieg beim Abschluss.
         double multiplier = 1 + .5 * run.cycle() + .2 * run.pressure();
-        long gained = killCredit(run.kills()) - killCredit(run.kills() - newKills);
+        long gained =
+                ProgressRules.killCredit(run.kills())
+                        - ProgressRules.killCredit(run.kills() - newKills);
         if (finished) gained += 50 + reached * 25L + (reached / 6) * 150L + (win ? 600 : 0);
         gained = Math.round(gained * multiplier);
         var weaponGains = new java.util.EnumMap<Weapon, Integer>(Weapon.class);
@@ -306,8 +304,8 @@ public final class GameService {
                         (weapon, kills) -> {
                             int fresh =
                                     (int)
-                                            (killCredit(kills)
-                                                    - killCredit(
+                                            (ProgressRules.killCredit(kills)
+                                                    - ProgressRules.killCredit(
                                                             accountedWeaponKills.getOrDefault(
                                                                     weapon, 0)));
                             if (fresh > 0) weaponGains.put(weapon, fresh);
