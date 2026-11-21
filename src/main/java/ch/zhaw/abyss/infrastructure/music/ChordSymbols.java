@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
  * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link PitchNames}.
  */
 final class ChordSymbols {
+    /** Akkordsymbol: Grundton, optionales Vorzeichen, Akkordart, optional {@code /} und Basston. */
     private static final Pattern SYMBOL =
             Pattern.compile("([A-G])([#b]?)([^/]*)(?:/([A-G][#b]?))?");
 
@@ -26,6 +27,10 @@ final class ChordSymbols {
     /** Gruppe des Basstons nach dem Schrägstrich in {@link #SYMBOL}; fehlt ohne Schrägstrich. */
     private static final int BASS_GROUP = 4;
 
+    /**
+     * Intervalle in Halbtönen ab dem Grundton je Akkordart; der leere Schlüssel ist Dur. Die Felder
+     * werden mit jedem gelesenen {@link Chord} geteilt und nie beschrieben.
+     */
     private static final Map<String, int[]> QUALITIES =
             Map.ofEntries(
                     Map.entry("", new int[] {0, 4, 7}),
@@ -48,7 +53,13 @@ final class ChordSymbols {
 
     private ChordSymbols() {}
 
-    /** Akkordsymbol wie {@code Bbmaj7}, {@code F#m}, {@code C/E}. */
+    /**
+     * Liest ein Akkordsymbol wie {@code Bbmaj7}, {@code F#m} oder {@code C/E}.
+     *
+     * @param symbol Akkordsymbol
+     * @return Akkord mit Grundton, geteilten Intervallen und Basston oder {@link Chord#NO_BASS}
+     * @throws IllegalArgumentException wenn das Symbol oder die Akkordart unbekannt ist
+     */
     static Chord chord(String symbol) {
         var m = SYMBOL.matcher(symbol);
         if (!m.matches()) throw new IllegalArgumentException("Unbekannter Akkord: " + symbol);
