@@ -25,6 +25,18 @@ final class StepPattern {
     /** Anschlagstärke eines leisen Schritts {@code ?} (0 bis 1). */
     private static final double SOFT_VELOCITY = .5;
 
+    /** Stelle des Startschlags in einer offenen Note {@code {beat, length, pitch, velocity}}. */
+    static final int OPEN_BEAT = 0;
+
+    /** Stelle der Länge in Schlägen in einer offenen Note; wächst je gehaltenem Schritt. */
+    static final int OPEN_LENGTH = 1;
+
+    /** Stelle der MIDI-Tonhöhe in einer offenen Note. */
+    static final int OPEN_PITCH = 2;
+
+    /** Stelle der Anschlagstärke in einer offenen Note. */
+    static final int OPEN_VELOCITY = 3;
+
     private StepPattern() {}
 
     /** Schritte eines Musters; prüft, dass jeder Takt genau {@code res} Schritte hat. */
@@ -71,7 +83,7 @@ final class StepPattern {
         for (String token : tokens(text, res)) {
             double beat = index++ * step;
             if (token.equals("-")) {
-                for (double[] o : open) o[1] += step;
+                for (double[] o : open) o[OPEN_LENGTH] += step;
                 continue;
             }
             close(open, notes);
@@ -109,7 +121,8 @@ final class StepPattern {
     }
 
     static void close(List<double[]> open, List<Note> notes) {
-        for (double[] o : open) notes.add(new Note(o[0], o[1], o[2], o[3]));
+        for (double[] o : open)
+            notes.add(new Note(o[OPEN_BEAT], o[OPEN_LENGTH], o[OPEN_PITCH], o[OPEN_VELOCITY]));
         open.clear();
     }
 }
