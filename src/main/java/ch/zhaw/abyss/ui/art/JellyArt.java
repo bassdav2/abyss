@@ -112,6 +112,11 @@ final class JellyArt {
                         : 0;
         double cx = 18, cy = 12 - pulse;
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
+        jellyTentacles(p, f, cx, cy, charged);
+        jellyBell(p, cx, cy, pulse, charged);
+    }
+
+    private static void jellyTentacles(Painter p, int f, double cx, double cy, boolean charged) {
         for (int t = 0; t < JELLY_TENTACLE_COUNT; t++) {
             double x0 = cx - 7 + t * 3.5;
             double prevX = x0, prevY = cy + 5;
@@ -135,6 +140,9 @@ final class JellyArt {
             }
             p.light((int) prevX, (int) prevY, charged ? Pal.TEAL_6 : Pal.TEAL_5);
         }
+    }
+
+    private static void jellyBell(Painter p, double cx, double cy, double pulse, boolean charged) {
         int[] bell =
                 charged
                         ? new int[] {Pal.VIOLET_2, Pal.VIOLET_3, Pal.VIOLET_4, Pal.VIOLET_5}
@@ -163,6 +171,13 @@ final class JellyArt {
                         : 0;
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
         double cx = 15, cy = 11 - pulse;
+        prismTentacles(p, f, cx, cy);
+        double rx = 10 + pulse * .6 + (charged ? 1 : 0), ry = 8;
+        prismBell(p, new Bell(cx, cy, rx, ry), charged, f);
+        prismHighlights(p, cx, cy, rx, charged);
+    }
+
+    private static void prismTentacles(Painter p, int f, double cx, double cy) {
         for (int t = 0; t < PRISM_TENTACLE_COUNT; t++) {
             double x0 = cx - 6 + t * 4;
             double prevX = x0, prevY = cy + 5;
@@ -191,7 +206,10 @@ final class JellyArt {
                             t / PRISM_TENTACLE_COUNT_D + PRISM_TIP_HUE_SHIFT,
                             PRISM_TIP_SATURATION));
         }
-        double rx = 10 + pulse * .6 + (charged ? 1 : 0), ry = 8;
+    }
+
+    private static void prismBell(Painter p, Bell bell, boolean charged, int f) {
+        double cx = bell.cx(), cy = bell.cy(), rx = bell.rx(), ry = bell.ry();
         for (int y = (int) (cy - ry); y <= cy + PRISM_BELL_BOTTOM_DY; y++)
             for (int x = (int) (cx - rx); x <= cx + rx; x++) {
                 double dx = (x + PIXEL_CENTER - cx) / rx, dy = (y + PIXEL_CENTER - cy) / ry;
@@ -207,10 +225,24 @@ final class JellyArt {
                 p.px(x, y, Pal.shade(c, FACET_RIM_LIGHT + FACET_CENTER_LIGHT_GAIN * (1 - rim)));
                 if (rim > FACET_GLOW_FROM || charged) p.glowOnly(x, y, c);
             }
+    }
+
+    private static void prismHighlights(
+            Painter p, double cx, double cy, double rx, boolean charged) {
         for (int x = (int) (cx - rx); x <= cx + rx; x += PRISM_SPARKLE_SPACING_PX)
             p.light(x, (int) cy + 4, Pal.WHITE);
         p.light((int) cx, (int) cy - 1, charged ? Pal.WHITE : Pal.prism(PRISM_EYE_HUE));
         p.light((int) cx - 1, (int) cy, Pal.prism(PRISM_LEFT_SPOT_HUE));
         p.light((int) cx + 1, (int) cy - 2, Pal.prism(PRISM_UPPER_SPOT_HUE));
     }
+
+    /**
+     * Mitte und Halbachsen der Glocke der Prismaqualle für ein Bild.
+     *
+     * @param cx Mitte, Spalte in Pixeln
+     * @param cy Mitte, Zeile in Pixeln
+     * @param rx waagrechte Halbachse in Pixeln
+     * @param ry senkrechte Halbachse in Pixeln
+     */
+    private record Bell(double cx, double cy, double rx, double ry) {}
 }
