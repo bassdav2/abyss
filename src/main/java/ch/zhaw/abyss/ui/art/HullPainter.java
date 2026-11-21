@@ -115,7 +115,7 @@ final class HullPainter {
         p.rect(wx - 4, wy - 4, ww + 8, wh + 8, scheme.rib()[1]);
         p.rect(wx - 3, wy - 3, ww + 6, 1, scheme.pipe()[3]);
         p.rect(wx - 3, wy + wh + 2, ww + 6, 1, scheme.rib()[0]);
-        p.rect(wx, wy, ww, wh, 0);
+        p.rect(wx, wy, ww, wh, Pal.TRANSPARENT);
         for (int m = wx + ww / PANORAMA_PANES;
                 m < wx + ww - MULLION_END_MARGIN_PX;
                 m += ww / PANORAMA_PANES) p.rect(m, wy, 2, wh, scheme.rib()[1]);
@@ -143,7 +143,7 @@ final class HullPainter {
                     (int) Math.round(cy + Math.sin(a) * (radius + 2)),
                     scheme.pipe()[4]);
         }
-        p.ellipse(cx, cy, radius, radius, 0);
+        p.ellipse(cx, cy, radius, radius, Pal.TRANSPARENT);
         windows.add(new Window(cx - radius, cy - radius, radius * 2, radius * 2));
     }
 
