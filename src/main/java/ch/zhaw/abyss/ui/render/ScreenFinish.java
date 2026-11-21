@@ -43,14 +43,16 @@ final class ScreenFinish {
     void apply(GameRun run, boolean calm) {
         post.bloom(frame, emissive, .85);
         int sector = run.room().sector();
-        int[] grade = grade(sector);
+        var grade = SectorGrade.of(sector);
+        int shadow = grade.shadow();
+        int highlight = grade.highlight();
         // Eskalation: das Licht kippt mit jedem Raum weiter ins Violette des Abgrunds.
         double abyss = Math.min(.55, run.escalation() * .02);
         if (abyss > 0) {
-            grade[0] = Pal.mix(grade[0], 0xFF2A0A30, abyss);
-            grade[1] = Pal.mix(grade[1], 0xFFFFB8F0, abyss * .6);
+            shadow = Pal.mix(shadow, 0xFF2A0A30, abyss);
+            highlight = Pal.mix(highlight, 0xFFFFB8F0, abyss * .6);
         }
-        post.grade(frame, grade[0], grade[1], .8, 0);
+        post.grade(frame, shadow, highlight, .8, 0);
         double lowHealth =
                 run.player().health() < run.player().maxHealth() * .3
                         ? .35 + .2 * Math.sin(lowHealthPulse)
@@ -79,20 +81,5 @@ final class ScreenFinish {
                 px[y * WIDTH_PX + x] = tiltBuffer[sy * WIDTH_PX + x];
             }
         }
-    }
-
-    /**
-     * Farbstimmung einer Sektion als Paar aus Schatten- und Lichtfarbe.
-     *
-     * @param sector Sektion des Raums; ab 3 gilt die Tiefsee-Stimmung
-     * @return neues Feld je Aufruf, das der Aufrufer verändern darf (Abgrund-Tönung)
-     */
-    private static int[] grade(int sector) {
-        return switch (sector) {
-            case 0 -> new int[] {0xFF301808, 0xFFFFC890};
-            case 1 -> new int[] {0xFF0A2A1A, 0xFFB0FFD0};
-            case 2 -> new int[] {0xFF1A1036, 0xFFE0C8FF};
-            default -> new int[] {0xFF0A1A36, 0xFFB8E0FF};
-        };
     }
 }
