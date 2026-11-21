@@ -8,6 +8,53 @@ import java.util.List;
  * Granaten, Durchschlag und Explosionen beim Aufprall oder Ablauf.
  */
 final class Ballistics {
+    /** Abstand der Figur in Welteinheiten, ab dem eine scharfe Mine zündet ({@value}). */
+    private static final int MINE_TRIGGER_DISTANCE = 80;
+
+    /**
+     * Abstand links und rechts des Raums in Welteinheiten, ab dem ein Geschoss verschwindet
+     * ({@value}).
+     */
+    private static final int DESPAWN_MARGIN_X = 120;
+
+    /** Abstand über dem Raum in Welteinheiten, ab dem ein Geschoss verschwindet ({@value}). */
+    private static final int DESPAWN_MARGIN_TOP = 200;
+
+    /** Abstand unter dem Boden in Welteinheiten, ab dem ein Geschoss verschwindet ({@value}). */
+    private static final int DESPAWN_MARGIN_BOTTOM = 80;
+
+    /** Mindesttempo in Welteinheiten je Sekunde, ab dem ein Geschoss Ziele sucht ({@value}). */
+    private static final int MIN_STEER_SPEED = 1;
+
+    /** Suchradius eigener Zielsucher in Welteinheiten ({@value}). */
+    private static final int STEER_SEARCH_RADIUS = 700;
+
+    /** So weit in Welteinheiten darf ein Ziel hinter einem Zielsucher liegen ({@value}). */
+    private static final int STEER_BEHIND_TOLERANCE = 40;
+
+    /** Höchste Drehrate eines Zielsuchers in Radiant je Sekunde ({@value}). */
+    private static final int TURN_RATE_RADIANS_PER_SECOND = 4;
+
+    /** Breite der Säurepfütze in Welteinheiten ({@value}). */
+    private static final int ACID_POOL_WIDTH = 110;
+
+    /** Lebensdauer der Säurepfütze in Sekunden ({@value}). */
+    private static final int ACID_POOL_SECONDS = 4;
+
+    /** Höhe der Säure-Anzeige über dem Boden in Welteinheiten ({@value}). */
+    private static final int ACID_EVENT_RISE = 10;
+
+    /** Grösse der Säure-Anzeige einer Pfütze ({@value}). */
+    private static final int ACID_EVENT_SIZE = 40;
+
+    /**
+     * Höhe der Anzeige eines zerplatzten Säureklumpens über dem Boden in Welteinheiten ({@value}).
+     */
+    private static final int GLOB_EVENT_RISE = 6;
+
+    /** Grösse der Anzeige eines zerplatzten Säureklumpens ({@value}). */
+    private static final int GLOB_EVENT_SIZE = 22;
+
     private final GameRun run;
     private final ProjectileHits hits;
 
@@ -40,7 +87,7 @@ final class Ballistics {
         q.age += dt;
         q.life -= dt;
         if (q.homing && q.age >= q.steerStart && q.age <= q.steerEnd) steer(q, dt);
-        if (q.accel != 1) {
+        if (q.accel != Projectile.UNIFORM_SPEED_FACTOR) {
             double factor = Math.pow(q.accel, dt);
             q.vx *= factor;
             q.vy *= factor;
@@ -49,7 +96,8 @@ final class Ballistics {
         if (q.kind == Projectile.Kind.MINE && q.landed) {
             q.armTime -= dt;
             if (q.armed()
-                    && Math.hypot(run.player.x - q.x, run.player.centerY() - q.y) < 80
+                    && Math.hypot(run.player.x - q.x, run.player.centerY() - q.y)
+                            < MINE_TRIGGER_DISTANCE
                     && run.phase() == GameRun.Phase.RUNNING) detonate(q);
             return;
         }
@@ -75,10 +123,10 @@ final class Ballistics {
         projectiles.removeIf(
                 q ->
                         q.life <= 0
-                                || q.x < -120
-                                || q.x > run.layout().width() + 120
-                                || q.y < -200
-                                || q.y > GameRun.FLOOR + 80);
+                                || q.x < -DESPAWN_MARGIN_X
+                                || q.x > run.layout().width() + DESPAWN_MARGIN_X
+                                || q.y < -DESPAWN_MARGIN_TOP
+                                || q.y > GameRun.FLOOR + DESPAWN_MARGIN_BOTTOM);
     }
 
     /** Zählt die feindlichen Geschosse neu für die Obergrenze beim Abfeuern. */
@@ -90,8 +138,8 @@ final class Ballistics {
 
     /** Ein schwebendes Prismageschoss schnellt auf die aktuelle Position der Figur zu. */
     private void surge(Projectile q) {
-        q.surgeAt = -1;
-        q.accel = 1;
+        q.surgeAt = Projectile.NO_SURGE;
+        q.accel = Projectile.UNIFORM_SPEED_FACTOR;
         var p = run.player;
         double angle = Math.atan2(p.centerY() - q.y, p.x - q.x);
         q.vx = Math.cos(angle) * q.surgeSpeed;
@@ -100,12 +148,15 @@ final class Ballistics {
 
     private void steer(Projectile q, double dt) {
         double speed = Math.hypot(q.vx, q.vy);
-        if (speed < 1) return;
+        if (speed < MIN_STEER_SPEED) return;
         Actor target =
                 q.friendly
-                        ? run.grid().around(q.x, q.y, 700).stream()
+                        ? run.grid().around(q.x, q.y, STEER_SEARCH_RADIUS).stream()
                                 .filter(e -> e.alive() && !e.untargetable())
-                                .filter(e -> (e.x - q.x) * Math.signum(q.vx) > -40)
+                                .filter(
+                                        e ->
+                                                (e.x - q.x) * Math.signum(q.vx)
+                                                        > -STEER_BEHIND_TOLERANCE)
                                 .min(Comparator.comparingDouble(e -> Math.abs(e.x - q.x)))
                                 .orElse(null)
                         : run.player;
@@ -113,7 +164,10 @@ final class Ballistics {
         double desired = Math.atan2(target.centerY() - q.y, target.x - q.x);
         double current = Math.atan2(q.vy, q.vx);
         double delta = Math.atan2(Math.sin(desired - current), Math.cos(desired - current));
-        double turn = Math.max(-4 * dt, Math.min(4 * dt, delta));
+        double turn =
+                Math.max(
+                        -TURN_RATE_RADIANS_PER_SECOND * dt,
+                        Math.min(TURN_RATE_RADIANS_PER_SECOND * dt, delta));
         q.vx = Math.cos(current + turn) * speed;
         q.vy = Math.sin(current + turn) * speed;
     }
@@ -127,8 +181,15 @@ final class Ballistics {
                 q.vy = 0;
             }
             case ACID -> {
-                run.hazards.add(new Hazard(q.x, 110, Hazard.Kind.ACID, 0, 4));
-                run.emit(new GameEvent(GameEvent.Type.EXPLOSION, q.x, surface - 10, 40, "acid"));
+                run.hazards.add(
+                        new Hazard(q.x, ACID_POOL_WIDTH, Hazard.Kind.ACID, 0, ACID_POOL_SECONDS));
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.EXPLOSION,
+                                q.x,
+                                surface - ACID_EVENT_RISE,
+                                ACID_EVENT_SIZE,
+                                "acid"));
                 q.life = 0;
             }
             case CRYO -> {
@@ -136,7 +197,13 @@ final class Ballistics {
                 q.life = 0;
             }
             case GLOB -> {
-                run.emit(new GameEvent(GameEvent.Type.EXPLOSION, q.x, surface - 6, 22, "acid"));
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.EXPLOSION,
+                                q.x,
+                                surface - GLOB_EVENT_RISE,
+                                GLOB_EVENT_SIZE,
+                                "acid"));
                 q.life = 0;
             }
             default -> q.life = 0;
