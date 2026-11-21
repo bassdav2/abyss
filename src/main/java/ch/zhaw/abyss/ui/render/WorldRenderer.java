@@ -72,6 +72,7 @@ public final class WorldRenderer {
     private final Effects fx = new Effects();
     private final Camera camera = new Camera();
     private final HazardPainter hazards = new HazardPainter(canvas, fx, camera);
+    private final StationPainter stations = new StationPainter(canvas, fx);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
     private final SubmarineScene submarine;
@@ -475,7 +476,7 @@ public final class WorldRenderer {
         fx.drawDecals(frame, camX, camY);
         for (var h : run.hazards()) hazards.draw(h, view);
         water.drawLeaks(run, view);
-        drawFixtures(run, view);
+        stations.draw(run, view);
         machines.drawBack(run, camX, camY, calm ? 0 : time);
         for (var crate : run.crates()) {
             if (!crate.intact()) continue;
@@ -594,59 +595,6 @@ public final class WorldRenderer {
             case 2 -> new int[] {0xFF1A1036, 0xFFE0C8FF};
             default -> new int[] {0xFF0A1A36, 0xFFB8E0FF};
         };
-    }
-
-    private void drawFixtures(GameRun run, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        var layout = run.layout();
-        int rx = toPixels(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
-        int frameIndex = (int) (time * 5) % 4;
-        switch (run.room().kind()) {
-            case MERCHANT ->
-                    canvas.drawSprite(PropArt.merchant(frameIndex), rx, floor, false, 0, 0);
-            case SHRINE ->
-                    canvas.drawSprite(
-                            PropArt.shrine(frameIndex, run.dealTaken()), rx, floor, false, 0, 0);
-            case WORKSHOP ->
-                    canvas.drawSprite(PropArt.workbench(frameIndex), rx, floor, false, 0, 0);
-            default -> {
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED
-                        && run.room().kind() != RoomPlan.Kind.BRIDGE) {
-                    boolean open = !run.rewardAvailable();
-                    canvas.drawSprite(PropArt.pod(open, frameIndex), rx, floor, false, 0, 0);
-                    if (!open) {
-                        emissive.glow(
-                                rx, floor - 16, 18, Pal.TEAL_5, .25 + .1 * Math.sin(time * 4));
-                        if (fx.random().nextDouble() < .05)
-                            fx.burst(
-                                    Effects.Kind.BUBBLE,
-                                    toPixels(layout.rewardX()),
-                                    RoomArt.FLOOR - 20,
-                                    1,
-                                    20,
-                                    -Math.PI / 2,
-                                    1,
-                                    Pal.TEAL_6);
-                    }
-                }
-            }
-        }
-        int doorOpen =
-                run.phase() == GameRun.Phase.ROOM_CLEARED
-                        ? Math.min(4, (int) (run.roomTime() * 6) % 100)
-                        : 0;
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = 4;
-        int dx = toPixels(layout.width()) - 15 - camX;
-        canvas.drawSprite(PropArt.door(doorOpen), dx, floor, false, 0, 0);
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
-            int ax = dx - 26 + (int) Math.round(Math.sin(time * 5) * 3);
-            for (int i = 0; i < 4; i++) {
-                frame.pixel(ax + i, floor - 30 - i, Pal.TEAL_5);
-                frame.pixel(ax + i, floor - 30 + i, Pal.TEAL_5);
-                emissive.add(ax + i, floor - 30 - i, Pal.TEAL_5, .8);
-                emissive.add(ax + i, floor - 30 + i, Pal.TEAL_5, .8);
-            }
-        }
     }
 
     private void drawTelegraph(Enemy e, FrameView view) {
