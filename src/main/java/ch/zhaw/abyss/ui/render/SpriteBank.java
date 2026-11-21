@@ -18,6 +18,9 @@ import java.util.Map;
 /**
  * Zwischenspeicher für prozedural gemalte Grafiken. Figuren werden pro Aussehen und Waffe einmal
  * gemalt, Räume pro Raumplan.
+ *
+ * <p>Muster: Pure Fabrication (Zwischenspeicher vor {@link DiverArt}, {@link EnemyArt} und {@link
+ * RoomArt}).
  */
 public final class SpriteBank {
     /** Vergrösserung der Gegnergrafik in Kolossgrösse; entspricht der Kolossgrösse in GameRun. */
@@ -32,7 +35,13 @@ public final class SpriteBank {
     private long roomSeed;
     private RoomArt room;
 
+    /** Baut eine leere Ablage; gemalt wird erst beim ersten Zugriff. */
+    public SpriteBank() {}
+
     /**
+     * Liefert die Animationen der Spielfigur und malt sie beim ersten Zugriff je Aussehen, Waffe
+     * und Klasse.
+     *
      * @param look Aussehen
      * @param weapon Waffe
      * @param diver Klasse
@@ -44,6 +53,8 @@ public final class SpriteBank {
     }
 
     /**
+     * Liefert die Animationen einer Gegnerart und malt sie beim ersten Zugriff.
+     *
      * @param kind Gegnerart
      * @return alle Animationen
      */
@@ -52,6 +63,9 @@ public final class SpriteBank {
     }
 
     /**
+     * Liefert die Animationen einer Gegnerart in Kolossgrösse, beim ersten Zugriff aus den normalen
+     * Bildern um den Kolossfaktor vergrössert.
+     *
      * @param kind Gegnerart
      * @return alle Animationen in Kolossgrösse
      */
@@ -73,6 +87,8 @@ public final class SpriteBank {
     }
 
     /**
+     * Liefert das Raumbild; gemerkt wird nur der zuletzt gemalte Raum.
+     *
      * @param plan Raumplan
      * @param seed Routen-Seed
      * @return gemalter Raum, bei gleichem Plan zwischengespeichert
