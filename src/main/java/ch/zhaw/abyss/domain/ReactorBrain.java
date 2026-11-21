@@ -25,9 +25,9 @@ final class ReactorBrain extends BossBrain {
 
     /** Angriffsmuster des Reaktorkerns, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
-        LEGACY, // FAN
-        LEGACY, // WAVE
-        LEGACY, // BEAM
+        new ReactorFan(),
+        new ReactorWave(),
+        new ReactorBeam(),
         LEGACY, // PULSE
         LEGACY, // SPIRAL
         LEGACY, // GRID
@@ -59,10 +59,6 @@ final class ReactorBrain extends BossBrain {
 
     /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
     static void legacyChosen(Enemy e, GameRun run) {
-        if (e.pattern == BEAM) {
-            e.burst = (e.attacks / 2) % 2;
-            e.targetY = e.burst == 0 ? GameRun.FLOOR - 32 : GameRun.FLOOR - 205;
-        }
         if (e.pattern == GRID) grid(e, run);
     }
 
@@ -90,9 +86,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
-            case FAN -> e.enraged ? .8 : 1.0;
-            case WAVE -> .9;
-            case BEAM -> 1.1;
             case SPIRAL -> .8;
             case GRID -> .9;
             case MELTDOWN -> MELTDOWN_TIME;
@@ -103,14 +96,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
     static Telegraph legacyTelegraph(Enemy e, GameRun run) {
         return switch (e.pattern) {
-            case FAN ->
-                    new Telegraph(
-                            Telegraph.Shape.AIM, e.x, e.y - e.height * .55, e.targetX, e.targetY);
-            case WAVE ->
-                    new Telegraph(
-                            Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, run.layout().width() - 60, 0);
-            case BEAM ->
-                    new Telegraph(Telegraph.Shape.BEAM, 0, e.targetY, run.layout().width(), 36);
             case SPIRAL -> new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 120, 0);
             case GRID -> null;
             case MELTDOWN ->
@@ -130,7 +115,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
-            case BEAM -> .45;
             case SPIRAL -> 2.4;
             default -> .2;
         };
@@ -145,16 +129,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy e, GameRun run) {
         switch (e.pattern) {
-            case FAN -> {
-                int spread = e.phase == 0 ? 2 : 3;
-                for (int i = -spread; i <= spread; i++)
-                    Strikes.shootAt(e, run, i * .16, 380, 10, e.targetX, e.targetY);
-                if (e.phase >= 1)
-                    for (int i = -spread; i < spread; i++)
-                        Strikes.shootAt(e, run, (i + .5) * .16, 300, 10, e.targetX, e.targetY);
-            }
-            case WAVE -> run.shockwaves(e.x, 16 * run.enemyDamage(), 440);
-            case BEAM -> run.emit(new GameEvent(GameEvent.Type.ARC, e.x, e.targetY, -1, "beam"));
             case MELTDOWN -> {
                 run.emit(
                         new GameEvent(
@@ -179,12 +153,6 @@ final class ReactorBrain extends BossBrain {
 
     /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
     static void legacyStrike(Enemy e, GameRun run, double dt) {
-        if (e.pattern == BEAM && !e.strikeHit) {
-            var beam = new Bounds(0, e.targetY - 18, run.layout().width(), 36);
-            if (beam.intersects(run.player.bounds())
-                    && run.combat.hurtPlayer(18 * run.enemyDamage(), e.x, e, false))
-                e.strikeHit = true;
-        }
         if (e.pattern == SPIRAL) spiral(e, run, dt);
     }
 
@@ -244,7 +212,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
-            case BEAM -> 1.1;
             case PULSE -> 1.6;
             case SPIRAL -> 1.2;
             case GRID -> 1.4;
