@@ -38,41 +38,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Rollende Kugelbombe, die sich neben der Figur selbst sprengt. */
-    static final class Bomber extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            Brain.close(e, run, 40);
-            e.animationTime += dt * 2;
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 100 && Math.abs(dy(e, run)) < 80;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .6;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 140, 0);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .05;
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            run.combat.explode(e.x, e.centerY(), 140, 22 * run.enemyDamage(), true, false, null);
-            e.health = 0;
-        }
-    }
-
     /** Schweissroboter mit kurzem Flammenstrahl, der entzündet. */
     static final class Welder extends Brain {
         @Override
