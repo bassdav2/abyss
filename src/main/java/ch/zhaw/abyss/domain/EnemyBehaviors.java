@@ -69,7 +69,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior FUSE = new FuseBrain();
 
     /** Verhalten der Prismaqualle ({@link EnemyKind#PRISM}). */
-    static final EnemyBehavior PRISM = new Behaviors.Prism();
+    static final EnemyBehavior PRISM = new PrismBrain();
 
     /** Verhalten des Speerfischs ({@link EnemyKind#LANCER}). */
     static final EnemyBehavior LANCER = new Behaviors.Lancer();
