@@ -8,19 +8,37 @@ import java.io.IOException;
  * Führt die Startparameter aus: Tauchgang starten oder fortsetzen, einen Bildschirm für die
  * Oberflächenprüfung öffnen, verzögert ein Bildschirmfoto ablegen und beenden.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
+ * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link LaunchOptions},
+ * {@link WindowControls}.
  */
 final class StartupAutomation {
+    /** Fenster, über das Tauchgänge starten und Bildschirme öffnen. */
     private final GameWindow window;
+
+    /** Startparameter, die bestimmen, was geschieht. */
     private final LaunchOptions options;
+
+    /** JavaFX-Steuerung für die Wartezeit vor dem Bildschirmfoto und das Beenden. */
     private final WindowControls controls;
 
+    /**
+     * Legt die Startautomatik für ein Fenster an.
+     *
+     * @param window Fenster, das die Startparameter ausführt
+     * @param options Startparameter
+     * @param controls JavaFX-Steuerung des Fensters
+     */
     StartupAutomation(GameWindow window, LaunchOptions options, WindowControls controls) {
         this.window = window;
         this.options = options;
         this.controls = controls;
     }
 
+    /**
+     * Läuft einmal beim Zeigen des Fensters, in dieser Reihenfolge: Tauchgang starten, Tauchgang
+     * fortsetzen, Prüfbildschirm öffnen, Bildschirmfoto planen; jeder Schritt nur, wenn sein
+     * Startparameter gesetzt ist.
+     */
     void perform() {
         if (options.startRequested())
             window.startRun(window.service().profile().loadout(), options.seed());
@@ -33,6 +51,10 @@ final class StartupAutomation {
         }
     }
 
+    /**
+     * Öffnet den Bildschirm aus {@code --qa-screen}; Bildschirme des Tauchgangs nur mit laufendem
+     * Tauchgang, Route und Belohnung nur nach geräumtem Raum, unbekannte Namen gar nicht.
+     */
     private void openQaScreen() {
         switch (options.qaScreen()) {
             case "loadout" -> window.loadout();
@@ -61,6 +83,10 @@ final class StartupAutomation {
         }
     }
 
+    /**
+     * Legt nach der Wartezeit das Bildschirmfoto ab und beendet danach auf Wunsch die Anwendung,
+     * auch wenn das Schreiben scheiterte (der Fehler geht auf die Fehlerausgabe).
+     */
     private void scheduleCapture() {
         controls.afterSeconds(
                 options.captureDelaySeconds(),
