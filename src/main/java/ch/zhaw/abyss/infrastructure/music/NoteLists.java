@@ -1,0 +1,44 @@
+package ch.zhaw.abyss.infrastructure.music;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Bearbeitet fertige Notenlisten: wiederholt ein Muster bis zur Stücklänge und behält nur Noten in
+ * bestimmten Takten.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst).
+ */
+final class NoteLists {
+    private NoteLists() {}
+
+    /** Wiederholt ein Muster bis zur Stücklänge. */
+    static List<Note> repeat(List<Note> pattern, double patternBeats, double totalBeats) {
+        var notes = new ArrayList<Note>();
+        for (double offset = 0; offset < totalBeats - 1e-9; offset += patternBeats)
+            for (var note : pattern)
+                if (note.beat() + offset < totalBeats - 1e-9) notes.add(note.shifted(offset));
+        return notes;
+    }
+
+    /** Behält nur Noten in den angegebenen Takten, zum Beispiel {@code "9-16,25-32"} (ab 1). */
+    static List<Note> inBars(List<Note> notes, String bars, double barBeats) {
+        var ranges = new ArrayList<int[]>();
+        for (String range : bars.split(",")) {
+            String[] ends = range.trim().split("-");
+            int from = Integer.parseInt(ends[0]);
+            int to = ends.length > 1 ? Integer.parseInt(ends[1]) : from;
+            ranges.add(new int[] {from, to});
+        }
+        var result = new ArrayList<Note>();
+        for (var note : notes) {
+            int bar = (int) Math.floor(note.beat() / barBeats + 1e-9) + 1;
+            for (int[] r : ranges)
+                if (bar >= r[0] && bar <= r[1]) {
+                    result.add(note);
+                    break;
+                }
+        }
+        return result;
+    }
+}

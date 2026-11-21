@@ -167,33 +167,13 @@ final class Notation {
         return new double[] {center};
     }
 
-    /** Wiederholt ein Muster bis zur Stücklänge. */
+    /** Leitet weiter an {@link NoteLists#repeat(List, double, double)}. */
     static List<Note> tile(List<Note> pattern, double patternBeats, double totalBeats) {
-        var notes = new ArrayList<Note>();
-        for (double offset = 0; offset < totalBeats - 1e-9; offset += patternBeats)
-            for (var note : pattern)
-                if (note.beat() + offset < totalBeats - 1e-9) notes.add(note.shifted(offset));
-        return notes;
+        return NoteLists.repeat(pattern, patternBeats, totalBeats);
     }
 
-    /** Behält nur Noten in den angegebenen Takten, zum Beispiel {@code "9-16,25-32"} (ab 1). */
+    /** Leitet weiter an {@link NoteLists#inBars(List, String, double)}. */
     static List<Note> only(List<Note> notes, String bars, double barBeats) {
-        var ranges = new ArrayList<int[]>();
-        for (String range : bars.split(",")) {
-            String[] ends = range.trim().split("-");
-            int from = Integer.parseInt(ends[0]);
-            int to = ends.length > 1 ? Integer.parseInt(ends[1]) : from;
-            ranges.add(new int[] {from, to});
-        }
-        var result = new ArrayList<Note>();
-        for (var note : notes) {
-            int bar = (int) Math.floor(note.beat() / barBeats + 1e-9) + 1;
-            for (int[] r : ranges)
-                if (bar >= r[0] && bar <= r[1]) {
-                    result.add(note);
-                    break;
-                }
-        }
-        return result;
+        return NoteLists.inBars(notes, bars, barBeats);
     }
 }
