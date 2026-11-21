@@ -11,6 +11,33 @@ final class Boss extends Enemy {
     /** Dauer des Auftritts, bevor der Wächter angreift. */
     private static final double ENTRANCE = 2.2;
 
+    /** Anteil eines Rückstosses, der beim Wächter ankommt ({@value}). */
+    private static final double KNOCKBACK_FACTOR = .12;
+
+    /** Anteil eines Sogs, der beim Wächter ankommt ({@value}). */
+    private static final double PULL_FACTOR = .1;
+
+    /** Frost wirkt auf Wächter als Kälte mit dieser vielfachen Dauer ({@value}). */
+    private static final double FREEZE_AS_CHILL_DURATION_FACTOR = 1.5;
+
+    /** Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet ({@value}). */
+    private static final double TORPEDO_HEALTH_SHARE = .045;
+
+    /** Wert der Splitter, die ein besiegter Wächter fallen lässt ({@value}). */
+    private static final int SHARD_REWARD_VALUE = 30;
+
+    /** Wert des Kerns, den der Lotse beim Sieg fallen lässt ({@value}). */
+    private static final int CAPTAIN_CORE_VALUE = 5;
+
+    /** Wert des Kerns, den jeder andere Wächter beim Sieg fallen lässt ({@value}). */
+    private static final int CORE_VALUE = 3;
+
+    /**
+     * Sicherheitsabstand als Anteil, um den die Phasenuntergrenze knapp unter der Phasengrenze
+     * liegt ({@value}).
+     */
+    private static final double PHASE_FLOOR_MARGIN_SHARE = 1e-9;
+
     /**
      * Datentabelle der Phasengrenzen: Eintrag {@code i} ist der Anteil der maximalen Lebenspunkte,
      * unter dem Phase {@code i} endet und Phase {@code i + 1} beginnt (zwei Drittel, ein Drittel).
@@ -35,12 +62,12 @@ final class Boss extends Enemy {
 
     @Override
     double knockbackFactor() {
-        return .12;
+        return KNOCKBACK_FACTOR;
     }
 
     @Override
     double pullFactor() {
-        return .1;
+        return PULL_FACTOR;
     }
 
     /** Ein Treffer kann die Lebenspunkte nicht unter die Grenze der aktuellen Phase drücken. */
@@ -57,7 +84,7 @@ final class Boss extends Enemy {
      */
     double phaseFloor() {
         double share = phaseBoundaryShare(phase);
-        return maxHealth * share * (1 - 1e-9);
+        return maxHealth * share * (1 - PHASE_FLOOR_MARGIN_SHARE);
     }
 
     /**
@@ -94,13 +121,14 @@ final class Boss extends Enemy {
     /** Wächter frieren nicht ein, sie werden nur länger verlangsamt. */
     @Override
     void applyStatus(Status status, double seconds) {
-        if (status == Status.FREEZE) statuses.apply(Status.CHILL, seconds * 1.5);
+        if (status == Status.FREEZE)
+            statuses.apply(Status.CHILL, seconds * FREEZE_AS_CHILL_DURATION_FACTOR);
         else super.applyStatus(status, seconds);
     }
 
     @Override
     double torpedoShare() {
-        return .045;
+        return TORPEDO_HEALTH_SHARE;
     }
 
     @Override
@@ -118,7 +146,7 @@ final class Boss extends Enemy {
 
     @Override
     double shardReward() {
-        return 30;
+        return SHARD_REWARD_VALUE;
     }
 
     @Override
@@ -132,7 +160,11 @@ final class Boss extends Enemy {
     @Override
     void onDefeated(GameRun run) {
         run.cancelHordes();
-        run.drop(Pickup.Kind.CORE, kind == EnemyKind.CAPTAIN ? 5 : 3, x, centerY());
+        run.drop(
+                Pickup.Kind.CORE,
+                kind == EnemyKind.CAPTAIN ? CAPTAIN_CORE_VALUE : CORE_VALUE,
+                x,
+                centerY());
         for (var minion : run.enemies)
             if (children.contains(minion.id) && minion.alive()) {
                 minion.health = 0;
