@@ -14,10 +14,21 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
     /** Innerer Abstand zu den Schotten, den keine Figur überschreitet. */
     public static final double WALL = 44;
 
+    /** Grösste Raumbreite in Bildschirmbreiten. */
+    private static final int MAX_WIDTH_IN_VIEWS = 4;
+
+    /** Abstand des Ausgangsschotts zum rechten Raumende in Welteinheiten. */
+    private static final int EXIT_INSET = 90;
+
+    /**
+     * Höhe in Welteinheiten, um die eine Fläche über der Fusshöhe liegen darf und trotzdem zählt.
+     */
+    private static final double SURFACE_TOLERANCE = .5;
+
     /** Prüft Breite und Plattformlage. */
     public RoomLayout {
         platforms = List.copyOf(platforms);
-        if (width < GameRun.VIEW_WIDTH || width > 4 * GameRun.VIEW_WIDTH)
+        if (width < GameRun.VIEW_WIDTH || width > MAX_WIDTH_IN_VIEWS * GameRun.VIEW_WIDTH)
             throw new IllegalArgumentException("Ungültige Raumbreite");
         if (rewardX < WALL || rewardX > width - WALL)
             throw new IllegalArgumentException("Beute liegt ausserhalb des Raums");
@@ -30,7 +41,7 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
      * @return x-Position des rechten Ausgangsschotts
      */
     public double exitX() {
-        return width - 90;
+        return width - EXIT_INSET;
     }
 
     /**
@@ -43,8 +54,9 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
     public double surfaceBelow(double x, double fromY) {
         double best = GameRun.FLOOR;
         for (Platform platform : platforms)
-            if (platform.covers(x) && platform.y() >= fromY - .5 && platform.y() < best)
-                best = platform.y();
+            if (platform.covers(x)
+                    && platform.y() >= fromY - SURFACE_TOLERANCE
+                    && platform.y() < best) best = platform.y();
         return best;
     }
 }
