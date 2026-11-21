@@ -5,9 +5,13 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
 
+import ch.zhaw.abyss.domain.Offer;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+
+import java.util.List;
 
 /**
  * Zeichnet die Bergung, den Schwarzmarkt und die Werkstatt eines Raums als Angebotskarten und nimmt
@@ -55,6 +59,12 @@ final class RewardScreen {
         boolean shop = kind == RoomPlan.Kind.MERCHANT || kind == RoomPlan.Kind.WORKSHOP;
         g.header(kicker, title, shop ? Tone.AMBER : Tone.TEAL);
         var offers = run.offers();
+        drawOffers(g, offers, shop);
+        g.prefer("offer.0");
+        drawFooter(g, p, offers, shop);
+    }
+
+    private void drawOffers(Gui g, List<Offer> offers, boolean shop) {
         if (shop || offers.size() > 4) {
             int columns = 4, w = 222, h = 168, gap = 12;
             int left = CX - (columns * w + (columns - 1) * gap) / 2;
@@ -68,7 +78,9 @@ final class RewardScreen {
                         w,
                         h);
         } else cards.cards(g, offers, 76);
-        g.prefer("offer.0");
+    }
+
+    private void drawFooter(Gui g, Player p, List<Offer> offers, boolean shop) {
         footer(
                 g,
                 p.salvage(),
