@@ -57,6 +57,7 @@ public final class GameRun {
     final EnemyScaling scaling = new EnemyScaling(this);
     final EnemySpawner spawner = new EnemySpawner(this);
     final HordeSpawner hordes = new HordeSpawner(this);
+    final WaveSequence waves = new WaveSequence(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -81,7 +82,7 @@ public final class GameRun {
     private RoomGenerator generator;
     private RoomPlan room;
     private Phase phase;
-    private int cycle, kills, wave;
+    private int cycle, kills;
     int smugglersCaught;
     private double breach, lastBreachSpawn;
 
@@ -94,7 +95,7 @@ public final class GameRun {
     public static final double BREACH_TIME = 40;
 
     private long nextId = 10;
-    private double elapsed, roomTime, waveDelay = -1;
+    private double elapsed, roomTime;
     double clearTime;
     private RunCheckpoint checkpoint;
 
@@ -252,7 +253,7 @@ public final class GameRun {
             combat.flush();
             enemies.removeIf(e -> !e.alive());
             hordes.update(seconds);
-            updateWaves(seconds);
+            waves.update(seconds);
         } else {
             beams.clear();
             lances.clear();
@@ -321,34 +322,6 @@ public final class GameRun {
         }
     }
 
-    private void updateWaves(double dt) {
-        if (phase != Phase.RUNNING || !player.alive()) return;
-        if (room.condition() == RoomCondition.BREACH) {
-            updateBreach(dt);
-            return;
-        }
-        if (hordeRemaining() > 0 || enemies.stream().anyMatch(Enemy::alive)) return;
-        if (wave + 1 < room.waveCount()) {
-            if (waveDelay < 0) {
-                waveDelay = 1.8;
-                emit(
-                        new GameEvent(
-                                GameEvent.Type.REINFORCEMENTS,
-                                player.x,
-                                FLOOR,
-                                wave + 2,
-                                "Weitere Patrouille nähert sich"));
-            } else {
-                waveDelay -= dt;
-                if (waveDelay <= 0) {
-                    wave++;
-                    spawnWave();
-                    waveDelay = -1;
-                }
-            }
-        } else clearRoom();
-    }
-
     // ---------------------------------------------------------------------------------------------
     // Räume und Belohnungen
     // ---------------------------------------------------------------------------------------------
@@ -369,8 +342,7 @@ public final class GameRun {
         lastBreachSpawn = 0;
         listClock = 0;
         listSide = 1;
-        wave = 0;
-        waveDelay = -1;
+        waves.enterRoom();
         hordes.enterRoom();
         lances.clear();
         beams.clear();
@@ -425,7 +397,7 @@ public final class GameRun {
             emit(new GameEvent(GameEvent.Type.THREAT, 90, FLOOR, 0, next.threat().name()));
         if (escalation() == 1 && next.hostile())
             emit(new GameEvent(GameEvent.Type.ESCALATION, 90, FLOOR, 1, "Der Abgrund erwacht"));
-        if (next.hostile()) spawnWave();
+        if (next.hostile()) waves.spawnCurrentWave();
         else clearRoom();
     }
 
@@ -463,7 +435,7 @@ public final class GameRun {
     }
 
     /** Hüllenbruch: Gegner strömen im Takt nach, bis das Leck nach 40 Sekunden dicht ist. */
-    private void updateBreach(double dt) {
+    void updateBreach(double dt) {
         double before = breach;
         breach += dt;
         if (breach >= BREACH_TIME) {
@@ -479,16 +451,16 @@ public final class GameRun {
         long alive = enemies.stream().filter(Enemy::alive).count();
         boolean tick = Math.floor(before / 9) != Math.floor(breach / 9);
         if ((tick || alive == 0 && breach - lastBreachSpawn > 3) && hordeRemaining() < 30) {
-            wave = (wave + 1) % room.waveCount();
+            waves.advanceWrapping();
             lastBreachSpawn = breach;
             emit(
                     new GameEvent(
                             GameEvent.Type.REINFORCEMENTS,
                             player.x,
                             FLOOR,
-                            wave + 1,
+                            waves.wave() + 1,
                             "Durch das Leck dringen Gegner ein"));
-            spawnWave();
+            waves.spawnCurrentWave();
         }
     }
 
@@ -555,11 +527,6 @@ public final class GameRun {
      */
     public int smugglersCaught() {
         return smugglersCaught;
-    }
-
-    private void spawnWave() {
-        spawner.spawnWave(wave);
-        if (wave < room.hordes().size()) hordes.queue(room.hordes().get(wave));
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -736,7 +703,7 @@ public final class GameRun {
         return spawner.summon(kind, x, y, parent);
     }
 
-    private void clearRoom() {
+    void clearRoom() {
         projectiles.removeIf(q -> !q.friendly);
         hostileShots = 0;
         lances.clear();
@@ -1219,14 +1186,14 @@ public final class GameRun {
      * @return aktuelle Welle ab 0
      */
     public int wave() {
-        return wave;
+        return waves.wave();
     }
 
     /**
      * @return verbleibende Zeit bis zur nächsten Welle oder -1
      */
     public double waveDelay() {
-        return waveDelay;
+        return waves.waveDelay();
     }
 
     /**
