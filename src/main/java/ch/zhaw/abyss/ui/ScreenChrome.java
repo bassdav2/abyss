@@ -2,6 +2,8 @@ package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.gui.GuiColors;
+import ch.zhaw.abyss.ui.gui.UiMetrics;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
@@ -14,20 +16,50 @@ final class ScreenChrome {
     static final int W = WorldRenderer.UW, H = WorldRenderer.UH, CX = W / 2;
 
     /** Oberkante der Fusszeile mit Zurück- und Haupttaste. */
-    static final int FOOT = H - 50;
+    static final int FOOT = H - UiMetrics.FOOTER_HEIGHT_UI_PX;
+
+    /** Wie weit der Balken der Fusszeile über ihre Oberkante hinausragt, in Oberflächenpixeln. */
+    private static final int FOOTER_OVERHANG_UI_PX = 4;
+
+    /** Hintergrund des Fusszeilenbalkens, leicht durchscheinend (ARGB). */
+    private static final int FOOTER_BACKGROUND = 0xE0070B10;
+
+    /** Dicke der Trennlinie am oberen Rand der Fusszeile in Oberflächenpixeln. */
+    private static final int FOOTER_DIVIDER_THICKNESS_UI_PX = 2;
+
+    /** Oberkante der Kernanzeige oben rechts in Oberflächenpixeln. */
+    private static final int CORES_Y_UI_PX = 28;
+
+    /** Vergrösserung der Pixelschrift in der Kernanzeige. */
+    private static final int CORES_TEXT_SCALE = 2;
 
     private ScreenChrome() {}
 
     /** Dunkle Fusszeile über die ganze Breite. */
     static void foot(Gui g) {
         var f = g.frame();
-        f.fill(0, FOOT - 4, W, H - FOOT + 4, 0xE0070B10);
-        f.fill(0, FOOT - 4, W, 2, 0xFF2A3440);
+        f.fill(
+                0,
+                FOOT - FOOTER_OVERHANG_UI_PX,
+                W,
+                H - FOOT + FOOTER_OVERHANG_UI_PX,
+                FOOTER_BACKGROUND);
+        f.fill(
+                0,
+                FOOT - FOOTER_OVERHANG_UI_PX,
+                W,
+                FOOTER_DIVIDER_THICKNESS_UI_PX,
+                GuiColors.DIVIDER);
     }
 
     static void cores(Gui g, int cores) {
         String label = "♦ " + cores + " KERNE";
-        g.big(W - 16 - g.font().width(label, 2), 28, label, Pal.TEAL_5, 2);
+        g.big(
+                W - UiMetrics.SCREEN_MARGIN_UI_PX - g.font().width(label, CORES_TEXT_SCALE),
+                CORES_Y_UI_PX,
+                label,
+                Pal.TEAL_5,
+                CORES_TEXT_SCALE);
     }
 
     static void back(Navigator nav, boolean inGame) {
