@@ -253,7 +253,7 @@ public enum Item {
             "+6 % Schaden, +6 % Tempo\n+6 Leben (unbegrenzt)",
             "Wenn nichts mehr passt, wird es heisser.",
             Rarity.LEGENDARY,
-            999),
+            Limits.UNBOUNDED_STACKS),
     NOVA(
             "Druckwellenkern",
             "Alle 12 Abschüsse: Nova\n(weniger je Stufe)",
@@ -286,7 +286,7 @@ public enum Item {
             "+2 Höchststufe für alle\nStandard- und seltenen Upgrades",
             "Die Sicherungen sind längst durchgebrannt.",
             Rarity.LEGENDARY,
-            99,
+            Limits.LIMIT_BREAK_STACKS,
             false),
 
     // --- Entfesselungen: ein ausgereiztes Modul verschmilzt mit seinem Partner -----------------
@@ -383,6 +383,17 @@ public enum Item {
     private final Rarity rarity;
     private final int maxStacks;
     private final boolean startsUnlocked;
+
+    /** Höchststufen mit eigener Bedeutung; als Halter, weil Konstruktorargumente sie brauchen. */
+    private static final class Limits {
+        /** Höchststufe des Überladungskerns in Stufen: praktisch unbegrenzt. */
+        static final int UNBOUNDED_STACKS = 999;
+
+        /** Höchststufe des Grenzbrechers in Stufen. */
+        static final int LIMIT_BREAK_STACKS = 99;
+
+        private Limits() {}
+    }
 
     /** Rezepte der elf Evolutionen; die Tabelle entsteht träge nach allen Konstanten. */
     private static final class Recipes {
