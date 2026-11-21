@@ -16,6 +16,18 @@ import java.util.Map;
  * und den Spiel-Thread ruckeln. Audio-Ausfall darf den Spielstart nicht verhindern.
  */
 public final class AudioSystem implements AutoCloseable {
+    /** Anteil der Gesamtlautstärke für die Unterwasser-Atmosphäre. */
+    private static final double AMBIENCE_SHARE = .3;
+
+    /** Kleinster Abstand zweier gleicher Klänge in Nanosekunden ({@value} = 60 ms). */
+    private static final long MIN_REPEAT_NANOS = 60_000_000L;
+
+    /** Anteil der Gesamtlautstärke für leise Klänge (Warnung, Aufsammeln). */
+    private static final double QUIET_SOUND_SHARE = .45;
+
+    /** Anteil der Gesamtlautstärke für alle übrigen Klänge. */
+    private static final double SOUND_SHARE = .7;
+
     private final Map<String, Long> lastPlayed = new HashMap<>();
     private Settings settings = Settings.DEFAULT;
     private boolean enabled = !Boolean.getBoolean("abyss.silent");
@@ -28,7 +40,7 @@ public final class AudioSystem implements AutoCloseable {
         settings = value;
         if (music != null) {
             music.volume(musicLevel());
-            music.ambience(settings.masterVolume() * .3);
+            music.ambience(settings.masterVolume() * AMBIENCE_SHARE);
         }
     }
 
@@ -84,11 +96,13 @@ public final class AudioSystem implements AutoCloseable {
     public void play(String name) {
         if (!enabled || music == null || settings.masterVolume() <= 0) return;
         long now = System.nanoTime();
-        if (now - lastPlayed.getOrDefault(name, 0L) < 60_000_000L) return;
+        if (now - lastPlayed.getOrDefault(name, 0L) < MIN_REPEAT_NANOS) return;
         lastPlayed.put(name, now);
         double level =
                 settings.masterVolume()
-                        * (name.equals("warning") || name.equals("pickup") ? .45 : .7);
+                        * (name.equals("warning") || name.equals("pickup")
+                                ? QUIET_SOUND_SHARE
+                                : SOUND_SHARE);
         if (!music.sound(name, level)) music.sound(fallback(name), level);
     }
 
