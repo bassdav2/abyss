@@ -23,6 +23,54 @@ public final class MusicDirector {
 
     private static final String[] SECTORS = {"hold", "engine", "research", "command"};
 
+    /** Dämpfung der Musik nach einer Niederlage (0 bis 1). */
+    private static final double DEFEAT_MUFFLE = .85;
+
+    /** Tempofaktor nach einer Niederlage. */
+    private static final double DEFEAT_TEMPO_FACTOR = .97;
+
+    /** Lebensanteil, unter dem die Musik zunehmend gedämpft wird. */
+    private static final double LOW_HEALTH_SHARE = .35;
+
+    /** Dämpfung bei null Leben; dazwischen wächst sie linear (0 bis 1). */
+    private static final double LOW_HEALTH_MAX_MUFFLE = .5;
+
+    /** Intensität in der ersten Bossphase; abgestimmt auf die Schichtschwellen der Partituren. */
+    private static final double FIRST_BOSS_PHASE_INTENSITY = .62;
+
+    /** Intensität in der zweiten Bossphase. */
+    private static final double SECOND_BOSS_PHASE_INTENSITY = .82;
+
+    /** Intensität ab der dritten Bossphase. */
+    private static final double LAST_BOSS_PHASE_INTENSITY = .97;
+
+    /** Index der letzten Bossphase mit eigener Intensität. */
+    private static final int LAST_BOSS_PHASE = 2;
+
+    /** Tempofaktor der rasenden Kaiserin. */
+    private static final double FURY_TEMPO_FACTOR = 1.06;
+
+    /** Intensität ausserhalb des laufenden Kampfs, etwa nach dem Räumen. */
+    private static final double CLEARED_INTENSITY = .3;
+
+    /** Intensität im laufenden Raum ohne lebende Gegner. */
+    private static final double EMPTY_ROOM_INTENSITY = .45;
+
+    /** Gegnerzahl, bei der die Kampfintensität voll ist. */
+    private static final int FULL_SWARM_COUNT = 120;
+
+    /** Gegnerzahl für volle Intensität, sobald die Eskalation läuft. */
+    private static final int FULL_SWARM_ESCALATED_COUNT = 500;
+
+    /** Grundintensität im Kampf mit mindestens einem Gegner. */
+    private static final double COMBAT_BASE_INTENSITY = .5;
+
+    /** Intensität, die der Schwarm über der Grundintensität höchstens dazugibt. */
+    private static final double COMBAT_RANGE_INTENSITY = .5;
+
+    /** Zuschlag auf die Intensität bei einer Bedrohung oder in einem Elite-Raum. */
+    private static final double THREAT_BONUS_INTENSITY = .08;
+
     private MusicDirector() {}
 
     /**
@@ -37,7 +85,8 @@ public final class MusicDirector {
         if (phase == GameRun.Phase.VICTORY) return new Cue("ending", 1, 0, 1);
         var room = run.room();
         String sector = sector(room);
-        if (phase == GameRun.Phase.DEFEAT) return new Cue(song(run, sector), 0, .85, .97);
+        if (phase == GameRun.Phase.DEFEAT)
+            return new Cue(song(run, sector), 0, DEFEAT_MUFFLE, DEFEAT_TEMPO_FACTOR);
         double muffle = muffle(run, overlay);
         String song = song(run, sector);
         var boss = run.boss();
@@ -54,16 +103,27 @@ public final class MusicDirector {
         double muffle = Math.max(0, Math.min(1, overlay));
         var player = run.player();
         double health = player.maxHealth() > 0 ? player.health() / player.maxHealth() : 1;
-        if (health < .35) muffle = Math.max(muffle, (.35 - health) / .35 * .5);
+        if (health < LOW_HEALTH_SHARE)
+            muffle =
+                    Math.max(
+                            muffle,
+                            (LOW_HEALTH_SHARE - health) / LOW_HEALTH_SHARE * LOW_HEALTH_MAX_MUFFLE);
         return muffle;
     }
 
     private static double bossIntensity(Enemy boss) {
-        return boss.furious() ? 1 : new double[] {.62, .82, .97}[Math.min(2, boss.phase())];
+        return boss.furious()
+                ? 1
+                : new double[] {
+                            FIRST_BOSS_PHASE_INTENSITY,
+                            SECOND_BOSS_PHASE_INTENSITY,
+                            LAST_BOSS_PHASE_INTENSITY
+                        }
+                        [Math.min(LAST_BOSS_PHASE, boss.phase())];
     }
 
     private static double bossTempo(Enemy boss) {
-        return boss.kind() == EnemyKind.EMPRESS && boss.furious() ? 1.06 : 1;
+        return boss.kind() == EnemyKind.EMPRESS && boss.furious() ? FURY_TEMPO_FACTOR : 1;
     }
 
     private static double roomIntensity(GameRun run, RoomPlan room, GameRun.Phase phase) {
@@ -94,14 +154,17 @@ public final class MusicDirector {
 
     /** Ruhe nach dem Raum, sonst wächst die Intensität logarithmisch mit dem Schwarm. */
     private static double combat(GameRun run, GameRun.Phase phase) {
-        if (phase != GameRun.Phase.RUNNING) return .3;
+        if (phase != GameRun.Phase.RUNNING) return CLEARED_INTENSITY;
         int alive = 0;
         for (Enemy enemy : run.enemies()) if (enemy.alive() && !enemy.kind().boss()) alive++;
-        if (alive == 0) return .45;
-        double full = run.escalation() > 0 ? 500 : 120;
-        double value = .5 + .5 * Math.min(1, Math.log1p(alive) / Math.log1p(full));
+        if (alive == 0) return EMPTY_ROOM_INTENSITY;
+        double full = run.escalation() > 0 ? FULL_SWARM_ESCALATED_COUNT : FULL_SWARM_COUNT;
+        double value =
+                COMBAT_BASE_INTENSITY
+                        + COMBAT_RANGE_INTENSITY
+                                * Math.min(1, Math.log1p(alive) / Math.log1p(full));
         if (run.room().threat() != Threat.NONE || run.room().kind() == RoomPlan.Kind.ELITE)
-            value += .08;
+            value += THREAT_BONUS_INTENSITY;
         return Math.min(1, value);
     }
 }
