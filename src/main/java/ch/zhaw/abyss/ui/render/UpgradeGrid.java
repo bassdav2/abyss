@@ -104,19 +104,23 @@ final class UpgradeGrid implements HudElement {
                     cell - TILE_GAP_UI_PX,
                     Frame.alpha(border, TILE_BORDER_OPACITY_SHARE));
             f.draw(IconArt.item(item), x + TILE_CENTER_UI_PX, y + TILE_CENTER_UI_PX, false);
-            if (p.stacks(item) > SINGLE_STACK) {
-                String n = "" + p.stacks(item);
-                font.drawOutlined(
-                        f,
-                        n,
-                        x + STACK_TEXT_RIGHT_UI_PX - font.width(n),
-                        y + STACK_TEXT_OFFSET_Y_UI_PX,
-                        TEXT,
-                        SHADOW,
-                        1);
-            }
+            drawStackCount(f, p, item, x, y);
         }
         if (items.size() > shown) drawOverflow(f, items, shown, right, cell);
+    }
+
+    private void drawStackCount(Frame f, Player p, Item item, int x, int y) {
+        if (p.stacks(item) > SINGLE_STACK) {
+            String n = "" + p.stacks(item);
+            font.drawOutlined(
+                    f,
+                    n,
+                    x + STACK_TEXT_RIGHT_UI_PX - font.width(n),
+                    y + STACK_TEXT_OFFSET_Y_UI_PX,
+                    TEXT,
+                    SHADOW,
+                    1);
+        }
     }
 
     private static ArrayList<Item> sortedUpgrades(Player p) {
