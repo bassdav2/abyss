@@ -82,71 +82,9 @@ final class Machinery {
             run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, 1, "CONSOLE"));
             return true;
         }
-        switch (m.sector()) {
-            case 0 -> torpedo(m);
-            case 1 -> steam(m);
-            case 2 -> cold();
-            default -> overload();
-        }
+        ConsoleEffect.of(m.sector()).trigger(m, run);
         run.emit(
                 new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, m.sector(), "CONSOLE"));
         return true;
-    }
-
-    private void torpedo(Fixture m) {
-        int direction = 1;
-        double best = Double.MAX_VALUE;
-        for (var e : run.enemies)
-            if (e.alive() && Math.abs(e.x - m.x()) < best) {
-                best = Math.abs(e.x - m.x());
-                direction = e.x >= m.x() ? 1 : -1;
-            }
-        var shot =
-                run.shoot(
-                        Projectile.Kind.TORPEDO,
-                        true,
-                        m.x() + direction * 30,
-                        GameRun.FLOOR - 60,
-                        direction * 620,
-                        0,
-                        90,
-                        16,
-                        4);
-        shot.homing = true;
-        shot.explosionRadius = 220;
-        run.emit(GameEvent.at(GameEvent.Type.TORPEDO, m.x(), GameRun.FLOOR - 60));
-    }
-
-    private void steam(Fixture m) {
-        for (var e : run.enemies)
-            if (e.alive() && !e.flying() && e.grounded) {
-                run.combat.hitEnemy(e, 40, Combat.Source.EXPLOSION, 280, m.x());
-                if (e.alive() && e.staggerable()) e.vy = -760;
-            }
-        run.emit(
-                new GameEvent(
-                        GameEvent.Type.MACHINE,
-                        m.x(),
-                        GameRun.FLOOR,
-                        run.layout().width(),
-                        "STEAM"));
-    }
-
-    private void cold() {
-        for (var e : run.enemies)
-            if (e.alive()) {
-                run.combat.applyStatus(e, Status.FREEZE, 2.6);
-                run.emit(GameEvent.at(GameEvent.Type.FREEZE, e.x, e.centerY()));
-            }
-    }
-
-    private void overload() {
-        for (var e : run.enemies)
-            if (e.alive()) {
-                e.statuses.apply(Status.MARK, 6);
-                if (e.stun(1.4)) e.telegraph = null;
-                run.emit(new GameEvent(GameEvent.Type.SHOCK, e.x, e.centerY(), 50, ""));
-            }
-        for (var m : run.fixtures) if (m.kind() == Fixture.Kind.LASER) m.disabled = 8;
     }
 }

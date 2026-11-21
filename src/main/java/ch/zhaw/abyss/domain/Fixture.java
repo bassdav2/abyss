@@ -211,11 +211,6 @@ public final class Fixture {
      * @return Name des Sektionseffekts eines Notschalters
      */
     public String consoleEffect() {
-        return switch (sector) {
-            case 0 -> "TORPEDOROHR";
-            case 1 -> "DAMPFVENTIL";
-            case 2 -> "KÄLTEKAMMER";
-            default -> "ÜBERLAST";
-        };
+        return ConsoleEffect.of(sector).title();
     }
 }
