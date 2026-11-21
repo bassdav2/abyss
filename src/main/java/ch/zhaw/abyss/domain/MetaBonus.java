@@ -4,32 +4,37 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Dauerhafte Verstärkungen aus der Laufbahn: Knoten der Skill-Bäume und Waffenmeisterschaft. Sie
+ * Dauerhafte Verstärkungen aus den Talenten: Knoten der Skill-Bäume und Waffenmeisterschaft. Sie
  * gelten für jeden Tauchgang und wirken als Faktoren oder Zuschläge auf die Werte der Figur.
  *
- * @param damage Faktor auf Werkzeugschaden
- * @param attackSpeed Faktor auf das Angriffstempo
- * @param area Faktor auf den Wirkungsbereich von Schlägen und Explosionen
- * @param xpGain Faktor auf gesammelte Überladung
- * @param pickup Faktor auf den Sammelradius
- * @param crit zusätzliche kritische Trefferchance
- * @param choices zusätzliche Karten bei jedem Levelaufstieg
- * @param health zusätzliche maximale Integrität
- * @param armor Faktor auf erlittenen Schaden (kleiner ist besser)
- * @param move Faktor auf das Lauftempo
- * @param energy zusätzliche maximale Energie
- * @param cooldown Faktor auf Abklingzeiten (kleiner ist besser)
- * @param abilityDamage Faktor auf Modul- und Explosionsschaden
- * @param critDamage zusätzlicher kritischer Schaden
- * @param burn zusätzliche Brandchance
- * @param projectiles zusätzliche Geschosse
- * @param orbitals zusätzliche Kreiselmesser
- * @param kits zusätzliche Reparatursets beim Start
- * @param startLevel Levelaufstiege, die direkt zu Beginn gewählt werden
- * @param startWeaponLevel Werkstattstufe der Waffe zu Beginn
- * @param startRare Anzahl seltener Module zu Beginn
- * @param hordes Faktor auf die Grösse der Schwärme
- * @param mastery Meisterschaftsstufe je Waffe
+ * <p>Muster: Erbauer (Produkt), Mitspieler {@link MetaBonusBuilder}.
+ *
+ * <p>Muster: Null-Objekt (neutrales Exemplar {@link #NONE}).
+ *
+ * @param damage Faktor auf Werkzeugschaden (1 = unverändert)
+ * @param attackSpeed Faktor auf das Angriffstempo (1 = unverändert)
+ * @param area Faktor auf den Wirkungsbereich von Schlägen und Explosionen (1 = unverändert)
+ * @param xpGain Faktor auf gesammelte XP (1 = unverändert)
+ * @param pickup Faktor auf den Sammelradius (1 = unverändert)
+ * @param crit zusätzliche kritische Trefferchance als Anteil, ab 0
+ * @param choices zusätzliche Karten bei jedem Level-Up, ab 0
+ * @param health zusätzliches maximales Leben in Lebenspunkten, ab 0
+ * @param armor Faktor auf erlittenen Schaden (1 = unverändert, kleiner ist besser)
+ * @param move Faktor auf das Lauftempo (1 = unverändert)
+ * @param energy zusätzliche maximale Energie, ab 0
+ * @param cooldown Faktor auf Abklingzeiten (1 = unverändert, kleiner ist besser)
+ * @param abilityDamage Faktor auf Fähigkeits- und Explosionsschaden (1 = unverändert)
+ * @param critDamage zusätzlicher kritischer Schaden als Anteil, ab 0
+ * @param burn zusätzliche Brandchance als Anteil, ab 0
+ * @param projectiles zusätzliche Geschosse, ab 0
+ * @param orbitals zusätzliche Kreiselmesser, ab 0
+ * @param kits zusätzliche Medkits, ab 0; zählt doppelt, als zusätzliche Medkit-Plätze und als
+ *     zusätzlicher Vorrat beim Start
+ * @param startLevel Level-Ups, die direkt zu Beginn gewählt werden, ab 0
+ * @param startWeaponLevel Werkstattstufe der Waffe zu Beginn, ab 0
+ * @param startRare Anzahl seltener Upgrades zu Beginn, ab 0
+ * @param hordes Faktor auf die Grösse der Schwärme (1 = unverändert)
+ * @param mastery Meisterschaftsstufe je Waffe; wird auf 0 bis {@value #MAX_MASTERY} geklemmt
  */
 public record MetaBonus(
         double damage,
@@ -55,7 +60,7 @@ public record MetaBonus(
         int startRare,
         double hordes,
         Map<Weapon, Integer> mastery) {
-    /** Keine Verstärkung. */
+    /** Keine Verstärkung: alle Faktoren 1, alle Zuschläge 0, keine Meisterschaft. */
     public static final MetaBonus NONE = builder().build();
 
     /** Höchste Meisterschaftsstufe einer Waffe. */
@@ -79,7 +84,11 @@ public record MetaBonus(
     /** Neutraler Zuschlag oder neutrale Anzahl. */
     private static final int NO_BONUS = 0;
 
-    /** Prüft die Werte und kopiert die Meisterschaften. */
+    /**
+     * Prüft die Werte und kopiert die Meisterschaften geklemmt und unveränderlich.
+     *
+     * @throws IllegalArgumentException wenn ein Faktor nicht positiv oder ein Zuschlag negativ ist
+     */
     public MetaBonus {
         requirePositive(damage);
         requirePositive(attackSpeed);
@@ -110,29 +119,34 @@ public record MetaBonus(
         mastery = Map.copyOf(copy);
     }
 
+    /** Lehnt einen Faktor ab, der nicht positiv ist. */
     // Bitgenau (V31): «<= 0» und «< 0» lassen NaN durch; nie durch «!(wert > 0)» ersetzen.
     private static void requirePositive(double factor) {
         if (factor <= 0) throw new IllegalArgumentException("Ungültige Verstärkung");
     }
 
+    /** Lehnt einen negativen Gleitkomma-Zuschlag ab. */
     private static void requireNotNegative(double bonus) {
         if (bonus < 0) throw new IllegalArgumentException("Ungültige Verstärkung");
     }
 
+    /** Lehnt eine negative Anzahl ab; Ganzzahlvergleich wie im Bestand. */
     private static void requireNotNegative(int count) {
         if (count < 0) throw new IllegalArgumentException("Ungültige Verstärkung");
     }
 
     /**
-     * Kurzform mit den Grundwerten des Tiefenbaums; alle übrigen Verstärkungen sind neutral.
+     * Kurzform mit den Grundwerten der Talente; alle übrigen Verstärkungen sind neutral. Ohne
+     * Aufrufer in der Produktion; bleibt wegen des öffentlichen Vertrags.
      *
      * @param damage Faktor auf Werkzeugschaden
      * @param attackSpeed Faktor auf das Angriffstempo
      * @param area Faktor auf den Wirkungsbereich
-     * @param xpGain Faktor auf Überladung
+     * @param xpGain Faktor auf XP
      * @param pickup Faktor auf den Sammelradius
      * @param crit zusätzliche kritische Trefferchance
      * @param choices zusätzliche Karten
+     * @throws IllegalArgumentException wie der kanonische Konstruktor
      */
     public MetaBonus(
             double damage,
