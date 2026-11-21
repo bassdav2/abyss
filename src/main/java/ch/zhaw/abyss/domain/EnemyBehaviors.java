@@ -66,7 +66,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior SPITTER = new SpitterBrain();
 
     /** Verhalten der Zündmilbe ({@link EnemyKind#FUSE}). */
-    static final EnemyBehavior FUSE = new Behaviors.Fuse();
+    static final EnemyBehavior FUSE = new FuseBrain();
 
     /** Verhalten der Prismaqualle ({@link EnemyKind#PRISM}). */
     static final EnemyBehavior PRISM = new Behaviors.Prism();

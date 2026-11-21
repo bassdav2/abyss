@@ -44,41 +44,6 @@ final class Behaviors {
 
     // --- Endgame-Schwärme: jede Art greift anders an -------------------------------------------
 
-    /**
-     * Zündmilbe: rennt heran, glüht auf und sprengt sich. Wer sie vorher erwischt, löst ihre Ladung
-     * gegen die Nachbarn aus.
-     */
-    static final class Fuse extends Brain {
-        static final double BLAST = 95;
-
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            close(e, run, 20);
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 70 && Math.abs(dy(e, run)) < 90;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .5;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), BLAST, 0);
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            run.combat.explode(e.x, e.centerY(), BLAST, 13 * run.enemyDamage(), true, false, null);
-            // Selbstzerstörung zählt nicht als Abschuss.
-            e.health = 0;
-        }
-    }
-
     /** Prismaqualle: schwebt über dem Kampf und entlässt Ringe aus Prismageschossen. */
     static final class Prism extends Brain {
         static final int RING = 8;
