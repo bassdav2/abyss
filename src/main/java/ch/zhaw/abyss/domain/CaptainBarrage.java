@@ -10,6 +10,69 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link CaptainBrain}.
  */
 final class CaptainBarrage implements BossAttack {
+    /** Einschläge beidseits der Figur vor der letzten Phase, dazu einer auf ihr ({@value}). */
+    private static final int AIMED_IMPACTS_PER_SIDE = 2;
+
+    /** Abstand zwischen zwei gezielten Einschlägen in Welteinheiten ({@value}). */
+    private static final int AIMED_SPACING = 190;
+
+    /** Mindestabstand der gezielten Einschläge zu den Wänden in Welteinheiten ({@value}). */
+    private static final int AIMED_WALL_MARGIN = 90;
+
+    /** Breite eines gezielten Einschlags in Welteinheiten ({@value}). */
+    private static final int AIMED_IMPACT_WIDTH = 110;
+
+    /** Vorwarnzeit in Sekunden, bevor der früheste Einschlag fällt ({@value}). */
+    private static final double WARNING_SECONDS = 1.05;
+
+    /** Verzögerung je Platz Abstand von der Figur in Sekunden ({@value}). */
+    private static final double AIMED_DELAY_SECONDS = .08;
+
+    /**
+     * Lebenszeit eines Einschlags in Sekunden ab dem Setzen; die zweite Reihe lebt eine Sekunde
+     * länger ({@value}).
+     */
+    private static final double IMPACT_LIFETIME_SECONDS = 1.6;
+
+    /** Mögliche Lagen des Schachbretts in der letzten Phase, Grenze des Zufallszugs ({@value}). */
+    private static final int GRID_SHIFT_CHOICE_COUNT = 2;
+
+    /**
+     * Versatz von Reihe zu Reihe und zwischen den zwei möglichen Lagen in Welteinheiten ({@value}).
+     */
+    private static final int GRID_ROW_SHIFT = 160;
+
+    /** Reihen des Schachbretts in der letzten Phase ({@value}). */
+    private static final int GRID_ROW_COUNT = 2;
+
+    /**
+     * Lage des ersten Einschlags der ersten Reihe in Welteinheiten ab der linken Wand ({@value}).
+     */
+    private static final int GRID_START_X = 100;
+
+    /**
+     * Abstand zur rechten Wand in Welteinheiten, ab dem keine Einschläge mehr fallen ({@value}).
+     */
+    private static final int GRID_END_MARGIN = 60;
+
+    /** Abstand zwischen zwei Einschlägen einer Reihe in Welteinheiten ({@value}). */
+    private static final int GRID_SPACING = 320;
+
+    /** Breite eines Einschlags im Schachbrett in Welteinheiten ({@value}). */
+    private static final int GRID_IMPACT_WIDTH = 140;
+
+    /** Verzögerung der zweiten Reihe gegenüber der ersten in Sekunden ({@value}). */
+    private static final double GRID_ROW_DELAY_SECONDS = .85;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = 1.0;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.6;
+
     /**
      * Sperrfeuer: In der letzten Phase zwei versetzte Reihen im Schachbrettmuster. Wer nach der
      * ersten Reihe in deren Einschlagstellen wechselt, steht sicher.
@@ -17,33 +80,49 @@ final class CaptainBarrage implements BossAttack {
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        if (enemy.phase < 2) {
-            for (int k = -2; k <= 2; k++) {
-                double x = GameRun.clamp(run.player.x + k * 190, 90, width - 90);
+        if (enemy.phase < BossBrain.FINAL_PHASE) {
+            for (int k = -AIMED_IMPACTS_PER_SIDE; k <= AIMED_IMPACTS_PER_SIDE; k++) {
+                double x =
+                        GameRun.clamp(
+                                run.player.x + k * AIMED_SPACING,
+                                AIMED_WALL_MARGIN,
+                                width - AIMED_WALL_MARGIN);
                 run.addHazard(
-                        new Hazard(x, 110, Hazard.Kind.BARRAGE, -1.05 - Math.abs(k) * .08, 1.6));
+                        new Hazard(
+                                x,
+                                AIMED_IMPACT_WIDTH,
+                                Hazard.Kind.BARRAGE,
+                                -WARNING_SECONDS - Math.abs(k) * AIMED_DELAY_SECONDS,
+                                IMPACT_LIFETIME_SECONDS));
             }
             return;
         }
-        double offset = run.rng.nextInt(2) * 160;
-        for (int round = 0; round < 2; round++)
-            for (double x = 100 + offset + round * 160; x < width - 60; x += 320)
+        double offset = run.rng.nextInt(GRID_SHIFT_CHOICE_COUNT) * GRID_ROW_SHIFT;
+        for (int round = 0; round < GRID_ROW_COUNT; round++)
+            for (double x = GRID_START_X + offset + round * GRID_ROW_SHIFT;
+                    x < width - GRID_END_MARGIN;
+                    x += GRID_SPACING)
                 run.addHazard(
-                        new Hazard(x, 140, Hazard.Kind.BARRAGE, -1.05 - round * .85, 1.6 + round));
+                        new Hazard(
+                                x,
+                                GRID_IMPACT_WIDTH,
+                                Hazard.Kind.BARRAGE,
+                                -WARNING_SECONDS - round * GRID_ROW_DELAY_SECONDS,
+                                IMPACT_LIFETIME_SECONDS + round));
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return 1.0;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.6;
+        return RECOVER_SECONDS;
     }
 }
