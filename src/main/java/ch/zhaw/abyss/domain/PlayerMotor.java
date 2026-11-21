@@ -60,8 +60,10 @@ final class PlayerMotor {
                 && !committed
                 && (input.attack() || input.ability())) p.facing = input.aimDirection();
         jump(dt, input);
-        if (input.dash() && p.dashCooldown <= 0 && !p.slamming && (p.grounded || !p.airDashUsed))
-            startDash();
+        if (input.dash()
+                && p.dashCooldown <= 0
+                && !p.slamming
+                && (p.grounded || !p.moves.airDashUsed())) startDash();
         if (p.dashTime > 0) {
             p.vx = p.facing * 820 * speed;
             p.vy = 0;
@@ -92,28 +94,22 @@ final class PlayerMotor {
 
     private void jump(double dt, InputFrame input) {
         var p = run.player;
-        if (p.grounded) {
-            p.coyoteTime = .1;
-            p.airJumps = 0;
-            p.airDashUsed = false;
-        } else p.coyoteTime = Math.max(0, p.coyoteTime - dt);
-        p.jumpBuffer = input.jump() ? .13 : Math.max(0, p.jumpBuffer - dt);
-        if (p.jumpBuffer > 0 && p.dashTime <= 0 && !p.slamming) {
+        p.moves.updateGroundContact(p.grounded, dt);
+        p.moves.updateJumpBuffer(input.jump(), dt);
+        if (p.moves.jumpBuffered() && p.dashTime <= 0 && !p.slamming) {
             if (input.down() && p.grounded && p.platform != null) {
                 p.dropTime = .28;
                 p.grounded = false;
                 p.y += 2;
-                p.jumpBuffer = 0;
-            } else if (p.coyoteTime > 0) {
+                p.moves.clearJumpBuffer();
+            } else if (p.moves.withinCoyoteTime()) {
                 p.vy = -GameRun.JUMP;
-                p.coyoteTime = 0;
-                p.jumpBuffer = 0;
+                p.moves.consumeGroundJump();
                 p.grounded = false;
                 run.emit(GameEvent.at(GameEvent.Type.JUMP, p.x, p.y));
-            } else if (p.airJumps < p.stats.extraJumps()) {
+            } else if (p.moves.airJumpLeft(p.stats.extraJumps())) {
                 p.vy = -GameRun.JUMP * .92;
-                p.airJumps++;
-                p.jumpBuffer = 0;
+                p.moves.consumeAirJump();
                 run.emit(GameEvent.at(GameEvent.Type.AIR_JUMP, p.x, p.y));
             }
         }
@@ -125,9 +121,9 @@ final class PlayerMotor {
         p.dashTime = .18;
         p.dashCooldown = .9 * p.stats.cooldown() * (p.stacks(Item.PHASE_STORM) > 0 ? .5 : 1);
         p.invulnerableTime = Math.max(.26, p.invulnerableTime);
-        if (!p.grounded) p.airDashUsed = true;
+        if (!p.grounded) p.moves.useAirDash();
         p.swing = null;
-        p.dashHits.clear();
+        p.moves.clearDashHits();
         if (p.stacks(Item.AFTERBURNER) > 0) p.afterburner = true;
         if (p.stacks(Item.PHASE_CORE) > 0 && run.phase() == GameRun.Phase.RUNNING) {
             boolean storm = p.stacks(Item.PHASE_STORM) > 0;
@@ -154,8 +150,8 @@ final class PlayerMotor {
         if (run.phase() != GameRun.Phase.RUNNING) return;
         for (int i = 0; i < run.enemies.size(); i++) {
             var e = run.enemies.get(i);
-            if (e.alive() && !p.dashHits.contains(e.id) && e.bounds().intersects(p.bounds())) {
-                p.dashHits.add(e.id);
+            if (e.alive() && !p.moves.hitByDash(e.id) && e.bounds().intersects(p.bounds())) {
+                p.moves.rememberDashHit(e.id);
                 run.combat.hitEnemy(
                         e, 18 * p.stacks(Item.DASH_BLADE), Combat.Source.DASH, 120, p.x);
             }

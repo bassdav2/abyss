@@ -62,13 +62,13 @@ public final class Player extends Actor {
     boolean swingFired, afterburner, chainedThisSwing;
     final Set<Long> swingHits = new HashSet<>();
     final Set<SupplyCrate> swingCrates = new HashSet<>();
-    final Set<Long> dashHits = new HashSet<>();
+
+    /** Sprung- und Ausweichgedächtnis; nur {@link PlayerMotor} liest und schreibt es. */
+    final MoveState moves = new MoveState();
 
     double dashTime, dashCooldown, invulnerableTime, abilityCooldown;
     double shieldTime, overdriveTime, droneTime, droneCooldown, shieldRegenDelay;
-    double coyoteTime, jumpBuffer;
-    int airJumps;
-    boolean airDashUsed, slamming, jumpCut;
+    boolean slamming, jumpCut;
     double lastHitTime = 99;
 
     Player(DiverClass diver, Weapon weapon, ActiveModule module, boolean explorer, double bonus) {
