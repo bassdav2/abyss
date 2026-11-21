@@ -88,9 +88,12 @@ public final class PostProcess {
     private final int width, height;
 
     /** Breite und Höhe des Bloom-Puffers in Pufferpixeln. */
-    private final int bw, bh;
+    private final int bloomWidth, bloomHeight;
 
-    /** Bloom-Puffer und Zwischenpuffer des Weichzeichners, je {@code bw * bh} RGB-Werte. */
+    /**
+     * Bloom-Puffer und Zwischenpuffer des Weichzeichners, je {@code bloomWidth * bloomHeight}
+     * RGB-Werte.
+     */
     private final int[] bloom, temp;
 
     /** Vignettenstärke je Bildpixel, 0 (unberührt) bis 1 (voll abgedunkelt). */
@@ -116,10 +119,10 @@ public final class PostProcess {
     public PostProcess(int width, int height) {
         this.width = width;
         this.height = height;
-        bw = width / DOWNSAMPLE_FACTOR;
-        bh = height / DOWNSAMPLE_FACTOR;
-        bloom = new int[bw * bh];
-        temp = new int[bw * bh];
+        bloomWidth = width / DOWNSAMPLE_FACTOR;
+        bloomHeight = height / DOWNSAMPLE_FACTOR;
+        bloom = new int[bloomWidth * bloomHeight];
+        temp = new int[bloomWidth * bloomHeight];
         vignette = new float[width * height];
         for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++) {
@@ -159,8 +162,8 @@ public final class PostProcess {
      */
     private void downsample(Frame emissive) {
         int[] e = emissive.pixels;
-        for (int y = 0; y < bh; y++)
-            for (int x = 0; x < bw; x++) {
+        for (int y = 0; y < bloomHeight; y++)
+            for (int x = 0; x < bloomWidth; x++) {
                 int r = 0, g = 0, b = 0;
                 for (int oy = 0; oy < DOWNSAMPLE_FACTOR; oy++)
                     for (int ox = 0; ox < DOWNSAMPLE_FACTOR; ox++) {
@@ -173,7 +176,7 @@ public final class PostProcess {
                         g += (c >> GREEN_SHIFT) & CHANNEL_MASK;
                         b += c & CHANNEL_MASK;
                     }
-                bloom[y * bw + x] =
+                bloom[y * bloomWidth + x] =
                         (r / PIXELS_PER_BLOOM_PIXEL) << RED_SHIFT
                                 | (g / PIXELS_PER_BLOOM_PIXEL) << GREEN_SHIFT
                                 | (b / PIXELS_PER_BLOOM_PIXEL);
@@ -191,16 +194,16 @@ public final class PostProcess {
         int[] px = frame.pixels;
         for (int y = 0; y < height; y++) {
             double fy = y / DOWNSAMPLE_FACTOR_D - PIXEL_CENTER_OFFSET;
-            int y0 = Math.max(0, Math.min(bh - 1, (int) Math.floor(fy)));
-            int y1 = Math.min(bh - 1, y0 + 1);
+            int y0 = Math.max(0, Math.min(bloomHeight - 1, (int) Math.floor(fy)));
+            int y1 = Math.min(bloomHeight - 1, y0 + 1);
             double ty = Math.max(0, Math.min(1, fy - y0));
             for (int x = 0; x < width; x++) {
                 double fx = x / DOWNSAMPLE_FACTOR_D - PIXEL_CENTER_OFFSET;
-                int x0 = Math.max(0, Math.min(bw - 1, (int) Math.floor(fx)));
-                int x1 = Math.min(bw - 1, x0 + 1);
+                int x0 = Math.max(0, Math.min(bloomWidth - 1, (int) Math.floor(fx)));
+                int x1 = Math.min(bloomWidth - 1, x0 + 1);
                 double tx = Math.max(0, Math.min(1, fx - x0));
-                int a = bloom[y0 * bw + x0], b = bloom[y0 * bw + x1];
-                int c = bloom[y1 * bw + x0], d = bloom[y1 * bw + x1];
+                int a = bloom[y0 * bloomWidth + x0], b = bloom[y0 * bloomWidth + x1];
+                int c = bloom[y1 * bloomWidth + x0], d = bloom[y1 * bloomWidth + x1];
                 double r =
                         lerp2(
                                 a >> RED_SHIFT & CHANNEL_MASK,
@@ -266,20 +269,20 @@ public final class PostProcess {
      * @param horizontal {@code true} waagrecht, sonst senkrecht
      */
     private void blur(int[] src, int[] dst, boolean horizontal) {
-        for (int y = 0; y < bh; y++)
-            for (int x = 0; x < bw; x++) {
+        for (int y = 0; y < bloomHeight; y++)
+            for (int x = 0; x < bloomWidth; x++) {
                 int r = 0, g = 0, b = 0, n = 0;
                 for (int k = -BLUR_RADIUS; k <= BLUR_RADIUS; k++) {
                     int sx = horizontal ? x + k : x, sy = horizontal ? y : y + k;
-                    if (sx < 0 || sy < 0 || sx >= bw || sy >= bh) continue;
-                    int c = src[sy * bw + sx];
+                    if (sx < 0 || sy < 0 || sx >= bloomWidth || sy >= bloomHeight) continue;
+                    int c = src[sy * bloomWidth + sx];
                     int w = k == 0 ? BLUR_CENTER_WEIGHT : 1;
                     r += (c >> RED_SHIFT & CHANNEL_MASK) * w;
                     g += (c >> GREEN_SHIFT & CHANNEL_MASK) * w;
                     b += (c & CHANNEL_MASK) * w;
                     n += w;
                 }
-                dst[y * bw + x] = (r / n) << RED_SHIFT | (g / n) << GREEN_SHIFT | (b / n);
+                dst[y * bloomWidth + x] = (r / n) << RED_SHIFT | (g / n) << GREEN_SHIFT | (b / n);
             }
     }
 
