@@ -8,8 +8,11 @@ package ch.zhaw.abyss.domain;
  * @param amount Schrott
  */
 record GrantScrap(int amount) implements Reward {
+    /** Obergrenze des Schrottvorrats; derselbe Wert steht in {@link Player}. */
+    private static final int MAX_SALVAGE = 9999;
+
     @Override
     public void applyTo(GameRun run, Player player) {
-        player.salvage = Math.min(9999, player.salvage + amount);
+        player.salvage = Math.min(MAX_SALVAGE, player.salvage + amount);
     }
 }
