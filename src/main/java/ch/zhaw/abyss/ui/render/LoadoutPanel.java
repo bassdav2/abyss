@@ -20,6 +20,62 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
  */
 final class LoadoutPanel implements HudElement {
+    /** Höhe der Feldreihe, gleich der Kantenlänge eines Felds, in Oberflächenpixeln: {@value}. */
+    private static final int ROW_HEIGHT_UI_PX = 42;
+
+    /** Linke Kante der ersten Markierung der Waffenstufe in Oberflächenpixeln: {@value}. */
+    private static final int PIP_X_UI_PX = 10;
+
+    /** Abstand der Markierungen der Waffenstufe in Oberflächenpixeln: {@value}. */
+    private static final int PIP_STEP_UI_PX = 5;
+
+    /**
+     * Oberkante der Markierungen unter den Feldern ab Feldoberkante in Oberflächenpixeln: {@value}.
+     */
+    private static final int PIP_OFFSET_Y_UI_PX = 44;
+
+    /** Kantenlänge einer Markierung der Waffenstufe in Oberflächenpixeln: {@value}. */
+    private static final int PIP_SIZE_UI_PX = 3;
+
+    /**
+     * Untergrenze der vollen Abklingzeit der Fähigkeit gegen Teilen durch null, in Sekunden:
+     * {@value}.
+     */
+    private static final double MIN_COOLDOWN_TOTAL_SECONDS = .01;
+
+    /** Linke Kante des Felds der Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int ABILITY_SLOT_X_UI_PX = 56;
+
+    /** Linke Kante des Warnstreifens bei fehlender Energie in Oberflächenpixeln: {@value}. */
+    private static final int NO_ENERGY_BAR_X_UI_PX = 58;
+
+    /** Breite des Warnstreifens bei fehlender Energie in Oberflächenpixeln: {@value}. */
+    private static final int NO_ENERGY_BAR_WIDTH_UI_PX = 38;
+
+    /** Höhe des Warnstreifens bei fehlender Energie in Oberflächenpixeln: {@value}. */
+    private static final int NO_ENERGY_BAR_HEIGHT_UI_PX = 3;
+
+    /** Linke Kante des Felds für das Ausweichen in Oberflächenpixeln: {@value}. */
+    private static final int DASH_SLOT_X_UI_PX = 104;
+
+    /**
+     * Volle Abklingzeit des Ausweichens für die Anzeige in Sekunden; Kopie des Grundwerts aus
+     * PlayerMotor ohne dessen Faktoren: {@value}.
+     */
+    private static final double DASH_COOLDOWN_SECONDS = .9;
+
+    /** Linke Kante der Textspalte neben den Feldern in Oberflächenpixeln: {@value}. */
+    private static final int TEXT_X_UI_PX = 156;
+
+    /** Textoberkante des Waffennamens ab Feldoberkante in Oberflächenpixeln: {@value}. */
+    private static final int WEAPON_TEXT_OFFSET_Y_UI_PX = 6;
+
+    /** Textoberkante der Waffenstufe ab Feldoberkante in Oberflächenpixeln: {@value}. */
+    private static final int LEVEL_TEXT_OFFSET_Y_UI_PX = 18;
+
+    /** Textoberkante der Fähigkeit ab Feldoberkante in Oberflächenpixeln: {@value}. */
+    private static final int ABILITY_TEXT_OFFSET_Y_UI_PX = 30;
+
     private final PixelFont font;
     private final HudWidgets widgets;
 
@@ -31,30 +87,63 @@ final class LoadoutPanel implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
-        int y = H - EDGE_MARGIN_UI_PX - 42;
+        int y = H - EDGE_MARGIN_UI_PX - ROW_HEIGHT_UI_PX;
         widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
         for (int i = 0; i < Weapon.MAX_LEVEL; i++)
-            f.fill(10 + i * 5, y + 44, 3, 3, i < p.weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
-        double cooldown = p.abilityCooldown() / Math.max(.01, p.abilityCooldownTotal());
+            f.fill(
+                    PIP_X_UI_PX + i * PIP_STEP_UI_PX,
+                    y + PIP_OFFSET_Y_UI_PX,
+                    PIP_SIZE_UI_PX,
+                    PIP_SIZE_UI_PX,
+                    i < p.weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
+        double cooldown =
+                p.abilityCooldown()
+                        / Math.max(MIN_COOLDOWN_TOTAL_SECONDS, p.abilityCooldownTotal());
         boolean ready = cooldown <= 0 && p.energy() >= p.module().cost();
         widgets.slot(
-                f, 56, y, IconArt.module(p.module()), "K", cooldown, ready ? Pal.TEAL_5 : MUTED);
-        if (!ready && cooldown <= 0) f.fill(58, y + 44, 38, 3, Pal.RED_3);
-        widgets.slot(f, 104, y, IconArt.misc("dash"), "SH", p.dashCooldown() / .9, TEXT);
-        font.drawShadow(f, p.weapon().title(), 156, y + 6, TEXT, SHADOW, 1);
+                f,
+                ABILITY_SLOT_X_UI_PX,
+                y,
+                IconArt.module(p.module()),
+                "K",
+                cooldown,
+                ready ? Pal.TEAL_5 : MUTED);
+        if (!ready && cooldown <= 0)
+            f.fill(
+                    NO_ENERGY_BAR_X_UI_PX,
+                    y + PIP_OFFSET_Y_UI_PX,
+                    NO_ENERGY_BAR_WIDTH_UI_PX,
+                    NO_ENERGY_BAR_HEIGHT_UI_PX,
+                    Pal.RED_3);
+        widgets.slot(
+                f,
+                DASH_SLOT_X_UI_PX,
+                y,
+                IconArt.misc("dash"),
+                "SH",
+                p.dashCooldown() / DASH_COOLDOWN_SECONDS,
+                TEXT);
+        font.drawShadow(
+                f,
+                p.weapon().title(),
+                TEXT_X_UI_PX,
+                y + WEAPON_TEXT_OFFSET_Y_UI_PX,
+                TEXT,
+                SHADOW,
+                1);
         font.drawShadow(
                 f,
                 "Stufe " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL,
-                156,
-                y + 18,
+                TEXT_X_UI_PX,
+                y + LEVEL_TEXT_OFFSET_Y_UI_PX,
                 Pal.RUST_6,
                 SHADOW,
                 1);
         font.drawShadow(
                 f,
                 p.module().title() + " · " + p.module().cost() + " E",
-                156,
-                y + 30,
+                TEXT_X_UI_PX,
+                y + ABILITY_TEXT_OFFSET_Y_UI_PX,
                 ready ? Pal.TEAL_5 : MUTED,
                 SHADOW,
                 1);
