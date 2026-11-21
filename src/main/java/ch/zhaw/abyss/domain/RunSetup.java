@@ -38,16 +38,26 @@ public record RunSetup(
 
     /** Prüft Werte und kopiert Mengen unveränderlich. */
     public RunSetup {
+        requireEquipment(diver, weapon, module);
+        requireStartValues(pressure, bonusHealth, bonusKits, startSalvage);
+        if (meta == null) meta = MetaBonus.NONE;
+        itemPool = itemPool.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(itemPool));
+        weaponPool = weaponPool.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(weaponPool));
+    }
+
+    private static void requireEquipment(DiverClass diver, Weapon weapon, ActiveModule module) {
         if (diver == null || weapon == null || module == null)
             throw new IllegalArgumentException("Unvollständige Ausrüstung");
+    }
+
+    // Bitgenau (V31): Die Vergleiche lassen NaN bei bonusHealth wie bisher durch.
+    private static void requireStartValues(
+            int pressure, double bonusHealth, int bonusKits, int startSalvage) {
         if (pressure < 0
                 || pressure > MAX_PRESSURE
                 || bonusHealth < 0
                 || bonusKits < 0
                 || startSalvage < 0) throw new IllegalArgumentException("Ungültige Startwerte");
-        if (meta == null) meta = MetaBonus.NONE;
-        itemPool = itemPool.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(itemPool));
-        weaponPool = weaponPool.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(weaponPool));
     }
 
     /**
