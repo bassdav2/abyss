@@ -72,7 +72,7 @@ public final class EnemyArt {
             case MINELAYER -> new Entry(centered(46, 34, 31), MachineArt::minelayer);
             case JELLY -> new Entry(centered(36, 44, 32), JellyArt::jelly);
             case EEL -> new Entry(centered(54, 28, 25), SeaLifeArt::eel);
-            case SHIELDBEARER -> new Entry(centered(52, 48, 45), GuardArt::shieldbearer);
+            case SHIELDBEARER -> new Entry(centered(52, 48, 45), ShieldbearerArt::shieldbearer);
             case ENFORCER -> new Entry(centered(50, 50, 47), GuardArt::enforcer);
             case SEEKER -> new Entry(centered(34, 30, 25), DroneArt::seeker);
             case SMUGGLER -> new Entry(centered(38, 34, 30), DroneArt::smuggler);
