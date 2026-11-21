@@ -9,10 +9,13 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
 
+import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.ShrineDeal;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet den Schrein eines Tauchgangs mit seinen Handelskarten und nimmt einen Handel an.
@@ -128,49 +131,8 @@ final class ShrineScreen {
             if (g.card("offer." + i, x, y, w, CARD_HEIGHT_UI_PX, Pal.VIOLET_4, !run.dealTaken()))
                 acceptDeal(i);
             g.text(x + LABEL_X_UI_PX, y + LABEL_Y_UI_PX, "HANDEL " + (i + 1), Pal.VIOLET_5);
-            g.icon(
-                    IconArt.misc("shrine"),
-                    x + w / 2 - ICON_HALF_UI_PX,
-                    y + ICON_Y_UI_PX,
-                    ICON_SCALE);
-            f.addRect(
-                    x + w / 2 - GLOW_HALF_UI_PX,
-                    y + GLOW_Y_UI_PX,
-                    GLOW_SIZE_UI_PX,
-                    GLOW_SIZE_UI_PX,
-                    Pal.VIOLET_3,
-                    GLOW_ALPHA);
-            int ty = y + TEXT_Y_UI_PX;
-            ty +=
-                    g.wrap(
-                                    x + TEXT_X_UI_PX,
-                                    ty,
-                                    w - TEXT_PADDING_UI_PX,
-                                    deal.title().toUpperCase(),
-                                    Gui.TEXT,
-                                    TITLE_MAX_LINES,
-                                    TITLE_SCALE)
-                            + BLOCK_GAP_UI_PX;
-            g.text(x + TEXT_X_UI_PX, ty, "OPFER", Gui.DIM);
-            ty += Gui.LINE + HEADING_GAP_UI_PX;
-            ty +=
-                    g.wrap(
-                                    x + TEXT_X_UI_PX,
-                                    ty,
-                                    w - TEXT_PADDING_UI_PX,
-                                    deal.cost(),
-                                    Pal.RED_4,
-                                    DEAL_TEXT_MAX_LINES)
-                            + BLOCK_GAP_UI_PX;
-            g.text(x + TEXT_X_UI_PX, ty, "GABE", Gui.DIM);
-            ty += Gui.LINE + HEADING_GAP_UI_PX;
-            g.wrap(
-                    x + TEXT_X_UI_PX,
-                    ty,
-                    w - TEXT_PADDING_UI_PX,
-                    deal.reward(),
-                    Pal.RUST_6,
-                    DEAL_TEXT_MAX_LINES);
+            drawDealIcon(g, f, x, y, w);
+            drawDealTexts(g, deal, x, y, w);
             g.bigCenter(
                     x + w / 2,
                     y + ACTION_Y_UI_PX,
@@ -179,6 +141,10 @@ final class ShrineScreen {
                     ACTION_SCALE);
         }
         g.prefer("offer.0");
+        drawFooter(g, run);
+    }
+
+    private void drawFooter(Gui g, GameRun run) {
         var p = run.player();
         footer(
                 g,
@@ -196,6 +162,51 @@ final class ShrineScreen {
                 "GEHEN",
                 Tone.STEEL,
                 true)) nav.play();
+    }
+
+    private static void drawDealTexts(Gui g, ShrineDeal deal, int x, int y, int w) {
+        int ty = y + TEXT_Y_UI_PX;
+        ty +=
+                g.wrap(
+                                x + TEXT_X_UI_PX,
+                                ty,
+                                w - TEXT_PADDING_UI_PX,
+                                deal.title().toUpperCase(),
+                                Gui.TEXT,
+                                TITLE_MAX_LINES,
+                                TITLE_SCALE)
+                        + BLOCK_GAP_UI_PX;
+        g.text(x + TEXT_X_UI_PX, ty, "OPFER", Gui.DIM);
+        ty += Gui.LINE + HEADING_GAP_UI_PX;
+        ty +=
+                g.wrap(
+                                x + TEXT_X_UI_PX,
+                                ty,
+                                w - TEXT_PADDING_UI_PX,
+                                deal.cost(),
+                                Pal.RED_4,
+                                DEAL_TEXT_MAX_LINES)
+                        + BLOCK_GAP_UI_PX;
+        g.text(x + TEXT_X_UI_PX, ty, "GABE", Gui.DIM);
+        ty += Gui.LINE + HEADING_GAP_UI_PX;
+        g.wrap(
+                x + TEXT_X_UI_PX,
+                ty,
+                w - TEXT_PADDING_UI_PX,
+                deal.reward(),
+                Pal.RUST_6,
+                DEAL_TEXT_MAX_LINES);
+    }
+
+    private static void drawDealIcon(Gui g, Frame f, int x, int y, int w) {
+        g.icon(IconArt.misc("shrine"), x + w / 2 - ICON_HALF_UI_PX, y + ICON_Y_UI_PX, ICON_SCALE);
+        f.addRect(
+                x + w / 2 - GLOW_HALF_UI_PX,
+                y + GLOW_Y_UI_PX,
+                GLOW_SIZE_UI_PX,
+                GLOW_SIZE_UI_PX,
+                Pal.VIOLET_3,
+                GLOW_ALPHA);
     }
 
     /**
