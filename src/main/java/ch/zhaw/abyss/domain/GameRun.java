@@ -85,6 +85,9 @@ public final class GameRun {
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
     private final GridCache gridCache = new GridCache(this);
 
+    /** Würfelt die Angebote eines Levelaufstiegs. */
+    private final LevelOfferRoller offerRoller = new LevelOfferRoller(this);
+
     private List<Offer> levelOffers = List.of();
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
     final List<Lance> lances = new ArrayList<>();
@@ -542,31 +545,7 @@ public final class GameRun {
     }
 
     private List<Offer> rollLevelOffers() {
-        var p = player;
-        int count = 3 + p.meta.choices() + p.stacks(Item.COMPASS);
-        var minimum = (p.level - p.pendingLevelUps + 1) % 5 == 0 ? Rarity.RARE : Rarity.COMMON;
-        var result = new ArrayList<Offer>();
-        // Eine mögliche Entfesselung liegt immer obenauf.
-        var evolution = rewards.evolution();
-        if (evolution != null) result.add(Offer.item(evolution, 0));
-        for (var item : rewards.rollItems(count - result.size(), minimum))
-            result.add(Offer.item(item, 0));
-        if (rewards.limitBreakDue() && result.size() >= 2) {
-            result.removeLast();
-            result.add(Offer.item(Item.LIMIT_BREAK, 0));
-        }
-        if (p.weaponLevel < Weapon.MAX_LEVEL && rng.nextInt(4) == 0) {
-            if (result.size() >= count) result.removeLast();
-            result.add(Offer.service(Offer.Type.WEAPON_UPGRADE, 0));
-        }
-        // Ist der Build ausgereizt, bleiben Grenzbrecher und der unbegrenzte Überladungskern.
-        if (result.size() < Math.min(3, count)
-                && result.stream().noneMatch(o -> o.item() == Item.LIMIT_BREAK)
-                && p.stacks(Item.LIMIT_BREAK) < Item.LIMIT_BREAK.maxStacks())
-            result.add(Offer.item(Item.LIMIT_BREAK, 0));
-        if (result.size() < Math.min(3, count)) result.add(Offer.item(Item.OVERCHARGE, 0));
-        if (result.isEmpty()) result.add(Offer.service(Offer.Type.HEAL, 0));
-        return List.copyOf(result);
+        return offerRoller.roll();
     }
 
     /**
