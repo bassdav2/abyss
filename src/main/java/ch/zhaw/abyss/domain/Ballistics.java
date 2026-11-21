@@ -23,36 +23,55 @@ final class Ballistics {
      */
     void update(double dt) {
         var projectiles = run.projectiles;
-        for (int i = 0; i < projectiles.size(); i++) {
-            var q = projectiles.get(i);
-            q.age += dt;
-            q.life -= dt;
-            if (q.homing && q.age >= q.steerStart && q.age <= q.steerEnd) steer(q, dt);
-            if (q.accel != 1) {
-                double factor = Math.pow(q.accel, dt);
-                q.vx *= factor;
-                q.vy *= factor;
-            }
-            if (q.surgeAt >= 0 && q.age >= q.surgeAt) surge(q);
-            if (q.kind == Projectile.Kind.MINE && q.landed) {
-                q.armTime -= dt;
-                if (q.armed()
-                        && Math.hypot(run.player.x - q.x, run.player.centerY() - q.y) < 80
-                        && run.phase() == GameRun.Phase.RUNNING) detonate(q);
-                continue;
-            }
-            q.fall(q.gravity, Double.MAX_VALUE, dt);
-            q.advance(dt);
-            if (q.gravity > 0 && q.vy > 0) {
-                double surface = run.layout().surfaceBelow(q.x, q.y - q.radius - q.vy * dt);
-                if (q.y + q.radius >= surface) land(q, surface);
-            }
-            if (q.life <= 0) continue;
-            if (q.friendly) hits.collideFriendly(q);
-            else if (run.phase() == GameRun.Phase.RUNNING) hits.collideHostile(q);
+        for (int i = 0; i < projectiles.size(); i++) fly(projectiles.get(i), dt);
+        detonateExpired(projectiles);
+        removeSpent(projectiles);
+        countHostile(projectiles);
+    }
+
+    /**
+     * Lässt ein Geschoss einen Schritt altern, fliegen und landen und wertet danach seine Treffer
+     * aus. Eine liegende Mine fliegt nicht; sie wird nur scharf und zündet bei Nähe der Figur.
+     *
+     * @param q Geschoss
+     * @param dt Sekunden
+     */
+    private void fly(Projectile q, double dt) {
+        q.age += dt;
+        q.life -= dt;
+        if (q.homing && q.age >= q.steerStart && q.age <= q.steerEnd) steer(q, dt);
+        if (q.accel != 1) {
+            double factor = Math.pow(q.accel, dt);
+            q.vx *= factor;
+            q.vy *= factor;
         }
+        if (q.surgeAt >= 0 && q.age >= q.surgeAt) surge(q);
+        if (q.kind == Projectile.Kind.MINE && q.landed) {
+            q.armTime -= dt;
+            if (q.armed()
+                    && Math.hypot(run.player.x - q.x, run.player.centerY() - q.y) < 80
+                    && run.phase() == GameRun.Phase.RUNNING) detonate(q);
+            return;
+        }
+        q.fall(q.gravity, Double.MAX_VALUE, dt);
+        q.advance(dt);
+        if (q.gravity > 0 && q.vy > 0) {
+            double surface = run.layout().surfaceBelow(q.x, q.y - q.radius - q.vy * dt);
+            if (q.y + q.radius >= surface) land(q, surface);
+        }
+        if (q.life <= 0) return;
+        if (q.friendly) hits.collideFriendly(q);
+        else if (run.phase() == GameRun.Phase.RUNNING) hits.collideHostile(q);
+    }
+
+    /** Zündet abgelaufene Sprenggeschosse; durchläuft eine Kopie, weil Explosionen anhängen. */
+    private void detonateExpired(List<Projectile> projectiles) {
         for (var q : List.copyOf(projectiles))
             if (q.life <= 0 && q.explosionRadius > 0) detonate(q);
+    }
+
+    /** Entfernt abgelaufene Geschosse und solche weit ausserhalb des Raums. */
+    private void removeSpent(List<Projectile> projectiles) {
         projectiles.removeIf(
                 q ->
                         q.life <= 0
@@ -60,6 +79,10 @@ final class Ballistics {
                                 || q.x > run.layout().width() + 120
                                 || q.y < -200
                                 || q.y > GameRun.FLOOR + 80);
+    }
+
+    /** Zählt die feindlichen Geschosse neu für die Obergrenze beim Abfeuern. */
+    private void countHostile(List<Projectile> projectiles) {
         int hostile = 0;
         for (var q : projectiles) if (!q.friendly) hostile++;
         run.hostileShots = hostile;
