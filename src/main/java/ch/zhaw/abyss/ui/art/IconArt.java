@@ -79,91 +79,24 @@ public final class IconArt {
     private static Sprite paintItem(Item item) {
         var p = SPEC.canvas();
         switch (item) {
-            case SERVO -> {
-                IconMotifs.gear(p, 8, 8, 5.5, IconMotifs.r(Pal.RUST_4));
-                p.ellipse(8, 8, 2, 2, Pal.INK);
-            }
-            case PLATING -> IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_5), Pal.STEEL_7);
-            case CAPACITOR -> {
-                p.box(4, 3, 8, 11, IconMotifs.r(Pal.TEAL_3));
-                p.rect(6, 1, 4, 2, Pal.STEEL_5);
-                IconMotifs.bolt(p, 8, 5, Pal.TEAL_6);
-            }
-            case MEDICAL -> IconMotifs.cross(p, Pal.RED_3, Pal.RED_5);
-            case COOLANT -> {
-                p.box(3, 3, 10, 10, IconMotifs.r(0xFF3A7ABF));
-                IconMotifs.snowflake(p, 8, 8, Pal.TEAL_6);
-            }
-            case RECOVERY -> {
-                p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.GREEN_3));
-                p.rect(7, 5, 2, 6, Pal.BONE);
-                p.rect(5, 7, 6, 2, Pal.BONE);
-            }
-            case LANCE -> {
-                p.thick(2, 14, 13, 3, 2, Pal.STEEL_5);
-                p.poly(new double[] {11, 15, 13}, new double[] {1, 1, 5}, Pal.STEEL_7);
-            }
-            case OVERCLOCK -> {
-                p.ellipse(8, 8, 6, 6, Pal.RED_2);
-                p.ellipse(8, 8, 4.5, 4.5, Pal.INK);
-                p.line(8, 8, 11, 5, Pal.RED_4);
-                p.px(8, 8, Pal.BONE);
-            }
-            case THRUSTER -> {
-                p.poly(new double[] {3, 11, 11}, new double[] {8, 4, 12}, Pal.STEEL_4);
-                p.rect(11, 5, 3, 7, Pal.STEEL_5);
-                p.light(1, 7, Pal.RUST_6);
-                p.light(2, 8, Pal.RUST_7);
-                p.light(1, 9, Pal.RUST_5);
-            }
-            case SIPHON -> {
-                p.thick(3, 3, 8, 8, 2, Pal.TEAL_3);
-                p.thick(8, 8, 13, 13, 2, Pal.TEAL_4);
-                p.ellipse(8, 8, 3, 3, Pal.TEAL_2);
-                p.light(8, 8, Pal.TEAL_6);
-            }
-            case REGEN -> {
-                for (int i = 0; i < 3; i++) {
-                    p.ellipse(4 + i * 4, 6 + (i % 2) * 4, 2, 1.5, Pal.STEEL_5);
-                    p.light(4 + i * 4, 6 + (i % 2) * 4, Pal.GREEN_4);
-                }
-            }
-            case MAGNET -> {
-                p.thick(4, 3, 4, 10, 3, Pal.RED_3);
-                p.thick(12, 3, 12, 10, 3, Pal.RED_3);
-                p.thick(4, 10, 12, 10, 3, Pal.RED_3);
-                p.rect(3, 2, 3, 2, Pal.STEEL_6);
-                p.rect(11, 2, 3, 2, Pal.STEEL_6);
-            }
-            case LENS -> {
-                p.ellipse(7, 7, 5, 5, Pal.STEEL_4);
-                p.ellipse(7, 7, 3.5, 3.5, Pal.TEAL_2);
-                p.light(6, 6, Pal.TEAL_6);
-                p.thick(10, 10, 14, 14, 2, Pal.RUST_3);
-            }
-            case BALLAST -> {
-                p.box(3, 6, 10, 8, IconMotifs.r(Pal.STEEL_3));
-                p.rect(6, 3, 4, 3, Pal.STEEL_4);
-                p.rect(5, 9, 6, 2, Pal.STEEL_1);
-            }
-            case IGNITER -> IconMotifs.flame(p, 8, 13, 1);
-            case CRYO_COIL -> {
-                for (int i = 0; i < 4; i++)
-                    p.thick(3, 3 + i * 3, 13, 4 + i * 3, 1.5, i % 2 == 0 ? Pal.TEAL_4 : Pal.TEAL_5);
-                IconMotifs.snowflake(p, 8, 8, Pal.WHITE);
-            }
-            case TOOLBELT -> {
-                p.rect(1, 7, 14, 3, Pal.RUST_2);
-                p.rect(3, 9, 4, 5, Pal.RUST_3);
-                p.rect(9, 9, 4, 5, Pal.RUST_3);
-                p.rect(7, 7, 2, 3, Pal.RUST_6);
-            }
-            case SPIKES -> {
-                IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_3), Pal.STEEL_5);
-                for (int i = 0; i < 4; i++) p.px(3 + i * 3, 1, Pal.STEEL_7);
-                p.px(1, 6, Pal.STEEL_7);
-                p.px(14, 6, Pal.STEEL_7);
-            }
+            case SERVO -> CommonUpgradeIcons.servo(p);
+            case PLATING -> CommonUpgradeIcons.plating(p);
+            case CAPACITOR -> CommonUpgradeIcons.capacitor(p);
+            case MEDICAL -> CommonUpgradeIcons.medical(p);
+            case COOLANT -> CommonUpgradeIcons.coolant(p);
+            case RECOVERY -> CommonUpgradeIcons.recovery(p);
+            case LANCE -> CommonUpgradeIcons.lance(p);
+            case OVERCLOCK -> CommonUpgradeIcons.overclock(p);
+            case THRUSTER -> CommonUpgradeIcons.thruster(p);
+            case SIPHON -> CommonUpgradeIcons.siphon(p);
+            case REGEN -> CommonUpgradeIcons.regen(p);
+            case MAGNET -> CommonUpgradeIcons.magnet(p);
+            case LENS -> CommonUpgradeIcons.lens(p);
+            case BALLAST -> CommonUpgradeIcons.ballast(p);
+            case IGNITER -> CommonUpgradeIcons.igniter(p);
+            case CRYO_COIL -> CommonUpgradeIcons.cryoCoil(p);
+            case TOOLBELT -> CommonUpgradeIcons.toolbelt(p);
+            case SPIKES -> CommonUpgradeIcons.spikes(p);
             case ARC_COIL -> {
                 for (int i = 0; i < 5; i++) p.rect(5, 3 + i * 2, 6, 1, Pal.RUST_4);
                 p.rect(7, 2, 2, 11, Pal.STEEL_3);
@@ -312,27 +245,9 @@ public final class IconArt {
                 p.ellipse(8.5, 12, 3, 3, Pal.RED_3);
                 p.lightRect(8, 5, 1, 7, Pal.RED_4);
             }
-            case AREA -> {
-                p.ellipse(8, 8, 6.5, 6.5, Pal.STEEL_3);
-                p.ellipse(8, 8, 4.5, 4.5, Pal.INK);
-                p.ellipse(8, 8, 2.5, 2.5, Pal.RUST_4);
-                for (int k = 0; k < 4; k++) {
-                    double a = k * Math.PI / 2 + Math.PI / 4;
-                    p.light((int) (8 + Math.cos(a) * 6), (int) (8 + Math.sin(a) * 6), Pal.RUST_6);
-                }
-            }
-            case CHARGER -> {
-                p.poly(new double[] {8, 13, 8, 3}, new double[] {1, 8, 15, 8}, Pal.VIOLET_2);
-                p.poly(new double[] {8, 11, 8, 5}, new double[] {4, 8, 12, 8}, Pal.VIOLET_4);
-                p.light(8, 6, Pal.VIOLET_5);
-                p.light(8, 7, Pal.WHITE);
-            }
-            case BLOODRUSH -> {
-                p.ellipse(8, 9, 5, 5, Pal.RED_2);
-                p.poly(new double[] {3, 13, 8}, new double[] {9, 9, 15}, Pal.RED_2);
-                p.thick(4, 12, 12, 4, 2, Pal.RUST_6);
-                p.light(11, 5, Pal.RUST_7);
-            }
+            case AREA -> CommonUpgradeIcons.area(p);
+            case CHARGER -> CommonUpgradeIcons.charger(p);
+            case BLOODRUSH -> CommonUpgradeIcons.bloodrush(p);
             case BLADE_WAVE -> {
                 for (int k = 0; k < 3; k++)
                     p.thick(3 + k * 3, 14, 7 + k * 3, 2, 1.6, k == 2 ? Pal.TEAL_6 : Pal.TEAL_4);
