@@ -29,6 +29,9 @@ public final class IconArt {
 
     private static final Map<Item, Drawing> ITEM_DRAWINGS = itemDrawings();
 
+    private static final Drawing BLANK = painter -> {};
+    private static final Map<Weapon, Drawing> WEAPON_DRAWINGS = weaponDrawings();
+
     private IconArt() {}
 
     /**
@@ -88,6 +91,12 @@ public final class IconArt {
         return table;
     }
 
+    private static Map<Weapon, Drawing> weaponDrawings() {
+        var table = new EnumMap<Weapon, Drawing>(Weapon.class);
+        WeaponIcons.register(table);
+        return table;
+    }
+
     private static Sprite paintItem(Item item) {
         var p = SPEC.canvas();
         ITEM_DRAWINGS.getOrDefault(item, EvolutionIcons::ring).draw(p);
@@ -96,18 +105,7 @@ public final class IconArt {
 
     private static Sprite paintWeapon(Weapon weapon) {
         var p = SPEC.canvas();
-        switch (weapon) {
-            case WRENCH -> WeaponIcons.wrench(p);
-            case KNIVES -> WeaponIcons.knives(p);
-            case TORCH_LANCE -> WeaponIcons.torchLance(p);
-            case ANCHOR -> WeaponIcons.anchor(p);
-            case HARPOON -> WeaponIcons.harpoon(p);
-            case TESLA -> WeaponIcons.tesla(p);
-            case GRAPPLE -> WeaponIcons.grapple(p);
-            case DRILL -> WeaponIcons.drill(p);
-            case PLASMA -> WeaponIcons.plasma(p);
-            case SCYTHE -> WeaponIcons.scythe(p);
-        }
+        WEAPON_DRAWINGS.getOrDefault(weapon, BLANK).draw(p);
         return SPEC.finish(p);
     }
 
