@@ -55,6 +55,16 @@ final class OfferCardHints {
 
     private OfferCardHints() {}
 
+    /**
+     * Zeichnet die Herkunft einer Entfesselung oder die Beschreibung eines Upgrades.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param evolution ob das Angebot eine Entfesselung ist
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param ty Oberkante des Texts in Oberflächenpixeln
+     * @param w Breite der Karte in Oberflächenpixeln
+     */
     static void drawOrigin(Gui g, Offer offer, boolean evolution, int x, int ty, int w) {
         if (evolution)
             g.wrap(
@@ -74,6 +84,16 @@ final class OfferCardHints {
                     ORIGIN_MAX_LINES);
     }
 
+    /**
+     * Zeichnet den Synergiehinweis und den Hinweis auf die nächste Entfesselung.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param p Figur des Tauchgangs
+     * @param offer Angebot der Karte
+     * @param cx waagrechte Kartenmitte in Oberflächenpixeln
+     * @param b Lage und Grösse der Karte
+     */
     static void drawItemHints(Gui g, Frame f, Player p, Offer offer, int cx, CardBounds b) {
         int x = b.x(), y = b.y(), w = b.width(), h = b.height();
         var completes = Synergy.completedBy(p.items(), offer.item());
@@ -99,6 +119,17 @@ final class OfferCardHints {
                     Frame.alpha(Pal.MYTHIC, EVOLUTION_HINT_ALPHA));
     }
 
+    /**
+     * Zeichnet die Aktionszeile mit Zifferntaste oder den Hinweis, dass das Angebot nicht möglich
+     * ist.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param index Index des Angebots
+     * @param enabled ob das Angebot vor dem Auslösen möglich war
+     * @param cx waagrechte Kartenmitte in Oberflächenpixeln
+     * @param b Lage und Grösse der Karte
+     */
     static void drawActionLine(
             Gui g, Offer offer, int index, boolean enabled, int cx, CardBounds b) {
         int y = b.y(), h = b.height();

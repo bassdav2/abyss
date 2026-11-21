@@ -92,12 +92,31 @@ final class CompactOfferCard {
     /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
     private final IntConsumer select;
 
+    /**
+     * Erzeugt eine kompakte Karte mit fester Auswahlaktion.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param presentation Darstellung der Angebote, mit der grossen Karte geteilt
+     * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
+     */
     CompactOfferCard(Navigator nav, OfferPresentation presentation, IntConsumer select) {
         this.nav = nav;
         this.presentation = presentation;
         this.select = select;
     }
 
+    /**
+     * Zeichnet eine kompakte Karte mit Preis für Händler und Werkstatt. Ob das Angebot möglich und
+     * bezahlbar ist, wird vor dem Auslösen bestimmt.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param index Index des Angebots
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().player();
         boolean affordable = p.salvage() >= offer.price();
@@ -133,6 +152,14 @@ final class CompactOfferCard {
         drawCompactPrice(g, offer, index, affordable, new CardBounds(x, y, w, h));
     }
 
+    /**
+     * Zeichnet den Synergiehinweis, falls das Upgrade eine Synergie vervollständigt.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     * @param offer Angebot der Karte
+     * @param b Lage und Grösse der Karte
+     */
     private static void drawCompactSynergy(Gui g, Player p, Offer offer, CardBounds b) {
         int x = b.x(), y = b.y(), h = b.height();
         if (offer.type() == Offer.Type.ITEM) {
@@ -146,6 +173,16 @@ final class CompactOfferCard {
         }
     }
 
+    /**
+     * Zeichnet Zifferntaste und Preis; ein nicht mögliches Angebot zeigt VOLL, ein zu teures den
+     * Preis in Rot.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param index Index des Angebots
+     * @param affordable ob der Schrott vor dem Auslösen reichte
+     * @param b Lage und Grösse der Karte
+     */
     private void drawCompactPrice(Gui g, Offer offer, int index, boolean affordable, CardBounds b) {
         int x = b.x(), y = b.y(), w = b.width(), h = b.height();
         String price = offer.price() > 0 ? offer.price() + " SCHROTT" : "GRATIS";

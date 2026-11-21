@@ -13,7 +13,7 @@ import java.util.function.IntConsumer;
  * Levelaufstieg, kompakte Karten im Raster für Händler und Werkstatt.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link
- * OfferPresentation}.
+ * OfferPresentation}, {@link LargeOfferCard} und {@link CompactOfferCard}.
  */
 final class OfferCards {
     /** Kartenzahl, mit der die Reihe mindestens gesetzt wird: {@value}. */
@@ -65,13 +65,25 @@ final class OfferCards {
     private final LargeOfferCard large;
     private final CompactOfferCard compact;
 
+    /**
+     * Erzeugt beide Kartenarten mit gemeinsamer Darstellung und fester Auswahlaktion.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
+     */
     OfferCards(Navigator nav, IntConsumer select) {
         var presentation = new OfferPresentation(nav);
         this.large = new LargeOfferCard(nav, presentation, select);
         this.compact = new CompactOfferCard(nav, presentation, select);
     }
 
-    /** Grosse Karten nebeneinander, mittig und leicht schwebend. */
+    /**
+     * Zeichnet grosse Karten nebeneinander, mittig und leicht schwebend.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offers Angebote, einmal vor dem Zeichnen gelesen
+     * @param top Oberkante der Karten in Oberflächenpixeln
+     */
     void cards(Gui g, List<Offer> offers, int top) {
         int count = Math.max(MIN_CARD_COUNT, offers.size());
         int w = count >= MANY_CARDS ? CARD_WIDTH_MANY_UI_PX : CARD_WIDTH_UI_PX,
@@ -90,6 +102,17 @@ final class OfferCards {
         }
     }
 
+    /**
+     * Leitet weiter an {@link CompactOfferCard#compactCard(Gui, Offer, int, int, int, int, int)}.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param index Index des Angebots
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         compact.compactCard(g, offer, index, x, y, w, h);
     }

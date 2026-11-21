@@ -129,12 +129,31 @@ final class LargeOfferCard {
     /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
     private final IntConsumer select;
 
+    /**
+     * Erzeugt eine grosse Karte mit fester Auswahlaktion.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param presentation Darstellung der Angebote, mit der kompakten Karte geteilt
+     * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
+     */
     LargeOfferCard(Navigator nav, OfferPresentation presentation, IntConsumer select) {
         this.nav = nav;
         this.presentation = presentation;
         this.select = select;
     }
 
+    /**
+     * Zeichnet eine grosse Karte. Ob das Angebot möglich ist, wird vor dem Auslösen bestimmt,
+     * Kennzeile, Symbol und Hinweise danach.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param index Index des Angebots
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().player();
         boolean enabled = presentation.possible(offer);
@@ -172,6 +191,16 @@ final class LargeOfferCard {
         OfferCardHints.drawActionLine(g, offer, index, enabled, cx, new CardBounds(x, y, w, h));
     }
 
+    /**
+     * Zeichnet Name und Wirkung untereinander; die Wirkung so gross, wie sie in die Karte passt.
+     *
+     * @param g Oberfläche des Bildes
+     * @param offer Angebot der Karte
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param ty Oberkante des Namens in Oberflächenpixeln
+     * @param w Breite der Karte in Oberflächenpixeln
+     * @return Oberkante unter der Wirkung in Oberflächenpixeln
+     */
     private static int drawTitleAndEffect(Gui g, Offer offer, int x, int ty, int w) {
         ty +=
                 g.wrap(
@@ -201,6 +230,15 @@ final class LargeOfferCard {
         return ty;
     }
 
+    /**
+     * Zeichnet das pulsierende Leuchten im Symbolschacht einer fokussierten Karte.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param accent Akzentfarbe der Karte (ARGB)
+     * @param cx waagrechte Kartenmitte in Oberflächenpixeln
+     * @param y Oberkante der Karte in Oberflächenpixeln
+     */
     private static void drawFocusGlow(Gui g, Frame f, int accent, int cx, int y) {
         f.addRect(
                 cx - FOCUS_GLOW_HALF_UI_PX,
@@ -212,6 +250,13 @@ final class LargeOfferCard {
                         + FOCUS_PULSE_ALPHA * Math.sin(g.time() * FOCUS_PULSE_RADIANS_PER_SECOND));
     }
 
+    /**
+     * Zeichnet den schillernden Rahmen einer Entfesselung, der um die Karte läuft.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param b Lage und Grösse der Karte
+     */
     private static void drawPrismFrame(Gui g, Frame f, CardBounds b) {
         int x = b.x(), y = b.y(), w = b.width(), h = b.height();
         for (int i = 0; i < 2 * (w + h); i += PRISM_STEP_UI_PX) {
