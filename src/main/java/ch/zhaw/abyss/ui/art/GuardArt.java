@@ -3,10 +3,14 @@ package ch.zhaw.abyss.ui.art;
 import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
 
 /**
- * Zeichnungen der Gegnerfamilie Wachen: Schottwächter, Sicherheitsautomat und Schildträger.
+ * Zeichnungen der Gegnerfamilie Wachen: Schottwächter und Sicherheitsautomat.
+ *
+ * <p>Nicht zuständig für den Schildträger ({@link ShieldbearerArt}).
  *
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
+ *
+ * <p>Zustandslos.
  *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
@@ -61,14 +65,20 @@ final class GuardArt {
     /** Spalte, vor der das Visierband endet, Versatz zur Kopfmitte in Pixeln. */
     private static final int VISOR_END_DX = 6;
 
+    /** Blaue Panzerrampe des Sicherheitsautomaten von dunkel nach hell (nur gelesen). */
     private static final int[] BLUE = {
         ARMOR_BLUE_DARK, ARMOR_BLUE, ARMOR_BLUE_LIGHT, ARMOR_BLUE_GLOSS
     };
 
     private GuardArt() {}
 
-    // --- Schottwächter: schwer gepanzerter Wächter mit Druckhammer ------------------------------
-
+    /**
+     * Malt den Schottwächter: schwer gepanzerter Wächter mit Druckhammer und rotem Sehschlitz.
+     *
+     * @param p Leinwand 52 x 50 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void sentinel(Painter p, Anim anim, int f) {
         int bob = Gait.bob(anim, f);
         double hipX = 24, hipY = 33 + bob;
@@ -86,7 +96,6 @@ final class GuardArt {
     }
 
     private static void sentinelLegs(Painter p, double hipX, double hipY, double step) {
-        // Beine
         p.thick(hipX - 3, hipY, hipX - 4 - step, 45, 5, Pal.STEEL_2);
         p.rect((int) (hipX - 8 - step), 44, 8, 3, Pal.STEEL_1);
         p.thick(hipX + 3, hipY, hipX + 4 + step, 45, 5, Pal.STEEL_3);
@@ -94,6 +103,16 @@ final class GuardArt {
         p.rect((int) (hipX + step) + 6, 45, 2, 2, Pal.RED_2);
     }
 
+    /**
+     * Haltung der Hammerhand: erhoben beim Ausholen, vorn beim Schlag, gesenkt in der Erholung,
+     * sonst seitlich und mit dem Wippen geneigt.
+     *
+     * @param anim Animation
+     * @param hipX Hüfte, Spalte in Pixeln
+     * @param hipY Hüfte, Zeile in Pixeln
+     * @param bob Wippen in Pixeln (0 oder 1)
+     * @return Hand und Hammerwinkel in Grad
+     */
     private static Grip sentinelGrip(Anim anim, double hipX, double hipY, int bob) {
         return switch (anim) {
             case WINDUP -> new Grip(hipX - 2, hipY - 22, -110);
@@ -104,7 +123,6 @@ final class GuardArt {
     }
 
     private static void sentinelTorso(Painter p, double hipX, double hipY) {
-        // Rumpf
         p.box(
                 (int) hipX - 8,
                 (int) hipY - 16,
@@ -135,6 +153,14 @@ final class GuardArt {
             p.light((int) hipX + x, (int) hipY - 22, alert ? Pal.RED_5 : Pal.RED_4);
     }
 
+    /**
+     * Stempelt den Druckhammer mit dem Griff in der Hand.
+     *
+     * @param p Leinwand
+     * @param x Hand, Spalte in Pixeln
+     * @param y Hand, Zeile in Pixeln
+     * @param angle Drehwinkel des Hammers in Radiant
+     */
     private static void hammer(Painter p, double x, double y, double angle) {
         p.stamp(
                 new String[] {
@@ -154,8 +180,13 @@ final class GuardArt {
                 false);
     }
 
-    // --- Sicherheitsautomat: schlanker Wachroboter mit Schockstab ------------------------------
-
+    /**
+     * Malt den Sicherheitsautomaten: schlanker blauer Wachroboter mit Schockstab.
+     *
+     * @param p Leinwand 50 x 50 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void enforcer(Painter p, Anim anim, int f) {
         int bob = Gait.bob(anim, f);
         double lean = anim == Anim.STRIKE ? 4 : anim == Anim.WINDUP ? -2 : 0;
@@ -192,6 +223,17 @@ final class GuardArt {
         p.px((int) (hipX + 4 + step * .5), (int) hipY + 8, BLUE[RAMP_GLOSS]);
     }
 
+    /**
+     * Haltung der Stabhand: zurückgezogen beim Ausholen, waagrecht vorgestossen beim Stoss, gesenkt
+     * in der Erholung, sonst schräg und mit dem Wippen geneigt.
+     *
+     * @param anim Animation
+     * @param hipX Hüfte, Spalte in Pixeln
+     * @param hipY Hüfte, Zeile in Pixeln
+     * @param lean Vorneigung des Oberkörpers in Pixeln
+     * @param bob Wippen in Pixeln (0 oder 1)
+     * @return Hand und Stabwinkel in Grad
+     */
     private static Grip enforcerGrip(Anim anim, double hipX, double hipY, double lean, int bob) {
         return switch (anim) {
             case WINDUP -> new Grip(hipX - 7, hipY - 16, -150);
