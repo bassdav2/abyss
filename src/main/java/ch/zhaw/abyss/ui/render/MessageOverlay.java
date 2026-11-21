@@ -3,7 +3,6 @@ package ch.zhaw.abyss.ui.render;
 import static ch.zhaw.abyss.ui.render.HudMessages.TOAST_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
 import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
@@ -106,65 +105,14 @@ final class MessageOverlay {
     /** Deckkraft der Linie unter dem Raumtitel bei voller Einblendung: {@value}. */
     private static final double CARD_LINE_OPACITY_SHARE = .8;
 
-    /** Einblendrate des Banners je Sekunde: {@value}. */
-    private static final int BANNER_FADE_IN_PER_SECOND = 5;
-
-    /** Schriftgrösse des Bannertitels (Faktor der Pixelschrift): {@value}. */
-    private static final int BANNER_TITLE_SCALE = 4;
-
-    /** Schriftgrösse eines zu breiten Bannertitels: {@value}. */
-    private static final int BANNER_TITLE_SMALL_SCALE = 3;
-
-    /**
-     * Freiraum, den der Bannertitel in der Bildbreite lassen muss, in Oberflächenpixeln: {@value}.
-     */
-    private static final int BANNER_TITLE_MARGIN_UI_PX = 80;
-
-    /** Aufziehrate der Bannerplatte je Sekunde: {@value}. */
-    private static final int BANNER_GROW_PER_SECOND = 4;
-
-    /** Überstand der Bannerplatte je Seite über den Titel in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_PLATE_OVERHANG_UI_PX = 50;
-
-    /** Oberkante der Bannerplatte in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_TOP_UI_PX = 210;
-
-    /** Höhe der Bannerplatte in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_HEIGHT_UI_PX = 52;
-
-    /** Grundfarbe der Bannerplatte. */
-    private static final int BANNER_PLATE_COLOR = 0xFF03060C;
-
-    /** Deckkraft der Bannerplatte bei voller Einblendung: {@value}. */
-    private static final double BANNER_PLATE_OPACITY_SHARE = .72;
-
-    /** Höhe der farbigen Kanten der Bannerplatte in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_EDGE_HEIGHT_UI_PX = 2;
-
-    /** Lage der unteren Kante ab Plattenoberkante in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_LOWER_EDGE_UI_PX = 50;
-
-    /** Mitte des Bannertitels ab Plattenoberkante in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_TEXT_CENTER_UI_PX = 26;
-
-    /** Höhe einer Glyphe der Pixelschrift bei Faktor 1 in Pixeln: {@value}. */
-    private static final int GLYPH_HEIGHT_PX = 7;
-
-    /**
-     * Freiraum, den die Unterzeile des Banners in der Bildbreite lassen muss, in Oberflächenpixeln:
-     * {@value}.
-     */
-    private static final int BANNER_SUBTITLE_MARGIN_UI_PX = 60;
-
-    /** Oberkante der Unterzeile ab Plattenoberkante in Oberflächenpixeln: {@value}. */
-    private static final int BANNER_SUBTITLE_OFFSET_UI_PX = 60;
-
     private final PixelFont font;
     private final HudMessages messages;
+    private final BannerOverlay bannerOverlay;
 
     MessageOverlay(PixelFont font, HudMessages messages) {
         this.font = font;
         this.messages = messages;
+        this.bannerOverlay = new BannerOverlay(font, messages);
     }
 
     void drawMessagesOnly(Frame f) {
@@ -215,7 +163,7 @@ final class MessageOverlay {
         boolean cardShown = messages.card() != null && messages.bossName() == null;
         drawToasts(f, (int) Math.round(messages.toastY()));
         if (cardShown) drawRoomCard(f);
-        if (messages.banner() != null && !cardShown) drawBanner(f);
+        if (messages.banner() != null && !cardShown) bannerOverlay.draw(f);
     }
 
     private void drawRoomCard(Frame f) {
@@ -254,67 +202,6 @@ final class MessageOverlay {
                 lw * 2,
                 1,
                 Frame.alpha(Pal.RUST_5, a * CARD_LINE_OPACITY_SHARE));
-    }
-
-    private void drawBanner(Frame f) {
-        double a =
-                Math.min(
-                        1,
-                        Math.min(
-                                messages.banner().age() * BANNER_FADE_IN_PER_SECOND,
-                                (messages.banner().max() - messages.banner().age()) * 2));
-        int scale =
-                font.width(messages.banner().text(), BANNER_TITLE_SCALE)
-                                > W - BANNER_TITLE_MARGIN_UI_PX
-                        ? BANNER_TITLE_SMALL_SCALE
-                        : BANNER_TITLE_SCALE;
-        int w = font.width(messages.banner().text(), scale);
-        int grow =
-                (int)
-                        (Math.min(1, messages.banner().age() * BANNER_GROW_PER_SECOND)
-                                * (w / 2 + BANNER_PLATE_OVERHANG_UI_PX));
-        int top = BANNER_TOP_UI_PX;
-        f.fill(
-                W / 2 - grow,
-                top,
-                grow * 2,
-                BANNER_HEIGHT_UI_PX,
-                Frame.alpha(BANNER_PLATE_COLOR, BANNER_PLATE_OPACITY_SHARE * a));
-        f.fill(
-                W / 2 - grow,
-                top,
-                grow * 2,
-                BANNER_EDGE_HEIGHT_UI_PX,
-                Frame.alpha(messages.banner().color(), a));
-        f.fill(
-                W / 2 - grow,
-                top + BANNER_LOWER_EDGE_UI_PX,
-                grow * 2,
-                BANNER_EDGE_HEIGHT_UI_PX,
-                Frame.alpha(messages.banner().color(), a));
-        font.drawOutlined(
-                f,
-                messages.banner().text(),
-                W / 2 - w / 2,
-                top + BANNER_TEXT_CENTER_UI_PX - GLYPH_HEIGHT_PX * scale / 2 - 1,
-                Frame.alpha(messages.banner().color(), a),
-                Frame.alpha(SHADOW, a),
-                scale);
-        if (!messages.banner().sub().isEmpty()) {
-            int sub =
-                    font.width(messages.banner().sub(), LARGE_TEXT_SCALE)
-                                    > W - BANNER_SUBTITLE_MARGIN_UI_PX
-                            ? 1
-                            : LARGE_TEXT_SCALE;
-            font.drawCentered(
-                    f,
-                    messages.banner().sub(),
-                    W / 2,
-                    top + BANNER_SUBTITLE_OFFSET_UI_PX,
-                    Frame.alpha(TEXT, a),
-                    Frame.alpha(SHADOW, a),
-                    sub);
-        }
     }
 
     private void drawToasts(Frame f, int top) {
