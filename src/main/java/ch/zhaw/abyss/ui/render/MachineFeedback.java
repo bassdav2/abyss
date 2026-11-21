@@ -75,7 +75,7 @@ final class MachineFeedback {
     /** Sektion im Betrag eines Notschalters, der einen Torpedo abfeuert. */
     private static final int TORPEDO_SECTOR = 0;
 
-    /** Sektion im Betrag eines Notschalters, der Dampf ablässt; auch der Notschalter am Reaktor. */
+    /** Sektion eines Notschalters, der Dampf ablässt (auch am Reaktor); ohne Meldung. */
     private static final int STEAM_SECTOR = 1;
 
     /** Sektion im Betrag eines Notschalters, der die Kältekammer flutet. */
@@ -123,10 +123,7 @@ final class MachineFeedback {
         reactions.put(GameEvent.Type.MACHINE, this::machine);
     }
 
-    /**
-     * Schlägt die Reaktion zum Anlagentext nach; unbekannte Texte gehen an die Prüfung auf
-     * «TRIAL:», die alle übrigen still übergeht.
-     */
+    /** Schlägt den Anlagentext nach; unbekannte Texte gehen an {@code trialPassed}. */
     private void machine(EventContext context) {
         GameEvent e = context.event();
         machines.getOrDefault(e.text(), this::trialPassed).react(context);
@@ -166,9 +163,7 @@ final class MachineFeedback {
         fx.flash(x, y, 18, LASER_FLASH_COLOR, .8, .12);
     }
 
-    /**
-     * Lässt Dampf über die ganze Raumbreite steigen; der Betrag ist die Breite in Welteinheiten.
-     */
+    /** Dampf über die ganze Raumbreite; der Betrag ist die Breite in Welteinheiten. */
     private void steamValve(EventContext context) {
         GameEvent e = context.event();
         double y = context.y();
@@ -266,10 +261,7 @@ final class MachineFeedback {
         feel.flashColor = Pal.WHITE;
     }
 
-    /**
-     * Reagiert auf einen Notschalter; der Betrag ist die Sektion, deren Wirkung die Farbe und die
-     * Meldung bestimmt. Der Dampfschalter der Sektion 1 meldet nichts.
-     */
+    /** Notschalter: der Betrag ist die Sektion; sie bestimmt Farbe und Meldung. */
     private void console(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
