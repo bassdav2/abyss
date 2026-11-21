@@ -10,6 +10,7 @@ final class Arsenal {
     private final Bloodrush bloodrush;
     private final OrbitalBlades orbitalBlades;
     private final MissileSwarm missileSwarm;
+    private final AbsoluteZero absoluteZero;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -17,6 +18,7 @@ final class Arsenal {
         this.bloodrush = new Bloodrush(run);
         this.orbitalBlades = new OrbitalBlades(run);
         this.missileSwarm = new MissileSwarm(run);
+        this.absoluteZero = new AbsoluteZero(run);
     }
 
     /**
@@ -379,22 +381,7 @@ final class Arsenal {
         bloodrush.update(dt);
         orbitalBlades.update(dt);
         missileSwarm.update(dt);
-        if (p.stacks(Item.ABSOLUTE_ZERO) > 0) {
-            p.frostTime -= dt;
-            if (p.frostTime <= 0) {
-                p.frostTime = 3;
-                double radius = 420 * p.stats.area();
-                run.combat.explode(
-                        p.x,
-                        p.centerY(),
-                        radius,
-                        40,
-                        false,
-                        true,
-                        Status.FREEZE,
-                        Combat.Source.ABILITY);
-            }
-        }
+        absoluteZero.update(dt);
         int tesla = p.stacks(Item.TESLA_FIELD);
         if (tesla > 0) {
             boolean thunder = p.stacks(Item.THUNDERHEAD) > 0;
