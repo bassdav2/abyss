@@ -1,6 +1,12 @@
 package ch.zhaw.abyss.infrastructure.music;
 
-/** ADSR-Hüllkurve: linearer Anstieg, exponentielles Abklingen und Ausklingen. */
+/**
+ * ADSR-Hüllkurve: linearer Anstieg, exponentielles Abklingen und Ausklingen, je Abtastwert
+ * fortgeschrieben.
+ *
+ * <p>Die fünf Abschnitte sind {@code int}-Codes mit einem {@code switch}; ein Zustandsmuster wäre
+ * für fünf Zweige je Abtastwert zu schwer.
+ */
 final class Envelope {
     /**
      * Zeitkonstanten bis 1 % des Startpegels (ungefähr ln 100); so lange dauern Abklingen und
@@ -17,16 +23,34 @@ final class Envelope {
     /** Abstand zum Haltepegel, ab dem das Abklingen in das Halten übergeht. */
     private static final double SUSTAIN_TOLERANCE = 1e-4;
 
+    /**
+     * Abschnittscodes: ruhend, Anstieg, Abklingen, Halten, Ausklingen; {@value #IDLE} ist auch der
+     * Vorgabewert.
+     */
     private static final int IDLE = 0, ATTACK = 1, DECAY = 2, SUSTAIN = 3, RELEASE = 4;
-    private double attackStep = 1, decayCoef, releaseCoef, sustain = 1;
+
+    /** Zuwachs je Abtastwert im Anstieg (1 heisst sofort). */
+    private double attackStep = 1;
+
+    /** Faktoren je Abtastwert im Abklingen und im Ausklingen. */
+    private double decayCoef, releaseCoef;
+
+    /** Haltepegel 0 bis 1. */
+    private double sustain = 1;
+
+    /** Aktueller Abschnitt als Code. */
     private int stage;
+
+    /** Aktueller Pegel 0 bis 1; {@link SynthVoice} liest ihn für die Filterhüllkurve. */
     double value;
 
     /**
+     * Stellt die vier Zeiten und Pegel ein; ändert weder Abschnitt noch Pegel.
+     *
      * @param attack Anstieg in Sekunden
-     * @param decay Zeit bis nahe am Haltepegel
+     * @param decay Zeit in Sekunden bis nahe am Haltepegel
      * @param sustain Haltepegel 0 bis 1
-     * @param release Ausklingzeit nach dem Loslassen
+     * @param release Ausklingzeit in Sekunden nach dem Loslassen
      */
     void set(double attack, double decay, double sustain, double release) {
         attackStep = attack <= 0 ? 1 : Dsp.DT / attack;
@@ -44,12 +68,22 @@ final class Envelope {
         this.sustain = sustain;
     }
 
-    /** Anschlag (Wert läuft vom aktuellen Pegel an, daher ohne Knacken) oder Loslassen. */
+    /**
+     * Anschlag (Wert läuft vom aktuellen Pegel an, daher ohne Knacken) oder Loslassen.
+     *
+     * @param on {@code true} schlägt an, {@code false} lässt los (nur, wenn die Hüllkurve nicht
+     *     ruht)
+     */
     void gate(boolean on) {
         if (on) stage = ATTACK;
         else if (stage != IDLE) stage = RELEASE;
     }
 
+    /**
+     * Schreibt den Pegel um einen Abtastwert fort und wechselt bei Bedarf den Abschnitt.
+     *
+     * @return neuer Pegel 0 bis 1
+     */
     double next() {
         switch (stage) {
             case ATTACK -> {
@@ -79,10 +113,16 @@ final class Envelope {
         return value;
     }
 
+    /**
+     * Sagt, ob die Hüllkurve ruht.
+     *
+     * @return {@code true} im Abschnitt ruhend
+     */
     boolean idle() {
         return stage == IDLE;
     }
 
+    /** Bringt die Hüllkurve sofort in Ruhe mit Pegel 0. */
     void reset() {
         stage = IDLE;
         value = 0;
