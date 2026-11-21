@@ -76,10 +76,24 @@ final class CargoFurniture {
 
     private final List<Prop> props;
 
+    /**
+     * Übernimmt die Liste der animierten Elemente aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     CargoFurniture(RoomCanvas canvas) {
         props = canvas.props();
     }
 
+    /**
+     * Malt einen Waffenständer mit einer Reihe Waffen und meldet seine Blinkleiste; zieht je Waffe
+     * ihre Länge.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int weaponRack(Painter p, int x, Random r) {
         p.box(x, FLOOR - 44, 42, 44, new int[] {Pal.STEEL_0, Pal.STEEL_1, Pal.STEEL_3});
         for (int k = 0; k < RACK_WEAPON_COUNT; k++) {
@@ -93,6 +107,15 @@ final class CargoFurniture {
         return WEAPON_RACK_WIDTH_PX;
     }
 
+    /**
+     * Malt Kistenstapel nebeneinander; zieht zuerst die Zahl der Stapel, dann je Stapel Kantenlänge
+     * und Höhe und je Kiste, ob sie rostbraun oder grün ist.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int crates(Painter p, int x, Random r) {
         int n = 1 + r.nextInt(MAX_CRATE_STACKS);
         int cx = x;
@@ -114,6 +137,15 @@ final class CargoFurniture {
         return cx - x;
     }
 
+    /**
+     * Malt Fässer nebeneinander; zieht zuerst ihre Zahl, dann je Fass, ob es rot ist, und nur
+     * sonst, ob es blau oder olivgrün ist.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int barrels(Painter p, int x, Random r) {
         int n = 1 + r.nextInt(MAX_BARRELS);
         for (int i = 0; i < n; i++) {
@@ -133,6 +165,13 @@ final class CargoFurniture {
         return n * BARREL_PITCH_PX;
     }
 
+    /**
+     * Malt ein Gestell mit Torpedos übereinander; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int torpedoRack(Painter p, int x) {
         int w = 70;
         for (int k = 0; k < TORPEDO_ROWS; k++) {
