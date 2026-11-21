@@ -1334,7 +1334,7 @@ public final class GameRun {
     }
 
     /**
-     * Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. Leitet weiter an {@link
+     * Beendet nachströmende Schwärme, etwa wenn ein Boss fällt. Leitet weiter an {@link
      * HordeSpawner#cancel()}.
      */
     void cancelHordes() {
