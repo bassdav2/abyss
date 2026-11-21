@@ -76,30 +76,26 @@ public final class IconArt {
         };
     }
 
-    private static int[] r(int c) {
-        return Pal.ramp(c);
-    }
-
     private static Sprite paintItem(Item item) {
         var p = SPEC.canvas();
         switch (item) {
             case SERVO -> {
-                gear(p, 8, 8, 5.5, r(Pal.RUST_4));
+                IconMotifs.gear(p, 8, 8, 5.5, IconMotifs.r(Pal.RUST_4));
                 p.ellipse(8, 8, 2, 2, Pal.INK);
             }
-            case PLATING -> shield(p, r(Pal.STEEL_5), Pal.STEEL_7);
+            case PLATING -> IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_5), Pal.STEEL_7);
             case CAPACITOR -> {
-                p.box(4, 3, 8, 11, r(Pal.TEAL_3));
+                p.box(4, 3, 8, 11, IconMotifs.r(Pal.TEAL_3));
                 p.rect(6, 1, 4, 2, Pal.STEEL_5);
-                bolt(p, 8, 5, Pal.TEAL_6);
+                IconMotifs.bolt(p, 8, 5, Pal.TEAL_6);
             }
-            case MEDICAL -> cross(p, Pal.RED_3, Pal.RED_5);
+            case MEDICAL -> IconMotifs.cross(p, Pal.RED_3, Pal.RED_5);
             case COOLANT -> {
-                p.box(3, 3, 10, 10, r(0xFF3A7ABF));
-                snowflake(p, 8, 8, Pal.TEAL_6);
+                p.box(3, 3, 10, 10, IconMotifs.r(0xFF3A7ABF));
+                IconMotifs.snowflake(p, 8, 8, Pal.TEAL_6);
             }
             case RECOVERY -> {
-                p.sphere(8, 8, 5.5, 5.5, r(Pal.GREEN_3));
+                p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.GREEN_3));
                 p.rect(7, 5, 2, 6, Pal.BONE);
                 p.rect(5, 7, 6, 2, Pal.BONE);
             }
@@ -146,15 +142,15 @@ public final class IconArt {
                 p.thick(10, 10, 14, 14, 2, Pal.RUST_3);
             }
             case BALLAST -> {
-                p.box(3, 6, 10, 8, r(Pal.STEEL_3));
+                p.box(3, 6, 10, 8, IconMotifs.r(Pal.STEEL_3));
                 p.rect(6, 3, 4, 3, Pal.STEEL_4);
                 p.rect(5, 9, 6, 2, Pal.STEEL_1);
             }
-            case IGNITER -> flame(p, 8, 13, 1);
+            case IGNITER -> IconMotifs.flame(p, 8, 13, 1);
             case CRYO_COIL -> {
                 for (int i = 0; i < 4; i++)
                     p.thick(3, 3 + i * 3, 13, 4 + i * 3, 1.5, i % 2 == 0 ? Pal.TEAL_4 : Pal.TEAL_5);
-                snowflake(p, 8, 8, Pal.WHITE);
+                IconMotifs.snowflake(p, 8, 8, Pal.WHITE);
             }
             case TOOLBELT -> {
                 p.rect(1, 7, 14, 3, Pal.RUST_2);
@@ -163,7 +159,7 @@ public final class IconArt {
                 p.rect(7, 7, 2, 3, Pal.RUST_6);
             }
             case SPIKES -> {
-                shield(p, r(Pal.STEEL_3), Pal.STEEL_5);
+                IconMotifs.shield(p, IconMotifs.r(Pal.STEEL_3), Pal.STEEL_5);
                 for (int i = 0; i < 4; i++) p.px(3 + i * 3, 1, Pal.STEEL_7);
                 p.px(1, 6, Pal.STEEL_7);
                 p.px(14, 6, Pal.STEEL_7);
@@ -171,11 +167,11 @@ public final class IconArt {
             case ARC_COIL -> {
                 for (int i = 0; i < 5; i++) p.rect(5, 3 + i * 2, 6, 1, Pal.RUST_4);
                 p.rect(7, 2, 2, 11, Pal.STEEL_3);
-                bolt(p, 11, 2, Pal.TEAL_6);
+                IconMotifs.bolt(p, 11, 2, Pal.TEAL_6);
             }
             case JETPACK -> {
-                p.box(4, 3, 4, 10, r(Pal.STEEL_4));
-                p.box(9, 3, 4, 10, r(Pal.STEEL_4));
+                p.box(4, 3, 4, 10, IconMotifs.r(Pal.STEEL_4));
+                p.box(9, 3, 4, 10, IconMotifs.r(Pal.STEEL_4));
                 p.light(5, 14, Pal.RUST_6);
                 p.light(11, 14, Pal.RUST_6);
                 p.light(6, 15, Pal.RUST_5);
@@ -183,12 +179,12 @@ public final class IconArt {
             }
             case ADRENALINE -> {
                 p.rect(7, 1, 2, 4, Pal.STEEL_5);
-                p.box(5, 5, 6, 8, r(Pal.RED_2));
+                p.box(5, 5, 6, 8, IconMotifs.r(Pal.RED_2));
                 p.lightRect(6, 7, 4, 4, Pal.RED_4);
                 p.rect(7, 13, 2, 2, Pal.STEEL_6);
             }
             case AMBUSH -> {
-                p.sphere(8, 8, 6, 6, r(Pal.STEEL_2));
+                p.sphere(8, 8, 6, 6, IconMotifs.r(Pal.STEEL_2));
                 p.rect(3, 7, 10, 2, Pal.INK);
                 p.light(10, 7, Pal.RED_4);
                 p.light(11, 7, Pal.RED_4);
@@ -196,7 +192,7 @@ public final class IconArt {
             case AFTERBURNER -> {
                 for (int i = 0; i < 3; i++)
                     p.thick(2 + i, 4 + i * 3, 9, 4 + i * 3, 1.5, Pal.RUST_4);
-                flame(p, 12, 12, .7);
+                IconMotifs.flame(p, 12, 12, .7);
             }
             case DASH_BLADE -> {
                 p.poly(new double[] {2, 14, 10}, new double[] {12, 4, 12}, Pal.STEEL_6);
@@ -216,7 +212,7 @@ public final class IconArt {
                 }
             }
             case CHAIN_REACTION -> {
-                p.sphere(8, 9, 5, 5, r(Pal.STEEL_2));
+                p.sphere(8, 9, 5, 5, IconMotifs.r(Pal.STEEL_2));
                 p.light(8, 3, Pal.RUST_6);
                 p.light(9, 2, Pal.WHITE);
                 p.light(6, 9, Pal.RUST_5);
@@ -242,7 +238,7 @@ public final class IconArt {
             }
             case LANTERN -> {
                 p.rect(7, 1, 2, 2, Pal.STEEL_4);
-                p.box(5, 3, 6, 10, r(Pal.RUST_3));
+                p.box(5, 3, 6, 10, IconMotifs.r(Pal.RUST_3));
                 p.lightRect(6, 5, 4, 6, Pal.RUST_7);
             }
             case DEPTH_RUSH -> {
@@ -251,7 +247,7 @@ public final class IconArt {
                 p.light(8, 13, Pal.TEAL_6);
             }
             case SHIELD_CELL -> {
-                shield(p, r(Pal.TEAL_2), Pal.TEAL_4);
+                IconMotifs.shield(p, IconMotifs.r(Pal.TEAL_2), Pal.TEAL_4);
                 p.lightRect(7, 5, 2, 6, Pal.TEAL_6);
             }
             case HOMING -> {
@@ -271,7 +267,7 @@ public final class IconArt {
                 p.poly(new double[] {8, 10, 8, 6}, new double[] {8, 8, 14, 8}, Pal.STEEL_4);
             }
             case SECOND_HEART -> {
-                heart(p, Pal.RUST_5, Pal.RUST_7);
+                IconMotifs.heart(p, Pal.RUST_5, Pal.RUST_7);
                 p.light(6, 6, Pal.WHITE);
             }
             case PHASE_CORE -> {
@@ -301,7 +297,7 @@ public final class IconArt {
                 p.light(8, 5, Pal.TEAL_5);
             }
             case GLASS_HULL -> {
-                heart(p, Pal.TEAL_2, Pal.TEAL_5);
+                IconMotifs.heart(p, Pal.TEAL_2, Pal.TEAL_5);
                 p.line(5, 4, 10, 11, Pal.WHITE);
             }
             case GREED -> {
@@ -358,10 +354,10 @@ public final class IconArt {
                 }
             }
             case TESLA_FIELD -> {
-                p.box(5, 8, 6, 7, r(Pal.STEEL_4));
+                p.box(5, 8, 6, 7, IconMotifs.r(Pal.STEEL_4));
                 p.rect(7, 3, 2, 5, Pal.RUST_4);
                 p.ellipse(8, 3, 2.5, 2.5, Pal.TEAL_3);
-                bolt(p, 3, 1, Pal.TEAL_6);
+                IconMotifs.bolt(p, 3, 1, Pal.TEAL_6);
                 p.light(13, 4, Pal.TEAL_6);
             }
             case MULTISHOT -> {
@@ -375,22 +371,22 @@ public final class IconArt {
                 }
             }
             case OVERCHARGE -> {
-                p.sphere(8, 8, 5.5, 5.5, r(Pal.VIOLET_3));
+                p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.VIOLET_3));
                 p.ellipse(8, 8, 3, 3, Pal.VIOLET_5);
-                bolt(p, 5, 3, Pal.WHITE);
+                IconMotifs.bolt(p, 5, 3, Pal.WHITE);
                 p.light(8, 8, Pal.WHITE);
             }
             case NOVA -> {
                 p.ellipse(8, 8, 7, 7, Pal.RUST_3);
                 p.ellipse(8, 8, 5.5, 5.5, Pal.INK);
-                p.sphere(8, 8, 3.5, 3.5, r(Pal.RUST_5));
+                p.sphere(8, 8, 3.5, 3.5, IconMotifs.r(Pal.RUST_5));
                 p.light(8, 8, Pal.WHITE);
                 p.light(7, 7, Pal.RUST_7);
             }
             case LIMIT_BREAK -> {
-                p.box(3, 4, 10, 9, r(Pal.STEEL_3));
+                p.box(3, 4, 10, 9, IconMotifs.r(Pal.STEEL_3));
                 p.thick(4, 13, 12, 3, 2, Pal.RUST_6);
-                bolt(p, 9, 2, Pal.WHITE);
+                IconMotifs.bolt(p, 9, 2, Pal.WHITE);
                 p.light(12, 3, Pal.RUST_7);
                 p.light(4, 13, Pal.RUST_7);
             }
@@ -425,11 +421,11 @@ public final class IconArt {
             case THUNDERHEAD -> {
                 p.ellipse(8, 6, 4.5, 2.5, Pal.STEEL_4);
                 p.ellipse(6, 5, 2.5, 2, Pal.STEEL_5);
-                bolt(p, 6, 7, Pal.TEAL_6);
+                IconMotifs.bolt(p, 6, 7, Pal.TEAL_6);
                 p.light(9, 12, Pal.WHITE);
             }
             case SUPERNOVA -> {
-                p.sphere(8, 8, 4, 4, r(Pal.RUST_5));
+                p.sphere(8, 8, 4, 4, IconMotifs.r(Pal.RUST_5));
                 for (int k = 0; k < 8; k++) {
                     double a = k * Math.PI / 4;
                     p.light(
@@ -458,11 +454,11 @@ public final class IconArt {
                 p.light(9, 7, Pal.RED_5);
             }
             case BASTION -> {
-                shield(p, r(Pal.TEAL_3), Pal.TEAL_6);
+                IconMotifs.shield(p, IconMotifs.r(Pal.TEAL_3), Pal.TEAL_6);
                 p.light(8, 7, Pal.WHITE);
             }
             case INFERNO -> {
-                flame(p, 8, 13, 1.1);
+                IconMotifs.flame(p, 8, 13, 1.1);
                 p.light(8, 8, Pal.WHITE);
             }
             case ABSOLUTE_ZERO -> {
@@ -479,7 +475,7 @@ public final class IconArt {
                 p.light(8, 8, Pal.WHITE);
             }
             case BLOOD_PACT -> {
-                cross(p, Pal.RED_2, Pal.RED_5);
+                IconMotifs.cross(p, Pal.RED_2, Pal.RED_5);
                 p.light(8, 8, Pal.RED_5);
             }
             case PHASE_STORM -> {
@@ -526,9 +522,9 @@ public final class IconArt {
                 p.px(15, 8, Pal.STEEL_7);
             }
             case TESLA -> {
-                p.sphere(8, 9, 5, 5, r(Pal.STEEL_3));
+                p.sphere(8, 9, 5, 5, IconMotifs.r(Pal.STEEL_3));
                 p.rect(4, 4, 8, 2, Pal.RUST_4);
-                bolt(p, 12, 2, Pal.TEAL_6);
+                IconMotifs.bolt(p, 12, 2, Pal.TEAL_6);
             }
             case GRAPPLE -> {
                 p.thick(2, 14, 11, 5, 1.5, Pal.STEEL_4);
@@ -539,13 +535,13 @@ public final class IconArt {
             }
             case DRILL -> {
                 p.thick(2, 14, 7, 9, 2.5, Pal.RED_2);
-                p.box(6, 6, 4, 4, r(Pal.RUST_4));
+                p.box(6, 6, 4, 4, IconMotifs.r(Pal.RUST_4));
                 p.poly(new double[] {9, 15, 11}, new double[] {5, 1, 11}, Pal.STEEL_6);
                 p.line(10, 6, 13, 3, Pal.STEEL_7);
                 p.line(10, 8, 14, 4, Pal.STEEL_4);
             }
             case PLASMA -> {
-                p.box(2, 7, 9, 4, r(Pal.STEEL_4));
+                p.box(2, 7, 9, 4, IconMotifs.r(Pal.STEEL_4));
                 p.rect(4, 11, 2, 3, Pal.RUST_2);
                 p.ellipse(12.5, 8.5, 2.5, 2.5, Pal.TEAL_3);
                 p.light(12, 8, Pal.TEAL_6);
@@ -571,11 +567,11 @@ public final class IconArt {
                 p.light(8, 8, Pal.TEAL_6);
             }
             case ARC -> {
-                bolt(p, 8, 1, Pal.TEAL_6);
-                bolt(p, 4, 4, Pal.TEAL_4);
+                IconMotifs.bolt(p, 8, 1, Pal.TEAL_6);
+                IconMotifs.bolt(p, 4, 4, Pal.TEAL_4);
             }
             case AEGIS -> {
-                shield(p, r(Pal.TEAL_3), Pal.TEAL_5);
+                IconMotifs.shield(p, IconMotifs.r(Pal.TEAL_3), Pal.TEAL_5);
                 p.light(8, 7, Pal.WHITE);
             }
             case TORPEDO -> {
@@ -596,12 +592,12 @@ public final class IconArt {
                 p.rect(1, 7, 3, 3, Pal.STEEL_5);
             }
             case CRYO -> {
-                p.sphere(8, 9, 5, 5, r(0xFF4A8ACF));
+                p.sphere(8, 9, 5, 5, IconMotifs.r(0xFF4A8ACF));
                 p.rect(7, 2, 2, 3, Pal.STEEL_5);
-                snowflake(p, 8, 9, Pal.WHITE);
+                IconMotifs.snowflake(p, 8, 9, Pal.WHITE);
             }
             case DRONE -> {
-                p.sphere(8, 9, 4.5, 4, r(Pal.STEEL_5));
+                p.sphere(8, 9, 4.5, 4, IconMotifs.r(Pal.STEEL_5));
                 p.rect(2, 3, 12, 1, Pal.STEEL_6);
                 p.rect(7, 4, 2, 2, Pal.STEEL_3);
                 p.light(10, 9, Pal.TEAL_5);
@@ -621,7 +617,7 @@ public final class IconArt {
         var p = SPEC.canvas();
         switch (name) {
             case "scrap" -> {
-                gear(p, 8, 8, 5, r(Pal.RUST_4));
+                IconMotifs.gear(p, 8, 8, 5, IconMotifs.r(Pal.RUST_4));
                 p.ellipse(8, 8, 1.5, 1.5, Pal.INK);
             }
             case "core" -> {
@@ -630,34 +626,34 @@ public final class IconArt {
                 p.light(8, 7, Pal.WHITE);
             }
             case "kit" -> {
-                p.box(3, 4, 10, 9, r(Pal.RED_2));
+                p.box(3, 4, 10, 9, IconMotifs.r(Pal.RED_2));
                 p.rect(6, 2, 4, 2, Pal.STEEL_4);
                 p.rect(7, 6, 2, 5, Pal.BONE);
                 p.rect(5, 7, 6, 2, Pal.BONE);
             }
-            case "heart" -> heart(p, Pal.RED_3, Pal.RED_5);
-            case "energy" -> bolt(p, 8, 2, Pal.TEAL_5);
+            case "heart" -> IconMotifs.heart(p, Pal.RED_3, Pal.RED_5);
+            case "energy" -> IconMotifs.bolt(p, 8, 2, Pal.TEAL_5);
             case "dash" -> {
                 for (int i = 0; i < 3; i++)
                     p.thick(2 + i * 2, 5 + i * 3, 10 + i, 5 + i * 3, 1.5, Pal.STEEL_6);
                 p.poly(new double[] {10, 15, 10}, new double[] {3, 8, 13}, Pal.TEAL_4);
             }
             case "lock" -> {
-                p.box(3, 7, 10, 8, r(Pal.STEEL_4));
+                p.box(3, 7, 10, 8, IconMotifs.r(Pal.STEEL_4));
                 p.thick(5, 7, 5, 3, 2, Pal.STEEL_5);
                 p.thick(11, 7, 11, 3, 2, Pal.STEEL_5);
                 p.thick(5, 3, 11, 3, 2, Pal.STEEL_5);
                 p.rect(7, 10, 2, 3, Pal.INK);
             }
             case "skull" -> {
-                p.sphere(8, 7, 5.5, 5, r(Pal.BONE));
+                p.sphere(8, 7, 5.5, 5, IconMotifs.r(Pal.BONE));
                 p.rect(5, 11, 6, 3, Pal.PAPER);
                 p.rect(5, 6, 2, 2, Pal.INK);
                 p.rect(9, 6, 2, 2, Pal.INK);
             }
             case "chest", "combat" -> {
-                p.box(2, 6, 12, 8, r(Pal.RUST_3));
-                p.box(2, 3, 12, 4, r(Pal.RUST_4));
+                p.box(2, 6, 12, 8, IconMotifs.r(Pal.RUST_3));
+                p.box(2, 3, 12, 4, IconMotifs.r(Pal.RUST_4));
                 p.rect(7, 6, 2, 3, Pal.RUST_6);
             }
             case "elite" -> {
@@ -668,13 +664,13 @@ public final class IconArt {
                 p.light(8, 5, Pal.RED_4);
             }
             case "boss" -> {
-                p.sphere(8, 8, 6, 6, r(Pal.RED_2));
+                p.sphere(8, 8, 6, 6, IconMotifs.r(Pal.RED_2));
                 p.light(6, 7, Pal.RUST_7);
                 p.light(10, 7, Pal.RUST_7);
                 p.rect(5, 11, 6, 1, Pal.INK);
             }
             case "shop" -> {
-                gear(p, 8, 8, 5, r(Pal.RUST_5));
+                IconMotifs.gear(p, 8, 8, 5, IconMotifs.r(Pal.RUST_5));
                 p.rect(7, 4, 2, 8, Pal.INK);
             }
             case "shrine" -> {
@@ -688,79 +684,12 @@ public final class IconArt {
                 p.thick(3, 4, 12, 13, 2, Pal.RUST_4);
             }
             case "cache" -> {
-                p.box(3, 4, 10, 10, r(Pal.GREEN_2));
+                p.box(3, 4, 10, 10, IconMotifs.r(Pal.GREEN_2));
                 p.rect(7, 6, 2, 6, Pal.BONE);
                 p.rect(5, 8, 6, 2, Pal.BONE);
             }
             default -> p.rect(4, 4, 8, 8, Pal.STEEL_4);
         }
         return SPEC.finish(p);
-    }
-
-    private static void gear(Painter p, double cx, double cy, double radius, int[] ramp) {
-        for (int k = 0; k < 8; k++) {
-            double a = k * Math.PI / 4;
-            p.thick(
-                    cx,
-                    cy,
-                    cx + Math.cos(a) * (radius + 1.5),
-                    cy + Math.sin(a) * (radius + 1.5),
-                    2.2,
-                    ramp[1]);
-        }
-        p.sphere(cx, cy, radius, radius, ramp);
-    }
-
-    private static void shield(Painter p, int[] ramp, int light) {
-        p.poly(new double[] {2, 14, 14, 8, 2}, new double[] {2, 2, 8, 15, 8}, ramp[1]);
-        p.poly(new double[] {3, 8, 8, 3}, new double[] {3, 3, 13, 8}, ramp[2]);
-        p.line(8, 3, 8, 13, light);
-    }
-
-    private static void cross(Painter p, int base, int light) {
-        p.rect(6, 2, 4, 12, base);
-        p.rect(2, 6, 12, 4, base);
-        p.rect(6, 2, 1, 12, light);
-        p.rect(2, 6, 12, 1, light);
-    }
-
-    private static void heart(Painter p, int base, int light) {
-        p.ellipse(5, 6, 3.2, 3.2, base);
-        p.ellipse(11, 6, 3.2, 3.2, base);
-        p.poly(new double[] {2, 14, 8}, new double[] {7, 7, 14}, base);
-        p.px(4, 4, light);
-        p.px(5, 4, light);
-    }
-
-    private static void bolt(Painter p, int x, int y, int color) {
-        int[][] pts = {
-            {0, 0}, {-1, 1}, {-2, 2}, {-3, 3}, {-1, 3}, {0, 3}, {-1, 4}, {-2, 5}, {-3, 6}, {-4, 7}
-        };
-        for (int[] pt : pts) {
-            p.light(x + pt[0], y + pt[1], color);
-            p.light(x + pt[0] + 1, y + pt[1], Pal.mix(color, Pal.WHITE, .4));
-        }
-    }
-
-    private static void snowflake(Painter p, int cx, int cy, int color) {
-        for (int k = -3; k <= 3; k++) {
-            p.px(cx + k, cy, color);
-            p.px(cx, cy + k, color);
-            if (Math.abs(k) <= 2) {
-                p.px(cx + k, cy + k, color);
-                p.px(cx + k, cy - k, color);
-            }
-        }
-    }
-
-    private static void flame(Painter p, int cx, int bottom, double scale) {
-        p.poly(
-                new double[] {cx - 5 * scale, cx, cx + 5 * scale},
-                new double[] {bottom, bottom - 12 * scale, bottom},
-                Pal.RUST_4);
-        for (int y = 0; y < 8 * scale; y++)
-            p.light(cx, bottom - 2 - y, y < 4 ? Pal.RUST_7 : Pal.RUST_6);
-        p.light(cx - 1, bottom - 3, Pal.RUST_6);
-        p.light(cx + 1, bottom - 3, Pal.RUST_6);
     }
 }
