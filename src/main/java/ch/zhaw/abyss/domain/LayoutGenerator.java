@@ -12,10 +12,10 @@ import java.util.Random;
  */
 final class LayoutGenerator {
     /** Höhe der unteren Stege in Welteinheiten. */
-    private static final double LOW = 470;
+    static final double LOW = 470;
 
     /** Höhe der hohen Stege in Welteinheiten. */
-    private static final double HIGH = 335;
+    static final double HIGH = 335;
 
     /** Höhe der obersten Stege des Oberdecks in Welteinheiten. */
     private static final double SKY = 215;
@@ -253,23 +253,8 @@ final class LayoutGenerator {
      * @param span Breite des Abschnitts in Welteinheiten
      */
     private static void addTemplate(List<Platform> out, int template, double x, double span) {
-        switch (template) {
-            case 1 -> out.add(new Platform(x + span * .35, LOW, span * .3));
-            case 2 -> {
-                out.add(new Platform(x + span * .15, LOW, span * .2));
-                out.add(new Platform(x + span * .62, LOW, span * .2));
-            }
-            case 3 -> {
-                out.add(new Platform(x + span * .22, LOW, span * .22));
-                out.add(new Platform(x + span * .5, HIGH, span * .2));
-            }
-            case 4 -> {
-                out.add(new Platform(x + span * .1, LOW, span * .17));
-                out.add(new Platform(x + span * .4, HIGH + 25, span * .2));
-                out.add(new Platform(x + span * .72, LOW, span * .17));
-            }
-            default -> {}
-        }
+        for (var ledge : PlatformTemplate.of(template).ledges())
+            out.add(new Platform(x + span * ledge.xShare(), ledge.y(), span * ledge.widthShare()));
     }
 
     /** Nur statische Schritte; kein Exemplar. */
