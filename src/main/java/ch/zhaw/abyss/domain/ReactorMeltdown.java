@@ -31,17 +31,24 @@ final class ReactorMeltdown implements BossAttack {
     /** Betäubung des Kerns in Sekunden, nachdem der Notschalter ihn gekühlt hat ({@value}). */
     private static final double COOLED_STUN_SECONDS = 4.5;
 
+    /** Ausholzeit in Sekunden: die lange Vorwarnung, in der der Notschalter wirkt. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return ReactorBrain.MELTDOWN_TIME;
     }
 
+    /** Kreis um den Kern, so gross wie der Raum breit ist. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
                 Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), run.layout().width(), 0);
     }
 
+    /**
+     * Ruht wie jedes Muster und meldet die Kernschmelze genau einmal: im ersten Schritt des
+     * Ausholens, nicht schon bei der Wahl. Das Fenster von anderthalb Schrittweiten trifft nur
+     * diesen Schritt.
+     */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         brain.idle(enemy, run, seconds);
@@ -50,11 +57,16 @@ final class ReactorMeltdown implements BossAttack {
                     new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "MELTDOWN"));
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Meldet den Stoss (negativer Radius im Ereignis = feindlich), trifft die Figur ohne
+     * Ortsprüfung und schickt danach Druckwellen nach beiden Seiten; verbraucht zwei Kennungen.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.emit(
@@ -64,16 +76,19 @@ final class ReactorMeltdown implements BossAttack {
         run.shockwaves(enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
     /**
-     * Kühlt eine laufende Kernschmelze über den Notschalter: der Kern bricht ein und bleibt lange
-     * ungepanzert.
+     * Kühlt eine laufende Kernschmelze über den Notschalter: Der erste lebende Reaktorkern, der
+     * gerade zur Kernschmelze ausholt, wird betäubt und bleibt so lange ungepanzert. Der Platz der
+     * Kernschmelze in der Rotation gilt als verbraucht: Der Angriffszähler steigt hier von Hand,
+     * weil kein Angriff abgeschlossen wird.
      *
-     * @param run Tauchgang
+     * @param run laufender Tauchgang
      * @return {@code true}, wenn eine Kernschmelze gestoppt wurde
      */
     static boolean cool(GameRun run) {
