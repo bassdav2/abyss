@@ -8,6 +8,8 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class JellyArt {
@@ -103,8 +105,13 @@ final class JellyArt {
 
     private JellyArt() {}
 
-    // --- Leuchtqualle --------------------------------------------------------------------------
-
+    /**
+     * Malt die Leuchtqualle: pulsierende violette Glocke mit leuchtendem Kern über fünf Tentakeln.
+     *
+     * @param p Leinwand 36 x 44 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void jelly(Painter p, Anim anim, int f) {
         double pulse =
                 anim == Anim.IDLE || anim == Anim.MOVE
@@ -162,8 +169,14 @@ final class JellyArt {
             p.light((int) cx + s[0], (int) cy + s[1], charged ? Pal.TEAL_6 : Pal.TEAL_4);
     }
 
-    // --- Prismaqualle: kristalline Glocke mit schillernden Facetten ------------------------------
-
+    /**
+     * Malt die Prismaqualle: pulsierende kristalline Glocke mit schillernden Facetten über vier
+     * Tentakeln.
+     *
+     * @param p Leinwand 30 x 38 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void prism(Painter p, Anim anim, int f) {
         double pulse =
                 anim == Anim.IDLE || anim == Anim.MOVE
@@ -208,6 +221,16 @@ final class JellyArt {
         }
     }
 
+    /**
+     * Malt die Glocke Pixel für Pixel: Farbton je Facette nach dem Winkel zur Mitte, Sättigung zur
+     * Kante hin steigend, Helligkeit zur Mitte hin; die Kante und die geladene Glocke leuchten.
+     *
+     * @param p Leinwand
+     * @param bell Mitte und Halbachsen der Glocke
+     * @param charged ob die Qualle geladen ist (Ausholen oder Angriff); der Farbton wandert dann
+     *     mit dem Bild
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     private static void prismBell(Painter p, Bell bell, boolean charged, int f) {
         double cx = bell.cx(), cy = bell.cy(), rx = bell.rx(), ry = bell.ry();
         for (int y = (int) (cy - ry); y <= cy + PRISM_BELL_BOTTOM_DY; y++)
