@@ -10,6 +10,66 @@ package ch.zhaw.abyss.domain;
  * ThreatRules}.
  */
 final class EnemySpawner {
+    /** Verzögerung bis zum ersten Angriff des ersten Gegners einer Welle, in Sekunden. */
+    private static final double WAVE_FIRST_ATTACK_DELAY_SECONDS = 1.1;
+
+    /** Zusätzliche Verzögerung bis zum ersten Angriff je weiterem Gegner der Welle, in Sekunden. */
+    private static final double WAVE_ATTACK_DELAY_STAGGER_SECONDS = .35;
+
+    /**
+     * Abstand zur Figur in Welteinheiten, an dem geprüft wird, ob die Seite eines Nachrückers noch
+     * im Raum liegt.
+     */
+    private static final int FLANK_PROBE_DISTANCE = 400;
+
+    /** Mindestabstand eines Nachrückers zu den Raumenden in Welteinheiten. */
+    private static final int FLANK_WALL_MARGIN = 150;
+
+    /** Abstand des ersten Nachrückerpaars zur Figur in Welteinheiten. */
+    private static final int FLANK_BASE_DISTANCE = 380;
+
+    /** Zusätzlicher Abstand zur Figur je weiterem Nachrückerpaar in Welteinheiten. */
+    private static final int FLANK_DISTANCE_PER_PAIR = 95;
+
+    /** Abstand eines Pulks zu den Raumwänden in Welteinheiten, zusätzlich zur Wandstärke. */
+    private static final int PACK_WALL_MARGIN = 40;
+
+    /** Geringste Höhe eines fliegenden Pulks über dem Boden in Welteinheiten. */
+    private static final int FLYING_PACK_MIN_ALTITUDE = 190;
+
+    /** Spanne der zufälligen Zusatzhöhe eines fliegenden Pulks in Welteinheiten. */
+    private static final int FLYING_PACK_ALTITUDE_SPREAD = 230;
+
+    /**
+     * Grenze des Zufallszugs für den Ort eines Pulks am Boden: Bei 0 erscheint er irgendwo im Raum,
+     * sonst an einem der beiden Raumenden.
+     */
+    private static final int PACK_ENTRY_ROLL_BOUND = 3;
+
+    /** Mindestabstand eines Pulks zur Figur in Welteinheiten. */
+    private static final int PACK_MIN_PLAYER_DISTANCE = 320;
+
+    /** Breite in Welteinheiten, über die sich die Gegner eines Pulks zufällig verteilen. */
+    private static final int PACK_SPREAD_WIDTH = 90;
+
+    /** Höhe in Welteinheiten, über die sich die Gegner eines fliegenden Pulks verteilen. */
+    private static final int FLYING_PACK_SPREAD_HEIGHT = 70;
+
+    /** Kürzeste Verzögerung bis zum ersten Angriff eines Schwarmgegners, in Sekunden. */
+    private static final double PACK_MIN_ATTACK_DELAY_SECONDS = .2;
+
+    /** Spanne der zufälligen Zusatzverzögerung eines Schwarmgegners, in Sekunden. */
+    private static final double PACK_ATTACK_DELAY_SPREAD_SECONDS = .6;
+
+    /** Mindestabstand eines beschworenen Gegners zu den Raumenden in Welteinheiten. */
+    private static final int SUMMON_WALL_MARGIN = 120;
+
+    /** Faktor auf das Leben eines beschworenen Gegners (1 = unverändert). */
+    private static final double SUMMON_HEALTH_FACTOR = .8;
+
+    /** Verzögerung bis zum ersten Angriff eines beschworenen Gegners, in Sekunden. */
+    private static final double SUMMON_ATTACK_DELAY_SECONDS = .9;
+
     private final GameRun run;
 
     EnemySpawner(GameRun run) {
@@ -36,7 +96,8 @@ final class EnemySpawner {
                             x,
                             y,
                             strength,
-                            1.1 + i * .35);
+                            WAVE_FIRST_ATTACK_DELAY_SECONDS
+                                    + i * WAVE_ATTACK_DELAY_STAGGER_SECONDS);
             run.threats.fortify(enemy);
             run.threats.enlargeColossus(enemy, spawn.kind());
             run.enemies.add(enemy);
@@ -46,10 +107,12 @@ final class EnemySpawner {
 
     private double flankX(int i) {
         int side = i % 2 == 0 ? 1 : -1;
-        if (run.player.x + side * 400 > run.layout().width() - 150
-                || run.player.x + side * 400 < 150) side = -side;
+        if (run.player.x + side * FLANK_PROBE_DISTANCE > run.layout().width() - FLANK_WALL_MARGIN
+                || run.player.x + side * FLANK_PROBE_DISTANCE < FLANK_WALL_MARGIN) side = -side;
         return WorldGeometry.clamp(
-                run.player.x + side * (380 + 95 * (i / 2)), 150, run.layout().width() - 150);
+                run.player.x + side * (FLANK_BASE_DISTANCE + FLANK_DISTANCE_PER_PAIR * (i / 2)),
+                FLANK_WALL_MARGIN,
+                run.layout().width() - FLANK_WALL_MARGIN);
     }
 
     private void announce(RoomPlan.Spawn spawn, double x, double y) {
@@ -67,22 +130,26 @@ final class EnemySpawner {
     /** Ein Pulk Schwarmgegner quillt aus einer Lüftung oder einem Schott. */
     void spawnPack(EnemyKind kind, int count) {
         double width = run.layout().width();
-        double min = RoomLayout.WALL + 40, max = width - RoomLayout.WALL - 40;
+        double min = RoomLayout.WALL + PACK_WALL_MARGIN,
+                max = width - RoomLayout.WALL - PACK_WALL_MARGIN;
         double x, y;
         if (kind.flying()) {
             x = min + run.rng.nextDouble() * (max - min);
-            y = WorldGeometry.FLOOR - 190 - run.rng.nextDouble() * 230;
-        } else if (run.rng.nextInt(3) > 0) {
+            y =
+                    WorldGeometry.FLOOR
+                            - FLYING_PACK_MIN_ALTITUDE
+                            - run.rng.nextDouble() * FLYING_PACK_ALTITUDE_SPREAD;
+        } else if (run.rng.nextInt(PACK_ENTRY_ROLL_BOUND) > 0) {
             x = run.rng.nextBoolean() ? min : max;
             y = WorldGeometry.FLOOR;
         } else {
             x = min + run.rng.nextDouble() * (max - min);
             y = WorldGeometry.FLOOR;
         }
-        if (Math.abs(x - run.player.x) < 320) {
+        if (Math.abs(x - run.player.x) < PACK_MIN_PLAYER_DISTANCE) {
             double away = x < run.player.x ? -1 : 1;
-            x = run.player.x + away * 320;
-            if (x < min || x > max) x = run.player.x - away * 320;
+            x = run.player.x + away * PACK_MIN_PLAYER_DISTANCE;
+            if (x < min || x > max) x = run.player.x - away * PACK_MIN_PLAYER_DISTANCE;
         }
         x = WorldGeometry.clamp(x, min, max);
         run.emit(new GameEvent(GameEvent.Type.SPAWN, x, y, kind.ordinal(), "vent"));
@@ -90,8 +157,9 @@ final class EnemySpawner {
     }
 
     private void spawnPackMember(EnemyKind kind, double x, double y, double min, double max) {
-        double ex = WorldGeometry.clamp(x + (run.rng.nextDouble() - .5) * 90, min, max);
-        double ey = kind.flying() ? y + (run.rng.nextDouble() - .5) * 70 : y;
+        double ex =
+                WorldGeometry.clamp(x + (run.rng.nextDouble() - .5) * PACK_SPREAD_WIDTH, min, max);
+        double ey = kind.flying() ? y + (run.rng.nextDouble() - .5) * FLYING_PACK_SPREAD_HEIGHT : y;
         var enemy =
                 Enemy.create(
                         run.nextId(),
@@ -100,7 +168,8 @@ final class EnemySpawner {
                         ex,
                         ey,
                         run.scaling.swarmHealth(),
-                        .2 + run.rng.nextDouble() * .6);
+                        PACK_MIN_ATTACK_DELAY_SECONDS
+                                + run.rng.nextDouble() * PACK_ATTACK_DELAY_SPREAD_SECONDS);
         run.threats.fortify(enemy);
         run.enemies.add(enemy);
     }
@@ -120,10 +189,12 @@ final class EnemySpawner {
                         run.nextId(),
                         kind,
                         Affix.NONE,
-                        WorldGeometry.clamp(x, 120, run.layout().width() - 120),
+                        WorldGeometry.clamp(
+                                x, SUMMON_WALL_MARGIN, run.layout().width() - SUMMON_WALL_MARGIN),
                         y,
-                        (kind.swarm() ? run.scaling.swarmHealth() : run.enemyHealth()) * .8,
-                        .9);
+                        (kind.swarm() ? run.scaling.swarmHealth() : run.enemyHealth())
+                                * SUMMON_HEALTH_FACTOR,
+                        SUMMON_ATTACK_DELAY_SECONDS);
         run.threats.fortify(enemy);
         enemy.parentId = parent.id;
         run.enemies.add(enemy);
