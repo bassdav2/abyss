@@ -57,11 +57,13 @@ final class CaptainRings implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 2.0;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis um die Ringmitte. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -72,18 +74,25 @@ final class CaptainRings implements BossAttack {
                 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
-    /** Sonarringe: Geschossringe mit einer Lücke, unterschiedlich schnell. */
+    /**
+     * Feuert alle Ringe auf einmal und meldet {@code SHOT}: je Ring ein Geschoss je Platz, ausser
+     * in der Lücke aus drei Plätzen, jeder weitere Ring schneller und um einen halben Platz
+     * verdreht. Zieht je Ring einen Zufallswert für die Lage der Lücke und verbraucht je Geschoss
+     * eine Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         int count = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_BOLT_COUNT : BOLT_COUNT;
         int rings = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_RING_COUNT : RING_COUNT;
         double y = enemy.y - enemy.height * RING_HEIGHT_SHARE;
         for (int ring = 0; ring < rings; ring++) {
+            // Bitgenau (V1): ein Zug je Ring, vor dessen Geschossen.
             int gap = run.rng.nextInt(count);
             for (int i = 0; i < count; i++) {
                 int distance = Math.floorMod(i - gap, count);
@@ -106,6 +115,7 @@ final class CaptainRings implements BossAttack {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, y));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
