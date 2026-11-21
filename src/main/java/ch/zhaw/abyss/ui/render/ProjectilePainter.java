@@ -106,6 +106,11 @@ final class ProjectilePainter {
     private final ActorPainter actors;
     private final ProjectileLook look;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     * @param fx Effekte des Renderers; liefert den Zufallsstrom und nimmt Staub und Blasen auf
+     * @param actors Figurenzeichner; liefert das Bild der Figur für die Nachbilder
+     */
     ProjectilePainter(WorldCanvas canvas, Effects fx, ActorPainter actors) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
@@ -114,6 +119,17 @@ final class ProjectilePainter {
         this.look = new ProjectileLook(canvas);
     }
 
+    /**
+     * Zeichnet ein Geschoss nach seiner Art, ohne Sichtbarkeitsprüfung.
+     *
+     * <p>Zieht Zufall aus {@code Effects.random}: ARC zwei Züge je Funkenast, SHOCKWAVE und TORPEDO
+     * je einen Zug je Bild und bei Erfolg die Züge von {@link Effects#burst}. Die übrigen Arten
+     * zeichnet {@link ProjectileLook} ohne Zufall.
+     *
+     * @param q Geschoss mit Lage und Tempo in Welteinheiten
+     * @param run Tauchgang; gebraucht für das Figurenbild der Nachbilder
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void draw(Projectile q, GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         int x = toPixels(q.x()) - camX, y = toPixels(q.y()) + camY;
@@ -138,6 +154,13 @@ final class ProjectilePainter {
         }
     }
 
+    /**
+     * Blitzbogen: {@value #ARC_SPARK_COUNT} Funkenäste mit je zwei Zügen aus {@code Effects.random}
+     * für ihr Ende, dazu weisser Kern und Leuchten.
+     *
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     private void drawArc(int x, int y) {
         var r = fx.random();
         for (int k = 0; k < ARC_SPARK_COUNT; k++) {
@@ -150,6 +173,16 @@ final class ProjectilePainter {
         emissive.glow(x, y, ARC_GLOW_RADIUS_PX, Pal.TEAL_5, ARC_GLOW_INTENSITY);
     }
 
+    /**
+     * Druckwelle: Spalten, die zur Laufrichtung hin abfallen; wirbelt mit einem Zug je Bild Staub
+     * auf.
+     *
+     * @param q Druckwelle
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param right läuft nach rechts
+     * @param camY senkrechter Kameraversatz in Pixeln
+     */
     private void drawShockwave(Projectile q, int x, int y, boolean right, int camY) {
         int color = q.friendly() ? Pal.TEAL_5 : Pal.RUST_5;
         // Druckwellen in Sprunghöhe laufen über dem Boden.
@@ -177,6 +210,14 @@ final class ProjectilePainter {
                     Pal.STEEL_6);
     }
 
+    /**
+     * Torpedo in Flugrichtung gedreht; stösst mit einem Zug je Bild Blasen aus.
+     *
+     * @param q Torpedo
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param right fliegt nach rechts
+     */
     private void drawTorpedo(Projectile q, int x, int y, boolean right) {
         var sprite = PropArt.small("torpedo");
         double angle = Math.atan2(q.vy(), q.vx());
@@ -194,6 +235,14 @@ final class ProjectilePainter {
                     Pal.TEAL_6);
     }
 
+    /**
+     * Nachbild der Figur, das über seine Grundlebenszeit verblasst.
+     *
+     * @param q Nachbild; sein Alter in Sekunden bestimmt die Deckkraft
+     * @param run Tauchgang mit der Figur
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     private void drawAfterimage(Projectile q, GameRun run, int x, int y) {
         var sprite = actors.playerSprite(run);
         double a = Math.max(0, 1 - q.age() / AFTERIMAGE_LIFETIME_SECONDS);
