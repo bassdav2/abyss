@@ -6,10 +6,12 @@ import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.application.Career;
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet den Bildschirm Talente mit Reitern, Rangleiste und der gewählten Seite: einem Skill-Baum
@@ -49,6 +51,19 @@ final class CareerScreen {
                 "RANG " + career.rank() + " · " + career.points(SkillTree.DEPTH) + " PUNKTE FREI",
                 Tone.VIOLET);
         var f = g.frame();
+        tabs(g, profile, trees, f);
+        g.prefer("ctab." + careerTab);
+        foot(g);
+        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) nav.title();
+        rankBar(g, career, f);
+        if (careerTab == trees.length) {
+            masteryPage.draw(g, career);
+            return;
+        }
+        treePage.draw(g, profile, trees[careerTab]);
+    }
+
+    private void tabs(Gui g, Profile profile, SkillTree[] trees, Frame f) {
         int tabW = 98, gap = 6;
         int left = CX - ((trees.length + 1) * tabW + trees.length * gap) / 2;
         for (int i = 0; i <= trees.length; i++) {
@@ -73,9 +88,9 @@ final class CareerScreen {
         }
         g.text(left, 94, "KONTO", Gui.DIM);
         g.text(left + 3 * (tabW + gap), 94, "KLASSEN", Gui.DIM);
-        g.prefer("ctab." + careerTab);
-        foot(g);
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) nav.title();
+    }
+
+    private static void rankBar(Gui g, Career career, Frame f) {
         // Rangleiste in der Fusszeile
         int barX = 420, barW = 320;
         g.big(barX - 120, FOOT + 12, "RANG " + career.rank(), Pal.VIOLET_5, 2);
@@ -87,10 +102,5 @@ final class CareerScreen {
                 8,
                 Pal.VIOLET_4);
         g.right(W - 16, FOOT + 17, career.xp() + " EP", Pal.VIOLET_5);
-        if (careerTab == trees.length) {
-            masteryPage.draw(g, career);
-            return;
-        }
-        treePage.draw(g, profile, trees[careerTab]);
     }
 }
