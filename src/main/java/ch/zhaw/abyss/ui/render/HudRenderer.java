@@ -2,7 +2,6 @@ package ch.zhaw.abyss.ui.render;
 
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
-import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomPlan;
@@ -28,6 +27,7 @@ public final class HudRenderer {
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
+    private final TutorialHints hints;
     private final UpgradeGrid upgrades;
     private final LoadoutPanel loadout;
     private final StatusLine status;
@@ -42,6 +42,7 @@ public final class HudRenderer {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.hints = new TutorialHints(font);
         this.upgrades = new UpgradeGrid(font);
         this.loadout = new LoadoutPanel(font, widgets);
         this.status = new StatusLine(font);
@@ -132,7 +133,7 @@ public final class HudRenderer {
         status.draw(f, run, time);
         loadout.draw(f, run, time);
         upgrades.draw(f, run, time);
-        drawHints(f, run);
+        hints.draw(f, run, time);
         drawBoss(f, run);
         overlay.drawMessages(f);
         overlay.drawBossIntro(f);
@@ -147,33 +148,6 @@ public final class HudRenderer {
     // --- Unten links: Waffe, Modul, Ausweichen ---------------------------------------------------
 
     // --- Unten rechts: Entfesselungen zuerst, dann die stärksten Module --------------------------
-
-    private void drawHints(Frame f, GameRun run) {
-        if (run.room().depth() != 0 || run.cycle() != 0) return;
-        String[] lines;
-        if (run.phase() == GameRun.Phase.RUNNING && run.roomTime() < 16)
-            lines =
-                    new String[] {
-                        "A/D BEWEGEN  ·  LEERTASTE SPRINGEN  ·  J ANGREIFEN",
-                        "SHIFT AUSWEICHEN  ·  K FÄHIGKEIT  ·  ROTE MARKIERUNGEN = ANGRIFF"
-                    };
-        else if (run.phase() == GameRun.Phase.ROOM_CLEARED)
-            lines =
-                    run.rewardAvailable()
-                            ? new String[] {
-                                "E AN DER BEUTEKAPSEL: UPGRADE WÄHLEN",
-                                "DANACH RECHTS DURCH DIE TÜR"
-                            }
-                            : new String[] {"RECHTS DURCH DIE TÜR: E ÖFFNET DIE ROUTENWAHL"};
-        else return;
-        int y = 392;
-        for (String line : lines) {
-            int w = font.width(line, 2) + 20;
-            f.fill(W / 2 - w / 2, y - 4, w, 22, 0x9005080E);
-            font.drawCentered(f, line, W / 2, y, TEXT, SHADOW, 2);
-            y += 24;
-        }
-    }
 
     private void drawBoss(Frame f, GameRun run) {
         var boss = run.boss();
