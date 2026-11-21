@@ -8,16 +8,30 @@ package ch.zhaw.abyss.domain;
  * erster Baustein für eine wiederverwendbare 2D-Physik.
  */
 public abstract class Body {
+    /**
+     * Eindeutige Kennung innerhalb eines Raums: die Figur hat 1, alle übrigen Objekte zählt {@link
+     * GameRun} je Raum ab 10 fortlaufend hoch.
+     */
     final long id;
 
     /**
-     * Position; welcher Punkt des Objekts gemeint ist (Mitte oder Fuss), legt die Unterklasse fest.
+     * Position in Welteinheiten; welcher Punkt des Objekts gemeint ist (Mitte oder Fuss), legt die
+     * Unterklasse fest.
      */
     double x, y;
 
-    /** Geschwindigkeit in Einheiten pro Sekunde; negatives {@code vy} bedeutet aufwärts. */
+    /** Geschwindigkeit in Welteinheiten je Sekunde; negatives {@code vy} bedeutet aufwärts. */
     double vx, vy;
 
+    /**
+     * Erzeugt ein Objekt an einer Position mit Anfangsgeschwindigkeit.
+     *
+     * @param id eindeutige Kennung innerhalb eines Raums
+     * @param x horizontale Position in Welteinheiten
+     * @param y vertikale Position in Welteinheiten
+     * @param vx horizontale Geschwindigkeit in Welteinheiten je Sekunde
+     * @param vy vertikale Geschwindigkeit in Welteinheiten je Sekunde; negativ bedeutet aufwärts
+     */
     protected Body(long id, double x, double y, double vx, double vy) {
         this.id = id;
         this.x = x;
@@ -29,9 +43,9 @@ public abstract class Body {
     /**
      * Beschleunigt nach unten und begrenzt die Fallgeschwindigkeit.
      *
-     * @param gravity Schwerkraft in Einheiten pro Sekunde²
-     * @param maxFall höchste Fallgeschwindigkeit
-     * @param dt Sekunden
+     * @param gravity Schwerkraft in Welteinheiten je Sekunde im Quadrat
+     * @param maxFall höchste Fallgeschwindigkeit in Welteinheiten je Sekunde
+     * @param dt Schrittweite in Sekunden
      */
     final void fall(double gravity, double maxFall, double dt) {
         vy = Math.min(maxFall, vy + gravity * dt);
@@ -40,7 +54,7 @@ public abstract class Body {
     /**
      * Bewegt das Objekt einen Schritt entlang seiner Geschwindigkeit.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     final void advance(double dt) {
         x += vx * dt;
@@ -48,35 +62,45 @@ public abstract class Body {
     }
 
     /**
-     * @return eindeutige Kennung
+     * Liefert die Kennung.
+     *
+     * @return Kennung innerhalb des Raums
      */
     public long id() {
         return id;
     }
 
     /**
-     * @return horizontale Position
+     * Liefert die horizontale Position.
+     *
+     * @return horizontale Position in Welteinheiten
      */
     public double x() {
         return x;
     }
 
     /**
-     * @return vertikale Position
+     * Liefert die vertikale Position.
+     *
+     * @return vertikale Position in Welteinheiten
      */
     public double y() {
         return y;
     }
 
     /**
-     * @return horizontale Geschwindigkeit
+     * Liefert die horizontale Geschwindigkeit.
+     *
+     * @return Geschwindigkeit in Welteinheiten je Sekunde
      */
     public double vx() {
         return vx;
     }
 
     /**
-     * @return vertikale Geschwindigkeit; negativ bedeutet aufwärts
+     * Liefert die vertikale Geschwindigkeit.
+     *
+     * @return Geschwindigkeit in Welteinheiten je Sekunde; negativ bedeutet aufwärts
      */
     public double vy() {
         return vy;
