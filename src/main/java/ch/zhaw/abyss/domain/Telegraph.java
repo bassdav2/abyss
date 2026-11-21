@@ -4,24 +4,32 @@ package ch.zhaw.abyss.domain;
  * Sichtbare Vorwarnung eines Angriffs. Die Domäne beschreibt nur Form und Lage; die Darstellung
  * entscheidet über Farben und Animation.
  *
+ * <p>Die vier Zahlen bedeuten je Form etwas anderes; die Belegung steht an {@link Shape} und ist
+ * Vertrag mit der Darstellung. Die Erzeuger {@link #aim}, {@link #floor}, {@link #circle}, {@link
+ * #beam} und {@link #column} benennen sie. Ohne Aufrufer; sie bleiben als Ziel für die Verhalten,
+ * die ihre Vorwarnungen heute noch über den Konstruktor anlegen.
+ *
  * @param shape Form der Warnung
- * @param x1 Startpunkt oder linke Kante
- * @param y1 Startpunkt oder obere Kante
- * @param x2 Zielpunkt oder rechte Kante
- * @param y2 Zielpunkt oder untere Kante
+ * @param x1 erste Zahl in Welteinheiten: Ursprung, ein Ende oder Mitte, je nach Form
+ * @param y1 zweite Zahl in Welteinheiten: Höhe des Ursprungs, der Fläche oder der Mitte
+ * @param x2 dritte Zahl in Welteinheiten: Zielpunkt, anderes Ende, Radius, Länge oder halbe Breite
+ * @param y2 vierte Zahl in Welteinheiten: Höhe des Zielpunkts oder Dicke; sonst ohne Bedeutung
  */
 public record Telegraph(Shape shape, double x1, double y1, double x2, double y2) {
     /** Formen von Vorwarnungen. */
     public enum Shape {
-        /** Zielstrahl von Schütze zu Ziel. */
+        /** Zielstrahl von Schütze zu Ziel: Ursprung (x1, y1), Zielpunkt (x2, y2). */
         AIM,
-        /** Bodenzone zwischen x1 und x2. */
+        /** Bodenzone zwischen x1 und x2 auf Höhe y1 (bis 0: Raumboden); y2 ohne Bedeutung. */
         FLOOR,
-        /** Kreisfläche um (x1, y1) mit Radius x2. */
+        /** Kreisfläche um (x1, y1) mit Radius x2; y2 ist 0. */
         CIRCLE,
-        /** Horizontaler Strahl über die gesamte Raumbreite auf Höhe y1. */
+        /**
+         * Horizontaler Strahl über die gesamte Raumbreite auf Höhe y1; x1 ist 0, x2 die Länge und
+         * y2 die Dicke.
+         */
         BEAM,
-        /** Senkrechte Einschlagsäule bei x1. */
+        /** Senkrechte Einschlagsäule bei x1 mit halber Breite x2; y1 und y2 sind 0. */
         COLUMN
     }
 
