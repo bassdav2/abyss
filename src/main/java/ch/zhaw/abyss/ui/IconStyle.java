@@ -11,6 +11,12 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
 final class IconStyle {
+    /** Bitversatz des Alphakanals in einem ARGB-Wert. */
+    private static final int ALPHA_SHIFT_BITS = 24;
+
+    /** Einheitliche dunkle Füllfarbe einer Silhouette (ARGB). */
+    private static final int SILHOUETTE_COLOR = 0xFF1E2A36;
+
     private IconStyle() {}
 
     static int rarityColor(Rarity rarity) {
@@ -25,7 +31,8 @@ final class IconStyle {
 
     static Sprite silhouette(Sprite sprite) {
         var pixels = sprite.pixels().clone();
-        for (int i = 0; i < pixels.length; i++) if ((pixels[i] >>> 24) != 0) pixels[i] = 0xFF1E2A36;
+        for (int i = 0; i < pixels.length; i++)
+            if ((pixels[i] >>> ALPHA_SHIFT_BITS) != 0) pixels[i] = SILHOUETTE_COLOR;
         return new Sprite(
                 pixels, sprite.width(), sprite.height(), sprite.anchorX(), sprite.anchorY());
     }
