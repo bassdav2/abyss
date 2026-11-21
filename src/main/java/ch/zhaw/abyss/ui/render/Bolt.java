@@ -26,9 +26,29 @@ final class Bolt extends TimedEffect {
     /** Stärke der um ein Pixel versetzten zweiten Leuchtlinie im Verhältnis zur ersten. */
     private static final double SIDE_GLOW_FACTOR = .4;
 
-    final double x1, y1, x2, y2;
+    /** Start waagrecht in Pixeln der Pixelwelt. */
+    final double x1;
+
+    /** Start senkrecht in Pixeln der Pixelwelt. */
+    final double y1;
+
+    /** Ende waagrecht in Pixeln der Pixelwelt. */
+    final double x2;
+
+    /** Ende senkrecht in Pixeln der Pixelwelt. */
+    final double y2;
+
+    /** Farbe ARGB des Leuchtens; der Kern ist immer weiss. */
     final int color;
 
+    /**
+     * @param x1 Start in Pixeln der Pixelwelt
+     * @param y1 Start in Pixeln der Pixelwelt
+     * @param x2 Ende in Pixeln der Pixelwelt
+     * @param y2 Ende in Pixeln der Pixelwelt
+     * @param duration Lebensdauer in Sekunden
+     * @param color Farbe ARGB des Leuchtens
+     */
     Bolt(double x1, double y1, double x2, double y2, double duration, int color) {
         super(duration);
         this.x1 = x1;
@@ -38,6 +58,21 @@ final class Bolt extends TimedEffect {
         this.color = color;
     }
 
+    /**
+     * Zeichnet den Blitz als Zickzacklinie aus mindestens {@value #MIN_SEGMENT_COUNT} Abschnitten:
+     * weisser Kern in der Farbebene, dazu in der Leuchtebene eine Leuchtlinie und eine um ein Pixel
+     * versetzte schwächere, beide linear abklingend.
+     *
+     * <p>Zieht je Zwischenpunkt ausser dem letzten (dem Endpunkt) zwei Zahlen aus dem gereichten
+     * gemeinsamen Zufallsstrom, erst für x, dann für y. Der Endpunkt zieht nicht. Das Zickzack ist
+     * darum bei jedem Zeichnen neu, und jedes Zeichnen verschiebt den Strom.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param camX Kameraversatz in Pixeln; wird abgezogen
+     * @param camY vertikaler Versatz in Pixeln; wird addiert
+     * @param random gemeinsamer Zufallsstrom der Darstellung ({@link Effects#random()})
+     */
     void draw(Frame frame, Frame emissive, int camX, int camY, Random random) {
         double t = progress();
         double x = this.x1, y = this.y1;
@@ -49,6 +84,7 @@ final class Bolt extends TimedEffect {
                                         / SEGMENT_LENGTH_PX));
         for (int i = 1; i <= segments; i++) {
             double f = i / (double) segments;
+            // Bitgenau (V1): Der Zug steht hinter i == segments; der Endpunkt zieht nicht, x vor y.
             double nx =
                     this.x1
                             + (this.x2 - this.x1) * f
