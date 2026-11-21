@@ -91,6 +91,7 @@ final class AbilityFeedback {
         reactions.put(GameEvent.Type.NOVA, this::nova);
     }
 
+    /** Reagiert auf einen Puls; der Betrag ist der Radius, ein negativer Betrag ein feindlicher. */
     private void pulse(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -103,6 +104,7 @@ final class AbilityFeedback {
         camera.shake(PULSE_SHAKE_TRAUMA * context.shake());
     }
 
+    /** Reagiert auf einen Lichtbogen; Text {@code "beam"} steht für den Strahl des Reaktors. */
     private void arc(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -133,6 +135,9 @@ final class AbilityFeedback {
         fx.flash(x, y, 30, Pal.RUST_6, .7, .08);
     }
 
+    /**
+     * Reagiert auf eine Explosion mit dem Betrag als Radius; Text {@code "acid"} bleibt ohne Knall.
+     */
     private void explosion(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -150,6 +155,7 @@ final class AbilityFeedback {
         }
     }
 
+    /** Reagiert auf Frost; ein positiver Betrag ist der Radius einer Frostexplosion. */
     private void freeze(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -182,6 +188,10 @@ final class AbilityFeedback {
         fx.burst(Effects.Kind.FLAME, x, y, 6, 60, 0, 6.3, Pal.RUST_6);
     }
 
+    /**
+     * Reagiert auf eine Schockwelle mit dem Betrag als Radius. Zieht je Blitz einen Zug aus dem
+     * Zufallsstrom für die Richtung.
+     */
     private void shock(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
