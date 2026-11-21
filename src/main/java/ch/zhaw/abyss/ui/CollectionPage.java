@@ -106,10 +106,21 @@ final class CollectionPage {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Seite Sammlung.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     CollectionPage(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet Kennzahlen, das Raster aller Upgrades und das Detailfeld des gezeigten Upgrades;
+     * noch nicht entdeckte Upgrades erscheinen als Silhouette.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var profile = nav.service().profile();
         var items = Item.values();
