@@ -39,12 +39,29 @@ final class RoomCanvas {
     /** Eine Rohrschelle von so vielen trägt ein Ventil, wo Ventile erlaubt sind. */
     private static final int VALVE_ODDS = 4;
 
+    /** Leinwand des Raumbilds, so breit wie der Streifen. */
     private final Painter painter;
+
+    /** Malstrom des Raumbilds; dasselbe Objekt wie im Erbauer. */
     private final Random random;
+
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
+    /** Entstehendes Raumbild, dessen Ergebnislisten die Maler füllen. */
     private final RoomArt art;
 
+    /**
+     * Bündelt den Malkontext eines Raumbilds.
+     *
+     * @param painter Leinwand, so breit wie das Raumbild
+     * @param random Malstrom des Raumbilds; wird nicht kopiert
+     * @param scheme Farbstimmung des Raums
+     * @param art entstehendes Raumbild
+     */
     RoomCanvas(Painter painter, Random random, RoomScheme scheme, RoomArt art) {
         this.painter = painter;
         this.random = random;
@@ -53,42 +70,99 @@ final class RoomCanvas {
         this.art = art;
     }
 
+    /**
+     * Liefert die Leinwand.
+     *
+     * @return Leinwand des Raumbilds
+     */
     Painter painter() {
         return painter;
     }
 
+    /**
+     * Liefert den Malstrom.
+     *
+     * @return Malstrom des Raumbilds, dasselbe Objekt bei jedem Aufruf
+     */
     Random random() {
         return random;
     }
 
+    /**
+     * Liefert die Farbstimmung.
+     *
+     * @return Farbstimmung des Raums
+     */
     RoomScheme scheme() {
         return scheme;
     }
 
+    /**
+     * Liefert die Breite des Streifens.
+     *
+     * @return Breite in Pixeln
+     */
     int width() {
         return width;
     }
 
+    /**
+     * Liefert das Pixelfeld des Raumbilds ohne Kopie.
+     *
+     * @return geteiltes Pixelfeld als ARGB, zeilenweise von oben
+     */
     int[] pixels() {
         return art.pixels();
     }
 
+    /**
+     * Liefert die Lichtliste des Raumbilds zum Anfügen.
+     *
+     * @return veränderliche Lichtliste; die Reihenfolge des Anfügens ist Teil des Ergebnisses
+     */
     List<Light> lights() {
         return art.lights();
     }
 
+    /**
+     * Liefert die Liste der animierten Elemente zum Anfügen.
+     *
+     * @return veränderliche Liste; die Reihenfolge des Anfügens ist Teil des Ergebnisses
+     */
     List<Prop> props() {
         return art.props();
     }
 
+    /**
+     * Liefert die Liste der Vordergrundsilhouetten zum Anfügen.
+     *
+     * @return veränderliche Liste; die Reihenfolge des Anfügens ist Teil des Ergebnisses
+     */
     List<Foreground> foreground() {
         return art.foreground();
     }
 
+    /**
+     * Liefert die Fensterliste zum Anfügen.
+     *
+     * @return veränderliche Liste; die Reihenfolge des Anfügens ist Teil des Ergebnisses
+     */
     List<Window> windows() {
         return art.windows();
     }
 
+    /**
+     * Malt ein waagrechtes Rohr über die ganze Breite: Querschnitt in vier Tönen, danach
+     * Rohrschellen von links nach rechts.
+     *
+     * <p>Zieht aus dem Malstrom die Lage der ersten Schelle, je Schelle den nächsten Abstand und,
+     * wo Ventile erlaubt sind, je Schelle einen Zug für das Ventil vor dem Abstandszug.
+     *
+     * @param y Mittellinie des Rohrs in Pixeln, von oben
+     * @param radius halbe Rohrdicke in Pixeln
+     * @param ramp Farbrampe des Rohrs, mindestens vier Töne von dunkel nach hell
+     * @param valves ob an Schellen Ventile hängen dürfen
+     */
     void pipe(int y, int radius, int[] ramp, boolean valves) {
         for (int yy = -radius; yy <= radius; yy++) {
             double t = (yy + radius) / (2.0 * radius);
