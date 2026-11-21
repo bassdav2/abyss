@@ -3,17 +3,17 @@ package ch.zhaw.abyss.ui.art;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
- * Kleine Zeichenfläche zum prozeduralen Malen von Pixelgrafiken: Formen, schattierte Körper,
- * gedrehte Stempel und eine automatische Kontur. Eine zweite Ebene nimmt leuchtende Pixel auf.
+ * Leinwand für prozedural gemalte Pixelgrafiken mit Farb- und Leuchtebene; bietet allen Zeichnungen
+ * die Malbefehle an.
  *
  * <p>Die Leuchtebene ist klebrig: {@link #px}, {@link #rect}, {@link #sphere}, {@link #outline} und
  * das Löschen mit {@link Pal#TRANSPARENT} lassen sie unberührt, nur {@link #light}, {@link
  * #lightRect}, {@link #glowOnly} und {@link #clear} schreiben sie.
  *
- * <p>Nicht zuständig für das Stempeln von Bitmaps ({@link Stamp}).
+ * <p>Nicht zuständig für das Rastern der Formen ({@link ShapeRasterizer}), die Durchläufe über die
+ * ganze Leinwand ({@link CanvasPasses}) und das Stempeln ({@link Stamp}).
  *
- * <p>Muster: Pure Fabrication (Malgrundlage aller Grafiken), Mitspieler {@link Stamp}, {@link
- * SpriteSpec}.
+ * <p>Muster: Pure Fabrication (Malgrundlage aller Grafiken), Mitspieler {@link SpriteSpec}.
  */
 public final class Painter {
     /** Breite der Leinwand in Pixeln. */
