@@ -108,25 +108,15 @@ public final class EnemyArt {
      */
     private record Entry(SpriteSpec spec, EnemyDrawing drawing) {}
 
-    private static int bob(Anim anim, int f) {
-        return switch (anim) {
-            case IDLE -> f >= 2 ? 1 : 0;
-            case MOVE -> f % 3 == 1 ? 1 : 0;
-            case WINDUP -> 1;
-            case RECOVER -> 1;
-            default -> 0;
-        };
-    }
-
     // --- Schrottläufer: rostige Kuppel auf vier Beinen ------------------------------------------
 
     private static void scuttler(Painter p, Anim anim, int f) {
-        int bob = bob(anim, f);
+        int bob = Gait.bob(anim, f);
         double lunge = anim == Anim.STRIKE ? 3 : anim == Anim.WINDUP ? -2 : 0;
         double cx = 17 + lunge, cy = 13 + bob + (anim == Anim.WINDUP ? 2 : 0);
         double[] attach = {cx - 6, cx - 2.5, cx + 2.5, cx + 6};
         for (int i = 0; i < 4; i++) {
-            double phase = anim == Anim.MOVE ? Math.sin((f / 6.0 + i * .5) * Math.PI * 2) : 0;
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .5) : 0;
             double side = i < 2 ? -1 : 1;
             double footX = attach[i] + side * 5 + phase * 2.5;
             double footY = 23 - Math.max(0, phase) * 2;
@@ -179,9 +169,9 @@ public final class EnemyArt {
     // --- Schottwächter: schwer gepanzerter Wächter mit Druckhammer ------------------------------
 
     private static void sentinel(Painter p, Anim anim, int f) {
-        int bob = bob(anim, f);
+        int bob = Gait.bob(anim, f);
         double hipX = 24, hipY = 33 + bob;
-        double step = anim == Anim.MOVE ? Math.sin(f / 6.0 * Math.PI * 2) * 3 : 0;
+        double step = anim == Anim.MOVE ? Gait.stride(f, 3) : 0;
         // Beine
         p.thick(hipX - 3, hipY, hipX - 4 - step, 45, 5, Pal.STEEL_2);
         p.rect((int) (hipX - 8 - step), 44, 8, 3, Pal.STEEL_1);
@@ -266,10 +256,10 @@ public final class EnemyArt {
     // --- Sicherheitsautomat: schlanker Wachroboter mit Schockstab ------------------------------
 
     private static void enforcer(Painter p, Anim anim, int f) {
-        int bob = bob(anim, f);
+        int bob = Gait.bob(anim, f);
         double lean = anim == Anim.STRIKE ? 4 : anim == Anim.WINDUP ? -2 : 0;
         double hipX = 22 + lean * .5, hipY = 31 + bob + (anim == Anim.WINDUP ? 2 : 0);
-        double step = anim == Anim.MOVE ? Math.sin(f / 6.0 * Math.PI * 2) * 4 : 0;
+        double step = anim == Anim.MOVE ? Gait.stride(f, 4) : 0;
         if (anim == Anim.STRIKE) step = 5;
         // Beine mit Kniegelenk
         p.thick(hipX - 2, hipY, hipX - 4 - step * .5, hipY + 8, 3, BLUE[0]);
@@ -429,7 +419,7 @@ public final class EnemyArt {
     // --- Schweissroboter -----------------------------------------------------------------------
 
     private static void welder(Painter p, Anim anim, int f) {
-        int bob = bob(anim, f);
+        int bob = Gait.bob(anim, f);
         p.box(9, 28, 24, 7, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_3});
         for (int i = 0; i < 4; i++) {
             int wx = 12 + i * 6 + (anim == Anim.MOVE ? f % 2 : 0);
@@ -483,7 +473,7 @@ public final class EnemyArt {
     // --- Minenleger ----------------------------------------------------------------------------
 
     private static void minelayer(Painter p, Anim anim, int f) {
-        int bob = bob(anim, f);
+        int bob = Gait.bob(anim, f);
         p.box(5, 24, 36, 7, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_3});
         for (int i = 0; i < 6; i++)
             p.ellipse(9 + i * 6 + (anim == Anim.MOVE ? f % 2 : 0), 27.5, 2, 2, Pal.STEEL_4);
@@ -589,9 +579,9 @@ public final class EnemyArt {
     // --- Schildträger ----------------------------------------------------------------------------
 
     private static void shieldbearer(Painter p, Anim anim, int f) {
-        int bob = bob(anim, f);
+        int bob = Gait.bob(anim, f);
         double hipX = 22, hipY = 31 + bob;
-        double step = anim == Anim.MOVE ? Math.sin(f / 6.0 * Math.PI * 2) * 3 : 0;
+        double step = anim == Anim.MOVE ? Gait.stride(f, 3) : 0;
         p.thick(hipX - 3, hipY, hipX - 4 - step, 43, 5, 0xFF3A3024);
         p.rect((int) (hipX - 8 - step), 42, 8, 3, Pal.STEEL_1);
         p.thick(hipX + 3, hipY, hipX + 4 + step, 43, 5, 0xFF4E4130);
@@ -634,7 +624,7 @@ public final class EnemyArt {
         double lunge = anim == Anim.STRIKE ? 2 : anim == Anim.WINDUP ? -1 : 0;
         double cx = 11 + lunge, cy = 9 - bob + (anim == Anim.WINDUP ? 1 : 0);
         for (int i = 0; i < 3; i++) {
-            double phase = anim == Anim.MOVE ? Math.sin((f / 6.0 + i * .33) * Math.PI * 2) : 0;
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .33) : 0;
             for (int side = -1; side <= 1; side += 2) {
                 double hip = cx + (i - 1) * 2.5;
                 double foot = hip + side * 3 + phase * 1.6 * side;
@@ -700,8 +690,7 @@ public final class EnemyArt {
         double cx = 12, cy = 11 - bob;
         for (int i = 0; i < 4; i++) {
             double hip = cx - 5 + i * 3.3;
-            double phase =
-                    anim == Anim.MOVE ? Math.sin((f / 6.0 + i * .25) * Math.PI * 2) * 1.5 : 0;
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .25) * 1.5 : 0;
             double foot = hip + (i < 2 ? -2 : 2) + phase;
             p.line((int) hip, (int) cy + 3, (int) foot, 19, i % 2 == 0 ? Pal.STEEL_2 : Pal.STEEL_3);
         }
@@ -727,7 +716,7 @@ public final class EnemyArt {
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
         double cx = 11, cy = 10 - bob;
         for (int i = 0; i < 3; i++) {
-            double phase = anim == Anim.MOVE ? Math.sin((f / 6.0 + i * .33) * Math.PI * 2) : 0;
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .33) : 0;
             for (int side = -1; side <= 1; side += 2) {
                 double hip = cx + (i - 1) * 2.5;
                 double foot = hip + side * 3 + phase * 1.8 * side;
@@ -814,7 +803,7 @@ public final class EnemyArt {
         int bob = anim == Anim.MOVE ? f % 2 : 0;
         double cx = 15, cy = 13 - bob;
         for (int i = 0; i < 3; i++) {
-            double phase = anim == Anim.MOVE ? Math.sin((f / 6.0 + i * .33) * Math.PI * 2) : 0;
+            double phase = anim == Anim.MOVE ? Gait.walkCycle(f, i * .33) : 0;
             for (int side = -1; side <= 1; side += 2) {
                 double hip = cx + side * (3 + i * 2.5);
                 p.line(

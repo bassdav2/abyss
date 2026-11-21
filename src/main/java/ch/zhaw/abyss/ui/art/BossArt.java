@@ -12,7 +12,7 @@ final class BossArt {
     // --- Der Schottmeister: Kettenfahrzeug mit Schottschild und Druckhammer -------------------
 
     static void warden(Painter p, Anim anim, int f) {
-        int bob = anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? f % 2 : 0;
+        int bob = Gait.heavyBob(anim, f);
         boolean open = anim == Anim.RECOVER;
         int tilt = open ? 3 : 0;
         // Ketten
@@ -100,7 +100,7 @@ final class BossArt {
     // --- Der Reaktorkern: sechsbeiniger Läufer mit offenem Energiekern ------------------------
 
     static void reactor(Painter p, Anim anim, int f) {
-        int bob = anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? f % 2 : 0;
+        int bob = Gait.heavyBob(anim, f);
         boolean open = anim == Anim.RECOVER;
         double cx = 48, cy = 34 + bob + (open ? 4 : 0);
         // Beine: drei hinten (dunkel), drei vorne
@@ -245,7 +245,7 @@ final class BossArt {
                 anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? (f % 3 == 1 ? 1 : 0) : 0;
         boolean kneel = anim == Anim.RECOVER;
         double hipX = 36 + (anim == Anim.STRIKE ? 3 : 0), hipY = 43 + bob + (kneel ? 6 : 0);
-        double step = anim == Anim.MOVE ? Math.sin(f / 6.0 * Math.PI * 2) * 4 : 0;
+        double step = anim == Anim.MOVE ? Gait.stride(f, 4) : 0;
         int coat = 0xFF1B2944, coatLight = 0xFF2E4468, coatDark = 0xFF0F172A;
         // Beine
         p.thick(hipX - 3, hipY, hipX - 5 - step, kneel ? 62 : 64, 5, coatDark);
