@@ -4,12 +4,26 @@ import java.util.ArrayDeque;
 
 /**
  * Sammelt Explosionen in einer Warteschlange und wertet sie mit Budget aus, damit Kettenreaktionen
- * iterativ statt verschachtelt laufen.
+ * iterativ statt verschachtelt laufen. Die Warteschlange überlebt den Raumwechsel.
+ *
+ * <p>Nicht zuständig für Druckwellen der Geschosse ({@link Ballistics}) und Sprengkisten ({@link
+ * Loot}).
  *
  * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
  */
 final class BlastQueue {
-    /** Wartende Explosion; Kettenreaktionen laufen iterativ statt rekursiv. */
+    /**
+     * Wartende Explosion; Kettenreaktionen laufen iterativ statt rekursiv.
+     *
+     * @param x Mittelpunkt in Welteinheiten
+     * @param y Mittelpunkt in Welteinheiten
+     * @param radius Radius in Welteinheiten
+     * @param damage Grundschaden
+     * @param hurtsPlayer trifft die Figur
+     * @param hurtsEnemies trifft Gegner und Kisten
+     * @param status Zustand für getroffene Gegner oder {@code null}
+     * @param source Herkunft der Treffer auf Gegner
+     */
     private record Blast(
             double x,
             double y,
@@ -20,7 +34,10 @@ final class BlastQueue {
             Status status,
             Combat.Source source) {}
 
-    /** Höchstzahl ausgewerteter Explosionen pro Simulationsschritt; der Rest folgt danach. */
+    /**
+     * Höchstzahl ausgewerteter Explosionen je Aufruf von {@link #flush()}; der Rest bleibt in der
+     * Warteschlange ({@value}).
+     */
     static final int BLASTS_PER_STEP = 160;
 
     /** Zuschlag auf den Radius für die Rastersuche nach Gegnern in Welteinheiten ({@value}). */
@@ -46,20 +63,34 @@ final class BlastQueue {
 
     private final GameRun run;
     private final Combat combat;
+
+    /** Wartende Explosionen in Auslösefolge. */
     private final ArrayDeque<Blast> blasts = new ArrayDeque<>();
+
+    /**
+     * Grösser als 0, solange {@link #flush()} läuft; dann werden neue Explosionen nur angehängt.
+     */
     private int blastDepth;
 
+    /**
+     * Merkt sich Tauchgang und Fassade; Raster, Kisten und Figur werden je Explosion neu gelesen.
+     *
+     * @param run laufender Tauchgang
+     * @param combat Fassade, über die Gegner und Figur getroffen werden
+     */
     BlastQueue(GameRun run, Combat combat) {
         this.run = run;
         this.combat = combat;
     }
 
     /**
-     * Explosion mit wählbarer Schadensherkunft, etwa Werkzeugschaden für Plasmakugeln.
+     * Reiht eine Explosion mit wählbarer Schadensherkunft ein, etwa Werkzeugschaden für
+     * Plasmakugeln. Läuft gerade keine Auswertung, wird sofort ausgewertet; sonst folgt die
+     * Explosion hinter den wartenden.
      *
-     * @param x Mittelpunkt
-     * @param y Mittelpunkt
-     * @param radius Radius
+     * @param x Mittelpunkt in Welteinheiten
+     * @param y Mittelpunkt in Welteinheiten
+     * @param radius Radius in Welteinheiten
      * @param damage Grundschaden
      * @param hurtsPlayer trifft die Figur
      * @param hurtsEnemies trifft Gegner
@@ -81,8 +112,9 @@ final class BlastQueue {
 
     /**
      * Wertet wartende Explosionen aus. Explosionen, die währenddessen durch Abschüsse entstehen,
-     * werden angehängt statt verschachtelt ausgeführt; mehr als {@value #BLASTS_PER_STEP} pro
-     * Schritt werden auf den nächsten Schritt verschoben.
+     * werden angehängt statt verschachtelt ausgeführt. Je Aufruf werden höchstens {@value
+     * #BLASTS_PER_STEP} ausgewertet; der Rest wartet auf den nächsten Aufruf. Ein Aufruf während
+     * einer laufenden Auswertung tut nichts.
      */
     void flush() {
         if (blastDepth > 0) return;
@@ -95,6 +127,12 @@ final class BlastQueue {
         }
     }
 
+    /**
+     * Meldet die Explosion und trifft in dieser Folge: Gegner im Radius (mit Zustand vor dem
+     * Schaden), dann Kisten, dann die Figur.
+     *
+     * @param b auszuwertende Explosion
+     */
     private void detonate(Blast b) {
         double x = b.x(), y = b.y(), radius = b.radius(), damage = b.damage();
         boolean hurtsPlayer = b.hurtsPlayer(), hurtsEnemies = b.hurtsEnemies();
