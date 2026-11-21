@@ -64,31 +64,43 @@ final class CaptainAnchors implements BossAttack {
     /** Sekunden, um die die zweite Welle der letzten Phase den Angriff verlängert ({@value}). */
     private static final double SECOND_WAVE_EXTRA_SECONDS = .6;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden; {@link #begin} ersetzt sie durch die Dauer der Wellen. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Lässt die Ankerkette fallen ({@link #drop}) und setzt die Angriffsdauer auf die Dauer der
+     * Wellen.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         drop(enemy, run, false);
         enemy.stateTime = anchorTime(enemy, run);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
     /**
-     * Ankerkette: Lanzen fallen als Welle von der Decke. Zwischen zwei Säulen bleibt eine Lücke,
-     * alternativ trägt das Ausweichen hindurch. In der letzten Phase kommen zwei Wellen von beiden
-     * Seiten.
+     * Setzt die Lanzen der Ankerkette: eine Säule je Säulenabstand über die Raumbreite, beginnend
+     * an der Wand, die dem Lotsen näher ist, jede Säule etwas später als die vorige. In der letzten
+     * Phase folgt etwas später eine zweite Welle von der anderen Wand mit eigenem Randabstand; beim
+     * Phasenwechsel bleibt sie aus.
+     *
+     * @param enemy Lotse; seine Lage bestimmt die Startwand, seine Phase die zweite Welle
+     * @param run laufender Tauchgang
+     * @param transition {@code true} beim Phasenwechsel: nur die erste Welle
      */
     static void drop(Enemy enemy, GameRun run, boolean transition) {
         double width = run.layout().width();
@@ -127,6 +139,10 @@ final class CaptainAnchors implements BossAttack {
             }
     }
 
+    /**
+     * Dauer der Wellen in Sekunden: ein Grundwert, je Säule die Verzögerung und in der letzten
+     * Phase der Zuschlag für die zweite Welle.
+     */
     private static double anchorTime(Enemy enemy, GameRun run) {
         int columns = (int) ((run.layout().width() - COLUMN_SPAN_MARGIN) / COLUMN_SPACING) + 1;
         return STRIKE_BASE_SECONDS
