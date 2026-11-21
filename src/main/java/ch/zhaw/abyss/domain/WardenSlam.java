@@ -9,9 +9,24 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
  */
 final class WardenSlam implements BossAttack {
+    /** Ausholzeit in Sekunden für den Stampfer aus der Rotation ({@value}). */
+    private static final double WINDUP_SECONDS = .8;
+
+    /** Ausholzeit in Sekunden für den Stampfer, den ein Ankertreffer erzwungen hat ({@value}). */
+    private static final double FORCED_WINDUP_SECONDS = .35;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .3;
+
+    /** Schaden einer Druckwelle vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int SHOCKWAVE_DAMAGE = 17;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.5;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return enemy.aux > 0 ? .35 : .8;
+        return enemy.aux > WardenBrain.FROM_ROTATION ? FORCED_WINDUP_SECONDS : WINDUP_SECONDS;
     }
 
     @Override
@@ -21,16 +36,16 @@ final class WardenSlam implements BossAttack {
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .3;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        WardenBrain.slam(enemy, run, 17);
+        WardenBrain.slam(enemy, run, SHOCKWAVE_DAMAGE);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.5;
+        return RECOVER_SECONDS;
     }
 }
