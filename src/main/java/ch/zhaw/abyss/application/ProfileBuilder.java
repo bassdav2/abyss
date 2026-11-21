@@ -13,6 +13,9 @@ import java.util.Set;
  * Raum, Kerne und Schwierigkeit.
  */
 final class ProfileBuilder {
+    /** Höchstzahl verfügbarer Kerne im Profil ({@value}). */
+    private static final int MAX_CORES = 99_999;
+
     int runs, wins, bestRoom, bestCycle, totalKills, cores, maxPressure;
     final Set<String> unlocks;
     final Set<Item> discovered;
@@ -58,7 +61,7 @@ final class ProfileBuilder {
                 Math.min(RoomGenerator.ROOM_COUNT, bestRoom),
                 bestCycle,
                 totalKills,
-                Math.min(99_999, cores),
+                Math.min(MAX_CORES, cores),
                 Math.min(RunSetup.MAX_PRESSURE, maxPressure),
                 unlocks,
                 discovered,
