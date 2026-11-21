@@ -1,16 +1,10 @@
 package ch.zhaw.abyss.ui.art;
 
-import static ch.zhaw.abyss.ui.art.RoomArt.FLOOR;
 import static ch.zhaw.abyss.ui.art.RoomArt.PX;
 
 import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.domain.RoomTheme;
-import ch.zhaw.abyss.ui.art.RoomArt.Light;
-import ch.zhaw.abyss.ui.art.RoomArt.Prop;
-import ch.zhaw.abyss.ui.art.RoomArt.PropKind;
-import ch.zhaw.abyss.ui.art.RoomArt.Window;
 
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -20,26 +14,20 @@ import java.util.Random;
  * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class RoomDecor {
-    private final RoomScheme scheme;
     private final int width;
     private final LivingFurniture living;
     private final CargoFurniture cargo;
     private final MachineFurniture machines;
     private final LabFurniture lab;
-    private final List<Light> lights;
-    private final List<Prop> props;
-    private final List<Window> windows;
+    private final Centerpieces centerpieces;
 
     RoomDecor(RoomCanvas canvas) {
-        scheme = canvas.scheme();
         width = canvas.width();
-        lights = canvas.lights();
-        props = canvas.props();
-        windows = canvas.windows();
         living = new LivingFurniture(canvas);
         cargo = new CargoFurniture(canvas);
         machines = new MachineFurniture(canvas);
         lab = new LabFurniture(canvas);
+        centerpieces = new Centerpieces(canvas);
     }
 
     void props(Painter p, Random r, RoomPlan plan) {
@@ -54,13 +42,13 @@ final class RoomDecor {
             x += used + 14 + r.nextInt(40);
         }
         switch (plan.theme()) {
-            case REACTOR -> reactorCore(p, width / 2 - 20);
-            case HATCHERY -> brokenTank(p, width / 2 - 36);
+            case REACTOR -> centerpieces.reactorCore(p, width / 2 - 20);
+            case HATCHERY -> centerpieces.brokenTank(p, width / 2 - 36);
             case BULKHEAD -> {
-                beacon(p, 60, 42);
-                beacon(p, width - 70, 42);
+                centerpieces.beacon(p, 60, 42);
+                centerpieces.beacon(p, width - 70, 42);
             }
-            case BRIDGE -> helm(p, width / 2 + 60);
+            case BRIDGE -> centerpieces.helm(p, width / 2 + 60);
             default -> {}
         }
     }
@@ -126,57 +114,5 @@ final class RoomDecor {
             case ARMORY -> choice < 2 ? cargo.weaponRack(p, x, r) : living.locker(p, x, r);
             case MAPROOM -> choice < 2 ? lab.mapTable(p, x) : machines.console(p, x, Pal.GREEN_4);
         };
-    }
-
-    private void reactorCore(Painter p, int x) {
-        p.box(x - 6, FLOOR - 20, 52, 20, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
-        p.box(x - 6, 36, 52, 16, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
-        p.rect(x, 52, 40, FLOOR - 72, Pal.GREEN_0);
-        for (int y = 52; y < FLOOR - 20; y += 10) p.rect(x, y, 40, 2, Pal.STEEL_2);
-        props.add(new Prop(PropKind.CORE, x, 52, 40, FLOOR - 72, Pal.GREEN_4));
-        lights.add(new Light(x + 20, 110, 150, Pal.GREEN_4, 1.1, 2));
-    }
-
-    private void brokenTank(Painter p, int x) {
-        int w = 72, h = 120;
-        p.box(x - 4, FLOOR - 10, w + 8, 10, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
-        p.box(x - 4, FLOOR - h - 10, w + 8, 10, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
-        p.rect(x, FLOOR - h, w, h - 10, 0);
-        for (int y = FLOOR - h; y < FLOOR - 10; y++) {
-            p.px(x, y, Pal.TEAL_3);
-            p.px(x + w - 1, y, Pal.TEAL_2);
-        }
-        int[][] shards = {{8, 30}, {20, 18}, {44, 40}, {60, 22}};
-        for (int[] s : shards)
-            p.line(x + s[0], FLOOR - h + s[1], x + s[0] + 6, FLOOR - h + s[1] + 14, Pal.TEAL_5);
-        windows.add(new Window(x, FLOOR - h, w, h - 10));
-    }
-
-    private void beacon(Painter p, int x, int y) {
-        p.rect(x - 3, y - 2, 7, 3, Pal.STEEL_2);
-        p.ellipse(x + .5, y + 3, 3, 3, Pal.RED_1);
-        props.add(new Prop(PropKind.BEACON, x - 2, y, 5, 6, Pal.RED_4));
-        lights.add(new Light(x, y + 3, 70, Pal.RED_4, .9, 2));
-    }
-
-    private void helm(Painter p, int x) {
-        p.rect(x - 2, FLOOR - 30, 5, 30, Pal.RUST_2);
-        for (int k = 0; k < 48; k++) {
-            double a = k * Math.PI / 24;
-            p.px(
-                    (int) Math.round(x + Math.cos(a) * 9),
-                    (int) Math.round(FLOOR - 34 + Math.sin(a) * 9),
-                    Pal.RUST_3);
-        }
-        for (int k = 0; k < 8; k++) {
-            double a = k * Math.PI / 4;
-            p.line(
-                    x,
-                    FLOOR - 34,
-                    (int) Math.round(x + Math.cos(a) * 12),
-                    (int) Math.round(FLOOR - 34 + Math.sin(a) * 12),
-                    Pal.RUST_4);
-        }
-        p.ellipse(x, FLOOR - 34, 2, 2, Pal.RUST_5);
     }
 }
