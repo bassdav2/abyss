@@ -28,7 +28,18 @@ import java.util.List;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
-/** Überträgt die Einträge eines Spielstands der Formate 1 und 2 in die Einträge des Formats 3. */
+/**
+ * Überträgt die Einträge eines Spielstands der Formate 1 und 2 an Ort und Stelle in die Einträge
+ * des Formats 3; danach liest {@link CheckpointCodec} sie wie jeden Spielstand.
+ *
+ * <p>Nicht zuständig für das Lesen des Spielstands ({@link CheckpointCodec}) und das Vormerken der
+ * alten Datei ({@link FileGameRepository}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
+ * CheckpointCodec}.
+ */
 final class LegacyCheckpoint {
     /** Tiefste Raumposition, auf die ein alter Spielstand übertragen wird. */
     private static final int DEEPEST_MIGRATED_ROOM = 15;
@@ -63,8 +74,15 @@ final class LegacyCheckpoint {
     private LegacyCheckpoint() {}
 
     /**
-     * Überträgt eine Raum-Sicherung der Formate 1 und 2 bestmöglich: gleiche Sektion, gültige
-     * Abzweige, bekannte Module. Die Mechanikerin mit Rohrzange übernimmt den alten Build.
+     * Überträgt einen Spielstand der Formate 1 und 2 bestmöglich: gleiche Sektion, gültige
+     * Abzweige, bekannte Upgrades. Die Mechanikerin mit Rohrzange übernimmt den alten Build.
+     *
+     * @param p Einträge im Format 1 oder 2; werden an Ort und Stelle geändert, der Formatstempel
+     *     bleibt
+     * @throws NumberFormatException wenn eine Zahl oder ein Eintrag der Route unlesbar ist
+     * @throws IllegalArgumentException wenn die alte Route nicht zur alten Raumposition passt
+     * @throws ArrayIndexOutOfBoundsException wenn ein Spielstand im Format 1 eine Raumposition über
+     *     11 nennt; der Adapter fängt sie nicht
      */
     static void migrate(Properties p) {
         boolean first = SaveFiles.FORMAT_1.equals(p.getProperty(SaveFiles.KEY_VERSION));
@@ -90,6 +108,15 @@ final class LegacyCheckpoint {
         capResources(p);
     }
 
+    /**
+     * Bildet die Route bis zur neuen Raumposition: feste Räume und das Format 1 nehmen den
+     * Hauptabzweig, sonst gilt der alte Abzweig, begrenzt auf die gültigen Abzweige.
+     *
+     * @param oldRoute alte Route
+     * @param depth neue Raumposition, ab 0
+     * @param first {@code true} für das Format 1
+     * @return neue Route mit einem Eintrag je Raum bis einschliesslich {@code depth}
+     */
     private static ArrayList<Integer> migratedRoute(
             List<Integer> oldRoute, int depth, boolean first) {
         var route = new ArrayList<Integer>();
@@ -103,7 +130,14 @@ final class LegacyCheckpoint {
         return route;
     }
 
+    /**
+     * Ersetzt jeden Eintrag {@code upgrade.<Name>} durch {@code item.<NAME>}, gedeckelt auf die
+     * höchste Stufe; unbekannte Upgrades fallen weg.
+     *
+     * @param p Einträge; werden an Ort und Stelle geändert
+     */
     private static void migrateUpgrades(Properties p) {
+        // Bitgenau (V5): Durchlauf über eine Kopie der Schlüsselmenge in ihrer Iterationsfolge.
         for (String key : List.copyOf(p.stringPropertyNames())) {
             if (!key.startsWith(KEY_UPGRADE_PREFIX)) continue;
             var item = Item.parse(key.substring(KEY_UPGRADE_PREFIX.length()));
@@ -115,6 +149,11 @@ final class LegacyCheckpoint {
         }
     }
 
+    /**
+     * Begrenzt Leben, Energie und Medkits auf die Grenzen der alten Formate.
+     *
+     * @param p Einträge; werden an Ort und Stelle geändert
+     */
     private static void capResources(Properties p) {
         double health = number(p, KEY_HEALTH, DEFAULT_HEALTH);
         p.setProperty(
