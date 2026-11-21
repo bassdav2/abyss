@@ -20,15 +20,11 @@ final class EventEffects {
     private final ScreenFeel feel;
 
     /** Effektbudget pro Bild: im Schwarm bleiben Funken, Trümmer und Wackeln im Rahmen. */
-    private int hits, downs, blocks;
-
-    private double lastBlock;
+    private final EffectBudget budget = new EffectBudget();
 
     /** Setzt das Effektbudget für ein neues Bild zurück. */
     void frame() {
-        hits = 0;
-        downs = 0;
-        blocks = 0;
+        budget.reset();
     }
 
     EventEffects(Effects fx, Camera camera, HudRenderer hud, ScreenFeel feel) {
@@ -107,24 +103,24 @@ final class EventEffects {
         double x = context.x(), y = context.y();
         var r = context.random();
         boolean burn = "BURN".equals(e.text());
-        ++hits;
-        if (!burn && hits <= 24) {
+        budget.countHit();
+        if (!burn && budget.hits() <= 24) {
             fx.burst(
                     Effects.Kind.SPARK,
                     x,
                     y,
-                    hits <= 8 ? 6 : 2,
+                    budget.hits() <= 8 ? 6 : 2,
                     110,
                     direction(context.run(), x),
                     1.6,
                     Pal.RUST_7);
-            if (hits <= 2) {
+            if (budget.hits() <= 2) {
                 feel.hitStop = Math.max(feel.hitStop, .035);
                 camera.shake(.06 * context.shake());
             }
         }
         // In riesigen Schwärmen nur ein Teil der Zahlen, sonst wird das Bild unlesbar.
-        if (context.settings().damageNumbers() && (e.amount() >= 1 || !burn) && hits <= 14)
+        if (context.settings().damageNumbers() && (e.amount() >= 1 || !burn) && budget.hits() <= 14)
             fx.text(
                     number(e.amount()),
                     x + r.nextInt(7) - 3,
@@ -142,7 +138,7 @@ final class EventEffects {
                 tier >= 3
                         ? Pal.prism(feel.time * 2 + x * .01)
                         : tier == 2 ? Pal.VIOLET_4 : Pal.RUST_6;
-        if (++hits <= 30) {
+        if (budget.countHit() <= 30) {
             fx.burst(
                     Effects.Kind.SPARK,
                     x,
@@ -155,11 +151,11 @@ final class EventEffects {
             fx.burst(Effects.Kind.STAR, x, y, 3 * tier, 40, -Math.PI / 2, 2, color);
             fx.flash(x, y, 40 + 14 * tier, color, .8, .12);
         }
-        if (hits <= 6) {
+        if (budget.hits() <= 6) {
             feel.hitStop = Math.max(feel.hitStop, .07);
             camera.shake(.14 * context.shake());
         }
-        if (context.settings().damageNumbers() && hits <= 20)
+        if (context.settings().damageNumbers() && budget.hits() <= 20)
             fx.text(
                     number(e.amount()) + (tier >= 3 ? "!!!" : tier == 2 ? "!!" : "!"),
                     x,
@@ -186,11 +182,13 @@ final class EventEffects {
     private void block(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        if (++blocks > 3) return;
+        if (budget.countBlock() > 3) return;
         fx.burst(Effects.Kind.SPARK, x, y, 8, 100, -Math.PI / 2, 3, Pal.TEAL_5);
         fx.ring(x, y, 4, 16, .25, Pal.TEAL_5);
-        if (e.type() == GameEvent.Type.BLOCK && blocks == 1 && feel.time - lastBlock > .35) {
-            lastBlock = feel.time;
+        if (e.type() == GameEvent.Type.BLOCK
+                && budget.blocks() == 1
+                && feel.time - budget.lastBlockLabelSeconds() > .35) {
+            budget.rememberBlockLabel(feel.time);
             fx.text("GEBLOCKT", x, y - 12, .6, Pal.TEAL_5, 1);
         }
     }
@@ -239,7 +237,7 @@ final class EventEffects {
         double x = context.x(), y = context.y();
         double shake = context.shake();
         // Schwarmgegner zerplatzen klein, damit hundert Abschüsse lesbar bleiben
-        if (++downs > 40) return;
+        if (budget.countSwarmDown() > 40) return;
         int color =
                 switch (down) {
                     case GLOWFISH -> Pal.VIOLET_4;
@@ -250,9 +248,17 @@ final class EventEffects {
                     case FUSE -> Pal.RUST_6;
                     default -> Pal.RUST_4;
                 };
-        fx.burst(Effects.Kind.DEBRIS, x, y, downs <= 12 ? 6 : 3, 120, -Math.PI / 2, 2.6, color);
-        if (downs <= 6) fx.explosion(x, y, 5, false);
-        if (downs <= 3) camera.shake(.04 * shake);
+        fx.burst(
+                Effects.Kind.DEBRIS,
+                x,
+                y,
+                budget.swarmDowns() <= 12 ? 6 : 3,
+                120,
+                -Math.PI / 2,
+                2.6,
+                color);
+        if (budget.swarmDowns() <= 6) fx.explosion(x, y, 5, false);
+        if (budget.swarmDowns() <= 3) camera.shake(.04 * shake);
     }
 
     private void bossDown(EventContext context) {
