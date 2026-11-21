@@ -1,14 +1,11 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.IconStyle.rarityColor;
-import static ch.zhaw.abyss.ui.IconStyle.silhouette;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.Unlock;
-import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -35,11 +32,13 @@ final class ArchiveScreen {
     };
 
     private final Navigator nav;
+    private final CollectionPage collection;
     private final UnlockPage unlocks;
     private int archiveTab;
 
     ArchiveScreen(Navigator nav) {
         this.nav = nav;
+        this.collection = new CollectionPage(nav);
         this.unlocks = new UnlockPage(nav);
     }
 
@@ -76,81 +75,11 @@ final class ArchiveScreen {
         if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) nav.title();
         g.panel(AX - 4, AY, AW + 8, AH);
         switch (archiveTab) {
-            case 6 -> codex(g);
+            case 6 -> collection.draw(g);
             case 7 -> logbook(g);
             case 8 -> resonances(g);
             default -> unlocks.draw(g, Unlock.Category.values()[archiveTab]);
         }
-    }
-
-    private void codex(Gui g) {
-        var profile = nav.service().profile();
-        var items = Item.values();
-        g.text(
-                AX + 8,
-                AY + 10,
-                "ENTDECKT "
-                        + profile.discovered().size()
-                        + "/"
-                        + items.length
-                        + "   ·   "
-                        + profile.totalKills()
-                        + " GEGNER   ·   "
-                        + profile.wins()
-                        + " SIEGE",
-                Pal.TEAL_5);
-        Item shown = null;
-        for (int i = 0; i < items.length; i++) {
-            var item = items[i];
-            int x = AX + 8 + (i % 18) * 40, y = AY + 28 + (i / 18) * 40;
-            boolean known = profile.discovered().contains(item);
-            String id = "item." + item.name();
-            g.card(id, x, y, 36, 36, known ? rarityColor(item.rarity()) : Pal.STEEL_3, true);
-            if (g.focused(id) || shown == null) shown = item;
-            var icon = IconArt.item(item);
-            g.icon(known ? icon : silhouette(icon), x + 2, y + 2, 2);
-        }
-        g.screen(AX, 376, AW, 106, Tone.TEAL);
-        boolean known = profile.discovered().contains(shown);
-        var icon = IconArt.item(shown);
-        g.icon(known ? icon : silhouette(icon), AX + 14, 388, 4);
-        int tx = AX + 96;
-        if (!known) {
-            g.big(tx, 392, "???", Gui.MUTED, 2);
-            g.wrap(
-                    tx,
-                    420,
-                    AW - 120,
-                    "Noch nicht gefunden. Beute, Händler und Schreine liefern neue Upgrades.",
-                    Gui.MUTED,
-                    3);
-            return;
-        }
-        g.big(tx, 386, shown.title().toUpperCase(), Gui.TEXT, 2);
-        g.text(
-                tx,
-                410,
-                shown.evolution()
-                        ? "EVOLUTION  ·  AUS "
-                                + shown.base().title().toUpperCase()
-                                + " + "
-                                + shown.partner().title().toUpperCase()
-                        : shown.rarity().title().toUpperCase()
-                                + "  ·  BIS STUFE "
-                                + shown.maxStacks(),
-                rarityColor(shown.rarity()));
-        g.wrap(tx, 426, AW - 120, shown.effect().replace('\n', ' '), Pal.RUST_6, 2);
-        g.wrap(tx, 450, AW - 120, shown.description(), Gui.MUTED, 1);
-        for (var synergy : Synergy.values())
-            if (synergy.first() == shown || synergy.second() == shown) {
-                var partner = synergy.first() == shown ? synergy.second() : synergy.first();
-                g.text(
-                        tx,
-                        466,
-                        "SYNERGIE " + synergy.title().toUpperCase() + " MIT " + partner.title(),
-                        Pal.VIOLET_4);
-                break;
-            }
     }
 
     private void logbook(Gui g) {
