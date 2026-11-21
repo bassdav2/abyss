@@ -15,38 +15,38 @@ final class SwarmSeparation {
      * Punkt zu verschmelzen. Bosse, Geschütze und versteckte Gegner bleiben unberührt.
      *
      * @param cells Zellen des Rasters mit ihren Gegnern in Eintragsreihenfolge
-     * @param dt Schrittweite
+     * @param seconds Schrittweite
      */
-    static void separate(List<List<Enemy>> cells, double dt) {
+    static void separate(List<List<Enemy>> cells, double seconds) {
         for (var cell : cells) {
-            int n = cell.size();
-            if (n < 2) continue;
-            for (int i = 0; i < n; i++) {
-                var a = cell.get(i);
-                if (!a.separable()) continue;
-                for (int j = i + 1; j < n; j++) {
-                    var b = cell.get(j);
-                    separatePair(a, b, dt);
+            int count = cell.size();
+            if (count < 2) continue;
+            for (int i = 0; i < count; i++) {
+                var first = cell.get(i);
+                if (!first.separable()) continue;
+                for (int j = i + 1; j < count; j++) {
+                    var second = cell.get(j);
+                    separatePair(first, second, seconds);
                 }
             }
         }
     }
 
-    private static void separatePair(Enemy a, Enemy b, double dt) {
-        if (!b.separable() || a.flying() != b.flying()) return;
-        double dx = b.x - a.x, dy = b.centerY() - a.centerY();
-        double reach = (a.width + b.width) * .38;
+    private static void separatePair(Enemy first, Enemy second, double seconds) {
+        if (!second.separable() || first.flying() != second.flying()) return;
+        double dx = second.x - first.x, dy = second.centerY() - first.centerY();
+        double reach = (first.width + second.width) * .38;
         if (Math.abs(dx) >= reach || Math.abs(dy) >= reach) return;
         double overlap = reach - Math.abs(dx);
-        double push = Math.min(overlap, 220 * dt) * .5;
-        double side = dx == 0 ? (a.id < b.id ? -1 : 1) : Math.signum(dx);
-        a.x -= side * push;
-        b.x += side * push;
-        if (a.flying()) {
-            double vertical = Math.min(reach - Math.abs(dy), 160 * dt) * .5;
-            double up = dy == 0 ? (a.id < b.id ? -1 : 1) : Math.signum(dy);
-            a.y -= up * vertical;
-            b.y += up * vertical;
+        double push = Math.min(overlap, 220 * seconds) * .5;
+        double side = dx == 0 ? (first.id < second.id ? -1 : 1) : Math.signum(dx);
+        first.x -= side * push;
+        second.x += side * push;
+        if (first.flying()) {
+            double vertical = Math.min(reach - Math.abs(dy), 160 * seconds) * .5;
+            double up = dy == 0 ? (first.id < second.id ? -1 : 1) : Math.signum(dy);
+            first.y -= up * vertical;
+            second.y += up * vertical;
         }
     }
 }
