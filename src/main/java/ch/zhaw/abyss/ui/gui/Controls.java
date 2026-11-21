@@ -14,6 +14,7 @@ final class Controls {
     private final Gui gui;
     private final GuiInput input;
     private final FocusMap focusMap;
+    private final ControlShapes shapes;
     private boolean fired;
     private Runnable onConfirm = () -> {};
 
@@ -21,6 +22,7 @@ final class Controls {
         this.gui = gui;
         this.input = input;
         this.focusMap = focusMap;
+        shapes = new ControlShapes(gui);
     }
 
     private Frame f() {
@@ -84,8 +86,8 @@ final class Controls {
                     .55 + .45 * Math.sin(gui.time() * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND);
             f().rect(x - 1, top - 2, w + 2, h + 2, Frame.alpha(t.glow, pulse));
             f().fill(x + 1, top, w - 2, 1, Pal.mix(t.light, Pal.WHITE, .35));
-            chevron(x - 5, top + h / 2 - 3, t.glow, false);
-            chevron(x + w + 2, top + h / 2 - 3, t.glow, true);
+            shapes.chevron(x - 5, top + h / 2 - 3, t.glow, false);
+            shapes.chevron(x + w + 2, top + h / 2 - 3, t.glow, true);
         }
         int color = enabled ? t.label : 0xFF4A5560;
         if (focused && enabled && tone == Gui.Tone.STEEL) color = Pal.RUST_7;
@@ -94,14 +96,6 @@ final class Controls {
         int ly = top + (h - 2 - GuiMetrics.GLYPH_HEIGHT_PX * scale) / 2;
         gui.font().draw(f(), label, x + w / 2 - gui.width(label) * scale / 2, ly, color, scale);
         return hit;
-    }
-
-    private void chevron(int x, int y, int color, boolean left) {
-        for (int i = 0; i < 3; i++) {
-            int len = 3 - Math.abs(i - 1) * 2 + 1;
-            f().fill(left ? x + (3 - len) : x, y + i + (i > 1 ? 1 : 0), len, 1, color);
-        }
-        f().fill(left ? x : x + 2, y + 1, 1, 3, color);
     }
 
     boolean card(String id, int x, int y, int w, int h, int accent, boolean enabled) {
@@ -115,10 +109,10 @@ final class Controls {
         int arm = 7 + (focused ? (int) Math.round(1 + Math.sin(gui.time() * 5)) : 0);
         int bracket = focused ? Pal.mix(accent, Pal.WHITE, .4) : Frame.alpha(accent, .8);
         int o = focused ? -2 : 0;
-        corner(x + o, y + o, arm, bracket, 1, 1);
-        corner(x + w - 1 - o, y + o, arm, bracket, -1, 1);
-        corner(x + o, y + h - 1 - o, arm, bracket, 1, -1);
-        corner(x + w - 1 - o, y + h - 1 - o, arm, bracket, -1, -1);
+        shapes.corner(x + o, y + o, arm, bracket, 1, 1);
+        shapes.corner(x + w - 1 - o, y + o, arm, bracket, -1, 1);
+        shapes.corner(x + o, y + h - 1 - o, arm, bracket, 1, -1);
+        shapes.corner(x + w - 1 - o, y + h - 1 - o, arm, bracket, -1, -1);
         if (focused) {
             int sweep = (int) ((gui.time() * 90) % (w + h)) - h;
             for (int i = 0; i < h - 2; i++) {
@@ -129,13 +123,6 @@ final class Controls {
         }
         if (!enabled) f().fill(x + 1, y + 1, w - 2, h - 2, 0x70040608);
         return hit;
-    }
-
-    private void corner(int x, int y, int arm, int color, int dx, int dy) {
-        for (int i = 0; i < arm; i++) {
-            f().pixel(x + i * dx, y, color);
-            f().pixel(x, y + i * dy, color);
-        }
     }
 
     int stepper(String id, int x, int y, int w, int h) {
@@ -149,8 +136,8 @@ final class Controls {
             input.consumeClick();
         }
         int color = focused ? Pal.RUST_6 : Pal.STEEL_5;
-        arrow(x + 8, y + h / 2 - 3, color, true);
-        arrow(x + w - 12, y + h / 2 - 3, color, false);
+        shapes.arrow(x + 8, y + h / 2 - 3, color, true);
+        shapes.arrow(x + w - 12, y + h / 2 - 3, color, false);
         if (focused)
             f().rect(
                             x,
@@ -167,14 +154,6 @@ final class Controls {
                                                                             .FOCUS_PULSE_RADIANS_PER_SECOND)));
         if (delta != 0) onConfirm.run();
         return delta;
-    }
-
-    private void arrow(int x, int y, int color, boolean left) {
-        for (int i = 0; i < 4; i++) {
-            int len = i < 2 ? i + 1 : 4 - i;
-            f().fill(left ? x + 4 - len : x, y + i + (i > 1 ? 1 : 0), len, 1, color);
-        }
-        f().fill(left ? x + 1 : x, y + 2, 3, 1, color);
     }
 
     double slider(String id, int x, int y, int w, double value) {
