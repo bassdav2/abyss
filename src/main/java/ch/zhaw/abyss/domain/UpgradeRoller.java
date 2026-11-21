@@ -9,6 +9,23 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link Rewards} gelöst), Mitspieler {@link Rewards}.
  */
 final class UpgradeRoller {
+    /**
+     * Kleinste Obergrenze des Gewichtswurfs, damit {@code nextInt} auch bei Summe 0 gültig bleibt.
+     */
+    private static final int MIN_ROLL_BOUND = 1;
+
+    /** Faktor auf das Gewicht legendärer Upgrades, wenn die Ziehung mindestens selten ist. */
+    private static final int LEGENDARY_WEIGHT_FACTOR = 3;
+
+    /** Gewichtsänderung je Sektion für Standard-Upgrades; sie werden tiefer seltener. */
+    private static final int COMMON_WEIGHT_PER_SECTOR = -8;
+
+    /** Gewichtsänderung je Sektion für alle übrigen Seltenheiten. */
+    private static final int OTHER_WEIGHT_PER_SECTOR = 4;
+
+    /** Kleinstes Gewicht eines Upgrades; kein Kandidat fällt ganz aus der Ziehung. */
+    private static final int MIN_WEIGHT = 1;
+
     private final GameRun run;
 
     UpgradeRoller(GameRun run) {
@@ -41,7 +58,7 @@ final class UpgradeRoller {
                         candidates.stream().filter(c -> c.rarity().ordinal() >= threshold).toList();
             }
             int total = eligible.stream().mapToInt(c -> weight(c, minimum)).sum();
-            int roll = run.rng.nextInt(Math.max(1, total));
+            int roll = run.rng.nextInt(Math.max(MIN_ROLL_BOUND, total));
             Item chosen = eligible.getLast();
             for (var candidate : eligible) {
                 roll -= weight(candidate, minimum);
@@ -58,8 +75,15 @@ final class UpgradeRoller {
 
     private int weight(Item item, Rarity minimum) {
         int base = item.rarity().weight();
-        if (minimum != Rarity.COMMON && item.rarity() == Rarity.LEGENDARY) base *= 3;
+        if (minimum != Rarity.COMMON && item.rarity() == Rarity.LEGENDARY)
+            base *= LEGENDARY_WEIGHT_FACTOR;
         int sector = run.room().sector();
-        return Math.max(1, base + (sector * (item.rarity() == Rarity.COMMON ? -8 : 4)));
+        return Math.max(
+                MIN_WEIGHT,
+                base
+                        + (sector
+                                * (item.rarity() == Rarity.COMMON
+                                        ? COMMON_WEIGHT_PER_SECTOR
+                                        : OTHER_WEIGHT_PER_SECTOR)));
     }
 }
