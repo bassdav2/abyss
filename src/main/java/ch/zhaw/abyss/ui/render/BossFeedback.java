@@ -13,6 +13,18 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class BossFeedback {
+    /** Stärke des roten Bildblitzes beim Phasenwechsel eines Wächters (0 bis 1). */
+    private static final double BOSS_PHASE_FLASH_SHARE = .35;
+
+    /** Trauma (0 bis 1) eines Phasenwechsels vor dem Wackelfaktor der Einstellungen. */
+    private static final double BOSS_PHASE_SHAKE_TRAUMA = .5;
+
+    /** Phasennummer im Betrag, ab der das Banner die letzte Phase meldet. */
+    private static final int LAST_BOSS_PHASE = 2;
+
+    /** Anzeigedauer des Phasenbanners in Sekunden. */
+    private static final double BOSS_PHASE_BANNER_SECONDS = 1.8;
+
     private final Camera camera;
     private final HudRenderer hud;
     private final ScreenFeel feel;
@@ -47,10 +59,14 @@ final class BossFeedback {
 
     private void bossPhase(EventContext context) {
         GameEvent e = context.event();
-        feel.flash = .35;
+        feel.flash = BOSS_PHASE_FLASH_SHARE;
         feel.flashColor = Pal.RED_3;
-        camera.shake(.5 * context.shake());
-        hud.banner(e.amount() >= 2 ? "LETZTE PHASE" : "NOTFALLPROTOKOLL", e.text(), Pal.RED_4, 1.8);
+        camera.shake(BOSS_PHASE_SHAKE_TRAUMA * context.shake());
+        hud.banner(
+                e.amount() >= LAST_BOSS_PHASE ? "LETZTE PHASE" : "NOTFALLPROTOKOLL",
+                e.text(),
+                Pal.RED_4,
+                BOSS_PHASE_BANNER_SECONDS);
     }
 
     private static String bossSubtitle(String name) {
