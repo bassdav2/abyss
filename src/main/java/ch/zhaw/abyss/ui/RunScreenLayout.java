@@ -13,7 +13,14 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
 final class RunScreenLayout {
-    static final int W = WorldRenderer.UW, H = WorldRenderer.UH, CX = W / 2;
+    /** Breite der Oberflächenebene in Oberflächenpixeln: {@value}. */
+    static final int W = WorldRenderer.UW;
+
+    /** Höhe der Oberflächenebene in Oberflächenpixeln: {@value}. */
+    static final int H = WorldRenderer.UH;
+
+    /** Waagrechte Bildmitte in Oberflächenpixeln: {@value}. */
+    static final int CX = W / 2;
 
     /** Oberkante der Fusszeile mit Ressourcen und Haupttaste. */
     static final int FOOT = H - UiMetrics.FOOTER_HEIGHT_UI_PX;
@@ -69,6 +76,16 @@ final class RunScreenLayout {
 
     private RunScreenLayout() {}
 
+    /**
+     * Zeichnet die Ressourcen-Fusszeile mit Schrott, Medkits und Leben.
+     *
+     * @param g Oberfläche des Bildes
+     * @param salvage Schrott
+     * @param kits vorhandene Medkits
+     * @param maxKits Höchstzahl der Medkits
+     * @param health Leben
+     * @param max höchstes Leben
+     */
     static void footer(Gui g, int salvage, int kits, int maxKits, double health, double max) {
         var f = g.frame();
         f.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
