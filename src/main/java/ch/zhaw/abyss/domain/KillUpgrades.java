@@ -8,6 +8,81 @@ package ch.zhaw.abyss.domain;
  * {@link Combat}.
  */
 final class KillUpgrades {
+    /** Energie je Abschuss ({@value}). */
+    private static final int KILL_ENERGY = 6;
+
+    /** Zusätzliche Energie je Abschuss und Stufe Energiesauger ({@value}). */
+    private static final int SIPHON_ENERGY_PER_STACK = 4;
+
+    /** Heilung je Abschuss und Stufe Erholung in Lebenspunkten ({@value}). */
+    private static final int RECOVERY_HEAL_PER_STACK = 3;
+
+    /** Heilung des Blutpakts je Abschuss als Anteil des maximalen Lebens ({@value}). */
+    private static final double BLOOD_PACT_HEAL_SHARE = .01;
+
+    /** Abschüsse je Tiefenrausch-Stapel ({@value}). */
+    private static final int DEPTH_RUSH_KILLS = 10;
+
+    /** Höchstzahl der Blutrausch-Stapel ({@value}). */
+    private static final int BLOODRUSH_MAX_FRENZY = 20;
+
+    /** Dauer des Blutrauschs nach dem letzten Abschuss in Sekunden ({@value}). */
+    private static final int BLOODRUSH_SECONDS = 4;
+
+    /** Abschüsse je Nova mit der Evolution Supernova ({@value}). */
+    private static final int SUPERNOVA_KILLS_PER_NOVA = 5;
+
+    /** Grundzahl der Abschüsse je Nova vor dem Abzug je Stufe ({@value}). */
+    private static final int NOVA_BASE_KILLS = 14;
+
+    /** Weniger nötige Abschüsse je Stufe Nova ({@value}). */
+    private static final int NOVA_KILLS_SAVED_PER_STACK = 3;
+
+    /** Grundradius der Nova in Welteinheiten ({@value}). */
+    private static final int NOVA_BASE_RADIUS = 260;
+
+    /** Zusätzlicher Radius der Nova je Stufe in Welteinheiten ({@value}). */
+    private static final int NOVA_RADIUS_PER_STACK = 50;
+
+    /** Radiusfaktor der Nova mit der Evolution Supernova ({@value}). */
+    private static final double SUPERNOVA_RADIUS_FACTOR = 1.5;
+
+    /** Grundschaden der Nova ({@value}). */
+    private static final int NOVA_BASE_DAMAGE = 30;
+
+    /** Zusätzlicher Schaden der Nova je Stufe ({@value}). */
+    private static final int NOVA_DAMAGE_PER_STACK = 25;
+
+    /** Schadensfaktor der Nova mit der Evolution Supernova ({@value}). */
+    private static final int SUPERNOVA_DAMAGE_FACTOR = 2;
+
+    /** Grundradius der Kettenreaktion in Welteinheiten ({@value}). */
+    private static final int CHAIN_REACTION_BASE_RADIUS = 100;
+
+    /** Zusätzlicher Radius der Kettenreaktion je Stufe in Welteinheiten ({@value}). */
+    private static final int CHAIN_REACTION_RADIUS_PER_STACK = 15;
+
+    /** Radiusfaktor der Kettenreaktion mit der Evolution Supernova ({@value}). */
+    private static final int SUPERNOVA_CHAIN_RADIUS_FACTOR = 2;
+
+    /** Schaden der Kettenreaktion je Stufe ({@value}). */
+    private static final int CHAIN_REACTION_DAMAGE_PER_STACK = 20;
+
+    /** Schadensfaktor der Kettenreaktion mit der Evolution Supernova ({@value}). */
+    private static final int SUPERNOVA_CHAIN_DAMAGE_FACTOR = 2;
+
+    /** Reichweite der Höllenglut in Welteinheiten ({@value}). */
+    private static final int INFERNO_RADIUS = 170;
+
+    /** Höchstzahl der Gegner, die die Höllenglut ansteckt ({@value}). */
+    private static final int INFERNO_MAX_TARGETS = 6;
+
+    /** Branddauer durch die Höllenglut in Sekunden ({@value}). */
+    private static final int INFERNO_BURN_SECONDS = 3;
+
+    /** Brandschaden pro Sekunde durch die Höllenglut vor Brandkraft ({@value}). */
+    private static final int INFERNO_BURN_DAMAGE_PER_SECOND = 8;
+
     private final GameRun run;
     private final Combat combat;
 
@@ -24,18 +99,18 @@ final class KillUpgrades {
      * @param p Figur, einmal zu Beginn des Abschusses gelesen
      */
     void triggerKillUpgrades(Enemy e, Player p) {
-        p.addEnergy(6 + 4 * p.stacks(Item.SIPHON));
-        p.heal(3 * p.stacks(Item.RECOVERY));
-        if (p.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * .01);
+        p.addEnergy(KILL_ENERGY + SIPHON_ENERGY_PER_STACK * p.stacks(Item.SIPHON));
+        p.heal(RECOVERY_HEAL_PER_STACK * p.stacks(Item.RECOVERY));
+        if (p.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * BLOOD_PACT_HEAL_SHARE);
         if (p.stacks(Item.PHASE_STORM) > 0 && p.dashTime > 0) p.dashCooldown = 0;
         if (p.stacks(Item.INFERNO) > 0 && e.statuses.active(Status.BURN)) spread(e);
-        if (p.stacks(Item.DEPTH_RUSH) > 0 && ++p.killsTowardRush >= 10) {
+        if (p.stacks(Item.DEPTH_RUSH) > 0 && ++p.killsTowardRush >= DEPTH_RUSH_KILLS) {
             p.killsTowardRush = 0;
             p.rushStacks += p.stacks(Item.DEPTH_RUSH);
         }
         if (p.stacks(Item.BLOODRUSH) > 0) {
-            p.frenzy = Math.min(20, p.frenzy + 1);
-            p.frenzyTime = 4;
+            p.frenzy = Math.min(BLOODRUSH_MAX_FRENZY, p.frenzy + 1);
+            p.frenzyTime = BLOODRUSH_SECONDS;
         }
     }
 
@@ -46,17 +121,23 @@ final class KillUpgrades {
      * @param supernova {@code true}, wenn die Evolution Supernova aktiv ist
      */
     void triggerNova(Player p, boolean supernova) {
-        int novaEvery = supernova ? 5 : 14 - 3 * p.stacks(Item.NOVA);
+        int novaEvery =
+                supernova
+                        ? SUPERNOVA_KILLS_PER_NOVA
+                        : NOVA_BASE_KILLS - NOVA_KILLS_SAVED_PER_STACK * p.stacks(Item.NOVA);
         if (p.stacks(Item.NOVA) > 0 && ++p.novaKills >= novaEvery) {
             p.novaKills = 0;
             double radius =
-                    (260 + 50 * p.stacks(Item.NOVA)) * p.stats.area() * (supernova ? 1.5 : 1);
+                    (NOVA_BASE_RADIUS + NOVA_RADIUS_PER_STACK * p.stacks(Item.NOVA))
+                            * p.stats.area()
+                            * (supernova ? SUPERNOVA_RADIUS_FACTOR : 1);
             run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, ""));
             combat.explode(
                     p.x,
                     p.centerY(),
                     radius,
-                    (30 + 25 * p.stacks(Item.NOVA)) * (supernova ? 2 : 1),
+                    (NOVA_BASE_DAMAGE + NOVA_DAMAGE_PER_STACK * p.stacks(Item.NOVA))
+                            * (supernova ? SUPERNOVA_DAMAGE_FACTOR : 1),
                     false,
                     true,
                     null);
@@ -75,10 +156,14 @@ final class KillUpgrades {
             combat.explode(
                     e.x,
                     e.centerY(),
-                    (100 + 15 * p.stacks(Item.CHAIN_REACTION))
+                    (CHAIN_REACTION_BASE_RADIUS
+                                    + CHAIN_REACTION_RADIUS_PER_STACK
+                                            * p.stacks(Item.CHAIN_REACTION))
                             * p.stats.area()
-                            * (supernova ? 2 : 1),
-                    20 * p.stacks(Item.CHAIN_REACTION) * (supernova ? 2 : 1),
+                            * (supernova ? SUPERNOVA_CHAIN_RADIUS_FACTOR : 1),
+                    CHAIN_REACTION_DAMAGE_PER_STACK
+                            * p.stacks(Item.CHAIN_REACTION)
+                            * (supernova ? SUPERNOVA_CHAIN_DAMAGE_FACTOR : 1),
                     false,
                     true,
                     null);
@@ -88,10 +173,11 @@ final class KillUpgrades {
     private void spread(Enemy e) {
         var s = run.player.stats;
         int lit = 0;
-        for (var other : run.grid().around(e.x, e.centerY(), 170)) {
-            if (other == e || !other.alive() || lit >= 6) continue;
-            if (Math.hypot(other.x - e.x, other.centerY() - e.centerY()) > 170) continue;
-            other.statuses.ignite(3, 8 * s.burnPower());
+        for (var other : run.grid().around(e.x, e.centerY(), INFERNO_RADIUS)) {
+            if (other == e || !other.alive() || lit >= INFERNO_MAX_TARGETS) continue;
+            if (Math.hypot(other.x - e.x, other.centerY() - e.centerY()) > INFERNO_RADIUS) continue;
+            other.statuses.ignite(
+                    INFERNO_BURN_SECONDS, INFERNO_BURN_DAMAGE_PER_SECOND * s.burnPower());
             lit++;
         }
         if (lit > 0) run.emit(GameEvent.at(GameEvent.Type.FLAME, e.x, e.centerY()));
