@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Nanodrohne: kreist im Pulk über der Figur und stürzt sich nacheinander herab. Der Versatz über
- * die Kennung verteilt die Drohnen gleichmässig auf dem Kreis.
+ * Verhalten der Nanodrohne, eines fliegenden Schwarmgegners: kreist im Pulk über der Figur und
+ * stürzt sich einzeln auf den Ort herab, an dem sie beim Ausholen stand.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -56,6 +56,10 @@ final class NanodroneBrain extends Brain {
     /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
     private static final double COOLDOWN_STAGGER_SECONDS = .22;
 
+    /**
+     * Fliegt ihren Platz auf der Umlaufbahn über der Figur an; der Platz wandert mit der
+     * Animationszeit, die Kennung legt den Versatz fest. Danach blickt die Drohne zur Figur.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         double angle =
@@ -69,22 +73,29 @@ final class NanodroneBrain extends Brain {
         Steering.face(enemy, run);
     }
 
+    /** Holt aus, sobald die Mitte der Figur nah genug ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                 < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Setzt zu Beginn des Angriffs das Tempo geradlinig auf das Ziel, das beim Ausholen gemerkt
+     * wurde; danach lenkt die Drohne nicht mehr.
+     */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         double angle = Math.atan2(enemy.targetY - enemy.centerY(), enemy.targetX - enemy.x);
@@ -92,16 +103,22 @@ final class NanodroneBrain extends Brain {
         enemy.vy = Math.sin(angle) * Steering.speed(enemy) * DIVE_SPEED_FACTOR;
     }
 
+    /** Prüft jeden Schritt den einmaligen Schaden bei Berührung. */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         Strikes.contact(enemy, run, CONTACT_DAMAGE);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /**
+     * Abklingzeit bis zum nächsten Ausholen in Sekunden; die Kennung staffelt sie, damit sich die
+     * Drohnen nacheinander herabstürzen.
+     */
     @Override
     double cooldown(Enemy enemy) {
         return BASE_COOLDOWN_SECONDS
