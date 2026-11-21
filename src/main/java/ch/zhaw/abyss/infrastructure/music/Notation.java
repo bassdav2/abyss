@@ -56,90 +56,19 @@ final class Notation {
         return Harmony.chordAt(harmony, beat);
     }
 
-    /** Schritte eines Musters; prüft, dass jeder Takt genau {@code res} Schritte hat. */
+    /** Leitet weiter an {@link StepPattern#tokens(String, int)}. */
     static List<String> tokens(String text, int res) {
-        var result = new ArrayList<String>();
-        boolean bars = text.contains("|");
-        for (String bar : text.split("\\|")) {
-            if (bar.isBlank()) continue;
-            var tokens = expand(bar.trim().split("\\s+"));
-            if (bars && tokens.size() != res)
-                throw new IllegalArgumentException(
-                        "Takt mit " + tokens.size() + " statt " + res + " Schritten: " + bar);
-            result.addAll(tokens);
-        }
-        if (result.size() % res != 0)
-            throw new IllegalArgumentException(
-                    result.size() + " Schritte sind kein Vielfaches von " + res + ": " + text);
-        return result;
+        return StepPattern.tokens(text, res);
     }
 
-    /** {@code d5:4} steht für {@code d5 - - -}, {@code .:4} für vier Pausen. */
-    private static List<String> expand(String[] raw) {
-        var tokens = new ArrayList<String>();
-        for (String token : raw) {
-            int colon = token.lastIndexOf(':');
-            if (colon <= 0) {
-                tokens.add(token);
-                continue;
-            }
-            String head = token.substring(0, colon);
-            int count = Integer.parseInt(token.substring(colon + 1));
-            tokens.add(head);
-            for (int i = 1; i < count; i++) tokens.add(head.equals(".") ? "." : "-");
-        }
-        return tokens;
-    }
-
-    /** Melodie mit festen Tönen. */
+    /** Leitet weiter an {@link StepPattern#melody(String, int, double)}. */
     static List<Note> melody(String text, int res, double barBeats) {
-        double step = barBeats / res;
-        var notes = new ArrayList<Note>();
-        var open = new ArrayList<double[]>();
-        int index = 0;
-        for (String token : tokens(text, res)) {
-            double beat = index++ * step;
-            if (token.equals("-")) {
-                for (double[] o : open) o[1] += step;
-                continue;
-            }
-            close(open, notes);
-            if (token.equals(".")) continue;
-            double velocity = velocity(token);
-            for (String name : token.replaceAll("[!?]", "").split("\\+"))
-                open.add(new double[] {beat, step, pitch(name), velocity});
-        }
-        close(open, notes);
-        return notes;
+        return StepPattern.melody(text, res, barBeats);
     }
 
-    /** Schlagzeugmuster. */
+    /** Leitet weiter an {@link StepPattern#hits(String, int, double)}. */
     static List<Note> hits(String text, int res, double barBeats) {
-        double step = barBeats / res;
-        var notes = new ArrayList<Note>();
-        int index = 0;
-        for (String token : tokens(text, res)) {
-            double beat = index++ * step;
-            switch (token) {
-                case "x" -> notes.add(new Note(beat, step, 60, .8));
-                case "X" -> notes.add(new Note(beat, step, 60, 1));
-                case "o" -> notes.add(new Note(beat, step, 60, .42));
-                case ".", "-" -> {}
-                default -> throw new IllegalArgumentException("Unbekannter Schlag: " + token);
-            }
-        }
-        return notes;
-    }
-
-    private static double velocity(String token) {
-        if (token.contains("!") || token.equals("X") || token.equals("O")) return 1;
-        if (token.contains("?")) return .5;
-        return .8;
-    }
-
-    private static void close(List<double[]> open, List<Note> notes) {
-        for (double[] o : open) notes.add(new Note(o[0], o[1], o[2], o[3]));
-        open.clear();
+        return StepPattern.hits(text, res, barBeats);
     }
 
     /** Liefert für einen Schritt die Töne zum aktuellen Akkord. */
@@ -168,14 +97,14 @@ final class Notation {
                 for (double[] o : open) o[1] += step;
                 continue;
             }
-            close(open, notes);
+            StepPattern.close(open, notes);
             if (token.equals(".")) continue;
-            double velocity = velocity(token);
+            double velocity = StepPattern.velocity(token);
             String core = token.replaceAll("[!?]", "");
             for (double pitch : mapper.pitches(core, chordAt(harmony, beat)))
                 open.add(new double[] {beat, step, pitch, velocity});
         }
-        close(open, notes);
+        StepPattern.close(open, notes);
         return notes;
     }
 
