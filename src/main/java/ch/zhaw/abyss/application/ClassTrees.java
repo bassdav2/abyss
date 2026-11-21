@@ -32,7 +32,8 @@ import java.util.List;
  * der Wirkung; je Ast eine Tabelle von links nach rechts, dazu der Schlussknoten. Jeder Klassenbaum
  * hat Äste mit drei, zwei und zwei Knoten; der Schlussknoten schaltet eine Waffe frei oder gibt
  * eine starke Wirkung. Die Reihenfolge der Zeilen ist die Reihenfolge im Katalog. Kennungen stehen
- * in Spielständen und ändern sich nie.
+ * in Spielständen und ändern sich nie. Die Stärke hat die Einheit der Art: Anteil (.1 = 10 %),
+ * Anzahl oder Lebenspunkte; die Ziffer im Wirkungstext nennt denselben Wert.
  *
  * <p>Nicht zuständig für Spalte, Zeile und Voraussetzungen ({@link TreeBlueprint}).
  */
@@ -151,6 +152,7 @@ final class ClassTrees {
     private static final NodeSpec SPARK_CAPSTONE =
             new NodeSpec("s.cap", "Funkenkrone", "+2 Kreiselmesser dauerhaft", 4, ORBITAL, 2);
 
+    /** Nur statische Mitglieder. */
     private ClassTrees() {}
 
     /**
