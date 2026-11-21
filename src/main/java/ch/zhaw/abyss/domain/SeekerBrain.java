@@ -1,8 +1,9 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Suchlichtsonde: schwebt hoch unter der Decke, erfasst die Figur mit ihrem Scheinwerfer und feuert
- * eine schnelle Dreiersalve entlang der Ziellinie.
+ * Verhalten der Suchlichtsonde, eines hoch schwebenden Schützen: hält unter der Decke waagrecht
+ * Abstand, erfasst die Figur und feuert eine schnelle, aufgefächerte Dreiersalve entlang der
+ * Ziellinie.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -76,6 +77,10 @@ final class SeekerBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 2.0;
 
+    /**
+     * Schwebt wippend unter der Decke und hält waagrecht Abstand: schliesst auf, wenn die Figur
+     * fern ist, und weicht zurück, wenn sie zu nah kommt.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
@@ -94,16 +99,19 @@ final class SeekerBrain extends Brain {
         Steering.flyTo(enemy, targetX, y, Steering.speed(enemy));
     }
 
+    /** Holt aus, sobald die Figur waagrecht in Schussweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündung zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -114,11 +122,16 @@ final class SeekerBrain extends Brain {
                 enemy.targetY);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Feuert alle Schüsse nach, die nach der Restzeit des Angriffs fällig sind, auch mehrere in
+     * einem Schritt. Die Schüsse fächern um das gemerkte Ziel; jeder verbraucht eine Kennung.
+     */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         int shotsDue =
@@ -140,11 +153,13 @@ final class SeekerBrain extends Brain {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
