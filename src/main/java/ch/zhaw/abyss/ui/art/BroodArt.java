@@ -8,6 +8,8 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class BroodArt {
@@ -40,9 +42,13 @@ final class BroodArt {
 
     private BroodArt() {}
 
-    // --- Brutnest: organischer Rosthügel mit glühenden Brutlöchern
-    // --------------------------------
-
+    /**
+     * Malt das Brutnest: organischer Rosthügel mit glühenden Brutlöchern und kreisenden Sporen.
+     *
+     * @param p Leinwand 40 x 40 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void hive(Painter p, Anim anim, int f) {
         double pulse = Math.sin(f / (double) anim.frames() * Math.PI * 2) * HIVE_PULSE_AMPLITUDE_PX;
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
@@ -80,9 +86,13 @@ final class BroodArt {
         if (anim == Anim.HURT) p.light((int) cx, (int) base - 14, Pal.WHITE);
     }
 
-    // --- Brutei: durchscheinendes Ei mit zuckendem Embryo
-    // -----------------------------------------
-
+    /**
+     * Malt das Brutei: durchscheinendes Ei mit zuckendem Embryo.
+     *
+     * @param p Leinwand 18 x 20 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void egg(Painter p, Anim anim, int f) {
         double wobble =
                 Math.sin(f * EGG_WOBBLE_RADIANS_PER_FRAME)
