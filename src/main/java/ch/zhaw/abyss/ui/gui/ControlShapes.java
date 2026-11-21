@@ -22,6 +22,26 @@ final class ControlShapes {
     /** Anzahl Zeilen, über die der Pfeil eines Wahlschalters gezeichnet wird: {@value}. */
     private static final int ARROW_ROWS_COUNT = 4;
 
+    /**
+     * Ecke eines Rechtecks, an der ein Eckwinkel sitzt, als Richtungen seiner beiden Schenkel.
+     *
+     * @param dx Richtung des waagrechten Schenkels, 1 oder -1
+     * @param dy Richtung des senkrechten Schenkels, 1 oder -1
+     */
+    record Corner(int dx, int dy) {}
+
+    /** Ecke oben links; die Schenkel zeigen nach rechts und nach unten. */
+    static final Corner TOP_LEFT = new Corner(1, 1);
+
+    /** Ecke oben rechts; die Schenkel zeigen nach links und nach unten. */
+    static final Corner TOP_RIGHT = new Corner(-1, 1);
+
+    /** Ecke unten links; die Schenkel zeigen nach rechts und nach oben. */
+    static final Corner BOTTOM_LEFT = new Corner(1, -1);
+
+    /** Ecke unten rechts; die Schenkel zeigen nach links und nach oben. */
+    static final Corner BOTTOM_RIGHT = new Corner(-1, -1);
+
     private final Gui gui;
 
     /**
@@ -60,13 +80,12 @@ final class ControlShapes {
      * @param y Eckpunkt in Oberflächenpixeln
      * @param arm Schenkellänge in Oberflächenpixeln
      * @param color Farbe (ARGB)
-     * @param dx Richtung des waagrechten Schenkels, 1 oder -1
-     * @param dy Richtung des senkrechten Schenkels, 1 oder -1
+     * @param corner Ecke, die die Richtungen der beiden Schenkel bestimmt
      */
-    void corner(int x, int y, int arm, int color, int dx, int dy) {
+    void corner(int x, int y, int arm, int color, Corner corner) {
         for (int i = 0; i < arm; i++) {
-            f().pixel(x + i * dx, y, color);
-            f().pixel(x, y + i * dy, color);
+            f().pixel(x + i * corner.dx(), y, color);
+            f().pixel(x, y + i * corner.dy(), color);
         }
     }
 

@@ -129,10 +129,10 @@ final class HologramCard {
                         ? Pal.mix(accent, Pal.WHITE, CARD_BRACKET_WHITE_SHARE)
                         : Frame.alpha(accent, CARD_BRACKET_ALPHA);
         int o = focused ? CARD_BRACKET_FOCUS_OFFSET_UI_PX : 0;
-        shapes.corner(x + o, y + o, arm, bracket, 1, 1);
-        shapes.corner(x + w - 1 - o, y + o, arm, bracket, -1, 1);
-        shapes.corner(x + o, y + h - 1 - o, arm, bracket, 1, -1);
-        shapes.corner(x + w - 1 - o, y + h - 1 - o, arm, bracket, -1, -1);
+        shapes.corner(x + o, y + o, arm, bracket, ControlShapes.TOP_LEFT);
+        shapes.corner(x + w - 1 - o, y + o, arm, bracket, ControlShapes.TOP_RIGHT);
+        shapes.corner(x + o, y + h - 1 - o, arm, bracket, ControlShapes.BOTTOM_LEFT);
+        shapes.corner(x + w - 1 - o, y + h - 1 - o, arm, bracket, ControlShapes.BOTTOM_RIGHT);
         if (focused) drawSweep(x, y, w, h, accent);
         if (!enabled) f().fill(x + 1, y + 1, w - 2, h - 2, CARD_DISABLED_VEIL);
         return hit;
