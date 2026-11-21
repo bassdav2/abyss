@@ -65,31 +65,18 @@ final class ReactorBrain extends BossBrain {
         return e.clock;
     }
 
+    @Override
+    double cooldownSeconds(Enemy e) {
+        return .35;
+    }
+
     /**
-     * Kühlt eine laufende Kernschmelze über den Notschalter: der Kern bricht ein und bleibt lange
-     * ungepanzert.
+     * Leitet weiter an {@link ReactorMeltdown#cool(GameRun)}.
      *
      * @param run Tauchgang
      * @return {@code true}, wenn eine Kernschmelze gestoppt wurde
      */
     static boolean vent(GameRun run) {
-        for (var e : run.enemies)
-            if (e.alive()
-                    && e.kind == EnemyKind.REACTOR
-                    && e.state == Enemy.State.WINDUP
-                    && e.pattern == MELTDOWN) {
-                e.state = Enemy.State.STUNNED;
-                e.stateTime = 4.5;
-                e.telegraph = null;
-                e.attacks++;
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "VENTED"));
-                return true;
-            }
-        return false;
-    }
-
-    @Override
-    double cooldownSeconds(Enemy e) {
-        return .35;
+        return ReactorMeltdown.cool(run);
     }
 }
