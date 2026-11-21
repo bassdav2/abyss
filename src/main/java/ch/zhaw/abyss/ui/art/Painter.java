@@ -2,8 +2,6 @@ package ch.zhaw.abyss.ui.art;
 
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
-import java.util.Arrays;
-
 /**
  * Kleine Zeichenfläche zum prozeduralen Malen von Pixelgrafiken: Formen, schattierte Körper,
  * gedrehte Stempel und eine automatische Kontur. Eine zweite Ebene nimmt leuchtende Pixel auf.
@@ -18,9 +16,6 @@ import java.util.Arrays;
  * SpriteSpec}.
  */
 public final class Painter {
-    /** Schiebeweite des Alphakanals in einer ARGB-Farbe in Bit. */
-    private static final int ALPHA_SHIFT = 24;
-
     /** Breite der Leinwand in Pixeln. */
     final int width;
 
@@ -255,84 +250,51 @@ public final class Painter {
     }
 
     /**
-     * Legt eine einpixelige Kontur um alle deckenden Pixel.
+     * Legt eine einpixelige Kontur um alle deckenden Pixel. Leitet weiter an {@link
+     * CanvasPasses#outline}.
      *
      * @param c Konturfarbe
      */
     public void outline(int c) {
-        var copy = color.clone();
-        for (int y = 0; y < height; y++)
-            for (int x = 0; x < width; x++) {
-                if (copy[y * width + x] >>> ALPHA_SHIFT != 0) continue;
-                boolean edge =
-                        opaque(copy, x - 1, y)
-                                || opaque(copy, x + 1, y)
-                                || opaque(copy, x, y - 1)
-                                || opaque(copy, x, y + 1);
-                if (edge) color[y * width + x] = c;
-            }
+        new CanvasPasses(this).outline(c);
     }
 
     /**
      * Setzt eine innere Kante in der Farbe {@code c} auf Pixel, die an Transparenz grenzen und eine
-     * der angegebenen Richtungen haben. Nützlich für Randlicht.
+     * der angegebenen Richtungen haben. Nützlich für Randlicht. Leitet weiter an {@link
+     * CanvasPasses#rim}.
      *
      * @param c Farbe
      * @param dx Richtung x (-1 links, 1 rechts)
      * @param dy Richtung y (-1 oben, 1 unten)
      */
     public void rim(int c, int dx, int dy) {
-        var copy = color.clone();
-        for (int y = 0; y < height; y++)
-            for (int x = 0; x < width; x++) {
-                int v = copy[y * width + x];
-                if (v >>> ALPHA_SHIFT == 0
-                        || v == Pal.OUTLINE
-                        || glow[y * width + x] != Pal.TRANSPARENT) continue;
-                if (!opaque(copy, x + dx, y + dy)) color[y * width + x] = c;
-            }
-    }
-
-    private boolean opaque(int[] data, int x, int y) {
-        return x >= 0
-                && y >= 0
-                && x < width
-                && y < height
-                && data[y * width + x] >>> ALPHA_SHIFT != 0;
+        new CanvasPasses(this).rim(c, dx, dy);
     }
 
     /**
-     * Ersetzt eine Farbe.
+     * Ersetzt eine Farbe. Leitet weiter an {@link CanvasPasses#replace}.
      *
      * @param from alte Farbe
      * @param to neue Farbe
      */
     public void replace(int from, int to) {
-        for (int i = 0; i < color.length; i++) if (color[i] == from) color[i] = to;
+        new CanvasPasses(this).replace(from, to);
     }
 
     /**
-     * Erzeugt das Sprite samt Leuchtebene.
+     * Erzeugt das Sprite samt Leuchtebene. Leitet weiter an {@link CanvasPasses#sprite}.
      *
      * @param anchorX Ankerpunkt
      * @param anchorY Ankerpunkt
      * @return Sprite
      */
     public Sprite sprite(int anchorX, int anchorY) {
-        var sprite = new Sprite(color.clone(), width, height, anchorX, anchorY);
-        boolean any = false;
-        for (int value : glow)
-            if (value != Pal.TRANSPARENT) {
-                any = true;
-                break;
-            }
-        if (any) sprite.withGlow(new Sprite(glow.clone(), width, height, anchorX, anchorY));
-        return sprite;
+        return new CanvasPasses(this).sprite(anchorX, anchorY);
     }
 
-    /** Löscht beide Ebenen. */
+    /** Löscht beide Ebenen. Leitet weiter an {@link CanvasPasses#clear}. */
     public void clear() {
-        Arrays.fill(color, Pal.TRANSPARENT);
-        Arrays.fill(glow, Pal.TRANSPARENT);
+        new CanvasPasses(this).clear();
     }
 }
