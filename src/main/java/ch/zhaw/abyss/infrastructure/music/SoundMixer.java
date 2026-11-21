@@ -1,12 +1,21 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Effektmischer im Audio-Thread: feste Zahl an Stimmen, höchstens drei gleichzeitige Kopien
- * desselben Klangs, eine begrenzte Warteschlange zwischen Spiel- und Audio-Thread. Wer mehr
- * anfordert, als gespielt werden kann, verdrängt die ältesten Stimmen oder wird verworfen. So
- * bleiben Kosten und Lautstärke auch bei tausenden Ereignissen pro Sekunde konstant.
+ * Mischt die Spielklänge im Audio-Thread mit fester Stimmenzahl und spielt die Atmosphäre als
+ * Endlosschleife.
+ *
+ * <p>Höchstens {@link #PER_SOUND} gleichzeitige Kopien desselben Klangs; Anforderungen kommen über
+ * eine begrenzte Warteschlange aus dem Spiel-Thread. Wer mehr anfordert, als gespielt werden kann,
+ * verdrängt die ältesten Stimmen oder wird verworfen. So bleiben Kosten und Lautstärke auch bei
+ * tausenden Ereignissen pro Sekunde konstant.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link SoundQueue}, {@link SoundBank}.
  */
 final class SoundMixer {
+    /**
+     * {@code VOICES}: Stimmen des Mischers; {@code PER_SOUND}: höchste Zahl gleichzeitiger Kopien
+     * eines Klangs; {@code QUEUE}: Plätze der Warteschlange ({@link SoundQueue#CAPACITY}).
+     */
     static final int VOICES = 24, PER_SOUND = 3, QUEUE = SoundQueue.CAPACITY;
 
     /** Klangnummer einer freien Stimme. */
@@ -19,19 +28,41 @@ final class SoundMixer {
     private static final double SILENCE_LEVEL = 1e-4;
 
     private final SoundQueue queue = new SoundQueue();
+
+    /** Je Stimme: Klangnummer ({@link #NO_SOUND} = frei) und Lage im Klang in Abtastwerten. */
     private final int[] sound = new int[VOICES], position = new int[VOICES];
+
+    /** Pegel je Stimme, 0 bis 1. */
     private final float[] gain = new float[VOICES];
+
+    /** Startnummer je Stimme aus {@link #counter}; kleiner heisst älter. */
     private final long[] started = new long[VOICES];
+
+    /** Ziel der Atmosphärenlautstärke aus dem Spiel-Thread, 0 bis 1. */
     private volatile double ambienceTarget;
+
+    /** Aktuelle Atmosphärenlautstärke, gleitet je Block linear zum Ziel. */
     private double ambienceLevel;
+
+    /** Lage in der Atmosphärenschleife in Abtastwerten. */
     private int ambiencePosition;
+
+    /** Zähler der gestarteten Stimmen. */
     private long counter;
+
+    /** Klangbank; {@code null}, solange sie lädt (Anforderungen verfallen dann). */
     private SoundBank bank;
 
+    /** Baut den Mischer mit lauter freien Stimmen. */
     SoundMixer() {
         java.util.Arrays.fill(sound, NO_SOUND);
     }
 
+    /**
+     * Setzt die Klangbank, sobald sie geladen ist.
+     *
+     * @param value geladene Klangbank
+     */
     void bank(SoundBank value) {
         bank = value;
     }
@@ -40,6 +71,8 @@ final class SoundMixer {
      * Fordert einen Klang an (aus dem Spiel-Thread). Ist die Warteschlange voll, verfällt die
      * Anforderung: ein verspäteter Klang wäre schlimmer als ein fehlender.
      *
+     * @param id Klangnummer; negative Nummern werden abgelehnt
+     * @param level Pegel 0 bis 1
      * @return {@code true}, wenn die Anforderung angenommen wurde
      */
     boolean trigger(int id, double level) {
@@ -47,36 +80,65 @@ final class SoundMixer {
         return queue.offer(id, level);
     }
 
-    /** Lautstärke der Unterwasser-Atmosphäre (Endlosschleife), 0 schaltet sie ab. */
+    /**
+     * Setzt die Lautstärke der Unterwasser-Atmosphäre (Endlosschleife).
+     *
+     * @param level Lautstärke 0 bis 1; 0 schaltet sie ab
+     */
     void ambience(double level) {
         ambienceTarget = level;
     }
 
-    /** Wartende Anforderungen (für Tests). */
+    /**
+     * Zählt die wartenden Anforderungen (für Tests).
+     *
+     * @return Anzahl wartender Anforderungen
+     */
     int pending() {
         return queue.pending();
     }
 
-    /** Spielende Stimmen (für Tests). */
+    /**
+     * Zählt die spielenden Stimmen (für Tests).
+     *
+     * @return Anzahl belegter Stimmen
+     */
     int active() {
         int count = 0;
         for (int s : sound) if (s >= 0) count++;
         return count;
     }
 
-    /** Spielende Kopien eines Klangs (für Tests). */
+    /**
+     * Zählt die spielenden Kopien eines Klangs (für Tests).
+     *
+     * @param id Klangnummer
+     * @return Anzahl Stimmen mit diesem Klang
+     */
     int active(int id) {
         int count = 0;
         for (int s : sound) if (s == id) count++;
         return count;
     }
 
-    /** Verworfene Anforderungen seit dem Start. */
+    /**
+     * Zählt die verworfenen Anforderungen seit dem Start; im Spiel-Thread gezählt, nicht
+     * synchronisiert (nur für Tests gelesen).
+     *
+     * @return Anzahl verworfener Anforderungen
+     */
     long dropped() {
         return queue.dropped();
     }
 
-    /** Addiert alle Stimmen in die Puffer. */
+    /**
+     * Startet die wartenden Anforderungen und addiert alle Stimmen und die Atmosphäre in die
+     * Puffer.
+     *
+     * @param left linker Kanal, wird aufaddiert
+     * @param right rechter Kanal, wird aufaddiert
+     * @param n Abtastwerte
+     */
     void render(double[] left, double[] right, int n) {
         queue.drainInto(this);
         if (bank == null) return;
@@ -100,6 +162,13 @@ final class SoundMixer {
         ambience(left, right, n);
     }
 
+    /**
+     * Addiert die Atmosphäre; der Pegel gleitet über den Block linear zum Ziel.
+     *
+     * @param left linker Kanal, wird aufaddiert
+     * @param right rechter Kanal, wird aufaddiert
+     * @param n Abtastwerte
+     */
     private void ambience(double[] left, double[] right, int n) {
         float[] data = bank.samples(SoundBank.id("ambience"));
         double target = ambienceTarget;
@@ -115,10 +184,23 @@ final class SoundMixer {
         }
     }
 
+    /**
+     * Startet eine Anforderung aus der Warteschlange; ohne Klangbank verfällt sie.
+     *
+     * @param id Klangnummer
+     * @param level Pegel 0 bis 1
+     */
     void startQueued(int id, float level) {
         if (bank != null) start(id, level);
     }
 
+    /**
+     * Belegt eine Stimme: die älteste Kopie, wenn der Klang schon {@link #PER_SOUND}-mal spielt,
+     * sonst die erste freie, sonst die älteste überhaupt.
+     *
+     * @param id Klangnummer
+     * @param level Pegel 0 bis 1
+     */
     private void start(int id, float level) {
         int same = 0, oldestSame = NO_VOICE, free = NO_VOICE, oldest = 0;
         for (int v = 0; v < VOICES; v++) {
