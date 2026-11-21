@@ -69,6 +69,15 @@ final class EnemyPicker {
     /** Früheste Stegmitte für einen Start auf dem Steg in Welteinheiten. */
     private static final int PLATFORM_SPAWN_MIN_X = 600;
 
+    /** Bedrohung, um die ein Gegner das Restbudget überschreiten darf. */
+    private static final double BUDGET_TOLERANCE = .5;
+
+    /** Höchste Chance auf einen Champion im Endgame in Prozent. */
+    private static final int CHAMPION_CHANCE_MAX_PERCENT = 45;
+
+    /** Chance auf einen Champion je Eskalationsstufe in Prozentpunkten. */
+    private static final int CHAMPION_CHANCE_PER_LEVEL = 2;
+
     /**
      * Wählt eine Gegnerart. Bei Bedrohung Himmel aus den Fliegern; im Endgame mit wachsender Chance
      * aus der Besatzung einer zufälligen Sektion, bei der Tiefe des aktuellen Raums.
@@ -142,6 +151,46 @@ final class EnemyPicker {
             }
         }
         return new RoomPlan.Spawn(kind, affix, x, y);
+    }
+
+    /**
+     * Wählt die Art des nächsten Gegners; zu teure Gegner werden ohne weiteren Zug durch Drohne
+     * oder Krabbler ersetzt, ausser beim ersten Gegner und bei Kolossen.
+     *
+     * @param budget Restbudget der Welle in Bedrohungspunkten
+     * @param placed bereits platzierte Gegner der Welle
+     */
+    static EnemyKind chooseKind(
+            RoomContext context, Random random, Threat threat, double budget, int placed) {
+        var kind =
+                threat == Threat.COLOSSUS ? heavy(context, random) : pick(context, random, threat);
+        if (kind.threat() > budget + BUDGET_TOLERANCE && placed > 0 && threat != Threat.COLOSSUS) {
+            kind = threat == Threat.SKY ? EnemyKind.DRONE : EnemyKind.SCUTTLER;
+        }
+        return kind;
+    }
+
+    /**
+     * Macht im Endgame einen gewöhnlichen Gegner mit wachsender Chance zum Champion; der Zug fällt
+     * nur ohne festen Champion und nur bei Eskalation.
+     *
+     * @param champion {@code true} für einen festen Champion (Kolosse, Elitegegner)
+     */
+    static boolean rollChampion(RoomContext context, boolean champion, Random random) {
+        if (!champion
+                && context.escalation() > 0
+                && random.nextInt(RoomStreams.PERCENT)
+                        < Math.min(
+                                CHAMPION_CHANCE_MAX_PERCENT,
+                                context.escalation() * CHAMPION_CHANCE_PER_LEVEL)) champion = true;
+        return champion;
+    }
+
+    /** Zieht die Elite-Eigenschaft nur für Champions; sonst kein Zug. */
+    static Affix rollAffix(boolean champion, Random random) {
+        return champion
+                ? Affix.values()[1 + random.nextInt(Affix.values().length - 1)]
+                : Affix.NONE;
     }
 
     /** Nur statische Schritte; kein Exemplar. */

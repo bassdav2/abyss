@@ -53,15 +53,6 @@ final class WaveGenerator {
     /** Lage des rechten Krabblers im allerersten Raum in Welteinheiten. */
     private static final int ENTRY_RIGHT_SCUTTLER_X = 1320;
 
-    /** Bedrohung, um die ein Gegner das Restbudget überschreiten darf. */
-    private static final double BUDGET_TOLERANCE = .5;
-
-    /** Höchste Chance auf einen Champion im Endgame in Prozent. */
-    private static final int CHAMPION_CHANCE_MAX_PERCENT = 45;
-
-    /** Chance auf einen Champion je Eskalationsstufe in Prozentpunkten. */
-    private static final int CHAMPION_CHANCE_PER_LEVEL = 2;
-
     /** Grundbudget einer Welle in Bedrohungspunkten. */
     private static final double BUDGET_BASE = 2.5;
 
@@ -214,53 +205,18 @@ final class WaveGenerator {
         int cap = coreCap(context.escalation(), threat);
         int eliteIndex = elite ? 0 : -1;
         while (budget >= 1 && spawns.size() < cap) {
-            var kind = chooseKind(context, random, threat, budget, spawns.size());
+            var kind = EnemyPicker.chooseKind(context, random, threat, budget, spawns.size());
             budget -= kind.threat();
             boolean champion =
-                    rollChampion(
+                    EnemyPicker.rollChampion(
                             context,
                             threat == Threat.COLOSSUS || spawns.size() == eliteIndex,
                             random);
-            var affix = rollAffix(champion, random);
+            var affix = EnemyPicker.rollAffix(champion, random);
             spawns.add(EnemyPicker.place(kind, affix, spawns.size(), layout, random));
         }
         if (threat == Threat.NESTS) addNests(spawns, context, layout, random);
         return spawns;
-    }
-
-    /**
-     * Wählt die Art des nächsten Gegners; zu teure Gegner werden ohne weiteren Zug durch Drohne
-     * oder Krabbler ersetzt, ausser beim ersten Gegner und bei Kolossen.
-     *
-     * @param budget Restbudget der Welle in Bedrohungspunkten
-     * @param placed bereits platzierte Gegner der Welle
-     */
-    private EnemyKind chooseKind(
-            RoomContext context, Random random, Threat threat, double budget, int placed) {
-        var kind =
-                threat == Threat.COLOSSUS
-                        ? EnemyPicker.heavy(context, random)
-                        : EnemyPicker.pick(context, random, threat);
-        if (kind.threat() > budget + BUDGET_TOLERANCE && placed > 0 && threat != Threat.COLOSSUS) {
-            kind = threat == Threat.SKY ? EnemyKind.DRONE : EnemyKind.SCUTTLER;
-        }
-        return kind;
-    }
-
-    /**
-     * Macht im Endgame einen gewöhnlichen Gegner mit wachsender Chance zum Champion; der Zug fällt
-     * nur ohne festen Champion und nur bei Eskalation.
-     *
-     * @param champion {@code true} für einen festen Champion (Kolosse, Elitegegner)
-     */
-    private static boolean rollChampion(RoomContext context, boolean champion, Random random) {
-        if (!champion
-                && context.escalation() > 0
-                && random.nextInt(RoomStreams.PERCENT)
-                        < Math.min(
-                                CHAMPION_CHANCE_MAX_PERCENT,
-                                context.escalation() * CHAMPION_CHANCE_PER_LEVEL)) champion = true;
-        return champion;
     }
 
     /**
@@ -285,13 +241,6 @@ final class WaveGenerator {
         if (threat == Threat.COLOSSUS || threat == Threat.FLOOD)
             cap = Math.min(cap, HEAVY_THREAT_CORE_CAP + escalation / LEVELS_PER_HEAVY_THREAT_CORE);
         return cap;
-    }
-
-    /** Zieht die Elite-Eigenschaft nur für Champions; sonst kein Zug. */
-    private static Affix rollAffix(boolean champion, Random random) {
-        return champion
-                ? Affix.values()[1 + random.nextInt(Affix.values().length - 1)]
-                : Affix.NONE;
     }
 
     /** Setzt Brutnester gleichmässig mit Streuung über den Raum; ein Zug je Nest. */
