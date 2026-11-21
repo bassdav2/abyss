@@ -21,7 +21,548 @@ public final class RoomGenerator {
     /** Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Zyklus. */
     public static final int ESCALATION_START = Escalation.START_DEPTH;
 
+    /** Obergrenze der Schwarmgegner pro Welle. */
+    static final int MAX_HORDE = 4000;
+
     private static final double LOW = 470, HIGH = 335, SKY = 215;
+
+    /** Kennung des Nebenabzweigs; der Hauptweg hat die Kennung 0. */
+    private static final int SIDE_BRANCH = 1;
+
+    /** Höchstzahl wählbarer Räume an einer Position. */
+    private static final int MAX_CHOICES = 2;
+
+    /** Anzahl Darstellungsvarianten eines Raums. */
+    private static final int VARIANT_COUNT = 4;
+
+    /** Raumbreite in Welteinheiten, ab der zwei Rohrgefahren entstehen. */
+    private static final int WIDE_ROOM_WIDTH = 2000;
+
+    /** Anzahl Rohrgefahren in breiten Räumen. */
+    private static final int WIDE_ROOM_PIPE_HAZARDS = 2;
+
+    /** Linker Rand des Bereichs der Rohrgefahren in Welteinheiten. */
+    private static final int PIPE_HAZARD_LEFT_MARGIN = 520;
+
+    /** Summe beider Ränder des Bereichs der Rohrgefahren in Welteinheiten. */
+    private static final int PIPE_HAZARD_MARGINS = 900;
+
+    /** Streuung einer Rohrgefahr als Anteil ihres Abschnitts. */
+    private static final double PIPE_HAZARD_SPREAD_SHARE = .6;
+
+    /** Schrott einer Patrouille in der Hecksektion. */
+    private static final int COMBAT_SALVAGE = 6;
+
+    /** Zusätzlicher Schrott einer Patrouille je Sektion. */
+    private static final int COMBAT_SALVAGE_PER_SECTOR = 2;
+
+    /** Schrott eines schwer bewachten Raums in der Hecksektion. */
+    private static final int ELITE_SALVAGE = 14;
+
+    /** Zusätzlicher Schrott eines schwer bewachten Raums je Sektion. */
+    private static final int ELITE_SALVAGE_PER_SECTOR = 3;
+
+    /** Schrott eines Wächterraums. */
+    private static final int BOSS_SALVAGE = 30;
+
+    /** Schrott eines Versorgungsraums. */
+    private static final int CACHE_SALVAGE = 10;
+
+    /** Obergrenze eines Prozentzugs. */
+    private static final int PERCENT = 100;
+
+    /** Raumposition, ab der eine Schmugglerdrohne erscheinen kann. */
+    private static final int SMUGGLER_MIN_DEPTH = 2;
+
+    /** Chance einer Schmugglerdrohne in Prozent. */
+    private static final int SMUGGLER_CHANCE_PERCENT = 14;
+
+    /** Früheste Lage der Schmugglerdrohne als Anteil der Raumbreite. */
+    private static final double SMUGGLER_X_SHARE = .55;
+
+    /** Streuung der Schmugglerdrohne als Anteil der Raumbreite. */
+    private static final double SMUGGLER_X_SPREAD_SHARE = .3;
+
+    /** Flughöhe der Schmugglerdrohne über dem Boden in Welteinheiten. */
+    private static final int SMUGGLER_HEIGHT = 190;
+
+    /** Schrottfaktor bei Stromausfall. */
+    private static final double BLACKOUT_SALVAGE_FACTOR = 1.6;
+
+    /** Schrottfaktor bei Schlagseite. */
+    private static final double LIST_SALVAGE_FACTOR = 1.4;
+
+    /** Anzahl Lecks bei Raumzustand Leck. */
+    private static final int LEAK_COUNT = 2;
+
+    /** Linker Rand des Bereichs der Lecks in Welteinheiten. */
+    private static final int LEAK_LEFT_MARGIN = 420;
+
+    /** Summe beider Ränder des Bereichs der Lecks in Welteinheiten. */
+    private static final int LEAK_MARGINS = 840;
+
+    /** Frühester Platz eines Lecks als Anteil seines Abschnitts. */
+    private static final double LEAK_OFFSET_SHARE = .25;
+
+    /** Linker Rand des Bereichs der Notkisten in Welteinheiten. */
+    private static final int LEAK_CRATE_LEFT_MARGIN = 300;
+
+    /** Summe beider Ränder des Bereichs der Notkisten in Welteinheiten. */
+    private static final int LEAK_CRATE_MARGINS = 600;
+
+    /** Platz einer Notkiste als Anteil ihres Abschnitts. */
+    private static final double LEAK_CRATE_OFFSET_SHARE = .5;
+
+    /** Höchste Chance einer Bedrohung im Endgame in Prozent. */
+    private static final int THREAT_CHANCE_MAX_PERCENT = 90;
+
+    /** Grundchance einer Bedrohung im Endgame in Prozent. */
+    private static final int ENDGAME_THREAT_CHANCE_PERCENT = 55;
+
+    /** Zusätzliche Chance einer Bedrohung je Eskalationsstufe in Prozentpunkten. */
+    private static final int ENDGAME_THREAT_CHANCE_PER_LEVEL = 2;
+
+    /** Grundchance einer Bedrohung vor dem Endgame in Prozent. */
+    private static final int THREAT_CHANCE_PERCENT = 12;
+
+    /** Zusätzliche Chance einer Bedrohung je Sektion in Prozentpunkten. */
+    private static final int THREAT_CHANCE_PER_SECTOR = 9;
+
+    /** Zusätzliche Chance einer Bedrohung je Druckstufe in Prozentpunkten. */
+    private static final int THREAT_CHANCE_PER_PRESSURE = 3;
+
+    /** Schwarmgegner je Welle im allerersten Raum. */
+    private static final int FIRST_ROOM_HORDE = 3;
+
+    /** Wachstum des Schwarmkontingents je weitere Welle als Anteil. */
+    private static final double HORDE_GROWTH_PER_WAVE = .25;
+
+    /** Grundmenge der Schwärme in Kampfräumen. */
+    private static final int COMBAT_HORDE_BASE = 3;
+
+    /** Zusätzliche Schwarmmenge je erreichter Raumposition. */
+    private static final double COMBAT_HORDE_PER_REACH = 1.6;
+
+    /** Grundmenge der Schwärme in Wächterräumen. */
+    private static final int BOSS_HORDE_BASE = 5;
+
+    /** Zusätzliche Schwarmmenge im Wächterraum je Sektion. */
+    private static final int BOSS_HORDE_PER_SECTOR = 5;
+
+    /** Zusätzliche Schwarmmenge im Wächterraum je Zyklus. */
+    private static final int BOSS_HORDE_PER_CYCLE = 4;
+
+    /** Schwarmfaktor schwer bewachter Räume im Endgame. */
+    private static final double ELITE_ENDGAME_HORDE_FACTOR = 1.25;
+
+    /** Schwarmfaktor schwer bewachter Räume vor dem Endgame. */
+    private static final double ELITE_HORDE_FACTOR = 1.5;
+
+    /** Schwarmfaktor bei Alarm. */
+    private static final double ALARM_HORDE_FACTOR = 1.5;
+
+    /** Schwarmfaktor bei Hüllenbruch. */
+    private static final double BREACH_HORDE_FACTOR = .6;
+
+    /** Schwarmfaktor der Bedrohung Flut. */
+    private static final int FLOOD_HORDE_FACTOR = 3;
+
+    /** Schwarmfaktor der Bedrohung Kolosse. */
+    private static final double COLOSSUS_HORDE_FACTOR = .35;
+
+    /** Schwarmfaktor der Bedrohung Brutnester. */
+    private static final double NESTS_HORDE_FACTOR = .5;
+
+    /** Zusätzlicher Schwarmvervielfacher je Druckstufe. */
+    private static final double HORDE_SCALE_PER_PRESSURE = .4;
+
+    /** Kleinster Streufaktor eines Schwarmanteils. */
+    private static final double SPLIT_SPREAD_MIN_FACTOR = .85;
+
+    /** Streubreite eines Schwarmanteils. */
+    private static final double SPLIT_SPREAD_SHARE = .3;
+
+    /** Lage der linken Dampfdüse im Thronsaal als Anteil der Raumbreite. */
+    private static final double THRONE_VENT_LEFT_SHARE = .3;
+
+    /** Lage der rechten Dampfdüse im Thronsaal als Anteil der Raumbreite. */
+    private static final double THRONE_VENT_RIGHT_SHARE = .7;
+
+    /** Raumposition, ab der Kampfräume Technik bekommen. */
+    private static final int FIXTURES_MIN_DEPTH = 1;
+
+    /** Eins zu so vielen ist die Chance auf eine zweite Anlage in der Hecksektion. */
+    private static final int EXTRA_FIXTURE_ODDS = 3;
+
+    /** Anzahl möglicher Anlagenzahlen ab dem Maschinendeck. */
+    private static final int FIXTURE_COUNT_SPREAD = 3;
+
+    /** Höchstzahl der Platzierungsversuche für Technik. */
+    private static final int FIXTURE_ATTEMPTS = 30;
+
+    /** Früheste Lage einer Anlage in Welteinheiten. */
+    private static final int FIXTURE_MIN_X = 560;
+
+    /** Abstand einer Anlage zur Wand in Welteinheiten. */
+    private static final int FIXTURE_WALL_GAP = 20;
+
+    /** Mindestabstand einer Anlage zum rechten Raumende in Welteinheiten. */
+    private static final int FIXTURE_RIGHT_MARGIN = 420;
+
+    /** Mindestabstand zwischen zwei Anlagen in Welteinheiten. */
+    private static final int FIXTURE_GAP = 60;
+
+    /** Mindestabstand einer Anlage zu einer Gefahr in Welteinheiten. */
+    private static final int FIXTURE_HAZARD_GAP = 90;
+
+    /** Mindestabstand einer Anlage zur Beute in Welteinheiten. */
+    private static final int FIXTURE_REWARD_GAP = 60;
+
+    /** Streuung des Startversatzes einer Anlage in Sekunden. */
+    private static final int FIXTURE_START_SPREAD_SECONDS = 3;
+
+    /** Raumposition, ab der ein Raumzustand möglich ist. */
+    private static final int CONDITION_MIN_DEPTH = 2;
+
+    /** Grundchance eines Raumzustands in Prozent. */
+    private static final int CONDITION_CHANCE_PERCENT = 18;
+
+    /** Zusätzliche Chance eines Raumzustands je Sektion in Prozentpunkten. */
+    private static final int CONDITION_CHANCE_PER_SECTOR = 6;
+
+    /** Zusätzliche Chance eines Raumzustands je Druckstufe in Prozentpunkten. */
+    private static final int CONDITION_CHANCE_PER_PRESSURE = 3;
+
+    /** Höchster Zuschlag der Zyklen auf die Chance eines Raumzustands in Prozentpunkten. */
+    private static final int CONDITION_CYCLE_CHANCE_MAX = 9;
+
+    /** Zusätzliche Chance eines Raumzustands je Zyklus in Prozentpunkten. */
+    private static final int CONDITION_CHANCE_PER_CYCLE = 3;
+
+    /** Breitenschritt eines Raums in Welteinheiten. */
+    private static final int WIDTH_STEP = 400;
+
+    /** Höchstzahl zusätzlicher Breitenschritte im Endgame. */
+    private static final int ENDGAME_WIDTH_STEPS_MAX = 6;
+
+    /** Eskalationsstufen je zusätzlichem Breitenschritt. */
+    private static final int LEVELS_PER_WIDTH_STEP = 4;
+
+    /** Kleinste Breite einer Patrouille in Welteinheiten. */
+    private static final int COMBAT_WIDTH = 1600;
+
+    /** Anzahl möglicher Breiten einer Patrouille. */
+    private static final int COMBAT_WIDTH_STEPS = 3;
+
+    /** Kleinste Breite eines schwer bewachten Raums in Welteinheiten. */
+    private static final int ELITE_WIDTH = 2400;
+
+    /** Anzahl möglicher Breiten eines schwer bewachten Raums. */
+    private static final int ELITE_WIDTH_STEPS = 2;
+
+    /** Breite aller übrigen Räume in Welteinheiten. */
+    private static final int DEFAULT_WIDTH = 1600;
+
+    /** Mindestabstand der Beute zum rechten Raumende in Welteinheiten. */
+    private static final int REWARD_RIGHT_MARGIN = 420;
+
+    /** Lage der Beute als Anteil der Raumbreite. */
+    private static final double REWARD_X_SHARE = .62;
+
+    /** Lage der Beute in Räumen fester Breite in Welteinheiten. */
+    private static final int REWARD_X = 800;
+
+    /** Beginn des ersten Stegabschnitts in Welteinheiten. */
+    private static final int SECTION_START = 250;
+
+    /** Abstand zum rechten Raumende, vor dem der letzte Stegabschnitt beginnt, in Welteinheiten. */
+    private static final int SECTION_END_MARGIN = 700;
+
+    /** Abstand zweier Stegabschnitte in Welteinheiten. */
+    private static final int SECTION_STRIDE = 1250;
+
+    /** Grösste Breite eines Stegabschnitts in Welteinheiten. */
+    private static final int SECTION_SPAN_MAX = 1150;
+
+    /** Abstand eines Stegabschnitts zum rechten Raumende in Welteinheiten. */
+    private static final int SECTION_RIGHT_MARGIN = 250;
+
+    /** Kleinste Breite eines Stegabschnitts in Welteinheiten. */
+    private static final int SECTION_SPAN_MIN = 550;
+
+    /** Anzahl Stegvorlagen einschliesslich der leeren Vorlage 0. */
+    private static final int PLATFORM_TEMPLATE_COUNT = 5;
+
+    /** Eskalationsstufe, ab der Kampfräume ein Oberdeck bekommen. */
+    private static final int SKY_DECK_MIN_ESCALATION = 4;
+
+    /** Linker Rand des linken Stegs in Arena und Brücke in Welteinheiten. */
+    private static final int LEFT_LEDGE_X = 150;
+
+    /** Linker Rand des rechten Stegs in Arena und Brücke in Welteinheiten. */
+    private static final int RIGHT_LEDGE_X = 1220;
+
+    /** Breite der seitlichen Stege in Arena und Brücke in Welteinheiten. */
+    private static final int LEDGE_WIDTH = 230;
+
+    /** Linker Rand des linken hohen Stegs im Thronsaal in Welteinheiten. */
+    private static final int THRONE_LEFT_LEDGE_X = 470;
+
+    /** Linker Rand des rechten hohen Stegs im Thronsaal in Welteinheiten. */
+    private static final int THRONE_RIGHT_LEDGE_X = 940;
+
+    /** Breite der hohen Stege im Thronsaal in Welteinheiten. */
+    private static final int THRONE_LEDGE_WIDTH = 190;
+
+    /** Sektorindex des Maschinendecks. */
+    private static final int ENGINE_DECK_SECTOR = 1;
+
+    /** Höhe der seitlichen Stege in der Arena des Reaktorkerns in Welteinheiten. */
+    private static final int REACTOR_LEDGE_Y = 440;
+
+    /** Sektorindex des Forschungsdecks. */
+    private static final int RESEARCH_DECK_SECTOR = 2;
+
+    /** Linker Rand des hohen Stegs in der Arena der Brutmutter in Welteinheiten. */
+    private static final int HATCHERY_LEDGE_X = 690;
+
+    /** Breite des hohen Stegs in der Arena der Brutmutter in Welteinheiten. */
+    private static final int HATCHERY_LEDGE_WIDTH = 220;
+
+    /** Linker Rand des Stegs in Schwarzmarkt und Schrein in Welteinheiten. */
+    private static final int SHOP_LEDGE_X = 1080;
+
+    /** Breite des Stegs in Schwarzmarkt und Schrein in Welteinheiten. */
+    private static final int SHOP_LEDGE_WIDTH = 300;
+
+    /** Früheste Lage des ersten Oberdeck-Stegs in Welteinheiten. */
+    private static final int SKY_DECK_START = 700;
+
+    /** Streuung des ersten Oberdeck-Stegs in Welteinheiten. */
+    private static final int SKY_DECK_START_SPREAD = 200;
+
+    /** Abstand des letzten Oberdeck-Stegs zum rechten Raumende in Welteinheiten. */
+    private static final int SKY_DECK_END_MARGIN = 600;
+
+    /** Kleinster Abstand zweier Oberdeck-Stege in Welteinheiten. */
+    private static final int SKY_DECK_STRIDE = 900;
+
+    /** Streuung des Abstands zweier Oberdeck-Stege in Welteinheiten. */
+    private static final int SKY_DECK_STRIDE_SPREAD = 300;
+
+    /**
+     * Abstand zu einem hohen Steg, unter dem ein Oberdeck-Steg ganz nach oben ausweicht, in
+     * Welteinheiten.
+     */
+    private static final int SKY_DECK_CLEARANCE = 260;
+
+    /** Halbe Breite eines Oberdeck-Stegs in Welteinheiten. */
+    private static final int SKY_DECK_HALF_WIDTH = 110;
+
+    /** Breite eines Oberdeck-Stegs in Welteinheiten. */
+    private static final int SKY_DECK_WIDTH = 220;
+
+    /** Versatz des zusätzlichen obersten Stegs in Welteinheiten. */
+    private static final int SKY_PERCH_OFFSET = 230;
+
+    /** Breite des zusätzlichen obersten Stegs in Welteinheiten. */
+    private static final int SKY_PERCH_WIDTH = 180;
+
+    /** Startlage des Wächters in Welteinheiten. */
+    private static final int BOSS_SPAWN_X = 1180;
+
+    /** Schwebehöhe der Prismenkaiserin über dem Boden in Welteinheiten. */
+    private static final int EMPRESS_HOVER_HEIGHT = 330;
+
+    /** Schwebehöhe fliegender Wächter über dem Boden in Welteinheiten. */
+    private static final int BOSS_HOVER_HEIGHT = 200;
+
+    /** Sektorindex, ab dem die letzte Welle einer Patrouille einen Elitegegner tragen kann. */
+    private static final int ELITE_WAVE_MIN_SECTOR = 2;
+
+    /** Eins zu so vielen ist die Chance auf einen Elitegegner in der letzten Welle. */
+    private static final int ELITE_WAVE_ODDS = 4;
+
+    /** Wellen eines schwer bewachten Raums. */
+    private static final int ELITE_WAVES = 3;
+
+    /** Eskalationsstufe, ab der schwer bewachte Räume eine Welle mehr haben. */
+    private static final int ELITE_EXTRA_WAVE_ESCALATION = 12;
+
+    /** Raumposition, bis zu der Patrouillen im ersten Zyklus eine Welle haben. */
+    private static final int EARLY_DEPTH = 2;
+
+    /** Raumposition, bis zu der Patrouillen der Hecksektion im ersten Zyklus eine Welle haben. */
+    private static final int STERN_EARLY_DEPTH = 3;
+
+    /** Wellen einer Patrouille ohne Eskalation. */
+    private static final int COMBAT_WAVES = 2;
+
+    /** Eskalationsstufe, ab der Patrouillen eine Welle mehr haben. */
+    private static final int EXTRA_WAVE_ESCALATION = 6;
+
+    /** Eskalationsstufe, ab der Patrouillen eine zweite zusätzliche Welle haben. */
+    private static final int SECOND_EXTRA_WAVE_ESCALATION = 24;
+
+    /** Lage des linken Krabblers im allerersten Raum in Welteinheiten. */
+    private static final int ENTRY_LEFT_SCUTTLER_X = 980;
+
+    /** Lage des rechten Krabblers im allerersten Raum in Welteinheiten. */
+    private static final int ENTRY_RIGHT_SCUTTLER_X = 1320;
+
+    /** Bedrohung, um die ein Gegner das Restbudget überschreiten darf. */
+    private static final double BUDGET_TOLERANCE = .5;
+
+    /** Höchste Chance auf einen Champion im Endgame in Prozent. */
+    private static final int CHAMPION_CHANCE_MAX_PERCENT = 45;
+
+    /** Chance auf einen Champion je Eskalationsstufe in Prozentpunkten. */
+    private static final int CHAMPION_CHANCE_PER_LEVEL = 2;
+
+    /** Grundbudget einer Welle in Bedrohungspunkten. */
+    private static final double BUDGET_BASE = 2.5;
+
+    /** Zusätzliches Budget je Sektion. */
+    private static final double BUDGET_PER_SECTOR = 1.8;
+
+    /** Zusätzliches Budget je Raum innerhalb der Sektion. */
+    private static final double BUDGET_PER_ROOM = .6;
+
+    /** Zusätzliches Budget je weitere Welle. */
+    private static final double BUDGET_PER_WAVE = .6;
+
+    /** Höchster Zuschlag der Zyklen auf das Budget. */
+    private static final int BUDGET_CYCLE_MAX = 12;
+
+    /** Zusätzliches Budget je Zyklus. */
+    private static final double BUDGET_PER_CYCLE = 1.6;
+
+    /** Zusätzliches Budget je Druckstufe. */
+    private static final double BUDGET_PER_PRESSURE = .8;
+
+    /** Höchster Zuschlag der Eskalation auf das Budget. */
+    private static final int BUDGET_ESCALATION_MAX = 24;
+
+    /** Zusätzliches Budget je Eskalationsstufe. */
+    private static final double BUDGET_PER_ESCALATION = .7;
+
+    /** Grundobergrenze fest platzierter Gegner bei Kolossen und Flut. */
+    private static final int HEAVY_THREAT_CORE_CAP = 2;
+
+    /** Eskalationsstufen je zusätzlichem Gegner bei Kolossen und Flut. */
+    private static final int LEVELS_PER_HEAVY_THREAT_CORE = 12;
+
+    /** Grundzahl der Brutnester. */
+    private static final int NEST_COUNT = 2;
+
+    /** Eskalationsstufe, über der ein Brutnest mehr entsteht. */
+    private static final int NEST_EXTRA_ESCALATION = 10;
+
+    /** Eskalationsstufe, über der ein zweites zusätzliches Brutnest entsteht. */
+    private static final int NEST_SECOND_EXTRA_ESCALATION = 30;
+
+    /** Früheste Lage eines Brutnests in Welteinheiten. */
+    private static final int NEST_MIN_X = 640;
+
+    /** Abstand des Bereichs der Brutnester zum rechten Raumende in Welteinheiten. */
+    private static final int NEST_RIGHT_MARGIN = 220;
+
+    /** Frühester Platz eines Brutnests als Anteil seines Abschnitts. */
+    private static final double NEST_OFFSET_SHARE = .2;
+
+    /** Streuung eines Brutnests als Anteil seines Abschnitts. */
+    private static final double NEST_SPREAD_SHARE = .6;
+
+    /** Sektorindex, ab dem Kolosse Schweisser bringen. */
+    private static final int WELDER_MIN_SECTOR = 1;
+
+    /** Sektorindex, ab dem Kolosse Schildträger bringen. */
+    private static final int SHIELDBEARER_MIN_SECTOR = 2;
+
+    /** Sektorindex, ab dem Kolosse Vollstrecker bringen. */
+    private static final int ENFORCER_MIN_SECTOR = 3;
+
+    /** Sektorindex, ab dem die Bedrohung Himmel Quallen bringt. */
+    private static final int JELLY_MIN_SECTOR = 2;
+
+    /** Sektorindex, ab dem die Bedrohung Himmel Sucher bringt. */
+    private static final int SEEKER_MIN_SECTOR = 3;
+
+    /** Gewicht der eigenen Sektion beim Mischen der Besatzungen im Endgame. */
+    private static final int ENDGAME_MIX_ODDS = 8;
+
+    /** Früheste Startlage eines Gegners in Welteinheiten. */
+    private static final int SPAWN_MIN_X = 760;
+
+    /** Abstand der Startlagen zum rechten Raumende in Welteinheiten. */
+    private static final int SPAWN_RIGHT_MARGIN = 160;
+
+    /** Versatz aufeinanderfolgender Gegner als Anteil des Startbereichs. */
+    private static final double SPAWN_STRIDE_SHARE = .37;
+
+    /** Streuung eines Gegners als Anteil des Startbereichs. */
+    private static final double SPAWN_SPREAD_SHARE = .3;
+
+    /** Kleinste Flughöhe einer Drohne über dem Boden in Welteinheiten. */
+    private static final int DRONE_HEIGHT = 110;
+
+    /** Streuung der Flughöhe einer Drohne in Welteinheiten. */
+    private static final int DRONE_HEIGHT_SPREAD = 40;
+
+    /** Kleinste Flughöhe eines Suchers über dem Boden in Welteinheiten. */
+    private static final int SEEKER_HEIGHT = 190;
+
+    /** Streuung der Flughöhe eines Suchers in Welteinheiten. */
+    private static final int SEEKER_HEIGHT_SPREAD = 40;
+
+    /** Kleinste Schwebehöhe einer Qualle über dem Boden in Welteinheiten. */
+    private static final int JELLY_HEIGHT = 110;
+
+    /** Streuung der Schwebehöhe einer Qualle in Welteinheiten. */
+    private static final int JELLY_HEIGHT_SPREAD = 90;
+
+    /** Montagehöhe eines Geschützes in Welteinheiten. */
+    private static final int TURRET_Y = 330;
+
+    /** Eins zu so vielen ist die Chance, dass ein Bodengegner auf einem Steg startet. */
+    private static final int PLATFORM_SPAWN_ODDS = 3;
+
+    /** Früheste Stegmitte für einen Start auf dem Steg in Welteinheiten. */
+    private static final int PLATFORM_SPAWN_MIN_X = 600;
+
+    /** Anzahl möglicher Kistenzahlen einer Patrouille. */
+    private static final int COMBAT_CRATE_SPREAD = 2;
+
+    /** Kleinste Kistenzahl eines schwer bewachten Raums. */
+    private static final int ELITE_CRATES = 2;
+
+    /** Anzahl möglicher Kistenzahlen eines schwer bewachten Raums. */
+    private static final int ELITE_CRATE_SPREAD = 2;
+
+    /** Kistenzahl eines Versorgungsraums. */
+    private static final int CACHE_CRATES = 3;
+
+    /** Linker Rand des Bereichs der Kisten in Welteinheiten. */
+    private static final int CRATE_LEFT_MARGIN = 340;
+
+    /** Summe beider Ränder des Bereichs der Kisten in Welteinheiten. */
+    private static final int CRATE_MARGINS = 700;
+
+    /** Frühester Platz einer Kiste als Anteil ihres Abschnitts. */
+    private static final double CRATE_OFFSET_SHARE = .2;
+
+    /** Eins zu so vielen ist die Chance, dass eine Kiste auf einem Steg steht. */
+    private static final int CRATE_PLATFORM_ODDS = 3;
+
+    /** Abstand einer Kiste zum linken Stegrand in Welteinheiten. */
+    private static final int CRATE_LEDGE_INSET = 40;
+
+    /** Summe beider Stegränder, auf denen keine Kiste steht, in Welteinheiten. */
+    private static final int CRATE_LEDGE_MARGINS = 80;
+
+    /** Anzahl der Kisteninhalte, aus denen gezogen wird. */
+    private static final int CRATE_CONTENT_COUNT = 4;
+
     private final long seed;
     private final int cycle, pressure;
     private final RouteMap route;
@@ -108,7 +649,7 @@ public final class RoomGenerator {
         if (depth < 0 || depth >= ROOM_COUNT)
             throw new IllegalArgumentException("Ungültige Raumtiefe");
         var rooms = new ArrayList<RoomPlan>();
-        for (int branch = 0; branch < (fixed(depth) ? 1 : 2); branch++)
+        for (int branch = 0; branch < (fixed(depth) ? 1 : MAX_CHOICES); branch++)
             rooms.add(room(depth, branch));
         return List.copyOf(rooms);
     }
@@ -124,8 +665,8 @@ public final class RoomGenerator {
         if (depth < 0
                 || depth >= ROOM_COUNT
                 || branch < 0
-                || branch > 1
-                || branch == 1 && fixed(depth))
+                || branch > SIDE_BRANCH
+                || branch == SIDE_BRANCH && fixed(depth))
             throw new IllegalArgumentException("Ungültiger Raum");
         var streams = new RoomStreams(seed, cycle, pressure, depth, branch);
         var random = streams.main();
@@ -145,7 +686,7 @@ public final class RoomGenerator {
         addSmuggler(draft, smuggler);
         applyCondition(draft, special);
         return draft.build(
-                random.nextInt(4),
+                random.nextInt(VARIANT_COUNT),
                 description(context),
                 fixtures(context, draft.layout(), draft.hazards(), streams.fixtures()),
                 hordes(
@@ -162,14 +703,16 @@ public final class RoomGenerator {
         if (context.sector() > 0
                 && (context.kind() == RoomPlan.Kind.COMBAT
                         || context.kind() == RoomPlan.Kind.ELITE)) {
-            int count = draft.layout().width() > 2000 ? 2 : 1;
+            int count = draft.layout().width() > WIDE_ROOM_WIDTH ? WIDE_ROOM_PIPE_HAZARDS : 1;
             for (int i = 0; i < count; i++)
                 draft.hazards()
                         .add(
                                 new RoomPlan.HazardSlot(
-                                        520
-                                                + (draft.layout().width() - 900)
-                                                        * (i + random.nextDouble() * .6)
+                                        PIPE_HAZARD_LEFT_MARGIN
+                                                + (draft.layout().width() - PIPE_HAZARD_MARGINS)
+                                                        * (i
+                                                                + random.nextDouble()
+                                                                        * PIPE_HAZARD_SPREAD_SHARE)
                                                         / count,
                                         random.nextBoolean()
                                                 ? Hazard.Kind.STEAM
@@ -179,10 +722,10 @@ public final class RoomGenerator {
 
     private static int baseSalvage(RoomPlan.Kind kind, int sector) {
         return switch (kind) {
-            case COMBAT -> 6 + 2 * sector;
-            case ELITE -> 14 + 3 * sector;
-            case BOSS, BRIDGE -> 30;
-            case CACHE -> 10;
+            case COMBAT -> COMBAT_SALVAGE + COMBAT_SALVAGE_PER_SECTOR * sector;
+            case ELITE -> ELITE_SALVAGE + ELITE_SALVAGE_PER_SECTOR * sector;
+            case BOSS, BRIDGE -> BOSS_SALVAGE;
+            case CACHE -> CACHE_SALVAGE;
             default -> 0;
         };
     }
@@ -191,9 +734,9 @@ public final class RoomGenerator {
     private static void addSmuggler(RoomDraft draft, Random smuggler) {
         var context = draft.context();
         if (context.kind() == RoomPlan.Kind.COMBAT
-                && context.depth() >= 2
+                && context.depth() >= SMUGGLER_MIN_DEPTH
                 && draft.condition() != RoomCondition.BREACH
-                && smuggler.nextInt(100) < 14
+                && smuggler.nextInt(PERCENT) < SMUGGLER_CHANCE_PERCENT
                 && !draft.waves().isEmpty()
                 && draft.waves().getFirst().size() < maxCore(context.escalation())) {
             var first = new ArrayList<>(draft.waves().getFirst());
@@ -201,8 +744,10 @@ public final class RoomGenerator {
                     new RoomPlan.Spawn(
                             EnemyKind.SMUGGLER,
                             Affix.NONE,
-                            draft.layout().width() * (.55 + smuggler.nextDouble() * .3),
-                            GameRun.FLOOR - 190));
+                            draft.layout().width()
+                                    * (SMUGGLER_X_SHARE
+                                            + smuggler.nextDouble() * SMUGGLER_X_SPREAD_SHARE),
+                            GameRun.FLOOR - SMUGGLER_HEIGHT));
             var copy = new ArrayList<List<RoomPlan.Spawn>>(draft.waves());
             copy.set(0, first);
             draft.waves(copy);
@@ -214,8 +759,9 @@ public final class RoomGenerator {
      */
     private void applyCondition(RoomDraft draft, Random special) {
         switch (draft.condition()) {
-            case BLACKOUT -> draft.salvage((int) Math.round(draft.salvage() * 1.6));
-            case LIST -> draft.salvage((int) Math.round(draft.salvage() * 1.4));
+            case BLACKOUT ->
+                    draft.salvage((int) Math.round(draft.salvage() * BLACKOUT_SALVAGE_FACTOR));
+            case LIST -> draft.salvage((int) Math.round(draft.salvage() * LIST_SALVAGE_FACTOR));
             case ALARM -> reinforce(draft, special);
             case LEAK -> addLeaks(draft, special);
             default -> {}
@@ -241,19 +787,24 @@ public final class RoomGenerator {
     }
 
     private static void addLeaks(RoomDraft draft, Random special) {
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < LEAK_COUNT; i++) {
             draft.hazards()
                     .add(
                             new RoomPlan.HazardSlot(
-                                    420
-                                            + (draft.layout().width() - 840)
-                                                    * (i + .25 + special.nextDouble() * .5)
+                                    LEAK_LEFT_MARGIN
+                                            + (draft.layout().width() - LEAK_MARGINS)
+                                                    * (i
+                                                            + LEAK_OFFSET_SHARE
+                                                            + special.nextDouble() * .5)
                                                     / 2,
                                     Hazard.Kind.STEAM));
             draft.crates()
                     .add(
                             new RoomPlan.CrateSlot(
-                                    300 + (draft.layout().width() - 600) * (i + .5) / 2,
+                                    LEAK_CRATE_LEFT_MARGIN
+                                            + (draft.layout().width() - LEAK_CRATE_MARGINS)
+                                                    * (i + LEAK_CRATE_OFFSET_SHARE)
+                                                    / 2,
                                     GameRun.FLOOR,
                                     i == 0 ? SupplyCrate.Kind.REPAIR : SupplyCrate.Kind.ENERGY));
         }
@@ -272,9 +823,14 @@ public final class RoomGenerator {
                 || condition == RoomCondition.BREACH) return Threat.NONE;
         int chance =
                 context.escalation() > 0
-                        ? Math.min(90, 55 + 2 * context.escalation())
-                        : 12 + 9 * context.sector() + 3 * pressure;
-        if (random.nextInt(100) >= chance) return Threat.NONE;
+                        ? Math.min(
+                                THREAT_CHANCE_MAX_PERCENT,
+                                ENDGAME_THREAT_CHANCE_PERCENT
+                                        + ENDGAME_THREAT_CHANCE_PER_LEVEL * context.escalation())
+                        : THREAT_CHANCE_PERCENT
+                                + THREAT_CHANCE_PER_SECTOR * context.sector()
+                                + THREAT_CHANCE_PER_PRESSURE * pressure;
+        if (random.nextInt(PERCENT) >= chance) return Threat.NONE;
         var options = Threat.values();
         return options[1 + random.nextInt(options.length - 1)];
     }
@@ -300,14 +856,14 @@ public final class RoomGenerator {
                     context.kind() == RoomPlan.Kind.BOSS || context.kind() == RoomPlan.Kind.BRIDGE;
             int total =
                     context.depth() == 0 && cycle == 0
-                            ? 3
+                            ? FIRST_ROOM_HORDE
                             : (int)
                                     Math.min(
                                             MAX_HORDE,
                                             Math.round(
                                                     base
                                                             * (boss ? hordeScale() : scale)
-                                                            * (1 + wave * .25)));
+                                                            * (1 + wave * HORDE_GROWTH_PER_WAVE)));
             result.add(total <= 0 ? List.of() : split(context, threat, total, random));
         }
         return result;
@@ -317,34 +873,34 @@ public final class RoomGenerator {
             RoomContext context, int reach, RoomCondition condition, Threat threat) {
         double base =
                 switch (context.kind()) {
-                    case COMBAT, ELITE -> 3 + reach * 1.6;
+                    case COMBAT, ELITE -> COMBAT_HORDE_BASE + reach * COMBAT_HORDE_PER_REACH;
                     case BOSS, BRIDGE ->
                             context.sector() == 0 && cycle == 0
                                     ? 0
-                                    : 5 + 5 * context.sector() + 4 * cycle;
+                                    : BOSS_HORDE_BASE
+                                            + BOSS_HORDE_PER_SECTOR * context.sector()
+                                            + BOSS_HORDE_PER_CYCLE * cycle;
                     default -> 0;
                 };
-        if (context.kind() == RoomPlan.Kind.ELITE) base *= context.escalation() > 0 ? 1.25 : 1.5;
-        if (condition == RoomCondition.ALARM) base *= 1.5;
-        if (condition == RoomCondition.BREACH) base *= .6;
+        if (context.kind() == RoomPlan.Kind.ELITE)
+            base *= context.escalation() > 0 ? ELITE_ENDGAME_HORDE_FACTOR : ELITE_HORDE_FACTOR;
+        if (condition == RoomCondition.ALARM) base *= ALARM_HORDE_FACTOR;
+        if (condition == RoomCondition.BREACH) base *= BREACH_HORDE_FACTOR;
         base *=
                 switch (threat) {
-                    case FLOOD -> 3;
-                    case COLOSSUS -> .35;
-                    case NESTS -> .5;
+                    case FLOOD -> FLOOD_HORDE_FACTOR;
+                    case COLOSSUS -> COLOSSUS_HORDE_FACTOR;
+                    case NESTS -> NESTS_HORDE_FACTOR;
                     default -> 1;
                 };
         return base;
     }
 
-    /** Obergrenze der Schwarmgegner pro Welle. */
-    static final int MAX_HORDE = 4000;
-
     /**
      * @return Vervielfacher der Schwarmgrösse aus der Druckstufe
      */
     double hordeScale() {
-        return 1 + .4 * pressure;
+        return 1 + HORDE_SCALE_PER_PRESSURE * pressure;
     }
 
     private static List<RoomPlan.Horde> split(
@@ -409,7 +965,9 @@ public final class RoomGenerator {
                                             Math.round(
                                                     total
                                                             * share[i]
-                                                            * (.85 + random.nextDouble() * .3)));
+                                                            * (SPLIT_SPREAD_MIN_FACTOR
+                                                                    + random.nextDouble()
+                                                                            * SPLIT_SPREAD_SHARE)));
             left -= count;
             if (count > 0) result.add(new RoomPlan.Horde(kinds[i], count));
         }
@@ -429,8 +987,12 @@ public final class RoomGenerator {
         if (context.kind() == RoomPlan.Kind.BRIDGE && context.cycle() > 0) {
             // Thronsaal der Prismenkaiserin: Dampfdüsen tragen über die Lanzenreihen.
             double w = layout.width();
-            result.add(new RoomPlan.FixtureSlot(Fixture.Kind.VENT_PAD, w * .3, 1, 0));
-            result.add(new RoomPlan.FixtureSlot(Fixture.Kind.VENT_PAD, w * .7, 1, 0));
+            result.add(
+                    new RoomPlan.FixtureSlot(
+                            Fixture.Kind.VENT_PAD, w * THRONE_VENT_LEFT_SHARE, 1, 0));
+            result.add(
+                    new RoomPlan.FixtureSlot(
+                            Fixture.Kind.VENT_PAD, w * THRONE_VENT_RIGHT_SHARE, 1, 0));
             return result;
         }
         if (context.kind() == RoomPlan.Kind.BOSS || context.kind() == RoomPlan.Kind.BRIDGE) {
@@ -445,7 +1007,7 @@ public final class RoomGenerator {
                                 slot.start()));
             return result;
         }
-        if (context.depth() < 1
+        if (context.depth() < FIXTURES_MIN_DEPTH
                 || context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
             return result;
         return placeFixtures(context, layout, hazards, random, result);
@@ -464,38 +1026,51 @@ public final class RoomGenerator {
         var table = SectorProfile.of(context.sector()).fixtures();
         int count =
                 context.sector() == 0
-                        ? 1 + (random.nextInt(3) == 0 ? 1 : 0)
-                        : 1 + random.nextInt(3);
-        for (int attempt = 0; attempt < 30 && result.size() < count; attempt++) {
+                        ? 1 + (random.nextInt(EXTRA_FIXTURE_ODDS) == 0 ? 1 : 0)
+                        : 1 + random.nextInt(FIXTURE_COUNT_SPREAD);
+        for (int attempt = 0; attempt < FIXTURE_ATTEMPTS && result.size() < count; attempt++) {
             final var candidate = table.pick(random);
             if ((candidate == Fixture.Kind.CONSOLE || candidate == Fixture.Kind.FAN)
                     && result.stream().anyMatch(f -> f.kind() == candidate)) continue;
             double half = candidate.width() / 2;
-            double min = Math.max(560, RoomLayout.WALL + half + 20);
-            double max = layout.width() - Math.max(420, half + RoomLayout.WALL + 20);
+            double min = Math.max(FIXTURE_MIN_X, RoomLayout.WALL + half + FIXTURE_WALL_GAP);
+            double max =
+                    layout.width()
+                            - Math.max(
+                                    FIXTURE_RIGHT_MARGIN,
+                                    half + RoomLayout.WALL + FIXTURE_WALL_GAP);
             if (max <= min) continue;
             double x = min + random.nextDouble() * (max - min);
             boolean clear = true;
             for (var other : result)
-                if (Math.abs(other.x() - x) < half + other.kind().width() / 2 + 60) clear = false;
-            for (var hazard : hazards) if (Math.abs(hazard.x() - x) < half + 90) clear = false;
+                if (Math.abs(other.x() - x) < half + other.kind().width() / 2 + FIXTURE_GAP)
+                    clear = false;
+            for (var hazard : hazards)
+                if (Math.abs(hazard.x() - x) < half + FIXTURE_HAZARD_GAP) clear = false;
             if (candidate != Fixture.Kind.FAN
                     && candidate != Fixture.Kind.CONVEYOR
-                    && Math.abs(layout.rewardX() - x) < half + 60) clear = false;
+                    && Math.abs(layout.rewardX() - x) < half + FIXTURE_REWARD_GAP) clear = false;
             if (!clear) continue;
             result.add(
                     new RoomPlan.FixtureSlot(
-                            candidate, x, random.nextBoolean() ? 1 : -1, -random.nextDouble() * 3));
+                            candidate,
+                            x,
+                            random.nextBoolean() ? 1 : -1,
+                            -random.nextDouble() * FIXTURE_START_SPREAD_SECONDS));
         }
         return result;
     }
 
     private RoomCondition condition(RoomContext context, Random random) {
-        if (context.depth() < 2
+        if (context.depth() < CONDITION_MIN_DEPTH
                 || context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
             return RoomCondition.NONE;
-        int chance = 18 + 6 * context.sector() + 3 * pressure + Math.min(9, 3 * cycle);
-        if (random.nextInt(100) >= chance) return RoomCondition.NONE;
+        int chance =
+                CONDITION_CHANCE_PERCENT
+                        + CONDITION_CHANCE_PER_SECTOR * context.sector()
+                        + CONDITION_CHANCE_PER_PRESSURE * pressure
+                        + Math.min(CONDITION_CYCLE_CHANCE_MAX, CONDITION_CHANCE_PER_CYCLE * cycle);
+        if (random.nextInt(PERCENT) >= chance) return RoomCondition.NONE;
         var options =
                 context.kind() == RoomPlan.Kind.ELITE
                         ? context.sector() == 0
@@ -535,19 +1110,26 @@ public final class RoomGenerator {
 
     private static RoomLayout layout(RoomContext context, Random random, Random skyDeckRandom) {
         // Im Endgame wachsen die Kampfräume um bis zu drei Bildschirmbreiten.
-        double extra = 400 * Math.min(6, context.escalation() / 4);
+        double extra =
+                WIDTH_STEP
+                        * Math.min(
+                                ENDGAME_WIDTH_STEPS_MAX,
+                                context.escalation() / LEVELS_PER_WIDTH_STEP);
         double width =
                 switch (context.kind()) {
-                    case COMBAT -> 1600 + 400 * random.nextInt(3) + extra;
-                    case ELITE -> 2400 + 400 * random.nextInt(2) + extra;
-                    default -> 1600;
+                    case COMBAT ->
+                            COMBAT_WIDTH + WIDTH_STEP * random.nextInt(COMBAT_WIDTH_STEPS) + extra;
+                    case ELITE ->
+                            ELITE_WIDTH + WIDTH_STEP * random.nextInt(ELITE_WIDTH_STEPS) + extra;
+                    default -> DEFAULT_WIDTH;
                 };
         var platforms = platforms(context, width, random, skyDeckRandom);
         double reward =
                 switch (context.kind()) {
-                    case COMBAT, ELITE -> Math.min(width - 420, width * .62);
-                    case BOSS, BRIDGE -> 800;
-                    default -> 800;
+                    case COMBAT, ELITE ->
+                            Math.min(width - REWARD_RIGHT_MARGIN, width * REWARD_X_SHARE);
+                    case BOSS, BRIDGE -> REWARD_X;
+                    default -> REWARD_X;
                 };
         return new RoomLayout(width, platforms, reward);
     }
@@ -557,29 +1139,34 @@ public final class RoomGenerator {
         var platforms = new ArrayList<Platform>();
         switch (context.kind()) {
             case COMBAT, ELITE -> {
-                for (double start = 250; start < width - 700; start += 1250) {
-                    double span = Math.min(1150, width - 250 - start);
-                    if (span < 550) break;
-                    addTemplate(platforms, random.nextInt(5), start, span);
+                for (double start = SECTION_START;
+                        start < width - SECTION_END_MARGIN;
+                        start += SECTION_STRIDE) {
+                    double span = Math.min(SECTION_SPAN_MAX, width - SECTION_RIGHT_MARGIN - start);
+                    if (span < SECTION_SPAN_MIN) break;
+                    addTemplate(platforms, random.nextInt(PLATFORM_TEMPLATE_COUNT), start, span);
                 }
-                if (context.escalation() >= 4) skyDeck(platforms, width, skyDeckRandom);
+                if (context.escalation() >= SKY_DECK_MIN_ESCALATION)
+                    skyDeck(platforms, width, skyDeckRandom);
             }
             case BRIDGE -> {
-                platforms.add(new Platform(150, LOW, 230));
-                platforms.add(new Platform(1220, LOW, 230));
+                platforms.add(new Platform(LEFT_LEDGE_X, LOW, LEDGE_WIDTH));
+                platforms.add(new Platform(RIGHT_LEDGE_X, LOW, LEDGE_WIDTH));
                 if (context.cycle() > 0) {
                     // Thronsaal: zwei hohe Stege, um über tiefe Lanzenreihen zu gelangen.
-                    platforms.add(new Platform(470, HIGH, 190));
-                    platforms.add(new Platform(940, HIGH, 190));
+                    platforms.add(new Platform(THRONE_LEFT_LEDGE_X, HIGH, THRONE_LEDGE_WIDTH));
+                    platforms.add(new Platform(THRONE_RIGHT_LEDGE_X, HIGH, THRONE_LEDGE_WIDTH));
                 }
             }
             case BOSS -> {
-                double y = context.sector() == 1 ? 440 : LOW;
-                platforms.add(new Platform(150, y, 230));
-                platforms.add(new Platform(1220, y, 230));
-                if (context.sector() == 2) platforms.add(new Platform(690, HIGH, 220));
+                double y = context.sector() == ENGINE_DECK_SECTOR ? REACTOR_LEDGE_Y : LOW;
+                platforms.add(new Platform(LEFT_LEDGE_X, y, LEDGE_WIDTH));
+                platforms.add(new Platform(RIGHT_LEDGE_X, y, LEDGE_WIDTH));
+                if (context.sector() == RESEARCH_DECK_SECTOR)
+                    platforms.add(new Platform(HATCHERY_LEDGE_X, HIGH, HATCHERY_LEDGE_WIDTH));
             }
-            case MERCHANT, SHRINE -> platforms.add(new Platform(1080, LOW, 300));
+            case MERCHANT, SHRINE ->
+                    platforms.add(new Platform(SHOP_LEDGE_X, LOW, SHOP_LEDGE_WIDTH));
             default -> {}
         }
         return platforms;
@@ -590,14 +1177,16 @@ public final class RoomGenerator {
      * kommen und die Figur Höhe als Ausweg nutzen kann.
      */
     private static void skyDeck(List<Platform> out, double width, Random random) {
-        for (double x = 700 + random.nextInt(200);
-                x < width - 600;
-                x += 900 + random.nextInt(300)) {
+        for (double x = SKY_DECK_START + random.nextInt(SKY_DECK_START_SPREAD);
+                x < width - SKY_DECK_END_MARGIN;
+                x += SKY_DECK_STRIDE + random.nextInt(SKY_DECK_STRIDE_SPREAD)) {
             boolean clear = true;
             for (var platform : out)
-                if (platform.y() < LOW && Math.abs(platform.centerX() - x) < 260) clear = false;
-            out.add(new Platform(x - 110, clear ? HIGH : SKY, 220));
-            if (clear && random.nextBoolean()) out.add(new Platform(x + 230, SKY, 180));
+                if (platform.y() < LOW && Math.abs(platform.centerX() - x) < SKY_DECK_CLEARANCE)
+                    clear = false;
+            out.add(new Platform(x - SKY_DECK_HALF_WIDTH, clear ? HIGH : SKY, SKY_DECK_WIDTH));
+            if (clear && random.nextBoolean())
+                out.add(new Platform(x + SKY_PERCH_OFFSET, SKY, SKY_PERCH_WIDTH));
         }
     }
 
@@ -633,10 +1222,12 @@ public final class RoomGenerator {
                                 new RoomPlan.Spawn(
                                         boss,
                                         Affix.NONE,
-                                        1180,
+                                        BOSS_SPAWN_X,
                                         boss.flying()
                                                 ? GameRun.FLOOR
-                                                        - (boss == EnemyKind.EMPRESS ? 330 : 200)
+                                                        - (boss == EnemyKind.EMPRESS
+                                                                ? EMPRESS_HOVER_HEIGHT
+                                                                : BOSS_HOVER_HEIGHT)
                                                 : GameRun.FLOOR)));
             }
             case COMBAT, ELITE -> {
@@ -644,9 +1235,9 @@ public final class RoomGenerator {
                 for (int wave = 0; wave < count; wave++) {
                     boolean elite =
                             context.kind() == RoomPlan.Kind.ELITE && wave == count - 1
-                                    || context.sector() >= 2
+                                    || context.sector() >= ELITE_WAVE_MIN_SECTOR
                                             && wave == count - 1
-                                            && random.nextInt(4) == 0;
+                                            && random.nextInt(ELITE_WAVE_ODDS) == 0;
                     waves.add(wave(context, wave, layout, random, elite, threat));
                 }
             }
@@ -657,14 +1248,16 @@ public final class RoomGenerator {
 
     private int waveCount(RoomContext context) {
         return context.kind() == RoomPlan.Kind.ELITE
-                ? 3 + (context.escalation() >= 12 ? 1 : 0)
-                : (context.depth() < 2 && cycle == 0
+                ? ELITE_WAVES + (context.escalation() >= ELITE_EXTRA_WAVE_ESCALATION ? 1 : 0)
+                : (context.depth() < EARLY_DEPTH && cycle == 0
                                 ? 1
-                                : context.sector() == 0 && context.depth() < 3 && cycle == 0
+                                : context.sector() == 0
+                                                && context.depth() < STERN_EARLY_DEPTH
+                                                && cycle == 0
                                         ? 1
-                                        : 2)
-                        + (context.escalation() >= 6 ? 1 : 0)
-                        + (context.escalation() >= 24 ? 1 : 0);
+                                        : COMBAT_WAVES)
+                        + (context.escalation() >= EXTRA_WAVE_ESCALATION ? 1 : 0)
+                        + (context.escalation() >= SECOND_EXTRA_WAVE_ESCALATION ? 1 : 0);
     }
 
     private List<RoomPlan.Spawn> wave(
@@ -676,8 +1269,12 @@ public final class RoomGenerator {
             Threat threat) {
         var spawns = new ArrayList<RoomPlan.Spawn>();
         if (context.depth() == 0 && cycle == 0) {
-            spawns.add(new RoomPlan.Spawn(EnemyKind.SCUTTLER, Affix.NONE, 980, GameRun.FLOOR));
-            spawns.add(new RoomPlan.Spawn(EnemyKind.SCUTTLER, Affix.NONE, 1320, GameRun.FLOOR));
+            spawns.add(
+                    new RoomPlan.Spawn(
+                            EnemyKind.SCUTTLER, Affix.NONE, ENTRY_LEFT_SCUTTLER_X, GameRun.FLOOR));
+            spawns.add(
+                    new RoomPlan.Spawn(
+                            EnemyKind.SCUTTLER, Affix.NONE, ENTRY_RIGHT_SCUTTLER_X, GameRun.FLOOR));
             return spawns;
         }
         double budget = waveBudget(context, wave);
@@ -688,14 +1285,19 @@ public final class RoomGenerator {
                     threat == Threat.COLOSSUS
                             ? heavy(context, random)
                             : pick(context, random, threat);
-            if (kind.threat() > budget + .5 && spawns.size() > 0 && threat != Threat.COLOSSUS) {
+            if (kind.threat() > budget + BUDGET_TOLERANCE
+                    && spawns.size() > 0
+                    && threat != Threat.COLOSSUS) {
                 kind = threat == Threat.SKY ? EnemyKind.DRONE : EnemyKind.SCUTTLER;
             }
             budget -= kind.threat();
             boolean champion = threat == Threat.COLOSSUS || spawns.size() == eliteIndex;
             if (!champion
                     && context.escalation() > 0
-                    && random.nextInt(100) < Math.min(45, context.escalation() * 2))
+                    && random.nextInt(PERCENT)
+                            < Math.min(
+                                    CHAMPION_CHANCE_MAX_PERCENT,
+                                    context.escalation() * CHAMPION_CHANCE_PER_LEVEL))
                 champion = true;
             var affix = rollAffix(champion, random);
             spawns.add(place(kind, affix, spawns.size(), layout, random));
@@ -705,19 +1307,19 @@ public final class RoomGenerator {
     }
 
     private double waveBudget(RoomContext context, int wave) {
-        return 2.5
-                + context.sector() * 1.8
-                + (context.depth() % SECTOR_ROOMS) * .6
-                + wave * .6
-                + Math.min(12, cycle * 1.6)
-                + pressure * .8
-                + Math.min(24, context.escalation() * .7);
+        return BUDGET_BASE
+                + context.sector() * BUDGET_PER_SECTOR
+                + (context.depth() % SECTOR_ROOMS) * BUDGET_PER_ROOM
+                + wave * BUDGET_PER_WAVE
+                + Math.min(BUDGET_CYCLE_MAX, cycle * BUDGET_PER_CYCLE)
+                + pressure * BUDGET_PER_PRESSURE
+                + Math.min(BUDGET_ESCALATION_MAX, context.escalation() * BUDGET_PER_ESCALATION);
     }
 
     private static int coreCap(int escalation, Threat threat) {
         int cap = maxCore(escalation);
         if (threat == Threat.COLOSSUS || threat == Threat.FLOOD)
-            cap = Math.min(cap, 2 + escalation / 12);
+            cap = Math.min(cap, HEAVY_THREAT_CORE_CAP + escalation / LEVELS_PER_HEAVY_THREAT_CORE);
         return cap;
     }
 
@@ -732,13 +1334,19 @@ public final class RoomGenerator {
     private static void addNests(
             List<RoomPlan.Spawn> spawns, RoomContext context, RoomLayout layout, Random random) {
         int nests =
-                2
+                NEST_COUNT
                         + context.sector() / 2
-                        + (context.escalation() > 10 ? 1 : 0)
-                        + (context.escalation() > 30 ? 1 : 0);
-        double min = 640, max = layout.width() - 220;
+                        + (context.escalation() > NEST_EXTRA_ESCALATION ? 1 : 0)
+                        + (context.escalation() > NEST_SECOND_EXTRA_ESCALATION ? 1 : 0);
+        double min = NEST_MIN_X, max = layout.width() - NEST_RIGHT_MARGIN;
         for (int i = 0; i < nests; i++) {
-            double x = min + (max - min) * (i + .2 + random.nextDouble() * .6) / nests;
+            double x =
+                    min
+                            + (max - min)
+                                    * (i
+                                            + NEST_OFFSET_SHARE
+                                            + random.nextDouble() * NEST_SPREAD_SHARE)
+                                    / nests;
             spawns.add(new RoomPlan.Spawn(EnemyKind.HIVE, Affix.NONE, x, GameRun.FLOOR));
         }
     }
@@ -746,21 +1354,27 @@ public final class RoomGenerator {
     /** Schwere Bodengegner für Kolosse, passend zur Sektion. */
     private EnemyKind heavy(RoomContext context, Random random) {
         var pool = new ArrayList<EnemyKind>(List.of(EnemyKind.SENTINEL));
-        if (context.sector() >= 1 || context.escalation() > 0) pool.add(EnemyKind.WELDER);
-        if (context.sector() >= 2 || context.escalation() > 0) pool.add(EnemyKind.SHIELDBEARER);
-        if (context.sector() >= 3 || context.escalation() > 0) pool.add(EnemyKind.ENFORCER);
+        if (context.sector() >= WELDER_MIN_SECTOR || context.escalation() > 0)
+            pool.add(EnemyKind.WELDER);
+        if (context.sector() >= SHIELDBEARER_MIN_SECTOR || context.escalation() > 0)
+            pool.add(EnemyKind.SHIELDBEARER);
+        if (context.sector() >= ENFORCER_MIN_SECTOR || context.escalation() > 0)
+            pool.add(EnemyKind.ENFORCER);
         return pool.get(random.nextInt(pool.size()));
     }
 
     private EnemyKind pick(RoomContext context, Random random, Threat threat) {
         if (threat == Threat.SKY) {
             var pool = new ArrayList<EnemyKind>(List.of(EnemyKind.DRONE, EnemyKind.DRONE));
-            if (context.sector() >= 2 || context.escalation() > 0) pool.add(EnemyKind.JELLY);
-            if (context.sector() >= 3 || context.escalation() > 0) pool.add(EnemyKind.SEEKER);
+            if (context.sector() >= JELLY_MIN_SECTOR || context.escalation() > 0)
+                pool.add(EnemyKind.JELLY);
+            if (context.sector() >= SEEKER_MIN_SECTOR || context.escalation() > 0)
+                pool.add(EnemyKind.SEEKER);
             return pool.get(random.nextInt(pool.size()));
         }
         // Im Endgame mischt der Abgrund die Besatzungen aller Decks.
-        if (context.escalation() > 0 && random.nextInt(context.escalation() + 8) >= 8)
+        if (context.escalation() > 0
+                && random.nextInt(context.escalation() + ENDGAME_MIX_ODDS) >= ENDGAME_MIX_ODDS)
             return pick(random.nextInt(SECTORS), context.depth(), random);
         return pick(context.sector(), context.depth(), random);
     }
@@ -771,21 +1385,26 @@ public final class RoomGenerator {
 
     private static RoomPlan.Spawn place(
             EnemyKind kind, Affix affix, int index, RoomLayout layout, Random random) {
-        double min = 760, max = layout.width() - 160;
-        double x = min + (max - min) * ((index * .37 + random.nextDouble() * .3) % 1);
+        double min = SPAWN_MIN_X, max = layout.width() - SPAWN_RIGHT_MARGIN;
+        double x =
+                min
+                        + (max - min)
+                                * ((index * SPAWN_STRIDE_SHARE
+                                                + random.nextDouble() * SPAWN_SPREAD_SHARE)
+                                        % 1);
         double y = GameRun.FLOOR;
         switch (kind) {
-            case DRONE -> y = GameRun.FLOOR - 110 - random.nextInt(40);
-            case SEEKER -> y = GameRun.FLOOR - 190 - random.nextInt(40);
-            case JELLY -> y = GameRun.FLOOR - 110 - random.nextInt(90);
-            case TURRET -> y = 330;
+            case DRONE -> y = GameRun.FLOOR - DRONE_HEIGHT - random.nextInt(DRONE_HEIGHT_SPREAD);
+            case SEEKER -> y = GameRun.FLOOR - SEEKER_HEIGHT - random.nextInt(SEEKER_HEIGHT_SPREAD);
+            case JELLY -> y = GameRun.FLOOR - JELLY_HEIGHT - random.nextInt(JELLY_HEIGHT_SPREAD);
+            case TURRET -> y = TURRET_Y;
             default -> {
                 if (kind != EnemyKind.EEL
                         && !layout.platforms().isEmpty()
-                        && random.nextInt(3) == 0) {
+                        && random.nextInt(PLATFORM_SPAWN_ODDS) == 0) {
                     var platform =
                             layout.platforms().get(random.nextInt(layout.platforms().size()));
-                    if (platform.centerX() > 600) {
+                    if (platform.centerX() > PLATFORM_SPAWN_MIN_X) {
                         x = platform.centerX();
                         y = platform.y();
                     }
@@ -800,23 +1419,31 @@ public final class RoomGenerator {
         var crates = new ArrayList<RoomPlan.CrateSlot>();
         int count =
                 switch (kind) {
-                    case COMBAT -> 1 + random.nextInt(2);
-                    case ELITE -> 2 + random.nextInt(2);
-                    case CACHE -> 3;
+                    case COMBAT -> 1 + random.nextInt(COMBAT_CRATE_SPREAD);
+                    case ELITE -> ELITE_CRATES + random.nextInt(ELITE_CRATE_SPREAD);
+                    case CACHE -> CACHE_CRATES;
                     default -> 0;
                 };
         for (int i = 0; i < count; i++) {
-            double x = 340 + (layout.width() - 700) * (i + .2 + random.nextDouble() * .5) / count;
+            double x =
+                    CRATE_LEFT_MARGIN
+                            + (layout.width() - CRATE_MARGINS)
+                                    * (i + CRATE_OFFSET_SHARE + random.nextDouble() * .5)
+                                    / count;
             double y = GameRun.FLOOR;
-            if (!layout.platforms().isEmpty() && random.nextInt(3) == 0) {
+            if (!layout.platforms().isEmpty() && random.nextInt(CRATE_PLATFORM_ODDS) == 0) {
                 var platform = layout.platforms().get(random.nextInt(layout.platforms().size()));
-                x = platform.x() + 40 + random.nextDouble() * Math.max(1, platform.width() - 80);
+                x =
+                        platform.x()
+                                + CRATE_LEDGE_INSET
+                                + random.nextDouble()
+                                        * Math.max(1, platform.width() - CRATE_LEDGE_MARGINS);
                 y = platform.y();
             }
             var content =
                     kind == RoomPlan.Kind.CACHE && i == 0
                             ? SupplyCrate.Kind.REPAIR
-                            : SupplyCrate.Kind.values()[random.nextInt(4)];
+                            : SupplyCrate.Kind.values()[random.nextInt(CRATE_CONTENT_COUNT)];
             crates.add(new RoomPlan.CrateSlot(x, y, content));
         }
         return crates;
