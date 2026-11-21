@@ -4,15 +4,23 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Die Partituren des Soundtracks. Alle Stücke teilen ein Leitmotiv (das frühere Titelthema
- * D–F–E–C–D–A–G–E über B♭maj7–C–Dm–A7), jede Sektion spielt es in ihrer Tonart und ihrem Stil. Die
- * Schichten (layer) bestimmen, ab welcher Intensität eine Stimme mitspielt: 0 Grundierung, 0.3 Bass
- * und Becken, 0.5 Schlagzeug, 0.75 Melodie, 0.9 volle Wucht.
+ * Führt den Katalog der elf Stücke des Soundtracks in fester Spielreihenfolge.
+ *
+ * <p>Alle Stücke teilen ein Leitmotiv ({@link Motifs#THEME}, das frühere Titelthema D–F–E–C–D–A–G–E
+ * über B♭maj7–C–Dm–A7); jede Sektion spielt es in ihrer Tonart und ihrem Stil. Je Stück baut eine
+ * eigene Klasse die Partitur, von {@link TitleScore} bis {@link EndingScore}. Die Schichten
+ * bestimmen, ab welcher Intensität eine Stimme mitspielt ({@link Layers}).
+ *
+ * <p>Die Reihenfolge ist Vertrag: {@link MusicEngine#songIds()} gibt sie heraus.
  */
 final class Scores {
     private Scores() {}
 
-    /** Alle Stücke in Spielreihenfolge. */
+    /**
+     * Baut alle Stücke neu, in Spielreihenfolge.
+     *
+     * @return Stücke nach ihrer Kennung ({@link SongIds}), in der Reihenfolge des Einfügens
+     */
     static Map<String, Song> all() {
         var songs = new LinkedHashMap<String, Song>();
         for (var song :
