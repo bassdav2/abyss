@@ -358,50 +358,11 @@ public final class RoomGenerator {
                         EnemyKind.PRISM
                     };
             share = new double[] {.17, .14, .12, .13, .12, .11, .11, .10};
-        } else
-            switch (sector) {
-                case 0 -> {
-                    kinds =
-                            depth >= 3
-                                    ? new EnemyKind[] {EnemyKind.MITE, EnemyKind.FUSE}
-                                    : new EnemyKind[] {EnemyKind.MITE};
-                    share = depth >= 3 ? new double[] {.88, .12} : new double[] {1};
-                }
-                case 1 -> {
-                    kinds =
-                            new EnemyKind[] {
-                                EnemyKind.MITE,
-                                EnemyKind.NANODRONE,
-                                EnemyKind.FUSE,
-                                EnemyKind.SPITTER
-                            };
-                    share = new double[] {.5, .25, .13, .12};
-                }
-                case 2 -> {
-                    kinds =
-                            new EnemyKind[] {
-                                EnemyKind.GLOWFISH,
-                                EnemyKind.MITE,
-                                EnemyKind.SPITTER,
-                                EnemyKind.CRAB,
-                                EnemyKind.LANCER
-                            };
-                    share = new double[] {.4, .2, .14, .13, .13};
-                }
-                default -> {
-                    kinds =
-                            new EnemyKind[] {
-                                EnemyKind.NANODRONE,
-                                EnemyKind.MITE,
-                                EnemyKind.GLOWFISH,
-                                EnemyKind.LANCER,
-                                EnemyKind.CRAB,
-                                EnemyKind.PRISM,
-                                EnemyKind.FUSE
-                            };
-                    share = new double[] {.25, .17, .1, .15, .12, .11, .1};
-                }
-            }
+        } else {
+            var profile = SectorProfile.of(sector);
+            kinds = profile.swarmKinds(depth);
+            share = profile.swarmShares(depth);
+        }
         var result = new ArrayList<RoomPlan.Horde>();
         int left = total;
         for (int i = 0; i < kinds.length; i++) {
@@ -444,72 +405,17 @@ public final class RoomGenerator {
         if (kind == RoomPlan.Kind.BOSS || kind == RoomPlan.Kind.BRIDGE) {
             // Bossarenen: feste Anlagen, die sich gegen den Wächter einsetzen lassen.
             double w = layout.width();
-            switch (sector) {
-                case 0 -> {
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.PRESS, w * .38, 1, -1));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.PRESS, w * .66, 1, -2.2));
-                }
-                case 1 -> {
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.VENT_PAD, w * .38, 1, 0));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.CONSOLE, w * .55, 1, 0));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.VENT_PAD, w * .72, 1, 0));
-                }
-                case 2 -> {
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.VENT_PAD, w * .38, 1, 0));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.CONSOLE, w * .52, 1, 0));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.VENT_PAD, w * .66, 1, 0));
-                }
-                default -> {
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.CONSOLE, w * .36, 1, 0));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.LASER, w * .5, 1, -1));
-                    result.add(new RoomPlan.FixtureSlot(Fixture.Kind.LASER, w * .72, 1, -3));
-                }
-            }
+            for (var slot : SectorProfile.of(sector).arena())
+                result.add(
+                        new RoomPlan.FixtureSlot(
+                                slot.kind(),
+                                w * slot.widthShare(),
+                                slot.direction(),
+                                slot.start()));
             return result;
         }
         if (depth < 1 || kind != RoomPlan.Kind.COMBAT && kind != RoomPlan.Kind.ELITE) return result;
-        Fixture.Kind[] pool;
-        int[] weights;
-        switch (sector) {
-            case 0 -> {
-                pool =
-                        new Fixture.Kind[] {
-                            Fixture.Kind.CONVEYOR, Fixture.Kind.CONSOLE, Fixture.Kind.PRESS
-                        };
-                weights = new int[] {3, 3, 1};
-            }
-            case 1 -> {
-                pool =
-                        new Fixture.Kind[] {
-                            Fixture.Kind.VENT_PAD,
-                            Fixture.Kind.FAN,
-                            Fixture.Kind.PRESS,
-                            Fixture.Kind.CONSOLE
-                        };
-                weights = new int[] {3, 2, 3, 2};
-            }
-            case 2 -> {
-                pool =
-                        new Fixture.Kind[] {
-                            Fixture.Kind.VENT_PAD,
-                            Fixture.Kind.CONSOLE,
-                            Fixture.Kind.PRESS,
-                            Fixture.Kind.CONVEYOR
-                        };
-                weights = new int[] {2, 3, 1, 1};
-            }
-            default -> {
-                pool =
-                        new Fixture.Kind[] {
-                            Fixture.Kind.LASER,
-                            Fixture.Kind.CONSOLE,
-                            Fixture.Kind.FAN,
-                            Fixture.Kind.VENT_PAD
-                        };
-                weights = new int[] {4, 2, 2, 1};
-            }
-        }
-        var table = new WeightedTable<>(pool, weights);
+        var table = SectorProfile.of(sector).fixtures();
         int count = sector == 0 ? 1 + (random.nextInt(3) == 0 ? 1 : 0) : 1 + random.nextInt(3);
         for (int attempt = 0; attempt < 30 && result.size() < count; attempt++) {
             final var candidate = table.pick(random);
@@ -569,12 +475,7 @@ public final class RoomGenerator {
             case SHRINE -> RoomTheme.SHRINE;
             case CACHE -> RoomTheme.STORAGE;
             case BRIDGE -> RoomTheme.BRIDGE;
-            case BOSS ->
-                    switch (sector) {
-                        case 0 -> RoomTheme.BULKHEAD;
-                        case 1 -> RoomTheme.REACTOR;
-                        default -> RoomTheme.HATCHERY;
-                    };
+            case BOSS -> SectorProfile.of(sector).bossTheme();
             case COMBAT, ELITE -> {
                 var themes = RoomTheme.combatThemes(sector);
                 yield themes[random.nextInt(themes.length)];
@@ -793,62 +694,7 @@ public final class RoomGenerator {
     }
 
     private static EnemyKind pick(int sector, int depth, Random random) {
-        EnemyKind[] pool;
-        int[] weights;
-        switch (sector) {
-            case 0 -> {
-                pool =
-                        new EnemyKind[] {
-                            EnemyKind.SCUTTLER,
-                            EnemyKind.DRONE,
-                            EnemyKind.SENTINEL,
-                            EnemyKind.BOMBER
-                        };
-                weights = new int[] {5, 3, depth >= 2 ? 2 : 0, depth >= 2 ? 2 : 0};
-            }
-            case 1 -> {
-                pool =
-                        new EnemyKind[] {
-                            EnemyKind.SCUTTLER,
-                            EnemyKind.DRONE,
-                            EnemyKind.BOMBER,
-                            EnemyKind.WELDER,
-                            EnemyKind.TURRET,
-                            EnemyKind.MINELAYER,
-                            EnemyKind.SENTINEL
-                        };
-                weights = new int[] {3, 3, 2, 3, 2, 2, 2};
-            }
-            case 2 -> {
-                pool =
-                        new EnemyKind[] {
-                            EnemyKind.JELLY,
-                            EnemyKind.EEL,
-                            EnemyKind.DRONE,
-                            EnemyKind.SCUTTLER,
-                            EnemyKind.SHIELDBEARER,
-                            EnemyKind.TURRET,
-                            EnemyKind.WELDER
-                        };
-                weights = new int[] {4, 3, 2, 2, 2, 1, 1};
-            }
-            default -> {
-                pool =
-                        new EnemyKind[] {
-                            EnemyKind.ENFORCER,
-                            EnemyKind.SEEKER,
-                            EnemyKind.SENTINEL,
-                            EnemyKind.SHIELDBEARER,
-                            EnemyKind.DRONE,
-                            EnemyKind.TURRET,
-                            EnemyKind.MINELAYER,
-                            EnemyKind.BOMBER,
-                            EnemyKind.WELDER
-                        };
-                weights = new int[] {4, 4, 2, 2, 1, 2, 1, 2, 1};
-            }
-        }
-        return new WeightedTable<>(pool, weights).pick(random);
+        return SectorProfile.of(sector).crew(depth).pick(random);
     }
 
     private static RoomPlan.Spawn place(
@@ -918,12 +764,7 @@ public final class RoomGenerator {
      * @return Wächter des Sektors; auf der Brücke ab dem zweiten Zyklus die Prismenkaiserin
      */
     public static EnemyKind boss(int sector, int cycle) {
-        return switch (sector) {
-            case 0 -> EnemyKind.WARDEN;
-            case 1 -> EnemyKind.REACTOR;
-            case 2 -> EnemyKind.BROOD;
-            default -> cycle > 0 ? EnemyKind.EMPRESS : EnemyKind.CAPTAIN;
-        };
+        return SectorProfile.of(sector).boss(cycle);
     }
 
     private static String description(RoomPlan.Kind kind, int sector, int cycle) {
@@ -934,14 +775,7 @@ public final class RoomGenerator {
             case CACHE -> "Sicherer Umweg: Vorräte, Medkit und Schrott.";
             case MERCHANT -> "Eine Händlerin im Dunkeln. Upgrades gegen Schrott.";
             case SHRINE -> "Ein vergessener Schrein. Macht verlangt ein Opfer.";
-            case BOSS ->
-                    switch (sector) {
-                        case 0 ->
-                                "Der Schottmeister: Weiche seinem Ansturm aus, dann nutze die"
-                                        + " Pause.";
-                        case 1 -> "Der Reaktorkern: Springe über Wellen, lies seine Strahlen.";
-                        default -> "Die Brutmutter: Etwas Grosses schwimmt hinter dem Glas.";
-                    };
+            case BOSS -> SectorProfile.of(sector).bossDescription();
             case BRIDGE ->
                     cycle > 0
                             ? "Am Grund des Abgrunds wartet etwas Leuchtendes."
