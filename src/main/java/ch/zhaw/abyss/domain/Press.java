@@ -8,6 +8,21 @@ package ch.zhaw.abyss.domain;
  * Machinery}. Zustandslos.
  */
 final class Press implements FixtureMechanism {
+    /** Radius der Erschütterung im Ereignis {@code SLAM} in Welteinheiten. */
+    private static final int SLAM_RADIUS = 70;
+
+    /** Schaden an der Figur vor der Skalierung mit der Gegnerstärke. */
+    private static final int PLAYER_DAMAGE = 22;
+
+    /** Grundschaden an einem Gegner. */
+    private static final int ENEMY_DAMAGE = 70;
+
+    /** Rückstoss des Schlags: keiner. */
+    private static final int NO_KNOCKBACK = 0;
+
+    /** Betäubung eines getroffenen Gegners in Sekunden. */
+    private static final double STUN_SECONDS = .6;
+
     @Override
     public boolean restsAfterClear() {
         return true;
@@ -21,14 +36,14 @@ final class Press implements FixtureMechanism {
         }
         if (m.struck) return;
         m.struck = true;
-        run.emit(new GameEvent(GameEvent.Type.SLAM, m.x(), GameRun.FLOOR, 70, "press"));
+        run.emit(new GameEvent(GameEvent.Type.SLAM, m.x(), GameRun.FLOOR, SLAM_RADIUS, "press"));
         var zone = m.strikeZone();
         if (zone.intersects(run.player.bounds()))
-            run.combat.hurtPlayer(22 * run.enemyDamage(), m.x(), null, false);
+            run.combat.hurtPlayer(PLAYER_DAMAGE * run.enemyDamage(), m.x(), null, false);
         for (var e : run.enemies)
             if (e.alive() && !e.flying() && zone.intersects(e.bounds())) {
-                run.combat.hitEnemy(e, 70, Combat.Source.MACHINE, 0, m.x());
-                if (e.alive()) e.stun(.6);
+                run.combat.hitEnemy(e, ENEMY_DAMAGE, Combat.Source.MACHINE, NO_KNOCKBACK, m.x());
+                if (e.alive()) e.stun(STUN_SECONDS);
                 FixtureMechanism.expose(run, e);
             }
     }
