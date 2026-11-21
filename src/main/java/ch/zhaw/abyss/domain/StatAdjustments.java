@@ -6,7 +6,8 @@ import java.util.List;
  * Wendet die aktiven Synergien auf die berechneten Werte an und kappt sie zum fertigen {@link
  * StatSheet}.
  *
- * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatCalculator}.
+ * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatCalculator},
+ * {@link AttackStatCalculator}.
  */
 final class StatAdjustments {
     private double energy;
@@ -22,17 +23,17 @@ final class StatAdjustments {
     private int kits;
     private double shield;
 
-    StatAdjustments(StatCalculator values) {
+    StatAdjustments(StatCalculator values, AttackStatCalculator attack) {
         energy = values.energy();
-        damage = values.damage();
+        damage = attack.damage();
         move = values.moveSpeed();
         cooldown = values.cooldown();
-        crit = values.critChance();
+        crit = attack.critChance();
         lifesteal = values.lifesteal();
         regen = values.energyRegen();
         scrap = values.scrapGain();
-        chill = values.chillChance();
-        burnPower = values.burnPower();
+        chill = attack.chillChance();
+        burnPower = attack.burnPower();
         kits = values.maxRepairKits();
         shield = values.maxShield();
     }
@@ -61,34 +62,34 @@ final class StatAdjustments {
             }
     }
 
-    StatSheet sheet(StatCalculator values, double bonusHealth) {
+    StatSheet sheet(StatCalculator values, AttackStatCalculator attack, double bonusHealth) {
         return new StatSheet(
                 values.health(bonusHealth),
                 energy,
                 damage,
-                values.abilityDamage(),
-                Math.min(StatSheet.MAX_ATTACK_SPEED, values.attackSpeed()),
-                values.reach(),
+                attack.abilityDamage(),
+                Math.min(StatSheet.MAX_ATTACK_SPEED, attack.attackSpeed()),
+                attack.reach(),
                 move,
                 cooldown,
                 values.abilityCooldown(),
                 values.damageTaken(),
                 // Über 100 % hinaus wird Kritik zur Überkritik mit bis zu drei Stufen.
                 Math.min(StatSheet.MAX_CRIT, crit),
-                values.critDamage(),
-                values.knockback(),
+                attack.critDamage(),
+                attack.knockback(),
                 Math.min(values.has(Item.BLOOD_PACT) ? .4 : .25, lifesteal),
                 values.extraJumps(),
                 Math.max(0, regen),
                 scrap,
-                Math.min(.9, values.burnChance()),
+                Math.min(.9, attack.burnChance()),
                 Math.min(.9, chill),
                 burnPower,
                 shield,
                 kits,
                 values.magnetRadius(),
-                Math.min(StatSheet.MAX_AREA, values.area()),
+                Math.min(StatSheet.MAX_AREA, attack.area()),
                 values.xpGain(),
-                values.extraProjectiles());
+                attack.extraProjectiles());
     }
 }

@@ -96,10 +96,11 @@ public record StatSheet(
             Map<Item, Integer> items,
             double bonusHealth,
             MetaBonus meta) {
-        var values = new StatCalculator(diver, weapon, weaponLevel, items, meta);
-        var adjustments = new StatAdjustments(values);
+        var values = new StatCalculator(diver, items, meta);
+        var attack = new AttackStatCalculator(diver, weapon, weaponLevel, items, meta);
+        var adjustments = new StatAdjustments(values, attack);
         adjustments.applySynergies(Synergy.activeIn(items));
-        return adjustments.sheet(values, bonusHealth);
+        return adjustments.sheet(values, attack, bonusHealth);
     }
 
     /** Höchste kritische Chance: drei volle Stufen Überkritik und ein halber Schritt darüber. */
