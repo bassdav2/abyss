@@ -8,7 +8,6 @@ import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomPlan;
-import ch.zhaw.abyss.domain.Threat;
 import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -39,6 +38,7 @@ public final class HudRenderer {
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
+    private final StatusLine status;
     private final RunInfoPanel runInfo;
     private final VitalsPanel vitals;
     private double time;
@@ -50,6 +50,7 @@ public final class HudRenderer {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.status = new StatusLine(font);
         this.runInfo = new RunInfoPanel(font);
         this.vitals = new VitalsPanel(font);
     }
@@ -134,7 +135,7 @@ public final class HudRenderer {
     public void draw(Frame f, GameRun run, double clock) {
         vitals.draw(f, run, time);
         runInfo.draw(f, run, time);
-        status(f, run);
+        status.draw(f, run, time);
         loadout(f, run);
         modules(f, run);
         drawHints(f, run);
@@ -148,50 +149,6 @@ public final class HudRenderer {
     // --- Oben rechts: Raum, Zyklus, Eskalation, Schrott, Kerne -----------------------------------
 
     // --- Oben Mitte: eine Statuszeile und die Bedrohung ------------------------------------------
-
-    private void status(Frame f, GameRun run) {
-        int cx = W / 2;
-        double breach = run.breachRemaining();
-        if (breach > 0) {
-            boolean blink = breach < 10 && ((int) (time * 4)) % 2 == 0;
-            String text = String.format("HÜLLENBRUCH  00:%02d", (int) Math.ceil(breach));
-            font.drawOutlined(
-                    f,
-                    text,
-                    cx - font.width(text, 2) / 2,
-                    10,
-                    blink ? Pal.WHITE : Pal.RED_4,
-                    Pal.OUTLINE,
-                    2);
-            int w = 200, filled = (int) Math.round(w * breach / GameRun.BREACH_TIME);
-            f.fill(cx - w / 2, 30, w, 4, Pal.OUTLINE);
-            f.fill(cx - w / 2 + 1, 31, Math.max(0, filled - 2), 2, Pal.RED_4);
-        }
-        if (run.phase() != GameRun.Phase.RUNNING) return;
-        int swarm = run.hordeRemaining();
-        for (var e : run.enemies()) if (e.alive() && e.kind().swarm()) swarm++;
-        var parts = new ArrayList<String>();
-        if (run.room().waveCount() > 1)
-            parts.add("WELLE " + (run.wave() + 1) + "/" + run.room().waveCount());
-        if (swarm > 0) parts.add("SCHWARM " + swarm);
-        int y = breach > 0 ? 40 : 12;
-        if (!parts.isEmpty()) {
-            String line = String.join("   ·   ", parts);
-            int w = font.width(line) + 20;
-            f.fill(cx - w / 2, y - 4, w, 15, 0x9005080E);
-            font.drawCentered(f, line, cx, y, swarm > 0 ? Pal.RED_4 : MUTED, SHADOW, 1);
-            y += 16;
-        }
-        var threat = run.room().threat();
-        if (threat != Threat.NONE) {
-            String text = "BEDROHUNG · " + threat.title().toUpperCase();
-            int w = font.width(text) + 24;
-            int color = ((int) (time * 2)) % 2 == 0 ? Pal.RED_4 : Pal.RUST_6;
-            f.fill(cx - w / 2, y - 3, w, 13, 0xC0200608);
-            f.rect(cx - w / 2, y - 3, w, 13, Frame.alpha(color, .8));
-            font.drawCentered(f, text, cx, y, color, SHADOW, 1);
-        }
-    }
 
     // --- Unten links: Waffe, Modul, Ausweichen ---------------------------------------------------
 
