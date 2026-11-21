@@ -28,10 +28,29 @@ final class FloatingText extends TimedEffect {
     /** Anteil der Lebensdauer, über den der Text ausblendet. */
     private static final double FADE_SHARE = .3;
 
+    /** Angezeigter Text. */
     final String text;
-    final double x, y;
-    final int color, scale;
 
+    /** Mitte waagrecht in Pixeln der Pixelwelt. */
+    final double x;
+
+    /** Oberkante zu Beginn in Pixeln der Pixelwelt; der Text steigt von hier auf. */
+    final double y;
+
+    /** Farbe ARGB der Schrift; der Umriss ist immer {@link Pal#OUTLINE}. */
+    final int color;
+
+    /** Vergrösserung der Schrift, ganzzahlig ab 1. */
+    final int scale;
+
+    /**
+     * @param text angezeigter Text
+     * @param x Mitte in Pixeln der Pixelwelt
+     * @param y Oberkante in Pixeln der Pixelwelt
+     * @param duration Lebensdauer in Sekunden
+     * @param color Farbe ARGB
+     * @param scale Vergrösserung der Schrift
+     */
     FloatingText(String text, double x, double y, double duration, int color, int scale) {
         super(duration);
         this.text = text;
@@ -41,6 +60,18 @@ final class FloatingText extends TimedEffect {
         this.scale = scale;
     }
 
+    /**
+     * Zeichnet den Text umrandet und waagrecht zentriert. Er springt anfangs von unten herein,
+     * steigt über die Lebensdauer um {@value #RISE_PX} Pixel auf und blendet ab {@value
+     * #FADE_FROM_SHARE} des Fortschritts samt Umriss aus. Zieht keinen Zufall.
+     *
+     * @param frame Zielebene in vergrösserter Bildschirmauflösung
+     * @param font Schrift
+     * @param camX Kameraversatz in Pixeln der Pixelwelt; wird abgezogen
+     * @param camY vertikaler Versatz in Pixeln der Pixelwelt; wird addiert
+     * @param scale Vergrösserung der Zielebene gegenüber der Pixelwelt; nicht die Schriftgrösse
+     *     {@link #scale}
+     */
     void draw(Frame frame, PixelFont font, int camX, int camY, int scale) {
         double k = progress();
         int y =
