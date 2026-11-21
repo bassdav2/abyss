@@ -16,6 +16,7 @@ record Symbol(String name, Drawing drawing) {
     /** Zahl der Tempostreifen des Sprintsymbols. */
     private static final int DASH_STREAK_COUNT = 3;
 
+    /** Alle Symbole in Suchreihenfolge; «combat» teilt die Zeichnung von «chest». */
     private static final List<Symbol> ALL =
             List.of(
                     new Symbol("scrap", Symbol::scrap),
