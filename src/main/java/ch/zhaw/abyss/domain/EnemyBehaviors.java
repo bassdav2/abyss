@@ -102,5 +102,48 @@ final class EnemyBehaviors {
     /** Verhalten der Prismenkaiserin ({@link EnemyKind#EMPRESS}). */
     static final EnemyBehavior EMPRESS = new EmpressBrain();
 
+    /**
+     * Liefert das geteilte Exemplar zur Gegnerart. Erzeugt nichts: Jede Art bekommt bei jedem
+     * Aufruf dasselbe Exemplar.
+     *
+     * <p>Ohne Aufrufer; bleibt als Ziel für {@link EnemyKind#behavior()}, das dieselbe Zuordnung
+     * heute noch selbst hält.
+     *
+     * @param kind Gegnerart
+     * @return Verhaltensstrategie der Art
+     */
+    static EnemyBehavior of(EnemyKind kind) {
+        return switch (kind) {
+            case SCUTTLER -> SCUTTLER;
+            case DRONE -> DRONE;
+            case SENTINEL -> SENTINEL;
+            case BOMBER -> BOMBER;
+            case WELDER -> WELDER;
+            case TURRET -> TURRET;
+            case MINELAYER -> MINELAYER;
+            case JELLY -> JELLY;
+            case EEL -> EEL;
+            case SHIELDBEARER -> SHIELDBEARER;
+            case ENFORCER -> ENFORCER;
+            case SEEKER -> SEEKER;
+            case SMUGGLER -> SMUGGLER;
+            case MITE -> MITE;
+            case GLOWFISH -> GLOWFISH;
+            case NANODRONE -> NANODRONE;
+            case SPITTER -> SPITTER;
+            case FUSE -> FUSE;
+            case PRISM -> PRISM;
+            case LANCER -> LANCER;
+            case CRAB -> CRAB;
+            case HIVE -> HIVE;
+            case EGG -> EGG;
+            case WARDEN -> WARDEN;
+            case REACTOR -> REACTOR;
+            case BROOD -> BROOD;
+            case CAPTAIN -> CAPTAIN;
+            case EMPRESS -> EMPRESS;
+        };
+    }
+
     private EnemyBehaviors() {}
 }
