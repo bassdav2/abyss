@@ -60,25 +60,12 @@ final class CaptainBrain extends BossBrain {
     @Override
     void tick(Enemy enemy, GameRun run, double seconds) {
         enemy.blinkCooldown = Math.max(0, enemy.blinkCooldown - seconds);
-        boolean open = enemy.state == State.RECOVER || enemy.state == State.STUNNED;
-        double easy = run.player.explorer ? 1.6 : 1;
-        if (open && !enemy.exposedLast)
-            enemy.guard =
-                    Math.max(
-                            enemy.guard,
-                            enemy.maxHealth
-                                    * (enemy.state == State.STUNNED ? STUN_BURST : OPEN_BURST));
-        if (!open && enemy.exposedLast)
-            enemy.guard = Math.min(enemy.guard, enemy.maxHealth * CLOSED_CAP);
-        enemy.exposedLast = open;
-        double cap = (open ? OPEN_CAP : CLOSED_CAP) * enemy.maxHealth;
-        double rate = (open ? OPEN_RATE : CLOSED_RATE) * easy * enemy.maxHealth;
-        if (enemy.guard < cap) enemy.guard = Math.min(cap, enemy.guard + rate * seconds);
+        CaptainGuard.refill(enemy, run, seconds);
     }
 
     @Override
     void spawned(Enemy enemy, GameRun run) {
-        enemy.guard = enemy.maxHealth * CLOSED_CAP;
+        CaptainGuard.fillToClosedCap(enemy);
     }
 
     @Override
