@@ -119,6 +119,14 @@ final class SubmarineIntro {
     private final PixelFont font;
     private final SubmarineHull hull;
 
+    /**
+     * Merkt sich Zeichenziele und Mitarbeiter des Auftakts.
+     *
+     * @param stage Zeichenziele der Szene (Farb- und Leuchtebene, Lichtkarte, Nachbearbeitung)
+     * @param ocean Meer hinter dem Boot
+     * @param font Schrift für Erzählzeilen und Schriftzug
+     * @param hull Zeichner des Rumpfs
+     */
     SubmarineIntro(SubmarineScene.Stage stage, Ocean ocean, PixelFont font, SubmarineHull hull) {
         this.frame = stage.frame();
         this.emissive = stage.emissive();
@@ -129,6 +137,13 @@ final class SubmarineIntro {
         this.hull = hull;
     }
 
+    /**
+     * Zeichnet den Auftakt: Meer, treibendes Boot, Licht, Nachbearbeitung, Erzählzeilen,
+     * Schriftzug, Hinweis zum Überspringen und zum Schluss die Abblende.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     * @param calm ruhige Darstellung ohne Bewegung
+     */
     void draw(double t, boolean calm) {
         emissive.clear(0);
         ocean.draw(frame, emissive, calm ? 0 : t * DRIFT_PX_PER_SECOND, SEA_SECTOR, calm);
@@ -173,6 +188,13 @@ final class SubmarineIntro {
             post.flash(frame, Pal.INK, Math.min(1, (t - BLACKOUT_AT_SECONDS) / BLACKOUT_SECONDS));
     }
 
+    /**
+     * Blendet die Erzählzeilen nacheinander ein.
+     *
+     * @param lines Erzählzeilen von oben nach unten
+     * @param t Sekunden seit Beginn der Szene
+     * @param out Deckkraft des gemeinsamen Ausblendens, 0 bis 1
+     */
     private void drawStoryLines(String[] lines, double t, double out) {
         for (int i = 0; i < lines.length; i++) {
             double a =
@@ -195,6 +217,12 @@ final class SubmarineIntro {
         }
     }
 
+    /**
+     * Blendet den Schriftzug unter dem Boot ein.
+     *
+     * @param t Sekunden seit Beginn der Szene
+     * @param out Deckkraft des gemeinsamen Ausblendens, 0 bis 1
+     */
     private void drawIntroTitle(double t, double out) {
         double title = Math.max(0, Math.min(1, (t - TITLE_AT_SECONDS) * FADE_IN_PER_SECOND)) * out;
         if (title > 0) {
