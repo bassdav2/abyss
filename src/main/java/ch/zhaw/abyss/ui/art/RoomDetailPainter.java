@@ -32,33 +32,9 @@ final class RoomDetailPainter {
         int x = 40 + r.nextInt(40);
         font.stencil(p, code, x, 52, Pal.mix(scheme.wall()[1], Pal.BONE, .35));
         if (r.nextBoolean()) {
-            for (int i = 0; i < 18; i++)
-                for (int y = 0; y < 5; y++)
-                    p.px(
-                            x + i,
-                            62 + y,
-                            ((i + y) / 3) % 2 == 0
-                                    ? Pal.mix(scheme.accent(), scheme.wall()[1], .5)
-                                    : scheme.wall()[0]);
+            warningStripes(p, x);
         }
-        String label =
-                switch (plan.theme()) {
-                    case TORPEDO -> "TORPEDO";
-                    case REACTOR -> "GEFAHR";
-                    case MEDBAY -> "SANITÄT";
-                    case BRIDGE -> "BRÜCKE";
-                    case WORKSHOP -> "WERKSTATT";
-                    case LAB -> "LABOR";
-                    case SECURITY -> "ZUTRITT";
-                    case BALLAST -> "BALLAST";
-                    case GALLEY -> "KOMBÜSE";
-                    case BOILER -> "KESSEL";
-                    case GENERATOR -> "HOCHSPANNUNG";
-                    case ARCHIVE -> "ARCHIV";
-                    case CRYO -> "KRYO";
-                    case ARMORY -> "WAFFEN";
-                    default -> null;
-                };
+        String label = themeLabel(plan.theme());
         if (label != null)
             font.stencil(
                     p,
@@ -66,6 +42,37 @@ final class RoomDetailPainter {
                     width / 2 - label.length() * 3 + r.nextInt(60) - 30,
                     42,
                     Pal.mix(scheme.accent(), scheme.wall()[1], .45));
+    }
+
+    private void warningStripes(Painter p, int x) {
+        for (int i = 0; i < 18; i++)
+            for (int y = 0; y < 5; y++)
+                p.px(
+                        x + i,
+                        62 + y,
+                        ((i + y) / 3) % 2 == 0
+                                ? Pal.mix(scheme.accent(), scheme.wall()[1], .5)
+                                : scheme.wall()[0]);
+    }
+
+    private static String themeLabel(RoomTheme theme) {
+        return switch (theme) {
+            case TORPEDO -> "TORPEDO";
+            case REACTOR -> "GEFAHR";
+            case MEDBAY -> "SANITÄT";
+            case BRIDGE -> "BRÜCKE";
+            case WORKSHOP -> "WERKSTATT";
+            case LAB -> "LABOR";
+            case SECURITY -> "ZUTRITT";
+            case BALLAST -> "BALLAST";
+            case GALLEY -> "KOMBÜSE";
+            case BOILER -> "KESSEL";
+            case GENERATOR -> "HOCHSPANNUNG";
+            case ARCHIVE -> "ARCHIV";
+            case CRYO -> "KRYO";
+            case ARMORY -> "WAFFEN";
+            default -> null;
+        };
     }
 
     private static String sectorCode(int sector) {
