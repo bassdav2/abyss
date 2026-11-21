@@ -13,6 +13,30 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link CaptainBrain} gelöst).
  */
 final class CaptainTeleport {
+    /** Abstand zur Figur in Welteinheiten, auf den der Lotse wegblinzelt ({@value}). */
+    private static final int BLINK_DISTANCE = 480;
+
+    /** Mindestabstand des Blinzelziels zu den Wänden in Welteinheiten ({@value}). */
+    private static final int BLINK_WALL_MARGIN = 160;
+
+    /**
+     * Abstand zur Figur in Welteinheiten, unter dem das Ziel auf die Gegenseite wechselt
+     * ({@value}).
+     */
+    private static final int MIN_BLINK_DISTANCE = 300;
+
+    /** Abklingzeit des Wegblinzelns in der ersten Phase in Sekunden ({@value}). */
+    private static final double BLINK_COOLDOWN_SECONDS = 2.4;
+
+    /** Sekunden, um die die Abklingzeit des Wegblinzelns mit jeder Phase schrumpft ({@value}). */
+    private static final double BLINK_COOLDOWN_CUT_SECONDS_PER_PHASE = .5;
+
+    /**
+     * Abstand zur Wand in Welteinheiten, in dem der Lotse nach dem Verschwinden zurückkehrt
+     * ({@value}).
+     */
+    private static final int RETURN_WALL_DISTANCE = 260;
+
     private CaptainTeleport() {}
 
     static void coolDown(Enemy enemy, double seconds) {
@@ -22,17 +46,29 @@ final class CaptainTeleport {
     static void blinkAway(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         double side = run.player.x < width / 2 ? 1 : -1;
-        double x = GameRun.clamp(run.player.x + side * 480, 160, width - 160);
-        if (Math.abs(x - run.player.x) < 300)
-            x = GameRun.clamp(run.player.x - side * 480, 160, width - 160);
+        double x =
+                GameRun.clamp(
+                        run.player.x + side * BLINK_DISTANCE,
+                        BLINK_WALL_MARGIN,
+                        width - BLINK_WALL_MARGIN);
+        if (Math.abs(x - run.player.x) < MIN_BLINK_DISTANCE)
+            x =
+                    GameRun.clamp(
+                            run.player.x - side * BLINK_DISTANCE,
+                            BLINK_WALL_MARGIN,
+                            width - BLINK_WALL_MARGIN);
         jumpTo(enemy, run, x);
-        enemy.blinkCooldown = 2.4 - .5 * enemy.phase;
+        enemy.blinkCooldown =
+                BLINK_COOLDOWN_SECONDS - BLINK_COOLDOWN_CUT_SECONDS_PER_PHASE * enemy.phase;
         Steering.face(enemy, run);
     }
 
     static void reappear(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        jumpTo(enemy, run, run.player.x < width / 2 ? width - 260 : 260);
+        jumpTo(
+                enemy,
+                run,
+                run.player.x < width / 2 ? width - RETURN_WALL_DISTANCE : RETURN_WALL_DISTANCE);
         Steering.face(enemy, run);
     }
 
