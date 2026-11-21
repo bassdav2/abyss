@@ -115,13 +115,8 @@ final class OfferGenerator {
         var player = run.player;
         var pool = new ArrayList<ShrineDeal>();
         for (var deal : ShrineDeal.values()) {
-            boolean owned =
-                    switch (deal) {
-                        case GLASS -> player.stacks(Item.GLASS_HULL) > 0;
-                        case GREED -> player.stacks(Item.GREED) > 0;
-                        case FEVER -> player.stacks(Item.FEVER) > 0;
-                        default -> false;
-                    };
+            Item cursed = deal.cursedUpgrade();
+            boolean owned = cursed != null && player.stacks(cursed) > 0;
             if (!owned) pool.add(deal);
         }
         Collections.shuffle(pool, run.rng);

@@ -17,6 +17,7 @@ sealed interface Reward
                 Heal,
                 GrantEnergy,
                 GrantScrap,
+                RandomUpgrades,
                 Reward.Bundle {
 
     /**
@@ -76,7 +77,8 @@ sealed interface Reward
      *
      * <p>Muster: Kompositum (Kompositum), Blätter sind die übrigen Belohnungen.
      *
-     * @param announcement Ereignisart der Meldung
+     * @param announcement Ereignisart der Meldung; {@code null} bei Bündeln, die nur als Gewinn
+     *     eines Handels wirken und nie selbst melden
      * @param parts Teile in Anwendungsreihenfolge
      */
     record Bundle(GameEvent.Type announcement, List<Reward> parts) implements Reward {

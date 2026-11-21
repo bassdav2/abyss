@@ -1,0 +1,21 @@
+package ch.zhaw.abyss.domain;
+
+/**
+ * Belohnung, die zufällig gezogene Upgrades installiert und jedes einzeln meldet.
+ *
+ * <p>Muster: Schablonenmethode (konkreter Haken von {@link Reward}).
+ *
+ * @param minimum Mindestseltenheit der Ziehung
+ * @param count Zahl der gezogenen Upgrades
+ */
+record RandomUpgrades(Rarity minimum, int count) implements Reward {
+    @Override
+    public void applyTo(GameRun run, Player player) {
+        for (var item : run.rewards.rollItems(count, minimum))
+            if (player.stacks(item) < player.maxStacks(item)) {
+                player.install(item);
+                run.emit(
+                        new GameEvent(GameEvent.Type.UPGRADE, player.x, player.y, 0, item.title()));
+            }
+    }
+}

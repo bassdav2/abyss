@@ -151,34 +151,13 @@ final class Rewards {
                 || dealTaken
                 || !deals.contains(deal)) return false;
         var p = run.player;
-        switch (deal) {
-            case BLOOD_FOR_POWER -> {
-                p.healthPenalty += p.maxHealth * .25;
-                p.recompute();
-                grantRandom(Rarity.LEGENDARY, 1);
-            }
-            case GLASS -> p.install(Item.GLASS_HULL);
-            case GREED -> {
-                p.install(Item.GREED);
-                p.salvage = Math.min(9999, p.salvage + 40);
-            }
-            case FEVER -> p.install(Item.FEVER);
-            case SCRAP_FOR_HEALTH -> {
-                if (p.salvage < 40) return false;
-                p.salvage -= 40;
-                p.heal(p.maxHealth);
-                p.repairKits = Math.min(p.stats.maxRepairKits(), p.repairKits + 1);
-            }
-            case KITS_FOR_ITEM -> {
-                if (p.repairKits < 1) return false;
-                p.repairKits = 0;
-                grantRandom(Rarity.RARE, 2);
-            }
-        }
+        var sacrifice = deal.sacrifice();
+        if (sacrifice.refusedBy(p)) return false;
+        sacrifice.payBy(p);
+        deal.gain().applyAsPart(run, p);
         dealTaken = true;
         available = false;
-        boolean curse =
-                deal == ShrineDeal.GLASS || deal == ShrineDeal.GREED || deal == ShrineDeal.FEVER;
+        boolean curse = deal.cursedUpgrade() != null;
         run.emit(
                 new GameEvent(
                         curse ? GameEvent.Type.CURSE : GameEvent.Type.UPGRADE,
@@ -187,16 +166,6 @@ final class Rewards {
                         0,
                         deal.title()));
         return true;
-    }
-
-    private void grantRandom(Rarity minimum, int count) {
-        var player = run.player;
-        for (var item : rollItems(count, minimum))
-            if (player.stacks(item) < player.maxStacks(item)) {
-                player.install(item);
-                run.emit(
-                        new GameEvent(GameEvent.Type.UPGRADE, player.x, player.y, 0, item.title()));
-            }
     }
 
     /**

@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.domain;
 
+import java.util.List;
+
 /**
  * Handel in der Druckkapelle: ein Opfer gegen eine Belohnung. Die Regeln der Auszahlung liegen in
  * {@link GameRun#acceptDeal(ShrineDeal)}.
@@ -41,5 +43,46 @@ public enum ShrineDeal {
      */
     public String reward() {
         return reward;
+    }
+
+    /**
+     * @return Opfer des Handels; {@link Sacrifice#NONE}, wenn das verfluchte Upgrade der Preis ist
+     */
+    Sacrifice sacrifice() {
+        return switch (this) {
+            case BLOOD_FOR_POWER -> Sacrifice.HEALTH_SHARE;
+            case SCRAP_FOR_HEALTH -> Sacrifice.SCRAP;
+            case KITS_FOR_ITEM -> Sacrifice.ALL_MEDKITS;
+            default -> Sacrifice.NONE;
+        };
+    }
+
+    /**
+     * @return Gewinn des Handels; wirkt ohne Prüfung nach dem Opfer
+     */
+    Reward gain() {
+        return switch (this) {
+            case BLOOD_FOR_POWER -> new RandomUpgrades(Rarity.LEGENDARY, 1);
+            case GLASS -> new InstallUpgrade(Item.GLASS_HULL);
+            case GREED ->
+                    new Reward.Bundle(
+                            null, List.of(new InstallUpgrade(Item.GREED), new GrantScrap(40)));
+            case FEVER -> new InstallUpgrade(Item.FEVER);
+            case SCRAP_FOR_HEALTH ->
+                    new Reward.Bundle(null, List.of(Heal.full(), new GrantMedkit()));
+            case KITS_FOR_ITEM -> new RandomUpgrades(Rarity.RARE, 2);
+        };
+    }
+
+    /**
+     * @return verfluchtes Upgrade des Handels oder {@code null}
+     */
+    Item cursedUpgrade() {
+        return switch (this) {
+            case GLASS -> Item.GLASS_HULL;
+            case GREED -> Item.GREED;
+            case FEVER -> Item.FEVER;
+            default -> null;
+        };
     }
 }
