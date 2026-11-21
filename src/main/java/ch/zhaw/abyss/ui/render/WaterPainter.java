@@ -11,7 +11,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet das Wasser der Raumzustände: die steigende Flut des Hüllenbruchs und die Wasserstrahlen
- * des Drucklecks.
+ * des Drucklecks. Zieht keinen Zufall; der Renderer ruft die Flut nach allen Figuren, die Lecks
+ * davor.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -121,12 +122,20 @@ final class WaterPainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     WaterPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
     }
 
-    /** Hüllenbruch: Wasser steigt über den Boden und wird nach dem Abdichten abgepumpt. */
+    /**
+     * Hüllenbruch: Wasser steigt über den Boden und wird nach dem Abdichten abgepumpt.
+     *
+     * @param run Tauchgang; {@code breachLevel()} gibt die Fluthöhe von 0 bis 1
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawFlood(GameRun run, FrameView view) {
         int camY = view.camY();
         double level = run.breachLevel();
@@ -150,7 +159,12 @@ final class WaterPainter {
         }
     }
 
-    /** Druckleck: Wasserstrahlen von der Decke über den zusätzlichen Dampfaustritten. */
+    /**
+     * Druckleck: Wasserstrahlen von der Decke über den zusätzlichen Dampfaustritten.
+     *
+     * @param run Tauchgang; gelesen werden Raumzustand und Dampfgefahren in Welteinheiten
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawLeaks(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         if (run.room().condition() != RoomCondition.LEAK) return;
