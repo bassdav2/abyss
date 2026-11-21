@@ -137,94 +137,19 @@ public final class IconArt {
 
     /** Entfesselungen: ein schillernder Ring um ein eigenes Emblem. */
     private static void evolution(Painter p, Item item) {
-        for (int i = 0; i < 28; i++) {
-            double a = i * Math.PI * 2 / 28;
-            int x = (int) Math.round(8 + Math.cos(a) * 7),
-                    y = (int) Math.round(8 + Math.sin(a) * 7);
-            p.light(x, y, Pal.prism(i / 28.0, .5));
-        }
+        EvolutionIcons.ring(p);
         switch (item) {
-            case STORM_BLADES -> {
-                for (int k = 0; k < 6; k++) {
-                    double a = k * Math.PI / 3;
-                    double bx = 8 + Math.cos(a) * 4.5, by = 8 + Math.sin(a) * 4.5;
-                    p.thick(
-                            bx,
-                            by,
-                            bx + Math.cos(a + 1.6) * 2.5,
-                            by + Math.sin(a + 1.6) * 2.5,
-                            1.5,
-                            Pal.STEEL_7);
-                }
-                p.ellipse(8, 8, 1.5, 1.5, Pal.RUST_5);
-            }
-            case THUNDERHEAD -> {
-                p.ellipse(8, 6, 4.5, 2.5, Pal.STEEL_4);
-                p.ellipse(6, 5, 2.5, 2, Pal.STEEL_5);
-                IconMotifs.bolt(p, 6, 7, Pal.TEAL_6);
-                p.light(9, 12, Pal.WHITE);
-            }
-            case SUPERNOVA -> {
-                p.sphere(8, 8, 4, 4, IconMotifs.r(Pal.RUST_5));
-                for (int k = 0; k < 8; k++) {
-                    double a = k * Math.PI / 4;
-                    p.light(
-                            (int) Math.round(8 + Math.cos(a) * 5),
-                            (int) Math.round(8 + Math.sin(a) * 5),
-                            Pal.RUST_7);
-                }
-                p.light(8, 8, Pal.WHITE);
-            }
-            case TEMPEST -> {
-                for (int k = -2; k <= 2; k++)
-                    p.thick(4, 8, 12, 8 + k * 2.2, 1, k == 0 ? Pal.TEAL_6 : Pal.TEAL_4);
-                p.light(12, 8, Pal.WHITE);
-            }
-            case MISSILE_SWARM -> {
-                for (int k = 0; k < 3; k++) {
-                    int x = 4 + k * 3, y = 11 - k * 3;
-                    p.thick(x, y + 2, x + 2, y, 1.5, Pal.STEEL_6);
-                    p.light(x, y + 3, Pal.RUST_6);
-                }
-            }
-            case DEATH_EYE -> {
-                p.ellipse(8, 8, 5, 3, Pal.BONE);
-                p.ellipse(8, 8, 2.2, 2.2, Pal.RED_3);
-                p.light(8, 8, Pal.WHITE);
-                p.light(9, 7, Pal.RED_5);
-            }
-            case BASTION -> {
-                IconMotifs.shield(p, IconMotifs.r(Pal.TEAL_3), Pal.TEAL_6);
-                p.light(8, 7, Pal.WHITE);
-            }
-            case INFERNO -> {
-                IconMotifs.flame(p, 8, 13, 1.1);
-                p.light(8, 8, Pal.WHITE);
-            }
-            case ABSOLUTE_ZERO -> {
-                for (int k = 0; k < 3; k++) {
-                    double a = k * Math.PI / 3;
-                    p.thick(
-                            8 - Math.cos(a) * 5,
-                            8 - Math.sin(a) * 5,
-                            8 + Math.cos(a) * 5,
-                            8 + Math.sin(a) * 5,
-                            1,
-                            Pal.TEAL_6);
-                }
-                p.light(8, 8, Pal.WHITE);
-            }
-            case BLOOD_PACT -> {
-                IconMotifs.cross(p, Pal.RED_2, Pal.RED_5);
-                p.light(8, 8, Pal.RED_5);
-            }
-            case PHASE_STORM -> {
-                for (int k = 0; k < 3; k++) {
-                    int x = 4 + k * 3;
-                    p.rect(x, 5, 2, 7, Pal.prism(k / 3.0 + .6, .45));
-                }
-                p.light(13, 8, Pal.WHITE);
-            }
+            case STORM_BLADES -> EvolutionIcons.stormBlades(p);
+            case THUNDERHEAD -> EvolutionIcons.thunderhead(p);
+            case SUPERNOVA -> EvolutionIcons.supernova(p);
+            case TEMPEST -> EvolutionIcons.tempest(p);
+            case MISSILE_SWARM -> EvolutionIcons.missileSwarm(p);
+            case DEATH_EYE -> EvolutionIcons.deathEye(p);
+            case BASTION -> EvolutionIcons.bastion(p);
+            case INFERNO -> EvolutionIcons.inferno(p);
+            case ABSOLUTE_ZERO -> EvolutionIcons.absoluteZero(p);
+            case BLOOD_PACT -> EvolutionIcons.bloodPact(p);
+            case PHASE_STORM -> EvolutionIcons.phaseStorm(p);
             default -> {}
         }
     }
