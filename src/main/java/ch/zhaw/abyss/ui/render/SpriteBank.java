@@ -20,6 +20,9 @@ import java.util.Map;
  * gemalt, Räume pro Raumplan.
  */
 public final class SpriteBank {
+    /** Vergrösserung der Gegnergrafik in Kolossgrösse; entspricht der Kolossgrösse in GameRun. */
+    private static final double GIANT_SCALE_FACTOR = 1.45;
+
     private final Map<String, Map<DiverArt.Anim, List<Sprite>>> divers = new HashMap<>();
     private final Map<EnemyKind, Map<EnemyArt.Anim, List<Sprite>>> enemies =
             new EnumMap<>(EnemyKind.class);
@@ -63,7 +66,7 @@ public final class SpriteBank {
                                             result.put(
                                                     anim,
                                                     frames.stream()
-                                                            .map(f -> f.scaled(1.45))
+                                                            .map(f -> f.scaled(GIANT_SCALE_FACTOR))
                                                             .toList()));
                     return result;
                 });
