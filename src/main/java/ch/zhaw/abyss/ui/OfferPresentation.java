@@ -16,10 +16,22 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 final class OfferPresentation {
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Darstellungsregeln für Angebote.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     OfferPresentation(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Prüft, ob die Figur das Angebot noch nehmen kann; wiederholt die Vorbedingungen der Domäne
+     * für die Anzeige.
+     *
+     * @param offer Angebot
+     * @return ob das Angebot möglich ist
+     */
     boolean possible(Offer offer) {
         var p = nav.run().player();
         return switch (offer.type()) {
@@ -31,6 +43,12 @@ final class OfferPresentation {
         };
     }
 
+    /**
+     * Wählt die Akzentfarbe einer Karte: Seltenheit bei Upgrades, Rost bei Waffen, sonst Grün.
+     *
+     * @param offer Angebot
+     * @return Akzentfarbe (ARGB)
+     */
     static int accent(Offer offer) {
         return switch (offer.type()) {
             case ITEM -> MenuScreens.rarityColor(offer.item().rarity());
@@ -39,6 +57,12 @@ final class OfferPresentation {
         };
     }
 
+    /**
+     * Bildet die Kennzeile einer Karte: Seltenheit und Stufe, Waffe, Waffenstufe oder Vorrat.
+     *
+     * @param offer Angebot
+     * @return Kennzeile
+     */
     String tag(Offer offer) {
         var p = nav.run().player();
         return switch (offer.type()) {
@@ -56,6 +80,12 @@ final class OfferPresentation {
         };
     }
 
+    /**
+     * Wählt das Symbol einer Karte.
+     *
+     * @param offer Angebot
+     * @return Symbol
+     */
     Sprite icon(Offer offer) {
         var p = nav.run().player();
         return switch (offer.type()) {
