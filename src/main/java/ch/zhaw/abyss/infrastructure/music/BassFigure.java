@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
+import static ch.zhaw.abyss.infrastructure.music.PitchNames.SEMITONES_PER_OCTAVE;
+
 import ch.zhaw.abyss.infrastructure.music.Notation.Chord;
 import ch.zhaw.abyss.infrastructure.music.Notation.StepMapper;
 
@@ -13,6 +15,24 @@ import ch.zhaw.abyss.infrastructure.music.Notation.StepMapper;
  * <p>Zustandslos.
  */
 final class BassFigure implements StepMapper {
+    /** Stelle der Terz in den Intervallen eines Akkords. */
+    private static final int THIRD_INDEX = 1;
+
+    /** Stelle der Quinte in den Intervallen eines Akkords. */
+    private static final int FIFTH_INDEX = 2;
+
+    /** Stelle der Septime in den Intervallen eines Akkords. */
+    private static final int SEVENTH_INDEX = 3;
+
+    /** Ersatz für eine fehlende Terz: grosse Terz, {@value} Halbtöne. */
+    private static final int FALLBACK_THIRD_SEMITONES = 4;
+
+    /** Ersatz für eine fehlende Quinte: reine Quinte, {@value} Halbtöne. */
+    private static final int FALLBACK_FIFTH_SEMITONES = 7;
+
+    /** Ersatz für eine fehlende Septime: kleine Septime, {@value} Halbtöne. */
+    private static final int FALLBACK_SEVENTH_SEMITONES = 10;
+
     private final int base;
 
     BassFigure(int base) {
@@ -26,10 +46,22 @@ final class BassFigure implements StepMapper {
         int value =
                 switch (token.toLowerCase()) {
                     case "x" -> root;
-                    case "o" -> root + 12;
-                    case "5" -> root + (iv.length > 2 ? iv[2] : 7);
-                    case "3" -> root + (iv.length > 1 ? iv[1] : 4);
-                    case "7" -> root + (iv.length > 3 ? iv[3] : 10);
+                    case "o" -> root + SEMITONES_PER_OCTAVE;
+                    case "5" ->
+                            root
+                                    + (iv.length > FIFTH_INDEX
+                                            ? iv[FIFTH_INDEX]
+                                            : FALLBACK_FIFTH_SEMITONES);
+                    case "3" ->
+                            root
+                                    + (iv.length > THIRD_INDEX
+                                            ? iv[THIRD_INDEX]
+                                            : FALLBACK_THIRD_SEMITONES);
+                    case "7" ->
+                            root
+                                    + (iv.length > SEVENTH_INDEX
+                                            ? iv[SEVENTH_INDEX]
+                                            : FALLBACK_SEVENTH_SEMITONES);
                     default -> throw new IllegalArgumentException("Unbekannter Basston: " + token);
                 };
         return new double[] {value};
