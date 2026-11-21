@@ -1,15 +1,25 @@
 package ch.zhaw.abyss.domain;
 
-/** Seltenheit eines Moduls. Bestimmt Angebotsgewicht und Händlerpreis. */
+/**
+ * Seltenheit eines Upgrades: bestimmt Ziehgewicht in der Beute, Schwarzmarktpreis,
+ * Vorgabe-Höchststufe, Freischaltpreis und ob der Grenzbrecher die Höchststufe anhebt.
+ *
+ * <p>Datentabelle: Spalten Titel, Schwarzmarktpreis in Schrott, Ziehgewicht, Vorgabe-Höchststufe in
+ * Stufen, Freischaltpreis in Kernen, vom Grenzbrecher anhebbar. Die Reihenfolge der Konstanten ist
+ * ein Rang (Vergleiche über {@code ordinal()} in Beute, Anzeige und Testspieler) und ändert sich
+ * nie.
+ */
 public enum Rarity {
-    // Spalten: Titel, Schwarzmarktpreis, Ziehgewicht, Vorgabe-Höchststufe, Freischaltpreis,
-    // vom Grenzbrecher anhebbar
+    /** Häufigste Stufe; Grundstock der Beute. */
     COMMON("Standard", 30, 70, 8, 4, true),
+    /** Seltene Stufe; Mindestseltenheit gefährlicher Räume. */
     RARE("Selten", 55, 24, 5, 7, true),
+    /** Legendäre Stufe; erste Bosskarte. */
     LEGENDARY("Legendär", 90, 6, 2, 12, false),
+    /** Verfluchte Upgrades; nur über den Schrein, nie in der Beute. */
     CURSED("Verflucht", 0, 0, 1, 0, false),
 
-    /** Entfesselung: entsteht aus einem ausgereizten Modul und seinem Partner. */
+    /** Evolution: entsteht aus einem ausgereizten Upgrade und seinem Partner. */
     MYTHIC("Evolution", 0, 0, 1, 0, false);
 
     private final String title;
@@ -57,7 +67,7 @@ public enum Rarity {
     }
 
     /**
-     * @return relatives Gewicht bei normalen Bergungen
+     * @return relatives Ziehgewicht in der normalen Beute
      */
     public int weight() {
         return weight;
