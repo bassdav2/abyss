@@ -9,7 +9,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
 /**
- * Zeichnet einen Tastenhinweis über einem Objekt: Tastenkappe und darunter die Handlung.
+ * Zeichnet einen Tastenhinweis über einem Objekt: Tastenkappe und darunter die Handlung. Alle Masse
+ * sind Pixel der Oberflächenebene (960 × 540).
  *
  * <p>Muster: Pure Fabrication (aus {@link HudWidgets} gelöst), Mitspieler {@link HudRenderer}.
  */
@@ -59,8 +60,14 @@ final class KeyPrompt {
     /** Textoberkante der Beschriftung ab Oberkante der Kappe in Oberflächenpixeln: {@value}. */
     private static final int LABEL_TEXT_OFFSET_Y_UI_PX = 28;
 
+    /** Pixelschrift für Taste und Handlung. */
     private final PixelFont font;
 
+    /**
+     * Baut den Zeichner der Tastenhinweise.
+     *
+     * @param font Pixelschrift
+     */
     KeyPrompt(PixelFont font) {
         this.font = font;
     }
