@@ -130,9 +130,6 @@ public final class RoomGenerator {
         var streams = new RoomStreams(seed, cycle, pressure, depth, branch);
         var random = streams.main();
         var context = RoomContext.create(route, cycle, depth, branch);
-        int sector = context.sector();
-        int escalation = context.escalation();
-        var kind = context.kind();
         var draft = new RoomDraft(context);
         draft.theme(theme(context, random));
         draft.layout(layout(context, random, streams.skyDeck()));
@@ -141,7 +138,30 @@ public final class RoomGenerator {
         draft.condition(condition(context, special));
         draft.threat(threat(context, draft.condition(), streams.threat()));
         draft.waves(waves(context, draft.layout(), random, draft.threat()));
-        if (sector > 0 && (kind == RoomPlan.Kind.COMBAT || kind == RoomPlan.Kind.ELITE)) {
+        addPipeHazards(draft, random);
+        draft.crates(crates(context.kind(), draft.layout(), random));
+        draft.salvage(baseSalvage(context.kind(), context.sector()));
+        var smuggler = streams.smuggler();
+        addSmuggler(draft, smuggler);
+        applyCondition(draft, special);
+        return draft.build(
+                random.nextInt(4),
+                description(context),
+                fixtures(context, draft.layout(), draft.hazards(), streams.fixtures()),
+                hordes(
+                        context,
+                        draft.waves().size(),
+                        draft.condition(),
+                        draft.threat(),
+                        streams.hordes()));
+    }
+
+    /** Setzt in Kampfräumen ab dem Maschinendeck dauerhafte Gefahren; zieht aus dem Hauptstrom. */
+    private static void addPipeHazards(RoomDraft draft, Random random) {
+        var context = draft.context();
+        if (context.sector() > 0
+                && (context.kind() == RoomPlan.Kind.COMBAT
+                        || context.kind() == RoomPlan.Kind.ELITE)) {
             int count = draft.layout().width() > 2000 ? 2 : 1;
             for (int i = 0; i < count; i++)
                 draft.hazards()
@@ -155,23 +175,27 @@ public final class RoomGenerator {
                                                 ? Hazard.Kind.STEAM
                                                 : Hazard.Kind.ELECTRIC));
         }
-        draft.crates(crates(kind, draft.layout(), random));
-        draft.salvage(
-                switch (kind) {
-                    case COMBAT -> 6 + 2 * sector;
-                    case ELITE -> 14 + 3 * sector;
-                    case BOSS, BRIDGE -> 30;
-                    case CACHE -> 10;
-                    default -> 0;
-                });
-        // Gelegentlich flieht eine Schmugglerdrohne mit Beute durch den Raum.
-        var smuggler = streams.smuggler();
-        if (kind == RoomPlan.Kind.COMBAT
-                && depth >= 2
+    }
+
+    private static int baseSalvage(RoomPlan.Kind kind, int sector) {
+        return switch (kind) {
+            case COMBAT -> 6 + 2 * sector;
+            case ELITE -> 14 + 3 * sector;
+            case BOSS, BRIDGE -> 30;
+            case CACHE -> 10;
+            default -> 0;
+        };
+    }
+
+    /** Gelegentlich flieht eine Schmugglerdrohne mit Beute durch den Raum. */
+    private static void addSmuggler(RoomDraft draft, Random smuggler) {
+        var context = draft.context();
+        if (context.kind() == RoomPlan.Kind.COMBAT
+                && context.depth() >= 2
                 && draft.condition() != RoomCondition.BREACH
                 && smuggler.nextInt(100) < 14
                 && !draft.waves().isEmpty()
-                && draft.waves().getFirst().size() < maxCore(escalation)) {
+                && draft.waves().getFirst().size() < maxCore(context.escalation())) {
             var first = new ArrayList<>(draft.waves().getFirst());
             first.add(
                     new RoomPlan.Spawn(
@@ -183,57 +207,56 @@ public final class RoomGenerator {
             copy.set(0, first);
             draft.waves(copy);
         }
+    }
+
+    /**
+     * Wendet die Regeln des Raumzustands auf den Entwurf an; zieht aus dem Strom des Raumzustands.
+     */
+    private void applyCondition(RoomDraft draft, Random special) {
         switch (draft.condition()) {
             case BLACKOUT -> draft.salvage((int) Math.round(draft.salvage() * 1.6));
             case LIST -> draft.salvage((int) Math.round(draft.salvage() * 1.4));
-            case ALARM -> {
-                var reinforced = new ArrayList<List<RoomPlan.Spawn>>();
-                for (var wave : draft.waves()) {
-                    var spawns = new ArrayList<>(wave);
-                    if (spawns.size() < maxCore(escalation) && draft.threat() != Threat.COLOSSUS)
-                        spawns.add(
-                                place(
-                                        pick(context, special, draft.threat()),
-                                        Affix.NONE,
-                                        spawns.size(),
-                                        draft.layout(),
-                                        special));
-                    reinforced.add(spawns);
-                }
-                draft.waves(reinforced);
-            }
-            case LEAK -> {
-                for (int i = 0; i < 2; i++) {
-                    draft.hazards()
-                            .add(
-                                    new RoomPlan.HazardSlot(
-                                            420
-                                                    + (draft.layout().width() - 840)
-                                                            * (i + .25 + special.nextDouble() * .5)
-                                                            / 2,
-                                            Hazard.Kind.STEAM));
-                    draft.crates()
-                            .add(
-                                    new RoomPlan.CrateSlot(
-                                            300 + (draft.layout().width() - 600) * (i + .5) / 2,
-                                            GameRun.FLOOR,
-                                            i == 0
-                                                    ? SupplyCrate.Kind.REPAIR
-                                                    : SupplyCrate.Kind.ENERGY));
-                }
-            }
+            case ALARM -> reinforce(draft, special);
+            case LEAK -> addLeaks(draft, special);
             default -> {}
         }
-        return draft.build(
-                random.nextInt(4),
-                description(context),
-                fixtures(context, draft.layout(), draft.hazards(), streams.fixtures()),
-                hordes(
-                        context,
-                        draft.waves().size(),
-                        draft.condition(),
-                        draft.threat(),
-                        streams.hordes()));
+    }
+
+    private void reinforce(RoomDraft draft, Random special) {
+        var reinforced = new ArrayList<List<RoomPlan.Spawn>>();
+        for (var wave : draft.waves()) {
+            var spawns = new ArrayList<>(wave);
+            if (spawns.size() < maxCore(draft.context().escalation())
+                    && draft.threat() != Threat.COLOSSUS)
+                spawns.add(
+                        place(
+                                pick(draft.context(), special, draft.threat()),
+                                Affix.NONE,
+                                spawns.size(),
+                                draft.layout(),
+                                special));
+            reinforced.add(spawns);
+        }
+        draft.waves(reinforced);
+    }
+
+    private static void addLeaks(RoomDraft draft, Random special) {
+        for (int i = 0; i < 2; i++) {
+            draft.hazards()
+                    .add(
+                            new RoomPlan.HazardSlot(
+                                    420
+                                            + (draft.layout().width() - 840)
+                                                    * (i + .25 + special.nextDouble() * .5)
+                                                    / 2,
+                                    Hazard.Kind.STEAM));
+            draft.crates()
+                    .add(
+                            new RoomPlan.CrateSlot(
+                                    300 + (draft.layout().width() - 600) * (i + .5) / 2,
+                                    GameRun.FLOOR,
+                                    i == 0 ? SupplyCrate.Kind.REPAIR : SupplyCrate.Kind.ENERGY));
+        }
     }
 
     /**
@@ -272,26 +295,7 @@ public final class RoomGenerator {
         int reach = Math.min(cycle * ROOM_COUNT + context.depth(), ROOM_COUNT - 1);
         double scale = hordeScale() * surge(context.escalation());
         for (int wave = 0; wave < waveCount; wave++) {
-            double base =
-                    switch (context.kind()) {
-                        case COMBAT, ELITE -> 3 + reach * 1.6;
-                        case BOSS, BRIDGE ->
-                                context.sector() == 0 && cycle == 0
-                                        ? 0
-                                        : 5 + 5 * context.sector() + 4 * cycle;
-                        default -> 0;
-                    };
-            if (context.kind() == RoomPlan.Kind.ELITE)
-                base *= context.escalation() > 0 ? 1.25 : 1.5;
-            if (condition == RoomCondition.ALARM) base *= 1.5;
-            if (condition == RoomCondition.BREACH) base *= .6;
-            base *=
-                    switch (threat) {
-                        case FLOOD -> 3;
-                        case COLOSSUS -> .35;
-                        case NESTS -> .5;
-                        default -> 1;
-                    };
+            double base = hordeBase(context, reach, condition, threat);
             boolean boss =
                     context.kind() == RoomPlan.Kind.BOSS || context.kind() == RoomPlan.Kind.BRIDGE;
             int total =
@@ -307,6 +311,30 @@ public final class RoomGenerator {
             result.add(total <= 0 ? List.of() : split(context, threat, total, random));
         }
         return result;
+    }
+
+    private double hordeBase(
+            RoomContext context, int reach, RoomCondition condition, Threat threat) {
+        double base =
+                switch (context.kind()) {
+                    case COMBAT, ELITE -> 3 + reach * 1.6;
+                    case BOSS, BRIDGE ->
+                            context.sector() == 0 && cycle == 0
+                                    ? 0
+                                    : 5 + 5 * context.sector() + 4 * cycle;
+                    default -> 0;
+                };
+        if (context.kind() == RoomPlan.Kind.ELITE) base *= context.escalation() > 0 ? 1.25 : 1.5;
+        if (condition == RoomCondition.ALARM) base *= 1.5;
+        if (condition == RoomCondition.BREACH) base *= .6;
+        base *=
+                switch (threat) {
+                    case FLOOD -> 3;
+                    case COLOSSUS -> .35;
+                    case NESTS -> .5;
+                    default -> 1;
+                };
+        return base;
     }
 
     /** Obergrenze der Schwarmgegner pro Welle. */
@@ -360,6 +388,15 @@ public final class RoomGenerator {
             kinds = profile.swarmKinds(context.depth());
             share = profile.swarmShares(context.depth());
         }
+        return distribute(kinds, share, total, random);
+    }
+
+    /**
+     * Teilt die Gesamtzahl nach Anteilen auf die Arten auf. Zieht je Art ausser der letzten genau
+     * einen Wert; die letzte Art bekommt den Rest.
+     */
+    private static List<RoomPlan.Horde> distribute(
+            EnemyKind[] kinds, double[] share, int total, Random random) {
         var result = new ArrayList<RoomPlan.Horde>();
         int left = total;
         for (int i = 0; i < kinds.length; i++) {
@@ -411,6 +448,19 @@ public final class RoomGenerator {
         if (context.depth() < 1
                 || context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
             return result;
+        return placeFixtures(context, layout, hazards, random, result);
+    }
+
+    /**
+     * Platziert Technik kollisionsfrei in höchstens 30 Versuchen. Zieht erst die Anzahl, dann je
+     * Versuch Art, Lage und erst nach bestandener Prüfung Richtung und Startversatz.
+     */
+    private static List<RoomPlan.FixtureSlot> placeFixtures(
+            RoomContext context,
+            RoomLayout layout,
+            List<RoomPlan.HazardSlot> hazards,
+            Random random,
+            List<RoomPlan.FixtureSlot> result) {
         var table = SectorProfile.of(context.sector()).fixtures();
         int count =
                 context.sector() == 0
@@ -492,6 +542,18 @@ public final class RoomGenerator {
                     case ELITE -> 2400 + 400 * random.nextInt(2) + extra;
                     default -> 1600;
                 };
+        var platforms = platforms(context, width, random, skyDeckRandom);
+        double reward =
+                switch (context.kind()) {
+                    case COMBAT, ELITE -> Math.min(width - 420, width * .62);
+                    case BOSS, BRIDGE -> 800;
+                    default -> 800;
+                };
+        return new RoomLayout(width, platforms, reward);
+    }
+
+    private static List<Platform> platforms(
+            RoomContext context, double width, Random random, Random skyDeckRandom) {
         var platforms = new ArrayList<Platform>();
         switch (context.kind()) {
             case COMBAT, ELITE -> {
@@ -520,13 +582,7 @@ public final class RoomGenerator {
             case MERCHANT, SHRINE -> platforms.add(new Platform(1080, LOW, 300));
             default -> {}
         }
-        double reward =
-                switch (context.kind()) {
-                    case COMBAT, ELITE -> Math.min(width - 420, width * .62);
-                    case BOSS, BRIDGE -> 800;
-                    default -> 800;
-                };
-        return new RoomLayout(width, platforms, reward);
+        return platforms;
     }
 
     /**
@@ -584,18 +640,7 @@ public final class RoomGenerator {
                                                 : GameRun.FLOOR)));
             }
             case COMBAT, ELITE -> {
-                int count =
-                        context.kind() == RoomPlan.Kind.ELITE
-                                ? 3 + (context.escalation() >= 12 ? 1 : 0)
-                                : (context.depth() < 2 && cycle == 0
-                                                ? 1
-                                                : context.sector() == 0
-                                                                && context.depth() < 3
-                                                                && cycle == 0
-                                                        ? 1
-                                                        : 2)
-                                        + (context.escalation() >= 6 ? 1 : 0)
-                                        + (context.escalation() >= 24 ? 1 : 0);
+                int count = waveCount(context);
                 for (int wave = 0; wave < count; wave++) {
                     boolean elite =
                             context.kind() == RoomPlan.Kind.ELITE && wave == count - 1
@@ -608,6 +653,18 @@ public final class RoomGenerator {
             default -> {}
         }
         return waves;
+    }
+
+    private int waveCount(RoomContext context) {
+        return context.kind() == RoomPlan.Kind.ELITE
+                ? 3 + (context.escalation() >= 12 ? 1 : 0)
+                : (context.depth() < 2 && cycle == 0
+                                ? 1
+                                : context.sector() == 0 && context.depth() < 3 && cycle == 0
+                                        ? 1
+                                        : 2)
+                        + (context.escalation() >= 6 ? 1 : 0)
+                        + (context.escalation() >= 24 ? 1 : 0);
     }
 
     private List<RoomPlan.Spawn> wave(
@@ -623,17 +680,8 @@ public final class RoomGenerator {
             spawns.add(new RoomPlan.Spawn(EnemyKind.SCUTTLER, Affix.NONE, 1320, GameRun.FLOOR));
             return spawns;
         }
-        double budget =
-                2.5
-                        + context.sector() * 1.8
-                        + (context.depth() % SECTOR_ROOMS) * .6
-                        + wave * .6
-                        + Math.min(12, cycle * 1.6)
-                        + pressure * .8
-                        + Math.min(24, context.escalation() * .7);
-        int cap = maxCore(context.escalation());
-        if (threat == Threat.COLOSSUS || threat == Threat.FLOOD)
-            cap = Math.min(cap, 2 + context.escalation() / 12);
+        double budget = waveBudget(context, wave);
+        int cap = coreCap(context.escalation(), threat);
         int eliteIndex = elite ? 0 : -1;
         while (budget >= 1 && spawns.size() < cap) {
             var kind =
@@ -649,25 +697,50 @@ public final class RoomGenerator {
                     && context.escalation() > 0
                     && random.nextInt(100) < Math.min(45, context.escalation() * 2))
                 champion = true;
-            var affix =
-                    champion
-                            ? Affix.values()[1 + random.nextInt(Affix.values().length - 1)]
-                            : Affix.NONE;
+            var affix = rollAffix(champion, random);
             spawns.add(place(kind, affix, spawns.size(), layout, random));
         }
-        if (threat == Threat.NESTS) {
-            int nests =
-                    2
-                            + context.sector() / 2
-                            + (context.escalation() > 10 ? 1 : 0)
-                            + (context.escalation() > 30 ? 1 : 0);
-            double min = 640, max = layout.width() - 220;
-            for (int i = 0; i < nests; i++) {
-                double x = min + (max - min) * (i + .2 + random.nextDouble() * .6) / nests;
-                spawns.add(new RoomPlan.Spawn(EnemyKind.HIVE, Affix.NONE, x, GameRun.FLOOR));
-            }
-        }
+        if (threat == Threat.NESTS) addNests(spawns, context, layout, random);
         return spawns;
+    }
+
+    private double waveBudget(RoomContext context, int wave) {
+        return 2.5
+                + context.sector() * 1.8
+                + (context.depth() % SECTOR_ROOMS) * .6
+                + wave * .6
+                + Math.min(12, cycle * 1.6)
+                + pressure * .8
+                + Math.min(24, context.escalation() * .7);
+    }
+
+    private static int coreCap(int escalation, Threat threat) {
+        int cap = maxCore(escalation);
+        if (threat == Threat.COLOSSUS || threat == Threat.FLOOD)
+            cap = Math.min(cap, 2 + escalation / 12);
+        return cap;
+    }
+
+    /** Zieht die Elite-Eigenschaft nur für Champions; sonst kein Zug. */
+    private static Affix rollAffix(boolean champion, Random random) {
+        return champion
+                ? Affix.values()[1 + random.nextInt(Affix.values().length - 1)]
+                : Affix.NONE;
+    }
+
+    /** Setzt Brutnester gleichmässig mit Streuung über den Raum; ein Zug je Nest. */
+    private static void addNests(
+            List<RoomPlan.Spawn> spawns, RoomContext context, RoomLayout layout, Random random) {
+        int nests =
+                2
+                        + context.sector() / 2
+                        + (context.escalation() > 10 ? 1 : 0)
+                        + (context.escalation() > 30 ? 1 : 0);
+        double min = 640, max = layout.width() - 220;
+        for (int i = 0; i < nests; i++) {
+            double x = min + (max - min) * (i + .2 + random.nextDouble() * .6) / nests;
+            spawns.add(new RoomPlan.Spawn(EnemyKind.HIVE, Affix.NONE, x, GameRun.FLOOR));
+        }
     }
 
     /** Schwere Bodengegner für Kolosse, passend zur Sektion. */
