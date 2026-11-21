@@ -8,6 +8,8 @@ import java.util.Random;
  * Plant die Beute eines Raums neben den Kisten: den Grundwert des Schrotts beim Sichern und die
  * gelegentliche Schmugglerdrohne, die mit Beute durch den Raum flieht.
  *
+ * <p>Nicht zuständig für die Schrottfaktoren der Raumzustände ({@link ConditionRules}).
+ *
  * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomDraft}.
  * Zustandslos.
  */
@@ -46,6 +48,8 @@ final class SalvagePlanner {
     private static final int SMUGGLER_HEIGHT = 190;
 
     /**
+     * Grundwert des Schrotts je Raumart und Sektion; zieht nicht.
+     *
      * @param kind Raumart
      * @param sector Sektorindex
      * @return Schrott beim Sichern vor dem Faktor des Raumzustands
@@ -60,7 +64,16 @@ final class SalvagePlanner {
         };
     }
 
-    /** Gelegentlich flieht eine Schmugglerdrohne mit Beute durch den Raum. */
+    /**
+     * Gelegentlich flieht eine Schmugglerdrohne mit Beute durch den Raum: in Patrouillen ab
+     * Position {@value #SMUGGLER_MIN_DEPTH} ohne Hüllenbruch, wenn die erste Welle unter der
+     * Obergrenze liegt. Der Prozentzug fällt nur, wo die Bedingungen davor ihn erreichen; danach
+     * ein Zug für die Lage. Läuft vor den Regeln des Raumzustands, damit der Alarm die Drohne
+     * mitzählt.
+     *
+     * @param draft Entwurf des Raums; die erste Welle wird ersetzt
+     * @param smuggler Strom der Schmugglerdrohne
+     */
     static void addSmuggler(RoomDraft draft, Random smuggler) {
         var context = draft.context();
         if (context.kind() == RoomPlan.Kind.COMBAT
