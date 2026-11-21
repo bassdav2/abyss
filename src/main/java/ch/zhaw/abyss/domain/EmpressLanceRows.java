@@ -10,6 +10,74 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link EmpressBrain}.
  */
 final class EmpressLanceRows implements BossAttack {
+    /** Anzahl der Wellen ab der mittleren Phase ({@value}). */
+    private static final int LATER_WAVE_COUNT = 3;
+
+    /** Anzahl der Wellen in der ersten Phase ({@value}). */
+    private static final int OPENING_WAVE_COUNT = 2;
+
+    /** Unterste freie Reihe, wenn die Lücke am Boden liegt ({@value}). */
+    private static final int FLOOR_GAP_ROW = 0;
+
+    /** Unterste freie Reihe, wenn die Lücke eine Reihe über dem Boden beginnt ({@value}). */
+    private static final int RAISED_GAP_ROW = 1;
+
+    /**
+     * Anzahl der Lagen, aus denen die Lücke der ersten Welle ab der mittleren Phase gezogen wird.
+     */
+    private static final int FIRST_GAP_CHOICE_COUNT = 3;
+
+    /** Anzahl der Lanzenreihen übereinander ({@value}). */
+    private static final int ROW_COUNT = 10;
+
+    /** Anzahl der Lanzenreihen als Teiler für den Farbton ({@value}). */
+    private static final double ROW_COUNT_D = ROW_COUNT;
+
+    /** Anzahl benachbarter Reihen, die als Lücke frei bleiben ({@value}). */
+    private static final int GAP_ROW_COUNT = 3;
+
+    /** Höhe der untersten Reihe über dem Boden in Welteinheiten ({@value}). */
+    private static final int LOWEST_ROW_HEIGHT = 25;
+
+    /** Abstand zweier Reihen in Welteinheiten ({@value}). */
+    private static final int ROW_SPACING = 55;
+
+    /** Abstand des Startpunkts einer Lanze ausserhalb des Raumrands in Welteinheiten ({@value}). */
+    private static final int START_OUTSIDE_ROOM = 30;
+
+    /** Flugrichtung einer Lanze von links nach rechts in Radiant ({@value}). */
+    private static final int RIGHTWARD_RADIANS = 0;
+
+    /** Flugrichtung einer Lanze von rechts nach links in Radiant ({@value}). */
+    private static final double LEFTWARD_RADIANS = Math.PI;
+
+    /** Tempo der Lanzen in Welteinheiten je Sekunde ({@value}). */
+    private static final int LANCE_SPEED = 1700;
+
+    /** Schaden einer Lanze vor Schadensfaktor und Raserei ({@value}). */
+    private static final int LANCE_DAMAGE = 13;
+
+    /** Vorwarnzeit der ersten Welle in Sekunden ({@value}). */
+    private static final double FIRST_WAVE_WARNING_SECONDS = 1.0;
+
+    /** Zusätzliche Vorwarnzeit je weiterer Welle in Sekunden ({@value}). */
+    private static final double WAVE_DELAY_SECONDS = .95;
+
+    /** Anzahl der Schrittweiten, aus denen die Verschiebung der Lücke gezogen wird ({@value}). */
+    private static final int GAP_SHIFT_CHOICE_COUNT = 2;
+
+    /** Anzahl der Lagen der Lücke ab der mittleren Phase; danach beginnt sie wieder am Boden. */
+    private static final int GAP_POSITION_COUNT = 4;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .5;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .3;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.6;
+
     /**
      * Lichtlanzen: zehn Reihen von einer Seite, drei benachbarte Reihen bleiben frei. Die zweite
      * Welle kommt von der anderen Seite mit verschobener Lücke. In der ersten Phase liegt die Lücke
@@ -18,37 +86,44 @@ final class EmpressLanceRows implements BossAttack {
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        int waves = enemy.phase >= 1 ? 3 : 2;
-        int gap = enemy.phase == 0 ? 0 : run.rng.nextInt(3);
+        int waves = enemy.phase >= BossBrain.MIDDLE_PHASE ? LATER_WAVE_COUNT : OPENING_WAVE_COUNT;
+        int gap =
+                enemy.phase == BossBrain.OPENING_PHASE
+                        ? FLOOR_GAP_ROW
+                        : run.rng.nextInt(FIRST_GAP_CHOICE_COUNT);
         boolean fromLeft = run.player.x > width / 2;
         for (int wave = 0; wave < waves; wave++) {
-            for (int row = 0; row < 10; row++) {
-                if (row >= gap && row < gap + 3) continue;
-                double y = GameRun.FLOOR - 25 - row * 55;
+            for (int row = 0; row < ROW_COUNT; row++) {
+                if (row >= gap && row < gap + GAP_ROW_COUNT) continue;
+                double y = GameRun.FLOOR - LOWEST_ROW_HEIGHT - row * ROW_SPACING;
                 run.lance(
                         new Lance(
-                                fromLeft ? -30 : width + 30,
+                                fromLeft ? -START_OUTSIDE_ROOM : width + START_OUTSIDE_ROOM,
                                 y,
-                                fromLeft ? 0 : Math.PI,
-                                1700,
-                                13 * EmpressBrain.power(enemy, run),
-                                1.0 + wave * .95,
+                                fromLeft ? RIGHTWARD_RADIANS : LEFTWARD_RADIANS,
+                                LANCE_SPEED,
+                                LANCE_DAMAGE * EmpressBrain.power(enemy, run),
+                                FIRST_WAVE_WARNING_SECONDS + wave * WAVE_DELAY_SECONDS,
                                 Lance.Style.PRISM,
-                                row / 10.0));
+                                row / ROW_COUNT_D));
             }
             fromLeft = !fromLeft;
-            gap = enemy.phase == 0 ? (gap == 0 ? 1 : 0) : (gap + 1 + run.rng.nextInt(2)) % 4;
+            gap =
+                    enemy.phase == BossBrain.OPENING_PHASE
+                            ? (gap == FLOOR_GAP_ROW ? RAISED_GAP_ROW : FLOOR_GAP_ROW)
+                            : (gap + 1 + run.rng.nextInt(GAP_SHIFT_CHOICE_COUNT))
+                                    % GAP_POSITION_COUNT;
         }
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .5;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .3;
+        return STRIKE_SECONDS;
     }
 
     @Override
@@ -59,6 +134,6 @@ final class EmpressLanceRows implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.6;
+        return RECOVER_SECONDS;
     }
 }
