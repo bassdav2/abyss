@@ -7,11 +7,11 @@ package ch.zhaw.abyss.infrastructure.music;
  */
 final class SynthVoice {
     private final Patch p;
-    private final boolean stereo, formant;
+    private final boolean stereo;
     private final OscillatorBank oscillators;
     private final double driveGain, driveMakeup;
     private final Envelope amp = new Envelope(), filterEnv = new Envelope();
-    private final Svf left = new Svf(), right = new Svf(), left2 = new Svf(), right2 = new Svf();
+    private final VoiceFilter filters;
     private double lfoPhase, vibratoPhase;
     private double pitch, target, velocity, age;
 
@@ -26,7 +26,7 @@ final class SynthVoice {
     SynthVoice(Patch patch, long seed) {
         p = patch;
         stereo = patch.unison > 1;
-        formant = patch.formant1 > 0;
+        filters = new VoiceFilter(patch, stereo);
         amp.set(patch.attack, patch.decay, patch.sustain, patch.release);
         filterEnv.set(
                 patch.filterAttack, patch.filterDecay, patch.filterSustain, patch.filterRelease);
@@ -52,12 +52,7 @@ final class SynthVoice {
             if (p.glide <= 0) pitch = midi;
             return;
         }
-        if (!active()) {
-            left.reset();
-            right.reset();
-            left2.reset();
-            right2.reset();
-        }
+        if (!active()) filters.reset();
         pitch = midi;
         age = 0;
         oscillators.restartModulator();
@@ -98,17 +93,7 @@ final class SynthVoice {
                         + p.keyTrack * (midi - 60) / 12
                         + p.velocityToCutoff * (velocity - .8);
         double cutoff = p.cutoff * Math.pow(2, octaves);
-        if (formant) {
-            left.set(p.formant1, 5);
-            left2.set(p.formant2, 6);
-            if (stereo) {
-                right.set(p.formant1, 5);
-                right2.set(p.formant2, 6);
-            }
-        } else {
-            left.set(cutoff, p.resonance);
-            if (stereo) right.set(cutoff, p.resonance);
-        }
+        filters.tune(cutoff);
         double fm =
                 p.fmIndex > 0
                         ? p.fmIndex
@@ -124,13 +109,8 @@ final class SynthVoice {
             oscillators.next(inc, fm, pw);
             double l = oscillators.left(), r = oscillators.right();
             double center = oscillators.center();
-            double yl, yr;
-            if (stereo) {
-                yl = filter(left, left2, l + center);
-                yr = filter(right, right2, r + center);
-            } else {
-                yl = yr = filter(left, left2, l + center);
-            }
+            filters.process(l, r, center);
+            double yl = filters.outputLeft(), yr = filters.outputRight();
             if (p.drive > 0) {
                 yl = Dsp.soft(yl * driveGain) * driveMakeup;
                 yr = stereo ? Dsp.soft(yr * driveGain) * driveMakeup : yl;
@@ -139,19 +119,5 @@ final class SynthVoice {
             outL[offset + s] += yl * g;
             outR[offset + s] += yr * g;
         }
-    }
-
-    private double filter(Svf first, Svf second, double x) {
-        if (formant) {
-            first.process(x);
-            second.process(x);
-            return first.band * (1.6 / 5) + second.band * (1.1 / 6);
-        }
-        double low = first.process(x);
-        return switch (p.mode) {
-            case LOW -> low;
-            case BAND -> first.band / Math.max(1, p.resonance);
-            case HIGH -> first.high;
-        };
     }
 }
