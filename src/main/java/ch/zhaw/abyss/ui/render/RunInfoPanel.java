@@ -23,6 +23,69 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
  */
 final class RunInfoPanel implements HudElement {
+    /** Dauer, für die die Schrottzahl nach dem Einsammeln zuckt, in Sekunden: {@value}. */
+    private static final double SCRAP_BUMP_SECONDS = .25;
+
+    /** Breite der Platte in Oberflächenpixeln: {@value}. */
+    private static final int PANEL_WIDTH_UI_PX = 216;
+
+    /** Höhe der Platte in Oberflächenpixeln: {@value}. */
+    private static final int PANEL_HEIGHT_UI_PX = 62;
+
+    /** Einzug der Textspalte ab linker Plattenkante in Oberflächenpixeln: {@value}. */
+    private static final int TEXT_INSET_X_UI_PX = 10;
+
+    /** Textoberkante der Raumnummer in Oberflächenpixeln: {@value}. */
+    private static final int DEPTH_Y_UI_PX = 14;
+
+    /** Schriftgrösse der Raumnummer (Faktor der Pixelschrift): {@value}. */
+    private static final int DEPTH_TEXT_SCALE = 3;
+
+    /**
+     * Abstand der Raumzahl ab linker Plattenkante zusätzlich zur Breite der Raumnummer in
+     * Oberflächenpixeln: {@value}.
+     */
+    private static final int ROOM_COUNT_OFFSET_X_UI_PX = 14;
+
+    /** Textoberkante der Raumzahl in Oberflächenpixeln: {@value}. */
+    private static final int ROOM_COUNT_Y_UI_PX = 28;
+
+    /** Textoberkante der Zeile zum Durchlauf in Oberflächenpixeln: {@value}. */
+    private static final int CYCLE_Y_UI_PX = 42;
+
+    /** Textoberkante der Zeile zur Eskalation in Oberflächenpixeln: {@value}. */
+    private static final int ESCALATION_Y_UI_PX = 54;
+
+    /** Wanderung des Farbtons der Eskalation je Sekunde: {@value}. */
+    private static final double ESCALATION_HUE_PER_SECOND = .2;
+
+    /** Sättigung der schillernden Farbe der Eskalation: {@value}. */
+    private static final double ESCALATION_SATURATION_SHARE = .45;
+
+    /**
+     * Mitte der Symbole für Schrott und Kerne ab linker Plattenkante in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int COUNTER_ICON_X_UI_PX = 136;
+
+    /** Mitte des Schrottsymbols in Oberflächenpixeln: {@value}. */
+    private static final int SCRAP_ICON_Y_UI_PX = 24;
+
+    /**
+     * Linke Kante der Zahlen für Schrott und Kerne ab linker Plattenkante in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int COUNTER_TEXT_X_UI_PX = 150;
+
+    /** Textoberkante der Schrottzahl in Ruhe in Oberflächenpixeln: {@value}. */
+    private static final int SCRAP_TEXT_Y_UI_PX = 17;
+
+    /** Mitte des Kernsymbols in Oberflächenpixeln: {@value}. */
+    private static final int CORE_ICON_Y_UI_PX = 50;
+
+    /** Textoberkante der Kernzahl in Oberflächenpixeln: {@value}. */
+    private static final int CORE_TEXT_Y_UI_PX = 43;
+
     private final PixelFont font;
     private double scrapBump;
 
@@ -31,7 +94,7 @@ final class RunInfoPanel implements HudElement {
     }
 
     void pickup(String kind) {
-        if ("SCRAP".equals(kind)) scrapBump = .25;
+        if ("SCRAP".equals(kind)) scrapBump = SCRAP_BUMP_SECONDS;
     }
 
     void update(double dt) {
@@ -41,15 +104,16 @@ final class RunInfoPanel implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
-        int x = W - EDGE_MARGIN_UI_PX - 216;
-        panel(f, x, EDGE_MARGIN_UI_PX, 216, 62);
+        int x = W - EDGE_MARGIN_UI_PX - PANEL_WIDTH_UI_PX;
+        panel(f, x, EDGE_MARGIN_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
         String depth = String.format("%02d", run.room().depth() + 1);
-        font.drawShadow(f, depth, x + 10, 14, TEXT, SHADOW, 3);
+        font.drawShadow(
+                f, depth, x + TEXT_INSET_X_UI_PX, DEPTH_Y_UI_PX, TEXT, SHADOW, DEPTH_TEXT_SCALE);
         font.drawShadow(
                 f,
                 "/" + RoomGenerator.ROOM_COUNT,
-                x + 14 + font.width(depth, 3),
-                28,
+                x + ROOM_COUNT_OFFSET_X_UI_PX + font.width(depth, DEPTH_TEXT_SCALE),
+                ROOM_COUNT_Y_UI_PX,
                 MUTED,
                 SHADOW,
                 1);
@@ -57,30 +121,44 @@ final class RunInfoPanel implements HudElement {
                 "DURCHLAUF "
                         + (run.cycle() + 1)
                         + (run.pressure() > 0 ? " · S" + run.pressure() : "");
-        font.drawShadow(f, cycle, x + 10, 42, run.pressure() > 0 ? Pal.RED_4 : MUTED, SHADOW, 1);
+        font.drawShadow(
+                f,
+                cycle,
+                x + TEXT_INSET_X_UI_PX,
+                CYCLE_Y_UI_PX,
+                run.pressure() > 0 ? Pal.RED_4 : MUTED,
+                SHADOW,
+                1);
         if (run.escalation() > 0)
             font.drawShadow(
                     f,
                     "ESKALATION " + run.escalation(),
-                    x + 10,
-                    54,
-                    Pal.prism(time * .2, .45),
+                    x + TEXT_INSET_X_UI_PX,
+                    ESCALATION_Y_UI_PX,
+                    Pal.prism(time * ESCALATION_HUE_PER_SECOND, ESCALATION_SATURATION_SHARE),
                     SHADOW,
                     1);
         drawScrapAndCores(f, p, x);
     }
 
     private void drawScrapAndCores(Frame f, Player p, int x) {
-        icon(f, IconArt.misc("scrap"), x + 136, 24);
+        icon(f, IconArt.misc("scrap"), x + COUNTER_ICON_X_UI_PX, SCRAP_ICON_Y_UI_PX);
         font.drawShadow(
                 f,
                 "" + p.salvage(),
-                x + 150,
-                17 - (scrapBump > 0 ? 1 : 0),
+                x + COUNTER_TEXT_X_UI_PX,
+                SCRAP_TEXT_Y_UI_PX - (scrapBump > 0 ? 1 : 0),
                 scrapBump > 0 ? Pal.RUST_7 : Pal.RUST_6,
                 SHADOW,
                 LARGE_TEXT_SCALE);
-        icon(f, IconArt.misc("core"), x + 136, 50);
-        font.drawShadow(f, "" + p.cores(), x + 150, 43, Pal.TEAL_5, SHADOW, LARGE_TEXT_SCALE);
+        icon(f, IconArt.misc("core"), x + COUNTER_ICON_X_UI_PX, CORE_ICON_Y_UI_PX);
+        font.drawShadow(
+                f,
+                "" + p.cores(),
+                x + COUNTER_TEXT_X_UI_PX,
+                CORE_TEXT_Y_UI_PX,
+                Pal.TEAL_5,
+                SHADOW,
+                LARGE_TEXT_SCALE);
     }
 }
