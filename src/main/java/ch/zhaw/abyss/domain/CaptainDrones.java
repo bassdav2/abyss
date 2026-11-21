@@ -9,26 +9,52 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link CaptainBrain}.
  */
 final class CaptainDrones implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .7;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Zahl lebender Begleiter, ab der er keine Drohnen mehr ruft ({@value}). */
+    private static final int MINION_LIMIT = 3;
+
+    /** Abstand der neuen Drohnen links und rechts vom Lotsen in Welteinheiten ({@value}). */
+    private static final int DRONE_SIDE_DISTANCE = 200;
+
+    /** Höhe über dem Boden, in der die Drohnen erscheinen, in Welteinheiten ({@value}). */
+    private static final int DRONE_HEIGHT = 220;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.0;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .7;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        if (Brain.minions(enemy, run) < 3) {
-            run.summon(EnemyKind.DRONE, enemy.x - 200, GameRun.FLOOR - 220, enemy);
-            run.summon(EnemyKind.DRONE, enemy.x + 200, GameRun.FLOOR - 220, enemy);
+        if (Brain.minions(enemy, run) < MINION_LIMIT) {
+            run.summon(
+                    EnemyKind.DRONE,
+                    enemy.x - DRONE_SIDE_DISTANCE,
+                    GameRun.FLOOR - DRONE_HEIGHT,
+                    enemy);
+            run.summon(
+                    EnemyKind.DRONE,
+                    enemy.x + DRONE_SIDE_DISTANCE,
+                    GameRun.FLOOR - DRONE_HEIGHT,
+                    enemy);
         }
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.0;
+        return RECOVER_SECONDS;
     }
 }
