@@ -14,7 +14,14 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
 final class ScreenChrome {
-    static final int W = WorldRenderer.UW, H = WorldRenderer.UH, CX = W / 2;
+    /** Breite der Oberflächenebene in Oberflächenpixeln: {@value}. */
+    static final int W = WorldRenderer.UW;
+
+    /** Höhe der Oberflächenebene in Oberflächenpixeln: {@value}. */
+    static final int H = WorldRenderer.UH;
+
+    /** Waagrechte Bildmitte der Oberflächenebene in Oberflächenpixeln: {@value}. */
+    static final int CX = W / 2;
 
     /** Oberkante der Fusszeile mit Zurück- und Haupttaste. */
     static final int FOOT = H - UiMetrics.FOOTER_HEIGHT_UI_PX;
@@ -69,7 +76,11 @@ final class ScreenChrome {
 
     private ScreenChrome() {}
 
-    /** Dunkle Fusszeile über die ganze Breite. */
+    /**
+     * Zeichnet die dunkle Fusszeile über die ganze Breite.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     static void foot(Gui g) {
         var f = g.frame();
         f.fill(
@@ -86,6 +97,12 @@ final class ScreenChrome {
                 GuiColors.DIVIDER);
     }
 
+    /**
+     * Zeichnet die Kernanzeige oben rechts, rechtsbündig am Bildrand.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param cores Kontostand der Kerne
+     */
     static void cores(Gui g, int cores) {
         String label = "♦ " + cores + " KERNE";
         g.big(
@@ -114,6 +131,13 @@ final class ScreenChrome {
                 true);
     }
 
+    /**
+     * Führt den Rückweg eines Bildschirms aus, der auch aus der Pause erreichbar ist: zurück in die
+     * Pause, sonst zum Titel.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param inGame {@code true}, wenn der Bildschirm aus der Pause geöffnet wurde
+     */
     static void back(Navigator nav, boolean inGame) {
         if (inGame) nav.pause();
         else nav.title();
