@@ -27,6 +27,7 @@ final class SubmarineHull {
     private final Frame frame, emissive;
     private final SubmarineRoomWindows windows;
     private final SubmarineHullFittings fittings;
+    private final SubmarineHullPlating plating;
 
     /**
      * Lage und Grösse des Rumpfs im Bild.
@@ -43,6 +44,7 @@ final class SubmarineHull {
         this.emissive = emissive;
         this.fittings = new SubmarineHullFittings(frame, emissive, font);
         this.windows = new SubmarineRoomWindows(frame, emissive, lights);
+        this.plating = new SubmarineHullPlating(frame);
     }
 
     /**
@@ -61,8 +63,8 @@ final class SubmarineHull {
         fittings.drawPropeller(x, cy, time, calm);
         drawTailFins(placement, stern, bow);
         drawHullBody(placement, stern, bow);
-        drawSeams(placement, stern, bow);
-        drawRust(placement, stern, bow);
+        plating.drawSeams(placement, stern, bow);
+        plating.drawRust(placement, stern, bow);
         fittings.drawTower(x, w, top, time, calm);
         fittings.drawRudderAndName(placement, bow);
         windows.drawRoomWindows(placement, time, current, marks, calm);
@@ -109,37 +111,7 @@ final class SubmarineHull {
         }
     }
 
-    private void drawSeams(Placement placement, int stern, int bow) {
-        int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
-        // Plattennähte, Nieten, Ballastschlitze
-        for (int xx = x + stern - 8; xx < x + w - bow; xx += 22) {
-            int r = radius(xx - x, w, h, stern, bow);
-            for (int yy = cy - r + 2; yy < cy + r - 1; yy++) frame.pixel(xx, yy, 0x60000000);
-            for (int yy = cy - r + 4; yy < cy + r - 3; yy += 5) {
-                frame.pixel(xx + 2, yy, yy < cy ? 0xC0A8BCCC : 0x80586878);
-                frame.pixel(xx - 2, yy, yy < cy ? 0xC0A8BCCC : 0x80586878);
-            }
-        }
-        for (int xx = x + stern; xx < x + w - bow; xx++) {
-            frame.pixel(xx, cy - h / 2 + h * 3 / 10, 0x50000000);
-            frame.pixel(xx, cy + h / 2 - h / 5, 0x60000000);
-            if ((xx - x) % 7 < 3) frame.pixel(xx, cy + h / 2 - h / 8, 0xFF0A0E14);
-        }
-    }
-
-    private void drawRust(Placement placement, int stern, int bow) {
-        int x = placement.x(), cy = placement.cy(), w = placement.w();
-        // Rostspuren unter den Nähten
-        for (int k = 0; k < 18; k++) {
-            int rx = x + stern + (k * 97 + 31) % (w - stern - bow);
-            int len = 4 + (k * 13) % 11;
-            int sy = cy + 11 + (k % 3) * 3;
-            for (int j = 0; j < len; j++)
-                frame.pixel(rx, sy + j, Frame.alpha(0xFF7A4020, .55 * (1 - j / (double) len)));
-        }
-    }
-
-    private static int radius(int offset, int w, int h, int stern, int bow) {
+    static int radius(int offset, int w, int h, int stern, int bow) {
         double half = h / 2.0;
         if (offset < stern) {
             double u = offset / (double) stern;
