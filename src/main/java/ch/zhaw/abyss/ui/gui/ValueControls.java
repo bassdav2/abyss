@@ -10,6 +10,98 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * gemeinsamen Bildzustand.
  */
 final class ValueControls {
+    /**
+     * Breite der Klickzone je Pfeil am linken und rechten Ende eines Wahlschalters in
+     * Oberflächenpixeln: {@value}.
+     */
+    private static final int STEPPER_ARROW_HIT_WIDTH_UI_PX = 24;
+
+    /**
+     * Abstand des linken Pfeils von der linken Kante des Wahlschalters in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int STEPPER_LEFT_ARROW_X_UI_PX = 8;
+
+    /**
+     * Abstand des rechten Pfeils von der rechten Kante des Wahlschalters in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int STEPPER_RIGHT_ARROW_INSET_UI_PX = 12;
+
+    /** Grunddeckkraft des pulsierenden Fokusrahmens eines Wahlschalters: {@value}. */
+    private static final double STEPPER_PULSE_BASE_ALPHA = .45;
+
+    /** Ausschlag der Deckkraft des pulsierenden Fokusrahmens eines Wahlschalters: {@value}. */
+    private static final double STEPPER_PULSE_SWING_ALPHA = .3;
+
+    /** Höhe der Fokusfläche und des Fokusrahmens eines Reglers in Oberflächenpixeln: {@value}. */
+    private static final int SLIDER_FOCUS_HEIGHT_UI_PX = 16;
+
+    /** Wertschritt eines Reglers je Druck auf eine Pfeiltaste als Anteil des Bereichs: {@value}. */
+    private static final double SLIDER_KEY_STEP_SHARE = .1;
+
+    /**
+     * Höhe der Fläche, in der Ziehen mit der Maus den Regler verstellt, in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int SLIDER_DRAG_HEIGHT_UI_PX = 18;
+
+    /** Anzahl Rasterstufen, auf die ein Reglerwert gerundet wird: {@value}. */
+    private static final int SLIDER_RASTER_STEPS = 20;
+
+    /** {@link #SLIDER_RASTER_STEPS} als Gleitkommazahl für die Division: {@value}. */
+    private static final double SLIDER_RASTER_STEPS_D = SLIDER_RASTER_STEPS;
+
+    /** Anzahl Segmente eines Reglers: {@value}. */
+    private static final int SLIDER_SEGMENT_COUNT = 10;
+
+    /** Lücke zwischen zwei Segmenten eines Reglers in Oberflächenpixeln: {@value}. */
+    private static final int SLIDER_SEGMENT_GAP_UI_PX = 2;
+
+    /**
+     * Spielraum, um den ein Wert über der Segmentgrenze liegen muss, damit das Segment leuchtet:
+     * {@value}.
+     */
+    private static final double SLIDER_SEGMENT_ON_MARGIN_SHARE = .001;
+
+    /** Farbe eines dunklen Reglersegments (ARGB). */
+    private static final int SLIDER_SEGMENT_OFF = 0xFF1A232C;
+
+    /** Höhe eines Reglersegments in Oberflächenpixeln: {@value}. */
+    private static final int SLIDER_SEGMENT_HEIGHT_UI_PX = 10;
+
+    /** Weissanteil der Glanzkante eines leuchtenden Reglersegments: {@value}. */
+    private static final double SLIDER_SEGMENT_SHINE_SHARE = .4;
+
+    /** Deckkraft des Fokusrahmens eines Reglers: {@value}. */
+    private static final double SLIDER_FOCUS_ALPHA = .7;
+
+    /**
+     * Abstand der rechten Kante der Prozentangabe vom Ende des Reglers in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int SLIDER_VALUE_RIGHT_UI_PX = 44;
+
+    /** Höhe eines Ziffernfelds in Oberflächenpixeln: {@value}. */
+    private static final int FIELD_HEIGHT_UI_PX = 20;
+
+    /** Höchstzahl der Ziffern in einem Ziffernfeld: {@value}. */
+    private static final int FIELD_MAX_DIGITS_COUNT = 12;
+
+    /** Deckkraft des Fokusrahmens eines Ziffernfelds: {@value}. */
+    private static final double FIELD_FOCUS_ALPHA = .7;
+
+    /**
+     * Abstand des Textes von der linken Kante eines Ziffernfelds in Oberflächenpixeln: {@value}.
+     */
+    private static final int FIELD_TEXT_X_UI_PX = 6;
+
+    /** Abstand des Textes von der Oberkante eines Ziffernfelds in Oberflächenpixeln: {@value}. */
+    private static final int FIELD_TEXT_Y_UI_PX = 7;
+
+    /** Blinkfrequenz der Schreibmarke im Ziffernfeld in Halbperioden pro Sekunde: {@value}. */
+    private static final int FIELD_CARET_BLINKS_PER_SECOND = 2;
+
     private final Gui gui;
     private final GuiInput input;
     private final FocusMap focusMap;
@@ -32,15 +124,27 @@ final class ValueControls {
         gui.target(id, x, y, w, h);
         int delta = gui.horizontal(id);
         boolean focused = gui.focused(id);
-        if (!controls.fired() && input.clicked() && input.inside(x, y, 24, h)) delta = -1;
-        if (!controls.fired() && input.clicked() && input.inside(x + w - 24, y, 24, h)) delta = 1;
-        if (input.clicked() && (input.inside(x, y, 24, h) || input.inside(x + w - 24, y, 24, h))) {
+        if (!controls.fired()
+                && input.clicked()
+                && input.inside(x, y, STEPPER_ARROW_HIT_WIDTH_UI_PX, h)) delta = -1;
+        if (!controls.fired()
+                && input.clicked()
+                && input.inside(
+                        x + w - STEPPER_ARROW_HIT_WIDTH_UI_PX, y, STEPPER_ARROW_HIT_WIDTH_UI_PX, h))
+            delta = 1;
+        if (input.clicked()
+                && (input.inside(x, y, STEPPER_ARROW_HIT_WIDTH_UI_PX, h)
+                        || input.inside(
+                                x + w - STEPPER_ARROW_HIT_WIDTH_UI_PX,
+                                y,
+                                STEPPER_ARROW_HIT_WIDTH_UI_PX,
+                                h))) {
             controls.markFired();
             input.consumeClick();
         }
         int color = focused ? Pal.RUST_6 : Pal.STEEL_5;
-        shapes.arrow(x + 8, y + h / 2 - 3, color, true);
-        shapes.arrow(x + w - 12, y + h / 2 - 3, color, false);
+        shapes.arrow(x + STEPPER_LEFT_ARROW_X_UI_PX, y + h / 2 - 3, color, true);
+        shapes.arrow(x + w - STEPPER_RIGHT_ARROW_INSET_UI_PX, y + h / 2 - 3, color, false);
         if (focused)
             f().rect(
                             x,
@@ -49,8 +153,8 @@ final class ValueControls {
                             h,
                             Frame.alpha(
                                     Pal.RUST_6,
-                                    .45
-                                            + .3
+                                    STEPPER_PULSE_BASE_ALPHA
+                                            + STEPPER_PULSE_SWING_ALPHA
                                                     * Math.sin(
                                                             gui.time()
                                                                     * GuiMetrics
@@ -60,27 +164,57 @@ final class ValueControls {
     }
 
     double slider(String id, int x, int y, int w, double value) {
-        gui.target(id, x - 3, y - 3, w + 6, 16);
-        double next = value + gui.horizontal(id) * .1;
-        if (input.mouseDown() && input.inside(x - 3, y - 4, w + 6, 18) && !controls.fired())
-            next = (input.mouseX() - x) / (double) (w - 1);
-        next = Math.max(0, Math.min(1, Math.round(next * 20) / 20.0));
+        gui.target(id, x - 3, y - 3, w + 6, SLIDER_FOCUS_HEIGHT_UI_PX);
+        double next = value + gui.horizontal(id) * SLIDER_KEY_STEP_SHARE;
+        if (input.mouseDown()
+                && input.inside(x - 3, y - 4, w + 6, SLIDER_DRAG_HEIGHT_UI_PX)
+                && !controls.fired()) next = (input.mouseX() - x) / (double) (w - 1);
+        next =
+                Math.max(
+                        0,
+                        Math.min(
+                                1, Math.round(next * SLIDER_RASTER_STEPS) / SLIDER_RASTER_STEPS_D));
         boolean focused = gui.focused(id);
-        int segments = 10, seg = (w - (segments - 1) * 2) / segments;
+        int segments = SLIDER_SEGMENT_COUNT,
+                seg = (w - (segments - 1) * SLIDER_SEGMENT_GAP_UI_PX) / segments;
         for (int i = 0; i < segments; i++) {
-            boolean on = next > i / (double) segments + .001;
-            int c = on ? Pal.mix(Pal.TEAL_4, Pal.RUST_5, i / (double) segments) : 0xFF1A232C;
-            f().fill(x + i * (seg + 2), y, seg, 10, c);
-            if (on) f().fill(x + i * (seg + 2), y, seg, 2, Pal.mix(c, Pal.WHITE, .4));
+            boolean on = next > i / (double) segments + SLIDER_SEGMENT_ON_MARGIN_SHARE;
+            int c =
+                    on
+                            ? Pal.mix(Pal.TEAL_4, Pal.RUST_5, i / (double) segments)
+                            : SLIDER_SEGMENT_OFF;
+            f().fill(
+                            x + i * (seg + SLIDER_SEGMENT_GAP_UI_PX),
+                            y,
+                            seg,
+                            SLIDER_SEGMENT_HEIGHT_UI_PX,
+                            c);
+            if (on)
+                f().fill(
+                                x + i * (seg + SLIDER_SEGMENT_GAP_UI_PX),
+                                y,
+                                seg,
+                                2,
+                                Pal.mix(c, Pal.WHITE, SLIDER_SEGMENT_SHINE_SHARE));
         }
-        if (focused) f().rect(x - 3, y - 3, w + 5, 16, Frame.alpha(Pal.RUST_6, .7));
-        gui.right(x + w + 44, y + 1, Math.round(next * 100) + " %", focused ? Gui.TEXT : Gui.MUTED);
+        if (focused)
+            f().rect(
+                            x - 3,
+                            y - 3,
+                            w + 5,
+                            SLIDER_FOCUS_HEIGHT_UI_PX,
+                            Frame.alpha(Pal.RUST_6, SLIDER_FOCUS_ALPHA));
+        gui.right(
+                x + w + SLIDER_VALUE_RIGHT_UI_PX,
+                y + 1,
+                Math.round(next * 100) + " %",
+                focused ? Gui.TEXT : Gui.MUTED);
         return next;
     }
 
     String field(String id, int x, int y, int w, String value, String placeholder) {
-        gui.target(id, x, y, w, 20);
-        if (input.clicked() && input.inside(x, y, w, 20)) {
+        gui.target(id, x, y, w, FIELD_HEIGHT_UI_PX);
+        if (input.clicked() && input.inside(x, y, w, FIELD_HEIGHT_UI_PX)) {
             focusMap.focus(id);
             input.consumeClick();
         }
@@ -88,14 +222,15 @@ final class ValueControls {
         String next = value;
         if (focused) {
             for (char c : input.typed().toCharArray())
-                if (Character.isDigit(c) && next.length() < 12) next = next + c;
+                if (Character.isDigit(c) && next.length() < FIELD_MAX_DIGITS_COUNT) next = next + c;
             if (input.backspaced() && !next.isEmpty()) next = next.substring(0, next.length() - 1);
         }
-        gui.screen(x, y, w, 20, Gui.Tone.TEAL);
-        if (focused) f().rect(x - 1, y - 1, w + 2, 22, Frame.alpha(Pal.RUST_6, .7));
-        if (next.isEmpty()) gui.text(x + 6, y + 7, placeholder, Gui.DIM);
-        else gui.text(x + 6, y + 7, next, Pal.TEAL_6);
-        if (focused && ((int) (gui.time() * 2)) % 2 == 0)
+        gui.screen(x, y, w, FIELD_HEIGHT_UI_PX, Gui.Tone.TEAL);
+        if (focused) f().rect(x - 1, y - 1, w + 2, 22, Frame.alpha(Pal.RUST_6, FIELD_FOCUS_ALPHA));
+        if (next.isEmpty())
+            gui.text(x + FIELD_TEXT_X_UI_PX, y + FIELD_TEXT_Y_UI_PX, placeholder, Gui.DIM);
+        else gui.text(x + FIELD_TEXT_X_UI_PX, y + FIELD_TEXT_Y_UI_PX, next, Pal.TEAL_6);
+        if (focused && ((int) (gui.time() * FIELD_CARET_BLINKS_PER_SECOND)) % 2 == 0)
             f().fill(x + 8 + gui.width(next), y + 6, 5, 9, Pal.TEAL_5);
         return next;
     }
