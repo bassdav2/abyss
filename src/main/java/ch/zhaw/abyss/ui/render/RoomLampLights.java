@@ -137,37 +137,8 @@ final class RoomLampLights {
             var l = roomLights.get(i);
             int x = l.x() - camX;
             if (x < -l.radius() || x > WIDTH_PX + l.radius()) continue;
-            if (lit < 1 && i % EMERGENCY_LAMP_EVERY == 0)
-                lights.point(
-                        x,
-                        l.y(),
-                        l.radius() * EMERGENCY_RADIUS_FACTOR,
-                        EMERGENCY_COLOR,
-                        EMERGENCY_INTENSITY
-                                * (1 - lit)
-                                * (EMERGENCY_PULSE_BASE
-                                        + EMERGENCY_PULSE_SWING
-                                                * Math.sin(
-                                                        t * EMERGENCY_PULSE_RADIANS_PER_SECOND
-                                                                + i)));
-            if (alarm && l.y() < CEILING_LAMP_MAX_Y_PX && i % ALARM_LAMP_EVERY == 0) {
-                double angle = t * ALARM_SWEEP_RADIANS_PER_SECOND + i * ALARM_SWEEP_OFFSET_PER_LAMP;
-                lights.cone(
-                        x,
-                        l.y() + ALARM_BEACON_DROP_PX,
-                        angle,
-                        ALARM_CONE_SPREAD_RADIANS,
-                        ALARM_CONE_RANGE,
-                        ALARM_RED,
-                        ALARM_CONE_INTENSITY);
-                lights.point(
-                        x,
-                        l.y() + ALARM_BEACON_DROP_PX,
-                        ALARM_BEACON_RADIUS,
-                        ALARM_RED,
-                        ALARM_BEACON_INTENSITY);
-                emissive.glow(x, l.y() + ALARM_BEACON_DROP_PX, ALARM_GLOW_RADIUS, Pal.RED_4, 1);
-            }
+            lightEmergency(x, l, i, t, lit);
+            lightAlarmBeacon(x, l, i, t, alarm);
             double intensity = l.intensity() * lit;
             switch (l.flicker()) {
                 case FLICKER_SHIMMER ->
@@ -193,15 +164,55 @@ final class RoomLampLights {
                 default -> {}
             }
             lights.point(x, l.y(), l.radius(), l.color(), intensity);
-            if (l.y() < CEILING_LAMP_MAX_Y_PX)
-                lights.cone(
-                        x,
-                        l.y(),
-                        Math.PI / 2,
-                        CEILING_CONE_SPREAD_RADIANS,
-                        l.radius() * CEILING_CONE_RANGE_FACTOR,
-                        l.color(),
-                        intensity * CEILING_CONE_INTENSITY_FACTOR);
+            lightCeilingCone(x, l, intensity);
         }
+    }
+
+    private void lightEmergency(int x, RoomArt.Light l, int i, double t, double lit) {
+        if (lit < 1 && i % EMERGENCY_LAMP_EVERY == 0)
+            lights.point(
+                    x,
+                    l.y(),
+                    l.radius() * EMERGENCY_RADIUS_FACTOR,
+                    EMERGENCY_COLOR,
+                    EMERGENCY_INTENSITY
+                            * (1 - lit)
+                            * (EMERGENCY_PULSE_BASE
+                                    + EMERGENCY_PULSE_SWING
+                                            * Math.sin(
+                                                    t * EMERGENCY_PULSE_RADIANS_PER_SECOND + i)));
+    }
+
+    private void lightAlarmBeacon(int x, RoomArt.Light l, int i, double t, boolean alarm) {
+        if (alarm && l.y() < CEILING_LAMP_MAX_Y_PX && i % ALARM_LAMP_EVERY == 0) {
+            double angle = t * ALARM_SWEEP_RADIANS_PER_SECOND + i * ALARM_SWEEP_OFFSET_PER_LAMP;
+            lights.cone(
+                    x,
+                    l.y() + ALARM_BEACON_DROP_PX,
+                    angle,
+                    ALARM_CONE_SPREAD_RADIANS,
+                    ALARM_CONE_RANGE,
+                    ALARM_RED,
+                    ALARM_CONE_INTENSITY);
+            lights.point(
+                    x,
+                    l.y() + ALARM_BEACON_DROP_PX,
+                    ALARM_BEACON_RADIUS,
+                    ALARM_RED,
+                    ALARM_BEACON_INTENSITY);
+            emissive.glow(x, l.y() + ALARM_BEACON_DROP_PX, ALARM_GLOW_RADIUS, Pal.RED_4, 1);
+        }
+    }
+
+    private void lightCeilingCone(int x, RoomArt.Light l, double intensity) {
+        if (l.y() < CEILING_LAMP_MAX_Y_PX)
+            lights.cone(
+                    x,
+                    l.y(),
+                    Math.PI / 2,
+                    CEILING_CONE_SPREAD_RADIANS,
+                    l.radius() * CEILING_CONE_RANGE_FACTOR,
+                    l.color(),
+                    intensity * CEILING_CONE_INTENSITY_FACTOR);
     }
 }
