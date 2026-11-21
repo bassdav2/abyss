@@ -53,17 +53,17 @@ final class ReactorBrain extends BossBrain {
     };
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.face(e, run);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.face(enemy, run);
         double target =
                 run.layout().width() / 2
                         + Math.sin(run.elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
-        if (Math.abs(target - e.x) > SWAY_TOLERANCE)
-            e.vx = Math.signum(target - e.x) * Steering.speed(e);
+        if (Math.abs(target - enemy.x) > SWAY_TOLERANCE)
+            enemy.vx = Math.signum(target - enemy.x) * Steering.speed(enemy);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
@@ -73,23 +73,23 @@ final class ReactorBrain extends BossBrain {
     }
 
     @Override
-    void selectPattern(Enemy e, GameRun run) {
-        e.pattern = ROTATION.patternAt(e.phase, e.attacks, run.cycle());
+    void selectPattern(Enemy enemy, GameRun run) {
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
     @Override
-    void beforeBegin(Enemy e, GameRun run) {
-        e.clock = 0;
-        e.aux = run.rng.nextBoolean() ? CLOCKWISE : COUNTERCLOCKWISE;
+    void beforeBegin(Enemy enemy, GameRun run) {
+        enemy.clock = 0;
+        enemy.aux = run.rng.nextBoolean() ? CLOCKWISE : COUNTERCLOCKWISE;
     }
 
     @Override
-    double beforeStrike(Enemy e, GameRun run, double dt) {
-        return e.clock;
+    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
+        return enemy.clock;
     }
 
     @Override
-    double cooldownSeconds(Enemy e) {
+    double cooldownSeconds(Enemy enemy) {
         return COOLDOWN_SECONDS;
     }
 
