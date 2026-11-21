@@ -3,22 +3,27 @@ package ch.zhaw.abyss.domain;
 /**
  * Erzeugt die Gegner eines Tauchgangs und entscheidet dabei, ob eine Art als Boss entsteht.
  *
+ * <p>Nicht zuständig für die Kennung (sie kommt vom Aufrufer), für das Einreihen in den Raum und
+ * für Verstärkungen nach der Erzeugung ({@link GameRun}). Das Verhalten der Art holt der
+ * Konstruktor von {@link Enemy} aus {@link EnemyBehaviors}.
+ *
  * <p>Muster: Simple Factory (Fabrik), Mitspieler {@link Enemy} und {@link Boss} (Produkte).
  */
 final class EnemyFactory {
     private EnemyFactory() {}
 
     /**
-     * Simple Factory: Wächterarten werden als {@link Boss} erzeugt, alle anderen als {@code Enemy}.
+     * Erzeugt einen Gegner: Arten, die {@link EnemyKind#boss()} als Boss ausweist, als {@link
+     * Boss}, alle anderen als {@code Enemy}. Zieht keinen Zufall und verbraucht keine Kennung.
      *
-     * @param id eindeutige Nummer
+     * @param id eindeutige Kennung im Raum
      * @param kind Gegnerart
-     * @param affix Elite-Eigenschaft
-     * @param x Position
-     * @param y Position
-     * @param strength Lebensfaktor
-     * @param delay Verzögerung bis zum ersten Angriff
-     * @return neuer Gegner
+     * @param affix Elite-Eigenschaft, {@link Affix#NONE} für gewöhnliche Gegner
+     * @param x Lage der Mitte in Welteinheiten
+     * @param y Fusshöhe in Welteinheiten
+     * @param strength Faktor auf das Grundleben der Art (1 = unverändert)
+     * @param delay Verzögerung in Sekunden bis zum ersten Angriff
+     * @return neuer Gegner im Kampfzustand Auftritt
      */
     static Enemy create(
             long id,
