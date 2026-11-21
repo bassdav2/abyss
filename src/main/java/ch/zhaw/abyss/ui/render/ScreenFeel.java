@@ -7,6 +7,9 @@ import ch.zhaw.abyss.ui.art.Pal;
  * Zeitlupe. Reine Präsentation.
  */
 final class ScreenFeel {
+    /** Abklingen der Stärke des Bildblitzes je Sekunde. */
+    private static final double FLASH_DECAY_PER_SECOND = 2.2;
+
     double flash, aberration, hitStop, slowMotion, dashGhost;
 
     /** Laufende Zeit für schillernde Farben. */
@@ -21,7 +24,7 @@ final class ScreenFeel {
      */
     void update(double dt) {
         time += dt;
-        flash = Math.max(0, flash - dt * 2.2);
+        flash = Math.max(0, flash - dt * FLASH_DECAY_PER_SECOND);
         aberration = Math.max(0, aberration - dt);
         slowMotion = Math.max(0, slowMotion - dt);
     }
