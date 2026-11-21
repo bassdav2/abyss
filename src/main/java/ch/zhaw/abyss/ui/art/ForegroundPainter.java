@@ -60,9 +60,16 @@ final class ForegroundPainter {
     /** Grösse einer Maschinensilhouette. */
     private static final int MACHINE_SILHOUETTE_SIZE = 30;
 
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
     private final List<Foreground> foreground;
 
+    /**
+     * Übernimmt Breite und die Liste der Vordergrundsilhouetten aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     ForegroundPainter(RoomCanvas canvas) {
         width = canvas.width();
         foreground = canvas.foreground();
