@@ -70,24 +70,51 @@ final class ParticleSystem {
     /** Lichtstärke eines frischen glühenden Partikels; nimmt mit der Restlebenszeit ab. */
     private static final double LIGHT_INTENSITY = .25;
 
+    /** Lebende Partikel in Erzeugungsreihenfolge; die Reihenfolge bestimmt Zeichnen und Licht. */
     private final List<Particle> particles = new ArrayList<>();
+
+    /** Gemeinsamer Zufallsstrom der Darstellung, dieselbe Instanz wie {@link Effects#random()}. */
     private final Random random;
+
+    /** Fassade, über die aufprallender Schleim seine Flecken anlegt. */
     private final Effects fx;
+
+    /** Partikelbudget 0 bis 1; Faktor auf die gewünschte Anzahl je Stoss. */
     private double budget = 1;
 
+    /**
+     * @param random gemeinsamer Zufallsstrom der Darstellung; wird nie ersetzt
+     * @param fx Fassade der Effekte, für die Flecken aufprallender Schleimtropfen
+     */
     ParticleSystem(Random random, Effects fx) {
         this.random = random;
         this.fx = fx;
     }
 
+    /**
+     * Setzt das Partikelbudget für alle folgenden Stösse.
+     *
+     * @param factor Partikelbudget 0 bis 1, reduziert bei ruhiger Darstellung
+     */
     void budget(double factor) {
         budget = factor;
     }
 
+    /** Entfernt alle Partikel; Budget und Zufallsstrom bleiben. */
     void clear() {
         particles.clear();
     }
 
+    /**
+     * Erzeugt einen Partikelstoss: die gewünschte Anzahl mal Budget, aufgerundet, solange die
+     * Höchstzahl nicht erreicht ist. Zieht je Partikel in dieser Folge: Versatz x, Versatz y,
+     * Richtung, Tempo, Lebensdauer und bei Rauch, Dampf, Staub, Trümmern, Schleim, Flammen und
+     * Blasen die Grösse.
+     *
+     * @param spec Art, Anzahl, Tempo, Richtung, Streuung und Farbe des Stosses
+     * @param x Ursprung in Pixeln der Pixelwelt
+     * @param y Ursprung in Pixeln der Pixelwelt
+     */
     void burst(ParticleSpec spec, double x, double y) {
         int n = (int) Math.ceil(spec.count() * budget);
         for (int i = 0; i < n && particles.size() < MAX_PARTICLE_COUNT; i++) {
@@ -118,6 +145,13 @@ final class ParticleSystem {
         }
     }
 
+    /**
+     * Bewegt alle Partikel um einen Schritt: Lebenszeit, Schwerkraft, seitliche Dämpfung und
+     * Taumeln, Aufprall am Boden (Schleim legt dabei über die Fassade einen Fleck an und endet),
+     * Platzen der Blasen an der Decke; danach fallen abgelaufene Partikel weg. Zieht nicht.
+     *
+     * @param dt Sekunden
+     */
     void update(double dt) {
         for (var p : particles) {
             p.life -= dt;
@@ -148,12 +182,28 @@ final class ParticleSystem {
         particles.removeIf(p -> p.life <= 0);
     }
 
+    /**
+     * Zeichnet alle Partikel in Erzeugungsreihenfolge; zieht nicht.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param camX Kameraversatz in Pixeln
+     * @param camY senkrechter Versatz in Pixeln
+     */
     void draw(Frame frame, Frame emissive, int camX, int camY) {
         var painters = new ParticlePainters(frame, emissive, camX, camY);
         for (var p : particles) painters.draw(p);
     }
 
+    /**
+     * Gibt den ersten glühenden Glut- und Flammenpartikeln Licht, höchstens {@link
+     * #MAX_LIT_PARTICLE_COUNT}; die übrigen bleiben dunkel.
+     *
+     * @param lights Lichtkarte
+     * @param camX Kameraversatz in Pixeln
+     */
     void light(LightMap lights, int camX) {
+        // Zähler der beleuchteten Partikel; verdeckt das Feld budget (Partikelbudget).
         int budget = 0;
         for (var p : particles)
             if (p.glow
