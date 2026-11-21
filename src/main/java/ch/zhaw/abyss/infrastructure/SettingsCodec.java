@@ -7,7 +7,18 @@ import ch.zhaw.abyss.application.Settings;
 
 import java.util.Properties;
 
-/** Bildet die Einstellungen auf die Einträge der Profildatei ab und zurück. */
+/**
+ * Bildet die Einstellungen auf die Einträge der Profildatei ab und zurück; alle Schlüssel der
+ * Einstellungen stehen hier.
+ *
+ * <p>Nicht zuständig für das übrige Profil ({@link ProfileCodec}) und für Datei-E/A ({@link
+ * SaveFiles}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Data Mapper (Abbildung Einstellungen zu Datei), Mitspieler {@link ProfileCodec},
+ * {@link PropertyReader}.
+ */
 final class SettingsCodec {
     /** Dateischlüssel: Gesamtlautstärke. */
     private static final String KEY_VOLUME = "volume";
@@ -49,10 +60,13 @@ final class SettingsCodec {
     private SettingsCodec() {}
 
     /**
-     * Liest die Einstellungen.
+     * Liest die Einstellungen; fehlende Werte nehmen die Vorgaben.
      *
      * @param p Einträge der Profildatei
      * @return gelesene Einstellungen
+     * @throws NumberFormatException wenn eine Lautstärke oder das Bildschirmwackeln unlesbar ist
+     * @throws IllegalArgumentException wenn ein Anteil nicht endlich ist oder ausserhalb von 0 bis
+     *     1 liegt
      */
     static Settings read(Properties p) {
         return new Settings(
