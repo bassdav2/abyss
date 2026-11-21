@@ -40,7 +40,17 @@ final class PlasmaVolley {
         this.run = run;
     }
 
-    /** Plasmakugeln: explodieren beim Aufprall, die dritte Ladung besonders gross. */
+    /**
+     * Feuert die Plasmakugeln eines Fernschlags als Fächer um den Zielwinkel; sie explodieren beim
+     * Aufprall, im dritten Schlag besonders gross. Setzt danach den Vorstoss der Figur und meldet
+     * den Schuss. Verbraucht je Kugel eine Kennung.
+     *
+     * @param swing laufender Schlag; liefert Schaden und Vorstoss
+     * @param originX x-Lage des Abschusspunkts in Welteinheiten
+     * @param originY y-Lage des Abschusspunkts in Welteinheiten
+     * @param aim senkrechter Zielwinkel der Zielhilfe in Radiant, positiv nach unten
+     * @param count Zahl der Plasmakugeln, mindestens 1
+     */
     void fire(Swing swing, double originX, double originY, double aim, int count) {
         var p = run.player;
         boolean heavy = p.swingIndex == ComboAttack.THIRD_SWING_INDEX;
