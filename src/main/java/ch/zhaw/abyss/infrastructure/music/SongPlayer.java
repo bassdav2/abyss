@@ -6,6 +6,33 @@ package ch.zhaw.abyss.infrastructure.music;
  * musikalisch klingen. Nach dem Aufbau teilt der Abspieler keinen Speicher mehr zu.
  */
 final class SongPlayer {
+    /** Sekunden je Minute, für Tempoangaben in Schlägen je Minute. */
+    static final int SECONDS_PER_MINUTE = 60;
+
+    /** Rauschsaat der ersten Spur; Wert nie ändern. */
+    private static final int SONG_SEED = 0x5EED;
+
+    /** Abstand der Rauschsaat zwischen zwei Spuren (Primzahl); Wert nie ändern. */
+    private static final long TRACK_SEED_STEP = 977L;
+
+    /** Abklingzeit des Pumpens in Schlägen. */
+    private static final double DUCK_RELEASE_BEATS = .24;
+
+    /** Ansprechzeit des Pumpens in Sekunden. */
+    private static final double DUCK_ATTACK_SECONDS = .004;
+
+    /** Hysterese der Schichten: eine klingende Spur bleibt bis so viel unter ihrer Schwelle an. */
+    private static final double LAYER_HYSTERESIS = .05;
+
+    /** Toleranz in Schlägen, damit eine Note genau auf dem Schleifenanfang nicht verloren geht. */
+    private static final double BEAT_EPSILON = 1e-9;
+
+    /** Einblenden einer Schicht in Schlägen. */
+    private static final double FADE_IN_BEATS = .25;
+
+    /** Ausblenden einer Schicht in Schlägen. */
+    private static final double FADE_OUT_BEATS = 1.5;
+
     final Song song;
     private final Track[] tracks;
     private final PingPong delay;
@@ -22,9 +49,9 @@ final class SongPlayer {
         tracks = new Track[song.parts.size()];
         for (int i = 0; i < tracks.length; i++) {
             var part = song.parts.get(i);
-            tracks[i] = new Track(part, part.sorted(song.swing), 0x5EED + 977L * i);
+            tracks[i] = new Track(part, part.sorted(song.swing), SONG_SEED + TRACK_SEED_STEP * i);
         }
-        delay = new PingPong(song.delayBeats * 60 / song.bpm, song.delayFeedback);
+        delay = new PingPong(song.delayBeats * SECONDS_PER_MINUTE / song.bpm, song.delayFeedback);
         reverb = new Reverb(song.reverbSize, song.reverbSeconds, song.reverbBrightness);
         dryL = new double[capacity];
         dryR = new double[capacity];
@@ -58,9 +85,13 @@ final class SongPlayer {
         java.util.Arrays.fill(delayR, 0, n, 0);
         java.util.Arrays.fill(reverbL, 0, n, 0);
         java.util.Arrays.fill(reverbR, 0, n, 0);
-        double beatsPerSample = song.bpm * tempo / 60 * Dsp.DT;
-        double duckRelease = Math.exp(-Dsp.CONTROL * Dsp.DT / (.24 * 60 / song.bpm));
-        double duckAttack = Dsp.smoothing(.004, Dsp.CONTROL);
+        double beatsPerSample = song.bpm * tempo / SECONDS_PER_MINUTE * Dsp.DT;
+        double duckRelease =
+                Math.exp(
+                        -Dsp.CONTROL
+                                * Dsp.DT
+                                / (DUCK_RELEASE_BEATS * SECONDS_PER_MINUTE / song.bpm));
+        double duckAttack = Dsp.smoothing(DUCK_ATTACK_SECONDS, Dsp.CONTROL);
         for (int offset = 0; offset < n; offset += Dsp.CONTROL) {
             int m = Math.min(Dsp.CONTROL, n - offset);
             double beats = m * beatsPerSample;
@@ -92,7 +123,7 @@ final class SongPlayer {
         for (var track : tracks) {
             boolean on =
                     track.target > 0
-                            ? intensity >= track.part.layer - .05
+                            ? intensity >= track.part.layer - LAYER_HYSTERESIS
                             : intensity >= track.part.layer;
             track.target = on ? 1 : 0;
             if (!primed) track.level = track.applied = track.target;
@@ -117,7 +148,7 @@ final class SongPlayer {
             var notes = track.notes;
             while (track.cursor < notes.length && notes[track.cursor].beat() < to) {
                 var note = notes[track.cursor++];
-                if (note.beat() < from - 1e-9) continue;
+                if (note.beat() < from - BEAT_EPSILON) continue;
                 if (track.target <= 0 && track.level <= 0) continue;
                 play(track, note);
             }
@@ -141,7 +172,7 @@ final class SongPlayer {
     }
 
     private void mix(Track track, int offset, int m, double beats) {
-        double fadeIn = beats / .25, fadeOut = beats / 1.5;
+        double fadeIn = beats / FADE_IN_BEATS, fadeOut = beats / FADE_OUT_BEATS;
         if (track.level < track.target) track.level = Math.min(track.target, track.level + fadeIn);
         else if (track.level > track.target)
             track.level = Math.max(track.target, track.level - fadeOut);
