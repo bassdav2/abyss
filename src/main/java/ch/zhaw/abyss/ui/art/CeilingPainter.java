@@ -82,11 +82,22 @@ final class CeilingPainter {
     /** Helligkeit des Deckenlampenlichts. */
     private static final double CEILING_LAMP_INTENSITY = .95;
 
+    /** Malkontext; liefert die Deckenrohre. */
     private final RoomCanvas canvas;
+
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
     private final List<Light> lights;
 
+    /**
+     * Übernimmt Malkontext, Farbstimmung, Breite und Lichtliste.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     CeilingPainter(RoomCanvas canvas) {
         this.canvas = canvas;
         scheme = canvas.scheme();
@@ -94,6 +105,16 @@ final class CeilingPainter {
         lights = canvas.lights();
     }
 
+    /**
+     * Malt die Decke in dieser Folge: Verkleidung mit Fugen, dickes Rohr mit Ventilen, dünnes Rohr,
+     * durchhängende Kabel und Deckenlampen.
+     *
+     * <p>Die beiden Rohre ziehen aus dem Malstrom des Malkontexts (demselben Objekt wie der
+     * Parameter), danach ziehen Kabel und Lampen.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     void ceiling(Painter p, Random r) {
         int[] c = scheme.rib();
         p.rect(0, 0, width, RoomArt.CEILING_BOTTOM_PX, c[0]);
@@ -113,6 +134,13 @@ final class CeilingPainter {
         ceilingLamps(p, r);
     }
 
+    /**
+     * Malt durchhängende Kabel unter der Decke von links nach rechts; zieht zuerst die Lage des
+     * ersten Kabels, dann je Kabel Spannweite und Durchhang und danach den Abstand zum nächsten.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     private void sagCables(Painter p, Random r) {
         // Durchhängende Kabel
         for (int x = r.nextInt(CABLE_START_RANGE_PX);
@@ -130,6 +158,14 @@ final class CeilingPainter {
         }
     }
 
+    /**
+     * Malt die Deckenlampen von links nach rechts und meldet je Lampe ein Licht; zieht zuerst die
+     * Lage der ersten Lampe, dann je Lampe, ob sie defekt ist, nur sonst, ob sie flackert, und
+     * danach den Abstand zur nächsten.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     private void ceilingLamps(Painter p, Random r) {
         // Deckenlampen
         for (int x = LAMP_START_PX + r.nextInt(LAMP_START_RANGE_PX);
