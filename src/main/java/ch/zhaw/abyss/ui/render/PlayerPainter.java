@@ -16,6 +16,87 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link DiverAnimator}.
  */
 final class PlayerPainter {
+    /** Unverwundbarkeit, ab der die Figur blinkt, in Sekunden. */
+    private static final double INVULNERABLE_BLINK_MIN_SECONDS = .1;
+
+    /** Blinktakt der unverwundbaren Figur in Schritten je Sekunde. */
+    private static final int INVULNERABLE_BLINK_STEPS_PER_SECOND = 20;
+
+    /** Treffernachwirkung, ab der die Figur weiss aufblitzt, in Sekunden. */
+    private static final double HURT_FLASH_MIN_SECONDS = .19;
+
+    /** Treffernachwirkung, ab der die Figur rötlich nachglüht, in Sekunden. */
+    private static final double HURT_GLOW_MIN_SECONDS = .08;
+
+    /** Stärke der weissen Tönung beim Treffer. */
+    private static final double HURT_FLASH_TINT_AMOUNT = .7;
+
+    /** Stärke der roten Tönung im Nachglühen. */
+    private static final double HURT_GLOW_TINT_AMOUNT = .35;
+
+    /** Stärke der Tönung bei Overdrive. */
+    private static final double OVERDRIVE_TINT_AMOUNT = .15;
+
+    /** Deckkraft der Figur im Blinken. */
+    private static final double BLINK_ALPHA = .45;
+
+    /** Füllstand des Schilds als Anteil des Höchstwerts, ab dem die Schildblase pulsiert. */
+    private static final double FULL_SHIELD_SHARE = .99;
+
+    /** Pulstakt der Schildblase bei vollem Schild in Schritten je Sekunde. */
+    private static final int SHIELD_PULSE_STEPS_PER_SECOND = 2;
+
+    /** Länge eines Pulses der Schildblase in Schritten; nur der erste zeigt die Blase. */
+    private static final int SHIELD_PULSE_PERIOD_STEPS = 4;
+
+    /** Leuchtstärke der Schildblase, solange der Schutzschild aktiv ist. */
+    private static final double SHIELD_ACTIVE_GLOW_INTENSITY = .9;
+
+    /** Leuchtstärke der Schildblase bei vollem Schild. */
+    private static final double SHIELD_FULL_GLOW_INTENSITY = .25;
+
+    /** Höhe der Blasenmitte über dem Fusspunkt der Figur in Pixeln. */
+    private static final int SHIELD_CENTER_LIFT_PX = 17;
+
+    /** Anzahl Punkte auf dem Rand der Schildblase. */
+    private static final int SHIELD_DOT_COUNT = 40;
+
+    /** Punkte der Schildblase je halbe Umdrehung. */
+    private static final int SHIELD_DOTS_PER_HALF_TURN = 20;
+
+    /** Drehtempo der Punkte der Schildblase in Bogenmass je Sekunde. */
+    private static final int SHIELD_SPIN_RADIANS_PER_SECOND = 3;
+
+    /** Waagrechter Radius der Schildblase in Pixeln. */
+    private static final int SHIELD_RADIUS_X_PX = 15;
+
+    /** Senkrechter Radius der Schildblase in Pixeln. */
+    private static final int SHIELD_RADIUS_Y_PX = 20;
+
+    /** Lauftakt der hellen Punkte der Schildblase in Schritten je Sekunde. */
+    private static final int SHIELD_SPARKLE_STEPS_PER_SECOND = 12;
+
+    /** Jeder wievielte Punkt der Schildblase hell gezeichnet wird. */
+    private static final int SHIELD_SPARKLE_SPACING = 3;
+
+    /** Leuchten eines Punkts der Schildblase als Faktor der Leuchtstärke. */
+    private static final double SHIELD_DOT_GLOW_FACTOR = .6;
+
+    /** Abstand der Drohne hinter der Figur in Pixeln. */
+    private static final int DRONE_OFFSET_X_PX = 12;
+
+    /** Höhe der Drohne über dem Fusspunkt der Figur in Pixeln. */
+    private static final int DRONE_LIFT_PX = 44;
+
+    /** Schwebefrequenz der Drohne in Bogenmass je Sekunde. */
+    private static final int DRONE_BOB_RADIANS_PER_SECOND = 4;
+
+    /** Schwebehub der Drohne in Pixeln. */
+    private static final int DRONE_BOB_PX = 2;
+
+    /** Bildwechsel der Drohne in Bildern je Sekunde. */
+    private static final int DRONE_FRAMES_PER_SECOND = 20;
+
     private final Frame frame;
     private final Frame emissive;
     private final DiverAnimator animator;
@@ -37,20 +118,24 @@ final class PlayerPainter {
         int x = toPixels(p.x()) - camX, y = toPixels(p.y()) + camY;
         boolean flip = p.facing() < 0;
         boolean blink =
-                p.invulnerableTime() > .1
+                p.invulnerableTime() > INVULNERABLE_BLINK_MIN_SECONDS
                         && p.dashTime() <= 0
-                        && ((int) (time * 20)) % 2 == 0
+                        && ((int) (time * INVULNERABLE_BLINK_STEPS_PER_SECOND)) % 2 == 0
                         && run.phase() == GameRun.Phase.RUNNING;
         // Kurzer weisser Blitz, danach rötlich nachglühend: die Figur bleibt lesbar.
         int tint =
-                p.hurtTime() > .19
+                p.hurtTime() > HURT_FLASH_MIN_SECONDS
                         ? Pal.WHITE
-                        : p.hurtTime() > .08 ? Pal.RED_4 : p.overdriveTime() > 0 ? Pal.RUST_6 : 0;
+                        : p.hurtTime() > HURT_GLOW_MIN_SECONDS
+                                ? Pal.RED_4
+                                : p.overdriveTime() > 0 ? Pal.RUST_6 : 0;
         double amount =
-                p.hurtTime() > .19
-                        ? .7
-                        : p.hurtTime() > .08 ? .35 : p.overdriveTime() > 0 ? .15 : 0;
-        frame.draw(sprite, x, y, flip, tint, amount, blink ? .45 : 1);
+                p.hurtTime() > HURT_FLASH_MIN_SECONDS
+                        ? HURT_FLASH_TINT_AMOUNT
+                        : p.hurtTime() > HURT_GLOW_MIN_SECONDS
+                                ? HURT_GLOW_TINT_AMOUNT
+                                : p.overdriveTime() > 0 ? OVERDRIVE_TINT_AMOUNT : 0;
+        frame.draw(sprite, x, y, flip, tint, amount, blink ? BLINK_ALPHA : 1);
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
         drawShieldBubble(p, x, y, time);
         drawDrone(p, x, y, flip, time);
@@ -59,25 +144,42 @@ final class PlayerPainter {
     private void drawShieldBubble(Player p, int x, int y, double time) {
         if (p.shieldTime() > 0
                 || p.shield() > 0
-                        && p.shield() >= p.stats().maxShield() * .99
+                        && p.shield() >= p.stats().maxShield() * FULL_SHIELD_SHARE
                         && p.stats().maxShield() > 0
-                        && ((int) (time * 2)) % 4 == 0) {
-            double strength = p.shieldTime() > 0 ? .9 : .25;
-            int cx = x, cy = y - 17;
-            for (int i = 0; i < 40; i++) {
-                double a = i * Math.PI / 20 + time * 3;
-                int bx = (int) Math.round(cx + Math.cos(a) * 15),
-                        by = (int) Math.round(cy + Math.sin(a) * 20);
-                if ((i + (int) (time * 12)) % 3 == 0) frame.pixel(bx, by, Pal.TEAL_6);
-                emissive.add(bx, by, Pal.TEAL_5, strength * .6);
+                        && ((int) (time * SHIELD_PULSE_STEPS_PER_SECOND))
+                                        % SHIELD_PULSE_PERIOD_STEPS
+                                == 0) {
+            double strength =
+                    p.shieldTime() > 0 ? SHIELD_ACTIVE_GLOW_INTENSITY : SHIELD_FULL_GLOW_INTENSITY;
+            int cx = x, cy = y - SHIELD_CENTER_LIFT_PX;
+            for (int i = 0; i < SHIELD_DOT_COUNT; i++) {
+                double a =
+                        i * Math.PI / SHIELD_DOTS_PER_HALF_TURN
+                                + time * SHIELD_SPIN_RADIANS_PER_SECOND;
+                int bx = (int) Math.round(cx + Math.cos(a) * SHIELD_RADIUS_X_PX),
+                        by = (int) Math.round(cy + Math.sin(a) * SHIELD_RADIUS_Y_PX);
+                if ((i + (int) (time * SHIELD_SPARKLE_STEPS_PER_SECOND)) % SHIELD_SPARKLE_SPACING
+                        == 0) frame.pixel(bx, by, Pal.TEAL_6);
+                emissive.add(bx, by, Pal.TEAL_5, strength * SHIELD_DOT_GLOW_FACTOR);
             }
         }
     }
 
     private void drawDrone(Player p, int x, int y, boolean flip, double time) {
         if (p.droneTime() > 0) {
-            int dx = x - p.facing() * 12, dy = y - 44 + (int) Math.round(Math.sin(time * 4) * 2);
-            var drone = PropArt.small(((int) (time * 20)) % 2 == 0 ? "drone0" : "drone1");
+            int dx = x - p.facing() * DRONE_OFFSET_X_PX,
+                    dy =
+                            y
+                                    - DRONE_LIFT_PX
+                                    + (int)
+                                            Math.round(
+                                                    Math.sin(time * DRONE_BOB_RADIANS_PER_SECOND)
+                                                            * DRONE_BOB_PX);
+            var drone =
+                    PropArt.small(
+                            ((int) (time * DRONE_FRAMES_PER_SECOND)) % 2 == 0
+                                    ? "drone0"
+                                    : "drone1");
             drawSprite(drone, dx, dy, flip);
         }
     }
