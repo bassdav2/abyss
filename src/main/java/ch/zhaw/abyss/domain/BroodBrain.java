@@ -7,7 +7,7 @@ package ch.zhaw.abyss.domain;
  * mit einem Sog heran und stürzt sich von oben herab. Ab dem zweiten Zyklus entfesselt:
  * Leuchtsporenringe und Fischzüge auf drei Höhen.
  */
-final class BroodBrain extends Brain {
+final class BroodBrain extends BossBrain {
     static final int LUNGE = 0, SPIT = 1, SPAWN = 2, DIVE = 3, EGGS = 4, INK = 5, WHIRL = 6;
     static final int SPORES = 7, SCHOOL = 8;
     static final double HOVER = GameRun.FLOOR - 230;
@@ -71,9 +71,25 @@ final class BroodBrain extends Brain {
         {DIVE, SCHOOL, WHIRL, SPORES, INK, LUNGE, LUNGE, DIVE, EGGS}
     };
 
+    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
+    private static final BossAttack LEGACY = new BroodLegacyAttack();
+
+    /** Angriffsmuster der Brutmutter, Index = Mustercode. */
+    private static final BossAttack[] ATTACKS = {
+        LEGACY, // LUNGE
+        LEGACY, // SPIT
+        LEGACY, // SPAWN
+        LEGACY, // DIVE
+        LEGACY, // EGGS
+        LEGACY, // INK
+        LEGACY, // WHIRL
+        LEGACY, // SPORES
+        LEGACY // SCHOOL
+    };
+
     @Override
     void idle(Enemy enemy, GameRun run, double seconds) {
-        flyTo(
+        Steering.flyTo(
                 enemy,
                 enemy.x,
                 HOVER
@@ -84,15 +100,15 @@ final class BroodBrain extends Brain {
 
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
-        face(enemy, run);
+        Steering.face(enemy, run);
         double side = enemy.x < run.player.x ? -APPROACH_SIDE_DISTANCE : APPROACH_SIDE_DISTANCE;
-        flyTo(
+        Steering.flyTo(
                 enemy,
                 run.player.x + side,
                 HOVER
                         + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
-                speed(enemy));
+                Steering.speed(enemy));
     }
 
     @Override
@@ -101,9 +117,18 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void choose(Enemy enemy, GameRun run) {
+    BossAttack[] attacks() {
+        return ATTACKS;
+    }
+
+    @Override
+    void selectPattern(Enemy enemy, GameRun run) {
         var cycle = (run.cycle() > 0 ? UNLEASHED : CYCLES)[enemy.phase];
         enemy.pattern = cycle[enemy.attacks % cycle.length];
+    }
+
+    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
+    static void legacyChosen(Enemy enemy, GameRun run) {
         if (enemy.pattern == INK) run.ink = INK_TIME;
         if (enemy.pattern == SCHOOL) school(enemy, run);
     }
@@ -137,8 +162,8 @@ final class BroodBrain extends Brain {
         }
     }
 
-    @Override
-    double windupTime(Enemy enemy) {
+    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
+    static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
             case LUNGE -> enemy.phase >= 1 ? .65 : .9;
             case SPIT -> .7;
@@ -151,8 +176,8 @@ final class BroodBrain extends Brain {
         };
     }
 
-    @Override
-    Telegraph telegraph(Enemy enemy, GameRun run) {
+    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
+    static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
         return switch (enemy.pattern) {
             case LUNGE, SPIT ->
                     new Telegraph(
@@ -167,14 +192,14 @@ final class BroodBrain extends Brain {
         };
     }
 
-    @Override
-    void windup(Enemy enemy, GameRun run, double seconds) {
-        if (enemy.pattern == DIVE) flyTo(enemy, enemy.targetX, enemy.height + 40, 520);
-        else idle(enemy, run, seconds);
+    /** Übergang: Ausholen für Muster ohne eigene Klasse. */
+    static void legacyWindup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
+        if (enemy.pattern == DIVE) Steering.flyTo(enemy, enemy.targetX, enemy.height + 40, 520);
+        else brain.idle(enemy, run, seconds);
     }
 
-    @Override
-    double strikeTime(Enemy enemy) {
+    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
+    static double legacyStrikeTime(Enemy enemy) {
         return switch (enemy.pattern) {
             case LUNGE -> .6;
             case DIVE -> 2;
@@ -185,8 +210,12 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void strikeStart(Enemy enemy, GameRun run) {
+    void beforeBegin(Enemy enemy, GameRun run) {
         enemy.clock = 0;
+    }
+
+    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
+    static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
             case LUNGE -> {
                 double ddx = enemy.targetX - enemy.x, ddy = enemy.targetY - enemy.centerY();
@@ -196,7 +225,7 @@ final class BroodBrain extends Brain {
             }
             case SPIT -> spit(enemy, run, enemy.phase >= 1 ? 2 : 1);
             case SPAWN -> {
-                if (minions(enemy, run) < 3) {
+                if (Brain.minions(enemy, run) < 3) {
                     var kind = run.cycle() > 0 ? EnemyKind.PRISM : EnemyKind.JELLY;
                     run.summon(kind, enemy.x - 160, GameRun.FLOOR - 160, enemy);
                     run.summon(kind, enemy.x + 160, GameRun.FLOOR - 160, enemy);
@@ -217,7 +246,7 @@ final class BroodBrain extends Brain {
                     run.emit(
                             new GameEvent(
                                     GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "INK"));
-            case WHIRL -> run.pull(enemy.x, 210, strikeTime(enemy));
+            case WHIRL -> run.pull(enemy.x, 210, legacyStrikeTime(enemy));
             case SPORES -> {}
             case SCHOOL -> {}
             default -> {
@@ -252,12 +281,17 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void strike(Enemy enemy, GameRun run, double seconds) {
+    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
         double before = enemy.clock;
         enemy.clock += seconds;
+        return before;
+    }
+
+    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
+    static void legacyStrike(Enemy enemy, GameRun run, double seconds, double before) {
         switch (enemy.pattern) {
             case LUNGE -> {
-                contact(enemy, run, 20);
+                Strikes.contact(enemy, run, 20);
                 if (enemy.y >= GameRun.FLOOR - 1) {
                     enemy.vy = 0;
                     enemy.vx *= .8;
@@ -269,7 +303,7 @@ final class BroodBrain extends Brain {
                     enemy.vy = 0;
                     run.shockwaves(enemy.x, 18 * run.enemyDamage(), 480);
                     run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, GameRun.FLOOR, 190, ""));
-                    if (Math.abs(dx(enemy, run)) < 190)
+                    if (Math.abs(Steering.dx(enemy, run)) < 190)
                         run.combat.hurtPlayer(20 * run.enemyDamage(), enemy.x, enemy, true);
                     enemy.stateTime = 0;
                 }
@@ -280,9 +314,9 @@ final class BroodBrain extends Brain {
                     enemy.targetX = run.player.x;
                     spit(enemy, run, 1);
                 }
-                if (Math.abs(dx(enemy, run)) < 80
+                if (Math.abs(Steering.dx(enemy, run)) < 80
                         && Math.abs(run.player.centerY() - enemy.centerY()) < 140)
-                    contact(enemy, run, 22);
+                    Strikes.contact(enemy, run, 22);
             }
             case SPORES -> {
                 if (Math.floor(before / .45) != Math.floor(enemy.clock / .45)) spores(enemy, run);
@@ -315,20 +349,20 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void strikeEnd(Enemy enemy, GameRun run) {
+    void beforeEnd(Enemy enemy, GameRun run) {
         enemy.vx = 0;
         enemy.vy = 0;
     }
 
-    @Override
-    void recover(Enemy enemy, GameRun run, double seconds) {
+    /** Übergang: Erholung für Muster ohne eigene Klasse. */
+    static void legacyRecover(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         if (enemy.pattern == LUNGE || enemy.pattern == DIVE)
-            flyTo(enemy, enemy.x, GameRun.FLOOR, 220);
-        else idle(enemy, run, seconds);
+            Steering.flyTo(enemy, enemy.x, GameRun.FLOOR, 220);
+        else brain.rest(enemy, run, seconds);
     }
 
-    @Override
-    double recoverTime(Enemy enemy) {
+    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
+    static double legacyRecoverTime(Enemy enemy) {
         return switch (enemy.pattern) {
             case LUNGE -> quick(enemy) ? .7 : 1.6;
             case DIVE -> 1.8;
@@ -344,7 +378,7 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    double cooldown(Enemy enemy) {
+    double cooldownSeconds(Enemy enemy) {
         return COOLDOWN_SECONDS;
     }
 }
