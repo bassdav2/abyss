@@ -71,20 +71,43 @@ final class RoomTransition {
 
     private final Frame frame;
     private final PostProcess post;
+
+    /**
+     * Raumplan des zuletzt gesehenen Raums, verglichen über Identität; {@code null} vor dem ersten.
+     */
     private RoomPlan lastRoom;
 
     /** Restdauer der Schottblende nach einem Raumwechsel in Sekunden. */
     private double fadeIn;
 
+    /**
+     * Legt den Übergang ohne laufende Blende an.
+     *
+     * @param frame Farbebene der Pixelwelt, auf die die Schotthälften gezeichnet werden
+     * @param post Nachbearbeitung, mit dem Renderer geteilt; dient der Blende bei ruhiger
+     *     Darstellung
+     */
     RoomTransition(Frame frame, PostProcess post) {
         this.frame = frame;
         this.post = post;
     }
 
+    /**
+     * Lässt die Schottblende ablaufen; die Restdauer sinkt nie unter 0.
+     *
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     */
     void update(double dt) {
         fadeIn = Math.max(0, fadeIn - dt);
     }
 
+    /**
+     * Prüft, ob ein neuer Raum begonnen hat, und merkt sich ihn. Verglichen wird die Identität des
+     * Raumplans, nicht seine Gleichheit ({@code RoomPlan} ist ein Record).
+     *
+     * @param room Raumplan des laufenden Tauchgangs
+     * @return {@code true} genau beim ersten Aufruf mit einem neuen Raumplan
+     */
     boolean enter(RoomPlan room) {
         if (room != lastRoom) {
             lastRoom = room;
@@ -93,10 +116,16 @@ final class RoomTransition {
         return false;
     }
 
+    /** Startet die Schottblende mit ihrer vollen Dauer von {@value #FADE_SECONDS} Sekunden. */
     void start() {
         fadeIn = FADE_SECONDS;
     }
 
+    /**
+     * Zeichnet die Schottblende, solange sie läuft; danach nichts. Zieht keinen Zufall.
+     *
+     * @param calm ruhige Darstellung ersetzt die Bewegung durch eine Blende
+     */
     void draw(boolean calm) {
         if (fadeIn > 0) bulkhead(Math.min(1, fadeIn / FADE_SECONDS), calm);
     }
