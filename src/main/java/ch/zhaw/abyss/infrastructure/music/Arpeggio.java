@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
+import static ch.zhaw.abyss.infrastructure.music.PitchNames.SEMITONES_PER_OCTAVE;
+
 import ch.zhaw.abyss.infrastructure.music.Notation.Chord;
 import ch.zhaw.abyss.infrastructure.music.Notation.StepMapper;
 
@@ -12,6 +14,9 @@ import ch.zhaw.abyss.infrastructure.music.Notation.StepMapper;
  * <p>Zustandslos.
  */
 final class Arpeggio implements StepMapper {
+    /** Suchbereich für Akkordtöne ab der Lage, in Halbtönen. */
+    private static final int SEARCH_RANGE_SEMITONES = 48;
+
     private final int center;
 
     Arpeggio(int center) {
@@ -22,8 +27,9 @@ final class Arpeggio implements StepMapper {
     public double[] pitches(String token, Chord chord) {
         int index = Integer.parseInt(token);
         int count = 0;
-        for (int p = center; p < center + 48; p++)
-            if (chord.contains(Math.floorMod(p, 12)) && count++ == index) return new double[] {p};
+        for (int p = center; p < center + SEARCH_RANGE_SEMITONES; p++)
+            if (chord.contains(Math.floorMod(p, SEMITONES_PER_OCTAVE)) && count++ == index)
+                return new double[] {p};
         return new double[] {center};
     }
 }
