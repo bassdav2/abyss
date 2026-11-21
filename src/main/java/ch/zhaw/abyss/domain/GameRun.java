@@ -302,6 +302,26 @@ public final class GameRun {
     private void enterRoom(RoomPlan next) {
         room = next;
         nextId = 10;
+        resetRoomState();
+        rewards.reset();
+        rng =
+                new Random(
+                        setup.seed() * 31
+                                + next.depth() * 7919L
+                                + next.branch() * 131L
+                                + cycle * 1_000_003L);
+        resetPlayerForRoom();
+        route.add(next.branch());
+        furnishRoom(next);
+        phase = Phase.RUNNING;
+        checkpoint = snapshot();
+        announceRoom(next);
+        if (next.hostile()) waves.spawnCurrentWave();
+        else clearRoom();
+    }
+
+    /** Setzt Uhren, Listen und Mitarbeiter des Raums zurück; liest dabei nichts und zieht nicht. */
+    private void resetRoomState() {
         roomTime = 0;
         clearTime = 0;
         enemies.clear();
@@ -319,13 +339,13 @@ public final class GameRun {
         beams.clear();
         roomEffects.enterRoom();
         threats.enterRoom();
-        rewards.reset();
-        rng =
-                new Random(
-                        setup.seed() * 31
-                                + next.depth() * 7919L
-                                + next.branch() * 131L
-                                + cycle * 1_000_003L);
+    }
+
+    /**
+     * Stellt die Figur an den Raumeingang und setzt genau diese 24 Werte zurück; alle übrigen
+     * Felder der Figur behalten ihren Stand aus dem vorigen Raum.
+     */
+    private void resetPlayerForRoom() {
         var p = player;
         p.x = 170;
         p.y = FLOOR;
@@ -351,15 +371,20 @@ public final class GameRun {
         p.afterburner = false;
         p.statuses.clear();
         p.barrierCharges = p.stacks(Item.BARRIER);
-        route.add(next.branch());
+    }
+
+    /** Baut Gefahren, Vorratskisten und Raumtechnik aus dem Raumplan, in dieser Reihenfolge. */
+    private void furnishRoom(RoomPlan next) {
         for (var slot : next.hazards()) hazards.add(Hazard.periodic(slot.x(), slot.kind()));
         for (var slot : next.crates()) crates.add(new SupplyCrate(slot.x(), slot.y(), slot.kind()));
         for (var slot : next.fixtures())
             fixtures.add(
                     new Fixture(
                             slot.kind(), slot.x(), slot.direction(), next.sector(), slot.start()));
-        phase = Phase.RUNNING;
-        checkpoint = snapshot();
+    }
+
+    /** Meldet Tür, Raumzustand, Bedrohung und die erste Eskalationsstufe, in dieser Reihenfolge. */
+    private void announceRoom(RoomPlan next) {
         emit(new GameEvent(GameEvent.Type.DOOR, 90, FLOOR, next.depth(), next.title()));
         if (next.condition() != RoomCondition.NONE)
             emit(new GameEvent(GameEvent.Type.CONDITION, 90, FLOOR, 0, next.condition().name()));
@@ -367,8 +392,6 @@ public final class GameRun {
             emit(new GameEvent(GameEvent.Type.THREAT, 90, FLOOR, 0, next.threat().name()));
         if (escalation() == 1 && next.hostile())
             emit(new GameEvent(GameEvent.Type.ESCALATION, 90, FLOOR, 1, "Der Abgrund erwacht"));
-        if (next.hostile()) waves.spawnCurrentWave();
-        else clearRoom();
     }
 
     /** Raum-Sicherung des aktuellen Stands am Raumeingang. */
