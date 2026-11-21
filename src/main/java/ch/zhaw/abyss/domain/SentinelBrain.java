@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Schwer gepanzerter Schottwächter mit weitem Überkopfschlag.
+ * Verhalten des Schottwächters, eines schwer gepanzerten Bodengegners: rückt langsam heran und
+ * schlägt mit einem weiten Überkopfschlag zu.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -38,22 +39,26 @@ final class SentinelBrain extends Brain {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .9;
 
+    /** Rückt bis auf Schlagdistanz an die Figur heran. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
     }
 
+    /** Holt aus, sobald die Figur waagrecht und in der Höhe in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
                 && Math.abs(Steering.dy(enemy, run)) < ATTACK_HEIGHT_GAP;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenvorwarnung vom Wächter aus in Blickrichtung. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -64,16 +69,19 @@ final class SentinelBrain extends Brain {
                 enemy.y);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Prüft jeden Schritt den einmaligen Nahkampftreffer des Überkopfschlags. */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         Strikes.melee(enemy, run, MELEE_REACH, MELEE_HEIGHT, MELEE_DAMAGE);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
