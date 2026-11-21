@@ -3,15 +3,20 @@ package ch.zhaw.abyss.domain;
 import java.util.List;
 
 /**
- * Verbucht Überladung, führt die Auswahl des nächsten offenen Levelaufstiegs und löst sie ein.
+ * Verbucht Überladung, führt die Angebote des nächsten offenen Levelaufstiegs und löst die Auswahl
+ * ein.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link LevelOfferRoller}.
+ * <p>Stufe, Überladung und Zahl der offenen Levelaufstiege stehen weiter in {@link Player}. Nicht
+ * zuständig für das Würfeln der Angebote ({@link LevelOfferRoller}).
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link LevelOfferRoller},
+ * {@link Rewards}.
  */
 final class LevelUps {
-    /** Überladung, die schon die erste Stufe kostet. */
+    /** Überladung, die der Aufstieg aus Stufe 0 kostet. */
     private static final int XP_BASE = 5;
 
-    /** Überladung, um die jede Stufe linear teurer wird. */
+    /** Überladung, um die der Aufstieg je erreichter Stufe linear teurer wird. */
     private static final int XP_PER_LEVEL = 3;
 
     /** Beiwert des überlinearen Anteils der Stufenkosten. */
@@ -29,16 +34,28 @@ final class LevelUps {
     /** Sekunden Unverwundbarkeit, die der Figur nach einer Auswahl mindestens bleiben. */
     private static final int CHOICE_INVULNERABLE_SECONDS = 1;
 
+    /** Tauchgang, dessen Figur, Belohnungsregeln und Ereignisse die Levelaufstiege nutzen. */
     private final GameRun run;
+
+    /** Würfelt die Angebote; liest den Zufallsstrom des Raums erst im Moment des Zugs. */
     private final LevelOfferRoller offerRoller;
+
+    /** Angebote des nächsten offenen Levelaufstiegs; leer ohne offenen Aufstieg. */
     private List<Offer> offers = List.of();
 
+    /**
+     * Legt nur Verweise ab und erzeugt den Würfler.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     LevelUps(GameRun run) {
         this.run = run;
         offerRoller = new LevelOfferRoller(run);
     }
 
     /**
+     * Liefert die Kosten des nächsten Levelaufstiegs.
+     *
      * @param level aktuelle Überladungsstufe
      * @return benötigte Überladung bis zur nächsten Stufe
      */
@@ -51,7 +68,11 @@ final class LevelUps {
     /**
      * Verbucht Überladung aus Energiesplittern und löst Levelaufstiege aus.
      *
-     * @param amount Rohwert der Splitter
+     * <p>Je erreichter Stufe wächst die Zahl der offenen Levelaufstiege und {@link
+     * GameEvent.Type#LEVEL_UP} meldet die neue Stufe. Gab es einen Aufstieg und liegen keine
+     * Angebote vor, werden sie danach einmal gewürfelt (zieht Zufall aus dem Strom des Raums).
+     *
+     * @param amount Rohwert der Splitter, vor dem Zuschlag der Figur auf Überladung
      */
     void gainXp(double amount) {
         var player = run.player;
@@ -73,16 +94,26 @@ final class LevelUps {
         if (leveled && offers.isEmpty()) offers = offerRoller.roll();
     }
 
+    /**
+     * Würfelt die Angebote neu und ersetzt die bisherigen; für die Start-Level der Laufbahn. Zieht
+     * Zufall aus dem Strom des Raums.
+     */
     void rollOffers() {
         offers = offerRoller.roll();
     }
 
+    /**
+     * Stellt die Angebote nach dem Wiederherstellen eines Raumeingangs her: mit offenen
+     * Levelaufstiegen neu gewürfelt (zieht Zufall aus dem Strom des betretenen Raums), sonst leer.
+     */
     void restoreOffers() {
         var player = run.player;
         offers = player.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
     }
 
     /**
+     * Liefert die Angebote, aus denen {@link #choose} eines einlöst.
+     *
      * @return Auswahl des nächsten offenen Levelaufstiegs, leer ohne offene Aufstiege
      */
     List<Offer> offers() {
@@ -93,14 +124,21 @@ final class LevelUps {
      * Wählt die Belohnung eines Levelaufstiegs. Die Figur ist danach kurz unverwundbar, weil die
      * Auswahl mitten im Kampf erscheinen kann.
      *
+     * <p>Folge: Belohnung verbuchen, offenen Levelaufstieg verbrauchen, Unverwundbarkeit auf
+     * mindestens {@value #CHOICE_INVULNERABLE_SECONDS} Sekunde verlängern, Angebote des nächsten
+     * offenen Aufstiegs würfeln (zieht Zufall), neu vervollständigte Synergien melden. Eine Heilung
+     * verbraucht den Aufstieg auch dann, wenn sie nichts heilt.
+     *
      * @param offer eine der {@link #offers()}
-     * @return {@code true}, wenn die Belohnung verbucht wurde
+     * @return {@code true}, wenn die Belohnung verbucht wurde; {@code false} ohne offenen Aufstieg,
+     *     bei fremdem Angebot oder wenn die Belohnung abgelehnt wurde
      */
     boolean choose(Offer offer) {
         var player = run.player;
         if (player.pendingLevelUps <= 0 || !offers.contains(offer)) return false;
         if (!run.rewards.grant(offer) && offer.type() != Offer.Type.HEAL) return false;
         player.pendingLevelUps--;
+        // Bitgenau (V30): verlängern, nicht setzen.
         player.invulnerableTime = Math.max(player.invulnerableTime, CHOICE_INVULNERABLE_SECONDS);
         offers = player.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
         run.announceResonances();
