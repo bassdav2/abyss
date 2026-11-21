@@ -17,6 +17,8 @@ public final class IconArt {
     /** Kantenlänge eines Symbols. */
     public static final int SIZE = 16;
 
+    private static final SpriteSpec SPEC = new SpriteSpec(SIZE, SIZE, SIZE / 2, SIZE / 2);
+
     private static final Map<Item, Sprite> ITEMS = new EnumMap<>(Item.class);
     private static final Map<Weapon, Sprite> WEAPONS = new EnumMap<>(Weapon.class);
     private static final Map<ActiveModule, Sprite> MODULES = new EnumMap<>(ActiveModule.class);
@@ -72,17 +74,12 @@ public final class IconArt {
         };
     }
 
-    private static Sprite finish(Painter p) {
-        p.outline(Pal.OUTLINE);
-        return p.sprite(SIZE / 2, SIZE / 2);
-    }
-
     private static int[] r(int c) {
         return Pal.ramp(c);
     }
 
     private static Sprite paintItem(Item item) {
-        var p = new Painter(SIZE, SIZE);
+        var p = SPEC.canvas();
         switch (item) {
             case SERVO -> {
                 gear(p, 8, 8, 5.5, r(Pal.RUST_4));
@@ -397,7 +394,7 @@ public final class IconArt {
             }
             default -> evolution(p, item);
         }
-        return finish(p);
+        return SPEC.finish(p);
     }
 
     /** Entfesselungen: ein schillernder Ring um ein eigenes Emblem. */
@@ -495,7 +492,7 @@ public final class IconArt {
     }
 
     private static Sprite paintWeapon(Weapon weapon) {
-        var p = new Painter(SIZE, SIZE);
+        var p = SPEC.canvas();
         switch (weapon) {
             case WRENCH -> {
                 p.thick(3, 13, 10, 6, 2, Pal.STEEL_4);
@@ -559,11 +556,11 @@ public final class IconArt {
                 p.px(12, 9, Pal.TEAL_5);
             }
         }
-        return finish(p);
+        return SPEC.finish(p);
     }
 
     private static Sprite paintModule(ActiveModule module) {
-        var p = new Painter(SIZE, SIZE);
+        var p = SPEC.canvas();
         switch (module) {
             case PULSE -> {
                 p.ellipse(8, 8, 6.5, 6.5, Pal.TEAL_2);
@@ -615,11 +612,11 @@ public final class IconArt {
                 p.light(8, 8, Pal.RUST_7);
             }
         }
-        return finish(p);
+        return SPEC.finish(p);
     }
 
     private static Sprite paintMisc(String name) {
-        var p = new Painter(SIZE, SIZE);
+        var p = SPEC.canvas();
         switch (name) {
             case "scrap" -> {
                 gear(p, 8, 8, 5, r(Pal.RUST_4));
@@ -695,7 +692,7 @@ public final class IconArt {
             }
             default -> p.rect(4, 4, 8, 8, Pal.STEEL_4);
         }
-        return finish(p);
+        return SPEC.finish(p);
     }
 
     private static void gear(Painter p, double cx, double cy, double radius, int[] ramp) {

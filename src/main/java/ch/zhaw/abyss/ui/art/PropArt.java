@@ -12,6 +12,13 @@ import java.util.Map;
  */
 public final class PropArt {
     private static final Map<String, Sprite> CACHE = new HashMap<>();
+    private static final SpriteSpec CRATE = new SpriteSpec(20, 22, 10, 20);
+    private static final SpriteSpec POD = new SpriteSpec(30, 30, 15, 28);
+    private static final SpriteSpec MERCHANT = new SpriteSpec(40, 50, 20, 48);
+    private static final SpriteSpec SHRINE = new SpriteSpec(44, 56, 22, 54);
+    private static final SpriteSpec BENCH = new SpriteSpec(54, 50, 27, 48);
+    private static final SpriteSpec DOOR = new SpriteSpec(30, 72, 15, 71);
+    private static final SpriteSpec SMALL = new SpriteSpec(20, 12, 10, 6);
 
     private PropArt() {}
 
@@ -86,7 +93,7 @@ public final class PropArt {
     }
 
     private static Sprite paintCrate(SupplyCrate.Kind kind) {
-        var p = new Painter(20, 22);
+        var p = CRATE.canvas();
         if (kind == SupplyCrate.Kind.EXPLOSIVE) {
             int[] c = {Pal.RED_1, Pal.RED_2, Pal.RED_3};
             p.rect(4, 3, 12, 17, c[1]);
@@ -113,12 +120,11 @@ public final class PropArt {
             p.light(6, 8, color);
             p.px(3, 6, Pal.RUST_4);
         }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(10, 20);
+        return CRATE.finish(p);
     }
 
     private static Sprite paintPod(boolean open, int frame) {
-        var p = new Painter(30, 30);
+        var p = POD.canvas();
         p.box(3, 22, 24, 6, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
         p.rect(6, 27, 18, 1, Pal.STEEL_0);
         if (open) {
@@ -134,12 +140,11 @@ public final class PropArt {
             for (int x = 7; x < 24; x += 4)
                 p.light(x, 18, frame % 4 == (x / 4) % 4 ? Pal.RUST_6 : Pal.RUST_3);
         }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(15, 28);
+        return POD.finish(p);
     }
 
     private static Sprite paintMerchant(int frame) {
-        var p = new Painter(40, 50);
+        var p = MERCHANT.canvas();
         int bob = frame >= 2 ? 1 : 0;
         // Kapuzenmantel
         p.poly(new double[] {12, 26, 30, 8}, new double[] {18 + bob, 18 + bob, 48, 48}, 0xFF3A2A40);
@@ -162,12 +167,11 @@ public final class PropArt {
         int flame = frame % 2 == 0 ? 0xFFFFD27A : 0xFFFFB050;
         p.lightRect(30, 12, 4, 3, flame);
         p.light(26, 26 + bob, Pal.STEEL_5);
-        p.outline(Pal.OUTLINE);
-        return p.sprite(20, 48);
+        return MERCHANT.finish(p);
     }
 
     private static Sprite paintShrine(int frame, boolean spent) {
-        var p = new Painter(44, 56);
+        var p = SHRINE.canvas();
         p.box(8, 44, 28, 10, new int[] {0xFF1C1420, 0xFF2A1E2E, 0xFF3C2C40});
         p.box(12, 30, 20, 14, new int[] {0xFF1C1420, 0xFF2A1E2E, 0xFF3C2C40});
         p.rect(14, 33, 16, 1, Pal.VIOLET_2);
@@ -193,12 +197,11 @@ public final class PropArt {
             p.rect(22 + s * 17 - 1, 28, 3, 26, 0xFF2A1E2E);
             p.light(22 + s * 17, 26, frame % 2 == 0 ? 0xFFFFD27A : Pal.RUST_6);
         }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(22, 54);
+        return SHRINE.finish(p);
     }
 
     private static Sprite paintBench(int frame) {
-        var p = new Painter(54, 50);
+        var p = BENCH.canvas();
         p.box(4, 30, 46, 5, new int[] {Pal.RUST_1, Pal.RUST_2, Pal.RUST_4});
         p.rect(6, 35, 4, 13, Pal.STEEL_2);
         p.rect(44, 35, 4, 13, Pal.STEEL_2);
@@ -218,12 +221,11 @@ public final class PropArt {
             p.light(24, 22, 0xFFBFE8FF);
             p.light(27, 22, 0xFFBFE8FF);
         }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(27, 48);
+        return BENCH.finish(p);
     }
 
     private static Sprite paintDoor(int open) {
-        var p = new Painter(30, 72);
+        var p = DOOR.canvas();
         int lift = open * 14;
         p.box(0, 0, 30, 6, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
         p.rect(0, 6, 4, 66, Pal.STEEL_2);
@@ -244,12 +246,11 @@ public final class PropArt {
         int light = open == 0 ? Pal.RED_4 : Pal.GREEN_4;
         p.light(14, 2, light);
         p.light(15, 2, light);
-        p.outline(Pal.OUTLINE);
-        return p.sprite(15, 71);
+        return DOOR.finish(p);
     }
 
     private static Sprite paintSmall(String name) {
-        var p = new Painter(20, 12);
+        var p = SMALL.canvas();
         switch (name) {
             case "scrap0", "scrap1" -> {
                 boolean turn = name.endsWith("1");
@@ -329,7 +330,6 @@ public final class PropArt {
             }
             default -> p.rect(8, 4, 4, 4, Pal.WHITE);
         }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(10, 6);
+        return SMALL.finish(p);
     }
 }
