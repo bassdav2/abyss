@@ -13,6 +13,27 @@ import java.util.List;
  * Factory) {@link #create}.
  */
 public class Enemy extends Actor {
+    /** Lebensfaktor eines Elitegegners ({@value}; 1 = unverändert). */
+    private static final double ELITE_HEALTH_FACTOR = 1.7;
+
+    /** Schild der Elite-Eigenschaft «Schildgenerator» als Anteil des höchsten Lebens ({@value}). */
+    private static final double SHIELD_HEALTH_SHARE = .35;
+
+    /** Anteil des Rückstosses, der bei einem Elitegegner ankommt ({@value}; 1 = unverändert). */
+    private static final double ELITE_KNOCKBACK_FACTOR = .5;
+
+    /** Anteil eines Sogs, der bei einem Elitegegner ankommt ({@value}; 1 = unverändert). */
+    private static final double ELITE_PULL_FACTOR = .6;
+
+    /** Anteil des höchsten Lebens, den ein Torpedotreffer kostet ({@value}). */
+    private static final double TORPEDO_HEALTH_SHARE = .5;
+
+    /** Splitterwert eines Schwarmgegners und jedes herbeigerufenen Gegners ({@value}). */
+    private static final int SWARM_SHARD_REWARD = 1;
+
+    /** Zuschlag auf den Splitterwert eines Elitegegners ({@value}). */
+    private static final int ELITE_SHARD_BONUS = 8;
+
     /** Zustände der Kampf-Zustandsmaschine. */
     public enum State {
         SPAWNING,
@@ -76,7 +97,7 @@ public class Enemy extends Actor {
                 y,
                 kind.width,
                 kind.height,
-                kind.health * strength * (affix.elite() ? 1.7 : 1));
+                kind.health * strength * (affix.elite() ? ELITE_HEALTH_FACTOR : 1));
         this.kind = kind;
         this.affix = affix;
         this.behavior = EnemyBehaviors.of(kind);
@@ -84,7 +105,7 @@ public class Enemy extends Actor {
         this.facing = -1;
         this.stateTime = kind.spawnSeconds();
         this.homeX = x;
-        if (affix == Affix.SHIELDED) eliteShield = maxHealth * .35;
+        if (affix == Affix.SHIELDED) eliteShield = maxHealth * SHIELD_HEALTH_SHARE;
     }
 
     /**
@@ -150,14 +171,14 @@ public class Enemy extends Actor {
      * @return Anteil des Rückstosses, der beim Gegner ankommt
      */
     double knockbackFactor() {
-        return affix.elite() ? .5 : 1;
+        return affix.elite() ? ELITE_KNOCKBACK_FACTOR : 1;
     }
 
     /**
      * @return Anteil eines Sogs, der beim Gegner ankommt
      */
     double pullFactor() {
-        return affix.elite() ? .6 : 1;
+        return affix.elite() ? ELITE_PULL_FACTOR : 1;
     }
 
     /**
@@ -184,7 +205,7 @@ public class Enemy extends Actor {
      * @return Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet
      */
     double torpedoShare() {
-        return .5;
+        return TORPEDO_HEALTH_SHARE;
     }
 
     /**
@@ -209,8 +230,8 @@ public class Enemy extends Actor {
      * @return Wert der Splitter, die der Gegner beim Ende fallen lässt
      */
     double shardReward() {
-        if (kind.swarm() || parentId != 0) return 1;
-        return 1 + kind.threat() + (affix.elite() ? 8 : 0);
+        if (kind.swarm() || parentId != 0) return SWARM_SHARD_REWARD;
+        return 1 + kind.threat() + (affix.elite() ? ELITE_SHARD_BONUS : 0);
     }
 
     /**
