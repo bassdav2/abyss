@@ -3,9 +3,21 @@ package ch.zhaw.abyss.domain;
 /**
  * Raumgefahr mit Vorwarnung. Dauerhafte Gefahren pulsieren periodisch; temporäre Gefahren wie
  * Feuer, Säure oder ein Sperrfeuer-Einschlag verschwinden nach ihrer Lebenszeit.
+ *
+ * <p>Nicht zuständig für Treffer und Entfernen; das macht {@link GameRun}. Kein {@code equals}:
+ * Gefahren sind Identitätsobjekte.
+ *
+ * <p>Muster: Datentabelle (Art mit Schaden, Höhe und Rhythmus als Spalten), Simple Factory
+ * (benannte Fabriken), Mitspieler {@link HazardRhythm}.
  */
 public final class Hazard {
-    /** Gefahrenarten. */
+    /**
+     * Gefahrenarten. Namen und Reihenfolge nie ändern.
+     *
+     * <p>Datentabelle: Spalten sind Schaden pro Treffer vor Skalierung, Höhe der Trefferzone über
+     * dem Boden in Welteinheiten und Rhythmus. Dampf und Strom pulsieren, Feuer und Säure liegen,
+     * das Sperrfeuer schlägt ein. Feuer wird in der Produktion nie erzeugt und bleibt.
+     */
     public enum Kind {
         STEAM(6, 150, HazardRhythm.PULSING),
         ELECTRIC(6, 34, HazardRhythm.PULSING),
@@ -13,10 +25,20 @@ public final class Hazard {
         ACID(4, 34, HazardRhythm.LINGERING),
         BARRAGE(16, GameRun.FLOOR, HazardRhythm.IMPACT);
 
+        /** Schaden pro Treffer vor Skalierung. */
         private final double damage;
+
+        /** Höhe der Trefferzone über dem Boden in Welteinheiten. */
         private final double height;
+
+        /** Warn- und Wirkfenster der Art. */
         private final HazardRhythm rhythm;
 
+        /**
+         * @param damage Schaden pro Treffer vor Skalierung
+         * @param height Höhe der Trefferzone über dem Boden in Welteinheiten
+         * @param rhythm Warn- und Wirkfenster
+         */
         Kind(double damage, double height, HazardRhythm rhythm) {
             this.damage = damage;
             this.height = height;
@@ -54,16 +76,25 @@ public final class Hazard {
     /** Startzeit einer liegenden Gefahr ohne Verzögerung in Sekunden. */
     private static final int NO_DELAY_START_SECONDS = 0;
 
-    private final double x, width;
+    /** Horizontale Mitte in Welteinheiten. */
+    private final double x;
+
+    /** Breite in Welteinheiten. */
+    private final double width;
+
     private final Kind kind;
+
+    /** Verstrichene Zeit seit dem Start in Sekunden, negativ während der Verzögerung. */
     private double time;
+
+    /** Verbleibende Lebenszeit in Sekunden, {@link Double#POSITIVE_INFINITY} für dauerhafte. */
     private double life;
 
     /**
-     * @param x horizontale Mitte
-     * @param width Breite
+     * @param x horizontale Mitte in Welteinheiten
+     * @param width Breite in Welteinheiten
      * @param kind Art
-     * @param start Startzeit; negative Werte verzögern den ersten Zyklus
+     * @param start Startzeit in Sekunden; negative Werte verzögern den ersten Zyklus
      * @param life Lebenszeit in Sekunden, {@link Double#POSITIVE_INFINITY} für dauerhafte Gefahren
      */
     Hazard(double x, double width, Kind kind, double start, double life) {
@@ -75,9 +106,9 @@ public final class Hazard {
     }
 
     /**
-     * Erzeugt eine dauerhafte, periodische Gefahr.
+     * Erzeugt eine dauerhafte, periodische Gefahr mit fester Breite und drei Sekunden Verzögerung.
      *
-     * @param x horizontale Mitte
+     * @param x horizontale Mitte in Welteinheiten
      * @param kind Dampf oder Strom
      * @return Gefahr
      */
@@ -93,7 +124,7 @@ public final class Hazard {
      * <p>Ohne Aufrufer; Angebot an die Besitzer der äusseren Konstruktoraufrufe mit {@link
      * Kind#BARRAGE}.
      *
-     * @param x horizontale Mitte
+     * @param x horizontale Mitte in Welteinheiten
      * @param width Breite in Welteinheiten
      * @param delay Verzögerung bis zum Einschlag in Sekunden, grösser als 0 (die Startzeit ist ihr
      *     Negativ)
@@ -110,7 +141,7 @@ public final class Hazard {
      * <p>Ohne Aufrufer; Angebot an die Besitzer der äusseren Konstruktoraufrufe mit {@link
      * Kind#ACID}.
      *
-     * @param x horizontale Mitte
+     * @param x horizontale Mitte in Welteinheiten
      * @param width Breite in Welteinheiten
      * @param kind Feuer oder Säure
      * @param life Lebenszeit in Sekunden
@@ -120,20 +151,25 @@ public final class Hazard {
         return new Hazard(x, width, kind, NO_DELAY_START_SECONDS, life);
     }
 
+    /**
+     * Schreitet die Zeit fort und zählt die Lebenszeit herunter, ohne Kappung.
+     *
+     * @param dt Schrittweite in Sekunden
+     */
     void update(double dt) {
         time += dt;
         life -= dt;
     }
 
     /**
-     * @return horizontale Mitte
+     * @return horizontale Mitte in Welteinheiten
      */
     public double x() {
         return x;
     }
 
     /**
-     * @return Breite
+     * @return Breite in Welteinheiten
      */
     public double width() {
         return width;
@@ -147,7 +183,7 @@ public final class Hazard {
     }
 
     /**
-     * @return {@code true}, wenn die Gefahr entfernt werden kann
+     * @return {@code true}, wenn die Lebenszeit abgelaufen ist und die Gefahr entfernt werden kann
      */
     boolean expired() {
         return life <= 0;
@@ -168,7 +204,10 @@ public final class Hazard {
     }
 
     /**
-     * @return Zeit im aktuellen Zyklus
+     * Ohne Aufrufer in der Produktion; bleibt als öffentliche Abfrage.
+     *
+     * @return Zeit im aktuellen Zyklus in Sekunden, für nicht pulsierende Gefahren die verstrichene
+     *     Zeit seit dem Start
      */
     public double phase() {
         return kind.rhythm().phase(this);
@@ -182,7 +221,8 @@ public final class Hazard {
     }
 
     /**
-     * @return verbleibende Lebenszeit
+     * @return verbleibende Lebenszeit in Sekunden, genau {@link Double#POSITIVE_INFINITY} für
+     *     dauerhafte Gefahren (darauf prüft das Sichern des Raums)
      */
     public double life() {
         return life;
@@ -196,7 +236,7 @@ public final class Hazard {
     }
 
     /**
-     * @return Trefferzone
+     * @return Trefferzone in Welteinheiten, vom Boden bis zur Höhe der Art
      */
     public Bounds bounds() {
         double h = kind.height();
