@@ -78,11 +78,13 @@ final class EmpressSunDance implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.5;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Fliegt über die Raummitte auf Tanzhöhe und zeigt die Strahlen als stehende Vorschau. */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         double center = run.layout().width() / 2;
@@ -91,11 +93,13 @@ final class EmpressSunDance implements BossAttack {
         sunBeams(enemy, run, 0, false);
     }
 
+    /** Angriffsdauer in Sekunden; länger in der letzten Phase. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_STRIKE_SECONDS : STRIKE_SECONDS;
     }
 
+    /** Gleitet aus und dreht die Strahlen mit der Uhr des Angriffs weiter. */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -105,8 +109,17 @@ final class EmpressSunDance implements BossAttack {
     }
 
     /**
-     * Sonnentanz: Strahlen drehen sich um die Kaiserin. Unter ihr sind die Lücken am langsamsten;
-     * wer mit der Drehung läuft, bleibt heil.
+     * Legt die Strahlen für diesen Schritt neu an (der Tauchgang leert sie jeden Schritt) und
+     * prüft, ob ein scharfer Strahl die Figur trifft. Die Strahlen stehen gleichmässig verteilt um
+     * die Kaiserin; ihre Drehung folgt der Drehrichtung in {@code aux} und wird mit der Zeit
+     * schneller. Als Vorschau und in der Scharfzeit zu Beginn des Angriffs stehen sie still und
+     * schaden nicht. Jeder scharfe Strahl, der einen der drei Trefferkreise der Figur berührt,
+     * trifft für sich.
+     *
+     * @param enemy die Kaiserin
+     * @param run laufender Tauchgang
+     * @param time Uhr des Angriffs in Sekunden; 0 für die Vorschau
+     * @param live {@code false} für die Vorschau im Ausholen, {@code true} im Angriff
      */
     private static void sunBeams(Enemy enemy, GameRun run, double time, boolean live) {
         int count = BEAM_COUNT + enemy.phase;
@@ -143,6 +156,7 @@ final class EmpressSunDance implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
