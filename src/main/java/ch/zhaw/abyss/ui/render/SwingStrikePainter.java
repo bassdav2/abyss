@@ -40,11 +40,22 @@ final class SwingStrikePainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     SwingStrikePainter(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;
     }
 
+    /**
+     * Zeichnet drei Stosslinien in Blickrichtung, die mittlere voll lang, mit weisser Spitze.
+     *
+     * @param stroke Lage, Fortschritt und Farbe der Spur
+     */
     void drawThrust(Stroke stroke) {
         int cx = stroke.cx(), cy = stroke.cy(), dir = stroke.dir(), color = stroke.color();
         double reach = stroke.reach(), progress = stroke.progress();
@@ -60,6 +71,11 @@ final class SwingStrikePainter {
         }
     }
 
+    /**
+     * Zeichnet den wachsenden Ring des Faustschlags vor der Figur.
+     *
+     * @param stroke Lage, Fortschritt und Farbe der Spur
+     */
     void drawPunch(Stroke stroke) {
         int cx = stroke.cx(), cy = stroke.cy(), dir = stroke.dir(), color = stroke.color();
         double reach = stroke.reach(), progress = stroke.progress();
@@ -68,6 +84,12 @@ final class SwingStrikePainter {
         emissive.glow(fx0, cy - 1, 6, color, PUNCH_GLOW_INTENSITY);
     }
 
+    /**
+     * Zeichnet zwei Säulen aus Punkten neben der Figur, solange sie zum Bodenschlag fällt.
+     *
+     * @param p Spielfigur
+     * @param stroke Lage, Fortschritt und Farbe der Spur
+     */
     void drawSlam(Player p, Stroke stroke) {
         int cx = stroke.cx(), cy = stroke.cy(), color = stroke.color();
         if (p.slamming()) {
