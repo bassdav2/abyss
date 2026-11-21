@@ -9,6 +9,27 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
  */
 final class WardenFeint implements BossAttack {
+    /** Längste Angriffsdauer in Sekunden; an der Wand endet der Rücksturm früher ({@value}). */
+    private static final double STRIKE_SECONDS = 3.4;
+
+    /** Dauer des ersten Ansturms in Sekunden, nach der er bremst ({@value}). */
+    private static final double ADVANCE_SECONDS = .55;
+
+    /** Dauer des Stillstands in Sekunden, nach der er sich umdreht ({@value}). */
+    private static final double BRAKE_SECONDS = .3;
+
+    /** Tempo des Rücksturms in Welteinheiten je Sekunde ({@value}). */
+    private static final int RETURN_SPEED = 880;
+
+    /** Schaden des Rücksturms vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int RETURN_DAMAGE = 22;
+
+    /** Radius im Ereignis des Aufpralls an der Wand in Welteinheiten ({@value}). */
+    private static final int WALL_IMPACT_RADIUS = 140;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 2.4;
+
     @Override
     public double windupSeconds(Enemy enemy) {
         return WardenBrain.chargeWindupSeconds(enemy);
@@ -21,33 +42,41 @@ final class WardenFeint implements BossAttack {
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return 3.4;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        if (enemy.step == 0) {
-            enemy.vx = enemy.facing * 640;
-            Strikes.melee(enemy, run, 90, 150, 20);
-            if (enemy.clock > .55 || Steering.atWall(enemy, run)) {
-                enemy.step = 3;
+        if (enemy.step == WardenBrain.UNMARKED) {
+            enemy.vx = enemy.facing * WardenBrain.CHARGE_SPEED;
+            Strikes.melee(
+                    enemy,
+                    run,
+                    WardenBrain.CHARGE_REACH,
+                    WardenBrain.CHARGE_HEIGHT,
+                    WardenBrain.CHARGE_DAMAGE);
+            if (enemy.clock > ADVANCE_SECONDS || Steering.atWall(enemy, run)) {
+                enemy.step = WardenBrain.FEINT_BRAKING;
                 enemy.clock = 0;
                 enemy.vx = 0;
                 run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, enemy.x, enemy.y - enemy.height));
             }
-        } else if (enemy.step == 3) {
+        } else if (enemy.step == WardenBrain.FEINT_BRAKING) {
             enemy.vx = 0;
-            if (enemy.clock > .3) {
+            if (enemy.clock > BRAKE_SECONDS) {
                 Steering.face(enemy, run);
-                enemy.step = 4;
+                enemy.step = WardenBrain.FEINT_RETURNING;
                 enemy.strikeHit = false;
             }
         } else {
-            enemy.vx = enemy.facing * 880;
-            Strikes.melee(enemy, run, 90, 150, 22);
+            enemy.vx = enemy.facing * RETURN_SPEED;
+            Strikes.melee(
+                    enemy, run, WardenBrain.CHARGE_REACH, WardenBrain.CHARGE_HEIGHT, RETURN_DAMAGE);
             if (Steering.atWall(enemy, run)) {
-                run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 140, ""));
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.SLAM, enemy.x, enemy.y, WALL_IMPACT_RADIUS, ""));
                 enemy.stateTime = 0;
             }
         }
@@ -55,6 +84,6 @@ final class WardenFeint implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 2.4;
+        return RECOVER_SECONDS;
     }
 }
