@@ -13,6 +13,8 @@ import java.util.Random;
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Anlagenmitte auf der Bodenlinie.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Kontext {@link FixturePainters}.
  */
 final class VentPainter implements FixturePainter {
@@ -70,6 +72,12 @@ final class VentPainter implements FixturePainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     VentPainter(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;

@@ -9,6 +9,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Anlagenmitte auf der Bodenlinie.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Kontext {@link FixturePainters}.
  */
 final class ConveyorPainter implements FixturePainter {
@@ -54,6 +56,12 @@ final class ConveyorPainter implements FixturePainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     ConveyorPainter(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;

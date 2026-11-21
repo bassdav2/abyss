@@ -12,6 +12,8 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Anlagenmitte auf der Bodenlinie.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Kontext {@link FixturePainters}.
  */
 final class ConsolePainter implements FixturePainter {
@@ -66,6 +68,12 @@ final class ConsolePainter implements FixturePainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     ConsolePainter(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;
@@ -118,6 +126,12 @@ final class ConsolePainter implements FixturePainter {
                 m.active() ? LIGHT_ACTIVE_INTENSITY : LIGHT_IDLE_INTENSITY);
     }
 
+    /**
+     * Farbe von Lampe und Licht je Sektion des Notschalters; ab Sektion 3 rot.
+     *
+     * @param m Notschalter
+     * @return Farbe als ARGB
+     */
     private static int consoleColor(Fixture m) {
         return switch (m.sector()) {
             case 0 -> Pal.RUST_6;

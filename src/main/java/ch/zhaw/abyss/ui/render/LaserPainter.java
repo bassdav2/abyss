@@ -15,6 +15,8 @@ import java.util.Random;
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Anlagenmitte; Emitter unter der Decke und
  * auf der Bodenlinie.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Kontext {@link FixturePainters}.
  */
 final class LaserPainter implements FixturePainter {
@@ -81,6 +83,12 @@ final class LaserPainter implements FixturePainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     LaserPainter(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;
