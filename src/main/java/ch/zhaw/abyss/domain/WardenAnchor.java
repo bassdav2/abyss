@@ -2,7 +2,11 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Ankerwurf des Schottmeisters: Er schleudert einen Anker an der Kette auf die Stelle, an der die
- * Figur beim Ausholen stand. Trifft der Anker, folgt als nächster Angriff ein schneller Stampfer.
+ * Figur beim Ausholen stand. Trifft der Anker, zieht er die Figur heran, und als nächster Angriff
+ * folgt ein schneller Stampfer.
+ *
+ * <p>Nicht zuständig für den Treffer: Zug und Schrittmarke {@link WardenBrain#HOOKED} setzt {@link
+ * Ballistics}, sobald der Anker die Figur erreicht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *
@@ -36,11 +40,13 @@ final class WardenAnchor implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .8;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündungshöhe zum gemerkten Ziel. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -51,11 +57,16 @@ final class WardenAnchor implements BossAttack {
                 enemy.targetY);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Wirft den Anker von der Mündung auf das gemerkte Ziel (eine Kennung), kennzeichnet ihn als
+     * Haken dieses Schottmeisters und meldet danach {@code HARPOON}.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         double y = enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE;
@@ -76,6 +87,7 @@ final class WardenAnchor implements BossAttack {
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, enemy.x, y));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
