@@ -71,9 +71,6 @@ final class BroodBrain extends BossBrain {
         {DIVE, SCHOOL, WHIRL, SPORES, INK, LUNGE, LUNGE, DIVE, EGGS}
     };
 
-    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
-    private static final BossAttack LEGACY = new BroodLegacyAttack();
-
     /** Angriffsmuster der Brutmutter, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new BroodLunge(),
@@ -82,9 +79,9 @@ final class BroodBrain extends BossBrain {
         new BroodDive(),
         new BroodEggs(),
         new BroodInk(),
-        LEGACY, // WHIRL
-        LEGACY, // SPORES
-        LEGACY // SCHOOL
+        new BroodWhirl(),
+        new BroodSpores(),
+        new BroodSchool()
     };
 
     @Override
@@ -127,91 +124,33 @@ final class BroodBrain extends BossBrain {
         enemy.pattern = cycle[enemy.attacks % cycle.length];
     }
 
-    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
-    static void legacyChosen(Enemy enemy, GameRun run) {
-        if (enemy.pattern == SCHOOL) school(enemy, run);
+    @Override
+    void beforeBegin(Enemy enemy, GameRun run) {
+        enemy.clock = 0;
     }
 
-    /**
-     * Fischzug: Reihen leuchtender Fische schiessen auf drei Höhen durch die Arena. Eine Höhe
-     * bleibt frei; die nächste Reihe kommt von der anderen Seite mit einer anderen Lücke.
-     */
-    private static void school(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
-        double[] heights = {GameRun.FLOOR - 40, GameRun.FLOOR - 190, GameRun.FLOOR - 340};
-        int first = run.rng.nextInt(3);
-        int second = (first + 1 + run.rng.nextInt(2)) % 3;
-        for (int round = 0; round < 2; round++) {
-            boolean fromLeft = (round == 0) == (run.player.x > width / 2);
-            int gap = round == 0 ? first : second;
-            for (int row = 0; row < 3; row++) {
-                if (row == gap) continue;
-                for (int k = 0; k < 3; k++)
-                    run.lance(
-                            new Lance(
-                                    fromLeft ? -40 - k * 70 : width + 40 + k * 70,
-                                    heights[row] + (k - 1) * 22,
-                                    fromLeft ? 0 : Math.PI,
-                                    1150,
-                                    12 * run.enemyDamage(),
-                                    1.1 + round * 1.1,
-                                    Lance.Style.FISH,
-                                    .5));
-            }
-        }
+    @Override
+    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
+        double before = enemy.clock;
+        enemy.clock += seconds;
+        return before;
     }
 
-    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
-    static double legacyWindupTime(Enemy enemy) {
-        return switch (enemy.pattern) {
-            case WHIRL -> .7;
-            case SPORES -> .8;
-            case SCHOOL -> .6;
-            default -> 1.1;
-        };
+    @Override
+    void beforeEnd(Enemy enemy, GameRun run) {
+        enemy.vx = 0;
+        enemy.vy = 0;
     }
 
-    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
-    static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
-        return switch (enemy.pattern) {
-            case WHIRL -> new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), 260, 0);
-            default -> null;
-        };
+    @Override
+    double cooldownSeconds(Enemy enemy) {
+        return COOLDOWN_SECONDS;
     }
 
     /** Zielstrahl von der Körpermitte zum Ziel, das beim Ausholen gemerkt wurde. */
     static Telegraph aimTelegraph(Enemy enemy) {
         return new Telegraph(
                 Telegraph.Shape.AIM, enemy.x, enemy.centerY(), enemy.targetX, enemy.targetY);
-    }
-
-    /** Übergang: Ausholen für Muster ohne eigene Klasse. */
-    static void legacyWindup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        brain.idle(enemy, run, seconds);
-    }
-
-    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
-    static double legacyStrikeTime(Enemy enemy) {
-        return switch (enemy.pattern) {
-            case WHIRL -> 2.4;
-            case SPORES -> 1.4;
-            default -> .25;
-        };
-    }
-
-    @Override
-    void beforeBegin(Enemy enemy, GameRun run) {
-        enemy.clock = 0;
-    }
-
-    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
-    static void legacyStrikeStart(Enemy enemy, GameRun run) {
-        switch (enemy.pattern) {
-            case WHIRL -> run.pull(enemy.x, 210, legacyStrikeTime(enemy));
-            case SPORES -> {}
-            case SCHOOL -> {}
-            default -> {}
-        }
     }
 
     /** Säurefontäne: Klumpen im Bogen, in späteren Phasen eine zweite, weitere Salve. */
@@ -237,87 +176,13 @@ final class BroodBrain extends BossBrain {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
-    @Override
-    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
-        double before = enemy.clock;
-        enemy.clock += seconds;
-        return before;
-    }
-
-    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
-    static void legacyStrike(Enemy enemy, GameRun run, double seconds, double before) {
-        switch (enemy.pattern) {
-            case WHIRL -> {
-                // Sog mit Säureregen: wer sich nicht dagegenstemmt, landet im Maul.
-                if (Math.floor(before / .55) != Math.floor(enemy.clock / .55)) {
-                    enemy.targetX = run.player.x;
-                    spit(enemy, run, 1);
-                }
-                if (Math.abs(Steering.dx(enemy, run)) < 80
-                        && Math.abs(run.player.centerY() - enemy.centerY()) < 140)
-                    Strikes.contact(enemy, run, 22);
-            }
-            case SPORES -> {
-                if (Math.floor(before / .45) != Math.floor(enemy.clock / .45)) spores(enemy, run);
-            }
-            default -> {}
-        }
-    }
-
-    /** Leuchtsporen: Ringe aus Prismageschossen aus dem Köder, jeder Ring etwas verdreht. */
-    private static void spores(Enemy enemy, GameRun run) {
-        int count = 14;
-        double offset = enemy.clock * 1.7 + enemy.attacks;
-        double lureX = enemy.x + enemy.facing * 60, lureY = enemy.y - enemy.height - 10;
-        for (int k = 0; k < count; k++) {
-            if (k % 7 == 3) continue;
-            double angle = offset + k * Math.PI * 2 / count;
-            var spore =
-                    run.shoot(
-                            Projectile.Kind.PRISM,
-                            false,
-                            lureX,
-                            lureY,
-                            Math.cos(angle) * 210,
-                            Math.sin(angle) * 210,
-                            8 * run.enemyDamage(),
-                            8,
-                            5);
-            spore.hue = .45 + .15 * Math.sin(angle);
-        }
-    }
-
     /** Prüft, ob die Brutmutter den Boden erreicht hat. */
     static boolean touchesFloor(Enemy enemy) {
         return enemy.y >= GameRun.FLOOR - 1;
     }
 
-    @Override
-    void beforeEnd(Enemy enemy, GameRun run) {
-        enemy.vx = 0;
-        enemy.vy = 0;
-    }
-
-    /** Übergang: Erholung für Muster ohne eigene Klasse. */
-    static void legacyRecover(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        brain.rest(enemy, run, seconds);
-    }
-
     /** Erholung nach Stoss und Sturz: sinkt an Ort und Stelle zum Boden. */
     static void sinkToFloor(Enemy enemy) {
         Steering.flyTo(enemy, enemy.x, GameRun.FLOOR, 220);
-    }
-
-    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
-    static double legacyRecoverTime(Enemy enemy) {
-        return switch (enemy.pattern) {
-            case WHIRL -> 1.2;
-            default -> .8;
-        };
-    }
-
-    @Override
-    double cooldownSeconds(Enemy enemy) {
-        return COOLDOWN_SECONDS;
     }
 }
