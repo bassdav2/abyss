@@ -32,6 +32,8 @@ public final class IconArt {
     private static final Drawing BLANK = painter -> {};
     private static final Map<Weapon, Drawing> WEAPON_DRAWINGS = weaponDrawings();
 
+    private static final Map<ActiveModule, Drawing> ABILITY_DRAWINGS = abilityDrawings();
+
     private IconArt() {}
 
     /**
@@ -97,6 +99,12 @@ public final class IconArt {
         return table;
     }
 
+    private static Map<ActiveModule, Drawing> abilityDrawings() {
+        var table = new EnumMap<ActiveModule, Drawing>(ActiveModule.class);
+        AbilityIcons.register(table);
+        return table;
+    }
+
     private static Sprite paintItem(Item item) {
         var p = SPEC.canvas();
         ITEM_DRAWINGS.getOrDefault(item, EvolutionIcons::ring).draw(p);
@@ -111,16 +119,7 @@ public final class IconArt {
 
     private static Sprite paintModule(ActiveModule module) {
         var p = SPEC.canvas();
-        switch (module) {
-            case PULSE -> AbilityIcons.pulse(p);
-            case ARC -> AbilityIcons.arc(p);
-            case AEGIS -> AbilityIcons.aegis(p);
-            case TORPEDO -> AbilityIcons.torpedo(p);
-            case SONAR -> AbilityIcons.sonar(p);
-            case CRYO -> AbilityIcons.cryo(p);
-            case DRONE -> AbilityIcons.drone(p);
-            case OVERDRIVE -> AbilityIcons.overdrive(p);
-        }
+        ABILITY_DRAWINGS.getOrDefault(module, BLANK).draw(p);
         return SPEC.finish(p);
     }
 
