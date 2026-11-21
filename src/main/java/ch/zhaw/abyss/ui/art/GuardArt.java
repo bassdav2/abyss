@@ -21,37 +21,37 @@ final class GuardArt {
         int bob = Gait.bob(anim, f);
         double hipX = 24, hipY = 33 + bob;
         double step = anim == Anim.MOVE ? Gait.stride(f, 3) : 0;
+        sentinelLegs(p, hipX, hipY, step);
+        // Hammer hinter dem Körper oder erhoben
+        Grip grip = sentinelGrip(anim, hipX, hipY, bob);
+        double handX = grip.handX(), handY = grip.handY(), angle = grip.angle();
+        hammer(p, handX, handY, Math.toRadians(angle));
+        sentinelTorso(p, hipX, hipY);
+        sentinelHelmet(p, anim, hipX, hipY);
+        // Arm zur Hand
+        p.thick(hipX + 4, hipY - 14, handX, handY, 4, Pal.STEEL_4);
+        p.ellipse(handX, handY, 2.4, 2.4, Pal.STEEL_2);
+    }
+
+    private static void sentinelLegs(Painter p, double hipX, double hipY, double step) {
         // Beine
         p.thick(hipX - 3, hipY, hipX - 4 - step, 45, 5, Pal.STEEL_2);
         p.rect((int) (hipX - 8 - step), 44, 8, 3, Pal.STEEL_1);
         p.thick(hipX + 3, hipY, hipX + 4 + step, 45, 5, Pal.STEEL_3);
         p.rect((int) (hipX + step), 44, 8, 3, Pal.STEEL_2);
         p.rect((int) (hipX + step) + 6, 45, 2, 2, Pal.RED_2);
-        // Hammer hinter dem Körper oder erhoben
-        double handX, handY, angle;
-        switch (anim) {
-            case WINDUP -> {
-                handX = hipX - 2;
-                handY = hipY - 22;
-                angle = -110;
-            }
-            case STRIKE -> {
-                handX = hipX + 12;
-                handY = hipY - 10;
-                angle = 35;
-            }
-            case RECOVER -> {
-                handX = hipX + 11;
-                handY = hipY - 2;
-                angle = 80;
-            }
-            default -> {
-                handX = hipX + 9;
-                handY = hipY - 6;
-                angle = -40 + bob * 3;
-            }
-        }
-        hammer(p, handX, handY, Math.toRadians(angle));
+    }
+
+    private static Grip sentinelGrip(Anim anim, double hipX, double hipY, int bob) {
+        return switch (anim) {
+            case WINDUP -> new Grip(hipX - 2, hipY - 22, -110);
+            case STRIKE -> new Grip(hipX + 12, hipY - 10, 35);
+            case RECOVER -> new Grip(hipX + 11, hipY - 2, 80);
+            default -> new Grip(hipX + 9, hipY - 6, -40 + bob * 3);
+        };
+    }
+
+    private static void sentinelTorso(Painter p, double hipX, double hipY) {
         // Rumpf
         p.box(
                 (int) hipX - 8,
@@ -66,6 +66,9 @@ final class GuardArt {
         p.rect((int) hipX - 8, (int) hipY - 1, 16, 2, Pal.STEEL_1);
         // Schulterplatte
         p.sphere(hipX - 6, hipY - 15, 5, 4, EnemyRamps.STEEL);
+    }
+
+    private static void sentinelHelmet(Painter p, Anim anim, double hipX, double hipY) {
         // Helm mit rotem Schlitz
         p.box(
                 (int) hipX - 4,
@@ -78,9 +81,6 @@ final class GuardArt {
         boolean alert = anim == Anim.WINDUP || anim == Anim.STRIKE;
         for (int x = 1; x < 7; x++)
             p.light((int) hipX + x, (int) hipY - 22, alert ? Pal.RED_5 : Pal.RED_4);
-        // Arm zur Hand
-        p.thick(hipX + 4, hipY - 14, handX, handY, 4, Pal.STEEL_4);
-        p.ellipse(handX, handY, 2.4, 2.4, Pal.STEEL_2);
     }
 
     private static void hammer(Painter p, double x, double y, double angle) {
@@ -110,6 +110,26 @@ final class GuardArt {
         double hipX = 22 + lean * .5, hipY = 31 + bob + (anim == Anim.WINDUP ? 2 : 0);
         double step = anim == Anim.MOVE ? Gait.stride(f, 4) : 0;
         if (anim == Anim.STRIKE) step = 5;
+        enforcerLegs(p, hipX, hipY, step);
+        // Schockstab
+        Grip grip = enforcerGrip(anim, hipX, hipY, lean, bob);
+        double handX = grip.handX(), handY = grip.handY(), angle = grip.angle();
+        double tipX = handX + Math.cos(Math.toRadians(angle)) * 13;
+        double tipY = handY + Math.sin(Math.toRadians(angle)) * 13;
+        p.thick(handX, handY, tipX, tipY, 2, Pal.STEEL_3);
+        boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
+        staffTip(p, tipX, tipY, charged, f);
+        enforcerTorso(p, hipX, hipY, lean);
+        // Schulter und Arm
+        p.sphere(hipX + 3 + lean * .5, hipY - 16, 4, 3.2, BLUE);
+        p.thick(hipX + 3 + lean * .5, hipY - 14, handX, handY, 3, BLUE[1]);
+        p.ellipse(handX, handY, 2, 2, Pal.STEEL_2);
+        // Kopf mit Visierband
+        double headX = hipX + lean, headY = hipY - 24;
+        enforcerHead(p, anim, headX, headY, charged);
+    }
+
+    private static void enforcerLegs(Painter p, double hipX, double hipY, double step) {
         // Beine mit Kniegelenk
         p.thick(hipX - 2, hipY, hipX - 4 - step * .5, hipY + 8, 3, BLUE[0]);
         p.thick(hipX - 4 - step * .5, hipY + 8, hipX - 3 - step, 45, 3, BLUE[0]);
@@ -118,34 +138,18 @@ final class GuardArt {
         p.thick(hipX + 4 + step * .5, hipY + 8, hipX + 3 + step, 45, 3, BLUE[1]);
         p.rect((int) (hipX + 1 + step), 44, 6, 3, Pal.STEEL_2);
         p.px((int) (hipX + 4 + step * .5), (int) hipY + 8, BLUE[3]);
-        // Schockstab
-        double handX, handY, angle;
-        switch (anim) {
-            case WINDUP -> {
-                handX = hipX - 7;
-                handY = hipY - 16;
-                angle = -150;
-            }
-            case STRIKE -> {
-                handX = hipX + 14 + lean;
-                handY = hipY - 12;
-                angle = 0;
-            }
-            case RECOVER -> {
-                handX = hipX + 9;
-                handY = hipY - 5;
-                angle = 50;
-            }
-            default -> {
-                handX = hipX + 7;
-                handY = hipY - 8;
-                angle = 70 + bob * 4;
-            }
-        }
-        double tipX = handX + Math.cos(Math.toRadians(angle)) * 13;
-        double tipY = handY + Math.sin(Math.toRadians(angle)) * 13;
-        p.thick(handX, handY, tipX, tipY, 2, Pal.STEEL_3);
-        boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
+    }
+
+    private static Grip enforcerGrip(Anim anim, double hipX, double hipY, double lean, int bob) {
+        return switch (anim) {
+            case WINDUP -> new Grip(hipX - 7, hipY - 16, -150);
+            case STRIKE -> new Grip(hipX + 14 + lean, hipY - 12, 0);
+            case RECOVER -> new Grip(hipX + 9, hipY - 5, 50);
+            default -> new Grip(hipX + 7, hipY - 8, 70 + bob * 4);
+        };
+    }
+
+    private static void staffTip(Painter p, double tipX, double tipY, boolean charged, int f) {
         p.light((int) tipX, (int) tipY, charged ? Pal.WHITE : Pal.TEAL_5);
         p.light((int) tipX + 1, (int) tipY, Pal.TEAL_5);
         p.light((int) tipX, (int) tipY + 1, Pal.TEAL_4);
@@ -155,6 +159,9 @@ final class GuardArt {
                         (int) tipX + (k - 1) * 2 + (f % 2),
                         (int) tipY - 2 + ((k + f) % 3),
                         Pal.TEAL_6);
+    }
+
+    private static void enforcerTorso(Painter p, double hipX, double hipY, double lean) {
         // Rumpf mit Brustpanzer und Warnstreifen
         p.box(
                 (int) (hipX - 7 + lean * .5),
@@ -167,12 +174,10 @@ final class GuardArt {
         for (int x = 0; x < 12; x += 3)
             p.rect((int) (hipX - 6 + lean * .5) + x, (int) hipY - 3, 2, 2, Pal.RUST_6);
         p.light((int) (hipX - 3 + lean * .5), (int) hipY - 11, Pal.TEAL_4);
-        // Schulter und Arm
-        p.sphere(hipX + 3 + lean * .5, hipY - 16, 4, 3.2, BLUE);
-        p.thick(hipX + 3 + lean * .5, hipY - 14, handX, handY, 3, BLUE[1]);
-        p.ellipse(handX, handY, 2, 2, Pal.STEEL_2);
-        // Kopf mit Visierband
-        double headX = hipX + lean, headY = hipY - 24;
+    }
+
+    private static void enforcerHead(
+            Painter p, Anim anim, double headX, double headY, boolean charged) {
         p.box((int) headX - 5, (int) headY - 5, 11, 9, new int[] {BLUE[0], BLUE[2], BLUE[3]});
         p.rect((int) headX - 5, (int) headY - 1, 11, 2, Pal.INK);
         for (int x = -3; x < 6; x++)
@@ -222,4 +227,13 @@ final class GuardArt {
         p.light((int) shieldX + 4, top + 8, Pal.TEAL_5);
         p.thick(hipX + 3, hipY - 12, shieldX + 1, hipY - 10, 4, 0xFF5C4B34);
     }
+
+    /**
+     * Haltung der Hand, die Hammer oder Schockstab führt.
+     *
+     * @param handX Hand, Spalte in Pixeln
+     * @param handY Hand, Zeile in Pixeln
+     * @param angle Winkel der Waffe in Grad
+     */
+    private record Grip(double handX, double handY, double angle) {}
 }
