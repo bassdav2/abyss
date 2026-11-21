@@ -86,6 +86,14 @@ final class ScreenFinish {
     /** Zwischenspeicher der Schlagseite; wächst einmal auf die Grösse der Pixelwelt. */
     private int[] tiltBuffer = new int[0];
 
+    /**
+     * Legt die Nachbearbeitung auf den Ebenen der Zeichenfläche an.
+     *
+     * @param canvas Zeichenfläche mit Farbebene und Leuchtebene der Pixelwelt
+     * @param post Nachbearbeitung, mit dem Renderer und der Bootsszene geteilt (Farbstimmung mit
+     *     Zwischenspeicher)
+     * @param feel Bildwirkungen mit Aberration und Bildblitz; nur gelesen
+     */
     ScreenFinish(WorldCanvas canvas, PostProcess post, ScreenFeel feel) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
@@ -93,6 +101,13 @@ final class ScreenFinish {
         this.feel = feel;
     }
 
+    /**
+     * Lässt den Puls der Warnung bei niedriger Gesundheit weiterlaufen; bei mehr als {@value
+     * #LOW_HEALTH_SHARE} der Höchstgesundheit steht er.
+     *
+     * @param p Spielfigur
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     */
     void update(Player p, double dt) {
         lowHealthPulse +=
                 dt
@@ -101,6 +116,15 @@ final class ScreenFinish {
                                 : 0);
     }
 
+    /**
+     * Bearbeitet die beleuchtete Pixelwelt in dieser Folge nach: Bloom, Farbstimmung der Sektion
+     * ({@link SectorGrade}, je Bild neu gelesen und mit der Abgrund-Tönung in lokalen Variablen
+     * gemischt), dunkle Vignette mit Tinte, rote Vignette bei niedriger Gesundheit, Aberration,
+     * Bildblitz und Schlagseite. Die Folge ist Verhalten; zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param calm ruhige Darstellung; lässt Aberration und Schlagseite weg
+     */
     void apply(GameRun run, boolean calm) {
         post.bloom(frame, emissive, BLOOM_STRENGTH);
         int sector = run.room().sector();
