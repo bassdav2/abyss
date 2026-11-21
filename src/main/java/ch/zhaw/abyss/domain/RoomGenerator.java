@@ -106,24 +106,6 @@ public final class RoomGenerator {
     /** Platz einer Notkiste als Anteil ihres Abschnitts. */
     private static final double LEAK_CRATE_OFFSET_SHARE = .5;
 
-    /** Höchste Chance einer Bedrohung im Endgame in Prozent. */
-    private static final int THREAT_CHANCE_MAX_PERCENT = 90;
-
-    /** Grundchance einer Bedrohung im Endgame in Prozent. */
-    private static final int ENDGAME_THREAT_CHANCE_PERCENT = 55;
-
-    /** Zusätzliche Chance einer Bedrohung je Eskalationsstufe in Prozentpunkten. */
-    private static final int ENDGAME_THREAT_CHANCE_PER_LEVEL = 2;
-
-    /** Grundchance einer Bedrohung vor dem Endgame in Prozent. */
-    private static final int THREAT_CHANCE_PERCENT = 12;
-
-    /** Zusätzliche Chance einer Bedrohung je Sektion in Prozentpunkten. */
-    private static final int THREAT_CHANCE_PER_SECTOR = 9;
-
-    /** Zusätzliche Chance einer Bedrohung je Druckstufe in Prozentpunkten. */
-    private static final int THREAT_CHANCE_PER_PRESSURE = 3;
-
     /** Raumposition, ab der ein Raumzustand möglich ist. */
     private static final int CONDITION_MIN_DEPTH = 2;
 
@@ -154,6 +136,9 @@ public final class RoomGenerator {
     /** Aufbau der Route für Seed und Zyklus. */
     private final RouteMap route;
 
+    /** Schritt der Bedrohung. */
+    private final ThreatPicker threatPicker;
+
     /** Schritt der Schwarmkontingente. */
     private final HordeGenerator hordeGenerator;
 
@@ -170,6 +155,7 @@ public final class RoomGenerator {
         this.cycle = cycle;
         this.pressure = pressure;
         this.route = new RouteMap(seed, cycle);
+        this.threatPicker = new ThreatPicker(cycle, pressure);
         this.hordeGenerator = new HordeGenerator(cycle, pressure);
         this.waveGenerator = new WaveGenerator(cycle, pressure);
     }
@@ -289,7 +275,7 @@ public final class RoomGenerator {
         // Eigener Zufallsstrom, damit Raumzustände die übrigen Raumdaten nicht verschieben.
         var special = streams.condition();
         draft.condition(condition(context, special));
-        draft.threat(threat(context, draft.condition(), streams.threat()));
+        draft.threat(threatPicker.threat(context, draft.condition(), streams.threat()));
         draft.waves(waveGenerator.waves(context, draft.layout(), random, draft.threat()));
         ObstaclePlacer.addPipeHazards(draft, random);
         draft.crates(ObstaclePlacer.crates(context.kind(), draft.layout(), random));
@@ -411,31 +397,6 @@ public final class RoomGenerator {
                                     GameRun.FLOOR,
                                     i == 0 ? SupplyCrate.Kind.REPAIR : SupplyCrate.Kind.ENERGY));
         }
-    }
-
-    /**
-     * Wählt die Bedrohung eines Kampfraums. Im ersten Zyklus selten und erst ab dem Maschinendeck,
-     * im Endgame fast immer.
-     */
-    private Threat threat(RoomContext context, RoomCondition condition, Random random) {
-        if (context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
-            return Threat.NONE;
-        // Ohne Wahl keine Prüfung: feste Räume und Hüllenbrüche bleiben frei.
-        if (cycle == 0 && context.depth() < SECTOR_ROOMS
-                || fixed(context.depth())
-                || condition == RoomCondition.BREACH) return Threat.NONE;
-        int chance =
-                context.escalation() > 0
-                        ? Math.min(
-                                THREAT_CHANCE_MAX_PERCENT,
-                                ENDGAME_THREAT_CHANCE_PERCENT
-                                        + ENDGAME_THREAT_CHANCE_PER_LEVEL * context.escalation())
-                        : THREAT_CHANCE_PERCENT
-                                + THREAT_CHANCE_PER_SECTOR * context.sector()
-                                + THREAT_CHANCE_PER_PRESSURE * pressure;
-        if (random.nextInt(PERCENT) >= chance) return Threat.NONE;
-        var options = Threat.values();
-        return options[1 + random.nextInt(options.length - 1)];
     }
 
     /**
