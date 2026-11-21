@@ -5,6 +5,9 @@ package ch.zhaw.abyss.domain;
  * durch die Arena. Eine Lücke bleibt; wer mit der Welle läuft oder durch die Lücke ausweicht,
  * bleibt heil.
  *
+ * <p>Die Einschläge entstehen schon bei der Wahl des Musters, nicht erst im Angriff: Ihr Vorlauf
+ * läuft während des Ausholens ab.
+ *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
@@ -49,6 +52,11 @@ final class WardenBulkheadFall implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.8;
 
+    /**
+     * Setzt die Einschläge der Welle. Die Welle beginnt auf der Raumhälfte, in der die Figur steht,
+     * und läuft zur anderen Wand; jeder Platz der Welle fällt um den Versatz später. Zieht genau
+     * einen Zufallswert für den Platz der Lücke; die Randplätze der Welle sind nie die Lücke.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -70,21 +78,25 @@ final class WardenBulkheadFall implements BossAttack {
         }
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Meldet den Einschlag am Standort des Schottmeisters; die Schotts fallen von selbst. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, IMPACT_EVENT_RADIUS, ""));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
