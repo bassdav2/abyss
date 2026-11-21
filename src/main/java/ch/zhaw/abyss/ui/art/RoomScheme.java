@@ -7,7 +7,18 @@ import ch.zhaw.abyss.domain.RoomTheme;
  * Farbstimmung eines Raums: Farbrampen für Wand, Rippen, Rohre und Boden samt Lampen-, Akzent- und
  * Grundlichtfarbe.
  *
- * <p>Muster: Information Expert (aus {@link RoomArt} gelöst), Mitspieler {@link RoomArt}.
+ * <p>Muster: Information Expert (aus {@link RoomArt} gelöst), Mitspieler {@link RoomArt}, {@link
+ * RoomMoods}.
+ *
+ * @param wall Wandrampe, fünf Töne (ARGB) von dunkel nach hell
+ * @param rib Rippenrampe, fünf Töne (ARGB) von dunkel nach hell
+ * @param pipe Rohrrampe, fünf Töne (ARGB) von dunkel nach hell
+ * @param floor Bodenrampe, fünf Töne (ARGB) von dunkel nach hell
+ * @param lamp Lampenfarbe (ARGB)
+ * @param accent Akzentfarbe der Sektion (ARGB)
+ * @param grime Schmutzfarbe (ARGB); heute ohne Leser
+ * @param ambient Grundlichtfarbe (ARGB)
+ * @param ambientLevel Grundlichtstärke von 0 bis 1
  */
 record RoomScheme(
         int[] wall,
@@ -35,6 +46,13 @@ record RoomScheme(
     /** Faktor der hellsten Stufe einer Raumrampe. */
     private static final double RAMP_LIGHTEST_FACTOR = 1.55;
 
+    /**
+     * Wählt die Farbstimmung eines Raums: Schrein und Schwarzmarkt eigene, sonst die der Sektion
+     * des Themas oder, wenn es zu keiner gehört, die der Sektion des Plans.
+     *
+     * @param plan Raumplan
+     * @return Farbstimmung des Raums
+     */
     static RoomScheme forPlan(RoomPlan plan) {
         int sector = plan.theme().sector() >= FIRST_SECTOR ? plan.theme().sector() : plan.sector();
         if (plan.theme() == RoomTheme.SHRINE) return RoomMoods.shrine();
@@ -47,6 +65,12 @@ record RoomScheme(
         };
     }
 
+    /**
+     * Baut aus einem Grundton eine Rampe aus fünf Tönen.
+     *
+     * @param base Grundton (ARGB); steht in der Mitte der Rampe
+     * @return neue Rampe aus fünf Tönen von dunkel nach hell
+     */
     static int[] ramp(int base) {
         return new int[] {
             Pal.shade(base, RAMP_DARKEST_FACTOR),
