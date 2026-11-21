@@ -16,6 +16,60 @@ import java.util.Random;
  * <p>Muster: Pure Fabrication (aus {@link Effects} gelöst), Mitspieler {@link Particle}.
  */
 final class ParticleSystem {
+    /** Höchstzahl gleichzeitig lebender Partikel; darüber erzeugt burst nichts und zieht nicht. */
+    private static final int MAX_PARTICLE_COUNT = 900;
+
+    /** Kleinster Anteil des Grundtempos, mit dem ein Partikel startet. */
+    private static final double MIN_SPEED_FACTOR = .35;
+
+    /** Gewürfelter Zuschlag zum Grundtempo, als Anteil davon. */
+    private static final double SPEED_SPREAD_FACTOR = .9;
+
+    /** Kleinste Grösse von Rauch und Dampf in Pixeln. */
+    private static final int PUFF_MIN_SIZE_PX = 2;
+
+    /** Anzahl der möglichen Grössen von Rauch und Dampf (Grenze des Zugs). */
+    private static final int PUFF_SIZE_COUNT = 3;
+
+    /** Anzahl der möglichen Grössen von Staub, Trümmern, Schleim und Flammen (Grenze des Zugs). */
+    private static final int GRAIN_SIZE_COUNT = 2;
+
+    /** Eine von so vielen Blasen ist gross (Grenze des Zugs). */
+    private static final int BIG_BUBBLE_ODDS = 3;
+
+    /** Grösse einer grossen Blase in Pixeln. */
+    private static final int BIG_BUBBLE_SIZE_PX = 2;
+
+    /** Exponent der Dämpfung des seitlichen Tempos von Rauch, Dampf und Blasen je Sekunde. */
+    private static final int DRIFT_DAMPING_PER_SECOND = -2;
+
+    /** Kreisfrequenz des Taumelns einer Blase über ihre Restlebenszeit, in Radiant pro Sekunde. */
+    private static final int WOBBLE_RADIANS_PER_SECOND = 9;
+
+    /** Stärke des Taumelns einer Blase in Pixeln pro Sekunde im Quadrat. */
+    private static final int WOBBLE_PX_PER_SECOND_SQUARED = 6;
+
+    /** Grundbreite eines Schleimflecks in Pixeln; dazu kommt die Partikelgrösse. */
+    private static final int GOO_SPLAT_WIDTH_PX = 3;
+
+    /** Anteil des Tempos, mit dem Trümmer und Funken vom Boden zurückprallen. */
+    private static final double BOUNCE_FACTOR = .35;
+
+    /** Anteil des seitlichen Tempos, der beim Aufprall bleibt. */
+    private static final double BOUNCE_FRICTION_FACTOR = .6;
+
+    /** Höhe in Pixeln der Pixelwelt, über der Blasen zerplatzen. */
+    private static final int BUBBLE_CEILING_Y_PX = 30;
+
+    /** Höchstzahl leuchtender Partikel, die Licht in die Lichtkarte geben. */
+    private static final int MAX_LIT_PARTICLE_COUNT = 30;
+
+    /** Lichtradius eines glühenden Partikels in Pixeln. */
+    private static final int LIGHT_RADIUS_PX = 14;
+
+    /** Lichtstärke eines frischen glühenden Partikels; nimmt mit der Restlebenszeit ab. */
+    private static final double LIGHT_INTENSITY = .25;
+
     private final List<Particle> particles = new ArrayList<>();
     private final Random random;
     private final Effects fx;
@@ -36,13 +90,14 @@ final class ParticleSystem {
 
     void burst(ParticleSpec spec, double x, double y) {
         int n = (int) Math.ceil(spec.count() * budget);
-        for (int i = 0; i < n && particles.size() < 900; i++) {
+        for (int i = 0; i < n && particles.size() < MAX_PARTICLE_COUNT; i++) {
             var p = new Particle();
             p.kind = spec.kind();
             p.x = x + (random.nextDouble() - .5) * 2;
             p.y = y + (random.nextDouble() - .5) * 2;
             double a = spec.angle() + (random.nextDouble() - .5) * spec.spread();
-            double s = spec.speed() * (.35 + random.nextDouble() * .9);
+            double s =
+                    spec.speed() * (MIN_SPEED_FACTOR + random.nextDouble() * SPEED_SPREAD_FACTOR);
             p.vx = Math.cos(a) * s;
             p.vy = Math.sin(a) * s;
             p.color = spec.color();
@@ -52,9 +107,10 @@ final class ParticleSystem {
             p.gravity = kind.gravity;
             p.glow = kind.glow;
             switch (kind) {
-                case SMOKE, STEAM -> p.size = 2 + random.nextInt(3);
-                case DUST, DEBRIS, GOO, FLAME -> p.size = 1 + random.nextInt(2);
-                case BUBBLE -> p.size = random.nextInt(3) == 0 ? 2 : 1;
+                case SMOKE, STEAM -> p.size = PUFF_MIN_SIZE_PX + random.nextInt(PUFF_SIZE_COUNT);
+                case DUST, DEBRIS, GOO, FLAME -> p.size = 1 + random.nextInt(GRAIN_SIZE_COUNT);
+                case BUBBLE ->
+                        p.size = random.nextInt(BIG_BUBBLE_ODDS) == 0 ? BIG_BUBBLE_SIZE_PX : 1;
                 default -> {}
             }
             p.max = p.life;
@@ -67,8 +123,12 @@ final class ParticleSystem {
             p.life -= dt;
             p.vy += p.gravity * dt;
             if (p.kind == Kind.SMOKE || p.kind == Kind.STEAM || p.kind == Kind.BUBBLE) {
-                p.vx *= Math.exp(-2 * dt);
-                if (p.kind == Kind.BUBBLE) p.vx += Math.sin(p.life * 9) * 6 * dt;
+                p.vx *= Math.exp(DRIFT_DAMPING_PER_SECOND * dt);
+                if (p.kind == Kind.BUBBLE)
+                    p.vx +=
+                            Math.sin(p.life * WOBBLE_RADIANS_PER_SECOND)
+                                    * WOBBLE_PX_PER_SECOND_SQUARED
+                                    * dt;
             }
             p.x += p.vx * dt;
             p.y += p.vy * dt;
@@ -76,14 +136,14 @@ final class ParticleSystem {
                     && p.y > RoomArt.FLOOR) {
                 p.y = RoomArt.FLOOR;
                 if (p.kind == Kind.GOO) {
-                    fx.decal(p.x, RoomArt.FLOOR, 3 + p.size, p.color);
+                    fx.decal(p.x, RoomArt.FLOOR, GOO_SPLAT_WIDTH_PX + p.size, p.color);
                     p.life = 0;
                 } else {
-                    p.vy = -Math.abs(p.vy) * .35;
-                    p.vx *= .6;
+                    p.vy = -Math.abs(p.vy) * BOUNCE_FACTOR;
+                    p.vx *= BOUNCE_FRICTION_FACTOR;
                 }
             }
-            if (p.kind == Kind.BUBBLE && p.y < 30) p.life = 0;
+            if (p.kind == Kind.BUBBLE && p.y < BUBBLE_CEILING_Y_PX) p.life = 0;
         }
         particles.removeIf(p -> p.life <= 0);
     }
@@ -96,7 +156,14 @@ final class ParticleSystem {
     void light(LightMap lights, int camX) {
         int budget = 0;
         for (var p : particles)
-            if (p.glow && (p.kind == Kind.EMBER || p.kind == Kind.FLAME) && budget++ < 30)
-                lights.point(p.x - camX, p.y, 14, p.color, .25 * p.life / p.max);
+            if (p.glow
+                    && (p.kind == Kind.EMBER || p.kind == Kind.FLAME)
+                    && budget++ < MAX_LIT_PARTICLE_COUNT)
+                lights.point(
+                        p.x - camX,
+                        p.y,
+                        LIGHT_RADIUS_PX,
+                        p.color,
+                        LIGHT_INTENSITY * p.life / p.max);
     }
 }
