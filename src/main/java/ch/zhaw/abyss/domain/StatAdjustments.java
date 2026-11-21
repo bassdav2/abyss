@@ -6,6 +6,10 @@ import java.util.List;
  * Wendet die aktiven Synergien auf die berechneten Werte an und kappt sie zum fertigen {@link
  * StatSheet}.
  *
+ * <p>Ein Exemplar entsteht je Berechnung und hält nur die zwölf Werte, die eine Synergie ändern
+ * kann (Parameterobjekt, V28). Jede Synergie ändert jeden Wert höchstens einmal und wirkt hinter
+ * dem Grundausdruck; die Kappungen kommen zuletzt.
+ *
  * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatCalculator},
  * {@link AttackStatCalculator}.
  */
@@ -58,19 +62,48 @@ final class StatAdjustments {
     /** Obergrenze der Kältechance ({@value}). */
     private static final double MAX_CHILL_CHANCE = .9;
 
+    /** Höchstenergie in Energiepunkten. */
     private double energy;
+
+    /** Schadensfaktor für Waffe und Geschosse. */
     private double damage;
+
+    /** Lauftempofaktor. */
     private double move;
+
+    /** Faktor aller Abklingzeiten. */
     private double cooldown;
+
+    /** Kritische Trefferchance vor der Kappung. */
     private double crit;
+
+    /** Lebensraub als Anteil des Schadens vor der Kappung. */
     private double lifesteal;
+
+    /** Energie je Sekunde vor der Untergrenze 0. */
     private double regen;
+
+    /** Schrottfaktor. */
     private double scrap;
+
+    /** Kältechance je Treffer vor der Kappung. */
     private double chill;
+
+    /** Faktor für Brandschaden. */
     private double burnPower;
+
+    /** Plätze für Medkits. */
     private int kits;
+
+    /** Höchstwert des Energieschilds in Schildpunkten. */
     private double shield;
 
+    /**
+     * Übernimmt die Grundwerte, die eine Synergie ändern kann.
+     *
+     * @param values Grundwerte der Figur dieser Berechnung
+     * @param attack Angriffswerte dieser Berechnung
+     */
     StatAdjustments(StatCalculator values, AttackStatCalculator attack) {
         energy = values.energy();
         damage = attack.damage();
@@ -86,6 +119,11 @@ final class StatAdjustments {
         shield = values.maxShield();
     }
 
+    /**
+     * Wendet die Zuschläge der aktiven Synergien an.
+     *
+     * @param resonance aktive Synergien in Enum-Reihenfolge ({@link Synergy#activeIn})
+     */
     void applySynergies(List<Synergy> resonance) {
         for (var synergy : resonance)
             switch (synergy) {
@@ -110,6 +148,15 @@ final class StatAdjustments {
             }
     }
 
+    /**
+     * Baut das fertige Wertblatt und kappt dabei Angriffstempo, Kritik, Lebensraub, Energieladung,
+     * Brand, Kälte und Fläche. Die übrigen Werte liest es unverändert aus den Rechnern.
+     *
+     * @param values Grundwerte der Figur dieser Berechnung
+     * @param attack Angriffswerte dieser Berechnung
+     * @param bonusHealth dauerhaftes Zusatzleben aus den Talenten in Lebenspunkten
+     * @return unveränderliche Kampfwerte
+     */
     StatSheet sheet(StatCalculator values, AttackStatCalculator attack, double bonusHealth) {
         return new StatSheet(
                 values.health(bonusHealth),
