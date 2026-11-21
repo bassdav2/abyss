@@ -15,7 +15,7 @@ import java.util.Random;
  */
 interface FixturePainter {
     /** Oberkante der Deckenaufhängung von Presse und Lasergitter in Pixeln ohne Kameraversatz. */
-    int CEILING = 18;
+    int CEILING_Y_PX = 18;
 
     /**
      * Gemeinsame Werte eines Zeichendurchlaufs der Anlagen.

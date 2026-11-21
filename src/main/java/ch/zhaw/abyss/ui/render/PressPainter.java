@@ -72,7 +72,7 @@ final class PressPainter implements FixturePainter {
         int floor = pass.floor();
         double time = pass.time();
         int camY = pass.camY();
-        int top = CEILING + camY;
+        int top = CEILING_Y_PX + camY;
         frame.fill(x - half - 4, top, half * 2 + 8, 11, Pal.OUTLINE);
         frame.fill(x - half - 3, top + 1, half * 2 + HOUSING_INNER_EXTRA_PX, 9, Pal.STEEL_4);
         frame.fill(x - half - 3, top + 1, half * 2 + HOUSING_INNER_EXTRA_PX, 1, Pal.STEEL_6);
@@ -98,7 +98,7 @@ final class PressPainter implements FixturePainter {
         int floor = pass.floor();
         double time = pass.time();
         int camY = pass.camY();
-        int top = CEILING + camY + 11;
+        int top = CEILING_Y_PX + camY + 11;
         int bottom = floor - (int) Math.round(m.pressHeight() * STROKE_PX);
         int shake = m.warning() ? (int) Math.round(Math.sin(time * SHAKE_RADIANS_PER_SECOND)) : 0;
         int blockTop = bottom - 14;
@@ -130,6 +130,7 @@ final class PressPainter implements FixturePainter {
     @Override
     public void addLights(Fixture m, int x, LightMap lights) {
         if (m.warning())
-            lights.point(x, CEILING + LIGHT_DROP_PX, LIGHT_RADIUS_PX, Pal.RED_4, LIGHT_INTENSITY);
+            lights.point(
+                    x, CEILING_Y_PX + LIGHT_DROP_PX, LIGHT_RADIUS_PX, Pal.RED_4, LIGHT_INTENSITY);
     }
 }

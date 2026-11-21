@@ -98,7 +98,7 @@ final class LaserPainter implements FixturePainter {
     public void drawBack(Fixture m, int x, int half, Pass pass) {
         int floor = pass.floor();
         int camY = pass.camY();
-        int top = CEILING + camY;
+        int top = CEILING_Y_PX + camY;
         boolean on = m.disabled() <= 0;
         int color = on ? Pal.RED_3 : Pal.STEEL_3;
         frame.fill(x - 4, top, 9, 7, Pal.OUTLINE);
@@ -118,7 +118,7 @@ final class LaserPainter implements FixturePainter {
         int floor = pass.floor();
         double time = pass.time();
         int camY = pass.camY();
-        int top = CEILING + camY + 7, bottom = floor - 6;
+        int top = CEILING_Y_PX + camY + 7, bottom = floor - 6;
         if (m.active()) {
             double flicker =
                     FLICKER_BASE + FLICKER_RANGE * Math.sin(time * FLICKER_RADIANS_PER_SECOND);
