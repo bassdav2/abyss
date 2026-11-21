@@ -24,6 +24,15 @@ public record Swing(
         double damage,
         double knockback,
         double lunge) {
+    /** Anteil des Nachlaufs, der vor dem frühesten Abbruch noch läuft ({@value}). */
+    private static final double CANCELABLE_RECOVERY_SHARE = .5;
+
+    /** Reichweite eines Schusses; Schüsse haben keine Trefferzone ({@value}). */
+    private static final int SHOT_REACH = 0;
+
+    /** Höhe der Trefferzone eines Schusses; Schüsse haben keine Trefferzone ({@value}). */
+    private static final int SHOT_HEIGHT = 0;
+
     /** Bewegungsarten, die Kampfregeln und Animation gemeinsam benennen. */
     public enum Style {
         SLASH,
@@ -126,8 +135,8 @@ public record Swing(
                 time.windup(),
                 time.active(),
                 time.recovery(),
-                0,
-                0,
+                SHOT_REACH,
+                SHOT_HEIGHT,
                 hit.damage(),
                 hit.knockback(),
                 hit.lunge());
@@ -150,7 +159,7 @@ public record Swing(
      * @return frühester Zeitpunkt, ab dem der nächste Angriff den Nachlauf abbricht
      */
     public double cancelTime() {
-        return windup + active + recovery * .5;
+        return windup + active + recovery * CANCELABLE_RECOVERY_SHARE;
     }
 
     /**
