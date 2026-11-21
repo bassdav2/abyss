@@ -8,6 +8,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
 import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -89,13 +90,7 @@ final class LoadoutPanel implements HudElement {
         var p = run.player();
         int y = H - EDGE_MARGIN_UI_PX - ROW_HEIGHT_UI_PX;
         widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
-        for (int i = 0; i < Weapon.MAX_LEVEL; i++)
-            f.fill(
-                    PIP_X_UI_PX + i * PIP_STEP_UI_PX,
-                    y + PIP_OFFSET_Y_UI_PX,
-                    PIP_SIZE_UI_PX,
-                    PIP_SIZE_UI_PX,
-                    i < p.weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
+        drawWeaponPips(f, p, y);
         double cooldown =
                 p.abilityCooldown()
                         / Math.max(MIN_COOLDOWN_TOTAL_SECONDS, p.abilityCooldownTotal());
@@ -123,6 +118,20 @@ final class LoadoutPanel implements HudElement {
                 "SH",
                 p.dashCooldown() / DASH_COOLDOWN_SECONDS,
                 TEXT);
+        drawTextColumn(f, p, y, ready);
+    }
+
+    private void drawWeaponPips(Frame f, Player p, int y) {
+        for (int i = 0; i < Weapon.MAX_LEVEL; i++)
+            f.fill(
+                    PIP_X_UI_PX + i * PIP_STEP_UI_PX,
+                    y + PIP_OFFSET_Y_UI_PX,
+                    PIP_SIZE_UI_PX,
+                    PIP_SIZE_UI_PX,
+                    i < p.weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
+    }
+
+    private void drawTextColumn(Frame f, Player p, int y, boolean ready) {
         font.drawShadow(
                 f,
                 p.weapon().title(),
