@@ -5,7 +5,6 @@ import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.Status;
-import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.EnemyArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.PropArt;
@@ -23,6 +22,7 @@ final class ActorPainter {
     private final Frame frame, emissive;
     private final SpriteBank bank;
     private final PixelFont font;
+    private final DiverAnimator diverAnimator;
     private final SwingSmearPainter smears;
     private double time;
     private Cosmetics look = Cosmetics.DEFAULT;
@@ -32,6 +32,7 @@ final class ActorPainter {
         this.emissive = emissive;
         this.bank = bank;
         this.font = font;
+        this.diverAnimator = new DiverAnimator(bank);
         this.smears = new SwingSmearPainter(frame, emissive);
     }
 
@@ -180,37 +181,14 @@ final class ActorPainter {
         };
     }
 
+    /**
+     * Leitet weiter an {@link DiverAnimator#sprite}.
+     *
+     * @param run laufender Tauchgang
+     * @return aktuelles Einzelbild der Spielfigur
+     */
     Sprite playerSprite(GameRun run) {
-        var p = run.player();
-        var anims = bank.diver(look, p.weapon(), p.diver());
-        DiverArt.Anim anim;
-        int index = 0;
-        if (run.phase() == GameRun.Phase.DEFEAT) anim = DiverArt.Anim.DOWN;
-        else if (p.hurtTime() > .08) {
-            anim = DiverArt.Anim.HURT;
-            index = p.hurtTime() > .17 ? 0 : 1;
-        } else if (p.dashTime() > 0) {
-            anim = DiverArt.Anim.DASH;
-            index = ((int) (time * 20)) % 2;
-        } else if (p.swing() != null) {
-            var swing = p.swing();
-            anim = DiverArt.of(swing.style());
-            double t = p.swingTime();
-            int count = anims.get(anim).size();
-            index =
-                    t < swing.windup()
-                            ? 0
-                            : t < swing.windup() + swing.active() ? 1 : Math.min(count - 1, 2);
-        } else if (!p.grounded()) anim = p.vy() < 0 ? DiverArt.Anim.JUMP : DiverArt.Anim.FALL;
-        else if (Math.abs(p.vx()) > 20) {
-            anim = DiverArt.Anim.RUN;
-            index = (int) (p.animationTime() * 14);
-        } else {
-            anim = DiverArt.Anim.IDLE;
-            index = (int) (p.animationTime() * 4);
-        }
-        var frames = anims.get(anim);
-        return frames.get(Math.floorMod(index, frames.size()));
+        return diverAnimator.sprite(run, look, time);
     }
 
     void drawPlayer(GameRun run, int camX, int camY) {
