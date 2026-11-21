@@ -344,6 +344,10 @@ final class InventoryScreen {
                 FIGURE_X_UI_PX,
                 FIGURE_FEET_Y_UI_PX,
                 FIGURE_SCALE);
+        drawStats(g, p, s);
+    }
+
+    private static void drawStats(Gui g, Player p, StatSheet s) {
         String[][] stats = {
             {"LEBEN", Math.round(p.health()) + " / " + Math.round(p.maxHealth())},
             {"SCHILD", Math.round(p.shield()) + " / " + Math.round(s.maxShield())},
@@ -432,23 +436,27 @@ final class InventoryScreen {
                     GRID_ICON_SCALE);
             if (p.stacks(item) > SINGLE_STACK) {
                 String n = "" + p.stacks(item);
-                f.fill(
-                        x + BADGE_RIGHT_UI_PX - g.width(n) - BADGE_PAD_LEFT_UI_PX,
-                        y + BADGE_Y_UI_PX,
-                        g.width(n) + BADGE_PADDING_UI_PX,
-                        BADGE_HEIGHT_UI_PX,
-                        BADGE_FILL);
-                g.font()
-                        .draw(
-                                f,
-                                n,
-                                x + BADGE_RIGHT_UI_PX - g.width(n) - 1,
-                                y + BADGE_TEXT_Y_UI_PX,
-                                Pal.RUST_6,
-                                BADGE_TEXT_SCALE);
+                drawStackBadge(g, f, n, x, y);
             }
         }
         return shown;
+    }
+
+    private static void drawStackBadge(Gui g, Frame f, String n, int x, int y) {
+        f.fill(
+                x + BADGE_RIGHT_UI_PX - g.width(n) - BADGE_PAD_LEFT_UI_PX,
+                y + BADGE_Y_UI_PX,
+                g.width(n) + BADGE_PADDING_UI_PX,
+                BADGE_HEIGHT_UI_PX,
+                BADGE_FILL);
+        g.font()
+                .draw(
+                        f,
+                        n,
+                        x + BADGE_RIGHT_UI_PX - g.width(n) - 1,
+                        y + BADGE_TEXT_Y_UI_PX,
+                        Pal.RUST_6,
+                        BADGE_TEXT_SCALE);
     }
 
     private static void drawDetail(Gui g, Player p, Item shown) {
@@ -473,43 +481,47 @@ final class InventoryScreen {
                     EMPTY_TARGET_UI_PX,
                     EMPTY_TARGET_UI_PX);
         } else {
-            g.icon(IconArt.item(shown), DETAIL_X_UI_PX, DETAIL_ICON_Y_UI_PX, DETAIL_ICON_SCALE);
-            g.big(
-                    DETAIL_TEXT_X_UI_PX,
-                    DETAIL_TITLE_Y_UI_PX,
-                    shown.title().toUpperCase(),
-                    Gui.TEXT,
-                    DETAIL_TITLE_SCALE);
-            g.text(
-                    DETAIL_TEXT_X_UI_PX,
-                    DETAIL_RARITY_Y_UI_PX,
-                    shown.rarity().title().toUpperCase()
-                            + "  ·  STUFE "
-                            + p.stacks(shown)
-                            + "/"
-                            + p.maxStacks(shown),
-                    MenuScreens.rarityColor(shown.rarity()));
-            int ty = DETAIL_BODY_Y_UI_PX;
-            ty +=
-                    g.wrap(
-                                    DETAIL_X_UI_PX,
-                                    ty,
-                                    DETAIL_TEXT_WIDTH_UI_PX,
-                                    shown.effect().replace('\n', ' '),
-                                    Pal.RUST_6,
-                                    EFFECT_MAX_LINES)
-                            + EFFECT_GAP_UI_PX;
-            ty +=
-                    g.wrap(
-                                    DETAIL_X_UI_PX,
-                                    ty,
-                                    DETAIL_TEXT_WIDTH_UI_PX,
-                                    shown.description(),
-                                    Gui.MUTED,
-                                    DESCRIPTION_MAX_LINES)
-                            + DESCRIPTION_GAP_UI_PX;
-            evolutionHint(g, p, shown, DETAIL_X_UI_PX, ty);
+            drawItemDetail(g, p, shown);
         }
+    }
+
+    private static void drawItemDetail(Gui g, Player p, Item shown) {
+        g.icon(IconArt.item(shown), DETAIL_X_UI_PX, DETAIL_ICON_Y_UI_PX, DETAIL_ICON_SCALE);
+        g.big(
+                DETAIL_TEXT_X_UI_PX,
+                DETAIL_TITLE_Y_UI_PX,
+                shown.title().toUpperCase(),
+                Gui.TEXT,
+                DETAIL_TITLE_SCALE);
+        g.text(
+                DETAIL_TEXT_X_UI_PX,
+                DETAIL_RARITY_Y_UI_PX,
+                shown.rarity().title().toUpperCase()
+                        + "  ·  STUFE "
+                        + p.stacks(shown)
+                        + "/"
+                        + p.maxStacks(shown),
+                MenuScreens.rarityColor(shown.rarity()));
+        int ty = DETAIL_BODY_Y_UI_PX;
+        ty +=
+                g.wrap(
+                                DETAIL_X_UI_PX,
+                                ty,
+                                DETAIL_TEXT_WIDTH_UI_PX,
+                                shown.effect().replace('\n', ' '),
+                                Pal.RUST_6,
+                                EFFECT_MAX_LINES)
+                        + EFFECT_GAP_UI_PX;
+        ty +=
+                g.wrap(
+                                DETAIL_X_UI_PX,
+                                ty,
+                                DETAIL_TEXT_WIDTH_UI_PX,
+                                shown.description(),
+                                Gui.MUTED,
+                                DESCRIPTION_MAX_LINES)
+                        + DESCRIPTION_GAP_UI_PX;
+        evolutionHint(g, p, shown, DETAIL_X_UI_PX, ty);
     }
 
     private static void drawSynergies(Gui g, Player p) {
