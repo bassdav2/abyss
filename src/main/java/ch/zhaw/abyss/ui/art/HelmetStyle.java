@@ -10,6 +10,12 @@ package ch.zhaw.abyss.ui.art;
  * <p>Muster: Strategie (je Helmform ein geteiltes Exemplar), Mitspieler {@link DiverArt}.
  */
 final class HelmetStyle {
+    /** Stufe der Metallrampe für die helle Fläche. */
+    private static final int TRIM_LIGHT = 2;
+
+    /** Stufe der Metallrampe für den Glanz. */
+    private static final int TRIM_GLOSS = 3;
+
     /** Gespeicherter Index der Glaskuppel. */
     private static final int GLASS_DOME_INDEX = 1;
 
@@ -84,8 +90,8 @@ final class HelmetStyle {
         p.px((int) cx - 4, (int) cy + 1, trim[0]);
         p.ellipse(cx - 4, cy - 1, 1.5, 1.8, trim[0]);
         p.px((int) cx - 4, (int) cy - 2, Pal.mix(visor, Pal.INK, SIDE_PORT_INK_SHARE));
-        p.px((int) cx, (int) cy - 6, trim[3]);
-        p.px((int) cx - 3, (int) cy - 5, trim[3]);
+        p.px((int) cx, (int) cy - 6, trim[TRIM_GLOSS]);
+        p.px((int) cx - 3, (int) cy - 5, trim[TRIM_GLOSS]);
         lamp(p, cx + 2, cy - 8);
     }
 
@@ -110,7 +116,7 @@ final class HelmetStyle {
         double[] xs = {cx - 7, cx + 5, cx + 8, cx + 8, cx - 7};
         double[] ys = {cy - 6, cy - 7, cy - 3, cy + 6, cy + 6};
         p.poly(xs, ys, trim[1]);
-        p.rect((int) cx - 7, (int) cy - 6, 12, 1, trim[2]);
+        p.rect((int) cx - 7, (int) cy - 6, 12, 1, trim[TRIM_LIGHT]);
         p.rect((int) cx - 7, (int) cy + 4, 15, 2, trim[0]);
         p.rect((int) cx - 1, (int) cy - 2, 9, 3, Pal.INK);
         for (int x = 0; x < SLIT_LENGTH_PX; x++)
@@ -120,8 +126,8 @@ final class HelmetStyle {
                     x > SLIT_GLINT_AFTER_PX
                             ? Pal.mix(visor, Pal.WHITE, VISOR_GLINT_WHITE_SHARE)
                             : visor);
-        p.px((int) cx - 5, (int) cy - 3, trim[3]);
-        p.px((int) cx - 5, (int) cy + 1, trim[3]);
+        p.px((int) cx - 5, (int) cy - 3, trim[TRIM_GLOSS]);
+        p.px((int) cx - 5, (int) cy + 1, trim[TRIM_GLOSS]);
         lamp(p, cx - 2, cy - 8);
     }
 
