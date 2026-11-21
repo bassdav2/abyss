@@ -59,6 +59,7 @@ public final class GameRun {
     final HordeSpawner hordes = new HordeSpawner(this);
     final WaveSequence waves = new WaveSequence(this);
     final HullBreach hullBreach = new HullBreach(this);
+    private final ShipListing listing = new ShipListing(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -85,11 +86,6 @@ public final class GameRun {
     private Phase phase;
     private int cycle, kills;
     int smugglersCaught;
-
-    /** Schlagseite: laufende Sekunden seit Raumbeginn; der Takt ergibt sich modulo LIST_CYCLE. */
-    private double listClock;
-
-    private int listSide = 1;
 
     /** Dauer eines Hüllenbruchs in Sekunden. */
     public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
@@ -239,7 +235,8 @@ public final class GameRun {
         if (burn > 0 && phase == Phase.RUNNING) player.health = Math.max(0, player.health - burn);
         updatePlayer(seconds, input);
         machinery.update(seconds);
-        if (phase == Phase.RUNNING && room.condition() == RoomCondition.LIST) updateList(seconds);
+        if (phase == Phase.RUNNING && room.condition() == RoomCondition.LIST)
+            listing.update(seconds);
         ink = Math.max(0, ink - seconds);
         pullTime = Math.max(0, pullTime - seconds);
         if (phase == Phase.RUNNING) {
@@ -339,8 +336,7 @@ public final class GameRun {
         crates.clear();
         fixtures.clear();
         hullBreach.enterRoom();
-        listClock = 0;
-        listSide = 1;
+        listing.enterRoom();
         waves.enterRoom();
         hordes.enterRoom();
         lances.clear();
@@ -433,43 +429,11 @@ public final class GameRun {
                 p.pendingLevelUps);
     }
 
-    /** Taktlänge der Schlagseite in Sekunden. */
-    static final double LIST_CYCLE = 11;
-
-    /** Sekunde im Takt, ab der das Boot knarzt und warnt. */
-    private static final double LIST_WARNING_AT = 7.5;
-
-    /** Sekunde im Takt, ab der das Boot krängt; die Krängung dauert bis zum Taktende. */
-    private static final double LIST_TILT_AT = 9;
-
-    /** Schlagseite: Jeden Takt krängt das Boot einmal, vorher knarzt und warnt es. */
-    private void updateList(double dt) {
-        double before = listClock % LIST_CYCLE;
-        listClock += dt;
-        double now = listClock % LIST_CYCLE;
-        if (before < LIST_WARNING_AT && now >= LIST_WARNING_AT) {
-            listSide = -listSide;
-            emit(new GameEvent(GameEvent.Type.MACHINE, player.x, FLOOR, listSide, "LIST_WARN"));
-            for (int i = 0; i < 3; i++) {
-                double x = 200 + rng.nextDouble() * (layout().width() - 400);
-                hazards.add(new Hazard(x, 110, Hazard.Kind.BARRAGE, -1.5, 1.9));
-            }
-        }
-        if (before < LIST_TILT_AT && now >= LIST_TILT_AT)
-            emit(new GameEvent(GameEvent.Type.MACHINE, player.x, FLOOR, listSide, "LIST"));
-    }
-
     /**
      * @return Neigung des Bootes -1 bis 1 während einer Krängung, sonst 0
      */
     public double listTilt() {
-        if (room.condition() != RoomCondition.LIST || phase != Phase.RUNNING) return 0;
-        double now = listClock % LIST_CYCLE;
-        if (now >= LIST_TILT_AT)
-            return listSide
-                    * Math.sin((now - LIST_TILT_AT) / (LIST_CYCLE - LIST_TILT_AT) * Math.PI);
-        if (now >= LIST_WARNING_AT) return listSide * .08 * Math.sin(now * 40);
-        return 0;
+        return listing.tilt();
     }
 
     /**
