@@ -6,7 +6,7 @@ package ch.zhaw.abyss.domain;
  * durch die Arena krachen. Ab dem zweiten Zyklus entfesselt: Nietenringe und doppelte Druckwellen
  * auf zwei Höhen. Nach einem Ansturm in die Wand ist sein Kern lange offen.
  */
-final class WardenBrain extends Brain {
+final class WardenBrain extends BossBrain {
     static final int CHARGE = 0, SLAM = 1, SUMMON = 2, LEAP = 3, FEINT = 4, ANCHOR = 5, RAIN = 6;
     static final int RIVETS = 7;
 
@@ -24,9 +24,24 @@ final class WardenBrain extends Brain {
         {RAIN, FEINT, RIVETS, LEAP, SLAM, CHARGE, RIVETS, SUMMON, LEAP}
     };
 
+    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
+    private static final BossAttack LEGACY = new WardenLegacyAttack();
+
+    /** Angriffsmuster des Schottmeisters, Index = Mustercode. */
+    private static final BossAttack[] ATTACKS = {
+        LEGACY, // CHARGE
+        LEGACY, // SLAM
+        LEGACY, // SUMMON
+        LEGACY, // LEAP
+        LEGACY, // FEINT
+        LEGACY, // ANCHOR
+        LEGACY, // RAIN
+        LEGACY // RIVETS
+    };
+
     @Override
     void approach(Enemy e, GameRun run, double dt) {
-        close(e, run, 280);
+        Steering.close(e, run, 280);
     }
 
     @Override
@@ -35,7 +50,12 @@ final class WardenBrain extends Brain {
     }
 
     @Override
-    void choose(Enemy e, GameRun run) {
+    BossAttack[] attacks() {
+        return ATTACKS;
+    }
+
+    @Override
+    void selectPattern(Enemy e, GameRun run) {
         if (e.step == HOOKED) {
             e.step = 0;
             e.pattern = SLAM;
@@ -45,6 +65,10 @@ final class WardenBrain extends Brain {
         e.aux = 0;
         var cycle = (run.cycle() > 0 ? UNLEASHED : CYCLES)[e.phase];
         e.pattern = cycle[e.attacks % cycle.length];
+    }
+
+    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
+    static void legacyChosen(Enemy e, GameRun run) {
         if (e.pattern == RAIN) rain(e, run);
     }
 
@@ -68,8 +92,8 @@ final class WardenBrain extends Brain {
         }
     }
 
-    @Override
-    double windupTime(Enemy e) {
+    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
+    static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
             case CHARGE, FEINT -> e.enraged ? .8 : .95;
             case SLAM -> e.aux > 0 ? .35 : .8;
@@ -81,8 +105,8 @@ final class WardenBrain extends Brain {
         };
     }
 
-    @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
+    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
+    static Telegraph legacyTelegraph(Enemy e, GameRun run) {
         double width = run.layout().width();
         return switch (e.pattern) {
             case CHARGE, FEINT ->
@@ -99,8 +123,8 @@ final class WardenBrain extends Brain {
         };
     }
 
-    @Override
-    double strikeTime(Enemy e) {
+    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
+    static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
             case CHARGE -> 3;
             case FEINT -> 3.4;
@@ -111,12 +135,16 @@ final class WardenBrain extends Brain {
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
+    void beforeBegin(Enemy e, GameRun run) {
         e.clock = 0;
+    }
+
+    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
+    static void legacyStrikeStart(Enemy e, GameRun run) {
         switch (e.pattern) {
             case SLAM -> slam(e, run, 17);
             case SUMMON -> {
-                if (minions(e, run) < 3) {
+                if (Brain.minions(e, run) < 3) {
                     var kind = run.cycle() > 0 ? EnemyKind.FUSE : EnemyKind.SCUTTLER;
                     run.summon(kind, 120, GameRun.FLOOR, e);
                     run.summon(kind, run.layout().width() - 120, GameRun.FLOOR, e);
@@ -177,13 +205,18 @@ final class WardenBrain extends Brain {
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
+    double beforeStrike(Enemy e, GameRun run, double dt) {
         e.clock += dt;
+        return e.clock;
+    }
+
+    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
+    static void legacyStrike(Enemy e, GameRun run) {
         switch (e.pattern) {
             case CHARGE -> {
                 e.vx = e.facing * (e.enraged ? 720 : 640);
-                melee(e, run, 90, 150, 20);
-                if (atWall(e, run)) {
+                Strikes.melee(e, run, 90, 150, 20);
+                if (Steering.atWall(e, run)) {
                     run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 120, ""));
                     e.stateTime = 0;
                 }
@@ -224,8 +257,8 @@ final class WardenBrain extends Brain {
     private static void feint(Enemy e, GameRun run) {
         if (e.step == 0) {
             e.vx = e.facing * 640;
-            melee(e, run, 90, 150, 20);
-            if (e.clock > .55 || atWall(e, run)) {
+            Strikes.melee(e, run, 90, 150, 20);
+            if (e.clock > .55 || Steering.atWall(e, run)) {
                 e.step = 3;
                 e.clock = 0;
                 e.vx = 0;
@@ -234,14 +267,14 @@ final class WardenBrain extends Brain {
         } else if (e.step == 3) {
             e.vx = 0;
             if (e.clock > .3) {
-                face(e, run);
+                Steering.face(e, run);
                 e.step = 4;
                 e.strikeHit = false;
             }
         } else {
             e.vx = e.facing * 880;
-            melee(e, run, 90, 150, 22);
-            if (atWall(e, run)) {
+            Strikes.melee(e, run, 90, 150, 22);
+            if (Steering.atWall(e, run)) {
                 run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 140, ""));
                 e.stateTime = 0;
             }
@@ -251,17 +284,17 @@ final class WardenBrain extends Brain {
     private static void slam(Enemy e, GameRun run, double damage) {
         run.shockwaves(e.x, damage * run.enemyDamage(), e.enraged ? 520 : 430);
         run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 170, ""));
-        if (Math.abs(dx(e, run)) < 170 && run.player.grounded)
+        if (Math.abs(Steering.dx(e, run)) < 170 && run.player.grounded)
             run.combat.hurtPlayer(18 * run.enemyDamage(), e.x, e, true);
     }
 
     @Override
-    void strikeEnd(Enemy e, GameRun run) {
+    void beforeEnd(Enemy e, GameRun run) {
         if (e.step != HOOKED) e.step = 0;
     }
 
-    @Override
-    double recoverTime(Enemy e) {
+    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
+    static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
             case CHARGE -> 2.2;
             case FEINT -> 2.4;
@@ -275,7 +308,7 @@ final class WardenBrain extends Brain {
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldownSeconds(Enemy e) {
         return .4;
     }
 }
