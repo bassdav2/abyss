@@ -3,12 +3,18 @@ package ch.zhaw.abyss.domain;
 import java.util.EnumMap;
 
 /**
- * Wirkung der Raumtechnik auf Figur und Gegner. Mitarbeiterklasse von {@link GameRun}: Schub durch
- * Band und Wind, Start von Dampfdüsen, Treffer von Pressen und Lasern sowie die Effekte der
- * Notschalter.
+ * Führt die Raumtechnik eines Raums in Listenreihenfolge aus und bedient die Notschalter.
+ * Mitarbeiterklasse von {@link GameRun}: Summe des Schubs aus Schlagseite und Anlagen, Schritt
+ * jeder Anlage mit Ruhe nach dem Sichern, Suche und Bedienung des Notschalters.
+ *
+ * <p>Nicht zuständig für die Wirkung einer einzelnen Anlagenart ({@link FixtureMechanism}) und für
+ * den Effekt eines Notschalters ({@link ConsoleEffect}).
+ *
+ * <p>Muster: Strategie (Kontext), Strategien {@link FixtureMechanism} über eine {@link EnumMap} je
+ * {@link Fixture.Kind}, Mitspieler {@link ConsoleEffect}.
  */
 final class Machinery {
-    /** Reichweite, in der die Figur einen Notschalter bedienen kann. */
+    /** Waagrechte Reichweite in Welteinheiten, in der die Figur einen Notschalter bedienen kann. */
     static final double CONSOLE_REACH = 70;
 
     /** Schlagseite, ab der stehende Figuren rutschen, als Betrag der Neigung. */
@@ -26,8 +32,12 @@ final class Machinery {
     /** Wirkung je Anlagenart; der Notschalter bekommt das Null-Objekt. Nie beschrieben. */
     private static final EnumMap<Fixture.Kind, FixtureMechanism> MECHANISMS = mechanisms();
 
+    /** Laufender Tauchgang, dessen Anlagen, Figur und Gegner bearbeitet werden. */
     private final GameRun run;
 
+    /**
+     * @param run laufender Tauchgang
+     */
     Machinery(GameRun run) {
         this.run = run;
     }
@@ -47,10 +57,11 @@ final class Machinery {
     }
 
     /**
-     * Horizontaler Schub, den Band und Wind auf eine Figur ausüben.
+     * Horizontaler Schub, den Schlagseite, Band und Wind auf eine Figur ausüben. Summiert in fester
+     * Folge: zuerst die Schlagseite, dann jede Anlage in Listenreihenfolge.
      *
-     * @param a Figur
-     * @return zusätzliche Geschwindigkeit in Einheiten pro Sekunde
+     * @param a Figur oder Gegner
+     * @return zusätzliche Geschwindigkeit in Welteinheiten pro Sekunde
      */
     double push(Actor a) {
         double push = 0;
@@ -61,6 +72,12 @@ final class Machinery {
         return push;
     }
 
+    /**
+     * Schreitet jede Anlage in Listenreihenfolge fort: zuerst ihr Takt, dann, ausserhalb eines
+     * laufenden Kampfs, die Mindestruhe ruhender Arten, zuletzt ihre Wirkung.
+     *
+     * @param dt Schrittweite in Sekunden
+     */
     void update(double dt) {
         boolean running = run.phase() == GameRun.Phase.RUNNING;
         for (var m : run.fixtures) {
@@ -73,7 +90,10 @@ final class Machinery {
     }
 
     /**
-     * @return bereiter Notschalter in Reichweite der Figur oder {@code null}
+     * Sucht den ersten Notschalter in Reichweite, solange die Figur am Boden steht. Ob er bereit
+     * ist, prüft der Aufrufer ({@link Fixture#active()}).
+     *
+     * @return erster Notschalter in Reichweite der Figur oder {@code null}
      */
     Fixture console() {
         for (var m : run.fixtures)
@@ -84,7 +104,9 @@ final class Machinery {
     }
 
     /**
-     * Bedient den nahen Notschalter.
+     * Bedient den nahen Notschalter, wenn er bereit ist und der Kampf läuft: setzt die Abklingzeit,
+     * stoppt bevorzugt eine Kernschmelze (dann kein Sektionseffekt) und meldet zuletzt {@code
+     * "CONSOLE"}, nach einem Sektionseffekt mit der rohen Sektionsnummer.
      *
      * @return {@code true}, wenn ein Effekt ausgelöst wurde
      */
