@@ -16,7 +16,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior TURRET = new TurretBrain();
     static final EnemyBehavior MINELAYER = new MineLayerBrain();
     static final EnemyBehavior JELLY = new JellyBrain();
-    static final EnemyBehavior EEL = new Behaviors.Eel();
+    static final EnemyBehavior EEL = new EelBrain();
     static final EnemyBehavior SHIELDBEARER = new Behaviors.ShieldBearer();
     static final EnemyBehavior ENFORCER = new EnforcerBrain();
     static final EnemyBehavior SEEKER = new SeekerBrain();
