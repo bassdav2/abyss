@@ -1,8 +1,16 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Angriffe der spielenden Figur: Waffenkombinationen mit Aushol-, Treffer- und Nachlauffenster,
- * Luftangriffe, Bodenstampfer, Harpunen mit Zielhilfe, aktive Module und die Begleitdrohne.
+ * Einstieg für die Angriffe der spielenden Figur: nimmt Angriffs- und Fähigkeitseingaben entgegen
+ * und reicht Schläge, aktive Fähigkeiten, Begleitdrohne und Dauerwerkzeuge an ihre Mitarbeiter
+ * weiter. Benutzt von {@link GameRun} und {@link PlayerMotor}.
+ *
+ * <p>Nicht zuständig für die Wirkung der Angriffe; sie liegt bei den Mitarbeitern. Zustand und
+ * Zeitgeber der Angriffe sind Felder von {@link Player}.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link ComboAttack}, {@link SlamStrike}, {@link DroneCompanion},
+ * {@link Bloodrush}, {@link OrbitalBlades}, {@link MissileSwarm}, {@link AbsoluteZero}, {@link
+ * TeslaField}, {@link AbilityEffects}.
  */
 final class Arsenal {
     private final GameRun run;
@@ -15,6 +23,12 @@ final class Arsenal {
     private final SlamStrike slamStrike;
     private final ComboAttack comboAttack;
 
+    /**
+     * Baut die Mitarbeiter und verdrahtet die Schlagformen. Liest nichts aus dem Tauchgang, weil er
+     * beim Aufruf noch im Aufbau ist.
+     *
+     * @param run laufender Tauchgang
+     */
     Arsenal(GameRun run) {
         this.run = run;
         this.droneCompanion = new DroneCompanion(run);
@@ -35,10 +49,12 @@ final class Arsenal {
     }
 
     /**
-     * Führt laufende Angriffe fort und startet neue Angriffe oder Module.
+     * Führt den laufenden Schlag fort, beginnt auf Angriffseingabe einen neuen, wenn erlaubt, und
+     * löst danach auf Fähigkeitseingabe die aktive Fähigkeit aus; diese nur im laufenden Tauchgang,
+     * nach Ablauf der Abklingzeit und mit genug Energie.
      *
-     * @param dt Sekunden
-     * @param input Eingaben
+     * @param dt Schrittweite in Sekunden
+     * @param input Eingaben dieses Schritts
      */
     void update(double dt, InputFrame input) {
         var p = run.player;
@@ -51,20 +67,27 @@ final class Arsenal {
     }
 
     /**
-     * Leitet weiter an {@link Bloodrush#frenzyBonus(Player)}.
+     * Leitet weiter an {@link Bloodrush#frenzyBonus(Player)}. Benutzt von Tests.
      *
      * @param p Figur
-     * @return Angriffstempo-Bonus des Blutrauschs
+     * @return Angriffstempo-Bonus des Blutrauschs als Anteil
      */
     static double frenzyBonus(Player p) {
         return Bloodrush.frenzyBonus(p);
     }
 
-    /** Leitet weiter an {@link SlamStrike#impact()}. */
+    /**
+     * Leitet weiter an {@link SlamStrike#impact()}. Gerufen von {@link PlayerMotor} bei der
+     * Landung.
+     */
     void slamImpact() {
         slamStrike.impact();
     }
 
+    /**
+     * Verbucht zuerst Energie und Abklingzeit der aktiven Fähigkeit und wirkt sie danach; die
+     * Wirkung sieht also schon die gesenkte Energie.
+     */
     private void useAbility() {
         var p = run.player;
         p.energy -= p.module.cost();
@@ -75,14 +98,14 @@ final class Arsenal {
     /**
      * Leitet weiter an {@link DroneCompanion#update(double)}.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     void updateDrone(double dt) {
         droneCompanion.update(dt);
     }
 
     /**
-     * Leitet weiter an {@link OrbitalBlades#orbitalCount(Player)}.
+     * Leitet weiter an {@link OrbitalBlades#orbitalCount(Player)}. Benutzt von Tests.
      *
      * @param p Figur
      * @return Kreiselmesser aus Modulen und Laufbahn
@@ -94,17 +117,18 @@ final class Arsenal {
     /**
      * Leitet weiter an {@link OrbitalBlades#orbitals(double)}.
      *
-     * @param time Tauchzeit
-     * @return Koordinaten, leer ohne Kreiselmesser
+     * @param time Tauchzeit in Sekunden
+     * @return Koordinaten in Welteinheiten, je Klinge x und y; leer ohne Kreiselmesser
      */
     double[] orbitals(double time) {
         return orbitalBlades.orbitals(time);
     }
 
     /**
-     * Wirkt die dauerhaften Horden-Werkzeuge der Figur.
+     * Wirkt die dauerhaften Horden-Werkzeuge der Figur in fester Folge: Blutrausch, Kreiselmesser,
+     * Raketenschwarm, Nullpunkt, Teslafeld. {@link GameRun} ruft das nur im laufenden Tauchgang.
      *
-     * @param dt Schrittweite
+     * @param dt Schrittweite in Sekunden
      */
     void updateHordeWeapons(double dt) {
         bloodrush.update(dt);
