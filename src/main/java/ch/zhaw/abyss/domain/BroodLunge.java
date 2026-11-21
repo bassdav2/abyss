@@ -2,8 +2,8 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Stoss der Brutmutter: schnellt geradlinig auf den Punkt, an dem die Figur beim Ausholen stand,
- * trifft bei Berührung und sinkt danach zum Boden. Ab der mittleren Phase folgen Stösse paarweise
- * dicht aufeinander.
+ * trifft bei Berührung und sinkt danach zum Boden. Ab der mittleren Phase ist die Erholung nach
+ * jedem zweiten Angriff kurz, sodass Stösse paarweise dicht aufeinander folgen können.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link BroodBrain}.
  *
@@ -41,21 +41,28 @@ final class BroodLunge implements BossAttack {
     /** Kurze Erholungszeit in Sekunden, nach der der nächste Angriff dicht folgt ({@value}). */
     private static final double QUICK_RECOVER_SECONDS = .7;
 
+    /** Ausholzeit in Sekunden; kürzer ab der mittleren Phase. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return enemy.phase >= BossBrain.MIDDLE_PHASE ? LATER_WINDUP_SECONDS : WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Körpermitte zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return BroodBrain.aimTelegraph(enemy);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Setzt das Tempo einmal in Richtung des gemerkten Ziels; der Stoss lenkt danach nicht mehr
+     * nach.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         double ddx = enemy.targetX - enemy.x, ddy = enemy.targetY - enemy.centerY();
@@ -64,6 +71,11 @@ final class BroodLunge implements BossAttack {
         enemy.vy = ddy / length * LUNGE_SPEED;
     }
 
+    /**
+     * Trifft die Figur bei Berührung, höchstens einmal je Angriff. Sobald die Brutmutter den Boden
+     * erreicht, fällt das senkrechte Tempo weg und das waagrechte schrumpft je Schritt. {@code
+     * clockBefore} bleibt ungenutzt.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -74,17 +86,26 @@ final class BroodLunge implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden; kurz, wenn {@link #quick} es für diesen Angriff festlegt. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return quick(enemy) ? QUICK_RECOVER_SECONDS : RECOVER_SECONDS;
     }
 
+    /** Sinkt an Ort und Stelle zum Boden, statt zur Schwebehöhe zurückzukehren. */
     @Override
     public void recover(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         BroodBrain.sinkToFloor(enemy);
     }
 
-    /** Ab der zweiten Phase folgen Stösse paarweise dicht aufeinander. */
+    /**
+     * Prüft, ob nach diesem Stoss die kurze Erholungszeit gilt: ab der mittleren Phase bei
+     * ungeradem Angriffszähler. Gelesen wird der Zähler, bevor er für diesen Angriff steigt;
+     * massgebend ist der Zähler, nicht der Platz des Stosses in der Folge der Rotation.
+     *
+     * @param enemy gesteuerter Boss
+     * @return {@code true}, wenn die kurze Erholungszeit gilt
+     */
     private static boolean quick(Enemy enemy) {
         return enemy.phase >= BossBrain.MIDDLE_PHASE && enemy.attacks % 2 == 1;
     }
