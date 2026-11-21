@@ -185,6 +185,9 @@ final class SectorProfile {
      */
     record ArenaFixture(Fixture.Kind kind, double widthShare, int direction, double start) {}
 
+    private static final int FULL_CREW_DEPTH = 2;
+    private static final int FULL_SWARM_DEPTH = 3;
+
     private final RoomTheme bossTheme;
     private final String bossDescription;
     private final EnemyKind boss;
@@ -248,15 +251,15 @@ final class SectorProfile {
     }
 
     WeightedTable<EnemyKind> crew(int depth) {
-        return depth >= 2 ? crew : shallowCrew;
+        return depth >= FULL_CREW_DEPTH ? crew : shallowCrew;
     }
 
     EnemyKind[] swarmKinds(int depth) {
-        return depth >= 3 ? swarmKinds : shallowSwarmKinds;
+        return depth >= FULL_SWARM_DEPTH ? swarmKinds : shallowSwarmKinds;
     }
 
     double[] swarmShares(int depth) {
-        return depth >= 3 ? swarmShares : shallowSwarmShares;
+        return depth >= FULL_SWARM_DEPTH ? swarmShares : shallowSwarmShares;
     }
 
     WeightedTable<Fixture.Kind> fixtures() {
