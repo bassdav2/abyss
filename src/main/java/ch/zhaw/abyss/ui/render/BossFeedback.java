@@ -52,11 +52,13 @@ final class BossFeedback {
         reactions.put(GameEvent.Type.BOSS_PHASE, this::bossPhase);
     }
 
+    /** Zeigt die Auftrittskarte; der Text ist der Anzeigename des Wächters. */
     private void bossIntro(EventContext context) {
         GameEvent e = context.event();
         hud.bossIntro(e.text(), bossSubtitle(e.text()));
     }
 
+    /** Meldet einen Phasenwechsel; der Betrag ist die Phasennummer, der Text der Untertitel. */
     private void bossPhase(EventContext context) {
         GameEvent e = context.event();
         feel.flash = BOSS_PHASE_FLASH_SHARE;
@@ -69,6 +71,13 @@ final class BossFeedback {
                 BOSS_PHASE_BANNER_SECONDS);
     }
 
+    /**
+     * Liefert den Untertitel der Auftrittskarte nach dem Anzeigenamen; jeder andere Name, heute der
+     * Lotse, bekommt den Untertitel der Brücke.
+     *
+     * @param name Anzeigename des Wächters
+     * @return Untertitel
+     */
     private static String bossSubtitle(String name) {
         return switch (name) {
             case "Der Schottmeister" -> "Wächter der Hecksektion";
