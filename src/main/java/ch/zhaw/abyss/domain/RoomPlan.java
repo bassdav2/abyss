@@ -8,8 +8,9 @@ import java.util.List;
  *
  * @param depth Position auf der Route ab 0
  * @param branch gewählter Abzweig 0 oder 1
- * @param sector Sektor 0 bis 3
- * @param variant Darstellungsvariante
+ * @param sector Sektor 0 bis 3 aus der Position
+ * @param variant Darstellungsvariante 0 bis 3; von keinem Nutzer gelesen, kostet aber den letzten
+ *     Zug des Hauptstroms und zählt in {@code equals}
  * @param kind Raumart
  * @param theme fachliches Raumthema
  * @param description Kurzbeschreibung für die Routenwahl
@@ -40,15 +41,23 @@ public record RoomPlan(
         List<FixtureSlot> fixtures,
         List<List<Horde>> hordes,
         Threat threat) {
-    /** Raumarten. */
+    /** Raumarten; die Reihenfolge der Konstanten bleibt. */
     public enum Kind {
+        /** Patrouille: Kampfraum mit ein bis vier Wellen. */
         COMBAT,
+        /** Schwer bewachter Kampfraum mit Elitegegner in der letzten Welle. */
         ELITE,
+        /** Werkstatt: heilen, Upgrade, Medkits und Waffe, ohne Kampf. */
         WORKSHOP,
+        /** Versorgungsraum mit Kisten und Schrott, ohne Kampf. */
         CACHE,
+        /** Schwarzmarkt: Upgrades gegen Schrott. */
         MERCHANT,
+        /** Schrein: Macht gegen ein Opfer. */
         SHRINE,
+        /** Arena eines Sektorwächters. */
         BOSS,
+        /** Brücke am Ende der Route mit dem letzten Wächter. */
         BRIDGE
     }
 
@@ -103,7 +112,12 @@ public record RoomPlan(
         }
     }
 
-    /** Kopiert Listen unveränderlich. */
+    /**
+     * Kopiert Listen unveränderlich, verlangt je Welle ein Schwarmkontingent und setzt eine
+     * fehlende Bedrohung auf {@link Threat#NONE}.
+     *
+     * @throws IllegalArgumentException wenn Schwarmkontingente und Wellen nicht gleich viele sind
+     */
     public RoomPlan {
         fixtures = List.copyOf(fixtures);
         waves = waves.stream().map(List::copyOf).toList();
@@ -137,6 +151,8 @@ public record RoomPlan(
     }
 
     /**
+     * In der Produktion ohne Aufrufer; nur das Netz liest sie für den Zustandsabgleich.
+     *
      * @return alle Gegner über alle Wellen inklusive Schwärmen
      */
     public int enemyTotal() {
@@ -144,6 +160,8 @@ public record RoomPlan(
     }
 
     /**
+     * Nur die Arten der ersten Welle; in der Produktion ohne Aufrufer, Test und Netz lesen sie.
+     *
      * @return alle Gegner der ersten Welle, für Vorschauen
      */
     public List<EnemyKind> enemies() {
@@ -165,7 +183,7 @@ public record RoomPlan(
     }
 
     /**
-     * @param sector Sektorindex
+     * @param sector Sektorindex; jeder Wert ausserhalb 0 bis 2 gilt als Kommandodeck
      * @return Sektorname in Grossbuchstaben
      */
     public static String sectorName(int sector) {
