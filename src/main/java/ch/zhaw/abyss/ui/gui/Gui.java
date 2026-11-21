@@ -70,20 +70,6 @@ public final class Gui {
     /** Höhe der Kopfzeile eines Bildschirms. */
     public static final int HEADER = UiMetrics.HEADER_HEIGHT_UI_PX;
 
-    private static final String[] CURSOR = {
-        "X.......",
-        "XX......",
-        "XoX.....",
-        "XooX....",
-        "XoooX...",
-        "XooooX..",
-        "XoooooX.",
-        "XooXXXX.",
-        "XoX.....",
-        "XX......",
-        "X......."
-    };
-
     private final PixelFont font;
     private Frame f;
     private double time;
@@ -92,6 +78,7 @@ public final class Gui {
     private final FocusMap focusMap = new FocusMap(input);
     private final GuiText guiText;
     private final GuiSurfaces surfaces;
+    private final PixelCursor pixelCursor;
     private Runnable onConfirm = () -> {};
 
     /**
@@ -101,6 +88,7 @@ public final class Gui {
         this.font = font;
         guiText = new GuiText(this, font);
         surfaces = new GuiSurfaces(this, guiText);
+        pixelCursor = new PixelCursor(this);
     }
 
     // --- Eingabe, vom JavaFX-Thread gesammelt ----------------------------------------------------
@@ -187,7 +175,7 @@ public final class Gui {
                 && input.mouseX() >= 0
                 && input.mouseY() >= 0
                 && input.mouseX() < f.width()
-                && input.mouseY() < f.height()) drawCursor(input.mouseX(), input.mouseY());
+                && input.mouseY() < f.height()) pixelCursor.draw(input.mouseX(), input.mouseY());
     }
 
     /**
@@ -690,16 +678,5 @@ public final class Gui {
         if (focused && ((int) (time * 2)) % 2 == 0)
             f.fill(x + 8 + width(next), y + 6, 5, 9, Pal.TEAL_5);
         return next;
-    }
-
-    private void drawCursor(int x, int y) {
-        for (int row = 0; row < CURSOR.length; row++)
-            for (int col = 0; col < CURSOR[row].length(); col++) {
-                char c = CURSOR[row].charAt(col);
-                // Der Mauszeiger bleibt so gross wie in der Pixelwelt.
-                if (c == 'X') f.fill(x + col * 2, y + row * 2, 2, 2, Pal.OUTLINE);
-                else if (c == 'o')
-                    f.fill(x + col * 2, y + row * 2, 2, 2, row < 3 ? Pal.WHITE : Pal.BONE);
-            }
     }
 }
