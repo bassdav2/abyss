@@ -6,6 +6,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.ActiveModule;
@@ -17,10 +18,12 @@ import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Zeichnet den Bildschirm Vorbereitung: Klassenwahl in Spinden, Personalakte, Wahl von Waffe,
@@ -62,6 +65,20 @@ final class LoadoutScreen {
         g.header("VORBEREITUNG", "WER TAUCHT HEUTE?", Tone.AMBER);
         cores(g, profile.cores());
         g.prefer("dive");
+        DiverClass shown = lockers(g, service, profile, f);
+        personnelFile(g, profile, shown);
+        var weapons = ownedWeapons(profile);
+        var modules = ownedModules(profile);
+        cycleWeapon(g, weapons);
+        cycleModule(g, modules);
+        cyclePressure(g, profile);
+        startOptions(g);
+        foot(g);
+        footerButtons(g, service);
+        diveLever(g, f);
+    }
+
+    private DiverClass lockers(Gui g, GameService service, Profile profile, Frame f) {
         // Spinde mit den Klassen
         var divers = DiverClass.values();
         DiverClass shown = draft.current().diver();
@@ -72,18 +89,7 @@ final class LoadoutScreen {
             boolean selected = draft.current().diver() == diver;
             int accent = selected ? Pal.RUST_6 : owned ? Pal.STEEL_5 : Pal.RED_3;
             String id = "diver." + i;
-            if (g.card(id, x, y, 114, 178, accent, true)) {
-                if (owned) draft.replace(draft.current().withDiver(diver));
-                else
-                    Unlock.find(Unlock.of(diver))
-                            .ifPresent(
-                                    unlock -> {
-                                        if (service.purchase(unlock)) {
-                                            draft.replace(draft.current().withDiver(diver));
-                                            nav.toast(diver.title() + " freigeschaltet");
-                                        } else nav.toast("Nicht genug Kerne");
-                                    });
-            }
+            if (g.card(id, x, y, 114, 178, accent, true)) pickDiver(service, diver, owned);
             if (g.focused(id)) shown = diver;
             // Spindrückwand, Lampe, Figur
             f.fill(x + 8, y + 22, 98, 132, 0xFF0B1118);
@@ -103,6 +109,23 @@ final class LoadoutScreen {
             f.fill(x + 8, y + 156, 98, 14, 0xFF151B22);
             g.center(x + 57, y + 159, shortName(diver), selected ? Pal.RUST_6 : Gui.DIM);
         }
+        return shown;
+    }
+
+    private void pickDiver(GameService service, DiverClass diver, boolean owned) {
+        if (owned) draft.replace(draft.current().withDiver(diver));
+        else
+            Unlock.find(Unlock.of(diver))
+                    .ifPresent(
+                            unlock -> {
+                                if (service.purchase(unlock)) {
+                                    draft.replace(draft.current().withDiver(diver));
+                                    nav.toast(diver.title() + " freigeschaltet");
+                                } else nav.toast("Nicht genug Kerne");
+                            });
+    }
+
+    private void personnelFile(Gui g, Profile profile, DiverClass shown) {
         // Personalakte der fokussierten oder gewählten Klasse
         g.screen(636, 70, 308, 178, Tone.TEAL);
         g.big(648, 80, shown.title().toUpperCase(), Gui.TEXT, 2);
@@ -130,6 +153,10 @@ final class LoadoutScreen {
                 dy + 16,
                 "START: " + shown.weapon().title() + " · " + shown.module().title(),
                 Gui.DIM);
+        diverStatus(g, profile, shown);
+    }
+
+    private void diverStatus(Gui g, Profile profile, DiverClass shown) {
         String status =
                 draft.current().diver() == shown
                         ? "AUSGEWÄHLT"
@@ -145,15 +172,26 @@ final class LoadoutScreen {
                         : profile.owns(shown) || profile.cores() >= shown.unlockCost()
                                 ? Pal.TEAL_5
                                 : Pal.RED_4);
+    }
+
+    private List<Weapon> ownedWeapons(Profile profile) {
         // Waffe, Modul, Druck
         var weapons = new ArrayList<Weapon>();
         for (var weapon : Weapon.values())
             if (profile.owns(weapon) || weapon == draft.current().diver().weapon())
                 weapons.add(weapon);
+        return weapons;
+    }
+
+    private List<ActiveModule> ownedModules(Profile profile) {
         var modules = new ArrayList<ActiveModule>();
         for (var module : ActiveModule.values())
             if (profile.owns(module) || module == draft.current().diver().module())
                 modules.add(module);
+        return modules;
+    }
+
+    private void cycleWeapon(Gui g, List<Weapon> weapons) {
         int d =
                 selector(
                         g,
@@ -171,7 +209,10 @@ final class LoadoutScreen {
                                             Math.floorMod(
                                                     weapons.indexOf(draft.current().weapon()) + d,
                                                     weapons.size()))));
-        d =
+    }
+
+    private void cycleModule(Gui g, List<ActiveModule> modules) {
+        int d =
                 selector(
                         g,
                         "module",
@@ -188,6 +229,9 @@ final class LoadoutScreen {
                                             Math.floorMod(
                                                     modules.indexOf(draft.current().module()) + d,
                                                     modules.size()))));
+    }
+
+    private void cyclePressure(Gui g, Profile profile) {
         String pressureInfo =
                 draft.current().pressure() == 0
                         ? "Ein Sieg schaltet Schwierigkeit 1 frei."
@@ -196,7 +240,7 @@ final class LoadoutScreen {
                                 + " % Gegnerleben, +"
                                 + draft.current().pressure() * 10
                                 + " % Schaden.";
-        d =
+        int d =
                 selector(
                         g,
                         "pressure",
@@ -217,6 +261,9 @@ final class LoadoutScreen {
                                     Math.floorMod(
                                             draft.current().pressure() + d,
                                             profile.maxPressure() + 1)));
+    }
+
+    private void startOptions(Gui g) {
         // Startoptionen
         g.panel(16, 368, 612, 104);
         boolean explorer =
@@ -233,7 +280,9 @@ final class LoadoutScreen {
         seed = g.field("seed", 80, 424, 220, seed, "zufällig");
         if (g.button("daily", 316, 422, 292, 26, "TAGESTAUCHGANG", Tone.TEAL, true))
             seed = "" + GameService.dailySeed(LocalDate.now());
-        foot(g);
+    }
+
+    private void footerButtons(Gui g, GameService service) {
         if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) {
             service.rememberLoadout(draft.current());
             nav.title();
@@ -242,6 +291,9 @@ final class LoadoutScreen {
             service.rememberLoadout(draft.current());
             nav.wardrobe();
         }
+    }
+
+    private void diveLever(Gui g, Frame f) {
         // Tauchhebel
         g.panel(640, 368, 304, 104);
         g.text(656, 380, "BEREIT ZUM TAUCHEN", Pal.TEAL_5);
