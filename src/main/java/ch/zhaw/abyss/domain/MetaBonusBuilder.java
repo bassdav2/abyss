@@ -12,16 +12,16 @@ import java.util.Map;
  */
 public final class MetaBonusBuilder {
     // Felder entsprechen den Komponenten von MetaBonus; Bedeutung und Einheit stehen dort.
-    private double damage = 1;
-    private double attackSpeed = 1;
-    private double area = 1;
-    private double xpGain = 1;
-    private double pickup = 1;
-    private double armor = 1;
-    private double move = 1;
-    private double cooldown = 1;
-    private double abilityDamage = 1;
-    private double hordes = 1;
+    private double damage = MetaBonus.NEUTRAL_FACTOR;
+    private double attackSpeed = MetaBonus.NEUTRAL_FACTOR;
+    private double area = MetaBonus.NEUTRAL_FACTOR;
+    private double xpGain = MetaBonus.NEUTRAL_FACTOR;
+    private double pickup = MetaBonus.NEUTRAL_FACTOR;
+    private double armor = MetaBonus.NEUTRAL_FACTOR;
+    private double move = MetaBonus.NEUTRAL_FACTOR;
+    private double cooldown = MetaBonus.NEUTRAL_FACTOR;
+    private double abilityDamage = MetaBonus.NEUTRAL_FACTOR;
+    private double hordes = MetaBonus.NEUTRAL_FACTOR;
     private double crit;
     private int choices;
     private double health;
