@@ -16,8 +16,19 @@ import static ch.zhaw.abyss.domain.Swing.zone;
 import java.util.List;
 
 /**
- * Primärwaffen. Jede Waffe ist eine austauschbare Angriffsstrategie aus Kombinationsschlägen,
- * Luftangriff und Sondereigenschaften.
+ * Katalog der Primärwaffen mit Kombinationsschlägen, Luftangriff, Krit- und Brandzuschlag sowie den
+ * Werkstattregeln.
+ *
+ * <p>Nicht zuständig für die Sonderfälle einzelner Waffen im Kampf (Bodenwellen, Rundumschwung,
+ * grosse Ladung); sie fragt {@link Arsenal} mit seinen Mitarbeitern ab. Die Konstantennamen stehen
+ * im Spielstand und werden nie umbenannt.
+ *
+ * <p>Datentabelle: Je Zeile Titel, Beschreibung, Bodenkombination, Luftangriff, Krit-Zuschlag,
+ * Brandchance, frei ab Start und optional «nur über die Laufbahn». Jeder Schlag entsteht über
+ * {@link Swing#strike} mit Zeitfenstern ({@code time}: Ausholen, Trefferfenster, Nachlauf in
+ * Sekunden), Trefferzone ({@code zone}: Reichweite, Höhe in Welteinheiten) und Wirkung ({@code
+ * hit}: Grundschaden, Rückstoss, Vorwärtsschub), ein Schuss über {@link Swing#shot} ohne
+ * Trefferzone.
  */
 public enum Weapon {
     WRENCH(
@@ -159,6 +170,17 @@ public enum Weapon {
     private final double critBonus, burnChance;
     private final boolean startsUnlocked, career;
 
+    /**
+     * Legt eine Waffe an, die auch ohne Laufbahn erhältlich ist.
+     *
+     * @param title angezeigter Name
+     * @param description Beschreibung für Auswahl und Inventar
+     * @param combo Bodenkombination in Ausführungsreihenfolge
+     * @param air Angriff in der Luft
+     * @param critBonus zusätzliche kritische Trefferchance 0 bis 1
+     * @param burnChance Grundchance 0 bis 1, Gegner zu entzünden
+     * @param startsUnlocked {@code true}, wenn die Waffe ohne Freischaltung im Pool liegt
+     */
     Weapon(
             String title,
             String description,
@@ -170,6 +192,19 @@ public enum Weapon {
         this(title, description, combo, air, critBonus, burnChance, startsUnlocked, false);
     }
 
+    /**
+     * Legt eine Waffe an.
+     *
+     * @param title angezeigter Name
+     * @param description Beschreibung für Auswahl und Inventar
+     * @param combo Bodenkombination in Ausführungsreihenfolge
+     * @param air Angriff in der Luft
+     * @param critBonus zusätzliche kritische Trefferchance 0 bis 1
+     * @param burnChance Grundchance 0 bis 1, Gegner zu entzünden
+     * @param startsUnlocked {@code true}, wenn die Waffe ohne Freischaltung im Pool liegt
+     * @param career {@code true}, wenn die Waffe nur über einen Skill-Baum der Laufbahn erhältlich
+     *     ist
+     */
     Weapon(
             String title,
             String description,
@@ -190,6 +225,8 @@ public enum Weapon {
     }
 
     /**
+     * Liefert den angezeigten Namen.
+     *
      * @return angezeigter Name
      */
     public String title() {
@@ -197,6 +234,8 @@ public enum Weapon {
     }
 
     /**
+     * Liefert die Beschreibung.
+     *
      * @return Beschreibung für Auswahl und Inventar
      */
     public String description() {
@@ -204,13 +243,17 @@ public enum Weapon {
     }
 
     /**
-     * @return Bodenkombination in Ausführungsreihenfolge
+     * Liefert die Schläge am Boden.
+     *
+     * @return Bodenkombination in Ausführungsreihenfolge, unveränderlich
      */
     public List<Swing> combo() {
         return combo;
     }
 
     /**
+     * Liefert den Luftangriff.
+     *
      * @return Angriff in der Luft
      */
     public Swing air() {
@@ -218,20 +261,26 @@ public enum Weapon {
     }
 
     /**
-     * @return zusätzliche kritische Trefferchance
+     * Liefert den Krit-Zuschlag der Waffe.
+     *
+     * @return zusätzliche kritische Trefferchance 0 bis 1
      */
     public double critBonus() {
         return critBonus;
     }
 
     /**
-     * @return Grundchance, Gegner zu entzünden
+     * Liefert die Brandchance der Waffe.
+     *
+     * @return Grundchance 0 bis 1, Gegner zu entzünden
      */
     public double burnChance() {
         return burnChance;
     }
 
     /**
+     * Fragt, ob die Waffe von Beginn an verfügbar ist.
+     *
      * @return {@code true}, wenn die Waffe ohne Freischaltung im Pool liegt
      */
     public boolean startsUnlocked() {
@@ -239,6 +288,9 @@ public enum Weapon {
     }
 
     /**
+     * Fragt, ob die Waffe bei jedem Treffer einen Kettenblitz auslöst; das gilt nur für den
+     * Tesla-Handschuh.
+     *
      * @return {@code true}, wenn jeder Treffer einen Kettenblitz auslöst
      */
     public boolean chains() {
@@ -246,6 +298,8 @@ public enum Weapon {
     }
 
     /**
+     * Fragt, ob die Waffe nur über die Laufbahn erhältlich ist.
+     *
      * @return {@code true}, wenn die Waffe nur über einen Skill-Baum der Laufbahn erhältlich ist
      */
     public boolean career() {
@@ -253,21 +307,28 @@ public enum Weapon {
     }
 
     /**
-     * @return Kosten in Datenkernen für die dauerhafte Freischaltung
+     * Liefert die Kosten der dauerhaften Freischaltung; sie sind für alle Waffen gleich.
+     *
+     * @return Kosten in Kernen
      */
     public int unlockCost() {
         return UNLOCK_COST_CORES;
     }
 
     /**
+     * Rechnet den Schadensfaktor einer Werkstattstufe; die Stufe wird auf 0 bis {@link #MAX_LEVEL}
+     * begrenzt.
+     *
      * @param level Werkstattstufe
-     * @return Schadensfaktor der Stufe
+     * @return Schadensfaktor der Stufe; 1 bei Stufe 0
      */
     public static double levelMultiplier(int level) {
         return 1 + DAMAGE_SHARE_PER_LEVEL * Math.max(0, Math.min(MAX_LEVEL, level));
     }
 
     /**
+     * Rechnet den Preis der nächsten Werkstattstufe.
+     *
      * @param level aktuelle Stufe
      * @return Schrottpreis für die nächste Stufe
      */
