@@ -79,9 +79,9 @@ final class BroodBrain extends BossBrain {
         new BroodLunge(),
         new BroodSpit(),
         new BroodSpawn(),
-        LEGACY, // DIVE
-        LEGACY, // EGGS
-        LEGACY, // INK
+        new BroodDive(),
+        new BroodEggs(),
+        new BroodInk(),
         LEGACY, // WHIRL
         LEGACY, // SPORES
         LEGACY // SCHOOL
@@ -129,7 +129,6 @@ final class BroodBrain extends BossBrain {
 
     /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
     static void legacyChosen(Enemy enemy, GameRun run) {
-        if (enemy.pattern == INK) run.ink = INK_TIME;
         if (enemy.pattern == SCHOOL) school(enemy, run);
     }
 
@@ -165,8 +164,6 @@ final class BroodBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case EGGS -> .9;
-            case INK -> .8;
             case WHIRL -> .7;
             case SPORES -> .8;
             case SCHOOL -> .6;
@@ -177,7 +174,6 @@ final class BroodBrain extends BossBrain {
     /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
     static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
         return switch (enemy.pattern) {
-            case DIVE -> new Telegraph(Telegraph.Shape.COLUMN, enemy.targetX, 0, 190, 0);
             case WHIRL -> new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), 260, 0);
             default -> null;
         };
@@ -191,14 +187,12 @@ final class BroodBrain extends BossBrain {
 
     /** Übergang: Ausholen für Muster ohne eigene Klasse. */
     static void legacyWindup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        if (enemy.pattern == DIVE) Steering.flyTo(enemy, enemy.targetX, enemy.height + 40, 520);
-        else brain.idle(enemy, run, seconds);
+        brain.idle(enemy, run, seconds);
     }
 
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case DIVE -> 2;
             case WHIRL -> 2.4;
             case SPORES -> 1.4;
             default -> .25;
@@ -213,29 +207,10 @@ final class BroodBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case EGGS -> {
-                // Eierregen: die Eier fallen aus dem Körper und schlüpfen nach kurzer Zeit.
-                int count = 3 + enemy.phase;
-                for (int i = 0; i < count; i++) {
-                    double x = enemy.x + (i - (count - 1) / 2.0) * 120;
-                    var egg = run.summon(EnemyKind.EGG, x, enemy.centerY(), enemy);
-                    egg.vy = -200;
-                    egg.grounded = false;
-                }
-                run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
-            }
-            case INK ->
-                    run.emit(
-                            new GameEvent(
-                                    GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "INK"));
             case WHIRL -> run.pull(enemy.x, 210, legacyStrikeTime(enemy));
             case SPORES -> {}
             case SCHOOL -> {}
-            default -> {
-                enemy.x = enemy.targetX;
-                enemy.vx = 0;
-                enemy.vy = 1500;
-            }
+            default -> {}
         }
     }
 
@@ -272,17 +247,6 @@ final class BroodBrain extends BossBrain {
     /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
     static void legacyStrike(Enemy enemy, GameRun run, double seconds, double before) {
         switch (enemy.pattern) {
-            case DIVE -> {
-                enemy.vy = 1500;
-                if (touchesFloor(enemy)) {
-                    enemy.vy = 0;
-                    run.shockwaves(enemy.x, 18 * run.enemyDamage(), 480);
-                    run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, GameRun.FLOOR, 190, ""));
-                    if (Math.abs(Steering.dx(enemy, run)) < 190)
-                        run.combat.hurtPlayer(20 * run.enemyDamage(), enemy.x, enemy, true);
-                    enemy.stateTime = 0;
-                }
-            }
             case WHIRL -> {
                 // Sog mit Säureregen: wer sich nicht dagegenstemmt, landet im Maul.
                 if (Math.floor(before / .55) != Math.floor(enemy.clock / .55)) {
@@ -336,8 +300,7 @@ final class BroodBrain extends BossBrain {
 
     /** Übergang: Erholung für Muster ohne eigene Klasse. */
     static void legacyRecover(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        if (enemy.pattern == DIVE) sinkToFloor(enemy);
-        else brain.rest(enemy, run, seconds);
+        brain.rest(enemy, run, seconds);
     }
 
     /** Erholung nach Stoss und Sturz: sinkt an Ort und Stelle zum Boden. */
@@ -348,8 +311,6 @@ final class BroodBrain extends BossBrain {
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case DIVE -> 1.8;
-            case EGGS -> 1.1;
             case WHIRL -> 1.2;
             default -> .8;
         };
