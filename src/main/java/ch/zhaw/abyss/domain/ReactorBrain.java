@@ -28,9 +28,9 @@ final class ReactorBrain extends BossBrain {
         new ReactorFan(),
         new ReactorWave(),
         new ReactorBeam(),
-        LEGACY, // PULSE
-        LEGACY, // SPIRAL
-        LEGACY, // GRID
+        new ReactorPulse(),
+        new ReactorSpiral(),
+        new ReactorGrid(),
         LEGACY // MELTDOWN
     };
 
@@ -57,37 +57,9 @@ final class ReactorBrain extends BossBrain {
         e.pattern = cycle[e.attacks % cycle.length];
     }
 
-    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
-    static void legacyChosen(Enemy e, GameRun run) {
-        if (e.pattern == GRID) grid(e, run);
-    }
-
-    /**
-     * Gitterstrahl: zwei Reihen senkrechter Strahlen schiessen nacheinander von der Decke. Die
-     * zweite Reihe trifft genau die Lücken der ersten.
-     */
-    private static void grid(Enemy e, GameRun run) {
-        double width = run.layout().width();
-        double offset = run.rng.nextInt(2) * 150;
-        for (int round = 0; round < 2; round++)
-            for (double x = 120 + offset + round * 150; x < width - 80; x += 300)
-                run.lance(
-                        new Lance(
-                                x,
-                                -20,
-                                Math.PI / 2,
-                                1900,
-                                15 * run.enemyDamage(),
-                                1.0 + round * .8,
-                                Lance.Style.CORE,
-                                .33));
-    }
-
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
-            case SPIRAL -> .8;
-            case GRID -> .9;
             case MELTDOWN -> MELTDOWN_TIME;
             default -> 1.2;
         };
@@ -96,8 +68,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
     static Telegraph legacyTelegraph(Enemy e, GameRun run) {
         return switch (e.pattern) {
-            case SPIRAL -> new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 120, 0);
-            case GRID -> null;
             case MELTDOWN ->
                     new Telegraph(
                             Telegraph.Shape.CIRCLE, e.x, e.centerY(), run.layout().width(), 0);
@@ -115,7 +85,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
-            case SPIRAL -> 2.4;
             default -> .2;
         };
     }
@@ -136,12 +105,6 @@ final class ReactorBrain extends BossBrain {
                 run.combat.hurtPlayer(42 * run.enemyDamage(), e.x, e, false);
                 run.shockwaves(e.x, 16 * run.enemyDamage(), 520);
             }
-            case PULSE -> {
-                run.emit(new GameEvent(GameEvent.Type.PULSE, e.x, e.centerY(), -PULSE_RADIUS, ""));
-                if (Math.hypot(Steering.dx(e, run), run.player.centerY() - e.centerY())
-                        < PULSE_RADIUS)
-                    run.combat.hurtPlayer(16 * run.enemyDamage(), e.x, e, false);
-            }
             default -> {}
         }
     }
@@ -149,41 +112,6 @@ final class ReactorBrain extends BossBrain {
     @Override
     double beforeStrike(Enemy e, GameRun run, double dt) {
         return e.clock;
-    }
-
-    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
-    static void legacyStrike(Enemy e, GameRun run, double dt) {
-        if (e.pattern == SPIRAL) spiral(e, run, dt);
-    }
-
-    /**
-     * Kernspirale: zwei Arme aus Bolzen drehen sich um den Kern; wer im Abstand mitläuft, bleibt in
-     * der Lücke. Entfesselt werden daraus vier gegenläufige Arme aus Prismageschossen.
-     */
-    private static void spiral(Enemy e, GameRun run, double dt) {
-        double before = e.clock;
-        e.clock += dt;
-        double interval = .09;
-        if (Math.floor(before / interval) == Math.floor(e.clock / interval)) return;
-        boolean prism = run.cycle() > 0;
-        int arms = prism ? 4 : 2 + (e.phase >= 2 ? 1 : 0);
-        double turn = e.clock * (e.phase >= 1 ? 2.6 : 2.1) * e.aux;
-        for (int k = 0; k < arms; k++) {
-            double direction = prism && k % 2 == 1 ? -1 : 1;
-            double angle = turn * direction + k * Math.PI * 2 / arms;
-            var bolt =
-                    run.shoot(
-                            prism ? Projectile.Kind.PRISM : Projectile.Kind.BOLT,
-                            false,
-                            e.x + Math.cos(angle) * 60,
-                            e.centerY() + Math.sin(angle) * 60,
-                            Math.cos(angle) * 290,
-                            Math.sin(angle) * 290,
-                            9 * run.enemyDamage(),
-                            9,
-                            4);
-            bolt.hue = (k / (double) arms + e.clock * .2) % 1;
-        }
     }
 
     /**
@@ -212,9 +140,6 @@ final class ReactorBrain extends BossBrain {
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
-            case PULSE -> 1.6;
-            case SPIRAL -> 1.2;
-            case GRID -> 1.4;
             case MELTDOWN -> 2.4;
             default -> 1.3;
         };

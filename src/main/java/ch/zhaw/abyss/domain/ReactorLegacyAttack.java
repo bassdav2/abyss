@@ -11,11 +11,6 @@ package ch.zhaw.abyss.domain;
  */
 final class ReactorLegacyAttack implements BossAttack {
     @Override
-    public void chosen(Enemy enemy, GameRun run) {
-        ReactorBrain.legacyChosen(enemy, run);
-    }
-
-    @Override
     public double windupSeconds(Enemy enemy) {
         return ReactorBrain.legacyWindupTime(enemy);
     }
@@ -38,12 +33,6 @@ final class ReactorLegacyAttack implements BossAttack {
     @Override
     public void begin(Enemy enemy, GameRun run) {
         ReactorBrain.legacyStrikeStart(enemy, run);
-    }
-
-    @Override
-    public void strike(
-            BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        ReactorBrain.legacyStrike(enemy, run, seconds);
     }
 
     @Override
