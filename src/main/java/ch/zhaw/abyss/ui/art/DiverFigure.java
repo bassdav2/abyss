@@ -4,6 +4,7 @@ import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.domain.DiverClass;
 import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.DiverArt.Anim;
+import ch.zhaw.abyss.ui.art.DiverLimbs.Limb;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
@@ -33,23 +34,8 @@ final class DiverFigure {
     /** Hüfte in Ruhe, Zeile in Pixeln. */
     private static final int HIP_Y_PX = 31;
 
-    /** Länge von Ober- und Unterschenkel in Pixeln. */
-    private static final double LEG_SEGMENT_PX = 6.6;
-
-    /** Beugerichtung des Knies: nach vorn. */
-    private static final int KNEE_BEND = 1;
-
-    /** Länge von Ober- und Unterarm in Pixeln. */
-    private static final double ARM_SEGMENT_PX = 5.2;
-
-    /** Beugerichtung des Ellbogens: nach hinten. */
-    private static final int ELBOW_BEND = -1;
-
     /** Helligkeit des hinteren Beins im Schatten, Faktor auf die dunkle Anzugstufe. */
     private static final double SHADOW_SIDE_SHADE_FACTOR = .9;
-
-    /** Helligkeit des Glanzpunkts auf dem Stiefel, Faktor auf die Stiefelfarbe. */
-    private static final double BOOT_GLINT_SHADE_FACTOR = 1.6;
 
     /** Anteil Tinte im erloschenen Visier der zusammengesunkenen Figur. */
     private static final double DOWN_VISOR_INK_SHARE = .5;
@@ -82,6 +68,7 @@ final class DiverFigure {
     private final int[] trim;
     private final int visor;
     private final boolean heavy;
+    private final DiverLimbs limbs;
 
     private DiverFigure(Cosmetics look, Weapon weapon, DiverClass diver, Pose pose, Anim anim) {
         this.look = look;
@@ -95,6 +82,7 @@ final class DiverFigure {
         this.trim = colors.trim();
         this.visor = colors.visor();
         this.heavy = diver == DiverClass.TITAN;
+        this.limbs = new DiverLimbs(p, heavy);
     }
 
     static Sprite paint(Cosmetics look, Weapon weapon, DiverClass diver, Pose pose, Anim anim) {
@@ -116,7 +104,7 @@ final class DiverFigure {
         torso(hipX, hipY, pose.tilt());
         accessory(hipX + pose.tilt() * 3, hipY);
 
-        leg(
+        limbs.leg(
                 new Limb(hipX + 1.5, hipY, pose.frontFootX(), pose.frontFootY()),
                 legWidth,
                 suit[1],
@@ -134,13 +122,13 @@ final class DiverFigure {
     private void shadowSide(
             double hipX, double hipY, double backShoulderX, double shoulderY, int legWidth) {
         // Hinteres Bein und hinterer Arm liegen im Schatten.
-        leg(
+        limbs.leg(
                 new Limb(hipX - 1.5, hipY, pose.backFootX(), pose.backFootY()),
                 legWidth,
                 Pal.shade(suit[0], SHADOW_SIDE_SHADE_FACTOR),
                 Pal.STEEL_1,
                 trim[0]);
-        arm(
+        limbs.arm(
                 new Limb(backShoulderX, shoulderY, pose.backHandX(), pose.backHandY()),
                 suit[0],
                 Pal.STEEL_1);
@@ -163,58 +151,12 @@ final class DiverFigure {
                 pose.frontHandX(),
                 pose.frontHandY(),
                 Math.toRadians(pose.weaponAngle()));
-        arm(
+        limbs.arm(
                 new Limb(frontShoulderX, shoulderY, pose.frontHandX(), pose.frontHandY()),
                 suit[1],
                 Pal.STEEL_2);
-        if (weapon == Weapon.TESLA) teslaGlove(pose.frontHandX(), pose.frontHandY());
-        else glove(pose.frontHandX(), pose.frontHandY());
-    }
-
-    private void leg(Limb limb, int width, int color, int boot, int trimColor) {
-        double hipX = limb.rootX(), hipY = limb.rootY(), footX = limb.endX(), footY = limb.endY();
-        double ankleX = footX, ankleY = footY - 3;
-        double[] knee = new Kinematics(LEG_SEGMENT_PX, KNEE_BEND).joint(hipX, hipY, ankleX, ankleY);
-        p.thick(hipX, hipY, knee[0], knee[1], width, color);
-        p.thick(knee[0], knee[1], ankleX, ankleY, width - 1, color);
-        // Taucherstiefel mit schwerer Sohle und Messingkappe.
-        int bx = (int) Math.round(footX - 3), by = (int) Math.round(footY - 4);
-        p.rect(bx, by, 6, 3, boot);
-        p.rect(bx, by + 3, 7, 1, Pal.STEEL_0);
-        p.rect(bx + 5, by + 1, 2, 2, trimColor);
-        p.px(bx + 1, by, Pal.shade(boot, BOOT_GLINT_SHADE_FACTOR));
-    }
-
-    private void arm(Limb limb, int color, int cuff) {
-        double shoulderX = limb.rootX(),
-                shoulderY = limb.rootY(),
-                handX = limb.endX(),
-                handY = limb.endY();
-        double[] elbow =
-                new Kinematics(ARM_SEGMENT_PX, ELBOW_BEND)
-                        .joint(shoulderX, shoulderY, handX, handY);
-        p.thick(shoulderX, shoulderY, elbow[0], elbow[1], heavy ? 4 : 3, color);
-        p.thick(elbow[0], elbow[1], handX, handY, heavy ? 4 : 3, color);
-        p.thick(
-                handX - (handX - elbow[0]) * .25,
-                handY - (handY - elbow[1]) * .25,
-                handX,
-                handY,
-                3,
-                cuff);
-    }
-
-    private void glove(double x, double y) {
-        p.ellipse(x, y, 1.8, 1.8, Pal.STEEL_2);
-        p.px((int) Math.floor(x) - 1, (int) Math.floor(y) - 1, Pal.STEEL_4);
-    }
-
-    private void teslaGlove(double x, double y) {
-        p.ellipse(x, y, 2.6, 2.4, Pal.STEEL_3);
-        p.rect((int) x - 2, (int) y - 3, 5, 1, Pal.RUST_5);
-        p.light((int) x + 2, (int) y - 1, Pal.TEAL_6);
-        p.light((int) x + 3, (int) y + 1, Pal.TEAL_5);
-        p.light((int) x, (int) y - 4, Pal.TEAL_5);
+        if (weapon == Weapon.TESLA) limbs.teslaGlove(pose.frontHandX(), pose.frontHandY());
+        else limbs.glove(pose.frontHandX(), pose.frontHandY());
     }
 
     private void tanks(double x, double y) {
@@ -302,6 +244,4 @@ final class DiverFigure {
         p.light(37, 36, Pal.mix(visor, Pal.INK, DOWN_VISOR_INK_SHARE));
         return SPEC.finish(p);
     }
-
-    private record Limb(double rootX, double rootY, double endX, double endY) {}
 }
