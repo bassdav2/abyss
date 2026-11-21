@@ -15,12 +15,24 @@ final class EnemyGrid {
     /** Kantenlänge einer Zelle in Welteinheiten. */
     static final double CELL = 160;
 
+    /** Rand in Welteinheiten, um den das Raster links und oben über den Raum hinausreicht. */
+    private static final int MARGIN = 200;
+
+    /**
+     * Rand beider Seiten zusammen in Welteinheiten ({@value}), um den das Raster breiter und höher
+     * ist als der Raum; eigener Wert neben {@link #MARGIN}.
+     */
+    private static final int MARGIN_BOTH_SIDES = 400;
+
+    /** Wert von {@link #built}, solange das Raster noch nie aufgebaut wurde ({@value}). */
+    private static final int NEVER_BUILT = -1;
+
     private static final Comparator<Enemy> SPAWN_ORDER = Comparator.comparingLong(e -> e.id);
     private List<List<Enemy>> cells = newCells(1);
     private int columns = 1, rows = 1;
 
     /** Anzahl Gegner in der Liste beim letzten Aufbau. */
-    int built = -1;
+    int built = NEVER_BUILT;
 
     private final List<Enemy> candidates = new ArrayList<>();
 
@@ -38,8 +50,8 @@ final class EnemyGrid {
      */
     void rebuild(List<Enemy> enemies, double width) {
         built = enemies.size();
-        int needColumns = Math.max(1, (int) Math.ceil((width + 400) / CELL));
-        int needRows = (int) Math.ceil((GameRun.HEIGHT + 400) / CELL);
+        int needColumns = Math.max(1, (int) Math.ceil((width + MARGIN_BOTH_SIDES) / CELL));
+        int needRows = (int) Math.ceil((GameRun.HEIGHT + MARGIN_BOTH_SIDES) / CELL);
         if (needColumns != columns || needRows != rows) {
             columns = needColumns;
             rows = needRows;
@@ -51,11 +63,11 @@ final class EnemyGrid {
     }
 
     private int column(double x) {
-        return Math.max(0, Math.min(columns - 1, (int) Math.floor((x + 200) / CELL)));
+        return Math.max(0, Math.min(columns - 1, (int) Math.floor((x + MARGIN) / CELL)));
     }
 
     private int row(double y) {
-        return Math.max(0, Math.min(rows - 1, (int) Math.floor((y + 200) / CELL)));
+        return Math.max(0, Math.min(rows - 1, (int) Math.floor((y + MARGIN) / CELL)));
     }
 
     private int index(double x, double y) {
