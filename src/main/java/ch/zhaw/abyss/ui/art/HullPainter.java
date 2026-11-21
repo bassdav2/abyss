@@ -71,58 +71,66 @@ final class HullPainter {
             int left = ribs.get(i) + 8, right = ribs.get(i + 1);
             int span = right - left;
             if (big && r.nextInt(4) != 0) {
-                int wx = left + 6, wy = 46, ww = span - 12, wh = 88;
-                p.rect(wx - 4, wy - 4, ww + 8, wh + 8, scheme.rib()[1]);
-                p.rect(wx - 3, wy - 3, ww + 6, 1, scheme.pipe()[3]);
-                p.rect(wx - 3, wy + wh + 2, ww + 6, 1, scheme.rib()[0]);
-                p.rect(wx, wy, ww, wh, 0);
-                for (int m = wx + ww / 3; m < wx + ww - 4; m += ww / 3)
-                    p.rect(m, wy, 2, wh, scheme.rib()[1]);
-                p.rect(wx, wy + wh / 2, ww, 2, scheme.rib()[1]);
-                for (int c = 0; c < 4; c++) {
-                    p.px(
-                            wx + (c % 2 == 0 ? 0 : ww - 1),
-                            wy + (c < 2 ? 0 : wh - 1),
-                            scheme.rib()[1]);
-                }
-                windows.add(new Window(wx, wy, ww, wh));
+                panoramaWindow(p, left, span);
             } else if (r.nextInt(3) != 0 || big) {
-                int cx = left + span / 2, cy = 88 + r.nextInt(12);
-                int radius = 10 + r.nextInt(3);
-                p.ellipse(cx, cy, radius + 3.5, radius + 3.5, scheme.pipe()[1]);
-                p.ellipse(cx - .5, cy - .5, radius + 2.5, radius + 2.5, scheme.pipe()[3]);
-                p.ellipse(cx + .5, cy + .5, radius + 2.5, radius + 2.5, scheme.pipe()[0]);
-                p.ellipse(cx, cy, radius + 2, radius + 2, scheme.pipe()[2]);
-                for (int k = 0; k < 8; k++) {
-                    double a = k * Math.PI / 4;
-                    p.px(
-                            (int) Math.round(cx + Math.cos(a) * (radius + 2)),
-                            (int) Math.round(cy + Math.sin(a) * (radius + 2)),
-                            scheme.pipe()[4]);
-                }
-                p.ellipse(cx, cy, radius, radius, 0);
-                windows.add(new Window(cx - radius, cy - radius, radius * 2, radius * 2));
+                porthole(p, r, left, span);
             } else if (r.nextBoolean()) {
-                // Schaltkasten mit blinkenden Kontrollleuchten
-                int bx = left + span / 2 - 10, by = 80;
-                p.box(
-                        bx,
-                        by,
-                        20,
-                        26,
-                        new int[] {scheme.rib()[0], scheme.pipe()[1], scheme.pipe()[3]});
-                p.rect(bx + 3, by + 4, 14, 8, Pal.INK);
-                props.add(new Prop(PropKind.SCREEN, bx + 3, by + 4, 14, 8, scheme.accent()));
-                props.add(new Prop(PropKind.BLINK, bx + 4, by + 16, 12, 6, Pal.RED_4));
+                switchBox(p, left, span);
             } else {
-                // Druckanzeige mit Zeiger
-                int cx = left + span / 2, cy = 96;
-                p.ellipse(cx, cy, 7, 7, scheme.pipe()[1]);
-                p.ellipse(cx, cy, 5.5, 5.5, Pal.PAPER);
-                p.line(cx, cy, cx + 3, cy - 3, Pal.RED_2);
-                p.px(cx, cy, Pal.INK);
+                pressureGauge(p, left, span);
             }
         }
+    }
+
+    private void panoramaWindow(Painter p, int left, int span) {
+        int wx = left + 6, wy = 46, ww = span - 12, wh = 88;
+        p.rect(wx - 4, wy - 4, ww + 8, wh + 8, scheme.rib()[1]);
+        p.rect(wx - 3, wy - 3, ww + 6, 1, scheme.pipe()[3]);
+        p.rect(wx - 3, wy + wh + 2, ww + 6, 1, scheme.rib()[0]);
+        p.rect(wx, wy, ww, wh, 0);
+        for (int m = wx + ww / 3; m < wx + ww - 4; m += ww / 3)
+            p.rect(m, wy, 2, wh, scheme.rib()[1]);
+        p.rect(wx, wy + wh / 2, ww, 2, scheme.rib()[1]);
+        for (int c = 0; c < 4; c++) {
+            p.px(wx + (c % 2 == 0 ? 0 : ww - 1), wy + (c < 2 ? 0 : wh - 1), scheme.rib()[1]);
+        }
+        windows.add(new Window(wx, wy, ww, wh));
+    }
+
+    private void porthole(Painter p, Random r, int left, int span) {
+        int cx = left + span / 2, cy = 88 + r.nextInt(12);
+        int radius = 10 + r.nextInt(3);
+        p.ellipse(cx, cy, radius + 3.5, radius + 3.5, scheme.pipe()[1]);
+        p.ellipse(cx - .5, cy - .5, radius + 2.5, radius + 2.5, scheme.pipe()[3]);
+        p.ellipse(cx + .5, cy + .5, radius + 2.5, radius + 2.5, scheme.pipe()[0]);
+        p.ellipse(cx, cy, radius + 2, radius + 2, scheme.pipe()[2]);
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4;
+            p.px(
+                    (int) Math.round(cx + Math.cos(a) * (radius + 2)),
+                    (int) Math.round(cy + Math.sin(a) * (radius + 2)),
+                    scheme.pipe()[4]);
+        }
+        p.ellipse(cx, cy, radius, radius, 0);
+        windows.add(new Window(cx - radius, cy - radius, radius * 2, radius * 2));
+    }
+
+    private void switchBox(Painter p, int left, int span) {
+        // Schaltkasten mit blinkenden Kontrollleuchten
+        int bx = left + span / 2 - 10, by = 80;
+        p.box(bx, by, 20, 26, new int[] {scheme.rib()[0], scheme.pipe()[1], scheme.pipe()[3]});
+        p.rect(bx + 3, by + 4, 14, 8, Pal.INK);
+        props.add(new Prop(PropKind.SCREEN, bx + 3, by + 4, 14, 8, scheme.accent()));
+        props.add(new Prop(PropKind.BLINK, bx + 4, by + 16, 12, 6, Pal.RED_4));
+    }
+
+    private void pressureGauge(Painter p, int left, int span) {
+        // Druckanzeige mit Zeiger
+        int cx = left + span / 2, cy = 96;
+        p.ellipse(cx, cy, 7, 7, scheme.pipe()[1]);
+        p.ellipse(cx, cy, 5.5, 5.5, Pal.PAPER);
+        p.line(cx, cy, cx + 3, cy - 3, Pal.RED_2);
+        p.px(cx, cy, Pal.INK);
     }
 
     void rib(Painter p, int x, Random r) {
