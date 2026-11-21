@@ -9,7 +9,7 @@ package ch.zhaw.abyss.domain;
  */
 final class Boss extends Enemy {
     /** Dauer des Auftritts, bevor der Wächter angreift. */
-    private static final double ENTRANCE = 2.2;
+    private static final double ENTRANCE_SECONDS = 2.2;
 
     /** Anteil eines Rückstosses, der beim Wächter ankommt ({@value}). */
     private static final double KNOCKBACK_FACTOR = .12;
@@ -47,7 +47,7 @@ final class Boss extends Enemy {
 
     Boss(long id, EnemyKind kind, Affix affix, double x, double y, double strength, double delay) {
         super(id, kind, affix, x, y, strength, delay);
-        stateTime = ENTRANCE;
+        stateTime = ENTRANCE_SECONDS;
     }
 
     @Override
