@@ -10,7 +10,8 @@ import java.util.Arrays;
  * Wählt Lagen eines Akkords: die engste Lage nahe der vorherigen und den tiefsten Basston ab einer
  * Grenze.
  *
- * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst).
+ * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link Accompaniment},
+ * {@link BassFigure}.
  */
 final class VoiceLeading {
     /** Tiefster Startton der Lagensuche, in Halbtönen unter der Lagenmitte. */
@@ -24,7 +25,17 @@ final class VoiceLeading {
 
     private VoiceLeading() {}
 
-    /** Engste Lage um {@code center}, möglichst nah an der vorherigen Lage. */
+    /**
+     * Wählt die engste Lage um {@code center}, möglichst nah an der vorherigen Lage. Geprüft wird
+     * jeder Akkordton als tiefster Ton im Fenster unter und über der Mitte; bei gleicher Wertung
+     * gewinnt der tiefere Start.
+     *
+     * @param chord Akkord
+     * @param center Lagenmitte als MIDI-Tonhöhe; für das Fenster wird sie abgeschnitten
+     * @param previous vorherige Lage als MIDI-Tonhöhen oder {@code null}; zählt nur bei gleicher
+     *     Stimmenzahl
+     * @return MIDI-Tonhöhen der gewählten Lage, aufsteigend, eine je Tonklasse des Akkords
+     */
     static int[] voicing(Chord chord, double center, int[] previous) {
         int[] pcs = chord.pitchClasses();
         int[] best = null;
@@ -50,7 +61,14 @@ final class VoiceLeading {
         return best;
     }
 
-    /** Tiefster Ton ab {@code base} mit dem Grund- oder Basston des Akkords. */
+    /**
+     * Tiefster Ton ab {@code base} mit dem Basston des Akkords, ohne eigenen Basston mit dem
+     * Grundton.
+     *
+     * @param chord Akkord; ein negativer Basston gilt als fehlend
+     * @param base tiefste erlaubte MIDI-Tonhöhe
+     * @return MIDI-Tonhöhe von {@code base} bis {@code base + 11}
+     */
     static int bassNote(Chord chord, int base) {
         int pc = chord.bass() >= 0 ? chord.bass() : chord.root();
         return base + Math.floorMod(pc - base, SEMITONES_PER_OCTAVE);
