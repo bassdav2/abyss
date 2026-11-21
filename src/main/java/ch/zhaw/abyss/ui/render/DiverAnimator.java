@@ -12,6 +12,27 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst).
  */
 final class DiverAnimator {
+    /** Treffernachwirkung, ab der die Figur die Trefferanimation zeigt, in Sekunden. */
+    private static final double HURT_ANIMATION_MIN_SECONDS = .08;
+
+    /** Treffernachwirkung, ab der das erste Trefferbild gilt, in Sekunden. */
+    private static final double HURT_FIRST_FRAME_MIN_SECONDS = .17;
+
+    /** Bildrate der Ausweichanimation in Bildern je Sekunde. */
+    private static final int DASH_FRAMES_PER_SECOND = 20;
+
+    /** Index des letzten Bilds eines Hiebs (Ausklang). */
+    private static final int SWING_RECOVERY_FRAME_INDEX = 2;
+
+    /** Tempo, ab dem die Figur die Laufanimation zeigt, in Welteinheiten je Sekunde. */
+    private static final int RUN_MIN_SPEED = 20;
+
+    /** Bildrate der Laufanimation in Bildern je Sekunde. */
+    private static final int RUN_FRAMES_PER_SECOND = 14;
+
+    /** Bildrate der Standanimation in Bildern je Sekunde. */
+    private static final int IDLE_FRAMES_PER_SECOND = 4;
+
     private final SpriteBank bank;
 
     DiverAnimator(SpriteBank bank) {
@@ -24,12 +45,12 @@ final class DiverAnimator {
         DiverArt.Anim anim;
         int index = 0;
         if (run.phase() == GameRun.Phase.DEFEAT) anim = DiverArt.Anim.DOWN;
-        else if (p.hurtTime() > .08) {
+        else if (p.hurtTime() > HURT_ANIMATION_MIN_SECONDS) {
             anim = DiverArt.Anim.HURT;
-            index = p.hurtTime() > .17 ? 0 : 1;
+            index = p.hurtTime() > HURT_FIRST_FRAME_MIN_SECONDS ? 0 : 1;
         } else if (p.dashTime() > 0) {
             anim = DiverArt.Anim.DASH;
-            index = ((int) (time * 20)) % 2;
+            index = ((int) (time * DASH_FRAMES_PER_SECOND)) % 2;
         } else if (p.swing() != null) {
             var swing = p.swing();
             anim = DiverArt.of(swing.style());
@@ -38,14 +59,16 @@ final class DiverAnimator {
             index =
                     t < swing.windup()
                             ? 0
-                            : t < swing.windup() + swing.active() ? 1 : Math.min(count - 1, 2);
+                            : t < swing.windup() + swing.active()
+                                    ? 1
+                                    : Math.min(count - 1, SWING_RECOVERY_FRAME_INDEX);
         } else if (!p.grounded()) anim = p.vy() < 0 ? DiverArt.Anim.JUMP : DiverArt.Anim.FALL;
-        else if (Math.abs(p.vx()) > 20) {
+        else if (Math.abs(p.vx()) > RUN_MIN_SPEED) {
             anim = DiverArt.Anim.RUN;
-            index = (int) (p.animationTime() * 14);
+            index = (int) (p.animationTime() * RUN_FRAMES_PER_SECOND);
         } else {
             anim = DiverArt.Anim.IDLE;
-            index = (int) (p.animationTime() * 4);
+            index = (int) (p.animationTime() * IDLE_FRAMES_PER_SECOND);
         }
         var frames = anims.get(anim);
         return frames.get(Math.floorMod(index, frames.size()));
