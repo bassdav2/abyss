@@ -165,44 +165,7 @@ public final class FileGameRepository implements GameRepository {
                 migrateCheckpoint(p);
                 files.preserveOriginal(path);
             }
-            var items = new EnumMap<Item, Integer>(Item.class);
-            for (Item item : Item.values()) {
-                int count = integer(p, "item." + item.name(), 0);
-                if (count != 0) items.put(item, count);
-            }
-            var route =
-                    Arrays.stream(p.getProperty("route", "0").split(","))
-                            .map(String::trim)
-                            .map(Integer::parseInt)
-                            .toList();
-            return Optional.of(
-                    new RunCheckpoint(
-                            Long.parseLong(p.getProperty("seed")),
-                            integer(p, "cycle", 0),
-                            integer(p, "pressure", 0),
-                            integer(p, "depth", 0),
-                            integer(p, "branch", 0),
-                            DiverClass.valueOf(p.getProperty("diver", "MECHANIC")),
-                            Weapon.valueOf(p.getProperty("weapon", "WRENCH")),
-                            integer(p, "weaponLevel", 0),
-                            ActiveModule.valueOf(p.getProperty("module", "PULSE")),
-                            flag(p, "explorer", false),
-                            number(p, "health", 100),
-                            number(p, "energy", 100),
-                            integer(p, "salvage", 0),
-                            integer(p, "repairKits", 1),
-                            items,
-                            integer(p, "kills", 0),
-                            number(p, "elapsed", 0),
-                            route,
-                            integer(p, "cores", 0),
-                            flag(p, "reviveUsed", false),
-                            integer(p, "rushStacks", 0),
-                            number(p, "healthPenalty", 0),
-                            number(p, "bonusHealth", 0),
-                            integer(p, "level", 0),
-                            number(p, "xp", 0),
-                            integer(p, "pendingLevelUps", 0)));
+            return Optional.of(CheckpointCodec.read(p));
         } catch (IllegalArgumentException | NullPointerException | IOException e) {
             files.preserveOriginal(path);
             throw new IOException(
@@ -284,34 +247,7 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public void saveCheckpoint(RunCheckpoint c) throws IOException {
-        var p = new Properties();
-        p.setProperty("seed", "" + c.seed());
-        p.setProperty("cycle", "" + c.cycle());
-        p.setProperty("pressure", "" + c.pressure());
-        p.setProperty("depth", "" + c.depth());
-        p.setProperty("branch", "" + c.branch());
-        p.setProperty("diver", c.diver().name());
-        p.setProperty("weapon", c.weapon().name());
-        p.setProperty("weaponLevel", "" + c.weaponLevel());
-        p.setProperty("module", c.module().name());
-        p.setProperty("explorer", "" + c.explorer());
-        p.setProperty("health", "" + c.health());
-        p.setProperty("energy", "" + c.energy());
-        p.setProperty("salvage", "" + c.salvage());
-        p.setProperty("repairKits", "" + c.repairKits());
-        p.setProperty("kills", "" + c.kills());
-        p.setProperty("elapsed", "" + c.elapsed());
-        p.setProperty("cores", "" + c.cores());
-        p.setProperty("reviveUsed", "" + c.reviveUsed());
-        p.setProperty("rushStacks", "" + c.rushStacks());
-        p.setProperty("healthPenalty", "" + c.healthPenalty());
-        p.setProperty("bonusHealth", "" + c.bonusHealth());
-        p.setProperty("level", "" + c.level());
-        p.setProperty("xp", "" + c.xp());
-        p.setProperty("pendingLevelUps", "" + c.pendingLevelUps());
-        p.setProperty(
-                "route", c.route().stream().map(String::valueOf).collect(Collectors.joining(",")));
-        c.items().forEach((item, count) -> p.setProperty("item." + item.name(), "" + count));
+        var p = CheckpointCodec.write(c);
         files.write(files.path("checkpoint.properties"), p);
     }
 
