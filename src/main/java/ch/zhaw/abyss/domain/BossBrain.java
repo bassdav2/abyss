@@ -1,21 +1,20 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Gerüst für das Gehirn eines Wächters: leitet jeden Haken von {@link Brain}, der vom gewählten
+ * Gerüst für das Verhalten eines Bosses: leitet jeden Haken von {@link Brain}, der vom gewählten
  * Angriffsmuster abhängt, an das Muster weiter und legt fest, was davor läuft.
  *
  * <p>Nicht zuständig für Uhr, Hilfswert und Zufall: Diese Klasse enthält dazu keine Anweisung.
- * Jeder Wächter behandelt sie anders, deshalb stehen sie in seinen Vorspann-Haken. Ebenfalls beim
- * Wächter bleiben Bewegung ({@code approach}, {@code idle}), Bereitschaft ({@code ready}) und die
- * Haken ohne Bezug zum Muster ({@code tick}, {@code spawned}, {@code phaseChanged}, {@code
- * hidden}).
+ * Jeder Boss behandelt sie anders, deshalb stehen sie in seinen Vorspann-Haken. Ebenfalls beim Boss
+ * bleiben Bewegung ({@code approach}, {@code idle}), Bereitschaft ({@code ready}) und die Haken
+ * ohne Bezug zum Muster ({@code tick}, {@code spawned}, {@code phaseChanged}, {@code hidden}).
  *
  * <p>Zustandslos wie jedes {@link Brain}. Das Muster wird vor jedem Aufruf neu über {@code
  * enemy.pattern} in {@link #attacks} nachgeschlagen und nie gemerkt: Der Mustercode bleibt nach
  * einem abgebrochenen Angriff stehen, ist vor der ersten Wahl 0 und wird auch von aussen gelesen.
  *
  * <p>Hakenfolge. Jede hier als {@code final} überschriebene Methode ruft zuerst den Vorspann des
- * Wächters, falls es für sie einen gibt, und danach den Haken des Musters:
+ * Bosses, falls es für sie einen gibt, und danach den Haken des Musters:
  *
  * <ol>
  *   <li>{@code choose}: {@link #selectPattern}, dann {@link BossAttack#chosen}.
@@ -31,15 +30,17 @@ package ch.zhaw.abyss.domain;
  *   <li>{@code recover}: {@link BossAttack#recover}, als Vorgabe {@link #rest}.
  * </ol>
  *
- * <p>Einen Wächter umstellen: Die Klasse erbt von {@code BossBrain} statt von {@link Brain}. Je
- * Mustercode entsteht eine Klasse, die {@link BossAttack} umsetzt und aus jedem {@code switch
- * (e.pattern)} ihren Zweig übernimmt, auch den Wert eines {@code default}-Zweigs. {@link #attacks}
- * liefert je Code das eine Exemplar. Was heute vor einem {@code switch} steht, zieht mit denselben
- * Zeilen in derselben Folge in den Vorspann: die Wahl aus der Rotation samt erzwungenen Mustern
- * nach {@link #selectPattern}, das Rücksetzen der Uhr und Zufallszüge nach {@link #beforeBegin},
- * das Fortschreiben der Uhr nach {@link #beforeStrike}, Aufräumen ohne Bezug zum Muster nach {@link
- * #beforeEnd}. Eine Erholung oder Abklingzeit, die für alle Muster gleich ist, steht in {@link
- * #rest} und {@link #cooldownSeconds}.
+ * <p>Einen Boss umstellen (Vorbild: {@link ReactorBrain} mit seinen sieben Mustern): Die Klasse
+ * erbt von {@code BossBrain} statt von {@link Brain}. Je Mustercode entsteht eine Klasse, die
+ * {@link BossAttack} umsetzt und aus jedem {@code switch (e.pattern)} ihren Zweig übernimmt, auch
+ * den Wert eines {@code default}-Zweigs. {@link #attacks} liefert je Code das eine Exemplar. Was
+ * heute vor einem {@code switch} steht, zieht mit denselben Zeilen in derselben Folge in den
+ * Vorspann: die Wahl aus der Rotation samt erzwungenen Mustern nach {@link #selectPattern}, das
+ * Rücksetzen der Uhr und Zufallszüge nach {@link #beforeBegin}, das Fortschreiben der Uhr nach
+ * {@link #beforeStrike}, Aufräumen ohne Bezug zum Muster nach {@link #beforeEnd}. Eine Erholung
+ * oder Abklingzeit, die für alle Muster gleich ist, steht in {@link #rest} und {@link
+ * #cooldownSeconds}. Bausteine, die mehrere Muster eines Bosses teilen, bleiben als statische
+ * Methoden beim Boss; ein Muster ruft kein anderes Muster.
  *
  * <p>Muster: Schablonenmethode (Gerüst) und Strategie (Kontext), Mitspieler {@link BossAttack}.
  */
@@ -54,9 +55,9 @@ abstract class BossBrain extends Brain {
     static final int FINAL_PHASE = 2;
 
     /**
-     * Liefert die Tabelle der Angriffsmuster dieses Wächters. Der Index ist der Mustercode ({@code
+     * Liefert die Tabelle der Angriffsmuster dieses Bosses. Der Index ist der Mustercode ({@code
      * enemy.pattern}); für jeden Code, den {@link #selectPattern} setzen kann, steht dort ein
-     * Exemplar. Die Tabelle ist je Wächter eine Konstante und wird nie verändert.
+     * Exemplar. Die Tabelle ist je Boss eine Konstante und wird nie verändert.
      *
      * @return geteilte Musterexemplare, Index = Mustercode
      */
@@ -64,43 +65,43 @@ abstract class BossBrain extends Brain {
 
     /**
      * Vorspann der Wahl: setzt {@code enemy.pattern}, in der Regel aus der Rotation ({@link
-     * AttackRotation}) und dem Angriffszähler, samt allem, was der Wächter dabei unabhängig vom
-     * Muster tut (erzwungene Muster, Drehrichtung). Läuft vor dem Wechsel ins Ausholen.
+     * AttackRotation}) und dem Angriffszähler, samt allem, was der Boss dabei unabhängig vom Muster
+     * tut (erzwungene Muster, Drehrichtung). Läuft vor dem Wechsel ins Ausholen.
      *
-     * @param enemy gesteuerter Wächter
+     * @param enemy gesteuerter Boss
      * @param run laufender Tauchgang
      */
     abstract void selectPattern(Enemy enemy, GameRun run);
 
     /**
-     * Vorspann des Angriffsbeginns: die Zeilen, die der Wächter vor jedem Muster ausführt, etwa die
+     * Vorspann des Angriffsbeginns: die Zeilen, die der Boss vor jedem Muster ausführt, etwa die
      * Uhr zurücksetzen oder einen Zufallswert ziehen; leer, wenn es keine gibt. Läuft einmal,
      * direkt vor {@link BossAttack#begin}.
      *
-     * @param enemy gesteuerter Wächter
+     * @param enemy gesteuerter Boss
      * @param run laufender Tauchgang
      */
     abstract void beforeBegin(Enemy enemy, GameRun run);
 
     /**
-     * Vorspann jedes Angriffsschritts: schreibt die Uhr so fort, wie der Wächter es für alle seine
+     * Vorspann jedes Angriffsschritts: schreibt die Uhr so fort, wie der Boss es für alle seine
      * Muster tut, oder lässt sie stehen. Läuft direkt vor {@link BossAttack#strike}.
      *
-     * @param enemy gesteuerter Wächter
+     * @param enemy gesteuerter Boss
      * @param run laufender Tauchgang
      * @param seconds bereits um Kälte verlangsamte Schrittweite in Sekunden
-     * @return Uhrstand in Sekunden, den das Muster als {@code clockBefore} erhält: bei einem
-     *     Wächter, der hier fortschreibt und den Vorwert braucht, der Stand vor dem Fortschreiben;
-     *     sonst der aktuelle Stand
+     * @return Uhrstand in Sekunden, den das Muster als {@code clockBefore} erhält: bei einem Boss,
+     *     der hier fortschreibt und den Vorwert braucht, der Stand vor dem Fortschreiben; sonst der
+     *     aktuelle Stand
      */
     abstract double beforeStrike(Enemy enemy, GameRun run, double seconds);
 
     /**
-     * Vorspann des Angriffsendes: Aufräumen, das der Wächter nach jedem Muster ausführt. Läuft
-     * einmal direkt vor {@link BossAttack#end}, nachdem der Angriffszähler erhöht wurde, und nur,
-     * wenn der Angriff nicht von aussen unterbrochen wurde. Vorgabe: nichts.
+     * Vorspann des Angriffsendes: Aufräumen, das der Boss nach jedem Muster ausführt. Läuft einmal
+     * direkt vor {@link BossAttack#end}, nachdem der Angriffszähler erhöht wurde, und nur, wenn der
+     * Angriff nicht von aussen unterbrochen wurde. Vorgabe: nichts.
      *
-     * @param enemy gesteuerter Wächter
+     * @param enemy gesteuerter Boss
      * @param run laufender Tauchgang
      */
     void beforeEnd(Enemy enemy, GameRun run) {}
@@ -109,7 +110,7 @@ abstract class BossBrain extends Brain {
      * Haken: Verhalten in der Erholung für jedes Muster, das kein eigenes festlegt. Vorgabe: das
      * Ruheverhalten ({@link #idle}).
      *
-     * @param enemy gesteuerter Wächter
+     * @param enemy gesteuerter Boss
      * @param run laufender Tauchgang
      * @param seconds bereits um Kälte verlangsamte Schrittweite in Sekunden
      */
@@ -120,7 +121,7 @@ abstract class BossBrain extends Brain {
     /**
      * Haken: Abklingzeit für jedes Muster, das keine eigene festlegt.
      *
-     * @param enemy gesteuerter Wächter
+     * @param enemy gesteuerter Boss
      * @return Abklingzeit bis zum nächsten Ausholen in Sekunden, vor dem Faktor für «Flink»
      */
     abstract double cooldownSeconds(Enemy enemy);
@@ -198,7 +199,7 @@ abstract class BossBrain extends Brain {
         attack(enemy).recover(this, enemy, run, seconds);
     }
 
-    /** Schlägt das Muster zum aktuellen Mustercode des Wächters nach, ohne es zu merken. */
+    /** Schlägt das Muster zum aktuellen Mustercode des Bosses nach, ohne es zu merken. */
     private BossAttack attack(Enemy enemy) {
         return attacks()[enemy.pattern];
     }
