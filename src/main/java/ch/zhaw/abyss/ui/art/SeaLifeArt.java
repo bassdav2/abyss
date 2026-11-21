@@ -3,11 +3,14 @@ package ch.zhaw.abyss.ui.art;
 import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
 
 /**
- * Zeichnungen der Gegnerfamilie Meerestiere: Leuchtqualle, Tiefseeaal, Glimmfisch, Prismaqualle und
- * Speerfisch.
+ * Zeichnungen der Gegnerfamilie Meerestiere: Tiefseeaal, Glimmfisch und Speerfisch.
+ *
+ * <p>Nicht zuständig für die Quallen ({@link JellyArt}).
  *
  * <p>Zeichnungsdaten: Raster je Gegner (Leinwand aus dem Register von {@link EnemyArt}), Ursprung
  * oben links, Einheit Pixel.
+ *
+ * <p>Zustandslos.
  *
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
@@ -50,8 +53,13 @@ final class SeaLifeArt {
 
     private SeaLifeArt() {}
 
-    // --- Tiefseeaal ------------------------------------------------------------------------------
-
+    /**
+     * Malt den Tiefseeaal: zwölf Wirbelpunkte auf einer Sinuswelle tragen Körper und Kopf.
+     *
+     * @param p Leinwand 54 x 28 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void eel(Painter p, Anim anim, int f) {
         double phase =
                 f * EEL_WAVE_RADIANS_PER_FRAME
@@ -70,6 +78,14 @@ final class SeaLifeArt {
         eelHead(p, anim, headX, headY);
     }
 
+    /**
+     * Malt die Körpersegmente vom Schwanz zum Kopf, damit vordere Segmente hintere überdecken,
+     * danach Schwanzflosse und Leuchtpunkte.
+     *
+     * @param p Leinwand
+     * @param xs Spalten der Wirbelpunkte in Pixeln, Index 0 am Kopf
+     * @param ys Zeilen der Wirbelpunkte in Pixeln
+     */
     private static void eelBody(Painter p, double[] xs, double[] ys) {
         for (int i = EEL_LAST_SEGMENT; i >= 0; i--) {
             double r = 1.5 + (EEL_LAST_SEGMENT - i) * .38;
@@ -94,6 +110,14 @@ final class SeaLifeArt {
             p.light((int) xs[i], (int) ys[i] + 2, Pal.GREEN_4);
     }
 
+    /**
+     * Malt den Kopf, beim Ausholen und beim Biss mit offenem Maul und Zähnen.
+     *
+     * @param p Leinwand
+     * @param anim Animation
+     * @param headX Kopf, Spalte in Pixeln
+     * @param headY Kopf, Zeile in Pixeln
+     */
     private static void eelHead(Painter p, Anim anim, double headX, double headY) {
         boolean open = anim == Anim.WINDUP || anim == Anim.STRIKE;
         p.sphere(
@@ -117,9 +141,13 @@ final class SeaLifeArt {
         p.light((int) headX + 3, (int) headY + 5, Pal.GREEN_5);
     }
 
-    // --- Glimmfisch: leuchtender Tiefseefisch mit Schwanzflosse
-    // -----------------------------------
-
+    /**
+     * Malt den Glimmfisch: leuchtender Tiefseefisch mit schlagender Schwanzflosse.
+     *
+     * @param p Leinwand 24 x 16 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void glowfish(Painter p, Anim anim, int f) {
         double swish =
                 Math.sin(
@@ -144,9 +172,13 @@ final class SeaLifeArt {
         if (anim == Anim.HURT) p.light((int) cx, (int) cy, Pal.WHITE);
     }
 
-    // --- Speerfisch: schlanker Fisch mit Nadelschnauze
-    // --------------------------------------------
-
+    /**
+     * Malt den Speerfisch: schlanker Fisch mit Nadelschnauze, der beim Stoss eine Leuchtspur zieht.
+     *
+     * @param p Leinwand 34 x 14 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void lancer(Painter p, Anim anim, int f) {
         boolean dash = anim == Anim.STRIKE;
         double swish = dash ? 0 : Math.sin(f * Math.PI / LANCER_HALF_PERIOD_FRAMES) * 1.5;
