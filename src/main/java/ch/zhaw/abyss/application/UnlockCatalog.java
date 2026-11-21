@@ -20,6 +20,21 @@ final class UnlockCatalog {
      */
     static List<Unlock> build() {
         var list = new ArrayList<Unlock>();
+        divers(list);
+        weapons(list);
+        modules(list);
+        items(list);
+        perks(list);
+        cosmeticArrays(list);
+        return List.copyOf(list);
+    }
+
+    /**
+     * Fügt an: Taucherklassen mit Preis.
+     *
+     * @param list wachsender Katalog
+     */
+    private static void divers(List<Unlock> list) {
         for (var diver : DiverClass.values())
             if (diver.unlockCost() > 0)
                 list.add(
@@ -30,6 +45,14 @@ final class UnlockCatalog {
                                 diver.description(),
                                 diver.unlockCost(),
                                 null));
+    }
+
+    /**
+     * Fügt an: Waffen, die weder von Beginn an frei noch Talentwaffen sind.
+     *
+     * @param list wachsender Katalog
+     */
+    private static void weapons(List<Unlock> list) {
         for (var weapon : Weapon.values())
             if (!weapon.startsUnlocked() && !weapon.career())
                 list.add(
@@ -40,6 +63,14 @@ final class UnlockCatalog {
                                 weapon.description(),
                                 weapon.unlockCost(),
                                 null));
+    }
+
+    /**
+     * Fügt an: Fähigkeiten, die nicht von Beginn an frei sind.
+     *
+     * @param list wachsender Katalog
+     */
+    private static void modules(List<Unlock> list) {
         for (var module : ActiveModule.values())
             if (!module.startsUnlocked())
                 list.add(
@@ -50,6 +81,14 @@ final class UnlockCatalog {
                                 module.description(),
                                 module.unlockCost(),
                                 null));
+    }
+
+    /**
+     * Fügt an: Baupläne ohne Startfreigabe, Fluch, Evolution und Grenzbruch.
+     *
+     * @param list wachsender Katalog
+     */
+    private static void items(List<Unlock> list) {
         Arrays.stream(Item.values())
                 .filter(
                         item ->
@@ -67,6 +106,14 @@ final class UnlockCatalog {
                                                 item.effect().replace('\n', ' '),
                                                 item.unlockCost(),
                                                 null)));
+    }
+
+    /**
+     * Fügt an: Die fünf Ausrüstungen.
+     *
+     * @param list wachsender Katalog
+     */
+    private static void perks(List<Unlock> list) {
         list.add(
                 new Unlock(
                         "perk:hull1",
@@ -107,6 +154,14 @@ final class UnlockCatalog {
                         "Jeder Tauchgang beginnt mit 25 Schrott.",
                         8,
                         null));
+    }
+
+    /**
+     * Fügt an: Gesperrte Optionen des Aussehens.
+     *
+     * @param list wachsender Katalog
+     */
+    private static void cosmeticArrays(List<Unlock> list) {
         String[][] cosmetics = {
             {"suit", "Anzugfarbe"},
             {"helmet", "Helmform"},
@@ -124,6 +179,5 @@ final class UnlockCatalog {
                                 "Neue Option für dein Aussehen.",
                                 2 + i / 2,
                                 null));
-        return List.copyOf(list);
     }
 }
