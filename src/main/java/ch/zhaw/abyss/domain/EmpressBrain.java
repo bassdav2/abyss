@@ -32,9 +32,9 @@ final class EmpressBrain extends BossBrain {
 
     /** Angriffsmuster der Prismenkaiserin, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
-        LEGACY, // BOLTS
-        LEGACY, // LANCES
-        LEGACY, // SUN_DANCE
+        new EmpressBolts(),
+        new EmpressLanceRows(),
+        new EmpressSunDance(),
         LEGACY, // DASH
         LEGACY, // RAINBOW
         LEGACY, // RAIN
@@ -87,7 +87,6 @@ final class EmpressBrain extends BossBrain {
     /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
     static void legacyChosen(Enemy e, GameRun run) {
         switch (e.pattern) {
-            case LANCES -> lanceRows(e, run);
             case RAIN -> lanceRain(e, run);
             case DASH -> {
                 double width = run.layout().width();
@@ -100,38 +99,8 @@ final class EmpressBrain extends BossBrain {
         }
     }
 
-    private static double power(Enemy e, GameRun run) {
+    static double power(Enemy e, GameRun run) {
         return run.enemyDamage() * (e.furious ? 1.5 : 1);
-    }
-
-    /**
-     * Lichtlanzen: zehn Reihen von einer Seite, drei benachbarte Reihen bleiben frei. Die zweite
-     * Welle kommt von der anderen Seite mit verschobener Lücke. In der ersten Phase liegt die Lücke
-     * immer am Boden.
-     */
-    private static void lanceRows(Enemy e, GameRun run) {
-        double width = run.layout().width();
-        int waves = e.phase >= 1 ? 3 : 2;
-        int gap = e.phase == 0 ? 0 : run.rng.nextInt(3);
-        boolean fromLeft = run.player.x > width / 2;
-        for (int wave = 0; wave < waves; wave++) {
-            for (int row = 0; row < 10; row++) {
-                if (row >= gap && row < gap + 3) continue;
-                double y = GameRun.FLOOR - 25 - row * 55;
-                run.lance(
-                        new Lance(
-                                fromLeft ? -30 : width + 30,
-                                y,
-                                fromLeft ? 0 : Math.PI,
-                                1700,
-                                13 * power(e, run),
-                                1.0 + wave * .95,
-                                Lance.Style.PRISM,
-                                row / 10.0));
-            }
-            fromLeft = !fromLeft;
-            gap = e.phase == 0 ? (gap == 0 ? 1 : 0) : (gap + 1 + run.rng.nextInt(2)) % 4;
-        }
     }
 
     /**
@@ -161,9 +130,6 @@ final class EmpressBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
-            case BOLTS -> .7;
-            case LANCES -> .5;
-            case SUN_DANCE -> 1.3;
             case DASH -> .9;
             case RAINBOW -> .7;
             case RAIN -> .4;
@@ -193,10 +159,6 @@ final class EmpressBrain extends BossBrain {
     static void legacyWindup(BossBrain brain, Enemy e, GameRun run, double dt) {
         double center = run.layout().width() / 2;
         switch (e.pattern) {
-            case SUN_DANCE -> {
-                Steering.flyTo(e, center, GameRun.FLOOR - 380 + e.height / 2, 900);
-                sunBeams(e, run, 0, false);
-            }
             case DASH -> Steering.flyTo(e, e.homeX, e.targetY + e.height / 2, 1500);
             case ASCEND -> Steering.flyTo(e, center, GameRun.FLOOR - 420 + e.height / 2, 700);
             default -> brain.idle(e, run, dt);
@@ -206,8 +168,6 @@ final class EmpressBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
-            case BOLTS -> 1.3;
-            case SUN_DANCE -> e.phase >= 2 ? 4 : 3.4;
             case DASH -> 1.4;
             case RAINBOW -> e.phase >= 1 ? 3.4 : 2.8;
             case STARBURST -> 1.6;
@@ -256,15 +216,6 @@ final class EmpressBrain extends BossBrain {
     /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
     static void legacyStrike(BossBrain brain, Enemy e, GameRun run, double dt, double before) {
         switch (e.pattern) {
-            case BOLTS -> {
-                for (int burst = 0; burst < 3; burst++)
-                    if (before <= burst * .4 && e.clock > burst * .4) bolts(e, run, burst);
-            }
-            case SUN_DANCE -> {
-                e.vx *= .9;
-                e.vy *= .9;
-                sunBeams(e, run, e.clock, true);
-            }
             case DASH -> {
                 e.vx = e.facing * 1700;
                 e.vy = (e.targetY + e.height / 2 - e.y) * 4;
@@ -284,64 +235,6 @@ final class EmpressBrain extends BossBrain {
                                 Math.atan2(run.player.centerY() - e.centerY(), run.player.x - e.x));
             }
             default -> brain.idle(e, run, dt);
-        }
-    }
-
-    /**
-     * Prismenbolzen: ein Fächer aus den Flügeln, der kurz in der Luft hängt und dann auf die
-     * Position der Figur zuschnellt. Seitwärts laufen genügt, stehen bleiben nicht.
-     */
-    private static void bolts(Enemy e, GameRun run, int burst) {
-        int count = 10 + e.phase * 2;
-        for (int i = 0; i < count; i++) {
-            double angle = Math.PI + (i + .5) * Math.PI / count + (burst - 1) * .08;
-            var bolt =
-                    run.shoot(
-                            Projectile.Kind.PRISM,
-                            false,
-                            e.x + Math.cos(angle) * 70,
-                            e.centerY() + Math.sin(angle) * 50,
-                            Math.cos(angle) * 380,
-                            Math.sin(angle) * 380,
-                            9 * power(e, run),
-                            9,
-                            5);
-            bolt.accel = .15;
-            bolt.surgeAt = .9 + i * .035;
-            bolt.surgeSpeed = (e.furious ? 950 : 760);
-            bolt.hue = (i / (double) count + burst * .2) % 1;
-        }
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, e.centerY()));
-    }
-
-    /**
-     * Sonnentanz: Strahlen drehen sich um die Kaiserin. Unter ihr sind die Lücken am langsamsten;
-     * wer mit der Drehung läuft, bleibt heil.
-     */
-    private static void sunBeams(Enemy e, GameRun run, double time, boolean live) {
-        int count = 6 + e.phase;
-        double speed = (.55 + .15 * e.phase) * (e.furious ? 1.3 : 1);
-        double start = live ? Math.max(0, time - .3) : 0;
-        double base = e.aux * (start * speed + start * start * .04) + Math.PI / 2 / count;
-        double length = 1250, cx = e.x, cy = e.centerY();
-        var player = run.player;
-        for (int k = 0; k < count; k++) {
-            double angle = base + k * Math.PI * 2 / count;
-            var beam =
-                    new Beam(
-                            cx,
-                            cy,
-                            cx + Math.cos(angle) * length,
-                            cy + Math.sin(angle) * length,
-                            live ? 26 : 6,
-                            live && time > .3,
-                            (k / (double) count + time * .1) % 1);
-            run.beams.add(beam);
-            if (beam.live()
-                    && (beam.touches(player.x, player.centerY(), 18)
-                            || beam.touches(player.x, player.y - 20, 16)
-                            || beam.touches(player.x, player.y - player.height + 16, 16)))
-                run.combat.hurtPlayer(16 * power(e, run), cx, e, false);
         }
     }
 
@@ -433,9 +326,8 @@ final class EmpressBrain extends BossBrain {
     static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
             case DASH -> 1.2;
-            case SUN_DANCE -> 1.5;
             case RAINBOW -> 1.1;
-            case LANCES, RAIN -> 1.6;
+            case RAIN -> 1.6;
             case ASCEND -> 1;
             default -> .9;
         };
