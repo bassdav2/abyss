@@ -8,6 +8,45 @@ package ch.zhaw.abyss.domain;
  * SlamStrike}, {@link Combat}.
  */
 final class StrikeZone {
+    /** Halbe Breite der Stampferzone vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int SLAM_ZONE_HALF_WIDTH = 60;
+
+    /** Oberkante der Stampferzone über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int SLAM_ZONE_TOP = 80;
+
+    /** Breite der Stampferzone vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int SLAM_ZONE_WIDTH = 120;
+
+    /** Höhe der Stampferzone in Welteinheiten ({@value}). */
+    private static final int SLAM_ZONE_HEIGHT = 110;
+
+    /** Reichweite des Luftschlags hinter die Figur in Welteinheiten ({@value}). */
+    private static final int AIR_ZONE_BACK_REACH = 30;
+
+    /** Absenkung der Luftschlagzone unter die Schlaghöhe in Welteinheiten ({@value}). */
+    private static final int AIR_ZONE_DROP = 40;
+
+    /** Anhebung der Bodenzonen über den Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int GROUND_ZONE_LIFT = 4;
+
+    /** Reichweite des Bodenschlags hinter die Figur in Welteinheiten ({@value}). */
+    private static final int GROUND_ZONE_BACK_REACH = 16;
+
+    /** Faktor auf den Schlagschaden für Treffer im Fall des Stampfers ({@value}). */
+    private static final double SLAM_DAMAGE_FACTOR = .5;
+
+    /** Anteil des Treffers, der als Kettenblitz der Waffe weiterspringt ({@value}). */
+    private static final double WEAPON_CHAIN_DAMAGE_SHARE = .5;
+
+    /** Sprungweite des Kettenblitzes der Waffe in Welteinheiten ({@value}). */
+    private static final int WEAPON_CHAIN_RANGE = 260;
+
+    /** Schaden des Kettenblitzes der Teslaspule je Upgrade-Stufe ({@value}). */
+    private static final int ARC_COIL_DAMAGE_PER_STACK = 15;
+
+    /** Sprungweite des Kettenblitzes der Teslaspule in Welteinheiten ({@value}). */
+    private static final int ARC_COIL_RANGE = 300;
+
     private final GameRun run;
 
     /**
@@ -27,7 +66,7 @@ final class StrikeZone {
      */
     void hit(Swing swing, boolean slam) {
         Bounds zone = zone(swing, slam);
-        double damage = swing.damage() * (slam ? .5 : 1);
+        double damage = swing.damage() * (slam ? SLAM_DAMAGE_FACTOR : 1);
         hitCrates(zone, damage);
         hitEnemies(swing, zone, damage);
     }
@@ -46,22 +85,30 @@ final class StrikeZone {
         double reach = swing.reach() * p.stats.reach() * area;
         double height = swing.height() * Math.sqrt(area);
         Bounds zone;
-        if (slam) zone = new Bounds(p.x - 60 * area, p.y - 80, 120 * area, 110);
+        if (slam)
+            zone =
+                    new Bounds(
+                            p.x - SLAM_ZONE_HALF_WIDTH * area,
+                            p.y - SLAM_ZONE_TOP,
+                            SLAM_ZONE_WIDTH * area,
+                            SLAM_ZONE_HEIGHT);
         else if (swing.style() == Swing.Style.AIR_SLASH)
             zone =
                     new Bounds(
-                            p.facing > 0 ? p.x - 30 : p.x - reach,
-                            p.y - height + 40,
-                            reach + 30,
+                            p.facing > 0 ? p.x - AIR_ZONE_BACK_REACH : p.x - reach,
+                            p.y - height + AIR_ZONE_DROP,
+                            reach + AIR_ZONE_BACK_REACH,
                             height);
-        else if (p.weapon == Weapon.SCYTHE && p.swingIndex == 2)
+        else if (p.weapon == Weapon.SCYTHE && p.swingIndex == ComboAttack.THIRD_SWING_INDEX)
             // Sensenschwung rundherum: trifft vor und hinter der Figur
-            zone = new Bounds(p.x - reach, p.y - height - 4, reach * 2, height);
+            zone = new Bounds(p.x - reach, p.y - height - GROUND_ZONE_LIFT, reach * 2, height);
         else
             zone =
                     new Bounds(
-                            p.facing > 0 ? p.x - 16 : p.x - reach + 16,
-                            p.y - height - 4,
+                            p.facing > 0
+                                    ? p.x - GROUND_ZONE_BACK_REACH
+                                    : p.x - reach + GROUND_ZONE_BACK_REACH,
+                            p.y - height - GROUND_ZONE_LIFT,
                             reach,
                             height);
         return zone;
@@ -110,11 +157,15 @@ final class StrikeZone {
             if (p.chainedThisSwing) continue;
             if (p.weapon.chains()) {
                 p.chainedThisSwing = true;
-                run.combat.chain(e, damage * .5, 260);
+                run.combat.chain(e, damage * WEAPON_CHAIN_DAMAGE_SHARE, WEAPON_CHAIN_RANGE);
             }
-            if (p.swingIndex == 2 && p.stacks(Item.ARC_COIL) > 0) {
+            if (p.swingIndex == ComboAttack.THIRD_SWING_INDEX && p.stacks(Item.ARC_COIL) > 0) {
                 p.chainedThisSwing = true;
-                run.combat.chain(e, 15 * p.stacks(Item.ARC_COIL), 300, p.stacks(Item.ARC_COIL));
+                run.combat.chain(
+                        e,
+                        ARC_COIL_DAMAGE_PER_STACK * p.stacks(Item.ARC_COIL),
+                        ARC_COIL_RANGE,
+                        p.stacks(Item.ARC_COIL));
             }
         }
     }
