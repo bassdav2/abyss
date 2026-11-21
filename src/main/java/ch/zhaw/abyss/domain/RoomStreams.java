@@ -10,6 +10,9 @@ import java.util.Random;
  * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
  */
 final class RoomStreams {
+    /** Obergrenze eines Prozentzugs aus einem Raumstrom. */
+    static final int PERCENT = 100;
+
     /** Salz des Stroms für Raumzustand, Alarmverstärkung und Lecks; Wert nie ändern. */
     private static final long CONDITION_SALT = 0x5DEECE66DL;
 
