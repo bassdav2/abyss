@@ -27,7 +27,7 @@ final class WaveSequence {
     void update(double dt) {
         if (run.phase() != GameRun.Phase.RUNNING || !run.player.alive()) return;
         if (run.room().condition() == RoomCondition.BREACH) {
-            run.updateBreach(dt);
+            run.hullBreach.update(dt);
             return;
         }
         if (run.hordeRemaining() > 0 || run.enemies.stream().anyMatch(Enemy::alive)) return;

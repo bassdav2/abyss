@@ -58,6 +58,7 @@ public final class GameRun {
     final EnemySpawner spawner = new EnemySpawner(this);
     final HordeSpawner hordes = new HordeSpawner(this);
     final WaveSequence waves = new WaveSequence(this);
+    final HullBreach hullBreach = new HullBreach(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -84,7 +85,6 @@ public final class GameRun {
     private Phase phase;
     private int cycle, kills;
     int smugglersCaught;
-    private double breach, lastBreachSpawn;
 
     /** Schlagseite: laufende Sekunden seit Raumbeginn; der Takt ergibt sich modulo LIST_CYCLE. */
     private double listClock;
@@ -92,7 +92,7 @@ public final class GameRun {
     private int listSide = 1;
 
     /** Dauer eines Hüllenbruchs in Sekunden. */
-    public static final double BREACH_TIME = 40;
+    public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
 
     private long nextId = 10;
     private double elapsed, roomTime;
@@ -338,8 +338,7 @@ public final class GameRun {
         pickups.clear();
         crates.clear();
         fixtures.clear();
-        breach = 0;
-        lastBreachSpawn = 0;
+        hullBreach.enterRoom();
         listClock = 0;
         listSide = 1;
         waves.enterRoom();
@@ -434,36 +433,6 @@ public final class GameRun {
                 p.pendingLevelUps);
     }
 
-    /** Hüllenbruch: Gegner strömen im Takt nach, bis das Leck nach 40 Sekunden dicht ist. */
-    void updateBreach(double dt) {
-        double before = breach;
-        breach += dt;
-        if (breach >= BREACH_TIME) {
-            for (var e : enemies)
-                if (e.alive()) {
-                    e.escaped = true;
-                    emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, 0, "FLEE"));
-                }
-            emit(new GameEvent(GameEvent.Type.MACHINE, player.x, FLOOR, 0, "SEALED"));
-            clearRoom();
-            return;
-        }
-        long alive = enemies.stream().filter(Enemy::alive).count();
-        boolean tick = Math.floor(before / 9) != Math.floor(breach / 9);
-        if ((tick || alive == 0 && breach - lastBreachSpawn > 3) && hordeRemaining() < 30) {
-            waves.advanceWrapping();
-            lastBreachSpawn = breach;
-            emit(
-                    new GameEvent(
-                            GameEvent.Type.REINFORCEMENTS,
-                            player.x,
-                            FLOOR,
-                            waves.wave() + 1,
-                            "Durch das Leck dringen Gegner ein"));
-            waves.spawnCurrentWave();
-        }
-    }
-
     /** Taktlänge der Schlagseite in Sekunden. */
     static final double LIST_CYCLE = 11;
 
@@ -507,19 +476,14 @@ public final class GameRun {
      * @return verbleibende Sekunden eines Hüllenbruchs, sonst 0
      */
     public double breachRemaining() {
-        return room.condition() == RoomCondition.BREACH && phase == Phase.RUNNING
-                ? Math.max(0, BREACH_TIME - breach)
-                : 0;
+        return hullBreach.remaining();
     }
 
     /**
      * @return Wasserstand eines Hüllenbruchs 0 bis 1; nach dem Abdichten wird abgepumpt
      */
     public double breachLevel() {
-        if (room.condition() != RoomCondition.BREACH) return 0;
-        return phase == Phase.RUNNING
-                ? Math.min(1, breach / BREACH_TIME)
-                : Math.max(0, 1 - clearTime / 3);
+        return hullBreach.level();
     }
 
     /**
