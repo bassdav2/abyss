@@ -9,8 +9,11 @@ import java.util.Random;
  * Wächter. Seed, Zyklus und Druckstufe bestimmen Raumarten, Geometrie, Gegnerwellen und Kisten; der
  * Weg nach vorn existiert immer.
  *
- * <p>Nicht zuständig für den Aufbau der Route ({@link RouteMap}), die Ableitung der Zufallsströme
- * ({@link RoomStreams}) und die Formeln der Eskalation ({@link Escalation}).
+ * <p>Nicht zuständig für die einzelnen Schritte: Route ({@link RouteMap}), Zufallsströme ({@link
+ * RoomStreams}), Eskalation ({@link Escalation}), Geometrie ({@link LayoutGenerator}), Raumzustand
+ * ({@link ConditionRules}), Bedrohung ({@link ThreatPicker}), Wellen ({@link WaveGenerator}),
+ * Hindernisse und Kisten ({@link ObstaclePlacer}), Schrott und Schmugglerdrohne ({@link
+ * SalvagePlanner}), Raumtechnik ({@link FixturePlacer}) und Schwärme ({@link HordeGenerator}).
  *
  * <p>Muster: Fassade (ruft die Schritte der Raumerzeugung ausgeschrieben in fester Folge),
  * Mitspieler {@link RoomContext}, {@link RoomDraft}, {@link SectorProfile}.
@@ -68,6 +71,8 @@ public final class RoomGenerator {
     private final WaveGenerator waveGenerator;
 
     /**
+     * Generator für eine Route; legt die Schritte mit Zyklus und Druckstufe an. Zieht nicht.
+     *
      * @param seed Routen-Seed
      * @param cycle Zyklus ab 0
      * @param pressure Druckstufe ab 0
@@ -94,24 +99,26 @@ public final class RoomGenerator {
     }
 
     /**
-     * Eskalationsstufe eines Raums: 0 bis Raum 19 des ersten Zyklus, danach +1 je Raum über alle
+     * Übergang: Leitet weiter an {@link Escalation#level(int, int)}.
+     *
+     * <p>Eskalationsstufe eines Raums: 0 bis Raum 19 des ersten Zyklus, danach +1 je Raum über alle
      * Zyklen. Sie treibt Schwarmgrösse, Raumbreite, Wellen und Gegnermischung im Endgame.
      *
      * @param cycle Zyklus ab 0
      * @param depth Raumposition
      * @return Eskalationsstufe ab 0
-     *     <p>Übergang: Leitet weiter an {@link Escalation#level(int, int)}.
      */
     public static int escalation(int cycle, int depth) {
         return Escalation.level(cycle, depth);
     }
 
     /**
-     * Schwarmvervielfacher der Eskalation: anfangs ein deutlicher Sprung, danach quadratisch.
+     * Übergang: Leitet weiter an {@link Escalation#surge(int)}.
+     *
+     * <p>Schwarmvervielfacher der Eskalation: anfangs ein deutlicher Sprung, danach quadratisch.
      *
      * @param escalation Eskalationsstufe
      * @return Faktor ab 1
-     *     <p>Übergang: Leitet weiter an {@link Escalation#surge(int)}.
      */
     public static double surge(int escalation) {
         return Escalation.surge(escalation);
@@ -158,6 +165,8 @@ public final class RoomGenerator {
     }
 
     /**
+     * Erzeugt die wählbaren Räume einer Position, je Abzweig mit eigenen Strömen.
+     *
      * @param depth Raumposition
      * @return wählbare Räume, einer oder zwei
      * @throws IllegalArgumentException bei einer Raumposition ausserhalb der Route
@@ -219,7 +228,14 @@ public final class RoomGenerator {
                         streams.hordes()));
     }
 
-    /** Wählt das Raumthema; zieht nur in Kampfräumen einen Wert aus dem Hauptstrom. */
+    /**
+     * Wählt das Raumthema; zieht nur in Kampfräumen einen Wert aus dem Hauptstrom, als ersten Zug
+     * des Raums.
+     *
+     * @param context Eckdaten des Raums
+     * @param random Hauptstrom
+     * @return Raumthema
+     */
     private static RoomTheme theme(RoomContext context, Random random) {
         return switch (context.kind()) {
             case WORKSHOP -> RoomTheme.WORKSHOP;
@@ -256,7 +272,12 @@ public final class RoomGenerator {
         return SectorProfile.of(sector).boss(cycle);
     }
 
-    /** Kurzbeschreibung für die Routenwahl. */
+    /**
+     * Kurzbeschreibung für die Routenwahl; zieht nicht.
+     *
+     * @param context Eckdaten des Raums
+     * @return Spieltext der Raumart, für Arena und Brücke nach Sektion und Zyklus
+     */
     private static String description(RoomContext context) {
         return switch (context.kind()) {
             case COMBAT -> "Besiege alle Gegner, hol dir ein Upgrade und zerschlag Kisten.";
