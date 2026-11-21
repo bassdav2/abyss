@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.infrastructure;
 
+import static ch.zhaw.abyss.infrastructure.PropertyReader.LIST_SEPARATOR;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.list;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.longValue;
 
@@ -8,26 +9,40 @@ import ch.zhaw.abyss.domain.DiverClass;
 import ch.zhaw.abyss.domain.Weapon;
 
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
 /** Bildet die Talente auf die Einträge der Profildatei ab und zurück. */
 final class CareerCodec {
+    /** Dateischlüssel: XP des Kontos. */
+    private static final String KEY_CAREER_XP = "career.xp";
+
+    /** Dateischlüssel: gekaufte Knoten, kommagetrennt. */
+    private static final String KEY_CAREER_NODES = "career.nodes";
+
+    /** Dateischlüssel: Anfang des Schlüssels der XP je Klasse, gefolgt vom Namen. */
+    private static final String KEY_CAREER_DIVER_PREFIX = "career.diver.";
+
+    /** Dateischlüssel: Anfang des Schlüssels der Meisterschafts-XP je Waffe, gefolgt vom Namen. */
+    private static final String KEY_CAREER_WEAPON_PREFIX = "career.weapon.";
+
     private CareerCodec() {}
 
     /** Liest die Laufbahn; fehlende Werte älterer Profile beginnen bei null. */
     static Career read(Properties p) {
         var divers = new EnumMap<DiverClass, Long>(DiverClass.class);
         for (var diver : DiverClass.values())
-            divers.put(diver, Math.max(0, longValue(p, "career.diver." + diver.name())));
+            divers.put(diver, Math.max(0, longValue(p, KEY_CAREER_DIVER_PREFIX + diver.name())));
         var weapons = new EnumMap<Weapon, Long>(Weapon.class);
         for (var weapon : Weapon.values())
-            weapons.put(weapon, Math.max(0, longValue(p, "career.weapon." + weapon.name())));
+            weapons.put(
+                    weapon, Math.max(0, longValue(p, KEY_CAREER_WEAPON_PREFIX + weapon.name())));
         return new Career(
-                Math.max(0, longValue(p, "career.xp")),
+                Math.max(0, longValue(p, KEY_CAREER_XP)),
                 divers,
                 weapons,
-                new java.util.HashSet<>(list(p, "career.nodes")));
+                new HashSet<>(list(p, KEY_CAREER_NODES)));
     }
 
     /**
@@ -37,12 +52,17 @@ final class CareerCodec {
      * @param career Talente
      */
     static void write(Properties p, Career career) {
-        p.setProperty("career.xp", "" + career.xp());
+        p.setProperty(KEY_CAREER_XP, "" + career.xp());
         career.diverXp()
-                .forEach((diver, xp) -> p.setProperty("career.diver." + diver.name(), "" + xp));
+                .forEach(
+                        (diver, xp) ->
+                                p.setProperty(KEY_CAREER_DIVER_PREFIX + diver.name(), "" + xp));
         career.weaponXp()
-                .forEach((weapon, xp) -> p.setProperty("career.weapon." + weapon.name(), "" + xp));
+                .forEach(
+                        (weapon, xp) ->
+                                p.setProperty(KEY_CAREER_WEAPON_PREFIX + weapon.name(), "" + xp));
         p.setProperty(
-                "career.nodes", career.nodes().stream().sorted().collect(Collectors.joining(",")));
+                KEY_CAREER_NODES,
+                career.nodes().stream().sorted().collect(Collectors.joining(LIST_SEPARATOR)));
     }
 }
