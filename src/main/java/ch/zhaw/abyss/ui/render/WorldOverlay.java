@@ -81,21 +81,7 @@ final class WorldOverlay {
         var interaction = run.interaction();
         if (interaction == Interaction.NONE || interaction == Interaction.LOCKED) return;
         if (interaction == Interaction.CONSOLE) {
-            for (var m : run.fixtures())
-                if (m.kind() == Fixture.Kind.CONSOLE
-                        && Math.abs(m.x() - run.player().x()) < CONSOLE_PROMPT_RANGE) {
-                    int bob =
-                            (int)
-                                    Math.round(
-                                            Math.sin(view.time() * PROMPT_BOB_RADIANS_PER_SECOND)
-                                                    * PROMPT_BOB_AMPLITUDE_PX);
-                    hud.keyPrompt(
-                            ui,
-                            interaction.key(),
-                            m.consoleEffect(),
-                            (toPixels(m.x()) - camX) * UI_SCALE,
-                            (RoomArt.FLOOR - CONSOLE_PROMPT_HEIGHT_PX + camY + bob) * UI_SCALE);
-                }
+            drawConsolePrompts(run, interaction, view);
             return;
         }
         int x, y;
@@ -119,6 +105,25 @@ final class WorldOverlay {
                                 Math.sin(view.time() * PROMPT_BOB_RADIANS_PER_SECOND)
                                         * PROMPT_BOB_AMPLITUDE_PX);
         hud.keyPrompt(ui, interaction.key(), interaction.label(), x * UI_SCALE, y * UI_SCALE);
+    }
+
+    private void drawConsolePrompts(GameRun run, Interaction interaction, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
+        for (var m : run.fixtures())
+            if (m.kind() == Fixture.Kind.CONSOLE
+                    && Math.abs(m.x() - run.player().x()) < CONSOLE_PROMPT_RANGE) {
+                int bob =
+                        (int)
+                                Math.round(
+                                        Math.sin(view.time() * PROMPT_BOB_RADIANS_PER_SECOND)
+                                                * PROMPT_BOB_AMPLITUDE_PX);
+                hud.keyPrompt(
+                        ui,
+                        interaction.key(),
+                        m.consoleEffect(),
+                        (toPixels(m.x()) - camX) * UI_SCALE,
+                        (RoomArt.FLOOR - CONSOLE_PROMPT_HEIGHT_PX + camY + bob) * UI_SCALE);
+            }
     }
 
     void drawOffscreenMarkers(GameRun run, FrameView view) {
