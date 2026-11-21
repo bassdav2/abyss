@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.ui.render;
 
+import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
@@ -20,5 +21,11 @@ final class AfterImage extends TimedEffect {
         this.y = y;
         this.flip = flip;
         this.color = color;
+    }
+
+    void draw(Frame frame, Frame emissive, int camX, int camY) {
+        double a = 1 - progress();
+        frame.draw(sprite, x - camX, y + camY, flip, color, .75, a * .55);
+        emissive.drawAdd(sprite, x - camX, y + camY, flip, a * .12);
     }
 }

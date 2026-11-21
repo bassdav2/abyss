@@ -363,11 +363,7 @@ public final class Effects {
      * @param camY vertikaler Versatz
      */
     public void draw(Frame frame, Frame emissive, int camX, int camY) {
-        for (var g : ghosts) {
-            double a = 1 - g.progress();
-            frame.draw(g.sprite, g.x - camX, g.y + camY, g.flip, g.color, .75, a * .55);
-            emissive.drawAdd(g.sprite, g.x - camX, g.y + camY, g.flip, a * .12);
-        }
+        for (var g : ghosts) g.draw(frame, emissive, camX, camY);
         for (var b : blasts) b.draw(frame, emissive, camX, camY);
         for (var p : particles) {
             int x = (int) Math.round(p.x) - camX, y = (int) Math.round(p.y) + camY;
