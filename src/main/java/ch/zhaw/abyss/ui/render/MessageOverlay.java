@@ -1,8 +1,6 @@
 package ch.zhaw.abyss.ui.render;
 
-import static ch.zhaw.abyss.ui.render.HudMessages.BOSS_INTRO_SECONDS;
 import static ch.zhaw.abyss.ui.render.HudMessages.TOAST_TOP_UI_PX;
-import static ch.zhaw.abyss.ui.render.HudRenderer.H;
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
 import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
@@ -160,47 +158,6 @@ final class MessageOverlay {
 
     /** Oberkante der Unterzeile ab Plattenoberkante in Oberflächenpixeln: {@value}. */
     private static final int BANNER_SUBTITLE_OFFSET_UI_PX = 60;
-
-    /** Ein- und Ausfahrrate der Kinobalken des Boss-Auftritts je Sekunde: {@value}. */
-    private static final int INTRO_BARS_FADE_PER_SECOND = 3;
-
-    /** Volle Höhe eines Kinobalkens in Oberflächenpixeln: {@value}. */
-    private static final int INTRO_BAR_HEIGHT_UI_PX = 70;
-
-    /** Verzögerung der Schrift nach Beginn des Boss-Auftritts in Sekunden: {@value}. */
-    private static final double INTRO_TEXT_DELAY_SECONDS = .3;
-
-    /** Einblendrate der Schrift des Boss-Auftritts je Sekunde: {@value}. */
-    private static final int INTRO_TEXT_FADE_IN_PER_SECOND = 3;
-
-    /** Schriftgrösse des Bossnamens (Faktor der Pixelschrift): {@value}. */
-    private static final int INTRO_NAME_SCALE = 6;
-
-    /** Schriftgrösse eines zu breiten Bossnamens: {@value}. */
-    private static final int INTRO_NAME_SMALL_SCALE = 5;
-
-    /** Freiraum, den der Bossname in der Bildbreite lassen muss, in Oberflächenpixeln: {@value}. */
-    private static final int INTRO_NAME_MARGIN_UI_PX = 60;
-
-    /** Dauer, in der der Bossname von rechts einrutscht, in Sekunden: {@value}. */
-    private static final double INTRO_SLIDE_SECONDS = .6;
-
-    /**
-     * Geschwindigkeit des Einrutschens des Bossnamens in Oberflächenpixeln je Sekunde: {@value}.
-     */
-    private static final int INTRO_SLIDE_UI_PX_PER_SECOND = 160;
-
-    /** Oberkante des Bossnamens in Oberflächenpixeln: {@value}. */
-    private static final int INTRO_NAME_Y_UI_PX = 110;
-
-    /** Oberkante des Untertitels des Boss-Auftritts in Oberflächenpixeln: {@value}. */
-    private static final int INTRO_SUBTITLE_Y_UI_PX = 168;
-
-    /** Lage der Linie über dem Bossnamen in Oberflächenpixeln: {@value}. */
-    private static final int INTRO_RULE_Y_UI_PX = 100;
-
-    /** Höhe der Linie über dem Bossnamen in Oberflächenpixeln: {@value}. */
-    private static final int INTRO_RULE_HEIGHT_UI_PX = 2;
 
     private final PixelFont font;
     private final HudMessages messages;
@@ -390,60 +347,5 @@ final class MessageOverlay {
                     f, t.text(), W / 2, y, Frame.alpha(t.color(), a), Frame.alpha(SHADOW, a), 1);
             y += TOAST_LINE_HEIGHT_UI_PX;
         }
-    }
-
-    void drawBossIntro(Frame f) {
-        if (messages.bossName() == null) return;
-        double t = messages.bossTime();
-        double bars =
-                Math.min(1, t * INTRO_BARS_FADE_PER_SECOND)
-                        * Math.min(1, (BOSS_INTRO_SECONDS - t) * INTRO_BARS_FADE_PER_SECOND);
-        int h = (int) Math.round(INTRO_BAR_HEIGHT_UI_PX * bars);
-        f.fill(0, 0, W, h, Pal.INK);
-        f.fill(0, H - h, W, h, Pal.INK);
-        double a =
-                Math.min(
-                                1,
-                                Math.max(
-                                        0,
-                                        (t - INTRO_TEXT_DELAY_SECONDS)
-                                                * INTRO_TEXT_FADE_IN_PER_SECOND))
-                        * Math.min(1, (BOSS_INTRO_SECONDS - t) * 2);
-        if (a <= 0) return;
-        String name = messages.bossName().toUpperCase();
-        int scale =
-                font.width(name, INTRO_NAME_SCALE) > W - INTRO_NAME_MARGIN_UI_PX
-                        ? INTRO_NAME_SMALL_SCALE
-                        : INTRO_NAME_SCALE;
-        int w = font.width(name, scale);
-        int x =
-                W / 2
-                        - w / 2
-                        + (int)
-                                Math.round(
-                                        Math.max(0, INTRO_SLIDE_SECONDS - t)
-                                                * INTRO_SLIDE_UI_PX_PER_SECOND);
-        font.drawOutlined(
-                f,
-                name,
-                x,
-                INTRO_NAME_Y_UI_PX,
-                Frame.alpha(Pal.RUST_6, a),
-                Frame.alpha(SHADOW, a),
-                scale);
-        font.drawCentered(
-                f,
-                messages.bossSubtitle(),
-                W / 2,
-                INTRO_SUBTITLE_Y_UI_PX,
-                Frame.alpha(TEXT, a),
-                Frame.alpha(SHADOW, a),
-                LARGE_TEXT_SCALE);
-        f.fill(
-                W / 2 - w / 2,
-                INTRO_RULE_Y_UI_PX,
-                w,
-                INTRO_RULE_HEIGHT_UI_PX,
-                Frame.alpha(Pal.RED_3, a));
     }
 }

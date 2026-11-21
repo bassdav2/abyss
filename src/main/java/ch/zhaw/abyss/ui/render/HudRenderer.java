@@ -16,7 +16,7 @@ import java.util.List;
  * bleibt.
  *
  * <p>Nicht zuständig für das Zeichnen selbst: Die Felder sind {@link HudElement}e, die Meldungen
- * verwaltet {@link HudMessages} und zeichnet {@link MessageOverlay}.
+ * verwaltet {@link HudMessages} und zeichnen {@link MessageOverlay} und {@link BossIntroOverlay}.
  *
  * <p>Muster: Fassade, Mitspieler {@link HudMessages}, {@link MessageOverlay}, {@link HudWidgets},
  * {@link HudElement}.
@@ -41,6 +41,9 @@ public final class HudRenderer {
     /** Zeichnet die Meldungen aus {@link #messages}. */
     private final MessageOverlay overlay;
 
+    /** Zeichnet den Boss-Auftritt aus {@link #messages}. */
+    private final BossIntroOverlay bossIntroOverlay;
+
     /** Bausteine für die Felder und den Tastenhinweis. */
     private final HudWidgets widgets;
 
@@ -64,6 +67,7 @@ public final class HudRenderer {
     public HudRenderer(PixelFont font) {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
+        this.bossIntroOverlay = new BossIntroOverlay(font, messages);
         this.widgets = new HudWidgets(font);
         this.runInfo = new RunInfoPanel(font);
         this.elements =
@@ -168,7 +172,7 @@ public final class HudRenderer {
     public void draw(Frame f, GameRun run, double clock) {
         for (HudElement element : elements) element.draw(f, run, time);
         overlay.drawMessages(f);
-        overlay.drawBossIntro(f);
+        bossIntroOverlay.draw(f);
     }
 
     /**
