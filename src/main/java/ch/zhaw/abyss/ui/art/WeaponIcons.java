@@ -48,7 +48,7 @@ final class WeaponIcons {
     private static void torchLance(Painter p) {
         p.thick(2, 14, 12, 4, 2, Pal.STEEL_4);
         p.light(13, 3, Pal.WHITE);
-        p.light(14, 2, 0xFFFFE9A8);
+        p.light(14, 2, Pal.MUZZLE_FLASH);
         p.light(12, 3, Pal.RUST_6);
     }
 
