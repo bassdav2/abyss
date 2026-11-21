@@ -102,6 +102,11 @@ final class SynergyPage {
                 AY + SUMMARY_INSET_Y_UI_PX,
                 "ZWEI UPGRADES IM SELBEN TAUCHGANG ERGEBEN EINEN BONUS",
                 Pal.TEAL_5);
+        Synergy shown = cards(g);
+        detail(g, shown);
+    }
+
+    private static Synergy cards(Gui g) {
         var all = Synergy.values();
         Synergy shown = null;
         for (int i = 0; i < all.length; i++) {
@@ -130,6 +135,10 @@ final class SynergyPage {
                     Pal.VIOLET_4,
                     TITLE_MAX_LINES);
         }
+        return shown;
+    }
+
+    private static void detail(Gui g, Synergy shown) {
         g.screen(AX, DETAIL_Y_UI_PX, AW, DETAIL_HEIGHT_UI_PX, Tone.VIOLET);
         g.big(
                 AX + DETAIL_INSET_X_UI_PX,
