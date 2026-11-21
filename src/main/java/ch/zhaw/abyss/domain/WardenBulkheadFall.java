@@ -10,40 +10,83 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
  */
 final class WardenBulkheadFall implements BossAttack {
+    /** Spalten der Arena, in die je ein Schott fallen kann ({@value}). */
+    private static final int COLUMN_COUNT = 7;
+
+    /** Summe der Abstände der Spalten zu beiden Wänden in Welteinheiten ({@value}). */
+    private static final int WALL_MARGIN_BOTH_SIDES = 180;
+
+    /** Abstand der ersten Spalte zur linken Wand in Welteinheiten ({@value}). */
+    private static final int WALL_MARGIN = 90;
+
+    /** Randspalten, die nie die Lücke sind: die erste und die letzte ({@value}). */
+    private static final int EDGE_COLUMN_COUNT = 2;
+
+    /** Lage der Schottmitte in ihrer Spalte als Anteil der Spaltenbreite ({@value}). */
+    private static final double COLUMN_CENTER_SHARE = .5;
+
+    /** Breite eines Schotts als Anteil der Spaltenbreite ({@value}). */
+    private static final double BULKHEAD_WIDTH_SHARE = .92;
+
+    /** Vorlauf des ersten Schotts in Sekunden ab der Wahl des Musters ({@value}). */
+    private static final double FIRST_DELAY_SECONDS = 1.0;
+
+    /** Zusätzlicher Vorlauf je weiterem Platz in der Welle in Sekunden ({@value}). */
+    private static final double STAGGER_SECONDS = .26;
+
+    /** Lebenszeit des ersten Einschlags in Sekunden, den Vorlauf mitgezählt ({@value}). */
+    private static final double FIRST_LIFETIME_SECONDS = 1.4;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = 1.0;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .3;
+
+    /** Radius im Ereignis zu Angriffsbeginn in Welteinheiten ({@value}). */
+    private static final int IMPACT_EVENT_RADIUS = 200;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.8;
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        int columns = 7;
-        double span = (width - 180) / columns;
+        int columns = COLUMN_COUNT;
+        double span = (width - WALL_MARGIN_BOTH_SIDES) / columns;
         boolean fromLeft = run.player.x < width / 2;
-        int gap = 1 + run.rng.nextInt(columns - 2);
+        int gap = 1 + run.rng.nextInt(columns - EDGE_COLUMN_COUNT);
         for (int i = 0; i < columns; i++) {
             if (i == gap) continue;
             int slot = fromLeft ? i : columns - 1 - i;
-            double x = 90 + span * (slot + .5);
+            double x = WALL_MARGIN + span * (slot + COLUMN_CENTER_SHARE);
             run.addHazard(
                     new Hazard(
-                            x, span * .92, Hazard.Kind.BARRAGE, -(1.0 + i * .26), 1.4 + i * .26));
+                            x,
+                            span * BULKHEAD_WIDTH_SHARE,
+                            Hazard.Kind.BARRAGE,
+                            -(FIRST_DELAY_SECONDS + i * STAGGER_SECONDS),
+                            FIRST_LIFETIME_SECONDS + i * STAGGER_SECONDS));
         }
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return 1.0;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .3;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 200, ""));
+        run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, IMPACT_EVENT_RADIUS, ""));
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.8;
+        return RECOVER_SECONDS;
     }
 }
