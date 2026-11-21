@@ -1,5 +1,12 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.ScreenChrome.CX;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.ScreenChrome.H;
+import static ch.zhaw.abyss.ui.ScreenChrome.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.cores;
+import static ch.zhaw.abyss.ui.ScreenChrome.foot;
+
 import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.application.Cosmetics;
@@ -22,7 +29,6 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Sprite;
-import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -35,11 +41,6 @@ import java.util.List;
  * hier liegt nur Darstellung und Auswahlzustand.
  */
 final class MenuScreens {
-    private static final int W = WorldRenderer.UW, H = WorldRenderer.UH, CX = W / 2;
-
-    /** Oberkante der Fusszeile mit Zurück- und Haupttaste. */
-    private static final int FOOT = H - 50;
-
     private static final String[] TABS = {
         "TAUCHER",
         "WAFFEN",
@@ -90,18 +91,6 @@ final class MenuScreens {
 
     void openSettings() {
         draft = nav.service().profile().settings();
-    }
-
-    /** Dunkle Fusszeile über die ganze Breite. */
-    private static void foot(Gui g) {
-        var f = g.frame();
-        f.fill(0, FOOT - 4, W, H - FOOT + 4, 0xE0070B10);
-        f.fill(0, FOOT - 4, W, 2, 0xFF2A3440);
-    }
-
-    private static void cores(Gui g, int cores) {
-        String label = "♦ " + cores + " KERNE";
-        g.big(W - 16 - g.font().width(label, 2), 28, label, Pal.TEAL_5, 2);
     }
 
     private static SkillTree treeOf(DiverClass diver) {
@@ -973,16 +962,12 @@ final class MenuScreens {
                         flags[1]);
         g.prefer("slider.0");
         foot(g);
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) back(inGame);
+        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true))
+            ScreenChrome.back(nav, inGame);
         if (g.button("apply", W - 16 - 200, FOOT + 2, 200, 38, "ÜBERNEHMEN", Tone.AMBER, true)) {
             nav.applySettings(draft);
-            back(inGame);
+            ScreenChrome.back(nav, inGame);
         }
-    }
-
-    private void back(boolean inGame) {
-        if (inGame) nav.pause();
-        else nav.title();
     }
 
     void help(Gui g, boolean inGame) {
@@ -1014,6 +999,6 @@ final class MenuScreens {
         g.prefer("ok");
         foot(g);
         if (g.button("ok", W - 16 - 200, FOOT + 2, 200, 38, "VERSTANDEN", Tone.AMBER, true))
-            back(inGame);
+            ScreenChrome.back(nav, inGame);
     }
 }
