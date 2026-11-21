@@ -10,12 +10,13 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet die Hiebspur der Nahkampfwaffe der Spielfigur je Hiebart: Bogen, Stoss, Faustschlag und
- * Bodenschlag.
+ * Zeichnet die Hiebspur der Nahkampfwaffe der Spielfigur je Hiebart: Bogen selbst, Stoss,
+ * Faustschlag und Bodenschlag über {@link SwingStrikePainter}.
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Spielfigur, Winkel in Grad.
  *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst).
+ * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link
+ * SwingStrikePainter}.
  */
 final class SwingSmearPainter {
     /** Anteil der Ausholzeit, ab dem die Spur erscheint. */
@@ -103,12 +104,26 @@ final class SwingSmearPainter {
      */
     record Stroke(int cx, int cy, int dir, double reach, double progress, int color) {}
 
+    /**
+     * Merkt sich die Zeichenziele und baut den Zeichner der geraden Spuren.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     SwingSmearPainter(Frame frame, Frame emissive) {
         this.frame = frame;
         this.emissive = emissive;
         this.strikes = new SwingStrikePainter(frame, emissive);
     }
 
+    /**
+     * Zeichnet die Hiebspur eines Nahkampfhiebs vom späten Ausholen bis kurz nach der aktiven
+     * Phase.
+     *
+     * @param p Spielfigur; ohne Hieb oder bei Fernkampf zeichnet die Methode nichts
+     * @param camX linke Kante des Bildausschnitts in Pixeln
+     * @param camY senkrechter Wackelversatz in Pixeln
+     */
     void draw(Player p, int camX, int camY) {
         var swing = p.swing();
         if (swing == null || swing.ranged()) return;
@@ -127,6 +142,13 @@ final class SwingSmearPainter {
         drawStyle(p, swing.style(), new Stroke(cx, cy, dir, reach, progress, color));
     }
 
+    /**
+     * Wählt je Hiebart die Bogenwinkel oder den Zeichner der geraden Spur.
+     *
+     * @param p Spielfigur
+     * @param style Hiebart
+     * @param stroke Lage, Fortschritt und Farbe der Spur
+     */
     private void drawStyle(Player p, Swing.Style style, Stroke stroke) {
         double from, to;
         switch (style) {
@@ -165,11 +187,21 @@ final class SwingSmearPainter {
         drawArc(stroke, from, to);
     }
 
+    /**
+     * Zeichnet den Bogen von {@code from} nach {@code to}; sichtbar ist nur das letzte Stück bis
+     * zum Fortschritt, nach vorne dicker und am Rand weiss.
+     *
+     * @param stroke Lage, Fortschritt und Farbe der Spur
+     * @param from Startwinkel in Grad
+     * @param to Endwinkel in Grad
+     */
     private void drawArc(Stroke stroke, double from, double to) {
         int cx = stroke.cx(), cy = stroke.cy(), dir = stroke.dir(), color = stroke.color();
         double reach = stroke.reach(), progress = stroke.progress();
         double current = from + (to - from) * progress;
         double start = from + (to - from) * Math.max(0, progress - ARC_TRAIL_SHARE);
+        // Bitgenau: Beim Aufwärtshieb läuft der Bogen von 70 nach -95 Grad; für jeden Fortschritt
+        // über 0 läuft die Schleife nie.
         for (double a = start; a <= current; a += ARC_STEP_DEGREES) {
             double f = (a - start) / Math.max(1, current - start);
             double rad = Math.toRadians(a);
@@ -185,6 +217,12 @@ final class SwingSmearPainter {
         }
     }
 
+    /**
+     * Farbe der Spur je Waffe.
+     *
+     * @param weapon Waffe der Spielfigur
+     * @return Farbe als ARGB
+     */
     private static int smearColor(Weapon weapon) {
         return switch (weapon) {
             case KNIVES -> KNIVES_COLOR;
