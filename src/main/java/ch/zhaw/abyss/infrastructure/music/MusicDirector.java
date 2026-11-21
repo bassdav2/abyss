@@ -7,8 +7,12 @@ import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.domain.Threat;
 
 /**
- * Musikregie: wählt aus dem Spielzustand Stück, Intensität, Dämpfung und Tempo. Rein lesend und
- * ohne Ton, daher ohne Ausgabegerät testbar.
+ * Musikregie: wählt aus dem Spielzustand Stück, Intensität, Dämpfung und Tempo.
+ *
+ * <p>Rein lesend und ohne Ton, daher ohne Ausgabegerät testbar. Die Stück- und Sektionskennungen
+ * sind Zeichenketten und müssen zu den Kennungen in {@link Scores} passen.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link GameRun}. Zustandslos.
  */
 public final class MusicDirector {
     /**
@@ -21,6 +25,7 @@ public final class MusicDirector {
      */
     public record Cue(String song, double intensity, double muffle, double tempo) {}
 
+    /** Stückkennung je Sektion des Tauchgangs, Index ist {@link RoomPlan#sector()}. */
     private static final String[] SECTORS = {"hold", "engine", "research", "command"};
 
     /** Dämpfung der Musik nach einer Niederlage (0 bis 1). */
@@ -74,6 +79,9 @@ public final class MusicDirector {
     private MusicDirector() {}
 
     /**
+     * Leitet die Anweisung für diesen Moment ab: Titel, Sieg und Niederlage zuerst, dann Dämpfung,
+     * Stück, Intensität und Tempo.
+     *
      * @param run laufender Tauchgang oder {@code null}
      * @param title Titel und Menüs ausserhalb eines Tauchgangs
      * @param overlay Dämpfung durch einen Bordsystem-Bildschirm über dem Spiel, 0 bis 1
@@ -95,10 +103,24 @@ public final class MusicDirector {
         return new Cue(song, roomIntensity(run, room, phase), muffle, 1);
     }
 
+    /**
+     * Stückkennung der Sektion; Sektionen ausserhalb der Liste nehmen die nächste Grenze.
+     *
+     * @param room aktueller Raum
+     * @return Stückkennung der Sektion
+     */
     private static String sector(RoomPlan room) {
         return SECTORS[Math.max(0, Math.min(SECTORS.length - 1, room.sector()))];
     }
 
+    /**
+     * Dämpfung durch einen Bildschirm über dem Spiel, unter {@link #LOW_HEALTH_SHARE} Leben
+     * zusätzlich bis {@link #LOW_HEALTH_MAX_MUFFLE}; der grössere Wert gilt.
+     *
+     * @param run laufender Tauchgang
+     * @param overlay Dämpfung durch den Bildschirm, wird auf 0 bis 1 begrenzt
+     * @return Dämpfung 0 bis 1
+     */
     private static double muffle(GameRun run, double overlay) {
         double muffle = Math.max(0, Math.min(1, overlay));
         var player = run.player();
@@ -111,6 +133,12 @@ public final class MusicDirector {
         return muffle;
     }
 
+    /**
+     * Intensität im Bosskampf: voll bei Raserei, sonst je Bossphase.
+     *
+     * @param boss kämpfender Boss
+     * @return Intensität 0 bis 1
+     */
     private static double bossIntensity(Enemy boss) {
         return boss.furious()
                 ? 1
@@ -122,10 +150,24 @@ public final class MusicDirector {
                         [Math.min(LAST_BOSS_PHASE, boss.phase())];
     }
 
+    /**
+     * Tempofaktor im Bosskampf: nur die rasende Kaiserin treibt an.
+     *
+     * @param boss kämpfender Boss
+     * @return Tempofaktor, 1 ist das notierte Tempo
+     */
     private static double bossTempo(Enemy boss) {
         return boss.kind() == EnemyKind.EMPRESS && boss.furious() ? FURY_TEMPO_FACTOR : 1;
     }
 
+    /**
+     * Intensität ohne Bosskampf: voll in Ruheräumen, sonst nach dem Kampfgeschehen.
+     *
+     * @param run laufender Tauchgang
+     * @param room aktueller Raum
+     * @param phase Phase des Tauchgangs
+     * @return Intensität 0 bis 1
+     */
     private static double roomIntensity(GameRun run, RoomPlan room, GameRun.Phase phase) {
         return switch (room.kind()) {
             case CACHE, MERCHANT, SHRINE, WORKSHOP -> 1;
@@ -133,6 +175,13 @@ public final class MusicDirector {
         };
     }
 
+    /**
+     * Stückwahl: Bossstück im laufenden Bosskampf, sonst Ruheraum, Eskalation oder Sektion.
+     *
+     * @param run laufender Tauchgang
+     * @param sector Stückkennung der Sektion
+     * @return Stückkennung
+     */
     private static String song(GameRun run, String sector) {
         var room = run.room();
         var boss = run.boss();
@@ -144,6 +193,12 @@ public final class MusicDirector {
         };
     }
 
+    /**
+     * Stück eines Bosses; Kaiserin und Lotse haben eigene Stücke.
+     *
+     * @param kind Art des Bosses
+     * @return Stückkennung
+     */
     private static String bossSong(EnemyKind kind) {
         return switch (kind) {
             case EMPRESS -> "empress";
@@ -152,7 +207,14 @@ public final class MusicDirector {
         };
     }
 
-    /** Ruhe nach dem Raum, sonst wächst die Intensität logarithmisch mit dem Schwarm. */
+    /**
+     * Ruhe nach dem Raum, sonst wächst die Intensität logarithmisch mit dem Schwarm; Bosse zählen
+     * nicht mit.
+     *
+     * @param run laufender Tauchgang
+     * @param phase Phase des Tauchgangs
+     * @return Intensität 0 bis 1
+     */
     private static double combat(GameRun run, GameRun.Phase phase) {
         if (phase != GameRun.Phase.RUNNING) return CLEARED_INTENSITY;
         int alive = 0;
