@@ -9,8 +9,10 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
- * Zeichnet die wiederkehrenden Bausteine des HUD: Symbol, Platte, Leiste, Feld und Tastenhinweis.
- * Alle Masse sind Pixel der Oberflächenebene (960 × 540).
+ * Zeichnet die wiederkehrenden Bausteine der HUD-Felder: Symbol, Platte, Leiste und Feld. Alle
+ * Masse sind Pixel der Oberflächenebene (960 × 540).
+ *
+ * <p>Nicht zuständig für den Tastenhinweis ({@link KeyPrompt}).
  *
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler der HUD-Felder.
  */
@@ -96,7 +98,7 @@ final class HudWidgets {
     /** Textoberkante der Tastenbeschriftung ab Feldoberkante in Oberflächenpixeln: {@value}. */
     private static final int SLOT_KEY_Y_UI_PX = 32;
 
-    /** Pixelschrift für Feld und Tastenhinweis. */
+    /** Pixelschrift für die Tastenbeschriftung eines Felds. */
     private final PixelFont font;
 
     /**
