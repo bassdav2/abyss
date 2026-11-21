@@ -13,17 +13,25 @@ final class ChainLightning {
     private final GameRun run;
     private final Combat combat;
 
+    /**
+     * Merkt sich Tauchgang und Fassade; das Raster wird bei jedem Sprung neu abgefragt.
+     *
+     * @param run laufender Tauchgang
+     * @param combat Fassade, über die jedes Ziel getroffen wird
+     */
     ChainLightning(GameRun run, Combat combat) {
         this.run = run;
         this.combat = combat;
     }
 
     /**
-     * Kettenblitz über mehrere Sprünge; jeder Gegner wird höchstens einmal getroffen.
+     * Kettenblitz über mehrere Sprünge; jeder Gegner wird höchstens einmal getroffen. Jeder Sprung
+     * geht zum nächsten lebenden, treffbaren Gegner innerhalb der Sprungweite; findet sich keiner,
+     * endet die Kette. Jeder Treffer kann verschachtelt weitere Treffer und Abschüsse auslösen.
      *
      * @param origin Ausgangsgegner
      * @param damage Schaden je Sprung
-     * @param range Sprungweite
+     * @param range Sprungweite in Welteinheiten
      * @param jumps Anzahl Sprünge
      */
     void chain(Enemy origin, double damage, double range, int jumps) {
@@ -49,7 +57,7 @@ final class ChainLightning {
     }
 
     /**
-     * Zeichnet einen Blitz von Gegner zu Gegner und trifft das Ziel.
+     * Meldet einen Blitz von Gegner zu Gegner und trifft das Ziel als {@link Combat.Source#CHAIN}.
      *
      * @param origin Ausgangspunkt
      * @param target Ziel
