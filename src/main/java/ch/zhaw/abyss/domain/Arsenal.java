@@ -12,7 +12,7 @@ final class Arsenal {
     private final MissileSwarm missileSwarm;
     private final AbsoluteZero absoluteZero;
     private final TeslaField teslaField;
-    private final PlasmaVolley plasmaVolley;
+    private final HarpoonVolley harpoonVolley;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -22,7 +22,7 @@ final class Arsenal {
         this.missileSwarm = new MissileSwarm(run);
         this.absoluteZero = new AbsoluteZero(run);
         this.teslaField = new TeslaField(run);
-        this.plasmaVolley = new PlasmaVolley(run);
+        this.harpoonVolley = new HarpoonVolley(run, new PlasmaVolley(run));
     }
 
     /**
@@ -112,7 +112,7 @@ final class Arsenal {
         } else if (swing.ranged()) {
             if (!p.swingFired && p.swingTime >= swing.windup()) {
                 p.swingFired = true;
-                fireHarpoon(swing);
+                harpoonVolley.fire(swing);
             }
         } else if (p.swingTime >= swing.windup()
                 && p.swingTime <= swing.windup() + swing.active()) {
@@ -257,60 +257,6 @@ final class Arsenal {
         for (var crate : run.crates)
             if (crate.intact() && Math.abs(crate.x() - p.x) < 170 && crate.hit(999))
                 run.loot.breakCrate(crate);
-    }
-
-    private void fireHarpoon(Swing swing) {
-        var p = run.player;
-        double originX = p.x + p.facing * 40, originY = p.y - 62;
-        double aim = aimAssist(originX, originY);
-        int count = 1 + p.stats.extraProjectiles();
-        if (p.weapon == Weapon.PLASMA) {
-            plasmaVolley.fire(swing, originX, originY, aim, count);
-            return;
-        }
-        for (int i = 0; i < count; i++) {
-            double angle = aim + (i - (count - 1) / 2.0) * .12;
-            var harpoon =
-                    run.shoot(
-                            Projectile.Kind.HARPOON,
-                            true,
-                            originX,
-                            originY,
-                            p.facing * Math.cos(angle) * 1150,
-                            Math.sin(angle) * 1150,
-                            swing.damage() * (1 + .2 * p.stacks(Item.HOMING)),
-                            12,
-                            1.1);
-            harpoon.pierce = (p.swingIndex == 2 ? 3 : 1) + p.stacks(Item.BLADE_WAVE);
-            harpoon.knockback = swing.knockback();
-            harpoon.homing = p.stacks(Item.HOMING) > 0;
-        }
-        p.lungeVelocity = p.facing * swing.lunge() * 11;
-        run.emit(GameEvent.at(GameEvent.Type.HARPOON, originX, originY));
-    }
-
-    /**
-     * Zielhilfe für Fernwaffen: neigt den Schuss bis 35 Grad zum nächsten Gegner in Blickrichtung.
-     *
-     * @return vertikaler Winkel in Radiant, positiv nach unten
-     */
-    private double aimAssist(double originX, double originY) {
-        var p = run.player;
-        Enemy best = null;
-        double bestDistance = 900;
-        for (var e : run.enemies) {
-            if (!e.alive() || e.untargetable()) continue;
-            double dx = (e.x - originX) * p.facing;
-            if (dx < 20 || dx > 900) continue;
-            double dy = e.centerY() - originY;
-            if (Math.abs(Math.atan2(dy, dx)) > .62) continue;
-            if (dx < bestDistance) {
-                bestDistance = dx;
-                best = e;
-            }
-        }
-        if (best == null) return 0;
-        return Math.atan2(best.centerY() - originY, (best.x - originX) * p.facing);
     }
 
     private void useAbility() {
