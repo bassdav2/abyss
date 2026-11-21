@@ -6,6 +6,9 @@ import java.util.Properties;
 
 /** Liest typisierte Werte aus den Einträgen einer Spielstand-Datei. */
 final class PropertyReader {
+    /** Trennzeichen der Einträge einer Liste. */
+    static final String LIST_SEPARATOR = ",";
+
     private PropertyReader() {}
 
     /**
@@ -18,7 +21,10 @@ final class PropertyReader {
     static List<String> list(Properties p, String key) {
         String value = p.getProperty(key, "");
         if (value.isBlank()) return List.of();
-        return Arrays.stream(value.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
+        return Arrays.stream(value.split(LIST_SEPARATOR))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
     }
 
     /**
