@@ -7,6 +7,9 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Zeichnungsdaten: Raster 76 x 70 Pixel, Ursprung oben links.
  *
+ * <p>Zustandslos. Alle Felder sind final; je Aufruf von {@code draw} entsteht ein eigenes Exemplar
+ * (Methodenobjekt), das die Werte des Bildes für die Körperteile hält.
+ *
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class CaptainArt {
@@ -79,17 +82,43 @@ final class CaptainArt {
     /** Bild des Schusses, in dem das Mündungsfeuer leuchtet. */
     private static final int MUZZLE_FLASH_FRAME = 0;
 
+    /** Leinwand dieses Bildes. */
     private final Painter p;
+
+    /** Animation dieses Bildes. */
     private final Anim anim;
+
+    /** Bildnummer innerhalb der Animation, ab 0. */
     private final int f;
+
+    /** Ob der Lotse in der Erholung kniet. */
     private final boolean kneel;
+
+    /** Hüfte, Spalte in Pixeln; beim Schuss vorgeschoben. */
     private final double hipX;
+
+    /** Hüfte, Zeile in Pixeln samt Wippen und Knien. */
     private final double hipY;
+
+    /** Schrittpendel der Füsse in Pixeln, nur beim Gehen (sonst 0). */
     private final double step;
+
+    /** Grundfarbe des Mantels. */
     private final int coat;
+
+    /** Helle Stufe des Mantels. */
     private final int coatLight;
+
+    /** Dunkle Stufe des Mantels. */
     private final int coatDark;
 
+    /**
+     * Berechnet Wippen, Knien, Hüfte, Schrittpendel und Mantelfarben des Bildes.
+     *
+     * @param p Leinwand des Bildes
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     private CaptainArt(Painter p, Anim anim, int f) {
         this.p = p;
         this.anim = anim;
@@ -109,12 +138,21 @@ final class CaptainArt {
         this.coatDark = COAT_NAVY_DARK;
     }
 
-    // --- Der Lotse: Kapitän mit Mantel, Mützenhelm und Harpunenkanone -------------------------
-
+    /**
+     * Malt ein Bild der Animation; Einstieg für das Register von {@link EnemyArt}.
+     *
+     * @param p Leinwand 76 x 70 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void draw(Painter p, Anim anim, int f) {
         new CaptainArt(p, anim, f).paint();
     }
 
+    /**
+     * Malt die Teile in Übermalreihenfolge: Beine, Mantel, Schulterstücke, Helm, hinterer Arm,
+     * Harpunenkanone.
+     */
     private void paint() {
         legs();
         coat();
@@ -124,8 +162,8 @@ final class CaptainArt {
         harpoonCannon();
     }
 
+    /** Malt die Beine mit Stiefeln; kniend ist das vordere Bein angewinkelt. */
     private void legs() {
-        // Beine
         p.thick(hipX - 3, hipY, hipX - 5 - step, kneel ? 62 : 64, 5, coatDark);
         p.rect((int) (hipX - 10 - step), 63, 8, 3, Pal.STEEL_1);
         if (kneel) p.thick(hipX + 3, hipY, hipX + 10, 62, 5, coatDark);
@@ -133,8 +171,8 @@ final class CaptainArt {
         p.rect((int) (hipX + (kneel ? 7 : 1 + step)), 63, 8, 3, Pal.STEEL_2);
     }
 
+    /** Malt den Mantel mit Saum, Knopfleiste, Knöpfen, Brustbahn und Gürtel. */
     private void coat() {
-        // Mantel
         p.poly(
                 new double[] {hipX - 9, hipX + 9, hipX + 12, hipX - 13},
                 new double[] {hipY - 18, hipY - 18, hipY + 8, hipY + 8},
@@ -147,16 +185,16 @@ final class CaptainArt {
         p.rect((int) hipX - 9, (int) hipY - 6, 19, 2, Pal.RUST_2);
     }
 
+    /** Malt die Schulterstücke mit Fransen. */
     private void epaulettes() {
-        // Schulterstücke
         p.rect((int) hipX - 11, (int) hipY - 19, 7, 3, Pal.RUST_5);
         p.rect((int) hipX + 5, (int) hipY - 19, 7, 3, Pal.RUST_5);
         for (int x = FRINGE_FIRST_DX; x < FRINGE_END_DX; x += FRINGE_SPACING_PX)
             p.px((int) hipX + x, (int) hipY - 16, Pal.RUST_6);
     }
 
+    /** Malt den Helm mit Mützenschirm und Sehschlitz, der beim Angriff rot leuchtet. */
     private void helmet() {
-        // Helm mit Mützenschirm
         double hx = hipX + 1, hy = hipY - 27;
         p.rect((int) hx - 6, (int) hy + 5, 13, 3, Pal.RUST_3);
         p.sphere(hx, hy, 7.5, 7, new int[] {Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5, Pal.STEEL_7});
@@ -170,13 +208,16 @@ final class CaptainArt {
             p.light((int) hx + x, (int) hy, angry ? Pal.RED_5 : Pal.RUST_6);
     }
 
+    /** Malt den hinteren Arm. */
     private void backArm() {
-        // hinterer Arm
         p.thick(hipX - 7, hipY - 16, hipX - 11, hipY - 4, 4, coatDark);
     }
 
+    /**
+     * Malt die Harpunenkanone am vorderen Arm, im Zielwinkel der Animation; im ersten Schussbild
+     * mit Mündungsfeuer.
+     */
     private void harpoonCannon() {
-        // Harpunenkanone am vorderen Arm
         double aim =
                 anim == Anim.WINDUP
                         ? AIM_WINDUP_RADIANS
