@@ -32,7 +32,7 @@ public class Enemy extends Actor {
     int pattern, attacks, phase, burst;
     boolean strikeHit, enraged, fired, escaped;
     double knockVx, eliteShield, regenDelay;
-    double homeX, homeY;
+    double homeX;
 
     /** Freie Zeitgeber und Schrittzähler für die Bossmechaniken. */
     double aux, clock;
@@ -84,7 +84,6 @@ public class Enemy extends Actor {
         this.facing = -1;
         this.stateTime = kind.spawnSeconds();
         this.homeX = x;
-        this.homeY = y;
         if (affix == Affix.SHIELDED) eliteShield = maxHealth * .35;
     }
 
