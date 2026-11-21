@@ -1,5 +1,8 @@
 package ch.zhaw.abyss.domain;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 /**
  * Gegnerarten mit Grundwerten. Das Verhalten liefert {@link #behavior()} als austauschbare
  * Strategie; die Werte hier sind reine Daten.
@@ -48,16 +51,38 @@ public enum EnemyKind {
 
     /** Brutei der Brutmutter: schlüpft nach kurzer Zeit zu drei Rostmilben. */
     EGG("Brutei", 28, 30, 30, 0, 0, 2, 0),
-    WARDEN("Der Schottmeister", 600, 150, 170, 120, 0, 0, 35),
-    REACTOR("Der Reaktorkern", 720, 170, 180, 60, 0, 1, 40),
-    BROOD("Die Brutmutter", 820, 200, 150, 150, 0, 2, 45),
-    CAPTAIN("Der Lotse", 1100, 110, 160, 125, 0, 3, 60),
+    WARDEN("Der Schottmeister", 600, 150, 170, 120, 0, 0, 35, .45),
+    REACTOR("Der Reaktorkern", 720, 170, 180, 60, 0, 1, 40, .38),
+    BROOD("Die Brutmutter", 820, 200, 150, 150, 0, 2, 45, .5),
+    CAPTAIN("Der Lotse", 1100, 110, 160, 125, 0, 3, 60, .3),
 
     /** Endgegnerin ab dem zweiten Zyklus: Lichtlanzen, Prismenbolzen und Sonnentanz. */
-    EMPRESS("Die Prismenkaiserin", 450, 150, 170, 140, 0, 3, 80);
+    EMPRESS("Die Prismenkaiserin", 450, 150, 170, 140, 0, 3, 80, .35);
+
+    /** Bosse: die vier Sektionsbosse und die Prismenkaiserin. */
+    private static final Set<EnemyKind> BOSSES =
+            EnumSet.of(WARDEN, REACTOR, BROOD, CAPTAIN, EMPRESS);
+
+    /** Schwarmgegner, die in Horden nachströmen. */
+    private static final Set<EnemyKind> SWARM =
+            EnumSet.of(MITE, GLOWFISH, NANODRONE, SPITTER, FUSE, PRISM, LANCER, CRAB);
+
+    /** Ortsfeste Arten. */
+    private static final Set<EnemyKind> STATIONARY = EnumSet.of(TURRET, HIVE, EGG);
+
+    /** Arten ohne Schwerkraft. */
+    private static final Set<EnemyKind> FLYING =
+            EnumSet.of(
+                    DRONE, GLOWFISH, NANODRONE, JELLY, TURRET, BROOD, SEEKER, SMUGGLER, PRISM,
+                    LANCER, EMPRESS);
+
+    /** Panzerfaktor einer Art ohne Panzerung ({@value}; 1 = unverändert). */
+    private static final double UNARMORED = 1;
+
     final double health, width, height, speed;
     private final String title;
     private final int threat, minSector, salvage;
+    private final double armor;
 
     EnemyKind(
             String title,
@@ -68,6 +93,19 @@ public enum EnemyKind {
             int threat,
             int minSector,
             int salvage) {
+        this(title, health, width, height, speed, threat, minSector, salvage, UNARMORED);
+    }
+
+    EnemyKind(
+            String title,
+            double health,
+            double width,
+            double height,
+            double speed,
+            int threat,
+            int minSector,
+            int salvage,
+            double armor) {
         this.title = title;
         this.health = health;
         this.width = width;
@@ -76,51 +114,35 @@ public enum EnemyKind {
         this.threat = threat;
         this.minSector = minSector;
         this.salvage = salvage;
+        this.armor = armor;
     }
 
     /**
      * @return {@code true} für Sektorwächter und den Lotsen
      */
     public boolean boss() {
-        return this == WARDEN
-                || this == REACTOR
-                || this == BROOD
-                || this == CAPTAIN
-                || this == EMPRESS;
+        return BOSSES.contains(this);
     }
 
     /**
      * @return {@code true} für Schwarmgegner, die in Horden nachströmen
      */
     public boolean swarm() {
-        return switch (this) {
-            case MITE, GLOWFISH, NANODRONE, SPITTER, FUSE, PRISM, LANCER, CRAB -> true;
-            default -> false;
-        };
+        return SWARM.contains(this);
     }
 
     /**
      * @return {@code true} für ortsfeste Arten, die weder Rückstoss noch Abstossung bewegt
      */
     public boolean stationary() {
-        return this == TURRET || this == HIVE || this == EGG;
+        return STATIONARY.contains(this);
     }
 
     /**
      * @return {@code true}, wenn die Art keine Schwerkraft hat
      */
     public boolean flying() {
-        return this == DRONE
-                || this == GLOWFISH
-                || this == NANODRONE
-                || this == JELLY
-                || this == TURRET
-                || this == BROOD
-                || this == SEEKER
-                || this == SMUGGLER
-                || this == PRISM
-                || this == LANCER
-                || this == EMPRESS;
+        return FLYING.contains(this);
     }
 
     /**
@@ -184,14 +206,7 @@ public enum EnemyKind {
      * @return Panzerfaktor ausserhalb der Erholung; 1 bedeutet ungepanzert
      */
     public double armor() {
-        return switch (this) {
-            case WARDEN -> .45;
-            case REACTOR -> .38;
-            case BROOD -> .5;
-            case CAPTAIN -> .3;
-            case EMPRESS -> .35;
-            default -> 1;
-        };
+        return armor;
     }
 
     /**
