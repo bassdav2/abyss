@@ -6,6 +6,36 @@ package ch.zhaw.abyss.infrastructure.music;
  * Formantfilter für Chorklänge, Glide und Vibrato. Arbeitet ohne Speicherzuteilung.
  */
 final class SynthVoice {
+    /** Höchste Verstärkung vor der Verzerrung über 1 hinaus bei {@code drive = 1}. */
+    private static final int DRIVE_RANGE = 5;
+
+    /** Pegel, der nach Verzerrung und Ausgleich unverändert herauskommt. */
+    private static final double MAKEUP_REFERENCE_LEVEL = .5;
+
+    /** Einblendzeit des Vibratos in Sekunden nach seiner Verzögerung. */
+    private static final double VIBRATO_FADE_SECONDS = .4;
+
+    /** Frequenzverhältnis einer Oktave. */
+    private static final int OCTAVE_RATIO = 2;
+
+    /** MIDI-Tonhöhe, bei der die Tastaturverfolgung die Grenzfrequenz nicht verschiebt (C4). */
+    private static final int KEY_TRACK_CENTER = 60;
+
+    /** Halbtöne je Oktave. */
+    private static final int SEMITONES_PER_OCTAVE = 12;
+
+    /** Anschlagstärke, bei der die Anschlagsdynamik die Grenzfrequenz nicht verschiebt. */
+    private static final double REFERENCE_VELOCITY = .8;
+
+    /** Kleinste Pulsbreite als Anteil der Periode. */
+    private static final double MIN_PULSE_WIDTH = .05;
+
+    /** Grösste Pulsbreite als Anteil der Periode. */
+    private static final double MAX_PULSE_WIDTH = .95;
+
+    /** Hub der Pulsbreitenmodulation bei voller LFO-Auslenkung und {@code pwm = 1}. */
+    private static final double PWM_SCALE = .4;
+
     private final Patch p;
     private final boolean stereo;
     private final OscillatorBank oscillators;
@@ -31,8 +61,11 @@ final class SynthVoice {
         filterEnv.set(
                 patch.filterAttack, patch.filterDecay, patch.filterSustain, patch.filterRelease);
         oscillators = new OscillatorBank(patch, seed);
-        driveGain = 1 + patch.drive * 5;
-        driveMakeup = patch.drive > 0 ? 1 / Dsp.soft(driveGain * .5) * .5 : 1;
+        driveGain = 1 + patch.drive * DRIVE_RANGE;
+        driveMakeup =
+                patch.drive > 0
+                        ? 1 / Dsp.soft(driveGain * MAKEUP_REFERENCE_LEVEL) * MAKEUP_REFERENCE_LEVEL
+                        : 1;
     }
 
     boolean active() {
@@ -114,7 +147,10 @@ final class SynthVoice {
         double midi = pitch + lfo * p.lfoToPitch;
         if (p.vibrato > 0 && age > p.vibratoDelay) {
             vibratoPhase += p.vibratoRate * seconds;
-            midi += p.vibrato * Math.min(1, (age - p.vibratoDelay) / .4) * Dsp.sin(vibratoPhase);
+            midi +=
+                    p.vibrato
+                            * Math.min(1, (age - p.vibratoDelay) / VIBRATO_FADE_SECONDS)
+                            * Dsp.sin(vibratoPhase);
         }
         if (p.pitchDrop != 0) midi += p.pitchDrop * Math.exp(-age / p.pitchDropTime);
         return midi;
@@ -124,9 +160,9 @@ final class SynthVoice {
         double octaves =
                 p.envAmount * filterEnv.value
                         + p.lfoToCutoff * lfo
-                        + p.keyTrack * (midi - 60) / 12
-                        + p.velocityToCutoff * (velocity - .8);
-        return p.cutoff * Math.pow(2, octaves);
+                        + p.keyTrack * (midi - KEY_TRACK_CENTER) / SEMITONES_PER_OCTAVE
+                        + p.velocityToCutoff * (velocity - REFERENCE_VELOCITY);
+        return p.cutoff * Math.pow(OCTAVE_RATIO, octaves);
     }
 
     private double fmDepth() {
@@ -138,6 +174,7 @@ final class SynthVoice {
     }
 
     private double pulseWidth(double lfo) {
-        return Math.max(.05, Math.min(.95, p.pulseWidth + p.pwm * lfo * .4));
+        return Math.max(
+                MIN_PULSE_WIDTH, Math.min(MAX_PULSE_WIDTH, p.pulseWidth + p.pwm * lfo * PWM_SCALE));
     }
 }
