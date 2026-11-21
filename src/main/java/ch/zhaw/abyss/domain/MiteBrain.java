@@ -10,49 +10,49 @@ package ch.zhaw.abyss.domain;
  */
 final class MiteBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 26);
-        if (e.grounded
-                && Steering.dy(e, run) < -80
-                && Math.abs(Steering.dx(e, run)) < 240
-                && run.rng.nextDouble() < dt * 2.2) e.vy = -760;
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 26);
+        if (enemy.grounded
+                && Steering.dy(enemy, run) < -80
+                && Math.abs(Steering.dx(enemy, run)) < 240
+                && run.rng.nextDouble() < seconds * 2.2) enemy.vy = -760;
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 75
-                && Math.abs(Steering.dy(e, run)) < 70
-                && e.grounded;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 75
+                && Math.abs(Steering.dy(enemy, run)) < 70
+                && enemy.grounded;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .34;
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .22;
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        if (e.grounded) e.vy = -240;
+    void strikeStart(Enemy enemy, GameRun run) {
+        if (enemy.grounded) enemy.vy = -240;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        e.vx = e.facing * Steering.speed(e) * 2.1;
-        Strikes.contact(e, run, 7);
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        enemy.vx = enemy.facing * Steering.speed(enemy) * 2.1;
+        Strikes.contact(enemy, run, 7);
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .45;
     }
 
     @Override
-    double cooldown(Enemy e) {
-        return .55 + (e.id % 4) * .08;
+    double cooldown(Enemy enemy) {
+        return .55 + (enemy.id % 4) * .08;
     }
 }
