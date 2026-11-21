@@ -3,6 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Kryogranate: eine geworfene Granate, die beim Aufprall einfriert.
  *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link AbilityEffects}.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link AbilityEffect}.
  */
 final class CryoEffect implements AbilityEffect {
@@ -36,6 +38,13 @@ final class CryoEffect implements AbilityEffect {
     /** Höhe des Ereignisankers über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int EVENT_HEIGHT = 90;
 
+    /**
+     * Wirft eine Kryogranate in Blickrichtung, die unter Schwerkraft fällt und beim Aufprall im
+     * Explosionsradius mal Flächenfaktor einfriert, und meldet den Wurf; verbraucht eine Kennung.
+     *
+     * @param run laufender Tauchgang
+     * @param p Figur, die die Fähigkeit auslöst
+     */
     @Override
     public void apply(GameRun run, Player p) {
         var grenade =

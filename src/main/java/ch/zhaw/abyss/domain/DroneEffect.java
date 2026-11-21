@@ -3,6 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Wartungsdrohne: ruft die Begleitdrohne für eine feste Dauer herbei.
  *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link AbilityEffects}.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link AbilityEffect}.
  */
 final class DroneEffect implements AbilityEffect {
@@ -15,6 +17,12 @@ final class DroneEffect implements AbilityEffect {
     /** Höhe des Ereignisankers über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int EVENT_HEIGHT = 150;
 
+    /**
+     * Setzt Einsatzdauer und Wartezeit bis zum ersten Schuss der Begleitdrohne neu und meldet sie.
+     *
+     * @param run laufender Tauchgang
+     * @param p Figur, die die Fähigkeit auslöst
+     */
     @Override
     public void apply(GameRun run, Player p) {
         p.droneTime = DRONE_SECONDS;

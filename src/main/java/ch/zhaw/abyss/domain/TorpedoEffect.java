@@ -3,6 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Minitorpedo: zielsuchende Torpedos, die in grossem Radius explodieren.
  *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link AbilityEffects}.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link AbilityEffect}.
  */
 final class TorpedoEffect implements AbilityEffect {
@@ -39,6 +41,14 @@ final class TorpedoEffect implements AbilityEffect {
     /** Höhe des Ereignisankers über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int EVENT_HEIGHT = 60;
 
+    /**
+     * Feuert einen Torpedo und je Zusatzgeschoss einen weiteren, senkrecht gestaffelt und
+     * aufgefächert, alle zielsuchend mit Explosionsradius mal Flächenfaktor; meldet den Abschuss
+     * einmal. Verbraucht je Torpedo eine Kennung.
+     *
+     * @param run laufender Tauchgang
+     * @param p Figur, die die Fähigkeit auslöst
+     */
     @Override
     public void apply(GameRun run, Player p) {
         int count = 1 + p.stats.extraProjectiles();

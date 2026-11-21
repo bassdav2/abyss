@@ -3,6 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Lichtbogen: ein durchschlagendes Geschoss in Blickrichtung.
  *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link AbilityEffects}.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link AbilityEffect}.
  */
 final class ArcEffect implements AbilityEffect {
@@ -27,6 +29,13 @@ final class ArcEffect implements AbilityEffect {
     /** Höhe des Ereignisankers über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int EVENT_HEIGHT = 70;
 
+    /**
+     * Feuert einen durchschlagenden Lichtbogen in Blickrichtung und meldet ihn; verbraucht eine
+     * Kennung.
+     *
+     * @param run laufender Tauchgang
+     * @param p Figur, die die Fähigkeit auslöst
+     */
     @Override
     public void apply(GameRun run, Player p) {
         run.shoot(

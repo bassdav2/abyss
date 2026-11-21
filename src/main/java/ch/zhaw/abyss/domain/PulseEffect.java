@@ -3,6 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Schildimpuls: trifft und betäubt Gegner im Umkreis und löscht feindliche Geschosse.
  *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link AbilityEffects}.
+ *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link AbilityEffect}.
  */
 final class PulseEffect implements AbilityEffect {
@@ -30,6 +32,15 @@ final class PulseEffect implements AbilityEffect {
      */
     private static final int SHOT_CLEAR_RADIUS = 300;
 
+    /**
+     * Meldet den Impuls, trifft jeden lebenden Gegner im Radius mal Flächenfaktor mit Schaden und
+     * Rückstoss und betäubt ihn gleich danach, wenn er überlebt und nicht versteckt ist; löscht
+     * zuletzt feindliche Geschosse im festen Radius. Die Treffer können in {@link Combat} Zufall
+     * ziehen.
+     *
+     * @param run laufender Tauchgang
+     * @param p Figur, die die Fähigkeit auslöst
+     */
     @Override
     public void apply(GameRun run, Player p) {
         double radius = PULSE_RADIUS * p.stats.area();
