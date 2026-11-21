@@ -88,11 +88,21 @@ final class ProjectileLook {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     ProjectileLook(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
     }
 
+    /**
+     * Bolzen: kurzer roter Schweif entlang des Tempos und heller Kopf.
+     *
+     * @param q Geschoss mit Tempo in Welteinheiten je Sekunde
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     void drawBolt(Projectile q, int x, int y) {
         int tx = x - (int) Math.round(q.vx() * SHORT_TRAIL_SECONDS),
                 ty = y - (int) Math.round(q.vy() * SHORT_TRAIL_SECONDS);
@@ -102,13 +112,27 @@ final class ProjectileLook {
         emissive.glow(x, y, 5, Pal.RED_4, BRIGHT_GLOW_INTENSITY);
     }
 
+    /**
+     * Drohnenschuss: kurzer Strich hinter dem Kopf.
+     *
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param right fliegt nach rechts
+     */
     void drawDroneShot(int x, int y, boolean right) {
         frame.line(x - (right ? 3 : -3), y, x, y, Pal.TEAL_5);
         emissive.glow(x, y, 3, Pal.TEAL_5, BRIGHT_GLOW_INTENSITY);
     }
 
+    /**
+     * Prismageschoss: schillernder Kern mit weissem Herz und kurzem Schweif.
+     *
+     * @param q Geschoss mit Farbton, Trefferradius und Tempo
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param view Uhr dieses Bildes
+     */
     void drawPrism(Projectile q, int x, int y, FrameView view) {
-        // Prismageschoss: schillernder Kern mit weissem Herz und kurzem Schweif
         int color = Pal.prism(q.hue() + view.time() * PRISM_HUE_PER_SECOND);
         int tx = x - (int) Math.round(q.vx() * SHORT_TRAIL_SECONDS),
                 ty = y - (int) Math.round(q.vy() * SHORT_TRAIL_SECONDS);
@@ -118,6 +142,13 @@ final class ProjectileLook {
         emissive.glow(x, y, 5, color, BRIGHT_GLOW_INTENSITY);
     }
 
+    /**
+     * Lanzengeschoss: Linie fester Länge gegen die Flugrichtung in der Farbe der Lanzenart.
+     *
+     * @param q Geschoss mit Lanzenart, Farbton und Tempo
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     void drawLance(Projectile q, int x, int y) {
         int color = BeamPainter.lanceColor(q.style(), q.hue());
         double speed = Math.max(1, Math.hypot(q.vx(), q.vy()));
@@ -131,12 +162,25 @@ final class ProjectileLook {
         emissive.glow(x, y, 6, color, LANCE_GLOW_INTENSITY);
     }
 
+    /**
+     * Schleimklumpen: kleiner grüner Tropfen.
+     *
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     void drawGlob(int x, int y) {
         frame.disc(x, y, 1, Pal.GREEN_4);
         frame.pixel(x, y - 1, Pal.GREEN_5);
         emissive.glow(x, y, 3, Pal.GREEN_4, GLOB_GLOW_INTENSITY);
     }
 
+    /**
+     * Rakete: kurzer Rumpf gegen die Flugrichtung, glühendes Heck.
+     *
+     * @param q Geschoss mit Tempo in Welteinheiten je Sekunde
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     void drawMissile(Projectile q, int x, int y) {
         double speed = Math.max(1, Math.hypot(q.vx(), q.vy()));
         int tx = x - (int) Math.round(q.vx() / speed * 4),
@@ -146,8 +190,15 @@ final class ProjectileLook {
         emissive.glow(tx, ty, 3, Pal.RUST_5, BRIGHT_GLOW_INTENSITY);
     }
 
+    /**
+     * Plasmakugel: helles Zentrum, pulsierender Halo und kurzer Schweif.
+     *
+     * @param q Geschoss mit Trefferradius in Welteinheiten und Tempo
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param view Uhr dieses Bildes
+     */
     void drawPlasma(Projectile q, int x, int y, FrameView view) {
-        // Plasmakugel: helles Zentrum, pulsierender Halo und kurzer Schweif
         int r = q.radius() > PLASMA_LARGE_RADIUS ? 3 : 2;
         int tx = x - (int) Math.round(q.vx() * PLASMA_TRAIL_SECONDS),
                 ty = y - (int) Math.round(q.vy() * PLASMA_TRAIL_SECONDS);
@@ -164,8 +215,15 @@ final class ProjectileLook {
                                 * Math.sin(view.time() * PLASMA_PULSE_RADIANS_PER_SECOND));
     }
 
+    /**
+     * Druckklinge: sichelförmiger Bogen, der mit dem Alter verblasst.
+     *
+     * @param q Geschoss mit Trefferradius in Welteinheiten und Alter in Sekunden
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param right fliegt nach rechts
+     */
     void drawBlade(Projectile q, int x, int y, boolean right) {
-        // Druckklinge: sichelförmiger Bogen, der mit dem Alter verblasst
         int dir = right ? 1 : -1;
         int h = Math.max(3, (int) Math.round(q.radius() * PIXELS_PER_UNIT * 1.4));
         double fade = Math.max(BLADE_MIN_FADE, 1 - q.age() * BLADE_FADE_PER_SECOND);
@@ -178,6 +236,14 @@ final class ProjectileLook {
         }
     }
 
+    /**
+     * Harpune der Figur oder eines Gegners mit gepunktetem Seil dahinter.
+     *
+     * @param q Geschoss; die Art wählt die Grafik
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param right fliegt nach rechts
+     */
     void drawHarpoon(Projectile q, int x, int y, boolean right) {
         var sprite = PropArt.small(q.kind() == Projectile.Kind.HARPOON ? "harpoon" : "eharpoon");
         frame.draw(sprite, x, y, !right);
@@ -186,6 +252,14 @@ final class ProjectileLook {
             frame.pixel(x - (right ? k : -k), y, Frame.alpha(Pal.STEEL_6, HARPOON_ROPE_ALPHA));
     }
 
+    /**
+     * Mine mit Blinklicht; scharf blinkt sie schneller und heller.
+     *
+     * @param q Mine
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param view Uhr dieses Bildes
+     */
     void drawMine(Projectile q, int x, int y, FrameView view) {
         var sprite = PropArt.small("mine");
         frame.draw(sprite, x, y, false);
@@ -197,12 +271,24 @@ final class ProjectileLook {
         if (on) emissive.glow(x, y - 2, q.armed() ? 6 : 3, Pal.RED_4, BRIGHT_GLOW_INTENSITY);
     }
 
+    /**
+     * Säuretropfen: grüne Kugel mit Glanzpunkt.
+     *
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     void drawAcid(int x, int y) {
         frame.disc(x, y, 2, Pal.GREEN_4);
         frame.pixel(x - 1, y - 1, Pal.GREEN_5);
         emissive.glow(x, y, 5, Pal.GREEN_4, SOFT_GLOW_INTENSITY);
     }
 
+    /**
+     * Eisgeschoss: Grafik mit kaltem Leuchten.
+     *
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     void drawCryo(int x, int y) {
         var sprite = PropArt.small("cryo");
         frame.draw(sprite, x, y, false);
