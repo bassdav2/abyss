@@ -11,7 +11,6 @@ import ch.zhaw.abyss.ui.gui.Gui;
  * hier liegt nur Darstellung und Auswahlzustand.
  */
 final class MenuScreens {
-    private final Navigator nav;
     private final TitleScreen titleScreen;
     private final HelpScreen helpScreen;
     private final SettingsScreen settingsScreen;
@@ -22,7 +21,6 @@ final class MenuScreens {
     private final LoadoutDraft draft = new LoadoutDraft();
 
     MenuScreens(Navigator nav) {
-        this.nav = nav;
         this.titleScreen = new TitleScreen(nav);
         this.helpScreen = new HelpScreen(nav);
         this.settingsScreen = new SettingsScreen(nav);
