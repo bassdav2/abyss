@@ -5,11 +5,14 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Wählt Art und Startplatz fest platzierter Gegner. Der Strom ist immer Parameter: die Wellen
- * ziehen aus dem Hauptstrom, die Alarmverstärkung aus dem Strom des Raumzustands.
+ * Wählt Art, Elite-Eigenschaft und Startplatz fest platzierter Gegner. Der Strom ist immer
+ * Parameter: die Wellen ziehen aus dem Hauptstrom, die Alarmverstärkung aus dem Strom des
+ * Raumzustands.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator},
- * {@link SectorProfile}. Zustandslos.
+ * <p>Nicht zuständig für Budget und Obergrenze einer Welle ({@link WaveGenerator}).
+ *
+ * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link WaveGenerator},
+ * {@link ConditionRules}, {@link SectorProfile}. Zustandslos.
  */
 final class EnemyPicker {
     /** Sektorindex, ab dem Kolosse Schweisser bringen. */
@@ -82,8 +85,12 @@ final class EnemyPicker {
      * Wählt eine Gegnerart. Bei Bedrohung Himmel aus den Fliegern; im Endgame mit wachsender Chance
      * aus der Besatzung einer zufälligen Sektion, bei der Tiefe des aktuellen Raums.
      *
+     * @param context Eckdaten des Raums
      * @param random Strom, aus dem gezogen wird: Hauptstrom für Wellen, Strom des Raumzustands für
-     *     den Alarm
+     *     den Alarm; ein Zug bei Himmel, sonst im Endgame ein Mischzug, gegebenenfalls ein Zug für
+     *     die Sektion und je ein Zug in der Auswahl
+     * @param threat Bedrohung des Raums
+     * @return gewählte Gegnerart
      */
     static EnemyKind pick(RoomContext context, Random random, Threat threat) {
         if (threat == Threat.SKY) {
@@ -101,12 +108,26 @@ final class EnemyPicker {
         return pick(context.sector(), context.depth(), random);
     }
 
-    /** Zieht eine Gegnerart aus der Auswahl der Sektion; genau ein Zug. */
+    /**
+     * Zieht eine Gegnerart aus der Auswahl der Sektion; genau ein Zug.
+     *
+     * @param sector Sektorindex; ausserhalb 0 bis 2 gilt das Kommandodeck
+     * @param depth Raumposition ab 0, auch im Endgame die des aktuellen Raums
+     * @param random Strom, aus dem gezogen wird
+     * @return gezogene Gegnerart
+     */
     private static EnemyKind pick(int sector, int depth, Random random) {
         return SectorProfile.of(sector).crew(depth).pick(random);
     }
 
-    /** Schwere Bodengegner für Kolosse, passend zur Sektion. */
+    /**
+     * Wählt einen schweren Bodengegner für die Bedrohung Kolosse, passend zur Sektion; im Endgame
+     * stehen alle offen. Genau ein Zug.
+     *
+     * @param context Eckdaten des Raums
+     * @param random Hauptstrom
+     * @return gewählte Gegnerart
+     */
     static EnemyKind heavy(RoomContext context, Random random) {
         var pool = new ArrayList<EnemyKind>(List.of(EnemyKind.SENTINEL));
         if (context.sector() >= WELDER_MIN_SECTOR || context.escalation() > 0)
@@ -121,6 +142,14 @@ final class EnemyPicker {
     /**
      * Platziert einen Gegner: ein Zug für die Lage, Flieger einen für die Höhe, Bodengegner ausser
      * Aal bei vorhandenen Stegen einen Zug für die Stegchance und bei Erfolg einen für den Steg.
+     *
+     * @param kind Art des Gegners
+     * @param affix Elite-Eigenschaft
+     * @param index Platz in der Welle ab 0; verschiebt die Lage um einen festen Anteil
+     * @param layout begehbare Geometrie des Raums
+     * @param random Strom, aus dem gezogen wird: Hauptstrom für Wellen, Strom des Raumzustands für
+     *     den Alarm
+     * @return Startposition des Gegners
      */
     static RoomPlan.Spawn place(
             EnemyKind kind, Affix affix, int index, RoomLayout layout, Random random) {
@@ -157,8 +186,13 @@ final class EnemyPicker {
      * Wählt die Art des nächsten Gegners; zu teure Gegner werden ohne weiteren Zug durch Drohne
      * oder Krabbler ersetzt, ausser beim ersten Gegner und bei Kolossen.
      *
+     * @param context Eckdaten des Raums
+     * @param random Hauptstrom; Züge wie {@link #heavy} oder {@link #pick(RoomContext, Random,
+     *     Threat)}
+     * @param threat Bedrohung des Raums
      * @param budget Restbudget der Welle in Bedrohungspunkten
      * @param placed bereits platzierte Gegner der Welle
+     * @return Art des nächsten Gegners
      */
     static EnemyKind chooseKind(
             RoomContext context, Random random, Threat threat, double budget, int placed) {
@@ -174,7 +208,10 @@ final class EnemyPicker {
      * Macht im Endgame einen gewöhnlichen Gegner mit wachsender Chance zum Champion; der Zug fällt
      * nur ohne festen Champion und nur bei Eskalation.
      *
+     * @param context Eckdaten des Raums
      * @param champion {@code true} für einen festen Champion (Kolosse, Elitegegner)
+     * @param random Hauptstrom; höchstens ein Zug
+     * @return {@code true}, wenn der Gegner ein Champion ist
      */
     static boolean rollChampion(RoomContext context, boolean champion, Random random) {
         if (!champion
@@ -186,7 +223,13 @@ final class EnemyPicker {
         return champion;
     }
 
-    /** Zieht die Elite-Eigenschaft nur für Champions; sonst kein Zug. */
+    /**
+     * Zieht die Elite-Eigenschaft nur für Champions; sonst kein Zug.
+     *
+     * @param champion {@code true} für einen Champion
+     * @param random Hauptstrom
+     * @return Elite-Eigenschaft, {@link Affix#NONE} für gewöhnliche Gegner
+     */
     static Affix rollAffix(boolean champion, Random random) {
         return champion
                 ? Affix.values()[1 + random.nextInt(Affix.values().length - 1)]
