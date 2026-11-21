@@ -13,6 +13,9 @@ import java.util.List;
  * @param drawing Zeichnung der Grafik
  */
 record Symbol(String name, Drawing drawing) {
+    /** Zahl der Tempostreifen des Sprintsymbols. */
+    private static final int DASH_STREAK_COUNT = 3;
+
     private static final List<Symbol> ALL =
             List.of(
                     new Symbol("scrap", Symbol::scrap),
@@ -71,7 +74,7 @@ record Symbol(String name, Drawing drawing) {
     }
 
     private static void dash(Painter p) {
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < DASH_STREAK_COUNT; i++)
             p.thick(2 + i * 2, 5 + i * 3, 10 + i, 5 + i * 3, 1.5, Pal.STEEL_6);
         p.poly(new double[] {10, 15, 10}, new double[] {3, 8, 13}, Pal.TEAL_4);
     }
