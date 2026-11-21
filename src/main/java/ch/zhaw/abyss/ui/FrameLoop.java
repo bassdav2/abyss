@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.ui.GameWindow.Screen;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
@@ -34,49 +35,69 @@ final class FrameLoop {
         double dt = clock.frameSeconds(now);
         var settings = service.profile().settings();
         if (window.screen() == Screen.PLAY && session.run() != null && session.intro().playing()) {
-            session.intro().advance(dt);
-            renderer.update(dt, null, settings);
-            renderer.renderIntro(session.intro().seconds(), settings);
-            if (session.intro().seconds() > 9) window.skipIntro();
+            playIntro(dt, settings);
         } else if (window.screen() == Screen.PLAY && session.run() != null) {
-            clock.accumulate(dt, renderer.timeScale());
-            while (clock.stepDue()) {
-                service.step(
-                        SimulationClock.STEP,
-                        input.frame(renderer.screenX(session.run().player().x())));
-                clock.consumeStep();
-            }
-            for (var event : session.run().drainEvents()) {
-                renderer.event(event, session.run(), settings);
-                window.audioEvent(event);
-            }
-            clock.holdHitStop(renderer.takeHitStop());
-            session.update(dt);
-            renderer.update(dt, session.run(), settings);
-            renderer.render(session.run(), settings, true);
+            simulate(dt, settings);
         } else if (session.run() != null && window.inGameScreen()) {
-            if (window.screen() == Screen.OUTCOME && session.ending().playing()) {
-                session.ending().advance(dt);
-                renderer.update(dt, null, settings);
-                renderer.renderEnding(session.ending().seconds(), settings);
-                if (session.ending().seconds() > 10) session.finishEnding();
-            } else if (window.screen() == Screen.MAP) {
-                renderer.update(dt, null, settings);
-                renderer.renderMap(session.run());
-                window.drawScreen(dt);
-            } else {
-                renderer.update(dt, session.run(), settings);
-                renderer.render(session.run(), settings, false);
-                renderer.dim(window.screen() == Screen.OUTCOME ? .78 : .6);
-                window.drawScreen(dt);
-            }
+            drawOverPausedRun(dt, settings);
         } else {
-            clock.resetAccumulator();
+            drawOverTitle(dt, settings);
+        }
+        present(settings);
+    }
+
+    private void playIntro(double dt, Settings settings) {
+        session.intro().advance(dt);
+        renderer.update(dt, null, settings);
+        renderer.renderIntro(session.intro().seconds(), settings);
+        if (session.intro().seconds() > 9) window.skipIntro();
+    }
+
+    private void simulate(double dt, Settings settings) {
+        clock.accumulate(dt, renderer.timeScale());
+        while (clock.stepDue()) {
+            service.step(
+                    SimulationClock.STEP,
+                    input.frame(renderer.screenX(session.run().player().x())));
+            clock.consumeStep();
+        }
+        for (var event : session.run().drainEvents()) {
+            renderer.event(event, session.run(), settings);
+            window.audioEvent(event);
+        }
+        clock.holdHitStop(renderer.takeHitStop());
+        session.update(dt);
+        renderer.update(dt, session.run(), settings);
+        renderer.render(session.run(), settings, true);
+    }
+
+    private void drawOverPausedRun(double dt, Settings settings) {
+        if (window.screen() == Screen.OUTCOME && session.ending().playing()) {
+            session.ending().advance(dt);
             renderer.update(dt, null, settings);
-            renderer.renderTitle(settings, window.screen() == Screen.TITLE);
-            if (window.screen() != Screen.TITLE) renderer.dim(.62);
+            renderer.renderEnding(session.ending().seconds(), settings);
+            if (session.ending().seconds() > 10) session.finishEnding();
+        } else if (window.screen() == Screen.MAP) {
+            renderer.update(dt, null, settings);
+            renderer.renderMap(session.run());
+            window.drawScreen(dt);
+        } else {
+            renderer.update(dt, session.run(), settings);
+            renderer.render(session.run(), settings, false);
+            renderer.dim(window.screen() == Screen.OUTCOME ? .78 : .6);
             window.drawScreen(dt);
         }
+    }
+
+    private void drawOverTitle(double dt, Settings settings) {
+        clock.resetAccumulator();
+        renderer.update(dt, null, settings);
+        renderer.renderTitle(settings, window.screen() == Screen.TITLE);
+        if (window.screen() != Screen.TITLE) renderer.dim(.62);
+        window.drawScreen(dt);
+    }
+
+    private void present(Settings settings) {
         window.audioContext(
                 session.run(),
                 !window.inGameScreen() && window.screen() != Screen.PLAY,
