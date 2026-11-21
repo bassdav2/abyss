@@ -18,6 +18,18 @@ public final class IconArt {
     /** Kantenlänge eines Symbols. */
     public static final int SIZE = 16;
 
+    /** Rahmenfarbe der Standard-Upgrades: kühles Grau. */
+    private static final int COMMON_FRAME = 0xFF9DB3BF;
+
+    /** Rahmenfarbe der seltenen Upgrades: Himmelblau. */
+    private static final int RARE_FRAME = 0xFF5FD4FF;
+
+    /** Rahmenfarbe der legendären Upgrades: Gold. */
+    private static final int LEGENDARY_FRAME = 0xFFFFC24A;
+
+    /** Rahmenfarbe der verfluchten Upgrades: Violett. */
+    private static final int CURSED_FRAME = 0xFFC063FF;
+
     private static final SpriteSpec SPEC = new SpriteSpec(SIZE, SIZE, SIZE / 2, SIZE / 2);
 
     private static final SpriteCache<Item> ITEMS = new SpriteCache<>(new EnumMap<>(Item.class));
@@ -78,10 +90,10 @@ public final class IconArt {
      */
     public static int rarityColor(Rarity rarity) {
         return switch (rarity) {
-            case COMMON -> 0xFF9DB3BF;
-            case RARE -> 0xFF5FD4FF;
-            case LEGENDARY -> 0xFFFFC24A;
-            case CURSED -> 0xFFC063FF;
+            case COMMON -> COMMON_FRAME;
+            case RARE -> RARE_FRAME;
+            case LEGENDARY -> LEGENDARY_FRAME;
+            case CURSED -> CURSED_FRAME;
             case MYTHIC -> Pal.MYTHIC;
         };
     }
