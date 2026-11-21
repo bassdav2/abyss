@@ -15,7 +15,81 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class MachineFeedback {
+    /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
     private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+
+    /** Farbe des Dampfstosses einer Lüftung. */
+    private static final int VENT_STEAM_COLOR = 0xFFE0F0F8;
+
+    /** Trauma (0 bis 1) eines starken Lüftungsstosses vor dem Wackelfaktor der Einstellungen. */
+    private static final double VENT_SHAKE_TRAUMA = .25;
+
+    /** Farbe der Laserfunken. */
+    private static final int LASER_SPARK_COLOR = 0xFFFF6080;
+
+    /** Farbe des Laserblitzes. */
+    private static final int LASER_FLASH_COLOR = 0xFFFF4070;
+
+    /** Weiss des Dampfs aus Ventil, gekühltem Kern und Dampfschalter; auch Farbe der Meldung. */
+    private static final int STEAM_WHITE = 0xFFE8F4F8;
+
+    /** Waagrechte Lage der ersten Dampfwolke des Ventils in Pixeln. */
+    private static final int STEAM_VALVE_FIRST_X_PX = 20;
+
+    /** Abstand der Dampfwolken des Ventils in Pixeln. */
+    private static final int STEAM_VALVE_SPACING_PX = 22;
+
+    /** Trauma (0 bis 1) des Dampfventils vor dem Wackelfaktor der Einstellungen. */
+    private static final double STEAM_VALVE_SHAKE_TRAUMA = .4;
+
+    /** Trauma (0 bis 1) der Warnung vor Schlagseite vor dem Wackelfaktor der Einstellungen. */
+    private static final double LIST_WARNING_SHAKE_TRAUMA = .15;
+
+    /** Trauma (0 bis 1) der Schlagseite vor dem Wackelfaktor der Einstellungen. */
+    private static final double LIST_SHAKE_TRAUMA = .7;
+
+    /** Staubstösse bei Schlagseite; je Stoss ein Zufallszug für die Lage. */
+    private static final int LIST_DUST_COUNT = 14;
+
+    /** Höhe in Pixeln unter der Bildoberkante, aus der bei Schlagseite der Staub rieselt. */
+    private static final int LIST_DUST_Y_PX = 24;
+
+    /** Anzeigedauer des Banners «LECK ABGEDICHTET» in Sekunden. */
+    private static final double SEALED_BANNER_SECONDS = 2.2;
+
+    /** Anzeigedauer des Banners «KERNSCHMELZE» in Sekunden. */
+    private static final double MELTDOWN_BANNER_SECONDS = 3.4;
+
+    /** Mindeststärke des roten Bildblitzes bei der Kernschmelze (0 bis 1). */
+    private static final double MELTDOWN_FLASH_SHARE = .3;
+
+    /** Anzeigedauer des Banners «KERN GEKÜHLT» in Sekunden. */
+    private static final double VENTED_BANNER_SECONDS = 2.4;
+
+    /** Anzeigedauer des Banners «DAS LICHT RAST» in Sekunden. */
+    private static final int FURY_BANNER_SECONDS = 3;
+
+    /** Stärke des weissen Bildblitzes, wenn die Kaiserin rast (0 bis 1). */
+    private static final double FURY_FLASH_SHARE = .6;
+
+    /** Sektion im Betrag eines Notschalters, der einen Torpedo abfeuert. */
+    private static final int TORPEDO_SECTOR = 0;
+
+    /** Sektion im Betrag eines Notschalters, der Dampf ablässt; auch der Notschalter am Reaktor. */
+    private static final int STEAM_SECTOR = 1;
+
+    /** Sektion im Betrag eines Notschalters, der die Kältekammer flutet. */
+    private static final int CRYO_SECTOR = 2;
+
+    /** Sektion im Betrag eines Notschalters, der das Sicherheitsnetz überlastet. */
+    private static final int OVERLOAD_SECTOR = 3;
+
+    /** Mindeststärke des Bildblitzes beim Notschalter (0 bis 1). */
+    private static final double CONSOLE_FLASH_SHARE = .15;
+
+    /** Länge des Präfixes «TRIAL:» vor dem Namen der bestandenen Prüfung. */
+    private static final int TRIAL_PREFIX_LENGTH = 6;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -81,24 +155,24 @@ final class MachineFeedback {
     private void vent(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.STEAM, x, y - 2, 14, 90, -Math.PI / 2, .8, 0xFFE0F0F8);
+        fx.burst(Effects.Kind.STEAM, x, y - 2, 14, 90, -Math.PI / 2, .8, VENT_STEAM_COLOR);
         fx.ring(x, y - 2, 3, 22, .35, Pal.TEAL_6);
-        if (e.amount() > 0) camera.shake(.25 * context.shake());
+        if (e.amount() > 0) camera.shake(VENT_SHAKE_TRAUMA * context.shake());
     }
 
     private void laser(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, 0xFFFF6080);
-        fx.flash(x, y, 18, 0xFFFF4070, .8, .12);
+        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, LASER_SPARK_COLOR);
+        fx.flash(x, y, 18, LASER_FLASH_COLOR, .8, .12);
     }
 
     private void steamValve(EventContext context) {
         GameEvent e = context.event();
         double y = context.y();
-        for (double sx = 20; sx < e.amount() * PX; sx += 22)
-            fx.burst(Effects.Kind.STEAM, sx, y - 2, 3, 120, -Math.PI / 2, .6, 0xFFE8F4F8);
-        camera.shake(.4 * context.shake());
-        hud.toast("DAMPFVENTIL GEÖFFNET", 0xFFE8F4F8);
+        for (double sx = STEAM_VALVE_FIRST_X_PX; sx < e.amount() * PX; sx += STEAM_VALVE_SPACING_PX)
+            fx.burst(Effects.Kind.STEAM, sx, y - 2, 3, 120, -Math.PI / 2, .6, STEAM_WHITE);
+        camera.shake(STEAM_VALVE_SHAKE_TRAUMA * context.shake());
+        hud.toast("DAMPFVENTIL GEÖFFNET", STEAM_WHITE);
     }
 
     private void smugglerGone(EventContext context) {
@@ -117,17 +191,17 @@ final class MachineFeedback {
 
     private void listWarning(EventContext context) {
         hud.toast("SCHLAGSEITE · FESTHALTEN!", Pal.RUST_6);
-        camera.shake(.15 * context.shake());
+        camera.shake(LIST_WARNING_SHAKE_TRAUMA * context.shake());
     }
 
     private void listing(EventContext context) {
         var r = context.random();
-        camera.shake(.7 * context.shake());
-        for (int k = 0; k < 14; k++)
+        camera.shake(LIST_SHAKE_TRAUMA * context.shake());
+        for (int k = 0; k < LIST_DUST_COUNT; k++)
             fx.burst(
                     Effects.Kind.DUST,
                     camera.left() + r.nextInt(WorldRenderer.W),
-                    24,
+                    LIST_DUST_Y_PX,
                     1,
                     40,
                     Math.PI / 2,
@@ -143,7 +217,7 @@ final class MachineFeedback {
     }
 
     private void leakSealed(EventContext context) {
-        hud.banner("LECK ABGEDICHTET", "Die Pumpen laufen", Pal.TEAL_5, 2.2);
+        hud.banner("LECK ABGEDICHTET", "Die Pumpen laufen", Pal.TEAL_5, SEALED_BANNER_SECONDS);
     }
 
     private void meltdown(EventContext context) {
@@ -151,15 +225,19 @@ final class MachineFeedback {
                 "KERNSCHMELZE",
                 "Notschalter kühlt den Kern · sonst im letzten Moment ausweichen",
                 Pal.RED_4,
-                3.4);
-        feel.flash = Math.max(feel.flash, .3);
+                MELTDOWN_BANNER_SECONDS);
+        feel.flash = Math.max(feel.flash, MELTDOWN_FLASH_SHARE);
         feel.flashColor = Pal.RED_3;
     }
 
     private void coreVented(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.STEAM, x, y, 30, 140, -Math.PI / 2, 3, 0xFFE8F4F8);
-        hud.banner("KERN GEKÜHLT", "Der Kern liegt frei · jetzt angreifen", Pal.TEAL_5, 2.4);
+        fx.burst(Effects.Kind.STEAM, x, y, 30, 140, -Math.PI / 2, 3, STEAM_WHITE);
+        hud.banner(
+                "KERN GEKÜHLT",
+                "Der Kern liegt frei · jetzt angreifen",
+                Pal.TEAL_5,
+                VENTED_BANNER_SECONDS);
     }
 
     private void ink(EventContext context) {
@@ -171,8 +249,12 @@ final class MachineFeedback {
     }
 
     private void fury(EventContext context) {
-        hud.banner("DAS LICHT RAST", "Die Kaiserin verliert die Geduld", Pal.MYTHIC, 3);
-        feel.flash = .6;
+        hud.banner(
+                "DAS LICHT RAST",
+                "Die Kaiserin verliert die Geduld",
+                Pal.MYTHIC,
+                FURY_BANNER_SECONDS);
+        feel.flash = FURY_FLASH_SHARE;
         feel.flashColor = Pal.WHITE;
     }
 
@@ -181,18 +263,18 @@ final class MachineFeedback {
         double x = context.x(), y = context.y();
         int color =
                 switch ((int) e.amount()) {
-                    case 0 -> Pal.RUST_6;
-                    case 1 -> 0xFFE8F4F8;
-                    case 2 -> Pal.TEAL_5;
+                    case TORPEDO_SECTOR -> Pal.RUST_6;
+                    case STEAM_SECTOR -> STEAM_WHITE;
+                    case CRYO_SECTOR -> Pal.TEAL_5;
                     default -> Pal.RED_4;
                 };
         fx.ring(x, y - 12, 4, 40, .5, color);
-        feel.flash = Math.max(feel.flash, .15);
+        feel.flash = Math.max(feel.flash, CONSOLE_FLASH_SHARE);
         feel.flashColor = color;
         switch ((int) e.amount()) {
-            case 0 -> hud.toast("TORPEDO ABGEFEUERT", color);
-            case 2 -> hud.toast("KÄLTEKAMMER GEFLUTET", color);
-            case 3 -> hud.toast("SICHERHEITSNETZ ÜBERLASTET", color);
+            case TORPEDO_SECTOR -> hud.toast("TORPEDO ABGEFEUERT", color);
+            case CRYO_SECTOR -> hud.toast("KÄLTEKAMMER GEFLUTET", color);
+            case OVERLOAD_SECTOR -> hud.toast("SICHERHEITSNETZ ÜBERLASTET", color);
             default -> {}
         }
     }
@@ -201,7 +283,9 @@ final class MachineFeedback {
         GameEvent e = context.event();
         if (e.text().startsWith("TRIAL:"))
             hud.toast(
-                    "PRÜFUNG BESTANDEN · " + e.text().substring(6).toUpperCase() + " · +1 KERN",
+                    "PRÜFUNG BESTANDEN · "
+                            + e.text().substring(TRIAL_PREFIX_LENGTH).toUpperCase()
+                            + " · +1 KERN",
                     Pal.TEAL_5);
     }
 }
