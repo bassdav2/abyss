@@ -6,12 +6,23 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 
 /**
- * Zeichnet die Raumtechnik: Förderbänder, Dampfdüsen, Turbinenwind, Hydraulikpressen, Lasergitter
- * und Notschalter. Liest nur den Zustand der {@link Fixture}s.
+ * Reicht das Zeichnen der Raumtechnik (Förderbänder, Dampfdüsen, Turbinen, Hydraulikpressen,
+ * Lasergitter und Notschalter) an das Register der Anlagenzeichner weiter. Liest nur den Zustand
+ * der {@link Fixture}s.
+ *
+ * <p>Übergang: reine Weiterleitung an {@link FixturePainters}, solange {@link WorldRenderer} diese
+ * Klasse benutzt.
  */
 final class MachinePainter {
     private final FixturePainters fixtures;
 
+    /**
+     * Baut das Register der Anlagenzeichner samt seinem Partikelstrom (eine {@code Random(7)} je
+     * Renderer).
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     MachinePainter(Frame frame, Frame emissive) {
         this.fixtures = new FixturePainters(frame, emissive);
     }
