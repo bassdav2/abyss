@@ -98,6 +98,11 @@ final class CareerScreen {
     private final SkillTreePage treePage;
     private final MasteryPage masteryPage;
 
+    /**
+     * Erzeugt den Bildschirm Talente mit den Seiten Skill-Baum und Waffenmeisterschaft.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     CareerScreen(Navigator nav) {
         this.nav = nav;
         this.treePage = new SkillTreePage(nav);
@@ -105,15 +110,22 @@ final class CareerScreen {
     }
 
     /**
-     * Öffnet die Laufbahn, auf Wunsch direkt im Baum der zuletzt getauchten Klasse.
+     * Öffnet die Talente, auf Wunsch direkt im Baum der zuletzt getauchten Klasse, und hebt die
+     * Wahl eines Knotens auf.
      *
-     * @param tab Reiter: Bäume in Aufzählungsreihenfolge, danach die Waffenmeisterschaft
+     * @param tab Reiter: Bäume in Aufzählungsreihenfolge, danach die Waffenmeisterschaft; wird auf
+     *     die vorhandenen Reiter begrenzt
      */
     void open(int tab) {
         careerTab = Math.max(0, Math.min(SkillTree.values().length, tab));
         treePage.clearSelection();
     }
 
+    /**
+     * Zeichnet die Talente mit Reitern, Rangleiste und der Seite des gewählten Reiters.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var service = nav.service();
         var profile = service.profile();
