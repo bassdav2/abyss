@@ -9,17 +9,49 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link CaptainBrain}.
  */
 final class CaptainRhythm implements BossAttack {
+    /**
+     * Zeichen eines tiefen Schlags in den Taktfolgen; jedes andere Zeichen ist ein hoher
+     * ({@value}).
+     */
+    private static final char LOW_BEAT = 't';
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .6;
+
+    /** Vorwarnzeit der ersten Lanze in Sekunden ({@value}). */
+    private static final double FIRST_BEAT_WARNING_SECONDS = .9;
+
+    /** Abstand der Lanzen zur Wand, von der sie starten, in Welteinheiten ({@value}). */
+    private static final int WALL_MARGIN = 30;
+
+    /** Tempo der Lanzen in Welteinheiten je Sekunde ({@value}). */
+    private static final int LANCE_SPEED = 1350;
+
+    /** Schaden einer Lanze vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int LANCE_DAMAGE = 11;
+
+    /** Abstand zwischen zwei Schlägen in der ersten Phase in Sekunden ({@value}). */
+    private static final double BEAT_SPACING_SECONDS = .62;
+
+    /** Sekunden, um die der Abstand der Schläge mit jeder Phase schrumpft ({@value}). */
+    private static final double BEAT_SPACING_CUT_SECONDS_PER_PHASE = .06;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 2.4;
+
     /** Rhythmus des Taktfeuers: t = tief (springen), h = hoch (unten bleiben). */
     private static final String[] BEATS_BY_PHASE = {"thththt", "tthththt", "thhttththt"};
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .6;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .9 + BEATS_BY_PHASE[Math.min(enemy.phase, 2)].length() * beatSpacing(enemy);
+        return FIRST_BEAT_WARNING_SECONDS
+                + BEATS_BY_PHASE[Math.min(enemy.phase, BossBrain.FINAL_PHASE)].length()
+                        * beatSpacing(enemy);
     }
 
     @Override
@@ -29,7 +61,7 @@ final class CaptainRhythm implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 2.4;
+        return RECOVER_SECONDS;
     }
 
     /** Taktfeuer: Lanzen von wechselnden Wänden im Takt, tief zum Springen, hoch zum Bleiben. */
@@ -39,20 +71,20 @@ final class CaptainRhythm implements BossAttack {
         double spacing = beatSpacing(enemy);
         for (int i = 0; i < beats.length(); i++) {
             boolean left = i % 2 == 0;
-            double y = beats.charAt(i) == 't' ? CaptainBrain.LOW : CaptainBrain.HIGH;
+            double y = beats.charAt(i) == LOW_BEAT ? CaptainBrain.LOW : CaptainBrain.HIGH;
             run.lance(
                     CaptainBrain.steelLance(
                             run,
-                            left ? 30 : width - 30,
+                            left ? WALL_MARGIN : width - WALL_MARGIN,
                             y,
-                            left ? 0 : Math.PI,
-                            1350,
-                            11,
-                            .9 + i * spacing));
+                            left ? CaptainBrain.LANCE_RIGHTWARD_RADIANS : Math.PI,
+                            LANCE_SPEED,
+                            LANCE_DAMAGE,
+                            FIRST_BEAT_WARNING_SECONDS + i * spacing));
         }
     }
 
     private static double beatSpacing(Enemy enemy) {
-        return .62 - .06 * enemy.phase;
+        return BEAT_SPACING_SECONDS - BEAT_SPACING_CUT_SECONDS_PER_PHASE * enemy.phase;
     }
 }
