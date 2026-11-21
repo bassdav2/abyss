@@ -9,28 +9,43 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
  */
 final class WardenSummon implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .7;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .3;
+
+    /** Anzahl lebender Begleiter, ab der er keine weiteren ruft ({@value}). */
+    private static final int MINION_LIMIT_COUNT = 3;
+
+    /** Abstand der zwei Ankunftsorte zur jeweiligen Wand in Welteinheiten ({@value}). */
+    private static final int ARRIVAL_WALL_DISTANCE = 120;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .9;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .7;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .3;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        if (Brain.minions(enemy, run) < 3) {
+        if (Brain.minions(enemy, run) < MINION_LIMIT_COUNT) {
             var kind = run.cycle() > 0 ? EnemyKind.FUSE : EnemyKind.SCUTTLER;
-            run.summon(kind, 120, GameRun.FLOOR, enemy);
-            run.summon(kind, run.layout().width() - 120, GameRun.FLOOR, enemy);
+            run.summon(kind, ARRIVAL_WALL_DISTANCE, GameRun.FLOOR, enemy);
+            run.summon(kind, run.layout().width() - ARRIVAL_WALL_DISTANCE, GameRun.FLOOR, enemy);
             if (run.cycle() > 0) run.summon(EnemyKind.CRAB, enemy.x, GameRun.FLOOR, enemy);
         }
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .9;
+        return RECOVER_SECONDS;
     }
 }
