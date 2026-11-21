@@ -83,6 +83,7 @@ public final class Gui {
     private final GuiSurfaces surfaces;
     private final PixelCursor pixelCursor;
     private final Controls controls;
+    private final ValueControls valueControls;
 
     /**
      * @param font Pixelschrift
@@ -93,6 +94,7 @@ public final class Gui {
         surfaces = new GuiSurfaces(this, guiText);
         pixelCursor = new PixelCursor(this);
         controls = new Controls(this, input, focusMap);
+        valueControls = new ValueControls(this, input, focusMap, controls);
     }
 
     /**
@@ -467,7 +469,7 @@ public final class Gui {
      * @return -1, 0 oder 1
      */
     public int stepper(String id, int x, int y, int w, int h) {
-        return controls.stepper(id, x, y, w, h);
+        return valueControls.stepper(id, x, y, w, h);
     }
 
     /**
@@ -481,7 +483,7 @@ public final class Gui {
      * @return neuer Wert
      */
     public double slider(String id, int x, int y, int w, double value) {
-        return controls.slider(id, x, y, w, value);
+        return valueControls.slider(id, x, y, w, value);
     }
 
     /**
@@ -511,6 +513,6 @@ public final class Gui {
      * @return neuer Inhalt
      */
     public String field(String id, int x, int y, int w, String value, String placeholder) {
-        return controls.field(id, x, y, w, value, placeholder);
+        return valueControls.field(id, x, y, w, value, placeholder);
     }
 }
