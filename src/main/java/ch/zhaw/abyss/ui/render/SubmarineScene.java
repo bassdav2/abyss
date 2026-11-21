@@ -59,7 +59,7 @@ public final class SubmarineScene {
         }
         int bob = calm ? 0 : (int) Math.round(Math.sin(time * .6) * 2);
         lights.ambient(0xFF7896B4, .92);
-        hull.draw(24, 150 + bob, 432, 64, time, -1, -1, calm);
+        hull.draw(new SubmarineHull.Placement(24, 150 + bob, 432, 64), time, -1, -1, calm);
         lights.point(440, 150 + bob, 120, 0xFFBFE8FF, .6);
         lights.cone(456, 150 + bob, 0, .3, 260, 0xFFBFE8FF, .8);
         lights.apply(frame, emissive, 0);
@@ -94,7 +94,7 @@ public final class SubmarineScene {
         ocean.draw(frame, emissive, calm ? 0 : t * 10, 0, calm);
         lights.ambient(0xFF6A7A8A, .6);
         int boatX = (int) Math.round(-150 + t * 24);
-        hull.draw(boatX, 158, 280, 42, t, -1, -1, calm);
+        hull.draw(new SubmarineHull.Placement(boatX, 158, 280, 42), t, -1, -1, calm);
         lights.cone(boatX + 274, 160, 0, .28, 230, 0xFFBFE8FF, .8);
         lights.apply(frame, emissive, 0);
         post.bloom(frame, emissive, .8);
@@ -181,7 +181,7 @@ public final class SubmarineScene {
         }
         int subX = (int) Math.round(30 + ease * 60), subY = (int) Math.round(236 - ease * 124);
         lights.ambient(0xFFC0DCF0, .9 + .15 * ease);
-        hull.draw(subX, subY, 330, 50, t, -1, -1, calm);
+        hull.draw(new SubmarineHull.Placement(subX, subY, 330, 50), t, -1, -1, calm);
         for (int x = 0; x < frame.width(); x++) {
             int wy = surface + (int) Math.round(Math.sin(x * .09 + t * 2.2) * 1.5);
             frame.fill(x, wy, 1, 2, 0xFFE8F8FF);
@@ -231,7 +231,12 @@ public final class SubmarineScene {
         emissive.clear(0);
         ocean.draw(frame, emissive, time * 4, 3, true);
         lights.ambient(0xFF7896B4, .9);
-        hull.draw(20, 138, 440, 76, time, current, bossDepths ? 1 : 0, false);
+        hull.draw(
+                new SubmarineHull.Placement(20, 138, 440, 76),
+                time,
+                current,
+                bossDepths ? 1 : 0,
+                false);
         lights.apply(frame, emissive, 0);
         post.bloom(frame, emissive, .8);
         post.vignette(frame, .5, Pal.INK);

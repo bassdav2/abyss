@@ -30,6 +30,16 @@ final class SubmarineHull {
     private final LightMap lights;
     private final PixelFont font;
 
+    /**
+     * Lage und Grösse des Rumpfs im Bild.
+     *
+     * @param x linke Kante in Pixeln
+     * @param cy vertikale Mitte in Pixeln
+     * @param w Länge in Pixeln
+     * @param h Höhe in Pixeln
+     */
+    record Placement(int x, int cy, int w, int h) {}
+
     SubmarineHull(Frame frame, Frame emissive, LightMap lights, PixelFont font) {
         this.frame = frame;
         this.emissive = emissive;
@@ -40,18 +50,30 @@ final class SubmarineHull {
     /**
      * Zeichnet den Rumpf mit 24 Räumen.
      *
-     * @param x linke Kante
-     * @param cy vertikale Mitte
-     * @param w Länge
-     * @param h Höhe
+     * @param placement Lage und Grösse des Rumpfs
      * @param time Zeit
      * @param current markierte Raumtiefe oder -1
      * @param marks 1 markiert Bosse
      * @param calm ruhige Darstellung
      */
-    void draw(int x, int cy, int w, int h, double time, int current, int marks, boolean calm) {
+    void draw(Placement placement, double time, int current, int marks, boolean calm) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         int top = cy - h / 2, bottom = cy + h / 2;
         int stern = 70, bow = 44;
+        drawPropeller(x, cy, time, calm);
+        drawTailFins(placement, stern, bow);
+        drawHullBody(placement, stern, bow);
+        drawSeams(placement, stern, bow);
+        drawRust(placement, stern, bow);
+        drawTower(x, w, top, time, calm);
+        drawRudderAndName(placement, bow);
+        drawRoomWindows(placement, time, current, marks, calm);
+        // Scheinwerfer am Bug
+        emissive.glow(x + w - 12, cy, 5, Pal.WHITE, 1);
+        drawBubbles(x, cy, time, calm);
+    }
+
+    private void drawPropeller(int x, int cy, double time, boolean calm) {
         // Propeller mit Welle
         double spin = calm ? 0 : time * 8;
         frame.fill(x - 12, cy - 1, 14, 3, 0xFF1A2028);
@@ -63,6 +85,10 @@ final class SubmarineHull {
             frame.fill(x - 11, cy, 4, Math.max(0, len), shade);
         }
         frame.fill(x - 13, cy - 2, 3, 5, 0xFF8A7A58);
+    }
+
+    private void drawTailFins(Placement placement, int stern, int bow) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Leitwerk am Heck: Ruder oben und unten, Tiefenruder seitlich
         for (int i = 0; i < 22; i++) {
             int fin = Math.max(0, 22 - (int) Math.round(i * 1.15));
@@ -74,6 +100,10 @@ final class SubmarineHull {
             for (int yy = cy + r - 2; yy <= lower; yy++)
                 frame.pixel(fx, yy, yy == lower ? 0xFF2E5A74 : HULL_RAMP[2]);
         }
+    }
+
+    private void drawHullBody(Placement placement, int stern, int bow) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Rumpf: zylindrisch schattiert mit Bayer-Raster
         for (int xx = x; xx < x + w; xx++) {
             int r = radius(xx - x, w, h, stern, bow);
@@ -93,6 +123,10 @@ final class SubmarineHull {
             if (r > h / 2 - 3) frame.pixel(xx, cy - r, 0xFF9AB2C6);
             frame.pixel(xx, cy + r, 0xFF2E5A74);
         }
+    }
+
+    private void drawSeams(Placement placement, int stern, int bow) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Plattennähte, Nieten, Ballastschlitze
         for (int xx = x + stern - 8; xx < x + w - bow; xx += 22) {
             int r = radius(xx - x, w, h, stern, bow);
@@ -107,6 +141,10 @@ final class SubmarineHull {
             frame.pixel(xx, cy + h / 2 - h / 5, 0x60000000);
             if ((xx - x) % 7 < 3) frame.pixel(xx, cy + h / 2 - h / 8, 0xFF0A0E14);
         }
+    }
+
+    private void drawRust(Placement placement, int stern, int bow) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w();
         // Rostspuren unter den Nähten
         for (int k = 0; k < 18; k++) {
             int rx = x + stern + (k * 97 + 31) % (w - stern - bow);
@@ -115,6 +153,9 @@ final class SubmarineHull {
             for (int j = 0; j < len; j++)
                 frame.pixel(rx, sy + j, Frame.alpha(0xFF7A4020, .55 * (1 - j / (double) len)));
         }
+    }
+
+    private void drawTower(int x, int w, int top, double time, boolean calm) {
         // Turm mit Tiefenrudern, Periskop und Antenne
         int towerX = x + (int) (w * .64), towerW = 52, towerH = 26;
         for (int row = 0; row < towerH; row++) {
@@ -144,10 +185,19 @@ final class SubmarineHull {
             frame.fill(wx, wy, 3, 2, Pal.RUST_6);
             emissive.addRect(wx, wy, 3, 2, Pal.RUST_6, .9);
         }
+    }
+
+    private void drawRudderAndName(Placement placement, int bow) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Bugruder und Kennung
         frame.fill(x + w - bow - 24, cy + 4, 20, 3, Pal.OUTLINE);
         frame.fill(x + w - bow - 23, cy + 4, 18, 1, HULL_RAMP[4]);
         font.draw(frame, "U-24", x + w - bow - 34, cy + h / 2 - 17, 0x90C8D4DC, 1);
+    }
+
+    private void drawRoomWindows(
+            Placement placement, double time, int current, int marks, boolean calm) {
+        int x = placement.x(), cy = placement.cy(), w = placement.w();
         // Räume als Fensterreihe
         int rooms = RoomGenerator.ROOM_COUNT;
         int roomW = (w - 110) / rooms;
@@ -161,38 +211,51 @@ final class SubmarineHull {
             boolean passed = current >= 0 && i < current;
             boolean here = i == current;
             int fill = passed ? Pal.mix(light, 0xFF000000, .5) : light;
-            frame.rect(rx, ry - 1, roomW, 20, Pal.OUTLINE);
-            frame.fill(rx + 1, ry - 1, roomW - 2, 1, 0xFF8A7A58);
-            frame.fill(rx + 1, ry, roomW - 2, 18, 0xFF0A0E14);
-            for (int yy = 1; yy < 17; yy++)
-                for (int xx = 2; xx < roomW - 3; xx++) {
-                    double v = (1 - yy / 18.0) * flicker;
-                    int c = Pal.mix(0xFF0A0E14, fill, .45 + .5 * v);
-                    frame.pixel(rx + xx, ry + yy, c);
-                    emissive.add(rx + xx, ry + yy, fill, .28 * v);
-                }
-            if (boss && marks > 0) {
-                frame.fill(rx + roomW / 2 - 1, ry + 5, 3, 3, Pal.RED_4);
-                emissive.add(rx + roomW / 2, ry + 6, Pal.RED_4, 1);
-            }
-            if (here) {
-                double pulse = .5 + .5 * Math.sin(time * 6);
-                frame.rect(rx, ry - 1, roomW, 20, Pal.WHITE);
-                emissive.glow(rx + roomW / 2, ry + 9, 12, Pal.WHITE, .5 * pulse);
-                frame.fill(rx + roomW / 2 - 1, ry + 12, 3, 5, Pal.RUST_6);
-                frame.fill(rx + roomW / 2 - 2, ry + 9, 5, 3, Pal.RUST_6);
-            }
-            for (int k = 0; k < 4; k++)
-                frame.fill(
-                        rx + 2,
-                        ry + 19 + k,
-                        roomW - 4,
-                        1,
-                        Frame.alpha(fill, .22 * flicker * (1 - k / 4.0)));
+            drawRoomGlass(rx, ry, roomW, fill, flicker);
+            if (boss && marks > 0) drawBossMarker(rx, ry, roomW);
+            if (here) drawPositionMarker(rx, ry, roomW, time);
+            drawRoomReflection(rx, ry, roomW, fill, flicker);
             lights.point(rx + roomW / 2.0, ry + 8, 24, light, .35 * flicker);
         }
-        // Scheinwerfer am Bug
-        emissive.glow(x + w - 12, cy, 5, Pal.WHITE, 1);
+    }
+
+    private void drawRoomGlass(int rx, int ry, int roomW, int fill, double flicker) {
+        frame.rect(rx, ry - 1, roomW, 20, Pal.OUTLINE);
+        frame.fill(rx + 1, ry - 1, roomW - 2, 1, 0xFF8A7A58);
+        frame.fill(rx + 1, ry, roomW - 2, 18, 0xFF0A0E14);
+        for (int yy = 1; yy < 17; yy++)
+            for (int xx = 2; xx < roomW - 3; xx++) {
+                double v = (1 - yy / 18.0) * flicker;
+                int c = Pal.mix(0xFF0A0E14, fill, .45 + .5 * v);
+                frame.pixel(rx + xx, ry + yy, c);
+                emissive.add(rx + xx, ry + yy, fill, .28 * v);
+            }
+    }
+
+    private void drawBossMarker(int rx, int ry, int roomW) {
+        frame.fill(rx + roomW / 2 - 1, ry + 5, 3, 3, Pal.RED_4);
+        emissive.add(rx + roomW / 2, ry + 6, Pal.RED_4, 1);
+    }
+
+    private void drawPositionMarker(int rx, int ry, int roomW, double time) {
+        double pulse = .5 + .5 * Math.sin(time * 6);
+        frame.rect(rx, ry - 1, roomW, 20, Pal.WHITE);
+        emissive.glow(rx + roomW / 2, ry + 9, 12, Pal.WHITE, .5 * pulse);
+        frame.fill(rx + roomW / 2 - 1, ry + 12, 3, 5, Pal.RUST_6);
+        frame.fill(rx + roomW / 2 - 2, ry + 9, 5, 3, Pal.RUST_6);
+    }
+
+    private void drawRoomReflection(int rx, int ry, int roomW, int fill, double flicker) {
+        for (int k = 0; k < 4; k++)
+            frame.fill(
+                    rx + 2,
+                    ry + 19 + k,
+                    roomW - 4,
+                    1,
+                    Frame.alpha(fill, .22 * flicker * (1 - k / 4.0)));
+    }
+
+    private void drawBubbles(int x, int cy, double time, boolean calm) {
         // Blasen am Heck
         if (!calm) {
             for (int k = 0; k < 14; k++) {
