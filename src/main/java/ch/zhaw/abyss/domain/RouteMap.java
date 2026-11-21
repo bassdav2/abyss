@@ -22,6 +22,9 @@ final class RouteMap {
     /** Gesamtzahl der Raumpositionen vom Heck bis zur Brücke. */
     static final int ROOM_COUNT = SECTORS * SECTOR_ROOMS;
 
+    /** Kennung des Hauptwegs; der Nebenabzweig hat die Kennung 1. */
+    private static final int MAIN_BRANCH = 0;
+
     /** Platz im Sektor ab 0, ab dem die Räume fest sind (Wächter und Werkstatt). */
     private static final int FIRST_FIXED_SLOT = 4;
 
@@ -99,7 +102,7 @@ final class RouteMap {
         if (depth == ROOM_COUNT - 1) return RoomPlan.Kind.BRIDGE;
         if (bossDepth(depth)) return RoomPlan.Kind.BOSS;
         if (workshopDepth(depth)) return RoomPlan.Kind.WORKSHOP;
-        if (branch == 0) return RoomPlan.Kind.COMBAT;
+        if (branch == MAIN_BRANCH) return RoomPlan.Kind.COMBAT;
         int sector = depth / SECTOR_ROOMS;
         var specials =
                 new ArrayList<>(
