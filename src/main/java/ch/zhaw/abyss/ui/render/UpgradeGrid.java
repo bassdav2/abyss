@@ -28,6 +28,48 @@ final class UpgradeGrid implements HudElement {
     /** Module, die unten rechts höchstens sichtbar sind; der Rest steht unter Tab. */
     static final int MODULE_COLUMNS = 14, MODULE_ROWS = 2;
 
+    /** Rasterweite einer Kachel samt Fuge in Oberflächenpixeln: {@value}. */
+    private static final int CELL_SIZE_UI_PX = 20;
+
+    /** Fuge zwischen zwei Kacheln in Oberflächenpixeln: {@value}. */
+    private static final int TILE_GAP_UI_PX = 2;
+
+    /** Wanderung des Farbtons im Rahmen einer Evolution je Sekunde: {@value}. */
+    private static final double EVOLUTION_HUE_PER_SECOND = .3;
+
+    /** Versatz des Farbtons von Kachel zu Kachel: {@value}. */
+    private static final double EVOLUTION_HUE_STEP = .1;
+
+    /** Sättigung des schillernden Rahmens einer Evolution: {@value}. */
+    private static final double EVOLUTION_SATURATION_SHARE = .5;
+
+    /** Deckkraft des Rahmens einer Kachel: {@value}. */
+    private static final double TILE_BORDER_OPACITY_SHARE = .7;
+
+    /** Mitte einer Kachel ab ihrer oberen linken Ecke in Oberflächenpixeln: {@value}. */
+    private static final int TILE_CENTER_UI_PX = 9;
+
+    /** Upgrades mit mehr Stufen als dieser Zahl zeigen ihre Stufenzahl: {@value}. */
+    private static final int SINGLE_STACK = 1;
+
+    /** Rechte Kante der Stufenzahl ab linker Kachelkante in Oberflächenpixeln: {@value}. */
+    private static final int STACK_TEXT_RIGHT_UI_PX = 17;
+
+    /** Textoberkante der Stufenzahl ab Kacheloberkante in Oberflächenpixeln: {@value}. */
+    private static final int STACK_TEXT_OFFSET_Y_UI_PX = 10;
+
+    /** Deckkraft des Rahmens der Überlauf-Kachel: {@value}. */
+    private static final double OVERFLOW_BORDER_OPACITY_SHARE = .6;
+
+    /** Textoberkante der Überlaufzahl ab Kacheloberkante in Oberflächenpixeln: {@value}. */
+    private static final int OVERFLOW_TEXT_OFFSET_Y_UI_PX = 6;
+
+    /** Abstand des Tab-Hinweises über dem Raster in Oberflächenpixeln: {@value}. */
+    private static final int HINT_GAP_UI_PX = 12;
+
+    /** Halbdurchsichtige Füllung einer Kachel. */
+    private static final int TILE_FILL = 0xC00A0F18;
+
     private final PixelFont font;
 
     UpgradeGrid(PixelFont font) {
@@ -40,7 +82,7 @@ final class UpgradeGrid implements HudElement {
         var items = sortedUpgrades(p);
         int capacity = MODULE_COLUMNS * MODULE_ROWS;
         int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);
-        int cell = 20;
+        int cell = CELL_SIZE_UI_PX;
         int right = W - EDGE_MARGIN_UI_PX;
         for (int i = 0; i < shown; i++) {
             var item = items.get(i);
@@ -50,14 +92,28 @@ final class UpgradeGrid implements HudElement {
             if (items.size() <= MODULE_COLUMNS) y = H - EDGE_MARGIN_UI_PX - cell;
             int border =
                     item.evolution()
-                            ? Pal.prism(time * .3 + i * .1, .5)
+                            ? Pal.prism(
+                                    time * EVOLUTION_HUE_PER_SECOND + i * EVOLUTION_HUE_STEP,
+                                    EVOLUTION_SATURATION_SHARE)
                             : IconArt.rarityColor(item.rarity());
-            f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
-            f.rect(x, y, cell - 2, cell - 2, Frame.alpha(border, .7));
-            f.draw(IconArt.item(item), x + 9, y + 9, false);
-            if (p.stacks(item) > 1) {
+            f.fill(x, y, cell - TILE_GAP_UI_PX, cell - TILE_GAP_UI_PX, TILE_FILL);
+            f.rect(
+                    x,
+                    y,
+                    cell - TILE_GAP_UI_PX,
+                    cell - TILE_GAP_UI_PX,
+                    Frame.alpha(border, TILE_BORDER_OPACITY_SHARE));
+            f.draw(IconArt.item(item), x + TILE_CENTER_UI_PX, y + TILE_CENTER_UI_PX, false);
+            if (p.stacks(item) > SINGLE_STACK) {
                 String n = "" + p.stacks(item);
-                font.drawOutlined(f, n, x + 17 - font.width(n), y + 10, TEXT, SHADOW, 1);
+                font.drawOutlined(
+                        f,
+                        n,
+                        x + STACK_TEXT_RIGHT_UI_PX - font.width(n),
+                        y + STACK_TEXT_OFFSET_Y_UI_PX,
+                        TEXT,
+                        SHADOW,
+                        1);
             }
         }
         if (items.size() > shown) drawOverflow(f, items, shown, right, cell);
@@ -76,14 +132,20 @@ final class UpgradeGrid implements HudElement {
     private void drawOverflow(Frame f, ArrayList<Item> items, int shown, int right, int cell) {
         String more = "+" + (items.size() - shown);
         int x = right - cell, y = H - EDGE_MARGIN_UI_PX - cell;
-        f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
-        f.rect(x, y, cell - 2, cell - 2, Frame.alpha(MUTED, .6));
-        font.drawCentered(f, more, x + 9, y + 6, MUTED, SHADOW, 1);
+        f.fill(x, y, cell - TILE_GAP_UI_PX, cell - TILE_GAP_UI_PX, TILE_FILL);
+        f.rect(
+                x,
+                y,
+                cell - TILE_GAP_UI_PX,
+                cell - TILE_GAP_UI_PX,
+                Frame.alpha(MUTED, OVERFLOW_BORDER_OPACITY_SHARE));
+        font.drawCentered(
+                f, more, x + TILE_CENTER_UI_PX, y + OVERFLOW_TEXT_OFFSET_Y_UI_PX, MUTED, SHADOW, 1);
         font.drawShadow(
                 f,
                 "TAB · ALLE UPGRADES",
                 right - font.width("TAB · ALLE UPGRADES"),
-                H - EDGE_MARGIN_UI_PX - MODULE_ROWS * cell - 12,
+                H - EDGE_MARGIN_UI_PX - MODULE_ROWS * cell - HINT_GAP_UI_PX,
                 DIM,
                 SHADOW,
                 1);
