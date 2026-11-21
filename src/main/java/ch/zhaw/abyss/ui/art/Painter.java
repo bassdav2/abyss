@@ -266,6 +266,7 @@ public final class Painter {
         for (String row : rows) w = Math.max(w, row.length());
         double reach = Math.hypot(Math.max(pivotX, w - pivotX), Math.max(pivotY, h - pivotY)) + 1;
         double cos = Math.cos(-angle), sin = Math.sin(-angle);
+        var legend = new StampLegend(colors);
         for (int ty = (int) (y - reach); ty <= (int) (y + reach); ty++)
             for (int tx = (int) (x - reach); tx <= (int) (x + reach); tx++) {
                 double dx = tx + .5 - x, dy = ty + .5 - y;
@@ -275,13 +276,7 @@ public final class Painter {
                 if (sy < 0 || sy >= h || sx < 0 || sx >= rows[sy].length()) continue;
                 char ch = rows[sy].charAt(sx);
                 if (ch == '.' || ch == ' ') continue;
-                for (int i = 0; i < colors.length; i += 2)
-                    if (((String) colors[i]).charAt(0) == ch) {
-                        int c = (Integer) colors[i + 1];
-                        if (Character.isUpperCase(ch) && ch != 'O') light(tx, ty, c);
-                        else px(tx, ty, c);
-                        break;
-                    }
+                legend.paint(this, ch, tx, ty);
             }
     }
 
@@ -294,17 +289,12 @@ public final class Painter {
      * @param y obere Kante
      */
     public void bitmap(String[] rows, Object[] colors, int x, int y) {
+        var legend = new StampLegend(colors);
         for (int yy = 0; yy < rows.length; yy++)
             for (int xx = 0; xx < rows[yy].length(); xx++) {
                 char ch = rows[yy].charAt(xx);
                 if (ch == '.' || ch == ' ') continue;
-                for (int i = 0; i < colors.length; i += 2)
-                    if (((String) colors[i]).charAt(0) == ch) {
-                        int c = (Integer) colors[i + 1];
-                        if (Character.isUpperCase(ch) && ch != 'O') light(x + xx, y + yy, c);
-                        else px(x + xx, y + yy, c);
-                        break;
-                    }
+                legend.paint(this, ch, x + xx, y + yy);
             }
     }
 
