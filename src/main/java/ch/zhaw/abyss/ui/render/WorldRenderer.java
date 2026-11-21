@@ -74,6 +74,7 @@ public final class WorldRenderer {
     private final TelegraphPainter telegraphs = new TelegraphPainter(canvas);
     private final BeamPainter beams = new BeamPainter(canvas);
     private final EmpressAuraPainter empressAura = new EmpressAuraPainter(canvas);
+    private final ForegroundPainter foreground = new ForegroundPainter(canvas);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
     private final SubmarineScene submarine;
@@ -499,7 +500,7 @@ public final class WorldRenderer {
 
         lightScene(run, room, camX, calm);
         lights.apply(frame, emissive, 0);
-        drawForeground(room, view);
+        foreground.draw(room, view);
         post.bloom(frame, emissive, .85);
         int sector = run.room().sector();
         int[] grade = grade(sector);
@@ -789,48 +790,6 @@ public final class WorldRenderer {
                     Pal.TEAL_5,
                     .5);
         fx.light(lights, camX);
-    }
-
-    private void drawForeground(RoomArt room, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        double parallax = 1.35;
-        int dark = 0xFF03050A;
-        int rim = Pal.mix(room.accent(), dark, .75);
-        for (var f : room.foreground()) {
-            int x = (int) Math.round(f.x() - camX * parallax);
-            if (x < -40 || x > W + 40) continue;
-            switch (f.kind()) {
-                case 0 -> {
-                    int span = 40 + f.size();
-                    for (int i = 0; i <= span; i++) {
-                        double t = i / (double) span;
-                        int y = (int) Math.round(4 + 4 * f.size() * t * (1 - t)) + camY;
-                        frame.fill(x + i, y, 1, 3, dark);
-                        frame.pixel(x + i, y, rim);
-                    }
-                }
-                case 1 -> {
-                    frame.fill(x, 0, 6, H, Frame.alpha(dark, .88));
-                    frame.fill(x + 1, 0, 1, H, rim);
-                    for (int y = 20; y < H; y += 60) frame.fill(x - 2, y + camY, 10, 3, dark);
-                }
-                case 2 -> {
-                    for (int i = 0; i < 60; i++)
-                        frame.fill(x + i, H - 20 - i / 2 + camY, 3, 3, dark);
-                }
-                case 3 -> {
-                    frame.fill(x, H - 34 + camY, 50, 34, dark);
-                    frame.fill(x + 6, H - 44 + camY, 16, 10, dark);
-                    frame.fill(x, H - 34 + camY, 50, 1, rim);
-                }
-                default -> {
-                    for (int y = 0; y < 40 + f.size() * 2; y += 3) {
-                        frame.fill(x, y + camY, 2, 2, dark);
-                        frame.pixel(x + 1, y + 1 + camY, dark);
-                    }
-                }
-            }
-        }
     }
 
     private void drawPrompts(GameRun run, FrameView view) {
