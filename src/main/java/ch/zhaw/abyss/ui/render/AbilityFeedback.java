@@ -14,7 +14,39 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class AbilityFeedback {
+    /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
     private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+
+    /** Trauma (0 bis 1) eines Pulses vor dem Wackelfaktor der Einstellungen. */
+    private static final double PULSE_SHAKE_TRAUMA = .2;
+
+    /** Trauma (0 bis 1) eines Strahls des Reaktors vor dem Wackelfaktor der Einstellungen. */
+    private static final double BEAM_SHAKE_TRAUMA = .25;
+
+    /** Grösstes Trauma (0 bis 1) einer Explosion vor dem Wackelfaktor der Einstellungen. */
+    private static final double EXPLOSION_MAX_SHAKE_TRAUMA = .8;
+
+    /** Explosionsradius in Pixeln, der ein volles Trauma von 1 ergäbe; teilt den Radius. */
+    private static final int EXPLOSION_FULL_SHAKE_RADIUS_PX = 60;
+
+    /** Trefferpause einer Explosion in Sekunden. */
+    private static final double EXPLOSION_HIT_STOP_SECONDS = .04;
+
+    /** Kleinster Radius der Frostexplosion in Pixeln. */
+    private static final int FREEZE_MIN_RADIUS_PX = 10;
+
+    /** Blitze einer Schockwelle; je Blitz ein Zufallszug für die Richtung. */
+    private static final int SHOCK_BOLT_COUNT = 5;
+
+    /** Trauma (0 bis 1) eines Stampfers vor dem Wackelfaktor der Einstellungen. */
+    private static final double SLAM_SHAKE_TRAUMA = .35;
+
+    /** Trauma (0 bis 1) einer Druckwelle vor dem Wackelfaktor der Einstellungen. */
+    private static final double NOVA_SHAKE_TRAUMA = .3;
+
+    /** Mindeststärke des Bildblitzes einer Druckwelle (0 bis 1). */
+    private static final double NOVA_FLASH_SHARE = .12;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -68,7 +100,7 @@ final class AbilityFeedback {
         fx.ring(x, y, 4, radius, .45, color);
         fx.ring(x, y, 2, radius * .7, .35, Pal.WHITE);
         fx.flash(x, y, radius * 1.4, color, 1, .3);
-        camera.shake(.2 * context.shake());
+        camera.shake(PULSE_SHAKE_TRAUMA * context.shake());
     }
 
     private void arc(EventContext context) {
@@ -76,7 +108,7 @@ final class AbilityFeedback {
         double x = context.x(), y = context.y();
         if ("beam".equals(e.text())) {
             fx.flash(x, y, 200, Pal.GREEN_4, 1.2, .45);
-            camera.shake(.25 * context.shake());
+            camera.shake(BEAM_SHAKE_TRAUMA * context.shake());
         } else {
             fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, Pal.TEAL_6);
             fx.flash(x, y, 50, Pal.TEAL_5, .9, .2);
@@ -111,15 +143,17 @@ final class AbilityFeedback {
             fx.burst(Effects.Kind.SMOKE, x, y, 5, 20, -Math.PI / 2, 1, Pal.GREEN_2);
         } else {
             fx.explosion(x, y, radius, false);
-            camera.shake(Math.min(.8, radius / 60) * context.shake());
-            feel.hitStop = Math.max(feel.hitStop, .04);
+            camera.shake(
+                    Math.min(EXPLOSION_MAX_SHAKE_TRAUMA, radius / EXPLOSION_FULL_SHAKE_RADIUS_PX)
+                            * context.shake());
+            feel.hitStop = Math.max(feel.hitStop, EXPLOSION_HIT_STOP_SECONDS);
         }
     }
 
     private void freeze(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        double radius = Math.max(10, e.amount() * PX);
+        double radius = Math.max(FREEZE_MIN_RADIUS_PX, e.amount() * PX);
         if (e.amount() > 0) fx.explosion(x, y, radius, true);
         else fx.burst(Effects.Kind.ICE, x, y, 6, 60, -Math.PI / 2, 3, Pal.TEAL_6);
     }
@@ -154,7 +188,7 @@ final class AbilityFeedback {
         var r = context.random();
         double radius = e.amount() * PX;
         fx.ring(x, y, 4, radius, .3, Pal.TEAL_6);
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < SHOCK_BOLT_COUNT; i++) {
             double a = r.nextDouble() * Math.PI * 2;
             fx.bolt(x, y, x + Math.cos(a) * radius, y + Math.sin(a) * radius, .2, Pal.TEAL_5);
         }
@@ -169,7 +203,7 @@ final class AbilityFeedback {
         fx.burst(Effects.Kind.DUST, x, y, 16, 140, 0, .5, Pal.STEEL_6);
         fx.burst(Effects.Kind.DEBRIS, x, y, 6, 120, -Math.PI / 2, 1.5, Pal.STEEL_3);
         fx.ring(x, y - 2, 4, radius, .3, "player".equals(e.text()) ? Pal.TEAL_5 : Pal.RUST_5);
-        camera.shake(.35 * context.shake());
+        camera.shake(SLAM_SHAKE_TRAUMA * context.shake());
     }
 
     private void nova(EventContext context) {
@@ -179,8 +213,8 @@ final class AbilityFeedback {
         fx.ring(x, y, 8, radius, .5, Pal.RUST_6);
         fx.ring(x, y, 4, radius * .7, .4, Pal.WHITE);
         fx.flash(x, y, radius, Pal.RUST_6, .9, .2);
-        camera.shake(.3 * context.shake());
-        feel.flash = Math.max(feel.flash, .12);
+        camera.shake(NOVA_SHAKE_TRAUMA * context.shake());
+        feel.flash = Math.max(feel.flash, NOVA_FLASH_SHARE);
         feel.flashColor = Pal.RUST_6;
     }
 }
