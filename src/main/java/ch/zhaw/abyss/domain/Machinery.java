@@ -11,6 +11,18 @@ final class Machinery {
     /** Reichweite, in der die Figur einen Notschalter bedienen kann. */
     static final double CONSOLE_REACH = 70;
 
+    /** Schlagseite, ab der stehende Figuren rutschen, als Betrag der Neigung. */
+    private static final double TILT_SLIDE_THRESHOLD = .3;
+
+    /** Schub der Schlagseite je Einheit Neigung in Welteinheiten pro Sekunde. */
+    private static final int TILT_PUSH_SPEED = 300;
+
+    /** Mindestruhe ruhender Anlagen nach dem Sichern des Raums in Sekunden. */
+    private static final double REST_AFTER_CLEAR_SECONDS = .5;
+
+    /** Zahlwert des Ereignisses {@code "CONSOLE"}, wenn der Schalter eine Kernschmelze stoppt. */
+    private static final int REACTOR_VENT_EVENT_AMOUNT = 1;
+
     /** Wirkung je Anlagenart; der Notschalter bekommt das Null-Objekt. Nie beschrieben. */
     private static final EnumMap<Fixture.Kind, FixtureMechanism> MECHANISMS = mechanisms();
 
@@ -43,7 +55,8 @@ final class Machinery {
     double push(Actor a) {
         double push = 0;
         double tilt = run.listTilt();
-        if (Math.abs(tilt) > .3 && !a.flying() && a.grounded) push += tilt * 300;
+        if (Math.abs(tilt) > TILT_SLIDE_THRESHOLD && !a.flying() && a.grounded)
+            push += tilt * TILT_PUSH_SPEED;
         for (var m : run.fixtures) push = MECHANISMS.get(m.kind()).push(m, a, push);
         return push;
     }
@@ -53,7 +66,8 @@ final class Machinery {
         for (var m : run.fixtures) {
             m.update(dt);
             var mechanism = MECHANISMS.get(m.kind());
-            if (!running && mechanism.restsAfterClear()) m.disabled = Math.max(m.disabled, .5);
+            if (!running && mechanism.restsAfterClear())
+                m.disabled = Math.max(m.disabled, REST_AFTER_CLEAR_SECONDS);
             mechanism.update(m, run);
         }
     }
@@ -79,7 +93,13 @@ final class Machinery {
         if (m == null || !m.active() || run.phase() != GameRun.Phase.RUNNING) return false;
         m.cooldown = Fixture.CONSOLE_COOLDOWN;
         if (ReactorBrain.vent(run)) {
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, 1, "CONSOLE"));
+            run.emit(
+                    new GameEvent(
+                            GameEvent.Type.MACHINE,
+                            m.x(),
+                            GameRun.FLOOR,
+                            REACTOR_VENT_EVENT_AMOUNT,
+                            "CONSOLE"));
             return true;
         }
         ConsoleEffect.of(m.sector()).trigger(m, run);
