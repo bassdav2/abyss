@@ -93,11 +93,23 @@ final class SceneLighting {
     /** Stärke des Lichts der Beutekapsel. */
     private static final double REWARD_LIGHT_INTENSITY = .5;
 
+    /** Lichtkarte, mit dem Renderer und der Bootsszene geteilt. */
     private final LightMap lights;
+
+    /** Stromversorgung; liefert je Bild einmal den Stromstand für Umgebung, Lampen und Fenster. */
     private final PowerSupply supply;
+
     private final Effects fx;
     private final RoomLampLights lamps;
 
+    /**
+     * Legt das Raumlicht an; die Raumlampen ({@link RoomLampLights}) entstehen hier mit.
+     *
+     * @param lights Lichtkarte, mit dem Renderer geteilt
+     * @param emissive Leuchtebene der Pixelwelt für die Leuchtpunkte des Alarmlichts
+     * @param supply Stromversorgung des Raums
+     * @param fx Effekte mit ihren Lichtern
+     */
     SceneLighting(LightMap lights, Frame emissive, PowerSupply supply, Effects fx) {
         this.lights = lights;
         this.supply = supply;
@@ -105,6 +117,18 @@ final class SceneLighting {
         this.lamps = new RoomLampLights(lights, emissive);
     }
 
+    /**
+     * Erster Teil vor den Akteurlichtern: setzt das Umgebungslicht (heller im geräumten Raum,
+     * gedämpft in Wächterraum und Brücke, durch Stromstand und Tinte, im Alarm rot pulsierend),
+     * dann die Raumlampen und die Fenster in dieser Folge. Der Stromstand wird einmal gelesen.
+     * Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param room Raumbild mit Umgebungslicht, Lampen und Fenstern
+     * @param camX linke Bildkante in Pixeln
+     * @param calm ruhige Darstellung; die Uhr des Lichts steht dann bei 0, Flackern und Pulse ruhen
+     * @param time Uhr des Renderers in Sekunden
+     */
     void lightRoom(GameRun run, RoomArt room, int camX, boolean calm, double time) {
         double ambient =
                 room.ambientLevel()
@@ -135,6 +159,13 @@ final class SceneLighting {
         lightWindows(room, camX, lit);
     }
 
+    /**
+     * Licht der Fenster: je Fenster im Bild ein Glühen, dann ein Lichtschacht bis zum Boden.
+     *
+     * @param room Raumbild mit den Fenstern
+     * @param camX linke Bildkante in Pixeln
+     * @param lit Stromstand nach der Tintendämpfung, 0 bis 1
+     */
     private void lightWindows(RoomArt room, int camX, double lit) {
         for (var w : room.windows()) {
             int x = w.x() - camX;
@@ -157,6 +188,13 @@ final class SceneLighting {
         }
     }
 
+    /**
+     * Zweiter Teil nach den Akteurlichtern: Licht der Beutekapsel, solange im geräumten Raum eine
+     * Belohnung bereitsteht, dann die Lichter der Effekte. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     */
     void lightRewardAndEffects(GameRun run, int camX) {
         if (run.phase() == GameRun.Phase.ROOM_CLEARED && run.rewardAvailable())
             lights.point(
