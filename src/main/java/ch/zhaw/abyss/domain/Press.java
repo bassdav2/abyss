@@ -23,11 +23,22 @@ final class Press implements FixtureMechanism {
     /** Betäubung eines getroffenen Gegners in Sekunden. */
     private static final double STUN_SECONDS = .6;
 
+    /**
+     * @return immer {@code true}: die Anlage ruht nach dem Sichern
+     */
     @Override
     public boolean restsAfterClear() {
         return true;
     }
 
+    /**
+     * Schlägt einmal je Wirkphase: setzt den Merker {@code struck}, meldet zuerst {@code SLAM},
+     * trifft dann die Figur und danach jeden lebenden Gegner am Boden in der Trefferzone
+     * (Betäubung, Freilegen des Kerns). Ausserhalb der Wirkphase wird der Merker zurückgesetzt.
+     *
+     * @param m Hydraulikpresse
+     * @param run laufender Tauchgang
+     */
     @Override
     public void update(Fixture m, GameRun run) {
         if (!m.active()) {
