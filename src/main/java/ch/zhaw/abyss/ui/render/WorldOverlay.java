@@ -15,7 +15,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet Hinweise, die an Weltpositionen hängen, in die Oberflächenebene: Tastenhinweise an
- * Notschalter, Ausgang und Station sowie Randmarken für Gegner ausserhalb des Bildes.
+ * Notschalter, Ausgang und Station sowie Randmarken für Gegner ausserhalb des Bildes. Zieht keinen
+ * Zufall. Positionen werden in Pixeln der Pixelwelt gerechnet und mit {@link
+ * ch.zhaw.abyss.ui.pixel.Viewport#UI_SCALE} auf die Oberflächenebene vergrössert.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -71,11 +73,22 @@ final class WorldOverlay {
     private final Frame ui;
     private final HudRenderer hud;
 
+    /**
+     * @param ui Oberflächenebene des Renderers
+     * @param hud Anzeige, die die Tastenhinweise zeichnet
+     */
     WorldOverlay(Frame ui, HudRenderer hud) {
         this.ui = ui;
         this.hud = hud;
     }
 
+    /**
+     * Zeichnet den wippenden Tastenhinweis der aktuellen Interaktion: an jedem nahen Notschalter,
+     * am Ausgang oder an der Station. Ohne Interaktion oder bei gesperrter zeichnet sie nichts.
+     *
+     * @param run Tauchgang; gelesen werden Interaktion, Anlagen, Figur, Raum und Raummasse
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawPrompts(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         var interaction = run.interaction();
@@ -107,6 +120,13 @@ final class WorldOverlay {
         hud.keyPrompt(ui, interaction.key(), interaction.label(), x * UI_SCALE, y * UI_SCALE);
     }
 
+    /**
+     * Tastenhinweis an jedem Notschalter in Reichweite der Figur.
+     *
+     * @param run Tauchgang mit Anlagen und Figur in Welteinheiten
+     * @param interaction aktuelle Interaktion, liefert die Taste
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     private void drawConsolePrompts(GameRun run, Interaction interaction, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         for (var m : run.fixtures())
@@ -126,6 +146,13 @@ final class WorldOverlay {
             }
     }
 
+    /**
+     * Zeichnet am linken oder rechten Bildrand eine Pfeilmarke für jeden lebenden, sichtbaren
+     * Gegner ausserhalb des Bildes; Schwärme bekommen keine, Wächter eine eigene Farbe.
+     *
+     * @param run Tauchgang mit den Gegnern in Welteinheiten
+     * @param view Kameraversatz dieses Bildes
+     */
     void drawOffscreenMarkers(GameRun run, FrameView view) {
         int camX = view.camX();
         for (var e : run.enemies()) {
