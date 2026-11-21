@@ -13,7 +13,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet im ersten Raum des ersten Durchlaufs die Hinweise zur Steuerung.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
+ * HudElement}. Zustandslos.
  */
 final class TutorialHints implements HudElement {
     /** Dauer, für die die Steuerungshinweise beim Raumbeginn stehen, in Sekunden: {@value}. */
@@ -34,12 +35,19 @@ final class TutorialHints implements HudElement {
     /** Zeilenabstand der Hinweise in Oberflächenpixeln: {@value}. */
     private static final int LINE_STEP_UI_PX = 24;
 
+    /** Pixelschrift. */
     private final PixelFont font;
 
+    /**
+     * Baut die Steuerungshinweise.
+     *
+     * @param font Pixelschrift
+     */
     TutorialHints(PixelFont font) {
         this.font = font;
     }
 
+    /** Zeichnet die Hinweise passend zur Phase des Raums, sonst nichts. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
         if (run.room().depth() != 0 || run.cycle() != 0) return;
