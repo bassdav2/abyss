@@ -60,16 +60,19 @@ final class BroodBrain extends BossBrain {
     /** Fallbeschleunigung eines Säureklumpens in Welteinheiten je Quadratsekunde ({@value}). */
     private static final int ACID_GRAVITY = 1500;
 
-    private static final int[][] CYCLES = {
-        {SPIT, LUNGE, EGGS, SPIT, LUNGE},
-        {INK, LUNGE, LUNGE, SPAWN, WHIRL, SPIT, EGGS},
-        {DIVE, WHIRL, INK, LUNGE, LUNGE, DIVE, EGGS, SPIT}
-    };
-    private static final int[][] UNLEASHED = {
-        {SPIT, SPORES, LUNGE, EGGS, SCHOOL},
-        {INK, LUNGE, SPORES, LUNGE, WHIRL, SCHOOL, EGGS},
-        {DIVE, SCHOOL, WHIRL, SPORES, INK, LUNGE, LUNGE, DIVE, EGGS}
-    };
+    /** Rotation der Muster je Phase, mit einem eigenen Satz ab dem zweiten Durchlauf. */
+    private static final AttackRotation ROTATION =
+            AttackRotation.of(
+                    new int[][] {
+                        {SPIT, LUNGE, EGGS, SPIT, LUNGE},
+                        {INK, LUNGE, LUNGE, SPAWN, WHIRL, SPIT, EGGS},
+                        {DIVE, WHIRL, INK, LUNGE, LUNGE, DIVE, EGGS, SPIT}
+                    },
+                    new int[][] {
+                        {SPIT, SPORES, LUNGE, EGGS, SCHOOL},
+                        {INK, LUNGE, SPORES, LUNGE, WHIRL, SCHOOL, EGGS},
+                        {DIVE, SCHOOL, WHIRL, SPORES, INK, LUNGE, LUNGE, DIVE, EGGS}
+                    });
 
     /** Angriffsmuster der Brutmutter, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
@@ -120,8 +123,7 @@ final class BroodBrain extends BossBrain {
 
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
-        var cycle = (run.cycle() > 0 ? UNLEASHED : CYCLES)[enemy.phase];
-        enemy.pattern = cycle[enemy.attacks % cycle.length];
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
     @Override
