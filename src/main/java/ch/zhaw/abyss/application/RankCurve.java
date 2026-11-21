@@ -6,6 +6,15 @@ package ch.zhaw.abyss.application;
  * <p>Muster: Information Expert (aus {@link Career} gelöst), Mitspieler {@link Career}.
  */
 final class RankCurve {
+    /** Erfahrung für den Aufstieg von Rang 0 auf Rang 1. */
+    private static final int BASE_RANK_UP_XP = 400;
+
+    /** Mehrbedarf an Erfahrung für den Aufstieg je bereits erreichtem Rang. */
+    private static final long RANK_UP_XP_PER_RANK = 150L;
+
+    /** Höchster erreichbarer Rang. */
+    private static final int MAX_RANK = 9999;
+
     private RankCurve() {}
 
     /**
@@ -13,7 +22,7 @@ final class RankCurve {
      * @return Erfahrung vom Rang zum nächsten Rang
      */
     static long xpForRank(int rank) {
-        return 400 + 150L * rank;
+        return BASE_RANK_UP_XP + RANK_UP_XP_PER_RANK * rank;
     }
 
     /**
@@ -43,7 +52,7 @@ final class RankCurve {
     private static Standing standing(long xp) {
         int rank = 0;
         long need = xpForRank(0);
-        while (xp >= need && rank < 9999) {
+        while (xp >= need && rank < MAX_RANK) {
             xp -= need;
             rank++;
             need = xpForRank(rank);
