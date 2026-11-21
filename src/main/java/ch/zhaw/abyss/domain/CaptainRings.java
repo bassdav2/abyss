@@ -9,34 +9,88 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link CaptainBrain}.
  */
 final class CaptainRings implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .7;
+
+    /** Höhe der Ringmitte über dem Fusspunkt als Anteil der Körperhöhe ({@value}). */
+    private static final double RING_HEIGHT_SHARE = .55;
+
+    /** Radius der Kreisvorwarnung um die Ringmitte in Welteinheiten ({@value}). */
+    private static final int TELEGRAPH_RADIUS = 90;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = 1.0;
+
+    /** Plätze für Geschosse je Ring in der letzten Phase ({@value}). */
+    private static final int FINAL_PHASE_BOLT_COUNT = 18;
+
+    /** Plätze für Geschosse je Ring vor der letzten Phase ({@value}). */
+    private static final int BOLT_COUNT = 14;
+
+    /** Ringe in der letzten Phase ({@value}). */
+    private static final int FINAL_PHASE_RING_COUNT = 3;
+
+    /** Ringe vor der letzten Phase ({@value}). */
+    private static final int RING_COUNT = 2;
+
+    /** Plätze beidseits der Lückenmitte, die ebenfalls leer bleiben ({@value}). */
+    private static final int GAP_NEIGHBOR_COUNT = 1;
+
+    /** Versatz von Ring zu Ring in Geschossabständen ({@value}). */
+    private static final double RING_STAGGER = .5;
+
+    /** Tempo des ersten Rings in Welteinheiten je Sekunde ({@value}). */
+    private static final int RING_SPEED = 210;
+
+    /** Welteinheiten je Sekunde, um die jeder weitere Ring schneller ist ({@value}). */
+    private static final int RING_SPEED_STEP = 80;
+
+    /** Schaden eines Geschosses vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int BOLT_DAMAGE = 9;
+
+    /** Radius eines Geschosses in Welteinheiten ({@value}). */
+    private static final int BOLT_RADIUS = 9;
+
+    /** Lebensdauer eines Geschosses in Sekunden ({@value}). */
+    private static final double BOLT_LIFETIME_SECONDS = 4.5;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 2.0;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .7;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .55, 90, 0);
+        return new Telegraph(
+                Telegraph.Shape.CIRCLE,
+                enemy.x,
+                enemy.y - enemy.height * RING_HEIGHT_SHARE,
+                TELEGRAPH_RADIUS,
+                0);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return 1.0;
+        return STRIKE_SECONDS;
     }
 
     /** Sonarringe: Geschossringe mit einer Lücke, unterschiedlich schnell. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        int count = enemy.phase >= 2 ? 18 : 14;
-        int rings = enemy.phase >= 2 ? 3 : 2;
-        double y = enemy.y - enemy.height * .55;
+        int count = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_BOLT_COUNT : BOLT_COUNT;
+        int rings = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_RING_COUNT : RING_COUNT;
+        double y = enemy.y - enemy.height * RING_HEIGHT_SHARE;
         for (int ring = 0; ring < rings; ring++) {
             int gap = run.rng.nextInt(count);
             for (int i = 0; i < count; i++) {
                 int distance = Math.floorMod(i - gap, count);
-                if (distance <= 1 || distance == count - 1) continue;
-                double angle = (i + ring * .5) / count * Math.PI * 2;
-                double speed = 210 + ring * 80;
+                if (distance <= GAP_NEIGHBOR_COUNT || distance == count - GAP_NEIGHBOR_COUNT)
+                    continue;
+                double angle = (i + ring * RING_STAGGER) / count * Math.PI * 2;
+                double speed = RING_SPEED + ring * RING_SPEED_STEP;
                 run.shoot(
                         Projectile.Kind.BOLT,
                         false,
@@ -44,9 +98,9 @@ final class CaptainRings implements BossAttack {
                         y,
                         Math.cos(angle) * speed,
                         Math.sin(angle) * speed,
-                        9 * run.enemyDamage(),
-                        9,
-                        4.5);
+                        BOLT_DAMAGE * run.enemyDamage(),
+                        BOLT_RADIUS,
+                        BOLT_LIFETIME_SECONDS);
             }
         }
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, y));
@@ -54,6 +108,6 @@ final class CaptainRings implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 2.0;
+        return RECOVER_SECONDS;
     }
 }
