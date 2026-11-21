@@ -12,6 +12,45 @@ import java.util.Map;
  * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
  */
 final class EvolutionIcons {
+    /** Zahl der Leuchtpunkte des schillernden Rings. */
+    private static final int RING_PIXEL_COUNT = 28;
+
+    /** Zahl der Leuchtpunkte des Rings als Gleitkommazahl, für den Farbton je Punkt. */
+    private static final double RING_PIXEL_COUNT_D = RING_PIXEL_COUNT;
+
+    /** Sättigung des schillernden Rings, Anteil 0 bis 1. */
+    private static final double RING_SATURATION = .5;
+
+    /** Zahl der Klingen des Klingensturms. */
+    private static final int STORM_BLADE_COUNT = 6;
+
+    /** Knick der Klinge am Ende eines Sturmarms in Radiant. */
+    private static final double STORM_BLADE_ANGLE_RADIANS = 1.6;
+
+    /** Zahl der Strahlen der Supernova. */
+    private static final int SUPERNOVA_RAY_COUNT = 8;
+
+    /** Zahl der Blitze des Sturms je Seite der Mittelachse. */
+    private static final int TEMPEST_SPREAD = 2;
+
+    /** Zahl der Raketen des Raketenschwarms. */
+    private static final int MISSILE_COUNT = 3;
+
+    /** Zahl der Achsen des Eiskristalls. */
+    private static final int CRYSTAL_AXIS_COUNT = 3;
+
+    /** Zahl der Balken des Phasensturms. */
+    private static final int PHASE_BAR_COUNT = 3;
+
+    /** Zahl der Balken des Phasensturms als Gleitkommazahl, für den Farbton je Balken. */
+    private static final double PHASE_BAR_COUNT_D = PHASE_BAR_COUNT;
+
+    /** Farbton des ersten Balkens im Phasensturm, Anteil des Farbkreises. */
+    private static final double PHASE_STORM_HUE_OFFSET = .6;
+
+    /** Sättigung der Balken im Phasensturm, Anteil 0 bis 1. */
+    private static final double PHASE_STORM_SATURATION = .45;
+
     private EvolutionIcons() {}
 
     /**
@@ -41,23 +80,23 @@ final class EvolutionIcons {
     }
 
     static void ring(Painter p) {
-        for (int i = 0; i < 28; i++) {
-            double a = i * Math.PI * 2 / 28;
+        for (int i = 0; i < RING_PIXEL_COUNT; i++) {
+            double a = i * Math.PI * 2 / RING_PIXEL_COUNT;
             int x = (int) Math.round(8 + Math.cos(a) * 7),
                     y = (int) Math.round(8 + Math.sin(a) * 7);
-            p.light(x, y, Pal.prism(i / 28.0, .5));
+            p.light(x, y, Pal.prism(i / RING_PIXEL_COUNT_D, RING_SATURATION));
         }
     }
 
     private static void stormBlades(Painter p) {
-        for (int k = 0; k < 6; k++) {
+        for (int k = 0; k < STORM_BLADE_COUNT; k++) {
             double a = k * Math.PI / 3;
             double bx = 8 + Math.cos(a) * 4.5, by = 8 + Math.sin(a) * 4.5;
             p.thick(
                     bx,
                     by,
-                    bx + Math.cos(a + 1.6) * 2.5,
-                    by + Math.sin(a + 1.6) * 2.5,
+                    bx + Math.cos(a + STORM_BLADE_ANGLE_RADIANS) * 2.5,
+                    by + Math.sin(a + STORM_BLADE_ANGLE_RADIANS) * 2.5,
                     1.5,
                     Pal.STEEL_7);
         }
@@ -73,7 +112,7 @@ final class EvolutionIcons {
 
     private static void supernova(Painter p) {
         p.sphere(8, 8, 4, 4, IconMotifs.ramp(Pal.RUST_5));
-        for (int k = 0; k < 8; k++) {
+        for (int k = 0; k < SUPERNOVA_RAY_COUNT; k++) {
             double a = k * Math.PI / 4;
             p.light(
                     (int) Math.round(8 + Math.cos(a) * 5),
@@ -84,13 +123,13 @@ final class EvolutionIcons {
     }
 
     private static void tempest(Painter p) {
-        for (int k = -2; k <= 2; k++)
+        for (int k = -TEMPEST_SPREAD; k <= TEMPEST_SPREAD; k++)
             p.thick(4, 8, 12, 8 + k * 2.2, 1, k == 0 ? Pal.TEAL_6 : Pal.TEAL_4);
         p.light(12, 8, Pal.WHITE);
     }
 
     private static void missileSwarm(Painter p) {
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < MISSILE_COUNT; k++) {
             int x = 4 + k * 3, y = 11 - k * 3;
             p.thick(x, y + 2, x + 2, y, 1.5, Pal.STEEL_6);
             p.light(x, y + 3, Pal.RUST_6);
@@ -115,7 +154,7 @@ final class EvolutionIcons {
     }
 
     private static void absoluteZero(Painter p) {
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < CRYSTAL_AXIS_COUNT; k++) {
             double a = k * Math.PI / 3;
             p.thick(
                     8 - Math.cos(a) * 5,
@@ -134,9 +173,16 @@ final class EvolutionIcons {
     }
 
     private static void phaseStorm(Painter p) {
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < PHASE_BAR_COUNT; k++) {
             int x = 4 + k * 3;
-            p.rect(x, 5, 2, 7, Pal.prism(k / 3.0 + .6, .45));
+            p.rect(
+                    x,
+                    5,
+                    2,
+                    7,
+                    Pal.prism(
+                            k / PHASE_BAR_COUNT_D + PHASE_STORM_HUE_OFFSET,
+                            PHASE_STORM_SATURATION));
         }
         p.light(13, 8, Pal.WHITE);
     }
