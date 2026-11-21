@@ -2,6 +2,11 @@ package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_TOP_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_WIDTH_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_TEXT_TOP_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
 import ch.zhaw.abyss.domain.RoomGenerator;
@@ -17,6 +22,71 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * Musters State.
  */
 final class MapScreen {
+    /**
+     * Linke Kante des Rumpfs auf der Pixelwelt-Karte in Pixeln, wie in {@code SubmarineScene}:
+     * {@value}.
+     */
+    private static final int HULL_LEFT_PX = 20;
+
+    /**
+     * Länge des Rumpfs auf der Pixelwelt-Karte in Pixeln, wie in {@code SubmarineScene}: {@value}.
+     */
+    private static final int HULL_LENGTH_PX = 440;
+
+    /** Teil der Rumpflänge ohne Raumfenster in Pixeln, wie in {@code SubmarineScene}: {@value}. */
+    private static final int HULL_WITHOUT_ROOMS_PX = 110;
+
+    /**
+     * Abstand des ersten Raumfensters vom Rumpfanfang in Pixeln, wie in {@code SubmarineScene}:
+     * {@value}.
+     */
+    private static final int FIRST_ROOM_OFFSET_PX = 40;
+
+    /** Raumfenster vom Anfang einer Sektion bis zu ihrer Mitte: {@value}. */
+    private static final int SECTOR_CENTER_ROOMS = 3;
+
+    /** Oberkante der Sektionsnamen in Oberflächenpixeln: {@value}. */
+    private static final int SECTOR_NAME_Y_UI_PX = 136;
+
+    /** Vergrösserung der Sektionsnamen: {@value}. */
+    private static final int SECTOR_NAME_SCALE = 2;
+
+    /** Halbe Länge der Linie unter einem Sektionsnamen in Oberflächenpixeln: {@value}. */
+    private static final int SECTOR_RULE_HALF_UI_PX = 60;
+
+    /** Oberkante der Linie unter einem Sektionsnamen in Oberflächenpixeln: {@value}. */
+    private static final int SECTOR_RULE_Y_UI_PX = 160;
+
+    /** Länge der Linie unter einem Sektionsnamen in Oberflächenpixeln: {@value}. */
+    private static final int SECTOR_RULE_LENGTH_UI_PX = 120;
+
+    /** Dicke der Linie unter einem Sektionsnamen in Oberflächenpixeln: {@value}. */
+    private static final int SECTOR_RULE_THICKNESS_UI_PX = 2;
+
+    /** Linie unter einer Sektion, in der das Boot gerade nicht ist (ARGB). */
+    private static final int SECTOR_RULE_IDLE = 0xFF2A3440;
+
+    /** Oberkante der Wächternamen in der oberen Reihe in Oberflächenpixeln: {@value}. */
+    private static final int BOSS_NAME_Y_UI_PX = 372;
+
+    /** Versatz der Wächternamen jeder zweiten Sektion nach unten in Oberflächenpixeln: {@value}. */
+    private static final int BOSS_NAME_STAGGER_UI_PX = 18;
+
+    /** Oberkante der Tafel mit Raum und Durchlauf in Oberflächenpixeln: {@value}. */
+    private static final int INFO_PANEL_Y_UI_PX = 412;
+
+    /** Breite der Tafel mit Raum und Durchlauf in Oberflächenpixeln: {@value}. */
+    private static final int INFO_PANEL_WIDTH_UI_PX = 928;
+
+    /** Höhe der Tafel mit Raum und Durchlauf in Oberflächenpixeln: {@value}. */
+    private static final int INFO_PANEL_HEIGHT_UI_PX = 52;
+
+    /** Oberkante der Zeile zum aktuellen Raum in Oberflächenpixeln: {@value}. */
+    private static final int ROOM_LINE_Y_UI_PX = 422;
+
+    /** Oberkante der Zeile zu Durchlauf, Eskalation und Gegnern in Oberflächenpixeln: {@value}. */
+    private static final int RUN_LINE_Y_UI_PX = 440;
+
     private final Navigator nav;
 
     MapScreen(Navigator nav) {
@@ -29,21 +99,39 @@ final class MapScreen {
         g.header("BOOTSKARTE", "VIERUNDZWANZIG RÄUME.", Tone.TEAL);
         String[] sectors = {"HECK", "MASCHINEN", "FORSCHUNG", "KOMMANDO"};
         String[] bosses = {"SCHOTTMEISTER", "REAKTORKERN", "BRUTMUTTER", "LOTSE"};
-        int roomW = (440 - 110) / RoomGenerator.ROOM_COUNT;
-        for (int i = 0; i < 4; i++) {
+        int roomW = (HULL_LENGTH_PX - HULL_WITHOUT_ROOMS_PX) / RoomGenerator.ROOM_COUNT;
+        for (int i = 0; i < RoomGenerator.SECTORS; i++) {
             // Positionen der Pixelwelt-Karte, auf die feine Ebene übertragen
-            int cx = (20 + 40 + i * 6 * roomW + 3 * roomW) * WorldRenderer.UI;
+            int cx =
+                    (HULL_LEFT_PX
+                                    + FIRST_ROOM_OFFSET_PX
+                                    + i * RoomGenerator.SECTOR_ROOMS * roomW
+                                    + SECTOR_CENTER_ROOMS * roomW)
+                            * WorldRenderer.UI;
             boolean here = i == run.room().sector();
-            g.bigCenter(cx, 136, sectors[i], here ? Pal.RUST_6 : Pal.TEAL_5, 2);
-            f.fill(cx - 60, 160, 120, 2, here ? Pal.RUST_4 : 0xFF2A3440);
-            String boss = i == 3 && run.cycle() > 0 ? "PRISMENKAISERIN" : bosses[i];
-            g.center(cx, 372 + (i % 2) * 18, boss, Gui.DIM);
+            g.bigCenter(
+                    cx,
+                    SECTOR_NAME_Y_UI_PX,
+                    sectors[i],
+                    here ? Pal.RUST_6 : Pal.TEAL_5,
+                    SECTOR_NAME_SCALE);
+            f.fill(
+                    cx - SECTOR_RULE_HALF_UI_PX,
+                    SECTOR_RULE_Y_UI_PX,
+                    SECTOR_RULE_LENGTH_UI_PX,
+                    SECTOR_RULE_THICKNESS_UI_PX,
+                    here ? Pal.RUST_4 : SECTOR_RULE_IDLE);
+            String boss =
+                    i == RoomGenerator.SECTORS - 1 && run.cycle() > 0
+                            ? "PRISMENKAISERIN"
+                            : bosses[i];
+            g.center(cx, BOSS_NAME_Y_UI_PX + (i % 2) * BOSS_NAME_STAGGER_UI_PX, boss, Gui.DIM);
         }
         var room = run.room();
-        g.panel(16, 412, 928, 52);
+        g.panel(MARGIN_UI_PX, INFO_PANEL_Y_UI_PX, INFO_PANEL_WIDTH_UI_PX, INFO_PANEL_HEIGHT_UI_PX);
         g.center(
                 CX,
-                422,
+                ROOM_LINE_Y_UI_PX,
                 String.format(
                         "RAUM %02d/%d  ·  %s  ·  %s",
                         room.depth() + 1,
@@ -53,14 +141,21 @@ final class MapScreen {
                 Pal.RUST_6);
         g.center(
                 CX,
-                440,
+                RUN_LINE_Y_UI_PX,
                 String.format(
                         "DURCHLAUF %d  ·  ESKALATION %d  ·  %d GEGNER BESIEGT",
                         run.cycle() + 1, run.escalation(), run.kills()),
                 Gui.MUTED);
         g.prefer("resume");
-        if (g.button("resume", W - 16 - 160, FOOT + 10, 160, 30, "WEITER  →", Tone.AMBER, true))
-            nav.play();
-        g.text(16, FOOT + 22, "M · ZURÜCK", Gui.DIM);
+        if (g.button(
+                "resume",
+                W - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
+                FOOT + FOOT_BUTTON_TOP_UI_PX,
+                FOOT_BUTTON_WIDTH_UI_PX,
+                FOOT_BUTTON_HEIGHT_UI_PX,
+                "WEITER  →",
+                Tone.AMBER,
+                true)) nav.play();
+        g.text(MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "M · ZURÜCK", Gui.DIM);
     }
 }
