@@ -39,26 +39,38 @@ final class BroodWhirl implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.2;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis um die Brutmutter. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), TELEGRAPH_RADIUS, 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Startet den Sog zur Stelle der Brutmutter für die Dauer des Angriffs. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.pull(enemy.x, PULL_SPEED, strikeSeconds(enemy));
     }
 
+    /**
+     * Überschreitet die Uhr des Angriffs in diesem Schritt eine Taktgrenze, zielt die Brutmutter
+     * neu auf die Figur und spuckt eine Salve Säure ({@link BroodBrain#spit}). Danach, in jedem
+     * Schritt: Ist die Figur in der Maulzone und berührt sie die Brutmutter, beisst diese zu,
+     * höchstens einmal je Angriff.
+     *
+     * @param clockBefore Uhrstand in Sekunden vor dem Fortschreiben in diesem Schritt
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -73,6 +85,7 @@ final class BroodWhirl implements BossAttack {
             Strikes.contact(enemy, run, BITE_DAMAGE);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
