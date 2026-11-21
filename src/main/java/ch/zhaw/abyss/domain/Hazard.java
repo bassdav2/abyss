@@ -7,11 +7,33 @@ package ch.zhaw.abyss.domain;
 public final class Hazard {
     /** Gefahrenarten. */
     public enum Kind {
-        STEAM,
-        ELECTRIC,
-        FIRE,
-        ACID,
-        BARRAGE
+        STEAM(6, 150),
+        ELECTRIC(6, 34),
+        FIRE(4, 60),
+        ACID(4, 34),
+        BARRAGE(16, GameRun.FLOOR);
+
+        private final double damage;
+        private final double height;
+
+        Kind(double damage, double height) {
+            this.damage = damage;
+            this.height = height;
+        }
+
+        /**
+         * @return Schaden pro Treffer vor Skalierung
+         */
+        double damage() {
+            return damage;
+        }
+
+        /**
+         * @return Höhe der Trefferzone über dem Boden in Welteinheiten
+         */
+        double height() {
+            return height;
+        }
     }
 
     private final double x, width;
@@ -118,24 +140,14 @@ public final class Hazard {
      * @return Schaden pro Treffer vor Skalierung
      */
     double damage() {
-        return switch (kind) {
-            case STEAM, ELECTRIC -> 6;
-            case FIRE, ACID -> 4;
-            case BARRAGE -> 16;
-        };
+        return kind.damage();
     }
 
     /**
      * @return Trefferzone
      */
     public Bounds bounds() {
-        double h =
-                switch (kind) {
-                    case STEAM -> 150;
-                    case BARRAGE -> GameRun.FLOOR;
-                    case FIRE -> 60;
-                    default -> 34;
-                };
+        double h = kind.height();
         return new Bounds(x - width / 2, GameRun.FLOOR - h, width, h);
     }
 }
