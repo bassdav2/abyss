@@ -4,12 +4,9 @@ import static ch.zhaw.abyss.ui.render.HudStyle.DIM;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
-import static ch.zhaw.abyss.ui.render.HudWidgets.icon;
-import static ch.zhaw.abyss.ui.render.HudWidgets.panel;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
-import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.domain.Threat;
 import ch.zhaw.abyss.domain.Weapon;
@@ -42,8 +39,9 @@ public final class HudRenderer {
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
+    private final RunInfoPanel runInfo;
     private final VitalsPanel vitals;
-    private double scrapBump, time;
+    private double time;
 
     /**
      * @param font Pixelschrift
@@ -52,6 +50,7 @@ public final class HudRenderer {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.runInfo = new RunInfoPanel(font);
         this.vitals = new VitalsPanel(font);
     }
 
@@ -103,7 +102,7 @@ public final class HudRenderer {
      * @param value Wert
      */
     public void pickup(String kind, double value) {
-        if ("SCRAP".equals(kind)) scrapBump = .25;
+        runInfo.pickup(kind);
     }
 
     /** Entfernt alle Meldungen. */
@@ -121,7 +120,7 @@ public final class HudRenderer {
      */
     public void update(double dt) {
         time += dt;
-        scrapBump = Math.max(0, scrapBump - dt);
+        runInfo.update(dt);
         messages.update(dt);
     }
 
@@ -134,7 +133,7 @@ public final class HudRenderer {
      */
     public void draw(Frame f, GameRun run, double clock) {
         vitals.draw(f, run, time);
-        resources(f, run);
+        runInfo.draw(f, run, time);
         status(f, run);
         loadout(f, run);
         modules(f, run);
@@ -147,47 +146,6 @@ public final class HudRenderer {
     // --- Oben links: Integrität, Energie, Sets, Überladung ---------------------------------------
 
     // --- Oben rechts: Raum, Zyklus, Eskalation, Schrott, Kerne -----------------------------------
-
-    private void resources(Frame f, GameRun run) {
-        var p = run.player();
-        int x = W - 8 - 216;
-        panel(f, x, 8, 216, 62);
-        String depth = String.format("%02d", run.room().depth() + 1);
-        font.drawShadow(f, depth, x + 10, 14, TEXT, SHADOW, 3);
-        font.drawShadow(
-                f,
-                "/" + RoomGenerator.ROOM_COUNT,
-                x + 14 + font.width(depth, 3),
-                28,
-                MUTED,
-                SHADOW,
-                1);
-        String cycle =
-                "DURCHLAUF "
-                        + (run.cycle() + 1)
-                        + (run.pressure() > 0 ? " · S" + run.pressure() : "");
-        font.drawShadow(f, cycle, x + 10, 42, run.pressure() > 0 ? Pal.RED_4 : MUTED, SHADOW, 1);
-        if (run.escalation() > 0)
-            font.drawShadow(
-                    f,
-                    "ESKALATION " + run.escalation(),
-                    x + 10,
-                    54,
-                    Pal.prism(time * .2, .45),
-                    SHADOW,
-                    1);
-        icon(f, IconArt.misc("scrap"), x + 136, 24);
-        font.drawShadow(
-                f,
-                "" + p.salvage(),
-                x + 150,
-                17 - (scrapBump > 0 ? 1 : 0),
-                scrapBump > 0 ? Pal.RUST_7 : Pal.RUST_6,
-                SHADOW,
-                2);
-        icon(f, IconArt.misc("core"), x + 136, 50);
-        font.drawShadow(f, "" + p.cores(), x + 150, 43, Pal.TEAL_5, SHADOW, 2);
-    }
 
     // --- Oben Mitte: eine Statuszeile und die Bedrohung ------------------------------------------
 
