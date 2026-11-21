@@ -88,6 +88,10 @@ final class ArchiveScreen {
      */
     static final int DETAIL_TEXT_MARGINS_UI_PX = 32;
 
+    /**
+     * Beschriftungen der Reiter in Reiterreihenfolge. Die ersten sechs Reiter zeigen die
+     * Freischaltungen der Kategorie mit gleichem Index in {@link Unlock.Category}.
+     */
     private static final String[] TABS = {
         "TAUCHER",
         "WAFFEN",
@@ -107,6 +111,11 @@ final class ArchiveScreen {
     private final UnlockPage unlocks;
     private int archiveTab;
 
+    /**
+     * Erzeugt den Bildschirm Freischalten mit seinen vier Seiten.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     ArchiveScreen(Navigator nav) {
         this.nav = nav;
         this.synergies = new SynergyPage(nav);
@@ -115,14 +124,34 @@ final class ArchiveScreen {
         this.unlocks = new UnlockPage(nav);
     }
 
+    /**
+     * Öffnet Freischalten im Reiter und schlägt die erste Seite auf.
+     *
+     * @param tab Reiter, wird auf die vorhandenen Reiter begrenzt
+     */
     void open(int tab) {
         archiveTab = Math.max(0, Math.min(TABS.length - 1, tab));
         unlocks.firstPage();
     }
 
-    /** Inhaltsbereich des Archivs rechts neben den Reitern. */
-    static final int AX = 220, AY = 66, AW = 724, AH = 300;
+    /** Linke Kante des Inhaltsbereichs rechts neben den Reitern in Oberflächenpixeln: {@value}. */
+    static final int AX = 220;
 
+    /** Oberkante des Inhaltsbereichs in Oberflächenpixeln: {@value}. */
+    static final int AY = 66;
+
+    /** Breite des Inhaltsbereichs in Oberflächenpixeln: {@value}. */
+    static final int AW = 724;
+
+    /** Höhe des Inhaltsbereichs in Oberflächenpixeln: {@value}. */
+    static final int AH = 300;
+
+    /**
+     * Zeichnet Freischalten mit Reitern und der Seite des gewählten Reiters; das Auslösen eines
+     * Reiters schlägt die erste Seite auf.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var profile = nav.service().profile();
         g.header("FREISCHALTEN", "WAS DU FINDEST, BLEIBT.", Tone.TEAL);
