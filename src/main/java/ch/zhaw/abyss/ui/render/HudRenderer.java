@@ -18,8 +18,8 @@ import java.util.List;
  * <p>Nicht zuständig für das Zeichnen selbst: Die Felder sind {@link HudElement}e, die Meldungen
  * verwaltet {@link HudMessages} und zeichnen {@link MessageOverlay} und {@link BossIntroOverlay}.
  *
- * <p>Muster: Fassade, Mitspieler {@link HudMessages}, {@link MessageOverlay}, {@link HudWidgets},
- * {@link HudElement}.
+ * <p>Muster: Fassade, Mitspieler {@link HudMessages}, {@link MessageOverlay}, {@link
+ * BossIntroOverlay}, {@link HudWidgets}, {@link KeyPrompt}, {@link HudElement}.
  */
 public final class HudRenderer {
     /**
@@ -41,7 +41,7 @@ public final class HudRenderer {
     /** Zeichnet den Boss-Auftritt aus {@link #messages}. */
     private final BossIntroOverlay bossIntroOverlay;
 
-    /** Bausteine für die Felder und den Tastenhinweis. */
+    /** Bausteine der Felder; das Ausrüstungsfeld bekommt sie im Konstruktor. */
     private final HudWidgets widgets;
 
     /** Zeichnet Tastenhinweise über Objekten. */
