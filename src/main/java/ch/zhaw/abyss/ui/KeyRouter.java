@@ -64,32 +64,12 @@ final class KeyRouter {
             return;
         }
         if (key.takesScreenshot()) {
-            try {
-                window.capture(ScreenshotWriter.desktopFile());
-                window.toast("Bildschirmfoto gespeichert");
-            } catch (IOException e) {
-                window.toast("Bildschirmfoto fehlgeschlagen");
-            }
+            saveScreenshot();
             key.consume();
             return;
         }
         if (key.escapes()) {
-            switch (window.screen()) {
-                case PLAY -> {
-                    if (session.introPlaying()) window.skipIntro();
-                    else window.pause();
-                }
-                case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> window.play();
-                case LEVEL_UP -> window.pause();
-                case SETTINGS, HELP -> {
-                    if (window.inGameModal()) window.pause();
-                    else window.title();
-                }
-                case OUTCOME -> {
-                    if (session.endingPlaying()) session.finishEnding();
-                }
-                default -> window.title();
-            }
+            escape();
             key.consume();
             return;
         }
@@ -97,6 +77,38 @@ final class KeyRouter {
         if (window.screen() != Screen.PLAY
                 && !(window.screen() == Screen.OUTCOME && session.endingPlaying()))
             key.sendToMenu(gui);
+        screenKey(key, digit);
+    }
+
+    private void saveScreenshot() {
+        try {
+            window.capture(ScreenshotWriter.desktopFile());
+            window.toast("Bildschirmfoto gespeichert");
+        } catch (IOException e) {
+            window.toast("Bildschirmfoto fehlgeschlagen");
+        }
+    }
+
+    private void escape() {
+        switch (window.screen()) {
+            case PLAY -> {
+                if (session.introPlaying()) window.skipIntro();
+                else window.pause();
+            }
+            case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> window.play();
+            case LEVEL_UP -> window.pause();
+            case SETTINGS, HELP -> {
+                if (window.inGameModal()) window.pause();
+                else window.title();
+            }
+            case OUTCOME -> {
+                if (session.endingPlaying()) session.finishEnding();
+            }
+            default -> window.title();
+        }
+    }
+
+    private void screenKey(Press key, int digit) {
         switch (window.screen()) {
             case PLAY -> {
                 if (session.introPlaying()) window.skipIntro();
