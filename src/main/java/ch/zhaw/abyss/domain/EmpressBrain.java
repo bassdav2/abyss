@@ -21,6 +21,57 @@ final class EmpressBrain extends BossBrain {
     /** Erschöpft sinkt sie nach jedem Muster tief herab: das Fenster zum Zuschlagen. */
     static final double LOW = GameRun.FLOOR - 120;
 
+    /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
+    private static final double BOB_RADIANS_PER_SECOND = 1.1;
+
+    /** Ausschlag der Schwebewelle über und unter der Schwebehöhe in Welteinheiten ({@value}). */
+    private static final int BOB_AMPLITUDE = 26;
+
+    /** Flugtempo im Ruheverhalten in Welteinheiten je Sekunde ({@value}). */
+    private static final int IDLE_SPEED = 160;
+
+    /** Tempo des Pendelns um die Raummitte in Radiant je Sekunde ({@value}). */
+    private static final double SWAY_RADIANS_PER_SECOND = .45;
+
+    /** Weite des Pendelns beidseits der Raummitte in Welteinheiten ({@value}). */
+    private static final int SWAY_AMPLITUDE = 430;
+
+    /** Drehrichtung im Uhrzeigersinn, als Wert von {@code aux} ({@value}). */
+    private static final int CLOCKWISE = 1;
+
+    /** Drehrichtung im Gegenuhrzeigersinn, als Wert von {@code aux} ({@value}). */
+    private static final int COUNTERCLOCKWISE = -1;
+
+    /** Faktor auf den Schaden aller Muster, sobald die Kaiserin rast ({@value}). */
+    private static final double FURIOUS_DAMAGE_FACTOR = 1.5;
+
+    /** Radius der Kreisvorwarnung vor einem Ring in Welteinheiten ({@value}). */
+    static final int RING_TELEGRAPH_RADIUS = 180;
+
+    /** Lückenwinkel für {@link #ring}, der keine Lücke lässt: Der Ring ist geschlossen. */
+    static final double CLOSED_RING = Double.NaN;
+
+    /** Halbe Breite der Lücke eines Rings als Winkel in Radiant ({@value}). */
+    private static final double RING_GAP_HALF_ANGLE_RADIANS = .32;
+
+    /** Schaden eines Geschosses eines Rings vor Schadensfaktor und Raserei ({@value}). */
+    private static final int RING_BOLT_DAMAGE = 9;
+
+    /** Radius eines Geschosses eines Rings in Welteinheiten ({@value}). */
+    private static final int RING_BOLT_RADIUS = 9;
+
+    /** Lebensdauer eines Geschosses eines Rings in Sekunden ({@value}). */
+    private static final int RING_BOLT_LIFETIME_SECONDS = 5;
+
+    /** Sinktempo in der Erholung in Welteinheiten je Sekunde ({@value}). */
+    private static final int REST_SPEED = 260;
+
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden, wenn die Kaiserin rast ({@value}). */
+    private static final double FURIOUS_COOLDOWN_SECONDS = .1;
+
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
+    private static final double COOLDOWN_SECONDS = .3;
+
     /** Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. */
     private static final AttackRotation ROTATION =
             AttackRotation.of(
@@ -45,16 +96,23 @@ final class EmpressBrain extends BossBrain {
 
     @Override
     void idle(Enemy enemy, GameRun run, double seconds) {
-        Steering.flyTo(enemy, enemy.x, HOVER + Math.sin(run.elapsed() * 1.1) * 26, 160);
+        Steering.flyTo(
+                enemy,
+                enemy.x,
+                HOVER + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
+                IDLE_SPEED);
     }
 
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
         double center = run.layout().width() / 2;
-        double swayX = center + Math.sin(run.elapsed() * .45) * 430;
+        double swayX = center + Math.sin(run.elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
         Steering.flyTo(
-                enemy, swayX, HOVER + Math.sin(run.elapsed() * 1.1) * 26, Steering.speed(enemy));
+                enemy,
+                swayX,
+                HOVER + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
+                Steering.speed(enemy));
         if (!enemy.furious && enemy.animationTime > FURY) {
             enemy.furious = true;
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "FURY"));
@@ -81,11 +139,14 @@ final class EmpressBrain extends BossBrain {
             return;
         }
         enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
-        enemy.aux = (enemy.attacks / ROTATION.lengthAt(enemy.phase, run.cycle())) % 2 == 0 ? 1 : -1;
+        enemy.aux =
+                (enemy.attacks / ROTATION.lengthAt(enemy.phase, run.cycle())) % 2 == 0
+                        ? CLOCKWISE
+                        : COUNTERCLOCKWISE;
     }
 
     static double power(Enemy enemy, GameRun run) {
-        return run.enemyDamage() * (enemy.furious ? 1.5 : 1);
+        return run.enemyDamage() * (enemy.furious ? FURIOUS_DAMAGE_FACTOR : 1);
     }
 
     @Override
@@ -109,7 +170,7 @@ final class EmpressBrain extends BossBrain {
             double angle = k * Math.PI * 2 / count + enemy.clock;
             if (!Double.isNaN(gapAngle)
                     && Math.abs(Math.atan2(Math.sin(angle - gapAngle), Math.cos(angle - gapAngle)))
-                            < .32) continue;
+                            < RING_GAP_HALF_ANGLE_RADIANS) continue;
             var bolt =
                     run.shoot(
                             Projectile.Kind.PRISM,
@@ -118,9 +179,9 @@ final class EmpressBrain extends BossBrain {
                             enemy.centerY(),
                             Math.cos(angle) * speed,
                             Math.sin(angle) * speed,
-                            9 * power(enemy, run),
-                            9,
-                            5);
+                            RING_BOLT_DAMAGE * power(enemy, run),
+                            RING_BOLT_RADIUS,
+                            RING_BOLT_LIFETIME_SECONDS);
             bolt.hue = k / (double) count;
         }
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
@@ -128,7 +189,7 @@ final class EmpressBrain extends BossBrain {
 
     @Override
     void rest(Enemy enemy, GameRun run, double seconds) {
-        Steering.flyTo(enemy, enemy.x, LOW, 260);
+        Steering.flyTo(enemy, enemy.x, LOW, REST_SPEED);
     }
 
     @Override
@@ -138,6 +199,6 @@ final class EmpressBrain extends BossBrain {
 
     @Override
     double cooldownSeconds(Enemy enemy) {
-        return enemy.furious ? .1 : .3;
+        return enemy.furious ? FURIOUS_COOLDOWN_SECONDS : COOLDOWN_SECONDS;
     }
 }
