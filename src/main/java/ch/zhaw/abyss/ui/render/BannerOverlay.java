@@ -69,14 +69,29 @@ final class BannerOverlay {
     /** Oberkante der Unterzeile ab Plattenoberkante in Oberflächenpixeln: {@value}. */
     private static final int BANNER_SUBTITLE_OFFSET_UI_PX = 60;
 
+    /** Pixelschrift für Titel und Unterzeile. */
     private final PixelFont font;
+
+    /** Modell der Meldungen, nur gelesen. */
     private final HudMessages messages;
 
+    /**
+     * Baut die Bannerzeichnung.
+     *
+     * @param font Pixelschrift
+     * @param messages Modell der Meldungen, geteilt mit der Fassade
+     */
     BannerOverlay(PixelFont font, HudMessages messages) {
         this.font = font;
         this.messages = messages;
     }
 
+    /**
+     * Zeichnet das laufende Banner: Platte, Titel und, wenn vorhanden, Unterzeile. Der Aufrufer
+     * stellt sicher, dass ein Banner läuft.
+     *
+     * @param f Ziel auf der Oberflächenebene (960 × 540)
+     */
     void draw(Frame f) {
         double a =
                 Math.min(
@@ -107,6 +122,14 @@ final class BannerOverlay {
         drawSubtitle(f, a, top);
     }
 
+    /**
+     * Zeichnet die aufziehende Platte mit ihrer oberen und unteren Farbkante.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param a Deckkraft der Einblendung, höchstens 1
+     * @param grow halbe Breite der Platte in Oberflächenpixeln
+     * @param top Oberkante der Platte in Oberflächenpixeln
+     */
     private void drawPlate(Frame f, double a, int grow, int top) {
         f.fill(
                 W / 2 - grow,
@@ -128,6 +151,14 @@ final class BannerOverlay {
                 Frame.alpha(messages.banner().color(), a));
     }
 
+    /**
+     * Zeichnet die Unterzeile, wenn es eine gibt; eine zu breite Zeile erscheint in kleiner
+     * Schrift.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param a Deckkraft der Einblendung, höchstens 1
+     * @param top Oberkante der Platte in Oberflächenpixeln
+     */
     private void drawSubtitle(Frame f, double a, int top) {
         if (!messages.banner().sub().isEmpty()) {
             int sub =
