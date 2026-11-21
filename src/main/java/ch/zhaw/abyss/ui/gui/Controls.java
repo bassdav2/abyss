@@ -167,28 +167,32 @@ final class Controls {
         f().fill(x + 1, top, w - 2, 1, enabled ? t.light : DISABLED_BUTTON_TOP_EDGE);
         f().fill(x + 1, top + h - 3, w - 2, 1, enabled ? t.dark : DISABLED_BUTTON_BOTTOM_EDGE);
         f().rect(x, top - 1, w, h, Pal.OUTLINE);
-        if (focused && enabled) {
-            double pulse =
-                    BUTTON_PULSE_BASE_ALPHA
-                            + BUTTON_PULSE_SWING_ALPHA
-                                    * Math.sin(
-                                            gui.time() * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND);
-            f().rect(x - 1, top - 2, w + 2, h + 2, Frame.alpha(t.glow, pulse));
-            f().fill(x + 1, top, w - 2, 1, Pal.mix(t.light, Pal.WHITE, BUTTON_SHINE_WHITE_SHARE));
-            shapes.chevron(x - 5, top + h / 2 - 3, t.glow, false);
-            shapes.chevron(x + w + 2, top + h / 2 - 3, t.glow, true);
-        }
+        if (focused && enabled) drawFocus(x, top, w, h, t);
         int color = enabled ? t.label : DISABLED_LABEL;
         if (focused && enabled && tone == Gui.Tone.STEEL) color = Pal.RUST_7;
         // Hohe Tasten bekommen grosse Schrift, sofern sie hineinpasst.
-        int scale =
-                h >= BIG_LABEL_MIN_HEIGHT_UI_PX
-                                && gui.width(label) * BIG_LABEL_SCALE <= w - BIG_LABEL_MARGIN_UI_PX
-                        ? BIG_LABEL_SCALE
-                        : NORMAL_LABEL_SCALE;
+        int scale = labelScale(w, h, label);
         int ly = top + (h - 2 - GuiMetrics.GLYPH_HEIGHT_PX * scale) / 2;
         gui.font().draw(f(), label, x + w / 2 - gui.width(label) * scale / 2, ly, color, scale);
         return hit;
+    }
+
+    private void drawFocus(int x, int top, int w, int h, Gui.Tone t) {
+        double pulse =
+                BUTTON_PULSE_BASE_ALPHA
+                        + BUTTON_PULSE_SWING_ALPHA
+                                * Math.sin(gui.time() * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND);
+        f().rect(x - 1, top - 2, w + 2, h + 2, Frame.alpha(t.glow, pulse));
+        f().fill(x + 1, top, w - 2, 1, Pal.mix(t.light, Pal.WHITE, BUTTON_SHINE_WHITE_SHARE));
+        shapes.chevron(x - 5, top + h / 2 - 3, t.glow, false);
+        shapes.chevron(x + w + 2, top + h / 2 - 3, t.glow, true);
+    }
+
+    private int labelScale(int w, int h, String label) {
+        return h >= BIG_LABEL_MIN_HEIGHT_UI_PX
+                        && gui.width(label) * BIG_LABEL_SCALE <= w - BIG_LABEL_MARGIN_UI_PX
+                ? BIG_LABEL_SCALE
+                : NORMAL_LABEL_SCALE;
     }
 
     boolean toggle(String id, int x, int y, int w, String label, boolean value) {
