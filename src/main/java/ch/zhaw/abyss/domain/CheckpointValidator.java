@@ -10,6 +10,18 @@ import java.util.Map;
  * Zustandslos.
  */
 final class CheckpointValidator {
+    /** Höchster Abzweig einer Route; an Wahlpositionen gibt es die Abzweige 0 und 1. */
+    private static final int MAX_BRANCH = 1;
+
+    /** Höchster Schrottbestand, den ein Spielstand nennen darf. */
+    private static final int MAX_SALVAGE = 9999;
+
+    /** Höchstes Level, das ein Spielstand nennen darf. */
+    private static final int MAX_LEVEL = 999;
+
+    /** Spielraum beim Vergleich von Leben und Energie mit ihren Höchstwerten (Rundung). */
+    private static final double RESOURCE_TOLERANCE = 1e-6;
+
     private CheckpointValidator() {}
 
     static void requirePlausibleValues(RunCheckpoint saved) {
@@ -23,7 +35,7 @@ final class CheckpointValidator {
                 || saved.depth() < 0
                 || saved.depth() >= RoomGenerator.ROOM_COUNT
                 || saved.branch() < 0
-                || saved.branch() > 1
+                || saved.branch() > MAX_BRANCH
                 || saved.kills() < 0
                 || saved.cores() < 0
                 || saved.weaponLevel() < 0
@@ -37,11 +49,11 @@ final class CheckpointValidator {
                 || saved.bonusHealth() < 0
                 || saved.elapsed() < 0
                 || saved.salvage() < 0
-                || saved.salvage() > 9999
+                || saved.salvage() > MAX_SALVAGE
                 || saved.repairKits() < 0
                 || saved.rushStacks() < 0
                 || saved.level() < 0
-                || saved.level() > 999
+                || saved.level() > MAX_LEVEL
                 || saved.pendingLevelUps() < 0
                 || saved.pendingLevelUps() > saved.level()
                 || !Double.isFinite(saved.xp())
@@ -57,9 +69,9 @@ final class CheckpointValidator {
 
     static void requireResourcesWithinLimits(RunCheckpoint saved, Player p) {
         if (saved.health() <= 0
-                || saved.health() > p.maxHealth + 1e-6
+                || saved.health() > p.maxHealth + RESOURCE_TOLERANCE
                 || saved.energy() < 0
-                || saved.energy() > p.maxEnergy() + 1e-6
+                || saved.energy() > p.maxEnergy() + RESOURCE_TOLERANCE
                 || saved.repairKits() > p.stats.maxRepairKits())
             throw new IllegalArgumentException("Ungültige Ressourcen");
     }
@@ -71,7 +83,7 @@ final class CheckpointValidator {
 
     static void requireConsistentRoute(RunCheckpoint saved) {
         if (saved.route().size() != saved.depth() + 1
-                || saved.route().stream().anyMatch(b -> b == null || b < 0 || b > 1)
+                || saved.route().stream().anyMatch(b -> b == null || b < 0 || b > MAX_BRANCH)
                 || saved.route().getLast() != saved.branch())
             throw new IllegalArgumentException("Ungültige Route");
     }
