@@ -24,11 +24,18 @@ final class CaptainBrain extends BossBrain {
     static final int HARPOON = 0, CHARGE = 1, WAVE = 2, DRONES = 3, BARRAGE = 4, TORPEDO = 5;
     static final int CROSSFIRE = 6, BOARDING = 7, RHYTHM = 8, ANCHORS = 9, BEAMS = 10;
     static final int BLINK = 11, RINGS = 12;
-    private static final int[][] CYCLES = {
-        {HARPOON, RHYTHM, CHARGE, TORPEDO, BEAMS, WAVE},
-        {CROSSFIRE, ANCHORS, BLINK, TORPEDO, RINGS, RHYTHM, DRONES, HARPOON},
-        {BARRAGE, BEAMS, ANCHORS, BLINK, RHYTHM, BOARDING, RINGS, TORPEDO, CROSSFIRE}
-    };
+
+    /** Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. */
+    private static final AttackRotation ROTATION =
+            AttackRotation.of(
+                    new int[][] {
+                        {HARPOON, RHYTHM, CHARGE, TORPEDO, BEAMS, WAVE},
+                        {CROSSFIRE, ANCHORS, BLINK, TORPEDO, RINGS, RHYTHM, DRONES, HARPOON},
+                        {
+                            BARRAGE, BEAMS, ANCHORS, BLINK, RHYTHM, BOARDING, RINGS, TORPEDO,
+                            CROSSFIRE
+                        }
+                    });
 
     /** Höhe der tiefen und der hohen Lanzen. */
     static final double LOW = GameRun.FLOOR - 32, HIGH = GameRun.FLOOR - 150;
@@ -105,8 +112,7 @@ final class CaptainBrain extends BossBrain {
 
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
-        var cycle = CYCLES[enemy.phase];
-        enemy.pattern = cycle[enemy.attacks % cycle.length];
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
     @Override
