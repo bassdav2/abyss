@@ -3,15 +3,19 @@ package ch.zhaw.abyss.ui.art;
 import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
 
 /**
- * Pixelgrafiken der Sektorwächter und der Prismenkaiserin. Jeder Boss hat eine klar lesbare
- * Silhouette und einen leuchtenden Schwachpunkt, der in der Erholung sichtbar offen liegt.
+ * Zeichnung des Bosses «Die Prismenkaiserin»: Lichtqualle mit Krone, Flügeln und schillernden
+ * Schleppen.
+ *
+ * <p>Zeichnungsdaten: Raster 96 x 100 Pixel, Ursprung oben links.
+ *
+ * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
-final class BossArt {
-    private BossArt() {}
+final class EmpressArt {
+    private EmpressArt() {}
 
     // --- Die Prismenkaiserin: Lichtqualle mit Krone, Flügeln und schillernden Schleppen ---------
 
-    static void empress(Painter p, Anim anim, int f) {
+    static void draw(Painter p, Anim anim, int f) {
         int frames = anim.frames();
         double wave = Math.sin(f / (double) frames * Math.PI * 2);
         boolean charged = anim == Anim.WINDUP;
