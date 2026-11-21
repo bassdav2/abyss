@@ -3,11 +3,9 @@ package ch.zhaw.abyss.infrastructure;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.flag;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.integer;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.list;
-import static ch.zhaw.abyss.infrastructure.PropertyReader.longValue;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.number;
 
 import ch.zhaw.abyss.application.Achievement;
-import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameRepository;
 import ch.zhaw.abyss.application.Loadout;
@@ -24,7 +22,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -136,7 +133,7 @@ public final class FileGameRepository implements GameRepository {
                     cosmetics,
                     loadout,
                     settings,
-                    career(p));
+                    CareerCodec.read(p));
         } catch (IllegalArgumentException | IOException e) {
             files.preserveOriginal(path);
             throw new IOException(
@@ -165,32 +162,10 @@ public final class FileGameRepository implements GameRepository {
         }
     }
 
-    /** Liest die Laufbahn; fehlende Werte älterer Profile beginnen bei null. */
-    private static Career career(Properties p) {
-        var divers = new EnumMap<DiverClass, Long>(DiverClass.class);
-        for (var diver : DiverClass.values())
-            divers.put(diver, Math.max(0, longValue(p, "career.diver." + diver.name())));
-        var weapons = new EnumMap<Weapon, Long>(Weapon.class);
-        for (var weapon : Weapon.values())
-            weapons.put(weapon, Math.max(0, longValue(p, "career.weapon." + weapon.name())));
-        return new Career(
-                Math.max(0, longValue(p, "career.xp")),
-                divers,
-                weapons,
-                new java.util.HashSet<>(list(p, "career.nodes")));
-    }
-
     @Override
     public void saveProfile(Profile profile) throws IOException {
         var p = new Properties();
-        var career = profile.career();
-        p.setProperty("career.xp", "" + career.xp());
-        career.diverXp()
-                .forEach((diver, xp) -> p.setProperty("career.diver." + diver.name(), "" + xp));
-        career.weaponXp()
-                .forEach((weapon, xp) -> p.setProperty("career.weapon." + weapon.name(), "" + xp));
-        p.setProperty(
-                "career.nodes", career.nodes().stream().sorted().collect(Collectors.joining(",")));
+        CareerCodec.write(p, profile.career());
         p.setProperty("runs", "" + profile.runs());
         p.setProperty("wins", "" + profile.wins());
         p.setProperty("bestRoom", "" + profile.bestRoom());
