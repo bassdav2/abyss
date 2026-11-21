@@ -102,16 +102,7 @@ final class HologramCard {
                         w - 2,
                         CARD_BAND_HEIGHT_UI_PX,
                         Frame.alpha(accent, focused ? CARD_BAND_FOCUSED_ALPHA : CARD_BAND_ALPHA));
-        int arm =
-                CARD_BRACKET_ARM_UI_PX
-                        + (focused
-                                ? (int)
-                                        Math.round(
-                                                1
-                                                        + Math.sin(
-                                                                gui.time()
-                                                                        * CARD_BRACKET_PULSE_RADIANS_PER_SECOND))
-                                : 0);
+        int arm = bracketArm(focused);
         int bracket =
                 focused
                         ? Pal.mix(accent, Pal.WHITE, CARD_BRACKET_WHITE_SHARE)
@@ -121,21 +112,35 @@ final class HologramCard {
         shapes.corner(x + w - 1 - o, y + o, arm, bracket, -1, 1);
         shapes.corner(x + o, y + h - 1 - o, arm, bracket, 1, -1);
         shapes.corner(x + w - 1 - o, y + h - 1 - o, arm, bracket, -1, -1);
-        if (focused) {
-            int sweep = (int) ((gui.time() * CARD_SWEEP_UI_PX_PER_SECOND) % (w + h)) - h;
-            for (int i = 0; i < h - 2; i++) {
-                int sx = x + 1 + sweep + i / 2;
-                if (sx >= x + 1 && sx < x + w - CARD_SWEEP_WIDTH_UI_PX)
-                    f().addRect(
-                                    sx,
-                                    y + h - 2 - i,
-                                    CARD_SWEEP_WIDTH_UI_PX,
-                                    1,
-                                    accent,
-                                    CARD_SWEEP_INTENSITY);
-            }
-        }
+        if (focused) drawSweep(x, y, w, h, accent);
         if (!enabled) f().fill(x + 1, y + 1, w - 2, h - 2, CARD_DISABLED_VEIL);
         return hit;
+    }
+
+    private int bracketArm(boolean focused) {
+        return CARD_BRACKET_ARM_UI_PX
+                + (focused
+                        ? (int)
+                                Math.round(
+                                        1
+                                                + Math.sin(
+                                                        gui.time()
+                                                                * CARD_BRACKET_PULSE_RADIANS_PER_SECOND))
+                        : 0);
+    }
+
+    private void drawSweep(int x, int y, int w, int h, int accent) {
+        int sweep = (int) ((gui.time() * CARD_SWEEP_UI_PX_PER_SECOND) % (w + h)) - h;
+        for (int i = 0; i < h - 2; i++) {
+            int sx = x + 1 + sweep + i / 2;
+            if (sx >= x + 1 && sx < x + w - CARD_SWEEP_WIDTH_UI_PX)
+                f().addRect(
+                                sx,
+                                y + h - 2 - i,
+                                CARD_SWEEP_WIDTH_UI_PX,
+                                1,
+                                accent,
+                                CARD_SWEEP_INTENSITY);
+        }
     }
 }
