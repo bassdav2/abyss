@@ -102,9 +102,7 @@ final class PlayerHurt {
         if (!p.alive() || p.invulnerableTime > 0 || run.phase() != GameRun.Phase.RUNNING)
             return false;
         if (p.barrierCharges > 0) {
-            p.barrierCharges--;
-            p.invulnerableTime = BARRIER_INVULNERABLE_SECONDS;
-            run.emit(GameEvent.at(GameEvent.Type.BLOCK, p.x, p.centerY()));
+            useBarrier(p);
             return false;
         }
         double damage =
@@ -129,17 +127,20 @@ final class PlayerHurt {
         interruptUnlessSwarm(p, direction, swarm);
         run.emit(new GameEvent(GameEvent.Type.PLAYER_HIT, p.x, p.y - HIT_EVENT_HEIGHT, damage, ""));
         retaliate(p, source, melee, direction);
-        if (p.stacks(Item.VALVE) > 0)
-            combat.explode(
-                    p.x,
-                    p.centerY(),
-                    VALVE_RADIUS,
-                    VALVE_DAMAGE_PER_STACK * p.stacks(Item.VALVE),
-                    false,
-                    true,
-                    null);
+        ventValve(p);
         reviveWithSecondHeart(p);
         return true;
+    }
+
+    /**
+     * Verbraucht eine Barrierenladung, macht die Figur kurz unverwundbar und meldet den Block.
+     *
+     * @param p getroffene Figur mit mindestens einer Barrierenladung
+     */
+    private void useBarrier(Player p) {
+        p.barrierCharges--;
+        p.invulnerableTime = BARRIER_INVULNERABLE_SECONDS;
+        run.emit(GameEvent.at(GameEvent.Type.BLOCK, p.x, p.centerY()));
     }
 
     /**
@@ -211,6 +212,23 @@ final class PlayerHurt {
                         p.x);
             if (p.shieldTime > 0) source.knockVx = -direction * PRESSURE_SHIELD_REPEL_SPEED;
         }
+    }
+
+    /**
+     * Ventil: jeder angenommene Treffer stösst eine Explosion um die Figur aus.
+     *
+     * @param p getroffene Figur
+     */
+    private void ventValve(Player p) {
+        if (p.stacks(Item.VALVE) > 0)
+            combat.explode(
+                    p.x,
+                    p.centerY(),
+                    VALVE_RADIUS,
+                    VALVE_DAMAGE_PER_STACK * p.stacks(Item.VALVE),
+                    false,
+                    true,
+                    null);
     }
 
     /**
