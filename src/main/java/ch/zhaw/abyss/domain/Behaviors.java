@@ -44,10 +44,10 @@ final class Behaviors {
 
     /**
      * Übergang: hält den von Tests gelesenen Namen der Ringgrösse als Verweis auf {@link
-     * PrismBrain#RING}.
+     * PrismBrain#RING_BOLT_COUNT}.
      */
     static final class Prism {
-        static final int RING = PrismBrain.RING;
+        static final int RING = PrismBrain.RING_BOLT_COUNT;
 
         private Prism() {}
     }
