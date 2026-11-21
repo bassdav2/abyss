@@ -9,9 +9,39 @@ final class Reverb {
     private static final int[] DIFFUSERS = {556, 441, 341, 225};
     private static final double ANTI_DENORMAL = 1e-20;
 
-    private final float[][] lines = new float[8][];
-    private final int[] positions = new int[8];
-    private final double[] feedback = new double[8], damped = new double[8];
+    /** Anzahl der Verzögerungsleitungen; gleich der Länge von {@link #LENGTHS}. */
+    private static final int LINE_COUNT = 8;
+
+    /** Basis der Pegelrechnung in Zehnerpotenzen. */
+    private static final int DECADE = 10;
+
+    /** Abfall in Zehnerpotenzen während der Nachhallzeit (-60 dB). */
+    private static final double RT60_DECADES = -3.0;
+
+    /** Kürzeste Nachhallzeit in Sekunden. */
+    private static final double MIN_SECONDS = .2;
+
+    /** Kleinste Raumgrösse, mit der die Diffusoren rechnen. */
+    private static final double MIN_DIFFUSER_SIZE = .6;
+
+    /** Vorverzögerung in Sekunden. */
+    private static final double PREDELAY_SECONDS = .022;
+
+    /** Grenzfrequenz der Dämpfung bei Helligkeit 0 in Hertz. */
+    private static final int DARK_CUTOFF_HZ = 1800;
+
+    /** Zuwachs der Dämpfungsgrenzfrequenz bis Helligkeit 1 in Hertz. */
+    private static final int BRIGHT_RANGE_HZ = 9000;
+
+    /** Rückkopplung der Allpass-Diffusoren. */
+    private static final double DIFFUSION = .5;
+
+    /** Pegel des Halls im Ausgang. */
+    private static final double WET_GAIN = .3;
+
+    private final float[][] lines = new float[LINE_COUNT][];
+    private final int[] positions = new int[LINE_COUNT];
+    private final double[] feedback = new double[LINE_COUNT], damped = new double[LINE_COUNT];
     private final float[][] diffusers = new float[DIFFUSERS.length][];
     private final int[] diffuserPositions = new int[DIFFUSERS.length];
     private final float[] predelay;
@@ -24,21 +54,25 @@ final class Reverb {
      * @param brightness 0 dunkel bis 1 hell
      */
     Reverb(double size, double seconds, double brightness) {
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < LINE_COUNT; i++) {
             int length = (int) Math.round(LENGTHS[i] * size);
             lines[i] = new float[length];
-            feedback[i] = Math.pow(10, -3.0 * length / (Dsp.RATE * Math.max(.2, seconds)));
+            feedback[i] =
+                    Math.pow(
+                            DECADE,
+                            RT60_DECADES * length / (Dsp.RATE * Math.max(MIN_SECONDS, seconds)));
         }
         for (int i = 0; i < DIFFUSERS.length; i++)
-            diffusers[i] = new float[(int) Math.round(DIFFUSERS[i] * Math.max(.6, size))];
-        predelay = new float[(int) (Dsp.RATE * .022)];
-        double cutoff = 1800 + 9000 * brightness;
+            diffusers[i] =
+                    new float[(int) Math.round(DIFFUSERS[i] * Math.max(MIN_DIFFUSER_SIZE, size))];
+        predelay = new float[(int) (Dsp.RATE * PREDELAY_SECONDS)];
+        double cutoff = DARK_CUTOFF_HZ + BRIGHT_RANGE_HZ * brightness;
         damping = 1 - Math.exp(-2 * Math.PI * cutoff / Dsp.RATE);
     }
 
     /** Liest die Sendepuffer und addiert den Hall in die Ausgänge. */
     void process(double[] inL, double[] inR, double[] outL, double[] outR, int n) {
-        final double scale = 1 / Math.sqrt(8);
+        final double scale = 1 / Math.sqrt(LINE_COUNT);
         for (int s = 0; s < n; s++) {
             double input = (inL[s] + inR[s]) * .5;
             float delayed = predelay[predelayPosition];
@@ -49,9 +83,9 @@ final class Reverb {
                 float[] buffer = diffusers[d];
                 int position = diffuserPositions[d];
                 double stored = buffer[position];
-                double v = x + stored * .5;
+                double v = x + stored * DIFFUSION;
                 buffer[position] = (float) v;
-                x = stored - v * .5;
+                x = stored - v * DIFFUSION;
                 diffuserPositions[d] = (position + 1) % buffer.length;
             }
             double a0 = tap(0), a1 = tap(1), a2 = tap(2), a3 = tap(3);
@@ -68,8 +102,8 @@ final class Reverb {
             write(5, (c1 - c5) * scale - x);
             write(6, (c2 - c6) * scale + x);
             write(7, (c3 - c7) * scale - x);
-            outL[s] += (a0 - a2 + a4 - a6) * .3;
-            outR[s] += (a1 - a3 + a5 - a7) * .3;
+            outL[s] += (a0 - a2 + a4 - a6) * WET_GAIN;
+            outR[s] += (a1 - a3 + a5 - a7) * WET_GAIN;
         }
     }
 
