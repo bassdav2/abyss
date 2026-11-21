@@ -7,9 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Malt einen Raum als Pixelstreifen: Deckenrohre, Rumpfrippen, Wandplatten, Bullaugen mit Blick
- * aufs Meer, themenspezifische Requisiten, Laufstege und Bodengitter. Dazu liefert es Lichtquellen,
- * animierte Elemente und Vordergrundsilhouetten. Alles ist aus dem Raum-Seed reproduzierbar.
+ * Raumbild eines Raums als Ergebnis: Pixelstreifen mit Deckenrohren, Rumpfrippen, Wandplatten,
+ * Bullaugen mit Blick aufs Meer, themenspezifischen Requisiten, Laufstegen und Bodengitter, dazu
+ * Lichtquellen, animierte Elemente, Vordergrundsilhouetten, Fenster und die Farbstimmung. Alles ist
+ * aus Raumplan und Routen-Seed reproduzierbar.
+ *
+ * <p>Nicht zuständig für das Malen selbst: {@link #build(RoomPlan, long)} leitet an {@link
+ * RoomArtBuilder} weiter, der die Malschritte in fester Folge ausführt.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link RoomArtBuilder}, {@link RoomScheme}.
  */
 public final class RoomArt {
     /** Pixel pro Welteinheit. */
@@ -63,68 +69,99 @@ public final class RoomArt {
     /**
      * Statische Lichtquelle.
      *
-     * @param x Position im Streifen
-     * @param y Position
+     * @param x waagrechte Mitte in Pixeln des Streifens
+     * @param y senkrechte Mitte in Pixeln, von oben
      * @param radius Radius in Pixeln
-     * @param color Farbe
-     * @param intensity Helligkeit
-     * @param flicker 0 ruhig, 1 flackernd, 2 pulsierend, 3 defekt
+     * @param color Farbe (ARGB)
+     * @param intensity Helligkeit als Faktor ohne Einheit, im Bestand .35 bis 1.1
+     * @param flicker Flackerart: {@link #FLICKER_STEADY}, {@link #FLICKER_FLICKERING}, {@link
+     *     #FLICKER_PULSING} oder {@link #FLICKER_BROKEN}
      */
     public record Light(int x, int y, int radius, int color, double intensity, int flicker) {}
 
     /** Arten animierter Elemente. */
     public enum PropKind {
+        /** Drehendes Lüfter- oder Turbinenrad. */
         FAN,
+        /** Flimmernder Bildschirm. */
         SCREEN,
+        /** Leiste blinkender Kontrolllampen. */
         BLINK,
+        /** Wogendes Leuchten des Reaktorkerns. */
         CORE,
+        /** Aufsteigende Blasen in einem Becken. */
         TANK,
+        /** Drehende Warnleuchte. */
         BEACON,
+        /** Gekräuselte Wasserfläche. */
         WATER,
+        /** Flackernde Kerzenflamme. */
         CANDLE,
+        /** Dampfquelle, aus der der Renderer Dampfteilchen steigen lässt. */
         STEAM,
+        /** Tropfstelle; ohne Erzeuger in src/main, bleibt wegen der Enum-Reihenfolge. */
         DRIP
     }
 
     /**
      * Animiertes Element.
      *
-     * @param kind Art
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
-     * @param color Hauptfarbe
+     * @param kind Art der Animation
+     * @param x linke Kante in Pixeln des Streifens
+     * @param y obere Kante in Pixeln, von oben
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
+     * @param color Hauptfarbe (ARGB)
      */
     public record Prop(PropKind kind, int x, int y, int w, int h, int color) {}
 
     /**
      * Vordergrundsilhouette mit eigener Parallaxe.
      *
-     * @param kind 0 hängendes Kabel, 1 Rohr senkrecht, 2 Strebe, 3 Maschine unten, 4 Kette
-     * @param x Position
-     * @param size Grösse
+     * @param kind Art: {@link #FOREGROUND_CABLE}, {@link #FOREGROUND_PIPE}, {@link
+     *     #FOREGROUND_STRUT}, {@link #FOREGROUND_MACHINE} oder {@link #FOREGROUND_CHAIN}
+     * @param x Position in Pixeln der Vordergrundebene
+     * @param size Grösse in Pixeln
      */
     public record Foreground(int kind, int x, int size) {}
 
     /**
      * Fenster zum Meer, für Lichtschächte.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Pixeln des Streifens
+     * @param y obere Kante in Pixeln, von oben
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
      */
     public record Window(int x, int y, int w, int h) {}
 
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
+    /** Pixel des Streifens als ARGB, zeilenweise von oben, {@link #width} mal {@link #HEIGHT}. */
     private final int[] pixels;
+
+    /** Statische Lichter in der Reihenfolge des Malens. */
     private final List<Light> lights = new ArrayList<>();
+
+    /** Animierte Elemente in der Reihenfolge des Malens. */
     private final List<Prop> props = new ArrayList<>();
+
+    /** Vordergrundsilhouetten in der Reihenfolge des Malens. */
     private final List<Foreground> foreground = new ArrayList<>();
+
+    /** Fenster zum Meer in der Reihenfolge des Malens. */
     private final List<Window> windows = new ArrayList<>();
+
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
 
+    /**
+     * Legt ein leeres, durchsichtiges Raumbild an; die Malschritte füllen es danach.
+     *
+     * @param width Breite in Pixeln
+     * @param scheme Farbstimmung des Raums
+     */
     RoomArt(int width, RoomScheme scheme) {
         this.width = width;
         this.pixels = new int[width * HEIGHT];
@@ -132,6 +169,8 @@ public final class RoomArt {
     }
 
     /**
+     * Liefert die Breite des Streifens.
+     *
      * @return Breite in Pixeln
      */
     public int width() {
@@ -139,13 +178,18 @@ public final class RoomArt {
     }
 
     /**
-     * @return Pixel des Streifens; transparente Pixel zeigen das Meer
+     * Liefert das Pixelfeld des Streifens selbst, ohne Kopie: Aufrufer teilen sich dieses Array,
+     * und jede Änderung daran ändert das Raumbild.
+     *
+     * @return Pixel als ARGB, zeilenweise von oben; transparente Pixel zeigen das Meer
      */
     public int[] pixels() {
         return pixels;
     }
 
     /**
+     * Liefert die statischen Lichter.
+     *
      * @return statische Lichter
      */
     public List<Light> lights() {
@@ -153,6 +197,8 @@ public final class RoomArt {
     }
 
     /**
+     * Liefert die animierten Elemente.
+     *
      * @return animierte Elemente
      */
     public List<Prop> props() {
@@ -160,6 +206,8 @@ public final class RoomArt {
     }
 
     /**
+     * Liefert die Vordergrundsilhouetten.
+     *
      * @return Vordergrundsilhouetten
      */
     public List<Foreground> foreground() {
@@ -167,6 +215,8 @@ public final class RoomArt {
     }
 
     /**
+     * Liefert die Fenster zum Meer.
+     *
      * @return Fenster
      */
     public List<Window> windows() {
@@ -174,35 +224,46 @@ public final class RoomArt {
     }
 
     /**
-     * @return Grundlichtfarbe
+     * Liefert die Grundlichtfarbe der Farbstimmung.
+     *
+     * @return Grundlichtfarbe (ARGB)
      */
     public int ambient() {
         return scheme.ambient();
     }
 
     /**
-     * @return Grundlichtstärke
+     * Liefert die Grundlichtstärke der Farbstimmung.
+     *
+     * @return Grundlichtstärke von 0 bis 1
      */
     public double ambientLevel() {
         return scheme.ambientLevel();
     }
 
     /**
-     * @return Akzentfarbe der Sektion
+     * Liefert die Akzentfarbe der Farbstimmung.
+     *
+     * @return Akzentfarbe der Sektion (ARGB)
      */
     public int accent() {
         return scheme.accent();
     }
 
     /**
-     * @return Lampenfarbe der Sektion
+     * Liefert die Lampenfarbe der Farbstimmung.
+     *
+     * <p>Ohne Aufrufer in src/main; gelesen vom Netz (qa ArtGolden).
+     *
+     * @return Lampenfarbe der Sektion (ARGB)
      */
     public int lamp() {
         return scheme.lamp();
     }
 
     /**
-     * Malt einen Raum.
+     * Malt einen Raum. Leitet weiter an {@link RoomArtBuilder}, der für dieses Bild einen eigenen
+     * Malstrom aus Seed, Tiefe und Zweig erzeugt.
      *
      * @param plan Raumplan
      * @param seed Routen-Seed für Variation
