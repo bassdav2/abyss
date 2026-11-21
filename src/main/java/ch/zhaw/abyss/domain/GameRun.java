@@ -630,40 +630,53 @@ public final class GameRun {
      * sichern; die Phase wechselt dabei sofort.
      */
     void clearRoom() {
-        projectiles.removeIf(q -> !q.friendly);
-        hostileShots = 0;
-        lances.clear();
-        hazards.removeIf(h -> h.life() != Double.POSITIVE_INFINITY);
+        removeHostileRemains();
         player.heal(8 * player.stacks(Item.REGEN));
         if (room.kind() == RoomPlan.Kind.BRIDGE) {
-            phase = Phase.VICTORY;
-            player.swing = null;
-            player.dashTime = 0;
-            player.shieldTime = 0;
-            player.vx = 0;
-            loot.collectAll();
-            emit(GameEvent.at(GameEvent.Type.VICTORY, player.x, player.y));
+            winRun();
             return;
         }
         phase = Phase.ROOM_CLEARED;
         clearTime = 0;
         clearedConditions.add(room.condition());
-        if (room.threat() != Threat.NONE) {
-            clearedThreats.add(room.threat());
-            drop(Pickup.Kind.CORE, 1, layout().rewardX(), FLOOR - 80);
-            emit(
-                    new GameEvent(
-                            GameEvent.Type.MACHINE,
-                            player.x,
-                            player.y,
-                            0,
-                            "TRIAL:" + room.threat().title()));
-        }
+        if (room.threat() != Threat.NONE) rewardTrial();
         if (room.salvageReward() > 0)
             dropScrap(layout().rewardX(), FLOOR - 60, room.salvageReward());
         rewards.open(room);
         if (room.hostile())
             emit(new GameEvent(GameEvent.Type.ROOM_CLEAR, player.x, player.y, 0, room.title()));
+    }
+
+    /** Räumt feindliche Geschosse, wartende Lanzen und vorübergehende Gefahren ab. */
+    private void removeHostileRemains() {
+        projectiles.removeIf(q -> !q.friendly);
+        hostileShots = 0;
+        lances.clear();
+        hazards.removeIf(h -> h.life() != Double.POSITIVE_INFINITY);
+    }
+
+    /** Beendet den Tauchgang auf der Brücke mit dem Sieg und sammelt die liegende Beute ein. */
+    private void winRun() {
+        phase = Phase.VICTORY;
+        player.swing = null;
+        player.dashTime = 0;
+        player.shieldTime = 0;
+        player.vx = 0;
+        loot.collectAll();
+        emit(GameEvent.at(GameEvent.Type.VICTORY, player.x, player.y));
+    }
+
+    /** Verbucht die bestandene Bedrohung des Raums, lässt einen Kern fallen und meldet sie. */
+    private void rewardTrial() {
+        clearedThreats.add(room.threat());
+        drop(Pickup.Kind.CORE, 1, layout().rewardX(), FLOOR - 80);
+        emit(
+                new GameEvent(
+                        GameEvent.Type.MACHINE,
+                        player.x,
+                        player.y,
+                        0,
+                        "TRIAL:" + room.threat().title()));
     }
 
     /**
