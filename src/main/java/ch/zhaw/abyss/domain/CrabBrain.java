@@ -9,37 +9,37 @@ package ch.zhaw.abyss.domain;
  */
 final class CrabBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 55);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 55);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 85 && Math.abs(Steering.dy(e, run)) < 70;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 85 && Math.abs(Steering.dy(enemy, run)) < 70;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .45;
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .2;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        Strikes.melee(e, run, 80, 60, 9);
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        Strikes.melee(enemy, run, 80, 60, 9);
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .55;
     }
 
     @Override
-    double cooldown(Enemy e) {
-        return .7 + (e.id % 3) * .1;
+    double cooldown(Enemy enemy) {
+        return .7 + (enemy.id % 3) * .1;
     }
 }
