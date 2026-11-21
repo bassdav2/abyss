@@ -9,7 +9,7 @@ import java.util.Random;
  * Regeln ziehen aus demselben Strom des Raumzustands.
  *
  * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link EnemyPicker},
- * {@link RoomDraft}.
+ * {@link RoomDraft}. Zustandslos.
  */
 final class ConditionRules {
     /** Raumposition, ab der ein Raumzustand möglich ist. */
@@ -73,8 +73,12 @@ final class ConditionRules {
     }
 
     /**
-     * Wählt den Raumzustand eines Kampfraums ab Position 2: erst ein Prozentzug, dann die Auswahl.
-     * Frühe Rückgabe ohne Zug.
+     * Wählt den Raumzustand eines Kampfraums ab Position {@value #CONDITION_MIN_DEPTH}: erst ein
+     * Prozentzug, dann die Auswahl. Frühe Rückgabe ohne Zug.
+     *
+     * @param context Eckdaten des Raums
+     * @param random Strom des Raumzustands; derselbe Strom geht danach an {@link #applyCondition}
+     * @return Raumzustand, {@link RoomCondition#NONE} ohne Zustand
      */
     RoomCondition condition(RoomContext context, Random random) {
         if (context.depth() < CONDITION_MIN_DEPTH
@@ -110,6 +114,10 @@ final class ConditionRules {
 
     /**
      * Wendet die Regeln des Raumzustands auf den Entwurf an; zieht aus dem Strom des Raumzustands.
+     * Läuft nach Schmugglerdrohne und Grundwert des Schrotts.
+     *
+     * @param draft Entwurf des Raums mit Wellen, Gefahren, Kisten und Schrott
+     * @param special Strom des Raumzustands, nach der Wahl weiterverwendet
      */
     void applyCondition(RoomDraft draft, Random special) {
         switch (draft.condition()) {
@@ -125,6 +133,9 @@ final class ConditionRules {
     /**
      * Alarm: Jede Welle unter der Obergrenze bekommt einen Gegner mehr, gewählt und platziert aus
      * dem Strom des Raumzustands.
+     *
+     * @param draft Entwurf des Raums; die Wellen werden ersetzt
+     * @param special Strom des Raumzustands
      */
     private void reinforce(RoomDraft draft, Random special) {
         var reinforced = new ArrayList<List<RoomPlan.Spawn>>();
@@ -147,6 +158,9 @@ final class ConditionRules {
     /**
      * Leck: zwei Dampflecks aus dem Strom des Raumzustands, je ein Zug, und zwei Notkisten ohne
      * Zug.
+     *
+     * @param draft Entwurf des Raums; Gefahren und Kisten werden angehängt
+     * @param special Strom des Raumzustands
      */
     private static void addLeaks(RoomDraft draft, Random special) {
         for (int i = 0; i < LEAK_COUNT; i++) {
