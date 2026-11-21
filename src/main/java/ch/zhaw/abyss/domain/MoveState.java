@@ -11,6 +11,12 @@ import java.util.Set;
  * PlayerMotor}.
  */
 final class MoveState {
+    /** Koyotezeit nach dem Verlassen des Bodens in Sekunden, in der ein Bodensprung noch gilt. */
+    private static final double COYOTE_SECONDS = .1;
+
+    /** Dauer, die ein gedrückter Sprung gepuffert bleibt, in Sekunden. */
+    private static final double JUMP_BUFFER_SECONDS = .13;
+
     private double coyoteTime, jumpBuffer;
     private int airJumps;
     private boolean airDashUsed;
@@ -18,14 +24,14 @@ final class MoveState {
 
     void updateGroundContact(boolean grounded, double dt) {
         if (grounded) {
-            coyoteTime = .1;
+            coyoteTime = COYOTE_SECONDS;
             airJumps = 0;
             airDashUsed = false;
         } else coyoteTime = Math.max(0, coyoteTime - dt);
     }
 
     void updateJumpBuffer(boolean pressed, double dt) {
-        jumpBuffer = pressed ? .13 : Math.max(0, jumpBuffer - dt);
+        jumpBuffer = pressed ? JUMP_BUFFER_SECONDS : Math.max(0, jumpBuffer - dt);
     }
 
     boolean jumpBuffered() {
