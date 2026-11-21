@@ -135,6 +135,11 @@ final class KillFeedback {
         reactions.put(GameEvent.Type.BOSS_DOWN, this::bossDown);
     }
 
+    /**
+     * Reagiert auf den Abschuss eines Gegners; die Art steht als Ordnungszahl im Betrag.
+     * Schwarmgegner und Eier gehen an {@code swarmDown}, organische Arten zerfliessen, die übrigen
+     * zerbersten; ein Elitegegner explodiert grösser und meldet den Kern.
+     */
     private void enemyDown(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -215,6 +220,11 @@ final class KillFeedback {
             camera.shake(SWARM_DOWN_SHAKE_TRAUMA * shake);
     }
 
+    /**
+     * Reagiert auf den Sieg über einen Wächter. Zieht je Explosion drei Züge aus dem Zufallsstrom
+     * (waagrechte Lage, senkrechte Lage, Radius) vor dem Aufruf; die Kaiserin bekommt zusätzlich
+     * schillernde Ringe.
+     */
     private void bossDown(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -236,6 +246,12 @@ final class KillFeedback {
         hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, BOSS_DOWN_BANNER_SECONDS);
     }
 
+    /**
+     * Liefert die Gegnerart zur Ordnungszahl, auf den gültigen Bereich geklemmt.
+     *
+     * @param ordinal Ordnungszahl aus dem Betrag des Ereignisses
+     * @return Gegnerart
+     */
     private static EnemyKind kind(double ordinal) {
         var kinds = EnemyKind.values();
         return kinds[(int) Math.max(0, Math.min(kinds.length - 1, ordinal))];
