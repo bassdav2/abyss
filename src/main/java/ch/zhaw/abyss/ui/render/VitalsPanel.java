@@ -7,6 +7,7 @@ import static ch.zhaw.abyss.ui.render.HudWidgets.icon;
 import static ch.zhaw.abyss.ui.render.HudWidgets.panel;
 
 import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -28,6 +29,13 @@ final class VitalsPanel implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
+        drawHealth(f, p);
+        drawEnergy(f, p);
+        drawRepairKits(f, p);
+        drawLevel(f, run, p, time);
+    }
+
+    private void drawHealth(Frame f, Player p) {
         // Integrität mit nachlaufender Schadensanzeige
         if (shownHealth < 0 || shownHealth < p.health()) shownHealth = p.health();
         shownHealth += (p.health() - shownHealth) * .08;
@@ -49,6 +57,9 @@ final class VitalsPanel implements HudElement {
         }
         String health = Math.round(p.health()) + " / " + Math.round(p.maxHealth());
         font.drawOutlined(f, health, 168 - font.width(health) / 2, 19, TEXT, SHADOW, 1);
+    }
+
+    private void drawEnergy(Frame f, Player p) {
         icon(f, IconArt.misc("energy"), 24, 41);
         bar(
                 f,
@@ -61,6 +72,9 @@ final class VitalsPanel implements HudElement {
                 Pal.TEAL_4,
                 0);
         font.drawShadow(f, Math.round(p.energy()) + " E", 220, 38, Pal.TEAL_5, SHADOW, 1);
+    }
+
+    private void drawRepairKits(Frame f, Player p) {
         // Reparatursets als kleine Kreuze, daneben die Taste
         int kits = p.stats().maxRepairKits();
         for (int i = 0; i < kits; i++) {
@@ -71,6 +85,9 @@ final class VitalsPanel implements HudElement {
                 f.fill(x + 1, y + 3, 7, 2, Pal.BONE);
             } else f.rect(x, y, 9, 8, 0xFF3A4450);
         }
+    }
+
+    private void drawLevel(Frame f, GameRun run, Player p, double time) {
         // Überladung: violette Leiste zur nächsten Stufe, Stufe als grosse Zahl
         double need = GameRun.xpToNext(p.level());
         boolean pending = run.pendingLevelUps() > 0 && ((int) (time * 6)) % 2 == 0;
