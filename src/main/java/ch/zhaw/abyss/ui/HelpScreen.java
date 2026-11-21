@@ -108,6 +108,21 @@ final class HelpScreen {
                 MONITOR_WIDTH_UI_PX,
                 MONITOR_HEIGHT_UI_PX,
                 Tone.AMBER);
+        controlRows(g, controls);
+        g.prefer("ok");
+        foot(g);
+        if (g.button(
+                "ok",
+                W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
+                PRIMARY_BUTTON_WIDTH_UI_PX,
+                PRIMARY_BUTTON_HEIGHT_UI_PX,
+                "VERSTANDEN",
+                Tone.AMBER,
+                true)) ScreenChrome.back(nav, inGame);
+    }
+
+    private static void controlRows(Gui g, String[][] controls) {
         for (int i = 0; i < controls.length; i++) {
             int y = ROW_TOP_UI_PX + i * ROW_STEP_UI_PX;
             g.big(KEY_X_UI_PX, y, controls[i][0], Pal.RUST_6, KEY_TEXT_SCALE);
@@ -125,16 +140,5 @@ final class HelpScreen {
                 "ROTE MARKIERUNGEN KÜNDIGEN ANGRIFFE AN.",
                 Pal.RED_4,
                 WARNING_TEXT_SCALE);
-        g.prefer("ok");
-        foot(g);
-        if (g.button(
-                "ok",
-                W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
-                FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
-                PRIMARY_BUTTON_WIDTH_UI_PX,
-                PRIMARY_BUTTON_HEIGHT_UI_PX,
-                "VERSTANDEN",
-                Tone.AMBER,
-                true)) ScreenChrome.back(nav, inGame);
     }
 }
