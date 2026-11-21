@@ -72,10 +72,10 @@ final class BroodBrain extends Brain {
     };
 
     @Override
-    void idle(Enemy e, GameRun run, double dt) {
+    void idle(Enemy enemy, GameRun run, double seconds) {
         flyTo(
-                e,
-                e.x,
+                enemy,
+                enemy.x,
                 HOVER
                         + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
@@ -83,36 +83,36 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        face(e, run);
-        double side = e.x < run.player.x ? -APPROACH_SIDE_DISTANCE : APPROACH_SIDE_DISTANCE;
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        face(enemy, run);
+        double side = enemy.x < run.player.x ? -APPROACH_SIDE_DISTANCE : APPROACH_SIDE_DISTANCE;
         flyTo(
-                e,
+                enemy,
                 run.player.x + side,
                 HOVER
                         + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
-                speed(e));
+                speed(enemy));
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
     @Override
-    void choose(Enemy e, GameRun run) {
-        var cycle = (run.cycle() > 0 ? UNLEASHED : CYCLES)[e.phase];
-        e.pattern = cycle[e.attacks % cycle.length];
-        if (e.pattern == INK) run.ink = INK_TIME;
-        if (e.pattern == SCHOOL) school(e, run);
+    void choose(Enemy enemy, GameRun run) {
+        var cycle = (run.cycle() > 0 ? UNLEASHED : CYCLES)[enemy.phase];
+        enemy.pattern = cycle[enemy.attacks % cycle.length];
+        if (enemy.pattern == INK) run.ink = INK_TIME;
+        if (enemy.pattern == SCHOOL) school(enemy, run);
     }
 
     /**
      * Fischzug: Reihen leuchtender Fische schiessen auf drei Höhen durch die Arena. Eine Höhe
      * bleibt frei; die nächste Reihe kommt von der anderen Seite mit einer anderen Lücke.
      */
-    private static void school(Enemy e, GameRun run) {
+    private static void school(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         double[] heights = {GameRun.FLOOR - 40, GameRun.FLOOR - 190, GameRun.FLOOR - 340};
         int first = run.rng.nextInt(3);
@@ -138,9 +138,9 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    double windupTime(Enemy e) {
-        return switch (e.pattern) {
-            case LUNGE -> e.phase >= 1 ? .65 : .9;
+    double windupTime(Enemy enemy) {
+        return switch (enemy.pattern) {
+            case LUNGE -> enemy.phase >= 1 ? .65 : .9;
             case SPIT -> .7;
             case SPAWN, EGGS -> .9;
             case INK -> .8;
@@ -152,25 +152,30 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return switch (e.pattern) {
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return switch (enemy.pattern) {
             case LUNGE, SPIT ->
-                    new Telegraph(Telegraph.Shape.AIM, e.x, e.centerY(), e.targetX, e.targetY);
-            case DIVE -> new Telegraph(Telegraph.Shape.COLUMN, e.targetX, 0, 190, 0);
-            case WHIRL -> new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 260, 0);
+                    new Telegraph(
+                            Telegraph.Shape.AIM,
+                            enemy.x,
+                            enemy.centerY(),
+                            enemy.targetX,
+                            enemy.targetY);
+            case DIVE -> new Telegraph(Telegraph.Shape.COLUMN, enemy.targetX, 0, 190, 0);
+            case WHIRL -> new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), 260, 0);
             default -> null;
         };
     }
 
     @Override
-    void windup(Enemy e, GameRun run, double dt) {
-        if (e.pattern == DIVE) flyTo(e, e.targetX, e.height + 40, 520);
-        else idle(e, run, dt);
+    void windup(Enemy enemy, GameRun run, double seconds) {
+        if (enemy.pattern == DIVE) flyTo(enemy, enemy.targetX, enemy.height + 40, 520);
+        else idle(enemy, run, seconds);
     }
 
     @Override
-    double strikeTime(Enemy e) {
-        return switch (e.pattern) {
+    double strikeTime(Enemy enemy) {
+        return switch (enemy.pattern) {
             case LUNGE -> .6;
             case DIVE -> 2;
             case WHIRL -> 2.4;
@@ -180,113 +185,117 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        e.clock = 0;
-        switch (e.pattern) {
+    void strikeStart(Enemy enemy, GameRun run) {
+        enemy.clock = 0;
+        switch (enemy.pattern) {
             case LUNGE -> {
-                double ddx = e.targetX - e.x, ddy = e.targetY - e.centerY();
+                double ddx = enemy.targetX - enemy.x, ddy = enemy.targetY - enemy.centerY();
                 double length = Math.max(1, Math.hypot(ddx, ddy));
-                e.vx = ddx / length * 900;
-                e.vy = ddy / length * 900;
+                enemy.vx = ddx / length * 900;
+                enemy.vy = ddy / length * 900;
             }
-            case SPIT -> spit(e, run, e.phase >= 1 ? 2 : 1);
+            case SPIT -> spit(enemy, run, enemy.phase >= 1 ? 2 : 1);
             case SPAWN -> {
-                if (minions(e, run) < 3) {
+                if (minions(enemy, run) < 3) {
                     var kind = run.cycle() > 0 ? EnemyKind.PRISM : EnemyKind.JELLY;
-                    run.summon(kind, e.x - 160, GameRun.FLOOR - 160, e);
-                    run.summon(kind, e.x + 160, GameRun.FLOOR - 160, e);
+                    run.summon(kind, enemy.x - 160, GameRun.FLOOR - 160, enemy);
+                    run.summon(kind, enemy.x + 160, GameRun.FLOOR - 160, enemy);
                 }
             }
             case EGGS -> {
                 // Eierregen: die Eier fallen aus dem Körper und schlüpfen nach kurzer Zeit.
-                int count = 3 + e.phase;
+                int count = 3 + enemy.phase;
                 for (int i = 0; i < count; i++) {
-                    double x = e.x + (i - (count - 1) / 2.0) * 120;
-                    var egg = run.summon(EnemyKind.EGG, x, e.centerY(), e);
+                    double x = enemy.x + (i - (count - 1) / 2.0) * 120;
+                    var egg = run.summon(EnemyKind.EGG, x, enemy.centerY(), enemy);
                     egg.vy = -200;
                     egg.grounded = false;
                 }
-                run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, e.centerY()));
+                run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
             }
-            case INK -> run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "INK"));
-            case WHIRL -> run.pull(e.x, 210, strikeTime(e));
+            case INK ->
+                    run.emit(
+                            new GameEvent(
+                                    GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "INK"));
+            case WHIRL -> run.pull(enemy.x, 210, strikeTime(enemy));
             case SPORES -> {}
             case SCHOOL -> {}
             default -> {
-                e.x = e.targetX;
-                e.vx = 0;
-                e.vy = 1500;
+                enemy.x = enemy.targetX;
+                enemy.vx = 0;
+                enemy.vy = 1500;
             }
         }
     }
 
     /** Säurefontäne: Klumpen im Bogen, in späteren Phasen eine zweite, weitere Salve. */
-    private static void spit(Enemy e, GameRun run, int volleys) {
-        for (int v = 0; v < volleys; v++)
+    private static void spit(Enemy enemy, GameRun run, int volleys) {
+        for (int volley = 0; volley < volleys; volley++)
             for (int i = -1; i <= 1; i++) {
                 var acid =
                         run.shoot(
                                 Projectile.Kind.ACID,
                                 false,
-                                e.x + e.facing * MOUTH_FORWARD_OFFSET,
-                                e.centerY(),
-                                (e.targetX - e.x)
+                                enemy.x + enemy.facing * MOUTH_FORWARD_OFFSET,
+                                enemy.centerY(),
+                                (enemy.targetX - enemy.x)
                                                 / (ACID_FLIGHT_SECONDS
-                                                        + v * ACID_FLIGHT_SECONDS_PER_VOLLEY)
+                                                        + volley * ACID_FLIGHT_SECONDS_PER_VOLLEY)
                                         + i * ACID_SPREAD_SPEED,
-                                -ACID_RISE_SPEED - v * ACID_RISE_SPEED_PER_VOLLEY,
+                                -ACID_RISE_SPEED - volley * ACID_RISE_SPEED_PER_VOLLEY,
                                 ACID_DAMAGE * run.enemyDamage(),
                                 ACID_RADIUS,
                                 ACID_LIFETIME_SECONDS);
                 acid.gravity = ACID_GRAVITY;
             }
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, e.centerY()));
+        run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        double before = e.clock;
-        e.clock += dt;
-        switch (e.pattern) {
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        double before = enemy.clock;
+        enemy.clock += seconds;
+        switch (enemy.pattern) {
             case LUNGE -> {
-                contact(e, run, 20);
-                if (e.y >= GameRun.FLOOR - 1) {
-                    e.vy = 0;
-                    e.vx *= .8;
+                contact(enemy, run, 20);
+                if (enemy.y >= GameRun.FLOOR - 1) {
+                    enemy.vy = 0;
+                    enemy.vx *= .8;
                 }
             }
             case DIVE -> {
-                e.vy = 1500;
-                if (e.y >= GameRun.FLOOR - 1) {
-                    e.vy = 0;
-                    run.shockwaves(e.x, 18 * run.enemyDamage(), 480);
-                    run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, GameRun.FLOOR, 190, ""));
-                    if (Math.abs(dx(e, run)) < 190)
-                        run.combat.hurtPlayer(20 * run.enemyDamage(), e.x, e, true);
-                    e.stateTime = 0;
+                enemy.vy = 1500;
+                if (enemy.y >= GameRun.FLOOR - 1) {
+                    enemy.vy = 0;
+                    run.shockwaves(enemy.x, 18 * run.enemyDamage(), 480);
+                    run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, GameRun.FLOOR, 190, ""));
+                    if (Math.abs(dx(enemy, run)) < 190)
+                        run.combat.hurtPlayer(20 * run.enemyDamage(), enemy.x, enemy, true);
+                    enemy.stateTime = 0;
                 }
             }
             case WHIRL -> {
                 // Sog mit Säureregen: wer sich nicht dagegenstemmt, landet im Maul.
-                if (Math.floor(before / .55) != Math.floor(e.clock / .55)) {
-                    e.targetX = run.player.x;
-                    spit(e, run, 1);
+                if (Math.floor(before / .55) != Math.floor(enemy.clock / .55)) {
+                    enemy.targetX = run.player.x;
+                    spit(enemy, run, 1);
                 }
-                if (Math.abs(dx(e, run)) < 80 && Math.abs(run.player.centerY() - e.centerY()) < 140)
-                    contact(e, run, 22);
+                if (Math.abs(dx(enemy, run)) < 80
+                        && Math.abs(run.player.centerY() - enemy.centerY()) < 140)
+                    contact(enemy, run, 22);
             }
             case SPORES -> {
-                if (Math.floor(before / .45) != Math.floor(e.clock / .45)) spores(e, run);
+                if (Math.floor(before / .45) != Math.floor(enemy.clock / .45)) spores(enemy, run);
             }
             default -> {}
         }
     }
 
     /** Leuchtsporen: Ringe aus Prismageschossen aus dem Köder, jeder Ring etwas verdreht. */
-    private static void spores(Enemy e, GameRun run) {
+    private static void spores(Enemy enemy, GameRun run) {
         int count = 14;
-        double offset = e.clock * 1.7 + e.attacks;
-        double lureX = e.x + e.facing * 60, lureY = e.y - e.height - 10;
+        double offset = enemy.clock * 1.7 + enemy.attacks;
+        double lureX = enemy.x + enemy.facing * 60, lureY = enemy.y - enemy.height - 10;
         for (int k = 0; k < count; k++) {
             if (k % 7 == 3) continue;
             double angle = offset + k * Math.PI * 2 / count;
@@ -306,21 +315,22 @@ final class BroodBrain extends Brain {
     }
 
     @Override
-    void strikeEnd(Enemy e, GameRun run) {
-        e.vx = 0;
-        e.vy = 0;
+    void strikeEnd(Enemy enemy, GameRun run) {
+        enemy.vx = 0;
+        enemy.vy = 0;
     }
 
     @Override
-    void recover(Enemy e, GameRun run, double dt) {
-        if (e.pattern == LUNGE || e.pattern == DIVE) flyTo(e, e.x, GameRun.FLOOR, 220);
-        else idle(e, run, dt);
+    void recover(Enemy enemy, GameRun run, double seconds) {
+        if (enemy.pattern == LUNGE || enemy.pattern == DIVE)
+            flyTo(enemy, enemy.x, GameRun.FLOOR, 220);
+        else idle(enemy, run, seconds);
     }
 
     @Override
-    double recoverTime(Enemy e) {
-        return switch (e.pattern) {
-            case LUNGE -> quick(e) ? .7 : 1.6;
+    double recoverTime(Enemy enemy) {
+        return switch (enemy.pattern) {
+            case LUNGE -> quick(enemy) ? .7 : 1.6;
             case DIVE -> 1.8;
             case EGGS -> 1.1;
             case WHIRL -> 1.2;
@@ -329,12 +339,12 @@ final class BroodBrain extends Brain {
     }
 
     /** Ab der zweiten Phase folgen Stösse paarweise dicht aufeinander. */
-    private static boolean quick(Enemy e) {
-        return e.phase >= 1 && e.attacks % 2 == 1;
+    private static boolean quick(Enemy enemy) {
+        return enemy.phase >= 1 && enemy.attacks % 2 == 1;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
     }
 }
