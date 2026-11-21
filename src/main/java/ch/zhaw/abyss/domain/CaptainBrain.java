@@ -30,9 +30,6 @@ final class CaptainBrain extends BossBrain {
         {BARRAGE, BEAMS, ANCHORS, BLINK, RHYTHM, BOARDING, RINGS, TORPEDO, CROSSFIRE}
     };
 
-    /** Rhythmus des Taktfeuers: t = tief (springen), h = hoch (unten bleiben). */
-    private static final String[] RHYTHMS = {"thththt", "tthththt", "thhttththt"};
-
     /** Höhe der tiefen und der hohen Lanzen. */
     static final double LOW = GameRun.FLOOR - 32, HIGH = GameRun.FLOOR - 150;
 
@@ -52,9 +49,9 @@ final class CaptainBrain extends BossBrain {
         new CaptainDrones(),
         new CaptainBarrage(),
         new CaptainTorpedo(),
-        LEGACY, // CROSSFIRE
-        LEGACY, // BOARDING
-        LEGACY, // RHYTHM
+        new CaptainCrossfire(),
+        new CaptainBoarding(),
+        new CaptainRhythm(),
         LEGACY, // ANCHORS
         LEGACY, // BEAMS
         LEGACY, // BLINK
@@ -174,7 +171,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
     static void legacyChosen(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case CROSSFIRE -> crossfire(run);
             case BLINK -> {
                 // Erscheint hinter der Figur, mit Blick auf sie.
                 double behind = run.player.x - run.player.facing * 130;
@@ -188,23 +184,7 @@ final class CaptainBrain extends BossBrain {
         }
     }
 
-    /**
-     * Kreuzfeuer: Harpunengeschütze an beiden Wänden zielen zuerst auf Kopfhöhe der Figur, dann in
-     * Sprunghöhe. Erst ducken bleiben, dann springen.
-     */
-    private static void crossfire(GameRun run) {
-        double width = run.layout().width();
-        double low = Math.min(GameRun.FLOOR - 60, run.player.centerY());
-        double high = GameRun.FLOOR - 210;
-        for (int side : new int[] {-1, 1}) {
-            double x = side < 0 ? 30 : width - 30;
-            double angle = side < 0 ? 0 : Math.PI;
-            run.lance(steelLance(run, x, low, angle, 1500, 14, 1.0));
-            run.lance(steelLance(run, x, high, angle, 1500, 14, 1.9));
-        }
-    }
-
-    private static Lance steelLance(
+    static Lance steelLance(
             GameRun run,
             double x,
             double y,
@@ -216,28 +196,9 @@ final class CaptainBrain extends BossBrain {
                 x, y, angle, speed, damage * run.enemyDamage(), warning, Lance.Style.STEEL, 0);
     }
 
-    /** Taktfeuer: Lanzen von wechselnden Wänden im Takt, tief zum Springen, hoch zum Bleiben. */
+    /** Leitet weiter an {@link CaptainRhythm#fire(Enemy, GameRun)}. */
     static void rhythm(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
-        String beats = RHYTHMS[Math.min(enemy.phase, RHYTHMS.length - 1)];
-        double spacing = rhythmSpacing(enemy);
-        for (int i = 0; i < beats.length(); i++) {
-            boolean left = i % 2 == 0;
-            double y = beats.charAt(i) == 't' ? LOW : HIGH;
-            run.lance(
-                    steelLance(
-                            run,
-                            left ? 30 : width - 30,
-                            y,
-                            left ? 0 : Math.PI,
-                            1350,
-                            11,
-                            .9 + i * spacing));
-        }
-    }
-
-    private static double rhythmSpacing(Enemy enemy) {
-        return .62 - .06 * enemy.phase;
+        CaptainRhythm.fire(enemy, run);
     }
 
     /**
@@ -308,9 +269,8 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case BOARDING -> .7;
-            case CROSSFIRE, RINGS -> .7;
-            case RHYTHM, ANCHORS -> .6;
+            case RINGS -> .7;
+            case ANCHORS -> .6;
             case BEAMS -> .5;
             case BLINK -> .6 - .06 * enemy.phase;
             default -> 1.0;
@@ -334,7 +294,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case RHYTHM -> .9 + RHYTHMS[Math.min(enemy.phase, 2)].length() * rhythmSpacing(enemy);
             case BEAMS -> enemy.phase >= 2 ? 2.1 : 1.6;
             case RINGS -> 1.0;
             default -> .2;
@@ -344,16 +303,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case BOARDING -> {
-                if (Brain.minions(enemy, run) < 3) {
-                    run.summon(EnemyKind.ENFORCER, 140, GameRun.FLOOR, enemy);
-                    run.summon(
-                            EnemyKind.ENFORCER, run.layout().width() - 140, GameRun.FLOOR, enemy);
-                    run.emit(
-                            new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "BOARDING"));
-                }
-            }
-            case RHYTHM -> rhythm(enemy, run);
             case ANCHORS -> {
                 anchors(enemy, run, false);
                 enemy.stateTime = anchorTime(enemy, run);
@@ -372,9 +321,6 @@ final class CaptainBrain extends BossBrain {
     static double legacyRecoverTime(Enemy enemy) {
         // Die Pausen sind die Fenster für Schaden; nach schweren Mustern dauern sie länger.
         return switch (enemy.pattern) {
-            case BOARDING -> 1.0;
-            case CROSSFIRE -> 1.6;
-            case RHYTHM -> 2.4;
             case ANCHORS -> 2.2;
             case BEAMS -> 1.8;
             case BLINK -> 1.6;
