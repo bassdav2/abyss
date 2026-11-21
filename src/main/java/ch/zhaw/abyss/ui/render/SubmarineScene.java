@@ -105,30 +105,8 @@ public final class SubmarineScene {
             "HINTEN IM HECK HAST DU NICHTS MEHR ZU VERLIEREN."
         };
         double out = Math.max(0, Math.min(1, (8.6 - t) * 2));
-        for (int i = 0; i < lines.length; i++) {
-            double a = Math.max(0, Math.min(1, (t - .6 - i * 1.6) * 1.5)) * out;
-            if (a > 0)
-                font.drawCentered(
-                        frame,
-                        lines[i],
-                        240,
-                        44 + i * 16,
-                        Frame.alpha(Pal.BONE, a),
-                        Frame.alpha(Pal.OUTLINE, a),
-                        1);
-        }
-        double title = Math.max(0, Math.min(1, (t - 5.4) * 1.5)) * out;
-        if (title > 0) {
-            String text = "VOM HECK BIS ZUR BRÜCKE";
-            font.drawOutlined(
-                    frame,
-                    text,
-                    240 - font.width(text, 2) / 2,
-                    214,
-                    Frame.alpha(Pal.RUST_6, title),
-                    Frame.alpha(Pal.OUTLINE, title),
-                    2);
-        }
+        drawStoryLines(lines, t, out);
+        drawIntroTitle(t, out);
         String skip = "TASTE · ÜBERSPRINGEN";
         font.drawShadow(frame, skip, 474 - font.width(skip, 1), 258, 0x90C8D4DC, Pal.OUTLINE, 1);
         if (t > 8.2) post.flash(frame, Pal.INK, Math.min(1, (t - 8.2) / .8));
@@ -145,6 +123,51 @@ public final class SubmarineScene {
         double rise = Math.min(1, t / 8.0);
         double ease = rise * rise * (3 - 2 * rise);
         int surface = (int) Math.round(-30 + ease * 118);
+        drawSkyAndSea(surface, ease);
+        drawSun(surface);
+        drawRisingShafts(t, calm, surface, ease);
+        int subX = (int) Math.round(30 + ease * 60), subY = (int) Math.round(236 - ease * 124);
+        lights.ambient(0xFFC0DCF0, .9 + .15 * ease);
+        hull.draw(new SubmarineHull.Placement(subX, subY, 330, 50), t, -1, -1, calm);
+        drawWaveLine(t, surface);
+        if (ease > .98 && !calm) drawSpray(t, subX, surface);
+        lights.apply(frame, emissive, 0);
+        post.bloom(frame, emissive, .9);
+        post.vignette(frame, .3, Pal.INK);
+        drawEndingTitles(t);
+    }
+
+    private void drawStoryLines(String[] lines, double t, double out) {
+        for (int i = 0; i < lines.length; i++) {
+            double a = Math.max(0, Math.min(1, (t - .6 - i * 1.6) * 1.5)) * out;
+            if (a > 0)
+                font.drawCentered(
+                        frame,
+                        lines[i],
+                        240,
+                        44 + i * 16,
+                        Frame.alpha(Pal.BONE, a),
+                        Frame.alpha(Pal.OUTLINE, a),
+                        1);
+        }
+    }
+
+    private void drawIntroTitle(double t, double out) {
+        double title = Math.max(0, Math.min(1, (t - 5.4) * 1.5)) * out;
+        if (title > 0) {
+            String text = "VOM HECK BIS ZUR BRÜCKE";
+            font.drawOutlined(
+                    frame,
+                    text,
+                    240 - font.width(text, 2) / 2,
+                    214,
+                    Frame.alpha(Pal.RUST_6, title),
+                    Frame.alpha(Pal.OUTLINE, title),
+                    2);
+        }
+    }
+
+    private void drawSkyAndSea(int surface, double ease) {
         for (int y = 0; y < frame.height(); y++) {
             int color;
             if (y < surface)
@@ -162,11 +185,17 @@ public final class SubmarineScene {
                 frame.pixel(x, y, dither > 13 ? Pal.mix(color, 0xFF000000, .06) : color);
             }
         }
+    }
+
+    private void drawSun(int surface) {
         if (surface > 12) {
             int sunY = surface - 20;
             frame.disc(424, sunY, 11, 0xFFFFF2CC);
             emissive.glow(424, sunY, 28, 0xFFFFE0A0, .9);
         }
+    }
+
+    private void drawRisingShafts(double t, boolean calm, int surface, double ease) {
         for (int k = 0; k < 7; k++) {
             double sway = calm ? 0 : Math.sin(t * .5 + k) * 5;
             int sx = 20 + k * 70 + (int) sway;
@@ -179,21 +208,23 @@ public final class SubmarineScene {
                         0xFFBFE8FF,
                         .09 * ease * (1 - (y - surface) / 270.0));
         }
-        int subX = (int) Math.round(30 + ease * 60), subY = (int) Math.round(236 - ease * 124);
-        lights.ambient(0xFFC0DCF0, .9 + .15 * ease);
-        hull.draw(new SubmarineHull.Placement(subX, subY, 330, 50), t, -1, -1, calm);
+    }
+
+    private void drawWaveLine(double t, int surface) {
         for (int x = 0; x < frame.width(); x++) {
             int wy = surface + (int) Math.round(Math.sin(x * .09 + t * 2.2) * 1.5);
             frame.fill(x, wy, 1, 2, 0xFFE8F8FF);
         }
-        if (ease > .98 && !calm)
-            for (int k = 0; k < 16; k++) {
-                int fx = subX + 200 + (int) (Math.sin(t * 3 + k * 1.7) * 30);
-                frame.pixel(fx, surface - 1 - (k % 3), 0xFFFFFFFF);
-            }
-        lights.apply(frame, emissive, 0);
-        post.bloom(frame, emissive, .9);
-        post.vignette(frame, .3, Pal.INK);
+    }
+
+    private void drawSpray(double t, int subX, int surface) {
+        for (int k = 0; k < 16; k++) {
+            int fx = subX + 200 + (int) (Math.sin(t * 3 + k * 1.7) * 30);
+            frame.pixel(fx, surface - 1 - (k % 3), 0xFFFFFFFF);
+        }
+    }
+
+    private void drawEndingTitles(double t) {
         double title = Math.max(0, Math.min(1, (t - 1.2) * 1.5));
         if (title > 0) {
             String text = "BRÜCKE EROBERT";
