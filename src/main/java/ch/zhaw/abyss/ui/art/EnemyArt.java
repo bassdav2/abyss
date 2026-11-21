@@ -89,7 +89,7 @@ public final class EnemyArt {
             case WARDEN -> new Entry(new SpriteSpec(90, 70, 42, 65), WardenArt::draw);
             case REACTOR -> new Entry(new SpriteSpec(96, 78, 48, 75), ReactorArt::draw);
             case BROOD -> new Entry(new SpriteSpec(110, 84, 52, 66), BroodMotherArt::draw);
-            case CAPTAIN -> new Entry(new SpriteSpec(76, 70, 36, 65), BossArt::captain);
+            case CAPTAIN -> new Entry(new SpriteSpec(76, 70, 36, 65), CaptainArt::draw);
             case EMPRESS -> new Entry(new SpriteSpec(96, 100, 48, 80), BossArt::empress);
         };
     }
