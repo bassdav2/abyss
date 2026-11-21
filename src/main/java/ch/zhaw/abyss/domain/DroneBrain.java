@@ -9,43 +9,50 @@ package ch.zhaw.abyss.domain;
  */
 final class DroneBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.face(e, run);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.face(enemy, run);
         double base = run.player.y < GameRun.FLOOR - 60 ? run.player.y - 110 : GameRun.FLOOR - 112;
-        double y = base + Math.sin(run.elapsed() * 2.4 + e.id) * 14;
-        double d = Math.abs(Steering.dx(e, run));
+        double y = base + Math.sin(run.elapsed() * 2.4 + enemy.id) * 14;
+        double distance = Math.abs(Steering.dx(enemy, run));
         double targetX =
-                d > 470 ? run.player.x - e.facing * 400 : d < 250 ? e.x - e.facing * 200 : e.x;
-        Steering.flyTo(e, targetX, y, Steering.speed(e));
+                distance > 470
+                        ? run.player.x - enemy.facing * 400
+                        : distance < 250 ? enemy.x - enemy.facing * 200 : enemy.x;
+        Steering.flyTo(enemy, targetX, y, Steering.speed(enemy));
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 600;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 600;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .7;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.AIM, e.x, e.y - e.height * .55, e.targetX, e.targetY);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.AIM,
+                enemy.x,
+                enemy.y - enemy.height * .55,
+                enemy.targetX,
+                enemy.targetY);
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        Strikes.shootAt(e, run, 0, 560, 9, e.targetX, e.targetY);
+    void strikeStart(Enemy enemy, GameRun run) {
+        Strikes.shootAt(enemy, run, 0, 560, 9, enemy.targetX, enemy.targetY);
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .45;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 1.6;
     }
 }
