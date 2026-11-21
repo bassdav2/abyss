@@ -29,6 +29,15 @@ final class Vent implements FixtureMechanism {
     /** Zahlwert des Ereignisses {@code "VENT"}, wenn ein Gegner startet. */
     private static final int ENEMY_EVENT_AMOUNT = 0;
 
+    /**
+     * Startet, wenn die Düse bereit ist, zuerst die Figur, falls sie am Boden über der Düse steht
+     * und nicht steigt; sonst den ersten lebenden, nicht fliegenden Gegner am Boden über der Düse
+     * in Listenreihenfolge. Je Schritt startet höchstens eine Figur; danach ruht die Düse und
+     * meldet {@code "VENT"}.
+     *
+     * @param m Dampfdüse
+     * @param run laufender Tauchgang
+     */
     @Override
     public void update(Fixture m, GameRun run) {
         if (!m.active()) return;
