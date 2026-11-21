@@ -4,7 +4,8 @@ package ch.zhaw.abyss.domain;
  * Feste Eckdaten des Raums, den {@link RoomGenerator} gerade erzeugt; reist als Parameterobjekt
  * durch die Schritte der Raumerzeugung.
  *
- * <p>Muster: Erbauer (Parameterobjekt der Schritte), Mitspieler {@link RoomGenerator}.
+ * <p>Muster: Erbauer (Parameterobjekt der Schritte), Mitspieler {@link RoomGenerator}, {@link
+ * RoomDraft}.
  *
  * @param depth Raumposition ab 0
  * @param branch Abzweig 0 oder 1
@@ -16,6 +17,16 @@ package ch.zhaw.abyss.domain;
 record RoomContext(
         int depth, int branch, int sector, int cycle, int escalation, RoomPlan.Kind kind) {
 
+    /**
+     * Leitet Sektion, Eskalationsstufe und Raumart aus Position und Zyklus ab; sie sind nicht frei
+     * setzbar. Zieht nicht aus den Strömen des Raums.
+     *
+     * @param route Aufbau der Route für die Raumart
+     * @param cycle Zyklus ab 0
+     * @param depth Raumposition ab 0
+     * @param branch Abzweig 0 oder 1
+     * @return Eckdaten des Raums
+     */
     static RoomContext create(RouteMap route, int cycle, int depth, int branch) {
         return new RoomContext(
                 depth,
