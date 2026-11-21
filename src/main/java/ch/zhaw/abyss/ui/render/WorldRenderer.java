@@ -50,6 +50,24 @@ public final class WorldRenderer {
      */
     public static final int UH = Viewport.HEIGHT_UI_PX;
 
+    /**
+     * Verkleinerungsfaktor der Lichtkarte gegenüber der Pixelwelt; kein Massstab der
+     * Oberflächenebene.
+     */
+    private static final int LIGHT_MAP_SCALE = 2;
+
+    /** Zeitfaktor der Simulation während einer Zeitlupe. */
+    private static final double SLOW_MOTION_TIME_FACTOR = .35;
+
+    /** Zeitfaktor der Simulation ohne Zeitlupe. */
+    private static final int NORMAL_TIME_FACTOR = 1;
+
+    /** Anteil der Partikel, die Effekte bei ruhiger Darstellung noch erzeugen (0 bis 1). */
+    private static final double REDUCED_MOTION_EFFECT_SHARE = .35;
+
+    /** Anteil der Partikel, die Effekte im Normalfall erzeugen (alle). */
+    private static final int FULL_EFFECT_SHARE = 1;
+
     private final Frame frame = new Frame(W, H);
 
     /** Oberflächenebene: die vergrösserte Welt plus HUD, Schrift und Menüs in feinem Raster. */
@@ -60,7 +78,7 @@ public final class WorldRenderer {
     private final RoomPropPainter roomProps = new RoomPropPainter(canvas);
     private final WaterPainter water = new WaterPainter(canvas);
     private final MachinePainter machines = new MachinePainter(frame, emissive);
-    private final LightMap lights = new LightMap(W, H, 2);
+    private final LightMap lights = new LightMap(W, H, LIGHT_MAP_SCALE);
     private final PostProcess post = new PostProcess(W, H);
     private final PixelFont font;
     private final SpriteBank bank;
@@ -221,7 +239,7 @@ public final class WorldRenderer {
      * @return Zeitfaktor für Zeitlupe, 1 bedeutet normal
      */
     public double timeScale() {
-        return feel.slowMotion > 0 ? .35 : 1;
+        return feel.slowMotion > 0 ? SLOW_MOTION_TIME_FACTOR : NORMAL_TIME_FACTOR;
     }
 
     /** Entfernt alle laufenden Effekte. */
@@ -264,7 +282,7 @@ public final class WorldRenderer {
         actors.prepare(time, look);
         feel.update(dt);
         fadeIn = Math.max(0, fadeIn - dt);
-        fx.budget(settings.reducedMotion() ? .35 : 1);
+        fx.budget(settings.reducedMotion() ? REDUCED_MOTION_EFFECT_SHARE : FULL_EFFECT_SHARE);
         fx.update(dt);
         ocean.update(dt);
         hud.update(dt);
