@@ -8,10 +8,19 @@ import java.util.Set;
  * schieben, Dampfdüsen schleudern nach oben, Pressen und Lasergitter treffen Figur und Gegner
  * gleichermassen, und Notschalter lösen auf Tastendruck einen Effekt der Sektion aus.
  *
- * <p>Die Anlage kennt nur ihren Takt. Die Wirkung auf Figuren berechnet {@link Machinery}.
+ * <p>Die Anlage kennt nur ihren Takt und ihre Merker. Die Wirkung auf Figuren berechnet {@link
+ * Machinery}.
+ *
+ * <p>Muster: Datentabelle (Anlagenart mit Anzeigename, Breite und Takt als Spalten), Mitspieler
+ * {@link Machinery}.
  */
 public final class Fixture {
-    /** Arten der Raumtechnik. */
+    /**
+     * Arten der Raumtechnik. Reihenfolge nie ändern: der Name bildet Bildnamen der QA.
+     *
+     * <p>Datentabelle: Spalten sind Anzeigename, Breite der Wirkzone in Welteinheiten und Takt
+     * (oder keiner).
+     */
     public enum Kind {
         /** Förderband am Boden, schiebt stehende Figuren. */
         CONVEYOR("Förderband", 260, null),
@@ -43,10 +52,20 @@ public final class Fixture {
         /** Notschalter, der einen Effekt der Sektion auslöst. */
         CONSOLE("Notschalter", 60, null);
 
+        /** Anzeigename. */
         private final String title;
+
+        /** Breite der Wirkzone in Welteinheiten. */
         private final double width;
+
+        /** Takt der Anlage oder {@code null} für Anlagen ohne Takt. */
         private final Cycle cycle;
 
+        /**
+         * @param title Anzeigename
+         * @param width Breite der Wirkzone in Welteinheiten
+         * @param cycle Takt oder {@code null} für Anlagen ohne Takt
+         */
         Kind(String title, double width, Cycle cycle) {
             this.title = title;
             this.width = width;
@@ -54,7 +73,10 @@ public final class Fixture {
         }
 
         /**
-         * Takt einer Anlage, die periodisch warnt und wirkt.
+         * Takt einer Anlage, die periodisch warnt und wirkt. Die Zeit im Takt liefert {@link
+         * Fixture#phase()}; sie bleibt stets kleiner als die Taktlänge.
+         *
+         * <p>Muster: Datentabelle (eine Zeile je Anlagenart mit Takt).
          *
          * @param length Taktlänge in Sekunden
          * @param warningAt Beginn der Warnung im Takt in Sekunden
@@ -62,10 +84,18 @@ public final class Fixture {
          * @param activeUntil Ende der Wirkung im Takt in Sekunden
          */
         record Cycle(double length, double warningAt, double activeAt, double activeUntil) {
+            /**
+             * @param t Zeit im Takt in Sekunden
+             * @return {@code true} im Warnfenster
+             */
             boolean warning(double t) {
                 return t >= warningAt && t < activeAt;
             }
 
+            /**
+             * @param t Zeit im Takt in Sekunden
+             * @return {@code true} im Wirkfenster
+             */
             boolean active(double t) {
                 return t >= activeAt && t < activeUntil;
             }
@@ -79,7 +109,7 @@ public final class Fixture {
         }
 
         /**
-         * @return Breite der Wirkzone
+         * @return Breite der Wirkzone in Welteinheiten
          */
         public double width() {
             return width;
@@ -96,8 +126,11 @@ public final class Fixture {
     /** Taktlänge der Presse in Sekunden. */
     static final double PRESS_CYCLE = 4.4;
 
-    /** Taktlänge von Wind und Laser in Sekunden. */
-    static final double FAN_CYCLE = 7, LASER_CYCLE = 5;
+    /** Taktlänge des Windes in Sekunden. */
+    static final double FAN_CYCLE = 7;
+
+    /** Taktlänge des Lasers in Sekunden. */
+    static final double LASER_CYCLE = 5;
 
     /** Abklingzeit eines Notschalters in Sekunden. */
     static final double CONSOLE_COOLDOWN = 14;
@@ -147,19 +180,42 @@ public final class Fixture {
     /** Höhe der Trefferzone am Boden für die übrigen Arten in Welteinheiten. */
     private static final int FLOOR_ZONE_HEIGHT = 40;
 
+    /** Art der Anlage. */
     private final Kind kind;
+
+    /** Horizontale Mitte in Welteinheiten. */
     private final double x;
-    private final int direction, sector;
-    double time, cooldown, disabled;
+
+    /** Schubrichtung für Band und Wind, -1 oder 1. */
+    private final int direction;
+
+    /** Sektion ab 0; bestimmt den Effekt eines Notschalters, jede Zahl ist erlaubt. */
+    private final int sector;
+
+    /** Verstrichene Zeit seit dem Start in Sekunden, ab dem Anfangsversatz; nur hier benutzt. */
+    double time;
+
+    /** Restliche Ruhe von Dampfdüse und Notschalter in Sekunden, 0 heisst bereit. */
+    double cooldown;
+
+    /** Restliche Abschaltzeit in Sekunden, 0 heisst eingeschaltet; schreibt {@link Machinery}. */
+    double disabled;
+
+    /**
+     * Merker für {@link Machinery}: bei der Presse «hat in dieser Wirkphase geschlagen», beim Laser
+     * «Figur in dieser Aktivierung getroffen».
+     */
     boolean struck;
+
+    /** Kennungen der Gegner, die der Laser in dieser Aktivierung schon getroffen hat. */
     final Set<Long> hitEnemies = new HashSet<>();
 
     /**
      * @param kind Art
-     * @param x horizontale Mitte
+     * @param x horizontale Mitte in Welteinheiten
      * @param direction Schubrichtung für Band und Wind, -1 oder 1
      * @param sector Sektion, bestimmt den Effekt eines Notschalters
-     * @param start Anfangsversatz im Takt, damit gleiche Anlagen nicht synchron laufen
+     * @param start Anfangsversatz im Takt in Sekunden, damit gleiche Anlagen nicht synchron laufen
      */
     Fixture(Kind kind, double x, int direction, int sector, double start) {
         this.kind = kind;
@@ -169,6 +225,11 @@ public final class Fixture {
         this.time = start;
     }
 
+    /**
+     * Schreitet die Zeit fort und zählt Ruhe und Abschaltung herunter, beide gekappt bei 0.
+     *
+     * @param dt Schrittweite in Sekunden
+     */
     void update(double dt) {
         time += dt;
         cooldown = Math.max(0, cooldown - dt);
@@ -183,14 +244,14 @@ public final class Fixture {
     }
 
     /**
-     * @return horizontale Mitte
+     * @return horizontale Mitte in Welteinheiten
      */
     public double x() {
         return x;
     }
 
     /**
-     * @return Breite der Wirkzone
+     * @return Breite der Wirkzone in Welteinheiten
      */
     public double width() {
         return kind.width();
@@ -211,7 +272,8 @@ public final class Fixture {
     }
 
     /**
-     * @return Zeit im aktuellen Takt
+     * @return Zeit im aktuellen Takt in Sekunden, in ganzen Millisekunden; für Anlagen ohne Takt
+     *     die verstrichene Zeit seit dem Start
      */
     public double phase() {
         var cycle = kind.cycle();
@@ -233,7 +295,10 @@ public final class Fixture {
     }
 
     /**
-     * @return {@code true}, während die Anlage wirkt
+     * Wirkzustand. Für Band, Presse, Wind und Laser heisst das «wirkt gerade», für Dampfdüse und
+     * Notschalter «bereit». Eine abgeschaltete Anlage wirkt nie.
+     *
+     * @return {@code true}, während die Anlage wirkt oder bereit ist
      */
     public boolean active() {
         if (disabled > 0) return false;
@@ -273,7 +338,9 @@ public final class Fixture {
     }
 
     /**
-     * @return Trefferzone von Presse und Laser
+     * Der letzte Zweig (Zone am Boden) ist unerreichbar: aufgerufen wird nur für Presse und Laser.
+     *
+     * @return Trefferzone von Presse und Laser in Welteinheiten
      */
     Bounds strikeZone() {
         return switch (kind) {
@@ -299,7 +366,7 @@ public final class Fixture {
     }
 
     /**
-     * @param actorX Position einer Figur
+     * @param actorX horizontale Position einer Figur in Welteinheiten
      * @return {@code true}, wenn die Figur in der Wirkzone steht
      */
     boolean covers(double actorX) {
@@ -307,6 +374,8 @@ public final class Fixture {
     }
 
     /**
+     * Leitet weiter an {@code ConsoleEffect.of(sector).title()}.
+     *
      * @return Name des Sektionseffekts eines Notschalters
      */
     public String consoleEffect() {
