@@ -15,7 +15,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet unten in der Mitte die Lebensleiste des Wächters mit Namen und Zustandshinweis.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
+ * HudElement}. Zustandslos.
  */
 final class BossBar implements HudElement {
     /** Breite der Lebensleiste des Wächters in Oberflächenpixeln: {@value}. */
@@ -48,14 +49,27 @@ final class BossBar implements HudElement {
     /** Textoberkante des Zustandshinweises ab Leistenoberkante in Oberflächenpixeln: {@value}. */
     private static final int STATE_TEXT_OFFSET_Y_UI_PX = 15;
 
+    /** Pixelschrift. */
     private final PixelFont font;
+
+    /** Modell der Meldungen; solange der Boss-Auftritt läuft, bleibt die Leiste verborgen. */
     private final HudMessages messages;
 
+    /**
+     * Baut die Bossleiste.
+     *
+     * @param font Pixelschrift
+     * @param messages Modell der Meldungen, geteilt mit der Fassade
+     */
     BossBar(PixelFont font, HudMessages messages) {
         this.font = font;
         this.messages = messages;
     }
 
+    /**
+     * Zeichnet Namen, Leiste und Zustandshinweis des Wächters; ohne Wächter oder solange er während
+     * des Boss-Auftritts noch erscheint, nichts.
+     */
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var boss = run.boss();
