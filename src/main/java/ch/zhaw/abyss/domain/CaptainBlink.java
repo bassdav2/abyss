@@ -42,9 +42,13 @@ final class CaptainBlink implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.6;
 
+    /**
+     * Versetzt den Lotsen schon beim Ansagen hinter die Figur, mit Blick auf sie; liegt die Stelle
+     * zu nah an einer Wand, erscheint er stattdessen vor der Figur. Meldet dabei zweimal {@code
+     * SPAWN} ({@link CaptainTeleport#jumpTo}). Die Vorwarnung liest danach seinen neuen Standort.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        // Erscheint hinter der Figur, mit Blick auf sie.
         double behind = run.player.x - run.player.facing * AMBUSH_DISTANCE;
         double width = run.layout().width();
         if (behind < WALL_MARGIN || behind > width - WALL_MARGIN)
@@ -53,28 +57,36 @@ final class CaptainBlink implements BossAttack {
         Steering.face(enemy, run);
     }
 
+    /** Ausholzeit in Sekunden; sie schrumpft mit jeder Phase. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS - WINDUP_CUT_SECONDS_PER_PHASE * enemy.phase;
     }
 
+    /** Kreis um die Körpermitte des Lotsen an seinem neuen Standort. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
                 Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, TELEGRAPH_RADIUS, 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Schlägt einmal im Nahkampf zu ({@link Strikes#melee}; der Treffer kann dort den Zufallsstrom
+     * ziehen) und meldet {@code SLAM}.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         Strikes.melee(enemy, run, MELEE_REACH, MELEE_HEIGHT, MELEE_DAMAGE);
         run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, SLAM_RING_RADIUS, ""));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
