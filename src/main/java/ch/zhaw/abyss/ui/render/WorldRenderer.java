@@ -125,6 +125,7 @@ public final class WorldRenderer {
     private double power = 1;
 
     private final ScreenFeel feel = new ScreenFeel();
+    private final HitStopBudget hitStops = new HitStopBudget();
 
     /**
      * @param font Pixelschrift
@@ -254,22 +255,8 @@ public final class WorldRenderer {
     public double takeHitStop() {
         double value = feel.hitStop;
         feel.hitStop = 0;
-        // Trefferpausen geben Wucht, im Schwarm stünde aber fast jedes Bild still. Ein Budget
-        // erlaubt im Dauerfeuer höchstens 3 % Stillstand; der erste Treffer eines Kampfes sitzt.
-        if (value <= 0 || time < hitStopReady || hitStopBudget < value) return 0;
-        hitStopBudget -= value;
-        hitStopReady = time + .25;
-        return value;
+        return hitStops.take(value, time);
     }
-
-    /** Höchster Anteil der Spielzeit, den Trefferpausen anhalten dürfen. */
-    static final double HIT_STOP_SHARE = .03;
-
-    /** Zeitpunkt der Uhr des Renderers in Sekunden, ab dem die nächste Trefferpause erlaubt ist. */
-    private double hitStopReady;
-
-    /** Verfügbares Budget an Trefferpausen in Sekunden; füllt sich mit der Spielzeit auf. */
-    private double hitStopBudget = .12;
 
     /**
      * Liefert den Zeitfaktor der Simulation.
@@ -307,7 +294,7 @@ public final class WorldRenderer {
      */
     public void update(double dt, GameRun run, Settings settings) {
         time += dt;
-        hitStopBudget = Math.min(.12, hitStopBudget + HIT_STOP_SHARE * dt);
+        hitStops.update(dt);
         events.frame();
         actors.prepare(time, look);
         feel.update(dt);
