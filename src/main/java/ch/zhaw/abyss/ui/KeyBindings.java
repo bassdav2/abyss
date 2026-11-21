@@ -9,7 +9,7 @@ import javafx.scene.input.KeyEvent;
  * Tastenbelegung einer gedrückten Taste: welche JavaFX-Taste was im Spiel und im Bordsystem
  * bedeutet.
  *
- * <p>Muster: Adapter (aus {@link GameWindow} gelöst).
+ * <p>Muster: Adapter (aus {@link GameWindow} gelöst), Mitspieler {@link KeyRouter}.
  */
 final class KeyBindings implements KeyRouter.Press {
     /** Ergebnis von {@link #digit()} für eine Taste ohne Ziffer. */
@@ -19,27 +19,55 @@ final class KeyBindings implements KeyRouter.Press {
     private final KeyCode code;
     private final InputController input;
 
+    /**
+     * Umhüllt eine gedrückte JavaFX-Taste.
+     *
+     * @param event Tastenereignis des Fensters
+     * @param input Eingabe des Spiels, die gehaltene Tasten sammelt
+     */
     KeyBindings(KeyEvent event, InputController input) {
         this.event = event;
         this.code = event.getCode();
         this.input = input;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Taste: F11.
+     */
     @Override
     public boolean togglesFullScreen() {
         return code == KeyCode.F11;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Taste: F12.
+     */
     @Override
     public boolean takesScreenshot() {
         return code == KeyCode.F12;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Taste: Escape.
+     */
     @Override
     public boolean escapes() {
         return code == KeyCode.ESCAPE;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Zuerst zählt der Text der Taste: ein Ziffernzeichen ergibt seinen Abstand zum Zeichen «1»,
+     * also «1» bis «9» die Werte 0 bis 8 und «0» den Wert -1. Ohne Ziffer im Text gelten die
+     * Ziffern- und Ziffernblocktasten 1 bis 6, sonst {@value #NO_DIGIT}.
+     */
     @Override
     public int digit() {
         String text = event.getText();
@@ -56,32 +84,62 @@ final class KeyBindings implements KeyRouter.Press {
         };
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Tasten: I und Tabulator.
+     */
     @Override
     public boolean togglesInventory() {
         return code == KeyCode.I || code == KeyCode.TAB;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Taste: M.
+     */
     @Override
     public boolean togglesMap() {
         return code == KeyCode.M;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Taste: E.
+     */
     @Override
     public boolean interacts() {
         return code == KeyCode.E;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Tasten: Leertaste, Enter und E.
+     */
     @Override
     public boolean skipsEnding() {
         return code == KeyCode.SPACE || code == KeyCode.ENTER || code == KeyCode.E;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Taste: R.
+     */
     @Override
     public boolean restarts() {
         return code == KeyCode.R;
     }
 
-    /** Übersetzt Tasten in Eingaben für das Bordsystem. */
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Pfeiltasten und W, A, S, D bewegen den Fokus; Enter, Leertaste und E bestätigen; Rücktaste
+     * und Entfernen löschen; jede andere Taste gibt ihren Text ein.
+     */
     @Override
     public void sendToMenu(Gui gui) {
         switch (event.getCode()) {
@@ -96,11 +154,21 @@ final class KeyBindings implements KeyRouter.Press {
         event.consume();
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Gibt den Tastencode an die Eingabe des Spiels weiter.
+     */
     @Override
     public void holdInRun() {
         input.down(code);
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Verbraucht das JavaFX-Ereignis.
+     */
     @Override
     public void consume() {
         event.consume();
