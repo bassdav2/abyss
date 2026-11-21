@@ -126,11 +126,25 @@ final class LabFurniture {
     private final List<Light> lights;
     private final List<Prop> props;
 
+    /**
+     * Übernimmt die Listen für Lichter und animierte Elemente aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     LabFurniture(RoomCanvas canvas) {
         lights = canvas.lights();
         props = canvas.props();
     }
 
+    /**
+     * Malt eine Kryokapsel mit Schläfer und Reif und meldet Blasen und Licht; zieht je Reifkorn
+     * erst die Spalte, dann die Höhe.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int cryoPod(Painter p, int x, Random r) {
         int w = 22, h = 52;
         p.box(x - 1, FLOOR - 6, w + 2, 6, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_5});
@@ -159,6 +173,16 @@ final class LabFurniture {
         return w + POD_BASE_OVERHANG_PX;
     }
 
+    /**
+     * Malt ein Becken mit Flüssigkeit, auf Wunsch mit Wesen darin, und meldet Blasen und Licht;
+     * zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param liquid Farbe der Flüssigkeit (ARGB)
+     * @param creature ob ein Wesen im Becken schwebt
+     * @return belegte Breite in Pixeln
+     */
     int tank(Painter p, int x, int liquid, boolean creature) {
         int w = 26, h = 58;
         p.box(x - 2, FLOOR - 8, w + 4, 8, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
@@ -192,6 +216,14 @@ final class LabFurniture {
         return w + TANK_FOOT_OVERHANG_PX;
     }
 
+    /**
+     * Malt einen Labortisch mit leuchtenden Glasröhrchen; zieht je Röhrchen seine Farbe.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int labBench(Painter p, int x, Random r) {
         p.rect(x, FLOOR - 18, 42, 3, Pal.PAPER);
         p.rect(x, FLOOR - 15, 42, 15, Pal.STEEL_3);
@@ -208,6 +240,15 @@ final class LabFurniture {
         return LAB_BENCH_WIDTH_PX;
     }
 
+    /**
+     * Malt ein Pflanzbeet mit gewellten Trieben unter einer Pflanzenlampe und meldet deren Licht;
+     * zieht je Trieb erst seine Höhe und nach dem Trieb, ob er eine Blüte trägt.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int planter(Painter p, int x, Random r) {
         int w = 40;
         p.box(x, FLOOR - 10, w, 10, new int[] {Pal.RUST_1, Pal.RUST_2, Pal.RUST_3});
