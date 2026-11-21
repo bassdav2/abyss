@@ -7,6 +7,9 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
  */
 final class ChainLightning {
+    /** Rückstoss eines Kettentreffers in Einheiten pro Sekunde ({@value}). */
+    private static final int CHAIN_KNOCKBACK = 60;
+
     private final GameRun run;
     private final Combat combat;
 
@@ -60,6 +63,6 @@ final class ChainLightning {
                         origin.centerY(),
                         target.x,
                         target.centerY()));
-        combat.hitEnemy(target, damage, Combat.Source.CHAIN, 60, origin.x);
+        combat.hitEnemy(target, damage, Combat.Source.CHAIN, CHAIN_KNOCKBACK, origin.x);
     }
 }
