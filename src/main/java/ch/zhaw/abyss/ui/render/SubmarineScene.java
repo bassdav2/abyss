@@ -20,6 +20,7 @@ public final class SubmarineScene {
     private final PixelFont font;
     private final SubmarineHull hull;
     private final SubmarineTitle titleScene;
+    private final SubmarineIntro introScene;
 
     /**
      * Zeichenziele einer Szene.
@@ -47,6 +48,7 @@ public final class SubmarineScene {
         this.hull = new SubmarineHull(frame, emissive, lights, font);
         var stage = new Stage(frame, emissive, lights, post);
         this.titleScene = new SubmarineTitle(stage, ocean, font, hull);
+        this.introScene = new SubmarineIntro(stage, ocean, font, hull);
     }
 
     /**
@@ -68,26 +70,7 @@ public final class SubmarineScene {
      * @param calm ruhige Darstellung
      */
     void intro(double t, boolean calm) {
-        emissive.clear(0);
-        ocean.draw(frame, emissive, calm ? 0 : t * 10, 0, calm);
-        lights.ambient(0xFF6A7A8A, .6);
-        int boatX = (int) Math.round(-150 + t * 24);
-        hull.draw(new SubmarineHull.Placement(boatX, 158, 280, 42), t, -1, -1, calm);
-        lights.cone(boatX + 274, 160, 0, .28, 230, 0xFFBFE8FF, .8);
-        lights.apply(frame, emissive, 0);
-        post.bloom(frame, emissive, .8);
-        post.vignette(frame, .7, Pal.INK);
-        String[] lines = {
-            "U-24. SEIT JAHREN TAUCHT DAS BOOT DURCH DIE TIEFE.",
-            "VORN AUF DER BRÜCKE BESTIMMT DER LOTSE DEN KURS.",
-            "HINTEN IM HECK HAST DU NICHTS MEHR ZU VERLIEREN."
-        };
-        double out = Math.max(0, Math.min(1, (8.6 - t) * 2));
-        drawStoryLines(lines, t, out);
-        drawIntroTitle(t, out);
-        String skip = "TASTE · ÜBERSPRINGEN";
-        font.drawShadow(frame, skip, 474 - font.width(skip, 1), 258, 0x90C8D4DC, Pal.OUTLINE, 1);
-        if (t > 8.2) post.flash(frame, Pal.INK, Math.min(1, (t - 8.2) / .8));
+        introScene.draw(t, calm);
     }
 
     /**
@@ -113,36 +96,6 @@ public final class SubmarineScene {
         post.bloom(frame, emissive, .9);
         post.vignette(frame, .3, Pal.INK);
         drawEndingTitles(t);
-    }
-
-    private void drawStoryLines(String[] lines, double t, double out) {
-        for (int i = 0; i < lines.length; i++) {
-            double a = Math.max(0, Math.min(1, (t - .6 - i * 1.6) * 1.5)) * out;
-            if (a > 0)
-                font.drawCentered(
-                        frame,
-                        lines[i],
-                        240,
-                        44 + i * 16,
-                        Frame.alpha(Pal.BONE, a),
-                        Frame.alpha(Pal.OUTLINE, a),
-                        1);
-        }
-    }
-
-    private void drawIntroTitle(double t, double out) {
-        double title = Math.max(0, Math.min(1, (t - 5.4) * 1.5)) * out;
-        if (title > 0) {
-            String text = "VOM HECK BIS ZUR BRÜCKE";
-            font.drawOutlined(
-                    frame,
-                    text,
-                    240 - font.width(text, 2) / 2,
-                    214,
-                    Frame.alpha(Pal.RUST_6, title),
-                    Frame.alpha(Pal.OUTLINE, title),
-                    2);
-        }
     }
 
     private void drawSkyAndSea(int surface, double ease) {
