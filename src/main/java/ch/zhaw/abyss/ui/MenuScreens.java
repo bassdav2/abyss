@@ -54,6 +54,7 @@ final class MenuScreens {
 
     private final Navigator nav;
     private final TitleScreen titleScreen;
+    private final HelpScreen helpScreen;
     private Loadout loadout;
     private Cosmetics look;
     private Settings draft;
@@ -65,6 +66,7 @@ final class MenuScreens {
     MenuScreens(Navigator nav) {
         this.nav = nav;
         this.titleScreen = new TitleScreen(nav);
+        this.helpScreen = new HelpScreen(nav);
     }
 
     // --- Öffnen: setzt den Auswahlzustand zurück -------------------------------------------------
@@ -924,35 +926,13 @@ final class MenuScreens {
         }
     }
 
+    /**
+     * Leitet weiter an {@link HelpScreen#draw(Gui, boolean)}.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param inGame {@code true}, wenn die Steuerung aus der Pause geöffnet wurde
+     */
     void help(Gui g, boolean inGame) {
-        g.header("STEUERUNG", "LIES DEN RAUM. DANN HANDLE.", Tone.AMBER);
-        String[][] controls = {
-            {"A / D  ·  ← / →", "Bewegen"},
-            {"LEERTASTE / W", "Springen · halten für höhere Sprünge"},
-            {"S + LEERTASTE", "Durch einen Laufsteg nach unten fallen"},
-            {"J / LINKE MAUS", "Angriff · halten für Kombination · in der Luft Luftangriff"},
-            {"SHIFT / L", "Ausweichen · kurz unverwundbar, auch in der Luft"},
-            {"K / RECHTE MAUS", "Fähigkeit · kostet Energie"},
-            {"E", "Beute, Händlerin, Werkstatt, Schrein, Tür, Schalter"},
-            {"Q", "Medkit · +35 Leben"},
-            {"I / TAB  ·  M", "Ausrüstung mit allen Upgrades  ·  Bootskarte"},
-            {"ESC · F11 · F12", "Pause · Vollbild · Bildschirmfoto"},
-            {
-                "MENÜS",
-                "Pfeile oder Maus · Enter/Leertaste wählt · Ziffern wählen Karten · Esc zurück"
-            }
-        };
-        g.panel(40, 70, 880, 404);
-        g.screen(56, 86, 848, 372, Tone.AMBER);
-        for (int i = 0; i < controls.length; i++) {
-            int y = 104 + i * 30;
-            g.big(80, y, controls[i][0], Pal.RUST_6, 2);
-            g.wrap(400, y + 4, 488, controls[i][1], Gui.MUTED, 1);
-        }
-        g.big(80, 104 + 11 * 30 + 4, "ROTE MARKIERUNGEN KÜNDIGEN ANGRIFFE AN.", Pal.RED_4, 1);
-        g.prefer("ok");
-        foot(g);
-        if (g.button("ok", W - 16 - 200, FOOT + 2, 200, 38, "VERSTANDEN", Tone.AMBER, true))
-            ScreenChrome.back(nav, inGame);
+        helpScreen.draw(g, inGame);
     }
 }
