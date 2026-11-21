@@ -89,6 +89,9 @@ final class WaveGenerator {
     /** Grundzahl der Brutnester. */
     private static final int NEST_COUNT = 2;
 
+    /** Sektionen je zusätzlichem Brutnest. */
+    private static final int SECTORS_PER_EXTRA_NEST = 2;
+
     /** Eskalationsstufe, über der ein Brutnest mehr entsteht. */
     private static final int NEST_EXTRA_ESCALATION = 10;
 
@@ -248,7 +251,7 @@ final class WaveGenerator {
             List<RoomPlan.Spawn> spawns, RoomContext context, RoomLayout layout, Random random) {
         int nests =
                 NEST_COUNT
-                        + context.sector() / 2
+                        + context.sector() / SECTORS_PER_EXTRA_NEST
                         + (context.escalation() > NEST_EXTRA_ESCALATION ? 1 : 0)
                         + (context.escalation() > NEST_SECOND_EXTRA_ESCALATION ? 1 : 0);
         double min = NEST_MIN_X, max = layout.width() - NEST_RIGHT_MARGIN;
