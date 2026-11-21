@@ -70,6 +70,9 @@ public final class Gui {
     /** Höhe der Kopfzeile eines Bildschirms. */
     public static final int HEADER = UiMetrics.HEADER_HEIGHT_UI_PX;
 
+    /** Deckkraft, mit der Sprites und Symbole voll deckend gezeichnet werden: {@value}. */
+    private static final int OPAQUE_ALPHA = 1;
+
     private final PixelFont font;
     private Frame f;
     private double time;
@@ -363,7 +366,12 @@ public final class Gui {
      * @param scale Vergrösserung
      */
     public void sprite(Sprite sprite, int x, int y, int scale) {
-        f.drawScaled(sprite, x - sprite.anchorX() * scale, y - sprite.anchorY() * scale, scale, 1);
+        f.drawScaled(
+                sprite,
+                x - sprite.anchorX() * scale,
+                y - sprite.anchorY() * scale,
+                scale,
+                OPAQUE_ALPHA);
     }
 
     /**
@@ -375,7 +383,7 @@ public final class Gui {
      * @param scale Vergrösserung
      */
     public void icon(Sprite sprite, int x, int y, int scale) {
-        f.drawScaled(sprite, x, y, scale, 1);
+        f.drawScaled(sprite, x, y, scale, OPAQUE_ALPHA);
     }
 
     /**
