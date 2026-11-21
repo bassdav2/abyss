@@ -1,10 +1,17 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Bedrohung eines Raums: eine Prüfung, die einen bestimmten Build verlangt. Wer sich auf keine
- * Stärke festlegt, gerät in solchen Räumen in Bedrängnis. Die Routenwahl zeigt die Bedrohung und ob
- * der aktuelle Build darauf vorbereitet ist. Bestandene Prüfungen bringen eine seltenere Bergung
- * und einen Datenkern.
+ * Bedrohung eines Raums mit ihren Anzeigetexten: eine Prüfung, die einen bestimmten Build verlangt.
+ * Wer sich auf keine Stärke festlegt, gerät in solchen Räumen in Bedrängnis. Die Routenwahl zeigt
+ * die Bedrohung und ob der aktuelle Build darauf vorbereitet ist. Bestandene Prüfungen bringen
+ * seltenere Beute und einen Kern.
+ *
+ * <p>Nicht zuständig für die Regeln der Vorbereitung ({@link BuildReadiness}) und für die Wirkung
+ * der Bedrohung im Raum ({@link GameRun}, {@link RoomGenerator}, {@link Combat}).
+ *
+ * <p>Datentabelle: je Bedrohung Anzeigename, Wirkung und Gegenmittel als Spieltext. Namen,
+ * Reihenfolge und Anzahl der Konstanten sind Spielregel: Die Raumerzeugung wählt über die Position,
+ * und der Name reist als Text in Ereignissen.
  */
 public enum Threat {
     /** Keine besondere Bedrohung. */
@@ -19,7 +26,7 @@ public enum Threat {
             "Flutwelle",
             "Dreimal so viele Schwarmgegner mit halbem Leben.",
             "Flächenschaden, Kreiselmesser, Teslafeld, Kettenreaktion"),
-    /** Kolosse: wenige Elitegegner mit vierfacher Integrität. */
+    /** Kolosse: wenige Elitegegner mit vierfachem Leben. */
     COLOSSUS(
             "Kolosse",
             "Wenige Elitegegner, riesig und vierfach so zäh.",
@@ -46,6 +53,11 @@ public enum Threat {
             "Brand, Kälte, Schadensspitzen");
     private final String title, description, counter;
 
+    /**
+     * @param title Anzeigename, leer für {@link #NONE}
+     * @param description Wirkung in einem Satz als Spieltext
+     * @param counter Spieltext dazu, was gegen die Bedrohung hilft
+     */
     Threat(String title, String description, String counter) {
         this.title = title;
         this.description = description;
@@ -74,7 +86,8 @@ public enum Threat {
     }
 
     /**
-     * Leitet weiter an {@link BuildReadiness#prepared}.
+     * Prüft, ob ein Build auf die Bedrohung vorbereitet ist. Leitet weiter an {@link
+     * BuildReadiness#prepared}, wo die Regel je Bedrohung steht.
      *
      * @param player Figur mit aktuellem Build
      * @return {@code true}, wenn der Build die passende Stärke mitbringt
