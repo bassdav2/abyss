@@ -10,14 +10,18 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst).
  */
 final class NoteLists {
+    /** Toleranz in Schlägen, damit Rundungsfehler eine Note nicht über eine Grenze schieben. */
+    private static final double BEAT_TOLERANCE = 1e-9;
+
     private NoteLists() {}
 
     /** Wiederholt ein Muster bis zur Stücklänge. */
     static List<Note> repeat(List<Note> pattern, double patternBeats, double totalBeats) {
         var notes = new ArrayList<Note>();
-        for (double offset = 0; offset < totalBeats - 1e-9; offset += patternBeats)
+        for (double offset = 0; offset < totalBeats - BEAT_TOLERANCE; offset += patternBeats)
             for (var note : pattern)
-                if (note.beat() + offset < totalBeats - 1e-9) notes.add(note.shifted(offset));
+                if (note.beat() + offset < totalBeats - BEAT_TOLERANCE)
+                    notes.add(note.shifted(offset));
         return notes;
     }
 
@@ -32,7 +36,7 @@ final class NoteLists {
         }
         var result = new ArrayList<Note>();
         for (var note : notes) {
-            int bar = (int) Math.floor(note.beat() / barBeats + 1e-9) + 1;
+            int bar = (int) Math.floor(note.beat() / barBeats + BEAT_TOLERANCE) + 1;
             for (int[] r : ranges)
                 if (bar >= r[0] && bar <= r[1]) {
                     result.add(note);
