@@ -9,41 +9,72 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link BroodBrain}.
  */
 final class BroodWhirl implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .7;
+
+    /** Radius der Kreisvorwarnung um die Brutmutter in Welteinheiten ({@value}). */
+    private static final int TELEGRAPH_RADIUS = 260;
+
+    /** Angriffsdauer in Sekunden; so lange wirkt auch der Sog ({@value}). */
+    private static final double STRIKE_SECONDS = 2.4;
+
+    /** Tempo, mit dem der Sog die Figur heranzieht, in Welteinheiten je Sekunde ({@value}). */
+    private static final int PULL_SPEED = 210;
+
+    /** Abstand zwischen zwei Säurestössen in Sekunden ({@value}). */
+    private static final double SPIT_INTERVAL_SECONDS = .55;
+
+    /** Salven je Säurestoss ({@value}). */
+    private static final int SPIT_VOLLEY_COUNT = 1;
+
+    /** Halbe Breite der Maulzone um die Brutmutter in Welteinheiten ({@value}). */
+    private static final int MAW_HALF_WIDTH = 80;
+
+    /** Halbe Höhe der Maulzone um die Körpermitte in Welteinheiten ({@value}). */
+    private static final int MAW_HALF_HEIGHT = 140;
+
+    /** Schaden des Bisses vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int BITE_DAMAGE = 22;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.2;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .7;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), 260, 0);
+        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), TELEGRAPH_RADIUS, 0);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return 2.4;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.pull(enemy.x, 210, strikeSeconds(enemy));
+        run.pull(enemy.x, PULL_SPEED, strikeSeconds(enemy));
     }
 
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         // Sog mit Säureregen: wer sich nicht dagegenstemmt, landet im Maul.
-        if (Math.floor(clockBefore / .55) != Math.floor(enemy.clock / .55)) {
+        if (Math.floor(clockBefore / SPIT_INTERVAL_SECONDS)
+                != Math.floor(enemy.clock / SPIT_INTERVAL_SECONDS)) {
             enemy.targetX = run.player.x;
-            BroodBrain.spit(enemy, run, 1);
+            BroodBrain.spit(enemy, run, SPIT_VOLLEY_COUNT);
         }
-        if (Math.abs(Steering.dx(enemy, run)) < 80
-                && Math.abs(run.player.centerY() - enemy.centerY()) < 140)
-            Strikes.contact(enemy, run, 22);
+        if (Math.abs(Steering.dx(enemy, run)) < MAW_HALF_WIDTH
+                && Math.abs(run.player.centerY() - enemy.centerY()) < MAW_HALF_HEIGHT)
+            Strikes.contact(enemy, run, BITE_DAMAGE);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.2;
+        return RECOVER_SECONDS;
     }
 }
