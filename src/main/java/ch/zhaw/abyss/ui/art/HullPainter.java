@@ -12,8 +12,11 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Malt die Hülle eines Raums: Wand, Felder zwischen den Rippen, Rippen, Decke, Sockel und die
- * beiden Türrahmen, je als einzelnen Malschritt.
+ * Malt die Hülle eines Raums: die Felder zwischen den Rippen mit Panoramafenstern, Bullaugen,
+ * Schaltkästen und Druckanzeigen, die Rippen und die beiden Türrahmen, je als einzelnen Malschritt.
+ *
+ * <p>Nicht zuständig für Wand und Sockel ({@link WallPainter}) und die Decke ({@link
+ * CeilingPainter}).
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
  *
@@ -80,12 +83,21 @@ final class HullPainter {
     /** Helligkeit des Warnlichts am Ausgang. */
     private static final double EXIT_LAMP_INTENSITY = .6;
 
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
     private final List<Light> lights;
     private final List<Prop> props;
     private final List<Window> windows;
 
+    /**
+     * Übernimmt Farbstimmung, Breite und Ergebnislisten aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     HullPainter(RoomCanvas canvas) {
         scheme = canvas.scheme();
         width = canvas.width();
@@ -94,6 +106,21 @@ final class HullPainter {
         windows = canvas.windows();
     }
 
+    /**
+     * Füllt jedes Feld zwischen zwei benachbarten Rippen von links nach rechts mit einem
+     * Panoramafenster, einem Bullauge, einem Schaltkasten oder einer Druckanzeige.
+     *
+     * <p>Zieht je Feld aus dem Malstrom: in Räumen mit grossen Fenstern zuerst den Zug für das
+     * Panoramafenster; fällt keines, immer den Zug für das Bullauge (auch in Räumen mit grossen
+     * Fenstern), danach ohne Bullauge die Wahl zwischen Schaltkasten und Druckanzeige. Ein Bullauge
+     * zieht dazu Höhe und Radius.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     * @param ribs Lagen der Rippen in Pixeln, von links nach rechts
+     * @param big ob der Raum grosse Fenster hat
+     * @param theme Thema des Raums; wird nicht gelesen
+     */
     void windowsBetween(Painter p, Random r, List<Integer> ribs, boolean big, RoomTheme theme) {
         for (int i = 0; i + 1 < ribs.size(); i++) {
             int left = ribs.get(i) + 8, right = ribs.get(i + 1);
@@ -110,6 +137,13 @@ final class HullPainter {
         }
     }
 
+    /**
+     * Malt ein Panoramafenster mit Rahmen und Sprossen und meldet es als Fenster.
+     *
+     * @param p Leinwand
+     * @param left linke Kante des Felds in Pixeln
+     * @param span Breite des Felds in Pixeln
+     */
     private void panoramaWindow(Painter p, int left, int span) {
         int wx = left + 6, wy = 46, ww = span - 12, wh = 88;
         p.rect(wx - 4, wy - 4, ww + 8, wh + 8, scheme.rib()[1]);
@@ -129,6 +163,15 @@ final class HullPainter {
         windows.add(new Window(wx, wy, ww, wh));
     }
 
+    /**
+     * Malt ein Bullauge mit Ring und Bolzen und meldet es als Fenster; zieht Höhe und Radius aus
+     * dem Malstrom.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     * @param left linke Kante des Felds in Pixeln
+     * @param span Breite des Felds in Pixeln
+     */
     private void porthole(Painter p, Random r, int left, int span) {
         int cx = left + span / 2, cy = 88 + r.nextInt(PORTHOLE_Y_RANGE_PX);
         int radius = 10 + r.nextInt(PORTHOLE_RADIUS_RANGE_PX);
@@ -147,6 +190,13 @@ final class HullPainter {
         windows.add(new Window(cx - radius, cy - radius, radius * 2, radius * 2));
     }
 
+    /**
+     * Malt einen Schaltkasten mit Bildschirm und Blinkleiste in der Feldmitte.
+     *
+     * @param p Leinwand
+     * @param left linke Kante des Felds in Pixeln
+     * @param span Breite des Felds in Pixeln
+     */
     private void switchBox(Painter p, int left, int span) {
         // Schaltkasten mit blinkenden Kontrollleuchten
         int bx = left + span / 2 - 10, by = 80;
@@ -156,6 +206,13 @@ final class HullPainter {
         props.add(new Prop(PropKind.BLINK, bx + 4, by + 16, 12, 6, Pal.RED_4));
     }
 
+    /**
+     * Malt eine Druckanzeige mit Zeiger in der Feldmitte.
+     *
+     * @param p Leinwand
+     * @param left linke Kante des Felds in Pixeln
+     * @param span Breite des Felds in Pixeln
+     */
     private void pressureGauge(Painter p, int left, int span) {
         // Druckanzeige mit Zeiger
         int cx = left + span / 2, cy = 96;
@@ -165,6 +222,14 @@ final class HullPainter {
         p.px(cx, cy, Pal.INK);
     }
 
+    /**
+     * Malt eine Rumpfrippe von der Decke bis zum Boden samt Nieten und Knotenblechen; zieht aus dem
+     * Malstrom, ob ein Kabelbündel an ihr hängt.
+     *
+     * @param p Leinwand
+     * @param x linke Kante der Rippe in Pixeln
+     * @param r Malstrom des Raumbilds
+     */
     void rib(Painter p, int x, Random r) {
         int[] c = scheme.rib();
         p.rect(x, RoomArt.CEILING_BOTTOM_PX, 9, FLOOR - RoomArt.CEILING_BOTTOM_PX, c[2]);
@@ -190,6 +255,11 @@ final class HullPainter {
         }
     }
 
+    /**
+     * Malt den linken Türrahmen mit Schott und Warnstreifen.
+     *
+     * @param p Leinwand
+     */
     void leftDoor(Painter p) {
         int[] c = scheme.rib();
         p.rect(0, 40, DOOR_WIDTH_PX, FLOOR - 40, c[1]);
@@ -202,6 +272,12 @@ final class HullPainter {
                 p.px(x, y, ((x + y) / HAZARD_STRIPE_WIDTH_PX) % 2 == 0 ? Pal.RUST_5 : Pal.INK);
     }
 
+    /**
+     * Malt den rechten Türrahmen mit Warnstreifen und dunklem Durchgang und meldet das Warnlicht am
+     * Ausgang.
+     *
+     * @param p Leinwand
+     */
     void rightFrame(Painter p) {
         int[] c = scheme.rib();
         int x = width - 30;
