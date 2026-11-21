@@ -8,6 +8,9 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Zeichnungsdaten: Raster 96 x 100 Pixel, Ursprung oben links.
  *
+ * <p>Zustandslos. Alle Felder sind final; je Aufruf von {@code draw} entsteht ein eigenes Exemplar
+ * (Methodenobjekt), das die Werte des Bildes für die Körperteile hält.
+ *
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class EmpressArt {
@@ -110,17 +113,43 @@ final class EmpressArt {
     /** Sättigung der Augen in Ruhe (0 bis 1). */
     private static final double EYE_SATURATION = .2;
 
+    /** Leinwand dieses Bildes. */
     private final Painter p;
+
+    /** Animation dieses Bildes. */
     private final Anim anim;
+
+    /** Bildnummer innerhalb der Animation, ab 0. */
     private final int f;
+
+    /** Schwebewelle des Bildes über die ganze Animation, von -1 bis 1. */
     private final double wave;
+
+    /** Ob die Kaiserin ausholt. */
     private final boolean charged;
+
+    /** Ob die Kaiserin angreift und die Flügel entfaltet. */
     private final boolean spread;
+
+    /** Ob die Kaiserin sich erholt. */
     private final boolean tired;
+
+    /** Höhenversatz des Körpers in Pixeln (positiv nach unten). */
     private final double lift;
+
+    /** Spalte der Körpermitte in Pixeln. */
     private final double cx;
+
+    /** Zeile der Kopfmitte in Pixeln samt Höhenversatz. */
     private final double head;
 
+    /**
+     * Berechnet Schwebewelle, Haltung, Höhenversatz, Körpermitte und Kopfzeile des Bildes.
+     *
+     * @param p Leinwand des Bildes
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     private EmpressArt(Painter p, Anim anim, int f) {
         this.p = p;
         this.anim = anim;
@@ -135,12 +164,21 @@ final class EmpressArt {
         this.head = HEAD_Y + lift;
     }
 
-    // --- Die Prismenkaiserin: Lichtqualle mit Krone, Flügeln und schillernden Schleppen ---------
-
+    /**
+     * Malt ein Bild der Animation; Einstieg für das Register von {@link EnemyArt}.
+     *
+     * @param p Leinwand 96 x 100 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void draw(Painter p, Anim anim, int f) {
         new EmpressArt(p, anim, f).paint();
     }
 
+    /**
+     * Malt die Teile in Übermalreihenfolge: Schleppen, Flügel, Leib, Kopf mit Krone, Augen, beim
+     * Treffer zuletzt den Lichtblitz.
+     */
     private void paint() {
         trains();
         wings();
@@ -150,8 +188,8 @@ final class EmpressArt {
         if (anim == Anim.HURT) p.light((int) cx, (int) head - 3, Pal.WHITE);
     }
 
+    /** Malt sieben wehende Schleppen in Regenbogentönen mit leuchtenden Spitzen. */
     private void trains() {
-        // Schleppen: sieben wehende Bänder mit leuchtenden Spitzen
         for (int r = 0; r < TRAIN_COUNT; r++) {
             double x0 = cx - 9 + r * 3;
             double prevX = x0, prevY = 60 + lift;
@@ -184,14 +222,16 @@ final class EmpressArt {
         }
     }
 
+    /**
+     * Malt zwei Flügelpaare aus Lichtfedern je Seite; sie heben sich beim Ausholen und Entfalten.
+     */
     private void wings() {
-        // Flügel: zwei Paare aus Lichtfedern
         double raise = spread ? -10 : charged ? -6 : tired ? 6 : wave * 2;
         new EmpressWings(p, cx, lift, raise, spread).paint();
     }
 
+    /** Malt den schlanken, durchscheinenden Leib mit leuchtendem Herzkern. */
     private void torso() {
-        // Leib: schlanke, durchscheinende Gestalt mit Herzkern
         p.sphere(
                 cx,
                 50 + lift,
@@ -209,8 +249,8 @@ final class EmpressArt {
                             x * x + y * y < CORE_HOT_RADIUS_SQUARED ? Pal.WHITE : core);
     }
 
+    /** Malt den Kopf als leuchtende Glocke mit Randlichtern und fünfzackiger Krone. */
     private void headAndCrown() {
-        // Kopf: leuchtende Glocke mit Krone
         p.sphere(cx, head, 14, 11, new int[] {Pal.VIOLET_3, Pal.VIOLET_4, Pal.VIOLET_5, Pal.WHITE});
         for (int x = (int) cx - RIM_REACH_PX; x <= cx + RIM_REACH_PX; x += RIM_LIGHT_SPACING_PX)
             p.light(
@@ -228,6 +268,7 @@ final class EmpressArt {
         }
     }
 
+    /** Malt die Augen, die beim Ausholen und Angriff weiss und in der Erholung matt leuchten. */
     private void eyes() {
         int eye =
                 tired
