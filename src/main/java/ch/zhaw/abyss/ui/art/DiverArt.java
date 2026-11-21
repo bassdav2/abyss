@@ -91,20 +91,6 @@ public final class DiverArt {
         SLAM
     }
 
-    private record Pose(
-            double lean,
-            int bob,
-            double frontFootX,
-            double frontFootY,
-            double backFootX,
-            double backFootY,
-            double frontHandX,
-            double frontHandY,
-            double backHandX,
-            double backHandY,
-            double weaponAngle,
-            double tilt) {}
-
     private DiverArt() {}
 
     /**
@@ -234,10 +220,11 @@ public final class DiverArt {
         int[] trim = TRIMS[look.trim()];
         int visor = VISORS[look.visor()];
         boolean heavy = diver == DiverClass.TITAN;
-        double hipX = 24 + pose.lean, hipY = 31 + pose.bob;
+        double hipX = 24 + pose.lean(), hipY = 31 + pose.bob();
         if (anim == Anim.DOWN) return down(p, suit, trim, visor);
         double shoulderY = hipY - 9;
-        double frontShoulderX = hipX + 3 + pose.tilt * 6, backShoulderX = hipX - 3 + pose.tilt * 6;
+        double frontShoulderX = hipX + 3 + pose.tilt() * 6,
+                backShoulderX = hipX - 3 + pose.tilt() * 6;
         int legWidth = heavy ? 5 : 4;
 
         // Hinteres Bein und hinterer Arm liegen im Schatten.
@@ -245,8 +232,8 @@ public final class DiverArt {
                 p,
                 hipX - 1.5,
                 hipY,
-                pose.backFootX,
-                pose.backFootY,
+                pose.backFootX(),
+                pose.backFootY(),
                 legWidth,
                 Pal.shade(suit[0], .9),
                 Pal.STEEL_1,
@@ -255,51 +242,57 @@ public final class DiverArt {
                 p,
                 backShoulderX,
                 shoulderY,
-                pose.backHandX,
-                pose.backHandY,
+                pose.backHandX(),
+                pose.backHandY(),
                 suit[0],
                 Pal.STEEL_1,
                 heavy);
 
         // Atemflaschen auf dem Rücken.
-        double tankX = hipX - 9 + pose.tilt * 5;
+        double tankX = hipX - 9 + pose.tilt() * 5;
         tanks(p, tankX, hipY - 13, trim, heavy);
 
         if (diver == DiverClass.SPARK) antenna(p, tankX + 2, hipY - 14, anim);
-        if (diver == DiverClass.HARPOONER) scarf(p, hipX - 4 + pose.tilt * 6, hipY - 11, pose);
+        if (diver == DiverClass.HARPOONER) scarf(p, hipX - 4 + pose.tilt() * 6, hipY - 11, pose);
 
         // Rumpf mit Brustplatte und Gürtel.
-        torso(p, hipX, hipY, suit, trim, pose.tilt, heavy);
-        accessory(p, diver, hipX + pose.tilt * 3, hipY, trim);
+        torso(p, hipX, hipY, suit, trim, pose.tilt(), heavy);
+        accessory(p, diver, hipX + pose.tilt() * 3, hipY, trim);
 
         leg(
                 p,
                 hipX + 1.5,
                 hipY,
-                pose.frontFootX,
-                pose.frontFootY,
+                pose.frontFootX(),
+                pose.frontFootY(),
                 legWidth,
                 suit[1],
                 Pal.STEEL_2,
                 trim[1]);
 
         // Helm sitzt leicht vor der Körpermitte.
-        double helmetX = hipX + 1 + pose.tilt * 9, helmetY = hipY - 16;
+        double helmetX = hipX + 1 + pose.tilt() * 9, helmetY = hipY - 16;
         helmet(p, look.helmet(), helmetX, helmetY, trim, visor, suit);
 
         // Waffe hinter der vorderen Hand, danach Arm und Handschuh.
-        weapon(p, weapon, pose.frontHandX, pose.frontHandY, Math.toRadians(pose.weaponAngle), anim);
+        weapon(
+                p,
+                weapon,
+                pose.frontHandX(),
+                pose.frontHandY(),
+                Math.toRadians(pose.weaponAngle()),
+                anim);
         arm(
                 p,
                 frontShoulderX,
                 shoulderY,
-                pose.frontHandX,
-                pose.frontHandY,
+                pose.frontHandX(),
+                pose.frontHandY(),
                 suit[1],
                 Pal.STEEL_2,
                 heavy);
-        if (weapon == Weapon.TESLA) teslaGlove(p, pose.frontHandX, pose.frontHandY);
-        else glove(p, pose.frontHandX, pose.frontHandY);
+        if (weapon == Weapon.TESLA) teslaGlove(p, pose.frontHandX(), pose.frontHandY());
+        else glove(p, pose.frontHandX(), pose.frontHandY());
 
         p.outline(Pal.OUTLINE);
         return p.sprite(ANCHOR_X, ANCHOR_Y);
@@ -418,9 +411,9 @@ public final class DiverArt {
     }
 
     private static void scarf(Painter p, double x, double y, Pose pose) {
-        double wave = pose.bob * .8 + pose.lean * .5;
+        double wave = pose.bob() * .8 + pose.lean() * .5;
         for (int i = 0; i < 9; i++) {
-            double sx = x - i * 1.1 - Math.max(0, pose.lean) * i * .25;
+            double sx = x - i * 1.1 - Math.max(0, pose.lean()) * i * .25;
             double sy = y + i * .55 + Math.sin(i * .9 + wave) * .8;
             p.rect(
                     (int) Math.round(sx),
