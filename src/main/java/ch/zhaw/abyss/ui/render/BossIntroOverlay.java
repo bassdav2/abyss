@@ -71,12 +71,7 @@ final class BossIntroOverlay {
     void draw(Frame f) {
         if (messages.bossName() == null) return;
         double t = messages.bossTime();
-        double bars =
-                Math.min(1, t * INTRO_BARS_FADE_PER_SECOND)
-                        * Math.min(1, (BOSS_INTRO_SECONDS - t) * INTRO_BARS_FADE_PER_SECOND);
-        int h = (int) Math.round(INTRO_BAR_HEIGHT_UI_PX * bars);
-        f.fill(0, 0, W, h, Pal.INK);
-        f.fill(0, H - h, W, h, Pal.INK);
+        drawCinemaBars(f, t);
         double a =
                 Math.min(
                                 1,
@@ -86,6 +81,19 @@ final class BossIntroOverlay {
                                                 * INTRO_TEXT_FADE_IN_PER_SECOND))
                         * Math.min(1, (BOSS_INTRO_SECONDS - t) * 2);
         if (a <= 0) return;
+        drawTitle(f, t, a);
+    }
+
+    private void drawCinemaBars(Frame f, double t) {
+        double bars =
+                Math.min(1, t * INTRO_BARS_FADE_PER_SECOND)
+                        * Math.min(1, (BOSS_INTRO_SECONDS - t) * INTRO_BARS_FADE_PER_SECOND);
+        int h = (int) Math.round(INTRO_BAR_HEIGHT_UI_PX * bars);
+        f.fill(0, 0, W, h, Pal.INK);
+        f.fill(0, H - h, W, h, Pal.INK);
+    }
+
+    private void drawTitle(Frame f, double t, double a) {
         String name = messages.bossName().toUpperCase();
         int scale =
                 font.width(name, INTRO_NAME_SCALE) > W - INTRO_NAME_MARGIN_UI_PX
