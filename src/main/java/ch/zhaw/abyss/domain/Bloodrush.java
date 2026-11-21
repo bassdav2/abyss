@@ -40,8 +40,11 @@ final class Bloodrush {
     }
 
     /**
+     * Angriffstempo-Bonus des Blutrauschs: ein fester Anteil je Rauschstufe, gedeckelt nach der
+     * Upgrade-Stufe des Moduls.
+     *
      * @param p Figur
-     * @return Angriffstempo-Bonus des Blutrauschs
+     * @return Bonus als Anteil, 0 ohne Modul oder ohne Rauschstufen
      */
     static double frenzyBonus(Player p) {
         int stacks = p.stacks(Item.BLOODRUSH);
