@@ -1,5 +1,11 @@
 package ch.zhaw.abyss.infrastructure;
 
+import static ch.zhaw.abyss.infrastructure.PropertyReader.flag;
+import static ch.zhaw.abyss.infrastructure.PropertyReader.integer;
+import static ch.zhaw.abyss.infrastructure.PropertyReader.list;
+import static ch.zhaw.abyss.infrastructure.PropertyReader.longValue;
+import static ch.zhaw.abyss.infrastructure.PropertyReader.number;
+
 import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.application.Cosmetics;
@@ -230,14 +236,6 @@ public final class FileGameRepository implements GameRepository {
                 new java.util.HashSet<>(list(p, "career.nodes")));
     }
 
-    private static long longValue(Properties p, String key) {
-        try {
-            return Long.parseLong(p.getProperty(key, "0").trim());
-        } catch (NumberFormatException e) {
-            return 0;
-        }
-    }
-
     @Override
     public void saveProfile(Profile profile) throws IOException {
         var p = new Properties();
@@ -415,23 +413,5 @@ public final class FileGameRepository implements GameRepository {
         p.setProperty("health", "" + Math.max(1, Math.min(health, 100)));
         p.setProperty("energy", "" + Math.min(number(p, "energy", 100), 100));
         p.setProperty("repairKits", "" + Math.min(3, integer(p, "repairKits", 1)));
-    }
-
-    private static List<String> list(Properties p, String key) {
-        String value = p.getProperty(key, "");
-        if (value.isBlank()) return List.of();
-        return Arrays.stream(value.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
-    }
-
-    private static int integer(Properties p, String key, int fallback) {
-        return Integer.parseInt(p.getProperty(key, "" + fallback).trim());
-    }
-
-    private static double number(Properties p, String key, double fallback) {
-        return Double.parseDouble(p.getProperty(key, "" + fallback).trim());
-    }
-
-    private static boolean flag(Properties p, String key, boolean fallback) {
-        return Boolean.parseBoolean(p.getProperty(key, "" + fallback).trim());
     }
 }
