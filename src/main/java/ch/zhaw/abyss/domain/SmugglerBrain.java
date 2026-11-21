@@ -1,14 +1,16 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Schmugglerdrohne mit Beute: greift nie an, hält Abstand und entkommt nach {@value #ESCAPE_TIME}
- * Sekunden durch einen Lüftungsschacht.
+ * Verhalten der Schmugglerdrohne, eines fliehenden Fliegers mit Beute: greift nie an, weicht der
+ * Figur innerhalb der Wände aus und entkommt nach {@value #ESCAPE_TIME} Sekunden durch einen
+ * Lüftungsschacht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
  */
 final class SmugglerBrain extends Brain {
+    /** Zeit in Sekunden, nach der die Drohne entkommt, gemessen an ihrer Animationszeit. */
     static final double ESCAPE_TIME = 15;
 
     /** Abstand in Welteinheiten, den die Drohne zu beiden Wänden hält ({@value}). */
@@ -43,6 +45,11 @@ final class SmugglerBrain extends Brain {
     /** Ausholzeit in Sekunden ({@value}); ohne Wirkung, weil die Drohne nie ausholt. */
     private static final int UNUSED_WINDUP_SECONDS = 1;
 
+    /**
+     * Flieht waagrecht vor der nahen Figur, pendelt sonst, und dreht am Rand zur Raummitte. Nach
+     * Ablauf der Fluchtzeit markiert sich die Drohne einmal als entkommen und meldet {@code
+     * MACHINE} mit dem Text {@code ESCAPE}.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         double away = enemy.x >= run.player.x ? 1 : -1;
@@ -69,11 +76,13 @@ final class SmugglerBrain extends Brain {
         }
     }
 
+    /** Die Drohne holt nie aus. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return false;
     }
 
+    /** Ausholzeit in Sekunden; nie gebraucht, weil {@link #ready} nie zustimmt. */
     @Override
     double windupTime(Enemy enemy) {
         return UNUSED_WINDUP_SECONDS;
