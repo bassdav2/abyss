@@ -13,6 +13,105 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
  * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst).
  */
 final class SubmarineIntro {
+    /** Tempo, mit dem das Meer am Boot vorbeizieht, in Pixeln je Sekunde. */
+    private static final int DRIFT_PX_PER_SECOND = 10;
+
+    /** Sektion, deren Farbstimmung das Meer zeigt. */
+    private static final int SEA_SECTOR = 0;
+
+    /** Farbe des Umgebungslichts. */
+    private static final int AMBIENT_COLOR = 0xFF6A7A8A;
+
+    /** Stärke des Umgebungslichts. */
+    private static final double AMBIENT_INTENSITY = .6;
+
+    /** Linke Kante des Rumpfs zu Beginn der Szene in Pixeln. */
+    private static final int BOAT_START_X_PX = -150;
+
+    /** Fahrt des Boots in Pixeln je Sekunde. */
+    private static final int BOAT_SPEED_PX_PER_SECOND = 24;
+
+    /** Vertikale Mitte des Rumpfs in Pixeln. */
+    private static final int HULL_CENTER_Y_PX = 158;
+
+    /** Länge des Rumpfs in Pixeln. */
+    private static final int HULL_LENGTH_PX = 280;
+
+    /** Höhe des Rumpfs in Pixeln. */
+    private static final int HULL_HEIGHT_PX = 42;
+
+    /** Ursprung des Lichtkegels hinter der linken Kante des Rumpfs in Pixeln. */
+    private static final int CONE_OFFSET_X_PX = 274;
+
+    /** Höhe des Ursprungs des Lichtkegels in Pixeln. */
+    private static final int CONE_Y_PX = 160;
+
+    /** Richtung des Lichtkegels in Bogenmass (nach rechts). */
+    private static final int CONE_ANGLE_RADIANS = 0;
+
+    /** Halber Öffnungswinkel des Lichtkegels in Bogenmass. */
+    private static final double CONE_SPREAD_RADIANS = .28;
+
+    /** Reichweite des Lichtkegels in Pixeln. */
+    private static final int CONE_LENGTH_PX = 230;
+
+    /** Farbe des Lichtkegels. */
+    private static final int SEARCHLIGHT_COLOR = 0xFFBFE8FF;
+
+    /** Stärke des Lichtkegels. */
+    private static final double CONE_INTENSITY = .8;
+
+    /** Stärke des Leuchtens. */
+    private static final double BLOOM_STRENGTH = .8;
+
+    /** Stärke der Randabdunklung. */
+    private static final double VIGNETTE_STRENGTH = .7;
+
+    /** Zeitpunkt, zu dem die Schrift ganz ausgeblendet ist, in Sekunden. */
+    private static final double TEXT_GONE_AT_SECONDS = 8.6;
+
+    /** Rechter Rand des Hinweises zum Überspringen in Pixeln. */
+    private static final int SKIP_RIGHT_PX = 474;
+
+    /** Grundlinie des Hinweises zum Überspringen in Pixeln. */
+    private static final int SKIP_Y_PX = 258;
+
+    /** Farbe des Hinweises zum Überspringen. */
+    private static final int SKIP_COLOR = 0x90C8D4DC;
+
+    /** Zeitpunkt, ab dem das Bild in Schwarz abblendet, in Sekunden. */
+    private static final double BLACKOUT_AT_SECONDS = 8.2;
+
+    /** Dauer der Abblende in Sekunden. */
+    private static final double BLACKOUT_SECONDS = .8;
+
+    /** Zeitpunkt, zu dem die erste Erzählzeile einblendet, in Sekunden. */
+    private static final double STORY_AT_SECONDS = .6;
+
+    /** Abstand der Einblendungen der Erzählzeilen in Sekunden. */
+    private static final double STORY_LINE_STEP_SECONDS = 1.6;
+
+    /** Einblendtempo der Schrift in Deckkraft je Sekunde. */
+    private static final double FADE_IN_PER_SECOND = 1.5;
+
+    /** Waagrechte Bildmitte in Pixeln. */
+    private static final int CENTER_X_PX = 240;
+
+    /** Grundlinie der ersten Erzählzeile in Pixeln. */
+    private static final int STORY_TOP_PX = 44;
+
+    /** Zeilenabstand der Erzählzeilen in Pixeln. */
+    private static final int STORY_LINE_PX = 16;
+
+    /** Zeitpunkt, zu dem der Schriftzug einblendet, in Sekunden. */
+    private static final double TITLE_AT_SECONDS = 5.4;
+
+    /** Vergrösserung des Schriftzugs. */
+    private static final int TITLE_SCALE = 2;
+
+    /** Oberkante des Schriftzugs in Pixeln. */
+    private static final int TITLE_Y_PX = 214;
+
     private final Frame frame, emissive;
     private final LightMap lights;
     private final PostProcess post;
@@ -32,36 +131,64 @@ final class SubmarineIntro {
 
     void draw(double t, boolean calm) {
         emissive.clear(0);
-        ocean.draw(frame, emissive, calm ? 0 : t * 10, 0, calm);
-        lights.ambient(0xFF6A7A8A, .6);
-        int boatX = (int) Math.round(-150 + t * 24);
-        hull.draw(new SubmarineHull.Placement(boatX, 158, 280, 42), t, -1, -1, calm);
-        lights.cone(boatX + 274, 160, 0, .28, 230, 0xFFBFE8FF, .8);
+        ocean.draw(frame, emissive, calm ? 0 : t * DRIFT_PX_PER_SECOND, SEA_SECTOR, calm);
+        lights.ambient(AMBIENT_COLOR, AMBIENT_INTENSITY);
+        int boatX = (int) Math.round(BOAT_START_X_PX + t * BOAT_SPEED_PX_PER_SECOND);
+        hull.draw(
+                new SubmarineHull.Placement(
+                        boatX, HULL_CENTER_Y_PX, HULL_LENGTH_PX, HULL_HEIGHT_PX),
+                t,
+                SubmarineHull.NO_ROOM,
+                SubmarineHull.MARKS_NONE,
+                calm);
+        lights.cone(
+                boatX + CONE_OFFSET_X_PX,
+                CONE_Y_PX,
+                CONE_ANGLE_RADIANS,
+                CONE_SPREAD_RADIANS,
+                CONE_LENGTH_PX,
+                SEARCHLIGHT_COLOR,
+                CONE_INTENSITY);
         lights.apply(frame, emissive, 0);
-        post.bloom(frame, emissive, .8);
-        post.vignette(frame, .7, Pal.INK);
+        post.bloom(frame, emissive, BLOOM_STRENGTH);
+        post.vignette(frame, VIGNETTE_STRENGTH, Pal.INK);
         String[] lines = {
             "U-24. SEIT JAHREN TAUCHT DAS BOOT DURCH DIE TIEFE.",
             "VORN AUF DER BRÜCKE BESTIMMT DER LOTSE DEN KURS.",
             "HINTEN IM HECK HAST DU NICHTS MEHR ZU VERLIEREN."
         };
-        double out = Math.max(0, Math.min(1, (8.6 - t) * 2));
+        double out = Math.max(0, Math.min(1, (TEXT_GONE_AT_SECONDS - t) * 2));
         drawStoryLines(lines, t, out);
         drawIntroTitle(t, out);
         String skip = "TASTE · ÜBERSPRINGEN";
-        font.drawShadow(frame, skip, 474 - font.width(skip, 1), 258, 0x90C8D4DC, Pal.OUTLINE, 1);
-        if (t > 8.2) post.flash(frame, Pal.INK, Math.min(1, (t - 8.2) / .8));
+        font.drawShadow(
+                frame,
+                skip,
+                SKIP_RIGHT_PX - font.width(skip, 1),
+                SKIP_Y_PX,
+                SKIP_COLOR,
+                Pal.OUTLINE,
+                1);
+        if (t > BLACKOUT_AT_SECONDS)
+            post.flash(frame, Pal.INK, Math.min(1, (t - BLACKOUT_AT_SECONDS) / BLACKOUT_SECONDS));
     }
 
     private void drawStoryLines(String[] lines, double t, double out) {
         for (int i = 0; i < lines.length; i++) {
-            double a = Math.max(0, Math.min(1, (t - .6 - i * 1.6) * 1.5)) * out;
+            double a =
+                    Math.max(
+                                    0,
+                                    Math.min(
+                                            1,
+                                            (t - STORY_AT_SECONDS - i * STORY_LINE_STEP_SECONDS)
+                                                    * FADE_IN_PER_SECOND))
+                            * out;
             if (a > 0)
                 font.drawCentered(
                         frame,
                         lines[i],
-                        240,
-                        44 + i * 16,
+                        CENTER_X_PX,
+                        STORY_TOP_PX + i * STORY_LINE_PX,
                         Frame.alpha(Pal.BONE, a),
                         Frame.alpha(Pal.OUTLINE, a),
                         1);
@@ -69,17 +196,17 @@ final class SubmarineIntro {
     }
 
     private void drawIntroTitle(double t, double out) {
-        double title = Math.max(0, Math.min(1, (t - 5.4) * 1.5)) * out;
+        double title = Math.max(0, Math.min(1, (t - TITLE_AT_SECONDS) * FADE_IN_PER_SECOND)) * out;
         if (title > 0) {
             String text = "VOM HECK BIS ZUR BRÜCKE";
             font.drawOutlined(
                     frame,
                     text,
-                    240 - font.width(text, 2) / 2,
-                    214,
+                    CENTER_X_PX - font.width(text, TITLE_SCALE) / 2,
+                    TITLE_Y_PX,
                     Frame.alpha(Pal.RUST_6, title),
                     Frame.alpha(Pal.OUTLINE, title),
-                    2);
+                    TITLE_SCALE);
         }
     }
 }
