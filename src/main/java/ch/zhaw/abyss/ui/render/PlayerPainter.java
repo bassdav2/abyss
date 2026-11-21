@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 
 import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.PropArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -51,6 +52,11 @@ final class PlayerPainter {
                         : p.hurtTime() > .08 ? .35 : p.overdriveTime() > 0 ? .15 : 0;
         frame.draw(sprite, x, y, flip, tint, amount, blink ? .45 : 1);
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
+        drawShieldBubble(p, x, y, time);
+        drawDrone(p, x, y, flip, time);
+    }
+
+    private void drawShieldBubble(Player p, int x, int y, double time) {
         if (p.shieldTime() > 0
                 || p.shield() > 0
                         && p.shield() >= p.stats().maxShield() * .99
@@ -66,6 +72,9 @@ final class PlayerPainter {
                 emissive.add(bx, by, Pal.TEAL_5, strength * .6);
             }
         }
+    }
+
+    private void drawDrone(Player p, int x, int y, boolean flip, double time) {
         if (p.droneTime() > 0) {
             int dx = x - p.facing() * 12, dy = y - 44 + (int) Math.round(Math.sin(time * 4) * 2);
             var drone = PropArt.small(((int) (time * 20)) % 2 == 0 ? "drone0" : "drone1");
