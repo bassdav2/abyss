@@ -4,22 +4,46 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Gegnerarten mit Grundwerten. Das Verhalten liefert {@link #behavior()} als austauschbare
- * Strategie; die Werte hier sind reine Daten.
+ * Gegnerarten mit ihren Grundwerten und ihrer Einordnung als Boss, Schwarm, fliegend oder ortsfest.
+ *
+ * <p>Nicht zuständig für das Verhalten einer Art ({@link EnemyBehaviors}) und für die Anpassung der
+ * Werte an Tiefe, Schwierigkeit und Bedrohung ({@link GameRun}).
+ *
+ * <p>Datentabelle: je Art eine Zeile mit den Spalten Anzeigename, Grundleben, Breite und Höhe der
+ * Trefferzone in Welteinheiten, Grundtempo in Welteinheiten je Sekunde, Bedrohungspunkte, früheste
+ * Sektion und Schrott; Bosse tragen als neunte Spalte ihren Panzerfaktor. Namen, Reihenfolge und
+ * Anzahl der Konstanten sind Spielregel: Die Position einer Art reist als Zahl in Ereignissen und
+ * legt die Reihenfolge fest, in der ausstehende Schwärme nachströmen.
  */
 public enum EnemyKind {
+    // Spalten: Name, Leben, Breite, Höhe, Tempo, Bedrohungspunkte, früheste Sektion, Schrott
+    // (Bosse zusätzlich: Panzerfaktor).
+
+    /** Bodengegner, der heranrückt, auf Stege nachspringt und aus kurzer Distanz vorstürmt. */
     SCUTTLER("Schrottläufer", 44, 62, 58, 160, 1, 0, 2),
+    /** Schwebender Schütze, der Abstand hält und ein gezieltes Energiegeschoss feuert. */
     DRONE("Wachdrohne", 34, 56, 52, 110, 1, 0, 2),
+    /** Schwerer Bodengegner mit einem weiten Überkopfschlag. */
     SENTINEL("Schottwächter", 95, 78, 124, 95, 3, 0, 5),
+    /** Rollender Bodengegner, der sich neben der Figur selbst sprengt. */
     BOMBER("Kugelbombe", 26, 50, 50, 235, 1, 0, 2),
+    /** Bodengegner mit einem kurzen Flammenstrahl, der die Figur entzündet. */
     WELDER("Schweissroboter", 75, 80, 96, 90, 2, 1, 4),
+    /** Ortsfester Schütze an der Decke, der eine Dreiersalve feuert. */
     TURRET("Geschützturm", 60, 70, 56, 0, 2, 1, 3),
+    /** Langsamer Bodengegner, der Minen im Bogen wirft. */
     MINELAYER("Minenleger", 80, 96, 78, 65, 2, 1, 4),
+    /** Schwebender Gegner, der in der Nähe der Figur einen Stromstoss entlädt. */
     JELLY("Leuchtqualle", 42, 64, 72, 70, 2, 2, 3),
+    /** Lauernder Bodengegner, der verborgen heranzieht und unter der Figur herausschnellt. */
     EEL("Tiefseeaal", 58, 120, 46, 0, 2, 2, 3),
+    /** Schwerer Bodengegner hinter einem Schild, der die Figur wegrammt. */
     SHIELDBEARER("Schildträger", 110, 84, 118, 80, 3, 2, 6),
+    /** Bodengegner des Kommandodecks, der mit dem Schockstab weit vorstösst. */
     ENFORCER("Sicherheitsautomat", 120, 70, 128, 115, 3, 3, 6),
+    /** Hoch schwebender Schütze mit einer schnellen, aufgefächerten Dreiersalve. */
     SEEKER("Suchlichtsonde", 50, 58, 50, 125, 2, 3, 3),
+    /** Fliehender Flieger mit Beute, der nie angreift und nach kurzer Zeit entkommt. */
     SMUGGLER("Schmugglerdrohne", 70, 56, 44, 250, 0, 0, 26),
 
     /** Schwarm: winzige Rostmilbe, die in Horden aus Lüftungen und Schotts quillt. */
@@ -51,15 +75,23 @@ public enum EnemyKind {
 
     /** Brutei der Brutmutter: schlüpft nach kurzer Zeit zu drei Rostmilben. */
     EGG("Brutei", 28, 30, 30, 0, 0, 2, 0),
+
+    /** Boss der Hecksektion: Ansturm gegen die Wand, Bodenstampfer und Ankerwurf. */
     WARDEN("Der Schottmeister", 600, 150, 170, 120, 0, 0, 35, .45),
+
+    /** Boss des Maschinendecks: Fächerfeuer, Bodenwellen, Strahlen und Kernspirale. */
     REACTOR("Der Reaktorkern", 720, 170, 180, 60, 0, 1, 40, .38),
+
+    /** Boss des Forschungsdecks: stösst herab, spuckt Säure und legt Eier. */
     BROOD("Die Brutmutter", 820, 200, 150, 150, 0, 2, 45, .5),
+
+    /** Boss des Kommandodecks: trägt Deckung und lässt Schaden nur in seinen Pausen durch. */
     CAPTAIN("Der Lotse", 1100, 110, 160, 125, 0, 3, 60, .3),
 
-    /** Endgegnerin ab dem zweiten Zyklus: Lichtlanzen, Prismenbolzen und Sonnentanz. */
+    /** Endgegnerin ab dem zweiten Durchlauf: Lichtlanzen, Prismenbolzen und Sonnentanz. */
     EMPRESS("Die Prismenkaiserin", 450, 150, 170, 140, 0, 3, 80, .35);
 
-    /** Bosse: die vier Sektionsbosse und die Prismenkaiserin. */
+    /** Bosse: je einer am Ende jeder Sektion, dazu die Prismenkaiserin. */
     private static final Set<EnemyKind> BOSSES =
             EnumSet.of(WARDEN, REACTOR, BROOD, CAPTAIN, EMPRESS);
 
@@ -67,7 +99,7 @@ public enum EnemyKind {
     private static final Set<EnemyKind> SWARM =
             EnumSet.of(MITE, GLOWFISH, NANODRONE, SPITTER, FUSE, PRISM, LANCER, CRAB);
 
-    /** Ortsfeste Arten. */
+    /** Ortsfeste Arten, die spätere Wellen nicht neben die Figur versetzen. */
     private static final Set<EnemyKind> STATIONARY = EnumSet.of(TURRET, HIVE, EGG);
 
     /** Arten ohne Schwerkraft. */
@@ -88,11 +120,20 @@ public enum EnemyKind {
     /** Dauer des Auftritts aller übrigen Arten in Sekunden ({@value}). */
     private static final double SPAWN_SECONDS = .55;
 
-    final double health, width, height, speed;
+    /** Grundleben vor jeder Skalierung. */
+    final double health;
+
+    /** Breite und Höhe der Trefferzone in Welteinheiten. */
+    final double width, height;
+
+    /** Grundtempo in Welteinheiten je Sekunde; 0 für Arten, deren Verhalten es nicht nutzt. */
+    final double speed;
+
     private final String title;
     private final int threat, minSector, salvage;
     private final double armor;
 
+    /** Legt eine Art ohne Panzerung an; die Spalten bedeuten dasselbe wie mit Panzerfaktor. */
     EnemyKind(
             String title,
             double health,
@@ -105,6 +146,19 @@ public enum EnemyKind {
         this(title, health, width, height, speed, threat, minSector, salvage, UNARMORED);
     }
 
+    /**
+     * Legt eine Art mit Panzerfaktor an (Bosse).
+     *
+     * @param title angezeigter Name
+     * @param health Grundleben
+     * @param width Breite der Trefferzone in Welteinheiten
+     * @param height Höhe der Trefferzone in Welteinheiten
+     * @param speed Grundtempo in Welteinheiten je Sekunde
+     * @param threat Bedrohungspunkte, die die Art im Budget einer Welle kostet
+     * @param minSector früheste Sektion ab 0, in der die Art auftaucht
+     * @param salvage Schrott beim Abschuss
+     * @param armor Faktor auf den Schaden, solange die Panzerung wirkt (1 = unverändert)
+     */
     EnemyKind(
             String title,
             double health,
@@ -127,7 +181,7 @@ public enum EnemyKind {
     }
 
     /**
-     * @return {@code true} für Sektorwächter und den Lotsen
+     * @return {@code true} für die Bosse der vier Sektionen und die Prismenkaiserin
      */
     public boolean boss() {
         return BOSSES.contains(this);
@@ -141,7 +195,8 @@ public enum EnemyKind {
     }
 
     /**
-     * @return {@code true} für ortsfeste Arten, die weder Rückstoss noch Abstossung bewegt
+     * @return {@code true} für ortsfeste Arten; spätere Wellen versetzen sie nicht neben die Figur.
+     *     Rückstoss und Auseinanderschieben haben eigene Regeln ({@link Enemy#separable()})
      */
     public boolean stationary() {
         return STATIONARY.contains(this);
@@ -155,7 +210,8 @@ public enum EnemyKind {
     }
 
     /**
-     * @return Dauer des Auftritts in Sekunden, bevor ein Gegner der Art handelt
+     * @return Dauer des Auftritts in Sekunden, bevor ein Gegner der Art handelt; Bosse ersetzen den
+     *     Wert durch ihren eigenen Auftritt
      */
     double spawnSeconds() {
         return swarm() ? SWARM_SPAWN_SECONDS : this == EGG ? EGG_SPAWN_SECONDS : SPAWN_SECONDS;
@@ -169,14 +225,15 @@ public enum EnemyKind {
     }
 
     /**
-     * @return Bedrohungspunkte für die Wellenzusammenstellung
+     * @return Bedrohungspunkte, die die Art im Budget einer Welle kostet; nicht zu verwechseln mit
+     *     der Bedrohung eines Raums ({@link Threat})
      */
     public int threat() {
         return threat;
     }
 
     /**
-     * @return frühester Sektor, in dem die Art auftaucht
+     * @return früheste Sektion ab 0, in der die Art auftaucht
      */
     public int minSector() {
         return minSector;
@@ -190,21 +247,21 @@ public enum EnemyKind {
     }
 
     /**
-     * @return Grundintegrität
+     * @return Grundleben vor jeder Skalierung
      */
     public double baseHealth() {
         return health;
     }
 
     /**
-     * @return Breite der Trefferzone
+     * @return Breite der Trefferzone in Welteinheiten
      */
     public double baseWidth() {
         return width;
     }
 
     /**
-     * @return Höhe der Trefferzone
+     * @return Höhe der Trefferzone in Welteinheiten
      */
     public double baseHeight() {
         return height;
@@ -219,7 +276,8 @@ public enum EnemyKind {
     }
 
     /**
-     * @return Panzerfaktor ausserhalb der Erholung; 1 bedeutet ungepanzert
+     * @return Faktor auf den Schaden, solange die Panzerung eines Bosses wirkt; 1 bedeutet
+     *     ungepanzert
      */
     public double armor() {
         return armor;
