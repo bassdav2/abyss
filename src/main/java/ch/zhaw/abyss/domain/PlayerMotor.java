@@ -3,6 +3,13 @@ package ch.zhaw.abyss.domain;
 /**
  * Bewegung der spielenden Figur: Zeitgeber, Energie- und Schildregeneration, Blickrichtung, Sprünge
  * mit Koyotezeit und Sprungpuffer, Luftsprünge, Abtauchen durch Laufstege und Ausweichen.
+ *
+ * <p>Nicht zuständig für die Takte der Dauerwerkzeuge, der Drohne und des Blutrauschs; die zählen
+ * ihre eigenen Klassen herunter. {@link GameRun} ruft je Schritt erst {@link #tick(double)}, dann
+ * {@link #move(double, InputFrame)}. Der Motor hält nur {@code run} und liest die Figur bei jedem
+ * Aufruf neu.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link Player}, {@link MoveState}.
  */
 final class PlayerMotor {
     /** Schildsperre in Sekunden, unter der das Bollwerk den Schild schon wieder lädt. */
@@ -94,19 +101,27 @@ final class PlayerMotor {
     /** Schaden des Klingenrumpfs je Stufe. */
     private static final int DASH_BLADE_DAMAGE_PER_STACK = 18;
 
-    /** Rückstoss des Klingenrumpfs. */
+    /** Rückstoss des Klingenrumpfs in Welteinheiten je Sekunde. */
     private static final int DASH_BLADE_KNOCKBACK = 120;
 
     private final GameRun run;
 
+    /**
+     * Erzeugt den Motor; liest nichts aus {@code run}, weil {@link GameRun} ihn als
+     * Feldinitialisierer vor der Figur baut.
+     *
+     * @param run Tauchgang, dessen Figur bewegt wird
+     */
     PlayerMotor(GameRun run) {
         this.run = run;
     }
 
     /**
-     * Lässt Zeitgeber ablaufen und regeneriert Energie und Schild.
+     * Lässt die Zeitgeber der Figur ablaufen und regeneriert Energie und Schild. Läuft in jeder
+     * Phase des Tauchgangs. Mit Bollwerk lädt der Schild schon, sobald die Sperre unter {@value
+     * #BASTION_REGEN_DELAY_SECONDS} Sekunden liegt, und schneller.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     void tick(double dt) {
         var p = run.player;
@@ -148,10 +163,13 @@ final class PlayerMotor {
     }
 
     /**
-     * Setzt Eingaben in Bewegung um und integriert die Figur.
+     * Setzt die Eingaben eines Schritts in Bewegung um: Drehen, Springen, Ausweichen,
+     * Geschwindigkeit, Abklingen des Vorwärtsschubs, Integration mit Landung und zuletzt der
+     * Klingenrumpf. Die Bindung im Schlag wird einmal am Anfang bestimmt, weil ein Ausweichen den
+     * Schlag abbricht.
      *
-     * @param dt Sekunden
-     * @param input Eingaben
+     * @param dt Schrittweite in Sekunden
+     * @param input Eingaben dieses Schritts
      */
     void move(double dt, InputFrame input) {
         var p = run.player;
@@ -250,12 +268,25 @@ final class PlayerMotor {
     }
 
     /**
-     * @return {@code true}, solange die Figur ausholt oder trifft und sich nicht drehen darf
+     * Sagt, ob die Figur im Schlag gebunden ist: Sie holt aus oder trifft und darf sich nicht
+     * drehen. Die Grenze {@code swingTime < windup + active} ist bewusst strenger als das
+     * Trefferfenster.
+     *
+     * @param p Figur
+     * @return {@code true}, solange Ausholen oder Trefferfenster des laufenden Schlags andauern
      */
     static boolean committed(Player p) {
         return p.swing != null && p.swingTime < p.swing.windup() + p.swing.active();
     }
 
+    /**
+     * Führt die Sprungregeln eines Schritts aus: Bodenkontakt und Puffer aktualisieren, einen
+     * gepufferten Sprung auslösen und einen losgelassenen Sprung auf {@value #JUMP_CUT_SPEED}
+     * Welteinheiten je Sekunde Steigtempo kappen.
+     *
+     * @param dt Schrittweite in Sekunden
+     * @param input Eingaben dieses Schritts
+     */
     private void jump(double dt, InputFrame input) {
         var p = run.player;
         p.moves.updateGroundContact(p.grounded, dt);
@@ -289,6 +320,10 @@ final class PlayerMotor {
         }
     }
 
+    /**
+     * Beginnt ein Ausweichen: Dauer, Abklingzeit, Mindest-Unverwundbarkeit, Abbruch des Schlags,
+     * Nachbrenner und Nachbilder des Phasenkerns (nur im laufenden Kampf), dann das Ereignis.
+     */
     private void startDash() {
         var p = run.player;
         p.dashTime = DASH_SECONDS;
@@ -331,6 +366,13 @@ final class PlayerMotor {
         }
     }
 
+    /**
+     * Trifft mit dem Klingenrumpf jeden lebenden Gegner, den die Figur während des Ausweichens
+     * berührt, einmal je Ausweichen. Läuft über alle Gegner statt über das Raster und merkt sich
+     * den Gegner vor dem Treffer; nur im laufenden Kampf.
+     *
+     * @param p Figur
+     */
     private void dashBlade(Player p) {
         if (run.phase() != GameRun.Phase.RUNNING) return;
         for (int i = 0; i < run.enemies.size(); i++) {
