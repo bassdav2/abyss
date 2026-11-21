@@ -1,6 +1,17 @@
 package ch.zhaw.abyss.domain;
 
-import ch.zhaw.abyss.domain.Swing.Style;
+import static ch.zhaw.abyss.domain.Swing.Style.AIR_SLASH;
+import static ch.zhaw.abyss.domain.Swing.Style.OVERHEAD;
+import static ch.zhaw.abyss.domain.Swing.Style.PUNCH;
+import static ch.zhaw.abyss.domain.Swing.Style.SLAM;
+import static ch.zhaw.abyss.domain.Swing.Style.SLASH;
+import static ch.zhaw.abyss.domain.Swing.Style.THRUST;
+import static ch.zhaw.abyss.domain.Swing.Style.UPPERCUT;
+import static ch.zhaw.abyss.domain.Swing.hit;
+import static ch.zhaw.abyss.domain.Swing.shot;
+import static ch.zhaw.abyss.domain.Swing.strike;
+import static ch.zhaw.abyss.domain.Swing.time;
+import static ch.zhaw.abyss.domain.Swing.zone;
 
 import java.util.List;
 
@@ -13,10 +24,10 @@ public enum Weapon {
             "Rohrzange",
             "Ausgewogene Dreierkombination. Der dritte Schlag schleudert Gegner zurück.",
             List.of(
-                    new Swing(Style.SLASH, .07, .10, .16, 165, 140, 20, 180, 70),
-                    new Swing(Style.SLASH, .06, .10, .16, 165, 140, 20, 180, 70),
-                    new Swing(Style.OVERHEAD, .12, .12, .24, 185, 175, 31, 430, 95)),
-            new Swing(Style.AIR_SLASH, .05, .14, .14, 165, 175, 19, 160, 0),
+                    strike(SLASH, time(.07, .10, .16), zone(165, 140), hit(20, 180, 70)),
+                    strike(SLASH, time(.06, .10, .16), zone(165, 140), hit(20, 180, 70)),
+                    strike(OVERHEAD, time(.12, .12, .24), zone(185, 175), hit(31, 430, 95))),
+            strike(AIR_SLASH, time(.05, .14, .14), zone(165, 175), hit(19, 160, 0)),
             0,
             0,
             true),
@@ -24,11 +35,11 @@ public enum Weapon {
             "Bergungsmesser",
             "Vier blitzschnelle Schnitte. Deutlich höhere Krit-Chance.",
             List.of(
-                    new Swing(Style.SLASH, .03, .07, .09, 135, 120, 10, 70, 50),
-                    new Swing(Style.SLASH, .03, .07, .09, 135, 120, 10, 70, 50),
-                    new Swing(Style.SLASH, .03, .07, .09, 135, 120, 11, 70, 50),
-                    new Swing(Style.THRUST, .06, .09, .16, 175, 120, 18, 240, 120)),
-            new Swing(Style.AIR_SLASH, .03, .10, .10, 140, 150, 11, 80, 0),
+                    strike(SLASH, time(.03, .07, .09), zone(135, 120), hit(10, 70, 50)),
+                    strike(SLASH, time(.03, .07, .09), zone(135, 120), hit(10, 70, 50)),
+                    strike(SLASH, time(.03, .07, .09), zone(135, 120), hit(11, 70, 50)),
+                    strike(THRUST, time(.06, .09, .16), zone(175, 120), hit(18, 240, 120))),
+            strike(AIR_SLASH, time(.03, .10, .10), zone(140, 150), hit(11, 80, 0)),
             .15,
             0,
             true),
@@ -36,10 +47,10 @@ public enum Weapon {
             "Schweisslanze",
             "Lange Plasmastösse. Treffer entzünden Gegner häufig.",
             List.of(
-                    new Swing(Style.THRUST, .08, .09, .18, 245, 120, 16, 120, 80),
-                    new Swing(Style.THRUST, .08, .09, .18, 245, 120, 16, 120, 80),
-                    new Swing(Style.THRUST, .14, .12, .24, 275, 125, 26, 280, 130)),
-            new Swing(Style.THRUST, .06, .12, .14, 225, 130, 16, 120, 0),
+                    strike(THRUST, time(.08, .09, .18), zone(245, 120), hit(16, 120, 80)),
+                    strike(THRUST, time(.08, .09, .18), zone(245, 120), hit(16, 120, 80)),
+                    strike(THRUST, time(.14, .12, .24), zone(275, 125), hit(26, 280, 130))),
+            strike(THRUST, time(.06, .12, .14), zone(225, 130), hit(16, 120, 0)),
             0,
             .3,
             false),
@@ -48,9 +59,9 @@ public enum Weapon {
             "Langsam und verheerend. Der zweite Schlag erzeugt Bodenwellen, in der Luft stampfst du"
                     + " auf.",
             List.of(
-                    new Swing(Style.OVERHEAD, .17, .12, .26, 200, 190, 44, 520, 55),
-                    new Swing(Style.OVERHEAD, .21, .14, .32, 220, 200, 60, 700, 75)),
-            new Swing(Style.SLAM, .04, .9, .18, 170, 160, 45, 420, 0),
+                    strike(OVERHEAD, time(.17, .12, .26), zone(200, 190), hit(44, 520, 55)),
+                    strike(OVERHEAD, time(.21, .14, .32), zone(220, 200), hit(60, 700, 75))),
+            strike(SLAM, time(.04, .9, .18), zone(170, 160), hit(45, 420, 0)),
             0,
             0,
             false),
@@ -58,10 +69,10 @@ public enum Weapon {
             "Harpunenwerfer",
             "Durchschlagende Harpunen auf Distanz. Jeder dritte Schuss trifft mehrere Gegner.",
             List.of(
-                    new Swing(Style.SHOOT, .10, .04, .26, 0, 0, 24, 150, -45),
-                    new Swing(Style.SHOOT, .10, .04, .26, 0, 0, 24, 150, -45),
-                    new Swing(Style.SHOOT, .16, .04, .32, 0, 0, 34, 260, -80)),
-            new Swing(Style.SHOOT, .08, .04, .22, 0, 0, 20, 120, 0),
+                    shot(time(.10, .04, .26), hit(24, 150, -45)),
+                    shot(time(.10, .04, .26), hit(24, 150, -45)),
+                    shot(time(.16, .04, .32), hit(34, 260, -80))),
+            shot(time(.08, .04, .22), hit(20, 120, 0)),
             .05,
             0,
             false),
@@ -69,10 +80,10 @@ public enum Weapon {
             "Tesla-Handschuh",
             "Schnelle Schläge. Jeder Treffer springt als Blitz auf einen weiteren Gegner über.",
             List.of(
-                    new Swing(Style.PUNCH, .04, .07, .11, 125, 110, 12, 90, 45),
-                    new Swing(Style.PUNCH, .04, .07, .11, 125, 110, 12, 90, 45),
-                    new Swing(Style.UPPERCUT, .07, .09, .18, 130, 160, 18, 260, 55)),
-            new Swing(Style.PUNCH, .04, .08, .12, 125, 130, 12, 90, 0),
+                    strike(PUNCH, time(.04, .07, .11), zone(125, 110), hit(12, 90, 45)),
+                    strike(PUNCH, time(.04, .07, .11), zone(125, 110), hit(12, 90, 45)),
+                    strike(UPPERCUT, time(.07, .09, .18), zone(130, 160), hit(18, 260, 55))),
+            strike(PUNCH, time(.04, .08, .12), zone(125, 130), hit(12, 90, 0)),
             0,
             0,
             false),
@@ -80,10 +91,10 @@ public enum Weapon {
             "Enterhaken",
             "Weite Hakenstösse. Der dritte Stoss zieht getroffene Gegner zu dir heran.",
             List.of(
-                    new Swing(Style.THRUST, .08, .09, .19, 265, 115, 15, 140, 40),
-                    new Swing(Style.THRUST, .08, .09, .19, 265, 115, 15, 140, 40),
-                    new Swing(Style.THRUST, .12, .11, .24, 330, 125, 22, -1, -20)),
-            new Swing(Style.THRUST, .06, .12, .14, 240, 130, 14, 110, 0),
+                    strike(THRUST, time(.08, .09, .19), zone(265, 115), hit(15, 140, 40)),
+                    strike(THRUST, time(.08, .09, .19), zone(265, 115), hit(15, 140, 40)),
+                    strike(THRUST, time(.12, .11, .24), zone(330, 125), hit(22, -1, -20))),
+            strike(THRUST, time(.06, .12, .14), zone(240, 130), hit(14, 110, 0)),
             .03,
             0,
             false),
@@ -91,12 +102,12 @@ public enum Weapon {
             "Tiefenbohrer",
             "Fünf rasende Bohrstösse mit wenig Rückstoss. Zerlegt dichte Schwärme im Sekundentakt.",
             List.of(
-                    new Swing(Style.THRUST, .02, .06, .08, 195, 115, 8, 40, 30),
-                    new Swing(Style.THRUST, .02, .06, .08, 195, 115, 8, 40, 30),
-                    new Swing(Style.THRUST, .02, .06, .08, 195, 115, 8, 40, 30),
-                    new Swing(Style.THRUST, .02, .06, .08, 195, 115, 9, 40, 30),
-                    new Swing(Style.THRUST, .05, .08, .15, 225, 125, 16, 200, 80)),
-            new Swing(Style.THRUST, .03, .08, .10, 185, 125, 8, 40, 0),
+                    strike(THRUST, time(.02, .06, .08), zone(195, 115), hit(8, 40, 30)),
+                    strike(THRUST, time(.02, .06, .08), zone(195, 115), hit(8, 40, 30)),
+                    strike(THRUST, time(.02, .06, .08), zone(195, 115), hit(8, 40, 30)),
+                    strike(THRUST, time(.02, .06, .08), zone(195, 115), hit(9, 40, 30)),
+                    strike(THRUST, time(.05, .08, .15), zone(225, 125), hit(16, 200, 80))),
+            strike(THRUST, time(.03, .08, .10), zone(185, 125), hit(8, 40, 0)),
             .05,
             0,
             false,
@@ -106,10 +117,10 @@ public enum Weapon {
             "Plasmakugeln, die beim Aufprall explodieren. Der dritte Schuss ist eine grosse"
                     + " Ladung.",
             List.of(
-                    new Swing(Style.SHOOT, .10, .04, .26, 0, 0, 20, 120, -40),
-                    new Swing(Style.SHOOT, .10, .04, .26, 0, 0, 20, 120, -40),
-                    new Swing(Style.SHOOT, .18, .04, .36, 0, 0, 34, 260, -90)),
-            new Swing(Style.SHOOT, .08, .04, .22, 0, 0, 18, 100, 0),
+                    shot(time(.10, .04, .26), hit(20, 120, -40)),
+                    shot(time(.10, .04, .26), hit(20, 120, -40)),
+                    shot(time(.18, .04, .36), hit(34, 260, -90))),
+            shot(time(.08, .04, .22), hit(18, 100, 0)),
             0,
             .15,
             false,
@@ -118,10 +129,10 @@ public enum Weapon {
             "Tiefseesense",
             "Weite Sensenschwünge. Der dritte Schwung mäht rundherum, auch hinter dir.",
             List.of(
-                    new Swing(Style.SLASH, .09, .12, .20, 235, 185, 24, 200, 60),
-                    new Swing(Style.SLASH, .09, .12, .20, 235, 185, 24, 200, 60),
-                    new Swing(Style.OVERHEAD, .15, .14, .28, 250, 205, 36, 380, 40)),
-            new Swing(Style.AIR_SLASH, .06, .15, .16, 220, 190, 22, 180, 0),
+                    strike(SLASH, time(.09, .12, .20), zone(235, 185), hit(24, 200, 60)),
+                    strike(SLASH, time(.09, .12, .20), zone(235, 185), hit(24, 200, 60)),
+                    strike(OVERHEAD, time(.15, .14, .28), zone(250, 205), hit(36, 380, 40))),
+            strike(AIR_SLASH, time(.06, .15, .16), zone(220, 190), hit(22, 180, 0)),
             .08,
             0,
             false,
