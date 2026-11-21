@@ -26,7 +26,7 @@ final class WeaponStamps {
         "B",
         Pal.RUST_6,
         "Y",
-        0xFFFFE9A8,
+        Pal.MUZZLE_FLASH,
         "O",
         Pal.RUST_5,
         "C",
