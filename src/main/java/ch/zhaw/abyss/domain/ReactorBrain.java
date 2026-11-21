@@ -20,9 +20,6 @@ final class ReactorBrain extends BossBrain {
         {MELTDOWN, SPIRAL, BEAM, GRID, PULSE, FAN, BEAM}
     };
 
-    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
-    private static final BossAttack LEGACY = new ReactorLegacyAttack();
-
     /** Angriffsmuster des Reaktorkerns, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new ReactorFan(),
@@ -31,7 +28,7 @@ final class ReactorBrain extends BossBrain {
         new ReactorPulse(),
         new ReactorSpiral(),
         new ReactorGrid(),
-        LEGACY // MELTDOWN
+        new ReactorMeltdown()
     };
 
     @Override
@@ -57,56 +54,10 @@ final class ReactorBrain extends BossBrain {
         e.pattern = cycle[e.attacks % cycle.length];
     }
 
-    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
-    static double legacyWindupTime(Enemy e) {
-        return switch (e.pattern) {
-            case MELTDOWN -> MELTDOWN_TIME;
-            default -> 1.2;
-        };
-    }
-
-    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
-    static Telegraph legacyTelegraph(Enemy e, GameRun run) {
-        return switch (e.pattern) {
-            case MELTDOWN ->
-                    new Telegraph(
-                            Telegraph.Shape.CIRCLE, e.x, e.centerY(), run.layout().width(), 0);
-            default -> new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), PULSE_RADIUS, 0);
-        };
-    }
-
-    /** Übergang: Ausholen für Muster ohne eigene Klasse. */
-    static void legacyWindup(BossBrain brain, Enemy e, GameRun run, double dt) {
-        brain.idle(e, run, dt);
-        if (e.pattern == MELTDOWN && e.stateTime > MELTDOWN_TIME - dt * 1.5)
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "MELTDOWN"));
-    }
-
-    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
-    static double legacyStrikeTime(Enemy e) {
-        return switch (e.pattern) {
-            default -> .2;
-        };
-    }
-
     @Override
     void beforeBegin(Enemy e, GameRun run) {
         e.clock = 0;
         e.aux = run.rng.nextBoolean() ? 1 : -1;
-    }
-
-    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
-    static void legacyStrikeStart(Enemy e, GameRun run) {
-        switch (e.pattern) {
-            case MELTDOWN -> {
-                run.emit(
-                        new GameEvent(
-                                GameEvent.Type.PULSE, e.x, e.centerY(), -run.layout().width(), ""));
-                run.combat.hurtPlayer(42 * run.enemyDamage(), e.x, e, false);
-                run.shockwaves(e.x, 16 * run.enemyDamage(), 520);
-            }
-            default -> {}
-        }
     }
 
     @Override
@@ -135,14 +86,6 @@ final class ReactorBrain extends BossBrain {
                 return true;
             }
         return false;
-    }
-
-    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
-    static double legacyRecoverTime(Enemy e) {
-        return switch (e.pattern) {
-            case MELTDOWN -> 2.4;
-            default -> 1.3;
-        };
     }
 
     @Override
