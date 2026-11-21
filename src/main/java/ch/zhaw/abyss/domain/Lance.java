@@ -6,6 +6,9 @@ package ch.zhaw.abyss.domain;
  * sich lernen lassen.
  */
 public final class Lance {
+    /** Kürzeste Vorwarnzeit in Sekunden, auch wenn ein Muster weniger verlangt ({@value}). */
+    private static final double MIN_WARNING_SECONDS = .05;
+
     /** Herkunft und Farbe für die Darstellung. */
     public enum Style {
         /** Schillernde Lanze der Prismenkaiserin. */
@@ -47,7 +50,7 @@ public final class Lance {
         this.angle = angle;
         this.speed = speed;
         this.damage = damage;
-        this.warning = Math.max(.05, warning);
+        this.warning = Math.max(MIN_WARNING_SECONDS, warning);
         this.delay = this.warning;
         this.style = style;
         this.hue = hue;
