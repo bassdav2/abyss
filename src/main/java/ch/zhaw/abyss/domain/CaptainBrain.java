@@ -3,27 +3,67 @@ package ch.zhaw.abyss.domain;
 import ch.zhaw.abyss.domain.Enemy.State;
 
 /**
- * Der Lotse auf der Brücke: ein Kampf ums Ausweichen. Er trägt Deckung und blockt fast alles; nur
- * in den Pausen nach seinen Mustern dringt Schaden durch, und auch dann nur ein Stück. Wer ihm zu
- * nahe kommt, dem blinzelt er davon. Seine Muster lassen sich lernen:
+ * Verhalten des Lotsen, des Bosses der Brücke im ersten Durchlauf: hält Abstand zur Figur, blinzelt
+ * Nahkämpfern davon, wählt das nächste Angriffsmuster aus der Rotation und verschwindet bei jedem
+ * Phasenwechsel hinter einer Ankerkette, bevor er zurückkehrt.
  *
- * <ul>
- *   <li>Taktfeuer: Lanzen von beiden Wänden im Rhythmus, tief (springen) oder hoch (unten bleiben).
- *   <li>Ankerkette: eine Lanzenwelle von der Decke; zwischen zwei Säulen stehen oder
- *       hindurchdashen.
- *   <li>Zielstrahlen: Harpunen von oben, die dorthin zielen, wo du gerade stehst.
- *   <li>Enterangriff: Er erscheint hinter dir und schlägt nach einer kurzen Warnung zu.
- *   <li>Sonarringe: Ringe aus Geschossen mit einer Lücke.
- *   <li>dazu Harpune, Ansturm, Bodenwelle, Kreuzfeuer, Sperrfeuer, Drohnen, Enterkommando und
- *       Torpedos, die ihn selbst betäuben, wenn man sie in ihn lenkt.
- * </ul>
+ * <p>Der Kampf ist einer ums Ausweichen. Der Lotse trägt Deckung und blockt fast alles; nur in den
+ * Pausen nach seinen Mustern dringt Schaden durch, und auch dann nur ein Stück ({@link
+ * CaptainGuard} füllt die Deckung, {@link Combat} verbraucht sie). Die Pausen sind die Fenster für
+ * Schaden; nach schweren Mustern dauern sie länger.
  *
- * Beim Phasenwechsel verschwindet er und lässt eine Ankerkette los, bevor er zurückkehrt.
+ * <p>Die dreizehn Muster stehen je in einer eigenen Klasse: Harpune ({@link CaptainHarpoon}),
+ * Ansturm ({@link CaptainCharge}), Bodenwelle ({@link CaptainWave}), Drohnen ({@link
+ * CaptainDrones}), Sperrfeuer ({@link CaptainBarrage}), Torpedofächer ({@link CaptainTorpedo}),
+ * Kreuzfeuer ({@link CaptainCrossfire}), Enterkommando ({@link CaptainBoarding}), Taktfeuer ({@link
+ * CaptainRhythm}), Ankerkette ({@link CaptainAnchors}), Zielstrahlen ({@link CaptainBeams}),
+ * Enterangriff ({@link CaptainBlink}) und Sonarringe ({@link CaptainRings}). Wegblinzeln und
+ * Rückkehr stehen in {@link CaptainTeleport}.
+ *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
+ *
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link BossBrain},
+ * {@link BossAttack}, {@link AttackRotation}.
  */
 final class CaptainBrain extends BossBrain {
-    static final int HARPOON = 0, CHARGE = 1, WAVE = 2, DRONES = 3, BARRAGE = 4, TORPEDO = 5;
-    static final int CROSSFIRE = 6, BOARDING = 7, RHYTHM = 8, ANCHORS = 9, BEAMS = 10;
-    static final int BLINK = 11, RINGS = 12;
+    /** Mustercode der Harpune ({@value}). Die Zahlenwerte der Codes lesen auch Tests und QA. */
+    static final int HARPOON = 0;
+
+    /** Mustercode des Ansturms ({@value}). */
+    static final int CHARGE = 1;
+
+    /** Mustercode der Bodenwelle ({@value}). */
+    static final int WAVE = 2;
+
+    /** Mustercode der Drohnen ({@value}). */
+    static final int DRONES = 3;
+
+    /** Mustercode des Sperrfeuers ({@value}). */
+    static final int BARRAGE = 4;
+
+    /** Mustercode des Torpedofächers ({@value}). */
+    static final int TORPEDO = 5;
+
+    /** Mustercode des Kreuzfeuers ({@value}). */
+    static final int CROSSFIRE = 6;
+
+    /** Mustercode des Enterkommandos ({@value}). */
+    static final int BOARDING = 7;
+
+    /** Mustercode des Taktfeuers ({@value}). */
+    static final int RHYTHM = 8;
+
+    /** Mustercode der Ankerkette ({@value}). */
+    static final int ANCHORS = 9;
+
+    /** Mustercode der Zielstrahlen ({@value}). */
+    static final int BEAMS = 10;
+
+    /** Mustercode des Enterangriffs ({@value}). */
+    static final int BLINK = 11;
+
+    /** Mustercode der Sonarringe ({@value}). */
+    static final int RINGS = 12;
 
     /** Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. */
     private static final AttackRotation ROTATION =
@@ -37,18 +77,33 @@ final class CaptainBrain extends BossBrain {
                         }
                     });
 
-    /** Höhe der tiefen und der hohen Lanzen. */
-    static final double LOW = GameRun.FLOOR - 32, HIGH = GameRun.FLOOR - 150;
+    /** Lage der tiefen Lanzen des Taktfeuers in Welteinheiten, zum Überspringen ({@value}). */
+    static final double LOW = GameRun.FLOOR - 32;
 
-    /** Deckung als Anteil der Lebenspunkte: Stoss beim Öffnen, Füllrate, Obergrenze. */
-    static final double OPEN_BURST = .03, STUN_BURST = .05, OPEN_RATE = .018, OPEN_CAP = .06;
+    /** Lage der hohen Lanzen des Taktfeuers in Welteinheiten, zum Untenbleiben ({@value}). */
+    static final double HIGH = GameRun.FLOOR - 150;
 
-    static final double CLOSED_RATE = .004, CLOSED_CAP = .012;
+    // Deckung: Anteile am maximalen Leben. Offen ist der Lotse in Erholung und Betäubung.
 
-    /**
-     * Flugrichtung einer Lanze nach rechts in Radiant ({@value}); nach links ist es π, senkrecht
-     * nach unten π/2.
-     */
+    /** Mindeststand der Deckung beim Öffnen zur Erholung, Anteil des Lebens ({@value}). */
+    static final double OPEN_BURST = .03;
+
+    /** Mindeststand der Deckung beim Öffnen durch Betäubung, Anteil des Lebens ({@value}). */
+    static final double STUN_BURST = .05;
+
+    /** Füllrate der offenen Deckung als Anteil des Lebens je Sekunde ({@value}). */
+    static final double OPEN_RATE = .018;
+
+    /** Obergrenze der offenen Deckung als Anteil des Lebens ({@value}). */
+    static final double OPEN_CAP = .06;
+
+    /** Füllrate der geschlossenen Deckung als Anteil des Lebens je Sekunde ({@value}). */
+    static final double CLOSED_RATE = .004;
+
+    /** Obergrenze und Startwert der geschlossenen Deckung als Anteil des Lebens ({@value}). */
+    static final double CLOSED_CAP = .012;
+
+    /** Flugrichtung einer Lanze nach rechts in Radiant ({@value}); links ist π, abwärts π/2. */
     static final int LANCE_RIGHTWARD_RADIANS = 0;
 
     /** Farbton der Stahllanzen und ihrer Geschosse ({@value}). */
@@ -89,25 +144,37 @@ final class CaptainBrain extends BossBrain {
         new CaptainRings()
     };
 
+    /** Zählt zuerst die Abklingzeit des Wegblinzelns herunter und füllt danach die Deckung nach. */
     @Override
     void tick(Enemy enemy, GameRun run, double seconds) {
         CaptainTeleport.coolDown(enemy, seconds);
         CaptainGuard.refill(enemy, run, seconds);
     }
 
+    /** Setzt am Ende des Auftritts die Deckung auf ihren Startwert. */
     @Override
     void spawned(Enemy enemy, GameRun run) {
         CaptainGuard.fillToClosedCap(enemy);
     }
 
+    /**
+     * Hält einen Abstandskorridor zur Figur und blinzelt davon, sobald sie zu nahe kommt und die
+     * Abklingzeit des Wegblinzelns abgelaufen ist: Schaden gibt es in seinen Pausen, nicht im
+     * Gedränge.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.keepDistance(enemy, run, KEEP_DISTANCE_MIN, KEEP_DISTANCE_MAX);
-        // Nahkämpfern blinzelt er davon: Schaden gibt es in seinen Pausen, nicht im Gedränge.
         if (enemy.blinkCooldown <= 0 && Math.abs(Steering.dx(enemy, run)) < BLINK_TRIGGER_DISTANCE)
             CaptainTeleport.blinkAway(enemy, run);
     }
 
+    /**
+     * Verschwindet beim Wechsel in eine höhere Phase für eine feste Dauer und löscht die
+     * Vorwarnung; ein laufender Angriff bricht damit ab, ohne aufzuräumen. Lässt dabei eine
+     * einzelne Welle der Ankerkette fallen und meldet beim Wechsel in die letzte Phase {@code
+     * MACHINE} mit dem Text «ORDER».
+     */
     @Override
     void phaseChanged(Enemy enemy, GameRun run) {
         enemy.state = State.HIDDEN;
@@ -118,6 +185,11 @@ final class CaptainBrain extends BossBrain {
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "ORDER"));
     }
 
+    /**
+     * Zählt die Dauer des Verschwindens selbst herunter, denn die Schablone zählt dort keine Zeit.
+     * Ist sie abgelaufen, kehrt der Lotse zurück und nähert sich nach einer kurzen Abklingzeit
+     * wieder an.
+     */
     @Override
     void hidden(Enemy enemy, GameRun run, double seconds) {
         enemy.stateTime -= seconds;
@@ -127,34 +199,57 @@ final class CaptainBrain extends BossBrain {
         enemy.actionCooldown = RETURN_COOLDOWN_SECONDS;
     }
 
+    /** Holt aus, sobald die Abklingzeit abgelaufen ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
+    /** Liefert die dreizehn Muster des Lotsen, Index = Mustercode. */
     @Override
     BossAttack[] attacks() {
         return ATTACKS;
     }
 
+    /** Wählt das Muster, das in der Rotation der laufenden Phase an der Reihe ist. */
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
         enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
+    /** Tut nichts: Der Lotse setzt vor einem Angriff keine Uhr und zieht keinen Zufallswert. */
     @Override
     void beforeBegin(Enemy enemy, GameRun run) {}
 
+    /**
+     * Lässt die Uhr stehen: Der Lotse setzt sie nie und schreibt sie nie fort.
+     *
+     * @return aktueller Uhrstand in Sekunden
+     */
     @Override
     double beforeStrike(Enemy enemy, GameRun run, double seconds) {
         return enemy.clock;
     }
 
+    /** Abklingzeit in Sekunden, für alle Muster gleich. */
     @Override
     double cooldownSeconds(Enemy enemy) {
         return COOLDOWN_SECONDS;
     }
 
+    /**
+     * Erzeugt eine Stahllanze; geteilter Baustein von Kreuzfeuer, Taktfeuer, Ankerkette und
+     * Zielstrahlen. Die Lanze ist danach noch nicht gesetzt.
+     *
+     * @param run laufender Tauchgang; sein Schadensfaktor skaliert den Schaden
+     * @param x Startpunkt waagrecht in Welteinheiten
+     * @param y Startpunkt senkrecht in Welteinheiten
+     * @param angle Flugrichtung in Radiant
+     * @param speed Tempo in Welteinheiten je Sekunde
+     * @param damage Schaden vor dem Schadensfaktor des Tauchgangs
+     * @param warning Vorwarnzeit in Sekunden
+     * @return neue Stahllanze
+     */
     static Lance steelLance(
             GameRun run,
             double x,
@@ -174,12 +269,25 @@ final class CaptainBrain extends BossBrain {
                 STEEL_LANCE_HUE);
     }
 
-    /** Leitet weiter an {@link CaptainRhythm#fire(Enemy, GameRun)}. */
+    /**
+     * Setzt die Lanzen des Taktfeuers. Leitet weiter an {@link CaptainRhythm#fire(Enemy, GameRun)};
+     * bleibt hier, weil Tests diese Methode rufen.
+     *
+     * @param enemy Lotse, dessen Phase die Taktfolge bestimmt
+     * @param run laufender Tauchgang
+     */
     static void rhythm(Enemy enemy, GameRun run) {
         CaptainRhythm.fire(enemy, run);
     }
 
-    /** Leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun, boolean)}. */
+    /**
+     * Setzt die Lanzen der Ankerkette. Leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun,
+     * boolean)}; bleibt hier, weil der Phasenwechsel und Tests diese Methode rufen.
+     *
+     * @param enemy Lotse; seine Lage bestimmt die Startwand, seine Phase die zweite Welle
+     * @param run laufender Tauchgang
+     * @param transition {@code true} beim Phasenwechsel: nur die erste Welle
+     */
     static void anchors(Enemy enemy, GameRun run, boolean transition) {
         CaptainAnchors.drop(enemy, run, transition);
     }
