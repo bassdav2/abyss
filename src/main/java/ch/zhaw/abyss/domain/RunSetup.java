@@ -36,6 +36,18 @@ public record RunSetup(
     /** Höchste wählbare Druckstufe. */
     public static final int MAX_PRESSURE = 5;
 
+    /** Tiefste Druckstufe, die des Standardstarts. */
+    private static final int LOWEST_PRESSURE = 0;
+
+    /** Kein zusätzliches Leben beim Standardstart, in Lebenspunkten. */
+    private static final int NO_BONUS_HEALTH = 0;
+
+    /** Keine zusätzlichen Medkits beim Start. */
+    private static final int NO_BONUS_KITS = 0;
+
+    /** Kein Schrott beim Start. */
+    private static final int NO_START_SALVAGE = 0;
+
     /** Prüft Werte und kopiert Mengen unveränderlich. */
     public RunSetup {
         requireEquipment(diver, weapon, module);
@@ -116,12 +128,12 @@ public record RunSetup(
                 diver.weapon(),
                 diver.module(),
                 false,
-                0,
+                LOWEST_PRESSURE,
                 defaultItems(),
                 defaultWeapons(),
-                0,
-                0,
-                0);
+                NO_BONUS_HEALTH,
+                NO_BONUS_KITS,
+                NO_START_SALVAGE);
     }
 
     /**
@@ -149,8 +161,8 @@ public record RunSetup(
                 itemPool,
                 weaponPool,
                 saved.bonusHealth(),
-                0,
-                0,
+                NO_BONUS_KITS,
+                NO_START_SALVAGE,
                 meta);
     }
 
