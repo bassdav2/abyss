@@ -10,6 +10,21 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link PitchNames}.
  */
 final class StepPattern {
+    /** MIDI-Tonhöhe der Schlagzeugnoten: {@value}; Schlagzeugstimmen werten sie nicht als Ton. */
+    private static final int DRUM_PITCH = 60;
+
+    /** Anschlagstärke eines normalen Schritts (0 bis 1). */
+    private static final double NORMAL_VELOCITY = .8;
+
+    /** Anschlagstärke eines Akzents (0 bis 1). */
+    private static final int ACCENT_VELOCITY = 1;
+
+    /** Anschlagstärke einer Geisternote {@code o} (0 bis 1). */
+    private static final double GHOST_VELOCITY = .42;
+
+    /** Anschlagstärke eines leisen Schritts {@code ?} (0 bis 1). */
+    private static final double SOFT_VELOCITY = .5;
+
     private StepPattern() {}
 
     /** Schritte eines Musters; prüft, dass jeder Takt genau {@code res} Schritte hat. */
@@ -77,9 +92,9 @@ final class StepPattern {
         for (String token : tokens(text, res)) {
             double beat = index++ * step;
             switch (token) {
-                case "x" -> notes.add(new Note(beat, step, 60, .8));
-                case "X" -> notes.add(new Note(beat, step, 60, 1));
-                case "o" -> notes.add(new Note(beat, step, 60, .42));
+                case "x" -> notes.add(new Note(beat, step, DRUM_PITCH, NORMAL_VELOCITY));
+                case "X" -> notes.add(new Note(beat, step, DRUM_PITCH, ACCENT_VELOCITY));
+                case "o" -> notes.add(new Note(beat, step, DRUM_PITCH, GHOST_VELOCITY));
                 case ".", "-" -> {}
                 default -> throw new IllegalArgumentException("Unbekannter Schlag: " + token);
             }
@@ -88,9 +103,9 @@ final class StepPattern {
     }
 
     static double velocity(String token) {
-        if (token.contains("!") || token.equals("X") || token.equals("O")) return 1;
-        if (token.contains("?")) return .5;
-        return .8;
+        if (token.contains("!") || token.equals("X") || token.equals("O")) return ACCENT_VELOCITY;
+        if (token.contains("?")) return SOFT_VELOCITY;
+        return NORMAL_VELOCITY;
     }
 
     static void close(List<double[]> open, List<Note> notes) {
