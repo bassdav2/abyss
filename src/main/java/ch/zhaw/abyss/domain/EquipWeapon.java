@@ -8,10 +8,13 @@ package ch.zhaw.abyss.domain;
  * @param weapon neue Waffe
  */
 record EquipWeapon(Weapon weapon) implements Reward {
+    /** Schrittcode der Kombo für den ersten Schlag einer frisch ausgerüsteten Waffe. */
+    private static final int FIRST_COMBO_STEP = 0;
+
     @Override
     public void applyTo(GameRun run, Player player) {
         player.weapon = weapon;
-        player.comboStep = 0;
+        player.comboStep = FIRST_COMBO_STEP;
         player.recompute();
     }
 
