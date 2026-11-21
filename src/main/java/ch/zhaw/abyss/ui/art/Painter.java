@@ -262,22 +262,7 @@ public final class Painter {
             double y,
             double angle,
             boolean flip) {
-        int h = rows.length, w = 0;
-        for (String row : rows) w = Math.max(w, row.length());
-        double reach = Math.hypot(Math.max(pivotX, w - pivotX), Math.max(pivotY, h - pivotY)) + 1;
-        double cos = Math.cos(-angle), sin = Math.sin(-angle);
-        var legend = new StampLegend(colors);
-        for (int ty = (int) (y - reach); ty <= (int) (y + reach); ty++)
-            for (int tx = (int) (x - reach); tx <= (int) (x + reach); tx++) {
-                double dx = tx + .5 - x, dy = ty + .5 - y;
-                double lx = dx * cos - dy * sin, ly = dx * sin + dy * cos;
-                if (flip) lx = -lx;
-                int sx = (int) Math.floor(lx + pivotX), sy = (int) Math.floor(ly + pivotY);
-                if (sy < 0 || sy >= h || sx < 0 || sx >= rows[sy].length()) continue;
-                char ch = rows[sy].charAt(sx);
-                if (ch == '.' || ch == ' ') continue;
-                legend.paint(this, ch, tx, ty);
-            }
+        new Stamp(rows, new StampLegend(colors), pivotX, pivotY).paint(this, x, y, angle, flip);
     }
 
     /**
@@ -289,13 +274,7 @@ public final class Painter {
      * @param y obere Kante
      */
     public void bitmap(String[] rows, Object[] colors, int x, int y) {
-        var legend = new StampLegend(colors);
-        for (int yy = 0; yy < rows.length; yy++)
-            for (int xx = 0; xx < rows[yy].length(); xx++) {
-                char ch = rows[yy].charAt(xx);
-                if (ch == '.' || ch == ' ') continue;
-                legend.paint(this, ch, x + xx, y + yy);
-            }
+        new Stamp(rows, new StampLegend(colors), 0, 0).paintUpright(this, x, y);
     }
 
     /**
