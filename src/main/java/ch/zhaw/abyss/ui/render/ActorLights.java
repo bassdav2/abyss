@@ -7,6 +7,7 @@ import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.domain.EnemyKind;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Hazard;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.Projectile;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
@@ -33,6 +34,15 @@ final class ActorLights {
     void light(GameRun run, int camX, double time) {
         var p = run.player();
         int px = toPixels(p.x()) - camX, py = toPixels(p.y());
+        lightPlayer(p, px, py);
+        lightEnemies(run, camX, time, px, py);
+        machines.light(run, lights, camX);
+        lightProjectiles(run, camX, time);
+        lightHazards(run, camX, time);
+        lightBeams(run, camX);
+    }
+
+    private void lightPlayer(Player p, int px, int py) {
         lights.point(px, py - 18, 72, 0xFFFFE0B0, .5);
         double headY = py - 32;
         lights.cone(
@@ -44,6 +54,9 @@ final class ActorLights {
                 0xFFFFE6C0,
                 .75);
         if (p.shieldTime() > 0) lights.point(px, py - 17, 40, Pal.TEAL_5, .6);
+    }
+
+    private void lightEnemies(GameRun run, int camX, double time, int px, int py) {
         int swarmLights = 0;
         for (var e : run.enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN) continue;
@@ -62,34 +75,44 @@ final class ActorLights {
                 lights.point(ex, ey, 11, glow, e.state() == Enemy.State.WINDUP ? .7 : .3);
                 continue;
             }
-            int color =
-                    switch (e.kind()) {
-                        case JELLY -> Pal.VIOLET_4;
-                        case REACTOR -> Pal.GREEN_4;
-                        case BROOD, HIVE -> Pal.TEAL_5;
-                        case EMPRESS -> Pal.prism(time * .2);
-                        default -> Pal.RED_4;
-                    };
-            double radius =
-                    e.kind() == EnemyKind.EMPRESS
-                            ? 130
-                            : e.kind().boss() ? 70 : e.kind() == EnemyKind.JELLY ? 40 : 22;
-            lights.point(ex, ey, radius, color, e.state() == Enemy.State.WINDUP ? .8 : .4);
-            if (e.kind() == EnemyKind.SEEKER) {
-                // Suchlicht: folgt der Figur, beim Zielen heller und enger
-                boolean aiming = e.state() == Enemy.State.WINDUP;
-                double angle = Math.atan2(py - 20 - ey, px - ex);
-                lights.cone(
-                        ex + e.facing() * 3,
-                        ey,
-                        angle,
-                        aiming ? .14 : .24,
-                        240,
-                        0xFFFFF0C0,
-                        aiming ? .95 : .5);
-            }
+            lightEnemyGlow(e, ex, ey, time);
+            lightSearchBeam(e, ex, ey, px, py);
         }
-        machines.light(run, lights, camX);
+    }
+
+    private void lightEnemyGlow(Enemy e, int ex, int ey, double time) {
+        int color =
+                switch (e.kind()) {
+                    case JELLY -> Pal.VIOLET_4;
+                    case REACTOR -> Pal.GREEN_4;
+                    case BROOD, HIVE -> Pal.TEAL_5;
+                    case EMPRESS -> Pal.prism(time * .2);
+                    default -> Pal.RED_4;
+                };
+        double radius =
+                e.kind() == EnemyKind.EMPRESS
+                        ? 130
+                        : e.kind().boss() ? 70 : e.kind() == EnemyKind.JELLY ? 40 : 22;
+        lights.point(ex, ey, radius, color, e.state() == Enemy.State.WINDUP ? .8 : .4);
+    }
+
+    private void lightSearchBeam(Enemy e, int ex, int ey, int px, int py) {
+        if (e.kind() == EnemyKind.SEEKER) {
+            // Suchlicht: folgt der Figur, beim Zielen heller und enger
+            boolean aiming = e.state() == Enemy.State.WINDUP;
+            double angle = Math.atan2(py - 20 - ey, px - ex);
+            lights.cone(
+                    ex + e.facing() * 3,
+                    ey,
+                    angle,
+                    aiming ? .14 : .24,
+                    240,
+                    0xFFFFF0C0,
+                    aiming ? .95 : .5);
+        }
+    }
+
+    private void lightProjectiles(GameRun run, int camX, double time) {
         int shotLights = 0;
         for (var q : run.projectiles()) {
             int sx = toPixels(q.x()) - camX;
@@ -111,6 +134,9 @@ final class ActorLights {
                     color,
                     .6);
         }
+    }
+
+    private void lightHazards(GameRun run, int camX, double time) {
         for (var h : run.hazards()) {
             if (h.kind() == Hazard.Kind.ELECTRIC && h.active())
                 lights.point(
@@ -127,6 +153,9 @@ final class ActorLights {
                         h.kind() == Hazard.Kind.FIRE ? Pal.RUST_5 : Pal.GREEN_4,
                         .5);
         }
+    }
+
+    private void lightBeams(GameRun run, int camX) {
         for (var beam : run.beams())
             if (beam.live())
                 for (int i = 1; i <= 4; i++) {
