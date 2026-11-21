@@ -7,6 +7,42 @@ package ch.zhaw.abyss.infrastructure.music;
  * MetalOscillators}.
  */
 final class RideCymbal extends DrumSound {
+    /** Mitte des Bandpasses in Hertz bei Stimmung 1. */
+    private static final int BAND_HZ = 7200;
+
+    /** Güte des Bandpasses. */
+    private static final double BAND_Q = 2.5;
+
+    /** Grenzfrequenz des Hochpasses in Hertz, unabhängig von der Stimmung. */
+    private static final int HIGHPASS_HZ = 5200;
+
+    /** Güte des Hochpasses. */
+    private static final double HIGHPASS_Q = .7;
+
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = 2.2;
+
+    /** Pegel der Metalloszillatoren im Eingang. */
+    private static final double METAL_LEVEL = .8;
+
+    /** Pegel des Rauschens im Eingang. */
+    private static final double NOISE_LEVEL = .2;
+
+    /** Glockenton in Hertz bei Stimmung 1. */
+    private static final int BELL_HZ = 4100;
+
+    /** Zeitkonstante des Beckens in Sekunden. */
+    private static final double DECAY_SECONDS = .45;
+
+    /** Verstärkung des Beckens. */
+    private static final double OUTPUT_GAIN = 1.3;
+
+    /** Zeitkonstante des Glockentons in Sekunden. */
+    private static final double BELL_DECAY_SECONDS = .3;
+
+    /** Pegel des Glockentons. */
+    private static final double BELL_LEVEL = .06;
+
     private final double tune;
     private final Svf band = new Svf(), high = new Svf();
     private final MetalOscillators metal;
@@ -23,17 +59,18 @@ final class RideCymbal extends DrumSound {
         phase = 0;
         band.reset();
         high.reset();
-        band.set(7200 * tune, 2.5);
-        high.set(5200, .7);
+        band.set(BAND_HZ * tune, BAND_Q);
+        high.set(HIGHPASS_HZ, HIGHPASS_Q);
     }
 
     @Override
     double sample(double t) {
-        expireAfter(2.2);
-        double x = metal.next() * .8 + noise() * .2;
+        expireAfter(RING_SECONDS);
+        double x = metal.next() * METAL_LEVEL + noise() * NOISE_LEVEL;
         band.process(x);
         high.process(band.band);
-        phase += 4100 * tune * Dsp.DT;
-        return high.high * Math.exp(-t / .45) * 1.3 + Dsp.sin(phase) * Math.exp(-t / .3) * .06;
+        phase += BELL_HZ * tune * Dsp.DT;
+        return high.high * Math.exp(-t / DECAY_SECONDS) * OUTPUT_GAIN
+                + Dsp.sin(phase) * Math.exp(-t / BELL_DECAY_SECONDS) * BELL_LEVEL;
     }
 }

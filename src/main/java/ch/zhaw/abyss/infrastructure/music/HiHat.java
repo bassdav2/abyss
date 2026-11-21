@@ -8,6 +8,36 @@ package ch.zhaw.abyss.infrastructure.music;
  * MetalOscillators}.
  */
 final class HiHat extends DrumSound {
+    /** Mitte des Bandpasses in Hertz bei Stimmung 1. */
+    private static final int BAND_HZ = 9500;
+
+    /** Güte des Bandpasses. */
+    private static final double BAND_Q = 1.2;
+
+    /** Grenzfrequenz des Hochpasses in Hertz bei Stimmung 1. */
+    private static final int HIGHPASS_HZ = 7000;
+
+    /** Güte des Hochpasses. */
+    private static final double HIGHPASS_Q = .7;
+
+    /** Zeitkonstante der geschlossenen Hi-Hat in Sekunden. */
+    private static final double CLOSED_DECAY_SECONDS = .032;
+
+    /** Zeitkonstante der offenen Hi-Hat in Sekunden. */
+    private static final double OPEN_DECAY_SECONDS = .24;
+
+    /** Anzahl Zeitkonstanten, nach denen die Stimme abschaltet. */
+    private static final int RING_DECAY_COUNT = 6;
+
+    /** Pegel der Metalloszillatoren im Eingang. */
+    private static final double METAL_LEVEL = .7;
+
+    /** Pegel des Rauschens im Eingang. */
+    private static final double NOISE_LEVEL = .45;
+
+    /** Ausgangsverstärkung. */
+    private static final double OUTPUT_GAIN = 1.6;
+
     private final double tune;
     private final boolean closed;
     private final Svf band = new Svf(), high = new Svf();
@@ -24,17 +54,17 @@ final class HiHat extends DrumSound {
     void prepare() {
         band.reset();
         high.reset();
-        band.set(9500 * tune, 1.2);
-        high.set(7000 * tune, .7);
+        band.set(BAND_HZ * tune, BAND_Q);
+        high.set(HIGHPASS_HZ * tune, HIGHPASS_Q);
     }
 
     @Override
     double sample(double t) {
-        double decay = closed ? .032 : .24;
-        expireAfter(decay * 6);
-        double x = metal.next() * .7 + noise() * .45;
+        double decay = closed ? CLOSED_DECAY_SECONDS : OPEN_DECAY_SECONDS;
+        expireAfter(decay * RING_DECAY_COUNT);
+        double x = metal.next() * METAL_LEVEL + noise() * NOISE_LEVEL;
         band.process(x);
         high.process(band.band);
-        return high.high * Math.exp(-t / decay) * 1.6;
+        return high.high * Math.exp(-t / decay) * OUTPUT_GAIN;
     }
 }

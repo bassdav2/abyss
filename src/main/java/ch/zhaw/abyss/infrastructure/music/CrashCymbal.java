@@ -7,6 +7,36 @@ package ch.zhaw.abyss.infrastructure.music;
  * MetalOscillators}.
  */
 final class CrashCymbal extends DrumSound {
+    /** Mitte des Bandpasses in Hertz bei Stimmung 1. */
+    private static final int BAND_HZ = 6000;
+
+    /** Güte des Bandpasses. */
+    private static final double BAND_Q = .6;
+
+    /** Grenzfrequenz des Hochpasses in Hertz, unabhängig von der Stimmung. */
+    private static final int HIGHPASS_HZ = 3500;
+
+    /** Güte des Hochpasses. */
+    private static final double HIGHPASS_Q = .7;
+
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = 3.2;
+
+    /** Pegel des Rauschens im Eingang. */
+    private static final double NOISE_LEVEL = .8;
+
+    /** Pegel der Metalloszillatoren im Eingang. */
+    private static final double METAL_LEVEL = .4;
+
+    /** Dauer des linearen Einschwingens in Sekunden. */
+    private static final double ATTACK_SECONDS = .004;
+
+    /** Zeitkonstante des Ausklangs in Sekunden. */
+    private static final double DECAY_SECONDS = .85;
+
+    /** Ausgangsverstärkung. */
+    private static final double OUTPUT_GAIN = 1.1;
+
     private final double tune;
     private final Svf band = new Svf(), high = new Svf();
     private final MetalOscillators metal;
@@ -21,17 +51,17 @@ final class CrashCymbal extends DrumSound {
     void prepare() {
         band.reset();
         high.reset();
-        band.set(6000 * tune, .6);
-        high.set(3500, .7);
+        band.set(BAND_HZ * tune, BAND_Q);
+        high.set(HIGHPASS_HZ, HIGHPASS_Q);
     }
 
     @Override
     double sample(double t) {
-        expireAfter(3.2);
-        double x = noise() * .8 + metal.next() * .4;
+        expireAfter(RING_SECONDS);
+        double x = noise() * NOISE_LEVEL + metal.next() * METAL_LEVEL;
         band.process(x);
         high.process(band.low + band.band);
-        double attack = Math.min(1, t / .004);
-        return high.high * attack * Math.exp(-t / .85) * 1.1;
+        double attack = Math.min(1, t / ATTACK_SECONDS);
+        return high.high * attack * Math.exp(-t / DECAY_SECONDS) * OUTPUT_GAIN;
     }
 }

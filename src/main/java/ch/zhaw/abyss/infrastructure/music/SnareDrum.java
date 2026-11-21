@@ -6,6 +6,48 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
 final class SnareDrum extends DrumSound {
+    /** Mitte des Teppich-Bandpasses in Hertz bei Stimmung 1. */
+    private static final int BAND_HZ = 3200;
+
+    /** Güte des Teppich-Bandpasses. */
+    private static final double BAND_Q = .8;
+
+    /** Grenzfrequenz des Teppich-Hochpasses in Hertz, unabhängig von der Stimmung. */
+    private static final int HIGHPASS_HZ = 1400;
+
+    /** Güte des Teppich-Hochpasses. */
+    private static final double HIGHPASS_Q = .7;
+
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = .45;
+
+    /** Grundton des Kessels in Hertz bei Stimmung 1. */
+    private static final int BODY_HZ = 182;
+
+    /** Oberton des Kessels in Hertz bei Stimmung 1. */
+    private static final int OVERTONE_HZ = 331;
+
+    /** Pegel des Obertons relativ zum Grundton. */
+    private static final double OVERTONE_LEVEL = .55;
+
+    /** Zeitkonstante des Kessels in Sekunden. */
+    private static final double BODY_DECAY_SECONDS = .045;
+
+    /** Pegel des Bandpassanteils im Teppich. */
+    private static final double BAND_LEVEL = 1.4;
+
+    /** Pegel des Hochpassanteils im Teppich. */
+    private static final double HIGH_LEVEL = .6;
+
+    /** Zeitkonstante des Teppichs in Sekunden. */
+    private static final double RATTLE_DECAY_SECONDS = .14;
+
+    /** Pegel des Kessels in der Summe. */
+    private static final double BODY_LEVEL = .55;
+
+    /** Pegel des Teppichs in der Summe. */
+    private static final double RATTLE_LEVEL = .9;
+
     private final double tune;
     private final Svf band = new Svf(), high = new Svf();
     private double phase, phase2;
@@ -20,20 +62,24 @@ final class SnareDrum extends DrumSound {
         phase = phase2 = 0;
         band.reset();
         high.reset();
-        band.set(3200 * tune, .8);
-        high.set(1400, .7);
+        band.set(BAND_HZ * tune, BAND_Q);
+        high.set(HIGHPASS_HZ, HIGHPASS_Q);
     }
 
     @Override
     double sample(double t) {
-        expireAfter(.45);
-        phase += 182 * tune * Dsp.DT;
-        phase2 += 331 * tune * Dsp.DT;
-        double body = (Dsp.sin(phase) + .55 * Dsp.sin(phase2)) * Math.exp(-t / .045);
+        expireAfter(RING_SECONDS);
+        phase += BODY_HZ * tune * Dsp.DT;
+        phase2 += OVERTONE_HZ * tune * Dsp.DT;
+        double body =
+                (Dsp.sin(phase) + OVERTONE_LEVEL * Dsp.sin(phase2))
+                        * Math.exp(-t / BODY_DECAY_SECONDS);
         double n = noise();
         band.process(n);
         high.process(n);
-        double rattle = (band.band * 1.4 + high.high * .6) * Math.exp(-t / .14);
-        return body * .55 + rattle * .9;
+        double rattle =
+                (band.band * BAND_LEVEL + high.high * HIGH_LEVEL)
+                        * Math.exp(-t / RATTLE_DECAY_SECONDS);
+        return body * BODY_LEVEL + rattle * RATTLE_LEVEL;
     }
 }

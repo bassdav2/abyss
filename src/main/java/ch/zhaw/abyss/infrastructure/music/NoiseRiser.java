@@ -6,6 +6,18 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
 final class NoiseRiser extends DrumSound {
+    /** Mitte des Bandpasses am Anfang in Hertz. */
+    private static final int START_HZ = 250;
+
+    /** Verhältnis der Bandmitte am Ende zur Bandmitte am Anfang. */
+    private static final int SWEEP_RATIO = 36;
+
+    /** Güte des Bandpasses. */
+    private static final double BAND_Q = 2.2;
+
+    /** Ausgangsverstärkung. */
+    private static final double OUTPUT_GAIN = 1.5;
+
     private final double tune;
     private final Svf band = new Svf();
 
@@ -23,8 +35,8 @@ final class NoiseRiser extends DrumSound {
     double sample(double t) {
         expireAfter(length());
         double progress = Math.min(1, t / length());
-        band.set(250 * Math.pow(36, progress), 2.2);
+        band.set(START_HZ * Math.pow(SWEEP_RATIO, progress), BAND_Q);
         band.process(noise());
-        return band.band * progress * progress * 1.5;
+        return band.band * progress * progress * OUTPUT_GAIN;
     }
 }

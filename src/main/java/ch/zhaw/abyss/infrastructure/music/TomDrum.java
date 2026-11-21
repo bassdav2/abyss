@@ -6,6 +6,36 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
 final class TomDrum extends DrumSound {
+    /** Grenzfrequenz des Fell-Tiefpasses in Hertz, unabhängig von der Stimmung. */
+    private static final int SKIN_LOWPASS_HZ = 2400;
+
+    /** Güte des Fell-Tiefpasses. */
+    private static final double SKIN_LOWPASS_Q = .7;
+
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = .9;
+
+    /** Grundton in Hertz bei Stimmung 1. */
+    private static final int BASE_HZ = 96;
+
+    /** Anteil, um den die Tonhöhe beim Anschlag über dem Grundton liegt. */
+    private static final double SWEEP_SHARE = .75;
+
+    /** Zeitkonstante des Tonhöhenabfalls in Sekunden. */
+    private static final double SWEEP_SECONDS = .045;
+
+    /** Zeitkonstante des Fellrauschens in Sekunden. */
+    private static final double SKIN_DECAY_SECONDS = .02;
+
+    /** Pegel des Fellrauschens. */
+    private static final double SKIN_LEVEL = .3;
+
+    /** Zeitkonstante des Kessels in Sekunden. */
+    private static final double BODY_DECAY_SECONDS = .26;
+
+    /** Verstärkung vor der Sättigung. */
+    private static final double DRIVE_FACTOR = 1.3;
+
     private final double tune;
     private final Svf tone = new Svf();
     private double phase;
@@ -19,15 +49,15 @@ final class TomDrum extends DrumSound {
     void prepare() {
         phase = 0;
         tone.reset();
-        tone.set(2400, .7);
+        tone.set(SKIN_LOWPASS_HZ, SKIN_LOWPASS_Q);
     }
 
     @Override
     double sample(double t) {
-        expireAfter(.9);
-        double f = 96 * tune * (1 + .75 * Math.exp(-t / .045));
+        expireAfter(RING_SECONDS);
+        double f = BASE_HZ * tune * (1 + SWEEP_SHARE * Math.exp(-t / SWEEP_SECONDS));
         phase += f * Dsp.DT;
-        double skin = tone.process(noise()) * Math.exp(-t / .02) * .3;
-        return Dsp.soft((Dsp.sin(phase) * Math.exp(-t / .26) + skin) * 1.3);
+        double skin = tone.process(noise()) * Math.exp(-t / SKIN_DECAY_SECONDS) * SKIN_LEVEL;
+        return Dsp.soft((Dsp.sin(phase) * Math.exp(-t / BODY_DECAY_SECONDS) + skin) * DRIVE_FACTOR);
     }
 }

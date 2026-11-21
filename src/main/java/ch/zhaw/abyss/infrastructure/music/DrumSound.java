@@ -9,6 +9,9 @@ package ch.zhaw.abyss.infrastructure.music;
  * #render} und den Haken {@link #prepare} und {@link #sample}); Simple Factory {@link #create}.
  */
 abstract class DrumSound {
+    /** Kürzeste Notenlänge in Sekunden, mit der ein Anschlag rechnet. */
+    private static final double MIN_LENGTH_SECONDS = .05;
+
     private final Noise noise;
     private double t, velocity, length;
     private boolean active;
@@ -51,7 +54,7 @@ abstract class DrumSound {
     final void trigger(double vel, double seconds) {
         t = 0;
         velocity = vel;
-        length = Math.max(.05, seconds);
+        length = Math.max(MIN_LENGTH_SECONDS, seconds);
         active = true;
         prepare();
     }

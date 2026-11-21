@@ -6,6 +6,27 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
 final class SubBoom extends DrumSound {
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = 2.2;
+
+    /** Grundton in Hertz bei Stimmung 1. */
+    private static final int BASE_HZ = 41;
+
+    /** Tonhöhensprung beim Anschlag in Hertz bei Stimmung 1. */
+    private static final int SWEEP_HZ = 70;
+
+    /** Zeitkonstante des Tonhöhenabfalls in Sekunden. */
+    private static final double SWEEP_SECONDS = .05;
+
+    /** Zeitkonstante des Ausklangs in Sekunden. */
+    private static final double DECAY_SECONDS = .75;
+
+    /** Verstärkung vor der Sättigung. */
+    private static final double DRIVE_FACTOR = 2.4;
+
+    /** Ausgangspegel nach der Sättigung. */
+    private static final double OUTPUT_LEVEL = .9;
+
     private final double tune;
     private double phase;
 
@@ -21,9 +42,10 @@ final class SubBoom extends DrumSound {
 
     @Override
     double sample(double t) {
-        expireAfter(2.2);
-        double f = 41 * tune + 70 * tune * Math.exp(-t / .05);
+        expireAfter(RING_SECONDS);
+        double f = BASE_HZ * tune + SWEEP_HZ * tune * Math.exp(-t / SWEEP_SECONDS);
         phase += f * Dsp.DT;
-        return Dsp.soft(Dsp.sin(phase) * Math.exp(-t / .75) * 2.4) * .9;
+        return Dsp.soft(Dsp.sin(phase) * Math.exp(-t / DECAY_SECONDS) * DRIVE_FACTOR)
+                * OUTPUT_LEVEL;
     }
 }

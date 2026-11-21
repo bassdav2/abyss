@@ -6,6 +6,36 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
 final class ClapDrum extends DrumSound {
+    /** Mitte des Bandpasses in Hertz bei Stimmung 1. */
+    private static final int BAND_HZ = 1150;
+
+    /** Güte des Bandpasses. */
+    private static final double BAND_Q = 1.4;
+
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = .55;
+
+    /** Anzahl der versetzten Rauschstösse. */
+    private static final int BURST_COUNT = 3;
+
+    /** Abstand zweier Rauschstösse in Sekunden. */
+    private static final double BURST_GAP_SECONDS = .011;
+
+    /** Zeitkonstante eines Rauschstosses in Sekunden. */
+    private static final double BURST_DECAY_SECONDS = .0035;
+
+    /** Zeitpunkt in Sekunden nach dem Anschlag, ab dem der Nachhall einsetzt. */
+    private static final double TAIL_AT_SECONDS = .03;
+
+    /** Pegel des Nachhalls relativ zu einem Rauschstoss. */
+    private static final double TAIL_LEVEL = .55;
+
+    /** Zeitkonstante des Nachhalls in Sekunden. */
+    private static final double TAIL_DECAY_SECONDS = .13;
+
+    /** Ausgangsverstärkung. */
+    private static final double OUTPUT_GAIN = 1.8;
+
     private final double tune;
     private final Svf band = new Svf();
 
@@ -17,19 +47,20 @@ final class ClapDrum extends DrumSound {
     @Override
     void prepare() {
         band.reset();
-        band.set(1150 * tune, 1.4);
+        band.set(BAND_HZ * tune, BAND_Q);
     }
 
     @Override
     double sample(double t) {
-        expireAfter(.55);
+        expireAfter(RING_SECONDS);
         double env = 0;
-        for (int k = 0; k < 3; k++) {
-            double dt = t - k * .011;
-            if (dt >= 0) env += Math.exp(-dt / .0035);
+        for (int k = 0; k < BURST_COUNT; k++) {
+            double dt = t - k * BURST_GAP_SECONDS;
+            if (dt >= 0) env += Math.exp(-dt / BURST_DECAY_SECONDS);
         }
-        if (t >= .03) env += .55 * Math.exp(-(t - .03) / .13);
+        if (t >= TAIL_AT_SECONDS)
+            env += TAIL_LEVEL * Math.exp(-(t - TAIL_AT_SECONDS) / TAIL_DECAY_SECONDS);
         band.process(noise());
-        return band.band * env * 1.8;
+        return band.band * env * OUTPUT_GAIN;
     }
 }

@@ -6,6 +6,39 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
 final class ImpactHit extends DrumSound {
+    /** Grenzfrequenz des Grollen-Tiefpasses in Hertz, unabhängig von der Stimmung. */
+    private static final int RUMBLE_LOWPASS_HZ = 380;
+
+    /** Güte des Grollen-Tiefpasses. */
+    private static final double RUMBLE_LOWPASS_Q = .7;
+
+    /** Ausklingzeit in Sekunden, nach der die Stimme abschaltet. */
+    private static final double RING_SECONDS = 3.0;
+
+    /** Grundton in Hertz, unabhängig von der Stimmung. */
+    private static final int BASE_HZ = 36;
+
+    /** Tonhöhensprung beim Anschlag in Hertz. */
+    private static final int SWEEP_HZ = 30;
+
+    /** Zeitkonstante des Tonhöhenabfalls in Sekunden. */
+    private static final double SWEEP_SECONDS = .08;
+
+    /** Zeitkonstante des tiefen Sinus in Sekunden. */
+    private static final double BOOM_DECAY_SECONDS = 1.1;
+
+    /** Zeitkonstante des Grollens in Sekunden. */
+    private static final double RUMBLE_DECAY_SECONDS = .35;
+
+    /** Pegel des Grollens. */
+    private static final double RUMBLE_LEVEL = 1.4;
+
+    /** Verstärkung vor der Sättigung. */
+    private static final double DRIVE_FACTOR = 1.8;
+
+    /** Ausgangspegel nach der Sättigung. */
+    private static final double OUTPUT_LEVEL = .9;
+
     private final double tune;
     private final Svf tone = new Svf();
     private double phase;
@@ -19,15 +52,15 @@ final class ImpactHit extends DrumSound {
     void prepare() {
         phase = 0;
         tone.reset();
-        tone.set(380, .7);
+        tone.set(RUMBLE_LOWPASS_HZ, RUMBLE_LOWPASS_Q);
     }
 
     @Override
     double sample(double t) {
-        expireAfter(3.0);
-        phase += (36 + 30 * Math.exp(-t / .08)) * Dsp.DT;
-        double boom = Dsp.sin(phase) * Math.exp(-t / 1.1);
-        double rumble = tone.process(noise()) * Math.exp(-t / .35) * 1.4;
-        return Dsp.soft((boom + rumble) * 1.8) * .9;
+        expireAfter(RING_SECONDS);
+        phase += (BASE_HZ + SWEEP_HZ * Math.exp(-t / SWEEP_SECONDS)) * Dsp.DT;
+        double boom = Dsp.sin(phase) * Math.exp(-t / BOOM_DECAY_SECONDS);
+        double rumble = tone.process(noise()) * Math.exp(-t / RUMBLE_DECAY_SECONDS) * RUMBLE_LEVEL;
+        return Dsp.soft((boom + rumble) * DRIVE_FACTOR) * OUTPUT_LEVEL;
     }
 }
