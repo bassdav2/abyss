@@ -95,11 +95,24 @@ final class OceanScenery {
 
     private final int width, height;
 
+    /**
+     * Merkt sich die Bildmasse.
+     *
+     * @param width Bildbreite in Pixeln
+     * @param height Bildhöhe in Pixeln
+     */
     OceanScenery(int width, int height) {
         this.width = width;
         this.height = height;
     }
 
+    /**
+     * Zeichnet schräg einfallende, gerasterte Lichtschächte, die nach unten ausblenden.
+     *
+     * @param frame Farbebene
+     * @param camX Kameraposition in Pixeln
+     * @param t Zeit in Sekunden, 0 bei ruhiger Darstellung
+     */
     void drawLightShafts(Frame frame, double camX, double t) {
         // Lichtschächte von oben
         for (int s = 0; s < SHAFT_COUNT; s++) {
@@ -126,6 +139,14 @@ final class OceanScenery {
         }
     }
 
+    /**
+     * Zeichnet die wiegenden Tangstängel mit Blättern vom Grund aus.
+     *
+     * @param frame Farbebene
+     * @param camX Kameraposition in Pixeln
+     * @param t Zeit in Sekunden, 0 bei ruhiger Darstellung
+     * @param far ferne, dunkelste Farbe der Sektion als ARGB
+     */
     void drawKelp(Frame frame, double camX, double t, int far) {
         // Tang
         for (int k = 0; k < KELP_COUNT; k++) {
