@@ -8,7 +8,7 @@ package ch.zhaw.abyss.ui.render;
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class HitStopBudget {
-    /** Höchster Anteil der Spielzeit, den Trefferpausen anhalten dürfen. */
+    /** Höchster Anteil der Spielzeit, den Trefferpausen anhalten dürfen (0 bis 1). */
     static final double HIT_STOP_SHARE = .03;
 
     /** Grösstes Budget an Trefferpausen in Sekunden; zugleich der Startwert. */
@@ -23,10 +23,23 @@ final class HitStopBudget {
     /** Verfügbares Budget an Trefferpausen in Sekunden; füllt sich mit der Spielzeit auf. */
     private double hitStopBudget = MAX_BUDGET_SECONDS;
 
+    /**
+     * Füllt das Budget mit der vergangenen Zeit auf, höchstens bis {@link #MAX_BUDGET_SECONDS}.
+     *
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     */
     void update(double dt) {
         hitStopBudget = Math.min(MAX_BUDGET_SECONDS, hitStopBudget + HIT_STOP_SHARE * dt);
     }
 
+    /**
+     * Gewährt eine Trefferpause, wenn sie positiv ist, der Mindestabstand verstrichen ist und das
+     * Budget reicht; zieht sie dann vom Budget ab und setzt den nächsten frühesten Zeitpunkt.
+     *
+     * @param value angeforderte Pause in Sekunden; der Aufrufer hat die Anforderung schon gelöscht
+     * @param time Uhr des Renderers in Sekunden
+     * @return gewährte Pause in Sekunden, sonst 0
+     */
     double take(double value, double time) {
         // Trefferpausen geben Wucht, im Schwarm stünde aber fast jedes Bild still. Ein Budget
         // erlaubt im Dauerfeuer höchstens 3 % Stillstand; der erste Treffer eines Kampfes sitzt.
