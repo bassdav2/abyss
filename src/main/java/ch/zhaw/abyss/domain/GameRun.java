@@ -82,8 +82,9 @@ public final class GameRun {
     /** Lässt die Warnlinien der Lichtlanzen ablaufen und feuert fällige Lanzen ab. */
     private final LanceLauncher lanceLauncher = new LanceLauncher(this);
 
-    private final EnemyGrid grid = new EnemyGrid();
-    private boolean gridDirty = true;
+    /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
+    private final GridCache gridCache = new GridCache(this);
+
     private List<Offer> levelOffers = List.of();
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
     final List<Lance> lances = new ArrayList<>();
@@ -276,7 +277,7 @@ public final class GameRun {
         }
         loot.update(seconds);
         for (var crate : crates) crate.hitTime = Math.max(0, crate.hitTime - seconds);
-        gridDirty = true;
+        gridCache.invalidate();
         if (!player.alive() && phase != Phase.DEFEAT && phase != Phase.VICTORY) {
             phase = Phase.DEFEAT;
             player.swing = null;
@@ -285,8 +286,7 @@ public final class GameRun {
     }
 
     private void updatePlayer(double dt, InputFrame input) {
-        grid.rebuild(enemies, layout().width());
-        gridDirty = false;
+        gridCache.rebuild();
         if (input.heal()) useRepairKit();
         motor.tick(dt);
         arsenal.updateDrone(dt);
@@ -461,11 +461,7 @@ public final class GameRun {
      * @return aktuelles Raster
      */
     EnemyGrid grid() {
-        if (gridDirty || grid.built != enemies.size()) {
-            grid.rebuild(enemies, layout().width());
-            gridDirty = false;
-        }
-        return grid;
+        return gridCache.current();
     }
 
     /**
