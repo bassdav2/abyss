@@ -10,10 +10,14 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link BroodBrain}.
  */
 final class BroodSchool implements BossAttack {
+    /** Höhen der drei Fischreihen in Welteinheiten: 40, 190 und 340 über dem Boden. */
+    private static final double[] ROW_HEIGHTS = {
+        GameRun.FLOOR - 40, GameRun.FLOOR - 190, GameRun.FLOOR - 340
+    };
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        double[] heights = {GameRun.FLOOR - 40, GameRun.FLOOR - 190, GameRun.FLOOR - 340};
         int first = run.rng.nextInt(3);
         int second = (first + 1 + run.rng.nextInt(2)) % 3;
         for (int round = 0; round < 2; round++) {
@@ -25,7 +29,7 @@ final class BroodSchool implements BossAttack {
                     run.lance(
                             new Lance(
                                     fromLeft ? -40 - k * 70 : width + 40 + k * 70,
-                                    heights[row] + (k - 1) * 22,
+                                    ROW_HEIGHTS[row] + (k - 1) * 22,
                                     fromLeft ? 0 : Math.PI,
                                     1150,
                                     12 * run.enemyDamage(),
