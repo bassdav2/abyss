@@ -109,6 +109,11 @@ final class CeilingPainter {
                                 ? Pal.STEEL_4
                                 : Pal.mix(scheme.pipe()[2], Pal.STEEL_4, CEILING_PIPE_STEEL_SHARE)),
                 false);
+        sagCables(p, r);
+        ceilingLamps(p, r);
+    }
+
+    private void sagCables(Painter p, Random r) {
         // Durchhängende Kabel
         for (int x = r.nextInt(CABLE_START_RANGE_PX);
                 x < width - CABLE_END_MARGIN_PX;
@@ -123,6 +128,9 @@ final class CeilingPainter {
                 p.px(x + i, y, Pal.INK);
             }
         }
+    }
+
+    private void ceilingLamps(Painter p, Random r) {
         // Deckenlampen
         for (int x = LAMP_START_PX + r.nextInt(LAMP_START_RANGE_PX);
                 x < width - LAMP_END_MARGIN_PX;
