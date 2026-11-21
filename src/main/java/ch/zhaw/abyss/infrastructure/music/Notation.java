@@ -20,8 +20,14 @@ import java.util.List;
 final class Notation {
     /** Akkord mit Grundton (0 = C), Intervallen und optionalem Basston (-1 ohne). */
     record Chord(int root, int[] intervals, int bass) {
+        /** Wert von {@code bass} für einen Akkord ohne eigenen Basston. */
+        static final int NO_BASS = -1;
+
         int[] pitchClasses() {
-            return Arrays.stream(intervals).map(i -> (root + i) % 12).distinct().toArray();
+            return Arrays.stream(intervals)
+                    .map(i -> (root + i) % PitchNames.SEMITONES_PER_OCTAVE)
+                    .distinct()
+                    .toArray();
         }
 
         boolean contains(int pitchClass) {
