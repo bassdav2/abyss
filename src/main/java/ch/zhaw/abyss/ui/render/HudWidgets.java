@@ -12,6 +12,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
  * Zeichnet die wiederkehrenden Bausteine des HUD: Symbol, Platte, Leiste, Feld und Tastenhinweis.
+ * Alle Masse sind Pixel der Oberflächenebene (960 × 540).
  *
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler der HUD-Felder.
  */
@@ -142,12 +143,27 @@ final class HudWidgets {
     /** Textoberkante der Tastenbeschriftung ab Feldoberkante in Oberflächenpixeln: {@value}. */
     private static final int SLOT_KEY_Y_UI_PX = 32;
 
+    /** Pixelschrift für Feld und Tastenhinweis. */
     private final PixelFont font;
 
+    /**
+     * Baut die Bausteine.
+     *
+     * @param font Pixelschrift
+     */
     HudWidgets(PixelFont font) {
         this.font = font;
     }
 
+    /**
+     * Zeichnet eine Tastenkappe mit Beschriftung und darunter eine Platte mit der Handlung.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param key Beschriftung der Taste
+     * @param label Beschriftung der Handlung
+     * @param x Mitte in Oberflächenpixeln
+     * @param y Oberkante der Tastenkappe in Oberflächenpixeln
+     */
     void keyPrompt(Frame f, String key, String label, int x, int y) {
         int w =
                 Math.max(
@@ -183,10 +199,27 @@ final class HudWidgets {
         font.drawCentered(f, label, x, y + LABEL_TEXT_OFFSET_Y_UI_PX, Pal.TEAL_5, SHADOW, 1);
     }
 
+    /**
+     * Zeichnet ein Symbol ungespiegelt um seinen Mittelpunkt.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param sprite Symbol
+     * @param cx Mitte in Oberflächenpixeln, waagrecht
+     * @param cy Mitte in Oberflächenpixeln, senkrecht
+     */
     static void icon(Frame f, Sprite sprite, int cx, int cy) {
         f.draw(sprite, cx, cy, false);
     }
 
+    /**
+     * Zeichnet eine halbdurchsichtige Platte mit heller Ober- und dunkler Unterkante.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     static void panel(Frame f, int x, int y, int w, int h) {
         f.fill(x, y, w, h, PANEL_FILL);
         f.fill(x, y, w, 1, PANEL_TOP_EDGE);
@@ -195,6 +228,21 @@ final class HudWidgets {
         f.fill(x + w - 1, y, 1, h, PANEL_RIGHT_EDGE);
     }
 
+    /**
+     * Zeichnet eine Leiste mit Umriss, Füllung, hellem und dunklem Streifen, einer hellen
+     * Nachlaufspur und Teilstrichen.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param x linke Kante der Füllung in Oberflächenpixeln
+     * @param y Oberkante der Füllung in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param value Füllstand als Anteil, auf 0 bis 1 begrenzt
+     * @param trail Stand der Nachlaufspur als Anteil, auf 0 bis 1 begrenzt; sichtbar nur über
+     *     {@code value}
+     * @param color Farbe der Füllung als ARGB
+     * @param tick Abstand der Teilstriche als Anteil der Breite; 0 für keine
+     */
     static void bar(
             Frame f,
             int x,
@@ -234,6 +282,17 @@ final class HudWidgets {
                         Frame.alpha(Pal.OUTLINE, BAR_TICK_OPACITY_SHARE));
     }
 
+    /**
+     * Zeichnet ein Feld mit Symbol, Abdeckung der laufenden Abklingzeit und Tastenbeschriftung.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param icon Symbol im Feld
+     * @param key Beschriftung der Taste
+     * @param cooldown verbleibende Abklingzeit als Anteil, 0 für bereit; über 1 deckt voll
+     * @param border Rahmenfarbe als ARGB
+     */
     void slot(Frame f, int x, int y, Sprite icon, String key, double cooldown, int border) {
         f.fill(x, y, SLOT_SIZE_UI_PX, SLOT_SIZE_UI_PX, SLOT_FILL);
         f.rect(
