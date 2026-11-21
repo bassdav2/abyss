@@ -9,34 +9,84 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link BroodBrain}.
  */
 final class BroodSpores implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .8;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = 1.4;
+
+    /** Abstand zwischen zwei Sporenringen in Sekunden ({@value}). */
+    private static final double RING_INTERVAL_SECONDS = .45;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .8;
+
+    /** Anzahl Plätze je Ring, gleichmässig über den Vollkreis verteilt ({@value}). */
+    private static final int RING_SLOT_COUNT = 14;
+
+    /** Drehung des Rings je Sekunde der Angriffsuhr in Radiant ({@value}). */
+    private static final double RING_TURN_RADIANS_PER_SECOND = 1.7;
+
+    /** Abstand des Köders vor der Körpermitte in Welteinheiten ({@value}). */
+    private static final int LURE_FORWARD_OFFSET = 60;
+
+    /** Höhe des Köders über der Körperoberkante in Welteinheiten ({@value}). */
+    private static final int LURE_HEIGHT_ABOVE_BODY = 10;
+
+    /** Abstand der Lücken in Plätzen: Jeder so vielte Platz bleibt frei ({@value}). */
+    private static final int GAP_SPACING_COUNT = 7;
+
+    /** Erster freier Platz des Rings, gezählt ab 0 ({@value}). */
+    private static final int FIRST_GAP_SLOT = 3;
+
+    /** Tempo der Sporen in Welteinheiten je Sekunde ({@value}). */
+    private static final int SPORE_SPEED = 210;
+
+    /** Schaden einer Spore vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int SPORE_DAMAGE = 8;
+
+    /** Radius einer Spore in Welteinheiten ({@value}). */
+    private static final int SPORE_RADIUS = 8;
+
+    /** Lebensdauer einer Spore in Sekunden ({@value}). */
+    private static final int SPORE_LIFETIME_SECONDS = 5;
+
+    /** Mittlerer Farbton der Sporen als Anteil des Farbkreises ({@value}). */
+    private static final double SPORE_HUE = .45;
+
+    /** Grösste Abweichung des Farbtons vom mittleren, je nach Flugrichtung ({@value}). */
+    private static final double SPORE_HUE_SWING = .15;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .8;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return 1.4;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        if (Math.floor(clockBefore / .45) != Math.floor(enemy.clock / .45)) sporeRing(enemy, run);
+        if (Math.floor(clockBefore / RING_INTERVAL_SECONDS)
+                != Math.floor(enemy.clock / RING_INTERVAL_SECONDS)) sporeRing(enemy, run);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .8;
+        return RECOVER_SECONDS;
     }
 
     /** Leuchtsporen: Ringe aus Prismageschossen aus dem Köder, jeder Ring etwas verdreht. */
     private static void sporeRing(Enemy enemy, GameRun run) {
-        int count = 14;
-        double offset = enemy.clock * 1.7 + enemy.attacks;
-        double lureX = enemy.x + enemy.facing * 60, lureY = enemy.y - enemy.height - 10;
+        int count = RING_SLOT_COUNT;
+        double offset = enemy.clock * RING_TURN_RADIANS_PER_SECOND + enemy.attacks;
+        double lureX = enemy.x + enemy.facing * LURE_FORWARD_OFFSET,
+                lureY = enemy.y - enemy.height - LURE_HEIGHT_ABOVE_BODY;
         for (int k = 0; k < count; k++) {
-            if (k % 7 == 3) continue;
+            if (k % GAP_SPACING_COUNT == FIRST_GAP_SLOT) continue;
             double angle = offset + k * Math.PI * 2 / count;
             var spore =
                     run.shoot(
@@ -44,12 +94,12 @@ final class BroodSpores implements BossAttack {
                             false,
                             lureX,
                             lureY,
-                            Math.cos(angle) * 210,
-                            Math.sin(angle) * 210,
-                            8 * run.enemyDamage(),
-                            8,
-                            5);
-            spore.hue = .45 + .15 * Math.sin(angle);
+                            Math.cos(angle) * SPORE_SPEED,
+                            Math.sin(angle) * SPORE_SPEED,
+                            SPORE_DAMAGE * run.enemyDamage(),
+                            SPORE_RADIUS,
+                            SPORE_LIFETIME_SECONDS);
+            spore.hue = SPORE_HUE + SPORE_HUE_SWING * Math.sin(angle);
         }
     }
 }
