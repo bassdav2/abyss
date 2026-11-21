@@ -2,9 +2,8 @@ package ch.zhaw.abyss.ui.pixel;
 
 /**
  * Hält die Bildmasse an einer Stelle: die Pixelwelt in 480 × 270 und die doppelt so grosse
- * Oberflächenebene für HUD, Schrift und Menüs.
- *
- * <p>Muster: keines (Konstantenhalter).
+ * Oberflächenebene für HUD, Schrift und Menüs. Reiner Konstantenhalter ohne Musterrolle; {@code
+ * WorldRenderer.W}, {@code H}, {@code UI}, {@code UW} und {@code UH} leiten hierher weiter.
  */
 public final class Viewport {
     /** Breite der Pixelwelt in Pixeln. */
