@@ -111,9 +111,25 @@ final class ExplosionEffect extends TimedEffect {
     /** Anfangsstärke des Lichts; klingt linear ab. */
     private static final double LIGHT_INTENSITY = 1.2;
 
-    final double x, y, radius;
+    /** Mitte waagrecht in Pixeln der Pixelwelt. */
+    final double x;
+
+    /** Mitte senkrecht in Pixeln der Pixelwelt. */
+    final double y;
+
+    /** Endradius des Feuerballs in Pixeln. */
+    final double radius;
+
+    /** Kälteexplosion in Türkis statt Feuer. */
     final boolean cold;
 
+    /**
+     * @param x Mitte in Pixeln der Pixelwelt
+     * @param y Mitte in Pixeln der Pixelwelt
+     * @param radius Radius in Pixeln
+     * @param duration Lebensdauer in Sekunden
+     * @param cold Kälteexplosion statt Feuer
+     */
     ExplosionEffect(double x, double y, double radius, double duration, boolean cold) {
         super(duration);
         this.x = x;
@@ -122,6 +138,18 @@ final class ExplosionEffect extends TimedEffect {
         this.cold = cold;
     }
 
+    /**
+     * Rezept der Explosion um den Feuerball: ruft über die Fassade zuerst {@link Effects#flash},
+     * dann zwei oder drei Mal {@link Effects#burst} (Funken oder Eis, Rauch, bei Feuer Glut; jeder
+     * Aufruf zieht aus dem Zufallsstrom) und zuletzt {@link Effects#decal}, wenn die Explosion den
+     * Boden erreicht. Den Feuerball selbst legt {@link Effects#explosion} vorher an.
+     *
+     * @param fx Fassade, über die alle Teile angelegt werden
+     * @param x Mitte in Pixeln der Pixelwelt
+     * @param y Mitte in Pixeln der Pixelwelt
+     * @param radius Radius in Pixeln
+     * @param cold Kälteexplosion statt Feuer
+     */
     static void scatter(Effects fx, double x, double y, double radius, boolean cold) {
         fx.flash(
                 x,
@@ -152,6 +180,15 @@ final class ExplosionEffect extends TimedEffect {
         if (y > RoomArt.FLOOR - radius) scatterDecal(fx, x, radius, cold);
     }
 
+    /**
+     * Streut die Glut einer Feuerexplosion nach oben; zieht über {@link Effects#burst} aus dem
+     * Zufallsstrom.
+     *
+     * @param fx Fassade
+     * @param x Mitte in Pixeln der Pixelwelt
+     * @param y Mitte in Pixeln der Pixelwelt
+     * @param radius Radius in Pixeln
+     */
     private static void scatterEmbers(Effects fx, double x, double y, double radius) {
         fx.burst(
                 Kind.EMBER,
@@ -164,6 +201,14 @@ final class ExplosionEffect extends TimedEffect {
                 Pal.RUST_5);
     }
 
+    /**
+     * Legt den Brand- oder Reiffleck auf die Bodenhöhe; zieht keinen Zufall.
+     *
+     * @param fx Fassade
+     * @param x Mitte in Pixeln der Pixelwelt
+     * @param radius Radius in Pixeln
+     * @param cold Reiffleck statt Brandfleck
+     */
     private static void scatterDecal(Effects fx, double x, double radius, boolean cold) {
         fx.decal(
                 x,
@@ -172,6 +217,16 @@ final class ExplosionEffect extends TimedEffect {
                 cold ? FROST_DECAL_COLOR : SCORCH_DECAL_COLOR);
     }
 
+    /**
+     * Zeichnet den Feuerball Pixel für Pixel: Er wächst mit der Wurzel des Fortschritts, die Hitze
+     * nimmt zur Mitte zu und mit der Zeit ab und wählt eine von vier Farben; kalte Randpixel werden
+     * später zu Rauch. Heisse Pixel leuchten in der Leuchtebene. Zieht keinen Zufall.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param camX Kameraversatz in Pixeln; wird abgezogen
+     * @param camY vertikaler Versatz in Pixeln; wird addiert
+     */
     void draw(Frame frame, Frame emissive, int camX, int camY) {
         double t = progress();
         int cx = (int) Math.round(this.x) - camX, cy = (int) Math.round(this.y) + camY;
@@ -202,6 +257,12 @@ final class ExplosionEffect extends TimedEffect {
             }
     }
 
+    /**
+     * Fügt der Lichtkarte das linear abklingende Licht der Explosion hinzu.
+     *
+     * @param lights Lichtkarte; summiert in {@code float}, die Folge der Aufrufe ist Verhalten
+     * @param camX Kameraversatz in Pixeln; wird abgezogen, senkrecht gibt es keinen Versatz
+     */
     void light(LightMap lights, int camX) {
         double t = progress();
         lights.point(
