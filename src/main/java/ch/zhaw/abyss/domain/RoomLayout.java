@@ -7,8 +7,8 @@ import java.util.List;
  * Kollisionsgeometrie; nur diese Daten entscheiden über Stehen, Fallen und Landen.
  *
  * @param width Raumbreite in Welteinheiten; ein Bildschirm entspricht 1600 Einheiten
- * @param platforms einseitig begehbare Laufstege
- * @param rewardX Position des Bergungsbehälters beziehungsweise der Händlerin
+ * @param platforms einseitig begehbare Laufstege; die Liste wird unveränderlich kopiert
+ * @param rewardX Position des Bergungsbehälters beziehungsweise der Händlerin in Welteinheiten
  */
 public record RoomLayout(double width, List<Platform> platforms, double rewardX) {
     /** Innerer Abstand zu den Schotten, den keine Figur überschreitet. */
@@ -25,7 +25,13 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
      */
     private static final double SURFACE_TOLERANCE = .5;
 
-    /** Prüft Breite und Plattformlage. */
+    /**
+     * Prüft Breite, Lage der Beute und Plattformlage.
+     *
+     * @throws IllegalArgumentException bei einer Breite unter einem oder über {@value
+     *     #MAX_WIDTH_IN_VIEWS} Bildschirmen, bei Beute ausserhalb der Schotten oder bei einem Steg
+     *     ausserhalb des Raums oder auf Bodenhöhe
+     */
     public RoomLayout {
         platforms = List.copyOf(platforms);
         if (width < GameRun.VIEW_WIDTH || width > MAX_WIDTH_IN_VIEWS * GameRun.VIEW_WIDTH)
@@ -38,7 +44,7 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
     }
 
     /**
-     * @return x-Position des rechten Ausgangsschotts
+     * @return x-Position des rechten Ausgangsschotts in Welteinheiten
      */
     public double exitX() {
         return width - EXIT_INSET;
@@ -47,8 +53,9 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
     /**
      * Liefert die Standhöhe direkt unter einer Position.
      *
-     * @param x horizontale Position
-     * @param fromY aktuelle Fusshöhe; nur tiefere Flächen zählen
+     * @param x horizontale Position in Welteinheiten
+     * @param fromY aktuelle Fusshöhe in Welteinheiten; nur tiefere Flächen zählen, mit einer
+     *     Toleranz von {@value #SURFACE_TOLERANCE}
      * @return nächste Fläche unter der Position, mindestens der Boden
      */
     public double surfaceBelow(double x, double fromY) {
