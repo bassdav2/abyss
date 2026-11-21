@@ -26,23 +26,27 @@ final class SwarmSeparation {
                 if (!a.separable()) continue;
                 for (int j = i + 1; j < n; j++) {
                     var b = cell.get(j);
-                    if (!b.separable() || a.flying() != b.flying()) continue;
-                    double dx = b.x - a.x, dy = b.centerY() - a.centerY();
-                    double reach = (a.width + b.width) * .38;
-                    if (Math.abs(dx) >= reach || Math.abs(dy) >= reach) continue;
-                    double overlap = reach - Math.abs(dx);
-                    double push = Math.min(overlap, 220 * dt) * .5;
-                    double side = dx == 0 ? (a.id < b.id ? -1 : 1) : Math.signum(dx);
-                    a.x -= side * push;
-                    b.x += side * push;
-                    if (a.flying()) {
-                        double vertical = Math.min(reach - Math.abs(dy), 160 * dt) * .5;
-                        double up = dy == 0 ? (a.id < b.id ? -1 : 1) : Math.signum(dy);
-                        a.y -= up * vertical;
-                        b.y += up * vertical;
-                    }
+                    separatePair(a, b, dt);
                 }
             }
+        }
+    }
+
+    private static void separatePair(Enemy a, Enemy b, double dt) {
+        if (!b.separable() || a.flying() != b.flying()) return;
+        double dx = b.x - a.x, dy = b.centerY() - a.centerY();
+        double reach = (a.width + b.width) * .38;
+        if (Math.abs(dx) >= reach || Math.abs(dy) >= reach) return;
+        double overlap = reach - Math.abs(dx);
+        double push = Math.min(overlap, 220 * dt) * .5;
+        double side = dx == 0 ? (a.id < b.id ? -1 : 1) : Math.signum(dx);
+        a.x -= side * push;
+        b.x += side * push;
+        if (a.flying()) {
+            double vertical = Math.min(reach - Math.abs(dy), 160 * dt) * .5;
+            double up = dy == 0 ? (a.id < b.id ? -1 : 1) : Math.signum(dy);
+            a.y -= up * vertical;
+            b.y += up * vertical;
         }
     }
 }
