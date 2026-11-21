@@ -28,6 +28,7 @@ record EventContext(
         double y,
         double shake,
         Random random) {
+    /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
     private static final double PX = WorldUnits.PIXELS_PER_UNIT;
 
     /**
