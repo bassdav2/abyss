@@ -1,7 +1,6 @@
 package ch.zhaw.abyss.ui.art;
 
 import ch.zhaw.abyss.domain.Weapon;
-import ch.zhaw.abyss.ui.art.DiverArt.Anim;
 
 /**
  * Waffenstempel der Taucherfigur: stempelt die Waffe gedreht in die vordere Hand.
@@ -11,8 +10,6 @@ import ch.zhaw.abyss.ui.art.DiverArt.Anim;
  * <p>Muster: Pure Fabrication (aus {@link DiverArt} gelöst), Mitspieler {@link Stamp}.
  */
 final class WeaponStamps {
-    private WeaponStamps() {}
-
     private static final Object[] WEAPON_COLORS = {
         "r",
         Pal.RED_2,
@@ -40,132 +37,103 @@ final class WeaponStamps {
         Pal.STEEL_3
     };
 
-    static void weapon(Painter p, Weapon weapon, double x, double y, double angle, Anim anim) {
+    private static final StampLegend LEGEND = new StampLegend(WEAPON_COLORS);
+
+    private static final Stamp WRENCH_STAMP =
+            new Stamp(
+                    new String[] {
+                        "..........kkk", ".rrmmmmmmmkk.", ".rrmmmmmmmkk.", "..........kkk"
+                    },
+                    LEGEND,
+                    2,
+                    2);
+
+    private static final Stamp KNIVES_STAMP =
+            new Stamp(new String[] {".rrgwwww.", ".rrgwwwww"}, LEGEND, 2, 1);
+
+    private static final Stamp TORCH_LANCE_STAMP =
+            new Stamp(
+                    new String[] {
+                        ".rrmmmmmmmmmmmmbBY.", ".rrmmmmmmmmmmmmbBYY", ".....................",
+                    },
+                    LEGEND,
+                    2,
+                    1);
+
+    private static final Stamp ANCHOR_STAMP =
+            new Stamp(
+                    new String[] {
+                        "...........kk..",
+                        "...........kkk.",
+                        ".ttmmmmmmmmkkkk",
+                        ".ttmmmmmmmmkkkk",
+                        "...........kkk.",
+                        "...........kk.."
+                    },
+                    LEGEND,
+                    2,
+                    2.5);
+
+    private static final Stamp HARPOON_STAMP =
+            new Stamp(
+                    new String[] {
+                        ".....ggggggggkw.",
+                        "ddddddddddddd...",
+                        "..tt............",
+                        "..tt............"
+                    },
+                    LEGEND,
+                    4,
+                    1.5);
+
+    private static final Stamp GRAPPLE_STAMP =
+            new Stamp(
+                    new String[] {
+                        "............kk.", ".rrmmmmmmmmmk.k", ".rrmmmmmmmmmkk.", "............kkk"
+                    },
+                    LEGEND,
+                    2,
+                    1.5);
+
+    private static final Stamp DRILL_STAMP =
+            new Stamp(
+                    new String[] {".rrmmmmmOOkkk..", ".rrmmmmmOOkkkkw", ".rrmmmmmOOkkk.."},
+                    LEGEND,
+                    2,
+                    1);
+
+    private static final Stamp PLASMA_STAMP =
+            new Stamp(
+                    new String[] {
+                        "....mmmmmmmmC..", "ddddmmmmmmmmCCY", "..tt.......C...", "..tt..........."
+                    },
+                    LEGEND,
+                    4,
+                    1.5);
+
+    private static final Stamp SCYTHE_STAMP =
+            new Stamp(
+                    new String[] {
+                        "...........kkkw", "............kkk", ".ttggggggggg.kk", ".ttggggggggg..k"
+                    },
+                    LEGEND,
+                    2,
+                    2);
+
+    private WeaponStamps() {}
+
+    static void paint(Painter p, Weapon weapon, double x, double y, double angle) {
         switch (weapon) {
-            case WRENCH ->
-                    p.stamp(
-                            new String[] {
-                                "..........kkk", ".rrmmmmmmmkk.", ".rrmmmmmmmkk.", "..........kkk"
-                            },
-                            WEAPON_COLORS,
-                            2,
-                            2,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case KNIVES ->
-                    p.stamp(
-                            new String[] {".rrgwwww.", ".rrgwwwww"},
-                            WEAPON_COLORS,
-                            2,
-                            1,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case TORCH_LANCE ->
-                    p.stamp(
-                            new String[] {
-                                ".rrmmmmmmmmmmmmbBY.",
-                                ".rrmmmmmmmmmmmmbBYY",
-                                ".....................",
-                            },
-                            WEAPON_COLORS,
-                            2,
-                            1,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case ANCHOR ->
-                    p.stamp(
-                            new String[] {
-                                "...........kk..",
-                                "...........kkk.",
-                                ".ttmmmmmmmmkkkk",
-                                ".ttmmmmmmmmkkkk",
-                                "...........kkk.",
-                                "...........kk.."
-                            },
-                            WEAPON_COLORS,
-                            2,
-                            2.5,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case HARPOON ->
-                    p.stamp(
-                            new String[] {
-                                ".....ggggggggkw.",
-                                "ddddddddddddd...",
-                                "..tt............",
-                                "..tt............"
-                            },
-                            WEAPON_COLORS,
-                            4,
-                            1.5,
-                            x,
-                            y,
-                            angle,
-                            false);
+            case WRENCH -> WRENCH_STAMP.paint(p, x, y, angle, false);
+            case KNIVES -> KNIVES_STAMP.paint(p, x, y, angle, false);
+            case TORCH_LANCE -> TORCH_LANCE_STAMP.paint(p, x, y, angle, false);
+            case ANCHOR -> ANCHOR_STAMP.paint(p, x, y, angle, false);
+            case HARPOON -> HARPOON_STAMP.paint(p, x, y, angle, false);
             case TESLA -> {}
-            case GRAPPLE ->
-                    p.stamp(
-                            new String[] {
-                                "............kk.",
-                                ".rrmmmmmmmmmk.k",
-                                ".rrmmmmmmmmmkk.",
-                                "............kkk"
-                            },
-                            WEAPON_COLORS,
-                            2,
-                            1.5,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case DRILL ->
-                    p.stamp(
-                            new String[] {".rrmmmmmOOkkk..", ".rrmmmmmOOkkkkw", ".rrmmmmmOOkkk.."},
-                            WEAPON_COLORS,
-                            2,
-                            1,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case PLASMA ->
-                    p.stamp(
-                            new String[] {
-                                "....mmmmmmmmC..",
-                                "ddddmmmmmmmmCCY",
-                                "..tt.......C...",
-                                "..tt..........."
-                            },
-                            WEAPON_COLORS,
-                            4,
-                            1.5,
-                            x,
-                            y,
-                            angle,
-                            false);
-            case SCYTHE ->
-                    p.stamp(
-                            new String[] {
-                                "...........kkkw",
-                                "............kkk",
-                                ".ttggggggggg.kk",
-                                ".ttggggggggg..k"
-                            },
-                            WEAPON_COLORS,
-                            2,
-                            2,
-                            x,
-                            y,
-                            angle,
-                            false);
+            case GRAPPLE -> GRAPPLE_STAMP.paint(p, x, y, angle, false);
+            case DRILL -> DRILL_STAMP.paint(p, x, y, angle, false);
+            case PLASMA -> PLASMA_STAMP.paint(p, x, y, angle, false);
+            case SCYTHE -> SCYTHE_STAMP.paint(p, x, y, angle, false);
         }
     }
 }

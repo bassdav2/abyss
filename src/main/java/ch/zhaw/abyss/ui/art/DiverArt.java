@@ -191,13 +191,12 @@ public final class DiverArt {
         helmet(p, look.helmet(), helmetX, helmetY, trim, visor, suit);
 
         // Waffe hinter der vorderen Hand, danach Arm und Handschuh.
-        WeaponStamps.weapon(
+        WeaponStamps.paint(
                 p,
                 weapon,
                 pose.frontHandX(),
                 pose.frontHandY(),
-                Math.toRadians(pose.weaponAngle()),
-                anim);
+                Math.toRadians(pose.weaponAngle()));
         arm(
                 p,
                 frontShoulderX,
