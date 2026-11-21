@@ -114,16 +114,35 @@ final class ActorLights {
     /** Stärke eines Strahlenlichts. */
     private static final double BEAM_LIGHT_INTENSITY = .5;
 
+    /** Lichtkarte, mit dem Renderer und der Bootsszene geteilt. */
     private final LightMap lights;
+
+    /** Anlagenzeichner; trägt die Anlagenlichter mitten in den Akteurlichtern ein. */
     private final MachinePainter machines;
+
     private final EnemyLights enemyLights;
 
+    /**
+     * Legt die Akteurlichter an; die Gegnerlichter ({@link EnemyLights}) entstehen hier mit.
+     *
+     * @param lights Lichtkarte, mit dem Renderer geteilt
+     * @param machines Anlagenzeichner für die Anlagenlichter
+     */
     ActorLights(LightMap lights, MachinePainter machines) {
         this.lights = lights;
         this.machines = machines;
         this.enemyLights = new EnemyLights(lights);
     }
 
+    /**
+     * Trägt die Akteurlichter in dieser Folge ein: Figur, Gegner, Anlagen, Geschosse, Gefahren,
+     * Strahlen. Die Bildlage der Figur wird einmal gelesen und auch für das Suchlicht des Suchers
+     * benutzt. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     * @param time Uhr des Renderers in Sekunden, auch bei ruhiger Darstellung laufend
+     */
     void light(GameRun run, int camX, double time) {
         var p = run.player();
         int px = toPixels(p.x()) - camX, py = toPixels(p.y());
@@ -135,6 +154,14 @@ final class ActorLights {
         lightBeams(run, camX);
     }
 
+    /**
+     * Licht der Figur: Rundlicht, Stirnlampe in Blickrichtung und, solange der Schild hält, das
+     * Schildlicht, in dieser Folge.
+     *
+     * @param p Spielfigur
+     * @param px waagrechte Bildlage des Fusses der Figur in Pixeln
+     * @param py senkrechte Bildlage des Fusses der Figur in Pixeln
+     */
     private void lightPlayer(Player p, int px, int py) {
         lights.point(
                 px,
@@ -160,10 +187,20 @@ final class ActorLights {
                     SHIELD_LIGHT_INTENSITY);
     }
 
+    /**
+     * Licht der Geschosse in der Farbe ihrer Art; höchstens {@value #SHOT_LIGHT_LIMIT_COUNT}
+     * Geschosse im Bild leuchten. Die Lichtfarbe ist nicht die Zeichenfarbe.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     * @param time Uhr des Renderers in Sekunden; färbt Prisma-Geschosse
+     */
     private void lightProjectiles(GameRun run, int camX, double time) {
         int shotLights = 0;
         for (var q : run.projectiles()) {
             int sx = toPixels(q.x()) - camX;
+            // Bitgenau (V4): Der Zähler steigt in der Bedingung und nur für Geschosse im Bild
+            // (Kurzschluss); ab dem Überschreiten der Grenze bleiben alle weiteren ohne Licht.
             if (sx < -SHOT_LIGHT_MARGIN_PX
                     || sx > WIDTH_PX + SHOT_LIGHT_MARGIN_PX
                     || ++shotLights > SHOT_LIGHT_LIMIT_COUNT) continue;
@@ -186,6 +223,13 @@ final class ActorLights {
         }
     }
 
+    /**
+     * Licht der Gefahren: flackerndes Licht aktiver Stromgefahren, Glühen von Feuer und Säure.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     * @param time Uhr des Renderers in Sekunden; Takt des Flackerns
+     */
     private void lightHazards(GameRun run, int camX, double time) {
         for (var h : run.hazards()) {
             if (h.kind() == Hazard.Kind.ELECTRIC && h.active())
@@ -207,6 +251,13 @@ final class ActorLights {
         }
     }
 
+    /**
+     * Licht der aktiven Strahlen: {@value #BEAM_LIGHT_COUNT} Lichtpunkte je Strahl, gleichmässig
+     * zwischen Anfang und Ende verteilt, vom Anfang her; die Enden selbst leuchten nicht.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     */
     private void lightBeams(GameRun run, int camX) {
         for (var beam : run.beams())
             if (beam.live())
