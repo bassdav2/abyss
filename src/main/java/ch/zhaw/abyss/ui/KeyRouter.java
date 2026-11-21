@@ -16,28 +16,80 @@ import java.io.IOException;
 final class KeyRouter {
     /** Eine gedrückte Taste in der Sprache des Spiels, ohne JavaFX. */
     interface Press {
+        /**
+         * Ob die Taste zwischen Vollbild und Fenster wechselt.
+         *
+         * @return {@code true} für die Vollbildtaste
+         */
         boolean togglesFullScreen();
 
+        /**
+         * Ob die Taste ein Bildschirmfoto auf den Schreibtisch legt.
+         *
+         * @return {@code true} für die Fototaste
+         */
         boolean takesScreenshot();
 
+        /**
+         * Ob die Taste zurück oder in die Pause führt.
+         *
+         * @return {@code true} für Escape
+         */
         boolean escapes();
 
+        /**
+         * Liefert die gewählte Nummer für die Auswahlbildschirme.
+         *
+         * @return Index ab 0 (Taste 1 ergibt 0); negativ, wenn die Taste keine Nummer wählt
+         */
         int digit();
 
+        /**
+         * Ob die Taste das Inventar öffnet oder schliesst.
+         *
+         * @return {@code true} für die Inventartaste
+         */
         boolean togglesInventory();
 
+        /**
+         * Ob die Taste die Karte öffnet oder schliesst.
+         *
+         * @return {@code true} für die Kartentaste
+         */
         boolean togglesMap();
 
+        /**
+         * Ob die Taste die Interaktion an der aktuellen Stelle auslöst.
+         *
+         * @return {@code true} für die Interaktionstaste
+         */
         boolean interacts();
 
+        /**
+         * Ob die Taste die laufende Siegesszene überspringt.
+         *
+         * @return {@code true} für eine Bestätigungstaste
+         */
         boolean skipsEnding();
 
+        /**
+         * Ob die Taste nach einer Niederlage einen neuen Tauchgang startet.
+         *
+         * @return {@code true} für die Neustarttaste
+         */
         boolean restarts();
 
+        /**
+         * Gibt die Taste als Bedienung an das Bordsystem und verbraucht sie.
+         *
+         * @param gui Bedienoberfläche, die Richtung, Bestätigen, Löschen oder Text erhält
+         */
         void sendToMenu(Gui gui);
 
+        /** Meldet die Taste im Spiel als gedrückt, damit sie in die nächsten Schritte eingeht. */
         void holdInRun();
 
+        /** Verbraucht die Taste, damit das Fenster sie nicht weiterreicht. */
         void consume();
     }
 
@@ -48,6 +100,14 @@ final class KeyRouter {
     private final Gui gui;
     private final RunScreens runScreens;
 
+    /**
+     * Legt den Verteiler an und übernimmt Dienst, Oberfläche und Bildschirme des Tauchgangs vom
+     * Fenster.
+     *
+     * @param window Fenster mit Bildschirmzustand und Bildschirmwechseln
+     * @param session Tauchgang im Fenster
+     * @param controls JavaFX-Steuerung für das Vollbild
+     */
     KeyRouter(GameWindow window, RunSession session, WindowControls controls) {
         this.window = window;
         this.session = session;
@@ -57,6 +117,14 @@ final class KeyRouter {
         this.runScreens = window.runScreens();
     }
 
+    /**
+     * Verteilt eine gedrückte Taste. Vollbild, Bildschirmfoto und Escape werden verbraucht und
+     * beenden die Verteilung. Sonst liest der Verteiler die Nummer, gibt die Taste ausserhalb des
+     * Spiels (und ausser während der Siegesszene) an das Bordsystem und danach an den aktuellen
+     * Bildschirm.
+     *
+     * @param key gedrückte Taste
+     */
     void route(Press key) {
         if (key.togglesFullScreen()) {
             controls.toggleFullScreen();
@@ -80,6 +148,7 @@ final class KeyRouter {
         screenKey(key, digit);
     }
 
+    /** Legt ein Bildschirmfoto auf den Schreibtisch und meldet Erfolg oder Fehlschlag. */
     private void saveScreenshot() {
         try {
             window.capture(ScreenshotWriter.desktopFile());
@@ -89,6 +158,11 @@ final class KeyRouter {
         }
     }
 
+    /**
+     * Führt Escape je Bildschirm aus: im Spiel Auftakt überspringen oder Pause, aus Bildschirmen
+     * des Tauchgangs zurück ins Spiel, aus Optionen und Steuerung zurück zur Pause oder zum Titel,
+     * im Ergebnis die Siegesszene beenden, sonst zum Titel.
+     */
     private void escape() {
         switch (window.screen()) {
             case PLAY -> {
@@ -108,6 +182,13 @@ final class KeyRouter {
         }
     }
 
+    /**
+     * Führt die Taste auf dem aktuellen Bildschirm aus, nachdem das Bordsystem sie schon erhalten
+     * hat.
+     *
+     * @param key gedrückte Taste
+     * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
+     */
     private void screenKey(Press key, int digit) {
         switch (window.screen()) {
             case PLAY -> {
