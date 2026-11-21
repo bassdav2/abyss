@@ -20,7 +20,15 @@ final class Harmony {
 
     private Harmony() {}
 
-    /** Harmoniefolge, ein Symbol pro Takt. */
+    /**
+     * Liest eine Harmoniefolge: ein Symbol pro Takt, {@code Dm*4} wiederholt den Takt, {@code Dm,C}
+     * teilt ihn gleichmässig; {@code |} wird übergangen.
+     *
+     * @param text Harmoniefolge aus durch Leerraum getrennten Symbolen
+     * @param barBeats Taktlänge in Schlägen
+     * @return Harmonieabschnitte lückenlos ab Schlag 0
+     * @throws IllegalArgumentException wenn ein Akkordsymbol unbekannt ist
+     */
     static List<Span> parse(String text, double barBeats) {
         var spans = new ArrayList<Span>();
         double beat = 0;
@@ -43,6 +51,13 @@ final class Harmony {
         return spans;
     }
 
+    /**
+     * Schlägt den Akkord zu einem Schlag nach; die Harmonie wiederholt sich über ihre Gesamtlänge.
+     *
+     * @param harmony Harmonieabschnitte, nicht leer, lückenlos ab Schlag 0
+     * @param beat Zeitpunkt in Schlägen ab Stückbeginn
+     * @return Akkord des Abschnitts, der den Schlag enthält; der letzte, falls keiner ihn enthält
+     */
     static Chord chordAt(List<Span> harmony, double beat) {
         double total = harmony.getLast().beat() + harmony.getLast().length();
         double b = beat % total;
