@@ -88,46 +88,19 @@ final class EnemyPainter {
     /** Leuchtstärke eines Punkts des Schildrings. */
     private static final double SHIELD_RING_GLOW_INTENSITY = .5;
 
-    /** Geringste Breite des Lebensbalkens in Pixeln. */
-    private static final int HEALTH_BAR_MIN_WIDTH_PX = 10;
-
-    /** Abstand des Lebensbalkens über dem Kopf in Pixeln. */
-    private static final int HEALTH_BAR_LIFT_PX = 5;
-
-    /** Zusätzliche Breite des Rahmens um den Lebensbalken in Pixeln (je Seite eins). */
-    private static final int HEALTH_BAR_FRAME_EXTRA_PX = 2;
-
-    /** Höhe des Rahmens um den Lebensbalken in Pixeln. */
-    private static final int HEALTH_BAR_FRAME_HEIGHT_PX = 4;
-
-    /** Höhe des Lebensbalkens in Pixeln. */
-    private static final int HEALTH_BAR_HEIGHT_PX = 2;
-
-    /** Abstand des Eliteschild-Balkens über dem Lebensbalken in Pixeln. */
-    private static final int ELITE_SHIELD_BAR_LIFT_PX = 2;
-
-    /** Eliteschild als Anteil des Höchstlebens; Kopie des Werts in Enemy. */
-    private static final double ELITE_SHIELD_SHARE = .35;
-
-    /** Abstand des Ausrufezeichens über dem Kopf in Pixeln. */
-    private static final int ALERT_LIFT_PX = 14;
-
-    /** Blinktakt des Ausrufezeichens in Schritten je Sekunde. */
-    private static final int ALERT_BLINK_STEPS_PER_SECOND = 12;
-
     /** Umrissfarbe eines gepanzerten Elite-Gegners. */
     private static final int ARMORED_COLOR = 0xFF8AB0FF;
 
     private final Frame frame;
     private final Frame emissive;
     private final EnemyAnimator animator;
-    private final PixelFont font;
+    private final EnemyGaugePainter gauges;
 
     EnemyPainter(Frame frame, Frame emissive, EnemyAnimator animator, PixelFont font) {
         this.frame = frame;
         this.emissive = emissive;
         this.animator = animator;
-        this.font = font;
+        this.gauges = new EnemyGaugePainter(frame, font);
     }
 
     void draw(Enemy e, int camX, int camY, double time) {
@@ -165,8 +138,8 @@ final class EnemyPainter {
         drawMark(e, x, y);
         drawShieldRing(e, x, y, time);
         boolean swarm = e.kind().swarm();
-        if (!e.kind().boss() && !swarm && e.health() < e.maxHealth()) drawHealthBar(e, x, y);
-        if (e.state() == Enemy.State.WINDUP && !swarm) drawAlert(e, x, y, time);
+        if (!e.kind().boss() && !swarm && e.health() < e.maxHealth()) gauges.drawHealthBar(e, x, y);
+        if (e.state() == Enemy.State.WINDUP && !swarm) gauges.drawAlert(e, x, y, time);
     }
 
     private double drawSpawnSilhouette(Enemy e, Sprite sprite, int x, int y, boolean flip) {
@@ -236,50 +209,6 @@ final class EnemyPainter {
                         SHIELD_RING_GLOW_INTENSITY);
             }
         }
-    }
-
-    private void drawHealthBar(Enemy e, int x, int y) {
-        int w = Math.max(HEALTH_BAR_MIN_WIDTH_PX, toPixels(e.width()));
-        int by = y - toPixels(e.height()) - HEALTH_BAR_LIFT_PX;
-        frame.fill(
-                x - w / 2 - 1,
-                by - 1,
-                w + HEALTH_BAR_FRAME_EXTRA_PX,
-                HEALTH_BAR_FRAME_HEIGHT_PX,
-                Pal.OUTLINE);
-        frame.fill(x - w / 2, by, w, HEALTH_BAR_HEIGHT_PX, Pal.RED_1);
-        frame.fill(
-                x - w / 2,
-                by,
-                (int) Math.round(w * e.healthRatio()),
-                HEALTH_BAR_HEIGHT_PX,
-                e.affix().elite() ? affixColor(e) : Pal.RED_4);
-        if (e.eliteShield() > 0)
-            frame.fill(
-                    x - w / 2,
-                    by - ELITE_SHIELD_BAR_LIFT_PX,
-                    (int)
-                            Math.round(
-                                    w
-                                            * Math.min(
-                                                    1,
-                                                    e.eliteShield()
-                                                            / (e.maxHealth()
-                                                                    * ELITE_SHIELD_SHARE))),
-                    1,
-                    Pal.TEAL_5);
-    }
-
-    private void drawAlert(Enemy e, int x, int y, double time) {
-        int ey = y - toPixels(e.height()) - ALERT_LIFT_PX;
-        font.drawOutlined(
-                frame,
-                "!",
-                x - 1,
-                ey,
-                ((int) (time * ALERT_BLINK_STEPS_PER_SECOND)) % 2 == 0 ? Pal.RUST_6 : Pal.RED_4,
-                Pal.OUTLINE,
-                1);
     }
 
     static int affixColor(Enemy e) {
