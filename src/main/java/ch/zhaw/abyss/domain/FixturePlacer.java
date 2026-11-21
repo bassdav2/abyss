@@ -8,8 +8,8 @@ import java.util.Random;
  * Verteilt die Raumtechnik eines Raums: feste Anlagen in Thronsaal und Bossarenen, in Kampfräumen
  * kollisionsfrei gezogene Anlagen aus dem Strom der Technik.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link SectorProfile}.
- * Zustandslos.
+ * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link SectorProfile},
+ * {@link WeightedTable}. Zustandslos.
  */
 final class FixturePlacer {
     /** Lage der linken Dampfdüse im Thronsaal als Anteil der Raumbreite. */
@@ -53,7 +53,13 @@ final class FixturePlacer {
 
     /**
      * Verteilt Raumtechnik passend zur Sektion. Ein eigener Zufallsstrom lässt die übrigen
-     * Raumdaten unverändert.
+     * Raumdaten unverändert; Thronsaal und Bossarenen ziehen nicht.
+     *
+     * @param context Eckdaten des Raums
+     * @param layout begehbare Geometrie des Raums
+     * @param hazards dauerhafte Gefahren einschliesslich der Lecks; die Technik hält Abstand
+     * @param random Strom der Technik
+     * @return Anlagen in der Reihenfolge ihres Entstehens
      */
     static List<RoomPlan.FixtureSlot> fixtures(
             RoomContext context,
@@ -91,8 +97,16 @@ final class FixturePlacer {
     }
 
     /**
-     * Platziert Technik kollisionsfrei in höchstens 30 Versuchen. Zieht erst die Anzahl, dann je
-     * Versuch Art, Lage und erst nach bestandener Prüfung Richtung und Startversatz.
+     * Platziert Technik kollisionsfrei in höchstens {@value #FIXTURE_ATTEMPTS} Versuchen. Zieht
+     * erst die Anzahl, dann je Versuch Art, Lage und erst nach bestandener Prüfung Richtung und
+     * Startversatz; verworfene Versuche ziehen nach dem Abbruch nichts mehr.
+     *
+     * @param context Eckdaten des Raums
+     * @param layout begehbare Geometrie des Raums
+     * @param hazards dauerhafte Gefahren
+     * @param random Strom der Technik
+     * @param result leere Liste, in die die Anlagen kommen
+     * @return dieselbe Liste {@code result}
      */
     private static List<RoomPlan.FixtureSlot> placeFixtures(
             RoomContext context,
@@ -135,7 +149,13 @@ final class FixturePlacer {
         return result;
     }
 
-    /** Zieht die Anzahl der Anlagen eines Kampfraums; genau ein Zug. */
+    /**
+     * Zieht die Anzahl der Anlagen eines Kampfraums; genau ein Zug.
+     *
+     * @param context Eckdaten des Raums
+     * @param random Strom der Technik
+     * @return Anzahl der Anlagen, ab 1
+     */
     private static int fixtureCount(RoomContext context, Random random) {
         return context.sector() == 0
                 ? 1 + (random.nextInt(EXTRA_FIXTURE_ODDS) == 0 ? 1 : 0)
