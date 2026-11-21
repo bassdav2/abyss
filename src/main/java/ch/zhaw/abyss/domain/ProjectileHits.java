@@ -7,6 +7,27 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Ballistics} gelöst), Mitspieler {@link Combat}.
  */
 final class ProjectileHits {
+    /** Versatz des Trefferpunkts gegen die Flugrichtung in Welteinheiten ({@value}). */
+    private static final int HIT_POINT_BACKSET = 10;
+
+    /** Alter in Sekunden, ab dem ein feindlicher Torpedo auch Gegner trifft ({@value}). */
+    private static final double WRECK_ARM_SECONDS = .6;
+
+    /** Suchrand um den Torpedo für getroffene Gegner in Welteinheiten ({@value}). */
+    private static final int WRECK_SEARCH_MARGIN = 120;
+
+    /** Betäubung eines Wächters durch einen umgelenkten Torpedo in Sekunden ({@value}). */
+    private static final double WRECK_STUN_SECONDS = 1.8;
+
+    /** Explosionsradius eines umgelenkten Torpedos in Welteinheiten ({@value}). */
+    private static final int WRECK_BLAST_RADIUS = 120;
+
+    /** Abstand zum Schützen in Welteinheiten, bis zu dem der Anker die Figur zieht ({@value}). */
+    private static final int HOOK_STOP_GAP = 90;
+
+    /** Höchstes Zugtempo des Ankers in Welteinheiten je Sekunde ({@value}). */
+    private static final int HOOK_MAX_PULL_SPEED = 1500;
+
     private final GameRun run;
 
     ProjectileHits(GameRun run) {
@@ -37,7 +58,8 @@ final class ProjectileHits {
                         case DRONE_SHOT -> Combat.Source.DRONE;
                         default -> Combat.Source.ABILITY;
                     };
-            run.combat.hitEnemy(e, q.damage, source, q.knockback, q.x - Math.signum(q.vx) * 10);
+            run.combat.hitEnemy(
+                    e, q.damage, source, q.knockback, q.x - Math.signum(q.vx) * HIT_POINT_BACKSET);
             if (q.pierce != Integer.MAX_VALUE && q.pierce-- <= 0) q.life = 0;
         }
         for (var crate : run.crates)
@@ -50,7 +72,7 @@ final class ProjectileHits {
 
     void collideHostile(Projectile q) {
         var player = run.player;
-        if (q.wreck && q.age > .6 && wreck(q)) return;
+        if (q.wreck && q.age > WRECK_ARM_SECONDS && wreck(q)) return;
         if (q.kind == Projectile.Kind.MINE || q.hitActors.contains(player.id)) return;
         if (!q.bounds().intersects(player.bounds())) return;
         if (q.explosionRadius > 0) {
@@ -69,15 +91,15 @@ final class ProjectileHits {
      * schlagen.
      */
     private boolean wreck(Projectile q) {
-        for (var e : run.grid().around(q.x, q.y, q.radius + 120)) {
+        for (var e : run.grid().around(q.x, q.y, q.radius + WRECK_SEARCH_MARGIN)) {
             if (!e.alive() || e.untargetable() || e.kind.swarm()) continue;
             if (!q.bounds().intersects(e.bounds())) continue;
             q.life = 0;
             q.explosionRadius = 0;
             run.combat.hitEnemy(e, e.maxHealth * e.torpedoShare(), Combat.Source.MACHINE, 0, q.x);
-            if (e.alive() && e.expose(Enemy.State.STUNNED, 1.8))
+            if (e.alive() && e.expose(Enemy.State.STUNNED, WRECK_STUN_SECONDS))
                 run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "EXPOSED"));
-            run.combat.explode(q.x, q.y, 120, q.damage, true, false, null);
+            run.combat.explode(q.x, q.y, WRECK_BLAST_RADIUS, q.damage, true, false, null);
             return true;
         }
         return false;
@@ -88,8 +110,13 @@ final class ProjectileHits {
         var p = run.player;
         for (var e : run.enemies)
             if (e.id == q.owner && e.alive() && e.pattern == WardenBrain.ANCHOR) {
-                double gap = Math.abs(e.x - p.x) - 90;
-                if (gap > 0) p.lungeVelocity = Math.signum(e.x - p.x) * Math.min(1500, gap * 11);
+                double gap = Math.abs(e.x - p.x) - HOOK_STOP_GAP;
+                if (gap > 0)
+                    p.lungeVelocity =
+                            Math.signum(e.x - p.x)
+                                    * Math.min(
+                                            HOOK_MAX_PULL_SPEED,
+                                            gap * ComboAttack.LUNGE_SPEED_FACTOR);
                 e.step = WardenBrain.HOOKED;
                 run.emit(GameEvent.at(GameEvent.Type.HARPOON, p.x, p.centerY()));
             }
