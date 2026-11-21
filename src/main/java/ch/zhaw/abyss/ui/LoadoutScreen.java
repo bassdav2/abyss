@@ -126,6 +126,12 @@ final class LoadoutScreen {
     private final LoadoutSelectors selectors;
     private String seed = "";
 
+    /**
+     * Erzeugt die Vorbereitung mit Spinden, Personalakte und Wahlschaltern.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param draft Entwurf der Vorbereitung, den auch das Aussehen liest
+     */
     LoadoutScreen(Navigator nav, LoadoutDraft draft) {
         this.nav = nav;
         this.draft = draft;
@@ -134,11 +140,21 @@ final class LoadoutScreen {
         this.selectors = new LoadoutSelectors(draft);
     }
 
+    /**
+     * Passt den Entwurf beim Öffnen an das Profil an (siehe {@link LoadoutDraft#fitTo(Profile)}).
+     */
     void open() {
         var profile = nav.service().profile();
         draft.fitTo(profile);
     }
 
+    /**
+     * Zeichnet die Vorbereitung und führt die ausgelöste Wahl oder Taste aus. Die Zurück-Taste und
+     * die Taste AUSSEHEN speichern den Entwurf im Profil; die Taste TAUCHEN startet den Tauchgang
+     * mit dem eingegebenen Seed, ohne Seed mit der Systemzeit in Nanosekunden.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var service = nav.service();
         var profile = service.profile();
