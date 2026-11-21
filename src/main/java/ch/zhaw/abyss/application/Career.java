@@ -12,27 +12,37 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Dauerhafte Laufbahn: Erfahrung für den Laufbahnrang und je Klasse, Waffenmeisterschaft und
+ * Unveränderlicher Stand der Talente: Erfahrung des Kontos und je Klasse, Waffenmeisterschaft und
  * gekaufte Knoten der Skill-Bäume. Jeder Rang bringt einen Punkt; Kontobäume teilen sich die Punkte
- * des Laufbahnrangs, Klassenbäume nutzen den Rang ihrer Klasse.
+ * des Kontorangs, Klassenbäume nutzen den Rang ihrer Klasse.
  *
- * @param xp Laufbahnerfahrung
+ * <p>Nicht zuständig für die Rangkurve ({@link RankCurve}) und die Schwellen der Meisterschaft
+ * ({@link WeaponMastery}).
+ *
+ * <p>Muster: Information Expert (Stand der Talente), Mitspieler {@link RankCurve}, {@link
+ * WeaponMastery}, {@link SkillTree}.
+ *
+ * @param xp Erfahrung des Kontos
  * @param diverXp Erfahrung je Klasse
  * @param weaponXp Meisterschaftserfahrung je Waffe
  * @param nodes gekaufte Knoten
  */
 public record Career(
         long xp, Map<DiverClass, Long> diverXp, Map<Weapon, Long> weaponXp, Set<String> nodes) {
-    /** Leere Laufbahn. */
+    /** Leerer Stand der Talente. */
     public static final Career NEW = new Career(0, Map.of(), Map.of(), Set.of());
 
-    /** Kleinster Faktor auf erlittenen Schaden, den Knoten der Panzerung erreichen können. */
+    /** Kleinster Faktor auf erlittenen Schaden, den Knoten der Panzerung erreichen: {@value}. */
     private static final double MIN_DAMAGE_TAKEN_FACTOR = .3;
 
-    /** Kleinster Faktor auf Abklingzeiten, den Knoten der Abklingzeit erreichen können. */
+    /** Kleinster Faktor auf Abklingzeiten, den Knoten der Abklingzeit erreichen: {@value}. */
     private static final double MIN_COOLDOWN_FACTOR = .3;
 
-    /** Prüft und kopiert die Werte; unbekannte Knoten werden verworfen. */
+    /**
+     * Prüft und kopiert die Werte; Nullwerte und unbekannte Knoten werden verworfen.
+     *
+     * @throws IllegalArgumentException wenn die Erfahrung des Kontos negativ ist
+     */
     public Career {
         if (xp < 0) throw new IllegalArgumentException("Ungültige Talentdaten");
         var divers = new EnumMap<DiverClass, Long>(DiverClass.class);
@@ -56,6 +66,8 @@ public record Career(
     }
 
     /**
+     * Leitet weiter an {@link RankCurve#xpForRank}.
+     *
      * @param rank aktueller Rang
      * @return Erfahrung vom Rang zum nächsten Rang
      */
@@ -64,6 +76,8 @@ public record Career(
     }
 
     /**
+     * Leitet weiter an {@link RankCurve#rankFor}.
+     *
      * @param xp gesammelte Erfahrung
      * @return erreichter Rang
      */
@@ -72,6 +86,8 @@ public record Career(
     }
 
     /**
+     * Leitet weiter an {@link RankCurve#rankProgress}.
+     *
      * @param xp gesammelte Erfahrung
      * @return Anteil 0 bis 1 auf dem Weg zum nächsten Rang
      */
@@ -80,13 +96,17 @@ public record Career(
     }
 
     /**
-     * @return Laufbahnrang
+     * Liefert den Rang des Kontos.
+     *
+     * @return Rang des Kontos
      */
     public int rank() {
         return rankFor(xp);
     }
 
     /**
+     * Liefert den Rang einer Klasse.
+     *
      * @param diver Klasse
      * @return Rang der Klasse
      */
@@ -95,14 +115,18 @@ public record Career(
     }
 
     /**
+     * Liefert die Erfahrung einer Klasse.
+     *
      * @param diver Klasse
-     * @return Erfahrung der Klasse
+     * @return Erfahrung der Klasse, 0 ohne Eintrag
      */
     public long xp(DiverClass diver) {
         return diverXp.getOrDefault(diver, 0L);
     }
 
     /**
+     * Liefert die Meisterschaftsstufe einer Waffe; die Schwellen kennt {@link WeaponMastery}.
+     *
      * @param weapon Waffe
      * @return Meisterschaftsstufe 0 bis 10
      */
@@ -112,6 +136,8 @@ public record Career(
     }
 
     /**
+     * Liefert den Fortschritt einer Waffe zur nächsten Meisterschaftsstufe.
+     *
      * @param weapon Waffe
      * @return Anteil 0 bis 1 zur nächsten Meisterschaftsstufe, 1 auf der Höchststufe
      */
@@ -121,8 +147,10 @@ public record Career(
     }
 
     /**
+     * Zählt die gekauften Knoten eines Baums.
+     *
      * @param tree Baum
-     * @return gekaufte Knoten dieses Baums
+     * @return Anzahl gekaufter Knoten dieses Baums
      */
     public int owned(SkillTree tree) {
         int count = 0;
@@ -131,6 +159,7 @@ public record Career(
         return count;
     }
 
+    /** Ausgegebene Punkte des Kontos, zu dem der Baum gehört (alle Kontobäume oder er allein). */
     private int spent(SkillTree tree) {
         int sum = 0;
         for (String id : nodes) {
@@ -154,6 +183,8 @@ public record Career(
     }
 
     /**
+     * Prüft, ob alle Voraussetzungen eines Knotens gekauft sind.
+     *
      * @param node Knoten
      * @return {@code true}, wenn alle Voraussetzungen gekauft sind
      */
@@ -162,6 +193,8 @@ public record Career(
     }
 
     /**
+     * Prüft: noch nicht gekauft, Baum offen, Voraussetzungen erfüllt, genug freie Punkte.
+     *
      * @param node Knoten
      * @param profile Profil für die Öffnung des Baums
      * @return {@code true}, wenn der Knoten jetzt gekauft werden kann
@@ -174,8 +207,10 @@ public record Career(
     }
 
     /**
+     * Kauft einen Knoten, ohne die Kaufbedingungen zu prüfen.
+     *
      * @param node Knoten
-     * @return Laufbahn mit dem gekauften Knoten
+     * @return Stand der Talente mit dem gekauften Knoten
      */
     public Career with(SkillNode node) {
         var copy = new HashSet<>(nodes);
@@ -184,12 +219,13 @@ public record Career(
     }
 
     /**
-     * Verbucht Erfahrung eines Tauchgangs.
+     * Verbucht Erfahrung eines Tauchgangs. Die Meisterschaft erhält den Aufschlag der Kontoknoten
+     * und wird je Waffe gerundet.
      *
-     * @param gained Erfahrung für Laufbahn und Klasse
+     * @param gained Erfahrung für Konto und Klasse; negative zählen 0
      * @param diver gespielte Klasse
      * @param weaponGains Meisterschaftserfahrung je Waffe vor Boni
-     * @return neue Laufbahn
+     * @return neuer Stand der Talente
      */
     public Career gain(long gained, DiverClass diver, Map<Weapon, Integer> weaponGains) {
         var divers = new EnumMap<DiverClass, Long>(DiverClass.class);
@@ -204,7 +240,9 @@ public record Career(
     }
 
     /**
-     * Summe einer Wirkung über gekaufte Knoten der Kontobäume und des Klassenbaums.
+     * Summe einer Wirkung über gekaufte Knoten der Kontobäume und des Klassenbaums. Die Summe läuft
+     * in der Folge von {@code Set.copyOf}, die je Programmstart wechselt; ab drei Summanden kann
+     * das letzte Bit schwanken.
      *
      * @param perk Wirkung
      * @param diver tauchende Klasse oder {@code null} nur für Kontobäume
@@ -222,7 +260,8 @@ public record Career(
     }
 
     /**
-     * Rechnet die Laufbahn in Verstärkungen für einen Tauchgang um.
+     * Rechnet den Stand der Talente in Verstärkungen für einen Tauchgang um. Faktoren sind 1 plus
+     * Summe, Minderungen 1 minus Summe mit Untergrenze, Anzahlen die abgeschnittene Summe.
      *
      * @param diver tauchende Klasse
      * @return Verstärkungen
