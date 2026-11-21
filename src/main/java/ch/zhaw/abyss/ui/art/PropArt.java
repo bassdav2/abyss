@@ -6,8 +6,16 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 import java.util.HashMap;
 
 /**
- * Pixelgrafiken für interaktive Objekte: Kisten, Bergungskapsel, Händlerin, Kapelle, Werkbank,
- * Ausgangsschott, Beute und Geschosse. Einmal gemalt und zwischengespeichert.
+ * Liefert die Pixelgrafiken der interaktiven Objekte: Kisten, Beutekapsel, Händlerin, Schrein,
+ * Werkbank, Ausgangsschott, Beute und Geschosse, jede einmal gemalt und danach zwischengespeichert.
+ *
+ * <p>Nicht zuständig für die Zeichnungen der Stationen ({@link StationArt}) und der kleinen
+ * Grafiken ({@link SmallSprite}).
+ *
+ * <p>Zeichnungsdaten: Kiste 20 x 22 Pixel, Ursprung oben links.
+ *
+ * <p>Muster: Fassade (vor {@link StationArt} und {@link SmallSprite}), Mitspieler {@link
+ * SpriteCache}, {@link SpriteSpec}.
  */
 public final class PropArt {
     /** Index der hellen Stufe der Kistenrampe. */
@@ -19,15 +27,24 @@ public final class PropArt {
     /** Spalte, vor der die Zündschnur endet, in Pixeln. */
     private static final int FUSE_END_X = 14;
 
+    /** Gemalte Grafiken je Schlüssel aus Grafikname und Zustand, etwa {@code "door-4"}. */
     private static final SpriteCache<String> CACHE = new SpriteCache<>(new HashMap<>());
+
+    /** Leinwand der Kisten: 20 x 22 Pixel, Anker unten Mitte (10, 20). */
     private static final SpriteSpec CRATE = new SpriteSpec(20, 22, 10, 20);
+
+    /** Leinwand der kleinen Grafiken: 20 x 12 Pixel, Anker in der Mitte (10, 6). */
     private static final SpriteSpec SMALL = new SpriteSpec(20, 12, 10, 6);
 
+    /** Ersatzbild für einen unbekannten Namen: weisses Quadrat in der Mitte. */
     private static final Drawing UNKNOWN_SMALL = p -> p.rect(8, 4, 4, 4, Pal.WHITE);
 
     private PropArt() {}
 
     /**
+     * Liefert die Grafik einer Versorgungskiste: Sprengkisten rot mit Zündschnur, die übrigen aus
+     * Rost mit einer Lampe in der Farbe des Inhalts.
+     *
      * @param kind Kisteninhalt
      * @return Kistengrafik, Anker unten Mitte
      */
@@ -36,48 +53,61 @@ public final class PropArt {
     }
 
     /**
+     * Liefert die Beutekapsel, die nach einem gesicherten Raum die Beute anbietet.
+     *
      * @param open geöffnet
-     * @param frame Animationsbild 0 bis 3
-     * @return Bergungskapsel
+     * @param frame Animationsbild 0 bis 3; im geöffneten Zustand ohne Wirkung auf das Bild
+     * @return Beutekapsel, Anker unten Mitte
      */
     public static Sprite pod(boolean open, int frame) {
         return CACHE.get("pod-" + open + frame, key -> StationArt.pod(open, frame));
     }
 
     /**
+     * Liefert die Händlerin des Schwarzmarkts.
+     *
      * @param frame Animationsbild 0 bis 3
-     * @return Händlerin mit Laterne
+     * @return Händlerin mit Laterne, Anker unten Mitte
      */
     public static Sprite merchant(int frame) {
         return CACHE.get("merchant-" + frame, key -> StationArt.merchant(frame));
     }
 
     /**
+     * Liefert den Schrein, an dem gegen ein Opfer gehandelt wird.
+     *
      * @param frame Animationsbild 0 bis 3
      * @param spent bereits gehandelt
-     * @return Altar der Druckkapelle
+     * @return Altar des Schreins, Anker unten Mitte
      */
     public static Sprite shrine(int frame, boolean spent) {
         return CACHE.get("shrine-" + frame + spent, key -> StationArt.shrine(frame, spent));
     }
 
     /**
+     * Liefert die Werkbank der Werkstatt.
+     *
      * @param frame Animationsbild 0 bis 3
-     * @return Werkbank mit Roboterarm
+     * @return Werkbank mit Roboterarm, Anker unten Mitte
      */
     public static Sprite workbench(int frame) {
         return CACHE.get("bench-" + frame, key -> StationArt.workbench(frame));
     }
 
     /**
-     * @param open Öffnungsgrad 0 bis 4
-     * @return Ausgangsschott
+     * Liefert das Ausgangsschott am rechten Raumrand.
+     *
+     * @param open Öffnungsgrad 0 (geschlossen) bis 4 (offen)
+     * @return Ausgangsschott, Anker unten Mitte
      */
     public static Sprite door(int open) {
         return CACHE.get("door-" + open, key -> StationArt.door(open));
     }
 
     /**
+     * Liefert eine kleine Grafik für Beute oder Geschosse; ein unbekannter Name ergibt ein weisses
+     * Quadrat.
+     *
      * @param name {@code scrap0}, {@code scrap1}, {@code health}, {@code energy}, {@code core},
      *     {@code harpoon}, {@code eharpoon}, {@code torpedo}, {@code mine}, {@code cryo}, {@code
      *     drone0}, {@code drone1}
