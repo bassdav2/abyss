@@ -9,37 +9,38 @@ package ch.zhaw.abyss.domain;
  */
 final class SentinelBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 125);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 125);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 155 && Math.abs(Steering.dy(e, run)) < 70;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 155 && Math.abs(Steering.dy(enemy, run)) < 70;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .8;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 190, e.y);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.FLOOR, enemy.x, enemy.y, enemy.x + enemy.facing * 190, enemy.y);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .18;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        Strikes.melee(e, run, 185, 130, 14);
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        Strikes.melee(enemy, run, 185, 130, 14);
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .9;
     }
 }
