@@ -52,9 +52,9 @@ final class CaptainBrain extends BossBrain {
         new CaptainCrossfire(),
         new CaptainBoarding(),
         new CaptainRhythm(),
-        LEGACY, // ANCHORS
-        LEGACY, // BEAMS
-        LEGACY, // BLINK
+        new CaptainAnchors(),
+        new CaptainBeams(),
+        new CaptainBlink(),
         LEGACY // RINGS
     };
 
@@ -103,7 +103,7 @@ final class CaptainBrain extends BossBrain {
         Steering.face(enemy, run);
     }
 
-    private static void teleport(Enemy enemy, GameRun run, double x) {
+    static void teleport(Enemy enemy, GameRun run, double x) {
         run.emit(
                 new GameEvent(
                         GameEvent.Type.SPAWN, enemy.x, enemy.y, enemy.kind.ordinal(), "blink"));
@@ -168,22 +168,6 @@ final class CaptainBrain extends BossBrain {
         return .25;
     }
 
-    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
-    static void legacyChosen(Enemy enemy, GameRun run) {
-        switch (enemy.pattern) {
-            case BLINK -> {
-                // Erscheint hinter der Figur, mit Blick auf sie.
-                double behind = run.player.x - run.player.facing * 130;
-                double width = run.layout().width();
-                if (behind < 140 || behind > width - 140)
-                    behind = run.player.x + run.player.facing * 130;
-                teleport(enemy, run, GameRun.clamp(behind, 140, width - 140));
-                Steering.face(enemy, run);
-            }
-            default -> {}
-        }
-    }
-
     static Lance steelLance(
             GameRun run,
             double x,
@@ -201,42 +185,9 @@ final class CaptainBrain extends BossBrain {
         CaptainRhythm.fire(enemy, run);
     }
 
-    /**
-     * Ankerkette: Lanzen fallen als Welle von der Decke. Zwischen zwei Säulen bleibt eine Lücke,
-     * alternativ trägt das Ausweichen hindurch. In der letzten Phase kommen zwei Wellen von beiden
-     * Seiten.
-     */
+    /** Leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun, boolean)}. */
     static void anchors(Enemy enemy, GameRun run, boolean transition) {
-        double width = run.layout().width();
-        boolean fromLeft = enemy.x < width / 2;
-        int columns = (int) ((width - 180) / 120) + 1;
-        for (int k = 0; k < columns; k++) {
-            double x = fromLeft ? 90 + k * 120 : width - 90 - k * 120;
-            run.lance(steelLance(run, x, 70, Math.PI / 2, 1400, 13, 1.0 + k * .07));
-        }
-        if (enemy.phase >= 2 && !transition)
-            for (int k = 0; k < columns; k++) {
-                double x = fromLeft ? width - 150 - k * 120 : 150 + k * 120;
-                run.lance(steelLance(run, x, 70, Math.PI / 2, 1400, 13, 1.6 + k * .07));
-            }
-    }
-
-    private static double anchorTime(Enemy enemy, GameRun run) {
-        int columns = (int) ((run.layout().width() - 180) / 120) + 1;
-        return 1.2 + columns * .07 + (enemy.phase >= 2 ? .6 : 0);
-    }
-
-    /** Zielstrahlen: Harpunen von der Decke auf die Stelle, an der die Figur gerade steht. */
-    static void beams(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
-        int count = enemy.phase >= 2 ? 5 : 3;
-        double tx = run.player.x, ty = run.player.centerY();
-        for (int i = 0; i < count; i++) {
-            double ox = GameRun.clamp(tx + (i - (count - 1) / 2.0) * 330, 60, width - 60);
-            double oy = 90 + (i % 2) * 40;
-            double angle = Math.atan2(ty - oy, tx - ox);
-            run.lance(steelLance(run, ox, oy, angle, 1800, 13, 1.0 + i * .22));
-        }
+        CaptainAnchors.drop(enemy, run, transition);
     }
 
     /** Sonarringe: Geschossringe mit einer Lücke, unterschiedlich schnell. */
@@ -270,20 +221,13 @@ final class CaptainBrain extends BossBrain {
     static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
             case RINGS -> .7;
-            case ANCHORS -> .6;
-            case BEAMS -> .5;
-            case BLINK -> .6 - .06 * enemy.phase;
             default -> 1.0;
         };
     }
 
     /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
     static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
         return switch (enemy.pattern) {
-            case BLINK ->
-                    new Telegraph(
-                            Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, 175, 0);
             case RINGS ->
                     new Telegraph(
                             Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .55, 90, 0);
@@ -294,7 +238,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case BEAMS -> enemy.phase >= 2 ? 2.1 : 1.6;
             case RINGS -> 1.0;
             default -> .2;
         };
@@ -303,16 +246,7 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case ANCHORS -> {
-                anchors(enemy, run, false);
-                enemy.stateTime = anchorTime(enemy, run);
-            }
-            case BEAMS -> beams(enemy, run);
             case RINGS -> rings(enemy, run);
-            case BLINK -> {
-                Strikes.melee(enemy, run, 190, 170, 22);
-                run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 90, ""));
-            }
             default -> {}
         }
     }
@@ -321,9 +255,6 @@ final class CaptainBrain extends BossBrain {
     static double legacyRecoverTime(Enemy enemy) {
         // Die Pausen sind die Fenster für Schaden; nach schweren Mustern dauern sie länger.
         return switch (enemy.pattern) {
-            case ANCHORS -> 2.2;
-            case BEAMS -> 1.8;
-            case BLINK -> 1.6;
             case RINGS -> 2.0;
             default -> .9;
         };

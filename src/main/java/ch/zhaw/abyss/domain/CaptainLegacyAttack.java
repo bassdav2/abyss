@@ -11,11 +11,6 @@ package ch.zhaw.abyss.domain;
  */
 final class CaptainLegacyAttack implements BossAttack {
     @Override
-    public void chosen(Enemy enemy, GameRun run) {
-        CaptainBrain.legacyChosen(enemy, run);
-    }
-
-    @Override
     public double windupSeconds(Enemy enemy) {
         return CaptainBrain.legacyWindupTime(enemy);
     }
