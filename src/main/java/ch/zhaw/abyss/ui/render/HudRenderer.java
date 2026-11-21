@@ -8,7 +8,6 @@ import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomPlan;
-import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -38,6 +37,7 @@ public final class HudRenderer {
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
+    private final LoadoutPanel loadout;
     private final StatusLine status;
     private final RunInfoPanel runInfo;
     private final VitalsPanel vitals;
@@ -50,6 +50,7 @@ public final class HudRenderer {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.loadout = new LoadoutPanel(font, widgets);
         this.status = new StatusLine(font);
         this.runInfo = new RunInfoPanel(font);
         this.vitals = new VitalsPanel(font);
@@ -136,7 +137,7 @@ public final class HudRenderer {
         vitals.draw(f, run, time);
         runInfo.draw(f, run, time);
         status.draw(f, run, time);
-        loadout(f, run);
+        loadout.draw(f, run, time);
         modules(f, run);
         drawHints(f, run);
         drawBoss(f, run);
@@ -151,37 +152,6 @@ public final class HudRenderer {
     // --- Oben Mitte: eine Statuszeile und die Bedrohung ------------------------------------------
 
     // --- Unten links: Waffe, Modul, Ausweichen ---------------------------------------------------
-
-    private void loadout(Frame f, GameRun run) {
-        var p = run.player();
-        int y = H - 8 - 42;
-        widgets.slot(f, 8, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
-        for (int i = 0; i < Weapon.MAX_LEVEL; i++)
-            f.fill(10 + i * 5, y + 44, 3, 3, i < p.weaponLevel() ? Pal.RUST_6 : 0xFF3A4450);
-        double cooldown = p.abilityCooldown() / Math.max(.01, p.abilityCooldownTotal());
-        boolean ready = cooldown <= 0 && p.energy() >= p.module().cost();
-        widgets.slot(
-                f, 56, y, IconArt.module(p.module()), "K", cooldown, ready ? Pal.TEAL_5 : MUTED);
-        if (!ready && cooldown <= 0) f.fill(58, y + 44, 38, 3, Pal.RED_3);
-        widgets.slot(f, 104, y, IconArt.misc("dash"), "SH", p.dashCooldown() / .9, TEXT);
-        font.drawShadow(f, p.weapon().title(), 156, y + 6, TEXT, SHADOW, 1);
-        font.drawShadow(
-                f,
-                "Stufe " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL,
-                156,
-                y + 18,
-                Pal.RUST_6,
-                SHADOW,
-                1);
-        font.drawShadow(
-                f,
-                p.module().title() + " · " + p.module().cost() + " E",
-                156,
-                y + 30,
-                ready ? Pal.TEAL_5 : MUTED,
-                SHADOW,
-                1);
-    }
 
     // --- Unten rechts: Entfesselungen zuerst, dann die stärksten Module --------------------------
 
