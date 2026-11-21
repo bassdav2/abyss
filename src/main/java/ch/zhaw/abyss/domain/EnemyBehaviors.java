@@ -83,7 +83,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior HIVE = new HiveBrain();
 
     /** Verhalten des Bruteis ({@link EnemyKind#EGG}). */
-    static final EnemyBehavior EGG = new Behaviors.Egg();
+    static final EnemyBehavior EGG = new EggBrain();
 
     // --- Wächter ---
 
