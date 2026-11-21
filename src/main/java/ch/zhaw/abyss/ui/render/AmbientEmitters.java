@@ -134,6 +134,15 @@ final class AmbientEmitters {
     private final Camera camera;
     private final ActorEmitters actorSources;
 
+    /**
+     * Legt die Emitter an; die Quellen der Akteure ({@link ActorEmitters}) entstehen hier mit.
+     *
+     * @param fx Effekte, in die die Partikel gehen; liefert den Effektzufall
+     * @param machines Anlagenzeichner mit eigenem Zufall für die Partikel der Anlagen
+     * @param camera Kamera; ihre linke Bildkante bestimmt, wo Tropfen des Drucklecks fallen
+     * @param actors Akteurzeichner; liefert das Bild der Figur für die Nachbilder
+     * @param feel Bildwirkungen mit dem Takt der Nachbilder ({@code dashGhost})
+     */
     AmbientEmitters(
             Effects fx,
             MachinePainter machines,
@@ -146,6 +155,14 @@ final class AmbientEmitters {
         this.actorSources = new ActorEmitters(fx, actors, feel);
     }
 
+    /**
+     * Legt zuerst ein fälliges Nachbild der ausweichenden Figur an, danach die Partikel aller
+     * Dauerquellen. Zieht Zufall (siehe {@link #ambientParticles}); die Folge ist Verhalten.
+     *
+     * @param run laufender Tauchgang
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param room Raumbild mit den Requisiten
+     */
     void update(GameRun run, double dt, RoomArt room) {
         actorSources.emitDashGhost(run, dt);
         ambientParticles(run, dt, room);
@@ -178,6 +195,16 @@ final class AmbientEmitters {
         emitFromSteamProps(room, dt, r);
     }
 
+    /**
+     * Druckleck: Wasserstrahl an jeder Dampfgefahr und Tropfen von der Decke, nur im Raumzustand
+     * LEAK. Zieht je Dampfgefahr einen Zug für die Ratenprüfung, dann die Züge in {@link
+     * Effects#burst}; für die Tropfen einen Zug für die Ratenprüfung, dann die Lage in den
+     * Argumenten (waagrecht, dann senkrecht) und die Züge in {@link Effects#burst}.
+     *
+     * @param run laufender Tauchgang
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param r Effektzufall
+     */
     private void emitLeak(GameRun run, double dt, Random r) {
         if (run.room().condition() == RoomCondition.LEAK)
             for (var h : run.hazards())
@@ -204,6 +231,16 @@ final class AmbientEmitters {
                     LEAK_DRIP_WATER);
     }
 
+    /**
+     * Partikel einer Gefahr: Dampf, Flammen oder Säureblasen. Eine Dampfgefahr in der Warnphase
+     * zieht zuerst einen Zug für den Warnstoss (Wahrscheinlichkeit {@value
+     * #STEAM_WARNING_PUFF_CHANCE} je Aufruf), eine aktive nicht; danach zieht jede Art einen Zug
+     * für die Ratenprüfung, dann die Lage in den Argumenten und die Züge in {@link Effects#burst}.
+     *
+     * @param h Gefahr
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param r Effektzufall
+     */
     private void emitFromHazard(Hazard h, double dt, Random r) {
         double hx = h.x() * PIXELS_PER_UNIT;
         if (h.kind() == Hazard.Kind.STEAM
@@ -244,6 +281,14 @@ final class AmbientEmitters {
                     Pal.GREEN_4);
     }
 
+    /**
+     * Dampf der Dampf-Requisiten des Raumbilds. Zieht je Dampf-Requisite einen Zug für die
+     * Ratenprüfung, dann die Züge in {@link Effects#burst}.
+     *
+     * @param room Raumbild mit den Requisiten
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param r Effektzufall
+     */
     private void emitFromSteamProps(RoomArt room, double dt, Random r) {
         for (var prop : room.props())
             if (prop.kind() == RoomArt.PropKind.STEAM
