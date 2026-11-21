@@ -10,48 +10,48 @@ package ch.zhaw.abyss.domain;
  */
 final class NanodroneBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        double angle = e.id * 1.713 + e.animationTime * 1.4;
-        double tx = run.player.x + Math.cos(angle) * 170;
-        double ty = run.player.centerY() - 90 + Math.sin(angle) * 70;
-        Steering.flyTo(e, tx, ty, Steering.speed(e));
-        Steering.face(e, run);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        double angle = enemy.id * 1.713 + enemy.animationTime * 1.4;
+        double orbitX = run.player.x + Math.cos(angle) * 170;
+        double orbitY = run.player.centerY() - 90 + Math.sin(angle) * 70;
+        Steering.flyTo(enemy, orbitX, orbitY, Steering.speed(enemy));
+        Steering.face(enemy, run);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.hypot(Steering.dx(e, run), run.player.centerY() - e.centerY()) < 260;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY()) < 260;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .38;
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .34;
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        double angle = Math.atan2(e.targetY - e.centerY(), e.targetX - e.x);
-        e.vx = Math.cos(angle) * Steering.speed(e) * 2.7;
-        e.vy = Math.sin(angle) * Steering.speed(e) * 2.7;
+    void strikeStart(Enemy enemy, GameRun run) {
+        double angle = Math.atan2(enemy.targetY - enemy.centerY(), enemy.targetX - enemy.x);
+        enemy.vx = Math.cos(angle) * Steering.speed(enemy) * 2.7;
+        enemy.vy = Math.sin(angle) * Steering.speed(enemy) * 2.7;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        Strikes.contact(e, run, 8);
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        Strikes.contact(enemy, run, 8);
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .6;
     }
 
     @Override
-    double cooldown(Enemy e) {
-        return 1.1 + (e.id % 5) * .22;
+    double cooldown(Enemy enemy) {
+        return 1.1 + (enemy.id % 5) * .22;
     }
 }
