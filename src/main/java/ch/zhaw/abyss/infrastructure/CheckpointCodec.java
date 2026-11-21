@@ -18,7 +18,18 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
-/** Bildet einen Spielstand auf die Einträge der Datei im Format 3 ab und zurück. */
+/**
+ * Bildet einen Spielstand auf die Einträge der Datei im Format 3 ab und zurück; alle Schlüssel des
+ * Spielstands stehen hier.
+ *
+ * <p>Nicht zuständig für Datei-E/A ({@link SaveFiles}), die Formate 1 und 2 ({@link
+ * LegacyCheckpoint}) und die Prüfung, ob der Spielstand zum Spiel passt ({@code GameRun.restore}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Data Mapper (Abbildung Spielstand zu Datei), Mitspieler {@link RunCheckpoint}, {@link
+ * PropertyReader}.
+ */
 final class CheckpointCodec {
     /** Dateischlüssel: Seed der Route, ungetrimmt und ohne Rückfallwert gelesen. */
     private static final String KEY_SEED = "seed";
@@ -126,6 +137,8 @@ final class CheckpointCodec {
      *
      * @param p Einträge im Format 3
      * @return gelesener Spielstand
+     * @throws NumberFormatException wenn der Seed fehlt oder eine Zahl unlesbar ist
+     * @throws IllegalArgumentException wenn Klasse, Waffe oder Fähigkeit unbekannt sind
      */
     static RunCheckpoint read(Properties p) {
         var items = items(p);
@@ -160,7 +173,8 @@ final class CheckpointCodec {
     }
 
     /**
-     * Schreibt einen Spielstand in neue Einträge ohne Formatstempel.
+     * Schreibt einen Spielstand in neue Einträge ohne Formatstempel; je Upgrade entsteht ein
+     * Eintrag {@code item.<NAME>}.
      *
      * @param c Spielstand
      * @return Einträge
@@ -201,6 +215,12 @@ final class CheckpointCodec {
         return p;
     }
 
+    /**
+     * Liest die Upgrades in der Folge der Enum-Konstanten; Stufe 0 fällt weg.
+     *
+     * @param p Einträge im Format 3
+     * @return Upgrades mit Stufen
+     */
     private static Map<Item, Integer> items(Properties p) {
         var items = new EnumMap<Item, Integer>(Item.class);
         for (Item item : Item.values()) {
@@ -210,6 +230,12 @@ final class CheckpointCodec {
         return items;
     }
 
+    /**
+     * Liest die Route streng; jeder Eintrag wird getrimmt.
+     *
+     * @param p Einträge im Format 3
+     * @return gewählte Abzweige in Raumfolge
+     */
     private static List<Integer> route(Properties p) {
         return Arrays.stream(p.getProperty(KEY_ROUTE, DEFAULT_ROUTE).split(LIST_SEPARATOR))
                 .map(String::trim)
