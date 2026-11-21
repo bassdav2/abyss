@@ -40,6 +40,20 @@ public final class PostProcess {
      * @param strength Stärke
      */
     public void bloom(Frame frame, Frame emissive, double strength) {
+        downsample(emissive);
+        blur(bloom, temp, true);
+        blur(temp, bloom, false);
+        blur(bloom, temp, true);
+        blur(temp, bloom, false);
+        composite(frame, strength);
+    }
+
+    /**
+     * Verkleinert die Leuchtebene blockweise gemittelt in den Bloom-Puffer.
+     *
+     * @param emissive Leuchtebene in Frame-Auflösung
+     */
+    private void downsample(Frame emissive) {
         int[] e = emissive.pixels;
         for (int y = 0; y < bh; y++)
             for (int x = 0; x < bw; x++) {
@@ -53,10 +67,16 @@ public final class PostProcess {
                     }
                 bloom[y * bw + x] = (r / 16) << 16 | (g / 16) << 8 | (b / 16);
             }
-        blur(bloom, temp, true);
-        blur(temp, bloom, false);
-        blur(bloom, temp, true);
-        blur(temp, bloom, false);
+    }
+
+    /**
+     * Vergrössert den weichgezeichneten Bloom-Puffer bilinear und addiert ihn gesättigt auf das
+     * Bild.
+     *
+     * @param frame Ziel
+     * @param strength Stärke
+     */
+    private void composite(Frame frame, double strength) {
         int[] px = frame.pixels;
         for (int y = 0; y < height; y++) {
             double fy = y / 4.0 - .5;
