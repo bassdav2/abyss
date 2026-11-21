@@ -29,11 +29,13 @@ final class CaptainWave implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.4;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenzone über die ganze Raumbreite, mit Abstand zu beiden Wänden. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -45,17 +47,23 @@ final class CaptainWave implements BossAttack {
                 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Schickt je eine Druckwelle nach links und rechts und meldet {@code SLAM}; verbraucht zwei
+     * Kennungen.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.shockwaves(enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
         run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, SLAM_RING_RADIUS, ""));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
