@@ -40,12 +40,26 @@ final class CatwalkPainter {
     /** Abstand, den die Stützstrebe zum Boden hält, in Pixeln. */
     private static final int STRUT_BRACE_FLOOR_GAP_PX = 6;
 
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
 
+    /**
+     * Übernimmt die Farbstimmung aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     CatwalkPainter(RoomCanvas canvas) {
         scheme = canvas.scheme();
     }
 
+    /**
+     * Malt einen Laufsteg mit Geländer und Trittblech; hoch liegende Laufstege hängen an Ketten von
+     * der Decke, tiefe stehen auf Stützen mit Strebe.
+     *
+     * @param p Leinwand
+     * @param platform Plattform in Welteinheiten
+     * @param r Malstrom des Raumbilds; wird nicht gelesen
+     */
     void catwalk(Painter p, Platform platform, Random r) {
         int x0 = (int) Math.round(platform.x() * PX), x1 = (int) Math.round(platform.right() * PX);
         int y = (int) Math.round(platform.y() * PX);
