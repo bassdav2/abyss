@@ -67,12 +67,12 @@ final class CheckpointValidator {
             throw new IllegalArgumentException("Ungültige Upgradestufe");
     }
 
-    static void requireResourcesWithinLimits(RunCheckpoint saved, Player p) {
+    static void requireResourcesWithinLimits(RunCheckpoint saved, Player player) {
         if (saved.health() <= 0
-                || saved.health() > p.maxHealth + RESOURCE_TOLERANCE
+                || saved.health() > player.maxHealth + RESOURCE_TOLERANCE
                 || saved.energy() < 0
-                || saved.energy() > p.maxEnergy() + RESOURCE_TOLERANCE
-                || saved.repairKits() > p.stats.maxRepairKits())
+                || saved.energy() > player.maxEnergy() + RESOURCE_TOLERANCE
+                || saved.repairKits() > player.stats.maxRepairKits())
             throw new IllegalArgumentException("Ungültige Ressourcen");
     }
 
@@ -83,7 +83,8 @@ final class CheckpointValidator {
 
     static void requireConsistentRoute(RunCheckpoint saved) {
         if (saved.route().size() != saved.depth() + 1
-                || saved.route().stream().anyMatch(b -> b == null || b < 0 || b > MAX_BRANCH)
+                || saved.route().stream()
+                        .anyMatch(branch -> branch == null || branch < 0 || branch > MAX_BRANCH)
                 || saved.route().getLast() != saved.branch())
             throw new IllegalArgumentException("Ungültige Route");
     }
