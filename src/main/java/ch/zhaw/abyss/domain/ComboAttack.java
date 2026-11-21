@@ -11,6 +11,42 @@ package ch.zhaw.abyss.domain;
  * SlamStrike}, {@link HarpoonVolley}.
  */
 final class ComboAttack {
+    /** Schlagindex des Luftschlags, der nicht zur Kombination gehört ({@value}). */
+    private static final int AIR_SWING_INDEX = -1;
+
+    /** Kombinationsschritt, mit dem eine abgelaufene Kombination neu beginnt ({@value}). */
+    private static final int FIRST_COMBO_STEP = 0;
+
+    /**
+     * Schlagindex des dritten Schlags einer Kombination; bei kürzeren Kombinationen nie erreicht
+     * ({@value}).
+     */
+    static final int THIRD_SWING_INDEX = 2;
+
+    /**
+     * Faktor vom Vorstoss eines Schlags auf das Vorstosstempo der Figur in Einheiten pro Sekunde
+     * ({@value}).
+     */
+    static final int LUNGE_SPEED_FACTOR = 11;
+
+    /** Faktor auf das Angriffstempo während der Überlastung ({@value}). */
+    private static final double OVERDRIVE_SPEED_FACTOR = 1.4;
+
+    /**
+     * Nachfrist nach dem Ende eines Schlags, in der die Kombination weiterläuft, in Sekunden
+     * ({@value}).
+     */
+    private static final double COMBO_GRACE_SECONDS = .4;
+
+    /** Fallgeschwindigkeit beim Start eines Stampfers in Einheiten pro Sekunde ({@value}). */
+    private static final int SLAM_DIVE_SPEED = 1650;
+
+    /** Abstand des Ereignisankers vor der Figur in Welteinheiten ({@value}). */
+    private static final int EVENT_OFFSET_X = 50;
+
+    /** Höhe des Ereignisankers über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int EVENT_HEIGHT = 60;
+
     private final GameRun run;
     private final MeleeStrike meleeStrike;
     private final SlamStrike slamStrike;
@@ -48,7 +84,7 @@ final class ComboAttack {
     private double attackSpeed() {
         var p = run.player;
         return p.stats.attackSpeed()
-                * (p.overdriveTime > 0 ? 1.4 : 1)
+                * (p.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
                 * (1 + Bloodrush.frenzyBonus(p));
     }
 
@@ -60,9 +96,9 @@ final class ComboAttack {
         Swing swing;
         if (air) {
             swing = p.weapon.air();
-            p.swingIndex = -1;
+            p.swingIndex = AIR_SWING_INDEX;
         } else {
-            if (p.comboTimer <= 0) p.comboStep = 0;
+            if (p.comboTimer <= 0) p.comboStep = FIRST_COMBO_STEP;
             p.swingIndex = p.comboStep % combo.size();
             swing = combo.get(p.swingIndex);
             p.comboStep = (p.swingIndex + 1) % combo.size();
@@ -74,17 +110,18 @@ final class ComboAttack {
         p.swingFired = false;
         p.waveFired = false;
         p.chainedThisSwing = false;
-        p.comboTimer = swing.duration() / attackSpeed() + .4;
-        if (!air && !swing.ranged()) p.lungeVelocity = p.facing * swing.lunge() * 11;
+        p.comboTimer = swing.duration() / attackSpeed() + COMBO_GRACE_SECONDS;
+        if (!air && !swing.ranged())
+            p.lungeVelocity = p.facing * swing.lunge() * LUNGE_SPEED_FACTOR;
         if (swing.style() == Swing.Style.SLAM) {
             p.slamming = true;
-            p.vy = 1650;
+            p.vy = SLAM_DIVE_SPEED;
         }
         run.emit(
                 new GameEvent(
                         GameEvent.Type.SWING,
-                        p.x + p.facing * 50,
-                        p.y - 60,
+                        p.x + p.facing * EVENT_OFFSET_X,
+                        p.y - EVENT_HEIGHT,
                         p.swingIndex,
                         swing.style().name()));
     }
