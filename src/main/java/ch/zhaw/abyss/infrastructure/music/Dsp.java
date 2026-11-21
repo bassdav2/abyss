@@ -11,6 +11,42 @@ final class Dsp {
     private static final int TABLE = 4096;
     private static final float[] SINE = new float[TABLE + 1];
 
+    /** Kammerton A4 in Hertz. */
+    private static final int A4_HZ = 440;
+
+    /** MIDI-Tonhöhe des Kammertons A4. */
+    private static final int A4_MIDI = 69;
+
+    /** Halbtöne je Oktave. */
+    private static final int SEMITONES_PER_OCTAVE = 12;
+
+    /** Frequenzverhältnis einer Oktave. */
+    private static final int OCTAVE_RATIO = 2;
+
+    /** Betrag, ab dem die Sättigung voll auf ±1 begrenzt. */
+    private static final int SATURATION_LIMIT = 3;
+
+    /** Konstante der rationalen tanh-Näherung {@code x (27 + x²) / (27 + 9 x²)}. */
+    private static final int TANH_CONSTANT = 27;
+
+    /** Faktor vor {@code x²} im Nenner der tanh-Näherung. */
+    private static final int TANH_DENOMINATOR_FACTOR = 9;
+
+    /** Erste Linksverschiebung des Xorshift-Generators. */
+    private static final int XORSHIFT_FIRST = 13;
+
+    /** Rechtsverschiebung des Xorshift-Generators. */
+    private static final int XORSHIFT_SECOND = 7;
+
+    /** Zweite Linksverschiebung des Xorshift-Generators. */
+    private static final int XORSHIFT_THIRD = 17;
+
+    /** Verworfene niedrige Bits des Zustands; es bleiben 53 Bits. */
+    private static final int NOISE_DROPPED_BITS = 11;
+
+    /** Skala von 53 Bits auf das Intervall [0, 2). */
+    private static final double NOISE_SCALE = 0x1.0p-52;
+
     static {
         for (int i = 0; i <= TABLE; i++) SINE[i] = (float) Math.sin(2 * Math.PI * i / TABLE);
     }
@@ -26,7 +62,7 @@ final class Dsp {
 
     /** MIDI-Tonhöhe in Hertz (69 = A4 = 440 Hz). */
     static double freq(double midi) {
-        return 440 * Math.pow(2, (midi - 69) / 12);
+        return A4_HZ * Math.pow(OCTAVE_RATIO, (midi - A4_MIDI) / SEMITONES_PER_OCTAVE);
     }
 
     /** PolyBLEP-Korrektur an einer Sprungstelle; t ist die Phase, dt der Phasenschritt. */
@@ -44,10 +80,10 @@ final class Dsp {
 
     /** Weiche Sättigung (rationale tanh-Näherung), begrenzt auf ±1. */
     static double soft(double x) {
-        if (x > 3) return 1;
-        if (x < -3) return -1;
+        if (x > SATURATION_LIMIT) return 1;
+        if (x < -SATURATION_LIMIT) return -1;
         double x2 = x * x;
-        return x * (27 + x2) / (27 + 9 * x2);
+        return x * (TANH_CONSTANT + x2) / (TANH_CONSTANT + TANH_DENOMINATOR_FACTOR * x2);
     }
 
     /** Koeffizient eines Einpolfilters für eine Zeitkonstante in Sekunden bei n Abtastwerten. */
@@ -57,14 +93,14 @@ final class Dsp {
 
     /** Deterministisches Rauschen (xorshift); Zustand liegt beim Aufrufer. */
     static long next(long seed) {
-        seed ^= seed << 13;
-        seed ^= seed >>> 7;
-        seed ^= seed << 17;
+        seed ^= seed << XORSHIFT_FIRST;
+        seed ^= seed >>> XORSHIFT_SECOND;
+        seed ^= seed << XORSHIFT_THIRD;
         return seed;
     }
 
     /** Rauschwert in [-1, 1) aus einem Zustand von {@link #next(long)}. */
     static double noise(long seed) {
-        return (seed >>> 11) * 0x1.0p-52 - 1;
+        return (seed >>> NOISE_DROPPED_BITS) * NOISE_SCALE - 1;
     }
 }
