@@ -34,6 +34,8 @@ public final class IconArt {
 
     private static final Map<ActiveModule, Drawing> ABILITY_DRAWINGS = abilityDrawings();
 
+    private static final Drawing UNKNOWN_SYMBOL = p -> p.rect(4, 4, 8, 8, Pal.STEEL_4);
+
     private IconArt() {}
 
     /**
@@ -125,24 +127,7 @@ public final class IconArt {
 
     private static Sprite paintMisc(String name) {
         var p = SPEC.canvas();
-        switch (name) {
-            case "scrap" -> Symbol.scrap(p);
-            case "core" -> Symbol.core(p);
-            case "kit" -> Symbol.kit(p);
-            case "heart" -> Symbol.heart(p);
-            case "energy" -> Symbol.energy(p);
-            case "dash" -> Symbol.dash(p);
-            case "lock" -> Symbol.lock(p);
-            case "skull" -> Symbol.skull(p);
-            case "chest", "combat" -> Symbol.chest(p);
-            case "elite" -> Symbol.elite(p);
-            case "boss" -> Symbol.boss(p);
-            case "shop" -> Symbol.shop(p);
-            case "shrine" -> Symbol.shrine(p);
-            case "workshop" -> Symbol.workshop(p);
-            case "cache" -> Symbol.cache(p);
-            default -> p.rect(4, 4, 8, 8, Pal.STEEL_4);
-        }
+        Symbol.drawingFor(name, UNKNOWN_SYMBOL).draw(p);
         return SPEC.finish(p);
     }
 }
