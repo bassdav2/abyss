@@ -65,33 +65,46 @@ public record MetaBonus(
 
     /** Prüft die Werte und kopiert die Meisterschaften. */
     public MetaBonus {
-        if (damage <= 0
-                || attackSpeed <= 0
-                || area <= 0
-                || xpGain <= 0
-                || pickup <= 0
-                || armor <= 0
-                || move <= 0
-                || cooldown <= 0
-                || abilityDamage <= 0
-                || hordes <= 0) throw new IllegalArgumentException("Ungültige Verstärkung");
-        if (crit < 0
-                || choices < 0
-                || health < 0
-                || energy < 0
-                || critDamage < 0
-                || burn < 0
-                || projectiles < 0
-                || orbitals < 0
-                || kits < 0
-                || startLevel < 0
-                || startWeaponLevel < 0
-                || startRare < 0) throw new IllegalArgumentException("Ungültige Verstärkung");
+        requirePositive(damage);
+        requirePositive(attackSpeed);
+        requirePositive(area);
+        requirePositive(xpGain);
+        requirePositive(pickup);
+        requirePositive(armor);
+        requirePositive(move);
+        requirePositive(cooldown);
+        requirePositive(abilityDamage);
+        requirePositive(hordes);
+        requireNotNegative(crit);
+        requireNotNegative(choices);
+        requireNotNegative(health);
+        requireNotNegative(energy);
+        requireNotNegative(critDamage);
+        requireNotNegative(burn);
+        requireNotNegative(projectiles);
+        requireNotNegative(orbitals);
+        requireNotNegative(kits);
+        requireNotNegative(startLevel);
+        requireNotNegative(startWeaponLevel);
+        requireNotNegative(startRare);
         var copy = new EnumMap<Weapon, Integer>(Weapon.class);
         if (mastery != null)
             mastery.forEach(
                     (weapon, level) -> copy.put(weapon, Math.max(0, Math.min(MAX_MASTERY, level))));
         mastery = Map.copyOf(copy);
+    }
+
+    // Bitgenau (V31): «<= 0» und «< 0» lassen NaN durch; nie durch «!(wert > 0)» ersetzen.
+    private static void requirePositive(double factor) {
+        if (factor <= 0) throw new IllegalArgumentException("Ungültige Verstärkung");
+    }
+
+    private static void requireNotNegative(double bonus) {
+        if (bonus < 0) throw new IllegalArgumentException("Ungültige Verstärkung");
+    }
+
+    private static void requireNotNegative(int count) {
+        if (count < 0) throw new IllegalArgumentException("Ungültige Verstärkung");
     }
 
     /**
