@@ -13,7 +13,6 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Hazard;
 import ch.zhaw.abyss.domain.Interaction;
 import ch.zhaw.abyss.domain.Lance;
-import ch.zhaw.abyss.domain.Pickup;
 import ch.zhaw.abyss.domain.Projectile;
 import ch.zhaw.abyss.domain.RoomCondition;
 import ch.zhaw.abyss.domain.RoomPlan;
@@ -73,6 +72,7 @@ public final class WorldRenderer {
     private final Camera camera = new Camera();
     private final HazardPainter hazards = new HazardPainter(canvas, fx, camera);
     private final StationPainter stations = new StationPainter(canvas, fx);
+    private final LootPainter loot = new LootPainter(canvas);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
     private final SubmarineScene submarine;
@@ -478,20 +478,7 @@ public final class WorldRenderer {
         water.drawLeaks(run, view);
         stations.draw(run, view);
         machines.drawBack(run, camX, camY, calm ? 0 : time);
-        for (var crate : run.crates()) {
-            if (!crate.intact()) continue;
-            int shake = crate.hitTime() > 0 ? (int) Math.round(Math.sin(time * 90) * 1.5) : 0;
-            var sprite = PropArt.crate(crate.kind());
-            frame.draw(
-                    sprite, toPixels(crate.x()) - camX + shake, toPixels(crate.y()) + camY, false);
-            if (sprite.glow() != null)
-                emissive.drawAdd(
-                        sprite.glow(),
-                        toPixels(crate.x()) - camX + shake,
-                        toPixels(crate.y()) + camY,
-                        false,
-                        .8);
-        }
+        loot.drawCrates(run, view);
         for (var e : run.enemies()) if (e.alive()) drawTelegraph(e, view);
         drawLances(run, view);
         for (var e : run.enemies())
@@ -501,7 +488,7 @@ public final class WorldRenderer {
         drawOrbitals(run, view);
         drawBeams(run, view);
         for (var q : run.projectiles()) drawProjectile(q, run, view);
-        for (var pickup : run.pickups()) drawPickup(pickup, view);
+        for (var pickup : run.pickups()) loot.drawPickup(pickup, view);
         actors.drawSmear(run.player(), camX, camY);
         machines.drawFront(run, camX, camY, time);
         water.drawFlood(run, view);
@@ -952,27 +939,6 @@ public final class WorldRenderer {
         emissive.glow(cx, cy, 30, Pal.prism(time * .2), .5 * alpha);
     }
 
-    private void drawPickup(Pickup pickup, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        int x = toPixels(pickup.x()) - camX, y = toPixels(pickup.y()) + camY - 2;
-        if (pickup.kind() == Pickup.Kind.SHARD) {
-            drawShard(pickup, x, y);
-            return;
-        }
-        String name =
-                switch (pickup.kind()) {
-                    case SCRAP -> ((int) (time * 8 + pickup.id())) % 2 == 0 ? "scrap0" : "scrap1";
-                    case HEALTH -> "health";
-                    case ENERGY -> "energy";
-                    case CORE, SHARD -> "core";
-                };
-        var sprite = PropArt.small(name);
-        frame.draw(sprite, x, y, false);
-        if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, false, 1);
-        if (pickup.kind() == Pickup.Kind.CORE)
-            emissive.glow(x, y, 8, Pal.TEAL_5, .5 + .3 * Math.sin(time * 6));
-    }
-
     /** Kreiselmesser: rotierende Stahlklingen auf ihrer Bahn um die Figur. */
     private void drawOrbitals(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
@@ -988,22 +954,6 @@ public final class WorldRenderer {
             frame.pixel(x, y, Pal.RUST_6);
             emissive.glow(x, y, 4, Pal.RUST_5, .45);
         }
-    }
-
-    /** Energiesplitter: kleiner Kristall, der mit seinem Wert wächst und pulsiert. */
-    private void drawShard(Pickup pickup, int x, int y) {
-        int size = pickup.value() >= 25 ? 3 : pickup.value() >= 6 ? 2 : 1;
-        boolean blink = ((int) (time * 10 + pickup.id())) % 6 == 0;
-        int core = blink ? Pal.WHITE : Pal.VIOLET_5;
-        int cy = y - 3 - size;
-        for (int dy = -size; dy <= size; dy++) {
-            int half = size - Math.abs(dy);
-            for (int dx = -half; dx <= half; dx++)
-                frame.pixel(x + dx, cy + dy, dx == 0 && dy <= 0 ? core : Pal.VIOLET_4);
-        }
-        frame.pixel(x, cy - size - 1, Pal.TEAL_6);
-        emissive.glow(
-                x, cy, 3 + size * 2, Pal.VIOLET_4, .55 + .2 * Math.sin(time * 7 + pickup.id()));
     }
 
     private void lightScene(GameRun run, RoomArt room, int camX, boolean calm) {
