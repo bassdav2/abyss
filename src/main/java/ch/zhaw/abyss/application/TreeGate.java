@@ -15,6 +15,9 @@ import java.util.function.Function;
  * @param text nennt für den Baum die Bedingung als Spieltext
  */
 record TreeGate(BiPredicate<SkillTree, Profile> rule, Function<SkillTree, String> text) {
+    /** Siege, ab denen sich der Abgrund öffnet. */
+    private static final int REQUIRED_WINS_COUNT = 1;
+
     /** Der Baum steht immer offen. */
     static final TreeGate ALWAYS = new TreeGate((tree, profile) -> true, tree -> "Immer offen.");
 
@@ -28,7 +31,8 @@ record TreeGate(BiPredicate<SkillTree, Profile> rule, Function<SkillTree, String
     /** Der Baum öffnet sich nach dem ersten Sieg. */
     static final TreeGate FIRST_VICTORY =
             new TreeGate(
-                    (tree, profile) -> profile.wins() >= 1, tree -> "Einmal die Brücke erobern.");
+                    (tree, profile) -> profile.wins() >= REQUIRED_WINS_COUNT,
+                    tree -> "Einmal die Brücke erobern.");
 
     /** Der Baum öffnet sich, sobald die Klasse des Klassenbaums gekauft ist. */
     static final TreeGate CLASS_OWNED =
