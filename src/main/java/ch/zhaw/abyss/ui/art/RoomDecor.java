@@ -39,6 +39,7 @@ final class RoomDecor {
 
     private final int width;
     private final LivingFurniture living;
+    private final GlowingFurniture glowing;
     private final CargoFurniture cargo;
     private final MachineFurniture machines;
     private final LabFurniture lab;
@@ -46,7 +47,8 @@ final class RoomDecor {
 
     RoomDecor(RoomCanvas canvas) {
         width = canvas.width();
-        living = new LivingFurniture(canvas);
+        living = new LivingFurniture();
+        glowing = new GlowingFurniture(canvas);
         cargo = new CargoFurniture(canvas);
         machines = new MachineFurniture(canvas);
         lab = new LabFurniture(canvas);
@@ -121,13 +123,13 @@ final class RoomDecor {
                     choice < 2
                             ? lab.workbench(p, x)
                             : choice == 2 ? cargo.crates(p, x, r) : living.shelf(p, x, r);
-            case MARKET -> choice < 2 ? cargo.crates(p, x, r) : living.lantern(p, x);
-            case SHRINE -> choice < 2 ? living.candles(p, x, r) : living.pew(p, x);
+            case MARKET -> choice < 2 ? cargo.crates(p, x, r) : glowing.lantern(p, x);
+            case SHRINE -> choice < 2 ? glowing.candles(p, x, r) : living.pew(p, x);
             case GALLEY ->
                     choice < 2
-                            ? living.stove(p, x)
+                            ? glowing.stove(p, x)
                             : choice == 2 ? living.table(p, x) : living.shelf(p, x, r);
-            case LAUNDRY -> choice < 3 ? living.washer(p, x) : cargo.barrels(p, x, r);
+            case LAUNDRY -> choice < 3 ? glowing.washer(p, x) : cargo.barrels(p, x, r);
             case BOILER -> choice < 2 ? machines.boiler(p, x) : machines.pump(p, x);
             case GENERATOR ->
                     choice < 2 ? machines.generator(p, x) : machines.console(p, x, Pal.RUST_6);
