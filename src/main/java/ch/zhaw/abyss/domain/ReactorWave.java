@@ -26,11 +26,13 @@ final class ReactorWave implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.3;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenzone über die ganze Raumbreite, mit Abstand zu beiden Wänden. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -41,16 +43,19 @@ final class ReactorWave implements BossAttack {
                 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Schickt je eine Druckwelle nach links und rechts; verbraucht zwei Kennungen. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.shockwaves(enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
