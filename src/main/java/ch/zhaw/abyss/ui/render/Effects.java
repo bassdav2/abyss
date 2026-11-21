@@ -432,29 +432,8 @@ public final class Effects {
                 }
             }
         }
-        for (var r : rings) {
-            double t = r.progress();
-            double radius = r.r0 + (r.r1 - r.r0) * (1 - (1 - t) * (1 - t));
-            int cx = (int) Math.round(r.x) - camX, cy = (int) Math.round(r.y) + camY;
-            int color = r.color;
-            frame.circle(cx, cy, (int) radius, Frame.alpha(color, 1 - t));
-            if (t < .6) frame.circle(cx, cy, (int) radius - 1, Frame.alpha(color, .5 * (1 - t)));
-            ringGlow(emissive, cx, cy, (int) radius, color, 1 - t);
-        }
+        for (var r : rings) r.draw(frame, emissive, camX, camY);
         for (var b : bolts) drawBolt(frame, emissive, b, camX, camY);
-    }
-
-    private static void ringGlow(
-            Frame emissive, int cx, int cy, int r, int color, double intensity) {
-        int steps = Math.max(12, r * 4);
-        for (int i = 0; i < steps; i++) {
-            double a = i * Math.PI * 2 / steps;
-            emissive.add(
-                    (int) Math.round(cx + Math.cos(a) * r),
-                    (int) Math.round(cy + Math.sin(a) * r),
-                    color,
-                    intensity * .7);
-        }
     }
 
     private void drawBolt(Frame frame, Frame emissive, Bolt b, int camX, int camY) {
