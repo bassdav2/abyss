@@ -84,6 +84,7 @@ public final class Gui {
     private final PixelCursor pixelCursor;
     private final Controls controls;
     private final ValueControls valueControls;
+    private final HologramCard hologramCard;
 
     /**
      * @param font Pixelschrift
@@ -95,6 +96,7 @@ public final class Gui {
         pixelCursor = new PixelCursor(this);
         controls = new Controls(this, input, focusMap);
         valueControls = new ValueControls(this, input, focusMap, controls);
+        hologramCard = new HologramCard(this, controls);
     }
 
     /**
@@ -455,7 +457,7 @@ public final class Gui {
      * @return {@code true}, wenn ausgelöst
      */
     public boolean card(String id, int x, int y, int w, int h, int accent, boolean enabled) {
-        return controls.card(id, x, y, w, h, accent, enabled);
+        return hologramCard.card(id, x, y, w, h, accent, enabled);
     }
 
     /**
