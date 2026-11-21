@@ -13,7 +13,12 @@ import static ch.zhaw.abyss.infrastructure.music.DrumVoice.Kind.SNARE;
 final class HavenScore {
     private HavenScore() {}
 
-    /** Atempause: Versorgung, Händlerin, Werkstatt, Kapelle; das Motiv in Dur als Ruhepunkt. */
+    /**
+     * Baut das Stück «Atempause» für Versorgung, Händlerin, Werkstatt und Schrein; das Motiv in Dur
+     * als Ruhepunkt.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#HAVEN}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.HAVEN, "Atempause", 76, 16);
         song.gain = 1.08;

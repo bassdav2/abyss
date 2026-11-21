@@ -20,7 +20,11 @@ import static ch.zhaw.abyss.infrastructure.music.Motifs.THEME_CHORDS;
 final class TitleScore {
     private TitleScore() {}
 
-    /** Titel: weite Flächen, Sonar, das Leitmotiv zum ersten Mal. */
+    /**
+     * Baut das Titelstück «Abyss»: weite Flächen, Sonar, das Leitmotiv zum ersten Mal.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#TITLE}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.TITLE, "Abyss", 84, 32);
         room(song);
@@ -31,7 +35,11 @@ final class TitleScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .76;
         song.reverbSize = 1.6;
@@ -39,7 +47,11 @@ final class TitleScore {
         song.delayFeedback = .45;
     }
 
-    /** Legt Flächen, Grundtöne, Sonar, Glocken und Arpeggio an. */
+    /**
+     * Legt Flächen, Grundtöne, Sonar, Glocken und Arpeggio an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void surfaces(Song song) {
         song.synth("pad", Instruments.pad()).add(song.pad(62)).gain(.134).sends(0, .5);
         song.synth("sub", Instruments.sub()).add(song.roots(26)).bars("5-32").gain(.131);
@@ -60,7 +72,11 @@ final class TitleScore {
                 .duck(.4);
     }
 
-    /** Legt das Leitmotiv, sein Echo und den Chor an. */
+    /**
+     * Legt das Leitmotiv, sein Echo und den Chor an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void melody(Song song) {
         song.synth("lead", Instruments.lead())
                 .add(song.melody(9, THEME))
@@ -85,7 +101,11 @@ final class TitleScore {
                 .sends(0, .5);
     }
 
-    /** Legt Bass und Schlagzeug an, die erst ab Takt 9 oder 17 einsetzen. */
+    /**
+     * Legt Bass und Schlagzeug an, die erst ab Takt 9 oder 17 einsetzen.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void rhythm(Song song) {
         song.synth("bass", Instruments.pulseBass())
                 .add(song.bass(38, "x . x . x . x . x . x . x . x ."))

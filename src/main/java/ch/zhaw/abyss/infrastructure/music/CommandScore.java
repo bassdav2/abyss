@@ -29,7 +29,12 @@ final class CommandScore {
 
     private CommandScore() {}
 
-    /** Kommandodeck: Marschtrommel, Streicher-Ostinato, Bläser, das Motiv heroisch. */
+    /**
+     * Baut das Stück des Kommandodecks «Kommandobrücke»: Marschtrommel, Streicher-Ostinato, Bläser,
+     * das Motiv heroisch.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#COMMAND}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.COMMAND, "Kommandobrücke", 126, 32);
         room(song);
@@ -43,7 +48,11 @@ final class CommandScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .68;
         song.reverbSeconds = 3.4;
@@ -51,7 +60,11 @@ final class CommandScore {
         song.delayFeedback = .35;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("strings", Instruments.strings())
                 .add(song.arp(55, "0 0 1 0 2 0 1 0", 8))
@@ -62,7 +75,11 @@ final class CommandScore {
         song.synth("sub", Instruments.sub()).add(song.roots(31)).gain(.119);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.synth("bass", Instruments.pulseBass())
                 .add(song.bass(31, "x o x o x o x o", 8))
@@ -77,7 +94,11 @@ final class CommandScore {
                 .sends(0, .35);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK).add(song.hits(FOUR)).layer(Layers.COMBAT).gain(.44).sidechain();
         song.drum("snare", SNARE)
@@ -100,7 +121,11 @@ final class CommandScore {
                 .gain(.672);
     }
 
-    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromHeavyCombat(Song song) {
         song.synth("riff", Instruments.sawLead())
                 .add(song.melody(1, RIFF_A))

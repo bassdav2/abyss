@@ -19,7 +19,11 @@ import static ch.zhaw.abyss.infrastructure.music.Motifs.ONE;
 final class EndingScore {
     private EndingScore() {}
 
-    /** Auftauchen: das Leitmotiv in D-Dur, das Boot steigt ins Licht. */
+    /**
+     * Baut das Schlussstück «Auftauchen»: das Leitmotiv in D-Dur, das Boot steigt ins Licht.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#ENDING}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.ENDING, "Auftauchen", 96, 24);
         room(song);
@@ -30,7 +34,11 @@ final class EndingScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .93;
         song.reverbSize = 1.5;
@@ -39,7 +47,11 @@ final class EndingScore {
         song.delayFeedback = .4;
     }
 
-    /** Legt Flächen, Glocken und Grundtöne an. */
+    /**
+     * Legt Flächen, Glocken und Grundtöne an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void surfaces(Song song) {
         song.synth("pad", Instruments.brightPad())
                 .add(song.pad(64))
@@ -53,7 +65,11 @@ final class EndingScore {
         song.synth("sub", Instruments.sub()).add(song.roots(26)).gain(.109);
     }
 
-    /** Legt Bass und Schlagzeug an, die ab Takt 9 oder 17 einsetzen. */
+    /**
+     * Legt Bass und Schlagzeug an, die ab Takt 9 oder 17 einsetzen.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void rhythm(Song song) {
         song.synth("bass", Instruments.pulseBass())
                 .add(song.bass(38, "x . x . x . x . x . x . x . x ."))
@@ -65,7 +81,11 @@ final class EndingScore {
         song.drum("hat", HAT).add(song.hits("9-24", OFFBEAT)).gain(.672);
     }
 
-    /** Legt Vorspiel, Leitmotiv, Chor und Akzente an. */
+    /**
+     * Legt Vorspiel, Leitmotiv, Chor und Akzente an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void melody(Song song) {
         song.synth("intro", Instruments.bell())
                 .add(

@@ -35,7 +35,11 @@ final class EngineScore {
 
     private EngineScore() {}
 
-    /** Maschinendeck: Turbinen, Säurebass, gerader Takt. */
+    /**
+     * Baut das Stück des Maschinendecks «Turbinenherz»: Turbinen, Säurebass, gerader Takt.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#ENGINE}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.ENGINE, "Turbinenherz", 118, 32);
         room(song);
@@ -49,13 +53,21 @@ final class EngineScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .77;
         song.reverbSeconds = 2.8;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("pad", Instruments.pad()).add(song.pad(64)).gain(.109).sends(0, .4).duck(.55);
         song.synth("turbine", Instruments.turbine())
@@ -65,7 +77,11 @@ final class EngineScore {
         song.synth("sub", Instruments.sub()).add(song.roots(28)).gain(.119).duck(.5);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.synth("acid", Instruments.acid())
                 .add(song.bass(40, "X x o x x . 5 x O x . x 5 o x x"))
@@ -80,7 +96,11 @@ final class EngineScore {
                 .pan(-.2);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK).add(song.hits(FOUR)).layer(Layers.COMBAT).gain(.468).sidechain();
         song.drum("clap", CLAP).add(song.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.6).sends(0, .3);
@@ -93,7 +113,11 @@ final class EngineScore {
                 .duck(.5);
     }
 
-    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromHeavyCombat(Song song) {
         song.synth("riff", Instruments.sawLead())
                 .add(song.melody(1, RIFF_A))

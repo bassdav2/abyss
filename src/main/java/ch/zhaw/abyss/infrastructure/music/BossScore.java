@@ -42,7 +42,12 @@ final class BossScore {
 
     private BossScore() {}
 
-    /** Sektorwächter: Reese-Bass, Galopp, phrygische Wendung, volle Wucht in der letzten Phase. */
+    /**
+     * Baut das Stück «Wächter» für Bosse ohne eigenes Thema: Reese-Bass, Galopp, phrygische
+     * Wendung, volle Wucht in der letzten Phase.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#BOSS}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.BOSS, "Wächter", 140, 32);
         room(song);
@@ -57,7 +62,11 @@ final class BossScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .68;
         song.reverbSize = 1.1;
@@ -66,7 +75,11 @@ final class BossScore {
         song.delayFeedback = .3;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("reese", Instruments.reese()).add(song.roots(36)).gain(.22);
         song.synth("sub", Instruments.sub()).add(song.roots(28)).gain(.109);
@@ -78,7 +91,11 @@ final class BossScore {
                 .sends(0, .3);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.synth("gallop", Instruments.pulseBass())
                 .add(song.bass(36, "x . x x x . x x x . x x x . x x"))
@@ -91,7 +108,11 @@ final class BossScore {
                 .gain(.56);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK)
                 .add(song.hits("X . . X . . X . . . X . . X . . | X . . X . . X . . . X . . . X X"))
@@ -110,7 +131,11 @@ final class BossScore {
                 .sends(0, .25);
     }
 
-    /** Legt die Stimmen ab {@link Layers#SECOND_BOSS_PHASE} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#SECOND_BOSS_PHASE} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromSecondBossPhase(Song song) {
         song.synth("riff", Instruments.sawLead())
                 .add(song.melody(1, RIFF_A))
@@ -127,7 +152,11 @@ final class BossScore {
                 .sends(.3, .25);
     }
 
-    /** Legt die Stimmen ab {@link Layers#FULL_FORCE} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#FULL_FORCE} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void atFullForce(Song song) {
         song.synth("arp", Instruments.arpSaw())
                 .add(song.arp(72, "0 1 2 3 2 1 0 1 2 3 4 3 2 1 2 3"))

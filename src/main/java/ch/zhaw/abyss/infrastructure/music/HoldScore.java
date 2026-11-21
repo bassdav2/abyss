@@ -37,7 +37,11 @@ final class HoldScore {
 
     private HoldScore() {}
 
-    /** Hecksektion: Rost, Metallschläge, pulsierender Bass. */
+    /**
+     * Baut das Stück der Hecksektion «Rost im Heck»: Rost, Metallschläge, pulsierender Bass.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#HOLD}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.HOLD, "Rost im Heck", 100, 32);
         room(song);
@@ -52,7 +56,11 @@ final class HoldScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .72;
         song.reverbSize = 1.3;
@@ -61,7 +69,11 @@ final class HoldScore {
         song.delayFeedback = .4;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("pad", Instruments.darkPad()).add(song.pad(57)).gain(.135).sends(0, .4);
         song.synth("sub", Instruments.sub()).add(song.roots(26)).gain(.125);
@@ -75,7 +87,11 @@ final class HoldScore {
                 .sends(.5, .6);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.synth("bass", Instruments.pulseBass())
                 .add(song.bass(38, "x . x x . x . x x . x . x x . x"))
@@ -90,7 +106,11 @@ final class HoldScore {
                 .pan(.3);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK)
                 .add(song.hits("X . . . . . x . X . . . . . . . | X . . . . . x . X . . x . . . ."))
@@ -121,7 +141,11 @@ final class HoldScore {
                 .sends(.3, .3);
     }
 
-    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromHeavyCombat(Song song) {
         song.synth("riff", Instruments.sawLead())
                 .add(song.melody(1, RIFF_A))

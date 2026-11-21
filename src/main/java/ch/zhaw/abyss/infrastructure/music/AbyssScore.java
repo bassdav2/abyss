@@ -23,7 +23,12 @@ import static ch.zhaw.abyss.infrastructure.music.Motifs.THEME_CHORDS;
 final class AbyssScore {
     private AbyssScore() {}
 
-    /** Abgrund (Eskalation): Drum and Bass, Reese, das Motiv verzerrt über tausend Gegnern. */
+    /**
+     * Baut das Stück «Abgrund» nach der Eskalation: Drum and Bass, Reese, das Motiv verzerrt über
+     * tausend Gegnern.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#ABYSS}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.ABYSS, "Abgrund", 174, 32);
         room(song);
@@ -37,7 +42,11 @@ final class AbyssScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .64;
         song.reverbSize = 1.5;
@@ -46,7 +55,11 @@ final class AbyssScore {
         song.delayFeedback = .4;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("pad", Instruments.darkPad()).add(song.pad(57)).gain(.117).sends(0, .45);
         song.synth("drone", Instruments.reese()).add(song.roots(38)).gain(.16);
@@ -57,7 +70,11 @@ final class AbyssScore {
                 .sends(.5, .6);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.synth("reese", Instruments.reese())
                 .add(song.bass(38, "x - - - - - x - - - x - - - - -"))
@@ -70,7 +87,11 @@ final class AbyssScore {
                 .gain(.56);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK).add(song.hits(BREAK)).layer(Layers.COMBAT).gain(.468).sidechain();
         song.drum("snare", SNARE)
@@ -85,7 +106,11 @@ final class AbyssScore {
                 .pan(.3);
     }
 
-    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromHeavyCombat(Song song) {
         song.synth("theme", Instruments.lead())
                 .add(song.melody(9, THEME))
@@ -109,7 +134,11 @@ final class AbyssScore {
                 .sends(.2, .15);
     }
 
-    /** Legt die Stimmen ab {@link Layers#FULL_FORCE} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#FULL_FORCE} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void atFullForce(Song song) {
         song.synth("choir", Instruments.choir())
                 .add(song.pad(62))

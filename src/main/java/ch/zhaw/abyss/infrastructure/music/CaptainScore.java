@@ -39,9 +39,11 @@ final class CaptainScore {
     private CaptainScore() {}
 
     /**
-     * Letzte Order: der Kampf gegen den Lotsen. Chiptune, treibender Oktavbass, ein hämmerndes Riff
-     * mit Synkopen und das Leitmotiv in e-Moll. Eigene Komposition im Geist klassischer
-     * Endgegner-Themen; die Phasen des Lotsen schalten die Stimmen zu.
+     * Baut das Stück «Letzte Order»: der Kampf gegen den Lotsen. Chiptune, treibender Oktavbass,
+     * ein hämmerndes Riff mit Synkopen und das Leitmotiv in e-Moll. Eigene Komposition im Geist
+     * klassischer Endgegner-Themen; die Phasen des Lotsen schalten die Stimmen zu.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#CAPTAIN}, Stimmen in Spielreihenfolge
      */
     static Song build() {
         var song = new Song(SongIds.CAPTAIN, "Letzte Order", 126, 32);
@@ -57,7 +59,11 @@ final class CaptainScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .7;
         song.reverbSize = .8;
@@ -67,7 +73,11 @@ final class CaptainScore {
         song.delayFeedback = .25;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("bass", Instruments.chipBass())
                 .add(song.bass(40, "x o x o x o x o", 8))
@@ -79,12 +89,20 @@ final class CaptainScore {
                 .sidechain();
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.drum("hat", HAT).add(song.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.7);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("snare", SNARE)
                 .add(song.hits(BACKBEAT))
@@ -106,7 +124,11 @@ final class CaptainScore {
                 .sends(.2, .12);
     }
 
-    /** Legt die Stimmen ab {@link Layers#SECOND_BOSS_PHASE} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#SECOND_BOSS_PHASE} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromSecondBossPhase(Song song) {
         song.synth("arp", Instruments.chipArp())
                 .add(song.arp(76, "0 1 2 3 2 1 0 1 2 3 4 3 2 1 0 1"))
@@ -116,7 +138,11 @@ final class CaptainScore {
                 .pan(.25);
     }
 
-    /** Legt die Stimmen ab {@link Layers#FULL_FORCE} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#FULL_FORCE} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void atFullForce(Song song) {
         song.synth("double", Instruments.chipThin())
                 .add(song.melody(1, RIFF))

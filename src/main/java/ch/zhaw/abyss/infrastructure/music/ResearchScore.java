@@ -31,7 +31,12 @@ final class ResearchScore {
 
     private ResearchScore() {}
 
-    /** Forschungsdeck: gläserne Glocken, gebrochener Rhythmus, phrygische Farben. */
+    /**
+     * Baut das Stück des Forschungsdecks «Glasgarten»: gläserne Glocken, gebrochener Rhythmus,
+     * phrygische Farben.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#RESEARCH}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.RESEARCH, "Glasgarten", 108, 32);
         room(song);
@@ -45,7 +50,11 @@ final class ResearchScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .83;
         song.reverbSize = 1.5;
@@ -55,7 +64,11 @@ final class ResearchScore {
         song.delayFeedback = .45;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("pad", Instruments.glassPad()).add(song.pad(65)).gain(.126).sends(0, .5);
         song.synth("bells", Instruments.glass())
@@ -69,7 +82,11 @@ final class ResearchScore {
         song.synth("sub", Instruments.sub()).add(song.roots(29)).gain(.119);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.drum("rim", RIM)
                 .add(song.hits(". . . . x . . x . . . . x . . ."))
@@ -84,7 +101,11 @@ final class ResearchScore {
                 .pan(-.3);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK).add(song.hits(BREAK)).layer(Layers.COMBAT).gain(.429).sidechain();
         song.drum("snare", SNARE)
@@ -104,7 +125,11 @@ final class ResearchScore {
                 .duck(.35);
     }
 
-    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromHeavyCombat(Song song) {
         song.synth("riff", Instruments.glassLead())
                 .add(song.melody(1, RIFF_A))

@@ -38,7 +38,11 @@ final class EmpressScore {
 
     private EmpressScore() {}
 
-    /** Prismenkaiserin: euphorisch, schnell, hell; das Motiv als Hymne. */
+    /**
+     * Baut das Stück «Prismenkaiserin»: euphorisch, schnell, hell; das Motiv als Hymne.
+     *
+     * @return neues Stück mit der Kennung {@link SongIds#EMPRESS}, Stimmen in Spielreihenfolge
+     */
     static Song build() {
         var song = new Song(SongIds.EMPRESS, "Prismenkaiserin", 156, 32);
         room(song);
@@ -53,7 +57,11 @@ final class EmpressScore {
         return song;
     }
 
-    /** Setzt Pegel, Hall und Echo des Stücks. */
+    /**
+     * Setzt Pegel, Hall und Echo des Stücks.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void room(Song song) {
         song.gain = .68;
         song.reverbSize = 1.4;
@@ -62,7 +70,11 @@ final class EmpressScore {
         song.delayFeedback = .42;
     }
 
-    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    /**
+     * Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void alwaysPlaying(Song song) {
         song.synth("pad", Instruments.brightPad())
                 .add(song.pad(64))
@@ -76,7 +88,11 @@ final class EmpressScore {
         song.synth("sub", Instruments.sub()).add(song.roots(33)).gain(.112).duck(.55);
     }
 
-    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromClearedRoom(Song song) {
         song.synth("bass", Instruments.pulseBass())
                 .add(song.bass(45, OFFBEAT))
@@ -86,7 +102,11 @@ final class EmpressScore {
         song.drum("hat", HAT).add(song.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.56);
     }
 
-    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromCombat(Song song) {
         song.drum("kick", KICK).add(song.hits(FOUR)).layer(Layers.COMBAT).gain(.468).sidechain();
         song.drum("clap", CLAP)
@@ -103,7 +123,11 @@ final class EmpressScore {
                 .sends(.2, .25);
     }
 
-    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void fromHeavyCombat(Song song) {
         song.synth("hymn", Instruments.trance())
                 .add(song.melody(1, HYMN_A))
@@ -126,7 +150,11 @@ final class EmpressScore {
                 .sends(.3, .2);
     }
 
-    /** Legt die Stimmen ab {@link Layers#FULL_FORCE} an. */
+    /**
+     * Legt die Stimmen ab {@link Layers#FULL_FORCE} an.
+     *
+     * @param song Stück im Aufbau; neue Stimmen kommen ans Ende
+     */
     private static void atFullForce(Song song) {
         song.synth("high", Instruments.arpSaw())
                 .add(song.arp(81, "0 1 2 1 0 1 2 1 0 1 2 1 0 1 2 3"))
