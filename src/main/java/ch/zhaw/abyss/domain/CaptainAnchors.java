@@ -10,14 +10,68 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link CaptainBrain}.
  */
 final class CaptainAnchors implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .6;
+
+    /**
+     * Angriffsdauer in Sekunden, die beim Angriffsbeginn durch die Dauer der Wellen ersetzt wird
+     * ({@value}).
+     */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 2.2;
+
+    /**
+     * Welteinheiten der Raumbreite, die beim Zählen der Säulen frei bleiben: die Randabstände
+     * beider Wände zusammen ({@value}).
+     */
+    private static final int COLUMN_SPAN_MARGIN = 180;
+
+    /** Abstand zwischen zwei Säulen in Welteinheiten ({@value}). */
+    private static final int COLUMN_SPACING = 120;
+
+    /** Abstand der ersten Säule der ersten Welle zu ihrer Wand in Welteinheiten ({@value}). */
+    private static final int FIRST_WAVE_WALL_MARGIN = 90;
+
+    /**
+     * Senkrechte Lage in Welteinheiten ab dem oberen Raumrand, in der die Lanzen starten
+     * ({@value}).
+     */
+    private static final int LANCE_START_Y = 70;
+
+    /** Tempo der Lanzen in Welteinheiten je Sekunde ({@value}). */
+    private static final int LANCE_SPEED = 1400;
+
+    /** Schaden einer Lanze vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int LANCE_DAMAGE = 13;
+
+    /** Vorwarnzeit der ersten Säule der ersten Welle in Sekunden ({@value}). */
+    private static final double FIRST_WAVE_WARNING_SECONDS = 1.0;
+
+    /** Sekunden, um die jede weitere Säule später fällt ({@value}). */
+    private static final double COLUMN_DELAY_SECONDS = .07;
+
+    /** Abstand der ersten Säule der zweiten Welle zu ihrer Wand in Welteinheiten ({@value}). */
+    private static final int SECOND_WAVE_WALL_MARGIN = 150;
+
+    /** Vorwarnzeit der ersten Säule der zweiten Welle in Sekunden ({@value}). */
+    private static final double SECOND_WAVE_WARNING_SECONDS = 1.6;
+
+    /** Angriffsdauer in Sekunden ohne den Anteil je Säule ({@value}). */
+    private static final double STRIKE_BASE_SECONDS = 1.2;
+
+    /** Sekunden, um die die zweite Welle der letzten Phase den Angriff verlängert ({@value}). */
+    private static final double SECOND_WAVE_EXTRA_SECONDS = .6;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .6;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
@@ -28,7 +82,7 @@ final class CaptainAnchors implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 2.2;
+        return RECOVER_SECONDS;
     }
 
     /**
@@ -39,21 +93,44 @@ final class CaptainAnchors implements BossAttack {
     static void drop(Enemy enemy, GameRun run, boolean transition) {
         double width = run.layout().width();
         boolean fromLeft = enemy.x < width / 2;
-        int columns = (int) ((width - 180) / 120) + 1;
+        int columns = (int) ((width - COLUMN_SPAN_MARGIN) / COLUMN_SPACING) + 1;
         for (int k = 0; k < columns; k++) {
-            double x = fromLeft ? 90 + k * 120 : width - 90 - k * 120;
-            run.lance(CaptainBrain.steelLance(run, x, 70, Math.PI / 2, 1400, 13, 1.0 + k * .07));
+            double x =
+                    fromLeft
+                            ? FIRST_WAVE_WALL_MARGIN + k * COLUMN_SPACING
+                            : width - FIRST_WAVE_WALL_MARGIN - k * COLUMN_SPACING;
+            run.lance(
+                    CaptainBrain.steelLance(
+                            run,
+                            x,
+                            LANCE_START_Y,
+                            Math.PI / 2,
+                            LANCE_SPEED,
+                            LANCE_DAMAGE,
+                            FIRST_WAVE_WARNING_SECONDS + k * COLUMN_DELAY_SECONDS));
         }
-        if (enemy.phase >= 2 && !transition)
+        if (enemy.phase >= BossBrain.FINAL_PHASE && !transition)
             for (int k = 0; k < columns; k++) {
-                double x = fromLeft ? width - 150 - k * 120 : 150 + k * 120;
+                double x =
+                        fromLeft
+                                ? width - SECOND_WAVE_WALL_MARGIN - k * COLUMN_SPACING
+                                : SECOND_WAVE_WALL_MARGIN + k * COLUMN_SPACING;
                 run.lance(
-                        CaptainBrain.steelLance(run, x, 70, Math.PI / 2, 1400, 13, 1.6 + k * .07));
+                        CaptainBrain.steelLance(
+                                run,
+                                x,
+                                LANCE_START_Y,
+                                Math.PI / 2,
+                                LANCE_SPEED,
+                                LANCE_DAMAGE,
+                                SECOND_WAVE_WARNING_SECONDS + k * COLUMN_DELAY_SECONDS));
             }
     }
 
     private static double anchorTime(Enemy enemy, GameRun run) {
-        int columns = (int) ((run.layout().width() - 180) / 120) + 1;
-        return 1.2 + columns * .07 + (enemy.phase >= 2 ? .6 : 0);
+        int columns = (int) ((run.layout().width() - COLUMN_SPAN_MARGIN) / COLUMN_SPACING) + 1;
+        return STRIKE_BASE_SECONDS
+                + columns * COLUMN_DELAY_SECONDS
+                + (enemy.phase >= BossBrain.FINAL_PHASE ? SECOND_WAVE_EXTRA_SECONDS : 0);
     }
 }
