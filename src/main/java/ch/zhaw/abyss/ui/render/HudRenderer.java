@@ -1,20 +1,14 @@
 package ch.zhaw.abyss.ui.render;
 
-import static ch.zhaw.abyss.ui.render.HudStyle.DIM;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
 import ch.zhaw.abyss.domain.GameRun;
-import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomPlan;
-import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
-
-import java.util.ArrayList;
-import java.util.Comparator;
 
 /**
  * HUD auf der Oberflächenebene in doppelter Auflösung (960 × 540): Integrität, Energie, Schild,
@@ -30,13 +24,11 @@ public final class HudRenderer {
     /** Höhe der Oberflächenebene. */
     public static final int H = WorldRenderer.UH;
 
-    /** Module, die unten rechts höchstens sichtbar sind; der Rest steht unter Tab. */
-    static final int MODULE_COLUMNS = 14, MODULE_ROWS = 2;
-
     private final PixelFont font;
     private final HudMessages messages = new HudMessages();
     private final MessageOverlay overlay;
     private final HudWidgets widgets;
+    private final UpgradeGrid upgrades;
     private final LoadoutPanel loadout;
     private final StatusLine status;
     private final RunInfoPanel runInfo;
@@ -50,6 +42,7 @@ public final class HudRenderer {
         this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.widgets = new HudWidgets(font);
+        this.upgrades = new UpgradeGrid(font);
         this.loadout = new LoadoutPanel(font, widgets);
         this.status = new StatusLine(font);
         this.runInfo = new RunInfoPanel(font);
@@ -138,7 +131,7 @@ public final class HudRenderer {
         runInfo.draw(f, run, time);
         status.draw(f, run, time);
         loadout.draw(f, run, time);
-        modules(f, run);
+        upgrades.draw(f, run, time);
         drawHints(f, run);
         drawBoss(f, run);
         overlay.drawMessages(f);
@@ -154,53 +147,6 @@ public final class HudRenderer {
     // --- Unten links: Waffe, Modul, Ausweichen ---------------------------------------------------
 
     // --- Unten rechts: Entfesselungen zuerst, dann die stärksten Module --------------------------
-
-    private void modules(Frame f, GameRun run) {
-        var p = run.player();
-        var items = new ArrayList<Item>();
-        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
-        items.sort(
-                Comparator.comparing((Item item) -> !item.evolution())
-                        .thenComparing(item -> -item.rarity().ordinal())
-                        .thenComparing(item -> -p.stacks(item)));
-        int capacity = MODULE_COLUMNS * MODULE_ROWS;
-        int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);
-        int cell = 20;
-        int right = W - 8;
-        for (int i = 0; i < shown; i++) {
-            var item = items.get(i);
-            int col = i % MODULE_COLUMNS, row = i / MODULE_COLUMNS;
-            int x = right - (MODULE_COLUMNS - col) * cell;
-            int y = H - 8 - (MODULE_ROWS - row) * cell;
-            if (items.size() <= MODULE_COLUMNS) y = H - 8 - cell;
-            int border =
-                    item.evolution()
-                            ? Pal.prism(time * .3 + i * .1, .5)
-                            : IconArt.rarityColor(item.rarity());
-            f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
-            f.rect(x, y, cell - 2, cell - 2, Frame.alpha(border, .7));
-            f.draw(IconArt.item(item), x + 9, y + 9, false);
-            if (p.stacks(item) > 1) {
-                String n = "" + p.stacks(item);
-                font.drawOutlined(f, n, x + 17 - font.width(n), y + 10, TEXT, SHADOW, 1);
-            }
-        }
-        if (items.size() > shown) {
-            String more = "+" + (items.size() - shown);
-            int x = right - cell, y = H - 8 - cell;
-            f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
-            f.rect(x, y, cell - 2, cell - 2, Frame.alpha(MUTED, .6));
-            font.drawCentered(f, more, x + 9, y + 6, MUTED, SHADOW, 1);
-            font.drawShadow(
-                    f,
-                    "TAB · ALLE UPGRADES",
-                    right - font.width("TAB · ALLE UPGRADES"),
-                    H - 8 - MODULE_ROWS * cell - 12,
-                    DIM,
-                    SHADOW,
-                    1);
-        }
-    }
 
     private void drawHints(Frame f, GameRun run) {
         if (run.room().depth() != 0 || run.cycle() != 0) return;

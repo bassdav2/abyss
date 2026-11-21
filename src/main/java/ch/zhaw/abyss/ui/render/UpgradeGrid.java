@@ -1,0 +1,82 @@
+package ch.zhaw.abyss.ui.render;
+
+import static ch.zhaw.abyss.ui.render.HudRenderer.H;
+import static ch.zhaw.abyss.ui.render.HudRenderer.W;
+import static ch.zhaw.abyss.ui.render.HudStyle.DIM;
+import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
+import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
+import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
+
+import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.Item;
+import ch.zhaw.abyss.ui.art.IconArt;
+import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Frame;
+import ch.zhaw.abyss.ui.pixel.PixelFont;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+
+/**
+ * Zeichnet unten rechts die Upgrades als Raster, Evolutionen zuerst, dann die stärksten.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ */
+final class UpgradeGrid implements HudElement {
+    /** Module, die unten rechts höchstens sichtbar sind; der Rest steht unter Tab. */
+    static final int MODULE_COLUMNS = 14, MODULE_ROWS = 2;
+
+    private final PixelFont font;
+
+    UpgradeGrid(PixelFont font) {
+        this.font = font;
+    }
+
+    @Override
+    public void draw(Frame f, GameRun run, double time) {
+        var p = run.player();
+        var items = new ArrayList<Item>();
+        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
+        items.sort(
+                Comparator.comparing((Item item) -> !item.evolution())
+                        .thenComparing(item -> -item.rarity().ordinal())
+                        .thenComparing(item -> -p.stacks(item)));
+        int capacity = MODULE_COLUMNS * MODULE_ROWS;
+        int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);
+        int cell = 20;
+        int right = W - 8;
+        for (int i = 0; i < shown; i++) {
+            var item = items.get(i);
+            int col = i % MODULE_COLUMNS, row = i / MODULE_COLUMNS;
+            int x = right - (MODULE_COLUMNS - col) * cell;
+            int y = H - 8 - (MODULE_ROWS - row) * cell;
+            if (items.size() <= MODULE_COLUMNS) y = H - 8 - cell;
+            int border =
+                    item.evolution()
+                            ? Pal.prism(time * .3 + i * .1, .5)
+                            : IconArt.rarityColor(item.rarity());
+            f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
+            f.rect(x, y, cell - 2, cell - 2, Frame.alpha(border, .7));
+            f.draw(IconArt.item(item), x + 9, y + 9, false);
+            if (p.stacks(item) > 1) {
+                String n = "" + p.stacks(item);
+                font.drawOutlined(f, n, x + 17 - font.width(n), y + 10, TEXT, SHADOW, 1);
+            }
+        }
+        if (items.size() > shown) {
+            String more = "+" + (items.size() - shown);
+            int x = right - cell, y = H - 8 - cell;
+            f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
+            f.rect(x, y, cell - 2, cell - 2, Frame.alpha(MUTED, .6));
+            font.drawCentered(f, more, x + 9, y + 6, MUTED, SHADOW, 1);
+            font.drawShadow(
+                    f,
+                    "TAB · ALLE UPGRADES",
+                    right - font.width("TAB · ALLE UPGRADES"),
+                    H - 8 - MODULE_ROWS * cell - 12,
+                    DIM,
+                    SHADOW,
+                    1);
+        }
+    }
+}
