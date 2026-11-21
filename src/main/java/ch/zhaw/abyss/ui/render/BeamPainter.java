@@ -167,17 +167,21 @@ final class BeamPainter {
             // Mündung der Lanze: ein pulsierender Lichtpunkt am Rand
             int mx = (int) Math.round(x0 + cos * LANCE_MUZZLE_DISTANCE_PX),
                     my = (int) Math.round(y0 + sin * LANCE_MUZZLE_DISTANCE_PX);
-            emissive.glow(
-                    Math.max(
-                            LANCE_MUZZLE_EDGE_MIN_PX,
-                            Math.min(WIDTH_PX - LANCE_MUZZLE_EDGE_INSET_PX, mx)),
-                    Math.max(
-                            LANCE_MUZZLE_EDGE_MIN_PX,
-                            Math.min(HEIGHT_PX - LANCE_MUZZLE_EDGE_INSET_PX, my)),
-                    LANCE_MUZZLE_BASE_RADIUS_PX + (int) (progress * LANCE_MUZZLE_RADIUS_GROWTH_PX),
-                    color,
-                    LANCE_MUZZLE_BASE_INTENSITY + LANCE_MUZZLE_INTENSITY_PER_PROGRESS * progress);
+            drawMuzzle(mx, my, color, progress);
         }
+    }
+
+    private void drawMuzzle(int mx, int my, int color, double progress) {
+        emissive.glow(
+                Math.max(
+                        LANCE_MUZZLE_EDGE_MIN_PX,
+                        Math.min(WIDTH_PX - LANCE_MUZZLE_EDGE_INSET_PX, mx)),
+                Math.max(
+                        LANCE_MUZZLE_EDGE_MIN_PX,
+                        Math.min(HEIGHT_PX - LANCE_MUZZLE_EDGE_INSET_PX, my)),
+                LANCE_MUZZLE_BASE_RADIUS_PX + (int) (progress * LANCE_MUZZLE_RADIUS_GROWTH_PX),
+                color,
+                LANCE_MUZZLE_BASE_INTENSITY + LANCE_MUZZLE_INTENSITY_PER_PROGRESS * progress);
     }
 
     /** Lichtstrahlen: dünne Vorwarnlinien, im Einsatz ein gleissender Strahl mit Farbsaum. */
@@ -204,35 +208,40 @@ final class BeamPainter {
                         || cy < -BEAM_VISIBILITY_MARGIN_PX
                         || cy > HEIGHT_PX + BEAM_VISIBILITY_MARGIN_PX) continue;
                 if (!beam.live()) {
-                    if (i % BEAM_WARNING_DOT_SPACING_PX == 0)
-                        frame.pixel(
-                                (int) cx,
-                                (int) cy,
-                                Frame.alpha(
-                                        color,
-                                        BEAM_WARNING_BASE_ALPHA
-                                                + BEAM_WARNING_PULSE_ALPHA
-                                                        * Math.sin(
-                                                                view.time()
-                                                                        * BEAM_WARNING_PULSE_RADIANS_PER_SECOND)));
+                    if (i % BEAM_WARNING_DOT_SPACING_PX == 0) drawWarningDot(cx, cy, color, view);
                     continue;
                 }
                 for (int k = -half; k <= half; k++) {
                     int x = (int) Math.round(cx + nx * k), y = (int) Math.round(cy + ny * k);
-                    int c =
-                            Math.abs(k) <= half / BEAM_CORE_DIVISOR
-                                    ? Pal.WHITE
-                                    : Pal.mix(color, Pal.WHITE, BEAM_BODY_WHITE_SHARE);
-                    frame.pixel(x, y, Math.abs(k) == half ? Frame.alpha(color, BEAM_RIM_ALPHA) : c);
-                    emissive.add(
-                            x,
-                            y,
-                            color,
-                            Math.abs(k) <= BEAM_HOT_HALF_WIDTH_PX
-                                    ? BEAM_HOT_INTENSITY
-                                    : BEAM_OUTER_INTENSITY);
+                    drawBeamPixel(x, y, k, half, color);
                 }
             }
         }
+    }
+
+    private void drawWarningDot(double cx, double cy, int color, FrameView view) {
+        frame.pixel(
+                (int) cx,
+                (int) cy,
+                Frame.alpha(
+                        color,
+                        BEAM_WARNING_BASE_ALPHA
+                                + BEAM_WARNING_PULSE_ALPHA
+                                        * Math.sin(
+                                                view.time()
+                                                        * BEAM_WARNING_PULSE_RADIANS_PER_SECOND)));
+    }
+
+    private void drawBeamPixel(int x, int y, int k, int half, int color) {
+        int c =
+                Math.abs(k) <= half / BEAM_CORE_DIVISOR
+                        ? Pal.WHITE
+                        : Pal.mix(color, Pal.WHITE, BEAM_BODY_WHITE_SHARE);
+        frame.pixel(x, y, Math.abs(k) == half ? Frame.alpha(color, BEAM_RIM_ALPHA) : c);
+        emissive.add(
+                x,
+                y,
+                color,
+                Math.abs(k) <= BEAM_HOT_HALF_WIDTH_PX ? BEAM_HOT_INTENSITY : BEAM_OUTER_INTENSITY);
     }
 }
