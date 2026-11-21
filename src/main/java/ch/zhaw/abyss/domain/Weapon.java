@@ -141,6 +141,18 @@ public enum Weapon {
     /** Höchste Werkstattstufe einer Waffe. */
     public static final int MAX_LEVEL = 8;
 
+    /** Kosten jeder Waffe in Kernen für die dauerhafte Freischaltung ({@value}). */
+    private static final int UNLOCK_COST_CORES = 10;
+
+    /** Schadenszuschlag je Werkstattstufe ({@value}). */
+    private static final double DAMAGE_SHARE_PER_LEVEL = .2;
+
+    /** Schrottpreis der ersten Werkstattstufe ({@value}). */
+    private static final int BASE_UPGRADE_PRICE = 30;
+
+    /** Aufpreis in Schrott je erreichter Werkstattstufe ({@value}). */
+    private static final int UPGRADE_PRICE_PER_LEVEL = 20;
+
     private final String title, description;
     private final List<Swing> combo;
     private final Swing air;
@@ -244,7 +256,7 @@ public enum Weapon {
      * @return Kosten in Datenkernen für die dauerhafte Freischaltung
      */
     public int unlockCost() {
-        return 10;
+        return UNLOCK_COST_CORES;
     }
 
     /**
@@ -252,7 +264,7 @@ public enum Weapon {
      * @return Schadensfaktor der Stufe
      */
     public static double levelMultiplier(int level) {
-        return 1 + .2 * Math.max(0, Math.min(MAX_LEVEL, level));
+        return 1 + DAMAGE_SHARE_PER_LEVEL * Math.max(0, Math.min(MAX_LEVEL, level));
     }
 
     /**
@@ -260,6 +272,6 @@ public enum Weapon {
      * @return Schrottpreis für die nächste Stufe
      */
     public static int upgradePrice(int level) {
-        return 30 + 20 * level;
+        return BASE_UPGRADE_PRICE + UPGRADE_PRICE_PER_LEVEL * level;
     }
 }
