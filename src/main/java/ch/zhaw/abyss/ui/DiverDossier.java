@@ -57,6 +57,11 @@ final class DiverDossier {
 
     private final LoadoutDraft draft;
 
+    /**
+     * Erzeugt die Personalakte der Vorbereitung.
+     *
+     * @param draft Entwurf der Vorbereitung; seine Klasse gilt als ausgewählt
+     */
     DiverDossier(LoadoutDraft draft) {
         this.draft = draft;
     }
@@ -66,6 +71,13 @@ final class DiverDossier {
         return SkillTree.DEPTH;
     }
 
+    /**
+     * Zeichnet die Personalakte der angezeigten Klasse.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param profile Profil mit Talentstand, Freischaltungen und Kernen
+     * @param shown angezeigte Klasse: die fokussierte, sonst die gewählte
+     */
     void draw(Gui g, Profile profile, DiverClass shown) {
         // Personalakte der fokussierten oder gewählten Klasse
         g.screen(
