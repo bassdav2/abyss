@@ -8,6 +8,7 @@ import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.gui.GuiColors;
 
 /**
  * Zeichnet den Titelbildschirm mit Hauptmenü, Statistikzeile und Versionsangabe.
@@ -15,6 +16,72 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
 final class TitleScreen {
+    /** Zahl der Tasten in der Hauptreihe mit gespeichertem Tauchgang: {@value}. */
+    private static final int MAIN_ROW_COUNT_WITH_RESUME = 5;
+
+    /** Zahl der Tasten in der Hauptreihe ohne gespeicherten Tauchgang: {@value}. */
+    private static final int MAIN_ROW_COUNT = 4;
+
+    /** Breite einer Taste der Hauptreihe mit Taste FORTSETZEN in Oberflächenpixeln: {@value}. */
+    private static final int MAIN_BUTTON_WIDTH_WITH_RESUME_UI_PX = 172;
+
+    /** Breite einer Taste der Hauptreihe ohne Taste FORTSETZEN in Oberflächenpixeln: {@value}. */
+    private static final int MAIN_BUTTON_WIDTH_UI_PX = 200;
+
+    /** Abstand zwischen zwei Tasten der Hauptreihe in Oberflächenpixeln: {@value}. */
+    private static final int MAIN_BUTTON_GAP_UI_PX = 10;
+
+    /** Oberkante der Hauptreihe in Oberflächenpixeln: {@value}. */
+    private static final int MAIN_ROW_Y_UI_PX = 400;
+
+    /** Höhe einer Taste der Hauptreihe in Oberflächenpixeln: {@value}. */
+    private static final int MAIN_BUTTON_HEIGHT_UI_PX = 36;
+
+    /** Platz der Taste AUSSEHEN rechts von NEUER TAUCHGANG, in Tasten gezählt: {@value}. */
+    private static final int WARDROBE_SLOT_OFFSET = 2;
+
+    /** Platz der Taste OPTIONEN rechts von NEUER TAUCHGANG, in Tasten gezählt: {@value}. */
+    private static final int SETTINGS_SLOT_OFFSET = 3;
+
+    /** Abstand der Versionsangabe vom rechten Bildrand in Oberflächenpixeln: {@value}. */
+    private static final int VERSION_RIGHT_MARGIN_UI_PX = 12;
+
+    /** Abstand der Versionsangabe vom unteren Bildrand in Oberflächenpixeln: {@value}. */
+    private static final int VERSION_BOTTOM_MARGIN_UI_PX = 16;
+
+    /** Abstand der Taste TALENTE links von der Bildmitte in Oberflächenpixeln: {@value}. */
+    private static final int CAREER_BUTTON_LEFT_OF_CENTER_UI_PX = 250;
+
+    /** Oberkante der Taste TALENTE in Oberflächenpixeln: {@value}. */
+    private static final int CAREER_BUTTON_Y_UI_PX = 448;
+
+    /** Breite der Taste TALENTE in Oberflächenpixeln: {@value}. */
+    private static final int CAREER_BUTTON_WIDTH_UI_PX = 200;
+
+    /** Höhe der Taste TALENTE in Oberflächenpixeln: {@value}. */
+    private static final int CAREER_BUTTON_HEIGHT_UI_PX = 28;
+
+    /** Oberkante der kleinen Tasten STEUERUNG und BEENDEN in Oberflächenpixeln: {@value}. */
+    private static final int SMALL_BUTTON_Y_UI_PX = 452;
+
+    /** Höhe der kleinen Tasten STEUERUNG und BEENDEN in Oberflächenpixeln: {@value}. */
+    private static final int SMALL_BUTTON_HEIGHT_UI_PX = 20;
+
+    /** Abstand der Taste STEUERUNG links von der Bildmitte in Oberflächenpixeln: {@value}. */
+    private static final int HELP_BUTTON_LEFT_OF_CENTER_UI_PX = 34;
+
+    /** Breite der Taste STEUERUNG in Oberflächenpixeln: {@value}. */
+    private static final int HELP_BUTTON_WIDTH_UI_PX = 130;
+
+    /** Abstand der Taste BEENDEN rechts von der Bildmitte in Oberflächenpixeln: {@value}. */
+    private static final int QUIT_BUTTON_RIGHT_OF_CENTER_UI_PX = 110;
+
+    /** Breite der Taste BEENDEN in Oberflächenpixeln: {@value}. */
+    private static final int QUIT_BUTTON_WIDTH_UI_PX = 120;
+
+    /** Grundlinie der Statistikzeile in Oberflächenpixeln: {@value}. */
+    private static final int STATS_LINE_Y_UI_PX = 500;
+
     private final Navigator nav;
 
     TitleScreen(Navigator nav) {
@@ -25,44 +92,96 @@ final class TitleScreen {
         var service = nav.service();
         var profile = service.profile();
         boolean saved = service.saved().isPresent();
-        int count = saved ? 5 : 4, w = saved ? 172 : 200, gap = 10;
-        int x = CX - (count * w + (count - 1) * gap) / 2, y = 400;
+        int count = saved ? MAIN_ROW_COUNT_WITH_RESUME : MAIN_ROW_COUNT;
+        int w = saved ? MAIN_BUTTON_WIDTH_WITH_RESUME_UI_PX : MAIN_BUTTON_WIDTH_UI_PX;
+        int gap = MAIN_BUTTON_GAP_UI_PX;
+        int x = CX - (count * w + (count - 1) * gap) / 2, y = MAIN_ROW_Y_UI_PX;
         g.prefer(saved ? "resume" : "new");
         if (saved) {
-            if (g.button("resume", x, y, w, 36, "FORTSETZEN", Tone.AMBER, true)) nav.resume();
+            if (g.button(
+                    "resume", x, y, w, MAIN_BUTTON_HEIGHT_UI_PX, "FORTSETZEN", Tone.AMBER, true))
+                nav.resume();
             x += w + gap;
         }
-        if (g.button("new", x, y, w, 36, "NEUER TAUCHGANG", saved ? Tone.STEEL : Tone.AMBER, true))
-            nav.loadout();
-        if (g.button("archive", x + (w + gap), y, w, 36, "FREISCHALTEN", Tone.STEEL, true))
-            nav.archive(0);
-        if (g.button("wardrobe", x + 2 * (w + gap), y, w, 36, "AUSSEHEN", Tone.STEEL, true))
-            nav.wardrobe();
-        if (g.button("settings", x + 3 * (w + gap), y, w, 36, "OPTIONEN", Tone.STEEL, true))
-            nav.settings(false);
+        if (g.button(
+                "new",
+                x,
+                y,
+                w,
+                MAIN_BUTTON_HEIGHT_UI_PX,
+                "NEUER TAUCHGANG",
+                saved ? Tone.STEEL : Tone.AMBER,
+                true)) nav.loadout();
+        if (g.button(
+                "archive",
+                x + (w + gap),
+                y,
+                w,
+                MAIN_BUTTON_HEIGHT_UI_PX,
+                "FREISCHALTEN",
+                Tone.STEEL,
+                true)) nav.archive(0);
+        if (g.button(
+                "wardrobe",
+                x + WARDROBE_SLOT_OFFSET * (w + gap),
+                y,
+                w,
+                MAIN_BUTTON_HEIGHT_UI_PX,
+                "AUSSEHEN",
+                Tone.STEEL,
+                true)) nav.wardrobe();
+        if (g.button(
+                "settings",
+                x + SETTINGS_SLOT_OFFSET * (w + gap),
+                y,
+                w,
+                MAIN_BUTTON_HEIGHT_UI_PX,
+                "OPTIONEN",
+                Tone.STEEL,
+                true)) nav.settings(false);
         secondRow(g, profile);
         statsLine(g, profile);
-        g.right(W - 12, H - 16, "V1.7", 0xFF3A4654);
+        g.right(
+                W - VERSION_RIGHT_MARGIN_UI_PX,
+                H - VERSION_BOTTOM_MARGIN_UI_PX,
+                "V1.7",
+                GuiColors.PLATE_EDGE_LIGHT);
     }
 
     private void secondRow(Gui g, Profile profile) {
         if (g.button(
                 "career",
-                CX - 250,
-                448,
-                200,
-                28,
+                CX - CAREER_BUTTON_LEFT_OF_CENTER_UI_PX,
+                CAREER_BUTTON_Y_UI_PX,
+                CAREER_BUTTON_WIDTH_UI_PX,
+                CAREER_BUTTON_HEIGHT_UI_PX,
                 "TALENTE · RANG " + profile.career().rank(),
                 Tone.VIOLET,
                 true)) nav.career();
-        if (g.button("help", CX - 34, 452, 130, 20, "STEUERUNG", Tone.QUIET, true)) nav.help(false);
-        if (g.button("quit", CX + 110, 452, 120, 20, "BEENDEN", Tone.QUIET, true)) nav.quit();
+        if (g.button(
+                "help",
+                CX - HELP_BUTTON_LEFT_OF_CENTER_UI_PX,
+                SMALL_BUTTON_Y_UI_PX,
+                HELP_BUTTON_WIDTH_UI_PX,
+                SMALL_BUTTON_HEIGHT_UI_PX,
+                "STEUERUNG",
+                Tone.QUIET,
+                true)) nav.help(false);
+        if (g.button(
+                "quit",
+                CX + QUIT_BUTTON_RIGHT_OF_CENTER_UI_PX,
+                SMALL_BUTTON_Y_UI_PX,
+                QUIT_BUTTON_WIDTH_UI_PX,
+                SMALL_BUTTON_HEIGHT_UI_PX,
+                "BEENDEN",
+                Tone.QUIET,
+                true)) nav.quit();
     }
 
     private static void statsLine(Gui g, Profile profile) {
         g.center(
                 CX,
-                500,
+                STATS_LINE_Y_UI_PX,
                 "♦ "
                         + profile.cores()
                         + "   ·   "
