@@ -18,7 +18,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior JELLY = new JellyBrain();
     static final EnemyBehavior EEL = new Behaviors.Eel();
     static final EnemyBehavior SHIELDBEARER = new Behaviors.ShieldBearer();
-    static final EnemyBehavior ENFORCER = new Behaviors.Enforcer();
+    static final EnemyBehavior ENFORCER = new EnforcerBrain();
     static final EnemyBehavior SEEKER = new Behaviors.Seeker();
     static final EnemyBehavior SMUGGLER = new Behaviors.Smuggler();
     static final EnemyBehavior MITE = new Behaviors.Mite();

@@ -39,57 +39,6 @@ final class Behaviors {
     private Behaviors() {}
 
     /**
-     * Sicherheitsautomat des Kommandodecks: hält mittleren Abstand und stösst dann mit dem
-     * Schockstab weit nach vorn. Ein Treffer verlangsamt durch Schock.
-     */
-    static final class Enforcer extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            Brain.close(e, run, 300);
-            if (e.grounded
-                    && dy(e, run) < -90
-                    && Math.abs(dx(e, run)) < 320
-                    && run.rng.nextDouble() < dt * 1.2) e.vy = -860;
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 400 && Math.abs(dy(e, run)) < 90 && e.grounded;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .65;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 420, e.y);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .34;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            e.vx = e.facing * 1100 * (e.affix == Affix.SWIFT ? 1.15 : 1);
-            if (melee(e, run, 95, 115, 14)) run.player.statuses.apply(Status.SHOCK, .8);
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .9;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.5;
-        }
-    }
-
-    /**
      * Suchlichtsonde: schwebt hoch unter der Decke, erfasst die Figur mit ihrem Scheinwerfer und
      * feuert eine schnelle Dreiersalve entlang der Ziellinie.
      */
