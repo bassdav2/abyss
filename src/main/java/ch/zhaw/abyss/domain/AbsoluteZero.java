@@ -8,6 +8,15 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
  */
 final class AbsoluteZero {
+    /** Abstand der Frostexplosionen in Sekunden ({@value}). */
+    private static final int INTERVAL_SECONDS = 3;
+
+    /** Radius der Frostexplosion vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int FROST_RADIUS = 420;
+
+    /** Schaden der Frostexplosion ({@value}). */
+    private static final int FROST_DAMAGE = 40;
+
     private final GameRun run;
 
     /**
@@ -29,13 +38,13 @@ final class AbsoluteZero {
         if (p.stacks(Item.ABSOLUTE_ZERO) > 0) {
             p.frostTime -= dt;
             if (p.frostTime <= 0) {
-                p.frostTime = 3;
-                double radius = 420 * p.stats.area();
+                p.frostTime = INTERVAL_SECONDS;
+                double radius = FROST_RADIUS * p.stats.area();
                 run.combat.explode(
                         p.x,
                         p.centerY(),
                         radius,
-                        40,
+                        FROST_DAMAGE,
                         false,
                         true,
                         Status.FREEZE,
