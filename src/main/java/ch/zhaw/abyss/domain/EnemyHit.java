@@ -10,6 +10,36 @@ import ch.zhaw.abyss.domain.Combat.Source;
  * HitReactions}, {@link EnemyDefeat}.
  */
 final class EnemyHit {
+    /** Regenerationssperre des Gegners nach einem Treffer in Sekunden ({@value}). */
+    private static final int REGEN_DELAY_SECONDS = 4;
+
+    /** Dauer des Trefferblinkens in Sekunden ({@value}). */
+    private static final double HURT_FLASH_SECONDS = .14;
+
+    /** Höhe der Trefferanzeige als Anteil der Gegnerhöhe über dem Fusspunkt ({@value}). */
+    private static final double HIT_EVENT_HEIGHT_SHARE = .6;
+
+    /** Energie je direktem Treffer während der Überlastung ({@value}). */
+    private static final int OVERDRIVE_ENERGY_PER_HIT = 2;
+
+    /** Heilung des Leviathanzahns je kritischem Treffer in Lebenspunkten ({@value}). */
+    private static final int LEVIATHAN_HEAL = 2;
+
+    /** Grundschaden des Kettenblitzes aus dem Leviathanzahn ({@value}). */
+    private static final int LEVIATHAN_CHAIN_DAMAGE = 15;
+
+    /** Sprungweite des Kettenblitzes aus dem Leviathanzahn in Welteinheiten ({@value}). */
+    private static final int LEVIATHAN_CHAIN_RANGE = 300;
+
+    /** Sperrzeit zwischen zwei Explosionen des Todesblicks in Sekunden ({@value}). */
+    private static final double DEATH_EYE_COOLDOWN_SECONDS = .08;
+
+    /** Grundradius der Explosion des Todesblicks in Welteinheiten ({@value}). */
+    private static final int DEATH_EYE_RADIUS = 70;
+
+    /** Schaden der Explosion des Todesblicks als Anteil des Treffers ({@value}). */
+    private static final double DEATH_EYE_DAMAGE_SHARE = .3;
+
     /**
      * Unveränderliche Angaben eines laufenden Treffers. Entsteht je Aufruf von {@link
      * EnemyHit#apply}, damit verschachtelte Treffer einander nicht überschreiben (V28).
@@ -97,13 +127,13 @@ final class EnemyHit {
         var e = hit.target();
         var source = hit.source();
         e.health = Math.max(0, e.health - damage);
-        e.regenDelay = 4;
-        if (source != Source.BURN) e.hurtTime = .14;
+        e.regenDelay = REGEN_DELAY_SECONDS;
+        if (source != Source.BURN) e.hurtTime = HURT_FLASH_SECONDS;
         run.emit(
                 new GameEvent(
                         crit ? GameEvent.Type.CRIT : GameEvent.Type.HIT,
                         e.x,
-                        e.y - e.height * .6,
+                        e.y - e.height * HIT_EVENT_HEIGHT_SHARE,
                         damage,
                         tier > 1 ? source.name() + "#" + tier : source.name()));
     }
@@ -125,16 +155,23 @@ final class EnemyHit {
         reactions.applyKnockback(e, hit.knockback(), hit.sourceX(), direct);
         if (direct) reactions.applyStatuses(e, hit.base());
         if (direct && s.lifesteal() > 0) p.heal(damage * s.lifesteal());
-        if (direct && p.overdriveTime > 0) p.addEnergy(2);
+        if (direct && p.overdriveTime > 0) p.addEnergy(OVERDRIVE_ENERGY_PER_HIT);
         if (crit && p.stacks(Item.LEVIATHAN_TOOTH) > 0) {
-            p.heal(2);
-            combat.chain(e, 15, 300);
+            p.heal(LEVIATHAN_HEAL);
+            combat.chain(e, LEVIATHAN_CHAIN_DAMAGE, LEVIATHAN_CHAIN_RANGE);
         }
         if (crit && p.stacks(Item.DEATH_EYE) > 0 && p.deathEyeTime <= 0) {
-            p.deathEyeTime = .08;
+            p.deathEyeTime = DEATH_EYE_COOLDOWN_SECONDS;
             // Ohne erneute Faktoren: der kritische Schaden ist schon eingerechnet, Panzer wirkt.
             combat.explode(
-                    e.x, e.centerY(), 70 * s.area(), damage * .3, false, true, null, Source.BURN);
+                    e.x,
+                    e.centerY(),
+                    DEATH_EYE_RADIUS * s.area(),
+                    damage * DEATH_EYE_DAMAGE_SHARE,
+                    false,
+                    true,
+                    null,
+                    Source.BURN);
         }
     }
 }
