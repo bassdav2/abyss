@@ -19,7 +19,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet oben links Leben, Schild, Energie, Medkits sowie Stufe und XP.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
+ * HudElement}. Nicht zustandslos: hält die nachlaufende Lebensanzeige, die sich beim Zeichnen
+ * fortschreibt.
  */
 final class VitalsPanel implements HudElement {
     /**
@@ -156,13 +158,22 @@ final class VitalsPanel implements HudElement {
     /** Deckkraft der Beschriftung XP: {@value}. */
     private static final double XP_LABEL_OPACITY_SHARE = .8;
 
+    /** Pixelschrift. */
     private final PixelFont font;
+
+    /** Nachlaufend angezeigtes Leben; negativ, solange noch nichts gezeichnet wurde. */
     private double shownHealth = -1;
 
+    /**
+     * Baut das Feld mit noch leerer Lebensanzeige.
+     *
+     * @param font Pixelschrift
+     */
     VitalsPanel(PixelFont font) {
         this.font = font;
     }
 
+    /** Zeichnet Leben, Energie, Medkits und Stufe in dieser Reihenfolge. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
@@ -172,6 +183,7 @@ final class VitalsPanel implements HudElement {
         drawLevel(f, run, p, time);
     }
 
+    /** Schreibt die nachlaufende Lebensanzeige einen Schritt fort und zeichnet die Lebensleiste. */
     private void drawHealth(Frame f, Player p) {
         // Integrität mit nachlaufender Schadensanzeige
         if (shownHealth < 0 || shownHealth < p.health()) shownHealth = p.health();
