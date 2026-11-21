@@ -110,14 +110,14 @@ final class EnemyScaling {
      * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
      */
     int hordeCap() {
-        int e = run.escalation();
+        int escalation = run.escalation();
         return (int)
                 Math.min(
                         MAX_ALIVE,
                         HORDE_CAP_BASE
                                 + HORDE_CAP_PER_DEPTH * run.globalDepth()
-                                + HORDE_CAP_PER_ESCALATION * e
-                                + HORDE_CAP_ESCALATION_CURVE * e * e
+                                + HORDE_CAP_PER_ESCALATION * escalation
+                                + HORDE_CAP_ESCALATION_CURVE * escalation * escalation
                                 + HORDE_CAP_PER_PRESSURE * run.setup.pressure());
     }
 
@@ -162,19 +162,19 @@ final class EnemyScaling {
      */
     double bossHealth() {
         // Wächter halten lange genug, damit jede Phase und Mechanik zu sehen ist.
-        int e = run.escalation();
+        int escalation = run.escalation();
         // Ganz tief wachsen perfekte Builds schneller als quadratisch: dort legen Wächter zu.
-        double deep =
+        double deepFactor =
                 1
                         + BOSS_DEEP_HEALTH_CURVE
                                 * Math.pow(
-                                        Math.max(0, e - BOSS_DEEP_ESCALATION_START),
+                                        Math.max(0, escalation - BOSS_DEEP_ESCALATION_START),
                                         BOSS_DEEP_GROWTH_EXPONENT);
         return enemyHealth()
                 * (BOSS_HEALTH_BASE_FACTOR
-                        + BOSS_HEALTH_PER_ESCALATION * e
-                        + BOSS_HEALTH_ESCALATION_CURVE * e * e)
-                * deep;
+                        + BOSS_HEALTH_PER_ESCALATION * escalation
+                        + BOSS_HEALTH_ESCALATION_CURVE * escalation * escalation)
+                * deepFactor;
     }
 
     double enemyDamage() {
