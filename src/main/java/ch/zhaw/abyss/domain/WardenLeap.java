@@ -4,6 +4,9 @@ package ch.zhaw.abyss.domain;
  * Sprung des Schottmeisters: Er springt auf die Stelle, an der die Figur beim Ausholen stand, und
  * stampft bei der Landung.
  *
+ * <p>Das waagrechte Tempo des Sprungs steht während des Angriffs in {@code homeX}; das Feld hat bei
+ * diesem Boss keine andere Bedeutung.
+ *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link WardenBrain}.
@@ -39,11 +42,13 @@ final class WardenLeap implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.6;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis am gemerkten Ziel knapp über dem Boden, so gross wie die Reichweite des Stampfers. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -54,11 +59,16 @@ final class WardenLeap implements BossAttack {
                 0);
     }
 
+    /** Längste Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Springt ab: senkrechtes Tempo setzen, vom Boden lösen und das waagrechte Tempo zum gemerkten
+     * Ziel in {@code homeX} ablegen, begrenzt auf die Obergrenze.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         enemy.vy = JUMP_VELOCITY;
@@ -70,6 +80,10 @@ final class WardenLeap implements BossAttack {
                         MAX_HORIZONTAL_SPEED);
     }
 
+    /**
+     * Hält das waagrechte Tempo des Sprungs und stampft bei der Landung ({@link WardenBrain#slam},
+     * zwei Kennungen); danach endet der Angriff.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -80,6 +94,7 @@ final class WardenLeap implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
