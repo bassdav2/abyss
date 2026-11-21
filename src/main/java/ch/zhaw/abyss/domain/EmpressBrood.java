@@ -33,16 +33,23 @@ final class EmpressBrood implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .9;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Ruft drei Prismaquallen nebeneinander um die Kaiserin, die mittlere höher als die äusseren,
+     * solange weniger Begleiter leben als die Obergrenze; sonst geschieht nichts. Verbraucht je
+     * Prismaqualle eine Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT)
@@ -54,12 +61,14 @@ final class EmpressBrood implements BossAttack {
                         enemy);
     }
 
+    /** Schwebt im Ruheverhalten der Kaiserin. */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         brain.idle(enemy, run, seconds);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
