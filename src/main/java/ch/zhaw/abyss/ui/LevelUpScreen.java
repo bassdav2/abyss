@@ -40,11 +40,22 @@ final class LevelUpScreen {
     private final Navigator nav;
     private final OfferCards cards;
 
+    /**
+     * Erzeugt den Bildschirm für den Levelaufstieg.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     LevelUpScreen(Navigator nav) {
         this.nav = nav;
         this.cards = new OfferCards(nav, this::chooseLevel);
     }
 
+    /**
+     * Zeichnet die Upgrade-Karten des Levelaufstiegs und die Statuszeile; das gezeigte Level zählt
+     * die noch offenen Aufstiege zurück.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var p = run.player();
@@ -79,6 +90,12 @@ final class LevelUpScreen {
                 Gui.MUTED);
     }
 
+    /**
+     * Nimmt eine Karte des Levelaufstiegs per Index und kehrt ins Spiel zurück, wenn kein Aufstieg
+     * mehr offen ist.
+     *
+     * @param index Index in den Angeboten des Levelaufstiegs
+     */
     void chooseLevel(int index) {
         var run = nav.run();
         var offers = run.levelOffers();
