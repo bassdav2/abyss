@@ -11,11 +11,6 @@ package ch.zhaw.abyss.domain;
  */
 final class EmpressLegacyAttack implements BossAttack {
     @Override
-    public void chosen(Enemy enemy, GameRun run) {
-        EmpressBrain.legacyChosen(enemy, run);
-    }
-
-    @Override
     public double windupSeconds(Enemy enemy) {
         return EmpressBrain.legacyWindupTime(enemy);
     }
@@ -44,11 +39,6 @@ final class EmpressLegacyAttack implements BossAttack {
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         EmpressBrain.legacyStrike(brain, enemy, run, seconds, clockBefore);
-    }
-
-    @Override
-    public void end(Enemy enemy, GameRun run) {
-        EmpressBrain.legacyStrikeEnd(enemy, run);
     }
 
     @Override
