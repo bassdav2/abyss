@@ -4,9 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Würfelt die Angebote eines Levelaufstiegs.
+ * Würfelt die Angebote eines Levelaufstiegs: Upgrades, dazu Grenzbrecher, Werkstattstufe und
+ * Ersatzangebote für einen ausgereizten Build.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Rewards}.
+ * <p>Nicht zuständig für das Führen und Einlösen der Angebote ({@link LevelUps}) und für die
+ * Bergung eines Raums ({@link Rewards}).
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Rewards}, {@link
+ * Offer}.
  */
 final class LevelOfferRoller {
     /** Angebote je Levelaufstieg ohne Zuschläge aus Laufbahn und Upgrades. */
@@ -30,12 +35,28 @@ final class LevelOfferRoller {
      */
     private static final int FILL_UP_BELOW_COUNT = 3;
 
+    /** Tauchgang, dessen Figur, Belohnungsregeln und Zufallsstrom das Würfeln nutzt. */
     private final GameRun run;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     LevelOfferRoller(GameRun run) {
         this.run = run;
     }
 
+    /**
+     * Würfelt die Angebote für den nächsten offenen Levelaufstieg der Figur.
+     *
+     * <p>Die Anzahl ist {@value #BASE_OFFER_COUNT} plus die Zuschläge aus Laufbahn und Kompass; für
+     * jede {@value #RARE_LEVEL_INTERVAL}. Stufe sind die Upgrades mindestens selten. Zieht Zufall
+     * aus dem Strom des Raums in fester Folge: Entfesselung, Upgrades, Grenzbrecher,
+     * Werkstattstufe.
+     *
+     * @return unveränderliche Liste mit mindestens einem Angebot, alle ohne Preis
+     */
     List<Offer> roll() {
         var player = run.player;
         int count = BASE_OFFER_COUNT + player.meta.choices() + player.stacks(Item.COMPASS);
@@ -51,6 +72,14 @@ final class LevelOfferRoller {
         return List.copyOf(offers);
     }
 
+    /**
+     * Legt eine mögliche Entfesselung obenauf und füllt mit gewürfelten Upgrades bis zur Anzahl
+     * auf. Zieht Zufall für die Wahl der Entfesselung und je Upgrade.
+     *
+     * @param offers Angebote im Aufbau; noch leer
+     * @param count gewünschte Anzahl der Angebote
+     * @param minimum Mindestseltenheit der Upgrades
+     */
     private void addItems(ArrayList<Offer> offers, int count, Rarity minimum) {
         // Eine mögliche Entfesselung liegt immer obenauf.
         var evolution = run.rewards.evolution();
@@ -59,6 +88,13 @@ final class LevelOfferRoller {
             offers.add(Offer.item(item, NO_PRICE));
     }
 
+    /**
+     * Ersetzt das letzte Angebot durch den Grenzbrecher, wenn er fällig ist und mindestens {@value
+     * #LIMIT_BREAK_MIN_OFFER_COUNT} Angebote gezogen sind. Die Prüfung der Fälligkeit kann einen
+     * Zufallszug verbrauchen und läuft auch bei weniger Angeboten.
+     *
+     * @param offers Angebote im Aufbau
+     */
     private void swapInLimitBreak(ArrayList<Offer> offers) {
         if (run.rewards.limitBreakDue() && offers.size() >= LIMIT_BREAK_MIN_OFFER_COUNT) {
             offers.removeLast();
@@ -66,8 +102,16 @@ final class LevelOfferRoller {
         }
     }
 
+    /**
+     * Mischt mit der Chance 1 zu {@value #WEAPON_UPGRADE_ROLL_BOUND} die Werkstattstufe bei; ist
+     * die Anzahl schon erreicht, ersetzt sie das letzte Angebot.
+     *
+     * @param offers Angebote im Aufbau
+     * @param count gewünschte Anzahl der Angebote
+     */
     private void addWeaponUpgrade(ArrayList<Offer> offers, int count) {
         var player = run.player;
+        // Bitgenau (V1): Der Zug folgt nur, wenn die Waffe noch nicht auf der höchsten Stufe ist.
         if (player.weaponLevel < Weapon.MAX_LEVEL
                 && run.rng.nextInt(WEAPON_UPGRADE_ROLL_BOUND) == 0) {
             if (offers.size() >= count) offers.removeLast();
@@ -75,6 +119,14 @@ final class LevelOfferRoller {
         }
     }
 
+    /**
+     * Ergänzt Ersatzangebote ohne Zufall, in fester Folge: Grenzbrecher (wenn noch keiner dabei und
+     * seine Grenze nicht erreicht ist), dann Überladungskern, je nur unter {@value
+     * #FILL_UP_BELOW_COUNT} Angeboten; bleibt die Liste leer, eine Heilung.
+     *
+     * @param offers Angebote im Aufbau
+     * @param count gewünschte Anzahl der Angebote
+     */
     private void fillUp(ArrayList<Offer> offers, int count) {
         var player = run.player;
         // Ist der Build ausgereizt, bleiben Grenzbrecher und der unbegrenzte Überladungskern.
