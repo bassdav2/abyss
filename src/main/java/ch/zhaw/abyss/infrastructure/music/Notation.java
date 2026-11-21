@@ -139,32 +139,14 @@ final class Notation {
         return notes;
     }
 
-    /**
-     * Bassfigur: {@code x} Grundton, {@code o} Oktave, {@code 5} Quinte, {@code 3} Terz, {@code 7}
-     * Septime; Grossbuchstaben sind Akzente.
-     */
+    /** Leitet weiter an {@link BassFigure}. */
     static double[] bassStep(String token, Chord chord, int base) {
-        int root = bassNote(chord, base);
-        int[] iv = chord.intervals();
-        int value =
-                switch (token.toLowerCase()) {
-                    case "x" -> root;
-                    case "o" -> root + 12;
-                    case "5" -> root + (iv.length > 2 ? iv[2] : 7);
-                    case "3" -> root + (iv.length > 1 ? iv[1] : 4);
-                    case "7" -> root + (iv.length > 3 ? iv[3] : 10);
-                    default -> throw new IllegalArgumentException("Unbekannter Basston: " + token);
-                };
-        return new double[] {value};
+        return new BassFigure(base).pitches(token, chord);
     }
 
-    /** Arpeggio: Ziffern zählen die Akkordtöne ab {@code center} aufwärts. */
+    /** Leitet weiter an {@link Arpeggio}. */
     static double[] arpStep(String token, Chord chord, int center) {
-        int index = Integer.parseInt(token);
-        int count = 0;
-        for (int p = center; p < center + 48; p++)
-            if (chord.contains(Math.floorMod(p, 12)) && count++ == index) return new double[] {p};
-        return new double[] {center};
+        return new Arpeggio(center).pitches(token, chord);
     }
 
     /** Leitet weiter an {@link NoteLists#repeat(List, double, double)}. */
