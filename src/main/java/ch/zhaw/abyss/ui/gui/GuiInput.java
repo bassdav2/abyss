@@ -7,7 +7,13 @@ package ch.zhaw.abyss.ui.gui;
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui}.
  */
 final class GuiInput {
-    private int mouseX = -100, mouseY = -100;
+    /**
+     * Startlage der Maus links oberhalb des Bildes, bis die erste Bewegung eintrifft, in
+     * Oberflächenpixeln: {@value}.
+     */
+    private static final int MOUSE_OUTSIDE_UI_PX = -100;
+
+    private int mouseX = MOUSE_OUTSIDE_UI_PX, mouseY = MOUSE_OUTSIDE_UI_PX;
     private boolean mouseMovedPending, mouseDown, clickPending, confirmPending, backspacePending;
     private Gui.Nav navPending;
     private final StringBuilder typedPending = new StringBuilder();
