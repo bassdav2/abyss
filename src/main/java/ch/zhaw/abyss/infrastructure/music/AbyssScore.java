@@ -26,13 +26,28 @@ final class AbyssScore {
     /** Abgrund (Eskalation): Drum and Bass, Reese, das Motiv verzerrt über tausend Gegnern. */
     static Song build() {
         var s = new Song(SongIds.ABYSS, "Abgrund", 174, 32);
+        room(s);
+        s.harmony(
+                "Dm Dm Bb Bb Gm Gm A A " + THEME_CHORDS + " Dm Dm Bb Bb Gm Gm A A " + THEME_CHORDS);
+        alwaysPlaying(s);
+        fromClearedRoom(s);
+        fromCombat(s);
+        fromHeavyCombat(s);
+        atFullForce(s);
+        return s;
+    }
+
+    /** Setzt Pegel, Hall und Echo des Stücks. */
+    private static void room(Song s) {
         s.gain = .64;
         s.reverbSize = 1.5;
         s.reverbSeconds = 3.6;
         s.reverbBrightness = .35;
         s.delayFeedback = .4;
-        s.harmony(
-                "Dm Dm Bb Bb Gm Gm A A " + THEME_CHORDS + " Dm Dm Bb Bb Gm Gm A A " + THEME_CHORDS);
+    }
+
+    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    private static void alwaysPlaying(Song s) {
         s.synth("pad", Instruments.darkPad()).add(s.pad(57)).gain(.117).sends(0, .45);
         s.synth("drone", Instruments.reese()).add(s.roots(38)).gain(.16);
         s.synth("sub", Instruments.sub()).add(s.roots(26)).gain(.094).duck(.4);
@@ -40,6 +55,10 @@ final class AbyssScore {
                 .add(s.loop(4, s.melody(1, "d6:4 .:12 | .:16 | a5:4 .:12 | .:16")))
                 .gain(.1)
                 .sends(.5, .6);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    private static void fromClearedRoom(Song s) {
         s.synth("reese", Instruments.reese())
                 .add(s.bass(38, "x - - - - - x - - - x - - - - -"))
                 .layer(Layers.CLEARED_ROOM)
@@ -49,6 +68,10 @@ final class AbyssScore {
                 .add(s.hits("x . x x x . x . x . x x x . x ."))
                 .layer(Layers.CLEARED_ROOM)
                 .gain(.56);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    private static void fromCombat(Song s) {
         s.drum("kick", KICK).add(s.hits(BREAK)).layer(Layers.COMBAT).gain(.468).sidechain();
         s.drum("snare", SNARE)
                 .add(s.hits(". . . . X . . o . o . . X . . . | . . . . X . . o . o . . X . . o"))
@@ -60,6 +83,10 @@ final class AbyssScore {
                 .layer(Layers.COMBAT)
                 .gain(.12)
                 .pan(.3);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    private static void fromHeavyCombat(Song s) {
         s.synth("theme", Instruments.lead())
                 .add(s.melody(9, THEME))
                 .add(s.melody(25, THEME))
@@ -80,6 +107,10 @@ final class AbyssScore {
                 .gain(.1)
                 .duck(.4)
                 .sends(.2, .15);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#FULL_FORCE} an. */
+    private static void atFullForce(Song s) {
         s.synth("choir", Instruments.choir())
                 .add(s.pad(62))
                 .layer(Layers.FULL_FORCE)
@@ -93,6 +124,5 @@ final class AbyssScore {
                 .gain(.35)
                 .sends(0, .3);
         s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(Layers.FULL_FORCE).gain(.272);
-        return s;
     }
 }
