@@ -154,6 +154,12 @@ final class DiverLockers {
     private final Navigator nav;
     private final LoadoutDraft draft;
 
+    /**
+     * Erzeugt die Spinde der Vorbereitung.
+     *
+     * @param nav Zugang zur Grafikbank und zu Meldungen
+     * @param draft Entwurf der Vorbereitung, in den die gewählte Klasse geschrieben wird
+     */
     DiverLockers(Navigator nav, LoadoutDraft draft) {
         this.nav = nav;
         this.draft = draft;
@@ -166,6 +172,16 @@ final class DiverLockers {
         return (space > 0 ? title.substring(space + 1) : title).toUpperCase();
     }
 
+    /**
+     * Zeichnet je Taucherklasse einen Spind. Beim Auslösen wird eine freigeschaltete Klasse gewählt
+     * und eine gesperrte gekauft; eine Meldung sagt, ob der Kauf gelang.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param service Spieldienst für den Kauf
+     * @param profile Profil mit Freischaltungen und Aussehen der Figuren
+     * @param f Bildpuffer des laufenden Bildes
+     * @return die fokussierte Klasse, sonst die Klasse des Entwurfs zu Beginn des Bildes
+     */
     DiverClass draw(Gui g, GameService service, Profile profile, Frame f) {
         // Spinde mit den Klassen
         var divers = DiverClass.values();
@@ -199,6 +215,10 @@ final class DiverLockers {
         return shown;
     }
 
+    /**
+     * Wählt das Bild der Ruheanimation der Figur; nur im gewählten Spind läuft sie mit der
+     * Spielzeit, sonst steht das erste Bild.
+     */
     private Sprite idleSprite(Gui g, Profile profile, DiverClass diver, boolean selected) {
         return nav.bank()
                 .diver(profile.cosmetics(), diver.weapon(), diver)
@@ -227,6 +247,10 @@ final class DiverLockers {
         }
     }
 
+    /**
+     * Zeichnet Rückwand, Gitterlinien und Lampe eines Spinds, im gewählten Spind dazu den
+     * Lichtschein.
+     */
     private static void lockerBack(Frame f, int x, int y, boolean selected) {
         f.fill(
                 x + BACK_WALL_INSET_X_UI_PX,
