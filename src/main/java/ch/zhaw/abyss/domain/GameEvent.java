@@ -14,6 +14,9 @@ package ch.zhaw.abyss.domain;
  */
 public record GameEvent(
         Type type, double x, double y, double amount, String text, double x2, double y2) {
+    /** Betrag eines Ereignisses, dessen Art keinen Zahlwert trägt. */
+    static final int NO_AMOUNT = 0;
+
     /** Ereignisarten. */
     public enum Type {
         SWING,
@@ -98,7 +101,7 @@ public record GameEvent(
      * @return Ereignis ohne Zahlwert und Text
      */
     public static GameEvent at(Type type, double x, double y) {
-        return new GameEvent(type, x, y, 0, "");
+        return new GameEvent(type, x, y, NO_AMOUNT, "");
     }
 
     /**
@@ -112,6 +115,6 @@ public record GameEvent(
      * @return Ereignis mit beiden Punkten; {@code x/y} ist das Ziel
      */
     public static GameEvent link(Type type, double fromX, double fromY, double toX, double toY) {
-        return new GameEvent(type, toX, toY, 0, "", fromX, fromY);
+        return new GameEvent(type, toX, toY, NO_AMOUNT, "", fromX, fromY);
     }
 }
