@@ -23,19 +23,44 @@ final class WaveSequence {
      */
     private static final int ANNOUNCED_WAVE_NUMBER_OFFSET = 2;
 
+    /** Tauchgang, dessen Phase, Raum, Figur und Gegnerliste den Ablauf bestimmen. */
     private final GameRun run;
+
+    /** Nummer der laufenden Welle im Raumplan ab 0. */
     private int wave;
+
+    /**
+     * Sekunden bis zur angesagten nächsten Welle; {@value #NOT_ANNOUNCED}, solange keine angesagt
+     * ist.
+     */
     private double waveDelay = NOT_ANNOUNCED;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     WaveSequence(GameRun run) {
         this.run = run;
     }
 
+    /** Stellt für den neu betretenen Raum auf die erste Welle ohne Ansage zurück. */
     void enterRoom() {
         wave = 0;
         waveDelay = NOT_ANNOUNCED;
     }
 
+    /**
+     * Führt die Wellenfolge eines laufenden Raums einen Schritt weiter.
+     *
+     * <p>Läuft der Tauchgang nicht oder ist die Figur besiegt, geschieht nichts. Im Hüllenbruch
+     * übernimmt {@link HullBreach}. Sonst wartet die Folge, bis kein Schwarm mehr aussteht und kein
+     * Gegner mehr lebt. Dann sagt sie die nächste Welle mit {@link GameEvent.Type#REINFORCEMENTS}
+     * an, zählt in den folgenden Schritten die Wartezeit herunter und lässt die Welle erscheinen;
+     * nach der letzten Welle sichert sie den Raum.
+     *
+     * @param seconds Schrittweite in Sekunden
+     */
     void update(double seconds) {
         if (run.phase() != GameRun.Phase.RUNNING || !run.player.alive()) return;
         if (run.room().condition() == RoomCondition.BREACH) {
@@ -64,16 +89,26 @@ final class WaveSequence {
         } else run.clearRoom();
     }
 
+    /**
+     * Lässt die laufende Welle erscheinen und reiht danach ihre Schwärme ein, falls der Raumplan
+     * für diese Welle welche nennt. Verbraucht Kennungen im {@link EnemySpawner}.
+     */
     void spawnCurrentWave() {
         run.spawner.spawnWave(wave);
         if (wave < run.room().hordes().size()) run.hordes.queue(run.room().hordes().get(wave));
     }
 
+    /**
+     * Schaltet zur nächsten Welle des Raumplans und beginnt nach der letzten wieder bei der ersten;
+     * so lässt der Hüllenbruch die Wellen im Kreis nachströmen.
+     */
     void advanceWrapping() {
         wave = (wave + 1) % run.room().waveCount();
     }
 
     /**
+     * Liefert die Nummer der laufenden Welle.
+     *
      * @return aktuelle Welle ab 0
      */
     int wave() {
@@ -81,7 +116,10 @@ final class WaveSequence {
     }
 
     /**
-     * @return verbleibende Zeit bis zur nächsten Welle oder -1
+     * Liefert die Wartezeit bis zur angesagten Welle.
+     *
+     * @return verbleibende Sekunden bis zur nächsten Welle oder {@value #NOT_ANNOUNCED}, solange
+     *     keine angesagt ist
      */
     double waveDelay() {
         return waveDelay;
