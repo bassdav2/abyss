@@ -126,78 +126,21 @@ public final class IconArt {
     private static Sprite paintMisc(String name) {
         var p = SPEC.canvas();
         switch (name) {
-            case "scrap" -> {
-                IconMotifs.gear(p, 8, 8, 5, IconMotifs.r(Pal.RUST_4));
-                p.ellipse(8, 8, 1.5, 1.5, Pal.INK);
-            }
-            case "core" -> {
-                p.poly(new double[] {8, 13, 8, 3}, new double[] {2, 8, 14, 8}, Pal.TEAL_3);
-                p.poly(new double[] {8, 11, 8, 5}, new double[] {4, 8, 12, 8}, Pal.TEAL_5);
-                p.light(8, 7, Pal.WHITE);
-            }
-            case "kit" -> {
-                p.box(3, 4, 10, 9, IconMotifs.r(Pal.RED_2));
-                p.rect(6, 2, 4, 2, Pal.STEEL_4);
-                p.rect(7, 6, 2, 5, Pal.BONE);
-                p.rect(5, 7, 6, 2, Pal.BONE);
-            }
-            case "heart" -> IconMotifs.heart(p, Pal.RED_3, Pal.RED_5);
-            case "energy" -> IconMotifs.bolt(p, 8, 2, Pal.TEAL_5);
-            case "dash" -> {
-                for (int i = 0; i < 3; i++)
-                    p.thick(2 + i * 2, 5 + i * 3, 10 + i, 5 + i * 3, 1.5, Pal.STEEL_6);
-                p.poly(new double[] {10, 15, 10}, new double[] {3, 8, 13}, Pal.TEAL_4);
-            }
-            case "lock" -> {
-                p.box(3, 7, 10, 8, IconMotifs.r(Pal.STEEL_4));
-                p.thick(5, 7, 5, 3, 2, Pal.STEEL_5);
-                p.thick(11, 7, 11, 3, 2, Pal.STEEL_5);
-                p.thick(5, 3, 11, 3, 2, Pal.STEEL_5);
-                p.rect(7, 10, 2, 3, Pal.INK);
-            }
-            case "skull" -> {
-                p.sphere(8, 7, 5.5, 5, IconMotifs.r(Pal.BONE));
-                p.rect(5, 11, 6, 3, Pal.PAPER);
-                p.rect(5, 6, 2, 2, Pal.INK);
-                p.rect(9, 6, 2, 2, Pal.INK);
-            }
-            case "chest", "combat" -> {
-                p.box(2, 6, 12, 8, IconMotifs.r(Pal.RUST_3));
-                p.box(2, 3, 12, 4, IconMotifs.r(Pal.RUST_4));
-                p.rect(7, 6, 2, 3, Pal.RUST_6);
-            }
-            case "elite" -> {
-                p.poly(
-                        new double[] {2, 5, 8, 11, 14, 12, 4},
-                        new double[] {5, 9, 3, 9, 5, 13, 13},
-                        Pal.RUST_5);
-                p.light(8, 5, Pal.RED_4);
-            }
-            case "boss" -> {
-                p.sphere(8, 8, 6, 6, IconMotifs.r(Pal.RED_2));
-                p.light(6, 7, Pal.RUST_7);
-                p.light(10, 7, Pal.RUST_7);
-                p.rect(5, 11, 6, 1, Pal.INK);
-            }
-            case "shop" -> {
-                IconMotifs.gear(p, 8, 8, 5, IconMotifs.r(Pal.RUST_5));
-                p.rect(7, 4, 2, 8, Pal.INK);
-            }
-            case "shrine" -> {
-                p.rect(7, 2, 2, 12, Pal.VIOLET_3);
-                p.rect(4, 5, 8, 2, Pal.VIOLET_3);
-                p.light(8, 5, Pal.VIOLET_5);
-            }
-            case "workshop" -> {
-                p.thick(3, 13, 11, 5, 2, Pal.STEEL_5);
-                p.rect(9, 2, 5, 3, Pal.STEEL_6);
-                p.thick(3, 4, 12, 13, 2, Pal.RUST_4);
-            }
-            case "cache" -> {
-                p.box(3, 4, 10, 10, IconMotifs.r(Pal.GREEN_2));
-                p.rect(7, 6, 2, 6, Pal.BONE);
-                p.rect(5, 8, 6, 2, Pal.BONE);
-            }
+            case "scrap" -> Symbol.scrap(p);
+            case "core" -> Symbol.core(p);
+            case "kit" -> Symbol.kit(p);
+            case "heart" -> Symbol.heart(p);
+            case "energy" -> Symbol.energy(p);
+            case "dash" -> Symbol.dash(p);
+            case "lock" -> Symbol.lock(p);
+            case "skull" -> Symbol.skull(p);
+            case "chest", "combat" -> Symbol.chest(p);
+            case "elite" -> Symbol.elite(p);
+            case "boss" -> Symbol.boss(p);
+            case "shop" -> Symbol.shop(p);
+            case "shrine" -> Symbol.shrine(p);
+            case "workshop" -> Symbol.workshop(p);
+            case "cache" -> Symbol.cache(p);
             default -> p.rect(4, 4, 8, 8, Pal.STEEL_4);
         }
         return SPEC.finish(p);
