@@ -4,8 +4,7 @@ package ch.zhaw.abyss.domain;
  * Katalog der Verhaltensstrategien aller Gegnerarten: je Art genau ein geteiltes Exemplar.
  *
  * <p>Zustandslos. Die Exemplare entstehen einmal, in der Reihenfolge der Deklaration; diese
- * Reihenfolge bleibt. Das Verhalten des Schildträgers und der zehn Schwarm- und Brutarten liegt
- * vorläufig noch als geschachtelte Klasse in {@link Behaviors}.
+ * Reihenfolge bleibt.
  *
  * <p>Muster: Simple Factory (Fabrik), Mitspieler {@link EnemyBehavior}, {@link EnemyKind}.
  */
