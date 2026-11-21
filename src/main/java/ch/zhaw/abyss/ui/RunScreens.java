@@ -10,13 +10,10 @@ import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.domain.Synergy;
-import ch.zhaw.abyss.domain.Weapon;
-import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
-import ch.zhaw.abyss.ui.pixel.Sprite;
 
 import java.util.List;
 
@@ -35,6 +32,7 @@ final class RunScreens {
     private final InventoryScreen inventoryScreen;
     private final ShrineScreen shrineScreen;
     private final RouteScreen routeScreen;
+    private final OfferPresentation presentation;
 
     RunScreens(Navigator nav) {
         this.nav = nav;
@@ -44,6 +42,7 @@ final class RunScreens {
         this.inventoryScreen = new InventoryScreen(nav);
         this.shrineScreen = new ShrineScreen(nav);
         this.routeScreen = new RouteScreen(nav);
+        this.presentation = new OfferPresentation(nav);
     }
 
     /**
@@ -234,8 +233,8 @@ final class RunScreens {
 
     private void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().player();
-        boolean enabled = possible(offer);
-        int accent = accent(offer);
+        boolean enabled = presentation.possible(offer);
+        int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
         if (g.card(id, x, y, w, h, accent, enabled)) {
             if (levelMode) chooseLevel(index);
@@ -263,13 +262,13 @@ final class RunScreens {
                 }
                 f.fill(px, py, 2, 2, Pal.prism(i / 160.0 - g.time() * .6));
             }
-        g.text(x + 10, y + 4, tag(offer), Pal.mix(accent, Pal.WHITE, .2));
+        g.text(x + 10, y + 4, presentation.tag(offer), Pal.mix(accent, Pal.WHITE, .2));
         // Symbolschacht
         int cx = x + w / 2;
         f.fill(cx - 40, y + 28, 80, 80, 0xFF03080C);
         f.rect(cx - 40, y + 28, 80, 80, Frame.alpha(accent, .5));
         if (focused) f.addRect(cx - 39, y + 29, 78, 78, accent, .08 + .04 * Math.sin(g.time() * 6));
-        g.icon(icon(offer), cx - 32, y + 36, 4);
+        g.icon(presentation.icon(offer), cx - 32, y + 36, 4);
         int ty = y + 122;
         ty += g.wrap(x + 12, ty, w - 24, offer.title().toUpperCase(), Gui.TEXT, 2, 2) + 8;
         String effect = offer.effect().replace('\n', ' ');
@@ -320,12 +319,12 @@ final class RunScreens {
     private void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().player();
         boolean affordable = p.salvage() >= offer.price();
-        boolean enabled = possible(offer) && affordable;
-        int accent = accent(offer);
+        boolean enabled = presentation.possible(offer) && affordable;
+        int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
         if (g.card(id, x, y, w, h, accent, enabled)) choose(index);
-        g.text(x + 8, y + 4, tag(offer), Pal.mix(accent, Pal.WHITE, .2));
-        g.icon(icon(offer), x + 10, y + 26, 3);
+        g.text(x + 8, y + 4, presentation.tag(offer), Pal.mix(accent, Pal.WHITE, .2));
+        g.icon(presentation.icon(offer), x + 10, y + 26, 3);
         g.wrap(x + 66, y + 28, w - 76, offer.title().toUpperCase(), Gui.TEXT, 3);
         g.wrap(x + 10, y + 80, w - 20, offer.effect().replace('\n', ' '), Pal.RUST_6, 4);
         if (offer.type() == Offer.Type.ITEM) {
@@ -339,61 +338,13 @@ final class RunScreens {
         }
         String price = offer.price() > 0 ? offer.price() + " SCHROTT" : "GRATIS";
         g.text(x + 10, y + h - 22, "[" + (index + 1) + "]", Gui.DIM);
-        String label = possible(offer) ? price : "VOLL";
+        String label = presentation.possible(offer) ? price : "VOLL";
         g.big(
                 x + w - 10 - g.font().width(label, 2),
                 y + h - 26,
                 label,
-                !possible(offer) ? Gui.DIM : affordable ? Pal.RUST_6 : Pal.RED_4,
+                !presentation.possible(offer) ? Gui.DIM : affordable ? Pal.RUST_6 : Pal.RED_4,
                 2);
-    }
-
-    private boolean possible(Offer offer) {
-        var p = nav.run().player();
-        return switch (offer.type()) {
-            case ITEM -> p.stacks(offer.item()) < p.maxStacks(offer.item());
-            case REPAIR_KIT -> p.repairKits() < p.stats().maxRepairKits();
-            case HEAL -> p.health() < p.maxHealth();
-            case WEAPON_UPGRADE -> p.weaponLevel() < Weapon.MAX_LEVEL;
-            default -> true;
-        };
-    }
-
-    private static int accent(Offer offer) {
-        return switch (offer.type()) {
-            case ITEM -> MenuScreens.rarityColor(offer.item().rarity());
-            case WEAPON, WEAPON_UPGRADE -> Pal.RUST_5;
-            default -> Pal.GREEN_4;
-        };
-    }
-
-    private String tag(Offer offer) {
-        var p = nav.run().player();
-        return switch (offer.type()) {
-            case ITEM ->
-                    offer.item().evolution()
-                            ? "EVOLUTION"
-                            : offer.item().rarity().title().toUpperCase()
-                                    + " "
-                                    + (p.stacks(offer.item()) + 1)
-                                    + "/"
-                                    + p.maxStacks(offer.item());
-            case WEAPON -> "WAFFE";
-            case WEAPON_UPGRADE -> "STUFE " + (p.weaponLevel() + 1) + "/" + Weapon.MAX_LEVEL;
-            default -> "VORRAT";
-        };
-    }
-
-    private Sprite icon(Offer offer) {
-        var p = nav.run().player();
-        return switch (offer.type()) {
-            case ITEM -> IconArt.item(offer.item());
-            case WEAPON -> IconArt.weapon(offer.weapon());
-            case REPAIR_KIT -> IconArt.misc("kit");
-            case HEAL -> IconArt.misc("heart");
-            case WEAPON_UPGRADE -> IconArt.weapon(p.weapon());
-            case SUPPLIES -> IconArt.misc("cache");
-        };
     }
 
     /**
