@@ -38,11 +38,13 @@ final class CaptainCharge implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.8;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenlinie vom Lotsen bis kurz vor die Wand, auf die er blickt. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
@@ -54,11 +56,18 @@ final class CaptainCharge implements BossAttack {
                 enemy.y);
     }
 
+    /** Längste Dauer des Ansturms in Sekunden; meist beendet {@link #strike} ihn früher. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Stürmt jeden Schritt mit festem Tempo in Blickrichtung und rammt die Figur höchstens einmal
+     * je Angriff ({@link Strikes#melee}; der Treffer kann dort den Zufallsstrom ziehen). Beendet
+     * den Angriff vorzeitig, sobald der Lotse an der Wand steht oder weit genug hinter dem beim
+     * Ausholen gemerkten Ziel ist. {@code clockBefore} bleibt ungenutzt.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -69,6 +78,7 @@ final class CaptainCharge implements BossAttack {
             enemy.stateTime = 0;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
