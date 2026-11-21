@@ -28,21 +28,8 @@ final class ForegroundPainter {
             int x = (int) Math.round(f.x() - camX * parallax);
             if (x < -40 || x > WIDTH_PX + 40) continue;
             switch (f.kind()) {
-                case 0 -> {
-                    int span = 40 + f.size();
-                    for (int i = 0; i <= span; i++) {
-                        double t = i / (double) span;
-                        int y = (int) Math.round(4 + 4 * f.size() * t * (1 - t)) + camY;
-                        frame.fill(x + i, y, 1, 3, dark);
-                        frame.pixel(x + i, y, rim);
-                    }
-                }
-                case 1 -> {
-                    frame.fill(x, 0, 6, HEIGHT_PX, Frame.alpha(dark, .88));
-                    frame.fill(x + 1, 0, 1, HEIGHT_PX, rim);
-                    for (int y = 20; y < HEIGHT_PX; y += 60)
-                        frame.fill(x - 2, y + camY, 10, 3, dark);
-                }
+                case 0 -> drawGirder(f, x, camY, dark, rim);
+                case 1 -> drawPillar(x, camY, dark, rim);
                 case 2 -> {
                     for (int i = 0; i < 60; i++)
                         frame.fill(x + i, HEIGHT_PX - 20 - i / 2 + camY, 3, 3, dark);
@@ -60,5 +47,21 @@ final class ForegroundPainter {
                 }
             }
         }
+    }
+
+    private void drawGirder(RoomArt.Foreground f, int x, int camY, int dark, int rim) {
+        int span = 40 + f.size();
+        for (int i = 0; i <= span; i++) {
+            double t = i / (double) span;
+            int y = (int) Math.round(4 + 4 * f.size() * t * (1 - t)) + camY;
+            frame.fill(x + i, y, 1, 3, dark);
+            frame.pixel(x + i, y, rim);
+        }
+    }
+
+    private void drawPillar(int x, int camY, int dark, int rim) {
+        frame.fill(x, 0, 6, HEIGHT_PX, Frame.alpha(dark, .88));
+        frame.fill(x + 1, 0, 1, HEIGHT_PX, rim);
+        for (int y = 20; y < HEIGHT_PX; y += 60) frame.fill(x - 2, y + camY, 10, 3, dark);
     }
 }
