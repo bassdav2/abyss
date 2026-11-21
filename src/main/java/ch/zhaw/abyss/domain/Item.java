@@ -383,7 +383,7 @@ public enum Item {
     private final boolean startsUnlocked;
 
     Item(String title, String effect, String description, Rarity rarity) {
-        this(title, effect, description, rarity, defaultStacks(rarity), true);
+        this(title, effect, description, rarity, rarity.defaultMaxStacks(), true);
     }
 
     Item(String title, String effect, String description, Rarity rarity, int maxStacks) {
@@ -403,15 +403,6 @@ public enum Item {
         this.rarity = rarity;
         this.maxStacks = maxStacks;
         this.startsUnlocked = startsUnlocked;
-    }
-
-    private static int defaultStacks(Rarity rarity) {
-        return switch (rarity) {
-            case COMMON -> 8;
-            case RARE -> 5;
-            case LEGENDARY -> 2;
-            case CURSED, MYTHIC -> 1;
-        };
     }
 
     /**
@@ -467,12 +458,7 @@ public enum Item {
      * @return Kosten in Datenkernen für die dauerhafte Freischaltung
      */
     public int unlockCost() {
-        return switch (rarity) {
-            case COMMON -> 4;
-            case RARE -> 7;
-            case LEGENDARY -> 12;
-            case CURSED, MYTHIC -> 0;
-        };
+        return rarity.unlockCost();
     }
 
     /**
