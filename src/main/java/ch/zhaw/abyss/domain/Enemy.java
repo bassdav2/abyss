@@ -4,13 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Ein Gegner mit Art, Elite-Eigenschaft und expliziter Zustandsmaschine. Das Verhalten ist eine
- * zustandslose Strategie ({@link EnemyBehavior}); sämtlicher veränderlicher Zustand liegt hier.
+ * Ein Gegner mit Art, Elite-Eigenschaft und Kampfzustand. Die Klasse hält den gesamten
+ * veränderlichen Zustand eines Gegners und legt in überschreibbaren Methoden fest, wie er auf
+ * Treffer, Rückstoss, Betäubung und Raumtechnik reagiert. Bosse spezialisieren diese Reaktionen in
+ * {@link Boss} (Polymorphismus statt Typabfragen wie {@code kind.boss()}).
  *
- * <p>Wie ein Gegner auf Treffer, Rückstoss, Betäubung und Raumtechnik reagiert, legen
- * überschreibbare Methoden fest. Wächter spezialisieren sie in {@link Boss} (Polymorphismus statt
- * Typabfragen wie {@code kind.boss()}). Erzeugt werden Gegner über die statische Fabrik (Simple
- * Factory) {@link #create}.
+ * <p>Nicht zuständig für das Verhalten je Schritt (zustandslose Strategie {@link EnemyBehavior},
+ * die auf den Arbeitsfeldern hier rechnet), für die Erzeugung ({@link EnemyFactory}) und für die
+ * Schadensrechnung ({@link Combat}).
+ *
+ * <p>Die Felder sind paketintern, weil die Verhalten, {@link Combat} und {@link GameRun} sie direkt
+ * lesen und schreiben. Einige Arbeitsfelder bedeuten je Art etwas anderes; die Bedeutungen stehen
+ * am Feld.
+ *
+ * <p>Muster: Strategie (Kontext), Mitspieler {@link EnemyBehavior}; Information Expert für die
+ * Reaktionen eines Gegners.
  */
 public class Enemy extends Actor {
     /** Lebensfaktor eines Elitegegners ({@value}; 1 = unverändert). */
@@ -34,30 +42,113 @@ public class Enemy extends Actor {
     /** Zuschlag auf den Splitterwert eines Elitegegners ({@value}). */
     private static final int ELITE_SHARD_BONUS = 8;
 
-    /** Zustände der Kampf-Zustandsmaschine. */
+    /** Kampfzustände eines Gegners; welcher Haken des Verhaltens läuft, hängt am Kampfzustand. */
     public enum State {
+        /** Auftritt: Der Gegner erscheint und handelt noch nicht. */
         SPAWNING,
+        /** Annähern: Der Gegner bewegt sich und prüft, ob er angreifen kann. */
         APPROACH,
+        /** Ausholen: Die Vorwarnung ist sichtbar, der Angriff folgt nach Ablauf. */
         WINDUP,
+        /** Angriff: Der Angriff läuft. */
         STRIKE,
+        /** Erholung nach einem Angriff oder mit freigelegtem Kern. */
         RECOVER,
+        /** Betäubt: Der Gegner handelt nicht. */
         STUNNED,
+        /** Versteckt: nicht angreifbar und weder durch Rückstoss noch durch Schieben bewegt. */
         HIDDEN
     }
 
+    /** Gegnerart mit den Grundwerten. */
     final EnemyKind kind;
+
+    /** Elite-Eigenschaft, {@link Affix#NONE} für gewöhnliche Gegner. */
     final Affix affix;
+
+    /** Verhalten der Art: ein zustandsloses Exemplar, das alle Gegner der Art teilen. */
     final EnemyBehavior behavior;
+
+    /** Kampfzustand; ihn setzen das Verhalten, das Kampfsystem und die Raumtechnik. */
     State state = State.SPAWNING;
-    double stateTime, actionCooldown, targetX, targetY;
-    int pattern, attacks, phase, burst;
-    boolean strikeHit, enraged, fired, escaped;
-    double knockVx, eliteShield, regenDelay;
+
+    /**
+     * Restdauer des Kampfzustands in Sekunden. Kampfzustände ohne Dauer lassen den letzten Wert
+     * stehen; versteckt zählt der Tiefseeaal damit unter null weiter.
+     */
+    double stateTime;
+
+    /** Abklingzeit in Sekunden bis zum nächsten Angriff; ab 0 darf der Gegner wieder ausholen. */
+    double actionCooldown;
+
+    /** Zielpunkt des laufenden Angriffs in Welteinheiten, beim Ausholen gemerkt. */
+    double targetX, targetY;
+
+    /** Code des gewählten Angriffsmusters; die Codes legt das jeweilige Verhalten fest. */
+    int pattern;
+
+    /** Zahl der abgeschlossenen Angriffe; Bosse wählen damit den Platz in ihrer Musterfolge. */
+    int attacks;
+
+    /** Bossphase 0 bis 2; steigt, wenn das Leben unter zwei Drittel und ein Drittel fällt. */
+    int phase;
+
+    /**
+     * Zähler innerhalb eines Angriffs, vor jedem Angriff auf 0 gesetzt. Geschützturm und
+     * Suchlichtsonde: abgegebene Schüsse der Salve. Reaktorkern: Höhe des Strahls (0 tief, 1 hoch),
+     * nur während des Ausholens gültig.
+     */
+    int burst;
+
+    /** Der laufende Angriff hat die Figur schon erreicht; vor jedem Angriff zurückgesetzt. */
+    boolean strikeHit;
+
+    /** Boss hat den ersten Phasenwechsel hinter sich: schneller und mit kürzerer Erholung. */
+    boolean enraged;
+
+    /** Wird vor jedem Angriff zurückgesetzt und nirgends gelesen. */
+    boolean fired;
+
+    /**
+     * Der Gegner ist aus dem Raum verschwunden, ohne besiegt zu sein: entkommene Schmugglerdrohne,
+     * geschlüpftes Brutei, Gegner, die fliehen, sobald ein Hüllenbruch abgedichtet ist.
+     */
+    boolean escaped;
+
+    /** Tempo aus Rückstoss oder Sog in Welteinheiten je Sekunde; klingt in jedem Schritt ab. */
+    double knockVx;
+
+    /** Verbleibender Schild der Elite-Eigenschaft «Schildgenerator» in Lebenspunkten. */
+    double eliteShield;
+
+    /**
+     * Sperre in Sekunden nach einem Treffer: Jeder Treffer setzt sie, jeder Schritt senkt sie, auch
+     * unter null. Erst ab 0 heilt «Selbstreparatur» und lädt der Schild nach; die Bedrohung
+     * Regeneration heilt schon bei einem höheren Reststand.
+     */
+    double regenDelay;
+
+    /**
+     * Lage x beim Erscheinen in Welteinheiten. Zwei Bosse überschreiben den Wert: der Schottmeister
+     * mit dem waagrechten Tempo seines Sprungs, die Prismenkaiserin mit der Zielwand ihres
+     * Ansturms.
+     */
     double homeX;
 
-    /** Freie Zeitgeber und Schrittzähler für die Bossmechaniken. */
-    double aux, clock;
+    /**
+     * Freier Merker der Verhalten. Brutnest: Eskalation des Tauchgangs beim Erscheinen.
+     * Schottmeister: über 0, wenn sein Anker getroffen hat. Reaktorkern und Prismenkaiserin:
+     * Drehrichtung 1 oder -1.
+     */
+    double aux;
 
+    /** Zeitgeber der Bosse in Sekunden, meist seit Beginn des laufenden Angriffs. */
+    double clock;
+
+    /**
+     * Freier Schrittzähler der Bosse. Schottmeister: Teilschritt des laufenden Musters und Marke
+     * für einen sitzenden Anker. Prismenkaiserin: zuletzt verarbeitete Phase.
+     */
     int step;
 
     /** Panzerschwarm: normale Treffer wirken nur gedämpft. */
@@ -66,7 +157,7 @@ public class Enemy extends Actor {
     /** Entrückt: vorübergehend nicht angreifbar, etwa beim Phasenwechsel der Prismenkaiserin. */
     boolean veiled;
 
-    /** Rasend nach zu langem Kampf: mehr Schaden und schnellere Muster. */
+    /** Rasend nach zu langem Kampf mit der Prismenkaiserin: mehr Schaden und schnellere Muster. */
     boolean furious;
 
     /**
@@ -81,15 +172,30 @@ public class Enemy extends Actor {
     /** Abklingzeit des Blinzelns, mit dem der Lotse Nahkämpfern ausweicht. */
     double blinkCooldown;
 
-    /** Darstellungsgrösse, etwa für Kolosse. */
+    /** Darstellungsgrösse als Faktor, etwa für Kolosse (1 = unverändert). */
     double size = 1;
 
+    /** Vorwarnung des gewählten Angriffs oder {@code null}; sichtbar nur beim Ausholen. */
     Telegraph telegraph;
+
+    /** Kennungen der Gegner, die dieser herbeigerufen hat, in der Reihenfolge ihres Erscheinens. */
     final List<Long> children = new ArrayList<>();
 
-    /** Gegner, der diesen herbeigerufen hat, sonst 0. */
+    /** Kennung des Gegners, der diesen herbeigerufen hat, sonst 0. */
     long parentId;
 
+    /**
+     * Legt einen Gegner im Kampfzustand Auftritt an, mit Blick nach links. Elitegegner bekommen
+     * mehr Leben, die Elite-Eigenschaft «Schildgenerator» zusätzlich einen vollen Schild.
+     *
+     * @param id eindeutige Kennung im Raum
+     * @param kind Gegnerart
+     * @param affix Elite-Eigenschaft, {@link Affix#NONE} für gewöhnliche Gegner
+     * @param x Lage der Mitte in Welteinheiten
+     * @param y Fusshöhe in Welteinheiten
+     * @param strength Faktor auf das Grundleben der Art (1 = unverändert)
+     * @param delay Verzögerung in Sekunden bis zum ersten Angriff
+     */
     Enemy(long id, EnemyKind kind, Affix affix, double x, double y, double strength, double delay) {
         super(
                 id,
@@ -111,13 +217,13 @@ public class Enemy extends Actor {
     /**
      * Leitet weiter an {@link EnemyFactory#create}.
      *
-     * @param id eindeutige Nummer
+     * @param id eindeutige Kennung im Raum
      * @param kind Gegnerart
      * @param affix Elite-Eigenschaft
-     * @param x Position
-     * @param y Position
-     * @param strength Lebensfaktor
-     * @param delay Verzögerung bis zum ersten Angriff
+     * @param x Lage der Mitte in Welteinheiten
+     * @param y Fusshöhe in Welteinheiten
+     * @param strength Faktor auf das Grundleben der Art (1 = unverändert)
+     * @param delay Verzögerung in Sekunden bis zum ersten Angriff
      * @return neuer Gegner
      */
     static Enemy create(
@@ -131,12 +237,15 @@ public class Enemy extends Actor {
         return EnemyFactory.create(id, kind, affix, x, y, strength, delay);
     }
 
+    /**
+     * @return {@code true}, wenn die Art des Gegners keine Schwerkraft hat
+     */
     @Override
     boolean flying() {
         return kind.flying();
     }
 
-    // --- Reaktionen, die Wächter in Boss überschreiben -----------------------------------------
+    // --- Reaktionen, die Boss überschreibt -----------------------------------------------------
 
     /**
      * @return {@code true}, wenn sich der Gegner betäuben, hochschleudern oder verschieben lässt
@@ -146,7 +255,10 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return {@code true}, wenn das Auseinanderschieben eng stehender Gegner diesen Gegner bewegt
+     * @return {@code true}, wenn das Auseinanderschieben eng stehender Gegner ({@link
+     *     SwarmSeparation}) diesen Gegner bewegt: nicht bei standfesten Gegnern, Geschütztürmen,
+     *     Tiefseeaalen und versteckten Gegnern. Rückstoss folgt einer eigenen Regel in {@link
+     *     Combat}
      */
     boolean separable() {
         return staggerable()
@@ -156,9 +268,9 @@ public class Enemy extends Actor {
     }
 
     /**
-     * Betäubt den Gegner.
+     * Betäubt den Gegner. Die Vorwarnung eines unterbrochenen Angriffs bleibt gesetzt.
      *
-     * @param seconds Dauer
+     * @param seconds Dauer in Sekunden
      * @return {@code true}, wenn die Betäubung wirkt
      */
     boolean stun(double seconds) {
@@ -168,14 +280,14 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return Anteil des Rückstosses, der beim Gegner ankommt
+     * @return Anteil des Rückstosses, der beim Gegner ankommt (1 = unverändert)
      */
     double knockbackFactor() {
         return affix.elite() ? ELITE_KNOCKBACK_FACTOR : 1;
     }
 
     /**
-     * @return Anteil eines Sogs, der beim Gegner ankommt
+     * @return Anteil eines Sogs, der beim Gegner ankommt (1 = unverändert)
      */
     double pullFactor() {
         return affix.elite() ? ELITE_PULL_FACTOR : 1;
@@ -195,14 +307,14 @@ public class Enemy extends Actor {
      * Wendet einen Zustand wie Brand oder Frost an.
      *
      * @param status Zustand
-     * @param seconds Dauer
+     * @param seconds Dauer in Sekunden
      */
     void applyStatus(Status status, double seconds) {
         statuses.apply(status, seconds);
     }
 
     /**
-     * @return Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet
+     * @return Anteil des höchsten Lebens, den ein Torpedotreffer kostet
      */
     double torpedoShare() {
         return TORPEDO_HEALTH_SHARE;
@@ -211,8 +323,8 @@ public class Enemy extends Actor {
     /**
      * Legt den Kern frei, wenn der Gegner einen hat. Gewöhnliche Gegner haben keinen.
      *
-     * @param into Zustand während des Freiliegens
-     * @param seconds Dauer
+     * @param into Kampfzustand während des Freiliegens
+     * @param seconds Dauer in Sekunden
      * @return {@code true}, wenn ein Kern freigelegt wurde
      */
     boolean expose(State into, double seconds) {
@@ -227,7 +339,9 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return Wert der Splitter, die der Gegner beim Ende fallen lässt
+     * @return Wert der Splitter, die der Gegner beim Ende fallen lässt: für Schwarmgegner und
+     *     Herbeigerufene der kleinste Wert, sonst 1 plus die Bedrohungspunkte der Art plus der
+     *     Zuschlag für Elitegegner
      */
     double shardReward() {
         if (kind.swarm() || parentId != 0) return SWARM_SHARD_REWARD;
@@ -263,56 +377,57 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return aktueller Zustand
+     * @return aktueller Kampfzustand
      */
     public State state() {
         return state;
     }
 
     /**
-     * @return verbleibende Zeit im Zustand
+     * @return Restdauer des Kampfzustands in Sekunden; kann unter null liegen
      */
     public double stateTime() {
         return stateTime;
     }
 
     /**
-     * @return gewähltes Angriffsmuster
+     * @return Code des gewählten Angriffsmusters
      */
     public int pattern() {
         return pattern;
     }
 
     /**
-     * @return Bossphase ab 0
+     * @return Bossphase 0 bis 2
      */
     public int phase() {
         return phase;
     }
 
     /**
-     * @return Zielpunkt x des aktuellen Angriffs
+     * @return Zielpunkt x des laufenden Angriffs in Welteinheiten
      */
     public double targetX() {
         return targetX;
     }
 
     /**
-     * @return Zielpunkt y des aktuellen Angriffs
+     * @return Zielpunkt y des laufenden Angriffs in Welteinheiten
      */
     public double targetY() {
         return targetY;
     }
 
     /**
-     * @return {@code true} nach der Halbzeit eines Bosskampfs
+     * @return {@code true}, sobald ein Boss den ersten Phasenwechsel hinter sich hat (Leben unter
+     *     zwei Dritteln)
      */
     public boolean enraged() {
         return enraged;
     }
 
     /**
-     * @return aktuelle Vorwarnung oder {@code null}
+     * @return Vorwarnung, solange der Gegner ausholt, sonst {@code null}
      */
     public Telegraph telegraph() {
         return state == State.WINDUP ? telegraph : null;
@@ -327,28 +442,28 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return Darstellungsgrösse, 1 für normale Gegner
+     * @return Darstellungsgrösse als Faktor, 1 für normale Gegner
      */
     public double size() {
         return size;
     }
 
     /**
-     * @return Schrittzähler der laufenden Bossmechanik
+     * @return freier Schrittzähler der Bosse; Bedeutung je Boss
      */
     public int step() {
         return step;
     }
 
     /**
-     * @return freier Zeitgeber der laufenden Mechanik
+     * @return Zeitgeber der Bosse in Sekunden, meist seit Beginn des laufenden Angriffs
      */
     public double clock() {
         return clock;
     }
 
     /**
-     * @return verbleibender Eliteschild
+     * @return verbleibender Schild der Elite-Eigenschaft «Schildgenerator» in Lebenspunkten
      */
     public double eliteShield() {
         return eliteShield;
@@ -376,7 +491,7 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return Anteil der verbleibenden Integrität
+     * @return Anteil des verbleibenden Lebens von 0 bis 1
      */
     public double healthRatio() {
         return maxHealth <= 0 ? 0 : health / maxHealth;
