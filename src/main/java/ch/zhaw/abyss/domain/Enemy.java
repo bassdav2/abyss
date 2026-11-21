@@ -126,6 +126,16 @@ public class Enemy extends Actor {
     }
 
     /**
+     * @return {@code true}, wenn das Auseinanderschieben eng stehender Gegner diesen Gegner bewegt
+     */
+    boolean separable() {
+        return staggerable()
+                && kind != EnemyKind.TURRET
+                && kind != EnemyKind.EEL
+                && state != State.HIDDEN;
+    }
+
+    /**
      * Betäubt den Gegner.
      *
      * @param seconds Dauer

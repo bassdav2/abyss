@@ -148,10 +148,10 @@ final class EnemyGrid {
             if (n < 2) continue;
             for (int i = 0; i < n; i++) {
                 var a = cell.get(i);
-                if (!movable(a)) continue;
+                if (!a.separable()) continue;
                 for (int j = i + 1; j < n; j++) {
                     var b = cell.get(j);
-                    if (!movable(b) || a.flying() != b.flying()) continue;
+                    if (!b.separable() || a.flying() != b.flying()) continue;
                     double dx = b.x - a.x, dy = b.centerY() - a.centerY();
                     double reach = (a.width + b.width) * .38;
                     if (Math.abs(dx) >= reach || Math.abs(dy) >= reach) continue;
@@ -169,12 +169,5 @@ final class EnemyGrid {
                 }
             }
         }
-    }
-
-    private static boolean movable(Enemy e) {
-        return e.staggerable()
-                && e.kind != EnemyKind.TURRET
-                && e.kind != EnemyKind.EEL
-                && e.state != Enemy.State.HIDDEN;
     }
 }
