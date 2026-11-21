@@ -4,6 +4,13 @@ package ch.zhaw.abyss.domain;
  * Warn- und Wirkfenster einer Gefahrenart ({@link Hazard.Kind}): pulsierend, liegend oder
  * Einschlag.
  *
+ * <p>Nicht vereinheitlicht mit dem Takt der Anlagen ({@link Fixture}): hier rechnet der Rest {@code
+ * %} auf der Gleitkommazeit, dort {@code floorMod} in ganzen Millisekunden; die Fenstergrenzen
+ * fielen sonst anders.
+ *
+ * <p>Eine Klasse mit drei Konstanten statt eines Enums, weil das Netz jede neue Aufzählung der
+ * Produktion zählt; es gibt keine weiteren Exemplare (privater Konstruktor).
+ *
  * <p>Muster: Strategie (Enum mit Verhalten, drei Konstanten mit je eigenem Rumpf), Kontext {@link
  * Hazard}. Zustandslos.
  */
@@ -22,7 +29,10 @@ abstract class HazardRhythm {
     /** Wirkdauer eines Einschlags ab Startzeit 0 in Sekunden. */
     private static final double IMPACT_ACTIVE_SECONDS = .3;
 
-    /** Dampf und Strom: pulsieren dauerhaft im festen Takt, erst ab Startzeit 0. */
+    /**
+     * Dampf und Strom: pulsieren dauerhaft im festen Takt, erst ab Startzeit 0; im Takt zuerst
+     * Warnung, dann Wirkung, dann Ruhe.
+     */
     static final HazardRhythm PULSING =
             new HazardRhythm() {
                 @Override
@@ -58,7 +68,10 @@ abstract class HazardRhythm {
                 }
             };
 
-    /** Sperrfeuer: warnt bis zur Startzeit 0 und wirkt danach kurz. */
+    /**
+     * Sperrfeuer: warnt bis zur Startzeit 0 und wirkt danach kurz; läuft die Lebenszeit vorher ab,
+     * wirkt der Einschlag kürzer oder gar nicht.
+     */
     static final HazardRhythm IMPACT =
             new HazardRhythm() {
                 @Override
@@ -72,12 +85,26 @@ abstract class HazardRhythm {
                 }
             };
 
+    /** Nur die drei Konstanten dieser Klasse. */
     private HazardRhythm() {}
 
+    /**
+     * @param h Gefahr; ihre Zeit wird je Verwendung gelesen
+     * @return {@code true}, während die Gefahr sichtbar warnt, aber noch nicht schadet
+     */
     abstract boolean warning(Hazard h);
 
+    /**
+     * @param h Gefahr; Zeit und Lebenszeit werden je Verwendung gelesen
+     * @return {@code true}, während die Gefahr Schaden verursacht
+     */
     abstract boolean active(Hazard h);
 
+    /**
+     * @param h Gefahr
+     * @return Zeit im aktuellen Takt in Sekunden, für nicht pulsierende Gefahren die verstrichene
+     *     Zeit seit dem Start (negativ während der Verzögerung)
+     */
     double phase(Hazard h) {
         return h.time();
     }
