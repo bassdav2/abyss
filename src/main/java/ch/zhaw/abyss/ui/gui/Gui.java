@@ -74,12 +74,12 @@ public final class Gui {
     private Frame f;
     private double time;
     private final GuiInput input = new GuiInput();
-    private boolean fired, cursor;
+    private boolean cursor;
     private final FocusMap focusMap = new FocusMap(input);
     private final GuiText guiText;
     private final GuiSurfaces surfaces;
     private final PixelCursor pixelCursor;
-    private Runnable onConfirm = () -> {};
+    private final Controls controls;
 
     /**
      * @param font Pixelschrift
@@ -89,9 +89,8 @@ public final class Gui {
         guiText = new GuiText(this, font);
         surfaces = new GuiSurfaces(this, guiText);
         pixelCursor = new PixelCursor(this);
+        controls = new Controls(this, input, focusMap);
     }
-
-    // --- Eingabe, vom JavaFX-Thread gesammelt ----------------------------------------------------
 
     /**
      * @param x Mausposition in Bildpixeln
@@ -136,7 +135,7 @@ public final class Gui {
      * @param action Rückmeldung beim Auslösen eines Elements, etwa ein Klickgeräusch
      */
     public void onConfirm(Runnable action) {
-        onConfirm = action;
+        controls.onConfirm(action);
     }
 
     /**
@@ -152,8 +151,6 @@ public final class Gui {
         input.clearPending();
     }
 
-    // --- Bildablauf ------------------------------------------------------------------------------
-
     /**
      * Beginnt ein Bild und übernimmt die gesammelte Eingabe.
      *
@@ -164,7 +161,7 @@ public final class Gui {
         f = frame;
         time += dt;
         input.begin();
-        fired = false;
+        controls.begin();
         focusMap.clearTargets();
     }
 
@@ -235,27 +232,6 @@ public final class Gui {
     }
 
     /**
-     * Registriert eine Fläche und prüft, ob sie ausgelöst wurde.
-     *
-     * @return {@code true} bei Klick oder Bestätigung mit Fokus
-     */
-    private boolean activated(String id, int x, int y, int w, int h, boolean enabled) {
-        target(id, x, y, w, h);
-        if (!enabled || fired) return false;
-        boolean hit =
-                input.clicked() && input.inside(x, y, w, h)
-                        || input.confirmed() && focusMap.focused(id);
-        if (hit) {
-            fired = true;
-            input.consumeClick();
-            input.consumeConfirm();
-            focusMap.focus(id);
-            onConfirm.run();
-        }
-        return hit;
-    }
-
-    /**
      * Fragt eine waagrechte Eingabe für das fokussierte Element ab und verbraucht sie.
      *
      * @param id Element
@@ -264,8 +240,6 @@ public final class Gui {
     public int horizontal(String id) {
         return focusMap.horizontal(id);
     }
-
-    // --- Text ------------------------------------------------------------------------------------
 
     /**
      * @param text Text
@@ -404,8 +378,6 @@ public final class Gui {
         f.drawScaled(sprite, x, y, scale, 1);
     }
 
-    // --- Flächen ---------------------------------------------------------------------------------
-
     /**
      * Schottplatte mit Fase und Nieten.
      *
@@ -442,8 +414,6 @@ public final class Gui {
         surfaces.header(kicker, title, tone);
     }
 
-    // --- Bedienelemente --------------------------------------------------------------------------
-
     /**
      * Taste mit Tastenkörper, die beim Drücken einsinkt.
      *
@@ -459,49 +429,7 @@ public final class Gui {
      */
     public boolean button(
             String id, int x, int y, int w, int h, String label, Tone tone, boolean enabled) {
-        boolean hit = activated(id, x, y, w, h, enabled);
-        boolean focused = focused(id);
-        boolean pressed = enabled && input.mouseDown() && input.inside(x, y, w, h);
-        if (tone == Tone.QUIET) {
-            int color = !enabled ? DIM : focused ? TEXT : MUTED;
-            center(x + w / 2, y + (h - GuiMetrics.GLYPH_HEIGHT_PX) / 2, label, color);
-            if (focused) {
-                int lw = width(label) + 6;
-                f.fill(x + w / 2 - lw / 2, y + h - 2, lw, 1, Frame.alpha(Pal.RUST_6, .8));
-            }
-            return hit;
-        }
-        var t = enabled ? tone : Tone.STEEL;
-        int sink = pressed ? 1 : 0;
-        f.fill(x, y + 1, w, h, Pal.OUTLINE);
-        f.fill(x + 1, y + h - 1, w - 2, 1, GuiColors.OPAQUE_BLACK);
-        int top = y + sink;
-        f.fill(x + 1, top, w - 2, h - 2, enabled ? t.base : GuiColors.STEEL_SHADE);
-        f.fill(x + 1, top, w - 2, 1, enabled ? t.light : 0xFF232B33);
-        f.fill(x + 1, top + h - 3, w - 2, 1, enabled ? t.dark : 0xFF0C1015);
-        f.rect(x, top - 1, w, h, Pal.OUTLINE);
-        if (focused && enabled) {
-            double pulse = .55 + .45 * Math.sin(time * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND);
-            f.rect(x - 1, top - 2, w + 2, h + 2, Frame.alpha(t.glow, pulse));
-            f.fill(x + 1, top, w - 2, 1, Pal.mix(t.light, Pal.WHITE, .35));
-            chevron(x - 5, top + h / 2 - 3, t.glow, false);
-            chevron(x + w + 2, top + h / 2 - 3, t.glow, true);
-        }
-        int color = enabled ? t.label : 0xFF4A5560;
-        if (focused && enabled && tone == Tone.STEEL) color = Pal.RUST_7;
-        // Hohe Tasten bekommen grosse Schrift, sofern sie hineinpasst.
-        int scale = h >= 30 && width(label) * 2 <= w - 16 ? 2 : 1;
-        int ly = top + (h - 2 - GuiMetrics.GLYPH_HEIGHT_PX * scale) / 2;
-        font.draw(f, label, x + w / 2 - width(label) * scale / 2, ly, color, scale);
-        return hit;
-    }
-
-    private void chevron(int x, int y, int color, boolean left) {
-        for (int i = 0; i < 3; i++) {
-            int len = 3 - Math.abs(i - 1) * 2 + 1;
-            f.fill(left ? x + (3 - len) : x, y + i + (i > 1 ? 1 : 0), len, 1, color);
-        }
-        f.fill(left ? x : x + 2, y + 1, 1, 3, color);
+        return controls.button(id, x, y, w, h, label, tone, enabled);
     }
 
     /**
@@ -517,36 +445,7 @@ public final class Gui {
      * @return {@code true}, wenn ausgelöst
      */
     public boolean card(String id, int x, int y, int w, int h, int accent, boolean enabled) {
-        boolean hit = activated(id, x, y, w, h, enabled);
-        boolean focused = focused(id);
-        f.fill(x, y, w, h, 0xE8061018);
-        for (int yy = y + 1; yy < y + h - 1; yy += 2)
-            f.fill(x + 1, yy, w - 2, 1, Frame.alpha(accent, .035));
-        f.rect(x, y, w, h, Frame.alpha(accent, focused ? .95 : .45));
-        f.fill(x + 1, y + 1, w - 2, 14, Frame.alpha(accent, focused ? .28 : .16));
-        int arm = 7 + (focused ? (int) Math.round(1 + Math.sin(time * 5)) : 0);
-        int bracket = focused ? Pal.mix(accent, Pal.WHITE, .4) : Frame.alpha(accent, .8);
-        int o = focused ? -2 : 0;
-        corner(x + o, y + o, arm, bracket, 1, 1);
-        corner(x + w - 1 - o, y + o, arm, bracket, -1, 1);
-        corner(x + o, y + h - 1 - o, arm, bracket, 1, -1);
-        corner(x + w - 1 - o, y + h - 1 - o, arm, bracket, -1, -1);
-        if (focused) {
-            int sweep = (int) ((time * 90) % (w + h)) - h;
-            for (int i = 0; i < h - 2; i++) {
-                int sx = x + 1 + sweep + i / 2;
-                if (sx >= x + 1 && sx < x + w - 3) f.addRect(sx, y + h - 2 - i, 3, 1, accent, .10);
-            }
-        }
-        if (!enabled) f.fill(x + 1, y + 1, w - 2, h - 2, 0x70040608);
-        return hit;
-    }
-
-    private void corner(int x, int y, int arm, int color, int dx, int dy) {
-        for (int i = 0; i < arm; i++) {
-            f.pixel(x + i * dx, y, color);
-            f.pixel(x, y + i * dy, color);
-        }
+        return controls.card(id, x, y, w, h, accent, enabled);
     }
 
     /**
@@ -560,37 +459,7 @@ public final class Gui {
      * @return -1, 0 oder 1
      */
     public int stepper(String id, int x, int y, int w, int h) {
-        target(id, x, y, w, h);
-        int delta = horizontal(id);
-        boolean focused = focused(id);
-        if (!fired && input.clicked() && input.inside(x, y, 24, h)) delta = -1;
-        if (!fired && input.clicked() && input.inside(x + w - 24, y, 24, h)) delta = 1;
-        if (input.clicked() && (input.inside(x, y, 24, h) || input.inside(x + w - 24, y, 24, h))) {
-            fired = true;
-            input.consumeClick();
-        }
-        int color = focused ? Pal.RUST_6 : Pal.STEEL_5;
-        arrow(x + 8, y + h / 2 - 3, color, true);
-        arrow(x + w - 12, y + h / 2 - 3, color, false);
-        if (focused)
-            f.rect(
-                    x,
-                    y,
-                    w,
-                    h,
-                    Frame.alpha(
-                            Pal.RUST_6,
-                            .45 + .3 * Math.sin(time * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND)));
-        if (delta != 0) onConfirm.run();
-        return delta;
-    }
-
-    private void arrow(int x, int y, int color, boolean left) {
-        for (int i = 0; i < 4; i++) {
-            int len = i < 2 ? i + 1 : 4 - i;
-            f.fill(left ? x + 4 - len : x, y + i + (i > 1 ? 1 : 0), len, 1, color);
-        }
-        f.fill(left ? x + 1 : x, y + 2, 3, 1, color);
+        return controls.stepper(id, x, y, w, h);
     }
 
     /**
@@ -604,22 +473,7 @@ public final class Gui {
      * @return neuer Wert
      */
     public double slider(String id, int x, int y, int w, double value) {
-        target(id, x - 3, y - 3, w + 6, 16);
-        double next = value + horizontal(id) * .1;
-        if (input.mouseDown() && input.inside(x - 3, y - 4, w + 6, 18) && !fired)
-            next = (input.mouseX() - x) / (double) (w - 1);
-        next = Math.max(0, Math.min(1, Math.round(next * 20) / 20.0));
-        boolean focused = focused(id);
-        int segments = 10, seg = (w - (segments - 1) * 2) / segments;
-        for (int i = 0; i < segments; i++) {
-            boolean on = next > i / (double) segments + .001;
-            int c = on ? Pal.mix(Pal.TEAL_4, Pal.RUST_5, i / (double) segments) : 0xFF1A232C;
-            f.fill(x + i * (seg + 2), y, seg, 10, c);
-            if (on) f.fill(x + i * (seg + 2), y, seg, 2, Pal.mix(c, Pal.WHITE, .4));
-        }
-        if (focused) f.rect(x - 3, y - 3, w + 5, 16, Frame.alpha(Pal.RUST_6, .7));
-        right(x + w + 44, y + 1, Math.round(next * 100) + " %", focused ? TEXT : MUTED);
-        return next;
+        return controls.slider(id, x, y, w, value);
     }
 
     /**
@@ -634,17 +488,7 @@ public final class Gui {
      * @return neuer Zustand
      */
     public boolean toggle(String id, int x, int y, int w, String label, boolean value) {
-        boolean hit = activated(id, x - 4, y - 4, w, 20, true);
-        boolean next = hit != value;
-        boolean focused = focused(id);
-        f.fill(x, y, 26, 12, Pal.OUTLINE);
-        f.fill(x + 1, y + 1, 24, 10, next ? Pal.TEAL_1 : GuiColors.STEEL_SHADE);
-        int knob = next ? x + 14 : x + 1;
-        f.fill(knob, y + 1, 11, 10, next ? Pal.TEAL_5 : Pal.STEEL_4);
-        f.fill(knob, y + 1, 11, 2, next ? Pal.TEAL_6 : Pal.STEEL_6);
-        text(x + 36, y + 3, label, focused ? TEXT : MUTED);
-        if (focused) f.rect(x - 4, y - 4, w, 20, Frame.alpha(Pal.RUST_6, .6));
-        return next;
+        return controls.toggle(id, x, y, w, label, value);
     }
 
     /**
@@ -659,24 +503,6 @@ public final class Gui {
      * @return neuer Inhalt
      */
     public String field(String id, int x, int y, int w, String value, String placeholder) {
-        target(id, x, y, w, 20);
-        if (input.clicked() && input.inside(x, y, w, 20)) {
-            focusMap.focus(id);
-            input.consumeClick();
-        }
-        boolean focused = focused(id);
-        String next = value;
-        if (focused) {
-            for (char c : input.typed().toCharArray())
-                if (Character.isDigit(c) && next.length() < 12) next = next + c;
-            if (input.backspaced() && !next.isEmpty()) next = next.substring(0, next.length() - 1);
-        }
-        screen(x, y, w, 20, Tone.TEAL);
-        if (focused) f.rect(x - 1, y - 1, w + 2, 22, Frame.alpha(Pal.RUST_6, .7));
-        if (next.isEmpty()) text(x + 6, y + 7, placeholder, DIM);
-        else text(x + 6, y + 7, next, Pal.TEAL_6);
-        if (focused && ((int) (time * 2)) % 2 == 0)
-            f.fill(x + 8 + width(next), y + 6, 5, 9, Pal.TEAL_5);
-        return next;
+        return controls.field(id, x, y, w, value, placeholder);
     }
 }
