@@ -71,6 +71,7 @@ final class RoomArtBuilder {
     private final DeckPainter deck;
     private final CatwalkPainter catwalks;
     private final RoomDetailPainter details;
+    private final ForegroundPainter foreground;
     private final RoomDecor decor;
 
     /**
@@ -108,6 +109,7 @@ final class RoomArtBuilder {
         deck = new DeckPainter(canvas);
         catwalks = new CatwalkPainter(canvas);
         details = new RoomDetailPainter(canvas);
+        foreground = new ForegroundPainter(canvas);
         decor = new RoomDecor(canvas);
     }
 
@@ -157,6 +159,6 @@ final class RoomArtBuilder {
         hull.rightFrame(p);
         details.grime(p, r, plan);
         System.arraycopy(p.color, 0, pixels, 0, pixels.length);
-        details.foregroundLayer(r, plan);
+        foreground.foregroundLayer(r, plan);
     }
 }
