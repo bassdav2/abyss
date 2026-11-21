@@ -10,19 +10,17 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
- * Zeichnet einen Gegner: Auftritt, Panzer- und Elite-Umriss, Tönung, Grafik, Boss-Kern, Markierung,
- * Schildring, Lebensbalken und Ausrufezeichen beim Ausholen.
+ * Zeichnet einen Gegner: Auftritt, Panzer- und Elite-Umriss, Tönung, Grafik, Boss-Kern, Markierung
+ * und Schildring. Lebensbalken und Ausrufezeichen beim Ausholen zeichnet {@link EnemyGaugePainter}.
  *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link EnemyAnimator}.
+ * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link EnemyAnimator}
+ * und {@link EnemyGaugePainter}.
  */
 final class EnemyPainter {
     /** Geringste Deckkraft eines Gegners im Auftritt. */
     private static final double SPAWN_MIN_ALPHA = .15;
 
-    /**
-     * Auftrittsdauer, auf die der Auftritt normiert wird, in Sekunden; Grundwert aus Enemy, gilt
-     * hier für alle Gegner.
-     */
+    /** Auftrittsdauer in Sekunden; Grundwert aus Enemy, gilt hier für alle Gegner. */
     private static final double SPAWN_SECONDS = .55;
 
     /** Deckkraft des stählernen Rands um einen Panzerschwarm. */
@@ -96,6 +94,14 @@ final class EnemyPainter {
     private final EnemyAnimator animator;
     private final EnemyGaugePainter gauges;
 
+    /**
+     * Merkt sich Zeichenziele und Animator und baut den Zeichner der Anzeigen.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param animator Wahl des Einzelbilds
+     * @param font Schrift für das Ausrufezeichen beim Ausholen
+     */
     EnemyPainter(Frame frame, Frame emissive, EnemyAnimator animator, PixelFont font) {
         this.frame = frame;
         this.emissive = emissive;
@@ -103,6 +109,16 @@ final class EnemyPainter {
         this.gauges = new EnemyGaugePainter(frame, font);
     }
 
+    /**
+     * Zeichnet einen sichtbaren Gegner: Auftritt, Panzerrand, Elite-Umriss, getönte Grafik,
+     * Leuchten, Boss-Kern, Markierung, Schildring, Lebensbalken und Ausrufezeichen, in dieser
+     * Reihenfolge.
+     *
+     * @param e Gegner; verborgene Gegner zeichnet die Methode nicht
+     * @param camX linke Kante des Bildausschnitts in Pixeln
+     * @param camY senkrechter Wackelversatz in Pixeln
+     * @param time Animationszeit in Sekunden
+     */
     void draw(Enemy e, int camX, int camY, double time) {
         if (e.state() == Enemy.State.HIDDEN) return;
         var sprite = animator.sprite(e);
@@ -142,6 +158,17 @@ final class EnemyPainter {
         if (e.state() == Enemy.State.WINDUP && !swarm) gauges.drawAlert(e, x, y, time);
     }
 
+    /**
+     * Zeichnet im Auftritt eine türkise Silhouette und berechnet die Deckkraft der Grafik; Bosse
+     * erscheinen sofort voll.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     * @param sprite aktuelles Einzelbild des Gegners
+     * @param flip gespiegelt, wenn der Gegner nach links blickt
+     * @return Deckkraft der Grafik, {@value #SPAWN_MIN_ALPHA} bis 1
+     */
     private double drawSpawnSilhouette(Enemy e, Sprite sprite, int x, int y, boolean flip) {
         double alpha = 1;
         if (e.state() == Enemy.State.SPAWNING) {
@@ -153,6 +180,15 @@ final class EnemyPainter {
         return alpha;
     }
 
+    /**
+     * Zeichnet den stählernen Rand eines Panzerschwarms links, rechts und oben.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     * @param sprite aktuelles Einzelbild des Gegners
+     * @param flip gespiegelt, wenn der Gegner nach links blickt
+     */
     private void drawPlating(Enemy e, Sprite sprite, int x, int y, boolean flip) {
         if (e.plated()) {
             // Panzerschwarm: stählerner Rand um den Gegner
@@ -163,6 +199,15 @@ final class EnemyPainter {
         }
     }
 
+    /**
+     * Zeichnet den Umriss eines Elite-Gegners in der Farbe seines Affixes, samt Leuchten.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     * @param sprite aktuelles Einzelbild des Gegners
+     * @param flip gespiegelt, wenn der Gegner nach links blickt
+     */
     private void drawEliteOutline(Enemy e, Sprite sprite, int x, int y, boolean flip) {
         if (e.affix().elite()) {
             int c = affixColor(e);
@@ -174,6 +219,14 @@ final class EnemyPainter {
         }
     }
 
+    /**
+     * Lässt den Kern eines ungepanzerten Bosses nach dem Auftritt pulsierend leuchten.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     * @param time Animationszeit in Sekunden
+     */
     private void drawBossCore(Enemy e, int x, int y, double time) {
         if (e.kind().boss() && !e.armored() && e.state() != Enemy.State.SPAWNING) {
             double pulse = PULSE_CENTER + .5 * Math.sin(time * BOSS_CORE_PULSE_RADIANS_PER_SECOND);
@@ -186,6 +239,13 @@ final class EnemyPainter {
         }
     }
 
+    /**
+     * Zeichnet die rote Markierung über dem Kopf eines markierten Gegners.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     */
     private void drawMark(Enemy e, int x, int y) {
         if (e.statuses().active(Status.MARK)) {
             int my = y - toPixels(e.height()) - MARK_LIFT_PX;
@@ -195,6 +255,14 @@ final class EnemyPainter {
         }
     }
 
+    /**
+     * Zeichnet den kreisenden Punktring eines Gegners mit Eliteschild.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     * @param time Animationszeit in Sekunden
+     */
     private void drawShieldRing(Enemy e, int x, int y, double time) {
         if (e.eliteShield() > 0) {
             int r = toPixels(Math.max(e.width(), e.height())) / 2 + SHIELD_RING_MARGIN_PX;
@@ -211,6 +279,12 @@ final class EnemyPainter {
         }
     }
 
+    /**
+     * Farbe des Elite-Affixes eines Gegners für Umriss und Lebensbalken.
+     *
+     * @param e Gegner
+     * @return Farbe als ARGB, weiss ohne Affix
+     */
     static int affixColor(Enemy e) {
         return switch (e.affix()) {
             case ARMORED -> ARMORED_COLOR;
