@@ -1,8 +1,6 @@
 package ch.zhaw.abyss.ui.art;
 
-import ch.zhaw.abyss.domain.EnemyKind;
 import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
-import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
  * Pixelgrafiken der Sektorwächter und der Prismenkaiserin. Jeder Boss hat eine klar lesbare
@@ -11,20 +9,9 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 final class BossArt {
     private BossArt() {}
 
-    static Sprite paint(EnemyKind kind, Anim anim, int f) {
-        return switch (kind) {
-            case WARDEN -> warden(anim, f);
-            case REACTOR -> reactor(anim, f);
-            case BROOD -> brood(anim, f);
-            case EMPRESS -> empress(anim, f);
-            default -> captain(anim, f);
-        };
-    }
-
     // --- Der Schottmeister: Kettenfahrzeug mit Schottschild und Druckhammer -------------------
 
-    private static Sprite warden(Anim anim, int f) {
-        var p = new Painter(90, 70);
+    static void warden(Painter p, Anim anim, int f) {
         int bob = anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? f % 2 : 0;
         boolean open = anim == Anim.RECOVER;
         int tilt = open ? 3 : 0;
@@ -108,14 +95,11 @@ final class BossArt {
         p.light(shieldX + 6, shieldTop + 9, Pal.TEAL_4);
         p.ellipse(shieldX + 6.5, shieldTop + 24, 4, 4, Pal.RUST_3);
         p.ellipse(shieldX + 6.5, shieldTop + 24, 2.5, 2.5, Pal.STEEL_2);
-        p.outline(Pal.OUTLINE);
-        return p.sprite(42, 65);
     }
 
     // --- Der Reaktorkern: sechsbeiniger Läufer mit offenem Energiekern ------------------------
 
-    private static Sprite reactor(Anim anim, int f) {
-        var p = new Painter(96, 78);
+    static void reactor(Painter p, Anim anim, int f) {
         int bob = anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? f % 2 : 0;
         boolean open = anim == Anim.RECOVER;
         double cx = 48, cy = 34 + bob + (open ? 4 : 0);
@@ -169,14 +153,11 @@ final class BossArt {
         p.rect((int) cx - 5, (int) cy - 27, 11, 2, Pal.STEEL_5);
         p.light((int) cx - 3, (int) cy - 22, (f % 2 == 0) ? Pal.RED_4 : Pal.RED_2);
         p.light((int) cx + 3, (int) cy - 22, (f % 2 == 1) ? Pal.RED_4 : Pal.RED_2);
-        p.outline(Pal.OUTLINE);
-        return p.sprite(48, 75);
     }
 
     // --- Die Brutmutter: Anglerfisch mit Leuchtköder ------------------------------------------
 
-    private static Sprite brood(Anim anim, int f) {
-        var p = new Painter(110, 84);
+    static void brood(Painter p, Anim anim, int f) {
         double wave = Math.sin(f / (anim == Anim.MOVE ? 6.0 : 4.0) * Math.PI * 2);
         boolean open = anim == Anim.WINDUP || anim == Anim.STRIKE;
         boolean resting = anim == Anim.RECOVER;
@@ -255,14 +236,11 @@ final class BossArt {
                             (int) lureX + x,
                             (int) lureY + 2 + y,
                             x * x + y * y <= 1 ? Pal.WHITE : lure);
-        p.outline(Pal.OUTLINE);
-        return p.sprite(52, 66);
     }
 
     // --- Der Lotse: Kapitän mit Mantel, Mützenhelm und Harpunenkanone -------------------------
 
-    private static Sprite captain(Anim anim, int f) {
-        var p = new Painter(76, 70);
+    static void captain(Painter p, Anim anim, int f) {
         int bob =
                 anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? (f % 3 == 1 ? 1 : 0) : 0;
         boolean kneel = anim == Anim.RECOVER;
@@ -317,14 +295,11 @@ final class BossArt {
             p.light((int) (gx + Math.cos(aim) * 8), (int) gy, Pal.RUST_7);
             p.light((int) (gx + Math.cos(aim) * 9), (int) gy - 1, Pal.WHITE);
         }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(36, 65);
     }
 
     // --- Die Prismenkaiserin: Lichtqualle mit Krone, Flügeln und schillernden Schleppen ---------
 
-    private static Sprite empress(Anim anim, int f) {
-        var p = new Painter(96, 100);
+    static void empress(Painter p, Anim anim, int f) {
         int frames = anim.frames();
         double wave = Math.sin(f / (double) frames * Math.PI * 2);
         boolean charged = anim == Anim.WINDUP;
@@ -399,7 +374,5 @@ final class BossArt {
             p.light((int) cx + side * 5 + side, (int) head, eye);
         }
         if (anim == Anim.HURT) p.light((int) cx, (int) head - 3, Pal.WHITE);
-        p.outline(Pal.OUTLINE);
-        return p.sprite(48, 80);
     }
 }

@@ -60,67 +60,56 @@ public final class EnemyArt {
     }
 
     private static Sprite paint(EnemyKind kind, Anim anim, int f) {
-        if (kind.boss()) return BossArt.paint(kind, anim, f);
-        int[] size = size(kind);
-        var p = new Painter(size[0], size[1]);
-        switch (kind) {
-            case SCUTTLER -> scuttler(p, anim, f);
-            case DRONE -> drone(p, anim, f);
-            case SENTINEL -> sentinel(p, anim, f);
-            case BOMBER -> bomber(p, anim, f);
-            case WELDER -> welder(p, anim, f);
-            case TURRET -> turret(p, anim, f);
-            case MINELAYER -> minelayer(p, anim, f);
-            case JELLY -> jelly(p, anim, f);
-            case EEL -> eel(p, anim, f);
-            case SHIELDBEARER -> shieldbearer(p, anim, f);
-            case ENFORCER -> enforcer(p, anim, f);
-            case SEEKER -> seeker(p, anim, f);
-            case SMUGGLER -> smuggler(p, anim, f);
-            case MITE -> mite(p, anim, f);
-            case GLOWFISH -> glowfish(p, anim, f);
-            case NANODRONE -> nanodrone(p, anim, f);
-            case SPITTER -> spitter(p, anim, f);
-            case FUSE -> fuse(p, anim, f);
-            case PRISM -> prism(p, anim, f);
-            case LANCER -> lancer(p, anim, f);
-            case CRAB -> crab(p, anim, f);
-            case HIVE -> hive(p, anim, f);
-            case EGG -> egg(p, anim, f);
-            default -> {}
-        }
-        p.outline(Pal.OUTLINE);
-        return p.sprite(size[0] / 2, size[2]);
+        Entry entry = entry(kind);
+        var p = entry.spec().canvas();
+        entry.drawing().draw(p, anim, f);
+        return entry.spec().finish(p);
     }
 
-    private static int[] size(EnemyKind kind) {
+    private static Entry entry(EnemyKind kind) {
         return switch (kind) {
-            case SCUTTLER -> new int[] {36, 26, 23};
-            case DRONE -> new int[] {32, 30, 27};
-            case SENTINEL -> new int[] {52, 50, 47};
-            case BOMBER -> new int[] {26, 24, 21};
-            case WELDER -> new int[] {44, 38, 35};
-            case TURRET -> new int[] {34, 44, 41};
-            case MINELAYER -> new int[] {46, 34, 31};
-            case JELLY -> new int[] {36, 44, 32};
-            case EEL -> new int[] {54, 28, 25};
-            case SHIELDBEARER -> new int[] {52, 48, 45};
-            case ENFORCER -> new int[] {50, 50, 47};
-            case SEEKER -> new int[] {34, 30, 25};
-            case SMUGGLER -> new int[] {38, 34, 30};
-            case MITE -> new int[] {22, 16, 14};
-            case GLOWFISH -> new int[] {24, 16, 12};
-            case NANODRONE -> new int[] {20, 18, 14};
-            case SPITTER -> new int[] {26, 22, 20};
-            case FUSE -> new int[] {22, 18, 15};
-            case PRISM -> new int[] {30, 38, 26};
-            case LANCER -> new int[] {34, 14, 10};
-            case CRAB -> new int[] {34, 24, 21};
-            case HIVE -> new int[] {40, 40, 38};
-            case EGG -> new int[] {18, 20, 18};
-            default -> new int[] {32, 32, 30};
+            case SCUTTLER -> new Entry(centered(36, 26, 23), EnemyArt::scuttler);
+            case DRONE -> new Entry(centered(32, 30, 27), EnemyArt::drone);
+            case SENTINEL -> new Entry(centered(52, 50, 47), EnemyArt::sentinel);
+            case BOMBER -> new Entry(centered(26, 24, 21), EnemyArt::bomber);
+            case WELDER -> new Entry(centered(44, 38, 35), EnemyArt::welder);
+            case TURRET -> new Entry(centered(34, 44, 41), EnemyArt::turret);
+            case MINELAYER -> new Entry(centered(46, 34, 31), EnemyArt::minelayer);
+            case JELLY -> new Entry(centered(36, 44, 32), EnemyArt::jelly);
+            case EEL -> new Entry(centered(54, 28, 25), EnemyArt::eel);
+            case SHIELDBEARER -> new Entry(centered(52, 48, 45), EnemyArt::shieldbearer);
+            case ENFORCER -> new Entry(centered(50, 50, 47), EnemyArt::enforcer);
+            case SEEKER -> new Entry(centered(34, 30, 25), EnemyArt::seeker);
+            case SMUGGLER -> new Entry(centered(38, 34, 30), EnemyArt::smuggler);
+            case MITE -> new Entry(centered(22, 16, 14), EnemyArt::mite);
+            case GLOWFISH -> new Entry(centered(24, 16, 12), EnemyArt::glowfish);
+            case NANODRONE -> new Entry(centered(20, 18, 14), EnemyArt::nanodrone);
+            case SPITTER -> new Entry(centered(26, 22, 20), EnemyArt::spitter);
+            case FUSE -> new Entry(centered(22, 18, 15), EnemyArt::fuse);
+            case PRISM -> new Entry(centered(30, 38, 26), EnemyArt::prism);
+            case LANCER -> new Entry(centered(34, 14, 10), EnemyArt::lancer);
+            case CRAB -> new Entry(centered(34, 24, 21), EnemyArt::crab);
+            case HIVE -> new Entry(centered(40, 40, 38), EnemyArt::hive);
+            case EGG -> new Entry(centered(18, 20, 18), EnemyArt::egg);
+            case WARDEN -> new Entry(new SpriteSpec(90, 70, 42, 65), BossArt::warden);
+            case REACTOR -> new Entry(new SpriteSpec(96, 78, 48, 75), BossArt::reactor);
+            case BROOD -> new Entry(new SpriteSpec(110, 84, 52, 66), BossArt::brood);
+            case CAPTAIN -> new Entry(new SpriteSpec(76, 70, 36, 65), BossArt::captain);
+            case EMPRESS -> new Entry(new SpriteSpec(96, 100, 48, 80), BossArt::empress);
         };
     }
+
+    private static SpriteSpec centered(int width, int height, int anchorY) {
+        return new SpriteSpec(width, height, width / 2, anchorY);
+    }
+
+    /**
+     * Ein Eintrag des Registers.
+     *
+     * @param spec Leinwand und Anker
+     * @param drawing Zeichnung je Bild
+     */
+    private record Entry(SpriteSpec spec, EnemyDrawing drawing) {}
 
     private static int bob(Anim anim, int f) {
         return switch (anim) {
