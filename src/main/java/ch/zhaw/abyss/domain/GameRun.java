@@ -76,6 +76,9 @@ public final class GameRun {
     /** Pflege aller Gegner je Schritt. */
     private final EnemyUpkeep upkeep = new EnemyUpkeep(this);
 
+    /** Raumweite Wirkungen der Wächter auf die Figur: Tinte und Sog. */
+    private final RoomEffects roomEffects = new RoomEffects(this);
+
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -85,9 +88,6 @@ public final class GameRun {
 
     /** Tintenwolke der Brutmutter: verbleibende Sekunden Dunkelheit. */
     double ink;
-
-    /** Sog: Zielpunkt, Stärke und verbleibende Dauer eines Zugs auf die Figur. */
-    double pullX, pullSpeed, pullTime;
 
     /** Feindliche Geschosse in der Liste; begrenzt Sperrfeuer in riesigen Schwärmen. */
     int hostileShots;
@@ -253,8 +253,7 @@ public final class GameRun {
         machinery.update(seconds);
         if (phase == Phase.RUNNING && room.condition() == RoomCondition.LIST)
             listing.update(seconds);
-        ink = Math.max(0, ink - seconds);
-        pullTime = Math.max(0, pullTime - seconds);
+        roomEffects.update(seconds);
         if (phase == Phase.RUNNING) {
             beams.clear();
             updateHazards(seconds);
@@ -327,8 +326,7 @@ public final class GameRun {
         hordes.enterRoom();
         lances.clear();
         beams.clear();
-        ink = 0;
-        pullTime = 0;
+        roomEffects.enterRoom();
         threats.enterRoom();
         rewards.reset();
         rng =
@@ -859,9 +857,7 @@ public final class GameRun {
      * @param seconds Dauer
      */
     void pull(double x, double speed, double seconds) {
-        pullX = x;
-        pullSpeed = speed;
-        pullTime = seconds;
+        roomEffects.pull(x, speed, seconds);
     }
 
     /**
@@ -869,8 +865,7 @@ public final class GameRun {
      * @return zusätzliche horizontale Geschwindigkeit durch einen Sog
      */
     double pullOn(Player p) {
-        if (pullTime <= 0 || Math.abs(pullX - p.x) < 30) return 0;
-        return Math.signum(pullX - p.x) * pullSpeed;
+        return roomEffects.pullOn(p);
     }
 
     void shockwaves(double x, double damage, double speed) {
@@ -1077,7 +1072,7 @@ public final class GameRun {
      * @return Stärke der Tintenwolke 0 bis 1
      */
     public double ink() {
-        return Math.min(1, ink / .6);
+        return roomEffects.inkStrength();
     }
 
     /**
