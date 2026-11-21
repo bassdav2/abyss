@@ -9,43 +9,44 @@ package ch.zhaw.abyss.domain;
  */
 final class ShieldBearerBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 140);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 140);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 180 && Math.abs(Steering.dy(e, run)) < 70;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 180 && Math.abs(Steering.dy(enemy, run)) < 70;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .9;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 240, e.y);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.FLOOR, enemy.x, enemy.y, enemy.x + enemy.facing * 240, enemy.y);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .3;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        e.vx = e.facing * 520;
-        if (Strikes.melee(e, run, 95, 115, 13)) run.player.vx += e.facing * 300;
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        enemy.vx = enemy.facing * 520;
+        if (Strikes.melee(enemy, run, 95, 115, 13)) run.player.vx += enemy.facing * 300;
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return 1.1;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 1.0;
     }
 }
