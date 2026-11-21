@@ -1100,10 +1100,7 @@ public final class RoomGenerator {
             Random random,
             List<RoomPlan.FixtureSlot> result) {
         var table = SectorProfile.of(context.sector()).fixtures();
-        int count =
-                context.sector() == 0
-                        ? 1 + (random.nextInt(EXTRA_FIXTURE_ODDS) == 0 ? 1 : 0)
-                        : 1 + random.nextInt(FIXTURE_COUNT_SPREAD);
+        int count = fixtureCount(context, random);
         for (int attempt = 0; attempt < FIXTURE_ATTEMPTS && result.size() < count; attempt++) {
             final var candidate = table.pick(random);
             if ((candidate == Fixture.Kind.CONSOLE || candidate == Fixture.Kind.FAN)
@@ -1135,6 +1132,13 @@ public final class RoomGenerator {
                             -random.nextDouble() * FIXTURE_START_SPREAD_SECONDS));
         }
         return result;
+    }
+
+    /** Zieht die Anzahl der Anlagen eines Kampfraums; genau ein Zug. */
+    private static int fixtureCount(RoomContext context, Random random) {
+        return context.sector() == 0
+                ? 1 + (random.nextInt(EXTRA_FIXTURE_ODDS) == 0 ? 1 : 0)
+                : 1 + random.nextInt(FIXTURE_COUNT_SPREAD);
     }
 
     /**
@@ -1394,29 +1398,51 @@ public final class RoomGenerator {
         int cap = coreCap(context.escalation(), threat);
         int eliteIndex = elite ? 0 : -1;
         while (budget >= 1 && spawns.size() < cap) {
-            var kind =
-                    threat == Threat.COLOSSUS
-                            ? heavy(context, random)
-                            : pick(context, random, threat);
-            if (kind.threat() > budget + BUDGET_TOLERANCE
-                    && spawns.size() > 0
-                    && threat != Threat.COLOSSUS) {
-                kind = threat == Threat.SKY ? EnemyKind.DRONE : EnemyKind.SCUTTLER;
-            }
+            var kind = chooseKind(context, random, threat, budget, spawns.size());
             budget -= kind.threat();
-            boolean champion = threat == Threat.COLOSSUS || spawns.size() == eliteIndex;
-            if (!champion
-                    && context.escalation() > 0
-                    && random.nextInt(PERCENT)
-                            < Math.min(
-                                    CHAMPION_CHANCE_MAX_PERCENT,
-                                    context.escalation() * CHAMPION_CHANCE_PER_LEVEL))
-                champion = true;
+            boolean champion =
+                    rollChampion(
+                            context,
+                            threat == Threat.COLOSSUS || spawns.size() == eliteIndex,
+                            random);
             var affix = rollAffix(champion, random);
             spawns.add(place(kind, affix, spawns.size(), layout, random));
         }
         if (threat == Threat.NESTS) addNests(spawns, context, layout, random);
         return spawns;
+    }
+
+    /**
+     * Wählt die Art des nächsten Gegners; zu teure Gegner werden ohne weiteren Zug durch Drohne
+     * oder Krabbler ersetzt, ausser beim ersten Gegner und bei Kolossen.
+     *
+     * @param budget Restbudget der Welle in Bedrohungspunkten
+     * @param placed bereits platzierte Gegner der Welle
+     */
+    private EnemyKind chooseKind(
+            RoomContext context, Random random, Threat threat, double budget, int placed) {
+        var kind =
+                threat == Threat.COLOSSUS ? heavy(context, random) : pick(context, random, threat);
+        if (kind.threat() > budget + BUDGET_TOLERANCE && placed > 0 && threat != Threat.COLOSSUS) {
+            kind = threat == Threat.SKY ? EnemyKind.DRONE : EnemyKind.SCUTTLER;
+        }
+        return kind;
+    }
+
+    /**
+     * Macht im Endgame einen gewöhnlichen Gegner mit wachsender Chance zum Champion; der Zug fällt
+     * nur ohne festen Champion und nur bei Eskalation.
+     *
+     * @param champion {@code true} für einen festen Champion (Kolosse, Elitegegner)
+     */
+    private static boolean rollChampion(RoomContext context, boolean champion, Random random) {
+        if (!champion
+                && context.escalation() > 0
+                && random.nextInt(PERCENT)
+                        < Math.min(
+                                CHAMPION_CHANCE_MAX_PERCENT,
+                                context.escalation() * CHAMPION_CHANCE_PER_LEVEL)) champion = true;
+        return champion;
     }
 
     /**
