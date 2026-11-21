@@ -4,6 +4,9 @@ import java.util.EnumMap;
 
 /** Verwaltet Restdauern und Brandstärke der Zustände einer einzelnen Figur. */
 public final class StatusSet {
+    /** Faktor der Kälte auf Bewegung und Zeitabläufe ({@value}). */
+    private static final double CHILL_SLOW_FACTOR = .6;
+
     private final EnumMap<Status, Double> remaining = new EnumMap<>(Status.class);
     private double burnPerSecond;
 
@@ -68,6 +71,6 @@ public final class StatusSet {
      * @return Faktor für Bewegung und Zeitabläufe durch Kälte
      */
     double slowFactor() {
-        return active(Status.CHILL) ? .6 : 1;
+        return active(Status.CHILL) ? CHILL_SLOW_FACTOR : 1;
     }
 }
