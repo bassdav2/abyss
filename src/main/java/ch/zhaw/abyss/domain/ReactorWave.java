@@ -8,29 +8,51 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link ReactorBrain}.
  */
 final class ReactorWave implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .9;
+
+    /** Abstand der Bodenvorwarnung zu beiden Wänden in Welteinheiten ({@value}). */
+    private static final int TELEGRAPH_WALL_MARGIN = 60;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Schaden einer Druckwelle vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int SHOCKWAVE_DAMAGE = 16;
+
+    /** Tempo der Druckwellen in Welteinheiten je Sekunde ({@value}). */
+    private static final int SHOCKWAVE_SPEED = 440;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.3;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .9;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
-                Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, run.layout().width() - 60, 0);
+                Telegraph.Shape.FLOOR,
+                TELEGRAPH_WALL_MARGIN,
+                GameRun.FLOOR,
+                run.layout().width() - TELEGRAPH_WALL_MARGIN,
+                0);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.shockwaves(enemy.x, 16 * run.enemyDamage(), 440);
+        run.shockwaves(enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.3;
+        return RECOVER_SECONDS;
     }
 }
