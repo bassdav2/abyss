@@ -15,14 +15,24 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Anwendungsfälle: Tauchgang beginnen, fortsetzen, sichern, Ergebnis verbuchen, im Archiv
- * freischalten und Aussehen wählen. Koordiniert Domäne und Repository, enthält aber weder
- * Spielregeln noch UI-Elemente.
+ * Einziger Einstieg der Oberfläche in die Anwendungsschicht: Tauchgang beginnen, fortsetzen,
+ * sichern, Ergebnis verbuchen, freischalten und Aussehen wählen. Koordiniert Domäne, Hauptbuch und
+ * Repository und rechnet selbst nicht.
  *
- * <p>GRASP Controller: Alle Systemoperationen eines Tauchgangs ({@link #step}, {@link
- * #chooseNextRoom}, {@link #take} …) laufen über diese Klasse. Die Oberfläche liest den Zustand des
- * {@link GameRun} nur noch; wann gesichert und wann das Ergebnis verbucht wird, entscheidet allein
- * die Anwendungsschicht.
+ * <p>Nicht zuständig für Spielregeln (Domäne, {@link GameRun}), für Belohnungsregeln ({@link
+ * ProgressRules}), für das Verbuchen ({@link ProgressLedger}) und für Dateiformate ({@link
+ * GameRepository}).
+ *
+ * <p>Rolle Controller: Alle Systemoperationen eines Tauchgangs ({@link #step}, {@link
+ * #chooseNextRoom}, {@link #take} …) laufen über diese Klasse; wann gesichert und wann das Ergebnis
+ * verbucht wird, entscheidet allein sie. Abgrenzung zu {@link GameRun}: Der Tauchgang ist die
+ * Fassade und Grenze der Domäne; er kennt weder Profil noch Speicher. Der Controller steht darüber,
+ * ruft ihn in fester Folge auf und verwahrt seine Spielstände.
+ *
+ * <p>Muster: Controller (Systemoperationen der Oberfläche), Mitspieler {@link ProgressLedger},
+ * {@link GameRepository}.
+ *
+ * <p>Muster: Memento (Verwahrer), Urheber {@link GameRun}, Memento {@link RunCheckpoint}.
  */
 public final class GameService {
     /** Stellenwert des Jahres im Seed JJJJMMTT. */
@@ -33,14 +43,23 @@ public final class GameService {
 
     private final GameRepository repository;
     private Profile profile;
+
+    /** Zuletzt gesicherter Spielstand; nach einem Schreibfehler liegt er nur im Speicher. */
     private Optional<RunCheckpoint> saved = Optional.empty();
+
+    /** Laufender Tauchgang oder {@code null} vor dem ersten Start. */
     private GameRun run;
+
     private final ProgressLedger ledger = new ProgressLedger();
+
+    /** {@code true}, sobald Sieg oder Niederlage des laufenden Durchlaufs verbucht sind. */
     private boolean outcomeRecorded;
+
     private String storageMessage = "";
 
     /**
-     * Lädt Profil und Raum-Sicherung. Defekte Dateien verhindern den Start nicht.
+     * Lädt Profil und Spielstand. Defekte Dateien verhindern den Start nicht; der Spielstand wird
+     * probeweise ohne Verstärkungen der Talente hergestellt.
      *
      * @param repository Speicherzugriff
      */
@@ -76,12 +95,13 @@ public final class GameService {
     }
 
     /**
-     * Beginnt einen neuen Tauchgang und ersetzt eine bestehende Raum-Sicherung.
+     * Beginnt einen neuen Tauchgang und ersetzt einen bestehenden Spielstand.
      *
      * @param loadout Auswahl der Vorbereitung
      * @param seed Routen-Seed
      * @return neuer Tauchgang
-     * @throws IllegalArgumentException wenn Klasse, Waffe, Modul oder Druckstufe gesperrt sind
+     * @throws IllegalArgumentException wenn Klasse, Waffe, Fähigkeit oder Schwierigkeit gesperrt
+     *     sind
      */
     public GameRun start(Loadout loadout, long seed) {
         if (!profile.owns(loadout.diver())
@@ -117,9 +137,9 @@ public final class GameService {
     }
 
     /**
-     * Setzt die gespeicherte Raum-Sicherung fort.
+     * Setzt den gespeicherten Spielstand fort, diesmal mit den Verstärkungen der Talente.
      *
-     * @return fortgesetzter Tauchgang oder leer, wenn keine gültige Sicherung existiert
+     * @return fortgesetzter Tauchgang oder leer, wenn kein gültiger Spielstand existiert
      */
     public Optional<GameRun> resume() {
         if (saved.isEmpty()) return Optional.empty();
@@ -140,7 +160,10 @@ public final class GameService {
         }
     }
 
-    /** Sichert den aktuellen Raumeingang und verbucht Zwischenstände im Profil. */
+    /**
+     * Verbucht Zwischenstände im Profil und sichert den aktuellen Raumeingang. In jeder Phase und
+     * beliebig oft aufrufbar.
+     */
     public void saveRoom() {
         if (run == null) return;
         profile = ledger.bank(run, profile);
@@ -153,7 +176,7 @@ public final class GameService {
         }
     }
 
-    /** Verbucht Sieg oder Niederlage genau einmal und entfernt die Raum-Sicherung. */
+    /** Verbucht Sieg oder Niederlage genau einmal und entfernt den Spielstand. */
     public void recordOutcome() {
         if (run == null
                 || outcomeRecorded
@@ -172,9 +195,9 @@ public final class GameService {
     }
 
     /**
-     * Beginnt nach einem Sieg den nächsten Zyklus mit demselben Build.
+     * Beginnt nach einem Sieg den nächsten Durchlauf mit demselben Build.
      *
-     * @return {@code true}, wenn ein neuer Zyklus begann
+     * @return {@code true}, wenn ein neuer Durchlauf begann
      */
     public boolean nextCycle() {
         if (run == null || !run.nextCycle()) return false;
@@ -183,12 +206,10 @@ public final class GameService {
         return true;
     }
 
-    // --- Systemoperationen während eines Tauchgangs (GRASP Controller) -------------------------
-
     /**
      * Führt einen Simulationsschritt aus und verbucht ein Ende des Tauchgangs genau einmal.
      *
-     * @param seconds Dauer des Schritts
+     * @param seconds Dauer des Schritts in Sekunden
      * @param input Eingabe dieses Schritts
      */
     public void step(double seconds, InputFrame input) {
@@ -211,7 +232,7 @@ public final class GameService {
     }
 
     /**
-     * Übernimmt ein Angebot aus Bergung, Schwarzmarkt oder Werkstatt.
+     * Übernimmt ein Angebot aus Beute, Schwarzmarkt oder Werkstatt.
      *
      * @param offer Angebot
      * @return {@code true}, wenn das Angebot übernommen wurde
@@ -221,7 +242,7 @@ public final class GameService {
     }
 
     /**
-     * Wählt eine Verbesserung beim Stufenaufstieg.
+     * Wählt eine Verbesserung beim Level-Up.
      *
      * @param offer gewählte Verbesserung
      * @return {@code true}, wenn sie übernommen wurde
@@ -231,7 +252,7 @@ public final class GameService {
     }
 
     /**
-     * Nimmt einen Handel in der Druckkapelle an.
+     * Nimmt einen Handel am Schrein an.
      *
      * @param deal Handel
      * @return {@code true}, wenn der Handel zustande kam
@@ -259,28 +280,27 @@ public final class GameService {
     }
 
     /**
-     * Laufbahnwert der Abschüsse eines Tauchgangs. Die ersten 500 zählen voll, danach wächst der
-     * Wert mit der Wurzel: Endgame-Schwärme mit zehntausenden Abschüssen bringen viel, aber nicht
-     * die ganze Laufbahn auf einmal.
+     * Leitet weiter an {@link ProgressRules#killCredit}.
      *
      * @param kills Abschüsse im Tauchgang
-     * @return Erfahrung dafür
+     * @return Erfahrung der Talente dafür
      */
     static long killCredit(int kills) {
         return ProgressRules.killCredit(kills);
     }
 
     /**
-     * Gibt neu erreichte Logbuch-Einträge einmalig zur Anzeige heraus.
+     * Gibt neu erreichte Erfolge einmalig zur Anzeige heraus; leitet weiter an {@link
+     * ProgressLedger#drainAchievements}.
      *
-     * @return seit dem letzten Aufruf erreichte Einträge
+     * @return seit dem letzten Aufruf erreichte Erfolge in Deklarationsfolge
      */
     public List<Achievement> takeAchievements() {
         return ledger.drainAchievements();
     }
 
     /**
-     * Kauft einen Knoten eines Skill-Baums mit Punkten der Laufbahn.
+     * Kauft einen Knoten eines Skill-Baums mit Punkten der Talente.
      *
      * @param node Knoten
      * @return {@code true}, wenn gekauft und gespeichert wurde
@@ -295,18 +315,24 @@ public final class GameService {
     }
 
     /**
-     * @return Laufbahn-Ergebnis des letzten Tauchgangs für die Auswertung
+     * Liefert das Ergebnis der Talente seit dem letzten Start oder Fortsetzen; leitet weiter an
+     * {@link ProgressLedger#lastCareer}.
+     *
+     * @return Ergebnis der Talente für die Auswertung
      */
     public CareerReport lastCareer() {
         return ledger.lastCareer();
     }
 
     /**
-     * Laufbahn-Ergebnis eines Tauchgangs.
+     * Ergebnis der Talente eines Tauchgangs, summiert über alle Verbuchungen seit dem letzten Start
+     * oder Fortsetzen.
      *
-     * @param xp gewonnene Laufbahnerfahrung
-     * @param rank Laufbahnrang danach
-     * @param rankUps gewonnene Laufbahnränge
+     * <p>Muster: Null-Objekt ({@link #NONE}).
+     *
+     * @param xp gewonnene Erfahrung des Kontos
+     * @param rank Rang des Kontos danach
+     * @param rankUps gewonnene Ränge des Kontos
      * @param classRank Rang der Klasse danach
      * @param classRankUps gewonnene Klassenränge
      * @param masteryUps Waffen mit neuer Meisterschaftsstufe
@@ -318,14 +344,26 @@ public final class GameService {
             int classRank,
             int classRankUps,
             List<Weapon> masteryUps) {
-        /** Noch kein Ergebnis. */
+        /** Noch kein Ergebnis: alle Werte 0, keine Waffe. */
         public static final CareerReport NONE = new CareerReport(0, 0, 0, 0, 0, List.of());
 
-        /** Kopiert die Liste. */
+        /** Kopiert die Liste der Waffen. */
         public CareerReport {
             masteryUps = List.copyOf(masteryUps);
         }
 
+        /**
+         * Ergänzt das Ergebnis um eine Verbuchung: Zuwächse werden addiert, Ränge ersetzt, neue
+         * Waffen hinten angehängt.
+         *
+         * @param gained verbuchte Erfahrung des Kontos
+         * @param rank Rang des Kontos danach
+         * @param ups gewonnene Ränge des Kontos
+         * @param classRank Rang der Klasse danach
+         * @param classUps gewonnene Ränge der Klasse
+         * @param mastery Waffen mit neuer Meisterschaftsstufe
+         * @return ergänztes Ergebnis
+         */
         CareerReport add(
                 long gained, int rank, int ups, int classRank, int classUps, List<Weapon> mastery) {
             var weapons = new ArrayList<>(masteryUps);
@@ -336,7 +374,7 @@ public final class GameService {
     }
 
     /**
-     * Kauft eine Freischaltung im Archiv.
+     * Kauft eine Freischaltung mit Kernen.
      *
      * @param unlock Freischaltung
      * @return {@code true}, wenn gekauft und gespeichert wurde
@@ -391,6 +429,7 @@ public final class GameService {
         persistProfile();
     }
 
+    /** Speichert das Profil; ein Fehler wird zur Speichermeldung statt zur Ausnahme. */
     private void persistProfile() {
         try {
             repository.saveProfile(profile);
@@ -400,6 +439,8 @@ public final class GameService {
     }
 
     /**
+     * Liefert das aktuelle Profil.
+     *
      * @return aktuelles Profil
      */
     public Profile profile() {
@@ -407,13 +448,19 @@ public final class GameService {
     }
 
     /**
-     * @return gespeicherte Raum-Sicherung
+     * Liefert den zuletzt gesicherten Spielstand. Nach einem fehlgeschlagenen Schreiben liegt er
+     * nur im Speicher, nicht auf der Platte.
+     *
+     * @return Spielstand oder leer
      */
     public Optional<RunCheckpoint> saved() {
         return saved;
     }
 
     /**
+     * Liefert den laufenden Tauchgang. Ohne Aufrufer in der Oberfläche (sie hält die Referenz aus
+     * {@link #start} und {@link #resume} selbst); bleibt, weil öffentlicher Vertrag.
+     *
      * @return laufender Tauchgang oder {@code null}
      */
     public GameRun run() {
@@ -421,7 +468,10 @@ public final class GameService {
     }
 
     /**
-     * @return beim letzten Abschluss insgesamt gutgeschriebene Datenkerne
+     * Liefert die Kerne des letzten Abschlusses; leitet weiter an {@link
+     * ProgressLedger#lastCoreReward}.
+     *
+     * @return beim letzten Abschluss insgesamt gutgeschriebene Kerne, 0 nach einer Zwischenbuchung
      */
     public int lastCoreReward() {
         return ledger.lastCoreReward();
