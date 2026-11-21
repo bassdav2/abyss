@@ -63,7 +63,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior NANODRONE = new NanodroneBrain();
 
     /** Verhalten des Säurespuckers ({@link EnemyKind#SPITTER}). */
-    static final EnemyBehavior SPITTER = new Behaviors.Spitter();
+    static final EnemyBehavior SPITTER = new SpitterBrain();
 
     /** Verhalten der Zündmilbe ({@link EnemyKind#FUSE}). */
     static final EnemyBehavior FUSE = new Behaviors.Fuse();
