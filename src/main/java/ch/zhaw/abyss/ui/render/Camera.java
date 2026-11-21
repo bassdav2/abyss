@@ -5,6 +5,39 @@ package ch.zhaw.abyss.ui.render;
  * Rein darstellend; die Kamera beeinflusst keine Spielregeln.
  */
 public final class Camera {
+    /** Vorausblick in Blickrichtung in Pixeln. */
+    private static final int LOOK_AHEAD_PX = 34;
+
+    /** Folgerate der Kamera zum Ziel je Sekunde (exponentielle Annäherung). */
+    private static final double FOLLOW_RATE_PER_SECOND = 5.5;
+
+    /** Abbau des Traumas je Sekunde. */
+    private static final double TRAUMA_DECAY_PER_SECOND = 1.6;
+
+    /** Grösster Wackelausschlag bei vollem Trauma in Pixeln, vor dem Faktor der Einstellungen. */
+    private static final int MAX_SHAKE_PX = 7;
+
+    /** Schnelle Wackelfrequenz waagrecht in Bogenmass je Sekunde. */
+    private static final int SHAKE_X_FAST_RADIANS_PER_SECOND = 91;
+
+    /** Langsame Wackelfrequenz waagrecht in Bogenmass je Sekunde. */
+    private static final int SHAKE_X_SLOW_RADIANS_PER_SECOND = 37;
+
+    /** Schnelle Wackelfrequenz senkrecht in Bogenmass je Sekunde. */
+    private static final int SHAKE_Y_FAST_RADIANS_PER_SECOND = 83;
+
+    /** Langsame Wackelfrequenz senkrecht in Bogenmass je Sekunde. */
+    private static final int SHAKE_Y_SLOW_RADIANS_PER_SECOND = 29;
+
+    /** Anteil der schnellen Schwingung am Wackeln. */
+    private static final double SHAKE_FAST_SHARE = .6;
+
+    /** Anteil der langsamen Schwingung am Wackeln. */
+    private static final double SHAKE_SLOW_SHARE = .4;
+
+    /** Senkrechtes Wackeln als Faktor des waagrechten Ausschlags. */
+    private static final double SHAKE_VERTICAL_FACTOR = .7;
+
     private double x, target, trauma, time;
     private double shakeX, shakeY;
 
@@ -23,15 +56,24 @@ public final class Camera {
         time += dt;
         target =
                 clamp(
-                        focusX - viewWidth / 2.0 + facing * 34,
+                        focusX - viewWidth / 2.0 + facing * LOOK_AHEAD_PX,
                         0,
                         Math.max(0, roomWidth - viewWidth));
-        x += (target - x) * (1 - Math.exp(-5.5 * dt));
+        x += (target - x) * (1 - Math.exp(-FOLLOW_RATE_PER_SECOND * dt));
         x = clamp(x, 0, Math.max(0, roomWidth - viewWidth));
-        trauma = Math.max(0, trauma - dt * 1.6);
-        double amount = trauma * trauma * 7 * shakeScale;
-        shakeX = amount * (Math.sin(time * 91) * .6 + Math.sin(time * 37) * .4);
-        shakeY = amount * (Math.cos(time * 83) * .6 + Math.sin(time * 29) * .4) * .7;
+        trauma = Math.max(0, trauma - dt * TRAUMA_DECAY_PER_SECOND);
+        double amount = trauma * trauma * MAX_SHAKE_PX * shakeScale;
+        shakeX =
+                amount
+                        * (Math.sin(time * SHAKE_X_FAST_RADIANS_PER_SECOND) * SHAKE_FAST_SHARE
+                                + Math.sin(time * SHAKE_X_SLOW_RADIANS_PER_SECOND)
+                                        * SHAKE_SLOW_SHARE);
+        shakeY =
+                amount
+                        * (Math.cos(time * SHAKE_Y_FAST_RADIANS_PER_SECOND) * SHAKE_FAST_SHARE
+                                + Math.sin(time * SHAKE_Y_SLOW_RADIANS_PER_SECOND)
+                                        * SHAKE_SLOW_SHARE)
+                        * SHAKE_VERTICAL_FACTOR;
     }
 
     /**
