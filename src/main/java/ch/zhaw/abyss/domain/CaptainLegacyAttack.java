@@ -36,12 +36,6 @@ final class CaptainLegacyAttack implements BossAttack {
     }
 
     @Override
-    public void strike(
-            BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        CaptainBrain.legacyStrike(enemy, run, seconds);
-    }
-
-    @Override
     public double recoverSeconds(Enemy enemy) {
         return CaptainBrain.legacyRecoverTime(enemy);
     }

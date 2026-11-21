@@ -46,9 +46,9 @@ final class CaptainBrain extends BossBrain {
 
     /** Angriffsmuster des Lotsen, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
-        LEGACY, // HARPOON
-        LEGACY, // CHARGE
-        LEGACY, // WAVE
+        new CaptainHarpoon(),
+        new CaptainCharge(),
+        new CaptainWave(),
         LEGACY, // DRONES
         LEGACY, // BARRAGE
         LEGACY, // TORPEDO
@@ -330,9 +330,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case HARPOON -> enemy.enraged ? .6 : .75;
-            case CHARGE -> .9;
-            case WAVE -> .8;
             case DRONES, BOARDING -> .7;
             case TORPEDO -> .8;
             case CROSSFIRE, RINGS -> .7;
@@ -347,21 +344,13 @@ final class CaptainBrain extends BossBrain {
     static Telegraph legacyTelegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         return switch (enemy.pattern) {
-            case HARPOON, TORPEDO ->
+            case TORPEDO ->
                     new Telegraph(
                             Telegraph.Shape.AIM,
                             enemy.x,
                             enemy.y - enemy.height * .6,
                             enemy.targetX,
                             enemy.targetY);
-            case CHARGE ->
-                    new Telegraph(
-                            Telegraph.Shape.FLOOR,
-                            enemy.x,
-                            enemy.y,
-                            enemy.facing > 0 ? width - 50 : 50,
-                            enemy.y);
-            case WAVE -> new Telegraph(Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, width - 60, 0);
             case BLINK ->
                     new Telegraph(
                             Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, 175, 0);
@@ -375,7 +364,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy enemy) {
         return switch (enemy.pattern) {
-            case CHARGE -> 3;
             case RHYTHM -> .9 + RHYTHMS[Math.min(enemy.phase, 2)].length() * rhythmSpacing(enemy);
             case BEAMS -> enemy.phase >= 2 ? 2.1 : 1.6;
             case RINGS -> 1.0;
@@ -386,27 +374,6 @@ final class CaptainBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy enemy, GameRun run) {
         switch (enemy.pattern) {
-            case HARPOON -> {
-                double y = enemy.y - enemy.height * .6;
-                double angle = Math.atan2(enemy.targetY - y, enemy.targetX - enemy.x);
-                int shots = 1 + 2 * enemy.phase;
-                for (int i = 0; i < shots; i++)
-                    run.shoot(
-                            Projectile.Kind.ENEMY_HARPOON,
-                            false,
-                            enemy.x + enemy.facing * 40,
-                            y,
-                            Math.cos(angle + (i - (shots - 1) / 2.0) * .18) * 1150,
-                            Math.sin(angle + (i - (shots - 1) / 2.0) * .18) * 1150,
-                            16 * run.enemyDamage(),
-                            12,
-                            3);
-                run.emit(GameEvent.at(GameEvent.Type.HARPOON, enemy.x, y));
-            }
-            case WAVE -> {
-                run.shockwaves(enemy.x, 17 * run.enemyDamage(), 500);
-                run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 140, ""));
-            }
             case DRONES -> {
                 if (Brain.minions(enemy, run) < 3) {
                     run.summon(EnemyKind.DRONE, enemy.x - 200, GameRun.FLOOR - 220, enemy);
@@ -464,22 +431,10 @@ final class CaptainBrain extends BossBrain {
         run.emit(GameEvent.at(GameEvent.Type.TORPEDO, enemy.x, y));
     }
 
-    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
-    static void legacyStrike(Enemy enemy, GameRun run, double seconds) {
-        if (enemy.pattern != CHARGE) return;
-        enemy.vx = enemy.facing * 740;
-        Strikes.melee(enemy, run, 90, 150, 20);
-        if (Steering.atWall(enemy, run) || (enemy.x - enemy.targetX) * enemy.facing > 350)
-            enemy.stateTime = 0;
-    }
-
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy enemy) {
         // Die Pausen sind die Fenster für Schaden; nach schweren Mustern dauern sie länger.
         return switch (enemy.pattern) {
-            case HARPOON -> .9;
-            case CHARGE -> 1.8;
-            case WAVE -> 1.4;
             case DRONES, BOARDING -> 1.0;
             case TORPEDO -> 1.6;
             case CROSSFIRE, BARRAGE -> 1.6;
