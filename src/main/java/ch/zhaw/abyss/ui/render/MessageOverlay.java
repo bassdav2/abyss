@@ -12,7 +12,11 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
 /**
- * Zeichnet die Meldungen des HUD aus dem Modell {@link HudMessages} auf die Oberflächenebene.
+ * Zeichnet die Meldungen des HUD aus dem Modell {@link HudMessages} auf die Oberflächenebene:
+ * Kurzmeldungen, kompakte Kopfzeile und Raumkarte; das Banner übergibt sie an {@link
+ * BannerOverlay}.
+ *
+ * <p>Nicht zuständig für den Boss-Auftritt ({@link BossIntroOverlay}).
  *
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Ansicht zum Modell {@link
  * HudMessages}.
@@ -105,20 +109,41 @@ final class MessageOverlay {
     /** Deckkraft der Linie unter dem Raumtitel bei voller Einblendung: {@value}. */
     private static final double CARD_LINE_OPACITY_SHARE = .8;
 
+    /** Pixelschrift für alle Meldungen. */
     private final PixelFont font;
+
+    /** Modell der Meldungen, nur gelesen. */
     private final HudMessages messages;
+
+    /** Zeichnet das Banner aus demselben Modell. */
     private final BannerOverlay bannerOverlay;
 
+    /**
+     * Baut die Ansicht samt ihrer Bannerzeichnung.
+     *
+     * @param font Pixelschrift
+     * @param messages Modell der Meldungen, geteilt mit der Fassade
+     */
     MessageOverlay(PixelFont font, HudMessages messages) {
         this.font = font;
         this.messages = messages;
         this.bannerOverlay = new BannerOverlay(font, messages);
     }
 
+    /**
+     * Zeichnet nur die Kurzmeldungen an ihrer festen Oberkante, ohne Raumkarte und Banner.
+     *
+     * @param f Ziel auf der Oberflächenebene (960 × 540)
+     */
     void drawMessagesOnly(Frame f) {
         drawToasts(f, TOAST_TOP_UI_PX);
     }
 
+    /**
+     * Zeichnet die neueste Kurzmeldung gekürzt rechts in der Kopfzeile.
+     *
+     * @param f Ziel auf der Oberflächenebene (960 × 540)
+     */
     void drawMessagesCompact(Frame f) {
         int shown = 0;
         // Nur die neueste Meldung in der oberen Zeile; darunter liegt die Kernanzeige.
@@ -159,6 +184,12 @@ final class MessageOverlay {
         }
     }
 
+    /**
+     * Zeichnet Kurzmeldungen an ihrer gleitenden Lage, dann die Raumkarte, solange kein
+     * Boss-Auftritt läuft, und sonst das Banner.
+     *
+     * @param f Ziel auf der Oberflächenebene (960 × 540)
+     */
     void drawMessages(Frame f) {
         boolean cardShown = messages.card() != null && messages.bossName() == null;
         drawToasts(f, (int) Math.round(messages.toastY()));
@@ -204,6 +235,12 @@ final class MessageOverlay {
                 Frame.alpha(Pal.RUST_5, a * CARD_LINE_OPACITY_SHARE));
     }
 
+    /**
+     * Zeichnet alle Kurzmeldungen untereinander, älteste oben.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param top Oberkante der ersten Meldung in Oberflächenpixeln
+     */
     private void drawToasts(Frame f, int top) {
         int y = top;
         for (var t : messages.toasts()) {
