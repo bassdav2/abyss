@@ -4,6 +4,8 @@ package ch.zhaw.abyss.domain;
  * Ausweichen der Figur: Beginn mit Dauer, Abklingzeit und Unverwundbarkeit, Nachbilder des
  * Phasenkerns und Treffer des Klingenrumpfs.
  *
+ * <p>Nicht zuständig für Ausweichtempo und Ablauf der Ausweichzeit; die setzt {@link PlayerMotor}.
+ *
  * <p>Muster: Pure Fabrication (aus {@link PlayerMotor} gelöst), Mitspieler {@link Player}, {@link
  * MoveState}.
  */
@@ -53,8 +55,15 @@ final class PlayerDash {
     /** Rückstoss des Klingenrumpfs in Welteinheiten je Sekunde. */
     private static final int DASH_BLADE_KNOCKBACK = 120;
 
+    /** Tauchgang, dessen Figur ausweicht; die Figur wird bei jedem Aufruf neu gelesen. */
     private final GameRun run;
 
+    /**
+     * Erzeugt den Mitarbeiter; liest nichts aus {@code run}, weil {@link PlayerMotor} ihn vor der
+     * Figur baut.
+     *
+     * @param run Tauchgang
+     */
     PlayerDash(GameRun run) {
         this.run = run;
     }
