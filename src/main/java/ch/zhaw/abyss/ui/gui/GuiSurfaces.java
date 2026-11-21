@@ -6,6 +6,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Flächen der Oberfläche: Schottplatte, eingelassener Monitor und Kopfzeile.
  *
+ * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 3 Pixeln bleiben Literale; Farben, Masse,
+ * Schleifengrenzen und Perioden sind benannt.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiText}.
  */
 final class GuiSurfaces {
@@ -81,6 +84,12 @@ final class GuiSurfaces {
     private final Gui gui;
     private final GuiText guiText;
 
+    /**
+     * Erzeugt den Flächenzeichner.
+     *
+     * @param gui Oberfläche, deren aktuelles Zielbild beschrieben wird
+     * @param guiText Textzeichner für Kennung und Titel der Kopfzeile
+     */
     GuiSurfaces(Gui gui, GuiText guiText) {
         this.gui = gui;
         this.guiText = guiText;
@@ -90,6 +99,14 @@ final class GuiSurfaces {
         return gui.frame();
     }
 
+    /**
+     * Zeichnet eine Schottplatte mit Fase und vier Nieten.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     void panel(int x, int y, int w, int h) {
         f().fill(x, y, w, h, PLATE_FACE);
         f().rect(x, y, w, h, Pal.OUTLINE);
@@ -103,6 +120,12 @@ final class GuiSurfaces {
         rivet(x + w - RIVET_FAR_INSET_UI_PX, y + h - RIVET_FAR_INSET_UI_PX);
     }
 
+    /**
+     * Zeichnet eine Niete aus vier Pixeln mit Glanzpunkt oben links.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     */
     private void rivet(int x, int y) {
         f().pixel(x, y, RIVET_HIGHLIGHT);
         f().pixel(x + 1, y, GuiColors.STEEL_LIGHT);
@@ -110,6 +133,15 @@ final class GuiSurfaces {
         f().pixel(x + 1, y + 1, GuiColors.STEEL_SHADE);
     }
 
+    /**
+     * Zeichnet einen eingelassenen Monitor mit Zeilenraster in der Leuchtfarbe.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param tone Farbfamilie des Rasters
+     */
     void screen(int x, int y, int w, int h, Gui.Tone tone) {
         f().fill(x, y, w, h, MONITOR_GLASS);
         f().fill(x, y, w, 1, GuiColors.OPAQUE_BLACK);
@@ -120,6 +152,14 @@ final class GuiSurfaces {
             f().fill(x + 1, yy, w - 2, 1, Frame.alpha(tone.glow, MONITOR_SCANLINE_ALPHA));
     }
 
+    /**
+     * Zeichnet die Kopfzeile über die ganze Bildbreite mit Warnstreifen, Kennung, Zierlinie und
+     * Titel.
+     *
+     * @param kicker kleine Kennung über dem Titel
+     * @param title Titel in doppelter Grösse
+     * @param tone Farbfamilie von Kennung und Zierlinie
+     */
     void header(String kicker, String title, Gui.Tone tone) {
         f().fill(0, 0, f().width(), Gui.HEADER, GuiColors.HEADER_BACKGROUND);
         f().fill(0, Gui.HEADER, f().width(), DIVIDER_THICKNESS_UI_PX, GuiColors.DIVIDER);
