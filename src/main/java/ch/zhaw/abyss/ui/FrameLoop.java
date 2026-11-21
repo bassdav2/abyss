@@ -10,7 +10,8 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * Ein Bild des Fensters: Bildzeit messen, simulieren, Hintergrund und Bildschirm zeichnen, das Bild
  * ausgeben und Meldungen des Dienstes zeigen.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
+ * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link RunSession},
+ * {@link SimulationClock}.
  */
 final class FrameLoop {
     /** Länge des Auftakts in Sekunden, nach der er von selbst endet. */
@@ -36,6 +37,14 @@ final class FrameLoop {
     private final InputController input;
     private final PixelView view;
 
+    /**
+     * Legt die Bildschleife an und übernimmt Dienst, Zeichner, Eingabe und Bildausgabe des
+     * Fensters.
+     *
+     * @param window Fenster mit Bildschirmzustand, Ton und Meldungen
+     * @param clock Takt des Fensters
+     * @param session Tauchgang im Fenster
+     */
     FrameLoop(GameWindow window, SimulationClock clock, RunSession session) {
         this.window = window;
         this.clock = clock;
@@ -46,6 +55,13 @@ final class FrameLoop {
         this.view = window.view();
     }
 
+    /**
+     * Läuft einmal je Bild der JavaFX-Schleife: misst die Bildzeit, spielt je nach Bildschirm den
+     * Auftakt, simuliert den Tauchgang oder zeichnet einen Bildschirm über angehaltener Welt oder
+     * Titelszene, und gibt das Bild danach aus.
+     *
+     * @param now Zeitstempel des Bildes in Nanosekunden
+     */
     void tick(long now) {
         double dt = clock.frameSeconds(now);
         var settings = service.profile().settings();
@@ -61,6 +77,12 @@ final class FrameLoop {
         present(settings);
     }
 
+    /**
+     * Spielt den Auftakt weiter und beendet ihn nach {@value #INTRO_LENGTH_SECONDS} Sekunden.
+     *
+     * @param dt Bildzeit in Sekunden
+     * @param settings aktuelle Einstellungen
+     */
     private void playIntro(double dt, Settings settings) {
         session.intro().advance(dt);
         renderer.update(dt, null, settings);
@@ -68,6 +90,14 @@ final class FrameLoop {
         if (session.intro().seconds() > INTRO_LENGTH_SECONDS) window.skipIntro();
     }
 
+    /**
+     * Simuliert ein Spielbild in dieser Reihenfolge: Spielzeit gutschreiben, fällige feste Schritte
+     * mit der aktuellen Eingabe ausführen, Ereignisse an Zeichner und Ton geben, Trefferpause
+     * übernehmen, Sitzung und Zeichner nachführen, Welt zeichnen.
+     *
+     * @param dt Bildzeit in Sekunden
+     * @param settings aktuelle Einstellungen
+     */
     private void simulate(double dt, Settings settings) {
         clock.accumulate(dt, renderer.timeScale());
         while (clock.stepDue()) {
@@ -86,6 +116,14 @@ final class FrameLoop {
         renderer.render(session.run(), settings, true);
     }
 
+    /**
+     * Zeichnet bei angehaltenem Tauchgang die Siegesszene (Ende nach {@value
+     * #ENDING_LENGTH_SECONDS} Sekunden), die Karte oder die abgedunkelte Welt mit dem Bildschirm
+     * darüber.
+     *
+     * @param dt Bildzeit in Sekunden
+     * @param settings aktuelle Einstellungen
+     */
     private void drawOverPausedRun(double dt, Settings settings) {
         if (window.screen() == Screen.OUTCOME && session.ending().playing()) {
             session.ending().advance(dt);
@@ -104,6 +142,13 @@ final class FrameLoop {
         }
     }
 
+    /**
+     * Zeichnet ohne Tauchgang die Titelszene, unter einem Menü abgedunkelt, und den Bildschirm
+     * darüber; verwirft dabei angesparte Spielzeit.
+     *
+     * @param dt Bildzeit in Sekunden
+     * @param settings aktuelle Einstellungen
+     */
     private void drawOverTitle(double dt, Settings settings) {
         clock.resetAccumulator();
         renderer.update(dt, null, settings);
@@ -112,6 +157,12 @@ final class FrameLoop {
         window.drawScreen(dt);
     }
 
+    /**
+     * Schliesst jedes Bild ab: stellt die Musikregie auf den Stand des Bildes ein, gibt das Bild
+     * aus und zeigt danach die Speichermeldung und neue Erfolge (je Erfolg mit Klang).
+     *
+     * @param settings aktuelle Einstellungen
+     */
     private void present(Settings settings) {
         window.audioContext(
                 session.run(),
