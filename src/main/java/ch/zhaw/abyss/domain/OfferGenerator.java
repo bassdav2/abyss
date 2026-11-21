@@ -11,6 +11,51 @@ import java.util.List;
  * UpgradeRoller}.
  */
 final class OfferGenerator {
+    /** Spannweite eines Prozentwurfs: {@code nextInt} liefert 0 bis {@value} - 1. */
+    private static final int PERCENT = 100;
+
+    /** Mindestzahl ausgereizter Upgrades, ab der ein Grenzbrecher angeboten werden kann. */
+    private static final int LIMIT_BREAK_MIN_CAPPED_COUNT = 3;
+
+    /** Chance in Prozent, dass ein fälliger Grenzbrecher angeboten wird. */
+    private static final int LIMIT_BREAK_CHANCE_PERCENT = 30;
+
+    /** Grundzahl der Karten einer Beute; jeder Kompass legt eine dazu. */
+    private static final int BASE_REWARD_CHOICES_COUNT = 3;
+
+    /** Preis jeder Karte einer Beute: kostenlos. */
+    private static final int REWARD_PRICE = 0;
+
+    /** Chance in Prozent, dass die letzte Karte einer Standardbeute eine Waffe wird. */
+    private static final int WEAPON_OFFER_CHANCE_PERCENT = 22;
+
+    /** Aufschlag des Schwarzmarkts je Sektion als Anteil des Grundpreises. */
+    private static final double MARKUP_PER_SECTOR_SHARE = .1;
+
+    /** Aufschlag des Schwarzmarkts je Druckstufe als Anteil des Grundpreises. */
+    private static final double MARKUP_PER_PRESSURE_SHARE = .1;
+
+    /** Zahl der Upgrades im Sortiment des Schwarzmarkts. */
+    private static final int MERCHANT_UPGRADE_COUNT = 4;
+
+    /** Preis eines Medkits am Schwarzmarkt in Schrott. */
+    private static final int MERCHANT_MEDKIT_PRICE = 22;
+
+    /** Preis einer Heilung am Schwarzmarkt in Schrott. */
+    private static final int MERCHANT_HEAL_PRICE = 18;
+
+    /** Preisfaktor der Mechanikerin in der Werkstatt. */
+    private static final double MECHANIC_PRICE_FACTOR = .75;
+
+    /** Zahl der Upgrades im Sortiment der Werkstatt. */
+    private static final int WORKSHOP_UPGRADE_COUNT = 2;
+
+    /** Pauschalpreis der Werkstatt für Upgrade und Medkit in Schrott, vor dem Preisfaktor. */
+    private static final int WORKSHOP_FLAT_PRICE = 20;
+
+    /** Höchstzahl der Handel, die ein Schrein anbietet. */
+    private static final int SHRINE_DEAL_COUNT = 3;
+
     private final GameRun run;
     private final UpgradeRoller roller;
 
@@ -54,18 +99,21 @@ final class OfferGenerator {
                     && entry.getKey().rarity() != Rarity.LEGENDARY
                     && entry.getKey().rarity() != Rarity.CURSED
                     && entry.getValue() >= p.maxStacks(entry.getKey())) capped++;
-        return capped >= 3 && run.rng.nextInt(100) < 30;
+        return capped >= LIMIT_BREAK_MIN_CAPPED_COUNT
+                && run.rng.nextInt(PERCENT) < LIMIT_BREAK_CHANCE_PERCENT;
     }
 
     List<Offer> rewardOffers(Rarity minimum) {
         var player = run.player;
-        int count = 3 + player.stacks(Item.COMPASS);
+        int count = BASE_REWARD_CHOICES_COUNT + player.stacks(Item.COMPASS);
         var result = new ArrayList<Offer>();
         var evolution = minimum != Rarity.COMMON ? evolution() : null;
-        if (evolution != null) result.add(Offer.item(evolution, 0));
+        if (evolution != null) result.add(Offer.item(evolution, REWARD_PRICE));
         for (var item : roller.rollItems(count - result.size(), minimum))
-            result.add(Offer.item(item, 0));
-        if (minimum == Rarity.COMMON && !result.isEmpty() && run.rng.nextInt(100) < 22) {
+            result.add(Offer.item(item, REWARD_PRICE));
+        if (minimum == Rarity.COMMON
+                && !result.isEmpty()
+                && run.rng.nextInt(PERCENT) < WEAPON_OFFER_CHANCE_PERCENT) {
             var weapons =
                     run.setup.weaponPool().stream()
                             .filter(w -> w != player.weapon)
@@ -74,30 +122,35 @@ final class OfferGenerator {
             if (!weapons.isEmpty())
                 result.set(
                         result.size() - 1,
-                        Offer.weapon(weapons.get(run.rng.nextInt(weapons.size())), 0));
+                        Offer.weapon(weapons.get(run.rng.nextInt(weapons.size())), REWARD_PRICE));
         }
         return List.copyOf(result);
     }
 
     List<Offer> merchantOffers(RoomPlan room) {
         var result = new ArrayList<Offer>();
-        double scale = 1 + .1 * room.sector() + .1 * run.setup.pressure();
-        for (var item : roller.rollItems(4, Rarity.COMMON))
+        double scale =
+                1
+                        + MARKUP_PER_SECTOR_SHARE * room.sector()
+                        + MARKUP_PER_PRESSURE_SHARE * run.setup.pressure();
+        for (var item : roller.rollItems(MERCHANT_UPGRADE_COUNT, Rarity.COMMON))
             result.add(Offer.item(item, (int) Math.round(item.rarity().price() * scale)));
-        result.add(Offer.service(Offer.Type.REPAIR_KIT, 22));
-        result.add(Offer.service(Offer.Type.HEAL, 18));
+        result.add(Offer.service(Offer.Type.REPAIR_KIT, MERCHANT_MEDKIT_PRICE));
+        result.add(Offer.service(Offer.Type.HEAL, MERCHANT_HEAL_PRICE));
         return List.copyOf(result);
     }
 
     private double discount() {
-        return run.player.diver == DiverClass.MECHANIC ? .75 : 1;
+        return run.player.diver == DiverClass.MECHANIC ? MECHANIC_PRICE_FACTOR : 1;
     }
 
     List<Offer> workshopOffers() {
         var result = new ArrayList<Offer>();
-        for (var item : roller.rollItems(2, Rarity.COMMON))
-            result.add(Offer.item(item, (int) Math.round(20 * discount())));
-        result.add(Offer.service(Offer.Type.REPAIR_KIT, (int) Math.round(20 * discount())));
+        for (var item : roller.rollItems(WORKSHOP_UPGRADE_COUNT, Rarity.COMMON))
+            result.add(Offer.item(item, (int) Math.round(WORKSHOP_FLAT_PRICE * discount())));
+        result.add(
+                Offer.service(
+                        Offer.Type.REPAIR_KIT, (int) Math.round(WORKSHOP_FLAT_PRICE * discount())));
         upgradeOffer().ifPresent(result::add);
         return List.copyOf(result);
     }
@@ -120,6 +173,6 @@ final class OfferGenerator {
             if (!owned) pool.add(deal);
         }
         Collections.shuffle(pool, run.rng);
-        return List.copyOf(pool.subList(0, Math.min(3, pool.size())));
+        return List.copyOf(pool.subList(0, Math.min(SHRINE_DEAL_COUNT, pool.size())));
     }
 }
