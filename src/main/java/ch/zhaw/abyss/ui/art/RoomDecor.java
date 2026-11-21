@@ -11,9 +11,32 @@ import java.util.Random;
  * Möbliert einen Raum nach seinem Thema: stellt Möbel entlang der Wand und das Schaustück des
  * Themas auf.
  *
+ * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
+ *
  * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class RoomDecor {
+    /** Spielraum für die Lage des ersten Möbels in Pixeln. */
+    private static final int FIRST_FURNITURE_RANGE_PX = 20;
+
+    /** Abstand zum rechten Rand, ab dem kein Möbel mehr beginnt, in Pixeln. */
+    private static final int FURNITURE_END_MARGIN_PX = 70;
+
+    /** Abstand zur Belohnung, unter dem kein Möbel beginnt, in Pixeln. */
+    private static final int REWARD_CLEARANCE_PX = 34;
+
+    /** Sprung über die Belohnung hinweg in Pixeln. */
+    private static final int REWARD_SKIP_PX = 40;
+
+    /** Kleinster Abstand zweier Möbel in Pixeln. */
+    private static final int FURNITURE_GAP_PX = 14;
+
+    /** Spielraum des Abstands zweier Möbel in Pixeln. */
+    private static final int FURNITURE_GAP_RANGE_PX = 40;
+
+    /** Anzahl der Möbelplätze je Thema, aus denen ein Zug wählt. */
+    private static final int FURNITURE_SLOTS = 4;
+
     private final int width;
     private final LivingFurniture living;
     private final CargoFurniture cargo;
@@ -32,14 +55,14 @@ final class RoomDecor {
 
     void props(Painter p, Random r, RoomPlan plan) {
         int reward = (int) Math.round(plan.layout().rewardX() * PX);
-        int x = 36 + r.nextInt(20);
-        while (x < width - 70) {
-            if (Math.abs(x - reward) < 34) {
-                x += 40;
+        int x = 36 + r.nextInt(FIRST_FURNITURE_RANGE_PX);
+        while (x < width - FURNITURE_END_MARGIN_PX) {
+            if (Math.abs(x - reward) < REWARD_CLEARANCE_PX) {
+                x += REWARD_SKIP_PX;
                 continue;
             }
             int used = prop(p, r, plan.theme(), x);
-            x += used + 14 + r.nextInt(40);
+            x += used + FURNITURE_GAP_PX + r.nextInt(FURNITURE_GAP_RANGE_PX);
         }
         switch (plan.theme()) {
             case REACTOR -> centerpieces.reactorCore(p, width / 2 - 20);
@@ -54,7 +77,7 @@ final class RoomDecor {
     }
 
     private int prop(Painter p, Random r, RoomTheme theme, int x) {
-        int choice = r.nextInt(4);
+        int choice = r.nextInt(FURNITURE_SLOTS);
         return switch (theme) {
             case QUARTERS, BRIG ->
                     choice < 2
