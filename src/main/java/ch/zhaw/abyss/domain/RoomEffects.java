@@ -1,10 +1,11 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Führt die raumweiten Wirkungen der Wächter auf die Figur: Tintenwolke und Sog, die beide mit dem
- * Raum enden.
+ * Führt die raumweiten Wirkungen der Wächter auf die Figur: Tintenwolke und Sog, die beide
+ * abklingen und spätestens mit dem Raum enden.
  *
- * <p>
+ * <p>Die Restdauer der Tintenwolke steht weiter im Feld {@link GameRun#ink}, weil die Brutmutter
+ * sie dort setzt; diese Klasse lässt sie abklingen und leitet ihre Stärke ab.
  *
  * <p>Muster: Information Expert (aus {@link GameRun} gelöst), Mitspieler {@link Player}.
  */
@@ -15,31 +16,51 @@ final class RoomEffects {
     /** Letzte Sekunden der Tintenwolke, in denen ihre Stärke von 1 auf 0 fällt. */
     private static final double INK_FADE_SECONDS = .6;
 
+    /** Tauchgang, dessen Tintenwolke diese Klasse abklingen lässt. */
     private final GameRun run;
 
-    /** Sog: Zielpunkt, Stärke und verbleibende Dauer eines Zugs auf die Figur. */
-    private double pullTargetX, pullSpeed, pullRemainingSeconds;
+    /** Zielpunkt des Sogs: horizontale Position in Welteinheiten. */
+    private double pullTargetX;
 
+    /** Zuggeschwindigkeit des Sogs in Welteinheiten je Sekunde, ohne Vorzeichen. */
+    private double pullSpeed;
+
+    /** Verbleibende Dauer des Sogs in Sekunden; 0 ohne Sog. */
+    private double pullRemainingSeconds;
+
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     RoomEffects(GameRun run) {
         this.run = run;
     }
 
+    /** Beendet Tintenwolke und Sog für den neu betretenen Raum. */
     void enterRoom() {
         run.ink = 0;
         pullRemainingSeconds = 0;
     }
 
+    /**
+     * Lässt Tintenwolke und Sog abklingen; beide Restdauern enden bei 0. Läuft in jedem Schritt,
+     * auch im gesicherten Raum.
+     *
+     * @param seconds Schrittweite in Sekunden
+     */
     void update(double seconds) {
         run.ink = Math.max(0, run.ink - seconds);
         pullRemainingSeconds = Math.max(0, pullRemainingSeconds - seconds);
     }
 
     /**
-     * Zieht die Figur zu einem Punkt, etwa der Sog der Brutmutter.
+     * Zieht die Figur zu einem Punkt, etwa der Sog der Brutmutter. Ein laufender Sog wird ersetzt,
+     * nicht verlängert.
      *
-     * @param x Zielpunkt
-     * @param speed Zuggeschwindigkeit
-     * @param seconds Dauer
+     * @param x Zielpunkt: horizontale Position in Welteinheiten
+     * @param speed Zuggeschwindigkeit in Welteinheiten je Sekunde
+     * @param seconds Dauer in Sekunden
      */
     void pull(double x, double speed, double seconds) {
         pullTargetX = x;
@@ -48,8 +69,11 @@ final class RoomEffects {
     }
 
     /**
+     * Liefert den Beitrag des Sogs zur Geschwindigkeit der Figur.
+     *
      * @param player Figur
-     * @return zusätzliche horizontale Geschwindigkeit durch einen Sog
+     * @return zusätzliche horizontale Geschwindigkeit in Welteinheiten je Sekunde, zum Zielpunkt
+     *     gerichtet; 0 ohne Sog und näher als {@value #PULL_DEAD_ZONE} Welteinheiten am Zielpunkt
      */
     double pullOn(Player player) {
         if (pullRemainingSeconds <= 0 || Math.abs(pullTargetX - player.x) < PULL_DEAD_ZONE)
@@ -58,6 +82,9 @@ final class RoomEffects {
     }
 
     /**
+     * Liefert die Stärke der Tintenwolke: voll, solange mehr als {@value #INK_FADE_SECONDS}
+     * Sekunden bleiben, danach linear fallend.
+     *
      * @return Stärke der Tintenwolke 0 bis 1
      */
     double inkStrength() {
