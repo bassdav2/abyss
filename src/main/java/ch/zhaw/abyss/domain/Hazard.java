@@ -7,18 +7,20 @@ package ch.zhaw.abyss.domain;
 public final class Hazard {
     /** Gefahrenarten. */
     public enum Kind {
-        STEAM(6, 150),
-        ELECTRIC(6, 34),
-        FIRE(4, 60),
-        ACID(4, 34),
-        BARRAGE(16, GameRun.FLOOR);
+        STEAM(6, 150, Rhythm.PULSING),
+        ELECTRIC(6, 34, Rhythm.PULSING),
+        FIRE(4, 60, Rhythm.LINGERING),
+        ACID(4, 34, Rhythm.LINGERING),
+        BARRAGE(16, GameRun.FLOOR, Rhythm.IMPACT);
 
         private final double damage;
         private final double height;
+        private final Rhythm rhythm;
 
-        Kind(double damage, double height) {
+        Kind(double damage, double height, Rhythm rhythm) {
             this.damage = damage;
             this.height = height;
+            this.rhythm = rhythm;
         }
 
         /**
@@ -33,6 +35,78 @@ public final class Hazard {
          */
         double height() {
             return height;
+        }
+
+        /**
+         * @return Warn- und Wirkfenster der Art
+         */
+        Rhythm rhythm() {
+            return rhythm;
+        }
+    }
+
+    /**
+     * Warn- und Wirkfenster einer Gefahrenart: pulsierend, liegend oder Einschlag.
+     *
+     * <p>Muster: Strategie (Enum mit Verhalten, drei Konstanten mit je eigenem Rumpf), Kontext
+     * {@link Hazard}. Zustandslos.
+     */
+    abstract static class Rhythm {
+        /** Dampf und Strom: pulsieren dauerhaft im festen Takt, erst ab Startzeit 0. */
+        static final Rhythm PULSING =
+                new Rhythm() {
+                    @Override
+                    boolean warning(Hazard h) {
+                        return h.time >= 0 && h.time % 6.5 < 1.15;
+                    }
+
+                    @Override
+                    boolean active(Hazard h) {
+                        return h.time >= 0 && h.time % 6.5 >= 1.15 && h.time % 6.5 < 2.6;
+                    }
+
+                    @Override
+                    double phase(Hazard h) {
+                        return Math.max(0, h.time % 6.5);
+                    }
+                };
+
+        /** Feuer und Säure: wirken, solange sie leben, und warnen nie. */
+        static final Rhythm LINGERING =
+                new Rhythm() {
+                    @Override
+                    boolean warning(Hazard h) {
+                        return false;
+                    }
+
+                    @Override
+                    boolean active(Hazard h) {
+                        return h.life > 0;
+                    }
+                };
+
+        /** Sperrfeuer: warnt bis zur Startzeit 0 und wirkt danach kurz. */
+        static final Rhythm IMPACT =
+                new Rhythm() {
+                    @Override
+                    boolean warning(Hazard h) {
+                        return h.time < 0;
+                    }
+
+                    @Override
+                    boolean active(Hazard h) {
+                        return h.time >= 0 && h.time < .3;
+                    }
+                };
+
+        private Rhythm() {}
+
+        abstract boolean warning(Hazard h);
+
+        abstract boolean active(Hazard h);
+
+        double phase(Hazard h) {
+            return h.time;
         }
     }
 
@@ -104,29 +178,21 @@ public final class Hazard {
      * @return {@code true}, während die Gefahr sichtbar warnt, aber noch nicht schadet
      */
     public boolean warning() {
-        return switch (kind) {
-            case STEAM, ELECTRIC -> time >= 0 && time % 6.5 < 1.15;
-            case BARRAGE -> time < 0;
-            default -> false;
-        };
+        return kind.rhythm().warning(this);
     }
 
     /**
      * @return {@code true}, während die Gefahr Schaden verursacht
      */
     public boolean active() {
-        return switch (kind) {
-            case STEAM, ELECTRIC -> time >= 0 && time % 6.5 >= 1.15 && time % 6.5 < 2.6;
-            case BARRAGE -> time >= 0 && time < .3;
-            case FIRE, ACID -> life > 0;
-        };
+        return kind.rhythm().active(this);
     }
 
     /**
      * @return Zeit im aktuellen Zyklus
      */
     public double phase() {
-        return kind == Kind.STEAM || kind == Kind.ELECTRIC ? Math.max(0, time % 6.5) : time;
+        return kind.rhythm().phase(this);
     }
 
     /**
