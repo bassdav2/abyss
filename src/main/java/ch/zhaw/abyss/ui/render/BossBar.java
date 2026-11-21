@@ -6,6 +6,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 
+import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -82,6 +83,10 @@ final class BossBar implements HudElement {
         f.fill(x, y, filled, HIGHLIGHT_HEIGHT_UI_PX, boss.armored() ? Pal.RED_4 : Pal.RUST_7);
         for (int k = 1; k < SEGMENT_COUNT; k++)
             f.fill(x + w * k / SEGMENT_COUNT, y, 1, BAR_HEIGHT_UI_PX, Pal.OUTLINE);
+        drawStateHint(f, boss, y, time);
+    }
+
+    private void drawStateHint(Frame f, Enemy boss, int y, double time) {
         String state =
                 boss.kind().guarded()
                         ? boss.armored()
