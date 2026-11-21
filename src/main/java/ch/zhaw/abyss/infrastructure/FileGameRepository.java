@@ -9,12 +9,23 @@ import java.nio.file.Path;
 import java.util.Optional;
 
 /**
- * Kleine versionierte Textdateien; kein Datenbank- oder Persistenzframework nötig. Liest die
- * Formate 1 bis 3, schreibt immer Format 3 und sichert unlesbare oder migrierte Originale vor dem
- * ersten Überschreiben als {@code .bak}.
+ * Speichert Profil und Spielstand in zwei kleinen versionierten Textdateien; kein Datenbank- oder
+ * Persistenzframework nötig. Liest die Formate 1 bis 3, schreibt immer Format 3 und merkt unlesbare
+ * oder übertragene Originale vor, damit sie vor dem ersten Überschreiben als {@code
+ * <Datei>.recovered-<Zufallsteil>.bak} gesichert werden.
+ *
+ * <p>Nicht zuständig für Dateizugriff ({@link SaveFiles}), Schlüssel und Lesearten ({@link
+ * ProfileCodec}, {@link CheckpointCodec}) und die alten Formate ({@link LegacyProfile}, {@link
+ * LegacyCheckpoint}); der Adapter legt nur die Reihenfolge fest.
+ *
+ * <p>Muster: Adapter (auf zwei Properties-Dateien), Mitspieler {@link GameRepository}, {@link
+ * SaveFiles}, {@link ProfileCodec}, {@link CheckpointCodec}.
  */
 public final class FileGameRepository implements GameRepository {
-    /** Aktuelle Formatversion. */
+    /**
+     * Aktuelle Formatversion ({@value}). Ohne Aufrufer ausserhalb der Klasse; bleibt als
+     * öffentlicher Vertrag.
+     */
     public static final String VERSION = SaveFiles.CURRENT_FORMAT;
 
     /** Dateiname des Profils im Speicherverzeichnis. */
@@ -23,16 +34,23 @@ public final class FileGameRepository implements GameRepository {
     /** Dateiname des Spielstands im Speicherverzeichnis. */
     private static final String CHECKPOINT_FILE = "checkpoint.properties";
 
+    /** Einzige Dateiablage dieses Repositorys; sie hält die Vormerkungen der Originale. */
     private final SaveFiles files;
 
     /**
-     * @param directory Verzeichnis für Profil und Raum-Sicherung
+     * Legt ein Repository für ein Speicherverzeichnis an; das Verzeichnis entsteht erst beim
+     * Schreiben.
+     *
+     * @param directory Verzeichnis für Profil und Spielstand
      */
     public FileGameRepository(Path directory) {
         this.files = new SaveFiles(directory);
     }
 
     /**
+     * Liefert das Speicherverzeichnis. Ohne Aufrufer ausserhalb der Klasse; bleibt als öffentlicher
+     * Vertrag.
+     *
      * @return Speicherverzeichnis
      */
     public Path directory() {
@@ -40,6 +58,8 @@ public final class FileGameRepository implements GameRepository {
     }
 
     /**
+     * Wählt das Speicherverzeichnis nach Systemeigenschaft und Betriebssystem.
+     *
      * @return plattformübliches Verzeichnis oder die Systemeigenschaft {@code abyss.saveDir}
      */
     public static Path defaultDirectory() {
@@ -51,6 +71,12 @@ public final class FileGameRepository implements GameRepository {
         return home.resolve(".abyss");
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Ein Profil der Formate 1 und 2 wird vorgemerkt, bevor es übertragen wird; ein unlesbares
+     * Profil, sobald der Fehler feststeht.
+     */
     @Override
     public Profile loadProfile() throws IOException {
         var path = files.path(PROFILE_FILE);
@@ -71,6 +97,12 @@ public final class FileGameRepository implements GameRepository {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Ein Spielstand der Formate 1 und 2 wird erst übertragen und danach vorgemerkt; ein
+     * unlesbarer Spielstand, sobald der Fehler feststeht.
+     */
     @Override
     public Optional<RunCheckpoint> loadCheckpoint() throws IOException {
         var path = files.path(CHECKPOINT_FILE);
@@ -103,6 +135,11 @@ public final class FileGameRepository implements GameRepository {
         files.write(files.path(CHECKPOINT_FILE), p);
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Eine Vormerkung des Originals bleibt bestehen.
+     */
     @Override
     public void clearCheckpoint() throws IOException {
         files.delete(files.path(CHECKPOINT_FILE));
