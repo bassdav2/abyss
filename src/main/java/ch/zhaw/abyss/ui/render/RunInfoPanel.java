@@ -20,7 +20,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet oben rechts Raum, Durchlauf, Eskalation, Schrott und Kerne.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
+ * HudElement}. Nicht zustandslos: hält das Zucken der Schrottzahl.
  */
 final class RunInfoPanel implements HudElement {
     /** Dauer, für die die Schrottzahl nach dem Einsammeln zuckt, in Sekunden: {@value}. */
@@ -86,21 +87,41 @@ final class RunInfoPanel implements HudElement {
     /** Textoberkante der Kernzahl in Oberflächenpixeln: {@value}. */
     private static final int CORE_TEXT_Y_UI_PX = 43;
 
+    /** Pixelschrift. */
     private final PixelFont font;
+
+    /** Restdauer des Zuckens der Schrottzahl in Sekunden, 0 ohne Zucken. */
     private double scrapBump;
 
+    /**
+     * Baut das Feld ohne Zucken.
+     *
+     * @param font Pixelschrift
+     */
     RunInfoPanel(PixelFont font) {
         this.font = font;
     }
 
+    /**
+     * Lässt die Schrottzahl für {@value #SCRAP_BUMP_SECONDS} Sekunden zucken, wenn Schrott
+     * eingesammelt wurde.
+     *
+     * @param kind Beuteart als Name; nur {@code "SCRAP"} wirkt
+     */
     void pickup(String kind) {
         if ("SCRAP".equals(kind)) scrapBump = SCRAP_BUMP_SECONDS;
     }
 
+    /**
+     * Baut das Zucken der Schrottzahl ab, nicht unter 0.
+     *
+     * @param dt Schrittweite in Sekunden
+     */
     void update(double dt) {
         scrapBump = Math.max(0, scrapBump - dt);
     }
 
+    /** Zeichnet Raum, Durchlauf und Eskalation, danach Schrott und Kerne. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
