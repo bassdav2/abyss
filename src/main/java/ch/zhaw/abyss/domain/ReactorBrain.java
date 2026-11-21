@@ -7,7 +7,7 @@ package ch.zhaw.abyss.domain;
  * bedient, kühlt den Kern und legt ihn lange frei, wer ihn vorher verschwendet hat, muss im
  * richtigen Moment ausweichen. Ab dem zweiten Zyklus wird die Spirale zum Prismensturm.
  */
-final class ReactorBrain extends Brain {
+final class ReactorBrain extends BossBrain {
     static final int FAN = 0, WAVE = 1, BEAM = 2, PULSE = 3, SPIRAL = 4, GRID = 5, MELTDOWN = 6;
     static final double PULSE_RADIUS = 430;
 
@@ -20,11 +20,25 @@ final class ReactorBrain extends Brain {
         {MELTDOWN, SPIRAL, BEAM, GRID, PULSE, FAN, BEAM}
     };
 
+    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
+    private static final BossAttack LEGACY = new ReactorLegacyAttack();
+
+    /** Angriffsmuster des Reaktorkerns, Index = Mustercode. */
+    private static final BossAttack[] ATTACKS = {
+        LEGACY, // FAN
+        LEGACY, // WAVE
+        LEGACY, // BEAM
+        LEGACY, // PULSE
+        LEGACY, // SPIRAL
+        LEGACY, // GRID
+        LEGACY // MELTDOWN
+    };
+
     @Override
     void approach(Enemy e, GameRun run, double dt) {
-        face(e, run);
+        Steering.face(e, run);
         double target = run.layout().width() / 2 + Math.sin(run.elapsed() * .3) * 260;
-        if (Math.abs(target - e.x) > 30) e.vx = Math.signum(target - e.x) * speed(e);
+        if (Math.abs(target - e.x) > 30) e.vx = Math.signum(target - e.x) * Steering.speed(e);
     }
 
     @Override
@@ -33,9 +47,18 @@ final class ReactorBrain extends Brain {
     }
 
     @Override
-    void choose(Enemy e, GameRun run) {
+    BossAttack[] attacks() {
+        return ATTACKS;
+    }
+
+    @Override
+    void selectPattern(Enemy e, GameRun run) {
         var cycle = CYCLES[e.phase];
         e.pattern = cycle[e.attacks % cycle.length];
+    }
+
+    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
+    static void legacyChosen(Enemy e, GameRun run) {
         if (e.pattern == BEAM) {
             e.burst = (e.attacks / 2) % 2;
             e.targetY = e.burst == 0 ? GameRun.FLOOR - 32 : GameRun.FLOOR - 205;
@@ -64,8 +87,8 @@ final class ReactorBrain extends Brain {
                                 .33));
     }
 
-    @Override
-    double windupTime(Enemy e) {
+    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
+    static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
             case FAN -> e.enraged ? .8 : 1.0;
             case WAVE -> .9;
@@ -77,8 +100,8 @@ final class ReactorBrain extends Brain {
         };
     }
 
-    @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
+    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
+    static Telegraph legacyTelegraph(Enemy e, GameRun run) {
         return switch (e.pattern) {
             case FAN ->
                     new Telegraph(
@@ -97,15 +120,15 @@ final class ReactorBrain extends Brain {
         };
     }
 
-    @Override
-    void windup(Enemy e, GameRun run, double dt) {
-        idle(e, run, dt);
+    /** Übergang: Ausholen für Muster ohne eigene Klasse. */
+    static void legacyWindup(BossBrain brain, Enemy e, GameRun run, double dt) {
+        brain.idle(e, run, dt);
         if (e.pattern == MELTDOWN && e.stateTime > MELTDOWN_TIME - dt * 1.5)
             run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "MELTDOWN"));
     }
 
-    @Override
-    double strikeTime(Enemy e) {
+    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
+    static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
             case BEAM -> .45;
             case SPIRAL -> 2.4;
@@ -114,17 +137,21 @@ final class ReactorBrain extends Brain {
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
+    void beforeBegin(Enemy e, GameRun run) {
         e.clock = 0;
         e.aux = run.rng.nextBoolean() ? 1 : -1;
+    }
+
+    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
+    static void legacyStrikeStart(Enemy e, GameRun run) {
         switch (e.pattern) {
             case FAN -> {
                 int spread = e.phase == 0 ? 2 : 3;
                 for (int i = -spread; i <= spread; i++)
-                    shootAt(e, run, i * .16, 380, 10, e.targetX, e.targetY);
+                    Strikes.shootAt(e, run, i * .16, 380, 10, e.targetX, e.targetY);
                 if (e.phase >= 1)
                     for (int i = -spread; i < spread; i++)
-                        shootAt(e, run, (i + .5) * .16, 300, 10, e.targetX, e.targetY);
+                        Strikes.shootAt(e, run, (i + .5) * .16, 300, 10, e.targetX, e.targetY);
             }
             case WAVE -> run.shockwaves(e.x, 16 * run.enemyDamage(), 440);
             case BEAM -> run.emit(new GameEvent(GameEvent.Type.ARC, e.x, e.targetY, -1, "beam"));
@@ -137,7 +164,8 @@ final class ReactorBrain extends Brain {
             }
             case PULSE -> {
                 run.emit(new GameEvent(GameEvent.Type.PULSE, e.x, e.centerY(), -PULSE_RADIUS, ""));
-                if (Math.hypot(dx(e, run), run.player.centerY() - e.centerY()) < PULSE_RADIUS)
+                if (Math.hypot(Steering.dx(e, run), run.player.centerY() - e.centerY())
+                        < PULSE_RADIUS)
                     run.combat.hurtPlayer(16 * run.enemyDamage(), e.x, e, false);
             }
             default -> {}
@@ -145,7 +173,12 @@ final class ReactorBrain extends Brain {
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
+    double beforeStrike(Enemy e, GameRun run, double dt) {
+        return e.clock;
+    }
+
+    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
+    static void legacyStrike(Enemy e, GameRun run, double dt) {
         if (e.pattern == BEAM && !e.strikeHit) {
             var beam = new Bounds(0, e.targetY - 18, run.layout().width(), 36);
             if (beam.intersects(run.player.bounds())
@@ -208,8 +241,8 @@ final class ReactorBrain extends Brain {
         return false;
     }
 
-    @Override
-    double recoverTime(Enemy e) {
+    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
+    static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
             case BEAM -> 1.1;
             case PULSE -> 1.6;
@@ -221,7 +254,7 @@ final class ReactorBrain extends Brain {
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldownSeconds(Enemy e) {
         return .35;
     }
 }
