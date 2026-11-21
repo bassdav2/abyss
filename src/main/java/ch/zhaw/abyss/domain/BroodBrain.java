@@ -60,6 +60,14 @@ final class BroodBrain extends BossBrain {
     /** Fallbeschleunigung eines Säureklumpens in Welteinheiten je Quadratsekunde ({@value}). */
     private static final int ACID_GRAVITY = 1500;
 
+    /**
+     * Abstand zum Boden in Welteinheiten, unter dem die Brutmutter als gelandet gilt ({@value}).
+     */
+    private static final int FLOOR_TOLERANCE = 1;
+
+    /** Wunschtempo des Absinkens nach Stoss und Sturz in Welteinheiten je Sekunde ({@value}). */
+    private static final int SINK_SPEED = 220;
+
     /** Rotation der Muster je Phase, mit einem eigenen Satz ab dem zweiten Durchlauf. */
     private static final AttackRotation ROTATION =
             AttackRotation.of(
@@ -180,11 +188,11 @@ final class BroodBrain extends BossBrain {
 
     /** Prüft, ob die Brutmutter den Boden erreicht hat. */
     static boolean touchesFloor(Enemy enemy) {
-        return enemy.y >= GameRun.FLOOR - 1;
+        return enemy.y >= GameRun.FLOOR - FLOOR_TOLERANCE;
     }
 
     /** Erholung nach Stoss und Sturz: sinkt an Ort und Stelle zum Boden. */
     static void sinkToFloor(Enemy enemy) {
-        Steering.flyTo(enemy, enemy.x, GameRun.FLOOR, 220);
+        Steering.flyTo(enemy, enemy.x, GameRun.FLOOR, SINK_SPEED);
     }
 }
