@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.H;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
 
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
@@ -39,6 +40,12 @@ final class TitleScreen {
             nav.wardrobe();
         if (g.button("settings", x + 3 * (w + gap), y, w, 36, "OPTIONEN", Tone.STEEL, true))
             nav.settings(false);
+        secondRow(g, profile);
+        statsLine(g, profile);
+        g.right(W - 12, H - 16, "V1.7", 0xFF3A4654);
+    }
+
+    private void secondRow(Gui g, Profile profile) {
         if (g.button(
                 "career",
                 CX - 250,
@@ -50,6 +57,9 @@ final class TitleScreen {
                 true)) nav.career();
         if (g.button("help", CX - 34, 452, 130, 20, "STEUERUNG", Tone.QUIET, true)) nav.help(false);
         if (g.button("quit", CX + 110, 452, 120, 20, "BEENDEN", Tone.QUIET, true)) nav.quit();
+    }
+
+    private static void statsLine(Gui g, Profile profile) {
         g.center(
                 CX,
                 500,
@@ -66,6 +76,5 @@ final class TitleScreen {
                         + "   ·   RANG "
                         + profile.career().rank(),
                 Gui.MUTED);
-        g.right(W - 12, H - 16, "V1.7", 0xFF3A4654);
     }
 }
