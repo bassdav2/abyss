@@ -10,6 +10,15 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui}.
  */
 final class GuiText {
+    /** Halbdurchsichtiges Schwarz des Schlagschattens unter Fliesstext (ARGB). */
+    private static final int TEXT_SHADOW = 0xC0000000;
+
+    /** Einfache Schriftgrösse für Fliesstext: {@value}. */
+    private static final int SINGLE_TEXT_SCALE = 1;
+
+    /** Doppelte Schriftgrösse, die {@link #fit} bevorzugt: {@value}. */
+    private static final int DOUBLE_TEXT_SCALE = 2;
+
     private final Gui gui;
     private final PixelFont font;
 
@@ -23,11 +32,11 @@ final class GuiText {
     }
 
     int width(String text) {
-        return font.width(text, 1);
+        return font.width(text, SINGLE_TEXT_SCALE);
     }
 
     void text(int x, int y, String text, int color) {
-        font.drawShadow(f(), text, x, y, color, 0xC0000000, 1);
+        font.drawShadow(f(), text, x, y, color, TEXT_SHADOW, SINGLE_TEXT_SCALE);
     }
 
     void big(int x, int y, String text, int color, int scale) {
@@ -43,7 +52,7 @@ final class GuiText {
     }
 
     int wrap(int x, int y, int w, String text, int color, int maxLines) {
-        return wrap(x, y, w, text, color, maxLines, 1);
+        return wrap(x, y, w, text, color, maxLines, SINGLE_TEXT_SCALE);
     }
 
     int wrap(int x, int y, int w, String text, int color, int maxLines, int scale) {
@@ -56,7 +65,7 @@ final class GuiText {
                     line = line.substring(0, line.length() - 1);
                 line = line + "…";
             }
-            font.drawShadow(f(), line, x, y + i * Gui.LINE * scale, color, 0xC0000000, scale);
+            font.drawShadow(f(), line, x, y + i * Gui.LINE * scale, color, TEXT_SHADOW, scale);
         }
         return count * Gui.LINE * scale;
     }
@@ -66,6 +75,8 @@ final class GuiText {
     }
 
     int fit(String text, int w, int maxLines) {
-        return font.wrap(text, w / 2).size() <= maxLines ? 2 : 1;
+        return font.wrap(text, w / DOUBLE_TEXT_SCALE).size() <= maxLines
+                ? DOUBLE_TEXT_SCALE
+                : SINGLE_TEXT_SCALE;
     }
 }
