@@ -9,6 +9,27 @@ package ch.zhaw.abyss.ui.art;
  * <p>Muster: Pure Fabrication (aus {@link IconArt} gelöst), Mitspieler sind die Symboltabellen.
  */
 final class IconMotifs {
+    /** Index der hellen Stufe einer Farbrampe aus {@link Pal#ramp}. */
+    private static final int RAMP_LIGHT = 2;
+
+    /** Zahl der Zähne des Zahnrads. */
+    private static final int GEAR_TOOTH_COUNT = 8;
+
+    /** Weissanteil der hellen Kante des Blitzes. */
+    private static final double BOLT_HIGHLIGHT_SHARE = .4;
+
+    /** Armlänge der Schneeflocke in Pixeln, gerade Arme. */
+    private static final int SNOWFLAKE_ARM_PX = 3;
+
+    /** Armlänge der Schneeflocke in Pixeln, schräge Arme. */
+    private static final int SNOWFLAKE_DIAGONAL_PX = 2;
+
+    /** Höhe des leuchtenden Flammenkerns in Pixeln bei Massstab 1. */
+    private static final int FLAME_CORE_HEIGHT_PX = 8;
+
+    /** Höhe des heissesten Kernabschnitts in Pixeln, von unten gezählt. */
+    private static final int FLAME_HOT_CORE_PX = 4;
+
     private IconMotifs() {}
 
     static int[] ramp(int base) {
@@ -16,7 +37,7 @@ final class IconMotifs {
     }
 
     static void gear(Painter p, double cx, double cy, double radius, int[] ramp) {
-        for (int k = 0; k < 8; k++) {
+        for (int k = 0; k < GEAR_TOOTH_COUNT; k++) {
             double a = k * Math.PI / 4;
             p.thick(
                     cx,
@@ -31,7 +52,7 @@ final class IconMotifs {
 
     static void shield(Painter p, int[] ramp, int light) {
         p.poly(new double[] {2, 14, 14, 8, 2}, new double[] {2, 2, 8, 15, 8}, ramp[1]);
-        p.poly(new double[] {3, 8, 8, 3}, new double[] {3, 3, 13, 8}, ramp[2]);
+        p.poly(new double[] {3, 8, 8, 3}, new double[] {3, 3, 13, 8}, ramp[RAMP_LIGHT]);
         p.line(8, 3, 8, 13, light);
     }
 
@@ -56,15 +77,15 @@ final class IconMotifs {
         };
         for (int[] pt : pts) {
             p.light(x + pt[0], y + pt[1], color);
-            p.light(x + pt[0] + 1, y + pt[1], Pal.mix(color, Pal.WHITE, .4));
+            p.light(x + pt[0] + 1, y + pt[1], Pal.mix(color, Pal.WHITE, BOLT_HIGHLIGHT_SHARE));
         }
     }
 
     static void snowflake(Painter p, int cx, int cy, int color) {
-        for (int k = -3; k <= 3; k++) {
+        for (int k = -SNOWFLAKE_ARM_PX; k <= SNOWFLAKE_ARM_PX; k++) {
             p.px(cx + k, cy, color);
             p.px(cx, cy + k, color);
-            if (Math.abs(k) <= 2) {
+            if (Math.abs(k) <= SNOWFLAKE_DIAGONAL_PX) {
                 p.px(cx + k, cy + k, color);
                 p.px(cx + k, cy - k, color);
             }
@@ -76,8 +97,8 @@ final class IconMotifs {
                 new double[] {cx - 5 * scale, cx, cx + 5 * scale},
                 new double[] {bottom, bottom - 12 * scale, bottom},
                 Pal.RUST_4);
-        for (int y = 0; y < 8 * scale; y++)
-            p.light(cx, bottom - 2 - y, y < 4 ? Pal.RUST_7 : Pal.RUST_6);
+        for (int y = 0; y < FLAME_CORE_HEIGHT_PX * scale; y++)
+            p.light(cx, bottom - 2 - y, y < FLAME_HOT_CORE_PX ? Pal.RUST_7 : Pal.RUST_6);
         p.light(cx - 1, bottom - 3, Pal.RUST_6);
         p.light(cx + 1, bottom - 3, Pal.RUST_6);
     }
