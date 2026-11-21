@@ -18,6 +18,15 @@ public enum ShrineDeal {
     KITS_FOR_ITEM("Vorräte opfern", "Alle Medkits", "Zwei seltene Upgrades");
     private final String title, cost, reward;
 
+    /** Zahl der legendären Upgrades für das Lebensopfer. */
+    private static final int BLOOD_GAIN_UPGRADE_COUNT = 1;
+
+    /** Zahl der seltenen Upgrades für das Opfer aller Medkits. */
+    private static final int KITS_GAIN_UPGRADE_COUNT = 2;
+
+    /** Schrott, den die Gier der Tiefe sofort gutschreibt. */
+    private static final int GREED_GAIN_SCRAP = 40;
+
     ShrineDeal(String title, String cost, String reward) {
         this.title = title;
         this.cost = cost;
@@ -62,15 +71,18 @@ public enum ShrineDeal {
      */
     Reward gain() {
         return switch (this) {
-            case BLOOD_FOR_POWER -> new RandomUpgrades(Rarity.LEGENDARY, 1);
+            case BLOOD_FOR_POWER -> new RandomUpgrades(Rarity.LEGENDARY, BLOOD_GAIN_UPGRADE_COUNT);
             case GLASS -> new InstallUpgrade(Item.GLASS_HULL);
             case GREED ->
                     new Reward.Bundle(
-                            null, List.of(new InstallUpgrade(Item.GREED), new GrantScrap(40)));
+                            null,
+                            List.of(
+                                    new InstallUpgrade(Item.GREED),
+                                    new GrantScrap(GREED_GAIN_SCRAP)));
             case FEVER -> new InstallUpgrade(Item.FEVER);
             case SCRAP_FOR_HEALTH ->
                     new Reward.Bundle(null, List.of(Heal.full(), new GrantMedkit()));
-            case KITS_FOR_ITEM -> new RandomUpgrades(Rarity.RARE, 2);
+            case KITS_FOR_ITEM -> new RandomUpgrades(Rarity.RARE, KITS_GAIN_UPGRADE_COUNT);
         };
     }
 
