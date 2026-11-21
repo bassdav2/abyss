@@ -7,6 +7,69 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
  */
 final class PlayerHurt {
+    /** Unverwundbarkeit nach einer verbrauchten Barriere in Sekunden ({@value}). */
+    private static final double BARRIER_INVULNERABLE_SECONDS = .6;
+
+    /** Schadensfaktor, solange der Druckschild läuft ({@value}). */
+    private static final double PRESSURE_SHIELD_DAMAGE_FACTOR = .25;
+
+    /** Sperrzeit des Bollwerks nach dem Auslösen in Sekunden ({@value}). */
+    private static final int BASTION_COOLDOWN_SECONDS = 6;
+
+    /** Unverwundbarkeit nach dem Bollwerk in Sekunden ({@value}). */
+    private static final double BASTION_INVULNERABLE_SECONDS = 1.2;
+
+    /** Grundradius der Bollwerk-Explosion in Welteinheiten ({@value}). */
+    private static final int BASTION_RADIUS = 320;
+
+    /** Schaden der Bollwerk-Explosion ({@value}). */
+    private static final int BASTION_DAMAGE = 60;
+
+    /** Dauer des Trefferblinkens der Figur in Sekunden ({@value}). */
+    private static final double HURT_FLASH_SECONDS = .25;
+
+    /** Unverwundbarkeit nach einem Schwarmbiss in Sekunden ({@value}). */
+    private static final double SWARM_INVULNERABLE_SECONDS = .5;
+
+    /** Unverwundbarkeit nach einem anderen Treffer in Sekunden ({@value}). */
+    private static final double HIT_INVULNERABLE_SECONDS = .8;
+
+    /** Sperrzeit der Schildregeneration nach einem Treffer in Sekunden ({@value}). */
+    private static final int SHIELD_REGEN_DELAY_SECONDS = 4;
+
+    /** Rückstoss der Figur nach einem Treffer in Einheiten pro Sekunde ({@value}). */
+    private static final int HIT_KNOCKBACK_SPEED = 420;
+
+    /** Senkrechtes Tempo des Hüpfers nach einem Treffer in Einheiten pro Sekunde ({@value}). */
+    private static final int HIT_HOP_VELOCITY = -260;
+
+    /** Höhe der Trefferanzeige über den Füssen der Figur in Welteinheiten ({@value}). */
+    private static final int HIT_EVENT_HEIGHT = 70;
+
+    /** Schaden des Dornenpanzers je Stufe ({@value}). */
+    private static final int SPIKES_DAMAGE_PER_STACK = 14;
+
+    /** Abstoss eines Nahkämpfers durch den Druckschild in Einheiten pro Sekunde ({@value}). */
+    private static final int PRESSURE_SHIELD_REPEL_SPEED = 520;
+
+    /** Radius der Ventil-Explosion in Welteinheiten ({@value}). */
+    private static final int VALVE_RADIUS = 160;
+
+    /** Schaden der Ventil-Explosion je Stufe ({@value}). */
+    private static final int VALVE_DAMAGE_PER_STACK = 25;
+
+    /** Leben nach der Notfallkapsel als Anteil des maximalen Lebens ({@value}). */
+    private static final double SECOND_HEART_HEALTH_SHARE = .5;
+
+    /** Unverwundbarkeit nach der Notfallkapsel in Sekunden ({@value}). */
+    private static final double SECOND_HEART_INVULNERABLE_SECONDS = 2.2;
+
+    /** Radius der Explosion der Notfallkapsel in Welteinheiten ({@value}). */
+    private static final int SECOND_HEART_RADIUS = 260;
+
+    /** Schaden der Explosion der Notfallkapsel ({@value}). */
+    private static final int SECOND_HEART_DAMAGE = 40;
+
     private final GameRun run;
     private final Combat combat;
 
@@ -31,31 +94,41 @@ final class PlayerHurt {
             return false;
         if (p.barrierCharges > 0) {
             p.barrierCharges--;
-            p.invulnerableTime = .6;
+            p.invulnerableTime = BARRIER_INVULNERABLE_SECONDS;
             run.emit(GameEvent.at(GameEvent.Type.BLOCK, p.x, p.centerY()));
             return false;
         }
-        double damage = amount * p.stats.damageTaken() * (p.shieldTime > 0 ? .25 : 1);
+        double damage =
+                amount
+                        * p.stats.damageTaken()
+                        * (p.shieldTime > 0 ? PRESSURE_SHIELD_DAMAGE_FACTOR : 1);
         if (p.shield > 0) {
             damage = absorbByShield(p, damage);
             if (p.shield <= 0 && p.stacks(Item.BASTION) > 0 && p.bastionTime <= 0) {
                 // Bollwerk: der brechende Schild schlägt zurück und schützt kurz.
-                p.bastionTime = 6;
+                p.bastionTime = BASTION_COOLDOWN_SECONDS;
                 damage = 0;
-                p.invulnerableTime = 1.2;
-                double radius = 320 * p.stats.area();
+                p.invulnerableTime = BASTION_INVULNERABLE_SECONDS;
+                double radius = BASTION_RADIUS * p.stats.area();
                 run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, "bastion"));
-                combat.explode(p.x, p.centerY(), radius, 60, false, true, null);
+                combat.explode(p.x, p.centerY(), radius, BASTION_DAMAGE, false, true, null);
                 return true;
             }
         }
         book(p, damage, swarm);
         double direction = p.x == sourceX ? -p.facing : Math.signum(p.x - sourceX);
         interruptUnlessSwarm(p, direction, swarm);
-        run.emit(new GameEvent(GameEvent.Type.PLAYER_HIT, p.x, p.y - 70, damage, ""));
+        run.emit(new GameEvent(GameEvent.Type.PLAYER_HIT, p.x, p.y - HIT_EVENT_HEIGHT, damage, ""));
         retaliate(p, source, melee, direction);
         if (p.stacks(Item.VALVE) > 0)
-            combat.explode(p.x, p.centerY(), 160, 25 * p.stacks(Item.VALVE), false, true, null);
+            combat.explode(
+                    p.x,
+                    p.centerY(),
+                    VALVE_RADIUS,
+                    VALVE_DAMAGE_PER_STACK * p.stacks(Item.VALVE),
+                    false,
+                    true,
+                    null);
         reviveWithSecondHeart(p);
         return true;
     }
@@ -86,10 +159,10 @@ final class PlayerHurt {
      */
     private static void book(Player p, double damage, boolean swarm) {
         p.health = Math.max(0, p.health - damage);
-        p.hurtTime = .25;
-        p.invulnerableTime = swarm ? .5 : .8;
+        p.hurtTime = HURT_FLASH_SECONDS;
+        p.invulnerableTime = swarm ? SWARM_INVULNERABLE_SECONDS : HIT_INVULNERABLE_SECONDS;
         p.lastHitTime = 0;
-        p.shieldRegenDelay = 4;
+        p.shieldRegenDelay = SHIELD_REGEN_DELAY_SECONDS;
     }
 
     /**
@@ -104,8 +177,8 @@ final class PlayerHurt {
             // Schwarmbisse unterbrechen keine Angriffe, sonst wäre man in Horden wehrlos.
             p.swing = null;
             p.slamming = false;
-            p.lungeVelocity = direction * 420;
-            if (p.grounded) p.vy = -260;
+            p.lungeVelocity = direction * HIT_KNOCKBACK_SPEED;
+            if (p.grounded) p.vy = HIT_HOP_VELOCITY;
         }
     }
 
@@ -121,8 +194,13 @@ final class PlayerHurt {
     private void retaliate(Player p, Enemy source, boolean melee, double direction) {
         if (melee && source != null && source.alive()) {
             if (p.stacks(Item.SPIKES) > 0)
-                combat.hitEnemy(source, 14 * p.stacks(Item.SPIKES), Combat.Source.BURN, 0, p.x);
-            if (p.shieldTime > 0) source.knockVx = -direction * 520;
+                combat.hitEnemy(
+                        source,
+                        SPIKES_DAMAGE_PER_STACK * p.stacks(Item.SPIKES),
+                        Combat.Source.BURN,
+                        0,
+                        p.x);
+            if (p.shieldTime > 0) source.knockVx = -direction * PRESSURE_SHIELD_REPEL_SPEED;
         }
     }
 
@@ -135,10 +213,11 @@ final class PlayerHurt {
     private void reviveWithSecondHeart(Player p) {
         if (p.health <= 0 && p.stacks(Item.SECOND_HEART) > 0 && !p.reviveUsed) {
             p.reviveUsed = true;
-            p.health = p.maxHealth * .5;
-            p.invulnerableTime = 2.2;
+            p.health = p.maxHealth * SECOND_HEART_HEALTH_SHARE;
+            p.invulnerableTime = SECOND_HEART_INVULNERABLE_SECONDS;
             run.emit(GameEvent.at(GameEvent.Type.REVIVE, p.x, p.centerY()));
-            combat.explode(p.x, p.centerY(), 260, 40, false, true, null);
+            combat.explode(
+                    p.x, p.centerY(), SECOND_HEART_RADIUS, SECOND_HEART_DAMAGE, false, true, null);
         }
     }
 }
