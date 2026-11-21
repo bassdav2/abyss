@@ -6,6 +6,15 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Lance}.
  */
 final class LanceLauncher {
+    /** Höchstzahl gleichzeitig wartender Lichtlanzen; weitere werden verworfen. */
+    private static final int MAX_LANCES = 400;
+
+    /** Radius des Geschosses einer abgefeuerten Lanze in Welteinheiten. */
+    private static final int SHOT_RADIUS = 11;
+
+    /** Lebenszeit des Geschosses einer abgefeuerten Lanze in Sekunden. */
+    private static final double SHOT_LIFE_SECONDS = 2.6;
+
     private final GameRun run;
 
     LanceLauncher(GameRun run) {
@@ -18,7 +27,7 @@ final class LanceLauncher {
      * @param lance Lanze
      */
     void queue(Lance lance) {
-        if (run.lances.size() < 400) run.lances.add(lance);
+        if (run.lances.size() < MAX_LANCES) run.lances.add(lance);
     }
 
     /** Lässt Warnlinien ablaufen und feuert fällige Lanzen ab. */
@@ -28,7 +37,17 @@ final class LanceLauncher {
             l.delay -= dt;
             if (l.delay > 0) continue;
             double vx = Math.cos(l.angle) * l.speed, vy = Math.sin(l.angle) * l.speed;
-            var shot = run.shoot(Projectile.Kind.LANCE, false, l.x, l.y, vx, vy, l.damage, 11, 2.6);
+            var shot =
+                    run.shoot(
+                            Projectile.Kind.LANCE,
+                            false,
+                            l.x,
+                            l.y,
+                            vx,
+                            vy,
+                            l.damage,
+                            SHOT_RADIUS,
+                            SHOT_LIFE_SECONDS);
             shot.style = l.style;
             shot.hue = l.hue;
         }
