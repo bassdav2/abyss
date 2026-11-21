@@ -1,23 +1,44 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Schadensregeln des Tauchgangs: Treffer auf Gegner mit Kritik, Panzerung, Zuständen und
- * Modul-Auslösern; Treffer auf die Figur mit Schild, Barriere und Wiederbelebung; Explosionen und
- * Kettenblitze. Wird ausschliesslich von {@link GameRun} und den Gegnerstrategien benutzt.
+ * Einziger Einstieg für Schaden im Tauchgang: Treffer auf Gegner und auf die Figur, Zustände,
+ * Explosionen und Kettenblitze. Benutzt von {@link GameRun}, {@link Arsenal}, {@link Ballistics},
+ * {@link PlayerMotor}, {@link Machinery}, {@link Loot}, den Gegnerstrategien und den
+ * Wächtergehirnen.
+ *
+ * <p>Nicht zuständig für die Rechnung selbst; sie liegt bei den Mitarbeitern. Die Mitarbeiter rufen
+ * einander über diese Fassade auf, weil Treffer, Abschuss und Explosion sich gegenseitig auslösen.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link EnemyHit}, {@link PlayerHurt}, {@link EnemyDefeat}, {@link
+ * HitReactions}, {@link ChainLightning}, {@link BlastQueue}.
  */
 final class Combat {
     /** Sprünge eines Kettenblitzes ohne Angabe ({@value}). */
     private static final int DEFAULT_CHAIN_JUMP_COUNT = 1;
 
-    /** Herkunft eines Treffers. Bestimmt, welche Faktoren und Auslöser gelten. */
+    /**
+     * Herkunft eines Treffers. Bestimmt, welche Faktoren und Auslöser gelten; der Name erscheint
+     * als Text im Trefferereignis und steuert dort Klang und Effekt. Reihenfolge nie ändern.
+     */
     enum Source {
+        /** Nahkampfschlag: direkter Treffer mit Waffenschaden, Kritik, Lebensraub und Zuständen. */
         MELEE,
+        /** Geschoss der Figur: direkter Treffer wie der Nahkampf. */
         PROJECTILE,
+        /** Fähigkeit: Fähigkeitsschaden ohne Kritik. */
         ABILITY,
+        /** Kettenblitz: Waffenschaden ohne Kritik. */
         CHAIN,
+        /** Explosion: Fähigkeitsschaden ohne Kritik. */
         EXPLOSION,
+        /**
+         * Brand und Rohschaden ohne Faktoren der Figur (auch Dornenpanzer und Todesblick): ohne
+         * Lagezuschlag, Frontalblock und Trefferblinken.
+         */
         BURN,
+        /** Klingenrumpf beim Ausweichen: Waffenschaden ohne Kritik. */
         DASH,
+        /** Drohne: Fähigkeitsschaden mit Kritik, aber kein direkter Treffer. */
         DRONE,
         /** Raumtechnik: ohne Werte der Figur, durchschlägt Panzerung. */
         MACHINE,
@@ -25,7 +46,11 @@ final class Combat {
         ORBIT
     }
 
+    /**
+     * Laufender Tauchgang. Ohne Leser seit dem Herauslösen der Mitarbeiter; bleibt als totes Feld.
+     */
     private final GameRun run;
+
     private final ChainLightning chainLightning;
     private final BlastQueue blastQueue;
     private final EnemyDefeat enemyDefeat;
@@ -33,6 +58,11 @@ final class Combat {
     private final HitReactions hitReactions;
     private final EnemyHit enemyHit;
 
+    /**
+     * Baut die Mitarbeiter. Liest nichts aus dem Tauchgang, weil er beim Aufruf noch im Aufbau ist.
+     *
+     * @param run laufender Tauchgang
+     */
     Combat(GameRun run) {
         this.run = run;
         this.chainLightning = new ChainLightning(run, this);
@@ -50,7 +80,7 @@ final class Combat {
      * @param base Grundschaden vor Faktoren
      * @param source Herkunft
      * @param knockback Rückstoss in Einheiten pro Sekunde
-     * @param sourceX Herkunft des Treffers für Richtung und Frontalblock
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für Richtung und Frontalblock
      * @return tatsächlich zugefügter Schaden
      */
     double hitEnemy(Enemy e, double base, Source source, double knockback, double sourceX) {
@@ -63,7 +93,7 @@ final class Combat {
      *
      * @param e Ziel
      * @param status Zustand
-     * @param seconds Dauer
+     * @param seconds Dauer in Sekunden
      */
     void applyStatus(Enemy e, Status status, double seconds) {
         e.applyStatus(status, seconds);
@@ -73,7 +103,7 @@ final class Combat {
      * Leitet weiter an {@link PlayerHurt#apply(double, double, Enemy, boolean)}.
      *
      * @param amount bereits skalierter Schaden
-     * @param sourceX Herkunft für den Rückstoss
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für den Rückstoss
      * @param source angreifender Gegner oder {@code null}
      * @param melee {@code true} für Nahkampf, relevant für Dornenpanzer und Druckschild
      * @return {@code true}, wenn der Treffer angenommen wurde
@@ -83,12 +113,12 @@ final class Combat {
     }
 
     /**
-     * Löst eine Explosion aus.
+     * Löst eine Explosion mit der Herkunft {@link Source#EXPLOSION} aus.
      *
-     * @param x Mittelpunkt
-     * @param y Mittelpunkt
-     * @param radius Radius
-     * @param damage Schaden
+     * @param x Mittelpunkt in Welteinheiten
+     * @param y Mittelpunkt in Welteinheiten
+     * @param radius Radius in Welteinheiten
+     * @param damage Grundschaden
      * @param hurtsPlayer trifft die spielende Figur
      * @param hurtsEnemies trifft Gegner und Kisten
      * @param status optionaler Zustand für getroffene Gegner
@@ -108,9 +138,9 @@ final class Combat {
      * Leitet weiter an {@link BlastQueue#explode(double, double, double, double, boolean, boolean,
      * Status, Source)}.
      *
-     * @param x Mittelpunkt
-     * @param y Mittelpunkt
-     * @param radius Radius
+     * @param x Mittelpunkt in Welteinheiten
+     * @param y Mittelpunkt in Welteinheiten
+     * @param radius Radius in Welteinheiten
      * @param damage Grundschaden
      * @param hurtsPlayer trifft die Figur
      * @param hurtsEnemies trifft Gegner
@@ -135,11 +165,12 @@ final class Combat {
     }
 
     /**
-     * Springt vom Ursprung auf den nächsten weiteren Gegner über.
+     * Kettenblitz mit {@value #DEFAULT_CHAIN_JUMP_COUNT} Sprung vom Ursprung auf den nächsten
+     * weiteren Gegner.
      *
      * @param origin Ausgangsgegner
      * @param damage Grundschaden
-     * @param range maximale Reichweite
+     * @param range maximale Reichweite in Welteinheiten
      */
     void chain(Enemy origin, double damage, double range) {
         chain(origin, damage, range, DEFAULT_CHAIN_JUMP_COUNT);
@@ -150,7 +181,7 @@ final class Combat {
      *
      * @param origin Ausgangsgegner
      * @param damage Schaden je Sprung
-     * @param range Sprungweite
+     * @param range Sprungweite in Welteinheiten
      * @param jumps Anzahl Sprünge
      */
     void chain(Enemy origin, double damage, double range, int jumps) {
