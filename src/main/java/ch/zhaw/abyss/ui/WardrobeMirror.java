@@ -97,10 +97,24 @@ final class WardrobeMirror {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt den Spiegel des Aussehens.
+     *
+     * @param nav Zugang zur Grafikbank
+     */
     WardrobeMirror(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet den Spiegel mit der grossen Figur und den drei Vorschauen.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param f Bildpuffer des laufenden Bildes
+     * @param look Entwurf des Aussehens
+     * @param diver Taucherklasse der Figur
+     * @param weapon Waffe der Figur
+     */
     void draw(Gui g, Frame f, Cosmetics look, DiverClass diver, Weapon weapon) {
         var anims = nav.bank().diver(look, weapon, diver);
         // Spiegel
