@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Rostmilbe: rennt geradewegs auf die Figur zu, hüpft Stegen nach und beisst mit einem kurzen Satz.
- * Die Augen leuchten beim Ansetzen rot auf.
+ * Verhalten der Rostmilbe, eines kleinen Schwarmgegners am Boden: rennt geradewegs auf die Figur
+ * zu, hüpft ihr auf Stege nach und beisst mit einem kurzen Satz nach vorn.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -59,15 +59,21 @@ final class MiteBrain extends Brain {
     /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
     private static final double COOLDOWN_STAGGER_SECONDS = .08;
 
+    /**
+     * Rennt heran. Steht die Milbe am Boden und die Figur höher und nah genug, entscheidet ein
+     * Zufallswert, ob die Milbe ihr nachhüpft; nur dann zieht der Schritt diesen Wert.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
+        // Bitgenau (V1): Der Zufallszug bleibt letzter Operand der Kette.
         if (enemy.grounded
                 && Steering.dy(enemy, run) < -HOP_HEIGHT_GAP
                 && Math.abs(Steering.dx(enemy, run)) < HOP_RANGE
                 && run.rng.nextDouble() < seconds * HOP_CHANCE_PER_SECOND) enemy.vy = -HOP_SPEED;
     }
 
+    /** Holt aus, sobald die Milbe am Boden steht und die Figur in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
@@ -75,32 +81,41 @@ final class MiteBrain extends Brain {
                 && enemy.grounded;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Springt zu Beginn des Bisses kurz ab, wenn die Milbe am Boden steht. */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         if (enemy.grounded) enemy.vy = -LUNGE_HOP_SPEED;
     }
 
+    /** Schnellt jeden Schritt in Blickrichtung vor und prüft danach den einmaligen Biss. */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         enemy.vx = enemy.facing * Steering.speed(enemy) * LUNGE_SPEED_FACTOR;
         Strikes.contact(enemy, run, BITE_DAMAGE);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /**
+     * Abklingzeit bis zum nächsten Ausholen in Sekunden; die Kennung staffelt sie, damit ein
+     * Schwarm nicht im Gleichtakt beisst.
+     */
     @Override
     double cooldown(Enemy enemy) {
         return BASE_COOLDOWN_SECONDS
