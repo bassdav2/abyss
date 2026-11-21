@@ -153,8 +153,14 @@ final class RoomMoods {
     /** Grundlichtstärke (0 bis 1) des Kommandodecks. */
     private static final double COMMAND_AMBIENT_LEVEL = .31;
 
+    /** Keine Exemplare; die Klasse bietet nur Fabrikmethoden. */
     private RoomMoods() {}
 
+    /**
+     * Erzeugt die Farbstimmung des Schreins.
+     *
+     * @return neue Farbstimmung mit frischen Rampen
+     */
     static RoomScheme shrine() {
         return new RoomScheme(
                 RoomScheme.ramp(SHRINE_WALL),
@@ -168,6 +174,11 @@ final class RoomMoods {
                 SHRINE_AMBIENT_LEVEL);
     }
 
+    /**
+     * Erzeugt die Farbstimmung des Schwarzmarkts.
+     *
+     * @return neue Farbstimmung mit frischen Rampen
+     */
     static RoomScheme market() {
         return new RoomScheme(
                 RoomScheme.ramp(MARKET_WALL),
@@ -181,6 +192,11 @@ final class RoomMoods {
                 MARKET_AMBIENT_LEVEL);
     }
 
+    /**
+     * Erzeugt die Farbstimmung der Hecksektion.
+     *
+     * @return neue Farbstimmung mit frischen Rampen
+     */
     static RoomScheme sternSection() {
         return new RoomScheme(
                 RoomScheme.ramp(STERN_WALL),
@@ -194,6 +210,11 @@ final class RoomMoods {
                 STERN_AMBIENT_LEVEL);
     }
 
+    /**
+     * Erzeugt die Farbstimmung des Maschinendecks.
+     *
+     * @return neue Farbstimmung mit frischen Rampen
+     */
     static RoomScheme engineDeck() {
         return new RoomScheme(
                 RoomScheme.ramp(ENGINE_WALL),
@@ -207,6 +228,11 @@ final class RoomMoods {
                 ENGINE_AMBIENT_LEVEL);
     }
 
+    /**
+     * Erzeugt die Farbstimmung des Forschungsdecks.
+     *
+     * @return neue Farbstimmung mit frischen Rampen
+     */
     static RoomScheme researchDeck() {
         return new RoomScheme(
                 RoomScheme.ramp(RESEARCH_WALL),
@@ -220,6 +246,11 @@ final class RoomMoods {
                 RESEARCH_AMBIENT_LEVEL);
     }
 
+    /**
+     * Erzeugt die Farbstimmung des Kommandodecks, auch für unbekannte Sektionen.
+     *
+     * @return neue Farbstimmung mit frischen Rampen
+     */
     static RoomScheme commandDeck() {
         return new RoomScheme(
                 RoomScheme.ramp(COMMAND_WALL),
