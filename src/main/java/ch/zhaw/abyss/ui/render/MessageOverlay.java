@@ -49,66 +49,70 @@ final class MessageOverlay {
     void drawMessages(Frame f) {
         boolean cardShown = messages.card() != null && messages.bossName() == null;
         drawToasts(f, (int) Math.round(messages.toastY()));
-        if (cardShown) {
-            double a =
-                    Math.min(
-                            1,
-                            Math.min(
-                                    messages.card().age() * 3,
-                                    (messages.card().max() - messages.card().age()) * 1.5));
-            int slide = (int) Math.round(Math.max(0, .3 - messages.card().age()) * 120);
+        if (cardShown) drawRoomCard(f);
+        if (messages.banner() != null && !cardShown) drawBanner(f);
+    }
+
+    private void drawRoomCard(Frame f) {
+        double a =
+                Math.min(
+                        1,
+                        Math.min(
+                                messages.card().age() * 3,
+                                (messages.card().max() - messages.card().age()) * 1.5));
+        int slide = (int) Math.round(Math.max(0, .3 - messages.card().age()) * 120);
+        font.drawCentered(
+                f,
+                messages.card().sub(),
+                W / 2,
+                112 - slide,
+                Frame.alpha(MUTED, a),
+                Frame.alpha(SHADOW, a),
+                1);
+        font.drawOutlined(
+                f,
+                messages.card().text().toUpperCase(),
+                W / 2 - font.width(messages.card().text().toUpperCase(), 4) / 2,
+                128 - slide,
+                Frame.alpha(TEXT, a),
+                Frame.alpha(SHADOW, a),
+                4);
+        int lw = (int) (Math.min(1, messages.card().age() * 2) * 220);
+        f.fill(W / 2 - lw, 166 - slide, lw * 2, 1, Frame.alpha(Pal.RUST_5, a * .8));
+    }
+
+    private void drawBanner(Frame f) {
+        double a =
+                Math.min(
+                        1,
+                        Math.min(
+                                messages.banner().age() * 5,
+                                (messages.banner().max() - messages.banner().age()) * 2));
+        int scale = font.width(messages.banner().text(), 4) > W - 80 ? 3 : 4;
+        int w = font.width(messages.banner().text(), scale);
+        int grow = (int) (Math.min(1, messages.banner().age() * 4) * (w / 2 + 50));
+        int top = 210;
+        f.fill(W / 2 - grow, top, grow * 2, 52, Frame.alpha(0xFF03060C, .72 * a));
+        f.fill(W / 2 - grow, top, grow * 2, 2, Frame.alpha(messages.banner().color(), a));
+        f.fill(W / 2 - grow, top + 50, grow * 2, 2, Frame.alpha(messages.banner().color(), a));
+        font.drawOutlined(
+                f,
+                messages.banner().text(),
+                W / 2 - w / 2,
+                top + 26 - 7 * scale / 2 - 1,
+                Frame.alpha(messages.banner().color(), a),
+                Frame.alpha(SHADOW, a),
+                scale);
+        if (!messages.banner().sub().isEmpty()) {
+            int sub = font.width(messages.banner().sub(), 2) > W - 60 ? 1 : 2;
             font.drawCentered(
                     f,
-                    messages.card().sub(),
+                    messages.banner().sub(),
                     W / 2,
-                    112 - slide,
-                    Frame.alpha(MUTED, a),
-                    Frame.alpha(SHADOW, a),
-                    1);
-            font.drawOutlined(
-                    f,
-                    messages.card().text().toUpperCase(),
-                    W / 2 - font.width(messages.card().text().toUpperCase(), 4) / 2,
-                    128 - slide,
+                    top + 60,
                     Frame.alpha(TEXT, a),
                     Frame.alpha(SHADOW, a),
-                    4);
-            int lw = (int) (Math.min(1, messages.card().age() * 2) * 220);
-            f.fill(W / 2 - lw, 166 - slide, lw * 2, 1, Frame.alpha(Pal.RUST_5, a * .8));
-        }
-        if (messages.banner() != null && !cardShown) {
-            double a =
-                    Math.min(
-                            1,
-                            Math.min(
-                                    messages.banner().age() * 5,
-                                    (messages.banner().max() - messages.banner().age()) * 2));
-            int scale = font.width(messages.banner().text(), 4) > W - 80 ? 3 : 4;
-            int w = font.width(messages.banner().text(), scale);
-            int grow = (int) (Math.min(1, messages.banner().age() * 4) * (w / 2 + 50));
-            int top = 210;
-            f.fill(W / 2 - grow, top, grow * 2, 52, Frame.alpha(0xFF03060C, .72 * a));
-            f.fill(W / 2 - grow, top, grow * 2, 2, Frame.alpha(messages.banner().color(), a));
-            f.fill(W / 2 - grow, top + 50, grow * 2, 2, Frame.alpha(messages.banner().color(), a));
-            font.drawOutlined(
-                    f,
-                    messages.banner().text(),
-                    W / 2 - w / 2,
-                    top + 26 - 7 * scale / 2 - 1,
-                    Frame.alpha(messages.banner().color(), a),
-                    Frame.alpha(SHADOW, a),
-                    scale);
-            if (!messages.banner().sub().isEmpty()) {
-                int sub = font.width(messages.banner().sub(), 2) > W - 60 ? 1 : 2;
-                font.drawCentered(
-                        f,
-                        messages.banner().sub(),
-                        W / 2,
-                        top + 60,
-                        Frame.alpha(TEXT, a),
-                        Frame.alpha(SHADOW, a),
-                        sub);
-            }
+                    sub);
         }
     }
 
