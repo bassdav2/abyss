@@ -81,27 +81,15 @@ public final class RoomArt {
      */
     public record Window(int x, int y, int w, int h) {}
 
-    /** Farbstimmung einer Sektion. */
-    private record Scheme(
-            int[] wall,
-            int[] rib,
-            int[] pipe,
-            int[] floor,
-            int lamp,
-            int accent,
-            int grime,
-            int ambient,
-            double ambientLevel) {}
-
     private final int width;
     private final int[] pixels;
     private final List<Light> lights = new ArrayList<>();
     private final List<Prop> props = new ArrayList<>();
     private final List<Foreground> foreground = new ArrayList<>();
     private final List<Window> windows = new ArrayList<>();
-    private final Scheme scheme;
+    private final RoomScheme scheme;
 
-    private RoomArt(int width, Scheme scheme) {
+    private RoomArt(int width, RoomScheme scheme) {
         this.width = width;
         this.pixels = new int[width * HEIGHT];
         this.scheme = scheme;
@@ -153,28 +141,28 @@ public final class RoomArt {
      * @return Grundlichtfarbe
      */
     public int ambient() {
-        return scheme.ambient;
+        return scheme.ambient();
     }
 
     /**
      * @return Grundlichtstärke
      */
     public double ambientLevel() {
-        return scheme.ambientLevel;
+        return scheme.ambientLevel();
     }
 
     /**
      * @return Akzentfarbe der Sektion
      */
     public int accent() {
-        return scheme.accent;
+        return scheme.accent();
     }
 
     /**
      * @return Lampenfarbe der Sektion
      */
     public int lamp() {
-        return scheme.lamp;
+        return scheme.lamp();
     }
 
     /**
@@ -186,92 +174,10 @@ public final class RoomArt {
      */
     public static RoomArt build(RoomPlan plan, long seed) {
         int width = (int) Math.round(plan.layout().width() * PX);
-        var art = new RoomArt(width, scheme(plan));
+        var art = new RoomArt(width, RoomScheme.forPlan(plan));
         var random = new Random(seed * 1_000_003L + plan.depth() * 97L + plan.branch() * 13L);
         art.paint(plan, random);
         return art;
-    }
-
-    private static Scheme scheme(RoomPlan plan) {
-        int sector = plan.theme().sector() >= 0 ? plan.theme().sector() : plan.sector();
-        if (plan.theme() == RoomTheme.SHRINE)
-            return new Scheme(
-                    ramp(0xFF2A1E2E),
-                    ramp(0xFF1C1420),
-                    ramp(0xFF5A3A2A),
-                    ramp(0xFF3C3238),
-                    0xFFFFB35C,
-                    Pal.VIOLET_4,
-                    0xFF140C14,
-                    0xFF6A4A8A,
-                    .26);
-        if (plan.theme() == RoomTheme.MARKET)
-            return new Scheme(
-                    ramp(0xFF2B2A28),
-                    ramp(0xFF1D1C1B),
-                    ramp(0xFF6B4A2A),
-                    ramp(0xFF3E3A34),
-                    0xFFFF9E4A,
-                    Pal.RUST_6,
-                    0xFF100E0C,
-                    0xFF7A5A40,
-                    .3);
-        return switch (sector) {
-            case 0 ->
-                    new Scheme(
-                            ramp(0xFF3A2E27),
-                            ramp(0xFF261C17),
-                            ramp(0xFF6B4A33),
-                            ramp(0xFF453A33),
-                            0xFFFFC27A,
-                            Pal.RUST_5,
-                            0xFF1A100A,
-                            0xFF7C5A48,
-                            .33);
-            case 1 ->
-                    new Scheme(
-                            ramp(0xFF28342F),
-                            ramp(0xFF1A2320),
-                            ramp(0xFF4F6B3A),
-                            ramp(0xFF34403A),
-                            0xFFB8FF9A,
-                            Pal.GREEN_4,
-                            0xFF0C1410,
-                            0xFF4E7A62,
-                            .31);
-            case 2 ->
-                    new Scheme(
-                            ramp(0xFF3C4250),
-                            ramp(0xFF272B38),
-                            ramp(0xFF5A6A80),
-                            ramp(0xFF3E4452),
-                            0xFFD4B8FF,
-                            Pal.VIOLET_4,
-                            0xFF10121C,
-                            0xFF6A5A9A,
-                            .31);
-            default ->
-                    new Scheme(
-                            ramp(0xFF26344A),
-                            ramp(0xFF182233),
-                            ramp(0xFF4A5E7A),
-                            ramp(0xFF2E3A50),
-                            0xFF9AD8FF,
-                            Pal.TEAL_5,
-                            0xFF0A0E18,
-                            0xFF4A6A9A,
-                            .31);
-        };
-    }
-
-    private static int[] ramp(int base) {
-        return new int[] {
-            Pal.shade(base, .55),
-            Pal.shade(base, .78),
-            base,
-            Pal.shade(base, 1.25),
-            Pal.shade(base, 1.55)
-        };
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -306,7 +212,7 @@ public final class RoomArt {
     }
 
     private void wall(Painter p, Random r) {
-        int[] w = scheme.wall;
+        int[] w = scheme.wall();
         for (int y = 0; y < FLOOR; y++) {
             double t = y / (double) FLOOR;
             double shade = 1 - Math.abs(t - .45) * .9;
@@ -344,44 +250,52 @@ public final class RoomArt {
             int span = right - left;
             if (big && r.nextInt(4) != 0) {
                 int wx = left + 6, wy = 46, ww = span - 12, wh = 88;
-                p.rect(wx - 4, wy - 4, ww + 8, wh + 8, scheme.rib[1]);
-                p.rect(wx - 3, wy - 3, ww + 6, 1, scheme.pipe[3]);
-                p.rect(wx - 3, wy + wh + 2, ww + 6, 1, scheme.rib[0]);
+                p.rect(wx - 4, wy - 4, ww + 8, wh + 8, scheme.rib()[1]);
+                p.rect(wx - 3, wy - 3, ww + 6, 1, scheme.pipe()[3]);
+                p.rect(wx - 3, wy + wh + 2, ww + 6, 1, scheme.rib()[0]);
                 p.rect(wx, wy, ww, wh, 0);
                 for (int m = wx + ww / 3; m < wx + ww - 4; m += ww / 3)
-                    p.rect(m, wy, 2, wh, scheme.rib[1]);
-                p.rect(wx, wy + wh / 2, ww, 2, scheme.rib[1]);
+                    p.rect(m, wy, 2, wh, scheme.rib()[1]);
+                p.rect(wx, wy + wh / 2, ww, 2, scheme.rib()[1]);
                 for (int c = 0; c < 4; c++) {
-                    p.px(wx + (c % 2 == 0 ? 0 : ww - 1), wy + (c < 2 ? 0 : wh - 1), scheme.rib[1]);
+                    p.px(
+                            wx + (c % 2 == 0 ? 0 : ww - 1),
+                            wy + (c < 2 ? 0 : wh - 1),
+                            scheme.rib()[1]);
                 }
                 windows.add(new Window(wx, wy, ww, wh));
             } else if (r.nextInt(3) != 0 || big) {
                 int cx = left + span / 2, cy = 88 + r.nextInt(12);
                 int radius = 10 + r.nextInt(3);
-                p.ellipse(cx, cy, radius + 3.5, radius + 3.5, scheme.pipe[1]);
-                p.ellipse(cx - .5, cy - .5, radius + 2.5, radius + 2.5, scheme.pipe[3]);
-                p.ellipse(cx + .5, cy + .5, radius + 2.5, radius + 2.5, scheme.pipe[0]);
-                p.ellipse(cx, cy, radius + 2, radius + 2, scheme.pipe[2]);
+                p.ellipse(cx, cy, radius + 3.5, radius + 3.5, scheme.pipe()[1]);
+                p.ellipse(cx - .5, cy - .5, radius + 2.5, radius + 2.5, scheme.pipe()[3]);
+                p.ellipse(cx + .5, cy + .5, radius + 2.5, radius + 2.5, scheme.pipe()[0]);
+                p.ellipse(cx, cy, radius + 2, radius + 2, scheme.pipe()[2]);
                 for (int k = 0; k < 8; k++) {
                     double a = k * Math.PI / 4;
                     p.px(
                             (int) Math.round(cx + Math.cos(a) * (radius + 2)),
                             (int) Math.round(cy + Math.sin(a) * (radius + 2)),
-                            scheme.pipe[4]);
+                            scheme.pipe()[4]);
                 }
                 p.ellipse(cx, cy, radius, radius, 0);
                 windows.add(new Window(cx - radius, cy - radius, radius * 2, radius * 2));
             } else if (r.nextBoolean()) {
                 // Schaltkasten mit blinkenden Kontrollleuchten
                 int bx = left + span / 2 - 10, by = 80;
-                p.box(bx, by, 20, 26, new int[] {scheme.rib[0], scheme.pipe[1], scheme.pipe[3]});
+                p.box(
+                        bx,
+                        by,
+                        20,
+                        26,
+                        new int[] {scheme.rib()[0], scheme.pipe()[1], scheme.pipe()[3]});
                 p.rect(bx + 3, by + 4, 14, 8, Pal.INK);
-                props.add(new Prop(PropKind.SCREEN, bx + 3, by + 4, 14, 8, scheme.accent));
+                props.add(new Prop(PropKind.SCREEN, bx + 3, by + 4, 14, 8, scheme.accent()));
                 props.add(new Prop(PropKind.BLINK, bx + 4, by + 16, 12, 6, Pal.RED_4));
             } else {
                 // Druckanzeige mit Zeiger
                 int cx = left + span / 2, cy = 96;
-                p.ellipse(cx, cy, 7, 7, scheme.pipe[1]);
+                p.ellipse(cx, cy, 7, 7, scheme.pipe()[1]);
                 p.ellipse(cx, cy, 5.5, 5.5, Pal.PAPER);
                 p.line(cx, cy, cx + 3, cy - 3, Pal.RED_2);
                 p.px(cx, cy, Pal.INK);
@@ -390,7 +304,7 @@ public final class RoomArt {
     }
 
     private void rib(Painter p, int x, Random r) {
-        int[] c = scheme.rib;
+        int[] c = scheme.rib();
         p.rect(x, 26, 9, FLOOR - 26, c[2]);
         p.rect(x, 26, 1, FLOOR - 26, c[4]);
         p.rect(x + 1, 26, 1, FLOOR - 26, c[3]);
@@ -408,23 +322,26 @@ public final class RoomArt {
         if (r.nextInt(3) == 0) {
             // Kabelbündel an der Rippe
             p.rect(x + 3, 44, 2, 100, Pal.INK);
-            p.rect(x + 4, 44, 1, 100, scheme.pipe[0]);
+            p.rect(x + 4, 44, 1, 100, scheme.pipe()[0]);
         }
     }
 
     private void ceiling(Painter p, Random r) {
-        int[] c = scheme.rib;
+        int[] c = scheme.rib();
         p.rect(0, 0, width, 26, c[0]);
         for (int x = 0; x < width; x += 22) p.rect(x, 0, 1, 26, Pal.OUTLINE);
         p.rect(0, 25, width, 1, c[3]);
-        pipe(p, 0, width, 9, 5, scheme.pipe, r, true);
+        pipe(p, 0, width, 9, 5, scheme.pipe(), r, true);
         pipe(
                 p,
                 0,
                 width,
                 19,
                 3,
-                ramp(scheme.pipe[2] == 0 ? Pal.STEEL_4 : Pal.mix(scheme.pipe[2], Pal.STEEL_4, .6)),
+                RoomScheme.ramp(
+                        scheme.pipe()[2] == 0
+                                ? Pal.STEEL_4
+                                : Pal.mix(scheme.pipe()[2], Pal.STEEL_4, .6)),
                 r,
                 false);
         // Durchhängende Kabel
@@ -440,11 +357,11 @@ public final class RoomArt {
         for (int x = 70 + r.nextInt(40); x < width - 40; x += 110 + r.nextInt(40)) {
             p.rect(x - 1, 26, 2, 6, Pal.STEEL_1);
             p.box(x - 6, 31, 12, 4, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
-            p.lightRect(x - 4, 35, 8, 2, Pal.mix(scheme.lamp, Pal.WHITE, .3));
+            p.lightRect(x - 4, 35, 8, 2, Pal.mix(scheme.lamp(), Pal.WHITE, .3));
             p.px(x - 5, 35, Pal.STEEL_2);
             p.px(x + 4, 35, Pal.STEEL_2);
             int flicker = r.nextInt(11) == 0 ? 3 : r.nextInt(4) == 0 ? 1 : 0;
-            lights.add(new Light(x, 38, 95, scheme.lamp, .95, flicker));
+            lights.add(new Light(x, 38, 95, scheme.lamp(), .95, flicker));
         }
     }
 
@@ -467,7 +384,7 @@ public final class RoomArt {
     }
 
     private void wainscot(Painter p, Random r) {
-        int[] c = scheme.wall;
+        int[] c = scheme.wall();
         p.rect(0, 150, width, FLOOR - 150, c[1]);
         p.rect(0, 150, width, 1, c[4]);
         p.rect(0, 151, width, 1, c[3]);
@@ -476,13 +393,13 @@ public final class RoomArt {
             p.px(x + 3, 155, c[4]);
             p.px(x + 3, FLOOR - 4, c[0]);
         }
-        pipe(p, 0, width, 160, 2, scheme.pipe, r, false);
+        pipe(p, 0, width, 160, 2, scheme.pipe(), r, false);
         for (int y = FLOOR - 6; y < FLOOR; y++)
             for (int x = (y & 1); x < width; x += 2) p.px(x, y, c[0]);
     }
 
     private void floor(Painter p, Random r) {
-        int[] f = scheme.floor;
+        int[] f = scheme.floor();
         p.rect(0, FLOOR, width, 2, f[4]);
         p.rect(0, FLOOR + 2, width, 1, f[3]);
         p.rect(0, FLOOR + 3, width, 8, f[2]);
@@ -496,13 +413,29 @@ public final class RoomArt {
             p.rect(x, FLOOR + 11, 1, HEIGHT - FLOOR - 11, f[1]);
             for (int k = 0; k < 6; k++) p.px(x + k, FLOOR + 12 + k, f[1]);
         }
-        pipe(p, 0, width, FLOOR + 30, 4, ramp(Pal.shade(scheme.pipe[2], .6)), r, false);
-        pipe(p, 0, width, FLOOR + 48, 2, ramp(Pal.shade(scheme.pipe[2], .5)), r, false);
+        pipe(
+                p,
+                0,
+                width,
+                FLOOR + 30,
+                4,
+                RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .6)),
+                r,
+                false);
+        pipe(
+                p,
+                0,
+                width,
+                FLOOR + 48,
+                2,
+                RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .5)),
+                r,
+                false);
         // Bilge: trübes Wasser im Unterdeck, nach unten dunkler
         int bilge = FLOOR + 60;
         for (int y = bilge; y < HEIGHT; y++) {
             double t = (y - bilge) / (double) (HEIGHT - bilge);
-            int c = Pal.mix(Pal.mix(scheme.accent, Pal.INK, .78), Pal.INK, Math.min(1, t * 1.4));
+            int c = Pal.mix(Pal.mix(scheme.accent(), Pal.INK, .78), Pal.INK, Math.min(1, t * 1.4));
             p.rect(0, y, width, 1, c);
         }
         for (int x = r.nextInt(20); x < width; x += 14 + r.nextInt(18))
@@ -511,28 +444,28 @@ public final class RoomArt {
                     bilge + 3 + r.nextInt(8),
                     4 + r.nextInt(8),
                     1,
-                    Pal.mix(scheme.accent, Pal.INK, .6));
+                    Pal.mix(scheme.accent(), Pal.INK, .6));
         // Unterflurlampen machen Rohre und Streben sichtbar
         for (int x = 60 + r.nextInt(60); x < width - 20; x += 150 + r.nextInt(70)) {
             p.rect(x - 3, FLOOR + 12, 7, 2, Pal.STEEL_2);
             p.rect(x - 2, FLOOR + 14, 5, 3, Pal.STEEL_1);
-            p.light(x, FLOOR + 15, scheme.accent);
-            p.light(x - 1, FLOOR + 15, Pal.mix(scheme.accent, Pal.INK, .3));
-            lights.add(new Light(x, FLOOR + 18, 48, scheme.accent, .42, 2));
+            p.light(x, FLOOR + 15, scheme.accent());
+            p.light(x - 1, FLOOR + 15, Pal.mix(scheme.accent(), Pal.INK, .3));
+            lights.add(new Light(x, FLOOR + 18, 48, scheme.accent(), .42, 2));
         }
         for (int x = r.nextInt(80); x < width; x += 90 + r.nextInt(80))
-            props.add(new Prop(PropKind.WATER, x, bilge, 40 + r.nextInt(40), 6, scheme.accent));
+            props.add(new Prop(PropKind.WATER, x, bilge, 40 + r.nextInt(40), 6, scheme.accent()));
     }
 
     private void catwalk(Painter p, Platform platform, Random r) {
         int x0 = (int) Math.round(platform.x() * PX), x1 = (int) Math.round(platform.right() * PX);
         int y = (int) Math.round(platform.y() * PX);
-        int[] f = scheme.floor;
+        int[] f = scheme.floor();
         // Geländer liegt hinter der Spielebene
-        p.rect(x0, y - 10, x1 - x0, 1, scheme.pipe[3]);
-        p.rect(x0, y - 9, x1 - x0, 1, scheme.pipe[0]);
-        p.rect(x0, y - 5, x1 - x0, 1, scheme.pipe[1]);
-        for (int x = x0 + 2; x < x1; x += 12) p.rect(x, y - 10, 2, 10, scheme.pipe[1]);
+        p.rect(x0, y - 10, x1 - x0, 1, scheme.pipe()[3]);
+        p.rect(x0, y - 9, x1 - x0, 1, scheme.pipe()[0]);
+        p.rect(x0, y - 5, x1 - x0, 1, scheme.pipe()[1]);
+        for (int x = x0 + 2; x < x1; x += 12) p.rect(x, y - 10, 2, 10, scheme.pipe()[1]);
         p.rect(x0, y, x1 - x0, 1, f[4]);
         p.rect(x0, y + 1, x1 - x0, 3, f[2]);
         for (int x = x0 + 1; x < x1 - 1; x += 3) p.px(x, y + 2, f[0]);
@@ -547,16 +480,16 @@ public final class RoomArt {
             }
         } else {
             for (int x : new int[] {x0 + 6, x1 - 9}) {
-                p.rect(x, y + 5, 3, FLOOR - y - 5, scheme.rib[1]);
-                p.rect(x, y + 5, 1, FLOOR - y - 5, scheme.rib[3]);
+                p.rect(x, y + 5, 3, FLOOR - y - 5, scheme.rib()[1]);
+                p.rect(x, y + 5, 1, FLOOR - y - 5, scheme.rib()[3]);
             }
             for (int k = 0; k < Math.min(20, FLOOR - y - 6); k++)
-                p.px(x0 + 9 + k, y + 5 + k, scheme.rib[0]);
+                p.px(x0 + 9 + k, y + 5 + k, scheme.rib()[0]);
         }
     }
 
     private void leftDoor(Painter p) {
-        int[] c = scheme.rib;
+        int[] c = scheme.rib();
         p.rect(0, 40, 22, FLOOR - 40, c[1]);
         p.rect(20, 40, 2, FLOOR - 40, c[0]);
         p.box(2, 118, 16, FLOOR - 118, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
@@ -567,7 +500,7 @@ public final class RoomArt {
     }
 
     private void rightFrame(Painter p) {
-        int[] c = scheme.rib;
+        int[] c = scheme.rib();
         int x = width - 30;
         p.rect(x, 40, 30, 72, c[1]);
         p.rect(x, 40, 2, FLOOR - 40, c[3]);
@@ -583,7 +516,7 @@ public final class RoomArt {
         var font = ArtFont.get();
         String code = String.format("%s-%02d", sectorCode(plan.sector()), plan.depth() + 1);
         int x = 40 + r.nextInt(40);
-        font.stencil(p, code, x, 52, Pal.mix(scheme.wall[1], Pal.BONE, .35));
+        font.stencil(p, code, x, 52, Pal.mix(scheme.wall()[1], Pal.BONE, .35));
         if (r.nextBoolean()) {
             for (int i = 0; i < 18; i++)
                 for (int y = 0; y < 5; y++)
@@ -591,8 +524,8 @@ public final class RoomArt {
                             x + i,
                             62 + y,
                             ((i + y) / 3) % 2 == 0
-                                    ? Pal.mix(scheme.accent, scheme.wall[1], .5)
-                                    : scheme.wall[0]);
+                                    ? Pal.mix(scheme.accent(), scheme.wall()[1], .5)
+                                    : scheme.wall()[0]);
         }
         String label =
                 switch (plan.theme()) {
@@ -618,7 +551,7 @@ public final class RoomArt {
                     label,
                     width / 2 - label.length() * 3 + r.nextInt(60) - 30,
                     42,
-                    Pal.mix(scheme.accent, scheme.wall[1], .45));
+                    Pal.mix(scheme.accent(), scheme.wall()[1], .45));
     }
 
     private static String sectorCode(int sector) {
@@ -786,7 +719,7 @@ public final class RoomArt {
         p.light(x + 12, FLOOR - 8, Pal.RUST_6);
         p.light(x + 17, FLOOR - 7, Pal.RUST_5);
         p.light(x + 21, FLOOR - 8, Pal.RUST_6);
-        p.rect(x + w / 2 - 3, 26, 6, FLOOR - h - 26, scheme.pipe[1]);
+        p.rect(x + w / 2 - 3, 26, 6, FLOOR - h - 26, scheme.pipe()[1]);
         props.add(new Prop(PropKind.STEAM, x + w - 6, FLOOR - h - 16, 4, 30, Pal.STEEL_6));
         lights.add(new Light(x + w / 2, FLOOR - 10, 36, Pal.RUST_5, .6, 2));
         return w + 2;
@@ -968,8 +901,8 @@ public final class RoomArt {
         int radius = 18 + r.nextInt(6);
         int cx = x + radius + 2, cy = FLOOR - radius - 6;
         p.rect(cx - radius, FLOOR - 8, radius * 2, 8, Pal.STEEL_2);
-        p.ellipse(cx, cy, radius + 3, radius + 3, scheme.pipe[1]);
-        p.ellipse(cx, cy, radius + 1, radius + 1, scheme.pipe[0]);
+        p.ellipse(cx, cy, radius + 3, radius + 3, scheme.pipe()[1]);
+        p.ellipse(cx, cy, radius + 1, radius + 1, scheme.pipe()[0]);
         p.ellipse(cx, cy, radius, radius, Pal.INK);
         props.add(
                 new Prop(
@@ -978,14 +911,19 @@ public final class RoomArt {
                         cy - radius,
                         radius * 2,
                         radius * 2,
-                        scheme.pipe[3]));
+                        scheme.pipe()[3]));
         return radius * 2 + 4;
     }
 
     private int pump(Painter p, int x) {
-        p.box(x, FLOOR - 26, 22, 26, new int[] {scheme.pipe[0], scheme.pipe[1], scheme.pipe[3]});
-        p.rect(x + 4, FLOOR - 40, 5, 14, scheme.pipe[1]);
-        p.rect(x + 4, FLOOR - 40, 1, 14, scheme.pipe[3]);
+        p.box(
+                x,
+                FLOOR - 26,
+                22,
+                26,
+                new int[] {scheme.pipe()[0], scheme.pipe()[1], scheme.pipe()[3]});
+        p.rect(x + 4, FLOOR - 40, 5, 14, scheme.pipe()[1]);
+        p.rect(x + 4, FLOOR - 40, 1, 14, scheme.pipe()[3]);
         p.ellipse(x + 15, FLOOR - 16, 4, 4, Pal.PAPER);
         p.line(x + 15, FLOOR - 16, x + 17, FLOOR - 19, Pal.RED_2);
         props.add(new Prop(PropKind.BLINK, x + 3, FLOOR - 8, 6, 2, Pal.GREEN_4));
