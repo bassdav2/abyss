@@ -3,32 +3,39 @@ package ch.zhaw.abyss.domain;
 import java.util.Map;
 
 /**
- * Unveränderliche, abgeleitete Kampfwerte. Wird nach jeder Moduländerung aus Klasse, Waffenstufe
- * und Modulen neu berechnet, damit keine Werte schleichend auseinanderlaufen.
+ * Hält die unveränderlichen, abgeleiteten Kampfwerte einer Figur. Sie werden nach jeder Änderung
+ * der Ausstattung aus Klasse, Waffenstufe, Upgrades, Synergien und Talenten neu berechnet, damit
+ * keine Werte schleichend auseinanderlaufen.
  *
- * @param maxHealth maximale Integrität
- * @param maxEnergy maximale Energie
- * @param damage Schadensfaktor für Werkzeug und Geschosse
- * @param abilityDamage Schadensfaktor für aktive Module
+ * <p>Nicht zuständig für die Rechnung selbst: Grundwerte liefern {@link StatCalculator} und {@link
+ * AttackStatCalculator}, Synergien und Kappungen {@link StatAdjustments}.
+ *
+ * @param maxHealth Höchstleben in Lebenspunkten
+ * @param maxEnergy Höchstenergie in Energiepunkten
+ * @param damage Schadensfaktor für Waffe und Geschosse; 1 bedeutet unverändert
+ * @param abilityDamage Schadensfaktor der Fähigkeit
  * @param attackSpeed Tempofaktor; 1.2 bedeutet 20 % schneller
  * @param reach Reichweitenfaktor
  * @param moveSpeed Lauftempofaktor
  * @param cooldown Faktor für Abklingzeiten; kleiner ist besser
- * @param moduleCooldown zusätzlicher Faktor nur für das aktive Modul
+ * @param moduleCooldown zusätzlicher Faktor nur für die Abklingzeit der Fähigkeit
  * @param damageTaken Faktor für erlittenen Schaden
- * @param critChance kritische Trefferchance; über 1 bedeutet Überkritik
+ * @param critChance kritische Trefferchance 0 bis {@link #MAX_CRIT}; über 1 bedeutet Überkritik
  * @param critDamage kritischer Schadensfaktor
  * @param knockback Rückstossfaktor
- * @param lifesteal Anteil des Schadens, der heilt
+ * @param lifesteal Anteil 0 bis 1 des Schadens, der heilt
  * @param extraJumps zusätzliche Sprünge in der Luft
- * @param energyRegen Energie pro Sekunde
+ * @param energyRegen Energie je Sekunde, nie negativ
  * @param scrapGain Schrottfaktor
- * @param burnChance Brandchance pro Treffer
- * @param chillChance Kältechance pro Treffer
+ * @param burnChance Brandchance 0 bis 1 je Treffer
+ * @param chillChance Kältechance 0 bis 1 je Treffer
  * @param burnPower Faktor für Brandschaden
- * @param maxShield Energieschild aus Schildzellen
- * @param maxRepairKits Kapazität für Reparatursets
- * @param magnetRadius Sammelradius für Schrott
+ * @param maxShield Höchstwert des Energieschilds in Schildpunkten
+ * @param maxRepairKits Plätze für Medkits
+ * @param magnetRadius Sammelradius für Schrott in Welteinheiten
+ * @param area Faktor des Wirkungsbereichs von Schlägen und Explosionen, höchstens {@link #MAX_AREA}
+ * @param xpGain Erfahrungsfaktor
+ * @param extraProjectiles zusätzliche Geschosse je Schuss
  */
 public record StatSheet(
         double maxHealth,
@@ -64,8 +71,8 @@ public record StatSheet(
      * @param diver gewählte Klasse
      * @param weapon aktuelle Waffe
      * @param weaponLevel Werkstattstufe der Waffe
-     * @param items installierte Module mit Stufen
-     * @param bonusHealth dauerhafte Bonusintegrität aus dem Archiv
+     * @param items installierte Upgrades mit Stufen
+     * @param bonusHealth dauerhaftes Zusatzleben aus den Talenten in Lebenspunkten
      * @return abgeleitete Werte
      */
     public static StatSheet compute(
@@ -78,15 +85,18 @@ public record StatSheet(
     }
 
     /**
-     * Berechnet die Werte einschliesslich dauerhafter Verstärkungen. Gleichartige Module stapeln
+     * Berechnet die Werte einschliesslich dauerhafter Verstärkungen. Gleichartige Upgrades stapeln
      * multiplikativ, damit sich ein spezialisierter Build deutlich stärker anfühlt.
+     *
+     * <p>Feste Folge: Grundwerte je Wert, dann die aktiven Synergien in Enum-Reihenfolge, dann die
+     * Kappungen. Zieht keinen Zufall.
      *
      * @param diver Klasse
      * @param weapon Waffe
      * @param weaponLevel Werkstattstufe
-     * @param items installierte Module mit Stufen
-     * @param bonusHealth zusätzliche Integrität
-     * @param meta Verstärkungen aus dem Tiefenbaum
+     * @param items installierte Upgrades mit Stufen
+     * @param bonusHealth Zusatzleben in Lebenspunkten
+     * @param meta Verstärkungen aus den Talenten
      * @return Werte
      */
     public static StatSheet compute(
@@ -106,13 +116,13 @@ public record StatSheet(
     /** Höchste Stufe eines kritischen Treffers ({@value}). */
     private static final int MAX_CRIT_TIER = 3;
 
-    /** Höchste kritische Chance: drei volle Stufen Überkritik und ein halber Schritt darüber. */
+    /** Höchste kritische Chance ({@value}): drei volle Stufen Überkritik und ein halber Schritt. */
     public static final double MAX_CRIT = 3.5;
 
-    /** Obergrenze des Wirkungsbereichs, damit Novae nicht über mehrere Räume reichen. */
+    /** Obergrenze des Flächenfaktors ({@value}), damit Novae nicht über mehrere Räume reichen. */
     public static final double MAX_AREA = 6;
 
-    /** Obergrenze des Angriffstempos; schneller werden Schläge nicht mehr lesbar. */
+    /** Obergrenze des Tempofaktors ({@value}); schneller werden Schläge nicht mehr lesbar. */
     public static final double MAX_ATTACK_SPEED = 4;
 
     /**
@@ -120,8 +130,8 @@ public record StatSheet(
      * Rest ist die Chance auf die nächste.
      *
      * @param chance kritische Chance, auch über 1
-     * @param roll Zufallszahl 0 bis 1
-     * @return Stufe 0 (kein Kritischer) bis 3
+     * @param roll Zufallszahl 0 bis 1, vom Aufrufer gezogen
+     * @return Stufe 0 (kein Kritischer) bis 3 ({@code MAX_CRIT_TIER})
      */
     public static int critTier(double chance, double roll) {
         int tier = (int) Math.floor(chance);
