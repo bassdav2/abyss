@@ -44,6 +44,7 @@ final class RoomDecor {
     private final MachineFurniture machines;
     private final ComputerFurniture computers;
     private final LabFurniture lab;
+    private final WorkFurniture work;
     private final Centerpieces centerpieces;
 
     RoomDecor(RoomCanvas canvas) {
@@ -54,6 +55,7 @@ final class RoomDecor {
         machines = new MachineFurniture(canvas);
         computers = new ComputerFurniture(canvas);
         lab = new LabFurniture(canvas);
+        work = new WorkFurniture(canvas);
         centerpieces = new Centerpieces(canvas);
     }
 
@@ -120,10 +122,10 @@ final class RoomDecor {
             case OBSERVATORY, SIGNAL ->
                     choice < 3 ? computers.console(p, x, Pal.TEAL_5) : cargo.crates(p, x, r);
             case COMMAND_HALL, BRIDGE ->
-                    choice < 2 ? computers.console(p, x, Pal.TEAL_5) : lab.mapTable(p, x);
+                    choice < 2 ? computers.console(p, x, Pal.TEAL_5) : work.mapTable(p, x);
             case WORKSHOP ->
                     choice < 2
-                            ? lab.workbench(p, x)
+                            ? work.workbench(p, x)
                             : choice == 2 ? cargo.crates(p, x, r) : living.shelf(p, x, r);
             case MARKET -> choice < 2 ? cargo.crates(p, x, r) : glowing.lantern(p, x);
             case SHRINE -> choice < 2 ? glowing.candles(p, x, r) : living.pew(p, x);
@@ -141,7 +143,7 @@ final class RoomDecor {
                             : computers.console(p, x, Pal.TEAL_5);
             case CRYO -> choice < 3 ? lab.cryoPod(p, x, r) : lab.labBench(p, x, r);
             case ARMORY -> choice < 2 ? cargo.weaponRack(p, x, r) : living.locker(p, x, r);
-            case MAPROOM -> choice < 2 ? lab.mapTable(p, x) : computers.console(p, x, Pal.GREEN_4);
+            case MAPROOM -> choice < 2 ? work.mapTable(p, x) : computers.console(p, x, Pal.GREEN_4);
         };
     }
 }
