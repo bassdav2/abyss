@@ -24,9 +24,6 @@ final class WardenBrain extends BossBrain {
         {RAIN, FEINT, RIVETS, LEAP, SLAM, CHARGE, RIVETS, SUMMON, LEAP}
     };
 
-    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
-    private static final BossAttack LEGACY = new WardenLegacyAttack();
-
     /** Angriffsmuster des Schottmeisters, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new WardenCharge(),
@@ -34,8 +31,8 @@ final class WardenBrain extends BossBrain {
         new WardenSummon(),
         new WardenLeap(),
         new WardenFeint(),
-        LEGACY, // ANCHOR
-        LEGACY, // RAIN
+        new WardenAnchor(),
+        new WardenBulkheadFall(),
         new WardenRivets()
     };
 
@@ -67,29 +64,25 @@ final class WardenBrain extends BossBrain {
         e.pattern = cycle[e.attacks % cycle.length];
     }
 
-    /** Übergang: Wirkung der Wahl für Muster ohne eigene Klasse. */
-    static void legacyChosen(Enemy e, GameRun run) {
-        if (e.pattern == RAIN) rain(e, run);
+    @Override
+    void beforeBegin(Enemy e, GameRun run) {
+        e.clock = 0;
     }
 
-    /**
-     * Schottfall: sieben Schotts krachen nacheinander von der Seite der Figur aus durch die Arena.
-     * Eine Lücke bleibt; wer mit der Welle läuft oder durch die Lücke ausweicht, bleibt heil.
-     */
-    private static void rain(Enemy e, GameRun run) {
-        double width = run.layout().width();
-        int columns = 7;
-        double span = (width - 180) / columns;
-        boolean fromLeft = run.player.x < width / 2;
-        int gap = 1 + run.rng.nextInt(columns - 2);
-        for (int i = 0; i < columns; i++) {
-            if (i == gap) continue;
-            int slot = fromLeft ? i : columns - 1 - i;
-            double x = 90 + span * (slot + .5);
-            run.addHazard(
-                    new Hazard(
-                            x, span * .92, Hazard.Kind.BARRAGE, -(1.0 + i * .26), 1.4 + i * .26));
-        }
+    @Override
+    double beforeStrike(Enemy e, GameRun run, double dt) {
+        e.clock += dt;
+        return e.clock;
+    }
+
+    @Override
+    void beforeEnd(Enemy e, GameRun run) {
+        if (e.step != HOOKED) e.step = 0;
+    }
+
+    @Override
+    double cooldownSeconds(Enemy e) {
+        return .4;
     }
 
     /**
@@ -101,15 +94,6 @@ final class WardenBrain extends BossBrain {
      */
     static double chargeWindupSeconds(Enemy enemy) {
         return enemy.enraged ? .8 : .95;
-    }
-
-    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
-    static double legacyWindupTime(Enemy e) {
-        return switch (e.pattern) {
-            case ANCHOR -> .7;
-            case RAIN -> 1.0;
-            default -> .6;
-        };
     }
 
     /**
@@ -142,83 +126,10 @@ final class WardenBrain extends BossBrain {
         return new Telegraph(Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, width - 60, 0);
     }
 
-    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
-    static Telegraph legacyTelegraph(Enemy e, GameRun run) {
-        return switch (e.pattern) {
-            case ANCHOR ->
-                    new Telegraph(
-                            Telegraph.Shape.AIM, e.x, e.y - e.height * .6, e.targetX, e.targetY);
-            default -> null;
-        };
-    }
-
-    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
-    static double legacyStrikeTime(Enemy e) {
-        return switch (e.pattern) {
-            default -> .3;
-        };
-    }
-
-    @Override
-    void beforeBegin(Enemy e, GameRun run) {
-        e.clock = 0;
-    }
-
-    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
-    static void legacyStrikeStart(Enemy e, GameRun run) {
-        switch (e.pattern) {
-            case ANCHOR -> {
-                double y = e.y - e.height * .6;
-                double angle = Math.atan2(e.targetY - y, e.targetX - e.x);
-                var anchor =
-                        run.shoot(
-                                Projectile.Kind.ENEMY_HARPOON,
-                                false,
-                                e.x + e.facing * 50,
-                                y,
-                                Math.cos(angle) * 980,
-                                Math.sin(angle) * 980,
-                                12 * run.enemyDamage(),
-                                16,
-                                2);
-                anchor.hook = true;
-                anchor.owner = e.id;
-                run.emit(GameEvent.at(GameEvent.Type.HARPOON, e.x, y));
-            }
-            case RAIN -> run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 200, ""));
-            default -> {}
-        }
-    }
-
-    @Override
-    double beforeStrike(Enemy e, GameRun run, double dt) {
-        e.clock += dt;
-        return e.clock;
-    }
-
     static void slam(Enemy e, GameRun run, double damage) {
         run.shockwaves(e.x, damage * run.enemyDamage(), e.enraged ? 520 : 430);
         run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 170, ""));
         if (Math.abs(Steering.dx(e, run)) < 170 && run.player.grounded)
             run.combat.hurtPlayer(18 * run.enemyDamage(), e.x, e, true);
-    }
-
-    @Override
-    void beforeEnd(Enemy e, GameRun run) {
-        if (e.step != HOOKED) e.step = 0;
-    }
-
-    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
-    static double legacyRecoverTime(Enemy e) {
-        return switch (e.pattern) {
-            case RAIN -> 1.8;
-            case ANCHOR -> .8;
-            default -> 1.6;
-        };
-    }
-
-    @Override
-    double cooldownSeconds(Enemy e) {
-        return .4;
     }
 }
