@@ -27,16 +27,22 @@ final class CaptainDrones implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.0;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Ruft je eine Wachdrohne links und rechts neben den Lotsen, wenn weniger Begleiter leben als
+     * die Obergrenze; sonst geschieht nichts. Verbraucht je Wachdrohne eine Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT) {
@@ -53,6 +59,7 @@ final class CaptainDrones implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
