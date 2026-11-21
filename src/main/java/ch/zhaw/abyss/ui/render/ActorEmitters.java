@@ -108,12 +108,27 @@ final class ActorEmitters {
     private final ActorPainter actors;
     private final ScreenFeel feel;
 
+    /**
+     * Legt die Quellen der Akteure an.
+     *
+     * @param fx Effekte, in die Partikel und Nachbilder gehen
+     * @param actors Akteurzeichner; liefert das Bild der Figur für die Nachbilder
+     * @param feel Bildwirkungen mit dem Takt der Nachbilder ({@code dashGhost}); das Feld bleibt in
+     *     {@link ScreenFeel}, weil das Ereignis DASH es zurücksetzt
+     */
     ActorEmitters(Effects fx, ActorPainter actors, ScreenFeel feel) {
         this.fx = fx;
         this.actors = actors;
         this.feel = feel;
     }
 
+    /**
+     * Legt beim Ausweichen alle {@value #GHOST_INTERVAL_SECONDS} Sekunden ein Nachbild der Figur
+     * an. Der Takt zählt nur, solange die Figur ausweicht. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     */
     void emitDashGhost(GameRun run, double dt) {
         var p = run.player();
         if (p.dashTime() > 0) {
@@ -131,6 +146,15 @@ final class ActorEmitters {
         }
     }
 
+    /**
+     * Flammen der brennenden Figur und Funken im Overdrive. Zieht je aktiver Quelle zuerst einen
+     * Zug für die Ratenprüfung, dann die Züge in den Argumenten (Funkenwinkel) und in {@link
+     * Effects#burst}.
+     *
+     * @param p Spielfigur
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param r Effektzufall
+     */
     void emitFromPlayer(Player p, double dt, Random r) {
         if (p.statuses().active(Status.BURN) && r.nextDouble() < dt * PLAYER_BURN_PER_SECOND)
             fx.burst(
@@ -154,6 +178,16 @@ final class ActorEmitters {
                     Pal.RUST_6);
     }
 
+    /**
+     * Flammen eines brennenden Gegners und Glut eines Elite-Gegners. Zieht je aktiver Quelle zuerst
+     * einen Zug für die Ratenprüfung, dann die Züge in {@link Effects#burst}.
+     *
+     * @param e lebender Gegner
+     * @param ex waagrechte Weltlage der Gegnermitte in Pixeln, ohne Kamera
+     * @param ey senkrechte Weltlage der Gegnermitte in Pixeln, ohne Kamera
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param r Effektzufall
+     */
     void emitFromEnemyStatus(Enemy e, double ex, double ey, double dt, Random r) {
         if (e.statuses().active(Status.BURN) && r.nextDouble() < dt * ENEMY_BURN_PER_SECOND)
             fx.burst(
@@ -177,6 +211,20 @@ final class ActorEmitters {
                     ActorPainter.affixColor(e));
     }
 
+    /**
+     * Partikel je Gegnerart: Blasen des versteckten Aals, Flamme des Schweissers beim Zuschlagen
+     * und Rauch beschädigter Wächter. Aal und Wächter ziehen zuerst einen Zug für die Ratenprüfung,
+     * dann die Lage in den Argumenten und die Züge in {@link Effects#burst}. Der Schweisser zieht
+     * keine Rate, ruft aber je Aufruf {@value #WELDER_FLAME_BURST_COUNT} Mal {@link Effects#burst},
+     * das selbst zieht.
+     *
+     * @param e lebender Gegner
+     * @param ex waagrechte Weltlage der Gegnermitte in Pixeln, ohne Kamera
+     * @param ey senkrechte Weltlage der Gegnermitte in Pixeln, ohne Kamera; der Aal und der
+     *     Schweisser benutzen eigene Höhen
+     * @param dt reale Sekunden seit dem letzten Aufruf
+     * @param r Effektzufall
+     */
     void emitFromEnemyKind(Enemy e, double ex, double ey, double dt, Random r) {
         if (e.kind() == EnemyKind.EEL
                 && e.state() == Enemy.State.HIDDEN
