@@ -153,6 +153,15 @@ public record MetaBonus(
     }
 
     /**
+     * Einstieg in den Erbauer; alle Komponenten beginnen neutral.
+     *
+     * @return Erbauer mit neutralen Vorgaben
+     */
+    public static MetaBonusBuilder builder() {
+        return new MetaBonusBuilder();
+    }
+
+    /**
      * @param weapon Waffe
      * @return Meisterschaftsstufe 0 bis {@value #MAX_MASTERY}
      */
