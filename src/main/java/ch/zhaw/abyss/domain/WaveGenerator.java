@@ -6,9 +6,11 @@ import java.util.Random;
 
 /**
  * Erzeugt die Wellen fest platzierter Gegner eines Raums: den Wächter in Arena und Brücke, sonst
- * Wellen nach Budget und Obergrenze. Der Strom ist immer Parameter.
+ * Wellen nach Budget und Obergrenze mit Brutnestern bei der Bedrohung Nester. Der Strom ist immer
+ * Parameter.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link EnemyPicker}.
+ * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link EnemyPicker},
+ * {@link SectorProfile}. Zustandslos.
  */
 final class WaveGenerator {
     /** Startlage des Wächters in Welteinheiten. */
@@ -128,6 +130,12 @@ final class WaveGenerator {
     /**
      * Wellen fest platzierter Gegner: der Wächter in Arena und Brücke, sonst je Welle der Elite-Zug
      * (nur wo der Kurzschluss ihn erreicht) vor ihren Gegnern.
+     *
+     * @param context Eckdaten des Raums
+     * @param layout begehbare Geometrie des Raums
+     * @param random Hauptstrom; Arena und Brücke ziehen nicht
+     * @param threat Bedrohung des Raums
+     * @return Wellen in Reihenfolge, leer für Räume ohne Kampf
      */
     List<List<RoomPlan.Spawn>> waves(
             RoomContext context, RoomLayout layout, Random random, Threat threat) {
@@ -167,7 +175,10 @@ final class WaveGenerator {
     }
 
     /**
-     * @return Anzahl Wellen eines Kampfraums
+     * Zählt die Wellen eines Kampfraums; zieht nicht.
+     *
+     * @param context Eckdaten des Raums
+     * @return Anzahl Wellen, ab 1
      */
     private int waveCount(RoomContext context) {
         return context.kind() == RoomPlan.Kind.ELITE
@@ -185,7 +196,16 @@ final class WaveGenerator {
 
     /**
      * Füllt eine Welle bis Budget oder Obergrenze. Je Gegner: Art, Champion-Zug nur ohne festen
-     * Champion im Endgame, Affix nur für Champions, dann die Platzierung; Brutnester zuletzt.
+     * Champion im Endgame, Affix nur für Champions, dann die Platzierung; Brutnester zuletzt. Der
+     * allererste Raum hat zwei feste Krabbler ohne Zug.
+     *
+     * @param context Eckdaten des Raums
+     * @param wave Index der Welle ab 0
+     * @param layout begehbare Geometrie des Raums
+     * @param random Hauptstrom
+     * @param elite {@code true}, wenn der erste Gegner der Welle ein fester Champion ist
+     * @param threat Bedrohung des Raums
+     * @return Gegner der Welle in Reihenfolge
      */
     private List<RoomPlan.Spawn> wave(
             RoomContext context,
@@ -223,6 +243,8 @@ final class WaveGenerator {
     }
 
     /**
+     * @param context Eckdaten des Raums
+     * @param wave Index der Welle ab 0
      * @return Budget einer Welle in Bedrohungspunkten; die Summanden werden von links nach rechts
      *     addiert
      */
@@ -237,6 +259,8 @@ final class WaveGenerator {
     }
 
     /**
+     * @param escalation Eskalationsstufe ab 0
+     * @param threat Bedrohung des Raums
      * @return Obergrenze fest platzierter Gegner einer Welle, bei Kolossen und Flut gesenkt
      */
     private static int coreCap(int escalation, Threat threat) {
@@ -246,7 +270,14 @@ final class WaveGenerator {
         return cap;
     }
 
-    /** Setzt Brutnester gleichmässig mit Streuung über den Raum; ein Zug je Nest. */
+    /**
+     * Setzt Brutnester gleichmässig mit Streuung über den Raum; ein Zug je Nest.
+     *
+     * @param spawns Gegner der Welle; die Nester werden angehängt
+     * @param context Eckdaten des Raums
+     * @param layout begehbare Geometrie des Raums
+     * @param random Hauptstrom
+     */
     private static void addNests(
             List<RoomPlan.Spawn> spawns, RoomContext context, RoomLayout layout, Random random) {
         int nests =
