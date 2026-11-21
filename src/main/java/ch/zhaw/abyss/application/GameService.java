@@ -25,6 +25,12 @@ import java.util.Optional;
  * die Anwendungsschicht.
  */
 public final class GameService {
+    /** Stellenwert des Jahres im Seed JJJJMMTT. */
+    private static final long DAILY_SEED_YEAR_PLACE_VALUE = 10_000L;
+
+    /** Stellenwert des Monats im Seed JJJJMMTT. */
+    private static final long DAILY_SEED_MONTH_PLACE_VALUE = 100L;
+
     private final GameRepository repository;
     private Profile profile;
     private Optional<RunCheckpoint> saved = Optional.empty();
@@ -64,7 +70,9 @@ public final class GameService {
      * @return Seed in der Form JJJJMMTT
      */
     public static long dailySeed(LocalDate date) {
-        return date.getYear() * 10_000L + date.getMonthValue() * 100L + date.getDayOfMonth();
+        return date.getYear() * DAILY_SEED_YEAR_PLACE_VALUE
+                + date.getMonthValue() * DAILY_SEED_MONTH_PLACE_VALUE
+                + date.getDayOfMonth();
     }
 
     /**
