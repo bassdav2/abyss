@@ -8,6 +8,7 @@ import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet die Seite Waffenmeisterschaft der Talente: Stufe, Fortschritt und Bonus je Waffe.
@@ -39,13 +40,7 @@ final class MasteryPage {
                     y + 6,
                     "STUFE " + level + "/10",
                     level >= 10 ? Pal.RUST_6 : Pal.VIOLET_5);
-            f.fill(x + 44, y + 24, 396, 8, Pal.OUTLINE);
-            f.fill(
-                    x + 45,
-                    y + 25,
-                    (int) Math.round(394 * career.masteryProgress(weapon)),
-                    6,
-                    Pal.VIOLET_4);
+            masteryBar(f, career, weapon, x, y);
             String note =
                     owned
                             ? "+"
@@ -62,5 +57,15 @@ final class MasteryPage {
                 FOOT - 22,
                 "Abschüsse mit einer Waffe steigern ihre Meisterschaft.",
                 Gui.DIM);
+    }
+
+    private static void masteryBar(Frame f, Career career, Weapon weapon, int x, int y) {
+        f.fill(x + 44, y + 24, 396, 8, Pal.OUTLINE);
+        f.fill(
+                x + 45,
+                y + 25,
+                (int) Math.round(394 * career.masteryProgress(weapon)),
+                6,
+                Pal.VIOLET_4);
     }
 }
