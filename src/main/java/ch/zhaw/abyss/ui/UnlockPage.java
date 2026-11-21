@@ -4,6 +4,8 @@ import static ch.zhaw.abyss.ui.ArchiveScreen.AW;
 import static ch.zhaw.abyss.ui.ArchiveScreen.AX;
 import static ch.zhaw.abyss.ui.ArchiveScreen.AY;
 
+import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.ActiveModule;
 import ch.zhaw.abyss.domain.Item;
@@ -41,6 +43,18 @@ final class UnlockPage {
                 Unlock.catalog().stream().filter(u -> u.category() == category).toList();
         int perPage = 20, pages = Math.max(1, (list.size() + perPage - 1) / perPage);
         archivePage = Math.min(archivePage, pages - 1);
+        Unlock shown = cards(g, service, profile, list, perPage);
+        g.screen(AX, 376, AW, 106, Tone.TEAL);
+        pager(g, pages);
+        if (shown == null) {
+            g.text(AX + 16, 392, "Keine Einträge.", Gui.MUTED);
+            return;
+        }
+        unlockDetail(g, profile, shown);
+    }
+
+    private Unlock cards(
+            Gui g, GameService service, Profile profile, List<Unlock> list, int perPage) {
         Unlock shown = null;
         for (int i = archivePage * perPage;
                 i < Math.min(list.size(), (archivePage + 1) * perPage);
@@ -66,7 +80,10 @@ final class UnlockPage {
                     owned ? "FREI" : unlock.cost() + " ♦",
                     owned ? Pal.GREEN_4 : buyable ? Pal.RUST_6 : Gui.DIM);
         }
-        g.screen(AX, 376, AW, 106, Tone.TEAL);
+        return shown;
+    }
+
+    private void pager(Gui g, int pages) {
         if (pages > 1) {
             if (g.button("prev", AX + AW - 116, 384, 30, 22, "<", Tone.STEEL, true))
                 archivePage = Math.floorMod(archivePage - 1, pages);
@@ -74,10 +91,9 @@ final class UnlockPage {
             if (g.button("next", AX + AW - 46, 384, 30, 22, ">", Tone.STEEL, true))
                 archivePage = Math.floorMod(archivePage + 1, pages);
         }
-        if (shown == null) {
-            g.text(AX + 16, 392, "Keine Einträge.", Gui.MUTED);
-            return;
-        }
+    }
+
+    private static void unlockDetail(Gui g, Profile profile, Unlock shown) {
         g.big(AX + 16, 388, shown.title().toUpperCase(), Gui.TEXT, 2);
         g.wrap(AX + 16, 414, AW - 160, shown.description(), Gui.MUTED, 3);
         boolean owned = profile.owns(shown.id());
