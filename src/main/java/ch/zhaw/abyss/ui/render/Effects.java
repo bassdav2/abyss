@@ -32,39 +32,13 @@ public final class Effects {
         FLAME
     }
 
-    private record Ring(
-            double x, double y, double r0, double r1, double max, int color, double[] age) {}
-
-    private record Bolt(
-            double x1, double y1, double x2, double y2, double max, int color, double[] age) {}
-
-    private record Text(
-            String text, double x, double y, double max, int color, int scale, double[] age) {}
-
-    private record Ghost(
-            Sprite sprite, int x, int y, boolean flip, int color, double max, double[] age) {}
-
-    private record Blast(
-            double x, double y, double radius, double max, boolean cold, double[] age) {}
-
-    private record Flash(
-            double x,
-            double y,
-            double radius,
-            int color,
-            double intensity,
-            double max,
-            double[] age) {}
-
-    private record Decal(double x, double y, double width, int color, double[] age) {}
-
     private final List<Particle> particles = new ArrayList<>();
     private final List<Ring> rings = new ArrayList<>();
     private final List<Bolt> bolts = new ArrayList<>();
-    private final List<Text> texts = new ArrayList<>();
-    private final List<Ghost> ghosts = new ArrayList<>();
-    private final List<Blast> blasts = new ArrayList<>();
-    private final List<Flash> flashes = new ArrayList<>();
+    private final List<FloatingText> texts = new ArrayList<>();
+    private final List<AfterImage> ghosts = new ArrayList<>();
+    private final List<ExplosionEffect> blasts = new ArrayList<>();
+    private final List<LightFlash> flashes = new ArrayList<>();
     private final List<Decal> decals = new ArrayList<>();
     private final Random random = new Random(4711);
     private double budget = 1;
@@ -202,7 +176,7 @@ public final class Effects {
      */
     public void ring(double x, double y, double from, double to, double seconds, int color) {
         if (rings.size() >= 80) rings.removeFirst();
-        rings.add(new Ring(x, y, from, to, seconds, color, new double[1]));
+        rings.add(new Ring(x, y, from, to, seconds, color));
     }
 
     /**
@@ -215,7 +189,7 @@ public final class Effects {
      */
     public void bolt(double x1, double y1, double x2, double y2, double seconds, int color) {
         if (bolts.size() >= 90) bolts.removeFirst();
-        bolts.add(new Bolt(x1, y1, x2, y2, seconds, color, new double[1]));
+        bolts.add(new Bolt(x1, y1, x2, y2, seconds, color));
     }
 
     /**
@@ -230,7 +204,7 @@ public final class Effects {
      */
     public void text(String text, double x, double y, double seconds, int color, int scale) {
         if (texts.size() > 40) texts.removeFirst();
-        texts.add(new Text(text, x, y, seconds, color, scale, new double[1]));
+        texts.add(new FloatingText(text, x, y, seconds, color, scale));
     }
 
     /**
@@ -244,8 +218,7 @@ public final class Effects {
      * @param seconds Dauer
      */
     public void ghost(Sprite sprite, int x, int y, boolean flip, int color, double seconds) {
-        if (sprite != null)
-            ghosts.add(new Ghost(sprite, x, y, flip, color, seconds, new double[1]));
+        if (sprite != null) ghosts.add(new AfterImage(sprite, x, y, flip, color, seconds));
     }
 
     /**
@@ -258,7 +231,7 @@ public final class Effects {
      */
     public void explosion(double x, double y, double radius, boolean cold) {
         if (blasts.size() >= 48) blasts.removeFirst();
-        blasts.add(new Blast(x, y, radius, .45 + radius / 140, cold, new double[1]));
+        blasts.add(new ExplosionEffect(x, y, radius, .45 + radius / 140, cold));
         flash(x, y, radius * 3.2, cold ? Pal.TEAL_5 : 0xFFFFB060, 1.6, .35);
         burst(
                 cold ? Kind.ICE : Kind.SPARK,
@@ -305,7 +278,7 @@ public final class Effects {
     public void flash(
             double x, double y, double radius, int color, double intensity, double seconds) {
         if (flashes.size() >= 40) flashes.removeFirst();
-        flashes.add(new Flash(x, y, radius, color, intensity, seconds, new double[1]));
+        flashes.add(new LightFlash(x, y, radius, color, intensity, seconds));
     }
 
     /**
@@ -318,7 +291,7 @@ public final class Effects {
      */
     public void decal(double x, double y, double width, int color) {
         if (decals.size() > 30) decals.removeFirst();
-        decals.add(new Decal(x, y, width, color, new double[1]));
+        decals.add(new Decal(x, y, width, color));
     }
 
     /**
@@ -356,46 +329,15 @@ public final class Effects {
         age(ghosts, dt);
         age(blasts, dt);
         age(flashes, dt);
-        for (var d : decals) d.age[0] += dt;
-        decals.removeIf(d -> d.age[0] > 18);
+        for (var d : decals) d.advance(dt);
+        decals.removeIf(Decal::expired);
     }
 
-    private static <T extends Record> void age(List<T> list, double dt) {
+    private static void age(List<? extends TimedEffect> list, double dt) {
         list.removeIf(
                 item -> {
-                    double[] age;
-                    double max;
-                    switch (item) {
-                        case Ring r -> {
-                            age = r.age;
-                            max = r.max;
-                        }
-                        case Bolt b -> {
-                            age = b.age;
-                            max = b.max;
-                        }
-                        case Text t -> {
-                            age = t.age;
-                            max = t.max;
-                        }
-                        case Ghost g -> {
-                            age = g.age;
-                            max = g.max;
-                        }
-                        case Blast b -> {
-                            age = b.age;
-                            max = b.max;
-                        }
-                        case Flash f -> {
-                            age = f.age;
-                            max = f.max;
-                        }
-                        default -> {
-                            return true;
-                        }
-                    }
-                    age[0] += dt;
-                    return age[0] >= max;
+                    item.advance(dt);
+                    return item.expired();
                 });
     }
 
@@ -408,7 +350,7 @@ public final class Effects {
      */
     public void drawDecals(Frame frame, int camX, int camY) {
         for (var d : decals) {
-            double fade = Math.max(0, 1 - d.age[0] / 18);
+            double fade = Math.max(0, 1 - d.progress());
             int half = (int) (d.width / 2);
             for (int i = -half; i <= half; i++) {
                 double edge = 1 - Math.abs(i) / (double) Math.max(1, half);
@@ -436,7 +378,7 @@ public final class Effects {
      */
     public void draw(Frame frame, Frame emissive, int camX, int camY) {
         for (var g : ghosts) {
-            double a = 1 - g.age[0] / g.max;
+            double a = 1 - g.progress();
             frame.draw(g.sprite, g.x - camX, g.y + camY, g.flip, g.color, .75, a * .55);
             emissive.drawAdd(g.sprite, g.x - camX, g.y + camY, g.flip, a * .12);
         }
@@ -505,7 +447,7 @@ public final class Effects {
             }
         }
         for (var r : rings) {
-            double t = r.age[0] / r.max;
+            double t = r.progress();
             double radius = r.r0 + (r.r1 - r.r0) * (1 - (1 - t) * (1 - t));
             int cx = (int) Math.round(r.x) - camX, cy = (int) Math.round(r.y) + camY;
             int color = r.color;
@@ -530,7 +472,7 @@ public final class Effects {
     }
 
     private void drawBolt(Frame frame, Frame emissive, Bolt b, int camX, int camY) {
-        double t = b.age[0] / b.max;
+        double t = b.progress();
         double x = b.x1, y = b.y1;
         int segments = Math.max(3, (int) (Math.hypot(b.x2 - b.x1, b.y2 - b.y1) / 7));
         for (int i = 1; i <= segments; i++) {
@@ -551,8 +493,8 @@ public final class Effects {
         }
     }
 
-    private void drawBlast(Frame frame, Frame emissive, Blast b, int camX, int camY) {
-        double t = b.age[0] / b.max;
+    private void drawBlast(Frame frame, Frame emissive, ExplosionEffect b, int camX, int camY) {
+        double t = b.progress();
         int cx = (int) Math.round(b.x) - camX, cy = (int) Math.round(b.y) + camY;
         double r = b.radius * (.35 + .75 * Math.sqrt(t));
         int[] hot =
@@ -587,7 +529,7 @@ public final class Effects {
      */
     public void drawTexts(Frame frame, PixelFont font, int camX, int camY, int scale) {
         for (var t : texts) {
-            double k = t.age[0] / t.max;
+            double k = t.progress();
             int y =
                     (int)
                             Math.round(
@@ -613,11 +555,11 @@ public final class Effects {
      */
     public void light(LightMap lights, int camX) {
         for (var f : flashes) {
-            double t = f.age[0] / f.max;
+            double t = f.progress();
             lights.point(f.x - camX, f.y, f.radius, f.color, f.intensity * (1 - t) * (1 - t));
         }
         for (var b : blasts) {
-            double t = b.age[0] / b.max;
+            double t = b.progress();
             lights.point(
                     b.x - camX,
                     b.y,
