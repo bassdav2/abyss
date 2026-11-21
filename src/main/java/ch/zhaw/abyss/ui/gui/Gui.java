@@ -15,9 +15,18 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * zeichnen sich und melden zurück, ob sie ausgelöst wurden. Maus und Tastatur werden gesammelt und
  * einmal pro Bild ausgewertet. Pfeiltasten wandern räumlich zum nächsten Element in der gedrückten
  * Richtung.
+ *
+ * <p>Muster: Fassade, Mitspieler {@code GuiInput}, {@code FocusMap}, {@code GuiText}, {@code
+ * GuiSurfaces}, {@code PixelCursor}, {@code Controls}, {@code ValueControls} und {@code
+ * HologramCard}.
  */
 public final class Gui {
-    /** Farbfamilien für Tasten, Rahmen und Hervorhebungen. */
+    /**
+     * Farbfamilien für Tasten, Rahmen und Hervorhebungen.
+     *
+     * <p>Datentabelle: Spalten Schattenkante, Tastenkörper, Lichtkante, Leuchtfarbe und
+     * Beschriftung, je als ARGB-Wert.
+     */
     public enum Tone {
         /** Graues Metall für normale Tasten. */
         STEEL(0xFF151B22, 0xFF26303A, 0xFF3E4A56, Pal.STEEL_6, Pal.BONE),
@@ -27,10 +36,12 @@ public final class Gui {
         TEAL(Pal.TEAL_0, Pal.TEAL_1, Pal.TEAL_2, Pal.TEAL_5, Pal.TEAL_6),
         /** Warnrot für riskante Aktionen. */
         RED(Pal.RED_0, Pal.RED_1, Pal.RED_2, Pal.RED_4, Pal.BONE),
-        /** Violett der Druckkapelle und der Resonanzen. */
+        /** Violett des Schreins und der Synergien. */
         VIOLET(Pal.VIOLET_0, Pal.VIOLET_1, Pal.VIOLET_2, Pal.VIOLET_4, Pal.VIOLET_5),
         /** Zurückhaltende Textaktion ohne Tastenkörper. */
         QUIET(0x00000000, 0x00000000, 0x00000000, Pal.STEEL_6, Pal.STEEL_6);
+
+        /** Schattenkante, Tastenkörper, Lichtkante, Leuchtfarbe und Beschriftung (ARGB). */
         final int dark, base, light, glow, label;
 
         Tone(int dark, int base, int light, int glow, int label) {
@@ -42,7 +53,9 @@ public final class Gui {
         }
 
         /**
-         * @return Leuchtfarbe der Familie
+         * Liefert die Leuchtfarbe der Familie für Rahmen, Raster und Hervorhebungen.
+         *
+         * @return Leuchtfarbe (ARGB)
          */
         public int glow() {
             return glow;
@@ -61,21 +74,26 @@ public final class Gui {
         RIGHT
     }
 
-    /** Textfarben der Oberfläche. */
+    /** Textfarben der Oberfläche (ARGB): Inhalt, Nebentext, Gesperrtes und Platzhalter. */
     public static final int TEXT = Pal.BONE, MUTED = 0xFF8FA3B0, DIM = 0xFF55646F;
 
-    /** Zeilenhöhe der Pixelschrift. */
+    /** Zeilenhöhe der Pixelschrift in Oberflächenpixeln: {@value}. */
     public static final int LINE = PixelFont.LINE;
 
-    /** Höhe der Kopfzeile eines Bildschirms. */
+    /** Höhe der Kopfzeile eines Bildschirms in Oberflächenpixeln: {@value}. */
     public static final int HEADER = UiMetrics.HEADER_HEIGHT_UI_PX;
 
     /** Deckkraft, mit der Sprites und Symbole voll deckend gezeichnet werden: {@value}. */
     private static final int OPAQUE_ALPHA = 1;
 
     private final PixelFont font;
+
+    /** Zielbild des laufenden Bildes; gesetzt von {@link #begin}. */
     private Frame f;
+
+    /** Über alle Bilder aufsummierte Zeit in Sekunden; läuft nur, während Bildschirme zeichnen. */
     private double time;
+
     private final GuiInput input = new GuiInput();
     private boolean cursor;
     private final FocusMap focusMap = new FocusMap(input);
@@ -87,6 +105,9 @@ public final class Gui {
     private final HologramCard hologramCard;
 
     /**
+     * Erzeugt die Oberfläche ohne Fokus; die Maus liegt bis zur ersten Bewegung ausserhalb des
+     * Bildes.
+     *
      * @param font Pixelschrift
      */
     public Gui(PixelFont font) {
@@ -100,6 +121,9 @@ public final class Gui {
     }
 
     /**
+     * Merkt die Mausposition für das nächste Bild; eine Änderung um mindestens ein Pixel zählt als
+     * Bewegung und lässt den Fokus der Maus folgen.
+     *
      * @param x Mausposition in Bildpixeln
      * @param y Mausposition in Bildpixeln
      */
@@ -108,6 +132,9 @@ public final class Gui {
     }
 
     /**
+     * Merkt den Zustand der linken Maustaste; der Wechsel auf gedrückt zählt im nächsten Bild als
+     * Klick.
+     *
      * @param down {@code true} beim Drücken der linken Maustaste
      */
     public void mouseButton(boolean down) {
@@ -115,6 +142,8 @@ public final class Gui {
     }
 
     /**
+     * Merkt eine Richtungstaste für das nächste Bild; eine spätere ersetzt eine frühere.
+     *
      * @param direction gedrückte Richtungstaste
      */
     public void nav(Nav direction) {
@@ -132,13 +161,18 @@ public final class Gui {
     }
 
     /**
-     * @param text getippte Zeichen
+     * Hängt getippte Zeichen an die Eingabe des nächsten Bildes an.
+     *
+     * @param text getippte Zeichen; {@code null} wird ignoriert
      */
     public void type(String text) {
         input.type(text);
     }
 
     /**
+     * Setzt die Rückmeldung, die beim Auslösen eines Elements und bei jedem Schritt eines
+     * Wahlschalters läuft.
+     *
      * @param action Rückmeldung beim Auslösen eines Elements, etwa ein Klickgeräusch
      */
     public void onConfirm(Runnable action) {
@@ -146,13 +180,19 @@ public final class Gui {
     }
 
     /**
+     * Schaltet den eigenen Pixel-Mauszeiger ein oder aus; er wird in {@link #end} gezeichnet.
+     *
      * @param visible eigenen Pixel-Mauszeiger zeichnen
      */
     public void cursor(boolean visible) {
         cursor = visible;
     }
 
-    /** Vergisst den Fokus, etwa beim Wechsel des Bildschirms. */
+    /**
+     * Vergisst den Fokus, etwa beim Wechsel des Bildschirms. Verwirft auch gesammelte Klicks,
+     * Bestätigungen, Richtungen und getippte Zeichen; ein gesammeltes Löschen, eine Mausbewegung
+     * und die gedrückte Maustaste bleiben erhalten.
+     */
     public void reset() {
         focusMap.reset();
         input.clearPending();
@@ -162,7 +202,7 @@ public final class Gui {
      * Beginnt ein Bild und übernimmt die gesammelte Eingabe.
      *
      * @param frame Ziel
-     * @param dt Sekunden seit dem letzten Bild
+     * @param dt Sekunden seit dem letzten Bild; nur hier läuft {@link #time()} weiter
      */
     public void begin(Frame frame, double dt) {
         f = frame;
@@ -183,6 +223,8 @@ public final class Gui {
     }
 
     /**
+     * Bestimmt das Element, das den Fokus erhält, wenn das fokussierte im Bild fehlt.
+     *
      * @param id Element, das beim Öffnen eines Bildschirms den Fokus erhält
      */
     public void prefer(String id) {
@@ -190,6 +232,8 @@ public final class Gui {
     }
 
     /**
+     * Fragt, ob ein Element den Fokus hat.
+     *
      * @param id Element
      * @return {@code true}, wenn es den Fokus hat
      */
@@ -198,6 +242,8 @@ public final class Gui {
     }
 
     /**
+     * Gibt einem Element den Fokus.
+     *
      * @param id Element, das den Fokus erhalten soll
      */
     public void focus(String id) {
@@ -205,6 +251,9 @@ public final class Gui {
     }
 
     /**
+     * Liefert die über alle Bilder aufsummierte Zeit; sie läuft nur, während Bildschirme gezeichnet
+     * werden.
+     *
      * @return Sekunden seit Start, für Animationen
      */
     public double time() {
@@ -212,6 +261,8 @@ public final class Gui {
     }
 
     /**
+     * Liefert das Zielbild, das {@link #begin} gesetzt hat.
+     *
      * @return Zielbild des aktuellen Bildes
      */
     public Frame frame() {
@@ -219,6 +270,8 @@ public final class Gui {
     }
 
     /**
+     * Liefert die Pixelschrift der Oberfläche.
+     *
      * @return Pixelschrift
      */
     public PixelFont font() {
@@ -229,10 +282,10 @@ public final class Gui {
      * Registriert eine Fläche, die Fokus erhalten kann.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
      */
     public void target(String id, int x, int y, int w, int h) {
         focusMap.target(id, x, y, w, h);
@@ -249,8 +302,10 @@ public final class Gui {
     }
 
     /**
+     * Misst die Breite eines Textes in einfacher Schriftgrösse.
+     *
      * @param text Text
-     * @return Breite in Pixeln
+     * @return Breite in Oberflächenpixeln
      */
     public int width(String text) {
         return guiText.width(text);
@@ -259,10 +314,10 @@ public final class Gui {
     /**
      * Zeichnet Text mit Schatten.
      *
-     * @param x linke Kante
-     * @param y Oberkante
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      */
     public void text(int x, int y, String text, int color) {
         guiText.text(x, y, text, color);
@@ -271,10 +326,10 @@ public final class Gui {
     /**
      * Zeichnet grossen Text mit Kontur.
      *
-     * @param x linke Kante
-     * @param y Oberkante
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      * @param scale Vergrösserung
      */
     public void big(int x, int y, String text, int color, int scale) {
@@ -284,10 +339,10 @@ public final class Gui {
     /**
      * Zeichnet zentrierten Text.
      *
-     * @param cx Mitte
-     * @param y Oberkante
+     * @param cx Mitte in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      */
     public void center(int cx, int y, String text, int color) {
         guiText.center(cx, y, text, color);
@@ -296,10 +351,10 @@ public final class Gui {
     /**
      * Zeichnet rechtsbündigen Text.
      *
-     * @param right rechte Kante
-     * @param y Oberkante
+     * @param right rechte Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      */
     public void right(int right, int y, String text, int color) {
         guiText.right(right, y, text, color);
@@ -308,13 +363,13 @@ public final class Gui {
     /**
      * Bricht Text um und zeichnet höchstens {@code maxLines} Zeilen.
      *
-     * @param x linke Kante
-     * @param y Oberkante
-     * @param w maximale Breite
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w maximale Breite in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      * @param maxLines höchstens so viele Zeilen; überzählige enden mit Auslassungspunkten
-     * @return benutzte Höhe in Pixeln
+     * @return benutzte Höhe in Oberflächenpixeln
      */
     public int wrap(int x, int y, int w, String text, int color, int maxLines) {
         return guiText.wrap(x, y, w, text, color, maxLines);
@@ -323,14 +378,14 @@ public final class Gui {
     /**
      * Bricht Text in wählbarer Grösse um.
      *
-     * @param x linke Kante
-     * @param y Oberkante
-     * @param w maximale Breite
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w maximale Breite in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      * @param maxLines höchstens so viele Zeilen
      * @param scale Schriftgrösse
-     * @return benutzte Höhe in Pixeln
+     * @return benutzte Höhe in Oberflächenpixeln
      */
     public int wrap(int x, int y, int w, String text, int color, int maxLines, int scale) {
         return guiText.wrap(x, y, w, text, color, maxLines, scale);
@@ -339,10 +394,10 @@ public final class Gui {
     /**
      * Zeichnet grossen Text zentriert mit Kontur.
      *
-     * @param cx Mitte
-     * @param y Oberkante
+     * @param cx Mitte in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
      * @param text Text
-     * @param color Farbe
+     * @param color Farbe (ARGB)
      * @param scale Vergrösserung
      */
     public void bigCenter(int cx, int y, String text, int color, int scale) {
@@ -353,7 +408,7 @@ public final class Gui {
      * Wählt die grösste Schrift, in der ein Text in die Fläche passt.
      *
      * @param text Text
-     * @param w verfügbare Breite
+     * @param w verfügbare Breite in Oberflächenpixeln
      * @param maxLines höchstens so viele Zeilen
      * @return 2, wenn der Text doppelt gross passt, sonst 1
      */
@@ -365,8 +420,8 @@ public final class Gui {
      * Zeichnet ein Sprite vergrössert an seinem Ankerpunkt, etwa eine Figur aus der Pixelwelt.
      *
      * @param sprite Sprite
-     * @param x Zielposition des Ankers
-     * @param y Zielposition des Ankers
+     * @param x Zielposition des Ankers in Oberflächenpixeln
+     * @param y Zielposition des Ankers in Oberflächenpixeln
      * @param scale Vergrösserung
      */
     public void sprite(Sprite sprite, int x, int y, int scale) {
@@ -382,8 +437,8 @@ public final class Gui {
      * Zeichnet ein Symbol vergrössert.
      *
      * @param sprite Symbol
-     * @param x linke Kante
-     * @param y obere Kante
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
      * @param scale Vergrösserung
      */
     public void icon(Sprite sprite, int x, int y, int scale) {
@@ -393,10 +448,10 @@ public final class Gui {
     /**
      * Schottplatte mit Fase und Nieten.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
      */
     public void panel(int x, int y, int w, int h) {
         surfaces.panel(x, y, w, h);
@@ -405,10 +460,10 @@ public final class Gui {
     /**
      * Eingelassener Bildschirm mit Zeilenraster.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
      * @param tone Leuchtfarbe
      */
     public void screen(int x, int y, int w, int h, Tone tone) {
@@ -430,10 +485,10 @@ public final class Gui {
      * Taste mit Tastenkörper, die beim Drücken einsinkt.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
      * @param label Beschriftung
      * @param tone Farbfamilie
      * @param enabled auslösbar
@@ -448,11 +503,11 @@ public final class Gui {
      * Hologramm-Karte als auswählbare Fläche. Den Inhalt zeichnet der Aufrufer.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
-     * @param accent Rahmenfarbe, etwa nach Seltenheit
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param accent Rahmenfarbe (ARGB), etwa nach Seltenheit
      * @param enabled auslösbar
      * @return {@code true}, wenn ausgelöst
      */
@@ -464,10 +519,10 @@ public final class Gui {
      * Waagrechter Wahlschalter mit Pfeilen links und rechts.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
      * @return -1, 0 oder 1
      */
     public int stepper(String id, int x, int y, int w, int h) {
@@ -478,9 +533,9 @@ public final class Gui {
      * Pegel-Schieberegler aus zehn Segmenten.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
      * @param value Wert 0 bis 1
      * @return neuer Wert
      */
@@ -492,9 +547,9 @@ public final class Gui {
      * Kippschalter mit Beschriftung.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite der gesamten Zeile
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite der gesamten Zeile in Oberflächenpixeln
      * @param label Beschriftung
      * @param value aktueller Zustand
      * @return neuer Zustand
@@ -507,9 +562,9 @@ public final class Gui {
      * Eingabefeld für Ziffern.
      *
      * @param id eindeutiger Name im Bildschirm
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
      * @param value aktueller Inhalt
      * @param placeholder Hinweis bei leerem Feld
      * @return neuer Inhalt
