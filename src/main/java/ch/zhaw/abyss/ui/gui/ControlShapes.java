@@ -6,7 +6,11 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet die kleinen Pixelformen der Bedienelemente: Winkelpfeil der Taste, Pfeil des
  * Wahlschalters und Eckwinkel der Karte.
  *
- * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls}.
+ * <p>Zeichnungsdaten: Versätze und Längen innerhalb einer Form bleiben Literale; nur die Zeilenzahl
+ * als Schleifengrenze ist benannt.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls}, {@link
+ * ValueControls} und {@link HologramCard}.
  */
 final class ControlShapes {
     /**
@@ -20,6 +24,11 @@ final class ControlShapes {
 
     private final Gui gui;
 
+    /**
+     * Erzeugt den Formzeichner.
+     *
+     * @param gui Oberfläche, deren aktuelles Zielbild beschrieben wird
+     */
     ControlShapes(Gui gui) {
         this.gui = gui;
     }
@@ -28,6 +37,14 @@ final class ControlShapes {
         return gui.frame();
     }
 
+    /**
+     * Zeichnet den kleinen Winkelpfeil neben einer fokussierten Taste.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param color Farbe (ARGB)
+     * @param left {@code true} für die Spitze nach links (rechts neben der Taste)
+     */
     void chevron(int x, int y, int color, boolean left) {
         for (int i = 0; i < CHEVRON_ROWS_COUNT; i++) {
             int len = 3 - Math.abs(i - 1) * 2 + 1;
@@ -36,6 +53,16 @@ final class ControlShapes {
         f().fill(left ? x : x + 2, y + 1, 1, 3, color);
     }
 
+    /**
+     * Zeichnet einen Eckwinkel aus zwei gleich langen Schenkeln.
+     *
+     * @param x Eckpunkt in Oberflächenpixeln
+     * @param y Eckpunkt in Oberflächenpixeln
+     * @param arm Schenkellänge in Oberflächenpixeln
+     * @param color Farbe (ARGB)
+     * @param dx Richtung des waagrechten Schenkels, 1 oder -1
+     * @param dy Richtung des senkrechten Schenkels, 1 oder -1
+     */
     void corner(int x, int y, int arm, int color, int dx, int dy) {
         for (int i = 0; i < arm; i++) {
             f().pixel(x + i * dx, y, color);
@@ -43,6 +70,14 @@ final class ControlShapes {
         }
     }
 
+    /**
+     * Zeichnet den Pfeil eines Wahlschalters.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param color Farbe (ARGB)
+     * @param left {@code true} für den Pfeil nach links
+     */
     void arrow(int x, int y, int color, boolean left) {
         for (int i = 0; i < ARROW_ROWS_COUNT; i++) {
             int len = i < 2 ? i + 1 : 4 - i;
