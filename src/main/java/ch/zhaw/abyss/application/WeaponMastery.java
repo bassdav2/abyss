@@ -7,30 +7,30 @@ package ch.zhaw.abyss.application;
  */
 final class WeaponMastery {
     /** Kumulierte Meisterschaftserfahrung je Stufe 1 bis 10. */
-    private static final long[] MASTERY = {
+    private static final long[] LEVEL_THRESHOLDS_XP = {
         150, 400, 800, 1400, 2200, 3200, 4500, 6000, 8000, 10500
     };
 
     private WeaponMastery() {}
 
     /**
-     * @param value Meisterschaftserfahrung einer Waffe
+     * @param xp Meisterschaftserfahrung einer Waffe
      * @return Meisterschaftsstufe 0 bis 10
      */
-    static int levelFor(long value) {
+    static int levelFor(long xp) {
         int level = 0;
-        while (level < MASTERY.length && value >= MASTERY[level]) level++;
+        while (level < LEVEL_THRESHOLDS_XP.length && xp >= LEVEL_THRESHOLDS_XP[level]) level++;
         return level;
     }
 
     /**
-     * @param value Meisterschaftserfahrung einer Waffe
+     * @param xp Meisterschaftserfahrung einer Waffe
      * @return Anteil 0 bis 1 zur nächsten Meisterschaftsstufe, 1 auf der Höchststufe
      */
-    static double progress(long value) {
-        int level = levelFor(value);
-        if (level >= MASTERY.length) return 1;
-        long from = level == 0 ? 0 : MASTERY[level - 1];
-        return (value - from) / (double) (MASTERY[level] - from);
+    static double progress(long xp) {
+        int level = levelFor(xp);
+        if (level >= LEVEL_THRESHOLDS_XP.length) return 1;
+        long from = level == 0 ? 0 : LEVEL_THRESHOLDS_XP[level - 1];
+        return (xp - from) / (double) (LEVEL_THRESHOLDS_XP[level] - from);
     }
 }
