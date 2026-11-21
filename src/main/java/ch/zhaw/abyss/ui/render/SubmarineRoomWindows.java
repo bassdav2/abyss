@@ -86,16 +86,35 @@ final class SubmarineRoomWindows {
     /** Deckkraft der obersten Zeile des Widerscheins. */
     private static final double REFLECTION_ALPHA = .22;
 
+    /** Lichtfarbe der Räume je Sektion, vom Heck zur Brücke. */
     private static final int[] SECTOR_LIGHT = {0xFFFFB866, 0xFF9CFF8A, 0xFFC8A4FF, 0xFF8AD4FF};
+
     private final Frame frame, emissive;
     private final LightMap lights;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param lights Lichtkarte für das Licht der Räume
+     */
     SubmarineRoomWindows(Frame frame, Frame emissive, LightMap lights) {
         this.frame = frame;
         this.emissive = emissive;
         this.lights = lights;
     }
 
+    /**
+     * Zeichnet je Raum Glas, Bossmarke, Positionsmarke, Widerschein und Licht, in dieser
+     * Reihenfolge.
+     *
+     * @param placement Lage und Grösse des Rumpfs
+     * @param time Zeit in Sekunden
+     * @param current markierte Raumtiefe oder {@link SubmarineHull#NO_ROOM}
+     * @param marks über 0 markiert die Tiefen der Wächter
+     * @param calm ruhige Darstellung ohne Flackern
+     */
     void drawRoomWindows(Placement placement, double time, int current, int marks, boolean calm) {
         int x = placement.x(), cy = placement.cy(), w = placement.w();
         // Räume als Fensterreihe
@@ -132,6 +151,15 @@ final class SubmarineRoomWindows {
         }
     }
 
+    /**
+     * Zeichnet Rahmen und nach unten ausblendendes Glas eines Raumfensters.
+     *
+     * @param rx linke Kante des Fensters in Pixeln
+     * @param ry Oberkante des Fensters in Pixeln
+     * @param roomW Breite des Fensters in Pixeln
+     * @param fill Lichtfarbe des Raums
+     * @param flicker Helligkeit als Faktor
+     */
     private void drawRoomGlass(int rx, int ry, int roomW, int fill, double flicker) {
         frame.rect(rx, ry - 1, roomW, 20, Pal.OUTLINE);
         frame.fill(rx + 1, ry - 1, roomW - 2, 1, BRASS);
@@ -145,11 +173,26 @@ final class SubmarineRoomWindows {
             }
     }
 
+    /**
+     * Zeichnet die rote Marke eines Wächterraums.
+     *
+     * @param rx linke Kante des Fensters in Pixeln
+     * @param ry Oberkante des Fensters in Pixeln
+     * @param roomW Breite des Fensters in Pixeln
+     */
     private void drawBossMarker(int rx, int ry, int roomW) {
         frame.fill(rx + roomW / 2 - 1, ry + 5, 3, 3, Pal.RED_4);
         emissive.add(rx + roomW / 2, ry + 6, Pal.RED_4, 1);
     }
 
+    /**
+     * Zeichnet die pulsierende Positionsmarke mit Pfeil.
+     *
+     * @param rx linke Kante des Fensters in Pixeln
+     * @param ry Oberkante des Fensters in Pixeln
+     * @param roomW Breite des Fensters in Pixeln
+     * @param time Zeit in Sekunden
+     */
     private void drawPositionMarker(int rx, int ry, int roomW, double time) {
         double pulse = PULSE_CENTER + .5 * Math.sin(time * MARKER_PULSE_RADIANS_PER_SECOND);
         frame.rect(rx, ry - 1, roomW, 20, Pal.WHITE);
@@ -158,6 +201,15 @@ final class SubmarineRoomWindows {
         frame.fill(rx + roomW / 2 - 2, ry + 9, 5, 3, Pal.RUST_6);
     }
 
+    /**
+     * Zeichnet den nach unten ausblendenden Widerschein unter dem Fenster.
+     *
+     * @param rx linke Kante des Fensters in Pixeln
+     * @param ry Oberkante des Fensters in Pixeln
+     * @param roomW Breite des Fensters in Pixeln
+     * @param fill Lichtfarbe des Raums
+     * @param flicker Helligkeit als Faktor
+     */
     private void drawRoomReflection(int rx, int ry, int roomW, int fill, double flicker) {
         for (int k = 0; k < REFLECTION_ROW_COUNT; k++)
             frame.fill(
