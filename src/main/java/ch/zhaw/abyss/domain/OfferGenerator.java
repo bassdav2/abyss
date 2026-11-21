@@ -76,16 +76,16 @@ final class OfferGenerator {
      * Prüft das Rezept einer Evolution gegen die Kataloggrenze der Grundlage, nicht gegen die vom
      * Grenzbrecher angehobene Grenze der Figur.
      *
-     * @param p Figur
+     * @param player Figur
      * @param evolution Evolution
      * @return {@code true}, wenn die Evolution fehlt, die Grundlage ausgereizt und der Partner
      *     installiert ist
      */
-    static boolean evolvable(Player p, Item evolution) {
+    static boolean evolvable(Player player, Item evolution) {
         return evolution.evolution()
-                && p.stacks(evolution) == 0
-                && p.stacks(evolution.base()) >= evolution.base().maxStacks()
-                && p.stacks(evolution.partner()) > 0;
+                && player.stacks(evolution) == 0
+                && player.stacks(evolution.base()) >= evolution.base().maxStacks()
+                && player.stacks(evolution.partner()) > 0;
     }
 
     /**
@@ -95,9 +95,9 @@ final class OfferGenerator {
      * @return eine jetzt mögliche Evolution oder {@code null}
      */
     Item evolution() {
-        var p = run.player;
+        var player = run.player;
         var ready = new ArrayList<Item>();
-        for (var item : Item.evolutions()) if (evolvable(p, item)) ready.add(item);
+        for (var item : Item.evolutions()) if (evolvable(player, item)) ready.add(item);
         return ready.isEmpty() ? null : ready.get(run.rng.nextInt(ready.size()));
     }
 
@@ -109,14 +109,14 @@ final class OfferGenerator {
      *     ihrer Grenze
      */
     boolean limitBreakDue() {
-        var p = run.player;
-        if (p.stacks(Item.LIMIT_BREAK) >= Item.LIMIT_BREAK.maxStacks()) return false;
+        var player = run.player;
+        if (player.stacks(Item.LIMIT_BREAK) >= Item.LIMIT_BREAK.maxStacks()) return false;
         int capped = 0;
-        for (var entry : p.items.entrySet())
+        for (var entry : player.items.entrySet())
             if (!entry.getKey().evolution()
                     && entry.getKey().rarity() != Rarity.LEGENDARY
                     && entry.getKey().rarity() != Rarity.CURSED
-                    && entry.getValue() >= p.maxStacks(entry.getKey())) capped++;
+                    && entry.getValue() >= player.maxStacks(entry.getKey())) capped++;
         return capped >= LIMIT_BREAK_MIN_CAPPED_COUNT
                 && run.rng.nextInt(PERCENT) < LIMIT_BREAK_CHANCE_PERCENT;
     }
