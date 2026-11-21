@@ -10,6 +10,24 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Arsenal}.
  */
 final class Bloodrush {
+    /** Grundwert der Obergrenze des Tempobonus als Anteil ({@value}). */
+    private static final double MAX_BONUS_BASE_SHARE = .25;
+
+    /** Zuwachs der Obergrenze je Upgrade-Stufe als Anteil ({@value}). */
+    private static final double MAX_BONUS_PER_STACK_SHARE = .1;
+
+    /** Tempobonus je Rauschstufe als Anteil, Grundwert ({@value}). */
+    private static final double BONUS_PER_FRENZY_BASE_SHARE = .015;
+
+    /** Zuwachs des Tempobonus je Rauschstufe und Upgrade-Stufe als Anteil ({@value}). */
+    private static final double BONUS_PER_FRENZY_PER_STACK_SHARE = .005;
+
+    /** Rauschstufen, die je Abbautakt verfallen ({@value}). */
+    private static final int DECAY_STEP_COUNT = 3;
+
+    /** Abstand der Abbautakte in Sekunden ({@value}). */
+    private static final double DECAY_INTERVAL_SECONDS = .5;
+
     private final GameRun run;
 
     /**
@@ -28,7 +46,11 @@ final class Bloodrush {
     static double frenzyBonus(Player p) {
         int stacks = p.stacks(Item.BLOODRUSH);
         if (stacks == 0 || p.frenzy == 0) return 0;
-        return Math.min(.25 + .1 * stacks, p.frenzy * (.015 + .005 * stacks));
+        return Math.min(
+                MAX_BONUS_BASE_SHARE + MAX_BONUS_PER_STACK_SHARE * stacks,
+                p.frenzy
+                        * (BONUS_PER_FRENZY_BASE_SHARE
+                                + BONUS_PER_FRENZY_PER_STACK_SHARE * stacks));
     }
 
     /**
@@ -42,8 +64,8 @@ final class Bloodrush {
         if (p.frenzy > 0) {
             p.frenzyTime -= dt;
             if (p.frenzyTime <= 0) {
-                p.frenzy = Math.max(0, p.frenzy - 3);
-                p.frenzyTime = .5;
+                p.frenzy = Math.max(0, p.frenzy - DECAY_STEP_COUNT);
+                p.frenzyTime = DECAY_INTERVAL_SECONDS;
             }
         }
     }
