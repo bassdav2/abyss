@@ -1,14 +1,21 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Wächter am Ende einer Sektion. Spezialisiert {@link Enemy} durch Vererbung: Statt an vielen
- * Stellen {@code kind.boss()} abzufragen, überschreibt diese Klasse die Reaktionen, in denen sich
- * Wächter unterscheiden (GRASP Polymorphism, Information Expert). Wächter sind standfest, haben
- * drei Phasen mit Schadensgrenze, tragen ausserhalb der Erholung Panzerung und legen ihren Kern
- * frei, wenn Raumtechnik oder ein Torpedo sie trifft.
+ * Wächter (Boss) am Ende einer Sektion: überschreibt die Reaktionen von {@link Enemy}, in denen
+ * sich Wächter von gewöhnlichen Gegnern unterscheiden. Statt an vielen Stellen {@code kind.boss()}
+ * abzufragen, entscheidet die Vererbung (GRASP Polymorphism). Wächter sind standfest, haben drei
+ * Phasen mit Schadensgrenze, tragen ausserhalb der Erholung Panzerung und legen ihren Kern frei,
+ * wenn Raumtechnik oder ein Torpedo sie trifft.
+ *
+ * <p>Nicht zuständig für Bewegung, Musterwahl und Angriffe (die Gehirne der Wächter, etwa {@link
+ * WardenBrain}) und für den Phasenwechsel selbst ({@link Brain}). Eigener Zustand: keiner; alles
+ * liegt in {@link Enemy}.
+ *
+ * <p>Muster: Information Expert (Phasengrenzen, Standfestigkeit, Folgen des Siegs), Mitspieler
+ * {@link Enemy}, {@link Brain}.
  */
 final class Boss extends Enemy {
-    /** Dauer des Auftritts, bevor der Wächter angreift. */
+    /** Dauer des Auftritts in Sekunden, bevor der Wächter angreift ({@value}). */
     private static final double ENTRANCE_SECONDS = 2.2;
 
     /** Anteil eines Rückstosses, der beim Wächter ankommt ({@value}). */
@@ -45,32 +52,66 @@ final class Boss extends Enemy {
      */
     private static final double[] PHASE_BOUNDARY_HEALTH_SHARES = {2 / 3.0, 1 / 3.0};
 
+    /**
+     * Erzeugt einen Wächter im Zustand des Auftritts; er greift erst nach {@value
+     * #ENTRANCE_SECONDS} Sekunden an.
+     *
+     * @param id eindeutige Nummer
+     * @param kind Wächterart
+     * @param affix Eigenschaft des Gegners
+     * @param x Lage in Welteinheiten
+     * @param y Lage in Welteinheiten
+     * @param strength Faktor auf die Lebenspunkte der Art (1 = unverändert)
+     * @param delay Abklingzeit in Sekunden vor der ersten Aktion
+     */
     Boss(long id, EnemyKind kind, Affix affix, double x, double y, double strength, double delay) {
         super(id, kind, affix, x, y, strength, delay);
         stateTime = ENTRANCE_SECONDS;
     }
 
+    /**
+     * Wächter lassen sich weder betäuben noch hochschleudern noch verschieben.
+     *
+     * @return immer {@code false}
+     */
     @Override
     boolean staggerable() {
         return false;
     }
 
+    /**
+     * Wächter sind gegen Betäubung immun; Zustand und Zeit bleiben unverändert.
+     *
+     * @param seconds verlangte Dauer in Sekunden, ohne Wirkung
+     * @return immer {@code false}
+     */
     @Override
     boolean stun(double seconds) {
         return false;
     }
 
+    /**
+     * @return Anteil eines Rückstosses, der beim Wächter ankommt ({@value #KNOCKBACK_FACTOR})
+     */
     @Override
     double knockbackFactor() {
         return KNOCKBACK_FACTOR;
     }
 
+    /**
+     * @return Anteil eines Sogs, der beim Wächter ankommt ({@value #PULL_FACTOR})
+     */
     @Override
     double pullFactor() {
         return PULL_FACTOR;
     }
 
-    /** Ein Treffer kann die Lebenspunkte nicht unter die Grenze der aktuellen Phase drücken. */
+    /**
+     * Ein Treffer kann die Lebenspunkte nicht unter die Grenze der aktuellen Phase drücken.
+     *
+     * @param damage berechneter Schaden in Lebenspunkten
+     * @return wirksamer Schaden, höchstens bis zur Untergrenze der Phase und nie negativ
+     */
     @Override
     double limitDamage(double damage) {
         return Math.min(damage, Math.max(0, health - phaseFloor()));
@@ -78,9 +119,11 @@ final class Boss extends Enemy {
 
     /**
      * Untere Lebensgrenze der laufenden Phase. Kein Treffer schlägt tiefer, bevor die nächste Phase
-     * begonnen hat: So lässt sich keine Phase überspringen.
+     * begonnen hat: So lässt sich keine Phase überspringen. Die Grenze liegt um den Anteil {@value
+     * #PHASE_FLOOR_MARGIN_SHARE} knapp unter der Phasengrenze, damit {@link Brain} den Wechsel
+     * sicher erkennt.
      *
-     * @return Lebenspunkte, bei denen die aktuelle Phase endet
+     * @return Lebenspunkte, bei denen die aktuelle Phase endet; 0 in der letzten Phase
      */
     double phaseFloor() {
         double share = phaseBoundaryShare(phase);
@@ -118,7 +161,14 @@ final class Boss extends Enemy {
         return 0;
     }
 
-    /** Wächter frieren nicht ein, sie werden nur länger verlangsamt. */
+    /**
+     * Wächter frieren nicht ein, sie werden nur länger verlangsamt: Frost wird zu Kälte mit der
+     * {@value #FREEZE_AS_CHILL_DURATION_FACTOR}-fachen Dauer. Andere Zustände wirken wie bei jedem
+     * Gegner.
+     *
+     * @param status Zustand
+     * @param seconds Dauer in Sekunden
+     */
     @Override
     void applyStatus(Status status, double seconds) {
         if (status == Status.FREEZE)
@@ -126,11 +176,24 @@ final class Boss extends Enemy {
         else super.applyStatus(status, seconds);
     }
 
+    /**
+     * @return Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet ({@value
+     *     #TORPEDO_HEALTH_SHARE})
+     */
     @Override
     double torpedoShare() {
         return TORPEDO_HEALTH_SHARE;
     }
 
+    /**
+     * Legt den Kern frei: setzt den Zustand, danach die Zeit, und löscht die laufende Vorwarnung.
+     * Ein unterbrochener Angriff räumt sonst nichts auf; {@code pattern}, {@code step} und {@code
+     * attacks} bleiben stehen.
+     *
+     * @param into Zustand während des Freiliegens
+     * @param seconds Dauer in Sekunden
+     * @return immer {@code true}
+     */
     @Override
     boolean expose(State into, double seconds) {
         state = into;
@@ -139,23 +202,37 @@ final class Boss extends Enemy {
         return true;
     }
 
+    /**
+     * @return immer {@code true}: Wächter kämpfen in drei Phasen
+     */
     @Override
     boolean hasPhases() {
         return true;
     }
 
+    /**
+     * @return Wert der Splitter, die ein besiegter Wächter fallen lässt ({@value
+     *     #SHARD_REWARD_VALUE})
+     */
     @Override
     double shardReward() {
         return SHARD_REWARD_VALUE;
     }
 
+    /**
+     * @return {@link GameEvent.Type#BOSS_DOWN}
+     */
     @Override
     GameEvent.Type downEvent() {
         return GameEvent.Type.BOSS_DOWN;
     }
 
     /**
-     * Ein besiegter Wächter beendet laufende Horden, lässt Kerne fallen und nimmt seine Brut mit.
+     * Ein besiegter Wächter beendet laufende Horden, lässt einen Kern fallen (Wert {@value
+     * #CAPTAIN_CORE_VALUE} beim Lotsen, sonst {@value #CORE_VALUE}) und nimmt seine Brut mit. Jedes
+     * lebende Kind meldet {@code ENEMY_DOWN} ohne Betrag, in der Reihenfolge der Gegnerliste.
+     *
+     * @param run laufender Tauchgang
      */
     @Override
     void onDefeated(GameRun run) {
@@ -172,11 +249,22 @@ final class Boss extends Enemy {
             }
     }
 
+    /**
+     * Wächter tragen Panzerung, ausser während der Erholung und der Betäubung.
+     *
+     * @return {@code true}, wenn der Zustand weder {@code RECOVER} noch {@code STUNNED} ist
+     */
     @Override
     public boolean armored() {
         return state != State.RECOVER && state != State.STUNNED;
     }
 
+    /**
+     * Wächter sind zusätzlich während ihres Auftritts nicht angreifbar.
+     *
+     * @return {@code true}, wenn der Gegner allgemein nicht getroffen werden kann oder der Wächter
+     *     im Zustand {@code SPAWNING} ist
+     */
     @Override
     public boolean untargetable() {
         return super.untargetable() || state == State.SPAWNING;
