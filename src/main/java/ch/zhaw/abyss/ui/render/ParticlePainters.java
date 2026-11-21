@@ -67,6 +67,12 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
     /** Restlebenszeit als Anteil (0 bis 1), über der ein Stern als Kreuz erscheint. */
     private static final double BIG_STAR_SHARE = .5;
 
+    /**
+     * Zeichnet ein Partikel nach seiner Art; Deckkraft und Leuchten folgen der Restlebenszeit als
+     * Anteil. Zieht nicht.
+     *
+     * @param p Partikel
+     */
     void draw(Particle p) {
         int x = (int) Math.round(p.x) - camX, y = (int) Math.round(p.y) + camY;
         double t = p.life / p.max;
@@ -83,6 +89,14 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
         }
     }
 
+    /**
+     * Funke oder Eissplitter: Strich vom Schweifende zur Lage, mit Leuchten.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void streak(Particle p, int x, int y, double t) {
         int tx = (int) Math.round(p.x - p.vx * TAIL_SECONDS) - camX,
                 ty = (int) Math.round(p.y - p.vy * TAIL_SECONDS) + camY;
@@ -90,6 +104,14 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
         emissive.lineAdd(tx, ty, x, y, p.color, STREAK_GLOW * t);
     }
 
+    /**
+     * Glut oder Flamme: Quadrat in Partikelgrösse; die Flamme mischt ihre Farbe von Rot nach Gelb.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void ember(Particle p, int x, int y, double t) {
         int c = p.kind == Kind.FLAME ? Frame.mix(Pal.RED_3, Pal.RUST_7, t) : p.color;
         frame.fill(x, y, (int) p.size, (int) p.size, c);
@@ -97,6 +119,14 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
                 x, y, (int) p.size, (int) p.size, c, EMBER_FADING_GLOW * t + EMBER_LASTING_GLOW);
     }
 
+    /**
+     * Rauch oder Dampf: wachsende, gerasterte Scheibe; Dampf blasser als Rauch.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void puff(Particle p, int x, int y, double t) {
         int r = (int) Math.round(p.size + (1 - t) * PUFF_GROWTH_PX);
         int c = Frame.alpha(p.color, (p.kind == Kind.STEAM ? STEAM_OPACITY : SMOKE_OPACITY) * t);
@@ -106,10 +136,25 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
                     frame.pixel(x + xx, y + yy, c);
     }
 
+    /**
+     * Staub: waagrechter Strich, der ausblendet.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void dust(Particle p, int x, int y, double t) {
         frame.fill(x, y, (int) p.size, 1, Frame.alpha(p.color, DUST_OPACITY * t));
     }
 
+    /**
+     * Blase: grosse als Kreuz aus vier Pixeln, kleine als ein Pixel, mit schwachem Leuchten.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     private void bubble(Particle p, int x, int y) {
         if (p.size > 1) {
             frame.pixel(x, y - 1, Frame.alpha(p.color, BUBBLE_TOP_OPACITY));
@@ -120,17 +165,40 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
         emissive.add(x, y, p.color, BUBBLE_GLOW);
     }
 
+    /**
+     * Trümmerstück: Rechteck mit hellem Glanzpixel, das im letzten Drittel ausblendet.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void debris(Particle p, int x, int y, double t) {
         double a = Math.min(1, t * DEBRIS_FADE_FACTOR);
         frame.fill(x, y, (int) p.size + 1, (int) p.size, Frame.alpha(p.color, a));
         frame.pixel(x, y, Frame.alpha(Pal.shade(p.color, DEBRIS_HIGHLIGHT_FACTOR), a));
     }
 
+    /**
+     * Schleimtropfen: deckendes Quadrat mit Leuchten.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     */
     private void goo(Particle p, int x, int y) {
         frame.fill(x, y, (int) p.size, (int) p.size, p.color);
         emissive.addRect(x, y, (int) p.size, (int) p.size, p.color, GOO_GLOW);
     }
 
+    /**
+     * Pluszeichen: Kreuz aus fünf Pixeln, mit Leuchten.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void plus(Particle p, int x, int y, double t) {
         frame.pixel(x, y, p.color);
         frame.pixel(x - 1, y, p.color);
@@ -140,6 +208,14 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
         emissive.add(x, y, p.color, t);
     }
 
+    /**
+     * Stern: weisser Punkt, solange frisch mit farbigem Kreuz, mit Leuchten.
+     *
+     * @param p Partikel
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
+     */
     private void star(Particle p, int x, int y, double t) {
         boolean big = t > BIG_STAR_SHARE;
         emissive.add(x, y, p.color, t);
