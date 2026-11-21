@@ -10,6 +10,50 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class BroodMotherArt {
+    /**
+     * Tiefes Violett zwischen {@link Pal#VIOLET_0} und {@link Pal#VIOLET_1}: Schwanzflosse,
+     * Unterkiefer und Körperrampen.
+     */
+    private static final int DEEP_VIOLET = 0xFF2A1640;
+
+    /**
+     * Periode der Körperwelle beim Schwimmen in Animationsbildern (Bildzahl von {@link Anim#MOVE}).
+     */
+    private static final double SWIM_PERIOD_FRAMES = 6.0;
+
+    /** Periode der Körperwelle in allen anderen Animationen in Animationsbildern. */
+    private static final double HOVER_PERIOD_FRAMES = 4.0;
+
+    /** Spalte der Körpermitte in Pixeln. */
+    private static final int CENTER_X = 52;
+
+    /** Zeile der Körpermitte ohne Welle in Pixeln. */
+    private static final int BODY_Y = 44;
+
+    /** Absinken des Körpers in der Erholung in Pixeln. */
+    private static final int REST_SINK_PX = 6;
+
+    /** Zahl der Rückenstacheln. */
+    private static final int SPINE_COUNT = 5;
+
+    /** Zahl der Zahnpaare im Maul. */
+    private static final int TOOTH_COUNT = 5;
+
+    /** Zahl der Abschnitte der Angelschnur (Bézierkurve mit {@value} plus eins Stützpunkten). */
+    private static final int LURE_LINE_STEPS = 12;
+
+    /** Zahl der Abschnitte der Angelschnur als Gleitkommazahl für den Kurvenparameter. */
+    private static final double LURE_LINE_STEPS_D = LURE_LINE_STEPS;
+
+    /** Halbe Kantenlänge des Rasters um das Leuchten des Köders in Pixeln. */
+    private static final int LURE_REACH_PX = 2;
+
+    /** Quadrat des Leuchtradius des Köders in Pixeln zum Quadrat. */
+    private static final int LURE_RADIUS_SQUARED = 5;
+
+    /** Quadrat des weiss leuchtenden Köderkerns in Pixeln zum Quadrat. */
+    private static final int LURE_CORE_RADIUS_SQUARED = 1;
+
     private final Painter p;
     private final double wave;
     private final boolean open;
@@ -20,12 +64,17 @@ final class BroodMotherArt {
 
     private BroodMotherArt(Painter p, Anim anim, int f) {
         this.p = p;
-        this.wave = Math.sin(f / (anim == Anim.MOVE ? 6.0 : 4.0) * Math.PI * 2);
+        this.wave =
+                Math.sin(
+                        f
+                                / (anim == Anim.MOVE ? SWIM_PERIOD_FRAMES : HOVER_PERIOD_FRAMES)
+                                * Math.PI
+                                * 2);
         this.open = anim == Anim.WINDUP || anim == Anim.STRIKE;
         this.resting = anim == Anim.RECOVER;
-        this.cx = 52;
-        this.cy = 44 + (resting ? 6 : wave);
-        this.body = new int[] {Pal.VIOLET_0, 0xFF2A1640, Pal.VIOLET_1, Pal.VIOLET_2};
+        this.cx = CENTER_X;
+        this.cy = BODY_Y + (resting ? REST_SINK_PX : wave);
+        this.body = new int[] {Pal.VIOLET_0, DEEP_VIOLET, Pal.VIOLET_1, Pal.VIOLET_2};
     }
 
     // --- Die Brutmutter: Anglerfisch mit Leuchtköder ------------------------------------------
@@ -51,7 +100,7 @@ final class BroodMotherArt {
         p.poly(
                 new double[] {cx - 26, cx - 44, cx - 40, cx - 44},
                 new double[] {cy, tailY - 14, tailY, tailY + 14},
-                0xFF2A1640);
+                DEEP_VIOLET);
         p.poly(
                 new double[] {cx - 28, cx - 40, cx - 38},
                 new double[] {cy, tailY - 9, tailY},
@@ -60,7 +109,7 @@ final class BroodMotherArt {
 
     private void spines() {
         // Rückenstacheln
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < SPINE_COUNT; i++) {
             double x = cx - 16 + i * 7;
             p.thick(x, cy - 17, x - 3, cy - 26 + Math.abs(i - 2), 2, Pal.VIOLET_1);
         }
@@ -74,7 +123,7 @@ final class BroodMotherArt {
                 cy + 8,
                 22,
                 9,
-                new int[] {0xFF2A1640, Pal.VIOLET_1, Pal.VIOLET_2, Pal.VIOLET_3});
+                new int[] {DEEP_VIOLET, Pal.VIOLET_1, Pal.VIOLET_2, Pal.VIOLET_3});
     }
 
     private void mouth() {
@@ -87,8 +136,8 @@ final class BroodMotherArt {
         p.poly(
                 new double[] {cx + 12, cx + 34, cx + 30, cx + 10},
                 new double[] {cy + 6 + jaw * .4, cy + jaw + 1, cy + jaw + 6, cy + 14},
-                0xFF2A1640);
-        for (int i = 0; i < 5; i++) {
+                DEEP_VIOLET);
+        for (int i = 0; i < TOOTH_COUNT; i++) {
             int tx = (int) (cx + 16 + i * 3.5);
             p.px(tx, (int) (cy - 5 + i * -.3), Pal.BONE);
             p.px(tx, (int) (cy - 4 + i * -.3), Pal.BONE);
@@ -124,8 +173,8 @@ final class BroodMotherArt {
         double stalkX = cx + 8, stalkY = cy - 19;
         double lureX = cx + 34 + wave * 2, lureY = cy - 34 + (resting ? 16 : 0);
         double midX = cx + 22, midY = cy - 42 + (resting ? 12 : 0);
-        for (int i = 0; i <= 12; i++) {
-            double t = i / 12.0;
+        for (int i = 0; i <= LURE_LINE_STEPS; i++) {
+            double t = i / LURE_LINE_STEPS_D;
             double x = (1 - t) * (1 - t) * stalkX + 2 * (1 - t) * t * midX + t * t * lureX;
             double y = (1 - t) * (1 - t) * stalkY + 2 * (1 - t) * t * midY + t * t * lureY;
             p.px((int) x, (int) y, Pal.VIOLET_2);
@@ -133,12 +182,12 @@ final class BroodMotherArt {
         }
         int lure = resting ? Pal.TEAL_3 : open ? Pal.WHITE : Pal.TEAL_6;
         p.ellipse(lureX, lureY + 2, 3.2, 3.2, Pal.TEAL_2);
-        for (int y = -2; y <= 2; y++)
-            for (int x = -2; x <= 2; x++)
-                if (x * x + y * y <= 5)
+        for (int y = -LURE_REACH_PX; y <= LURE_REACH_PX; y++)
+            for (int x = -LURE_REACH_PX; x <= LURE_REACH_PX; x++)
+                if (x * x + y * y <= LURE_RADIUS_SQUARED)
                     p.light(
                             (int) lureX + x,
                             (int) lureY + 2 + y,
-                            x * x + y * y <= 1 ? Pal.WHITE : lure);
+                            x * x + y * y <= LURE_CORE_RADIUS_SQUARED ? Pal.WHITE : lure);
     }
 }
