@@ -238,7 +238,7 @@ public final class GameRun {
     private final List<Integer> route = new ArrayList<>();
     private final Set<RoomCondition> clearedConditions = EnumSet.noneOf(RoomCondition.class);
     private final Set<Threat> clearedThreats = EnumSet.noneOf(Threat.class);
-    private final Set<Synergy> resonances = EnumSet.noneOf(Synergy.class);
+    private final Set<Synergy> announcedSynergies = EnumSet.noneOf(Synergy.class);
     private RoomGenerator generator;
     private RoomPlan room;
     private Phase phase;
@@ -344,32 +344,32 @@ public final class GameRun {
      * ungültige Stufe ab, bevor das Upgrade eingesetzt wird.
      */
     private void restoreBuild(RunCheckpoint saved) {
-        var p = player;
-        p.items.clear();
+        var figure = player;
+        figure.items.clear();
         int breaks = saved.items().getOrDefault(Item.LIMIT_BREAK, 0);
         for (var entry : saved.items().entrySet()) {
             CheckpointValidator.requireValidStacks(entry, breaks);
-            if (entry.getValue() > 0) p.items.put(entry.getKey(), entry.getValue());
+            if (entry.getValue() > 0) figure.items.put(entry.getKey(), entry.getValue());
         }
-        p.weaponLevel = saved.weaponLevel();
-        p.healthPenalty = saved.healthPenalty();
-        p.recompute();
-        resonances.addAll(Synergy.activeIn(p.items));
+        figure.weaponLevel = saved.weaponLevel();
+        figure.healthPenalty = saved.healthPenalty();
+        figure.recompute();
+        announcedSynergies.addAll(Synergy.activeIn(figure.items));
     }
 
     /** Überschreibt Ressourcen und Level der Figur, Abschüsse und Tauchzeit mit dem Spielstand. */
     private void restoreProgress(RunCheckpoint saved) {
-        var p = player;
-        p.health = saved.health();
-        p.energy = saved.energy();
-        p.salvage = saved.salvage();
-        p.repairKits = saved.repairKits();
-        p.cores = saved.cores();
-        p.reviveUsed = saved.reviveUsed();
-        p.rushStacks = saved.rushStacks();
-        p.level = saved.level();
-        p.xp = Math.min(saved.xp(), xpToNext(saved.level()));
-        p.pendingLevelUps = saved.pendingLevelUps();
+        var figure = player;
+        figure.health = saved.health();
+        figure.energy = saved.energy();
+        figure.salvage = saved.salvage();
+        figure.repairKits = saved.repairKits();
+        figure.cores = saved.cores();
+        figure.reviveUsed = saved.reviveUsed();
+        figure.rushStacks = saved.rushStacks();
+        figure.level = saved.level();
+        figure.xp = Math.min(saved.xp(), xpToNext(saved.level()));
+        figure.pendingLevelUps = saved.pendingLevelUps();
         kills = saved.kills();
         elapsed = saved.elapsed();
     }
@@ -406,7 +406,7 @@ public final class GameRun {
             grid().separate(seconds);
             ballistics.update(seconds);
             combat.flush();
-            enemies.removeIf(e -> !e.alive());
+            enemies.removeIf(enemy -> !enemy.alive());
             hordes.update(seconds);
             waves.update(seconds);
         } else {
@@ -426,21 +426,24 @@ public final class GameRun {
         if (burn > 0 && phase == Phase.RUNNING) player.health = Math.max(0, player.health - burn);
     }
 
-    private void updatePlayer(double dt, InputFrame input) {
+    private void updatePlayer(double seconds, InputFrame input) {
         gridCache.rebuild();
         if (input.heal()) useRepairKit();
-        motor.tick(dt);
-        arsenal.updateDrone(dt);
-        motor.move(dt, input);
-        arsenal.update(dt, input);
-        if (phase == Phase.RUNNING) arsenal.updateHordeWeapons(dt);
+        motor.tick(seconds);
+        arsenal.updateDrone(seconds);
+        motor.move(seconds, input);
+        arsenal.update(seconds, input);
+        if (phase == Phase.RUNNING) arsenal.updateHordeWeapons(seconds);
         player.animationTime +=
-                dt * (Math.abs(player.vx) > MOVING_SPEED_THRESHOLD ? 1 : IDLE_ANIMATION_FACTOR);
+                seconds
+                        * (Math.abs(player.vx) > MOVING_SPEED_THRESHOLD
+                                ? 1
+                                : IDLE_ANIMATION_FACTOR);
     }
 
-    private void updateHazards(double dt) {
+    private void updateHazards(double seconds) {
         for (var hazard : hazards) {
-            hazard.update(dt);
+            hazard.update(seconds);
             if (hazard.active() && hazard.bounds().intersects(player.bounds())) {
                 if (combat.hurtPlayer(hazard.damage() * enemyDamage(), hazard.x(), null, false)
                         && hazard.kind() == Hazard.Kind.FIRE)
@@ -515,31 +518,31 @@ public final class GameRun {
      * Felder der Figur behalten ihren Stand aus dem vorigen Raum.
      */
     private void resetPlayerForRoom() {
-        var p = player;
-        p.x = ENTRANCE_X;
-        p.y = FLOOR;
-        p.vx = 0;
-        p.vy = 0;
-        p.facing = FACING_RIGHT;
-        p.grounded = true;
-        p.platform = null;
-        p.swing = null;
-        p.slamming = false;
-        p.dashTime = 0;
-        p.dashCooldown = 0;
-        p.invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
-        p.shieldTime = 0;
-        p.overdriveTime = 0;
-        p.droneTime = 0;
-        p.abilityCooldown = 0;
-        p.hurtTime = 0;
-        p.lungeVelocity = 0;
-        p.comboStep = FIRST_COMBO_STEP;
-        p.comboTimer = 0;
-        p.animationTime = 0;
-        p.afterburner = false;
-        p.statuses.clear();
-        p.barrierCharges = p.stacks(Item.BARRIER);
+        var figure = player;
+        figure.x = ENTRANCE_X;
+        figure.y = FLOOR;
+        figure.vx = 0;
+        figure.vy = 0;
+        figure.facing = FACING_RIGHT;
+        figure.grounded = true;
+        figure.platform = null;
+        figure.swing = null;
+        figure.slamming = false;
+        figure.dashTime = 0;
+        figure.dashCooldown = 0;
+        figure.invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
+        figure.shieldTime = 0;
+        figure.overdriveTime = 0;
+        figure.droneTime = 0;
+        figure.abilityCooldown = 0;
+        figure.hurtTime = 0;
+        figure.lungeVelocity = 0;
+        figure.comboStep = FIRST_COMBO_STEP;
+        figure.comboTimer = 0;
+        figure.animationTime = 0;
+        figure.afterburner = false;
+        figure.statuses.clear();
+        figure.barrierCharges = figure.stacks(Item.BARRIER);
     }
 
     /** Baut Gefahren, Vorratskisten und Raumtechnik aus dem Raumplan, in dieser Reihenfolge. */
@@ -583,35 +586,35 @@ public final class GameRun {
 
     /** Raum-Sicherung des aktuellen Stands am Raumeingang. */
     private RunCheckpoint snapshot() {
-        var p = player;
-        var next = room;
+        var figure = player;
+        var current = room;
         return new RunCheckpoint(
                 setup.seed(),
                 cycle,
                 setup.pressure(),
-                next.depth(),
-                next.branch(),
-                p.diver,
-                p.weapon,
-                p.weaponLevel,
-                p.module,
-                p.explorer,
-                p.health,
-                p.energy,
-                p.salvage,
-                p.repairKits,
-                p.items,
+                current.depth(),
+                current.branch(),
+                figure.diver,
+                figure.weapon,
+                figure.weaponLevel,
+                figure.module,
+                figure.explorer,
+                figure.health,
+                figure.energy,
+                figure.salvage,
+                figure.repairKits,
+                figure.items,
                 kills,
                 elapsed,
                 route,
-                p.cores,
-                p.reviveUsed,
-                p.rushStacks,
-                p.healthPenalty,
+                figure.cores,
+                figure.reviveUsed,
+                figure.rushStacks,
+                figure.healthPenalty,
                 setup.bonusHealth(),
-                p.level,
-                p.xp,
-                p.pendingLevelUps);
+                figure.level,
+                figure.xp,
+                figure.pendingLevelUps);
     }
 
     /**
@@ -817,10 +820,10 @@ public final class GameRun {
 
     /** Räumt feindliche Geschosse, wartende Lanzen und vorübergehende Gefahren ab. */
     private void removeHostileRemains() {
-        projectiles.removeIf(q -> !q.friendly);
+        projectiles.removeIf(projectile -> !projectile.friendly);
         hostileShots = 0;
         lances.clear();
-        hazards.removeIf(h -> h.life() != Double.POSITIVE_INFINITY);
+        hazards.removeIf(hazard -> hazard.life() != Double.POSITIVE_INFINITY);
     }
 
     /** Beendet den Tauchgang auf der Brücke mit dem Sieg und sammelt die liegende Beute ein. */
@@ -879,7 +882,7 @@ public final class GameRun {
      */
     void announceResonances() {
         for (var synergy : Synergy.activeIn(player.items))
-            if (resonances.add(synergy))
+            if (announcedSynergies.add(synergy))
                 emit(
                         new GameEvent(
                                 GameEvent.Type.SYNERGY,
@@ -895,18 +898,18 @@ public final class GameRun {
      * @return {@code true}, wenn Integrität fehlte und ein Set verbraucht wurde
      */
     public boolean useRepairKit() {
-        var p = player;
+        var figure = player;
         if ((phase != Phase.RUNNING && phase != Phase.ROOM_CLEARED)
-                || !p.alive()
-                || p.repairKits <= 0
-                || p.health >= p.maxHealth) return false;
-        p.repairKits--;
-        p.heal(MEDKIT_HEAL);
+                || !figure.alive()
+                || figure.repairKits <= 0
+                || figure.health >= figure.maxHealth) return false;
+        figure.repairKits--;
+        figure.heal(MEDKIT_HEAL);
         emit(
                 new GameEvent(
                         GameEvent.Type.SUPPLY,
-                        p.x,
-                        p.y - MEDKIT_EVENT_HEIGHT,
+                        figure.x,
+                        figure.y - MEDKIT_EVENT_HEIGHT,
                         MEDKIT_HEAL,
                         "Medkit · +35 Leben"));
         return true;
@@ -1033,11 +1036,11 @@ public final class GameRun {
     /**
      * Leitet weiter an {@link RoomEffects#pullOn(Player)}.
      *
-     * @param p Figur
+     * @param figure Figur
      * @return zusätzliche horizontale Geschwindigkeit durch einen Sog
      */
-    double pullOn(Player p) {
-        return roomEffects.pullOn(p);
+    double pullOn(Player figure) {
+        return roomEffects.pullOn(figure);
     }
 
     void shockwaves(double x, double damage, double speed) {
