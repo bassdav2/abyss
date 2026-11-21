@@ -28,19 +28,42 @@ final class HullBreach {
     /** Dauer in Sekunden, in der das Wasser nach dem Abdichten abgepumpt wird. */
     private static final int DRAIN_SECONDS = 3;
 
+    /** Tauchgang, dessen Raum, Phase, Figur und Gegnerliste der Hüllenbruch liest und ändert. */
     private final GameRun run;
+
+    /**
+     * Sekunden seit Beginn des Hüllenbruchs und Zeitpunkt der letzten nachgeströmten Welle auf
+     * derselben Uhr; beide zählen nur im Raumzustand Hüllenbruch.
+     */
     private double elapsedSeconds, lastWaveAtSeconds;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     HullBreach(GameRun run) {
         this.run = run;
     }
 
+    /** Stellt die Uhr des Hüllenbruchs für den neu betretenen Raum auf 0. */
     void enterRoom() {
         elapsedSeconds = 0;
         lastWaveAtSeconds = 0;
     }
 
-    /** Hüllenbruch: Gegner strömen im Takt nach, bis das Leck nach 40 Sekunden dicht ist. */
+    /**
+     * Zählt die Zeit des Hüllenbruchs und lässt Wellen nachströmen, bis das Leck nach {@value
+     * #DURATION_SECONDS} Sekunden dicht ist.
+     *
+     * <p>Eine Welle strömt nach, wenn eine Taktgrenze von {@value #WAVE_INTERVAL_SECONDS} Sekunden
+     * überschritten ist oder der Raum seit mehr als {@value #EMPTY_ROOM_WAVE_DELAY_SECONDS}
+     * Sekunden nach der letzten Welle leer steht, und nur solange weniger als {@value
+     * #PENDING_SWARM_LIMIT} Schwarmgegner ausstehen. Der Aufrufer ({@link WaveSequence#update})
+     * stellt sicher, dass der Tauchgang läuft und die Figur lebt.
+     *
+     * @param seconds Schrittweite in Sekunden
+     */
     void update(double seconds) {
         double before = elapsedSeconds;
         elapsedSeconds += seconds;
@@ -59,6 +82,10 @@ final class HullBreach {
                 && run.hordeRemaining() < PENDING_SWARM_LIMIT) sendNextWave();
     }
 
+    /**
+     * Dichtet das Leck ab: Jeder lebende Gegner flieht und meldet {@link GameEvent.Type#MACHINE}
+     * mit dem Text «FLEE», danach folgt einmal «SEALED», dann wird der Raum gesichert.
+     */
     private void seal() {
         for (var enemy : run.enemies)
             if (enemy.alive()) {
@@ -77,6 +104,10 @@ final class HullBreach {
         run.clearRoom();
     }
 
+    /**
+     * Schaltet die Wellenfolge im Kreis weiter, merkt den Zeitpunkt, meldet {@link
+     * GameEvent.Type#REINFORCEMENTS} mit der Wellennummer ab 1 und lässt die Welle erscheinen.
+     */
     private void sendNextWave() {
         run.waves.advanceWrapping();
         lastWaveAtSeconds = elapsedSeconds;
@@ -91,7 +122,9 @@ final class HullBreach {
     }
 
     /**
-     * @return verbleibende Sekunden eines Hüllenbruchs, sonst 0
+     * Liefert die Zeit bis zum Abdichten.
+     *
+     * @return verbleibende Sekunden eines laufenden Hüllenbruchs, sonst 0
      */
     double remaining() {
         return run.room().condition() == RoomCondition.BREACH
@@ -101,7 +134,11 @@ final class HullBreach {
     }
 
     /**
-     * @return Wasserstand eines Hüllenbruchs 0 bis 1; nach dem Abdichten wird abgepumpt
+     * Liefert den Wasserstand: Er steigt über die Dauer des Hüllenbruchs und fällt ausserhalb der
+     * laufenden Phase mit der Zeit seit dem Sichern des Raums in {@value #DRAIN_SECONDS} Sekunden
+     * auf 0.
+     *
+     * @return Wasserstand eines Hüllenbruchs 0 bis 1, in anderen Räumen 0
      */
     double level() {
         if (run.room().condition() != RoomCondition.BREACH) return 0;
