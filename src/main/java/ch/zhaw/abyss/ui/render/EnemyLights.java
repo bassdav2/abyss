@@ -83,12 +83,30 @@ final class EnemyLights {
     /** Stärke des Suchlichts beim Suchen. */
     private static final double SEEKER_SEARCH_INTENSITY = .5;
 
+    /** Lichtkarte, mit dem Renderer und der Bootsszene geteilt. */
     private final LightMap lights;
 
+    /**
+     * Legt die Gegnerlichter an.
+     *
+     * @param lights Lichtkarte, mit dem Renderer geteilt
+     */
     EnemyLights(LightMap lights) {
         this.lights = lights;
     }
 
+    /**
+     * Trägt die Lichter aller lebenden, nicht versteckten Gegner in Listenfolge ein. Schwärme
+     * bekommen nur ein Augenlicht, höchstens {@value #SWARM_LIGHT_LIMIT_COUNT} im Bild; jeder
+     * andere Gegner sein Leuchten und danach, falls er ein Sucher ist, das Suchlicht. Zieht keinen
+     * Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     * @param time Uhr des Renderers in Sekunden; färbt Prisma-Schwärme und die Kaiserin
+     * @param px waagrechte Bildlage des Fusses der Figur in Pixeln, Ziel des Suchlichts
+     * @param py senkrechte Bildlage des Fusses der Figur in Pixeln, Ziel des Suchlichts
+     */
     void light(GameRun run, int camX, double time, int px, int py) {
         int swarmLights = 0;
         for (var e : run.enemies()) {
@@ -96,6 +114,8 @@ final class EnemyLights {
             int ex = toPixels(e.x()) - camX, ey = toPixels(e.y() - e.height() * LIGHT_HEIGHT_SHARE);
             if (e.kind().swarm()) {
                 // Schwärme: kleine Augenlichter, bei grossen Horden nur ein Teil davon
+                // Bitgenau (V4): Der Zähler steigt in der Bedingung und nur für Schwärme im Bild
+                // (Kurzschluss); ab dem Überschreiten der Grenze bleiben alle weiteren ohne Licht.
                 if (ex < -SWARM_LIGHT_MARGIN_PX
                         || ex > WIDTH_PX + SWARM_LIGHT_MARGIN_PX
                         || ++swarmLights > SWARM_LIGHT_LIMIT_COUNT) continue;
@@ -125,6 +145,14 @@ final class EnemyLights {
         }
     }
 
+    /**
+     * Leuchten eines Gegners, der kein Schwarm ist: Farbe und Radius je Art, beim Ausholen heller.
+     *
+     * @param e Gegner
+     * @param ex waagrechte Bildlage des Gegners in Pixeln
+     * @param ey senkrechte Bildlage der Lichthöhe des Gegners in Pixeln
+     * @param time Uhr des Renderers in Sekunden; färbt die Kaiserin
+     */
     private void lightEnemyGlow(Enemy e, int ex, int ey, double time) {
         int color =
                 switch (e.kind()) {
@@ -150,6 +178,15 @@ final class EnemyLights {
                 e.state() == Enemy.State.WINDUP ? ENEMY_WINDUP_INTENSITY : ENEMY_IDLE_INTENSITY);
     }
 
+    /**
+     * Suchlicht des Suchers, auf die Figur gerichtet; für andere Arten nichts.
+     *
+     * @param e Gegner
+     * @param ex waagrechte Bildlage des Gegners in Pixeln
+     * @param ey senkrechte Bildlage der Lichthöhe des Gegners in Pixeln
+     * @param px waagrechte Bildlage des Fusses der Figur in Pixeln
+     * @param py senkrechte Bildlage des Fusses der Figur in Pixeln
+     */
     private void lightSearchBeam(Enemy e, int ex, int ey, int px, int py) {
         if (e.kind() == EnemyKind.SEEKER) {
             // Suchlicht: folgt der Figur, beim Zielen heller und enger
