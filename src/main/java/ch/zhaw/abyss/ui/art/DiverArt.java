@@ -188,7 +188,7 @@ public final class DiverArt {
 
         // Helm sitzt leicht vor der Körpermitte.
         double helmetX = hipX + 1 + pose.tilt() * 9, helmetY = hipY - 16;
-        HelmetStyle.helmet(p, look.helmet(), helmetX, helmetY, trim, visor, suit);
+        HelmetStyle.of(look.helmet()).paint(p, helmetX, helmetY, trim, visor);
 
         // Waffe hinter der vorderen Hand, danach Arm und Handschuh.
         WeaponStamps.paint(
