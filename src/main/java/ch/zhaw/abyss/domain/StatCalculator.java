@@ -14,7 +14,7 @@ final class StatCalculator {
     private final MetaBonus meta;
     private final Stacks s;
 
-    private StatCalculator(
+    StatCalculator(
             DiverClass diver,
             Weapon weapon,
             int weaponLevel,
@@ -25,87 +25,6 @@ final class StatCalculator {
         this.weaponLevel = weaponLevel;
         this.meta = meta;
         this.s = new Stacks(items);
-    }
-
-    static StatSheet compute(
-            DiverClass diver,
-            Weapon weapon,
-            int weaponLevel,
-            Map<Item, Integer> items,
-            double bonusHealth,
-            MetaBonus meta) {
-        var values = new StatCalculator(diver, weapon, weaponLevel, items, meta);
-        var resonance = Synergy.activeIn(items);
-        double health = values.health(bonusHealth);
-        double energy = values.energy();
-        double damage = values.damage();
-        double ability = values.abilityDamage();
-        double attackSpeed = values.attackSpeed();
-        double reach = values.reach();
-        double move = values.moveSpeed();
-        double cooldown = values.cooldown();
-        double moduleCooldown = values.abilityCooldown();
-        double taken = values.damageTaken();
-        double crit = values.critChance();
-        double critDamage = values.critDamage();
-        double knockback = values.knockback();
-        double lifesteal = values.lifesteal();
-        double regen = values.energyRegen();
-        double scrap = values.scrapGain();
-        double burn = values.burnChance();
-        double chill = values.chillChance();
-        double burnPower = values.burnPower();
-        int kits = values.maxRepairKits();
-        double shield = values.maxShield();
-        for (var synergy : resonance)
-            switch (synergy) {
-                case FIRESTORM -> burnPower *= 1.5;
-                case PERMAFROST -> chill += .15;
-                case MARKSMAN -> crit += .08;
-                case FORTRESS -> shield += 20;
-                case BLOODLINE -> lifesteal += .03;
-                case POWER_LOOP -> {
-                    energy += 20;
-                    regen += 2;
-                }
-                case SLIPSTREAM -> {
-                    cooldown *= .9;
-                    move *= 1.05;
-                }
-                case SCRAPPER -> {
-                    scrap += .2;
-                    kits += 1;
-                }
-                case HEAVYWEIGHT -> damage *= 1.1;
-            }
-        return new StatSheet(
-                health,
-                energy,
-                damage,
-                ability,
-                Math.min(StatSheet.MAX_ATTACK_SPEED, attackSpeed),
-                reach,
-                move,
-                cooldown,
-                moduleCooldown,
-                taken,
-                // Über 100 % hinaus wird Kritik zur Überkritik mit bis zu drei Stufen.
-                Math.min(StatSheet.MAX_CRIT, crit),
-                critDamage,
-                knockback,
-                Math.min(values.has(Item.BLOOD_PACT) ? .4 : .25, lifesteal),
-                values.extraJumps(),
-                Math.max(0, regen),
-                scrap,
-                Math.min(.9, burn),
-                Math.min(.9, chill),
-                burnPower,
-                shield,
-                kits,
-                values.magnetRadius(),
-                Math.min(StatSheet.MAX_AREA, values.area()),
-                values.xpGain(),
-                values.extraProjectiles());
     }
 
     /**
