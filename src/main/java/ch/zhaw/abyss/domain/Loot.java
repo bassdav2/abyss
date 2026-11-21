@@ -108,37 +108,37 @@ final class Loot {
      * Bewegt liegende Fundstücke und sammelt sie in Reichweite ein; zählt im gesicherten Raum die
      * Zeit seit dem Sichern hoch, nach der alles angezogen wird.
      *
-     * @param dt Schrittweite in Sekunden
+     * @param seconds Schrittweite in Sekunden
      */
-    void update(double dt) {
-        var p = run.player;
+    void update(double seconds) {
+        var player = run.player;
         boolean cleared = run.phase() == GameRun.Phase.ROOM_CLEARED;
-        if (cleared) run.clearTime += dt;
+        if (cleared) run.clearTime += seconds;
         double magnet =
                 cleared && run.clearTime > CLEARED_MAGNET_DELAY_SECONDS
                         ? UNLIMITED_MAGNET_RADIUS
-                        : p.stats.magnetRadius();
+                        : player.stats.magnetRadius();
         var layout = run.layout();
         for (var pickup : run.pickups) {
-            pickup.age += dt;
-            double tx = p.x, ty = p.centerY();
+            pickup.age += seconds;
+            double tx = player.x, ty = player.centerY();
             double distance = Math.hypot(tx - pickup.x, ty - pickup.y);
-            if (pickup.age > PULL_DELAY_SECONDS && distance < magnet && p.alive()) {
+            if (pickup.age > PULL_DELAY_SECONDS && distance < magnet && player.alive()) {
                 double pull = PULL_BASE_SPEED + pickup.age * PULL_SPEED_GAIN_PER_SECOND;
                 pickup.vx = (tx - pickup.x) / Math.max(1, distance) * pull;
                 pickup.vy = (ty - pickup.y) / Math.max(1, distance) * pull;
-                pickup.advance(dt);
+                pickup.advance(seconds);
             } else {
-                pickup.fall(Pickup.GRAVITY, Double.MAX_VALUE, dt);
+                pickup.fall(Pickup.GRAVITY, Double.MAX_VALUE, seconds);
                 pickup.x =
                         GameRun.clamp(
-                                pickup.x + pickup.vx * dt,
+                                pickup.x + pickup.vx * seconds,
                                 WALL_MARGIN,
                                 layout.width() - WALL_MARGIN);
-                pickup.y += pickup.vy * dt;
+                pickup.y += pickup.vy * seconds;
                 double surface =
                         layout.surfaceBelow(
-                                pickup.x, pickup.y - SURFACE_PROBE_HEIGHT - pickup.vy * dt);
+                                pickup.x, pickup.y - SURFACE_PROBE_HEIGHT - pickup.vy * seconds);
                 if (pickup.y >= surface && pickup.vy > 0) {
                     pickup.y = surface;
                     pickup.vy =
@@ -146,7 +146,7 @@ final class Loot {
                     pickup.vx *= LANDING_FRICTION_FACTOR;
                 }
             }
-            if (distance < COLLECT_RADIUS && pickup.age > COLLECT_DELAY_SECONDS && p.alive())
+            if (distance < COLLECT_RADIUS && pickup.age > COLLECT_DELAY_SECONDS && player.alive())
                 collect(pickup);
         }
         run.pickups.removeIf(pickup -> pickup.collected);
@@ -166,13 +166,13 @@ final class Loot {
      */
     private void collect(Pickup pickup) {
         if (pickup.collected) return;
-        var p = run.player;
+        var player = run.player;
         pickup.collected = true;
         switch (pickup.kind) {
-            case SCRAP -> p.addSalvage(pickup.value);
-            case HEALTH -> p.heal(pickup.value);
-            case ENERGY -> p.addEnergy(pickup.value);
-            case CORE -> p.cores += (int) pickup.value;
+            case SCRAP -> player.addSalvage(pickup.value);
+            case HEALTH -> player.heal(pickup.value);
+            case ENERGY -> player.addEnergy(pickup.value);
+            case CORE -> player.cores += (int) pickup.value;
             case SHARD -> run.gainXp(pickup.value);
         }
         run.emit(
@@ -281,8 +281,8 @@ final class Loot {
                         false,
                         true,
                         Status.BURN);
-                var p = run.player;
-                if (Math.hypot(p.x - x, p.centerY() - y) < EXPLOSIVE_CRATE_PLAYER_RADIUS)
+                var player = run.player;
+                if (Math.hypot(player.x - x, player.centerY() - y) < EXPLOSIVE_CRATE_PLAYER_RADIUS)
                     run.combat.hurtPlayer(EXPLOSIVE_CRATE_PLAYER_DAMAGE, x, null, false);
             }
         }
