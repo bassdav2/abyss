@@ -58,7 +58,7 @@ final class Scores {
 
     /** Titel: weite Flächen, Sonar, das Leitmotiv zum ersten Mal. */
     static Song title() {
-        var s = new Song("title", "Abyss", 84, 32);
+        var s = new Song(SongIds.TITLE, "Abyss", 84, 32);
         s.gain = .76;
         s.reverbSize = 1.6;
         s.reverbSeconds = 5;
@@ -120,7 +120,7 @@ final class Scores {
 
     /** Hecksektion: Rost, Metallschläge, pulsierender Bass. */
     static Song hold() {
-        var s = new Song("hold", "Rost im Heck", 100, 32);
+        var s = new Song(SongIds.HOLD, "Rost im Heck", 100, 32);
         s.gain = .72;
         s.reverbSize = 1.3;
         s.reverbSeconds = 3.5;
@@ -203,7 +203,7 @@ final class Scores {
 
     /** Maschinendeck: Turbinen, Säurebass, gerader Takt. */
     static Song engine() {
-        var s = new Song("engine", "Turbinenherz", 118, 32);
+        var s = new Song(SongIds.ENGINE, "Turbinenherz", 118, 32);
         s.gain = .77;
         s.reverbSeconds = 2.8;
         s.harmony(
@@ -260,7 +260,7 @@ final class Scores {
 
     /** Forschungsdeck: gläserne Glocken, gebrochener Rhythmus, phrygische Farben. */
     static Song research() {
-        var s = new Song("research", "Glasgarten", 108, 32);
+        var s = new Song(SongIds.RESEARCH, "Glasgarten", 108, 32);
         s.gain = .83;
         s.reverbSize = 1.5;
         s.reverbSeconds = 4.2;
@@ -337,7 +337,7 @@ final class Scores {
 
     /** Kommandodeck: Marschtrommel, Streicher-Ostinato, Bläser, das Motiv heroisch. */
     static Song command() {
-        var s = new Song("command", "Kommandobrücke", 126, 32);
+        var s = new Song(SongIds.COMMAND, "Kommandobrücke", 126, 32);
         s.gain = .68;
         s.reverbSeconds = 3.4;
         s.reverbSize = 1.3;
@@ -411,7 +411,7 @@ final class Scores {
 
     /** Sektorwächter: Reese-Bass, Galopp, phrygische Wendung, volle Wucht in der letzten Phase. */
     static Song boss() {
-        var s = new Song("boss", "Wächter", 140, 32);
+        var s = new Song(SongIds.BOSS, "Wächter", 140, 32);
         s.gain = .68;
         s.reverbSize = 1.1;
         s.reverbSeconds = 2.8;
@@ -490,7 +490,7 @@ final class Scores {
      * Endgegner-Themen; die Phasen des Lotsen schalten die Stimmen zu.
      */
     static Song lotse() {
-        var s = new Song("lotse", "Letzte Order", 126, 32);
+        var s = new Song(SongIds.CAPTAIN, "Letzte Order", 126, 32);
         s.gain = .7;
         s.reverbSize = .8;
         s.reverbSeconds = 1.3;
@@ -556,7 +556,7 @@ final class Scores {
 
     /** Prismenkaiserin: euphorisch, schnell, hell; das Motiv als Hymne. */
     static Song empress() {
-        var s = new Song("empress", "Prismenkaiserin", 156, 32);
+        var s = new Song(SongIds.EMPRESS, "Prismenkaiserin", 156, 32);
         s.gain = .68;
         s.reverbSize = 1.4;
         s.reverbSeconds = 3;
@@ -629,7 +629,7 @@ final class Scores {
 
     /** Abgrund (Eskalation): Drum and Bass, Reese, das Motiv verzerrt über tausend Gegnern. */
     static Song abyss() {
-        var s = new Song("abyss", "Abgrund", 174, 32);
+        var s = new Song(SongIds.ABYSS, "Abgrund", 174, 32);
         s.gain = .64;
         s.reverbSize = 1.5;
         s.reverbSeconds = 3.6;
@@ -691,7 +691,7 @@ final class Scores {
 
     /** Atempause: Versorgung, Händlerin, Werkstatt, Kapelle; das Motiv in Dur als Ruhepunkt. */
     static Song haven() {
-        var s = new Song("haven", "Atempause", 76, 16);
+        var s = new Song(SongIds.HAVEN, "Atempause", 76, 16);
         s.gain = 1.08;
         s.swing = .07;
         s.reverbSize = 1.3;
@@ -728,7 +728,7 @@ final class Scores {
 
     /** Auftauchen: das Leitmotiv in D-Dur, das Boot steigt ins Licht. */
     static Song ending() {
-        var s = new Song("ending", "Auftauchen", 96, 24);
+        var s = new Song(SongIds.ENDING, "Auftauchen", 96, 24);
         s.gain = .93;
         s.reverbSize = 1.5;
         s.reverbSeconds = 4;
