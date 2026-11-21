@@ -33,13 +33,13 @@ public final class Effects {
     }
 
     private final List<Particle> particles = new ArrayList<>();
-    private final List<Ring> rings = new ArrayList<>();
-    private final List<Bolt> bolts = new ArrayList<>();
-    private final List<FloatingText> texts = new ArrayList<>();
-    private final List<AfterImage> ghosts = new ArrayList<>();
-    private final List<ExplosionEffect> blasts = new ArrayList<>();
-    private final List<LightFlash> flashes = new ArrayList<>();
-    private final List<Decal> decals = new ArrayList<>();
+    private final EffectList<Ring> rings = new EffectList<>(80);
+    private final EffectList<Bolt> bolts = new EffectList<>(90);
+    private final EffectList<FloatingText> texts = new EffectList<>(41);
+    private final EffectList<AfterImage> ghosts = new EffectList<>(Integer.MAX_VALUE);
+    private final EffectList<ExplosionEffect> blasts = new EffectList<>(48);
+    private final EffectList<LightFlash> flashes = new EffectList<>(40);
+    private final EffectList<Decal> decals = new EffectList<>(31);
     private final Random random = new Random(4711);
     private double budget = 1;
 
@@ -175,7 +175,6 @@ public final class Effects {
      * @param color Farbe
      */
     public void ring(double x, double y, double from, double to, double seconds, int color) {
-        if (rings.size() >= 80) rings.removeFirst();
         rings.add(new Ring(x, y, from, to, seconds, color));
     }
 
@@ -188,7 +187,6 @@ public final class Effects {
      * @param color Farbe
      */
     public void bolt(double x1, double y1, double x2, double y2, double seconds, int color) {
-        if (bolts.size() >= 90) bolts.removeFirst();
         bolts.add(new Bolt(x1, y1, x2, y2, seconds, color));
     }
 
@@ -203,7 +201,6 @@ public final class Effects {
      * @param scale Vergrösserung
      */
     public void text(String text, double x, double y, double seconds, int color, int scale) {
-        if (texts.size() > 40) texts.removeFirst();
         texts.add(new FloatingText(text, x, y, seconds, color, scale));
     }
 
@@ -230,7 +227,6 @@ public final class Effects {
      * @param cold Kälteexplosion statt Feuer
      */
     public void explosion(double x, double y, double radius, boolean cold) {
-        if (blasts.size() >= 48) blasts.removeFirst();
         blasts.add(new ExplosionEffect(x, y, radius, .45 + radius / 140, cold));
         flash(x, y, radius * 3.2, cold ? Pal.TEAL_5 : 0xFFFFB060, 1.6, .35);
         burst(
@@ -277,7 +273,6 @@ public final class Effects {
      */
     public void flash(
             double x, double y, double radius, int color, double intensity, double seconds) {
-        if (flashes.size() >= 40) flashes.removeFirst();
         flashes.add(new LightFlash(x, y, radius, color, intensity, seconds));
     }
 
@@ -290,7 +285,6 @@ public final class Effects {
      * @param color Farbe
      */
     public void decal(double x, double y, double width, int color) {
-        if (decals.size() > 30) decals.removeFirst();
         decals.add(new Decal(x, y, width, color));
     }
 
@@ -323,22 +317,14 @@ public final class Effects {
             if (p.kind == Kind.BUBBLE && p.y < 30) p.life = 0;
         }
         particles.removeIf(p -> p.life <= 0);
-        age(rings, dt);
-        age(bolts, dt);
-        age(texts, dt);
-        age(ghosts, dt);
-        age(blasts, dt);
-        age(flashes, dt);
+        rings.update(dt);
+        bolts.update(dt);
+        texts.update(dt);
+        ghosts.update(dt);
+        blasts.update(dt);
+        flashes.update(dt);
         for (var d : decals) d.advance(dt);
-        decals.removeIf(Decal::expired);
-    }
-
-    private static void age(List<? extends TimedEffect> list, double dt) {
-        list.removeIf(
-                item -> {
-                    item.advance(dt);
-                    return item.expired();
-                });
+        decals.removeExpired();
     }
 
     /**
