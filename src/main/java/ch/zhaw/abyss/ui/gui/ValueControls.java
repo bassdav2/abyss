@@ -6,6 +6,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Bedienelemente, die einen Wert ändern: Wahlschalter, Regler und Ziffernfeld.
  *
+ * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
+ * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls} für den
  * gemeinsamen Bildzustand.
  */
@@ -108,6 +111,14 @@ final class ValueControls {
     private final Controls controls;
     private final ControlShapes shapes;
 
+    /**
+     * Erzeugt die wertändernden Bedienelemente.
+     *
+     * @param gui Oberfläche mit Zielbild, Zeit, Text und Fokusabfrage
+     * @param input Eingabe des Bildes
+     * @param focusMap Fokuskarte, die das Ziffernfeld beim Klick fokussiert
+     * @param controls gemeinsamer Bildzustand mit Auslösemerker und Rückmeldung
+     */
     ValueControls(Gui gui, GuiInput input, FocusMap focusMap, Controls controls) {
         this.gui = gui;
         this.input = input;
@@ -120,6 +131,18 @@ final class ValueControls {
         return gui.frame();
     }
 
+    /**
+     * Zeichnet einen Wahlschalter und liest seine Eingabe; siehe {@link Gui#stepper}. Ein Klick auf
+     * einen Pfeil wird auch dann verbraucht, wenn in diesem Bild schon ein anderes Element
+     * ausgelöst hat.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @return -1, 0 oder 1
+     */
     int stepper(String id, int x, int y, int w, int h) {
         gui.target(id, x, y, w, h);
         int delta = gui.horizontal(id);
@@ -150,6 +173,16 @@ final class ValueControls {
         return delta;
     }
 
+    /**
+     * Zeichnet einen Pegelregler und liest seine Eingabe; siehe {@link Gui#slider}.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param value bisheriger Wert, 0 bis 1
+     * @return neuer Wert, 0 bis 1, auf {@link #SLIDER_RASTER_STEPS} Stufen gerundet
+     */
     double slider(String id, int x, int y, int w, double value) {
         gui.target(id, x - 3, y - 3, w + 6, SLIDER_FOCUS_HEIGHT_UI_PX);
         double next = value + gui.horizontal(id) * SLIDER_KEY_STEP_SHARE;
@@ -178,6 +211,14 @@ final class ValueControls {
         return next;
     }
 
+    /**
+     * Zeichnet den pulsierenden Fokusrahmen eines Wahlschalters.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     private void drawStepperFocus(int x, int y, int w, int h) {
         f().rect(
                         x,
@@ -194,6 +235,15 @@ final class ValueControls {
                                                                         .FOCUS_PULSE_RADIANS_PER_SECOND)));
     }
 
+    /**
+     * Zeichnet die Segmente eines Reglers; ein Segment leuchtet, wenn der Wert seine Untergrenze
+     * knapp übersteigt.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param next gerundeter Wert, 0 bis 1
+     */
     private void drawSegments(int x, int y, int w, double next) {
         int segments = SLIDER_SEGMENT_COUNT,
                 seg = (w - (segments - 1) * SLIDER_SEGMENT_GAP_UI_PX) / segments;
@@ -219,6 +269,18 @@ final class ValueControls {
         }
     }
 
+    /**
+     * Zeichnet ein Ziffernfeld und übernimmt getippte Ziffern; siehe {@link Gui#field}. Ein Klick
+     * fokussiert das Feld auch dann, wenn in diesem Bild schon ein Element ausgelöst hat.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param value bisheriger Inhalt
+     * @param placeholder Hinweis bei leerem Feld
+     * @return neuer Inhalt, höchstens {@link #FIELD_MAX_DIGITS_COUNT} Ziffern
+     */
     String field(String id, int x, int y, int w, String value, String placeholder) {
         gui.target(id, x, y, w, FIELD_HEIGHT_UI_PX);
         if (input.clicked() && input.inside(x, y, w, FIELD_HEIGHT_UI_PX)) {
