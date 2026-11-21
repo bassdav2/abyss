@@ -63,15 +63,34 @@ final class SkillNodeDetail {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt das Detailfeld der Talente.
+     *
+     * @param nav Zugang zu Meldungen
+     */
     SkillNodeDetail(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet den Sperrhinweis mit der Bedingung, die den Baum öffnet.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param tree gesperrter Skill-Baum
+     */
     static void locked(Gui g, SkillTree tree) {
         g.big(DETAIL_TEXT_X_UI_PX, LOCKED_TITLE_Y_UI_PX, "GESPERRT", Pal.RED_4, BIG_TEXT_SCALE);
         g.text(DETAIL_TEXT_X_UI_PX, LOCKED_REQUIREMENT_Y_UI_PX, tree.requirement(), Gui.MUTED);
     }
 
+    /**
+     * Zeichnet oben rechts im Detailfeld Rang und freie Punkte: bei einem Klassenbaum die der
+     * Klasse, sonst die des Kontos.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param career Talentstand
+     * @param tree gezeigter Skill-Baum
+     */
     static void pointsLine(Gui g, Career career, SkillTree tree) {
         String points =
                 tree.classTree()
@@ -85,6 +104,14 @@ final class SkillNodeDetail {
         g.right(POINTS_RIGHT_X_UI_PX, POINTS_Y_UI_PX, points, Pal.VIOLET_5);
     }
 
+    /**
+     * Zeichnet Name und Wirkung des Knotens und, solange er nicht erreichbar ist, die fehlenden
+     * Vorstufen.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param career Talentstand
+     * @param shown gezeigter Knoten
+     */
     static void nodeDetail(Gui g, Career career, SkillTree.SkillNode shown) {
         g.big(
                 DETAIL_TEXT_X_UI_PX,
@@ -112,6 +139,16 @@ final class SkillNodeDetail {
         }
     }
 
+    /**
+     * Zeichnet die Kauftaste des Knotens und kauft ihn beim Auslösen; eine Meldung sagt, ob der
+     * Kauf gelang.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param service Spieldienst für den Kauf
+     * @param profile Profil mit Talentstand
+     * @param career Talentstand, prüft Besitz und Kaufbarkeit
+     * @param shown gezeigter Knoten
+     */
     void buyButton(
             Gui g, GameService service, Profile profile, Career career, SkillTree.SkillNode shown) {
         boolean owned = career.nodes().contains(shown.id());
