@@ -13,6 +13,21 @@ import javafx.scene.paint.Color;
  * Glättung, seitenrichtiges Letterboxing und optional ein dezenter Röhrenbildschirm-Filter.
  */
 final class PixelView {
+    /** Hintergrundfarbe neben dem Pixelbild als CSS-Farbwert. */
+    static final String BACKDROP_CSS_COLOR = "#020409";
+
+    /** Deckkraft der dunklen Röhrenlinie (0 bis 1). */
+    private static final double SCANLINE_OPACITY_SHARE = .16;
+
+    /** Anteil der dunklen Röhrenlinie an einer Zeile der Pixelwelt (0 bis 1). */
+    private static final double SCANLINE_THICKNESS_SHARE = .28;
+
+    /** Zeilenhöhe der Pixelwelt in Bildschirmpixeln, ab der der Röhrenfilter gezeichnet wird. */
+    private static final int MIN_SCANLINE_ROW_SCREEN_PX = 2;
+
+    /** Mindestdicke einer Röhrenlinie in Bildschirmpixeln. */
+    private static final int MIN_SCANLINE_SCREEN_PX = 1;
+
     private final Canvas canvas;
     private final WritableImage image;
     private final int width, height;
@@ -49,14 +64,14 @@ final class PixelView {
                 offsetY = letterbox.offsetY();
         var g = canvas.getGraphicsContext2D();
         g.setImageSmoothing(false);
-        g.setFill(Color.web("#020409"));
+        g.setFill(Color.web(BACKDROP_CSS_COLOR));
         g.fillRect(0, 0, w, h);
         g.drawImage(image, offsetX, offsetY, width * scale, height * scale);
         // Röhrenfilter auf den Zeilen der Pixelwelt, nicht auf dem feinen Raster der Oberfläche.
         double rowHeight = scale * WorldRenderer.UI;
-        if (scanlines && rowHeight >= 2) {
-            g.setFill(Color.rgb(0, 0, 0, .16));
-            double line = Math.max(1, rowHeight * .28);
+        if (scanlines && rowHeight >= MIN_SCANLINE_ROW_SCREEN_PX) {
+            g.setFill(Color.rgb(0, 0, 0, SCANLINE_OPACITY_SHARE));
+            double line = Math.max(MIN_SCANLINE_SCREEN_PX, rowHeight * SCANLINE_THICKNESS_SHARE);
             for (int row = 1; row <= height / WorldRenderer.UI; row++)
                 g.fillRect(offsetX, offsetY + row * rowHeight - line, width * scale, line);
         }
