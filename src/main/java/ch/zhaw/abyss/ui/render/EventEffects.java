@@ -11,9 +11,19 @@ import java.util.Map;
 /**
  * Übersetzt Domänenereignisse in sichtbare Rückmeldung: Funken, Trümmer, Explosionen, Ringe,
  * Kamerawackeln, Trefferpausen, Blitze, Meldungen und Banner. Wirkt nie auf die Spielregeln zurück.
+ *
+ * <p>Nicht zuständig für die Reaktion selbst; die tragen die acht Gruppen {@link HitFeedback},
+ * {@link KillFeedback}, {@link MovementFeedback}, {@link AbilityFeedback}, {@link
+ * ProgressFeedback}, {@link BossFeedback}, {@link RoomFeedback} und {@link MachineFeedback} in die
+ * Verteiltabelle ein.
+ *
+ * <p>Muster: Strategie (Kontext mit Verteiltabelle Ereignisart zu {@link EventReaction}),
+ * Mitspieler {@link EventContext}, {@link EffectBudget}.
  */
 final class EventEffects {
+    /** Pixel je Welteinheit ({@link RoomArt#PX}). */
     private static final double PX = RoomArt.PX;
+
     private final Effects fx;
 
     /** Effektbudget pro Bild: im Schwarm bleiben Funken, Trümmer und Wackeln im Rahmen. */
@@ -28,6 +38,15 @@ final class EventEffects {
         budget.reset();
     }
 
+    /**
+     * Legt die Verteiltabelle an: jede Gruppe trägt ihre Ereignisarten selbst ein, {@code SWING}
+     * und {@code TELEGRAPH} bekommen ausdrücklich die leere Reaktion.
+     *
+     * @param fx Effekte der Pixelwelt samt ihrem Zufallsstrom
+     * @param camera Kamera für das Wackeln
+     * @param hud Anzeige für Meldungen und Banner
+     * @param feel Bildwirkung (Blitz, Trefferpause, Zeitlupe)
+     */
     EventEffects(Effects fx, Camera camera, HudRenderer hud, ScreenFeel feel) {
         this.fx = fx;
         new HitFeedback(fx, camera, feel, budget).register(reactions);
@@ -43,9 +62,11 @@ final class EventEffects {
     }
 
     /**
-     * Übersetzt ein Domänenereignis in Effekte.
+     * Übersetzt ein Domänenereignis in Effekte. Die Reaktion zählt das Effektbudget und zieht über
+     * die Partikelstösse aus dem Zufallsstrom der Effekte; Treffer, Wächtersieg, Schock und
+     * Schlagseite ziehen auch direkt.
      *
-     * @param e Ereignis
+     * @param e Ereignis; seine Lage wird in Pixel der Pixelwelt umgerechnet
      * @param run laufender Tauchgang
      * @param settings Einstellungen
      */
