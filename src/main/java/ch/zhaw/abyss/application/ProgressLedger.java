@@ -73,7 +73,7 @@ final class ProgressLedger {
         var updated = career.gain(gained, diver, weaponGains);
         int rankUps = reportCareer(diver, career, updated, gained, weaponGains);
         edit.career = updated;
-        newCores += 3 * Math.max(0, rankUps);
+        newCores += ProgressRules.RANK_UP_CORES * Math.max(0, rankUps);
         edit.totalKills += newKills;
         edit.cores += newCores;
         edit.bestRoom = Math.max(edit.bestRoom, reached);
