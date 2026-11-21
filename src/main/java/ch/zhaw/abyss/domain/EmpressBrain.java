@@ -44,24 +44,25 @@ final class EmpressBrain extends BossBrain {
     };
 
     @Override
-    void idle(Enemy e, GameRun run, double dt) {
-        Steering.flyTo(e, e.x, HOVER + Math.sin(run.elapsed() * 1.1) * 26, 160);
+    void idle(Enemy enemy, GameRun run, double seconds) {
+        Steering.flyTo(enemy, enemy.x, HOVER + Math.sin(run.elapsed() * 1.1) * 26, 160);
     }
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.face(e, run);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.face(enemy, run);
         double center = run.layout().width() / 2;
-        double tx = center + Math.sin(run.elapsed() * .45) * 430;
-        Steering.flyTo(e, tx, HOVER + Math.sin(run.elapsed() * 1.1) * 26, Steering.speed(e));
-        if (!e.furious && e.animationTime > FURY) {
-            e.furious = true;
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "FURY"));
+        double swayX = center + Math.sin(run.elapsed() * .45) * 430;
+        Steering.flyTo(
+                enemy, swayX, HOVER + Math.sin(run.elapsed() * 1.1) * 26, Steering.speed(enemy));
+        if (!enemy.furious && enemy.animationTime > FURY) {
+            enemy.furious = true;
+            run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "FURY"));
         }
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
@@ -71,31 +72,31 @@ final class EmpressBrain extends BossBrain {
     }
 
     @Override
-    void selectPattern(Enemy e, GameRun run) {
-        if (e.step < e.phase) {
+    void selectPattern(Enemy enemy, GameRun run) {
+        if (enemy.step < enemy.phase) {
             // Phasenwechsel: sie entrückt und bereitet den Sternenbruch vor.
-            e.step = e.phase;
-            e.pattern = ASCEND;
-            e.veiled = true;
+            enemy.step = enemy.phase;
+            enemy.pattern = ASCEND;
+            enemy.veiled = true;
             return;
         }
-        e.pattern = ROTATION.patternAt(e.phase, e.attacks, run.cycle());
-        e.aux = (e.attacks / ROTATION.lengthAt(e.phase, run.cycle())) % 2 == 0 ? 1 : -1;
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
+        enemy.aux = (enemy.attacks / ROTATION.lengthAt(enemy.phase, run.cycle())) % 2 == 0 ? 1 : -1;
     }
 
-    static double power(Enemy e, GameRun run) {
-        return run.enemyDamage() * (e.furious ? 1.5 : 1);
-    }
-
-    @Override
-    void beforeBegin(Enemy e, GameRun run) {
-        e.clock = 0;
+    static double power(Enemy enemy, GameRun run) {
+        return run.enemyDamage() * (enemy.furious ? 1.5 : 1);
     }
 
     @Override
-    double beforeStrike(Enemy e, GameRun run, double dt) {
-        double before = e.clock;
-        e.clock += dt;
+    void beforeBegin(Enemy enemy, GameRun run) {
+        enemy.clock = 0;
+    }
+
+    @Override
+    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
+        double before = enemy.clock;
+        enemy.clock += seconds;
         return before;
     }
 
@@ -103,9 +104,9 @@ final class EmpressBrain extends BossBrain {
      * Sternenbruch: ein Ring aus Prismageschossen mit einer Lücke in Richtung {@code gapAngle}. Mit
      * {@link Double#NaN} schliesst sich der Ring vollständig.
      */
-    static void ring(Enemy e, GameRun run, int count, double speed, double gapAngle) {
+    static void ring(Enemy enemy, GameRun run, int count, double speed, double gapAngle) {
         for (int k = 0; k < count; k++) {
-            double angle = k * Math.PI * 2 / count + e.clock;
+            double angle = k * Math.PI * 2 / count + enemy.clock;
             if (!Double.isNaN(gapAngle)
                     && Math.abs(Math.atan2(Math.sin(angle - gapAngle), Math.cos(angle - gapAngle)))
                             < .32) continue;
@@ -113,30 +114,30 @@ final class EmpressBrain extends BossBrain {
                     run.shoot(
                             Projectile.Kind.PRISM,
                             false,
-                            e.x,
-                            e.centerY(),
+                            enemy.x,
+                            enemy.centerY(),
                             Math.cos(angle) * speed,
                             Math.sin(angle) * speed,
-                            9 * power(e, run),
+                            9 * power(enemy, run),
                             9,
                             5);
             bolt.hue = k / (double) count;
         }
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, e.centerY()));
+        run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
     @Override
-    void rest(Enemy e, GameRun run, double dt) {
-        Steering.flyTo(e, e.x, LOW, 260);
+    void rest(Enemy enemy, GameRun run, double seconds) {
+        Steering.flyTo(enemy, enemy.x, LOW, 260);
     }
 
     @Override
-    void beforeEnd(Enemy e, GameRun run) {
-        e.veiled = false;
+    void beforeEnd(Enemy enemy, GameRun run) {
+        enemy.veiled = false;
     }
 
     @Override
-    double cooldownSeconds(Enemy e) {
-        return e.furious ? .1 : .3;
+    double cooldownSeconds(Enemy enemy) {
+        return enemy.furious ? .1 : .3;
     }
 }
