@@ -22,7 +22,7 @@ final class EnemyGrid {
     /** Anzahl Gegner in der Liste beim letzten Aufbau. */
     int built = -1;
 
-    private final List<Enemy> scratch = new ArrayList<>();
+    private final List<Enemy> candidates = new ArrayList<>();
 
     private static List<List<Enemy>> newCells(int count) {
         var result = new ArrayList<List<Enemy>>(count);
@@ -45,8 +45,9 @@ final class EnemyGrid {
             rows = needRows;
             cells = newCells(columns * rows);
         } else for (var cell : cells) cell.clear();
-        for (var e : enemies)
-            if (e.alive() && !e.untargetable()) cells.get(index(e.x, e.centerY())).add(e);
+        for (var enemy : enemies)
+            if (enemy.alive() && !enemy.untargetable())
+                cells.get(index(enemy.x, enemy.centerY())).add(enemy);
     }
 
     private int column(double x) {
@@ -73,11 +74,12 @@ final class EnemyGrid {
      */
     List<Enemy> query(double left, double top, double right, double bottom) {
         // Gegner sind höchstens ~200 Einheiten breit: eine Zelle Rand reicht für Überlappung.
-        int c0 = column(left - CELL), c1 = column(right + CELL);
-        int r0 = row(top - CELL), r1 = row(bottom + CELL);
+        int firstColumn = column(left - CELL), lastColumn = column(right + CELL);
+        int firstRow = row(top - CELL), lastRow = row(bottom + CELL);
         var result = new ArrayList<Enemy>();
-        for (int r = r0; r <= r1; r++)
-            for (int c = c0; c <= c1; c++) result.addAll(cells.get(r * columns + c));
+        for (int r = firstRow; r <= lastRow; r++)
+            for (int c = firstColumn; c <= lastColumn; c++)
+                result.addAll(cells.get(r * columns + c));
         if (result.size() > 1) result.sort(SPAWN_ORDER);
         return result;
     }
@@ -104,12 +106,12 @@ final class EnemyGrid {
     Enemy nearest(double x, double y, double range, Enemy exclude) {
         Enemy best = null;
         double bestDistance = range;
-        for (var e : around(x, y, range)) {
-            if (e == exclude || !e.alive()) continue;
-            double d = Math.hypot(e.x - x, e.centerY() - y);
-            if (d < bestDistance) {
-                bestDistance = d;
-                best = e;
+        for (var enemy : around(x, y, range)) {
+            if (enemy == exclude || !enemy.alive()) continue;
+            double distance = Math.hypot(enemy.x - x, enemy.centerY() - y);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = enemy;
             }
         }
         return best;
@@ -125,10 +127,11 @@ final class EnemyGrid {
      * @return nächste Gegner
      */
     List<Enemy> nearest(double x, double y, double range, int count) {
-        scratch.clear();
-        for (var e : around(x, y, range))
-            if (e.alive() && Math.hypot(e.x - x, e.centerY() - y) <= range) scratch.add(e);
-        var sorted = scratch.toArray(new Enemy[0]);
+        candidates.clear();
+        for (var enemy : around(x, y, range))
+            if (enemy.alive() && Math.hypot(enemy.x - x, enemy.centerY() - y) <= range)
+                candidates.add(enemy);
+        var sorted = candidates.toArray(new Enemy[0]);
         Arrays.sort(
                 sorted,
                 Comparator.comparingDouble((Enemy e) -> Math.hypot(e.x - x, e.centerY() - y))
@@ -139,9 +142,9 @@ final class EnemyGrid {
     /**
      * Leitet weiter an {@link SwarmSeparation#separate}.
      *
-     * @param dt Schrittweite
+     * @param seconds Schrittweite
      */
-    void separate(double dt) {
-        SwarmSeparation.separate(cells, dt);
+    void separate(double seconds) {
+        SwarmSeparation.separate(cells, seconds);
     }
 }
