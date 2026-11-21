@@ -94,16 +94,36 @@ final class WallPainter {
     /** Schrittweite des Schachbrettrasters in Pixeln. */
     private static final int CHECKER_STEP_PX = 2;
 
+    /** Malkontext; liefert das Sockelrohr. */
     private final RoomCanvas canvas;
+
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
 
+    /**
+     * Übernimmt Malkontext, Farbstimmung und Breite.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     WallPainter(RoomCanvas canvas) {
         this.canvas = canvas;
         scheme = canvas.scheme();
         width = canvas.width();
     }
 
+    /**
+     * Malt die Wand bis zum Boden als gerasterten Verlauf in vier Tönen und legt darüber die
+     * Wandplatten in versetzten Reihen.
+     *
+     * <p>Zieht aus dem Malstrom zuerst Plattenbreite und Plattenhöhe, danach je Platte von links
+     * oben nach rechts unten einen Zug für ihre Variante.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     */
     void wall(Painter p, Random r) {
         int[] w = scheme.wall();
         for (int y = 0; y < FLOOR; y++) {
@@ -145,6 +165,15 @@ final class WallPainter {
             }
     }
 
+    /**
+     * Malt den Sockel mit Fugen, das Sockelrohr und den gerasterten Schatten über dem Boden.
+     *
+     * <p>Zieht nicht über den Parameter, aber über das Sockelrohr aus demselben Malstrom ({@link
+     * RoomCanvas#pipe(int, int, int[], boolean)}).
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds; wird hier nicht gelesen
+     */
     void wainscot(Painter p, Random r) {
         int[] c = scheme.wall();
         p.rect(0, WAINSCOT_TOP_PX, width, FLOOR - WAINSCOT_TOP_PX, c[1]);
