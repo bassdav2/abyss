@@ -12,7 +12,11 @@ import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet die Vorwarnungen der Gegner: Ziellinie, Bodenstreifen, Kreis, Strahl und Säule.
+ * Zeichnet die Vorwarnungen der Gegner: Ziellinie, Bodenstreifen, Kreis, Strahl und Säule. Zieht
+ * keinen Zufall.
+ *
+ * <p>Die Lage einer Vorwarnung steht in Welteinheiten im {@link Telegraph}; bei Kreis und Säule
+ * trägt {@code x2} den Radius.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -107,11 +111,21 @@ final class TelegraphPainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     TelegraphPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
     }
 
+    /**
+     * Zeichnet die laufende Vorwarnung eines Gegners, falls er eine hat; alle Formen blinken im
+     * selben Takt.
+     *
+     * @param e lebender Gegner
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void draw(Enemy e, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         var t = e.telegraph();
@@ -162,6 +176,15 @@ final class TelegraphPainter {
         emissive.add(x2, y2, Pal.RED_4, AIM_TARGET_GLOW_INTENSITY);
     }
 
+    /**
+     * Kreiswarnung: Punkte, die mit der Uhr um den Mittelpunkt wandern.
+     *
+     * @param t Vorwarnung; {@code x1}, {@code y1} Mittelpunkt, {@code x2} Radius in Welteinheiten
+     * @param camX linke Bildkante in Pixeln
+     * @param camY senkrechter Kameraversatz in Pixeln
+     * @param color Blinkfarbe ARGB
+     * @param view Uhr dieses Bildes
+     */
     private void drawCircle(Telegraph t, int camX, int camY, int color, FrameView view) {
         int r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
         int cx = toPixels(t.x1()) - camX, cy = toPixels(t.y1()) + camY;
@@ -175,6 +198,15 @@ final class TelegraphPainter {
         }
     }
 
+    /**
+     * Strahlwarnung über die ganze Bildbreite; sie leuchtet mit der Aufladung des Gegners stärker.
+     *
+     * @param e Gegner; seine Zustandszeit gibt die verbleibende Aufladung in Sekunden
+     * @param t Vorwarnung; {@code y1} Höhe in Welteinheiten
+     * @param camY senkrechter Kameraversatz in Pixeln
+     * @param color Blinkfarbe ARGB
+     * @param view Uhr dieses Bildes
+     */
     private void drawBeam(Enemy e, Telegraph t, int camY, int color, FrameView view) {
         int y = toPixels(t.y1()) + camY;
         double progress = 1 - Math.max(0, e.stateTime()) / BEAM_WINDUP_SECONDS;
@@ -189,6 +221,14 @@ final class TelegraphPainter {
         }
     }
 
+    /**
+     * Säulenwarnung: gepunktete Ränder bis zur Decke und ein Streifen am Boden.
+     *
+     * @param t Vorwarnung; {@code x1} Mitte, {@code x2} halbe Breite in Welteinheiten
+     * @param camX linke Bildkante in Pixeln
+     * @param camY senkrechter Kameraversatz in Pixeln
+     * @param color Blinkfarbe ARGB
+     */
     private void drawColumn(Telegraph t, int camX, int camY, int color) {
         int x = toPixels(t.x1()) - camX, r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
         for (int yy = COLUMN_TOP_PX; yy < RoomArt.FLOOR; yy += COLUMN_DOT_SPACING_PX) {
