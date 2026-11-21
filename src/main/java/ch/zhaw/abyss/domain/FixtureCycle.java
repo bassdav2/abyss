@@ -4,7 +4,11 @@ package ch.zhaw.abyss.domain;
  * Takt einer Anlage, die periodisch warnt und wirkt. Die Zeit im Takt liefert {@link
  * Fixture#phase()}; sie bleibt stets kleiner als die Taktlänge.
  *
- * <p>Muster: Datentabelle (eine Zeile je Anlagenart mit Takt).
+ * <p>Nicht vereinheitlicht mit dem Rhythmus der Gefahren ({@link HazardRhythm}): hier rechnet der
+ * Takt mit {@code floorMod} in ganzen Millisekunden und verträgt negative Startzeiten.
+ *
+ * <p>Muster: Datentabelle (eine Zeile je Anlagenart mit Takt: Wind, Presse, Laser), Mitspieler
+ * {@link Fixture.Kind}.
  *
  * @param length Taktlänge in Sekunden
  * @param warningAt Beginn der Warnung im Takt in Sekunden
@@ -48,9 +52,11 @@ record FixtureCycle(double length, double warningAt, double activeAt, double act
     /** {@link #MILLISECONDS_PER_SECOND} als Gleitkommazahl für die Rückrechnung in Sekunden. */
     private static final double MILLISECONDS_PER_SECOND_D = MILLISECONDS_PER_SECOND;
 
+    /** Takt des Windes: Warnung ab 3 s, Wirkung ab 4 s bis zum Taktende. */
     static final FixtureCycle FAN =
             new FixtureCycle(FAN_CYCLE, FAN_WARNING_AT_SECONDS, FAN_ACTIVE_AT_SECONDS, FAN_CYCLE);
 
+    /** Takt der Presse: Warnung ab 2.5 s, Schlag von 3.3 s bis 3.55 s. */
     static final FixtureCycle PRESS =
             new FixtureCycle(
                     PRESS_CYCLE,
@@ -58,10 +64,18 @@ record FixtureCycle(double length, double warningAt, double activeAt, double act
                     PRESS_STRIKE_AT_SECONDS,
                     PRESS_STRIKE_UNTIL_SECONDS);
 
+    /** Takt des Lasers: Warnung ab 2 s, Wirkung ab 2.6 s bis zum Taktende. */
     static final FixtureCycle LASER =
             new FixtureCycle(
                     LASER_CYCLE, LASER_WARNING_AT_SECONDS, LASER_ACTIVE_AT_SECONDS, LASER_CYCLE);
 
+    /**
+     * Rechnet die verstrichene Zeit auf die Zeit im Takt um: abgeschnitten auf ganze Millisekunden,
+     * Rest mit {@code floorMod}, auch für negative Startzeiten.
+     *
+     * @param time verstrichene Zeit seit dem Start in Sekunden, auch negativ
+     * @return Zeit im Takt in Sekunden, von 0 bis unter der Taktlänge
+     */
     double phase(double time) {
         return Math.floorMod(
                         (long) (time * MILLISECONDS_PER_SECOND),
