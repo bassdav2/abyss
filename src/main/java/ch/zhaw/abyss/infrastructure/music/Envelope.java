@@ -2,6 +2,21 @@ package ch.zhaw.abyss.infrastructure.music;
 
 /** ADSR-Hüllkurve: linearer Anstieg, exponentielles Abklingen und Ausklingen. */
 final class Envelope {
+    /**
+     * Zeitkonstanten bis 1 % des Startpegels (ungefähr ln 100); so lange dauern Abklingen und
+     * Ausklingen.
+     */
+    private static final double SETTLE_TIME_CONSTANTS = 4.6;
+
+    /** Kleinste Zeitkonstante in Sekunden, damit eine Zeit von 0 nicht durch 0 teilt. */
+    private static final double MIN_TIME_CONSTANT_SECONDS = 1e-4;
+
+    /** Pegel, unter dem die Hüllkurve als verstummt gilt. */
+    private static final double SILENCE_LEVEL = 1e-4;
+
+    /** Abstand zum Haltepegel, ab dem das Abklingen in das Halten übergeht. */
+    private static final double SUSTAIN_TOLERANCE = 1e-4;
+
     private static final int IDLE = 0, ATTACK = 1, DECAY = 2, SUSTAIN = 3, RELEASE = 4;
     private double attackStep = 1, decayCoef, releaseCoef, sustain = 1;
     private int stage;
@@ -15,8 +30,17 @@ final class Envelope {
      */
     void set(double attack, double decay, double sustain, double release) {
         attackStep = attack <= 0 ? 1 : Dsp.DT / attack;
-        decayCoef = Math.exp(-Dsp.DT / Math.max(1e-4, decay / 4.6));
-        releaseCoef = Math.exp(-Dsp.DT / Math.max(1e-4, release / 4.6));
+        decayCoef =
+                Math.exp(
+                        -Dsp.DT
+                                / Math.max(
+                                        MIN_TIME_CONSTANT_SECONDS, decay / SETTLE_TIME_CONSTANTS));
+        releaseCoef =
+                Math.exp(
+                        -Dsp.DT
+                                / Math.max(
+                                        MIN_TIME_CONSTANT_SECONDS,
+                                        release / SETTLE_TIME_CONSTANTS));
         this.sustain = sustain;
     }
 
@@ -37,15 +61,15 @@ final class Envelope {
             }
             case DECAY -> {
                 value = sustain + (value - sustain) * decayCoef;
-                if (sustain <= 0 && value < 1e-4) {
+                if (sustain <= 0 && value < SILENCE_LEVEL) {
                     value = 0;
                     stage = IDLE;
-                } else if (value - sustain < 1e-4) stage = SUSTAIN;
+                } else if (value - sustain < SUSTAIN_TOLERANCE) stage = SUSTAIN;
             }
             case SUSTAIN -> value = sustain;
             case RELEASE -> {
                 value *= releaseCoef;
-                if (value < 1e-4) {
+                if (value < SILENCE_LEVEL) {
                     value = 0;
                     stage = IDLE;
                 }
