@@ -91,10 +91,20 @@ final class MapScreen {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Bootskarte.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     MapScreen(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet Sektionen, Wächter und den aktuellen Raum über der Bootskarte der Pixelwelt.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var f = g.frame();
@@ -132,6 +142,14 @@ final class MapScreen {
         g.text(MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "M · ZURÜCK", Gui.DIM);
     }
 
+    /**
+     * Zeichnet je Sektion Namen, Trennlinie und Wächter an der Lage der Pixelwelt-Karte; die
+     * aktuelle Sektion ist hervorgehoben.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     */
     private static void drawSectors(Gui g, Frame f, GameRun run) {
         String[] sectors = {"HECK", "MASCHINEN", "FORSCHUNG", "KOMMANDO"};
         String[] bosses = {"SCHOTTMEISTER", "REAKTORKERN", "BRUTMUTTER", "LOTSE"};
