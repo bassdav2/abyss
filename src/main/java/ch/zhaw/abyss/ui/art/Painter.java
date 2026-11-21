@@ -9,6 +9,54 @@ import java.util.Arrays;
  * gedrehte Stempel und eine automatische Kontur. Eine zweite Ebene nimmt leuchtende Pixel auf.
  */
 public final class Painter {
+    /** Index der dunklen Stufe einer Farbrampe. */
+    private static final int RAMP_DARK = 0;
+
+    /** Index der mittleren Stufe einer Farbrampe, der Grundfarbe. */
+    private static final int RAMP_MID = 1;
+
+    /** Index der hellen Stufe einer Farbrampe. */
+    private static final int RAMP_LIGHT = 2;
+
+    /** Index der Glanzstufe; nur Rampen mit mehr als {@value} Einträgen haben sie. */
+    private static final int RAMP_GLOSS = 3;
+
+    /** Abtastpunkt in der Mitte eines Pixels, Anteil einer Pixelkante. */
+    private static final double PIXEL_CENTER = .5;
+
+    /** Quadrat des normierten Radius: Abtastpunkte bis zu diesem Wert liegen in der Ellipse. */
+    private static final double UNIT_RADIUS_SQUARED = 1.0;
+
+    /** Lichtmodell der Kugel: Gewicht des Lichts von links, je normierte Einheit nach links. */
+    private static final double LIGHT_FROM_LEFT_FACTOR = .55;
+
+    /** Lichtmodell der Kugel: Gewicht des Lichts von oben, je normierte Einheit nach oben. */
+    private static final double LIGHT_FROM_TOP_FACTOR = .75;
+
+    /** Lichtmodell der Kugel: Aufhellung zur Mitte hin, am Rand 0. */
+    private static final double CENTER_LIGHT_FACTOR = .35;
+
+    /** Lichtwert, ab dem die Kugel die Glanzstufe zeigt (nur bei vierstufiger Rampe). */
+    private static final double GLOSS_THRESHOLD = .62;
+
+    /** Lichtwert, ab dem die Kugel die helle Stufe zeigt. */
+    private static final double LIGHT_THRESHOLD = .18;
+
+    /** Lichtwert, ab dem die Kugel die mittlere Stufe zeigt; darunter die dunkle. */
+    private static final double MID_THRESHOLD = -.35;
+
+    /** Untergrenze der quadrierten Strichlänge in Pixeln², verhindert die Division durch 0. */
+    private static final double MIN_LENGTH_SQUARED = 1e-6;
+
+    /** Zugabe zum quadrierten Pinselradius in Pixeln², damit dünne Striche nicht ausfransen. */
+    private static final double STROKE_TOLERANCE = .1;
+
+    /** Höchstzahl der Pixel einer Linie; danach bricht die Linie ab. */
+    private static final int MAX_LINE_PIXELS = 2048;
+
+    /** Schiebeweite des Alphakanals in einer ARGB-Farbe in Bit. */
+    private static final int ALPHA_SHIFT = 24;
+
     final int width, height;
     final int[] color;
     final int[] glow;
@@ -54,7 +102,7 @@ public final class Painter {
      * @return Farbe oder 0
      */
     public int get(int x, int y) {
-        return x < 0 || y < 0 || x >= width || y >= height ? 0 : color[y * width + x];
+        return x < 0 || y < 0 || x >= width || y >= height ? Pal.TRANSPARENT : color[y * width + x];
     }
 
     /**
@@ -116,11 +164,11 @@ public final class Painter {
      * @param ramp Farbrampe dunkel, mittel, hell
      */
     public void box(int x, int y, int w, int h, int[] ramp) {
-        rect(x, y, w, h, ramp[1]);
-        rect(x, y, w, 1, ramp[2]);
-        rect(x, y, 1, h, ramp[2]);
-        rect(x, y + h - 1, w, 1, ramp[0]);
-        rect(x + w - 1, y, 1, h, ramp[0]);
+        rect(x, y, w, h, ramp[RAMP_MID]);
+        rect(x, y, w, 1, ramp[RAMP_LIGHT]);
+        rect(x, y, 1, h, ramp[RAMP_LIGHT]);
+        rect(x, y + h - 1, w, 1, ramp[RAMP_DARK]);
+        rect(x + w - 1, y, 1, h, ramp[RAMP_DARK]);
     }
 
     /**
@@ -135,8 +183,8 @@ public final class Painter {
     public void ellipse(double cx, double cy, double rx, double ry, int c) {
         for (int y = (int) Math.floor(cy - ry); y <= (int) Math.ceil(cy + ry); y++)
             for (int x = (int) Math.floor(cx - rx); x <= (int) Math.ceil(cx + rx); x++) {
-                double dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry;
-                if (dx * dx + dy * dy <= 1.0) px(x, y, c);
+                double dx = (x + PIXEL_CENTER - cx) / rx, dy = (y + PIXEL_CENTER - cy) / ry;
+                if (dx * dx + dy * dy <= UNIT_RADIUS_SQUARED) px(x, y, c);
             }
     }
 
@@ -152,14 +200,19 @@ public final class Painter {
     public void sphere(double cx, double cy, double rx, double ry, int[] ramp) {
         for (int y = (int) Math.floor(cy - ry); y <= (int) Math.ceil(cy + ry); y++)
             for (int x = (int) Math.floor(cx - rx); x <= (int) Math.ceil(cx + rx); x++) {
-                double dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry;
+                double dx = (x + PIXEL_CENTER - cx) / rx, dy = (y + PIXEL_CENTER - cy) / ry;
                 double d = dx * dx + dy * dy;
-                if (d > 1.0) continue;
-                double light = -dx * .55 - dy * .75 + (1 - d) * .35;
+                if (d > UNIT_RADIUS_SQUARED) continue;
+                double light =
+                        -dx * LIGHT_FROM_LEFT_FACTOR
+                                - dy * LIGHT_FROM_TOP_FACTOR
+                                + (1 - d) * CENTER_LIGHT_FACTOR;
                 int c =
-                        light > .62 && ramp.length > 3
-                                ? ramp[3]
-                                : light > .18 ? ramp[2] : light > -.35 ? ramp[1] : ramp[0];
+                        light > GLOSS_THRESHOLD && ramp.length > RAMP_GLOSS
+                                ? ramp[RAMP_GLOSS]
+                                : light > LIGHT_THRESHOLD
+                                        ? ramp[RAMP_LIGHT]
+                                        : light > MID_THRESHOLD ? ramp[RAMP_MID] : ramp[RAMP_DARK];
                 px(x, y, c);
             }
     }
@@ -180,13 +233,13 @@ public final class Painter {
         int maxX = (int) Math.ceil(Math.max(x0, x1) + r + 1);
         int minY = (int) Math.floor(Math.min(y0, y1) - r - 1);
         int maxY = (int) Math.ceil(Math.max(y0, y1) + r + 1);
-        double dx = x1 - x0, dy = y1 - y0, len2 = Math.max(1e-6, dx * dx + dy * dy);
+        double dx = x1 - x0, dy = y1 - y0, len2 = Math.max(MIN_LENGTH_SQUARED, dx * dx + dy * dy);
         for (int y = minY; y <= maxY; y++)
             for (int x = minX; x <= maxX; x++) {
-                double px = x + .5, py = y + .5;
+                double px = x + PIXEL_CENTER, py = y + PIXEL_CENTER;
                 double t = Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / len2));
                 double qx = x0 + dx * t - px, qy = y0 + dy * t - py;
-                if (qx * qx + qy * qy <= r * r + .1) px(x, y, c);
+                if (qx * qx + qy * qy <= r * r + STROKE_TOLERANCE) px(x, y, c);
             }
     }
 
@@ -202,7 +255,7 @@ public final class Painter {
     public void line(int x0, int y0, int x1, int y1, int c) {
         int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
         int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
-        for (int guard = 0; guard < 2048; guard++) {
+        for (int guard = 0; guard < MAX_LINE_PIXELS; guard++) {
             px(x0, y0, c);
             if (x0 == x1 && y0 == y1) return;
             int e2 = 2 * err;
@@ -227,9 +280,9 @@ public final class Painter {
     public void poly(double[] xs, double[] ys, int c) {
         double minY = Arrays.stream(ys).min().orElse(0), maxY = Arrays.stream(ys).max().orElse(0);
         for (int y = (int) Math.floor(minY); y <= (int) Math.ceil(maxY); y++) {
-            double py = y + .5;
+            double py = y + PIXEL_CENTER;
             for (int x = 0; x < width; x++) {
-                double px = x + .5;
+                double px = x + PIXEL_CENTER;
                 boolean inside = false;
                 for (int i = 0, j = xs.length - 1; i < xs.length; j = i++) {
                     if ((ys[i] > py) != (ys[j] > py)
@@ -286,7 +339,7 @@ public final class Painter {
         var copy = color.clone();
         for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++) {
-                if (copy[y * width + x] >>> 24 != 0) continue;
+                if (copy[y * width + x] >>> ALPHA_SHIFT != 0) continue;
                 boolean edge =
                         opaque(copy, x - 1, y)
                                 || opaque(copy, x + 1, y)
@@ -309,13 +362,19 @@ public final class Painter {
         for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++) {
                 int v = copy[y * width + x];
-                if (v >>> 24 == 0 || v == Pal.OUTLINE || glow[y * width + x] != 0) continue;
+                if (v >>> ALPHA_SHIFT == 0
+                        || v == Pal.OUTLINE
+                        || glow[y * width + x] != Pal.TRANSPARENT) continue;
                 if (!opaque(copy, x + dx, y + dy)) color[y * width + x] = c;
             }
     }
 
     private boolean opaque(int[] data, int x, int y) {
-        return x >= 0 && y >= 0 && x < width && y < height && data[y * width + x] >>> 24 != 0;
+        return x >= 0
+                && y >= 0
+                && x < width
+                && y < height
+                && data[y * width + x] >>> ALPHA_SHIFT != 0;
     }
 
     /**
@@ -339,7 +398,7 @@ public final class Painter {
         var sprite = new Sprite(color.clone(), width, height, anchorX, anchorY);
         boolean any = false;
         for (int value : glow)
-            if (value != 0) {
+            if (value != Pal.TRANSPARENT) {
                 any = true;
                 break;
             }
@@ -349,7 +408,7 @@ public final class Painter {
 
     /** Löscht beide Ebenen. */
     public void clear() {
-        Arrays.fill(color, 0);
-        Arrays.fill(glow, 0);
+        Arrays.fill(color, Pal.TRANSPARENT);
+        Arrays.fill(glow, Pal.TRANSPARENT);
     }
 }
