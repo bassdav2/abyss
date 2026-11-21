@@ -8,26 +8,88 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
  */
 final class SpitterBrain extends Brain {
-    static final double GLOB_FLIGHT_SECONDS = .85, GLOB_GRAVITY = 1500;
+    /** Flugzeit des Säureklumpens bis zum Zielort in Sekunden ({@value}). */
+    static final double GLOB_FLIGHT_SECONDS = .85;
+
+    /** Fallbeschleunigung des Säureklumpens in Welteinheiten je Sekunde im Quadrat ({@value}). */
+    static final double GLOB_GRAVITY = 1500;
+
+    /** Waagrechter Abstand in Welteinheiten, unter dem der Spucker zurückweicht ({@value}). */
+    private static final int MIN_DISTANCE = 250;
+
+    /**
+     * Kleinster waagrechter Abstand in Welteinheiten, über dem ein Spucker heranläuft ({@value}).
+     */
+    private static final int BASE_MAX_DISTANCE = 460;
+
+    /** Anzahl der Staffeln, auf die die Kennung die Abstände des Schwarms verteilt ({@value}). */
+    private static final int DISTANCE_STAGGER_COUNT = 5;
+
+    /** Zuschlag auf den grössten Abstand je Staffel in Welteinheiten ({@value}). */
+    private static final int DISTANCE_STAGGER = 30;
+
+    /** Waagrechter Abstand in Welteinheiten, unter dem der Spucker ausholt ({@value}). */
+    private static final int ATTACK_RANGE = 640;
+
+    /** Höhenunterschied zur Figur in Welteinheiten, unter dem der Spucker ausholt ({@value}). */
+    private static final int ATTACK_HEIGHT_GAP = 280;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .55;
+
+    /** Abstand der Mündung vor dem Spucker in Blickrichtung in Welteinheiten ({@value}). */
+    private static final int MUZZLE_FORWARD_OFFSET = 14;
+
+    /** Höhe der Mündung als Anteil der Gegnerhöhe über dem Fusspunkt ({@value}). */
+    private static final double MUZZLE_HEIGHT_SHARE = .7;
+
+    /** Schaden des Säureklumpens vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int GLOB_DAMAGE = 6;
+
+    /** Radius des Säureklumpens in Welteinheiten ({@value}). */
+    private static final int GLOB_RADIUS = 9;
+
+    /** Lebensdauer des Säureklumpens in Sekunden ({@value}). */
+    private static final int GLOB_LIFE_SECONDS = 3;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .5;
+
+    /** Kürzeste Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
+    private static final double BASE_COOLDOWN_SECONDS = 2.2;
+
+    /**
+     * Anzahl der Staffeln, auf die die Kennung die Abklingzeiten des Schwarms verteilt ({@value}).
+     */
+    private static final int COOLDOWN_STAGGER_COUNT = 5;
+
+    /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
+    private static final double COOLDOWN_STAGGER_SECONDS = .2;
 
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
-        Steering.keepDistance(enemy, run, 250, 460 + (enemy.id % 5) * 30);
+        Steering.keepDistance(
+                enemy,
+                run,
+                MIN_DISTANCE,
+                BASE_MAX_DISTANCE + (enemy.id % DISTANCE_STAGGER_COUNT) * DISTANCE_STAGGER);
     }
 
     @Override
     boolean ready(Enemy enemy, GameRun run) {
-        return Math.abs(Steering.dx(enemy, run)) < 640 && Math.abs(Steering.dy(enemy, run)) < 280;
+        return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
+                && Math.abs(Steering.dy(enemy, run)) < ATTACK_HEIGHT_GAP;
     }
 
     @Override
     double windupTime(Enemy enemy) {
-        return .55;
+        return WINDUP_SECONDS;
     }
 
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
-        double muzzleX = enemy.x + enemy.facing * 14, muzzleY = enemy.y - enemy.height * .7;
+        double muzzleX = enemy.x + enemy.facing * MUZZLE_FORWARD_OFFSET,
+                muzzleY = enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE;
         double velocityX = (run.player.x - muzzleX) / GLOB_FLIGHT_SECONDS;
         double velocityY =
                 (run.player.centerY()
@@ -42,19 +104,20 @@ final class SpitterBrain extends Brain {
                         muzzleY,
                         velocityX,
                         velocityY,
-                        6 * run.enemyDamage(),
-                        9,
-                        3);
+                        GLOB_DAMAGE * run.enemyDamage(),
+                        GLOB_RADIUS,
+                        GLOB_LIFE_SECONDS);
         glob.gravity = GLOB_GRAVITY;
     }
 
     @Override
     double recoverTime(Enemy enemy) {
-        return .5;
+        return RECOVER_SECONDS;
     }
 
     @Override
     double cooldown(Enemy enemy) {
-        return 2.2 + (enemy.id % 5) * .2;
+        return BASE_COOLDOWN_SECONDS
+                + (enemy.id % COOLDOWN_STAGGER_COUNT) * COOLDOWN_STAGGER_SECONDS;
     }
 }
