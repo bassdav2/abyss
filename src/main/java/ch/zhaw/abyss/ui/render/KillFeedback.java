@@ -14,6 +14,93 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class KillFeedback {
+    /**
+     * Farbe des Rauchs zerstörter Maschinen; derselbe Wert wie der Lüftungsrauch in {@link
+     * RoomFeedback}.
+     */
+    private static final int SMOKE_COLOR = 0xFF3A3434;
+
+    /** Explosionsradius beim Abschuss eines Elitegegners in Pixeln. */
+    private static final int ELITE_EXPLOSION_RADIUS_PX = 18;
+
+    /** Explosionsradius beim Abschuss eines gewöhnlichen Gegners in Pixeln. */
+    private static final int ENEMY_EXPLOSION_RADIUS_PX = 9;
+
+    /** Trauma (0 bis 1) beim Abschuss eines Elitegegners vor dem Wackelfaktor der Einstellungen. */
+    private static final double ELITE_DOWN_SHAKE_TRAUMA = .3;
+
+    /**
+     * Trauma (0 bis 1) beim Abschuss eines gewöhnlichen Gegners vor dem Wackelfaktor der
+     * Einstellungen.
+     */
+    private static final double ENEMY_DOWN_SHAKE_TRAUMA = .12;
+
+    /** Trefferpause beim Abschuss eines Gegners ausserhalb des Schwarms in Sekunden. */
+    private static final double ENEMY_DOWN_HIT_STOP_SECONDS = .05;
+
+    /** Schwarmabschüsse pro Bild, bis zu denen überhaupt Trümmer erscheinen. */
+    private static final int SWARM_DOWN_LIMIT_COUNT = 40;
+
+    /** Phasenversatz der schillernden Trümmerfarbe je Pixel waagrechter Lage. */
+    private static final double SWARM_PRISM_PHASE_PER_PX = .02;
+
+    /** Schwarmabschüsse pro Bild, bis zu denen der Trümmerstoss voll ausfällt. */
+    private static final int SWARM_DENSE_DEBRIS_LIMIT_COUNT = 12;
+
+    /** Schwarmabschüsse pro Bild, bis zu denen eine kleine Explosion erscheint. */
+    private static final int SWARM_EXPLOSION_LIMIT_COUNT = 6;
+
+    /** Explosionsradius eines Schwarmabschusses in Pixeln. */
+    private static final int SWARM_EXPLOSION_RADIUS_PX = 5;
+
+    /** Schwarmabschüsse pro Bild, bis zu denen die Kamera wackelt. */
+    private static final int SWARM_SHAKE_LIMIT_COUNT = 3;
+
+    /** Trauma (0 bis 1) eines Schwarmabschusses vor dem Wackelfaktor der Einstellungen. */
+    private static final double SWARM_DOWN_SHAKE_TRAUMA = .04;
+
+    /** Explosionen beim Sieg über einen Wächter; je Explosion drei Zufallszüge. */
+    private static final int BOSS_EXPLOSION_COUNT = 6;
+
+    /** Waagrechte Streubreite der Wächterexplosionen in Pixeln (Grenze des Zufallszugs). */
+    private static final int BOSS_EXPLOSION_RANGE_X_PX = 50;
+
+    /** Halbe waagrechte Streubreite der Wächterexplosionen in Pixeln; zentriert den Zufallszug. */
+    private static final int BOSS_EXPLOSION_HALF_RANGE_X_PX = 25;
+
+    /** Senkrechte Streubreite der Wächterexplosionen in Pixeln (Grenze des Zufallszugs). */
+    private static final int BOSS_EXPLOSION_RANGE_Y_PX = 40;
+
+    /** Halbe senkrechte Streubreite der Wächterexplosionen in Pixeln; zentriert den Zufallszug. */
+    private static final int BOSS_EXPLOSION_HALF_RANGE_Y_PX = 20;
+
+    /** Kleinster Radius einer Wächterexplosion in Pixeln. */
+    private static final int BOSS_EXPLOSION_MIN_RADIUS_PX = 14;
+
+    /** Zufälliger Zuschlag zum Radius einer Wächterexplosion in Pixeln (Grenze des Zufallszugs). */
+    private static final int BOSS_EXPLOSION_RADIUS_RANGE_PX = 16;
+
+    /** Schillernde Ringe beim Sieg über die Kaiserin. */
+    private static final int EMPRESS_RING_COUNT = 12;
+
+    /**
+     * {@link #EMPRESS_RING_COUNT} als Gleitkommazahl; verteilt die Farben der Ringe über das
+     * Spektrum.
+     */
+    private static final double EMPRESS_RING_COUNT_D = EMPRESS_RING_COUNT;
+
+    /** Trauma (0 bis 1) beim Sieg über einen Wächter vor dem Wackelfaktor der Einstellungen. */
+    private static final double BOSS_DOWN_SHAKE_TRAUMA = 1.0;
+
+    /** Dauer der Zeitlupe nach dem Sieg über einen Wächter in Sekunden. */
+    private static final double BOSS_DOWN_SLOW_MOTION_SECONDS = 1.4;
+
+    /** Stärke des weissen Bildblitzes nach dem Sieg über einen Wächter (0 bis 1). */
+    private static final double BOSS_DOWN_FLASH_SHARE = .8;
+
+    /** Anzeigedauer des Siegesbanners in Sekunden. */
+    private static final int BOSS_DOWN_BANNER_SECONDS = 3;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -78,11 +165,21 @@ final class KillFeedback {
         } else {
             fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
             fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
-            fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, 0xFF3A3434);
-            fx.explosion(x, y, e.type() == GameEvent.Type.ELITE_DOWN ? 18 : 9, false);
+            fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, SMOKE_COLOR);
+            fx.explosion(
+                    x,
+                    y,
+                    e.type() == GameEvent.Type.ELITE_DOWN
+                            ? ELITE_EXPLOSION_RADIUS_PX
+                            : ENEMY_EXPLOSION_RADIUS_PX,
+                    false);
         }
-        camera.shake((e.type() == GameEvent.Type.ELITE_DOWN ? .3 : .12) * shake);
-        feel.hitStop = Math.max(feel.hitStop, .05);
+        camera.shake(
+                (e.type() == GameEvent.Type.ELITE_DOWN
+                                ? ELITE_DOWN_SHAKE_TRAUMA
+                                : ENEMY_DOWN_SHAKE_TRAUMA)
+                        * shake);
+        feel.hitStop = Math.max(feel.hitStop, ENEMY_DOWN_HIT_STOP_SECONDS);
         if (e.type() == GameEvent.Type.ELITE_DOWN)
             hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
     }
@@ -92,11 +189,11 @@ final class KillFeedback {
         double x = context.x(), y = context.y();
         double shake = context.shake();
         // Schwarmgegner zerplatzen klein, damit hundert Abschüsse lesbar bleiben
-        if (budget.countSwarmDown() > 40) return;
+        if (budget.countSwarmDown() > SWARM_DOWN_LIMIT_COUNT) return;
         int color =
                 switch (down) {
                     case GLOWFISH -> Pal.VIOLET_4;
-                    case PRISM -> Pal.prism(feel.time + x * .02);
+                    case PRISM -> Pal.prism(feel.time + x * SWARM_PRISM_PHASE_PER_PX);
                     case SPITTER -> Pal.GREEN_4;
                     case LANCER -> Pal.TEAL_5;
                     case CRAB -> Pal.STEEL_5;
@@ -107,30 +204,36 @@ final class KillFeedback {
                 Effects.Kind.DEBRIS,
                 x,
                 y,
-                budget.swarmDowns() <= 12 ? 6 : 3,
+                budget.swarmDowns() <= SWARM_DENSE_DEBRIS_LIMIT_COUNT ? 6 : 3,
                 120,
                 -Math.PI / 2,
                 2.6,
                 color);
-        if (budget.swarmDowns() <= 6) fx.explosion(x, y, 5, false);
-        if (budget.swarmDowns() <= 3) camera.shake(.04 * shake);
+        if (budget.swarmDowns() <= SWARM_EXPLOSION_LIMIT_COUNT)
+            fx.explosion(x, y, SWARM_EXPLOSION_RADIUS_PX, false);
+        if (budget.swarmDowns() <= SWARM_SHAKE_LIMIT_COUNT)
+            camera.shake(SWARM_DOWN_SHAKE_TRAUMA * shake);
     }
 
     private void bossDown(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
         var r = context.random();
-        for (int i = 0; i < 6; i++)
-            fx.explosion(x + r.nextInt(50) - 25, y + r.nextInt(40) - 20, 14 + r.nextInt(16), false);
+        for (int i = 0; i < BOSS_EXPLOSION_COUNT; i++)
+            fx.explosion(
+                    x + r.nextInt(BOSS_EXPLOSION_RANGE_X_PX) - BOSS_EXPLOSION_HALF_RANGE_X_PX,
+                    y + r.nextInt(BOSS_EXPLOSION_RANGE_Y_PX) - BOSS_EXPLOSION_HALF_RANGE_Y_PX,
+                    BOSS_EXPLOSION_MIN_RADIUS_PX + r.nextInt(BOSS_EXPLOSION_RADIUS_RANGE_PX),
+                    false);
         if ((int) e.amount() == EnemyKind.EMPRESS.ordinal())
-            for (int i = 0; i < 12; i++)
-                fx.ring(x, y, 3, 40 + i * 18, .6 + i * .08, Pal.prism(i / 12.0));
+            for (int i = 0; i < EMPRESS_RING_COUNT; i++)
+                fx.ring(x, y, 3, 40 + i * 18, .6 + i * .08, Pal.prism(i / EMPRESS_RING_COUNT_D));
         fx.burst(Effects.Kind.DEBRIS, x, y, 40, 220, -Math.PI / 2, 3, Pal.STEEL_4);
-        camera.shake(1.0 * context.shake());
-        feel.slowMotion = 1.4;
-        feel.flash = .8;
+        camera.shake(BOSS_DOWN_SHAKE_TRAUMA * context.shake());
+        feel.slowMotion = BOSS_DOWN_SLOW_MOTION_SECONDS;
+        feel.flash = BOSS_DOWN_FLASH_SHARE;
         feel.flashColor = Pal.WHITE;
-        hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, 3);
+        hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, BOSS_DOWN_BANNER_SECONDS);
     }
 
     private static EnemyKind kind(double ordinal) {
