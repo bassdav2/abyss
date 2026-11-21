@@ -26,6 +26,12 @@ public record Career(
     /** Leere Laufbahn. */
     public static final Career NEW = new Career(0, Map.of(), Map.of(), Set.of());
 
+    /** Kleinster Faktor auf erlittenen Schaden, den Knoten der Panzerung erreichen können. */
+    private static final double MIN_DAMAGE_TAKEN_FACTOR = .3;
+
+    /** Kleinster Faktor auf Abklingzeiten, den Knoten der Abklingzeit erreichen können. */
+    private static final double MIN_COOLDOWN_FACTOR = .3;
+
     /** Prüft und kopiert die Werte; unbekannte Knoten werden verworfen. */
     public Career {
         if (xp < 0) throw new IllegalArgumentException("Ungültige Talentdaten");
@@ -233,10 +239,10 @@ public record Career(
                 sum(Perk.CRIT, diver),
                 (int) sum(Perk.CHOICE, diver),
                 sum(Perk.HEALTH, diver),
-                Math.max(.3, 1 - sum(Perk.ARMOR, diver)),
+                Math.max(MIN_DAMAGE_TAKEN_FACTOR, 1 - sum(Perk.ARMOR, diver)),
                 1 + sum(Perk.MOVE, diver),
                 sum(Perk.ENERGY, diver),
-                Math.max(.3, 1 - sum(Perk.COOLDOWN, diver)),
+                Math.max(MIN_COOLDOWN_FACTOR, 1 - sum(Perk.COOLDOWN, diver)),
                 1 + sum(Perk.ABILITY, diver),
                 sum(Perk.CRIT_DAMAGE, diver),
                 sum(Perk.BURN, diver),
