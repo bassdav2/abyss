@@ -7,17 +7,17 @@ package ch.zhaw.abyss.domain;
 public final class Hazard {
     /** Gefahrenarten. */
     public enum Kind {
-        STEAM(6, 150, Rhythm.PULSING),
-        ELECTRIC(6, 34, Rhythm.PULSING),
-        FIRE(4, 60, Rhythm.LINGERING),
-        ACID(4, 34, Rhythm.LINGERING),
-        BARRAGE(16, GameRun.FLOOR, Rhythm.IMPACT);
+        STEAM(6, 150, HazardRhythm.PULSING),
+        ELECTRIC(6, 34, HazardRhythm.PULSING),
+        FIRE(4, 60, HazardRhythm.LINGERING),
+        ACID(4, 34, HazardRhythm.LINGERING),
+        BARRAGE(16, GameRun.FLOOR, HazardRhythm.IMPACT);
 
         private final double damage;
         private final double height;
-        private final Rhythm rhythm;
+        private final HazardRhythm rhythm;
 
-        Kind(double damage, double height, Rhythm rhythm) {
+        Kind(double damage, double height, HazardRhythm rhythm) {
             this.damage = damage;
             this.height = height;
             this.rhythm = rhythm;
@@ -40,92 +40,10 @@ public final class Hazard {
         /**
          * @return Warn- und Wirkfenster der Art
          */
-        Rhythm rhythm() {
+        HazardRhythm rhythm() {
             return rhythm;
         }
     }
-
-    /**
-     * Warn- und Wirkfenster einer Gefahrenart: pulsierend, liegend oder Einschlag.
-     *
-     * <p>Muster: Strategie (Enum mit Verhalten, drei Konstanten mit je eigenem Rumpf), Kontext
-     * {@link Hazard}. Zustandslos.
-     */
-    abstract static class Rhythm {
-        /** Dampf und Strom: pulsieren dauerhaft im festen Takt, erst ab Startzeit 0. */
-        static final Rhythm PULSING =
-                new Rhythm() {
-                    @Override
-                    boolean warning(Hazard h) {
-                        return h.time >= 0
-                                && h.time % PULSE_PERIOD_SECONDS < PULSE_WARNING_UNTIL_SECONDS;
-                    }
-
-                    @Override
-                    boolean active(Hazard h) {
-                        return h.time >= 0
-                                && h.time % PULSE_PERIOD_SECONDS >= PULSE_WARNING_UNTIL_SECONDS
-                                && h.time % PULSE_PERIOD_SECONDS < PULSE_ACTIVE_UNTIL_SECONDS;
-                    }
-
-                    @Override
-                    double phase(Hazard h) {
-                        return Math.max(0, h.time % PULSE_PERIOD_SECONDS);
-                    }
-                };
-
-        /** Feuer und Säure: wirken, solange sie leben, und warnen nie. */
-        static final Rhythm LINGERING =
-                new Rhythm() {
-                    @Override
-                    boolean warning(Hazard h) {
-                        return false;
-                    }
-
-                    @Override
-                    boolean active(Hazard h) {
-                        return h.life > 0;
-                    }
-                };
-
-        /** Sperrfeuer: warnt bis zur Startzeit 0 und wirkt danach kurz. */
-        static final Rhythm IMPACT =
-                new Rhythm() {
-                    @Override
-                    boolean warning(Hazard h) {
-                        return h.time < 0;
-                    }
-
-                    @Override
-                    boolean active(Hazard h) {
-                        return h.time >= 0 && h.time < IMPACT_ACTIVE_SECONDS;
-                    }
-                };
-
-        private Rhythm() {}
-
-        abstract boolean warning(Hazard h);
-
-        abstract boolean active(Hazard h);
-
-        double phase(Hazard h) {
-            return h.time;
-        }
-    }
-
-    /** Taktlänge pulsierender Gefahren in Sekunden. */
-    private static final double PULSE_PERIOD_SECONDS = 6.5;
-
-    /**
-     * Ende der Warnung im Takt einer pulsierenden Gefahr in Sekunden, zugleich Beginn der Wirkung.
-     */
-    private static final double PULSE_WARNING_UNTIL_SECONDS = 1.15;
-
-    /** Ende der Wirkung im Takt einer pulsierenden Gefahr in Sekunden. */
-    private static final double PULSE_ACTIVE_UNTIL_SECONDS = 2.6;
-
-    /** Wirkdauer eines Einschlags ab Startzeit 0 in Sekunden. */
-    private static final double IMPACT_ACTIVE_SECONDS = .3;
 
     /** Breite einer dauerhaften Gefahr in Welteinheiten. */
     private static final int PERIODIC_WIDTH = 120;
@@ -254,6 +172,13 @@ public final class Hazard {
      */
     public double phase() {
         return kind.rhythm().phase(this);
+    }
+
+    /**
+     * @return verstrichene Zeit seit dem Start in Sekunden, negativ während der Verzögerung
+     */
+    double time() {
+        return time;
     }
 
     /**
