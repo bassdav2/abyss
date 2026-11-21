@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Speerfisch: zielt mit einer sichtbaren Linie und schiesst geradlinig durch den Raum.
+ * Verhalten des Speerfischs, eines fliegenden Schwarmgegners: lauert weit seitlich der Figur, zielt
+ * mit einer sichtbaren Linie und schiesst dann geradlinig durch den Raum.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -64,6 +65,11 @@ final class LancerBrain extends Brain {
     /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
     private static final double COOLDOWN_STAGGER_SECONDS = .3;
 
+    /**
+     * Fliegt seinen Lauerplatz an: auf der Seite der Figur, auf der der Fisch gerade ist, weit
+     * entfernt und nie tiefer als knapp über dem Boden. Die Kennung staffelt Seitenabstand und
+     * Höhenbahn. Danach blickt der Fisch zur Figur.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         double side = enemy.x < run.player.x ? -1 : 1;
@@ -82,17 +88,23 @@ final class LancerBrain extends Brain {
         Steering.face(enemy, run);
     }
 
+    /** Holt aus, sobald die Mitte der Figur in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                 < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /**
+     * Ziellinie von der Mitte des Fischs in Richtung des Ziels, das beim Ausholen gemerkt wurde,
+     * mit fester Länge.
+     */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         double angle = Math.atan2(enemy.targetY - enemy.centerY(), enemy.targetX - enemy.x);
@@ -104,11 +116,16 @@ final class LancerBrain extends Brain {
                 enemy.centerY() + Math.sin(angle) * TELEGRAPH_LENGTH);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Setzt zu Beginn des Angriffs das Tempo geradlinig auf das gemerkte Ziel und dreht den Blick
+     * in die Stossrichtung; danach lenkt der Fisch nicht mehr.
+     */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         double angle = Math.atan2(enemy.targetY - enemy.centerY(), enemy.targetX - enemy.x);
@@ -117,22 +134,29 @@ final class LancerBrain extends Brain {
         enemy.facing = enemy.vx >= 0 ? 1 : -1;
     }
 
+    /** Prüft jeden Schritt den einmaligen Schaden bei Berührung. */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         Strikes.contact(enemy, run, CONTACT_DAMAGE);
     }
 
+    /** Bremst den Fisch am Ende eines nicht unterbrochenen Stosses stark ab. */
     @Override
     void strikeEnd(Enemy enemy, GameRun run) {
         enemy.vx *= BRAKE_SHARE;
         enemy.vy *= BRAKE_SHARE;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /**
+     * Abklingzeit bis zum nächsten Ausholen in Sekunden; die Kennung staffelt sie, damit ein
+     * Schwarm nicht im Gleichtakt stösst.
+     */
     @Override
     double cooldown(Enemy enemy) {
         return BASE_COOLDOWN_SECONDS
