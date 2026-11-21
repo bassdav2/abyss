@@ -95,10 +95,23 @@ final class LoadoutSelectors {
 
     private final LoadoutDraft draft;
 
+    /**
+     * Erzeugt die Wahlschalter der Vorbereitung.
+     *
+     * @param draft Entwurf der Vorbereitung, in den die Wahl geschrieben wird
+     */
     LoadoutSelectors(LoadoutDraft draft) {
         this.draft = draft;
     }
 
+    /**
+     * Zeichnet die Wahlschalter für Waffe, Fähigkeit und Schwierigkeit und schreibt eine geänderte
+     * Wahl in den Entwurf. Zur Wahl stehen die freigeschalteten Waffen und Fähigkeiten sowie die
+     * der gewählten Klasse.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param profile Profil mit Freischaltungen und höchster Schwierigkeit
+     */
     void draw(Gui g, Profile profile) {
         var weapons = ownedWeapons(profile);
         var modules = ownedModules(profile);
