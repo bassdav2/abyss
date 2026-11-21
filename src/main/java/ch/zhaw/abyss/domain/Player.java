@@ -6,11 +6,18 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Die gesteuerte Figur mit Ausrüstung, Ressourcen und Kampfzeitgebern. Abgeleitete Werte liegen in
- * {@link StatSheet} und werden bei jeder Ausrüstungsänderung neu berechnet.
+ * Die gesteuerte Figur mit Build, Ressourcen und Kampfzeitgebern. Abgeleitete Werte liegen in
+ * {@link StatSheet} und werden bei jeder Änderung des Builds neu berechnet.
+ *
+ * <p>Nicht zuständig für Bewegung ({@link PlayerMotor}), Angriff ({@link Arsenal}) und Schaden
+ * ({@link Combat}); diese Mitarbeiter lesen und schreiben die paketsichtbaren Felder direkt. Die
+ * Felder bleiben deshalb hier; frei verschiebbar war nur das Sprung- und Ausweichgedächtnis ({@link
+ * MoveState}).
+ *
+ * <p>Muster: Information Expert, Mitspieler {@link MoveState}, {@link StatSheet}.
  */
 public final class Player extends Actor {
-    /** Standardhöhe der Trefferzone. */
+    /** Standardhöhe der Trefferzone in Welteinheiten. */
     public static final double HEIGHT = 112;
 
     /** Kennung der Figur im Raum; Gegner und Geschosse zählen je Raum ab 10. */
@@ -25,10 +32,10 @@ public final class Player extends Actor {
     /** Breite der Trefferzone in Welteinheiten. */
     private static final int HIT_WIDTH = 48;
 
-    /** Platzhalter für die Integrität, bis {@link #recompute()} das Maximum setzt. */
+    /** Platzhalter für das Leben, bis {@link #recompute()} das Maximum setzt. */
     private static final int PLACEHOLDER_HEALTH = 100;
 
-    /** Zusätzliche Grundintegrität im Entdeckermodus. */
+    /** Zusätzliches Grundleben im Entdeckermodus. */
     private static final int EXPLORER_BONUS_HEALTH = 50;
 
     /** Medkits zum Start für die Klasse Mechaniker. */
@@ -37,16 +44,16 @@ public final class Player extends Actor {
     /** Medkits zum Start für alle übrigen Klassen. */
     private static final int START_REPAIR_KITS = 1;
 
-    /** Sofortheilung beim Einbau einer Stufe Medizinmodul, in Integrität. */
+    /** Sofortheilung in Leben beim Einbau einer Stufe Notfallreserve ({@link Item#MEDICAL}). */
     private static final int MEDICAL_HEAL = 30;
 
-    /** Sofortenergie beim Einbau einer Stufe Kondensator. */
+    /** Sofortenergie beim Einbau einer Stufe Kondensator ({@link Item#CAPACITOR}). */
     private static final int CAPACITOR_ENERGY = 20;
 
     /** Obergrenze des Schrotts im Tauchgang; wertgleich in {@link GameRun} und {@link Rewards}. */
     private static final int MAX_SALVAGE = 9999;
 
-    /** Zusätzliche Höchststufen je Grenzbrecher für Standard- und Seltenmodule. */
+    /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
     private static final int STACKS_PER_LIMIT_BREAK = 2;
 
     /** Schadensfaktor im Entdeckermodus; wertgleich mit {@link DamageFactors}. */
@@ -57,68 +64,199 @@ public final class Player extends Actor {
      */
     private static final int NO_HIT_YET_SECONDS = 99;
 
+    /** Klasse der Figur; fest für den Tauchgang. */
     final DiverClass diver;
+
+    /** Gewählte Fähigkeit; fest für den Tauchgang. */
     final ActiveModule module;
+
+    /** {@code true} im Entdeckermodus mit mehr Leben und mehr Schaden. */
     final boolean explorer;
+
+    /** Zusätzliches Grundleben aus Vorbereitung und Entdeckermodus. */
     final double bonusHealth;
+
+    /** Dauerhafte Boni aus den Talenten. */
     final MetaBonus meta;
+
+    /**
+     * Eingebaute Upgrades mit ihrer Stufe, in fester Enum-Reihenfolge. Die Domäne liest dieses
+     * Feld, nie die ungeordnete Kopie aus {@link #items()}.
+     */
     final EnumMap<Item, Integer> items = new EnumMap<>(Item.class);
 
-    /** Überladungsstufe im Tauchgang, gesammelte Überladung und offene Levelaufstiege. */
-    int level, pendingLevelUps;
+    /** Level im Tauchgang, ab 0. */
+    int level;
 
+    /** Noch nicht gewählte Level-Ups. */
+    int pendingLevelUps;
+
+    /** Gesammelte XP zum nächsten Level. */
     double xp;
 
-    /** Blutrausch: Abschüsse in Folge und verbleibende Dauer. */
+    /** Blutrausch ({@link Item#BLOODRUSH}): Abschüsse in Folge, ab 0. */
     int frenzy;
 
+    /** Blutrausch: Sekunden bis zum Abbau einer Stufe; läuft nur im laufenden Kampf ab. */
     double frenzyTime;
 
-    /** Taktgeber für Teslafeld und Druckwellenkern. */
+    /** Teslafeld: Sekunden bis zum nächsten Blitz. */
     double teslaTime;
 
     /**
-     * Taktgeber der Entfesselungen: Raketenschwarm, Nullpunkt, Klingensturm, Todesblick, Bollwerk.
+     * Takte der Evolutionen Raketenschwarm, Nullpunkt und Klingensturm in Sekunden bis zum nächsten
+     * Auslösen; dazu die Sperren von Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor}
+     * bis 0 ablaufen lässt.
      */
     double missileTime, frostTime, stormTime, deathEyeTime, bastionTime;
 
+    /** Druckwellenkern: Abschüsse seit der letzten Druckwelle. */
     int novaKills;
 
-    /** Klingenwelle dieses Schlags bereits ausgelöst. */
+    /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
 
-    /** Letzter Treffer der Kreiselmesser je Gegner (Tauchzeit). */
+    /** Letzter Treffer der Kreiselmesser je Gegnerkennung, als Tauchzeit in Sekunden. */
     final Map<Long, Double> orbitHits = new java.util.HashMap<>();
 
+    /** Aktuelle Waffe; eine Waffe aus der Beute ersetzt sie mitten im Tauchgang. */
     Weapon weapon;
+
+    /** Waffenstufe aus der Werkstatt, ab 0. */
     int weaponLevel;
+
+    /** Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. */
     StatSheet stats;
 
-    double energy, shield;
-    int salvage, repairKits, cores;
+    /** Energie für die Fähigkeit, 0 bis {@code stats.maxEnergy()}. */
+    double energy;
+
+    /** Energieschild aus Schildzellen, 0 bis {@code stats.maxShield()}. */
+    double shield;
+
+    /** Schrott des Tauchgangs, 0 bis {@value #MAX_SALVAGE}. */
+    int salvage;
+
+    /** Mitgeführte Medkits, 0 bis {@code stats.maxRepairKits()}. */
+    int repairKits;
+
+    /** In diesem Tauchgang gesammelte Kerne. */
+    int cores;
+
+    /** {@code true}, sobald die Notfallkapsel ausgelöst hat. */
     boolean reviveUsed;
-    int barrierCharges, killsTowardRush, rushStacks;
+
+    /** Verbleibende Ladungen des Barrierenfelds im Raum. */
+    int barrierCharges;
+
+    /** Tiefenrausch: Abschüsse zur nächsten Stufe. */
+    int killsTowardRush;
+
+    /** Tiefenrausch: gesammelte Stufen; Teil des Spielstands. */
+    int rushStacks;
+
+    /** Abzug vom Grundleben durch Opfer am Schrein, in Leben. */
     double healthPenalty;
 
+    /** Laufender Schlag oder {@code null}. */
     Swing swing;
-    double swingTime, comboTimer, lungeVelocity;
-    int comboStep, swingIndex;
-    boolean swingFired, afterburner, chainedThisSwing;
+
+    /** Verstrichene Zeit im laufenden Schlag in Sekunden. */
+    double swingTime;
+
+    /** Sekunden, in denen der nächste Schlag die Kombination fortsetzt. */
+    double comboTimer;
+
+    /** Vorwärtsschub in Welteinheiten je Sekunde; klingt in {@link PlayerMotor} ab. */
+    double lungeVelocity;
+
+    /** Index des nächsten Kombinationsschlags. */
+    int comboStep;
+
+    /** Index des laufenden Schlags in der Kombination; -1 steht für den Luftangriff. */
+    int swingIndex;
+
+    /** {@code true}, sobald der laufende Schlag Fernschuss oder Bodenwellen ausgelöst hat. */
+    boolean swingFired;
+
+    /** Nachbrenner geladen: Der nächste direkte Treffer nach dem Ausweichen wird verstärkt. */
+    boolean afterburner;
+
+    /** {@code true}, sobald der laufende Schlag einen Kettenblitz ausgelöst hat. */
+    boolean chainedThisSwing;
+
+    /** Kennungen der Gegner, die der laufende Schlag schon getroffen hat. */
     final Set<Long> swingHits = new HashSet<>();
+
+    /** Kisten, die der laufende Schlag schon getroffen hat. */
     final Set<SupplyCrate> swingCrates = new HashSet<>();
 
     /** Sprung- und Ausweichgedächtnis; nur {@link PlayerMotor} liest und schreibt es. */
     final MoveState moves = new MoveState();
 
-    double dashTime, dashCooldown, invulnerableTime, abilityCooldown;
-    double shieldTime, overdriveTime, droneTime, droneCooldown, shieldRegenDelay;
-    boolean slamming, jumpCut;
+    /** Restdauer des Ausweichens in Sekunden. */
+    double dashTime;
+
+    /** Abklingzeit des Ausweichens in Sekunden. */
+    double dashCooldown;
+
+    /** Restliche Unverwundbarkeit in Sekunden. */
+    double invulnerableTime;
+
+    /** Abklingzeit der Fähigkeit in Sekunden. */
+    double abilityCooldown;
+
+    /**
+     * Restdauer des Druckschilds (Fähigkeit) in Sekunden; nicht der Energieschild {@link #shield}.
+     */
+    double shieldTime;
+
+    /** Restdauer der Überlastung in Sekunden. */
+    double overdriveTime;
+
+    /** Restliche Einsatzzeit der Begleitdrohne in Sekunden. */
+    double droneTime;
+
+    /** Sekunden bis zum nächsten Schuss der Begleitdrohne. */
+    double droneCooldown;
+
+    /** Sperre der Schildladung nach einem Treffer in Sekunden. */
+    double shieldRegenDelay;
+
+    /** {@code true}, solange ein Stampfer fällt. */
+    boolean slamming;
+
+    /** Ohne Leser und Schreiber; bleibt, bis ein eigener Aufräumschritt es entfernt. */
+    boolean jumpCut;
+
+    /** Sekunden seit dem letzten Treffer an der Figur; wird geschrieben, aber nirgends gelesen. */
     double lastHitTime = NO_HIT_YET_SECONDS;
 
+    /**
+     * Erzeugt eine Figur ohne Talente. Ohne Aufrufer; bleibt, bis ein eigener Aufräumschritt ihn
+     * entfernt.
+     *
+     * @param diver Klasse
+     * @param weapon Startwaffe
+     * @param module Fähigkeit
+     * @param explorer {@code true} im Entdeckermodus
+     * @param bonus zusätzliches Grundleben
+     */
     Player(DiverClass diver, Weapon weapon, ActiveModule module, boolean explorer, double bonus) {
         this(diver, weapon, module, explorer, bonus, MetaBonus.NONE);
     }
 
+    /**
+     * Erzeugt die Figur am Start des Tauchgangs mit vollem Leben, voller Energie, vollem Schild und
+     * den Medkits der Klasse.
+     *
+     * @param diver Klasse
+     * @param weapon Startwaffe
+     * @param module Fähigkeit
+     * @param explorer {@code true} im Entdeckermodus
+     * @param bonus zusätzliches Grundleben aus der Vorbereitung
+     * @param meta dauerhafte Boni aus den Talenten
+     */
     Player(
             DiverClass diver,
             Weapon weapon,
@@ -140,7 +278,10 @@ public final class Player extends Actor {
         repairKits = diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
     }
 
-    /** Berechnet abgeleitete Werte neu und hält Ressourcen in gültigen Grenzen. */
+    /**
+     * Berechnet die abgeleiteten Werte neu und kappt Leben, Energie, Schild und Medkits auf die
+     * neuen Höchstwerte. Ersetzt {@link #stats} durch ein neues Objekt.
+     */
     void recompute() {
         stats =
                 StatSheet.compute(
@@ -153,10 +294,11 @@ public final class Player extends Actor {
     }
 
     /**
-     * Installiert eine weitere Stufe.
+     * Baut eine weitere Stufe eines Upgrades ein. Die Sofortwirkung von Notfallreserve,
+     * Kondensator, Werkzeuggürtel und Schildzelle folgt erst nach {@link #recompute()}.
      *
-     * @param item Modul
-     * @throws IllegalStateException bei bereits maximaler Stufe
+     * @param item Upgrade
+     * @throws IllegalStateException wenn das Upgrade schon auf Höchststufe ist
      */
     void install(Item item) {
         int current = stacks(item);
@@ -171,10 +313,10 @@ public final class Player extends Actor {
     }
 
     /**
-     * Heilt ohne das Maximum zu überschreiten.
+     * Heilt, ohne das maximale Leben zu überschreiten.
      *
-     * @param amount Heilmenge, negative Werte werden ignoriert
-     * @return tatsächlich geheilte Menge
+     * @param amount Heilmenge in Leben; negative Werte zählen als 0
+     * @return tatsächlich geheilte Menge in Leben
      */
     double heal(double amount) {
         double before = health;
@@ -183,14 +325,19 @@ public final class Player extends Actor {
     }
 
     /**
-     * @param amount zusätzliche Energie
+     * Ändert die Energie und hält sie zwischen 0 und dem Höchstwert.
+     *
+     * @param amount Energie; negativ zieht ab
      */
     void addEnergy(double amount) {
         energy = Math.max(0, Math.min(stats.maxEnergy(), energy + amount));
     }
 
     /**
-     * @param amount Schrott; wird mit dem Schrottfaktor verrechnet
+     * Schreibt Schrott gut, verrechnet mit dem Schrottfaktor und gekappt bei {@value #MAX_SALVAGE}.
+     *
+     * @param amount Schrott vor dem Schrottfaktor
+     * @return gutgeschriebener Schrott vor der Kappung
      */
     int addSalvage(double amount) {
         int gained = (int) Math.round(amount * stats.scrapGain());
@@ -199,130 +346,164 @@ public final class Player extends Actor {
     }
 
     /**
-     * @return Überladungsstufe im Tauchgang
+     * Liefert das Level im Tauchgang.
+     *
+     * @return Level, ab 0
      */
     public int level() {
         return level;
     }
 
     /**
-     * @return gesammelte Überladung zur nächsten Stufe
+     * Liefert die gesammelten XP zum nächsten Level.
+     *
+     * @return XP
      */
     public double xp() {
         return xp;
     }
 
     /**
-     * @return Blutrausch-Zähler
+     * Liefert den Zähler des Blutrauschs.
+     *
+     * @return Abschüsse in Folge, ab 0
      */
     public int frenzy() {
         return frenzy;
     }
 
     /**
-     * @return Klasse der Figur
+     * Liefert die Klasse der Figur.
+     *
+     * @return Klasse
      */
     public DiverClass diver() {
         return diver;
     }
 
     /**
-     * @return aktuelle Waffe
+     * Liefert die aktuelle Waffe.
+     *
+     * @return Waffe
      */
     public Weapon weapon() {
         return weapon;
     }
 
     /**
-     * @return Werkstattstufe der Waffe
+     * Liefert die Waffenstufe aus der Werkstatt.
+     *
+     * @return Waffenstufe, ab 0
      */
     public int weaponLevel() {
         return weaponLevel;
     }
 
     /**
-     * @return aktives Modul
+     * Liefert die Fähigkeit der Figur.
+     *
+     * @return Fähigkeit
      */
     public ActiveModule module() {
         return module;
     }
 
     /**
-     * @return {@code true} im zugänglicheren Entdeckermodus
+     * Sagt, ob der Tauchgang im Entdeckermodus läuft.
+     *
+     * @return {@code true} im Entdeckermodus
      */
     public boolean explorer() {
         return explorer;
     }
 
     /**
-     * @return abgeleitete Kampfwerte
+     * Liefert die abgeleiteten Kampfwerte.
+     *
+     * @return aktuelle Kampfwerte
      */
     public StatSheet stats() {
         return stats;
     }
 
     /**
-     * @return aktuelle Energie
+     * Liefert die aktuelle Energie.
+     *
+     * @return Energie, 0 bis {@link #maxEnergy()}
      */
     public double energy() {
         return energy;
     }
 
     /**
-     * @return maximale Energie
+     * Liefert die höchste Energie aus den Kampfwerten.
+     *
+     * @return höchste Energie
      */
     public double maxEnergy() {
         return stats.maxEnergy();
     }
 
     /**
-     * @return aktueller Energieschild
+     * Liefert den aktuellen Energieschild.
+     *
+     * @return Schild, 0 bis zum Höchstwert
      */
     public double shield() {
         return shield;
     }
 
     /**
-     * @return Schrott des Runs
+     * Liefert den Schrott des Tauchgangs.
+     *
+     * @return Schrott, 0 bis zur Schrottgrenze 9999
      */
     public int salvage() {
         return salvage;
     }
 
     /**
-     * @return mitgeführte Reparatursets
+     * Liefert die mitgeführten Medkits.
+     *
+     * @return Anzahl Medkits
      */
     public int repairKits() {
         return repairKits;
     }
 
     /**
-     * @return in diesem Run gesammelte Datenkerne
+     * Liefert die in diesem Tauchgang gesammelten Kerne.
+     *
+     * @return Anzahl Kerne
      */
     public int cores() {
         return cores;
     }
 
     /**
-     * @return {@code true}, wenn die Notfallkapsel bereits ausgelöst hat
+     * Sagt, ob die Notfallkapsel bereits ausgelöst hat.
+     *
+     * @return {@code true} nach dem Auslösen
      */
     public boolean reviveUsed() {
         return reviveUsed;
     }
 
     /**
-     * @param item Modul
-     * @return installierte Stufe, 0 wenn nicht vorhanden
+     * Liefert die eingebaute Stufe eines Upgrades.
+     *
+     * @param item Upgrade
+     * @return Stufe, 0 wenn nicht eingebaut
      */
     public int stacks(Item item) {
         return items.getOrDefault(item, 0);
     }
 
     /**
-     * Höchststufe eines Moduls in diesem Tauchgang; Grenzbrecher heben sie für Standard- und
-     * Seltenmodule.
+     * Liefert die Höchststufe eines Upgrades in diesem Tauchgang; Grenzbrecher heben sie für die
+     * Seltenheiten Standard und Selten.
      *
-     * @param item Modul
+     * @param item Upgrade
      * @return erlaubte Höchststufe
      */
     public int maxStacks(Item item) {
@@ -330,8 +511,11 @@ public final class Player extends Actor {
     }
 
     /**
-     * @param item Modul
-     * @param breaks installierte Grenzbrecher
+     * Liefert die Höchststufe eines Upgrades bei einer gegebenen Zahl Grenzbrecher; {@link GameRun}
+     * prüft damit gespeicherte Stände.
+     *
+     * @param item Upgrade
+     * @param breaks eingebaute Grenzbrecher
      * @return erlaubte Höchststufe
      */
     static int maxStacks(Item item, int breaks) {
@@ -340,105 +524,137 @@ public final class Player extends Actor {
     }
 
     /**
-     * @return Kopie aller installierten Module
+     * Liefert eine unveränderliche Kopie der eingebauten Upgrades. Ihre Reihenfolge ist nicht
+     * festgelegt; die Domäne liest stattdessen das Feld {@link #items}.
+     *
+     * @return Upgrades mit ihrer Stufe
      */
     public Map<Item, Integer> items() {
         return Map.copyOf(items);
     }
 
     /**
-     * @return laufender Angriff oder {@code null}
+     * Liefert den laufenden Schlag.
+     *
+     * @return laufender Schlag oder {@code null}
      */
     public Swing swing() {
         return swing;
     }
 
     /**
-     * @return verstrichene Zeit im laufenden Angriff
+     * Liefert die verstrichene Zeit im laufenden Schlag.
+     *
+     * @return Zeit in Sekunden
      */
     public double swingTime() {
         return swingTime;
     }
 
     /**
-     * @return Index des nächsten Kombinationsschlags
+     * Liefert den Index des nächsten Kombinationsschlags.
+     *
+     * @return Index ab 0
      */
     public int comboStep() {
         return comboStep;
     }
 
     /**
-     * @return verbleibende Ausweichzeit
+     * Liefert die Restdauer des Ausweichens.
+     *
+     * @return Restdauer in Sekunden
      */
     public double dashTime() {
         return dashTime;
     }
 
     /**
-     * @return Abklingzeit des Ausweichens
+     * Liefert die Abklingzeit des Ausweichens.
+     *
+     * @return Abklingzeit in Sekunden
      */
     public double dashCooldown() {
         return dashCooldown;
     }
 
     /**
-     * @return Unverwundbarkeit nach Treffer oder Ausweichen
+     * Liefert die restliche Unverwundbarkeit nach Treffer oder Ausweichen.
+     *
+     * @return Restdauer in Sekunden
      */
     public double invulnerableTime() {
         return invulnerableTime;
     }
 
     /**
-     * @return Abklingzeit des aktiven Moduls
+     * Liefert die restliche Abklingzeit der Fähigkeit.
+     *
+     * @return Abklingzeit in Sekunden
      */
     public double abilityCooldown() {
         return abilityCooldown;
     }
 
     /**
-     * @return aktuelle volle Abklingzeit des Moduls nach Modulen
+     * Liefert die volle Abklingzeit der Fähigkeit nach den Upgrades.
+     *
+     * @return volle Abklingzeit in Sekunden
      */
     public double abilityCooldownTotal() {
         return module.cooldown() * stats.cooldown() * stats.moduleCooldown();
     }
 
     /**
-     * @return verbleibender Druckschild
+     * Liefert die Restdauer des Druckschilds.
+     *
+     * @return Restdauer in Sekunden
      */
     public double shieldTime() {
         return shieldTime;
     }
 
     /**
-     * @return verbleibende Überlastung
+     * Liefert die Restdauer der Überlastung.
+     *
+     * @return Restdauer in Sekunden
      */
     public double overdriveTime() {
         return overdriveTime;
     }
 
     /**
-     * @return verbleibende Einsatzzeit der Begleitdrohne
+     * Liefert die restliche Einsatzzeit der Begleitdrohne.
+     *
+     * @return Restdauer in Sekunden
      */
     public double droneTime() {
         return droneTime;
     }
 
     /**
-     * @return {@code true} während eines Bodenstampfers
+     * Sagt, ob gerade ein Stampfer fällt.
+     *
+     * @return {@code true} während des Stampfers
      */
     public boolean slamming() {
         return slamming;
     }
 
     /**
-     * @return Stufen des Tiefenrauschs
+     * Liefert die Stufen des Tiefenrauschs.
+     *
+     * @return Stufen, ab 0
      */
     public int rushStacks() {
         return rushStacks;
     }
 
     /**
-     * @return aktueller Angriffsschaden des nächsten Schlags ohne Kritik
+     * Liefert den Schaden des nächsten Kombinationsschlags ohne Kritik, mit Schadenswert und
+     * Entdeckerfaktor.
+     *
+     * @return Schaden
      */
     public double attackDamage() {
         var next = weapon.combo().get(comboStep % weapon.combo().size());
@@ -446,14 +662,18 @@ public final class Player extends Actor {
     }
 
     /**
-     * @return aktuelle Grundreichweite
+     * Liefert die Reichweite des ersten Kombinationsschlags mit dem Reichweitenwert.
+     *
+     * @return Reichweite in Welteinheiten
      */
     public double attackReach() {
         return weapon.combo().getFirst().reach() * stats.reach();
     }
 
     /**
-     * @return {@code true}, solange ein Bodenstampfer oder Angriff läuft
+     * Sagt, ob ein Schlag läuft.
+     *
+     * @return {@code true}, solange ein Schlag läuft
      */
     public boolean attacking() {
         return swing != null;
