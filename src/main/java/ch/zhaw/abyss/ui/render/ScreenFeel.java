@@ -5,22 +5,39 @@ import ch.zhaw.abyss.ui.art.Pal;
 /**
  * Kurzlebige Bildwirkung nach Ereignissen: Bildblitz, chromatische Aberration, Trefferpause und
  * Zeitlupe. Reine Präsentation.
+ *
+ * <p>Muster: Information Expert (hält die Stärken der Wirkungen und lässt sie selbst abklingen),
+ * Mitspieler {@link EventEffects} und {@link WorldRenderer}.
  */
 final class ScreenFeel {
     /** Abklingen der Stärke des Bildblitzes je Sekunde. */
     private static final double FLASH_DECAY_PER_SECOND = 2.2;
 
-    double flash, aberration, hitStop, slowMotion, dashGhost;
+    /** Stärke des Bildblitzes, 0 bis 1; sichtbar gedeckelt bei 0,6, klingt je Sekunde ab. */
+    double flash;
 
-    /** Laufende Zeit für schillernde Farben. */
+    /** Restdauer der chromatischen Aberration in Sekunden, 0 heisst aus. */
+    double aberration;
+
+    /** Angeforderte Trefferpause in Sekunden, 0 heisst keine; das Fenster verbraucht sie. */
+    double hitStop;
+
+    /** Restdauer der Zeitlupe in Sekunden, 0 heisst aus. */
+    double slowMotion;
+
+    /** Zeit bis zum nächsten Nachbild des Spurts in Sekunden; 0 oder weniger heisst fällig. */
+    double dashGhost;
+
+    /** Laufende Zeit für schillernde Farben in Sekunden, ab 0 wachsend. */
     double time;
 
+    /** Farbe des Bildblitzes als ARGB. */
     int flashColor = Pal.WHITE;
 
     /**
      * Lässt die Wirkungen abklingen; die Trefferpause wird vom Fenster verbraucht.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      */
     void update(double dt) {
         time += dt;
