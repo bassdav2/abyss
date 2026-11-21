@@ -17,6 +17,39 @@ import java.util.Random;
  * <p>Muster: Erbauer (als Methodenobjekt je Raumbild), Produkt {@link RoomArt}.
  */
 final class RoomArtBuilder {
+    /** Faktor des Routen-Seeds im Seed des Malstroms; Wert nie ändern. */
+    private static final long ROUTE_SEED_SALT = 1_000_003L;
+
+    /** Faktor der Raumtiefe im Seed des Malstroms; Wert nie ändern. */
+    private static final long DEPTH_SALT = 97L;
+
+    /** Faktor des Routenzweigs im Seed des Malstroms; Wert nie ändern. */
+    private static final long BRANCH_SALT = 13L;
+
+    /** Kleinster Rippenabstand in Pixeln. */
+    private static final int RIB_SPACING_PX = 88;
+
+    /** Anzahl der möglichen Rippenabstände. */
+    private static final int RIB_SPACING_VARIANTS = 3;
+
+    /** Abstand zwischen zwei möglichen Rippenabständen in Pixeln. */
+    private static final int RIB_SPACING_STEP_PX = 8;
+
+    /** Kleinste Lage der ersten Rippe in Pixeln. */
+    private static final int FIRST_RIB_PX = 40;
+
+    /** Spielraum für die Lage der ersten Rippe in Pixeln. */
+    private static final int FIRST_RIB_RANGE_PX = 30;
+
+    /** Abstand, den die letzte Rippe zum rechten Rand hält, in Pixeln. */
+    private static final int LAST_RIB_MARGIN_PX = 40;
+
+    /** Spielraum der Abweichung eines Rippenabstands in Pixeln. */
+    private static final int RIB_JITTER_RANGE_PX = 12;
+
+    /** Verschiebung der Abweichung, damit sie um null schwankt, in Pixeln. */
+    private static final int RIB_JITTER_OFFSET_PX = 6;
+
     private final RoomPlan plan;
     private final RoomArt art;
     private final RoomCanvas canvas;
@@ -33,7 +66,11 @@ final class RoomArtBuilder {
         width = (int) Math.round(plan.layout().width() * PX);
         var scheme = RoomScheme.forPlan(plan);
         art = new RoomArt(width, scheme);
-        random = new Random(seed * 1_000_003L + plan.depth() * 97L + plan.branch() * 13L);
+        random =
+                new Random(
+                        seed * ROUTE_SEED_SALT
+                                + plan.depth() * DEPTH_SALT
+                                + plan.branch() * BRANCH_SALT);
         pixels = art.pixels();
         canvas = new RoomCanvas(new Painter(width, HEIGHT), random, scheme, art);
         hull = new HullPainter(canvas);
@@ -57,9 +94,11 @@ final class RoomArtBuilder {
                         || theme == RoomTheme.HATCHERY
                         || theme == RoomTheme.GARDEN;
         hull.wall(p, r);
-        int ribSpacing = 88 + r.nextInt(3) * 8;
+        int ribSpacing = RIB_SPACING_PX + r.nextInt(RIB_SPACING_VARIANTS) * RIB_SPACING_STEP_PX;
         var ribs = new ArrayList<Integer>();
-        for (int x = 40 + r.nextInt(30); x < width - 40; x += ribSpacing + r.nextInt(12) - 6)
+        for (int x = FIRST_RIB_PX + r.nextInt(FIRST_RIB_RANGE_PX);
+                x < width - LAST_RIB_MARGIN_PX;
+                x += ribSpacing + r.nextInt(RIB_JITTER_RANGE_PX) - RIB_JITTER_OFFSET_PX)
             ribs.add(x);
         hull.windowsBetween(p, r, ribs, bigWindows, theme);
         for (int x : ribs) hull.rib(p, x, r);
