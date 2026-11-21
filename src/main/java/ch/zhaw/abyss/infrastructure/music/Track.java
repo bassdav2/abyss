@@ -13,14 +13,34 @@ final class Track {
      */
     private static final int CENTER_POWER_FACTOR = 2;
 
+    /** Stimme der Partitur mit Instrument und Mischwerten. */
     final Part part;
+
+    /** Noten nach Swing und Schlag sortiert. */
     final Note[] notes;
+
+    /** Stimmen, die die Noten spielen; Synthesizer oder Schlagzeug. */
     final TrackVoices voices;
+
+    /** Panoramafaktoren links und rechts, in der Mitte je 1. */
     final double panL, panR;
+
+    /** Index der nächsten Note in {@link #notes}; am Schleifenende auf 0. */
     int cursor;
+
+    /** Zähler der Anschläge; reiht Schlagzeugstimmen und gibt Synthesizerstimmen ihr Alter. */
     long counter;
+
+    /** Schichtpegel (0 bis 1), sein Ziel (0 oder 1) und die zuletzt angewandte Verstärkung. */
     double level, target, applied;
 
+    /**
+     * Baut eine Spur; ob Synthesizer oder Schlagzeug, entscheidet allein {@code part.patch}.
+     *
+     * @param part Stimme der Partitur
+     * @param notes sortierte Noten der Stimme
+     * @param seed Rauschsaat der Spur; jede Stimme leitet ihre eigene daraus ab
+     */
     Track(Part part, Note[] notes, long seed) {
         this.part = part;
         this.notes = notes;
