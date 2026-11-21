@@ -38,52 +38,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Schwebende Wachdrohne: hält Abstand und feuert gezielte Energiegeschosse. */
-    static final class Drone extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            face(e, run);
-            double base =
-                    run.player.y < GameRun.FLOOR - 60 ? run.player.y - 110 : GameRun.FLOOR - 112;
-            double y = base + Math.sin(run.elapsed() * 2.4 + e.id) * 14;
-            double d = Math.abs(dx(e, run));
-            double targetX =
-                    d > 470 ? run.player.x - e.facing * 400 : d < 250 ? e.x - e.facing * 200 : e.x;
-            flyTo(e, targetX, y, speed(e));
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 600;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .7;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(
-                    Telegraph.Shape.AIM, e.x, e.y - e.height * .55, e.targetX, e.targetY);
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            shootAt(e, run, 0, 560, 9, e.targetX, e.targetY);
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .45;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.6;
-        }
-    }
-
     /** Schwer gepanzerter Schottwächter mit weitem Überkopfschlag. */
     static final class Sentinel extends Brain {
         @Override
