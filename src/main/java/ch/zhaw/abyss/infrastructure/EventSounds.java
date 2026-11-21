@@ -47,20 +47,23 @@ final class EventSounds {
             case THREAT, ESCALATION -> "warning";
             case EVOLUTION -> "victory";
             case CONDITION -> "ALARM".equals(event.text()) ? "warning" : "down";
-            case MACHINE ->
-                    switch (event.text()) {
-                        case "VENT" -> "jump";
-                        case "LASER" -> "zap";
-                        case "STEAM" -> "explosion";
-                        case "ESCAPE", "FLEE" -> "dash";
-                        case "CAUGHT" -> "core";
-                        case "SEALED" -> "clear";
-                        case "LIST_WARN" -> "warning";
-                        case "LIST" -> "down";
-                        case "EXPOSED", "VENTED" -> "crit";
-                        case "MELTDOWN", "FURY", "INK", "BOARDING" -> "roar";
-                        default -> "pulse";
-                    };
+            case MACHINE -> machineSound(event.text());
+        };
+    }
+
+    private static String machineSound(String text) {
+        return switch (text) {
+            case "VENT" -> "jump";
+            case "LASER" -> "zap";
+            case "STEAM" -> "explosion";
+            case "ESCAPE", "FLEE" -> "dash";
+            case "CAUGHT" -> "core";
+            case "SEALED" -> "clear";
+            case "LIST_WARN" -> "warning";
+            case "LIST" -> "down";
+            case "EXPOSED", "VENTED" -> "crit";
+            case "MELTDOWN", "FURY", "INK", "BOARDING" -> "roar";
+            default -> "pulse";
         };
     }
 }
