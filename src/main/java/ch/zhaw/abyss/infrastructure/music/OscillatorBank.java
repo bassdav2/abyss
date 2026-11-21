@@ -4,6 +4,10 @@ package ch.zhaw.abyss.infrastructure.music;
  * Die Klangquellen einer Synthesizerstimme: verstimmte Unisono-Oszillatoren im Stereofeld, zweiter
  * Oszillator, Suboszillator, Rauschen und FM-Modulator, je Abtastwert ohne Speicherzuteilung.
  *
+ * <p>Alle Rauschzüge laufen über genau eine {@link Noise}: zuerst die Startphasen beim Bau, dann je
+ * Abtastwert die Unisono-Stimmen (bei Rauschwelle), der zweite Oszillator (bei Rauschwelle) und
+ * zuletzt der Rauschanteil.
+ *
  * <p>Muster: Pure Fabrication (aus {@link SynthVoice} gelöst), Mitspieler {@link Noise}.
  */
 final class OscillatorBank {
@@ -34,17 +38,44 @@ final class OscillatorBank {
     /** Phase des Dreieckgipfels als Anteil der Periode. */
     private static final double TRIANGLE_PEAK_PHASE = .5;
 
+    /** Klang der Stimme; wird nach dem Bau nur gelesen. */
     private final Patch p;
+
+    /** Zahl der Unisono-Stimmen, beim Bau aus dem Klang gelesen. */
     private final int voices;
+
+    /** Phase je Unisono-Stimme in Umdrehungen von 0 bis 1. */
     private final double[] phase = new double[Patch.MAX_UNISON];
+
+    /** Frequenzverhältnis je Unisono-Stimme zur Grundfrequenz. */
     private final double[] ratio = new double[Patch.MAX_UNISON];
+
+    /** Pegel je Unisono-Stimme im linken Kanal. */
     private final double[] gainL = new double[Patch.MAX_UNISON];
+
+    /** Pegel je Unisono-Stimme im rechten Kanal. */
     private final double[] gainR = new double[Patch.MAX_UNISON];
+
+    /** Frequenzverhältnis des zweiten Oszillators zur Grundfrequenz. */
     private final double ratio2;
+
+    /** Einzige Rauschquelle der Stimme. */
     private final Noise noise;
+
+    /** Phasen von zweitem Oszillator, Sub und FM-Modulator in Umdrehungen. */
     private double phase2, phaseSub, phaseFm;
+
+    /**
+     * Ergebnis des letzten Abtastwerts: Unisono links und rechts, Mitte aus Zweit, Sub, Rauschen.
+     */
     private double left, right, center;
 
+    /**
+     * Baut die Oszillatoren; zieht je Unisono-Stimme einen Rauschwert für die Startphase.
+     *
+     * @param patch Klang
+     * @param seed Rauschsaat der Stimme
+     */
     OscillatorBank(Patch patch, long seed) {
         p = patch;
         noise = new Noise(seed);
@@ -68,10 +99,19 @@ final class OscillatorBank {
         ratio2 = Math.pow(OCTAVE_RATIO, patch.detune2 / SEMITONES_PER_OCTAVE);
     }
 
+    /** Setzt die Phase des FM-Modulators beim Anschlag auf 0; die übrigen Phasen laufen weiter. */
     void restartModulator() {
         phaseFm = 0;
     }
 
+    /**
+     * Rechnet einen Abtastwert aller Klangquellen und legt ihn in {@link #left()}, {@link #right()}
+     * und {@link #center()} ab. Zieht Rauschwerte bei Rauschwelle und Rauschanteil.
+     *
+     * @param inc Phasenschritt der Grundfrequenz in Umdrehungen je Abtastwert
+     * @param fm Modulationsindex in Umdrehungen, 0 ohne FM
+     * @param pw Pulsbreite als Anteil der Periode
+     */
     void next(double inc, double fm, double pw) {
         double modulation = 0;
         if (fm > 0) {
@@ -110,18 +150,43 @@ final class OscillatorBank {
         this.center = center;
     }
 
+    /**
+     * Liefert die Unisono-Summe links des letzten Abtastwerts.
+     *
+     * @return Pegel links
+     */
     double left() {
         return left;
     }
 
+    /**
+     * Liefert die Unisono-Summe rechts des letzten Abtastwerts.
+     *
+     * @return Pegel rechts
+     */
     double right() {
         return right;
     }
 
+    /**
+     * Liefert die Mitte des letzten Abtastwerts: zweiter Oszillator, Sub und Rauschen.
+     *
+     * @return Pegel der Mitte
+     */
     double center() {
         return center;
     }
 
+    /**
+     * Liefert einen Wert der Wellenform; die Rauschwelle zieht einen Rauschwert.
+     *
+     * @param type Wellenform
+     * @param ph Phase in Umdrehungen von 0 bis 1
+     * @param dt Phasenschritt je Abtastwert für die Sprungkorrektur
+     * @param pw Pulsbreite als Anteil der Periode
+     * @param modulation FM-Versatz der Phase in Umdrehungen (nur Sinus)
+     * @return Wert in ungefähr [-1, 1], 0 ohne Welle
+     */
     private double wave(Patch.Wave type, double ph, double dt, double pw, double modulation) {
         switch (type) {
             case SAW:
