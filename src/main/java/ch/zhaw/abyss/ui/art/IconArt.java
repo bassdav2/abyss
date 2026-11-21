@@ -112,55 +112,14 @@ public final class IconArt {
     private static Sprite paintModule(ActiveModule module) {
         var p = SPEC.canvas();
         switch (module) {
-            case PULSE -> {
-                p.ellipse(8, 8, 6.5, 6.5, Pal.TEAL_2);
-                p.ellipse(8, 8, 5, 5, Pal.INK);
-                p.ellipse(8, 8, 3, 3, Pal.TEAL_3);
-                p.light(8, 8, Pal.TEAL_6);
-            }
-            case ARC -> {
-                IconMotifs.bolt(p, 8, 1, Pal.TEAL_6);
-                IconMotifs.bolt(p, 4, 4, Pal.TEAL_4);
-            }
-            case AEGIS -> {
-                IconMotifs.shield(p, IconMotifs.r(Pal.TEAL_3), Pal.TEAL_5);
-                p.light(8, 7, Pal.WHITE);
-            }
-            case TORPEDO -> {
-                p.rect(2, 6, 10, 4, Pal.STEEL_5);
-                p.rect(2, 6, 10, 1, Pal.STEEL_7);
-                p.ellipse(12, 8, 2.5, 2, Pal.RED_3);
-                p.rect(1, 4, 2, 8, Pal.STEEL_3);
-            }
-            case SONAR -> {
-                for (int rr = 2; rr <= 6; rr += 2)
-                    for (int k = -4; k <= 4; k++) {
-                        double a = k * .18;
-                        p.light(
-                                (int) Math.round(3 + Math.cos(a) * rr * 1.8),
-                                (int) Math.round(8 + Math.sin(a) * rr * 1.8),
-                                rr == 6 ? Pal.TEAL_4 : Pal.TEAL_6);
-                    }
-                p.rect(1, 7, 3, 3, Pal.STEEL_5);
-            }
-            case CRYO -> {
-                p.sphere(8, 9, 5, 5, IconMotifs.r(0xFF4A8ACF));
-                p.rect(7, 2, 2, 3, Pal.STEEL_5);
-                IconMotifs.snowflake(p, 8, 9, Pal.WHITE);
-            }
-            case DRONE -> {
-                p.sphere(8, 9, 4.5, 4, IconMotifs.r(Pal.STEEL_5));
-                p.rect(2, 3, 12, 1, Pal.STEEL_6);
-                p.rect(7, 4, 2, 2, Pal.STEEL_3);
-                p.light(10, 9, Pal.TEAL_5);
-            }
-            case OVERDRIVE -> {
-                p.poly(
-                        new double[] {9, 3, 8, 6, 13, 8},
-                        new double[] {1, 9, 9, 15, 7, 7},
-                        Pal.RUST_5);
-                p.light(8, 8, Pal.RUST_7);
-            }
+            case PULSE -> AbilityIcons.pulse(p);
+            case ARC -> AbilityIcons.arc(p);
+            case AEGIS -> AbilityIcons.aegis(p);
+            case TORPEDO -> AbilityIcons.torpedo(p);
+            case SONAR -> AbilityIcons.sonar(p);
+            case CRYO -> AbilityIcons.cryo(p);
+            case DRONE -> AbilityIcons.drone(p);
+            case OVERDRIVE -> AbilityIcons.overdrive(p);
         }
         return SPEC.finish(p);
     }
