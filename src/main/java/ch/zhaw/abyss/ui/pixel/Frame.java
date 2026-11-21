@@ -3,9 +3,14 @@ package ch.zhaw.abyss.ui.pixel;
 import java.util.Arrays;
 
 /**
- * Software-Framebuffer für die Pixeldarstellung. Alle Zeichenoperationen arbeiten auf ganzzahligen
- * Pixelkoordinaten, beachten ein Clipping-Rechteck und mischen Alpha selbst. Die Klasse kennt
- * JavaFX nicht und ist damit ohne Fenster testbar.
+ * Hält ein Pixelbild als gepackte ARGB-Werte und zeichnet Formen und Sprites hinein. Alle
+ * Zeichenoperationen arbeiten auf ganzzahligen Pixelkoordinaten, beachten ein Clipping-Rechteck und
+ * mischen Alpha selbst. Die Klasse kennt JavaFX nicht und ist damit ohne Fenster testbar.
+ *
+ * <p>Nicht zuständig für Licht ({@link LightMap}) und Nachbearbeitung ({@link PostProcess}); beide
+ * lesen und schreiben {@code pixels} direkt. Die statischen Methoden {@link #blend}, {@link
+ * #addColor}, {@link #mix} und {@link #alpha} sind die gemeinsame Farbarithmetik des Pakets, die
+ * Konstanten der Kanalrechnung stehen deshalb hier.
  */
 public final class Frame {
     /** Bitversatz des Alphakanals in einer gepackten ARGB-Farbe. */
@@ -44,11 +49,28 @@ public final class Frame {
     /** Farbe der Spalten ausserhalb der Quelle in {@link #copyStrip}: deckendes Schwarz. */
     private static final int OUTSIDE_SOURCE_COLOR = 0xFF000000;
 
-    final int width, height;
+    /** Breite in Pixeln; paketintern gelesen von {@link LightMap} und {@link PostProcess}. */
+    final int width;
+
+    /** Höhe in Pixeln; paketintern gelesen von {@link LightMap}. */
+    final int height;
+
+    /**
+     * Pixel zeilenweise als ARGB, Index {@code y * width + x}. Die Referenz ist fest, der Inhalt
+     * wird von allen Zeichenoperationen und paketintern von {@link LightMap} und {@link
+     * PostProcess} beschrieben.
+     */
     final int[] pixels;
+
+    /**
+     * Clipping-Rechteck in Pixeln: linke und obere Kante einschliesslich, rechte und untere Kante
+     * ausschliesslich; liegt immer innerhalb des Bildes.
+     */
     private int clipX0, clipY0, clipX1, clipY1;
 
     /**
+     * Legt ein Bild an, dessen Pixel alle 0 (transparentes Schwarz) sind, ohne Clipping.
+     *
      * @param width Breite in Pixeln
      * @param height Höhe in Pixeln
      */
@@ -60,33 +82,41 @@ public final class Frame {
     }
 
     /**
-     * @return Breite
+     * Liefert die Breite.
+     *
+     * @return Breite in Pixeln
      */
     public int width() {
         return width;
     }
 
     /**
-     * @return Höhe
+     * Liefert die Höhe.
+     *
+     * @return Höhe in Pixeln
      */
     public int height() {
         return height;
     }
 
     /**
-     * @return direkter Pixelspeicher für Nachbearbeitung und Hochladen
+     * Gibt den Pixelspeicher ohne Kopie heraus, etwa zum Hochladen in das Fenster oder für
+     * Prüfsummen. Schreiben ändert das Bild.
+     *
+     * @return Pixel zeilenweise als ARGB, Index {@code y * width() + x}
      */
     public int[] pixels() {
         return pixels;
     }
 
     /**
-     * Begrenzt alle weiteren Zeichenoperationen.
+     * Begrenzt alle weiteren Zeichenoperationen auf ein Rechteck, das auf das Bild beschnitten
+     * wird. {@link #upscale}, {@link #copyStrip} und {@link #clear} beachten es nicht.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
      */
     public void clip(int x, int y, int w, int h) {
         clipX0 = Math.max(0, x);
@@ -95,7 +125,7 @@ public final class Frame {
         clipY1 = Math.min(height, y + h);
     }
 
-    /** Hebt das Clipping auf. */
+    /** Hebt das Clipping auf; danach ist wieder das ganze Bild beschreibbar. */
     public void resetClip() {
         clipX0 = 0;
         clipY0 = 0;
@@ -104,6 +134,8 @@ public final class Frame {
     }
 
     /**
+     * Füllt das ganze Bild deckend mit einer Farbe; ihr Alpha wird ignoriert.
+     *
      * @param argb Farbe für die gesamte Fläche
      */
     public void clear(int argb) {
@@ -111,10 +143,10 @@ public final class Frame {
     }
 
     /**
-     * Mischt ein Pixel mit Alpha.
+     * Mischt ein Pixel mit Alpha; deckende Farben ersetzen, transparente lassen es unverändert.
      *
-     * @param x Spalte
-     * @param y Zeile
+     * @param x Spalte in Pixeln
+     * @param y Zeile in Pixeln
      * @param argb Farbe mit Alpha
      */
     public void pixel(int x, int y, int argb) {
@@ -126,12 +158,12 @@ public final class Frame {
     }
 
     /**
-     * Addiert Licht auf ein Pixel.
+     * Addiert Licht auf ein Pixel; jeder Kanal sättigt bei 255. Ohne Wirkung für Intensität bis 0.
      *
-     * @param x Spalte
-     * @param y Zeile
-     * @param rgb Farbe
-     * @param intensity Faktor 0 bis 1
+     * @param x Spalte in Pixeln
+     * @param y Zeile in Pixeln
+     * @param rgb addierte Farbe, Alpha wird ignoriert
+     * @param intensity Faktor auf die Farbe, üblich 0 bis 1
      */
     public void add(int x, int y, int rgb, double intensity) {
         if (x < clipX0 || y < clipY0 || x >= clipX1 || y >= clipY1 || intensity <= 0) return;
@@ -140,12 +172,12 @@ public final class Frame {
     }
 
     /**
-     * Füllt ein Rechteck.
+     * Füllt ein Rechteck; halbtransparente Farben werden je Pixel gemischt.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
      * @param argb Farbe mit Alpha
      */
     public void fill(int x, int y, int w, int h, int argb) {
@@ -163,14 +195,15 @@ public final class Frame {
     }
 
     /**
-     * Addiert Licht auf ein Rechteck.
+     * Addiert Licht auf ein Rechteck. Anders als {@link #add} ohne Frühausstieg: eine negative
+     * Intensität wird gerechnet.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
-     * @param rgb Farbe
-     * @param intensity Faktor
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
+     * @param rgb addierte Farbe, Alpha wird ignoriert
+     * @param intensity Faktor auf die Farbe, üblich 0 bis 1
      */
     public void addRect(int x, int y, int w, int h, int rgb, double intensity) {
         int x0 = Math.max(clipX0, x), y0 = Math.max(clipY0, y);
@@ -183,13 +216,13 @@ public final class Frame {
     }
 
     /**
-     * Zeichnet einen Rahmen.
+     * Zeichnet einen ein Pixel breiten Rahmen entlang der Kanten eines Rechtecks.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
-     * @param argb Farbe
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
+     * @param argb Farbe mit Alpha
      */
     public void rect(int x, int y, int w, int h, int argb) {
         fill(x, y, w, 1, argb);
@@ -199,13 +232,14 @@ public final class Frame {
     }
 
     /**
-     * Bresenham-Linie.
+     * Zeichnet eine Linie nach Bresenham, beide Endpunkte eingeschlossen; bricht nach einer festen
+     * Höchstzahl von Pixeln ab.
      *
-     * @param x0 Start x
-     * @param y0 Start y
-     * @param x1 Ende x
-     * @param y1 Ende y
-     * @param argb Farbe
+     * @param x0 Startspalte in Pixeln
+     * @param y0 Startzeile in Pixeln
+     * @param x1 Endspalte in Pixeln
+     * @param y1 Endzeile in Pixeln
+     * @param argb Farbe mit Alpha
      */
     public void line(int x0, int y0, int x1, int y1, int argb) {
         int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
@@ -226,14 +260,15 @@ public final class Frame {
     }
 
     /**
-     * Additive Linie, etwa für Blitze.
+     * Zeichnet eine additive Linie nach Bresenham, etwa für Blitze; bricht nach einer festen
+     * Höchstzahl von Pixeln ab.
      *
-     * @param x0 Start x
-     * @param y0 Start y
-     * @param x1 Ende x
-     * @param y1 Ende y
-     * @param rgb Farbe
-     * @param intensity Faktor
+     * @param x0 Startspalte in Pixeln
+     * @param y0 Startzeile in Pixeln
+     * @param x1 Endspalte in Pixeln
+     * @param y1 Endzeile in Pixeln
+     * @param rgb addierte Farbe, Alpha wird ignoriert
+     * @param intensity Faktor auf die Farbe, üblich 0 bis 1
      */
     public void lineAdd(int x0, int y0, int x1, int y1, int rgb, double intensity) {
         int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
@@ -254,12 +289,13 @@ public final class Frame {
     }
 
     /**
-     * Gefüllter Kreis.
+     * Füllt eine Kreisscheibe zeilenweise; der Rand ist mit einem Zuschlag zum Radius leicht nach
+     * aussen gerundet.
      *
-     * @param cx Mitte x
-     * @param cy Mitte y
-     * @param r Radius
-     * @param argb Farbe
+     * @param cx Mittelpunkt, Spalte in Pixeln
+     * @param cy Mittelpunkt, Zeile in Pixeln
+     * @param r Radius in Pixeln
+     * @param argb Farbe mit Alpha
      */
     public void disc(int cx, int cy, int r, int argb) {
         for (int y = -r; y <= r; y++) {
@@ -269,13 +305,13 @@ public final class Frame {
     }
 
     /**
-     * Additiver, weich auslaufender Kreis.
+     * Addiert einen weich auslaufenden Lichtkreis; die Intensität fällt quadratisch zum Rand ab.
      *
-     * @param cx Mitte x
-     * @param cy Mitte y
-     * @param r Radius
-     * @param rgb Farbe
-     * @param intensity Faktor in der Mitte
+     * @param cx Mittelpunkt, Spalte in Pixeln
+     * @param cy Mittelpunkt, Zeile in Pixeln
+     * @param r Radius in Pixeln
+     * @param rgb addierte Farbe, Alpha wird ignoriert
+     * @param intensity Faktor in der Mitte, üblich 0 bis 1
      */
     public void glow(int cx, int cy, int r, int rgb, double intensity) {
         if (r <= 0 || intensity <= 0) return;
@@ -290,12 +326,12 @@ public final class Frame {
     }
 
     /**
-     * Kreislinie.
+     * Zeichnet eine Kreislinie nach dem Mittelpunktverfahren, acht Pixel je Schritt.
      *
-     * @param cx Mitte x
-     * @param cy Mitte y
-     * @param r Radius
-     * @param argb Farbe
+     * @param cx Mittelpunkt, Spalte in Pixeln
+     * @param cy Mittelpunkt, Zeile in Pixeln
+     * @param r Radius in Pixeln
+     * @param argb Farbe mit Alpha
      */
     public void circle(int cx, int cy, int r, int argb) {
         int x = r, y = 0, err = 1 - r;
@@ -318,27 +354,28 @@ public final class Frame {
     }
 
     /**
-     * Zeichnet ein Sprite an seinem Ankerpunkt.
+     * Zeichnet ein Sprite deckend an seinem Ankerpunkt, ohne Einfärbung.
      *
-     * @param s Sprite
-     * @param x Zielposition des Ankers
-     * @param y Zielposition des Ankers
-     * @param flip horizontal gespiegelt
+     * @param s Sprite; {@code null} zeichnet nichts
+     * @param x Zielspalte des Ankers in Pixeln
+     * @param y Zielzeile des Ankers in Pixeln
+     * @param flip {@code true} spiegelt waagrecht um den Anker
      */
     public void draw(Sprite s, int x, int y, boolean flip) {
         draw(s, x, y, flip, 0, 0, 1);
     }
 
     /**
-     * Zeichnet ein Sprite mit Einfärbung und Transparenz.
+     * Zeichnet ein Sprite an seinem Ankerpunkt mit Einfärbung und Transparenz. Voll deckende Pixel
+     * werden direkt geschrieben, die übrigen gemischt.
      *
-     * @param s Sprite
-     * @param x Zielposition des Ankers
-     * @param y Zielposition des Ankers
-     * @param flip horizontal gespiegelt
+     * @param s Sprite; {@code null} zeichnet nichts
+     * @param x Zielspalte des Ankers in Pixeln
+     * @param y Zielzeile des Ankers in Pixeln
+     * @param flip {@code true} spiegelt waagrecht um den Anker
      * @param tint Mischfarbe, etwa Weiss für Trefferblitze
      * @param tintAmount Anteil der Mischfarbe 0 bis 1
-     * @param alpha Deckkraft 0 bis 1
+     * @param alpha Deckkraft 0 bis 1; bis 0 zeichnet nichts
      */
     public void draw(
             Sprite s, int x, int y, boolean flip, int tint, double tintAmount, double alpha) {
@@ -368,9 +405,9 @@ public final class Frame {
      * Zeichnet ein Sprite ganzzahlig vergrössert mit der linken oberen Ecke an (x, y), etwa für
      * Symbole und Vorschaubilder in Menüs.
      *
-     * @param s Sprite
-     * @param x linke Kante
-     * @param y obere Kante
+     * @param s Sprite; {@code null} zeichnet nichts
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
      * @param scale ganzzahliger Faktor ab 1
      * @param alpha Deckkraft 0 bis 1
      */
@@ -393,10 +430,10 @@ public final class Frame {
 
     /**
      * Überträgt ein kleineres Bild pixelgenau vergrössert, etwa die Pixelwelt auf die feinere
-     * Oberflächenebene. Überschreibt den Inhalt deckend.
+     * Oberflächenebene. Überschreibt den Inhalt deckend und beachtet das Clipping nicht.
      *
-     * @param source Quelle
-     * @param factor ganzzahlige Vergrösserung
+     * @param source Quellbild
+     * @param factor ganzzahlige Vergrösserung ab 1
      */
     public void upscale(Frame source, int factor) {
         int w = Math.min(width, source.width * factor),
@@ -414,13 +451,14 @@ public final class Frame {
     }
 
     /**
-     * Zeichnet ein Sprite additiv, etwa Leuchtebenen oder Effekte.
+     * Zeichnet ein Sprite additiv an seinem Ankerpunkt, etwa Leuchtebenen oder Effekte; das Alpha
+     * jedes Pixels skaliert seine Intensität.
      *
-     * @param s Sprite
-     * @param x Zielposition des Ankers
-     * @param y Zielposition des Ankers
-     * @param flip gespiegelt
-     * @param intensity Faktor
+     * @param s Sprite; {@code null} zeichnet nichts
+     * @param x Zielspalte des Ankers in Pixeln
+     * @param y Zielzeile des Ankers in Pixeln
+     * @param flip {@code true} spiegelt waagrecht um den Anker
+     * @param intensity Faktor auf die Farbe, üblich 0 bis 1; bis 0 zeichnet nichts
      */
     public void drawAdd(Sprite s, int x, int y, boolean flip, double intensity) {
         if (s == null || intensity <= 0) return;
@@ -442,12 +480,13 @@ public final class Frame {
     }
 
     /**
-     * Zeichnet ein Sprite einfarbig, etwa als Silhouette oder Umriss.
+     * Zeichnet ein Sprite einfarbig, etwa als Silhouette oder Umriss: jedes nicht transparente
+     * Pixel wird über {@link #pixel} mit der Farbe gemischt.
      *
-     * @param s Sprite
-     * @param x Zielposition des Ankers
-     * @param y Zielposition des Ankers
-     * @param flip gespiegelt
+     * @param s Sprite; {@code null} zeichnet nichts
+     * @param x Zielspalte des Ankers in Pixeln
+     * @param y Zielzeile des Ankers in Pixeln
+     * @param flip {@code true} spiegelt waagrecht um den Anker
      * @param argb Farbe mit Alpha
      */
     public void silhouette(Sprite s, int x, int y, boolean flip, int argb) {
@@ -462,13 +501,15 @@ public final class Frame {
     }
 
     /**
-     * Kopiert einen Ausschnitt eines anderen Puffers deckend in diesen Frame.
+     * Kopiert einen Streifen in voller Bildbreite aus einem anderen Puffer, etwa das Raumbild.
+     * Halbtransparente Quellpixel werden gemischt, Spalten ausserhalb der Quelle deckend schwarz;
+     * das Clipping gilt nicht.
      *
-     * @param source Quellpuffer
-     * @param sourceWidth Breite der Quelle
-     * @param sourceX linke Kante in der Quelle
-     * @param destY Zielzeile
-     * @param rows Anzahl Zeilen
+     * @param source Quellpixel zeilenweise als ARGB
+     * @param sourceWidth Breite der Quelle in Pixeln
+     * @param sourceX Spalte der Quelle, die auf Spalte 0 dieses Bildes fällt
+     * @param destY Zielzeile der ersten Quellzeile
+     * @param rows Zahl der kopierten Zeilen
      */
     public void copyStrip(int[] source, int sourceWidth, int sourceX, int destY, int rows) {
         int sourceHeight = source.length / sourceWidth;
@@ -489,11 +530,12 @@ public final class Frame {
     }
 
     /**
-     * Mischt zwei Farben.
+     * Mischt eine Vordergrundfarbe über eine Hintergrundfarbe; jeder Kanal wird ganzzahlig durch
+     * 255 geteilt und damit abgerundet.
      *
-     * @param dst Hintergrund
-     * @param src Vordergrund
-     * @param a Alpha des Vordergrunds 0 bis 255
+     * @param dst Hintergrund als ARGB
+     * @param src Vordergrund als ARGB, sein Alpha wird ignoriert
+     * @param a Deckkraft des Vordergrunds 0 bis 255
      * @return deckende Mischfarbe
      */
     public static int blend(int dst, int src, int a) {
@@ -510,12 +552,12 @@ public final class Frame {
     }
 
     /**
-     * Addiert eine Farbe mit Sättigung.
+     * Addiert eine Farbe kanalweise mit Sättigung bei 255; der Beitrag je Kanal wird abgeschnitten.
      *
-     * @param dst Ausgangsfarbe
-     * @param rgb addierte Farbe
-     * @param intensity Faktor
-     * @return Ergebnis
+     * @param dst Ausgangsfarbe als ARGB
+     * @param rgb addierte Farbe, Alpha wird ignoriert
+     * @param intensity Faktor auf die addierte Farbe
+     * @return deckende Summe
      */
     public static int addColor(int dst, int rgb, double intensity) {
         int r =
@@ -538,9 +580,9 @@ public final class Frame {
     /**
      * Interpoliert linear zwischen zwei Farben.
      *
-     * @param a erste Farbe
-     * @param b zweite Farbe
-     * @param t Anteil der zweiten Farbe
+     * @param a erste Farbe als ARGB
+     * @param b zweite Farbe als ARGB
+     * @param t Anteil der zweiten Farbe, wird auf 0 bis 1 begrenzt
      * @return Mischfarbe mit voller Deckkraft
      */
     public static int mix(int a, int b, double t) {
@@ -548,8 +590,10 @@ public final class Frame {
     }
 
     /**
-     * @param argb Farbe
-     * @param alpha neue Deckkraft 0 bis 1
+     * Ersetzt das Alpha einer Farbe.
+     *
+     * @param argb Farbe, ihr bisheriges Alpha wird verworfen
+     * @param alpha neue Deckkraft, wird auf 0 bis 1 begrenzt und auf 0 bis 255 gerundet
      * @return Farbe mit gesetztem Alpha
      */
     public static int alpha(int argb, double alpha) {
