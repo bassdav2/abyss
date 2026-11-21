@@ -9,6 +9,78 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
  */
 final class OrbitalBlades {
+    /** Grundradius der Bahn vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int BASE_RADIUS = 95;
+
+    /** Zuwachs des Bahnradius je Kreiselmesser in Welteinheiten ({@value}). */
+    private static final int RADIUS_PER_BLADE = 10;
+
+    /** Höchstzahl der Kreiselmesser, die den Bahnradius vergrössern ({@value}). */
+    private static final int RADIUS_BLADE_CAP_COUNT = 12;
+
+    /** Zusätzliche Kreiselmesser durch den Klingensturm ({@value}). */
+    private static final int STORM_BLADE_COUNT = 6;
+
+    /** Umlauffaktor des äusseren Rings, gegenläufig und schneller ({@value}). */
+    private static final double OUTER_RING_SPEED_FACTOR = -1.25;
+
+    /** Faktor auf den Bahnradius für den äusseren Ring ({@value}). */
+    private static final double OUTER_RING_RADIUS_FACTOR = 1.6;
+
+    /** Stauchung der Bahn in der Senkrechten ({@value}). */
+    private static final double VERTICAL_SQUASH_FACTOR = .7;
+
+    /** Trefferreichweite einer Klinge vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int BLADE_REACH = 34;
+
+    /** Zuschlag auf die Reichweite für die Rastersuche in Welteinheiten ({@value}). */
+    private static final int GRID_SEARCH_MARGIN = 100;
+
+    /** Einträge je Klinge im Koordinatenfeld, x und y ({@value}). */
+    private static final int COORDINATES_PER_BLADE = 2;
+
+    /** Tauchzeit, die für einen noch nie getroffenen Gegner gilt, in Sekunden ({@value}). */
+    private static final double NEVER_HIT_AT_SECONDS = -9.0;
+
+    /** Mindestabstand zweier Treffer am selben Gegner in Sekunden ({@value}). */
+    private static final double HIT_INTERVAL_SECONDS = .35;
+
+    /** Schaden einer Klinge mit dem Klingensturm ({@value}). */
+    private static final int STORM_BLADE_DAMAGE = 36;
+
+    /** Schaden einer Klinge ({@value}). */
+    private static final int BLADE_DAMAGE = 12;
+
+    /** Rückstoss einer Klinge in Einheiten pro Sekunde ({@value}). */
+    private static final int BLADE_KNOCKBACK = 140;
+
+    /** Grösse der Trefferliste, ab der sie geleert wird ({@value}). */
+    private static final int HIT_MEMORY_LIMIT_COUNT = 2400;
+
+    /** Abstand der Klingenwürfe des Klingensturms in Sekunden ({@value}). */
+    private static final double STORM_FLING_INTERVAL_SECONDS = .9;
+
+    /** Schrittweite im Koordinatenfeld beim Klingenwurf: jede zweite Klinge fliegt ({@value}). */
+    private static final int FLING_STRIDE = 4;
+
+    /** Tempo einer geworfenen Klinge in Einheiten pro Sekunde ({@value}). */
+    private static final int FLUNG_BLADE_SPEED = 760;
+
+    /** Schaden einer geworfenen Klinge ({@value}). */
+    private static final int FLUNG_BLADE_DAMAGE = 20;
+
+    /** Trefferradius einer geworfenen Klinge vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int FLUNG_BLADE_RADIUS = 22;
+
+    /** Lebensdauer einer geworfenen Klinge in Sekunden ({@value}). */
+    private static final double FLUNG_BLADE_LIFE_SECONDS = .55;
+
+    /** Gegner, die eine geworfene Klinge durchschlägt ({@value}). */
+    private static final int FLUNG_BLADE_PIERCE_COUNT = 4;
+
+    /** Rückstoss einer geworfenen Klinge in Einheiten pro Sekunde ({@value}). */
+    private static final int FLUNG_BLADE_KNOCKBACK = 120;
+
     /** Umlaufgeschwindigkeit der Kreiselmesser in Radiant pro Sekunde. */
     static final double ORBIT_SPEED = 3.4;
 
@@ -28,7 +100,8 @@ final class OrbitalBlades {
      * @return Bahnradius der Kreiselmesser
      */
     static double orbitRadius(Player p) {
-        return (95 + 10 * Math.min(12, orbitalCount(p))) * p.stats.area();
+        return (BASE_RADIUS + RADIUS_PER_BLADE * Math.min(RADIUS_BLADE_CAP_COUNT, orbitalCount(p)))
+                * p.stats.area();
     }
 
     /**
@@ -36,7 +109,7 @@ final class OrbitalBlades {
      * @return Kreiselmesser aus Modulen und Laufbahn
      */
     static int orbitalCount(Player p) {
-        return p.stacks(Item.ORBITAL) + p.meta.orbitals() + (storm(p) ? 6 : 0);
+        return p.stacks(Item.ORBITAL) + p.meta.orbitals() + (storm(p) ? STORM_BLADE_COUNT : 0);
     }
 
     private static boolean storm(Player p) {
@@ -61,11 +134,11 @@ final class OrbitalBlades {
             int ring = outer ? count - inner : inner;
             int slot = outer ? i - inner : i;
             double angle =
-                    time * ORBIT_SPEED * (outer ? -1.25 : 1)
+                    time * ORBIT_SPEED * (outer ? OUTER_RING_SPEED_FACTOR : 1)
                             + slot * Math.PI * 2 / Math.max(1, ring);
-            double r = radius * (outer ? 1.6 : 1);
+            double r = radius * (outer ? OUTER_RING_RADIUS_FACTOR : 1);
             result[i * 2] = p.x + Math.cos(angle) * r;
-            result[i * 2 + 1] = p.centerY() + Math.sin(angle) * r * .7;
+            result[i * 2 + 1] = p.centerY() + Math.sin(angle) * r * VERTICAL_SQUASH_FACTOR;
         }
         return result;
     }
@@ -81,25 +154,31 @@ final class OrbitalBlades {
         int orbitals = orbitalCount(p);
         if (orbitals > 0) {
             var blades = orbitals(run.elapsed());
-            double reach = 34 * p.stats.area();
-            for (int i = 0; i < blades.length; i += 2) {
+            double reach = BLADE_REACH * p.stats.area();
+            for (int i = 0; i < blades.length; i += COORDINATES_PER_BLADE) {
                 double bx = blades[i], by = blades[i + 1];
-                for (var e : run.grid().around(bx, by, reach + 100)) {
+                for (var e : run.grid().around(bx, by, reach + GRID_SEARCH_MARGIN)) {
                     if (!e.alive() || e.untargetable()) continue;
                     if (Math.abs(e.x - bx) > reach + e.width / 2
                             || Math.abs(e.centerY() - by) > reach + e.height / 2) continue;
-                    double last = p.orbitHits.getOrDefault(e.id, -9.0);
-                    if (run.elapsed() - last < .35) continue;
+                    double last = p.orbitHits.getOrDefault(e.id, NEVER_HIT_AT_SECONDS);
+                    if (run.elapsed() - last < HIT_INTERVAL_SECONDS) continue;
                     p.orbitHits.put(e.id, run.elapsed());
-                    run.combat.hitEnemy(e, storm(p) ? 36 : 12, Combat.Source.ORBIT, 140, p.x);
+                    run.combat.hitEnemy(
+                            e,
+                            storm(p) ? STORM_BLADE_DAMAGE : BLADE_DAMAGE,
+                            Combat.Source.ORBIT,
+                            BLADE_KNOCKBACK,
+                            p.x);
                 }
             }
-            if (p.orbitHits.size() > 2400) p.orbitHits.clear();
+            if (p.orbitHits.size() > HIT_MEMORY_LIMIT_COUNT) p.orbitHits.clear();
             if (storm(p)) {
                 p.stormTime -= dt;
                 if (p.stormTime <= 0) {
-                    p.stormTime = .9;
-                    for (int i = 0; i < blades.length; i += 4) fling(blades[i], blades[i + 1]);
+                    p.stormTime = STORM_FLING_INTERVAL_SECONDS;
+                    for (int i = 0; i < blades.length; i += FLING_STRIDE)
+                        fling(blades[i], blades[i + 1]);
                 }
             }
         }
@@ -115,12 +194,12 @@ final class OrbitalBlades {
                         true,
                         bx,
                         by,
-                        Math.cos(angle) * 760,
-                        Math.sin(angle) * 760,
-                        20,
-                        22 * p.stats.area(),
-                        .55);
-        blade.pierce = 4;
-        blade.knockback = 120;
+                        Math.cos(angle) * FLUNG_BLADE_SPEED,
+                        Math.sin(angle) * FLUNG_BLADE_SPEED,
+                        FLUNG_BLADE_DAMAGE,
+                        FLUNG_BLADE_RADIUS * p.stats.area(),
+                        FLUNG_BLADE_LIFE_SECONDS);
+        blade.pierce = FLUNG_BLADE_PIERCE_COUNT;
+        blade.knockback = FLUNG_BLADE_KNOCKBACK;
     }
 }
