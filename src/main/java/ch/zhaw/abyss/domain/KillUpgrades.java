@@ -86,6 +86,12 @@ final class KillUpgrades {
     private final GameRun run;
     private final Combat combat;
 
+    /**
+     * Merkt sich Tauchgang und Fassade; Figur und Werte werden je Abschuss neu gelesen.
+     *
+     * @param run laufender Tauchgang
+     * @param combat Fassade für Nova und Kettenreaktion
+     */
     KillUpgrades(GameRun run, Combat combat) {
         this.run = run;
         this.combat = combat;
@@ -169,7 +175,12 @@ final class KillUpgrades {
                     null);
     }
 
-    /** Höllenglut: ein brennender Gegner steckt beim Tod seine Nachbarn an. */
+    /**
+     * Höllenglut: ein brennender Gegner steckt beim Tod bis zu {@value #INFERNO_MAX_TARGETS}
+     * lebende Nachbarn im Umkreis von {@value #INFERNO_RADIUS} Welteinheiten an.
+     *
+     * @param e besiegter, brennender Gegner
+     */
     private void spread(Enemy e) {
         var s = run.player.stats;
         int lit = 0;
