@@ -6,16 +6,10 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.H;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
 
-import ch.zhaw.abyss.domain.Item;
-import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.domain.RoomPlan;
-import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.pixel.Frame;
-
-import java.util.List;
 
 /**
  * Bildschirme während eines Tauchgangs, gezeichnet über der angehaltenen Welt auf der
@@ -32,7 +26,7 @@ final class RunScreens {
     private final InventoryScreen inventoryScreen;
     private final ShrineScreen shrineScreen;
     private final RouteScreen routeScreen;
-    private final OfferPresentation presentation;
+    private final OfferCards offerCards;
 
     RunScreens(Navigator nav) {
         this.nav = nav;
@@ -42,7 +36,7 @@ final class RunScreens {
         this.inventoryScreen = new InventoryScreen(nav);
         this.shrineScreen = new ShrineScreen(nav);
         this.routeScreen = new RouteScreen(nav);
-        this.presentation = new OfferPresentation(nav);
+        this.offerCards = new OfferCards(nav, this);
     }
 
     /**
@@ -153,7 +147,7 @@ final class RunScreens {
             int columns = 4, w = 222, h = 168, gap = 12;
             int left = CX - (columns * w + (columns - 1) * gap) / 2;
             for (int i = 0; i < offers.size(); i++)
-                compactCard(
+                offerCards.compactCard(
                         g,
                         offers.get(i),
                         i,
@@ -161,7 +155,7 @@ final class RunScreens {
                         72 + (i / columns) * (h + 14),
                         w,
                         h);
-        } else cards(g, offers, 76);
+        } else offerCards.cards(g, offers, 76);
         g.prefer("offer.0");
         footer(
                 g,
@@ -175,21 +169,7 @@ final class RunScreens {
             nav.play();
     }
 
-    /** Grosse Karten nebeneinander, mittig und leicht schwebend. */
-    private void cards(Gui g, List<Offer> offers, int top) {
-        int count = Math.max(1, offers.size());
-        int w = count >= 4 ? 208 : 236, gap = count >= 4 ? 14 : 22;
-        int left = CX - (count * w + (count - 1) * gap) / 2;
-        for (int i = 0; i < offers.size(); i++) {
-            int bob = (int) Math.round(Math.sin(g.time() * 2 + i * 1.3) * 2);
-            fullCard(g, offers.get(i), i, left + i * (w + gap), top + bob, w, 386);
-        }
-    }
-
     // --- Überladung: Levelaufstieg mitten im Kampf -----------------------------------------------
-
-    /** Während der Levelauswahl lösen Karten {@link #chooseLevel(int)} statt einer Bergung aus. */
-    private boolean levelMode;
 
     void levelUp(Gui g) {
         var run = nav.run();
@@ -201,9 +181,9 @@ final class RunScreens {
                         ? "WÄHLE · NOCH " + (run.pendingLevelUps() - 1) + " WEITERE"
                         : "WÄHLE EIN UPGRADE",
                 Tone.VIOLET);
-        levelMode = true;
-        cards(g, run.levelOffers(), 76);
-        levelMode = false;
+        offerCards.levelMode = true;
+        offerCards.cards(g, run.levelOffers(), 76);
+        offerCards.levelMode = false;
         g.prefer("offer.0");
         var f = g.frame();
         f.fill(0, FOOT, W, H - FOOT, 0xF0070B10);
@@ -229,122 +209,6 @@ final class RunScreens {
         if (nav.service().chooseLevelUp(offers.get(index))) {
             if (run.pendingLevelUps() == 0) nav.play();
         } else nav.toast("Nicht möglich");
-    }
-
-    private void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
-        var p = nav.run().player();
-        boolean enabled = presentation.possible(offer);
-        int accent = OfferPresentation.accent(offer);
-        String id = "offer." + index;
-        if (g.card(id, x, y, w, h, accent, enabled)) {
-            if (levelMode) chooseLevel(index);
-            else choose(index);
-        }
-        boolean focused = g.focused(id);
-        var f = g.frame();
-        boolean evolution = offer.type() == Offer.Type.ITEM && offer.item().evolution();
-        if (evolution)
-            // Entfesselung: schillernder Rahmen, der um die Karte läuft
-            for (int i = 0; i < 2 * (w + h); i += 2) {
-                int px, py;
-                if (i < w) {
-                    px = x + i;
-                    py = y - 2;
-                } else if (i < w + h) {
-                    px = x + w + 1;
-                    py = y + i - w;
-                } else if (i < 2 * w + h) {
-                    px = x + w - (i - w - h);
-                    py = y + h + 1;
-                } else {
-                    px = x - 2;
-                    py = y + h - (i - 2 * w - h);
-                }
-                f.fill(px, py, 2, 2, Pal.prism(i / 160.0 - g.time() * .6));
-            }
-        g.text(x + 10, y + 4, presentation.tag(offer), Pal.mix(accent, Pal.WHITE, .2));
-        // Symbolschacht
-        int cx = x + w / 2;
-        f.fill(cx - 40, y + 28, 80, 80, 0xFF03080C);
-        f.rect(cx - 40, y + 28, 80, 80, Frame.alpha(accent, .5));
-        if (focused) f.addRect(cx - 39, y + 29, 78, 78, accent, .08 + .04 * Math.sin(g.time() * 6));
-        g.icon(presentation.icon(offer), cx - 32, y + 36, 4);
-        int ty = y + 122;
-        ty += g.wrap(x + 12, ty, w - 24, offer.title().toUpperCase(), Gui.TEXT, 2, 2) + 8;
-        String effect = offer.effect().replace('\n', ' ');
-        // Die Wirkung ist das Wichtigste auf der Karte: gross, wenn sie hineinpasst.
-        int scale = g.fit(effect, w - 24, 4);
-        ty += g.wrap(x + 12, ty, w - 24, effect, Pal.RUST_6, scale == 2 ? 4 : 5, scale) + 8;
-        if (evolution)
-            g.wrap(
-                    x + 12,
-                    ty,
-                    w - 24,
-                    "Aus " + offer.item().base().title() + " + " + offer.item().partner().title(),
-                    Pal.MYTHIC,
-                    3);
-        else if (offer.type() == Offer.Type.ITEM)
-            g.wrap(x + 12, ty, w - 24, offer.item().description(), Gui.MUTED, 3);
-        if (offer.type() == Offer.Type.ITEM && !evolution) {
-            var completes = Synergy.completedBy(p.items(), offer.item());
-            if (!completes.isEmpty()) {
-                f.fill(x + 2, y + h - 62, w - 4, 18, 0x60401A60);
-                g.center(
-                        cx,
-                        y + h - 57,
-                        "+ SYNERGIE " + completes.getFirst().title().toUpperCase(),
-                        Pal.VIOLET_4);
-            }
-            var next = Item.evolutionOf(offer.item());
-            if (next != null && p.stacks(next) == 0)
-                g.center(
-                        cx,
-                        y + h - 76,
-                        "→ " + next.title().toUpperCase() + " mit " + next.partner().title(),
-                        Frame.alpha(Pal.MYTHIC, .8));
-        }
-        String action =
-                "["
-                        + (index + 1)
-                        + "] "
-                        + (offer.type() == Offer.Type.WEAPON ? "AUSRÜSTEN" : "NEHMEN");
-        g.bigCenter(
-                cx,
-                y + h - 30,
-                enabled ? action : "NICHT MÖGLICH",
-                enabled ? Pal.RUST_6 : Gui.DIM,
-                2);
-    }
-
-    private void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
-        var p = nav.run().player();
-        boolean affordable = p.salvage() >= offer.price();
-        boolean enabled = presentation.possible(offer) && affordable;
-        int accent = OfferPresentation.accent(offer);
-        String id = "offer." + index;
-        if (g.card(id, x, y, w, h, accent, enabled)) choose(index);
-        g.text(x + 8, y + 4, presentation.tag(offer), Pal.mix(accent, Pal.WHITE, .2));
-        g.icon(presentation.icon(offer), x + 10, y + 26, 3);
-        g.wrap(x + 66, y + 28, w - 76, offer.title().toUpperCase(), Gui.TEXT, 3);
-        g.wrap(x + 10, y + 80, w - 20, offer.effect().replace('\n', ' '), Pal.RUST_6, 4);
-        if (offer.type() == Offer.Type.ITEM) {
-            var completes = Synergy.completedBy(p.items(), offer.item());
-            if (!completes.isEmpty())
-                g.text(
-                        x + 10,
-                        y + h - 42,
-                        "+ SYNERGIE " + completes.getFirst().title().toUpperCase(),
-                        Pal.VIOLET_4);
-        }
-        String price = offer.price() > 0 ? offer.price() + " SCHROTT" : "GRATIS";
-        g.text(x + 10, y + h - 22, "[" + (index + 1) + "]", Gui.DIM);
-        String label = presentation.possible(offer) ? price : "VOLL";
-        g.big(
-                x + w - 10 - g.font().width(label, 2),
-                y + h - 26,
-                label,
-                !presentation.possible(offer) ? Gui.DIM : affordable ? Pal.RUST_6 : Pal.RED_4,
-                2);
     }
 
     /**
