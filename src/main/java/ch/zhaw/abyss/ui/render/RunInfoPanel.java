@@ -8,6 +8,7 @@ import static ch.zhaw.abyss.ui.render.HudWidgets.icon;
 import static ch.zhaw.abyss.ui.render.HudWidgets.panel;
 
 import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -64,6 +65,10 @@ final class RunInfoPanel implements HudElement {
                     Pal.prism(time * .2, .45),
                     SHADOW,
                     1);
+        drawScrapAndCores(f, p, x);
+    }
+
+    private void drawScrapAndCores(Frame f, Player p, int x) {
         icon(f, IconArt.misc("scrap"), x + 136, 24);
         font.drawShadow(
                 f,
