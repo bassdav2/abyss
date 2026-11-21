@@ -92,10 +92,21 @@ final class SynergyPage {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Seite Synergien.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     SynergyPage(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet den Hinweis zu Synergien, die Karten aller Synergien und das Detailfeld der
+     * gezeigten Synergie.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         g.text(
                 AX + SUMMARY_INSET_X_UI_PX,
