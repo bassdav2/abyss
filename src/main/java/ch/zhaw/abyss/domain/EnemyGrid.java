@@ -10,12 +10,18 @@ import java.util.List;
  * prüfen nur die Zellen in Reichweite statt aller Gegner; so bleiben auch Schwärme mit mehreren
  * hundert Gegnern pro Simulationsschritt günstig. Abfragen liefern Gegner in Spawn-Reihenfolge,
  * damit Zufallszüge und damit ganze Tauchgänge deterministisch bleiben.
+ *
+ * <p>Nicht zuständig für das Auseinanderschieben eng stehender Gegner ({@link SwarmSeparation});
+ * {@link #separate} reicht dafür nur die Zellen weiter. Wann das Raster neu aufgebaut wird,
+ * entscheidet {@link GameRun}.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link GameRun} (Besitzer), {@link SwarmSeparation}.
  */
 final class EnemyGrid {
     /** Kantenlänge einer Zelle in Welteinheiten. */
     static final double CELL = 160;
 
-    /** Rand in Welteinheiten, um den das Raster links und oben über den Raum hinausreicht. */
+    /** Rand in Welteinheiten ({@value}), um den das Raster links und oben über den Raum reicht. */
     private static final int MARGIN = 200;
 
     /**
@@ -27,13 +33,21 @@ final class EnemyGrid {
     /** Wert von {@link #built}, solange das Raster noch nie aufgebaut wurde ({@value}). */
     private static final int NEVER_BUILT = -1;
 
+    /** Ordnet Gegner nach ihrer Kennung, also in der Reihenfolge ihres Erscheinens. */
     private static final Comparator<Enemy> SPAWN_ORDER = Comparator.comparingLong(e -> e.id);
+
+    /** Zellen zeilenweise von oben links; jede hält ihre Gegner in Eintragsreihenfolge. */
     private List<List<Enemy>> cells = newCells(1);
+
     private int columns = 1, rows = 1;
 
-    /** Anzahl Gegner in der Liste beim letzten Aufbau. */
+    /**
+     * Anzahl Gegner in der Liste beim letzten Aufbau, {@value #NEVER_BUILT} vor dem ersten. {@link
+     * GameRun} erkennt an einer anderen Anzahl, dass das Raster veraltet ist.
+     */
     int built = NEVER_BUILT;
 
+    /** Wiederverwendete Arbeitsliste von {@link #nearest(double, double, double, int)}. */
     private final List<Enemy> candidates = new ArrayList<>();
 
     private static List<List<Enemy>> newCells(int count) {
@@ -43,10 +57,12 @@ final class EnemyGrid {
     }
 
     /**
-     * Baut das Raster neu auf. Unverwundbare und besiegte Gegner werden nicht eingetragen.
+     * Baut das Raster neu auf und merkt sich die Länge der Liste. Besiegte, entkommene und nicht
+     * angreifbare Gegner werden nicht eingetragen. Die Zellen werden nur neu angelegt, wenn sich
+     * die Rastergrösse ändert, sonst geleert.
      *
-     * @param enemies alle Gegner des Raums
-     * @param width Raumbreite
+     * @param enemies alle Gegner des Raums in Spawn-Reihenfolge
+     * @param width Raumbreite in Welteinheiten
      */
     void rebuild(List<Enemy> enemies, double width) {
         built = enemies.size();
@@ -62,10 +78,12 @@ final class EnemyGrid {
                 cells.get(index(enemy.x, enemy.centerY())).add(enemy);
     }
 
+    /** Spalte zur Lage x; Lagen ausserhalb des Rasters fallen in die Randspalte. */
     private int column(double x) {
         return Math.max(0, Math.min(columns - 1, (int) Math.floor((x + MARGIN) / CELL)));
     }
 
+    /** Zeile zur Lage y; Lagen ausserhalb des Rasters fallen in die Randzeile. */
     private int row(double y) {
         return Math.max(0, Math.min(rows - 1, (int) Math.floor((y + MARGIN) / CELL)));
     }
@@ -78,10 +96,10 @@ final class EnemyGrid {
      * Sammelt alle eingetragenen Gegner, deren Mittelpunkt in der Zellumgebung des Rechtecks liegt.
      * Die genaue Trefferprüfung bleibt beim Aufrufer.
      *
-     * @param left linke Kante
-     * @param top obere Kante
-     * @param right rechte Kante
-     * @param bottom untere Kante
+     * @param left linke Kante in Welteinheiten
+     * @param top obere Kante in Welteinheiten
+     * @param right rechte Kante in Welteinheiten
+     * @param bottom untere Kante in Welteinheiten
      * @return neue Liste in Spawn-Reihenfolge
      */
     List<Enemy> query(double left, double top, double right, double bottom) {
@@ -97,21 +115,25 @@ final class EnemyGrid {
     }
 
     /**
-     * @param x Mittelpunkt
-     * @param y Mittelpunkt
-     * @param radius Suchradius
-     * @return Kandidaten im Quadrat um den Kreis
+     * Sammelt die Kandidaten für eine Suche im Umkreis. Die genaue Abstandsprüfung bleibt beim
+     * Aufrufer.
+     *
+     * @param x Mittelpunkt in Welteinheiten
+     * @param y Mittelpunkt in Welteinheiten
+     * @param radius Suchradius in Welteinheiten
+     * @return Kandidaten im Quadrat um den Kreis, als neue Liste in Spawn-Reihenfolge
      */
     List<Enemy> around(double x, double y, double radius) {
         return query(x - radius, y - radius, x + radius, y + radius);
     }
 
     /**
-     * Nächster Gegner zum Punkt innerhalb der Reichweite.
+     * Nächster lebender Gegner zum Punkt, näher als die Reichweite. Bei gleichem Abstand gewinnt
+     * der früher erschienene.
      *
-     * @param x Punkt
-     * @param y Punkt
-     * @param range Reichweite
+     * @param x Punkt in Welteinheiten
+     * @param y Punkt in Welteinheiten
+     * @param range Reichweite in Welteinheiten
      * @param exclude auszulassender Gegner oder {@code null}
      * @return nächster Gegner oder {@code null}
      */
@@ -130,13 +152,14 @@ final class EnemyGrid {
     }
 
     /**
-     * Die {@code count} nächsten Gegner innerhalb der Reichweite, nach Abstand sortiert.
+     * Die {@code count} nächsten lebenden Gegner innerhalb der Reichweite, nach Abstand sortiert,
+     * bei gleichem Abstand nach Kennung.
      *
-     * @param x Punkt
-     * @param y Punkt
-     * @param range Reichweite
+     * @param x Punkt in Welteinheiten
+     * @param y Punkt in Welteinheiten
+     * @param range Reichweite in Welteinheiten
      * @param count Höchstzahl
-     * @return nächste Gegner
+     * @return nächste Gegner als unveränderliche Liste
      */
     List<Enemy> nearest(double x, double y, double range, int count) {
         candidates.clear();
@@ -154,7 +177,7 @@ final class EnemyGrid {
     /**
      * Leitet weiter an {@link SwarmSeparation#separate}.
      *
-     * @param seconds Schrittweite
+     * @param seconds Schrittweite in Sekunden
      */
     void separate(double seconds) {
         SwarmSeparation.separate(cells, seconds);
