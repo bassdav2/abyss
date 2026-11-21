@@ -1,6 +1,14 @@
 package ch.zhaw.abyss.domain;
 
-/** Aktive Fähigkeiten. Sie verbrauchen Energie und haben eine Abklingzeit. */
+/**
+ * Katalog der Fähigkeiten. Jede verbraucht Energie und hat eine Abklingzeit; ihre Wirkung liefert
+ * {@link AbilityEffects}.
+ *
+ * <p>Die Konstantennamen stehen im Spielstand und werden nie umbenannt.
+ *
+ * <p>Datentabelle: Je Zeile Titel, Beschreibung, Energiekosten, Abklingzeit in Sekunden, frei ab
+ * Start und Freischaltkosten in Kernen.
+ */
 public enum ActiveModule {
     PULSE(
             "Schildimpuls",
@@ -66,6 +74,16 @@ public enum ActiveModule {
     private final boolean startsUnlocked;
     private final int unlockCost;
 
+    /**
+     * Legt eine Fähigkeit an.
+     *
+     * @param title angezeigter Name
+     * @param description Wirkung für Auswahl und HUD
+     * @param cost Energiekosten je Einsatz
+     * @param cooldown Abklingzeit in Sekunden vor Upgrades
+     * @param startsUnlocked {@code true}, wenn die Fähigkeit von Beginn an verfügbar ist
+     * @param unlockCost Kosten in Kernen für die dauerhafte Freischaltung
+     */
     ActiveModule(
             String title,
             String description,
@@ -82,6 +100,8 @@ public enum ActiveModule {
     }
 
     /**
+     * Liefert den angezeigten Namen.
+     *
      * @return angezeigter Name
      */
     public String title() {
@@ -89,6 +109,8 @@ public enum ActiveModule {
     }
 
     /**
+     * Liefert die Beschreibung der Wirkung.
+     *
      * @return Wirkung für Auswahl und HUD
      */
     public String description() {
@@ -96,28 +118,36 @@ public enum ActiveModule {
     }
 
     /**
-     * @return Energiekosten pro Einsatz
+     * Liefert die Energiekosten.
+     *
+     * @return Energiekosten je Einsatz
      */
     public int cost() {
         return cost;
     }
 
     /**
-     * @return Abklingzeit in Sekunden vor Modulen
+     * Liefert die Grund-Abklingzeit.
+     *
+     * @return Abklingzeit in Sekunden vor Upgrades
      */
     public double cooldown() {
         return cooldown;
     }
 
     /**
-     * @return {@code true}, wenn das Modul von Beginn an verfügbar ist
+     * Fragt, ob die Fähigkeit von Beginn an verfügbar ist.
+     *
+     * @return {@code true}, wenn die Fähigkeit von Beginn an verfügbar ist
      */
     public boolean startsUnlocked() {
         return startsUnlocked;
     }
 
     /**
-     * @return Kosten in Datenkernen für die dauerhafte Freischaltung
+     * Liefert die Kosten der dauerhaften Freischaltung.
+     *
+     * @return Kosten in Kernen
      */
     public int unlockCost() {
         return unlockCost;
