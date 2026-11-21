@@ -7,34 +7,34 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * eigene Klassen.
  */
 final class Behaviors {
-    static final EnemyBehavior SCUTTLER = new Scuttler();
-    static final EnemyBehavior DRONE = new Drone();
-    static final EnemyBehavior SENTINEL = new Sentinel();
-    static final EnemyBehavior BOMBER = new Bomber();
-    static final EnemyBehavior WELDER = new Welder();
-    static final EnemyBehavior TURRET = new Turret();
-    static final EnemyBehavior MINELAYER = new MineLayer();
-    static final EnemyBehavior JELLY = new Jelly();
-    static final EnemyBehavior EEL = new Eel();
-    static final EnemyBehavior SHIELDBEARER = new ShieldBearer();
-    static final EnemyBehavior ENFORCER = new Enforcer();
-    static final EnemyBehavior SEEKER = new Seeker();
-    static final EnemyBehavior SMUGGLER = new Smuggler();
-    static final EnemyBehavior MITE = new Mite();
-    static final EnemyBehavior GLOWFISH = new Glowfish();
-    static final EnemyBehavior NANODRONE = new Nanodrone();
-    static final EnemyBehavior SPITTER = new Spitter();
-    static final EnemyBehavior FUSE = new Fuse();
-    static final EnemyBehavior PRISM = new Prism();
-    static final EnemyBehavior LANCER = new Lancer();
-    static final EnemyBehavior CRAB = new Crab();
-    static final EnemyBehavior HIVE = new Hive();
-    static final EnemyBehavior EGG = new Egg();
-    static final EnemyBehavior WARDEN = new WardenBrain();
-    static final EnemyBehavior REACTOR = new ReactorBrain();
-    static final EnemyBehavior BROOD = new BroodBrain();
-    static final EnemyBehavior CAPTAIN = new CaptainBrain();
-    static final EnemyBehavior EMPRESS = new EmpressBrain();
+    static final EnemyBehavior SCUTTLER = EnemyBehaviors.SCUTTLER;
+    static final EnemyBehavior DRONE = EnemyBehaviors.DRONE;
+    static final EnemyBehavior SENTINEL = EnemyBehaviors.SENTINEL;
+    static final EnemyBehavior BOMBER = EnemyBehaviors.BOMBER;
+    static final EnemyBehavior WELDER = EnemyBehaviors.WELDER;
+    static final EnemyBehavior TURRET = EnemyBehaviors.TURRET;
+    static final EnemyBehavior MINELAYER = EnemyBehaviors.MINELAYER;
+    static final EnemyBehavior JELLY = EnemyBehaviors.JELLY;
+    static final EnemyBehavior EEL = EnemyBehaviors.EEL;
+    static final EnemyBehavior SHIELDBEARER = EnemyBehaviors.SHIELDBEARER;
+    static final EnemyBehavior ENFORCER = EnemyBehaviors.ENFORCER;
+    static final EnemyBehavior SEEKER = EnemyBehaviors.SEEKER;
+    static final EnemyBehavior SMUGGLER = EnemyBehaviors.SMUGGLER;
+    static final EnemyBehavior MITE = EnemyBehaviors.MITE;
+    static final EnemyBehavior GLOWFISH = EnemyBehaviors.GLOWFISH;
+    static final EnemyBehavior NANODRONE = EnemyBehaviors.NANODRONE;
+    static final EnemyBehavior SPITTER = EnemyBehaviors.SPITTER;
+    static final EnemyBehavior FUSE = EnemyBehaviors.FUSE;
+    static final EnemyBehavior PRISM = EnemyBehaviors.PRISM;
+    static final EnemyBehavior LANCER = EnemyBehaviors.LANCER;
+    static final EnemyBehavior CRAB = EnemyBehaviors.CRAB;
+    static final EnemyBehavior HIVE = EnemyBehaviors.HIVE;
+    static final EnemyBehavior EGG = EnemyBehaviors.EGG;
+    static final EnemyBehavior WARDEN = EnemyBehaviors.WARDEN;
+    static final EnemyBehavior REACTOR = EnemyBehaviors.REACTOR;
+    static final EnemyBehavior BROOD = EnemyBehaviors.BROOD;
+    static final EnemyBehavior CAPTAIN = EnemyBehaviors.CAPTAIN;
+    static final EnemyBehavior EMPRESS = EnemyBehaviors.EMPRESS;
 
     private Behaviors() {}
 
