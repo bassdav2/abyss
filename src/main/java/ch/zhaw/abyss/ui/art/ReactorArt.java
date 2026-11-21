@@ -7,6 +7,9 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Zeichnungsdaten: Raster 96 x 78 Pixel, Ursprung oben links.
  *
+ * <p>Zustandslos. Alle Felder sind final; je Aufruf von {@code draw} entsteht ein eigenes Exemplar
+ * (Methodenobjekt), das die Werte des Bildes für die Körperteile hält.
+ *
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class ReactorArt {
@@ -73,13 +76,31 @@ final class ReactorArt {
     /** Senkrechter Radius der Käfigwölbung in Pixeln. */
     private static final double CAGE_RADIUS_Y_PX = 14.0;
 
+    /** Leinwand dieses Bildes. */
     private final Painter p;
+
+    /** Animation dieses Bildes. */
     private final Anim anim;
+
+    /** Bildnummer innerhalb der Animation, ab 0. */
     private final int f;
+
+    /** Ob der Reaktorkern sich erholt: Kern offen und ohne Käfigstäbe, Körper abgesenkt. */
     private final boolean open;
+
+    /** Mittelspalte des Körpers in Pixeln. */
     private final double cx;
+
+    /** Zeile der Körpermitte in Pixeln samt Wippen und Absenken. */
     private final double cy;
 
+    /**
+     * Berechnet Erholung und Körpermitte des Bildes.
+     *
+     * @param p Leinwand des Bildes
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     private ReactorArt(Painter p, Anim anim, int f) {
         this.p = p;
         this.anim = anim;
@@ -90,12 +111,18 @@ final class ReactorArt {
         this.cy = BODY_Y + bob + (open ? OPEN_SINK_PX : 0);
     }
 
-    // --- Der Reaktorkern: sechsbeiniger Läufer mit offenem Energiekern ------------------------
-
+    /**
+     * Malt ein Bild der Animation; Einstieg für das Register von {@link EnemyArt}.
+     *
+     * @param p Leinwand 96 x 78 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void draw(Painter p, Anim anim, int f) {
         new ReactorArt(p, anim, f).paint();
     }
 
+    /** Malt die Teile in Übermalreihenfolge: Beine, Käfig und Kern, Käfigstäbe, Kamin. */
     private void paint() {
         legs();
         cageAndCore();
@@ -103,8 +130,10 @@ final class ReactorArt {
         chimney();
     }
 
+    /**
+     * Malt sechs Beine in zwei Ebenen: drei hinten (dunkel), dann drei vorne mit Kniegelenklicht.
+     */
     private void legs() {
-        // Beine: drei hinten (dunkel), drei vorne
         for (int layer = 0; layer < LEG_LAYER_COUNT; layer++)
             for (int i = 0; i < LEGS_PER_LAYER; i++) {
                 double side = i - 1;
@@ -131,8 +160,8 @@ final class ReactorArt {
             }
     }
 
+    /** Malt den Käfigkörper und den Energiekern in Stufen nach dem Abstand zur Mitte. */
     private void cageAndCore() {
-        // Käfig und Kern
         p.sphere(cx, cy, 19, 17, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5});
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
         int[] glow =
@@ -156,6 +185,7 @@ final class ReactorArt {
             }
     }
 
+    /** Malt die gewölbten Käfigstäbe über den geschlossenen Kern und das waagrechte Halteband. */
     private void cageBars() {
         if (!open)
             for (int bar = -BAR_REACH_PX; bar <= BAR_REACH_PX; bar += BAR_SPACING_PX)
@@ -173,8 +203,8 @@ final class ReactorArt {
         p.rect((int) cx - 12, (int) cy - 1, 25, 2, Pal.STEEL_4);
     }
 
+    /** Malt den Kamin und die Warnlichter. */
     private void chimney() {
-        // Kamin und Warnlichter
         p.box((int) cx - 4, (int) cy - 26, 9, 9, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
         p.rect((int) cx - 5, (int) cy - 27, 11, 2, Pal.STEEL_5);
         p.light((int) cx - 3, (int) cy - 22, (f % 2 == 0) ? Pal.RED_4 : Pal.RED_2);
