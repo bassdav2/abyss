@@ -101,17 +101,42 @@ final class PlayerPainter {
     private final Frame emissive;
     private final DiverAnimator animator;
 
+    /**
+     * Merkt sich Zeichenziele und Animator.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param animator Wahl des Einzelbilds
+     */
     PlayerPainter(Frame frame, Frame emissive, DiverAnimator animator) {
         this.frame = frame;
         this.emissive = emissive;
         this.animator = animator;
     }
 
+    /**
+     * Zeichnet eine Grafik ohne Tönung samt ihrem Leuchten.
+     *
+     * @param sprite Grafik
+     * @param x Bildposition x in Pixeln
+     * @param y Bildposition y in Pixeln
+     * @param flip gespiegelt
+     */
     private void drawSprite(Sprite sprite, int x, int y, boolean flip) {
         frame.draw(sprite, x, y, flip);
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
     }
 
+    /**
+     * Zeichnet die Spielfigur: getönte Grafik mit Blinken, Leuchten, Schildblase und Begleitdrohne,
+     * in dieser Reihenfolge.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Kante des Bildausschnitts in Pixeln
+     * @param camY senkrechter Wackelversatz in Pixeln
+     * @param time Animationszeit in Sekunden
+     * @param look Aussehen der Spielfigur
+     */
     void draw(GameRun run, int camX, int camY, double time, Cosmetics look) {
         var p = run.player();
         var sprite = animator.sprite(run, look, time);
@@ -141,6 +166,15 @@ final class PlayerPainter {
         drawDrone(p, x, y, flip, time);
     }
 
+    /**
+     * Zeichnet die Schildblase als kreisende Punkte, solange der Schutzschild aktiv ist oder, bei
+     * vollem Schild, im Pulstakt.
+     *
+     * @param p Spielfigur
+     * @param x Bildposition der Figur x in Pixeln
+     * @param y Bildposition der Figur y (Fusspunkt) in Pixeln
+     * @param time Animationszeit in Sekunden
+     */
     private void drawShieldBubble(Player p, int x, int y, double time) {
         if (p.shieldTime() > 0
                 || p.shield() > 0
@@ -165,6 +199,15 @@ final class PlayerPainter {
         }
     }
 
+    /**
+     * Zeichnet die schwebende Begleitdrohne hinter der Figur, solange sie aktiv ist.
+     *
+     * @param p Spielfigur
+     * @param x Bildposition der Figur x in Pixeln
+     * @param y Bildposition der Figur y (Fusspunkt) in Pixeln
+     * @param flip gespiegelt, wenn die Figur nach links blickt
+     * @param time Animationszeit in Sekunden
+     */
     private void drawDrone(Player p, int x, int y, boolean flip, double time) {
         if (p.droneTime() > 0) {
             int dx = x - p.facing() * DRONE_OFFSET_X_PX,
