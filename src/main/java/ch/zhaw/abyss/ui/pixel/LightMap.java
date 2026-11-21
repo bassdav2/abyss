@@ -10,12 +10,19 @@ import static ch.zhaw.abyss.ui.pixel.Frame.RED_SHIFT;
 import java.util.Arrays;
 
 /**
- * Lichtkarte in halber Pixelauflösung. Punkt- und Kegellichter addieren Farbe; beim Anwenden wird
- * das Licht in Stufen quantisiert und mit einer Bayer-Matrix gerastert. Das ergibt die typischen
+ * Sammelt farbiges Licht in verkleinerter Auflösung und multipliziert es gestuft auf ein Pixelbild.
+ * Grundlicht, Punkt- und Kegellichter und Lichtschächte addieren Farbe; beim Anwenden wird das
+ * Licht in Stufen quantisiert und mit einer Bayer-Matrix gerastert. Das ergibt die typischen
  * gestuften Lichtkegel von Pixelspielen statt weicher Verläufe.
+ *
+ * <p>Die Kanäle summieren in {@code float}; die Summe hängt von der Reihenfolge der Lichtquellen ab
+ * und entscheidet über die Stufe. {@link #ambient} setzt alles zurück und beginnt jedes Bild.
  */
 public final class LightMap {
+    /** Geordnete 4 × 4-Bayer-Matrix zeilenweise, Schwellenstufen 0 bis 15. */
     private static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+
+    /** Zahl der Helligkeitsstufen je Lichtfaktor 1 beim Quantisieren. */
     private static final double STEPS = 9;
 
     /** Kantenlänge der Bayer-Matrix in Pixeln. */
@@ -45,13 +52,22 @@ public final class LightMap {
     /** Höchster Lichtfaktor vor dem Quantisieren; Werte über 1 hellen das Albedo auf. */
     private static final double MAX_LIGHT_FACTOR = 1.6;
 
-    private final int width, height, scale;
+    /** Breite und Höhe der Lichtkarte in Zellen. */
+    private final int width, height;
+
+    /** Kantenlänge einer Zelle in Frame-Pixeln. */
+    private final int scale;
+
+    /** Lichtfaktor je Zelle und Kanal, zeilenweise; 1 lässt das Albedo unverändert. */
     private final float[] red, green, blue;
 
     /**
-     * @param frameWidth Breite des Ziel-Frames
-     * @param frameHeight Höhe des Ziel-Frames
-     * @param scale Verkleinerungsfaktor der Lichtkarte
+     * Legt eine dunkle Lichtkarte an, die das Ziel-Frame mit Zellen der Kantenlänge {@code scale}
+     * abdeckt (aufgerundet).
+     *
+     * @param frameWidth Breite des Ziel-Frames in Pixeln
+     * @param frameHeight Höhe des Ziel-Frames in Pixeln
+     * @param scale Kantenlänge einer Zelle in Frame-Pixeln, im Spiel 2
      */
     public LightMap(int frameWidth, int frameHeight, int scale) {
         this.scale = scale;
@@ -63,10 +79,10 @@ public final class LightMap {
     }
 
     /**
-     * Setzt das Grundlicht.
+     * Setzt das Grundlicht in allen Zellen und verwirft damit alles bisher gesammelte Licht.
      *
-     * @param rgb Farbe
-     * @param intensity Helligkeit 0 bis 1
+     * @param rgb Lichtfarbe
+     * @param intensity Helligkeit, üblich 0 bis 1
      */
     public void ambient(int rgb, double intensity) {
         Arrays.fill(red, (float) (((rgb >> RED_SHIFT) & CHANNEL_MASK) / CHANNEL_MAX_D * intensity));
@@ -76,13 +92,14 @@ public final class LightMap {
     }
 
     /**
-     * Fügt ein weiches Punktlicht hinzu.
+     * Fügt ein weiches Punktlicht hinzu; die Helligkeit fällt quadratisch zum Rand ab. Radien bis
+     * ein Pixel und Intensitäten bis 0 tragen nichts bei.
      *
-     * @param x Mitte in Frame-Pixeln
-     * @param y Mitte in Frame-Pixeln
+     * @param x Mittelpunkt, Spalte in Frame-Pixeln
+     * @param y Mittelpunkt, Zeile in Frame-Pixeln
      * @param radius Radius in Frame-Pixeln
-     * @param rgb Farbe
-     * @param intensity Helligkeit in der Mitte
+     * @param rgb Lichtfarbe
+     * @param intensity Helligkeit in der Mitte, üblich 0 bis 1
      */
     public void point(double x, double y, double radius, int rgb, double intensity) {
         if (radius <= MIN_POINT_RADIUS_PX || intensity <= 0) return;
@@ -108,15 +125,16 @@ public final class LightMap {
     }
 
     /**
-     * Fügt einen Lichtkegel hinzu, etwa die Stirnlampe.
+     * Fügt einen Lichtkegel hinzu, etwa die Stirnlampe. Die Helligkeit fällt mit dem Abstand
+     * quadratisch und zum Kegelrand hin weich ab.
      *
-     * @param x Ursprung
-     * @param y Ursprung
-     * @param angle Richtung in Radiant
-     * @param spread halber Öffnungswinkel
+     * @param x Ursprung, Spalte in Frame-Pixeln
+     * @param y Ursprung, Zeile in Frame-Pixeln
+     * @param angle Richtung der Kegelachse in Radiant
+     * @param spread halber Öffnungswinkel in Radiant
      * @param length Reichweite in Frame-Pixeln
-     * @param rgb Farbe
-     * @param intensity Helligkeit
+     * @param rgb Lichtfarbe
+     * @param intensity Helligkeit auf der Achse, üblich 0 bis 1
      */
     public void cone(
             double x,
@@ -155,14 +173,15 @@ public final class LightMap {
     }
 
     /**
-     * Fügt einen senkrechten Lichtschacht hinzu, etwa Licht durch ein Bullauge.
+     * Fügt einen senkrechten Lichtschacht hinzu, etwa Licht durch ein Bullauge. Er wird nach unten
+     * linear schwächer; die äusserste Zellspalte jeder Seite bekommt die halbe Helligkeit.
      *
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
-     * @param rgb Farbe
-     * @param intensity Helligkeit oben; nach unten schwächer
+     * @param x linke Kante in Frame-Pixeln
+     * @param y obere Kante in Frame-Pixeln
+     * @param w Breite in Frame-Pixeln
+     * @param h Höhe in Frame-Pixeln
+     * @param rgb Lichtfarbe
+     * @param intensity Helligkeit oben, üblich 0 bis 1; nach unten schwächer
      */
     public void shaft(double x, double y, double w, double h, int rgb, double intensity) {
         float cr = (float) (((rgb >> RED_SHIFT) & CHANNEL_MASK) / CHANNEL_MAX_D * intensity);
@@ -183,11 +202,13 @@ public final class LightMap {
     }
 
     /**
-     * Multipliziert das Albedo mit dem gestuften Licht und addiert die Leuchtebene.
+     * Multipliziert das Albedo mit dem gestuften, gerasterten Licht und addiert die Leuchtebene;
+     * jeder Kanal sättigt bei 255.
      *
      * @param albedo Farbbild, wird überschrieben
-     * @param emissive Leuchtebene oder {@code null}
-     * @param top erste Zeile, die beleuchtet wird; darüber bleibt das Bild unverändert
+     * @param emissive Leuchtebene in derselben Grösse oder {@code null}
+     * @param top erste Zeile, die beleuchtet wird; darüber bleibt das Bild unverändert. Alle
+     *     Aufrufer im Spiel übergeben 0
      */
     public void apply(Frame albedo, Frame emissive, int top) {
         int fw = albedo.width, fh = albedo.height;
@@ -223,6 +244,14 @@ public final class LightMap {
         }
     }
 
+    /**
+     * Rundet einen Lichtfaktor auf seine Stufe; die Bayer-Schwelle entscheidet, ob er auf- oder
+     * abgerundet wird.
+     *
+     * @param value Lichtfaktor einer Zelle, über {@value #MAX_LIGHT_FACTOR} wie dieser Wert
+     * @param threshold Schwelle der Bayer-Matrix für dieses Pixel, 0 bis 1
+     * @return gestufter Lichtfaktor
+     */
     private static double quantize(float value, double threshold) {
         double v = Math.min(MAX_LIGHT_FACTOR, value) * STEPS;
         return Math.floor(v + threshold) / STEPS;
