@@ -103,12 +103,27 @@ final class SubmarineHullFittings {
     private final Frame frame, emissive;
     private final PixelFont font;
 
+    /**
+     * Merkt sich die Zeichenziele.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param font Schrift für die Kennung am Bug
+     */
     SubmarineHullFittings(Frame frame, Frame emissive, PixelFont font) {
         this.frame = frame;
         this.emissive = emissive;
         this.font = font;
     }
 
+    /**
+     * Zeichnet Welle, Blätter und Nabe des Propellers.
+     *
+     * @param x linke Kante des Rumpfs in Pixeln
+     * @param cy vertikale Mitte des Rumpfs in Pixeln
+     * @param time Zeit in Sekunden
+     * @param calm ruhige Darstellung ohne Drehung
+     */
     void drawPropeller(int x, int cy, double time, boolean calm) {
         // Propeller mit Welle
         double spin = calm ? 0 : time * PROPELLER_RADIANS_PER_SECOND;
@@ -123,6 +138,15 @@ final class SubmarineHullFittings {
         frame.fill(x - 13, cy - 2, 3, 5, HUB_BRASS);
     }
 
+    /**
+     * Zeichnet den Turm mit Tiefenrudern, Periskop, Antenne, Positionslicht und Fenstern.
+     *
+     * @param x linke Kante des Rumpfs in Pixeln
+     * @param w Länge des Rumpfs in Pixeln
+     * @param top Oberkante des Rumpfs in Pixeln
+     * @param time Zeit in Sekunden
+     * @param calm ruhige Darstellung mit stets leuchtendem Positionslicht
+     */
     void drawTower(int x, int w, int top, double time, boolean calm) {
         // Turm mit Tiefenrudern, Periskop und Antenne
         int towerX = x + (int) (w * .64), towerW = 52, towerH = 26;
@@ -176,6 +200,12 @@ final class SubmarineHullFittings {
         }
     }
 
+    /**
+     * Zeichnet das Bugruder und die Kennung.
+     *
+     * @param placement Lage und Grösse des Rumpfs
+     * @param bow Länge des Bugs in Pixeln
+     */
     void drawRudderAndName(Placement placement, int bow) {
         int x = placement.x(), cy = placement.cy(), w = placement.w(), h = placement.h();
         // Bugruder und Kennung
@@ -184,6 +214,14 @@ final class SubmarineHullFittings {
         font.draw(frame, "U-24", x + w - bow - 34, cy + h / 2 - 17, NAME_COLOR, 1);
     }
 
+    /**
+     * Zeichnet die aufsteigenden Blasen am Heck.
+     *
+     * @param x linke Kante des Rumpfs in Pixeln
+     * @param cy vertikale Mitte des Rumpfs in Pixeln
+     * @param time Zeit in Sekunden
+     * @param calm ruhige Darstellung ohne Blasen
+     */
     void drawBubbles(int x, int cy, double time, boolean calm) {
         // Blasen am Heck
         if (!calm) {
