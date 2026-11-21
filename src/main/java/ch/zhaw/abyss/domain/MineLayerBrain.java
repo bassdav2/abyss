@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Langsamer Minenleger, der scharfe Minen in die Laufwege wirft.
+ * Verhalten des Minenlegers, eines langsamen Bodengegners: hält Abstand und wirft scharfe Minen im
+ * Bogen dorthin, wo die Figur beim Ausholen stand.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -59,21 +60,25 @@ final class MineLayerBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 2.2;
 
+    /** Hält die Figur im Abstandskorridor für den Wurf. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.keepDistance(enemy, run, MIN_DISTANCE, MAX_DISTANCE);
     }
 
+    /** Holt aus, sobald der Minenleger am Boden steht und die Figur in Wurfweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE && enemy.grounded;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreisvorwarnung auf der Standfläche unter dem gemerkten Ziel. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         double surface =
@@ -86,6 +91,10 @@ final class MineLayerBrain extends Brain {
                 0);
     }
 
+    /**
+     * Wirft eine Mine vom Kopf des Minenlegers im Bogen zum gemerkten Ziel und meldet danach {@code
+     * SHOT}. Der Wurf verbraucht eine Kennung, auch wenn das Geschoss verworfen wird.
+     */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         double flightSeconds = MINE_FLIGHT_SECONDS;
@@ -106,11 +115,13 @@ final class MineLayerBrain extends Brain {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.y - enemy.height));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
