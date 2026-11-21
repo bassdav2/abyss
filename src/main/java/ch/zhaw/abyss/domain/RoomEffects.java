@@ -4,6 +4,8 @@ package ch.zhaw.abyss.domain;
  * Führt die raumweiten Wirkungen der Wächter auf die Figur: Tintenwolke und Sog, die beide mit dem
  * Raum enden.
  *
+ * <p>
+ *
  * <p>Muster: Information Expert (aus {@link GameRun} gelöst), Mitspieler {@link Player}.
  */
 final class RoomEffects {
@@ -16,7 +18,7 @@ final class RoomEffects {
     private final GameRun run;
 
     /** Sog: Zielpunkt, Stärke und verbleibende Dauer eines Zugs auf die Figur. */
-    private double pullX, pullSpeed, pullTime;
+    private double pullTargetX, pullSpeed, pullRemainingSeconds;
 
     RoomEffects(GameRun run) {
         this.run = run;
@@ -24,12 +26,12 @@ final class RoomEffects {
 
     void enterRoom() {
         run.ink = 0;
-        pullTime = 0;
+        pullRemainingSeconds = 0;
     }
 
     void update(double seconds) {
         run.ink = Math.max(0, run.ink - seconds);
-        pullTime = Math.max(0, pullTime - seconds);
+        pullRemainingSeconds = Math.max(0, pullRemainingSeconds - seconds);
     }
 
     /**
@@ -40,18 +42,19 @@ final class RoomEffects {
      * @param seconds Dauer
      */
     void pull(double x, double speed, double seconds) {
-        pullX = x;
+        pullTargetX = x;
         pullSpeed = speed;
-        pullTime = seconds;
+        pullRemainingSeconds = seconds;
     }
 
     /**
-     * @param p Figur
+     * @param player Figur
      * @return zusätzliche horizontale Geschwindigkeit durch einen Sog
      */
-    double pullOn(Player p) {
-        if (pullTime <= 0 || Math.abs(pullX - p.x) < PULL_DEAD_ZONE) return 0;
-        return Math.signum(pullX - p.x) * pullSpeed;
+    double pullOn(Player player) {
+        if (pullRemainingSeconds <= 0 || Math.abs(pullTargetX - player.x) < PULL_DEAD_ZONE)
+            return 0;
+        return Math.signum(pullTargetX - player.x) * pullSpeed;
     }
 
     /**
