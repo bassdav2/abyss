@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import static ch.zhaw.abyss.ui.render.HudRenderer.H;
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
 import static ch.zhaw.abyss.ui.render.HudStyle.DIM;
+import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
@@ -40,13 +41,13 @@ final class UpgradeGrid implements HudElement {
         int capacity = MODULE_COLUMNS * MODULE_ROWS;
         int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);
         int cell = 20;
-        int right = W - 8;
+        int right = W - EDGE_MARGIN_UI_PX;
         for (int i = 0; i < shown; i++) {
             var item = items.get(i);
             int col = i % MODULE_COLUMNS, row = i / MODULE_COLUMNS;
             int x = right - (MODULE_COLUMNS - col) * cell;
-            int y = H - 8 - (MODULE_ROWS - row) * cell;
-            if (items.size() <= MODULE_COLUMNS) y = H - 8 - cell;
+            int y = H - EDGE_MARGIN_UI_PX - (MODULE_ROWS - row) * cell;
+            if (items.size() <= MODULE_COLUMNS) y = H - EDGE_MARGIN_UI_PX - cell;
             int border =
                     item.evolution()
                             ? Pal.prism(time * .3 + i * .1, .5)
@@ -74,7 +75,7 @@ final class UpgradeGrid implements HudElement {
 
     private void drawOverflow(Frame f, ArrayList<Item> items, int shown, int right, int cell) {
         String more = "+" + (items.size() - shown);
-        int x = right - cell, y = H - 8 - cell;
+        int x = right - cell, y = H - EDGE_MARGIN_UI_PX - cell;
         f.fill(x, y, cell - 2, cell - 2, 0xC00A0F18);
         f.rect(x, y, cell - 2, cell - 2, Frame.alpha(MUTED, .6));
         font.drawCentered(f, more, x + 9, y + 6, MUTED, SHADOW, 1);
@@ -82,7 +83,7 @@ final class UpgradeGrid implements HudElement {
                 f,
                 "TAB · ALLE UPGRADES",
                 right - font.width("TAB · ALLE UPGRADES"),
-                H - 8 - MODULE_ROWS * cell - 12,
+                H - EDGE_MARGIN_UI_PX - MODULE_ROWS * cell - 12,
                 DIM,
                 SHADOW,
                 1);

@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
+import static ch.zhaw.abyss.ui.render.HudStyle.TEXT_PLATE_FILL;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Threat;
@@ -41,7 +42,7 @@ final class StatusLine implements HudElement {
         if (!parts.isEmpty()) {
             String line = String.join("   ·   ", parts);
             int w = font.width(line) + 20;
-            f.fill(cx - w / 2, y - 4, w, 15, 0x9005080E);
+            f.fill(cx - w / 2, y - 4, w, 15, TEXT_PLATE_FILL);
             font.drawCentered(f, line, cx, y, swarm > 0 ? Pal.RED_4 : MUTED, SHADOW, 1);
             y += 16;
         }

@@ -1,8 +1,10 @@
 package ch.zhaw.abyss.ui.render;
 
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
+import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
+import static ch.zhaw.abyss.ui.render.HudStyle.TEXT_PLATE_FILL;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -41,9 +43,9 @@ final class TutorialHints implements HudElement {
         else return;
         int y = 392;
         for (String line : lines) {
-            int w = font.width(line, 2) + 20;
-            f.fill(W / 2 - w / 2, y - 4, w, 22, 0x9005080E);
-            font.drawCentered(f, line, W / 2, y, TEXT, SHADOW, 2);
+            int w = font.width(line, LARGE_TEXT_SCALE) + 20;
+            f.fill(W / 2 - w / 2, y - 4, w, 22, TEXT_PLATE_FILL);
+            font.drawCentered(f, line, W / 2, y, TEXT, SHADOW, LARGE_TEXT_SCALE);
             y += 24;
         }
     }

@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui.render;
 
 import static ch.zhaw.abyss.ui.render.HudRenderer.H;
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
+import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
@@ -40,8 +41,8 @@ final class MessageOverlay {
                 text = text.substring(0, text.length() - 2);
             if (!text.equals(t.text())) text = text + "…";
             int w = font.width(text) + 16, y = 6 + shown * 17;
-            f.fill(W - 8 - w, y - 3, w, 14, Frame.alpha(0xFF050A12, .92 * a));
-            f.fill(W - 8 - w, y - 3, 2, 14, Frame.alpha(t.color(), a));
+            f.fill(W - EDGE_MARGIN_UI_PX - w, y - 3, w, 14, Frame.alpha(0xFF050A12, .92 * a));
+            f.fill(W - EDGE_MARGIN_UI_PX - w, y - 3, 2, 14, Frame.alpha(t.color(), a));
             font.draw(f, text, W - 16 - font.width(text), y, Frame.alpha(t.color(), a), 1);
         }
     }

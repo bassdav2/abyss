@@ -1,6 +1,8 @@
 package ch.zhaw.abyss.ui.render;
 
 import static ch.zhaw.abyss.ui.render.HudRenderer.H;
+import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
+import static ch.zhaw.abyss.ui.render.HudStyle.EMPTY_PIP;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
@@ -29,10 +31,10 @@ final class LoadoutPanel implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
-        int y = H - 8 - 42;
-        widgets.slot(f, 8, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
+        int y = H - EDGE_MARGIN_UI_PX - 42;
+        widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
         for (int i = 0; i < Weapon.MAX_LEVEL; i++)
-            f.fill(10 + i * 5, y + 44, 3, 3, i < p.weaponLevel() ? Pal.RUST_6 : 0xFF3A4450);
+            f.fill(10 + i * 5, y + 44, 3, 3, i < p.weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
         double cooldown = p.abilityCooldown() / Math.max(.01, p.abilityCooldownTotal());
         boolean ready = cooldown <= 0 && p.energy() >= p.module().cost();
         widgets.slot(

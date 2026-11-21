@@ -1,6 +1,8 @@
 package ch.zhaw.abyss.ui.render;
 
 import static ch.zhaw.abyss.ui.render.HudRenderer.W;
+import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
+import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
@@ -39,8 +41,8 @@ final class RunInfoPanel implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
-        int x = W - 8 - 216;
-        panel(f, x, 8, 216, 62);
+        int x = W - EDGE_MARGIN_UI_PX - 216;
+        panel(f, x, EDGE_MARGIN_UI_PX, 216, 62);
         String depth = String.format("%02d", run.room().depth() + 1);
         font.drawShadow(f, depth, x + 10, 14, TEXT, SHADOW, 3);
         font.drawShadow(
@@ -77,8 +79,8 @@ final class RunInfoPanel implements HudElement {
                 17 - (scrapBump > 0 ? 1 : 0),
                 scrapBump > 0 ? Pal.RUST_7 : Pal.RUST_6,
                 SHADOW,
-                2);
+                LARGE_TEXT_SCALE);
         icon(f, IconArt.misc("core"), x + 136, 50);
-        font.drawShadow(f, "" + p.cores(), x + 150, 43, Pal.TEAL_5, SHADOW, 2);
+        font.drawShadow(f, "" + p.cores(), x + 150, 43, Pal.TEAL_5, SHADOW, LARGE_TEXT_SCALE);
     }
 }

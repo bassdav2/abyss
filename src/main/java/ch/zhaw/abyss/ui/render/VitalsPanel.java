@@ -1,5 +1,8 @@
 package ch.zhaw.abyss.ui.render;
 
+import static ch.zhaw.abyss.ui.render.HudStyle.EDGE_MARGIN_UI_PX;
+import static ch.zhaw.abyss.ui.render.HudStyle.EMPTY_PIP;
+import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 import static ch.zhaw.abyss.ui.render.HudWidgets.bar;
@@ -39,7 +42,7 @@ final class VitalsPanel implements HudElement {
         // Integrität mit nachlaufender Schadensanzeige
         if (shownHealth < 0 || shownHealth < p.health()) shownHealth = p.health();
         shownHealth += (p.health() - shownHealth) * .08;
-        panel(f, 8, 8, 300, 70);
+        panel(f, EDGE_MARGIN_UI_PX, EDGE_MARGIN_UI_PX, 300, 70);
         icon(f, IconArt.misc("heart"), 24, 22);
         bar(
                 f,
@@ -83,7 +86,7 @@ final class VitalsPanel implements HudElement {
                 f.fill(x, y, 9, 8, Pal.RED_2);
                 f.fill(x + 3, y + 1, 3, 6, Pal.BONE);
                 f.fill(x + 1, y + 3, 7, 2, Pal.BONE);
-            } else f.rect(x, y, 9, 8, 0xFF3A4450);
+            } else f.rect(x, y, 9, 8, EMPTY_PIP);
         }
     }
 
@@ -95,11 +98,11 @@ final class VitalsPanel implements HudElement {
         font.drawOutlined(
                 f,
                 level,
-                24 - font.width(level, 2) / 2,
+                24 - font.width(level, LARGE_TEXT_SCALE) / 2,
                 56,
                 pending ? Pal.WHITE : Pal.VIOLET_5,
                 SHADOW,
-                2);
+                LARGE_TEXT_SCALE);
         f.fill(42, 60, 252, 8, Pal.OUTLINE);
         int xpWidth = (int) Math.round(250 * Math.min(1, p.xp() / need));
         f.fill(43, 61, xpWidth, 6, Pal.VIOLET_3);
