@@ -21,6 +21,7 @@ public final class Ocean {
     private final int[] gradient;
     private final double[] snowX, snowY, snowSpeed;
     private final int[] rocks;
+    private final OceanScenery scenery;
     private int sector = -1;
     private double time;
 
@@ -31,6 +32,7 @@ public final class Ocean {
     public Ocean(int width, int height) {
         this.width = width;
         this.height = height;
+        scenery = new OceanScenery(width, height);
         gradient = new int[width * height];
         var random = new Random(99);
         snowX = new double[90];
@@ -70,32 +72,14 @@ public final class Ocean {
         if (sector != this.sector) buildGradient(sector);
         System.arraycopy(gradient, 0, frame.pixels(), 0, gradient.length);
         double t = calm ? 0 : time;
-        drawLightShafts(frame, camX, t);
+        scenery.drawLightShafts(frame, camX, t);
         int far = SECTOR_COLORS[Math.max(0, Math.min(3, sector))][2];
         drawRockNeedles(frame, camX, far);
-        drawKelp(frame, camX, t, far);
+        scenery.drawKelp(frame, camX, t, far);
         drawLeviathan(frame, emissive, t, calm, far);
         drawFishSchools(frame, camX, t, far);
         drawGlowCreatures(frame, emissive, camX, t, far);
         drawMarineSnow(frame, camX, t);
-    }
-
-    private void drawLightShafts(Frame frame, double camX, double t) {
-        // Lichtschächte von oben
-        for (int s = 0; s < 4; s++) {
-            double base =
-                    ((s * 173 - camX * .08 + Math.sin(t * .2 + s) * 20) % (width + 160)
-                                            + width
-                                            + 160)
-                                    % (width + 160)
-                            - 80;
-            for (int y = 0; y < height * .75; y++) {
-                double fade = 1 - y / (height * .75);
-                int x0 = (int) (base + y * .35);
-                for (int w = 0; w < 18 + s * 5; w++)
-                    if (((x0 + w + y) & 3) != 0) frame.add(x0 + w, y, 0xFF6FB8C8, .06 * fade);
-            }
-        }
     }
 
     private void drawRockNeedles(Frame frame, double camX, int far) {
@@ -106,19 +90,6 @@ public final class Ocean {
             if (index < 0) index += rocks.length;
             int top = height - rocks[index];
             frame.fill(x, top, 1, height - top, rockColor);
-        }
-    }
-
-    private void drawKelp(Frame frame, double camX, double t, int far) {
-        // Tang
-        for (int k = 0; k < 14; k++) {
-            double x = ((k * 91 - camX * .32) % (width + 60) + width + 60) % (width + 60) - 30;
-            int len = 50 + (k * 37) % 70;
-            for (int y = 0; y < len; y++) {
-                int px = (int) (x + Math.sin(y * .08 + t * .8 + k) * (y * .12));
-                frame.pixel(px, height - y, Pal.mix(Pal.GREEN_0, far, .35));
-                if (y % 9 == 4) frame.pixel(px + 1, height - y, Pal.GREEN_1);
-            }
         }
     }
 
