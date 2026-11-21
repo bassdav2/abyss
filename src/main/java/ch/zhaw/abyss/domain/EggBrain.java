@@ -9,26 +9,29 @@ package ch.zhaw.abyss.domain;
  */
 final class EggBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {}
+    void approach(Enemy enemy, GameRun run, double seconds) {}
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return false;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return 1;
     }
 
     @Override
-    void spawned(Enemy e, GameRun run) {
+    void spawned(Enemy enemy, GameRun run) {
         Enemy mother = null;
-        for (var other : run.enemies) if (other.id == e.parentId && other.alive()) mother = other;
-        var parent = mother != null ? mother : e;
+        for (var other : run.enemies)
+            if (other.id == enemy.parentId && other.alive()) mother = other;
+        var parent = mother != null ? mother : enemy;
         for (int i = -1; i <= 1; i++)
-            run.summon(EnemyKind.MITE, e.x + i * 26, GameRun.FLOOR, parent);
-        run.emit(new GameEvent(GameEvent.Type.SPAWN, e.x, e.y, EnemyKind.EGG.ordinal(), "hatch"));
-        e.escaped = true;
+            run.summon(EnemyKind.MITE, enemy.x + i * 26, GameRun.FLOOR, parent);
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.SPAWN, enemy.x, enemy.y, EnemyKind.EGG.ordinal(), "hatch"));
+        enemy.escaped = true;
     }
 }
