@@ -12,6 +12,7 @@ final class Arsenal {
     private final MissileSwarm missileSwarm;
     private final AbsoluteZero absoluteZero;
     private final TeslaField teslaField;
+    private final PlasmaVolley plasmaVolley;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -21,6 +22,7 @@ final class Arsenal {
         this.missileSwarm = new MissileSwarm(run);
         this.absoluteZero = new AbsoluteZero(run);
         this.teslaField = new TeslaField(run);
+        this.plasmaVolley = new PlasmaVolley(run);
     }
 
     /**
@@ -263,7 +265,7 @@ final class Arsenal {
         double aim = aimAssist(originX, originY);
         int count = 1 + p.stats.extraProjectiles();
         if (p.weapon == Weapon.PLASMA) {
-            firePlasma(swing, originX, originY, aim, count);
+            plasmaVolley.fire(swing, originX, originY, aim, count);
             return;
         }
         for (int i = 0; i < count; i++) {
@@ -309,30 +311,6 @@ final class Arsenal {
         }
         if (best == null) return 0;
         return Math.atan2(best.centerY() - originY, (best.x - originX) * p.facing);
-    }
-
-    /** Plasmakugeln: explodieren beim Aufprall, die dritte Ladung besonders gross. */
-    private void firePlasma(Swing swing, double originX, double originY, double aim, int count) {
-        var p = run.player;
-        boolean heavy = p.swingIndex == 2;
-        for (int i = 0; i < count; i++) {
-            double angle = aim + (i - (count - 1) / 2.0) * .12;
-            var plasma =
-                    run.shoot(
-                            Projectile.Kind.PLASMA,
-                            true,
-                            originX,
-                            originY,
-                            p.facing * Math.cos(angle) * 880,
-                            Math.sin(angle) * 880,
-                            swing.damage(),
-                            heavy ? 18 : 12,
-                            1.2);
-            plasma.explosionRadius = (heavy ? 150 : 85) * p.stats.area();
-            plasma.homing = p.stacks(Item.HOMING) > 0;
-        }
-        p.lungeVelocity = p.facing * swing.lunge() * 11;
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, originX, originY));
     }
 
     private void useAbility() {
