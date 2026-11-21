@@ -1,8 +1,9 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Sicherheitsautomat des Kommandodecks: hält mittleren Abstand und stösst dann mit dem Schockstab
- * weit nach vorn. Ein Treffer verlangsamt durch Schock.
+ * Verhalten des Sicherheitsautomaten, eines Bodengegners des Kommandodecks: rückt auf mittleren
+ * Abstand heran, springt der Figur auf Stege nach und stösst mit dem Schockstab weit nach vorn. Ein
+ * Treffer schockt die Figur.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -63,15 +64,21 @@ final class EnforcerBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.5;
 
+    /**
+     * Rückt heran. Steht die Figur höher und nah genug, springt der Automat ihr vom Boden aus nach;
+     * nur dann zieht der Schritt einen Zufallswert.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
+        // Bitgenau (V1): Der Zufallszug bleibt letzter Operand der Kette.
         if (enemy.grounded
                 && Steering.dy(enemy, run) < -HOP_HEIGHT_GAP
                 && Math.abs(Steering.dx(enemy, run)) < HOP_RANGE
                 && run.rng.nextDouble() < seconds * HOP_CHANCE_PER_SECOND) enemy.vy = -HOP_SPEED;
     }
 
+    /** Holt aus, sobald der Automat am Boden steht und die Figur in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
@@ -79,11 +86,13 @@ final class EnforcerBrain extends Brain {
                 && enemy.grounded;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenvorwarnung vom Automaten aus in Blickrichtung. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -94,11 +103,16 @@ final class EnforcerBrain extends Brain {
                 enemy.y);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Stösst jeden Schritt in Blickrichtung vor und prüft danach den einmaligen Nahkampftreffer;
+     * erreicht die Zone die Figur, wird sie geschockt.
+     */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         enemy.vx =
@@ -107,11 +121,13 @@ final class EnforcerBrain extends Brain {
             run.player.statuses.apply(Status.SHOCK, SHOCK_SECONDS);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
