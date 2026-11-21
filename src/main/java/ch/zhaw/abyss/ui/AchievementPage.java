@@ -16,6 +16,9 @@ import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
+
+import java.util.Set;
 
 /**
  * Zeichnet die Seite Erfolge von Freischalten: Liste aller Erfolge in drei Spalten und Detailfeld
@@ -120,24 +123,32 @@ final class AchievementPage {
                         ROW_WIDTH_UI_PX,
                         ROW_HEIGHT_UI_PX,
                         FOCUS_ROW_COLOR);
-            f.fill(
-                    x + CHECK_FILL_INSET_UI_PX,
-                    y + 1,
-                    CHECK_FILL_SIZE_UI_PX,
-                    CHECK_FILL_SIZE_UI_PX,
-                    done ? Pal.GREEN_4 : OPEN_CHECK_COLOR);
-            f.rect(
-                    x,
-                    y - 1,
-                    CHECK_BOX_SIZE_UI_PX,
-                    CHECK_BOX_SIZE_UI_PX,
-                    done ? Pal.GREEN_2 : Pal.STEEL_3);
+            checkBox(f, x, y, done);
             g.text(
                     x + ENTRY_TEXT_X_UI_PX,
                     y + 1,
                     entry.title(),
                     done ? Gui.TEXT : focused ? Gui.TEXT : Gui.MUTED);
         }
+        detail(g, earned, shown);
+    }
+
+    private static void checkBox(Frame f, int x, int y, boolean done) {
+        f.fill(
+                x + CHECK_FILL_INSET_UI_PX,
+                y + 1,
+                CHECK_FILL_SIZE_UI_PX,
+                CHECK_FILL_SIZE_UI_PX,
+                done ? Pal.GREEN_4 : OPEN_CHECK_COLOR);
+        f.rect(
+                x,
+                y - 1,
+                CHECK_BOX_SIZE_UI_PX,
+                CHECK_BOX_SIZE_UI_PX,
+                done ? Pal.GREEN_2 : Pal.STEEL_3);
+    }
+
+    private static void detail(Gui g, Set<Achievement> earned, Achievement shown) {
         g.screen(AX, DETAIL_Y_UI_PX, AW, DETAIL_HEIGHT_UI_PX, Tone.TEAL);
         g.big(
                 AX + DETAIL_INSET_X_UI_PX,
