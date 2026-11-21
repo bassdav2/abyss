@@ -70,7 +70,7 @@ public final class EnemyArt {
             case WELDER -> new Entry(centered(44, 38, 35), MachineArt::welder);
             case TURRET -> new Entry(centered(34, 44, 41), MachineArt::turret);
             case MINELAYER -> new Entry(centered(46, 34, 31), MachineArt::minelayer);
-            case JELLY -> new Entry(centered(36, 44, 32), SeaLifeArt::jelly);
+            case JELLY -> new Entry(centered(36, 44, 32), JellyArt::jelly);
             case EEL -> new Entry(centered(54, 28, 25), SeaLifeArt::eel);
             case SHIELDBEARER -> new Entry(centered(52, 48, 45), GuardArt::shieldbearer);
             case ENFORCER -> new Entry(centered(50, 50, 47), GuardArt::enforcer);
@@ -81,7 +81,7 @@ public final class EnemyArt {
             case NANODRONE -> new Entry(centered(20, 18, 14), DroneArt::nanodrone);
             case SPITTER -> new Entry(centered(26, 22, 20), CrawlerArt::spitter);
             case FUSE -> new Entry(centered(22, 18, 15), CrawlerArt::fuse);
-            case PRISM -> new Entry(centered(30, 38, 26), SeaLifeArt::prism);
+            case PRISM -> new Entry(centered(30, 38, 26), JellyArt::prism);
             case LANCER -> new Entry(centered(34, 14, 10), SeaLifeArt::lancer);
             case CRAB -> new Entry(centered(34, 24, 21), CrawlerArt::crab);
             case HIVE -> new Entry(centered(40, 40, 38), BroodArt::hive);
