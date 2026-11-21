@@ -10,7 +10,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet die Beute eines Raums: Versorgungskisten, Schrott, Heilung, Energie, Kerne und
- * Energiesplitter.
+ * Energiesplitter. Zieht keinen Zufall.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -81,11 +81,20 @@ final class LootPainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     LootPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
     }
 
+    /**
+     * Zeichnet alle unversehrten Versorgungskisten; eine getroffene Kiste wackelt.
+     *
+     * @param run Tauchgang mit den Kisten in Welteinheiten
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawCrates(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         for (var crate : run.crates()) {
@@ -110,6 +119,13 @@ final class LootPainter {
         }
     }
 
+    /**
+     * Zeichnet ein Beutestück etwas über seiner Weltlage; Schrott wechselt sein Bild, Kerne
+     * pulsieren.
+     *
+     * @param pickup Beutestück mit Lage in Welteinheiten
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawPickup(Pickup pickup, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         int x = toPixels(pickup.x()) - camX, y = toPixels(pickup.y()) + camY - PICKUP_LIFT_PX;
@@ -141,7 +157,14 @@ final class LootPainter {
                                     * Math.sin(view.time() * CORE_GLOW_PULSE_RADIANS_PER_SECOND));
     }
 
-    /** Energiesplitter: kleiner Kristall, der mit seinem Wert wächst und pulsiert. */
+    /**
+     * Energiesplitter: kleiner Kristall, der mit seinem Wert wächst und pulsiert.
+     *
+     * @param pickup Energiesplitter; Wert und Kennung bestimmen Grösse und Blinkphase
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln, schon um die Schwebehöhe der Beute angehoben
+     * @param view Uhr dieses Bildes
+     */
     private void drawShard(Pickup pickup, int x, int y, FrameView view) {
         int size =
                 pickup.value() >= SHARD_LARGE_VALUE
