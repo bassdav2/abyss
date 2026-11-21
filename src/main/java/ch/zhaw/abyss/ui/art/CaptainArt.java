@@ -10,6 +10,75 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class CaptainArt {
+    /** Erstes Bild der Ruhe, ab dem der Körper um ein Pixel absinkt. */
+    private static final int IDLE_LOWERED_FROM_FRAME = 2;
+
+    /** Periode des Wippens beim Gehen in Animationsbildern. */
+    private static final int MOVE_BOB_PERIOD_FRAMES = 3;
+
+    /** Phase innerhalb der Gehperiode, in der der Körper um ein Pixel absinkt. */
+    private static final int MOVE_BOB_LOWERED_PHASE = 1;
+
+    /** Spalte der Hüfte in Ruhe in Pixeln. */
+    private static final int HIP_X = 36;
+
+    /** Vorschub der Hüfte beim Schuss in Pixeln. */
+    private static final int STRIKE_LEAN_PX = 3;
+
+    /** Zeile der Hüfte in Ruhe in Pixeln. */
+    private static final int HIP_Y = 43;
+
+    /** Absinken der Hüfte beim Knien in der Erholung in Pixeln. */
+    private static final int KNEEL_SINK_PX = 6;
+
+    /** Ausschlag des Schrittpendels in Pixeln. */
+    private static final int STRIDE_PX = 4;
+
+    /** Grundfarbe des Mantels (Marineblau). */
+    private static final int COAT_NAVY = 0xFF1B2944;
+
+    /** Helle Stufe des Mantels: Brustbahn. */
+    private static final int COAT_NAVY_LIGHT = 0xFF2E4468;
+
+    /** Dunkle Stufe des Mantels: Beine, Saum, Knopfleiste und hinterer Arm. */
+    private static final int COAT_NAVY_DARK = 0xFF0F172A;
+
+    /** Zeile des ersten Mantelknopfs, Versatz zur Hüfte in Pixeln. */
+    private static final int BUTTON_FIRST_DY = -14;
+
+    /** Zeile, vor der die Mantelknöpfe enden, Versatz zur Hüfte in Pixeln. */
+    private static final int BUTTON_END_DY = 6;
+
+    /** Abstand der Mantelknöpfe in Pixeln. */
+    private static final int BUTTON_SPACING_PX = 5;
+
+    /** Spalte der ersten Franse am Schulterstück, Versatz zur Hüfte in Pixeln. */
+    private static final int FRINGE_FIRST_DX = -11;
+
+    /** Spalte, vor der die Fransen enden, Versatz zur Hüfte in Pixeln. */
+    private static final int FRINGE_END_DX = -4;
+
+    /** Abstand der Fransen am Schulterstück in Pixeln. */
+    private static final int FRINGE_SPACING_PX = 2;
+
+    /** Spalte, vor der der Sehschlitz des Helms endet, Versatz zur Helmmitte in Pixeln. */
+    private static final int VISOR_END_DX = 7;
+
+    /** Zielwinkel der Kanone beim Ausholen in Radiant. */
+    private static final double AIM_WINDUP_RADIANS = -.15;
+
+    /** Zielwinkel der Kanone beim Schuss in Radiant. */
+    private static final double AIM_STRIKE_RADIANS = -.05;
+
+    /** Zielwinkel der gesenkten Kanone beim Knien in Radiant. */
+    private static final double AIM_KNEEL_RADIANS = .9;
+
+    /** Zielwinkel der Kanone in Ruhe und beim Gehen in Radiant. */
+    private static final double AIM_REST_RADIANS = .35;
+
+    /** Bild des Schusses, in dem das Mündungsfeuer leuchtet. */
+    private static final int MUZZLE_FLASH_FRAME = 0;
+
     private final Painter p;
     private final Anim anim;
     private final int f;
@@ -26,14 +95,18 @@ final class CaptainArt {
         this.anim = anim;
         this.f = f;
         int bob =
-                anim == Anim.IDLE ? (f >= 2 ? 1 : 0) : anim == Anim.MOVE ? (f % 3 == 1 ? 1 : 0) : 0;
+                anim == Anim.IDLE
+                        ? (f >= IDLE_LOWERED_FROM_FRAME ? 1 : 0)
+                        : anim == Anim.MOVE
+                                ? (f % MOVE_BOB_PERIOD_FRAMES == MOVE_BOB_LOWERED_PHASE ? 1 : 0)
+                                : 0;
         this.kneel = anim == Anim.RECOVER;
-        this.hipX = 36 + (anim == Anim.STRIKE ? 3 : 0);
-        this.hipY = 43 + bob + (kneel ? 6 : 0);
-        this.step = anim == Anim.MOVE ? Gait.stride(f, 4) : 0;
-        this.coat = 0xFF1B2944;
-        this.coatLight = 0xFF2E4468;
-        this.coatDark = 0xFF0F172A;
+        this.hipX = HIP_X + (anim == Anim.STRIKE ? STRIKE_LEAN_PX : 0);
+        this.hipY = HIP_Y + bob + (kneel ? KNEEL_SINK_PX : 0);
+        this.step = anim == Anim.MOVE ? Gait.stride(f, STRIDE_PX) : 0;
+        this.coat = COAT_NAVY;
+        this.coatLight = COAT_NAVY_LIGHT;
+        this.coatDark = COAT_NAVY_DARK;
     }
 
     // --- Der Lotse: Kapitän mit Mantel, Mützenhelm und Harpunenkanone -------------------------
@@ -68,7 +141,8 @@ final class CaptainArt {
                 coat);
         p.rect((int) hipX - 12, (int) hipY + 6, 24, 2, coatDark);
         p.rect((int) hipX - 1, (int) hipY - 17, 2, 24, coatDark);
-        for (int y = -14; y < 6; y += 5) p.px((int) hipX + 2, (int) hipY + y, Pal.RUST_6);
+        for (int y = BUTTON_FIRST_DY; y < BUTTON_END_DY; y += BUTTON_SPACING_PX)
+            p.px((int) hipX + 2, (int) hipY + y, Pal.RUST_6);
         p.rect((int) hipX - 8, (int) hipY - 18, 5, 18, coatLight);
         p.rect((int) hipX - 9, (int) hipY - 6, 19, 2, Pal.RUST_2);
     }
@@ -77,7 +151,8 @@ final class CaptainArt {
         // Schulterstücke
         p.rect((int) hipX - 11, (int) hipY - 19, 7, 3, Pal.RUST_5);
         p.rect((int) hipX + 5, (int) hipY - 19, 7, 3, Pal.RUST_5);
-        for (int x = -11; x < -4; x += 2) p.px((int) hipX + x, (int) hipY - 16, Pal.RUST_6);
+        for (int x = FRINGE_FIRST_DX; x < FRINGE_END_DX; x += FRINGE_SPACING_PX)
+            p.px((int) hipX + x, (int) hipY - 16, Pal.RUST_6);
     }
 
     private void helmet() {
@@ -91,7 +166,8 @@ final class CaptainArt {
         p.light((int) hx - 1, (int) hy - 7, Pal.RUST_6);
         p.rect((int) hx + 1, (int) hy - 1, 6, 3, Pal.INK);
         boolean angry = anim == Anim.WINDUP || anim == Anim.STRIKE;
-        for (int x = 1; x < 7; x++) p.light((int) hx + x, (int) hy, angry ? Pal.RED_5 : Pal.RUST_6);
+        for (int x = 1; x < VISOR_END_DX; x++)
+            p.light((int) hx + x, (int) hy, angry ? Pal.RED_5 : Pal.RUST_6);
     }
 
     private void backArm() {
@@ -101,7 +177,12 @@ final class CaptainArt {
 
     private void harpoonCannon() {
         // Harpunenkanone am vorderen Arm
-        double aim = anim == Anim.WINDUP ? -.15 : anim == Anim.STRIKE ? -.05 : kneel ? .9 : .35;
+        double aim =
+                anim == Anim.WINDUP
+                        ? AIM_WINDUP_RADIANS
+                        : anim == Anim.STRIKE
+                                ? AIM_STRIKE_RADIANS
+                                : kneel ? AIM_KNEEL_RADIANS : AIM_REST_RADIANS;
         double sx = hipX + 7, sy = hipY - 15;
         double ex = sx + Math.cos(aim) * 7, ey = sy + Math.sin(aim) * 7;
         p.thick(sx, sy, ex, ey, 4, coat);
@@ -111,7 +192,7 @@ final class CaptainArt {
         p.thick(gx, gy, gx + Math.cos(aim) * 5, gy + Math.sin(aim) * 5, 2, Pal.STEEL_6);
         p.px((int) (gx + Math.cos(aim) * 6), (int) (gy + Math.sin(aim) * 6), Pal.STEEL_7);
         p.rect((int) ex - 1, (int) ey + 2, 4, 2, Pal.RUST_4);
-        if (anim == Anim.STRIKE && f == 0) {
+        if (anim == Anim.STRIKE && f == MUZZLE_FLASH_FRAME) {
             p.light((int) (gx + Math.cos(aim) * 8), (int) gy, Pal.RUST_7);
             p.light((int) (gx + Math.cos(aim) * 9), (int) gy - 1, Pal.WHITE);
         }
