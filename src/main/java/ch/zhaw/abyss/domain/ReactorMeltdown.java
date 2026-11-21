@@ -56,16 +56,18 @@ final class ReactorMeltdown implements BossAttack {
      * @return {@code true}, wenn eine Kernschmelze gestoppt wurde
      */
     static boolean cool(GameRun run) {
-        for (var e : run.enemies)
-            if (e.alive()
-                    && e.kind == EnemyKind.REACTOR
-                    && e.state == Enemy.State.WINDUP
-                    && e.pattern == ReactorBrain.MELTDOWN) {
-                e.state = Enemy.State.STUNNED;
-                e.stateTime = 4.5;
-                e.telegraph = null;
-                e.attacks++;
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "VENTED"));
+        for (var enemy : run.enemies)
+            if (enemy.alive()
+                    && enemy.kind == EnemyKind.REACTOR
+                    && enemy.state == Enemy.State.WINDUP
+                    && enemy.pattern == ReactorBrain.MELTDOWN) {
+                enemy.state = Enemy.State.STUNNED;
+                enemy.stateTime = 4.5;
+                enemy.telegraph = null;
+                enemy.attacks++;
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "VENTED"));
                 return true;
             }
         return false;
