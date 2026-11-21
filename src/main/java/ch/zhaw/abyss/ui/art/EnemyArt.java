@@ -9,27 +9,56 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Prozedural gemalte Gegner. Jede Art besteht aus wenigen schattierten Grundformen mit leuchtenden
- * Augen; die Animation entsteht aus verschobenen Gliedmassen je Bild.
+ * Register der Gegnerzeichnungen: ordnet jeder Gegnerart Leinwand, Anker und Zeichnung zu und malt
+ * daraus alle Animationsbilder.
+ *
+ * <p>Jede Art besteht aus wenigen schattierten Grundformen mit leuchtenden Augen; die Animation
+ * entsteht aus verschobenen Gliedmassen je Bild. Nicht zuständig für die Zeichnungen selbst: Sie
+ * stehen in den Familienklassen ({@code CrawlerArt}, {@code DroneArt}, {@code GuardArt}, {@code
+ * ShieldbearerArt}, {@code MachineArt}, {@code SeaLifeArt}, {@code JellyArt}, {@code BroodArt}) und
+ * in je einer Klasse pro Wächter ({@code WardenArt}, {@code ReactorArt}, {@code BroodMotherArt},
+ * {@code CaptainArt}, {@code EmpressArt}).
+ *
+ * <p>Zeichnungsdaten: Leinwand und Anker je Gegner in Pixeln, Ursprung oben links.
+ *
+ * <p>Muster: Fassade (vor den Gegnerzeichnungen), Mitspieler {@code EnemyDrawing}, {@code
+ * SpriteSpec}.
  */
 public final class EnemyArt {
-    /** Animationen der Gegner. */
+    /**
+     * Animationen der Gegner mit ihrer Bildzahl; Namen und Reihenfolge der Konstanten nie ändern.
+     */
     public enum Anim {
+        /** Ruhe, vier Bilder. */
         IDLE(4),
+        /** Gehen, Schwimmen oder Fliegen, sechs Bilder. */
         MOVE(6),
+        /** Ausholen vor dem Angriff, zwei Bilder. */
         WINDUP(2),
+        /** Angriff, zwei Bilder. */
         STRIKE(2),
+        /** Erholung nach dem Angriff, zwei Bilder. */
         RECOVER(2),
+        /** Treffer, ein Bild. */
         HURT(1);
 
+        /** Zahl der Einzelbilder der Animation. */
         private final int frames;
 
+        /**
+         * Legt die Bildzahl einer Animation fest.
+         *
+         * @param frames Zahl der Einzelbilder, mindestens 1
+         */
         Anim(int frames) {
             this.frames = frames;
         }
 
         /**
-         * @return Anzahl Bilder
+         * Liefert die Zahl der Einzelbilder dieser Animation; die Bildnummern laufen von 0 bis
+         * Bildzahl minus 1.
+         *
+         * @return Bildzahl, mindestens 1
          */
         public int frames() {
             return frames;
@@ -39,10 +68,10 @@ public final class EnemyArt {
     private EnemyArt() {}
 
     /**
-     * Malt alle Animationen einer Gegnerart.
+     * Malt alle Animationen einer Gegnerart, je Animation die Bilder in der Folge ihrer Nummern.
      *
-     * @param kind Art
-     * @return Einzelbilder je Animation
+     * @param kind Gegnerart; jede Art hat einen Eintrag im Register
+     * @return Einzelbilder je Animation, jede Liste unveränderlich und so lang wie die Bildzahl
      */
     public static Map<Anim, List<Sprite>> build(EnemyKind kind) {
         var result = new EnumMap<Anim, List<Sprite>>(Anim.class);
@@ -54,6 +83,15 @@ public final class EnemyArt {
         return result;
     }
 
+    /**
+     * Malt ein Bild: legt die Leinwand des Registereintrags an, lässt die Zeichnung malen und
+     * schliesst mit Kontur und Anker ab.
+     *
+     * @param kind Gegnerart
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     * @return fertiges Einzelbild
+     */
     private static Sprite paint(EnemyKind kind, Anim anim, int f) {
         Entry entry = entry(kind);
         var p = entry.spec().canvas();
@@ -61,6 +99,14 @@ public final class EnemyArt {
         return entry.spec().finish(p);
     }
 
+    /**
+     * Liefert den Registereintrag einer Gegnerart. Der {@code switch} nennt alle Arten ohne {@code
+     * default}; der Compiler prüft so die Vollständigkeit. Die Wächter haben einen eigenen Anker
+     * neben der Mitte, alle anderen einen mittigen ({@link #centered}).
+     *
+     * @param kind Gegnerart
+     * @return Leinwand, Anker und Zeichnung der Art
+     */
     private static Entry entry(EnemyKind kind) {
         return switch (kind) {
             case SCUTTLER -> new Entry(centered(36, 26, 23), CrawlerArt::scuttler);
@@ -94,6 +140,15 @@ public final class EnemyArt {
         };
     }
 
+    /**
+     * Leinwand mit waagrecht mittigem Anker in Spalte {@code width / 2} (Ganzzahldivision; alle
+     * Breiten im Register sind gerade, es wird also nie gerundet).
+     *
+     * @param width Breite der Leinwand in Pixeln
+     * @param height Höhe der Leinwand in Pixeln
+     * @param anchorY Anker, Zeile in Pixeln (Fusspunkt der Figur)
+     * @return Leinwand und Anker
+     */
     private static SpriteSpec centered(int width, int height, int anchorY) {
         return new SpriteSpec(width, height, width / 2, anchorY);
     }
@@ -101,8 +156,8 @@ public final class EnemyArt {
     /**
      * Ein Eintrag des Registers.
      *
-     * @param spec Leinwand und Anker
-     * @param drawing Zeichnung je Bild
+     * @param spec Leinwand und Anker in Pixeln
+     * @param drawing Zeichnung, die je Bild auf die Leinwand malt
      */
     private record Entry(SpriteSpec spec, EnemyDrawing drawing) {}
 }
