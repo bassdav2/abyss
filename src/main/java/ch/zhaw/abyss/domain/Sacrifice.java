@@ -3,8 +3,10 @@ package ch.zhaw.abyss.domain;
 /**
  * Opfer eines Schreinhandels: prüft, ob die Figur es bringen kann, und zieht es ab.
  *
+ * <p>Die vier Opfer sind geteilte Exemplare. Zustandslos.
+ *
  * <p>Muster: Null-Objekt ({@link #NONE} für Handel ohne abtrennbares Opfer), Mitspieler {@link
- * ShrineDeal}.
+ * ShrineDeal}, {@link Rewards}.
  */
 sealed interface Sacrifice {
     /** Kein abtrennbares Opfer; das verfluchte Upgrade ist selbst der Preis. */
@@ -29,6 +31,8 @@ sealed interface Sacrifice {
     int MIN_MEDKITS_COUNT = 1;
 
     /**
+     * Einzige Vorbedingung eines Handels; der Gewinn wird nie befragt.
+     *
      * @param player Figur
      * @return {@code true}, wenn die Figur das Opfer nicht bringen kann
      */
@@ -43,14 +47,25 @@ sealed interface Sacrifice {
      */
     void payBy(Player player);
 
-    /** Opfer ohne Wirkung. */
+    /** Opfer ohne Wirkung; das neutrale Exemplar. */
     record NoSacrifice() implements Sacrifice {
+        /**
+         * Zieht nichts ab.
+         *
+         * @param player Figur
+         */
         @Override
         public void payBy(Player player) {}
     }
 
     /** Opfer eines Anteils des maximalen Lebens. */
     record HealthShare() implements Sacrifice {
+        /**
+         * Erhöht den dauerhaften Lebensabzug um {@value #HEALTH_SACRIFICE_SHARE} des maximalen
+         * Lebens und berechnet die Werte neu.
+         *
+         * @param player Figur
+         */
         @Override
         public void payBy(Player player) {
             player.healthPenalty += player.maxHealth * HEALTH_SACRIFICE_SHARE;
@@ -60,11 +75,20 @@ sealed interface Sacrifice {
 
     /** Opfer eines festen Schrottbetrags. */
     record Scrap() implements Sacrifice {
+        /**
+         * @param player Figur
+         * @return {@code true}, wenn weniger als {@value #SCRAP_SACRIFICE} Schrott vorhanden ist
+         */
         @Override
         public boolean refusedBy(Player player) {
             return player.salvage < SCRAP_SACRIFICE;
         }
 
+        /**
+         * Bucht den Schrott ab.
+         *
+         * @param player Figur
+         */
         @Override
         public void payBy(Player player) {
             player.salvage -= SCRAP_SACRIFICE;
@@ -73,11 +97,20 @@ sealed interface Sacrifice {
 
     /** Opfer aller Medkits. */
     record AllMedkits() implements Sacrifice {
+        /**
+         * @param player Figur
+         * @return {@code true}, wenn kein Medkit vorhanden ist
+         */
         @Override
         public boolean refusedBy(Player player) {
             return player.repairKits < MIN_MEDKITS_COUNT;
         }
 
+        /**
+         * Leert den Medkit-Vorrat.
+         *
+         * @param player Figur
+         */
         @Override
         public void payBy(Player player) {
             player.repairKits = 0;
