@@ -2,6 +2,8 @@ package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
 
+import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.domain.Threat;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -25,6 +27,32 @@ final class PauseScreen {
     void draw(Gui g) {
         var run = nav.run();
         var p = run.player();
+        drawMenu(g);
+        // Überblick über den laufenden Tauchgang
+        int x = CX + 170;
+        g.panel(x, 92, 290, 330);
+        g.text(x + 16, 106, "TAUCHGANG", Pal.TEAL_5);
+        drawFacts(g, run, p, x);
+        var threat = run.room().threat();
+        if (threat != Threat.NONE)
+            g.wrap(
+                    x + 16,
+                    340,
+                    258,
+                    "BEDROHUNG: " + threat.title() + ". Hilft: " + threat.counter(),
+                    Pal.RED_4,
+                    5);
+        g.center(
+                CX,
+                460,
+                String.format(
+                        "RAUM %02d/%d  ·  SEED %d",
+                        run.room().depth() + 1, RoomGenerator.ROOM_COUNT, run.seed()),
+                Gui.DIM);
+        g.center(CX, 476, "Beim Verlassen startest du später am letzten Raumeingang.", Gui.DIM);
+    }
+
+    private void drawMenu(Gui g) {
         g.panel(CX - 150, 92, 300, 330);
         g.screen(CX - 134, 108, 268, 62, Tone.TEAL);
         g.bigCenter(CX, 118, "PAUSE", Gui.TEXT, 4);
@@ -46,10 +74,9 @@ final class PauseScreen {
         if (g.button("menu", CX - 120, 390, 240, 20, "ZUM HAUPTMENÜ", Tone.QUIET, true))
             nav.title();
         g.prefer("pause.0");
-        // Überblick über den laufenden Tauchgang
-        int x = CX + 170;
-        g.panel(x, 92, 290, 330);
-        g.text(x + 16, 106, "TAUCHGANG", Pal.TEAL_5);
+    }
+
+    private static void drawFacts(Gui g, GameRun run, Player p, int x) {
         String[][] facts = {
             {"RAUM", String.format("%02d/%d", run.room().depth() + 1, RoomGenerator.ROOM_COUNT)},
             {"DURCHLAUF", "" + (run.cycle() + 1)},
@@ -69,22 +96,5 @@ final class PauseScreen {
             g.text(x + 16, 130 + i * 20, facts[i][0], Gui.DIM);
             g.right(x + 274, 130 + i * 20, facts[i][1], Pal.RUST_6);
         }
-        var threat = run.room().threat();
-        if (threat != Threat.NONE)
-            g.wrap(
-                    x + 16,
-                    340,
-                    258,
-                    "BEDROHUNG: " + threat.title() + ". Hilft: " + threat.counter(),
-                    Pal.RED_4,
-                    5);
-        g.center(
-                CX,
-                460,
-                String.format(
-                        "RAUM %02d/%d  ·  SEED %d",
-                        run.room().depth() + 1, RoomGenerator.ROOM_COUNT, run.seed()),
-                Gui.DIM);
-        g.center(CX, 476, "Beim Verlassen startest du später am letzten Raumeingang.", Gui.DIM);
     }
 }
