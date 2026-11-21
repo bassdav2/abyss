@@ -7,14 +7,14 @@ import java.util.Random;
 /**
  * Baut die begehbare Geometrie eines Raums: Breite, Laufstege und Lage der Beute.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
- * Zustandslos.
+ * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link
+ * PlatformTemplate}. Zustandslos.
  */
 final class LayoutGenerator {
-    /** Höhe der unteren Stege in Welteinheiten. */
+    /** Höhe der unteren Stege in Welteinheiten; auch Höhe in {@link PlatformTemplate}. */
     static final double LOW = 470;
 
-    /** Höhe der hohen Stege in Welteinheiten. */
+    /** Höhe der hohen Stege in Welteinheiten; auch Höhe in {@link PlatformTemplate}. */
     static final double HIGH = 335;
 
     /** Höhe der obersten Stege des Oberdecks in Welteinheiten. */
@@ -229,7 +229,12 @@ final class LayoutGenerator {
 
     /**
      * Oberdeck breiter Endgame-Räume: hohe Stege über den unteren, damit Horden auch von oben
-     * kommen und die Figur Höhe als Ausweg nutzen kann.
+     * kommen und die Figur Höhe als Ausweg nutzen kann. Zieht den Startpunkt, je Steg einen
+     * Wahrheitswert nur bei freier Höhe und dann den Abstand zum nächsten Steg.
+     *
+     * @param out Stege des Raums; die Oberdeck-Stege werden angehängt
+     * @param width Raumbreite in Welteinheiten
+     * @param random Strom des Oberdecks
      */
     private static void skyDeck(List<Platform> out, double width, Random random) {
         for (double x = SKY_DECK_START + random.nextInt(SKY_DECK_START_SPREAD);
