@@ -4,7 +4,8 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet die Bedienelemente, die einen Wert ändern: Wahlschalter, Regler und Ziffernfeld.
+ * Zeichnet die Bedienelemente, die einen Wert ändern: Wahlschalter und Regler selbst, das
+ * Ziffernfeld über {@link DigitField}.
  *
  * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
  * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
@@ -85,46 +86,26 @@ final class ValueControls {
      */
     private static final int SLIDER_VALUE_RIGHT_UI_PX = 44;
 
-    /** Höhe eines Ziffernfelds in Oberflächenpixeln: {@value}. */
-    private static final int FIELD_HEIGHT_UI_PX = 20;
-
-    /** Höchstzahl der Ziffern in einem Ziffernfeld: {@value}. */
-    private static final int FIELD_MAX_DIGITS_COUNT = 12;
-
-    /** Deckkraft des Fokusrahmens eines Ziffernfelds: {@value}. */
-    private static final double FIELD_FOCUS_ALPHA = .7;
-
-    /**
-     * Abstand des Textes von der linken Kante eines Ziffernfelds in Oberflächenpixeln: {@value}.
-     */
-    private static final int FIELD_TEXT_X_UI_PX = 6;
-
-    /** Abstand des Textes von der Oberkante eines Ziffernfelds in Oberflächenpixeln: {@value}. */
-    private static final int FIELD_TEXT_Y_UI_PX = 7;
-
-    /** Blinkfrequenz der Schreibmarke im Ziffernfeld in Halbperioden pro Sekunde: {@value}. */
-    private static final int FIELD_CARET_BLINKS_PER_SECOND = 2;
-
     private final Gui gui;
     private final GuiInput input;
-    private final FocusMap focusMap;
     private final Controls controls;
     private final ControlShapes shapes;
+    private final DigitField digitField;
 
     /**
      * Erzeugt die wertändernden Bedienelemente.
      *
      * @param gui Oberfläche mit Zielbild, Zeit, Text und Fokusabfrage
      * @param input Eingabe des Bildes
-     * @param focusMap Fokuskarte, die das Ziffernfeld beim Klick fokussiert
+     * @param focusMap Fokuskarte für das Ziffernfeld
      * @param controls gemeinsamer Bildzustand mit Auslösemerker und Rückmeldung
      */
     ValueControls(Gui gui, GuiInput input, FocusMap focusMap, Controls controls) {
         this.gui = gui;
         this.input = input;
-        this.focusMap = focusMap;
         this.controls = controls;
         shapes = new ControlShapes(gui);
+        digitField = new DigitField(gui, input, focusMap);
     }
 
     private Frame f() {
@@ -270,8 +251,7 @@ final class ValueControls {
     }
 
     /**
-     * Zeichnet ein Ziffernfeld und übernimmt getippte Ziffern; siehe {@link Gui#field}. Ein Klick
-     * fokussiert das Feld auch dann, wenn in diesem Bild schon ein Element ausgelöst hat.
+     * Leitet weiter an {@link DigitField#field}.
      *
      * @param id eindeutiger Name im Bildschirm
      * @param x linke Kante in Oberflächenpixeln
@@ -279,28 +259,9 @@ final class ValueControls {
      * @param w Breite in Oberflächenpixeln
      * @param value bisheriger Inhalt
      * @param placeholder Hinweis bei leerem Feld
-     * @return neuer Inhalt, höchstens {@link #FIELD_MAX_DIGITS_COUNT} Ziffern
+     * @return neuer Inhalt
      */
     String field(String id, int x, int y, int w, String value, String placeholder) {
-        gui.target(id, x, y, w, FIELD_HEIGHT_UI_PX);
-        if (input.clicked() && input.inside(x, y, w, FIELD_HEIGHT_UI_PX)) {
-            focusMap.focus(id);
-            input.consumeClick();
-        }
-        boolean focused = gui.focused(id);
-        String next = value;
-        if (focused) {
-            for (char c : input.typed().toCharArray())
-                if (Character.isDigit(c) && next.length() < FIELD_MAX_DIGITS_COUNT) next = next + c;
-            if (input.backspaced() && !next.isEmpty()) next = next.substring(0, next.length() - 1);
-        }
-        gui.screen(x, y, w, FIELD_HEIGHT_UI_PX, Gui.Tone.TEAL);
-        if (focused) f().rect(x - 1, y - 1, w + 2, 22, Frame.alpha(Pal.RUST_6, FIELD_FOCUS_ALPHA));
-        if (next.isEmpty())
-            gui.text(x + FIELD_TEXT_X_UI_PX, y + FIELD_TEXT_Y_UI_PX, placeholder, Gui.DIM);
-        else gui.text(x + FIELD_TEXT_X_UI_PX, y + FIELD_TEXT_Y_UI_PX, next, Pal.TEAL_6);
-        if (focused && ((int) (gui.time() * FIELD_CARET_BLINKS_PER_SECOND)) % 2 == 0)
-            f().fill(x + 8 + gui.width(next), y + 6, 5, 9, Pal.TEAL_5);
-        return next;
+        return digitField.field(id, x, y, w, value, placeholder);
     }
 }
