@@ -60,7 +60,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior GLOWFISH = new GlowfishBrain();
 
     /** Verhalten der Nanodrohne ({@link EnemyKind#NANODRONE}). */
-    static final EnemyBehavior NANODRONE = new Behaviors.Nanodrone();
+    static final EnemyBehavior NANODRONE = new NanodroneBrain();
 
     /** Verhalten des Säurespuckers ({@link EnemyKind#SPITTER}). */
     static final EnemyBehavior SPITTER = new Behaviors.Spitter();

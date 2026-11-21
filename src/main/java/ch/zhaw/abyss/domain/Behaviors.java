@@ -42,60 +42,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    // --- Schwarmgegner: einfache, günstige Verhaltensweisen für Horden --------------------------
-
-    /**
-     * Nanodrohne: kreist im Pulk über der Figur und stürzt sich nacheinander herab. Der Versatz
-     * über die Kennung verteilt die Drohnen gleichmässig auf dem Kreis.
-     */
-    static final class Nanodrone extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            double angle = e.id * 1.713 + e.animationTime * 1.4;
-            double tx = run.player.x + Math.cos(angle) * 170;
-            double ty = run.player.centerY() - 90 + Math.sin(angle) * 70;
-            flyTo(e, tx, ty, speed(e));
-            face(e, run);
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.hypot(dx(e, run), run.player.centerY() - e.centerY()) < 260;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .38;
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .34;
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            double angle = Math.atan2(e.targetY - e.centerY(), e.targetX - e.x);
-            e.vx = Math.cos(angle) * speed(e) * 2.7;
-            e.vy = Math.sin(angle) * speed(e) * 2.7;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            contact(e, run, 8);
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .6;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.1 + (e.id % 5) * .22;
-        }
-    }
-
     // --- Endgame-Schwärme: jede Art greift anders an -------------------------------------------
 
     /** Säurespucker: hält Abstand und wirft Säureklumpen im hohen Bogen auf die Figur. */
