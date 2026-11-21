@@ -13,6 +13,12 @@ import java.util.List;
  * @param drawing Zeichnung der Grafik
  */
 record SmallSprite(String name, Drawing drawing) {
+    /** Dunkle Stufe der Kryokugel. */
+    private static final int CRYO_DEEP = 0xFF2A5A8A;
+
+    /** Helle Stufe der Kryokugel, Reifblau. */
+    private static final int CRYO_FROST = 0xFF8AC0F0;
+
     private static final List<SmallSprite> ALL =
             List.of(
                     new SmallSprite("scrap0", p -> scrap(p, false)),
@@ -104,7 +110,7 @@ record SmallSprite(String name, Drawing drawing) {
     }
 
     private static void cryo(Painter p) {
-        p.sphere(10, 6, 3.5, 3.5, new int[] {0xFF2A5A8A, 0xFF4A8ACF, 0xFF8AC0F0, Pal.WHITE});
+        p.sphere(10, 6, 3.5, 3.5, new int[] {CRYO_DEEP, Pal.CRYO_BLUE, CRYO_FROST, Pal.WHITE});
         p.light(10, 6, Pal.TEAL_6);
     }
 
