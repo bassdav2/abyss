@@ -13,6 +13,16 @@ import static ch.zhaw.abyss.infrastructure.music.DrumVoice.Kind.RISER;
 import static ch.zhaw.abyss.infrastructure.music.DrumVoice.Kind.SHAKER;
 import static ch.zhaw.abyss.infrastructure.music.DrumVoice.Kind.SNARE;
 import static ch.zhaw.abyss.infrastructure.music.DrumVoice.Kind.TOM;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.BACKBEAT;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.BREAK;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.EIGHTHS;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.FILL;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.FOUR;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.OFFBEAT;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.ONE;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.ROLL;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.THEME;
+import static ch.zhaw.abyss.infrastructure.music.Motifs.THEME_CHORDS;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,22 +34,6 @@ import java.util.Map;
  * und Becken, 0.5 Schlagzeug, 0.75 Melodie, 0.9 volle Wucht.
  */
 final class Scores {
-    /** Leitmotiv in d-Moll, acht Takte. */
-    static final String THEME =
-            "d5:12 f5:4 | e5:8 c5:8 | d5:12 a5:4 | g5:8 e5:8 | f5:4 g5:4 a5:8 | g5:4 e5:4 c5:8"
-                    + " | bb4:4 d5:4 g5:4 f5:4 | e5:8 c#5:4 a4:4";
-
-    private static final String THEME_CHORDS = "Bbmaj7 C Dm A7 Bbmaj7 C Gm A7";
-    private static final String FOUR = "X . . . X . . . X . . . X . . .";
-    private static final String BACKBEAT = ". . . . X . . . . . . . X . . .";
-    private static final String OFFBEAT = ". . x . . . x . . . x . . . x .";
-    private static final String EIGHTHS = "x o x o x o x o x o x o x o x o";
-    private static final String ONE = "X . . . . . . . . . . . . . . .";
-    private static final String ROLL = ". . . . x . x . x x x x X X X X";
-    private static final String FILL = ". . . . . . . . . . x . x x X X";
-    private static final String BREAK =
-            "X . . . . . . . . . X . . . . . | X . . . . . . . . . X . . X . .";
-
     private Scores() {}
 
     /** Alle Stücke in Spielreihenfolge. */
