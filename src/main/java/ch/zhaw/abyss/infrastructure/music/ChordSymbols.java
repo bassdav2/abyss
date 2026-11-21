@@ -42,7 +42,7 @@ final class ChordSymbols {
         int[] intervals = QUALITIES.get(m.group(3));
         if (intervals == null)
             throw new IllegalArgumentException("Unbekannte Akkordart: " + symbol);
-        int bass = m.group(4) == null ? -1 : PitchNames.pitchClass(m.group(4));
+        int bass = m.group(4) == null ? Chord.NO_BASS : PitchNames.pitchClass(m.group(4));
         return new Chord(PitchNames.pitchClass(m.group(1) + m.group(2)), intervals, bass);
     }
 }
