@@ -53,10 +53,25 @@ final class OceanGlowCreatures {
 
     private final int width;
 
+    /**
+     * Merkt sich die Bildbreite.
+     *
+     * @param width Bildbreite in Pixeln
+     */
     OceanGlowCreatures(int width) {
         this.width = width;
     }
 
+    /**
+     * Zeichnet die pulsierenden Leuchtwesen; jedes {@value #GLOW_VIOLET_EVERY}. leuchtet violett,
+     * die übrigen türkis.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param camX Kameraposition in Pixeln
+     * @param t Zeit in Sekunden, 0 bei ruhiger Darstellung
+     * @param far ferne, dunkelste Farbe der Sektion als ARGB
+     */
     void drawGlowCreatures(Frame frame, Frame emissive, double camX, double t, int far) {
         // Ferne Leuchtwesen
         for (int k = 0; k < GLOW_CREATURE_COUNT; k++) {
