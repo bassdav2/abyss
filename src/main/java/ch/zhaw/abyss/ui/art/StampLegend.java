@@ -7,6 +7,9 @@ package ch.zhaw.abyss.ui.art;
  * <p>Muster: Pure Fabrication (aus {@link Painter} gelöst), Mitspieler {@link Stamp}.
  */
 final class StampLegend {
+    /** Einziger Grossbuchstabe, der nicht leuchtet. */
+    private static final char UNLIT_CAPITAL = 'O';
+
     private final Object[] colors;
 
     StampLegend(Object[] colors) {
@@ -17,7 +20,7 @@ final class StampLegend {
         for (int i = 0; i < colors.length; i += 2)
             if (((String) colors[i]).charAt(0) == ch) {
                 int c = (Integer) colors[i + 1];
-                if (Character.isUpperCase(ch) && ch != 'O') painter.light(x, y, c);
+                if (Character.isUpperCase(ch) && ch != UNLIT_CAPITAL) painter.light(x, y, c);
                 else painter.px(x, y, c);
                 break;
             }
