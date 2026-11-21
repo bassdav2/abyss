@@ -31,7 +31,7 @@ final class LevelUps {
 
     private final GameRun run;
     private final LevelOfferRoller offerRoller;
-    private List<Offer> levelOffers = List.of();
+    private List<Offer> offers = List.of();
 
     LevelUps(GameRun run) {
         this.run = run;
@@ -54,39 +54,39 @@ final class LevelUps {
      * @param amount Rohwert der Splitter
      */
     void gainXp(double amount) {
-        var p = run.player;
-        p.xp += amount * p.stats.xpGain();
+        var player = run.player;
+        player.xp += amount * player.stats.xpGain();
         boolean leveled = false;
-        while (p.xp >= xpToNext(p.level) && p.level < MAX_LEVEL) {
-            p.xp -= xpToNext(p.level);
-            p.level++;
-            p.pendingLevelUps++;
+        while (player.xp >= xpToNext(player.level) && player.level < MAX_LEVEL) {
+            player.xp -= xpToNext(player.level);
+            player.level++;
+            player.pendingLevelUps++;
             leveled = true;
             run.emit(
                     new GameEvent(
                             GameEvent.Type.LEVEL_UP,
-                            p.x,
-                            p.y - LEVEL_UP_EVENT_HEIGHT,
-                            p.level,
+                            player.x,
+                            player.y - LEVEL_UP_EVENT_HEIGHT,
+                            player.level,
                             ""));
         }
-        if (leveled && levelOffers.isEmpty()) levelOffers = offerRoller.roll();
+        if (leveled && offers.isEmpty()) offers = offerRoller.roll();
     }
 
     void rollOffers() {
-        levelOffers = offerRoller.roll();
+        offers = offerRoller.roll();
     }
 
     void restoreOffers() {
-        var p = run.player;
-        levelOffers = p.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
+        var player = run.player;
+        offers = player.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
     }
 
     /**
      * @return Auswahl des nächsten offenen Levelaufstiegs, leer ohne offene Aufstiege
      */
     List<Offer> offers() {
-        return levelOffers;
+        return offers;
     }
 
     /**
@@ -97,12 +97,12 @@ final class LevelUps {
      * @return {@code true}, wenn die Belohnung verbucht wurde
      */
     boolean choose(Offer offer) {
-        var p = run.player;
-        if (p.pendingLevelUps <= 0 || !levelOffers.contains(offer)) return false;
+        var player = run.player;
+        if (player.pendingLevelUps <= 0 || !offers.contains(offer)) return false;
         if (!run.rewards.grant(offer) && offer.type() != Offer.Type.HEAL) return false;
-        p.pendingLevelUps--;
-        p.invulnerableTime = Math.max(p.invulnerableTime, CHOICE_INVULNERABLE_SECONDS);
-        levelOffers = p.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
+        player.pendingLevelUps--;
+        player.invulnerableTime = Math.max(player.invulnerableTime, CHOICE_INVULNERABLE_SECONDS);
+        offers = player.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
         run.announceResonances();
         return true;
     }
