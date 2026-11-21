@@ -29,11 +29,11 @@ final class WardenBrain extends BossBrain {
 
     /** Angriffsmuster des Schottmeisters, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
-        LEGACY, // CHARGE
+        new WardenCharge(),
         LEGACY, // SLAM
-        LEGACY, // SUMMON
+        new WardenSummon(),
         LEGACY, // LEAP
-        LEGACY, // FEINT
+        new WardenFeint(),
         LEGACY, // ANCHOR
         LEGACY, // RAIN
         LEGACY // RIVETS
@@ -92,12 +92,21 @@ final class WardenBrain extends BossBrain {
         }
     }
 
+    /**
+     * Ausholzeit des Ansturms; die Finte holt genauso aus, damit sie bis zum Bremsen nicht vom
+     * Ansturm zu unterscheiden ist.
+     *
+     * @param enemy gesteuerter Schottmeister
+     * @return Ausholzeit in Sekunden, vor dem Faktor für «Flink»
+     */
+    static double chargeWindupSeconds(Enemy enemy) {
+        return enemy.enraged ? .8 : .95;
+    }
+
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
-            case CHARGE, FEINT -> e.enraged ? .8 : .95;
             case SLAM -> e.aux > 0 ? .35 : .8;
-            case SUMMON -> .7;
             case ANCHOR -> .7;
             case RAIN -> 1.0;
             case RIVETS -> .85;
@@ -105,13 +114,28 @@ final class WardenBrain extends BossBrain {
         };
     }
 
+    /**
+     * Vorwarnung des Ansturms, die auch die Finte zeigt: eine Bodenlinie vom Schottmeister bis kurz
+     * vor die Wand, auf die er blickt.
+     *
+     * @param enemy gesteuerter Schottmeister
+     * @param run laufender Tauchgang
+     * @return Bodenlinie vom Standort bis vor die Wand in Blickrichtung
+     */
+    static Telegraph chargeTelegraph(Enemy enemy, GameRun run) {
+        double width = run.layout().width();
+        return new Telegraph(
+                Telegraph.Shape.FLOOR,
+                enemy.x,
+                enemy.y,
+                enemy.facing > 0 ? width - 50 : 50,
+                enemy.y);
+    }
+
     /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
     static Telegraph legacyTelegraph(Enemy e, GameRun run) {
         double width = run.layout().width();
         return switch (e.pattern) {
-            case CHARGE, FEINT ->
-                    new Telegraph(
-                            Telegraph.Shape.FLOOR, e.x, e.y, e.facing > 0 ? width - 50 : 50, e.y);
             case SLAM, RIVETS ->
                     new Telegraph(Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, width - 60, 0);
             case LEAP ->
@@ -126,8 +150,6 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
-            case CHARGE -> 3;
-            case FEINT -> 3.4;
             case LEAP -> 2.5;
             case RIVETS -> .7;
             default -> .3;
@@ -143,14 +165,6 @@ final class WardenBrain extends BossBrain {
     static void legacyStrikeStart(Enemy e, GameRun run) {
         switch (e.pattern) {
             case SLAM -> slam(e, run, 17);
-            case SUMMON -> {
-                if (Brain.minions(e, run) < 3) {
-                    var kind = run.cycle() > 0 ? EnemyKind.FUSE : EnemyKind.SCUTTLER;
-                    run.summon(kind, 120, GameRun.FLOOR, e);
-                    run.summon(kind, run.layout().width() - 120, GameRun.FLOOR, e);
-                    if (run.cycle() > 0) run.summon(EnemyKind.CRAB, e.x, GameRun.FLOOR, e);
-                }
-            }
             case LEAP -> {
                 e.vy = -1050;
                 e.grounded = false;
@@ -213,15 +227,6 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
     static void legacyStrike(Enemy e, GameRun run) {
         switch (e.pattern) {
-            case CHARGE -> {
-                e.vx = e.facing * (e.enraged ? 720 : 640);
-                Strikes.melee(e, run, 90, 150, 20);
-                if (Steering.atWall(e, run)) {
-                    run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 120, ""));
-                    e.stateTime = 0;
-                }
-            }
-            case FEINT -> feint(e, run);
             case LEAP -> {
                 e.vx = e.homeX;
                 if (e.grounded && e.stateTime < 2.3) {
@@ -250,37 +255,6 @@ final class WardenBrain extends BossBrain {
         }
     }
 
-    /**
-     * Finte: stürmt los, bremst nach der halben Strecke, dreht sich zur Figur und stürmt schneller
-     * zurück. Wer zu früh ausweicht, läuft in den zweiten Ansturm.
-     */
-    private static void feint(Enemy e, GameRun run) {
-        if (e.step == 0) {
-            e.vx = e.facing * 640;
-            Strikes.melee(e, run, 90, 150, 20);
-            if (e.clock > .55 || Steering.atWall(e, run)) {
-                e.step = 3;
-                e.clock = 0;
-                e.vx = 0;
-                run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, e.x, e.y - e.height));
-            }
-        } else if (e.step == 3) {
-            e.vx = 0;
-            if (e.clock > .3) {
-                Steering.face(e, run);
-                e.step = 4;
-                e.strikeHit = false;
-            }
-        } else {
-            e.vx = e.facing * 880;
-            Strikes.melee(e, run, 90, 150, 22);
-            if (Steering.atWall(e, run)) {
-                run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 140, ""));
-                e.stateTime = 0;
-            }
-        }
-    }
-
     private static void slam(Enemy e, GameRun run, double damage) {
         run.shockwaves(e.x, damage * run.enemyDamage(), e.enraged ? 520 : 430);
         run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 170, ""));
@@ -296,10 +270,7 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
-            case CHARGE -> 2.2;
-            case FEINT -> 2.4;
             case SLAM -> 1.5;
-            case SUMMON -> .9;
             case RAIN -> 1.8;
             case ANCHOR -> .8;
             case RIVETS -> 1.3;
