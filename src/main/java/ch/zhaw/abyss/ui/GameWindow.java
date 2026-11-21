@@ -1,12 +1,9 @@
 package ch.zhaw.abyss.ui;
 
-import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.domain.GameRun;
-import ch.zhaw.abyss.domain.Interaction;
-import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.infrastructure.AudioSystem;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -44,7 +41,7 @@ import javax.imageio.ImageIO;
  * GameRun#interaction()}) und ruft dann Anwendungsfälle auf.
  */
 public final class GameWindow implements AutoCloseable, Navigator {
-    private enum Screen {
+    enum Screen {
         TITLE,
         LOADOUT,
         WARDROBE,
@@ -78,15 +75,9 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final RunScreens runScreens;
     private final Scene scene;
     private Screen screen = Screen.TITLE;
-    private GameRun run;
     private final SimulationClock clock = new SimulationClock();
+    private final RunSession session;
     private AnimationTimer loop;
-    private double outcomeDelay;
-    // Sekunden in der Siegesszene.
-    private final SceneTimer ending = new SceneTimer();
-    // Sekunden im Auftakt vor dem ersten Tauchgang.
-    private final SceneTimer intro = new SceneTimer();
-    private boolean endingSeen;
     private boolean inGameModal;
 
     /**
@@ -98,6 +89,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.stage = stage;
         this.service = service;
         this.arguments = arguments;
+        this.session = new RunSession(this, clock);
         this.menus = new MenuScreens(this);
         this.runScreens = new RunScreens(this);
         gui.onConfirm(() -> audio.play("click"));
@@ -145,47 +137,40 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private void tick(long now) {
         double dt = clock.frameSeconds(now);
         var settings = service.profile().settings();
-        if (screen == Screen.PLAY && run != null && intro.playing()) {
-            intro.advance(dt);
+        if (screen == Screen.PLAY && session.run() != null && session.intro().playing()) {
+            session.intro().advance(dt);
             renderer.update(dt, null, settings);
-            renderer.renderIntro(intro.seconds(), settings);
-            if (intro.seconds() > 9) skipIntro();
-        } else if (screen == Screen.PLAY && run != null) {
+            renderer.renderIntro(session.intro().seconds(), settings);
+            if (session.intro().seconds() > 9) skipIntro();
+        } else if (screen == Screen.PLAY && session.run() != null) {
             clock.accumulate(dt, renderer.timeScale());
             while (clock.stepDue()) {
-                service.step(SimulationClock.STEP, input.frame(renderer.screenX(run.player().x())));
+                service.step(
+                        SimulationClock.STEP,
+                        input.frame(renderer.screenX(session.run().player().x())));
                 clock.consumeStep();
             }
-            for (var event : run.drainEvents()) {
-                renderer.event(event, run, settings);
+            for (var event : session.run().drainEvents()) {
+                renderer.event(event, session.run(), settings);
                 audio.event(event);
             }
             clock.holdHitStop(renderer.takeHitStop());
-            if (run.pendingLevelUps() > 0
-                    && (run.phase() == GameRun.Phase.RUNNING
-                            || run.phase() == GameRun.Phase.ROOM_CLEARED)) {
-                setScreen(Screen.LEVEL_UP);
-                audio.play("upgrade");
-            }
-            if (run.phase() == GameRun.Phase.DEFEAT || run.phase() == GameRun.Phase.VICTORY) {
-                outcomeDelay += dt;
-                if (outcomeDelay > (run.phase() == GameRun.Phase.VICTORY ? 2.2 : 1.6)) outcome();
-            }
-            renderer.update(dt, run, settings);
-            renderer.render(run, settings, true);
-        } else if (run != null && inGameScreen()) {
-            if (screen == Screen.OUTCOME && ending.playing()) {
-                ending.advance(dt);
+            session.update(dt);
+            renderer.update(dt, session.run(), settings);
+            renderer.render(session.run(), settings, true);
+        } else if (session.run() != null && inGameScreen()) {
+            if (screen == Screen.OUTCOME && session.ending().playing()) {
+                session.ending().advance(dt);
                 renderer.update(dt, null, settings);
-                renderer.renderEnding(ending.seconds(), settings);
-                if (ending.seconds() > 10) finishEnding();
+                renderer.renderEnding(session.ending().seconds(), settings);
+                if (session.ending().seconds() > 10) session.finishEnding();
             } else if (screen == Screen.MAP) {
                 renderer.update(dt, null, settings);
-                renderer.renderMap(run);
+                renderer.renderMap(session.run());
                 drawScreen(dt);
             } else {
-                renderer.update(dt, run, settings);
-                renderer.render(run, settings, false);
+                renderer.update(dt, session.run(), settings);
+                renderer.render(session.run(), settings, false);
                 renderer.dim(screen == Screen.OUTCOME ? .78 : .6);
                 drawScreen(dt);
             }
@@ -196,7 +181,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
             if (screen != Screen.TITLE) renderer.dim(.62);
             drawScreen(dt);
         }
-        audio.context(run, !inGameScreen() && screen != Screen.PLAY, overlay());
+        audio.context(session.run(), !inGameScreen() && screen != Screen.PLAY, overlay());
         view.present(renderer.ui(), settings.retroFilter());
         String message = service.takeStorageMessage();
         if (!message.isBlank()) toast(message);
@@ -315,7 +300,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         if (code == KeyCode.ESCAPE) {
             switch (screen) {
                 case PLAY -> {
-                    if (intro.playing()) skipIntro();
+                    if (session.introPlaying()) skipIntro();
                     else pause();
                 }
                 case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> play();
@@ -325,7 +310,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                     else title();
                 }
                 case OUTCOME -> {
-                    if (ending.playing()) finishEnding();
+                    if (session.endingPlaying()) session.finishEnding();
                 }
                 default -> title();
             }
@@ -333,14 +318,14 @@ public final class GameWindow implements AutoCloseable, Navigator {
             return;
         }
         int digit = digit(event);
-        if (screen != Screen.PLAY && !(screen == Screen.OUTCOME && ending.playing()))
+        if (screen != Screen.PLAY && !(screen == Screen.OUTCOME && session.endingPlaying()))
             menuKey(event);
         switch (screen) {
             case PLAY -> {
-                if (intro.playing()) skipIntro();
+                if (session.introPlaying()) skipIntro();
                 else if (code == KeyCode.I || code == KeyCode.TAB) inventory();
                 else if (code == KeyCode.M) map();
-                else if (code == KeyCode.E) interact();
+                else if (code == KeyCode.E) session.interact();
                 else input.down(code);
                 event.consume();
             }
@@ -364,10 +349,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 if (code == KeyCode.M) play();
             }
             case OUTCOME -> {
-                if (ending.playing()
+                if (session.endingPlaying()
                         && (code == KeyCode.SPACE || code == KeyCode.ENTER || code == KeyCode.E))
-                    finishEnding();
-                else if (code == KeyCode.R && run != null && run.phase() == GameRun.Phase.DEFEAT)
+                    session.finishEnding();
+                else if (code == KeyCode.R
+                        && session.run() != null
+                        && session.run().phase() == GameRun.Phase.DEFEAT)
                     startRun(service.profile().loadout(), System.nanoTime());
             }
             default -> {}
@@ -403,36 +390,11 @@ public final class GameWindow implements AutoCloseable, Navigator {
         };
     }
 
-    private void interact() {
-        var interaction = run.interaction();
-        switch (interaction) {
-            case REWARD -> {
-                var offers = run.offers();
-                if (offers.size() == 1 && offers.getFirst().type() == Offer.Type.SUPPLIES)
-                    service.take(offers.getFirst());
-                else reward();
-            }
-            case WORKSHOP -> {
-                service.repair();
-                reward();
-            }
-            case MERCHANT -> reward();
-            case SHRINE -> shrine();
-            case CONSOLE -> service.useConsole();
-            case EXIT -> route();
-            case LOCKED -> toast("Verriegelt · Sichere zuerst den Raum");
-            case NONE -> {
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED)
-                    toast("E an der Beute oder an der Tür rechts");
-            }
-        }
-    }
-
     // ---------------------------------------------------------------------------------------------
     // Navigation
     // ---------------------------------------------------------------------------------------------
 
-    private void setScreen(Screen next) {
+    void setScreen(Screen next) {
         boolean wasInRun = screen == Screen.PLAY || inGameScreen();
         screen = next;
         // Meldungen aus dem Tauchgang gehören nicht in die Menüs und umgekehrt.
@@ -447,7 +409,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public void title() {
         setScreen(Screen.TITLE);
         inGameModal = false;
-        run = null;
+        session.clear();
         renderer.clearEffects();
     }
 
@@ -467,7 +429,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public void archive(int tab) {
         menus.openArchive(tab);
         setScreen(Screen.ARCHIVE);
-        run = null;
+        session.clear();
     }
 
     @Override
@@ -485,7 +447,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     @Override
     public void play() {
-        if (run == null) return;
+        if (session.run() == null) return;
         setScreen(Screen.PLAY);
         inGameModal = false;
         canvas.requestFocus();
@@ -493,7 +455,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     @Override
     public void pause() {
-        if (run == null) return;
+        if (session.run() == null) return;
         setScreen(Screen.PAUSE);
     }
 
@@ -515,9 +477,9 @@ public final class GameWindow implements AutoCloseable, Navigator {
     @Override
     public void career() {
         int tab = 0;
-        if (run != null && screen == Screen.OUTCOME)
+        if (session.run() != null && screen == Screen.OUTCOME)
             for (var tree : ch.zhaw.abyss.application.SkillTree.values())
-                if (tree.diver() == run.player().diver()) tab = tree.ordinal();
+                if (tree.diver() == session.run().player().diver()) tab = tree.ordinal();
         menus.openCareer(tab);
         setScreen(Screen.CAREER);
     }
@@ -558,101 +520,46 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     @Override
     public void outcome() {
-        setScreen(Screen.OUTCOME);
-        if (run != null && run.phase() == GameRun.Phase.VICTORY && !endingSeen) {
-            // Erst die Siegesszene zeigen, danach die Auswertung.
-            endingSeen = true;
-            ending.start();
-            return;
-        }
-        ending.stop();
-    }
-
-    private void finishEnding() {
-        ending.stop();
-        gui.reset();
+        session.outcome();
     }
 
     /**
      * @return {@code true}, solange die Siegesszene läuft
      */
     public boolean endingPlaying() {
-        return ending.playing();
+        return session.endingPlaying();
     }
 
     /** Überspringt die Siegesszene wie die Leertaste. */
     public void skipEnding() {
-        if (ending.playing()) finishEnding();
+        session.skipEnding();
     }
 
     @Override
     public void startRun(Loadout loadout, long seed) {
-        try {
-            run = service.start(loadout, seed);
-        } catch (IllegalArgumentException e) {
-            toast(e.getMessage());
-            return;
-        }
-        begin();
-        toast("Kämpf dich zur Brücke vor. Die Tür rechts führt weiter.");
-        // Auftakt, bis zum ersten Mal ein Raum gesichert wurde (auch nach Übernahme alter Stände).
-        if (!service.profile().achievements().contains(Achievement.FIRST_ROOM)) intro.start();
+        session.startRun(loadout, seed);
     }
 
     /**
      * @return {@code true}, solange der Auftakt vor dem ersten Tauchgang läuft
      */
     public boolean introPlaying() {
-        return intro.playing();
+        return session.introPlaying();
     }
 
     /** Beendet den Auftakt und zeigt die Raumkarte. */
     public void skipIntro() {
-        if (intro.stopped()) return;
-        intro.stop();
-        input.clear();
-        renderer.hud().roomCard(run.room());
+        session.skipIntro();
     }
 
     @Override
     public void resume() {
-        service.resume()
-                .ifPresentOrElse(
-                        value -> {
-                            run = value;
-                            begin();
-                            toast("Spielstand geladen");
-                        },
-                        () -> toast("Kein gültiger Spielstand"));
-    }
-
-    private void begin() {
-        intro.stop();
-        outcomeDelay = 0;
-        ending.stop();
-        endingSeen = false;
-        clock.clearHitStop();
-        renderer.look(service.profile().cosmetics());
-        renderer.clearEffects();
-        renderer.hud().roomCard(run.room());
-        play();
+        session.resume();
     }
 
     @Override
     public void nextCycle() {
-        if (service.nextCycle()) {
-            outcomeDelay = 0;
-            ending.stop();
-            endingSeen = false;
-            renderer.clearEffects();
-            renderer.hud()
-                    .banner(
-                            "DURCHLAUF " + (run.cycle() + 1),
-                            "Das Boot taucht tiefer",
-                            Pal.RUST_6,
-                            2.5);
-            play();
-        }
+        session.nextCycle();
     }
 
     @Override
@@ -679,7 +586,23 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     @Override
     public GameRun run() {
-        return run;
+        return session.run();
+    }
+
+    WorldRenderer renderer() {
+        return renderer;
+    }
+
+    InputController input() {
+        return input;
+    }
+
+    Gui gui() {
+        return gui;
+    }
+
+    void playSound(String name) {
+        audio.play(name);
     }
 
     @Override
@@ -705,19 +628,21 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 case "settings" -> settings(false);
                 case "help" -> help(false);
                 case "inventory" -> {
-                    if (run != null) inventory();
+                    if (session.run() != null) inventory();
                 }
                 case "map" -> {
-                    if (run != null) map();
+                    if (session.run() != null) map();
                 }
                 case "pause" -> {
-                    if (run != null) pause();
+                    if (session.run() != null) pause();
                 }
                 case "route" -> {
-                    if (run != null && run.phase() == GameRun.Phase.ROOM_CLEARED) route();
+                    if (session.run() != null
+                            && session.run().phase() == GameRun.Phase.ROOM_CLEARED) route();
                 }
                 case "reward" -> {
-                    if (run != null && run.phase() == GameRun.Phase.ROOM_CLEARED) reward();
+                    if (session.run() != null
+                            && session.run().phase() == GameRun.Phase.ROOM_CLEARED) reward();
                 }
                 default -> {}
             }
@@ -779,13 +704,13 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @return laufender Tauchgang, für Komponententests
      */
     public GameRun currentRun() {
-        return run;
+        return session.run();
     }
 
     /**
      * @return {@code true}, wenn die Interaktionstaste gerade etwas auslösen würde
      */
     public boolean interactionAvailable() {
-        return run != null && run.interaction() != Interaction.NONE;
+        return session.interactionAvailable();
     }
 }
