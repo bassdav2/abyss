@@ -9,7 +9,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** Baut den Katalog der Freischaltungen in fester Reihenfolge aus sechs Quellen. */
+/**
+ * Baut den Katalog der Freischaltungen in fester Reihenfolge aus sechs Quellen. Die Reihenfolge ist
+ * die Anzeige: {@code MenuScreens} filtert je Kategorie und zeigt 20 Einträge je Seite in
+ * Katalogfolge.
+ *
+ * <p>Nicht zuständig für das Halten des Katalogs und die Suche ({@link Unlock}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Creator (erzeugt alle Einträge des Katalogs), Mitspieler {@link Unlock}, {@link Gear},
+ * {@link CosmeticSlot}.
+ */
 final class UnlockCatalog {
     /** Grundpreis einer Option des Aussehens in Kernen, vor dem Zuschlag je Stufe. */
     private static final int COSMETIC_BASE_COST = 2;
@@ -20,7 +31,8 @@ final class UnlockCatalog {
     private UnlockCatalog() {}
 
     /**
-     * Baut den Katalog in fester Reihenfolge.
+     * Baut den Katalog in fester Reihenfolge: Klassen, Waffen, Fähigkeiten, Baupläne, Ausrüstung,
+     * Aussehen; innerhalb jeder Quelle in der Folge der Enum-Konstanten oder der Tabelle.
      *
      * @return unveränderliche Liste aller Freischaltungen
      */
@@ -124,7 +136,8 @@ final class UnlockCatalog {
     }
 
     /**
-     * Fügt an: Gesperrte Optionen des Aussehens.
+     * Fügt an: Gesperrte Optionen des Aussehens je Stelle; der Preis steigt alle {@value
+     * #COSMETIC_OPTIONS_PER_COST_STEP} Optionen um einen Kern.
      *
      * @param list wachsender Katalog
      */
