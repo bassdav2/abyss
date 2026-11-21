@@ -5,8 +5,20 @@ package ch.zhaw.abyss.domain;
  * die Fusshöhe; kleinere y-Werte liegen weiter oben.
  */
 public abstract class Actor extends Body {
+    /** Blickrichtung einer neuen Figur: 1 heisst rechts. */
+    private static final int INITIAL_FACING = 1;
+
+    /** Abstand einer schwebenden Figur zur Decke in Welteinheiten, über ihre Höhe hinaus. */
+    private static final int FLYER_CEILING_MARGIN = 30;
+
+    /**
+     * Spielraum in Welteinheiten, um den die Füsse vor dem Schritt unter der Stegkante liegen
+     * dürfen.
+     */
+    private static final int PLATFORM_LANDING_TOLERANCE = 1;
+
     double health, maxHealth;
-    int facing = 1;
+    int facing = INITIAL_FACING;
     double hurtTime, animationTime;
     double width, height;
     boolean grounded = true;
@@ -80,7 +92,7 @@ public abstract class Actor extends Body {
      * @param dt Sekunden
      */
     private void moveFlying(double dt) {
-        y = GameRun.clamp(y + vy * dt, height + 30, GameRun.FLOOR);
+        y = GameRun.clamp(y + vy * dt, height + FLYER_CEILING_MARGIN, GameRun.FLOOR);
         grounded = y >= GameRun.FLOOR;
     }
 
@@ -93,7 +105,9 @@ public abstract class Actor extends Body {
      */
     private void landOnPlatform(RoomLayout layout, double previousY) {
         for (Platform candidate : layout.platforms()) {
-            if (previousY <= candidate.y() + 1 && y >= candidate.y() && candidate.covers(x)) {
+            if (previousY <= candidate.y() + PLATFORM_LANDING_TOLERANCE
+                    && y >= candidate.y()
+                    && candidate.covers(x)) {
                 y = candidate.y();
                 vy = 0;
                 grounded = true;
