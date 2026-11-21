@@ -13,6 +13,24 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link DiverArt} gelöst), Mitspieler {@link Pose}.
  */
 final class DiverPoses {
+    /** Bildzahl der Ruhe. */
+    private static final int IDLE_FRAME_COUNT = 4;
+
+    /** Bildzahl des Laufzyklus. */
+    private static final int RUN_FRAME_COUNT = 8;
+
+    /** Bildzahl des Laufzyklus als Gleitkommazahl für die Phasenrechnung. */
+    private static final double RUN_FRAME_COUNT_D = RUN_FRAME_COUNT;
+
+    /** Periode des Wippens im Laufzyklus in Bildern (zwei Schritte je Zyklus). */
+    private static final int RUN_BOB_PERIOD_FRAMES = 4;
+
+    /** Erste Phase der Wippperiode, in der die Figur um ein Pixel angehoben ist. */
+    private static final int RUN_RAISED_FIRST_PHASE = 1;
+
+    /** Letzte Phase der Wippperiode, in der die Figur um ein Pixel angehoben ist. */
+    private static final int RUN_RAISED_LAST_PHASE = 2;
+
     private DiverPoses() {}
 
     static List<Pose> poses(Anim anim) {
@@ -39,17 +57,21 @@ final class DiverPoses {
 
     private static void idle(List<Pose> list) {
         int[] bobs = {0, 0, 1, 1};
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < IDLE_FRAME_COUNT; i++) {
             int b = bobs[i];
             list.add(new Pose(0, b, 27, 44, 21, 44, 29, 31 + b, 20, 31 + b, 55, 0));
         }
     }
 
     private static void run(List<Pose> list) {
-        for (int i = 0; i < 8; i++) {
-            double t = i / 8.0 * Math.PI * 2;
+        for (int i = 0; i < RUN_FRAME_COUNT; i++) {
+            double t = i / RUN_FRAME_COUNT_D * Math.PI * 2;
             double ff = Math.cos(t), bf = Math.cos(t + Math.PI);
-            int bob = (i % 4 == 1 || i % 4 == 2) ? 1 : 0;
+            int bob =
+                    (i % RUN_BOB_PERIOD_FRAMES == RUN_RAISED_FIRST_PHASE
+                                    || i % RUN_BOB_PERIOD_FRAMES == RUN_RAISED_LAST_PHASE)
+                            ? 1
+                            : 0;
             list.add(
                     new Pose(
                             1,
