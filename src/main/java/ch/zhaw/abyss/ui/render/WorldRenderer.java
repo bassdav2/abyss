@@ -7,11 +7,9 @@ import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.domain.EnemyKind;
-import ch.zhaw.abyss.domain.Fixture;
 import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Hazard;
-import ch.zhaw.abyss.domain.Interaction;
 import ch.zhaw.abyss.domain.Projectile;
 import ch.zhaw.abyss.domain.RoomCondition;
 import ch.zhaw.abyss.domain.RoomPlan;
@@ -81,6 +79,7 @@ public final class WorldRenderer {
     private final EventEffects events;
     private final ActorPainter actors;
     private final ProjectilePainter projectiles;
+    private final WorldOverlay overlay;
     private Cosmetics look = Cosmetics.DEFAULT;
     private RoomPlan lastRoom;
     private double time, lowHealthPulse, fadeIn;
@@ -96,6 +95,7 @@ public final class WorldRenderer {
         this.font = font;
         this.bank = bank;
         this.hud = new HudRenderer(font);
+        this.overlay = new WorldOverlay(ui, hud);
         this.submarine = new SubmarineScene(frame, emissive, lights, post, ocean, font);
         this.events = new EventEffects(fx, camera, hud, feel);
         this.actors = new ActorPainter(frame, emissive, bank, font);
@@ -523,8 +523,8 @@ public final class WorldRenderer {
         if (fadeIn > 0) bulkhead(Math.min(1, fadeIn / .45), calm);
         compose();
         fx.drawTexts(ui, font, camX, camY, UI);
-        drawPrompts(run, view);
-        drawOffscreenMarkers(run, view);
+        overlay.drawPrompts(run, view);
+        overlay.drawOffscreenMarkers(run, view);
         if (showHud) hud.draw(ui, run, time);
     }
 
@@ -790,57 +790,5 @@ public final class WorldRenderer {
                     Pal.TEAL_5,
                     .5);
         fx.light(lights, camX);
-    }
-
-    private void drawPrompts(GameRun run, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        var interaction = run.interaction();
-        if (interaction == Interaction.NONE || interaction == Interaction.LOCKED) return;
-        if (interaction == Interaction.CONSOLE) {
-            for (var m : run.fixtures())
-                if (m.kind() == Fixture.Kind.CONSOLE && Math.abs(m.x() - run.player().x()) < 80) {
-                    int bob = (int) Math.round(Math.sin(time * 4) * 1.5);
-                    hud.keyPrompt(
-                            ui,
-                            interaction.key(),
-                            m.consoleEffect(),
-                            (toPixels(m.x()) - camX) * UI,
-                            (RoomArt.FLOOR - 40 + camY + bob) * UI);
-                }
-            return;
-        }
-        int x, y;
-        if (interaction == Interaction.EXIT) {
-            x = toPixels(run.layout().width()) - 40 - camX;
-            y = RoomArt.FLOOR - 82 + camY;
-        } else {
-            x = toPixels(run.layout().rewardX()) - camX;
-            y =
-                    RoomArt.FLOOR
-                            - (run.room().kind() == RoomPlan.Kind.SHRINE
-                                    ? 70
-                                    : run.room().kind() == RoomPlan.Kind.MERCHANT ? 62 : 48)
-                            + camY;
-        }
-        y += (int) Math.round(Math.sin(time * 4) * 1.5);
-        hud.keyPrompt(ui, interaction.key(), interaction.label(), x * UI, y * UI);
-    }
-
-    private void drawOffscreenMarkers(GameRun run, FrameView view) {
-        int camX = view.camX();
-        for (var e : run.enemies()) {
-            if (!e.alive() || e.state() == Enemy.State.HIDDEN || e.kind().swarm()) continue;
-            int x = toPixels(e.x()) - camX;
-            if (x >= -4 && x <= W + 4) continue;
-            int y = Math.max(40, Math.min(RoomArt.FLOOR - 6, toPixels(e.centerY())));
-            int edge = x < 0 ? 3 : W - 4;
-            int dir = x < 0 ? -1 : 1;
-            int color = e.kind().boss() ? Pal.RUST_6 : Pal.RED_4;
-            for (int i = 0; i < 3; i++) {
-                ui.fill((edge + dir * i) * UI, (y - (2 - i)) * UI, UI, UI, color);
-                ui.fill((edge + dir * i) * UI, (y + (2 - i)) * UI, UI, UI, color);
-            }
-            ui.fill(edge * UI, y * UI, UI, UI, color);
-        }
     }
 }
