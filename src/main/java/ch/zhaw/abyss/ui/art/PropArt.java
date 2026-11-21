@@ -94,7 +94,7 @@ public final class PropArt {
             for (int x = 6; x < 14; x++) p.px(x, 11, (x % 2 == 0) ? Pal.RUST_6 : Pal.INK);
             p.light(9, 5, Pal.RUST_6);
         } else {
-            int[] c = {Pal.RUST_1, Pal.RUST_2, Pal.RUST_3};
+            int[] c = Ramps.RUST_1_2_3;
             p.box(2, 5, 16, 15, c);
             p.rect(2, 11, 16, 2, Pal.STEEL_2);
             p.rect(9, 5, 2, 15, Pal.STEEL_2);
@@ -114,14 +114,14 @@ public final class PropArt {
 
     private static Sprite paintPod(boolean open, int frame) {
         var p = POD.canvas();
-        p.box(3, 22, 24, 6, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
+        p.box(3, 22, 24, 6, Ramps.STEEL_1_3_4);
         p.rect(6, 27, 18, 1, Pal.STEEL_0);
         if (open) {
-            p.box(5, 16, 20, 6, new int[] {Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5});
+            p.box(5, 16, 20, 6, Ramps.STEEL_2_4_5);
             p.poly(new double[] {5, 25, 22, 8}, new double[] {16, 16, 6, 6}, Pal.STEEL_3);
             p.lightRect(8, 17, 14, 3, Pal.TEAL_2);
         } else {
-            p.sphere(15, 16, 11, 8, new int[] {Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5, Pal.STEEL_7});
+            p.sphere(15, 16, 11, 8, Ramps.STEEL_2_4_5_7);
             p.rect(4, 17, 22, 2, Pal.STEEL_2);
             int glow = frame % 2 == 0 ? Pal.TEAL_5 : Pal.TEAL_6;
             p.rect(11, 11, 8, 4, Pal.INK);
@@ -146,7 +146,7 @@ public final class PropArt {
         p.light(20, 14 + bob, Pal.RUST_6);
         p.light(23, 14 + bob, Pal.RUST_6);
         // Rucksack voller Kram
-        p.box(4, 20 + bob, 10, 16, new int[] {Pal.RUST_1, Pal.RUST_2, Pal.RUST_3});
+        p.box(4, 20 + bob, 10, 16, Ramps.RUST_1_2_3);
         p.rect(5, 17 + bob, 3, 4, Pal.STEEL_4);
         p.rect(9, 16 + bob, 2, 5, Pal.RED_2);
         // Laterne an einem Stab
@@ -196,11 +196,11 @@ public final class PropArt {
         p.rect(44, 35, 4, 13, Pal.STEEL_2);
         p.rect(10, 40, 34, 2, Pal.STEEL_2);
         // Amboss
-        p.box(14, 24, 16, 6, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_5});
+        p.box(14, 24, 16, 6, Ramps.STEEL_1_3_5);
         p.rect(12, 24, 20, 2, Pal.STEEL_4);
         // Roboterarm
         double a = frame * .25;
-        p.box(38, 22, 8, 8, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
+        p.box(38, 22, 8, 8, Ramps.STEEL_1_3_4);
         double ex = 36 - Math.cos(a) * 3, ey = 12 + Math.sin(a) * 2;
         p.thick(42, 22, ex, ey, 3, Pal.RUST_4);
         p.thick(ex, ey, 26, 18 + Math.sin(a) * 2, 3, Pal.RUST_4);
@@ -216,17 +216,12 @@ public final class PropArt {
     private static Sprite paintDoor(int open) {
         var p = DOOR.canvas();
         int lift = open * 14;
-        p.box(0, 0, 30, 6, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
+        p.box(0, 0, 30, 6, Ramps.STEEL_1_3_4);
         p.rect(0, 6, 4, 66, Pal.STEEL_2);
         p.rect(26, 6, 4, 66, Pal.STEEL_1);
         int doorTop = 6, doorBottom = 70 - lift;
         if (doorBottom > doorTop + 2) {
-            p.box(
-                    4,
-                    doorTop,
-                    22,
-                    doorBottom - doorTop,
-                    new int[] {Pal.STEEL_2, Pal.STEEL_3, Pal.STEEL_5});
+            p.box(4, doorTop, 22, doorBottom - doorTop, Ramps.STEEL_2_3_5);
             for (int y = doorTop + 4; y < doorBottom - 2; y += 10) p.rect(6, y, 18, 1, Pal.STEEL_2);
             for (int y = Math.max(doorTop, doorBottom - 6); y < doorBottom; y++)
                 for (int x = 4; x < 26; x++)
@@ -294,12 +289,7 @@ public final class PropArt {
                 p.light(16, 5, Pal.RED_4);
             }
             case "mine" -> {
-                p.sphere(
-                        10,
-                        7,
-                        4,
-                        3.5,
-                        new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5});
+                p.sphere(10, 7, 4, 3.5, Ramps.STEEL_1_2_4_5);
                 p.px(6, 4, Pal.STEEL_4);
                 p.px(14, 4, Pal.STEEL_4);
                 p.px(10, 2, Pal.STEEL_4);
