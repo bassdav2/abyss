@@ -2,6 +2,24 @@ package ch.zhaw.abyss.domain;
 
 /** Zerstörbarer Vorrat, deterministisch pro Raum verteilt. Keine zufällige Beute beim Laden. */
 public final class SupplyCrate {
+    /** Haltbarkeit einer frischen Kiste in Schadenspunkten. */
+    private static final int CRATE_HEALTH = 30;
+
+    /** Dauer des Wackelns nach einem Treffer in Sekunden. */
+    private static final double HIT_SHAKE_SECONDS = .15;
+
+    /** Höhe der Trefferzone einer Sprengstoffkiste in Welteinheiten. */
+    private static final int EXPLOSIVE_HEIGHT = 58;
+
+    /** Höhe der Trefferzone jeder anderen Kiste in Welteinheiten. */
+    private static final int CRATE_HEIGHT = 48;
+
+    /** Halbe Breite der Trefferzone in Welteinheiten. */
+    private static final int HALF_WIDTH = 26;
+
+    /** Breite der Trefferzone in Welteinheiten. */
+    private static final int WIDTH = 52;
+
     /** Inhalt einer Kiste. */
     public enum Kind {
         REPAIR,
@@ -12,7 +30,7 @@ public final class SupplyCrate {
 
     private final double x, y;
     private final Kind kind;
-    private double health = 30;
+    private double health = CRATE_HEALTH;
     double hitTime;
 
     SupplyCrate(double x, double y, Kind kind) {
@@ -63,7 +81,7 @@ public final class SupplyCrate {
     boolean hit(double damage) {
         if (!intact()) return false;
         health = Math.max(0, health - damage);
-        hitTime = .15;
+        hitTime = HIT_SHAKE_SECONDS;
         return !intact();
     }
 
@@ -71,7 +89,7 @@ public final class SupplyCrate {
      * @return Trefferzone
      */
     public Bounds bounds() {
-        double h = kind == Kind.EXPLOSIVE ? 58 : 48;
-        return new Bounds(x - 26, y - h, 52, h);
+        double h = kind == Kind.EXPLOSIVE ? EXPLOSIVE_HEIGHT : CRATE_HEIGHT;
+        return new Bounds(x - HALF_WIDTH, y - h, WIDTH, h);
     }
 }
