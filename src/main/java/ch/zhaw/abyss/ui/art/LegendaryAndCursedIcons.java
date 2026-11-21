@@ -12,6 +12,12 @@ import java.util.Map;
  * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
  */
 final class LegendaryAndCursedIcons {
+    /** Zahl der Funken auf dem Rand der Singularität. */
+    private static final int SINGULARITY_SPARK_COUNT = 12;
+
+    /** Zahl der gestapelten Münzen des Gier-Symbols. */
+    private static final int COIN_COUNT = 3;
+
     private LegendaryAndCursedIcons() {}
 
     /**
@@ -53,7 +59,7 @@ final class LegendaryAndCursedIcons {
 
     private static void singularity(Painter p) {
         p.ellipse(8, 8, 6, 6, Pal.INK);
-        for (int k = 0; k < 12; k++) {
+        for (int k = 0; k < SINGULARITY_SPARK_COUNT; k++) {
             double a = k * Math.PI / 6;
             p.light(
                     (int) Math.round(8 + Math.cos(a) * 6),
@@ -75,7 +81,7 @@ final class LegendaryAndCursedIcons {
     }
 
     private static void greed(Painter p) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < COIN_COUNT; i++) {
             p.ellipse(8, 12 - i * 3, 5, 2, Pal.RUST_4);
             p.rect(4, 11 - i * 3, 8, 1, Pal.RUST_6);
         }
