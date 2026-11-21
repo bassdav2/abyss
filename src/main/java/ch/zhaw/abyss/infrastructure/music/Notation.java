@@ -3,8 +3,6 @@ package ch.zhaw.abyss.infrastructure.music;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * Kleine Notenschrift für die Partituren, angelehnt an Tracker:
@@ -36,28 +34,6 @@ final class Notation {
     /** Ein Harmonieabschnitt. */
     record Span(double beat, double length, Chord chord) {}
 
-    private static final Pattern SYMBOL =
-            Pattern.compile("([A-G])([#b]?)([^/]*)(?:/([A-G][#b]?))?");
-    private static final Map<String, int[]> QUALITIES =
-            Map.ofEntries(
-                    Map.entry("", new int[] {0, 4, 7}),
-                    Map.entry("m", new int[] {0, 3, 7}),
-                    Map.entry("5", new int[] {0, 7}),
-                    Map.entry("7", new int[] {0, 4, 7, 10}),
-                    Map.entry("maj7", new int[] {0, 4, 7, 11}),
-                    Map.entry("m7", new int[] {0, 3, 7, 10}),
-                    Map.entry("6", new int[] {0, 4, 7, 9}),
-                    Map.entry("m6", new int[] {0, 3, 7, 9}),
-                    Map.entry("sus2", new int[] {0, 2, 7}),
-                    Map.entry("sus4", new int[] {0, 5, 7}),
-                    Map.entry("7sus4", new int[] {0, 5, 7, 10}),
-                    Map.entry("add9", new int[] {0, 4, 7, 14}),
-                    Map.entry("madd9", new int[] {0, 3, 7, 14}),
-                    Map.entry("m9", new int[] {0, 3, 7, 10, 14}),
-                    Map.entry("maj9", new int[] {0, 4, 7, 11, 14}),
-                    Map.entry("dim", new int[] {0, 3, 6}),
-                    Map.entry("aug", new int[] {0, 4, 8}));
-
     private Notation() {}
 
     /** Leitet weiter an {@link PitchNames#pitch(String)}. */
@@ -65,15 +41,9 @@ final class Notation {
         return PitchNames.pitch(name);
     }
 
-    /** Akkordsymbol wie {@code Bbmaj7}, {@code F#m}, {@code C/E}. */
+    /** Leitet weiter an {@link ChordSymbols#chord(String)}. */
     static Chord chord(String symbol) {
-        var m = SYMBOL.matcher(symbol);
-        if (!m.matches()) throw new IllegalArgumentException("Unbekannter Akkord: " + symbol);
-        int[] intervals = QUALITIES.get(m.group(3));
-        if (intervals == null)
-            throw new IllegalArgumentException("Unbekannte Akkordart: " + symbol);
-        int bass = m.group(4) == null ? -1 : PitchNames.pitchClass(m.group(4));
-        return new Chord(PitchNames.pitchClass(m.group(1) + m.group(2)), intervals, bass);
+        return ChordSymbols.chord(symbol);
     }
 
     /** Harmoniefolge, ein Symbol pro Takt. */
