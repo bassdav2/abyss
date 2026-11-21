@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.H;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
+import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomGenerator;
@@ -38,6 +39,14 @@ final class OutcomeScreen {
                 won ? "BRÜCKE EROBERT" : "SIGNAL VERLOREN",
                 won ? "DU BESTIMMST DEN KURS." : "DAS BOOT FÄHRT WEITER. DU AUCH.",
                 won ? Tone.AMBER : Tone.RED);
+        drawStats(g, f, run, service, won);
+        drawBuild(g, f, run);
+        drawCareer(g, run, service);
+        g.big(16, 384, "♦ " + service.profile().cores() + " KERNE ZUM FREISCHALTEN", Pal.TEAL_5, 2);
+        drawFooter(g, service, won);
+    }
+
+    private static void drawStats(Gui g, Frame f, GameRun run, GameService service, boolean won) {
         g.panel(16, 66, 928, 112);
         String[] values = {
             String.format("%02d/%d", run.room().depth() + 1, RoomGenerator.ROOM_COUNT),
@@ -63,6 +72,9 @@ final class OutcomeScreen {
                         + "  ·  LEVEL "
                         + run.player().level(),
                 Gui.MUTED);
+    }
+
+    private static void drawBuild(Gui g, Frame f, GameRun run) {
         g.text(16, 192, "BUILD", Pal.TEAL_5);
         int i = 0;
         for (var item : Item.values())
@@ -80,6 +92,9 @@ final class OutcomeScreen {
                 302,
                 run.player().weapon().title() + " · Stufe " + run.player().weaponLevel(),
                 Gui.MUTED);
+    }
+
+    private static void drawCareer(Gui g, GameRun run, GameService service) {
         var report = service.lastCareer();
         if (report.xp() > 0) {
             String line =
@@ -107,7 +122,9 @@ final class OutcomeScreen {
                 g.text(16, 354, "MEISTERSCHAFT ↑ " + String.join(", ", upgraded), Pal.RUST_6);
             }
         }
-        g.big(16, 384, "♦ " + service.profile().cores() + " KERNE ZUM FREISCHALTEN", Pal.TEAL_5, 2);
+    }
+
+    private void drawFooter(Gui g, GameService service, boolean won) {
         var fb = g.frame();
         fb.fill(0, FOOT - 6, W, H - FOOT + 6, 0xF0070B10);
         fb.fill(0, FOOT - 6, W, 2, 0xFF2A3440);
