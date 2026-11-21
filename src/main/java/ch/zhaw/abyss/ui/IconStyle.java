@@ -19,6 +19,12 @@ final class IconStyle {
 
     private IconStyle() {}
 
+    /**
+     * Liefert die Rahmenfarbe eines Symbols je Seltenheit.
+     *
+     * @param rarity Seltenheit des Upgrades
+     * @return Rahmenfarbe als ARGB-Wert
+     */
     static int rarityColor(Rarity rarity) {
         return switch (rarity) {
             case COMMON -> Pal.STEEL_6;
@@ -29,6 +35,13 @@ final class IconStyle {
         };
     }
 
+    /**
+     * Erzeugt eine Silhouette des Sprites: Jedes nicht ganz durchsichtige Pixel trägt dieselbe
+     * dunkle Füllfarbe; Grösse und Ankerpunkt bleiben.
+     *
+     * @param sprite Vorlage, bleibt unverändert
+     * @return neues Sprite mit der Silhouette
+     */
     static Sprite silhouette(Sprite sprite) {
         var pixels = sprite.pixels().clone();
         for (int i = 0; i < pixels.length; i++)
