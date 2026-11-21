@@ -9,17 +9,32 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
- * Zeichnet Figuren: Animationswahl aus dem Domänenzustand, Trefferblitze, Elite-Umrisse,
- * Zustandsanzeigen, Lebensbalken, Schild, Begleitdrohne und die Hiebspuren der Waffen.
+ * Hält Animationszeit und Aussehen der Spielfigur eines Bildes und reicht das Zeichnen der Akteure
+ * an die zuständigen Zeichner weiter.
+ *
+ * <p>Übergang: reine Weiterleitung an {@link EnemyPainter}, {@link DiverAnimator}, {@link
+ * PlayerPainter} und {@link SwingSmearPainter}, solange {@link WorldRenderer} und {@link
+ * ProjectilePainter} diese Klasse benutzen.
  */
 final class ActorPainter {
     private final EnemyPainter enemies;
     private final DiverAnimator diverAnimator;
     private final PlayerPainter players;
     private final SwingSmearPainter smears;
+
+    /** Animationszeit des Bildes in Sekunden, gesetzt von {@link #prepare}. */
     private double time;
+
     private Cosmetics look = Cosmetics.DEFAULT;
 
+    /**
+     * Baut die Zeichner der Akteure; beide Animatoren teilen sich die Grafiken der Ablage.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @param bank Ablage der gemalten Grafiken
+     * @param font Schrift für das Ausrufezeichen beim Ausholen
+     */
     ActorPainter(Frame frame, Frame emissive, SpriteBank bank, PixelFont font) {
         this.enemies = new EnemyPainter(frame, emissive, new EnemyAnimator(bank), font);
         this.diverAnimator = new DiverAnimator(bank);
@@ -28,7 +43,9 @@ final class ActorPainter {
     }
 
     /**
-     * @param time Animationszeit
+     * Merkt sich Zeit und Aussehen für die folgenden Zeichenaufrufe des Bildes.
+     *
+     * @param time Animationszeit in Sekunden
      * @param look Aussehen der Spielfigur
      */
     void prepare(double time, Cosmetics look) {
