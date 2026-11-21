@@ -10,14 +10,41 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class WardenArt {
-    private WardenArt() {}
+    private final Painter p;
+    private final Anim anim;
+    private final int f;
+    private final int bob;
+    private final boolean open;
+    private final int tilt;
+    private final int top;
+
+    private WardenArt(Painter p, Anim anim, int f) {
+        this.p = p;
+        this.anim = anim;
+        this.f = f;
+        this.bob = Gait.heavyBob(anim, f);
+        this.open = anim == Anim.RECOVER;
+        this.tilt = open ? 3 : 0;
+        this.top = 27 + bob + tilt;
+    }
 
     // --- Der Schottmeister: Kettenfahrzeug mit Schottschild und Druckhammer -------------------
 
     static void draw(Painter p, Anim anim, int f) {
-        int bob = Gait.heavyBob(anim, f);
-        boolean open = anim == Anim.RECOVER;
-        int tilt = open ? 3 : 0;
+        new WardenArt(p, anim, f).paint();
+    }
+
+    private void paint() {
+        tracks();
+        exhaust();
+        hull();
+        core();
+        cockpit();
+        hammerArm();
+        shield();
+    }
+
+    private void tracks() {
         // Ketten
         p.box(14, 55, 54, 11, new int[] {Pal.STEEL_0, Pal.STEEL_1, Pal.STEEL_3});
         for (int i = 0; i < 7; i++) {
@@ -27,17 +54,25 @@ final class WardenArt {
         }
         for (int x = 15 + (anim == Anim.MOVE ? (f * 2) % 4 : 0); x < 67; x += 4)
             p.px(x, 55, Pal.STEEL_4);
+    }
+
+    private void exhaust() {
         // Auspuffrohre
         p.rect(20, 12 + bob, 4, 18, Pal.STEEL_2);
         p.rect(26, 16 + bob, 3, 14, Pal.STEEL_3);
         p.rect(19, 11 + bob, 6, 2, Pal.STEEL_4);
+    }
+
+    private void hull() {
         // Rumpf
-        int top = 27 + bob + tilt;
         p.box(20, top, 40, 28 - tilt, new int[] {Pal.RUST_1, Pal.RUST_3, Pal.RUST_4});
         p.rect(22, top + 2, 3, 22, Pal.RUST_5);
         for (int x = 20; x < 60; x += 6) p.rect(x, top + 20 - tilt, 3, 4, Pal.INK);
         p.rect(20, top + 19 - tilt, 40, 1, Pal.RUST_2);
         for (int x = 23; x < 58; x += 5) p.px(x, top + 1, Pal.RUST_6);
+    }
+
+    private void core() {
         // Kern hinter dem Gitter
         int coreX = 42, coreY = top + 11;
         p.ellipse(coreX, coreY, 6, 6, Pal.STEEL_1);
@@ -49,12 +84,18 @@ final class WardenArt {
                     if (bar) p.px(coreX + x, coreY + y, Pal.STEEL_3);
                     else p.light(coreX + x, coreY + y, x * x + y * y < 5 ? Pal.WHITE : core);
                 }
+    }
+
+    private void cockpit() {
         // Kanzel
         p.box(34, top - 11, 16, 12, new int[] {Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5});
         p.rect(38, top - 7, 11, 3, Pal.INK);
         boolean angry = anim == Anim.WINDUP || anim == Anim.STRIKE;
         for (int x = 39; x < 48; x++) p.light(x, top - 6, angry ? Pal.RED_5 : Pal.RED_4);
         p.px(35, top - 10, Pal.STEEL_6);
+    }
+
+    private void hammerArm() {
         // Hammerarm
         double sx = 30, sy = top + 3, hx, hy;
         switch (anim) {
@@ -84,6 +125,9 @@ final class WardenArt {
                 10,
                 new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_5});
         p.rect((int) hx - 5, (int) hy - 1, 11, 2, Pal.RED_2);
+    }
+
+    private void shield() {
         // Schottschild vorne
         int shieldX = anim == Anim.STRIKE ? 60 : open ? 57 : 58 + (anim == Anim.WINDUP ? 3 : 0);
         int shieldTop = top - 10 + (open ? 8 : 0);
