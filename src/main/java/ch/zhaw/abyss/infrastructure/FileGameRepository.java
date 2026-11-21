@@ -22,13 +22,7 @@ import ch.zhaw.abyss.domain.RunCheckpoint;
 import ch.zhaw.abyss.domain.Weapon;
 
 import java.io.IOException;
-import java.io.StringReader;
-import java.io.StringWriter;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -37,7 +31,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Properties;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -49,22 +42,20 @@ public final class FileGameRepository implements GameRepository {
     /** Aktuelle Formatversion. */
     public static final String VERSION = "3";
 
-    private static final long MAX_FILE_BYTES = 64 * 1024;
-    private final Path directory;
-    private final Set<Path> preserveBeforeReplace = new HashSet<>();
+    private final SaveFiles files;
 
     /**
      * @param directory Verzeichnis für Profil und Raum-Sicherung
      */
     public FileGameRepository(Path directory) {
-        this.directory = directory;
+        this.files = new SaveFiles(directory);
     }
 
     /**
      * @return Speicherverzeichnis
      */
     public Path directory() {
-        return directory;
+        return files.directory();
     }
 
     /**
@@ -81,16 +72,16 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public Profile loadProfile() throws IOException {
-        var path = directory.resolve("profile.properties");
-        if (!Files.exists(path)) return Profile.fresh();
+        var path = files.path("profile.properties");
+        if (!files.exists(path)) return Profile.fresh();
         try {
-            var p = read(path);
+            var p = files.read(path);
             String version = p.getProperty("version");
             var unlocks = new HashSet<String>();
             int bestRoom = integer(p, "bestRoom", 0);
             int cores = integer(p, "cores", 0);
             if (!VERSION.equals(version)) {
-                preserveBeforeReplace.add(path);
+                files.preserveOriginal(path);
                 int oldRooms = "1".equals(version) ? 12 : 18;
                 if (bestRoom < 0 || bestRoom > oldRooms)
                     throw new IllegalArgumentException("Ungültiger alter Fortschritt");
@@ -157,7 +148,7 @@ public final class FileGameRepository implements GameRepository {
                     settings,
                     career(p));
         } catch (IllegalArgumentException | IOException e) {
-            preserveBeforeReplace.add(path);
+            files.preserveOriginal(path);
             throw new IOException(
                     "Profil nicht lesbar. Das Original wird vor dem nächsten Speichern gesichert.",
                     e);
@@ -166,13 +157,13 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public Optional<RunCheckpoint> loadCheckpoint() throws IOException {
-        var path = directory.resolve("checkpoint.properties");
-        if (!Files.exists(path)) return Optional.empty();
+        var path = files.path("checkpoint.properties");
+        if (!files.exists(path)) return Optional.empty();
         try {
-            var p = read(path);
+            var p = files.read(path);
             if (!VERSION.equals(p.getProperty("version"))) {
                 migrateCheckpoint(p);
-                preserveBeforeReplace.add(path);
+                files.preserveOriginal(path);
             }
             var items = new EnumMap<Item, Integer>(Item.class);
             for (Item item : Item.values()) {
@@ -213,7 +204,7 @@ public final class FileGameRepository implements GameRepository {
                             number(p, "xp", 0),
                             integer(p, "pendingLevelUps", 0)));
         } catch (IllegalArgumentException | NullPointerException | IOException e) {
-            preserveBeforeReplace.add(path);
+            files.preserveOriginal(path);
             throw new IOException(
                     "Spielstand nicht lesbar. Das Original wird vor einem neuen Spielstand"
                             + " gesichert.",
@@ -288,7 +279,7 @@ public final class FileGameRepository implements GameRepository {
         p.setProperty("screenShake", "" + s.screenShake());
         p.setProperty("retroFilter", "" + s.retroFilter());
         p.setProperty("damageNumbers", "" + s.damageNumbers());
-        write(directory.resolve("profile.properties"), p);
+        files.write(files.path("profile.properties"), p);
     }
 
     @Override
@@ -321,56 +312,12 @@ public final class FileGameRepository implements GameRepository {
         p.setProperty(
                 "route", c.route().stream().map(String::valueOf).collect(Collectors.joining(",")));
         c.items().forEach((item, count) -> p.setProperty("item." + item.name(), "" + count));
-        write(directory.resolve("checkpoint.properties"), p);
+        files.write(files.path("checkpoint.properties"), p);
     }
 
     @Override
     public void clearCheckpoint() throws IOException {
-        Files.deleteIfExists(directory.resolve("checkpoint.properties"));
-    }
-
-    private Properties read(Path path) throws IOException {
-        if (Files.size(path) > MAX_FILE_BYTES)
-            throw new IOException("Spielstand ist unerwartet gross.");
-        var p = new Properties();
-        p.load(new StringReader(Files.readString(path, StandardCharsets.UTF_8)));
-        String version = p.getProperty("version");
-        if (!"1".equals(version) && !"2".equals(version) && !VERSION.equals(version))
-            throw new IOException("Unbekannte Spielstand-Version.");
-        return p;
-    }
-
-    private void write(Path target, Properties p) throws IOException {
-        Files.createDirectories(directory);
-        if (preserveBeforeReplace.contains(target) && Files.exists(target)) {
-            Path backup =
-                    Files.createTempFile(directory, target.getFileName() + ".recovered-", ".bak");
-            try {
-                Files.copy(target, backup, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException error) {
-                Files.deleteIfExists(backup);
-                throw error;
-            }
-            preserveBeforeReplace.remove(target);
-        }
-        p.setProperty("version", VERSION);
-        var text = new StringWriter();
-        p.store(text, "ABYSS local save");
-        Path temporary = Files.createTempFile(directory, ".abyss-", ".tmp");
-        try {
-            Files.writeString(temporary, text.toString(), StandardCharsets.UTF_8);
-            try {
-                Files.move(
-                        temporary,
-                        target,
-                        StandardCopyOption.ATOMIC_MOVE,
-                        StandardCopyOption.REPLACE_EXISTING);
-            } catch (AtomicMoveNotSupportedException ignored) {
-                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
-            }
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
+        files.delete(files.path("checkpoint.properties"));
     }
 
     /**
