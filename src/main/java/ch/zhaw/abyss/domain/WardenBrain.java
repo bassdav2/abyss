@@ -30,13 +30,13 @@ final class WardenBrain extends BossBrain {
     /** Angriffsmuster des Schottmeisters, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new WardenCharge(),
-        LEGACY, // SLAM
+        new WardenSlam(),
         new WardenSummon(),
-        LEGACY, // LEAP
+        new WardenLeap(),
         new WardenFeint(),
         LEGACY, // ANCHOR
         LEGACY, // RAIN
-        LEGACY // RIVETS
+        new WardenRivets()
     };
 
     @Override
@@ -106,10 +106,8 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
     static double legacyWindupTime(Enemy e) {
         return switch (e.pattern) {
-            case SLAM -> e.aux > 0 ? .35 : .8;
             case ANCHOR -> .7;
             case RAIN -> 1.0;
-            case RIVETS -> .85;
             default -> .6;
         };
     }
@@ -132,14 +130,21 @@ final class WardenBrain extends BossBrain {
                 enemy.y);
     }
 
+    /**
+     * Vorwarnung des Stampfers, die auch der Nietenring zeigt: der ganze Boden der Arena, mit
+     * Abstand zu beiden Wänden.
+     *
+     * @param run laufender Tauchgang
+     * @return Bodenzone über die Raumbreite
+     */
+    static Telegraph slamTelegraph(GameRun run) {
+        double width = run.layout().width();
+        return new Telegraph(Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, width - 60, 0);
+    }
+
     /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
     static Telegraph legacyTelegraph(Enemy e, GameRun run) {
-        double width = run.layout().width();
         return switch (e.pattern) {
-            case SLAM, RIVETS ->
-                    new Telegraph(Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, width - 60, 0);
-            case LEAP ->
-                    new Telegraph(Telegraph.Shape.CIRCLE, e.targetX, GameRun.FLOOR - 20, 170, 0);
             case ANCHOR ->
                     new Telegraph(
                             Telegraph.Shape.AIM, e.x, e.y - e.height * .6, e.targetX, e.targetY);
@@ -150,8 +155,6 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
     static double legacyStrikeTime(Enemy e) {
         return switch (e.pattern) {
-            case LEAP -> 2.5;
-            case RIVETS -> .7;
             default -> .3;
         };
     }
@@ -164,12 +167,6 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
     static void legacyStrikeStart(Enemy e, GameRun run) {
         switch (e.pattern) {
-            case SLAM -> slam(e, run, 17);
-            case LEAP -> {
-                e.vy = -1050;
-                e.grounded = false;
-                e.homeX = GameRun.clamp((e.targetX - e.x) / .95, -700, 700);
-            }
             case ANCHOR -> {
                 double y = e.y - e.height * .6;
                 double angle = Math.atan2(e.targetY - y, e.targetX - e.x);
@@ -189,32 +186,7 @@ final class WardenBrain extends BossBrain {
                 run.emit(GameEvent.at(GameEvent.Type.HARPOON, e.x, y));
             }
             case RAIN -> run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 200, ""));
-            case RIVETS -> {
-                slam(e, run, 15);
-                rivets(e, run);
-            }
             default -> {}
-        }
-    }
-
-    /** Nietenring: Bolzen fliegen sternförmig aus dem Stampfer, mit einer Lücke über der Figur. */
-    private static void rivets(Enemy e, GameRun run) {
-        int count = e.phase >= 2 ? 16 : 12;
-        double toward = Math.atan2(run.player.centerY() - e.centerY(), run.player.x - e.x);
-        for (int i = 0; i < count; i++) {
-            double angle = -Math.PI + i * Math.PI / (count - 1);
-            if (Math.abs(Math.atan2(Math.sin(angle - toward), Math.cos(angle - toward))) < .2)
-                continue;
-            run.shoot(
-                    Projectile.Kind.BOLT,
-                    false,
-                    e.x,
-                    e.centerY() - 20,
-                    Math.cos(angle) * 360,
-                    Math.sin(angle) * 360,
-                    9 * run.enemyDamage(),
-                    9,
-                    4);
         }
     }
 
@@ -224,38 +196,7 @@ final class WardenBrain extends BossBrain {
         return e.clock;
     }
 
-    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
-    static void legacyStrike(Enemy e, GameRun run) {
-        switch (e.pattern) {
-            case LEAP -> {
-                e.vx = e.homeX;
-                if (e.grounded && e.stateTime < 2.3) {
-                    slam(e, run, 20);
-                    e.stateTime = 0;
-                }
-            }
-            case RIVETS -> {
-                // Zweite Druckwelle in Sprunghöhe: erst springen, dann stehen bleiben.
-                if (e.step == 0 && e.clock > .45) {
-                    e.step = 2;
-                    for (int side : new int[] {-1, 1})
-                        run.shoot(
-                                Projectile.Kind.SHOCKWAVE,
-                                false,
-                                e.x + side * 70,
-                                GameRun.FLOOR - 150,
-                                side * 470,
-                                0,
-                                15 * run.enemyDamage(),
-                                22,
-                                4);
-                }
-            }
-            default -> {}
-        }
-    }
-
-    private static void slam(Enemy e, GameRun run, double damage) {
+    static void slam(Enemy e, GameRun run, double damage) {
         run.shockwaves(e.x, damage * run.enemyDamage(), e.enraged ? 520 : 430);
         run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 170, ""));
         if (Math.abs(Steering.dx(e, run)) < 170 && run.player.grounded)
@@ -270,10 +211,8 @@ final class WardenBrain extends BossBrain {
     /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
     static double legacyRecoverTime(Enemy e) {
         return switch (e.pattern) {
-            case SLAM -> 1.5;
             case RAIN -> 1.8;
             case ANCHOR -> .8;
-            case RIVETS -> 1.3;
             default -> 1.6;
         };
     }

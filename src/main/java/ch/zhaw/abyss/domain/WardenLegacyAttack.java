@@ -36,12 +36,6 @@ final class WardenLegacyAttack implements BossAttack {
     }
 
     @Override
-    public void strike(
-            BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        WardenBrain.legacyStrike(enemy, run);
-    }
-
-    @Override
     public double recoverSeconds(Enemy enemy) {
         return WardenBrain.legacyRecoverTime(enemy);
     }
