@@ -25,6 +25,15 @@ final class ThreatRules {
     /** Bedrohungen mit eigenem Takt: Sperrfeuer lässt Einschläge um die Figur niedergehen. */
     void update(double dt) {
         if (run.room().threat() == Threat.NONE) return;
+        announceOnce();
+        if (run.room().threat() != Threat.BARRAGE) return;
+        barrageTimer -= dt;
+        if (barrageTimer > 0) return;
+        launchVolley();
+    }
+
+    /** Meldet die Bedrohung einmal je Raum. */
+    private void announceOnce() {
         // Erst nach der Raumkarte, damit sich Banner und Titel nicht überlagern.
         if (!threatAnnounced && run.roomTime() > 3) {
             threatAnnounced = true;
@@ -36,9 +45,10 @@ final class ThreatRules {
                             1,
                             run.room().threat().name()));
         }
-        if (run.room().threat() != Threat.BARRAGE) return;
-        barrageTimer -= dt;
-        if (barrageTimer > 0) return;
+    }
+
+    /** Stellt den Takt des Sperrfeuers neu und lässt eine Salve um die Figur niedergehen. */
+    private void launchVolley() {
         barrageTimer = Math.max(3.2, 6 - run.escalation() * .05);
         int count = 3 + Math.min(4, run.escalation() / 10);
         for (int i = 0; i < count; i++) {
