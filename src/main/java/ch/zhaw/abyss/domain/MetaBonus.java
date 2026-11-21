@@ -56,9 +56,7 @@ public record MetaBonus(
         double hordes,
         Map<Weapon, Integer> mastery) {
     /** Keine Verstärkung. */
-    public static final MetaBonus NONE =
-            new MetaBonus(
-                    1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, Map.of());
+    public static final MetaBonus NONE = builder().build();
 
     /** Höchste Meisterschaftsstufe einer Waffe. */
     public static final int MAX_MASTERY = 10;
