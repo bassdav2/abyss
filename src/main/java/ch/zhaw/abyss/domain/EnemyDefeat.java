@@ -7,6 +7,33 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
  */
 final class EnemyDefeat {
+    /** Schrott eines beschworenen Gegners ({@value}). */
+    private static final int SUMMONED_SALVAGE = 1;
+
+    /** Zusätzlicher Schrott eines Elitegegners ({@value}). */
+    private static final int ELITE_BONUS_SALVAGE = 8;
+
+    /** Kerne von Elitegegnern und Schmugglern ({@value}). */
+    private static final int CORE_DROP_COUNT = 1;
+
+    /** Grundradius der Explosion einer Zündmilbe in Welteinheiten ({@value}). */
+    private static final int FUSE_BLAST_RADIUS = 80;
+
+    /** Schaden der Explosion einer Zündmilbe ({@value}). */
+    private static final int FUSE_BLAST_DAMAGE = 12;
+
+    /** Radius der Explosion eines Bombers in Welteinheiten ({@value}). */
+    private static final int BOMBER_BLAST_RADIUS = 130;
+
+    /** Schaden der Explosion eines Bombers ({@value}). */
+    private static final int BOMBER_BLAST_DAMAGE = 30;
+
+    /** Radius der Explosion des Affixes Explosiv in Welteinheiten ({@value}). */
+    private static final int VOLATILE_BLAST_RADIUS = 125;
+
+    /** Grundschaden der Explosion des Affixes Explosiv vor Gegnerstärke ({@value}). */
+    private static final int VOLATILE_BLAST_DAMAGE = 16;
+
     private final GameRun run;
     private final Combat combat;
     private final KillUpgrades upgrades;
@@ -47,11 +74,14 @@ final class EnemyDefeat {
         run.countKill();
         run.weaponKills.merge(p.weapon, 1, Integer::sum);
         boolean summoned = e.parentId != 0;
-        int salvage = summoned ? 1 : e.kind.salvage() + (e.affix.elite() ? 8 : 0);
+        int salvage =
+                summoned
+                        ? SUMMONED_SALVAGE
+                        : e.kind.salvage() + (e.affix.elite() ? ELITE_BONUS_SALVAGE : 0);
         if (salvage > 0) run.dropScrap(e.x, e.centerY(), salvage);
         run.drop(Pickup.Kind.SHARD, e.shardReward(), e.x, e.centerY());
         if (e.affix.elite() || e.kind == EnemyKind.SMUGGLER)
-            run.drop(Pickup.Kind.CORE, 1, e.x, e.centerY());
+            run.drop(Pickup.Kind.CORE, CORE_DROP_COUNT, e.x, e.centerY());
     }
 
     /**
@@ -83,10 +113,25 @@ final class EnemyDefeat {
     private void detonateOnDeath(Enemy e, Player p) {
         if (e.kind == EnemyKind.FUSE)
             // Eine erwischte Zündmilbe zündet gegen ihre Nachbarn.
-            combat.explode(e.x, e.centerY(), 80 * p.stats.area(), 12, false, true, null);
+            combat.explode(
+                    e.x,
+                    e.centerY(),
+                    FUSE_BLAST_RADIUS * p.stats.area(),
+                    FUSE_BLAST_DAMAGE,
+                    false,
+                    true,
+                    null);
         if (e.kind == EnemyKind.BOMBER)
-            combat.explode(e.x, e.centerY(), 130, 30, false, true, null);
+            combat.explode(
+                    e.x, e.centerY(), BOMBER_BLAST_RADIUS, BOMBER_BLAST_DAMAGE, false, true, null);
         if (e.affix == Affix.VOLATILE)
-            combat.explode(e.x, e.centerY(), 125, 16 * run.enemyDamage(), true, false, null);
+            combat.explode(
+                    e.x,
+                    e.centerY(),
+                    VOLATILE_BLAST_RADIUS,
+                    VOLATILE_BLAST_DAMAGE * run.enemyDamage(),
+                    true,
+                    false,
+                    null);
     }
 }
