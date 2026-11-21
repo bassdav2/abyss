@@ -6,7 +6,9 @@ import java.util.List;
 /**
  * Lässt die Schwarm-Kontingente eines Raums schubweise nachströmen.
  *
- * <p>Nicht zuständig für die Wellen des Raumplans ({@link WaveSequence}).
+ * <p>Führt je Schwarmart die Zahl der noch ausstehenden Gegner und den Takt der Schübe. Nicht
+ * zuständig für die Wellen des Raumplans ({@link WaveSequence}), für den Ort eines Pulks ({@link
+ * EnemySpawner}) und für die Schwarmgrenze ({@link EnemyScaling}).
  *
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link EnemySpawner}.
  */
@@ -55,19 +57,45 @@ final class HordeSpawner {
      */
     private static final double MAX_BACKLOG_SECONDS = .25;
 
+    /** Tauchgang, dessen Figur, Gegnerliste, Zufallsstrom und Eskalation die Schübe bestimmen. */
     private final GameRun run;
+
+    /**
+     * Ausstehende Schwarmgegner je Art; Arten ohne Rest sind entfernt. Die Reihenfolge der Arten
+     * (die des Enums) bestimmt, welche Art ein Zufallszug trifft.
+     */
     private final EnumMap<EnemyKind, Integer> pendingByKind = new EnumMap<>(EnemyKind.class);
+
+    /**
+     * Sekunden bis zum nächsten Schub; negativ, solange Schübe nachzuholen sind. Zählt nur, wenn
+     * Schwarmgegner ausstehen und die Figur lebt.
+     */
     private double packTimer;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     HordeSpawner(GameRun run) {
         this.run = run;
     }
 
+    /** Verwirft die Kontingente und stellt den Schubtakt für den neu betretenen Raum auf 0. */
     void enterRoom() {
         pendingByKind.clear();
         packTimer = 0;
     }
 
+    /**
+     * Reiht die Schwärme einer Welle zu den ausstehenden Kontingenten.
+     *
+     * <p>Jede Stückzahl wird mit dem Schwarmfaktor der Laufbahn multipliziert und gerundet;
+     * Einträge, die dabei 0 ergeben, entfallen. Ist die Liste nicht leer, vergehen bis zum nächsten
+     * Schub mindestens {@value #MIN_DELAY_AFTER_QUEUE_SECONDS} Sekunden.
+     *
+     * @param hordes Schwärme der Welle laut Raumplan
+     */
     void queue(List<RoomPlan.Horde> hordes) {
         double factor = run.setup.meta().hordes();
         for (var horde : hordes) {
@@ -77,12 +105,22 @@ final class HordeSpawner {
         if (!hordes.isEmpty()) packTimer = Math.max(packTimer, MIN_DELAY_AFTER_QUEUE_SECONDS);
     }
 
-    /** Entfernt ausstehende Schwärme ohne Abschuss, etwa für Tests und Raumwechsel. */
+    /**
+     * Entfernt ausstehende Schwärme ohne Abschuss und ohne Ereignis; der Schubtakt bleibt, wie er
+     * ist. In {@code src/main} ohne Aufrufer; bleibt wegen der Tests ({@link
+     * GameRun#clearHordes()}).
+     */
     void clear() {
         pendingByKind.clear();
     }
 
-    /** Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. */
+    /**
+     * Beendet nachströmende Schwärme, wenn ein Wächter fällt: verwirft die Kontingente und setzt
+     * das Leben jedes lebenden Schwarmgegners auf 0.
+     *
+     * <p>Meldet je Gegner {@link GameEvent.Type#ENEMY_DOWN} in der Folge der Gegnerliste. Die
+     * Gegner zählen nicht als Abschuss und lassen nichts fallen; der Schubtakt bleibt, wie er ist.
+     */
     void cancel() {
         pendingByKind.clear();
         for (var enemy : run.enemies)
@@ -99,7 +137,9 @@ final class HordeSpawner {
     }
 
     /**
-     * @return Schwarmgegner, die in dieser Welle noch nachströmen
+     * Zählt die ausstehenden Schwarmgegner aller Arten.
+     *
+     * @return Schwarmgegner, die in diesem Raum noch nachströmen
      */
     int remaining() {
         int sum = 0;
@@ -107,7 +147,17 @@ final class HordeSpawner {
         return sum;
     }
 
-    /** Lässt Schwarmgegner im Takt aus Schotts und Lüftungen nachströmen. */
+    /**
+     * Zählt den Schubtakt herunter und lässt fällige Pulks aus Schotts und Lüftungen nachströmen.
+     *
+     * <p>Ohne ausstehende Schwarmgegner oder mit besiegter Figur geschieht nichts, auch der Takt
+     * steht. Sonst je Schritt höchstens {@value #MAX_PACKS_PER_STEP} Schübe, solange der Takt
+     * fällig ist und die Schwarmgrenze ({@link GameRun#hordeCap()}) nicht erreicht ist. Je Schub:
+     * ein Zufallszug für die Art, die Pulkgrösse, weitere Züge und Kennungen im {@link
+     * EnemySpawner}, dann der Abzug vom Kontingent.
+     *
+     * @param seconds Schrittweite in Sekunden
+     */
     void update(double seconds) {
         int pending = remaining();
         if (pending == 0 || !run.player.alive()) return;
@@ -149,12 +199,24 @@ final class HordeSpawner {
         packTimer = Math.max(packTimer, -MAX_BACKLOG_SECONDS);
     }
 
+    /**
+     * Zählt die lebenden Gegner aller Arten für den Vergleich mit der Schwarmgrenze.
+     *
+     * @return Anzahl lebender Gegner im Raum
+     */
     private int aliveCount() {
         int alive = 0;
         for (var enemy : run.enemies) if (enemy.alive()) alive++;
         return alive;
     }
 
+    /**
+     * Wählt die Art des nächsten Pulks, gewichtet nach den ausstehenden Gegnern je Art. Zieht genau
+     * einen Zufallszug.
+     *
+     * @param pending Summe der ausstehenden Schwarmgegner, grösser als 0
+     * @return gewählte Schwarmart
+     */
     private EnemyKind drawKind(int pending) {
         int roll = run.rng.nextInt(pending);
         EnemyKind kind = null;
