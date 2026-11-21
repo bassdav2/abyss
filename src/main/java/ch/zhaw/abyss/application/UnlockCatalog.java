@@ -24,7 +24,7 @@ final class UnlockCatalog {
         weapons(list);
         modules(list);
         items(list);
-        perks(list);
+        gear(list);
         cosmeticArrays(list);
         return List.copyOf(list);
     }
@@ -113,47 +113,8 @@ final class UnlockCatalog {
      *
      * @param list wachsender Katalog
      */
-    private static void perks(List<Unlock> list) {
-        list.add(
-                new Unlock(
-                        "perk:hull1",
-                        Unlock.Category.PERK,
-                        "Verstärkter Anzug I",
-                        "+10 max. Leben zu Beginn jedes Tauchgangs.",
-                        6,
-                        null));
-        list.add(
-                new Unlock(
-                        "perk:hull2",
-                        Unlock.Category.PERK,
-                        "Verstärkter Anzug II",
-                        "Weitere +10 max. Leben.",
-                        10,
-                        "perk:hull1"));
-        list.add(
-                new Unlock(
-                        "perk:hull3",
-                        Unlock.Category.PERK,
-                        "Verstärkter Anzug III",
-                        "Weitere +10 max. Leben.",
-                        15,
-                        "perk:hull2"));
-        list.add(
-                new Unlock(
-                        "perk:kit",
-                        Unlock.Category.PERK,
-                        "Notfallvorrat",
-                        "Jeder Tauchgang beginnt mit einem zusätzlichen Medkit.",
-                        10,
-                        null));
-        list.add(
-                new Unlock(
-                        "perk:scrap",
-                        Unlock.Category.PERK,
-                        "Schrottsucher",
-                        "Jeder Tauchgang beginnt mit 25 Schrott.",
-                        8,
-                        null));
+    private static void gear(List<Unlock> list) {
+        for (var gear : Gear.ALL) list.add(gear.unlock());
     }
 
     /**

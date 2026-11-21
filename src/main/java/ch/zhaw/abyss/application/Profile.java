@@ -170,8 +170,7 @@ public record Profile(
      */
     public double bonusHealth() {
         int levels = 0;
-        for (String id : new String[] {"perk:hull1", "perk:hull2", "perk:hull3"})
-            if (unlocks.contains(id)) levels++;
+        for (Gear hull : Gear.HULLS) if (unlocks.contains(hull.id())) levels++;
         return 10 * levels;
     }
 
@@ -179,14 +178,14 @@ public record Profile(
      * @return zusätzliche Reparatursets beim Start
      */
     public int bonusKits() {
-        return unlocks.contains("perk:kit") ? 1 : 0;
+        return unlocks.contains(Gear.KIT.id()) ? 1 : 0;
     }
 
     /**
      * @return Startschrott
      */
     public int startSalvage() {
-        return unlocks.contains("perk:scrap") ? 25 : 0;
+        return unlocks.contains(Gear.SCRAP.id()) ? 25 : 0;
     }
 
     /**
