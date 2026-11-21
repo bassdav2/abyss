@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.ui.art.Pal;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -20,6 +21,9 @@ final class MachineFeedback {
     private final HudRenderer hud;
     private final ScreenFeel feel;
 
+    /** Tabelle Anlagentext zu Reaktion; nur Nachschlagen, nie durchlaufen. */
+    private final Map<String, EventReaction> machines = new HashMap<>();
+
     /**
      * Legt die Gruppe mit den Mitspielern an, auf die ihre Reaktionen wirken.
      *
@@ -33,6 +37,7 @@ final class MachineFeedback {
         this.camera = camera;
         this.hud = hud;
         this.feel = feel;
+        registerMachines();
     }
 
     /**
@@ -44,26 +49,33 @@ final class MachineFeedback {
         reactions.put(GameEvent.Type.MACHINE, this::machine);
     }
 
+    /**
+     * Schlägt die Reaktion zum Anlagentext nach; unbekannte Texte gehen an die Prüfung auf
+     * «TRIAL:», die alle übrigen still übergeht.
+     */
     private void machine(EventContext context) {
         GameEvent e = context.event();
-        switch (e.text()) {
-            case "VENT" -> vent(context);
-            case "LASER" -> laser(context);
-            case "STEAM" -> steamValve(context);
-            case "ESCAPE", "FLEE" -> smugglerGone(context);
-            case "CAUGHT" -> smugglerCaught(context);
-            case "LIST_WARN" -> listWarning(context);
-            case "LIST" -> listing(context);
-            case "EXPOSED" -> coreExposed(context);
-            case "SEALED" -> leakSealed(context);
-            case "MELTDOWN" -> meltdown(context);
-            case "VENTED" -> coreVented(context);
-            case "INK" -> ink(context);
-            case "BOARDING" -> boarding(context);
-            case "FURY" -> fury(context);
-            case "CONSOLE" -> console(context);
-            default -> trialPassed(context);
-        }
+        machines.getOrDefault(e.text(), this::trialPassed).react(context);
+    }
+
+    /** Trägt für jeden bekannten Anlagentext seine Reaktion ein. */
+    private void registerMachines() {
+        machines.put("VENT", this::vent);
+        machines.put("LASER", this::laser);
+        machines.put("STEAM", this::steamValve);
+        machines.put("ESCAPE", this::smugglerGone);
+        machines.put("FLEE", this::smugglerGone);
+        machines.put("CAUGHT", this::smugglerCaught);
+        machines.put("LIST_WARN", this::listWarning);
+        machines.put("LIST", this::listing);
+        machines.put("EXPOSED", this::coreExposed);
+        machines.put("SEALED", this::leakSealed);
+        machines.put("MELTDOWN", this::meltdown);
+        machines.put("VENTED", this::coreVented);
+        machines.put("INK", this::ink);
+        machines.put("BOARDING", this::boarding);
+        machines.put("FURY", this::fury);
+        machines.put("CONSOLE", this::console);
     }
 
     private void vent(EventContext context) {
