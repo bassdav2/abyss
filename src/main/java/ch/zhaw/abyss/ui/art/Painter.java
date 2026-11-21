@@ -7,6 +7,15 @@ import java.util.Arrays;
 /**
  * Kleine Zeichenfläche zum prozeduralen Malen von Pixelgrafiken: Formen, schattierte Körper,
  * gedrehte Stempel und eine automatische Kontur. Eine zweite Ebene nimmt leuchtende Pixel auf.
+ *
+ * <p>Die Leuchtebene ist klebrig: {@link #px}, {@link #rect}, {@link #sphere}, {@link #outline} und
+ * das Löschen mit {@link Pal#TRANSPARENT} lassen sie unberührt, nur {@link #light}, {@link
+ * #lightRect}, {@link #glowOnly} und {@link #clear} schreiben sie.
+ *
+ * <p>Nicht zuständig für das Stempeln von Bitmaps ({@link Stamp}).
+ *
+ * <p>Muster: Pure Fabrication (Malgrundlage aller Grafiken), Mitspieler {@link Stamp}, {@link
+ * SpriteSpec}.
  */
 public final class Painter {
     /** Index der dunklen Stufe einer Farbrampe. */
@@ -57,13 +66,23 @@ public final class Painter {
     /** Schiebeweite des Alphakanals in einer ARGB-Farbe in Bit. */
     private static final int ALPHA_SHIFT = 24;
 
-    final int width, height;
+    /** Breite der Leinwand in Pixeln. */
+    final int width;
+
+    /** Höhe der Leinwand in Pixeln. */
+    final int height;
+
+    /** Farbebene als ARGB, zeilenweise; {@link RoomArt} liest sie direkt. */
     final int[] color;
+
+    /** Leuchtebene als ARGB, zeilenweise; {@link Pal#TRANSPARENT} heisst «leuchtet nicht». */
     final int[] glow;
 
     /**
-     * @param width Breite
-     * @param height Höhe
+     * Legt eine leere, transparente Leinwand an.
+     *
+     * @param width Breite in Pixeln
+     * @param height Höhe in Pixeln
      */
     public Painter(int width, int height) {
         this.width = width;
@@ -73,23 +92,29 @@ public final class Painter {
     }
 
     /**
-     * @return Breite
+     * Liefert die Breite der Leinwand.
+     *
+     * @return Breite in Pixeln
      */
     public int width() {
         return width;
     }
 
     /**
-     * @return Höhe
+     * Liefert die Höhe der Leinwand.
+     *
+     * @return Höhe in Pixeln
      */
     public int height() {
         return height;
     }
 
     /**
-     * @param x Spalte
-     * @param y Zeile
-     * @param c Farbe; Alpha 0 löscht
+     * Setzt ein Pixel der Farbebene; ausserhalb der Leinwand geschieht nichts.
+     *
+     * @param x Spalte in Pixeln
+     * @param y Zeile in Pixeln
+     * @param c Farbe als ARGB; {@link Pal#TRANSPARENT} löscht, die Leuchtebene bleibt
      */
     public void px(int x, int y, int c) {
         if (x < 0 || y < 0 || x >= width || y >= height) return;
@@ -97,9 +122,11 @@ public final class Painter {
     }
 
     /**
-     * @param x Spalte
-     * @param y Zeile
-     * @return Farbe oder 0
+     * Liest ein Pixel der Farbebene.
+     *
+     * @param x Spalte in Pixeln
+     * @param y Zeile in Pixeln
+     * @return Farbe als ARGB, ausserhalb der Leinwand {@link Pal#TRANSPARENT}
      */
     public int get(int x, int y) {
         return x < 0 || y < 0 || x >= width || y >= height ? Pal.TRANSPARENT : color[y * width + x];
@@ -131,11 +158,13 @@ public final class Painter {
     }
 
     /**
-     * @param x linke Kante
-     * @param y obere Kante
-     * @param w Breite
-     * @param h Höhe
-     * @param c Farbe
+     * Füllt ein Rechteck in der Farbebene.
+     *
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
+     * @param c Farbe als ARGB
      */
     public void rect(int x, int y, int w, int h, int c) {
         for (int yy = y; yy < y + h; yy++) for (int xx = x; xx < x + w; xx++) px(xx, yy, c);
@@ -295,7 +324,8 @@ public final class Painter {
     }
 
     /**
-     * Stempelt eine kleine Bitmap gedreht um einen Drehpunkt (inverse Abbildung, lückenlos).
+     * Stempelt eine kleine Bitmap gedreht um einen Drehpunkt (inverse Abbildung, lückenlos). Leitet
+     * weiter an {@link Stamp#paint}.
      *
      * @param rows Zeilen; Zeichen werden über {@code colors} aufgelöst, {@code .} ist leer
      * @param colors Zuordnung Zeichen zu Farbe als Paare {@code "a", 0xFF...}
@@ -319,7 +349,7 @@ public final class Painter {
     }
 
     /**
-     * Zeichnet eine Bitmap ungedreht.
+     * Zeichnet eine Bitmap ungedreht. Leitet weiter an {@link Stamp#paintUpright}.
      *
      * @param rows Zeilen
      * @param colors Zuordnung Zeichen zu Farbe; Grossbuchstaben leuchten
