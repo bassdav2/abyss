@@ -6,7 +6,11 @@ import java.util.List;
 /**
  * Zieht verschiedene, noch nicht ausgereizte Upgrades nach Seltenheitsgewicht.
  *
- * <p>Muster: Pure Fabrication (aus {@link Rewards} gelöst), Mitspieler {@link Rewards}.
+ * <p>Hält keinen eigenen Zustand; Figur, Vorrat, Raum und Zufallsstrom werden bei jedem Aufruf aus
+ * {@link GameRun} gelesen.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Rewards} gelöst), Mitspieler {@link OfferGenerator},
+ * {@link RandomUpgrades}.
  */
 final class UpgradeRoller {
     /**
@@ -28,16 +32,21 @@ final class UpgradeRoller {
 
     private final GameRun run;
 
+    /**
+     * @param run laufender Tauchgang, beim Bau noch ohne Figur und Raum
+     */
     UpgradeRoller(GameRun run) {
         this.run = run;
     }
 
     /**
-     * Würfelt verschiedene, noch nicht maximierte Module nach Seltenheitsgewicht.
+     * Würfelt verschiedene, noch nicht maximierte Upgrades nach Seltenheitsgewicht. Zieht je
+     * Upgrade genau einen Zufallswert, keinen bei leerem Kandidatenkreis. Fehlt ein Kandidat der
+     * verlangten Seltenheit, weicht die Ziehung auf tiefere aus.
      *
      * @param count gewünschte Anzahl
      * @param minimum Mindestseltenheit; bei {@link Rarity#LEGENDARY} ist nur das erste legendär
-     * @return höchstens {@code count} verschiedene Module
+     * @return höchstens {@code count} verschiedene Upgrades als neue, veränderliche Liste
      */
     List<Item> rollItems(int count, Rarity minimum) {
         var player = run.player;
@@ -73,6 +82,11 @@ final class UpgradeRoller {
         return result;
     }
 
+    /**
+     * @param item Kandidat
+     * @param minimum Mindestseltenheit der Ziehung
+     * @return Ziehgewicht nach Seltenheit und Sektion, mindestens {@value #MIN_WEIGHT}
+     */
     private int weight(Item item, Rarity minimum) {
         int base = item.rarity().weight();
         if (minimum != Rarity.COMMON && item.rarity() == Rarity.LEGENDARY)
