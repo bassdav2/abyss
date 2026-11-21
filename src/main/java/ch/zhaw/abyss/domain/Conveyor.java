@@ -7,10 +7,13 @@ package ch.zhaw.abyss.domain;
  * Machinery}. Zustandslos.
  */
 final class Conveyor implements FixtureMechanism {
+    /** Schub des Bandes auf eine stehende Figur in Welteinheiten pro Sekunde. */
+    private static final int PUSH_SPEED = 115;
+
     @Override
     public double push(Fixture m, Actor a, double push) {
         if (!a.flying() && a.grounded && a.platform == null && m.covers(a.x))
-            push += m.direction() * 115;
+            push += m.direction() * PUSH_SPEED;
         return push;
     }
 }
