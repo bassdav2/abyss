@@ -39,32 +39,51 @@ final class CaptainRhythm implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 2.4;
 
-    /** Rhythmus des Taktfeuers: t = tief (springen), h = hoch (unten bleiben). */
+    /**
+     * Taktfolgen des Taktfeuers, Index = Phase: je Schlag ein Zeichen, {@code t} für eine tiefe
+     * Lanze (springen), {@code h} für eine hohe (unten bleiben).
+     */
     private static final String[] BEATS_BY_PHASE = {"thththt", "tthththt", "thhttththt"};
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /**
+     * Angriffsdauer in Sekunden: die Vorwarnzeit der ersten Lanze und je Schlag der Taktfolge ein
+     * Schlagabstand.
+     */
     @Override
     public double strikeSeconds(Enemy enemy) {
+        // Bitgenau (V32): kappt mit der letzten Phase, fire mit der Länge der Tabelle;
+        // nicht vereinen.
         return FIRST_BEAT_WARNING_SECONDS
                 + BEATS_BY_PHASE[Math.min(enemy.phase, BossBrain.FINAL_PHASE)].length()
                         * beatSpacing(enemy);
     }
 
+    /** Setzt alle Lanzen der Taktfolge ({@link #fire}). */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         fire(enemy, run);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
-    /** Taktfeuer: Lanzen von wechselnden Wänden im Takt, tief zum Springen, hoch zum Bleiben. */
+    /**
+     * Setzt die Lanzen der Taktfolge der laufenden Phase: abwechselnd von der linken und der
+     * rechten Wand, tief oder hoch nach dem Zeichen der Folge, jede um einen Schlagabstand später
+     * als die vorige.
+     *
+     * @param enemy Lotse, dessen Phase die Taktfolge bestimmt
+     * @param run laufender Tauchgang
+     */
     static void fire(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         String beats = BEATS_BY_PHASE[Math.min(enemy.phase, BEATS_BY_PHASE.length - 1)];
@@ -84,6 +103,7 @@ final class CaptainRhythm implements BossAttack {
         }
     }
 
+    /** Abstand zwischen zwei Schlägen in Sekunden; er schrumpft mit jeder Phase. */
     private static double beatSpacing(Enemy enemy) {
         return BEAT_SPACING_SECONDS - BEAT_SPACING_CUT_SECONDS_PER_PHASE * enemy.phase;
     }
