@@ -76,31 +76,15 @@ final class SynthVoice {
     /** Rendert höchstens {@link Dsp#CONTROL} Abtastwerte additiv in die Puffer. */
     void render(double[] outL, double[] outR, int offset, int n) {
         double seconds = n * Dsp.DT;
-        if (p.glide > 0) pitch += (target - pitch) * Dsp.smoothing(p.glide, n);
-        else pitch = target;
+        glidePitch(n);
         lfoPhase += p.lfoRate * seconds;
         double lfo = p.lfoRate > 0 ? Dsp.sin(lfoPhase) : 0;
-        double midi = pitch + lfo * p.lfoToPitch;
-        if (p.vibrato > 0 && age > p.vibratoDelay) {
-            vibratoPhase += p.vibratoRate * seconds;
-            midi += p.vibrato * Math.min(1, (age - p.vibratoDelay) / .4) * Dsp.sin(vibratoPhase);
-        }
-        if (p.pitchDrop != 0) midi += p.pitchDrop * Math.exp(-age / p.pitchDropTime);
+        double midi = modulatedPitch(lfo, seconds);
         double inc = Dsp.freq(midi) * Dsp.DT;
-        double octaves =
-                p.envAmount * filterEnv.value
-                        + p.lfoToCutoff * lfo
-                        + p.keyTrack * (midi - 60) / 12
-                        + p.velocityToCutoff * (velocity - .8);
-        double cutoff = p.cutoff * Math.pow(2, octaves);
+        double cutoff = cutoff(lfo, midi);
         filters.tune(cutoff);
-        double fm =
-                p.fmIndex > 0
-                        ? p.fmIndex
-                                * (p.fmSustain + (1 - p.fmSustain) * Math.exp(-age / p.fmDecay))
-                                / (2 * Math.PI)
-                        : 0;
-        double pw = Math.max(.05, Math.min(.95, p.pulseWidth + p.pwm * lfo * .4));
+        double fm = fmDepth();
+        double pw = pulseWidth(lfo);
         age += seconds;
         double level = velocity * p.gain;
         for (int s = 0; s < n; s++) {
@@ -119,5 +103,41 @@ final class SynthVoice {
             outL[offset + s] += yl * g;
             outR[offset + s] += yr * g;
         }
+    }
+
+    private void glidePitch(int n) {
+        if (p.glide > 0) pitch += (target - pitch) * Dsp.smoothing(p.glide, n);
+        else pitch = target;
+    }
+
+    private double modulatedPitch(double lfo, double seconds) {
+        double midi = pitch + lfo * p.lfoToPitch;
+        if (p.vibrato > 0 && age > p.vibratoDelay) {
+            vibratoPhase += p.vibratoRate * seconds;
+            midi += p.vibrato * Math.min(1, (age - p.vibratoDelay) / .4) * Dsp.sin(vibratoPhase);
+        }
+        if (p.pitchDrop != 0) midi += p.pitchDrop * Math.exp(-age / p.pitchDropTime);
+        return midi;
+    }
+
+    private double cutoff(double lfo, double midi) {
+        double octaves =
+                p.envAmount * filterEnv.value
+                        + p.lfoToCutoff * lfo
+                        + p.keyTrack * (midi - 60) / 12
+                        + p.velocityToCutoff * (velocity - .8);
+        return p.cutoff * Math.pow(2, octaves);
+    }
+
+    private double fmDepth() {
+        return p.fmIndex > 0
+                ? p.fmIndex
+                        * (p.fmSustain + (1 - p.fmSustain) * Math.exp(-age / p.fmDecay))
+                        / (2 * Math.PI)
+                : 0;
+    }
+
+    private double pulseWidth(double lfo) {
+        return Math.max(.05, Math.min(.95, p.pulseWidth + p.pwm * lfo * .4));
     }
 }
