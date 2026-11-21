@@ -16,6 +16,24 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
  */
 final class TutorialHints implements HudElement {
+    /** Dauer, für die die Steuerungshinweise beim Raumbeginn stehen, in Sekunden: {@value}. */
+    private static final int HINT_SECONDS = 16;
+
+    /** Textoberkante der ersten Hinweiszeile in Oberflächenpixeln: {@value}. */
+    private static final int FIRST_LINE_Y_UI_PX = 392;
+
+    /** Breite der Platte über die Textbreite hinaus in Oberflächenpixeln: {@value}. */
+    private static final int PLATE_PADDING_UI_PX = 20;
+
+    /** Überstand der Platte über die Textoberkante in Oberflächenpixeln: {@value}. */
+    private static final int PLATE_RAISE_UI_PX = 4;
+
+    /** Höhe der Platte hinter einer Hinweiszeile in Oberflächenpixeln: {@value}. */
+    private static final int PLATE_HEIGHT_UI_PX = 22;
+
+    /** Zeilenabstand der Hinweise in Oberflächenpixeln: {@value}. */
+    private static final int LINE_STEP_UI_PX = 24;
+
     private final PixelFont font;
 
     TutorialHints(PixelFont font) {
@@ -26,7 +44,7 @@ final class TutorialHints implements HudElement {
     public void draw(Frame f, GameRun run, double time) {
         if (run.room().depth() != 0 || run.cycle() != 0) return;
         String[] lines;
-        if (run.phase() == GameRun.Phase.RUNNING && run.roomTime() < 16)
+        if (run.phase() == GameRun.Phase.RUNNING && run.roomTime() < HINT_SECONDS)
             lines =
                     new String[] {
                         "A/D BEWEGEN  ·  LEERTASTE SPRINGEN  ·  J ANGREIFEN",
@@ -41,12 +59,12 @@ final class TutorialHints implements HudElement {
                             }
                             : new String[] {"RECHTS DURCH DIE TÜR: E ÖFFNET DIE ROUTENWAHL"};
         else return;
-        int y = 392;
+        int y = FIRST_LINE_Y_UI_PX;
         for (String line : lines) {
-            int w = font.width(line, LARGE_TEXT_SCALE) + 20;
-            f.fill(W / 2 - w / 2, y - 4, w, 22, TEXT_PLATE_FILL);
+            int w = font.width(line, LARGE_TEXT_SCALE) + PLATE_PADDING_UI_PX;
+            f.fill(W / 2 - w / 2, y - PLATE_RAISE_UI_PX, w, PLATE_HEIGHT_UI_PX, TEXT_PLATE_FILL);
             font.drawCentered(f, line, W / 2, y, TEXT, SHADOW, LARGE_TEXT_SCALE);
-            y += 24;
+            y += LINE_STEP_UI_PX;
         }
     }
 }
