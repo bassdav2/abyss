@@ -22,6 +22,9 @@ public record Cosmetics(int suit, int helmet, int visor, int trim) {
     /** Anzahl Metalltöne. */
     public static final int TRIMS = 4;
 
+    /** Optionen je Stelle, die von Beginn an frei sind ({@value}). */
+    static final int FREE_OPTIONS = 2;
+
     /** Vorgabe: gelber Anzug, runder Stahlhelm, cyanfarbenes Visier. */
     public static final Cosmetics DEFAULT = new Cosmetics(0, 0, 0, 1);
 
@@ -46,6 +49,6 @@ public record Cosmetics(int suit, int helmet, int visor, int trim) {
      * @return Kennung im Freischaltkatalog oder {@code null} für freie Optionen
      */
     public static String unlockId(String category, int index) {
-        return index < 2 ? null : "cosmetic:" + category + ":" + index;
+        return index < FREE_OPTIONS ? null : "cosmetic:" + category + ":" + index;
     }
 }
