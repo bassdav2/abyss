@@ -22,10 +22,13 @@ import ch.zhaw.abyss.ui.pixel.Viewport;
  * die Domäne ausschliesslich und übersetzt Ereignisse in Effekte.
  *
  * <p>Die Ebenen der Welt zeichnen eigene Mitarbeiter ({@link RoomPropPainter}, {@link
- * HazardPainter}, {@link ProjectilePainter} und weitere); Licht, Partikel-Emitter und
- * Nachbearbeitung stehen noch hier. Je Exemplar gibt es genau einen Effektzufall ({@link Effects})
- * und einen Zufall der Anlagen ({@link MachinePainter}). Den Effektzufall verbrauchen {@link
- * #update} und {@link #render}, den Zufall der Anlagen nur {@link #update}.
+ * HazardPainter}, {@link ProjectilePainter} und weitere), das Licht {@link SceneLighting} und
+ * {@link ActorLights}, die Partikelquellen {@link AmbientEmitters}, die Nachbearbeitung {@link
+ * ScreenFinish}; Raumwechsel, Stromausfall und Trefferpausen führen {@link RoomTransition}, {@link
+ * PowerSupply} und {@link HitStopBudget}. Die Fassade hält nur noch die Reihenfolge der Schritte
+ * und die Uhr des Renderers. Je Exemplar gibt es genau einen Effektzufall ({@link Effects}) und
+ * einen Zufall der Anlagen ({@link MachinePainter}). Den Effektzufall verbrauchen {@link #update}
+ * und {@link #render}, den Zufall der Anlagen nur {@link #update}.
  *
  * <p>Muster: Fassade, Mitspieler {@link WorldCanvas}, {@link FrameView}, {@link EventEffects}.
  */
@@ -259,7 +262,7 @@ public final class WorldRenderer {
 
     /**
      * Liefert und verbraucht eine angeforderte Trefferpause. Die Anforderung verfällt auch dann,
-     * wenn das Budget sie ablehnt.
+     * wenn das Budget ({@link HitStopBudget}) sie ablehnt; geprüft wird mit der Uhr des Renderers.
      *
      * @return Pause in Sekunden, während der die Simulation ruht
      */
@@ -278,7 +281,10 @@ public final class WorldRenderer {
         return feel.slowMotion > 0 ? SLOW_MOTION_TIME_FACTOR : NORMAL_TIME_FACTOR;
     }
 
-    /** Entfernt alle laufenden Effekte. */
+    /**
+     * Entfernt alle laufenden Effekte, Bildwirkungen und Meldungen. Das Budget der Trefferpausen
+     * bleibt bestehen.
+     */
     public void clearEffects() {
         fx.clear();
         feel.clear();
@@ -358,6 +364,17 @@ public final class WorldRenderer {
         drawUiLayer(run, view, showHud);
     }
 
+    /**
+     * Zeichnet die Pixelwelt von hinten nach vorn: Meer, Raumstreifen, Requisiten, Flecken,
+     * Gefahren, Lecks, Stationen, hintere Anlagenteile, Kisten, Vorwarnungen, Lanzen,
+     * Kaiserin-Aura, Gegner, Figur, Kreiselmesser, Strahlen, Geschosse, Beute, Hiebspur, vordere
+     * Anlagenteile, Flut und Effekte. Gefahren, Stationen, Geschosse und Effekte ziehen dabei
+     * Effektzufall; die Folge ist Verhalten.
+     *
+     * @param run laufender Tauchgang
+     * @param room Raumbild des aktuellen Raums
+     * @param view Kamera, Uhr und ruhige Darstellung dieses Bildes
+     */
     private void drawWorld(GameRun run, RoomArt room, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         boolean calm = view.calm();
@@ -387,6 +404,14 @@ public final class WorldRenderer {
         fx.draw(frame, emissive, camX, camY);
     }
 
+    /**
+     * Beleuchtet die gezeichnete Welt und bearbeitet sie nach: Lichtkarte füllen und anwenden,
+     * Vordergrund-Silhouetten, Nachbearbeitung und zuletzt die Schottblende. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang
+     * @param room Raumbild mit Lichtern, Fenstern und Vordergrund
+     * @param view Kamera, Uhr und ruhige Darstellung dieses Bildes
+     */
     private void lightAndFinish(GameRun run, RoomArt room, FrameView view) {
         int camX = view.camX();
         boolean calm = view.calm();
@@ -397,6 +422,14 @@ public final class WorldRenderer {
         transition.draw(calm);
     }
 
+    /**
+     * Überträgt die fertige Welt auf die Oberflächenebene und zeichnet dort Schadenszahlen,
+     * Tastenhinweise, Randmarken und auf Wunsch das HUD.
+     *
+     * @param run laufender Tauchgang
+     * @param view Kamera, Uhr und ruhige Darstellung dieses Bildes
+     * @param showHud HUD anzeigen
+     */
     private void drawUiLayer(GameRun run, FrameView view, boolean showHud) {
         int camX = view.camX(), camY = view.camY();
         compose();
@@ -406,7 +439,12 @@ public final class WorldRenderer {
         if (showHud) hud.draw(ui, run, time);
     }
 
-    /** Kreiselmesser: rotierende Stahlklingen auf ihrer Bahn um die Figur. */
+    /**
+     * Kreiselmesser: rotierende Stahlklingen auf ihrer Bahn um die Figur. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang mit den Lagen der Klingen
+     * @param view Kamera und Uhr dieses Bildes; die Drehung folgt der Uhr des Renderers
+     */
     private void drawOrbitals(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         var blades = run.orbitals();
