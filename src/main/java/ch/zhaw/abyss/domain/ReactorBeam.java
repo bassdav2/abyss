@@ -45,6 +45,11 @@ final class ReactorBeam implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.1;
 
+    /**
+     * Legt aus dem Angriffszähler fest, ob der Strahl tief oder hoch kommt, und merkt die Höhe in
+     * {@code burst} und {@code targetY}. {@code burst} gilt nur bis zum Angriffsbeginn, danach
+     * zählt allein {@code targetY}.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         enemy.burst = (enemy.attacks / ATTACKS_PER_HEIGHT) % HEIGHT_COUNT;
@@ -54,22 +59,26 @@ final class ReactorBeam implements BossAttack {
                         : GameRun.FLOOR - HIGH_BEAM_HEIGHT;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Waagrechter Strahl über die ganze Raumbreite auf der gewählten Höhe. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
                 Telegraph.Shape.BEAM, 0, enemy.targetY, run.layout().width(), BEAM_THICKNESS);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Meldet den Strahl für Darstellung und Ton. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.emit(
@@ -77,6 +86,10 @@ final class ReactorBeam implements BossAttack {
                         GameEvent.Type.ARC, enemy.x, enemy.targetY, BEAM_EVENT_AMOUNT, "beam"));
     }
 
+    /**
+     * Prüft jeden Schritt, ob das Strahlband die Figur berührt, bis ein Treffer angenommen wurde.
+     * Solange die Figur unverwundbar ist, bleibt der Strahl scharf.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -94,6 +107,7 @@ final class ReactorBeam implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
