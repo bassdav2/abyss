@@ -7,7 +7,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet die Aura der Prismenkaiserin hinter allen Gegnern.
+ * Zeichnet die Aura der Prismenkaiserin hinter allen Gegnern. Zieht keinen Zufall.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -111,6 +111,9 @@ final class EmpressAuraPainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     EmpressAuraPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
@@ -118,7 +121,11 @@ final class EmpressAuraPainter {
 
     /**
      * Aura der Prismenkaiserin: vier schillernde Flügel aus Lichtfächern und ein Halo, die sich mit
-     * der Zeit durch den Regenbogen drehen.
+     * der Zeit durch den Regenbogen drehen. Solange die Kaiserin nicht getroffen werden kann, ist
+     * die Aura blasser.
+     *
+     * @param e lebende Prismenkaiserin mit Lage und Höhe in Welteinheiten
+     * @param view Kameraversatz und Uhr dieses Bildes
      */
     void draw(Enemy e, FrameView view) {
         int camX = view.camX(), camY = view.camY();
@@ -136,6 +143,15 @@ final class EmpressAuraPainter {
                 CENTER_GLOW_INTENSITY * alpha);
     }
 
+    /**
+     * Vier Flügel aus Lichtfächern, die oberen zuerst; sie schlagen gegenläufig.
+     *
+     * @param cx Aurenmitte im Bild in Pixeln
+     * @param cy Aurenmitte im Bild in Pixeln
+     * @param beat aktueller Ausschlag des Flügelschlags in Bogenmass
+     * @param alpha Deckkraft der ganzen Aura 0 bis 1
+     * @param view Uhr dieses Bildes
+     */
     private void drawWings(int cx, int cy, double beat, double alpha, FrameView view) {
         for (int wing = 0; wing < WING_COUNT; wing++) {
             int side = wing % 2 == 0 ? -1 : 1;
@@ -163,6 +179,14 @@ final class EmpressAuraPainter {
         }
     }
 
+    /**
+     * Halo: ein flacher Ring aus Lichtpunkten über der Aurenmitte.
+     *
+     * @param cx Aurenmitte im Bild in Pixeln
+     * @param cy Aurenmitte im Bild in Pixeln
+     * @param alpha Deckkraft der ganzen Aura 0 bis 1
+     * @param view Uhr dieses Bildes
+     */
     private void drawHalo(int cx, int cy, double alpha, FrameView view) {
         for (int i = 0; i < HALO_DOT_COUNT; i++) {
             double a = i * Math.PI / HALO_DOTS_PER_HALF_TURN + view.time();
