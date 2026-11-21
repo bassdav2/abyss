@@ -10,6 +10,21 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiInput}.
  */
 final class FocusMap {
+    /**
+     * Toleranz, um die eine Mitte über die aktuelle hinaus liegen muss, um in der Richtung zu
+     * gelten, in Oberflächenpixeln: {@value}.
+     */
+    private static final int AHEAD_TOLERANCE_UI_PX = 1;
+
+    /** Gewicht des seitlichen Abstands gegenüber dem Abstand in Richtung der Bewegung: {@value}. */
+    private static final int SIDE_GAP_FACTOR = 3;
+
+    /**
+     * Gewicht des Mittenversatzes quer zur Richtung, entscheidet bei sonst gleichem Abstand:
+     * {@value}.
+     */
+    private static final double CENTER_DRIFT_FACTOR = .1;
+
     private record Target(String id, int x, int y, int w, int h) {
         double cx() {
             return x + w / 2.0;
@@ -95,10 +110,10 @@ final class FocusMap {
 
     private static boolean outside(Gui.Nav direction, Target current, Target t) {
         return switch (direction) {
-            case UP -> t.cy() >= current.cy() - 1;
-            case DOWN -> t.cy() <= current.cy() + 1;
-            case LEFT -> t.cx() >= current.cx() - 1;
-            default -> t.cx() <= current.cx() + 1;
+            case UP -> t.cy() >= current.cy() - AHEAD_TOLERANCE_UI_PX;
+            case DOWN -> t.cy() <= current.cy() + AHEAD_TOLERANCE_UI_PX;
+            case LEFT -> t.cx() >= current.cx() - AHEAD_TOLERANCE_UI_PX;
+            default -> t.cx() <= current.cx() + AHEAD_TOLERANCE_UI_PX;
         };
     }
 
@@ -126,6 +141,8 @@ final class FocusMap {
                 drift = Math.abs(t.cy() - current.cy());
             }
         }
-        return Math.max(0, primary) + 3 * Math.max(0, gap) + .1 * drift;
+        return Math.max(0, primary)
+                + SIDE_GAP_FACTOR * Math.max(0, gap)
+                + CENTER_DRIFT_FACTOR * drift;
     }
 }
