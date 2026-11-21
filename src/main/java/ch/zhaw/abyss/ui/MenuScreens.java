@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.IconStyle.silhouette;
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.H;
@@ -911,21 +912,14 @@ final class MenuScreens {
         g.wrap(AX + 16, 434, AW - 32, shown.effect(), Pal.RUST_6, 3);
     }
 
+    /**
+     * Leitet weiter an {@link IconStyle#rarityColor(Rarity)}.
+     *
+     * @param rarity Seltenheit des Upgrades
+     * @return Rahmenfarbe als ARGB-Wert
+     */
     static int rarityColor(Rarity rarity) {
-        return switch (rarity) {
-            case COMMON -> Pal.STEEL_6;
-            case RARE -> Pal.TEAL_5;
-            case LEGENDARY -> Pal.RUST_6;
-            case CURSED -> Pal.VIOLET_4;
-            case MYTHIC -> Pal.MYTHIC;
-        };
-    }
-
-    private static Sprite silhouette(Sprite sprite) {
-        var pixels = sprite.pixels().clone();
-        for (int i = 0; i < pixels.length; i++) if ((pixels[i] >>> 24) != 0) pixels[i] = 0xFF1E2A36;
-        return new Sprite(
-                pixels, sprite.width(), sprite.height(), sprite.anchorX(), sprite.anchorY());
+        return IconStyle.rarityColor(rarity);
     }
 
     // --- Bordcomputer und Steuerung --------------------------------------------------------------
