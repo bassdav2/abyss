@@ -9,6 +9,10 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet die dunklen Vordergrund-Silhouetten eines Raums mit Parallaxe über die beleuchtete Welt.
+ * Zieht keinen Zufall. Der Renderer ruft sie nach dem Licht und vor dem Bloom.
+ *
+ * <p>Die privaten Zeichenschritte bekommen die linke Kante der Silhouette im Bild und den
+ * senkrechten Kameraversatz in Pixeln sowie Silhouetten- und Kantenfarbe als ARGB.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -108,10 +112,19 @@ final class ForegroundPainter {
 
     private final Frame frame;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; gebraucht wird nur die Farbebene
+     */
     ForegroundPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
     }
 
+    /**
+     * Zeichnet alle Silhouetten, die nach der Parallaxe im Bild oder im Rand daneben liegen.
+     *
+     * @param room Raumbild mit den Silhouetten und der Akzentfarbe; Lagen in Pixeln der Pixelwelt
+     * @param view Kameraversatz dieses Bildes
+     */
     void draw(RoomArt room, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         double parallax = PARALLAX_FACTOR;
