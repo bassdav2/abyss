@@ -27,35 +27,38 @@ final class HullBreach {
         double before = breach;
         breach += dt;
         if (breach >= DURATION_SECONDS) {
-            for (var e : run.enemies)
-                if (e.alive()) {
-                    e.escaped = true;
-                    run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, 0, "FLEE"));
-                }
-            run.emit(
-                    new GameEvent(
-                            GameEvent.Type.MACHINE,
-                            run.player.x,
-                            WorldGeometry.FLOOR,
-                            0,
-                            "SEALED"));
-            run.clearRoom();
+            seal();
             return;
         }
         long alive = run.enemies.stream().filter(Enemy::alive).count();
         boolean tick = Math.floor(before / 9) != Math.floor(breach / 9);
-        if ((tick || alive == 0 && breach - lastBreachSpawn > 3) && run.hordeRemaining() < 30) {
-            run.waves.advanceWrapping();
-            lastBreachSpawn = breach;
-            run.emit(
-                    new GameEvent(
-                            GameEvent.Type.REINFORCEMENTS,
-                            run.player.x,
-                            WorldGeometry.FLOOR,
-                            run.waves.wave() + 1,
-                            "Durch das Leck dringen Gegner ein"));
-            run.waves.spawnCurrentWave();
-        }
+        if ((tick || alive == 0 && breach - lastBreachSpawn > 3) && run.hordeRemaining() < 30)
+            sendNextWave();
+    }
+
+    private void seal() {
+        for (var e : run.enemies)
+            if (e.alive()) {
+                e.escaped = true;
+                run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.y, 0, "FLEE"));
+            }
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.MACHINE, run.player.x, WorldGeometry.FLOOR, 0, "SEALED"));
+        run.clearRoom();
+    }
+
+    private void sendNextWave() {
+        run.waves.advanceWrapping();
+        lastBreachSpawn = breach;
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.REINFORCEMENTS,
+                        run.player.x,
+                        WorldGeometry.FLOOR,
+                        run.waves.wave() + 1,
+                        "Durch das Leck dringen Gegner ein"));
+        run.waves.spawnCurrentWave();
     }
 
     /**
