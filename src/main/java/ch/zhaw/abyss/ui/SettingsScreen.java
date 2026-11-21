@@ -14,8 +14,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.gui.UiMetrics;
 
 /**
- * Zeichnet den Bildschirm Optionen (Bordcomputer) und hält den Entwurf der Einstellungen bis zum
- * Übernehmen.
+ * Zeichnet den Bildschirm Optionen und hält den Entwurf der Einstellungen bis zum Übernehmen.
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
@@ -104,14 +103,28 @@ final class SettingsScreen {
     private final Navigator nav;
     private Settings draft;
 
+    /**
+     * Erzeugt den Bildschirm Optionen.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     SettingsScreen(Navigator nav) {
         this.nav = nav;
     }
 
+    /** Lädt die gespeicherten Einstellungen des Profils in den Entwurf. */
     void open() {
         draft = nav.service().profile().settings();
     }
 
+    /**
+     * Zeichnet Regler und Schalter, schreibt jede Eingabe in den Entwurf und übernimmt ihn mit der
+     * Taste ÜBERNEHMEN. Die Zurück-Taste übernimmt nichts.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param inGame {@code true}, wenn die Optionen aus der Pause geöffnet wurden; der Rückweg
+     *     führt dann in die Pause, sonst zum Titel
+     */
     void draw(Gui g, boolean inGame) {
         g.header("BORDCOMPUTER", "EINSTELLUNGEN", Tone.TEAL);
         g.panel(PANEL_X_UI_PX, PANEL_Y_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
