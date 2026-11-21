@@ -10,6 +10,12 @@ import java.util.Optional;
  * Skill-Bäume der Laufbahn. Der Tiefenbaum steht allen offen; weitere Bäume öffnen sich durch
  * Fortschritt. Kontobäume werden mit Punkten aus dem Laufbahnrang bezahlt, Klassenbäume mit Punkten
  * aus dem Rang der jeweiligen Klasse und wirken nur, wenn diese Klasse taucht.
+ *
+ * <p>Nicht zuständig für die Knoten selbst; sie stehen in fester Reihenfolge im Katalog ({@code
+ * SkillCatalog}) und werden je Baum aus Tabellen gebaut. Die Namen der Bäume werden nicht
+ * gespeichert; Spielstände führen nur die Kennungen der Knoten.
+ *
+ * <p>Muster: Strategie (Kontext), Mitspieler {@code TreeGate} mit der Öffnungsbedingung je Baum.
  */
 public enum SkillTree {
     /** Grundlagen für jede Taucherin: Kraft, Überladung, Rumpf. */
@@ -33,9 +39,21 @@ public enum SkillTree {
     public static final int ARSENAL_GATE = 5;
 
     private final String tab, title;
+
+    /** Klasse eines Klassenbaums; {@code null} für die drei Kontobäume. */
     private final DiverClass diver;
+
+    /** Öffnungsbedingung samt Spieltext; geteiltes Exemplar. */
     private final TreeGate gate;
 
+    /**
+     * Legt einen Baum an.
+     *
+     * @param tab kurze Beschriftung des Reiters
+     * @param title Name des Baums
+     * @param diver Klasse eines Klassenbaums, {@code null} für Kontobäume
+     * @param gate Öffnungsbedingung
+     */
     SkillTree(String tab, String title, DiverClass diver, TreeGate gate) {
         this.tab = tab;
         this.title = title;
@@ -44,6 +62,9 @@ public enum SkillTree {
     }
 
     /**
+     * Liefert die kurze Beschriftung des Reiters. Ohne Aufrufer; bleibt wegen des öffentlichen
+     * Vertrags der Anwendungsschicht.
+     *
      * @return kurze Beschriftung des Reiters
      */
     public String tab() {
@@ -51,6 +72,8 @@ public enum SkillTree {
     }
 
     /**
+     * Liefert den Namen, den die Oberfläche zeigt.
+     *
      * @return Name des Baums
      */
     public String title() {
@@ -58,6 +81,8 @@ public enum SkillTree {
     }
 
     /**
+     * Liefert die Klasse, für die ein Klassenbaum gilt.
+     *
      * @return Klasse eines Klassenbaums, sonst {@code null}
      */
     public DiverClass diver() {
@@ -65,6 +90,8 @@ public enum SkillTree {
     }
 
     /**
+     * Sagt, ob der Baum ein Klassenbaum ist und mit Punkten aus dem Klassenrang bezahlt wird.
+     *
      * @return {@code true} für Klassenbäume
      */
     public boolean classTree() {
@@ -72,6 +99,8 @@ public enum SkillTree {
     }
 
     /**
+     * Prüft die Öffnungsbedingung des Baums.
+     *
      * @param profile Profil
      * @return {@code true}, wenn der Baum geöffnet ist
      */
@@ -80,6 +109,8 @@ public enum SkillTree {
     }
 
     /**
+     * Nennt die Öffnungsbedingung als Spieltext.
+     *
      * @return Bedingung, unter der sich der Baum öffnet
      */
     public String requirement() {
@@ -87,13 +118,18 @@ public enum SkillTree {
     }
 
     /**
-     * @return Knoten dieses Baums
+     * Filtert bei jedem Aufruf die Knoten dieses Baums aus dem Katalog.
+     *
+     * @return Knoten dieses Baums in Katalogfolge, unveränderlich
      */
     public List<SkillNode> nodes() {
         return SkillNode.catalog().stream().filter(node -> node.tree() == this).toList();
     }
 
-    /** Wirkung eines Knotens. */
+    /**
+     * Wirkung eines Knotens. Die Laufbahn summiert die Stärken je Wirkung; die Namen der Konstanten
+     * werden nicht gespeichert.
+     */
     public enum Perk {
         /** Werkzeugschaden. */
         DAMAGE,
@@ -154,13 +190,13 @@ public enum SkillTree {
      * @param tree Baum
      * @param title Name
      * @param effect Wirkung in einem Satz
-     * @param cost Punkte
+     * @param cost Punkte, mindestens 1
      * @param requires Kennungen, die vorher gekauft sein müssen
-     * @param column Spalte in der Darstellung
-     * @param row Zeile in der Darstellung
+     * @param column Spalte in der Darstellung, ab 0
+     * @param row Zeile in der Darstellung, ab 0
      * @param perk Art der Wirkung
-     * @param amount Stärke der Wirkung
-     * @param weapon freigeschaltete Waffe oder {@code null}
+     * @param amount Stärke der Wirkung in der Einheit der Art (Anteil, Anzahl oder Punkte)
+     * @param weapon freigeschaltete Waffe, nur bei {@link Perk#WEAPON}, sonst {@code null}
      */
     public record SkillNode(
             String id,
@@ -174,7 +210,12 @@ public enum SkillTree {
             Perk perk,
             double amount,
             Weapon weapon) {
-        /** Prüft und kopiert die Werte. */
+        /**
+         * Prüft und kopiert die Werte.
+         *
+         * @throws IllegalArgumentException wenn Punkte, Spalte oder Zeile ausserhalb des Bereichs
+         *     liegen oder Waffe und Wirkung nicht zusammenpassen
+         */
         public SkillNode {
             requires = List.copyOf(requires);
             if (cost <= 0 || column < 0 || row < 0)
@@ -184,14 +225,18 @@ public enum SkillTree {
         }
 
         /**
-         * @return alle Knoten aller Bäume
+         * Leitet weiter an den Katalog ({@code SkillCatalog.nodes()}).
+         *
+         * @return alle Knoten aller Bäume in fester Reihenfolge, unveränderlich
          */
         public static List<SkillNode> catalog() {
             return SkillCatalog.nodes();
         }
 
         /**
-         * @param id Kennung
+         * Leitet weiter an den Katalog ({@code SkillCatalog.find(String)}).
+         *
+         * @param id Kennung; {@code null} ergibt leer
          * @return Knoten oder leer
          */
         public static Optional<SkillNode> find(String id) {
