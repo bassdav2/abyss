@@ -74,6 +74,7 @@ public final class WorldRenderer {
     private final LootPainter loot = new LootPainter(canvas);
     private final TelegraphPainter telegraphs = new TelegraphPainter(canvas);
     private final BeamPainter beams = new BeamPainter(canvas);
+    private final EmpressAuraPainter empressAura = new EmpressAuraPainter(canvas);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
     private final SubmarineScene submarine;
@@ -483,7 +484,7 @@ public final class WorldRenderer {
         for (var e : run.enemies()) if (e.alive()) telegraphs.draw(e, view);
         beams.drawLances(run, view);
         for (var e : run.enemies())
-            if (e.alive() && e.kind() == EnemyKind.EMPRESS) drawEmpressAura(e, view);
+            if (e.alive() && e.kind() == EnemyKind.EMPRESS) empressAura.draw(e, view);
         for (var e : run.enemies()) if (e.alive()) actors.drawEnemy(e, camX, camY);
         actors.drawPlayer(run, camX, camY);
         drawOrbitals(run, view);
@@ -746,42 +747,6 @@ public final class WorldRenderer {
                 emissive.glow(x, y, 10, Pal.VIOLET_4, .5 * a);
             }
         }
-    }
-
-    /**
-     * Aura der Prismenkaiserin: vier schillernde Flügel aus Lichtfächern und ein Halo, die sich mit
-     * der Zeit durch den Regenbogen drehen.
-     */
-    private void drawEmpressAura(Enemy e, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        int cx = toPixels(e.x()) - camX, cy = toPixels(e.y() - e.height() * .6) + camY;
-        double beat = Math.sin(time * 3) * .12;
-        double alpha = e.untargetable() ? .45 : 1;
-        for (int wing = 0; wing < 4; wing++) {
-            int side = wing % 2 == 0 ? -1 : 1;
-            boolean upper = wing < 2;
-            double base = upper ? -.55 : .35;
-            for (int ray = 0; ray < 9; ray++) {
-                double angle = base + ray * .09 + (upper ? -beat : beat);
-                double dir = side < 0 ? Math.PI - angle : angle;
-                int len = (upper ? 46 : 32) - Math.abs(ray - 4) * 2;
-                int color = Pal.prism(time * .25 + ray / 9.0 + wing * .25);
-                for (int i = 8; i < len; i++) {
-                    int x = (int) Math.round(cx + Math.cos(dir) * i);
-                    int y = (int) Math.round(cy + Math.sin(dir) * i * .8);
-                    double fade = (1 - i / (double) len) * alpha;
-                    if (i % 2 == 0) frame.pixel(x, y, Frame.alpha(color, .55 * fade));
-                    emissive.add(x, y, color, .5 * fade);
-                }
-            }
-        }
-        for (int i = 0; i < 40; i++) {
-            double a = i * Math.PI / 20 + time;
-            int x = (int) Math.round(cx + Math.cos(a) * 26),
-                    y = (int) Math.round(cy - 18 + Math.sin(a) * 6);
-            emissive.add(x, y, Pal.prism(i / 40.0 + time * .3), .8 * alpha);
-        }
-        emissive.glow(cx, cy, 30, Pal.prism(time * .2), .5 * alpha);
     }
 
     /** Kreiselmesser: rotierende Stahlklingen auf ihrer Bahn um die Figur. */
