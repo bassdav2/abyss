@@ -1,5 +1,11 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
+import static ch.zhaw.abyss.ui.RunScreenLayout.H;
+import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
+
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Offer;
@@ -31,11 +37,6 @@ import java.util.Locale;
  * Domäne.
  */
 final class RunScreens {
-    private static final int W = WorldRenderer.UW, H = WorldRenderer.UH, CX = W / 2;
-
-    /** Oberkante der Fusszeile mit Ressourcen und Haupttaste. */
-    private static final int FOOT = H - 50;
-
     private final Navigator nav;
 
     RunScreens(Navigator nav) {
@@ -222,26 +223,6 @@ final class RunScreens {
         if (nav.service().chooseLevelUp(offers.get(index))) {
             if (run.pendingLevelUps() == 0) nav.play();
         } else nav.toast("Nicht möglich");
-    }
-
-    private void footer(Gui g, int salvage, int kits, int maxKits, double health, double max) {
-        var f = g.frame();
-        f.fill(0, FOOT, W, H - FOOT, 0xF0070B10);
-        f.fill(0, FOOT, W, 2, 0xFF2A3440);
-        g.icon(IconArt.misc("scrap"), 16, FOOT + 14, 2);
-        g.big(56, FOOT + 18, salvage + " SCHROTT", Pal.RUST_6, 2);
-        g.text(
-                280,
-                FOOT + 22,
-                "MEDKITS "
-                        + kits
-                        + "/"
-                        + maxKits
-                        + "   ·   LEBEN "
-                        + Math.round(health)
-                        + "/"
-                        + Math.round(max),
-                Gui.MUTED);
     }
 
     private void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
