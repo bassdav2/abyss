@@ -11,6 +11,8 @@ import javafx.scene.paint.Color;
 /**
  * Bringt den Software-Framebuffer pixelgenau auf eine JavaFX-Zeichenfläche: Nachbarpixel ohne
  * Glättung, seitenrichtiges Letterboxing und optional ein dezenter Röhrenbildschirm-Filter.
+ *
+ * <p>Nicht zuständig für Massstab, Rand und Rückrechnung der Mausposition ({@link Letterbox}).
  */
 final class PixelView {
     /** Hintergrundfarbe neben dem Pixelbild als CSS-Farbwert. */
@@ -31,8 +33,17 @@ final class PixelView {
     private final Canvas canvas;
     private final WritableImage image;
     private final int width, height;
+
+    /** Einpassung des letzten Bildes; vor dem ersten Bild unvergrössert ohne Rand. */
     private Letterbox letterbox = new Letterbox(1, 0, 0);
 
+    /**
+     * Legt die Ausgabe für ein Pixelbild fester Grösse an.
+     *
+     * @param canvas Zeichenfläche des Fensters
+     * @param width Breite des Pixelbilds in Pixeln der Oberflächenebene
+     * @param height Höhe des Pixelbilds in Pixeln der Oberflächenebene
+     */
     PixelView(Canvas canvas, int width, int height) {
         this.canvas = canvas;
         this.width = width;
@@ -41,7 +52,7 @@ final class PixelView {
     }
 
     /**
-     * Zeichnet ein Bild.
+     * Zeichnet ein Bild und merkt sich dessen Einpassung für die Rückrechnung der Maus.
      *
      * @param frame fertiges Pixelbild
      * @param scanlines Röhrenfilter zeichnen
@@ -78,7 +89,7 @@ final class PixelView {
     }
 
     /**
-     * Rechnet eine Szenenposition in Bildpixel um.
+     * Rechnet eine Szenenposition in Bildpixel um; gilt für die Einpassung des letzten Bildes.
      *
      * @param sceneX Position in der Szene
      * @return Bildpixel x
@@ -88,7 +99,7 @@ final class PixelView {
     }
 
     /**
-     * Rechnet eine Szenenposition in Bildpixel um.
+     * Rechnet eine Szenenposition in Bildpixel um; gilt für die Einpassung des letzten Bildes.
      *
      * @param sceneY Position in der Szene
      * @return Bildpixel y
