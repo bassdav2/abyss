@@ -16,7 +16,7 @@ final class PixelView {
     private final Canvas canvas;
     private final WritableImage image;
     private final int width, height;
-    private double scale = 1, offsetX, offsetY;
+    private Letterbox letterbox = new Letterbox(1, 0, 0);
 
     PixelView(Canvas canvas, int width, int height) {
         this.canvas = canvas;
@@ -43,9 +43,10 @@ final class PixelView {
                         0,
                         width);
         double w = canvas.getWidth(), h = canvas.getHeight();
-        scale = Math.min(w / width, h / height);
-        offsetX = Math.floor((w - width * scale) / 2);
-        offsetY = Math.floor((h - height * scale) / 2);
+        letterbox = Letterbox.fit(w, h, width, height);
+        double scale = letterbox.scale(),
+                offsetX = letterbox.offsetX(),
+                offsetY = letterbox.offsetY();
         var g = canvas.getGraphicsContext2D();
         g.setImageSmoothing(false);
         g.setFill(Color.web("#020409"));
@@ -68,7 +69,7 @@ final class PixelView {
      * @return Bildpixel x
      */
     double toPixelX(double sceneX) {
-        return (sceneX - offsetX) / Math.max(.001, scale);
+        return letterbox.toPixelX(sceneX);
     }
 
     /**
@@ -78,6 +79,6 @@ final class PixelView {
      * @return Bildpixel y
      */
     double toPixelY(double sceneY) {
-        return (sceneY - offsetY) / Math.max(.001, scale);
+        return letterbox.toPixelY(sceneY);
     }
 }
