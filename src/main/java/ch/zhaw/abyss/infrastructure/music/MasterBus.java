@@ -4,6 +4,12 @@ package ch.zhaw.abyss.infrastructure.music;
  * Summe des Bordaudios: Rumpelfilter, Unterwasserfilter und Pegel der Musik, dazu die Klänge,
  * danach Begrenzer und weiche Kappung.
  *
+ * <p>Die Ziele für Dämpfung und Lautstärke schreibt der Spiel-Thread; Glättung und Summe laufen im
+ * Audio-Thread. Der Filterzustand wird nie zurückgesetzt, auch nicht, solange der Unterwasserfilter
+ * umgangen wird.
+ *
+ * <p>Nicht zuständig für Stückwechsel und Schichten ({@link Soundtrack}).
+ *
  * <p>Muster: Pure Fabrication (aus {@link MusicEngine} gelöst).
  */
 final class MasterBus {
@@ -61,35 +67,75 @@ final class MasterBus {
     /** Pegelbereich über {@link #CLIP_KNEE}, in den die Kappung weich einläuft. */
     private static final double CLIP_RANGE = .2;
 
+    /** Höchster Pegel nach dem Begrenzer, vor der weichen Kappung. */
     private static final double CEILING = .89;
 
+    /** Rumpelfilter (Hochpass) und Unterwasserfilter (Tiefpass) je Kanal. */
     private final Svf highL = new Svf(), highR = new Svf(), lowL = new Svf(), lowR = new Svf();
+
+    /** Ziele aus dem Spiel-Thread: Dämpfung und Musiklautstärke, je 0 bis 1. */
     private volatile double muffleTarget, volumeTarget = DEFAULT_VOLUME;
+
+    /**
+     * Geglättete Dämpfung und Lautstärke (0 bis 1, Lautstärke {@link #UNSET_VOLUME} vor dem ersten
+     * Block), Verstärkung des Begrenzers (1 = unverändert) und Grenzfrequenz in Hertz.
+     */
     private double muffle, volume = UNSET_VOLUME, limiter = 1, cutoff = OPEN_CUTOFF_HZ;
 
+    /** Baut die Summe und stellt den Rumpelfilter ein. */
     MasterBus() {
         highL.set(RUMBLE_CUTOFF_HZ, RUMBLE_Q);
         highR.set(RUMBLE_CUTOFF_HZ, RUMBLE_Q);
     }
 
+    /**
+     * Setzt das Ziel der Unterwasserdämpfung (Spiel-Thread).
+     *
+     * @param value Dämpfung, wird auf 0 bis 1 begrenzt
+     */
     void muffle(double value) {
         muffleTarget = Math.max(0, Math.min(1, value));
     }
 
+    /**
+     * Setzt das Ziel der Musiklautstärke (Spiel-Thread).
+     *
+     * @param value Lautstärke, wird auf 0 bis 1 begrenzt
+     */
     void volume(double value) {
         volumeTarget = Math.max(0, Math.min(1, value));
     }
 
+    /**
+     * Glättet Dämpfung und Lautstärke; läuft in jedem Block vor der Frage {@link #audible()}.
+     *
+     * @param seconds Länge des Blocks in Sekunden
+     */
     void smooth(double seconds) {
         muffle += (muffleTarget - muffle) * (1 - Math.exp(-seconds / MUFFLE_SMOOTHING_SECONDS));
         if (volume < 0) volume = volumeTarget;
         volume += (volumeTarget - volume) * (1 - Math.exp(-seconds / VOLUME_SMOOTHING_SECONDS));
     }
 
+    /**
+     * Sagt, ob die Musik gerechnet werden muss; liest das Lautstärkeziel neu.
+     *
+     * @return {@code true}, solange Ziel oder geglättete Lautstärke über der Hörschwelle liegen
+     */
     boolean audible() {
         return volumeTarget > 0 || volume > SILENCE_LEVEL;
     }
 
+    /**
+     * Bildet die Summe eines Blocks: Musik durch Rumpel- und Unterwasserfilter, mit Pegel, dazu die
+     * Klänge, dann Begrenzer und weiche Kappung.
+     *
+     * @param left Musik links, wird mit der Summe überschrieben
+     * @param right Musik rechts, wird mit der Summe überschrieben
+     * @param effectsL Klänge links
+     * @param effectsR Klänge rechts
+     * @param n Abtastwerte im Block
+     */
     void process(double[] left, double[] right, double[] effectsL, double[] effectsR, int n) {
         double wanted = OPEN_CUTOFF_HZ * Math.pow(MUFFLED_CUTOFF_HZ / OPEN_CUTOFF_HZ_D, muffle);
         cutoff += (wanted - cutoff) * CUTOFF_SMOOTHING_SHARE;
@@ -119,6 +165,13 @@ final class MasterBus {
         }
     }
 
+    /**
+     * Weiche Kappung: bis {@link #CLIP_KNEE} unverändert, darüber läuft der Pegel mit {@code tanh}
+     * gegen {@code CLIP_KNEE + CLIP_RANGE}.
+     *
+     * @param x Abtastwert
+     * @return gekappter Abtastwert
+     */
     private static double clip(double x) {
         double a = Math.abs(x);
         if (a <= CLIP_KNEE) return x;
