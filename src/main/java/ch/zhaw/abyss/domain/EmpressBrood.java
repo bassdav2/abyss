@@ -9,24 +9,48 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link EmpressBrain}.
  */
 final class EmpressBrood implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .8;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .3;
+
+    /** Anzahl lebender Begleiter, ab der die Kaiserin keine weiteren ruft ({@value}). */
+    private static final int MINION_LIMIT = 4;
+
+    /** Anzahl der Prismaquallen je Ruf ({@value}). */
+    private static final int SUMMON_COUNT = 3;
+
+    /** Waagrechter Abstand zweier gerufener Prismaquallen in Welteinheiten ({@value}). */
+    private static final int SUMMON_SPACING = 220;
+
+    /** Höhe der äusseren Prismaquallen über dem Boden in Welteinheiten ({@value}). */
+    private static final int SUMMON_HEIGHT = 260;
+
+    /** Zusätzliche Höhe der mittleren Prismaqualle in Welteinheiten ({@value}). */
+    private static final int MIDDLE_EXTRA_HEIGHT = 80;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .9;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .8;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .3;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        if (Brain.minions(enemy, run) < 4)
-            for (int i = 0; i < 3; i++)
+        if (Brain.minions(enemy, run) < MINION_LIMIT)
+            for (int i = 0; i < SUMMON_COUNT; i++)
                 run.summon(
                         EnemyKind.PRISM,
-                        enemy.x + (i - 1) * 220,
-                        GameRun.FLOOR - 260 - (i % 2) * 80,
+                        enemy.x + (i - 1) * SUMMON_SPACING,
+                        GameRun.FLOOR - SUMMON_HEIGHT - (i % 2) * MIDDLE_EXTRA_HEIGHT,
                         enemy);
     }
 
@@ -38,6 +62,6 @@ final class EmpressBrood implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .9;
+        return RECOVER_SECONDS;
     }
 }
