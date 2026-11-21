@@ -74,6 +74,11 @@ final class DamageFactors {
 
     private final GameRun run;
 
+    /**
+     * Merkt sich den Tauchgang für Ereignisse, Zufallsstrom und Figur.
+     *
+     * @param run laufender Tauchgang
+     */
     DamageFactors(GameRun run) {
         this.run = run;
     }
@@ -213,6 +218,12 @@ final class DamageFactors {
         return allowed;
     }
 
+    /**
+     * Lagefaktor aus Tiefenrausch, Adrenalin, Hinterhalt und Laternenkegel, in dieser Folge.
+     *
+     * @param e getroffener Gegner
+     * @return Faktor auf den Schaden, 1 ohne Zuschlag
+     */
     private double situational(Enemy e) {
         var p = run.player;
         double factor = 1 + DEPTH_RUSH_SHARE_PER_STACK * p.rushStacks;
@@ -228,13 +239,26 @@ final class DamageFactors {
         return factor;
     }
 
-    /** Die Schale der Panzerkrabbe schützt vorn, solange sie nicht ausholt. */
+    /**
+     * Die Schale der Panzerkrabbe schützt vorn, solange sie nicht zuschlägt oder betäubt ist.
+     *
+     * @param e Panzerkrabbe
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten
+     * @return {@code true}, wenn der Treffer von vorn auf die Schale geht
+     */
     private static boolean shellFront(Enemy e, double sourceX) {
         return e.state != Enemy.State.STRIKE
                 && e.state != Enemy.State.STUNNED
                 && Math.signum(sourceX - e.x) == e.facing;
     }
 
+    /**
+     * Ein Schildträger blockt von vorn, solange er sich nicht erholt oder betäubt ist.
+     *
+     * @param e getroffener Gegner
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten
+     * @return {@code true}, wenn ein Schildträger den Treffer frontal blockt
+     */
     private static boolean blocksFront(Enemy e, double sourceX) {
         return e.kind == EnemyKind.SHIELDBEARER
                 && e.state != Enemy.State.RECOVER
