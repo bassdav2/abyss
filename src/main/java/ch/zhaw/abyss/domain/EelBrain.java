@@ -11,63 +11,64 @@ import ch.zhaw.abyss.domain.Enemy.State;
  */
 final class EelBrain extends Brain {
     @Override
-    void spawned(Enemy e, GameRun run) {
-        e.state = State.HIDDEN;
-        e.stateTime = 1.0;
+    void spawned(Enemy enemy, GameRun run) {
+        enemy.state = State.HIDDEN;
+        enemy.stateTime = 1.0;
     }
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        e.state = State.HIDDEN;
-        e.stateTime = 1.2;
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        enemy.state = State.HIDDEN;
+        enemy.stateTime = 1.2;
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return false;
     }
 
     @Override
-    void hidden(Enemy e, GameRun run, double dt) {
-        e.stateTime -= dt;
-        e.y = GameRun.FLOOR;
-        e.vx = 0;
-        double d = Steering.dx(e, run);
-        e.x += Math.signum(d) * Math.min(Math.abs(d), 260 * dt);
-        if (e.stateTime <= 0 && (Math.abs(d) < 90 || e.stateTime < -2.5)) beginWindup(e, run);
+    void hidden(Enemy enemy, GameRun run, double seconds) {
+        enemy.stateTime -= seconds;
+        enemy.y = GameRun.FLOOR;
+        enemy.vx = 0;
+        double offsetX = Steering.dx(enemy, run);
+        enemy.x += Math.signum(offsetX) * Math.min(Math.abs(offsetX), 260 * seconds);
+        if (enemy.stateTime <= 0 && (Math.abs(offsetX) < 90 || enemy.stateTime < -2.5))
+            beginWindup(enemy, run);
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .7;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.FLOOR, e.x - 70, GameRun.FLOOR, e.x + 70, 0);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(Telegraph.Shape.FLOOR, enemy.x - 70, GameRun.FLOOR, enemy.x + 70, 0);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return 2;
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        e.vy = -990;
-        e.grounded = false;
-        run.emit(GameEvent.at(GameEvent.Type.SPAWN, e.x, GameRun.FLOOR));
+    void strikeStart(Enemy enemy, GameRun run) {
+        enemy.vy = -990;
+        enemy.grounded = false;
+        run.emit(GameEvent.at(GameEvent.Type.SPAWN, enemy.x, GameRun.FLOOR));
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        e.vx = e.facing * 210;
-        Strikes.contact(e, run, 12);
-        if (e.grounded && e.stateTime < 1.8) e.stateTime = 0;
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        enemy.vx = enemy.facing * 210;
+        Strikes.contact(enemy, run, 12);
+        if (enemy.grounded && enemy.stateTime < 1.8) enemy.stateTime = 0;
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return 1.3;
     }
 }
