@@ -79,6 +79,9 @@ public final class GameRun {
     /** Raumweite Wirkungen der Wächter auf die Figur: Tinte und Sog. */
     private final RoomEffects roomEffects = new RoomEffects(this);
 
+    /** Lässt die Warnlinien der Lichtlanzen ablaufen und feuert fällige Lanzen ab. */
+    private final LanceLauncher lanceLauncher = new LanceLauncher(this);
+
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private List<Offer> levelOffers = List.of();
@@ -257,7 +260,7 @@ public final class GameRun {
         if (phase == Phase.RUNNING) {
             beams.clear();
             updateHazards(seconds);
-            updateLances(seconds);
+            lanceLauncher.update(seconds);
             threats.update(seconds);
             upkeep.update(seconds);
             grid().separate(seconds);
@@ -831,22 +834,7 @@ public final class GameRun {
      * @param lance Lanze
      */
     void lance(Lance lance) {
-        if (lances.size() < 400) lances.add(lance);
-    }
-
-    /** Lässt Warnlinien ablaufen und feuert fällige Lanzen ab. */
-    private void updateLances(double dt) {
-        for (int i = 0; i < lances.size(); i++) {
-            var l = lances.get(i);
-            l.delay -= dt;
-            if (l.delay > 0) continue;
-            double vx = Math.cos(l.angle) * l.speed, vy = Math.sin(l.angle) * l.speed;
-            var shot = shoot(Projectile.Kind.LANCE, false, l.x, l.y, vx, vy, l.damage, 11, 2.6);
-            shot.style = l.style;
-            shot.hue = l.hue;
-        }
-        if (lances.removeIf(l -> l.delay <= 0))
-            emit(GameEvent.at(GameEvent.Type.SHOT, player.x, player.centerY()));
+        lanceLauncher.queue(lance);
     }
 
     /**
