@@ -9,6 +9,15 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls}.
  */
 final class ControlShapes {
+    /**
+     * Anzahl Zeilen, über die der Winkelpfeil neben einer fokussierten Taste gezeichnet wird:
+     * {@value}.
+     */
+    private static final int CHEVRON_ROWS_COUNT = 3;
+
+    /** Anzahl Zeilen, über die der Pfeil eines Wahlschalters gezeichnet wird: {@value}. */
+    private static final int ARROW_ROWS_COUNT = 4;
+
     private final Gui gui;
 
     ControlShapes(Gui gui) {
@@ -20,7 +29,7 @@ final class ControlShapes {
     }
 
     void chevron(int x, int y, int color, boolean left) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < CHEVRON_ROWS_COUNT; i++) {
             int len = 3 - Math.abs(i - 1) * 2 + 1;
             f().fill(left ? x + (3 - len) : x, y + i + (i > 1 ? 1 : 0), len, 1, color);
         }
@@ -35,7 +44,7 @@ final class ControlShapes {
     }
 
     void arrow(int x, int y, int color, boolean left) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < ARROW_ROWS_COUNT; i++) {
             int len = i < 2 ? i + 1 : 4 - i;
             f().fill(left ? x + 4 - len : x, y + i + (i > 1 ? 1 : 0), len, 1, color);
         }
