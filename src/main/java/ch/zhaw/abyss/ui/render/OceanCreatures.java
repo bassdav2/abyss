@@ -203,17 +203,28 @@ final class OceanCreatures {
                         (int) (r * LEVIATHAN_HEIGHT_FACTOR),
                         dark);
             }
-            emissive.add(
-                    (int) lx + LEVIATHAN_EYE_X_PX,
-                    ly - LEVIATHAN_EYE_LIFT_PX,
-                    Pal.RUST_6,
-                    LEVIATHAN_EYE_INTENSITY);
-            emissive.add(
-                    (int) lx + LEVIATHAN_EYE_GLINT_X_PX,
-                    ly - LEVIATHAN_EYE_LIFT_PX,
-                    Pal.RUST_5,
-                    LEVIATHAN_EYE_GLINT_INTENSITY);
+            drawLeviathanEye(emissive, lx, ly);
         }
+    }
+
+    /**
+     * Zeichnet das leuchtende Auge des Leviathans samt Glanzpunkt.
+     *
+     * @param emissive Leuchtebene
+     * @param lx Lage der Schnauze in Pixeln
+     * @param ly Höhe der Mittellinie in Pixeln
+     */
+    private static void drawLeviathanEye(Frame emissive, double lx, int ly) {
+        emissive.add(
+                (int) lx + LEVIATHAN_EYE_X_PX,
+                ly - LEVIATHAN_EYE_LIFT_PX,
+                Pal.RUST_6,
+                LEVIATHAN_EYE_INTENSITY);
+        emissive.add(
+                (int) lx + LEVIATHAN_EYE_GLINT_X_PX,
+                ly - LEVIATHAN_EYE_LIFT_PX,
+                Pal.RUST_5,
+                LEVIATHAN_EYE_GLINT_INTENSITY);
     }
 
     void drawFishSchools(Frame frame, double camX, double t, int far) {
