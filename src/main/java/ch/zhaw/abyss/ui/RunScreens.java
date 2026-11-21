@@ -17,7 +17,6 @@ import ch.zhaw.abyss.ui.gui.Gui;
  * OutcomeScreen}.
  */
 final class RunScreens {
-    private final Navigator nav;
     private final PauseScreen pauseScreen;
     private final MapScreen mapScreen;
     private final OutcomeScreen outcomeScreen;
@@ -33,7 +32,6 @@ final class RunScreens {
      * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
      */
     RunScreens(Navigator nav) {
-        this.nav = nav;
         this.pauseScreen = new PauseScreen(nav);
         this.mapScreen = new MapScreen(nav);
         this.outcomeScreen = new OutcomeScreen(nav);
