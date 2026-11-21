@@ -90,36 +90,47 @@ final class TeslaField {
                         thunder
                                 ? THUNDER_INTERVAL_SECONDS
                                 : INTERVAL_SECONDS * Math.pow(INTERVAL_FACTOR_PER_STACK, tesla - 1);
-                double range = RANGE * p.stats.area() * (thunder ? THUNDER_RANGE_FACTOR : 1);
-                var targets =
-                        run.grid()
-                                .nearest(
-                                        p.x,
-                                        p.centerY(),
-                                        range,
-                                        thunder ? THUNDER_TARGET_COUNT : 1 + tesla);
-                double damage =
-                        (DAMAGE_BASE + DAMAGE_PER_STACK * tesla)
-                                * (thunder ? THUNDER_DAMAGE_FACTOR : 1);
-                for (var e : targets) {
-                    // Gewitterkern: der Blitz fällt von der Decke und springt weiter.
-                    double fromX =
-                            thunder
-                                    ? e.x
-                                            + (e.id % STRIKE_SLOT_COUNT - STRIKE_CENTER_SLOT)
-                                                    * STRIKE_SLOT_SPACING
-                                    : p.x;
-                    double fromY = thunder ? CEILING_Y : p.centerY() - BOLT_ORIGIN_HEIGHT;
-                    run.emit(GameEvent.link(GameEvent.Type.CHAIN, fromX, fromY, e.x, e.centerY()));
-                    run.combat.hitEnemy(e, damage, Combat.Source.CHAIN, BOLT_KNOCKBACK, p.x);
-                    if (thunder && e.alive())
-                        run.combat.chain(
-                                e,
-                                damage * THUNDER_CHAIN_DAMAGE_SHARE,
-                                THUNDER_CHAIN_RANGE,
-                                THUNDER_CHAIN_JUMP_COUNT);
-                }
+                strike(p, tesla, thunder);
             }
+        }
+    }
+
+    /**
+     * Schlägt Blitze in die nächsten Gegner; mit dem Gewitterkern fallen sie von der Decke und
+     * springen an überlebenden Gegnern weiter.
+     *
+     * @param p Figur
+     * @param tesla Upgrade-Stufe des Teslafelds, mindestens 1
+     * @param thunder {@code true} mit dem Gewitterkern
+     */
+    private void strike(Player p, int tesla, boolean thunder) {
+        double range = RANGE * p.stats.area() * (thunder ? THUNDER_RANGE_FACTOR : 1);
+        var targets =
+                run.grid()
+                        .nearest(
+                                p.x,
+                                p.centerY(),
+                                range,
+                                thunder ? THUNDER_TARGET_COUNT : 1 + tesla);
+        double damage =
+                (DAMAGE_BASE + DAMAGE_PER_STACK * tesla) * (thunder ? THUNDER_DAMAGE_FACTOR : 1);
+        for (var e : targets) {
+            // Gewitterkern: der Blitz fällt von der Decke und springt weiter.
+            double fromX =
+                    thunder
+                            ? e.x
+                                    + (e.id % STRIKE_SLOT_COUNT - STRIKE_CENTER_SLOT)
+                                            * STRIKE_SLOT_SPACING
+                            : p.x;
+            double fromY = thunder ? CEILING_Y : p.centerY() - BOLT_ORIGIN_HEIGHT;
+            run.emit(GameEvent.link(GameEvent.Type.CHAIN, fromX, fromY, e.x, e.centerY()));
+            run.combat.hitEnemy(e, damage, Combat.Source.CHAIN, BOLT_KNOCKBACK, p.x);
+            if (thunder && e.alive())
+                run.combat.chain(
+                        e,
+                        damage * THUNDER_CHAIN_DAMAGE_SHARE,
+                        THUNDER_CHAIN_RANGE,
+                        THUNDER_CHAIN_JUMP_COUNT);
         }
     }
 }
