@@ -12,6 +12,21 @@ import java.util.Map;
  * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
  */
 final class CommonUpgradeIcons {
+    /** Grundfarbe des Kühlmittelbehälters. */
+    private static final int COOLANT_BLUE = 0xFF3A7ABF;
+
+    /** Zahl der Tropfen des Regenerationssymbols. */
+    private static final int REGEN_DROP_COUNT = 3;
+
+    /** Zahl der Windungen der Kryospule. */
+    private static final int COIL_WINDING_COUNT = 4;
+
+    /** Zahl der Stacheln über dem Schild. */
+    private static final int SPIKE_COUNT = 4;
+
+    /** Zahl der Leuchtpunkte um die Wirkungszone. */
+    private static final int AREA_MARKER_COUNT = 4;
+
     private CommonUpgradeIcons() {}
 
     /**
@@ -63,7 +78,7 @@ final class CommonUpgradeIcons {
     }
 
     private static void coolant(Painter p) {
-        p.box(3, 3, 10, 10, IconMotifs.ramp(0xFF3A7ABF));
+        p.box(3, 3, 10, 10, IconMotifs.ramp(COOLANT_BLUE));
         IconMotifs.snowflake(p, 8, 8, Pal.TEAL_6);
     }
 
@@ -101,7 +116,7 @@ final class CommonUpgradeIcons {
     }
 
     private static void regen(Painter p) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < REGEN_DROP_COUNT; i++) {
             p.ellipse(4 + i * 4, 6 + (i % 2) * 4, 2, 1.5, Pal.STEEL_5);
             p.light(4 + i * 4, 6 + (i % 2) * 4, Pal.GREEN_4);
         }
@@ -133,7 +148,7 @@ final class CommonUpgradeIcons {
     }
 
     private static void cryoCoil(Painter p) {
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < COIL_WINDING_COUNT; i++)
             p.thick(3, 3 + i * 3, 13, 4 + i * 3, 1.5, i % 2 == 0 ? Pal.TEAL_4 : Pal.TEAL_5);
         IconMotifs.snowflake(p, 8, 8, Pal.WHITE);
     }
@@ -147,7 +162,7 @@ final class CommonUpgradeIcons {
 
     private static void spikes(Painter p) {
         IconMotifs.shield(p, IconMotifs.ramp(Pal.STEEL_3), Pal.STEEL_5);
-        for (int i = 0; i < 4; i++) p.px(3 + i * 3, 1, Pal.STEEL_7);
+        for (int i = 0; i < SPIKE_COUNT; i++) p.px(3 + i * 3, 1, Pal.STEEL_7);
         p.px(1, 6, Pal.STEEL_7);
         p.px(14, 6, Pal.STEEL_7);
     }
@@ -156,7 +171,7 @@ final class CommonUpgradeIcons {
         p.ellipse(8, 8, 6.5, 6.5, Pal.STEEL_3);
         p.ellipse(8, 8, 4.5, 4.5, Pal.INK);
         p.ellipse(8, 8, 2.5, 2.5, Pal.RUST_4);
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < AREA_MARKER_COUNT; k++) {
             double a = k * Math.PI / 2 + Math.PI / 4;
             p.light((int) (8 + Math.cos(a) * 6), (int) (8 + Math.sin(a) * 6), Pal.RUST_6);
         }
