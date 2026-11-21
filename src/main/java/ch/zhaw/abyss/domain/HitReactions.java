@@ -1,9 +1,11 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Wendet die Folgen eines Treffers auf einen Gegner an: Rückstoss, Zug, Taumeln und Zustände.
+ * Wendet die Folgen eines Treffers auf einen Gegner an: Rückstoss, Sog, Taumeln und Zustände.
  *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
+ * <p>Nicht zuständig für den Schaden selbst ({@link EnemyHit}).
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link EnemyHit}.
  */
 final class HitReactions {
     /** Restabstand eines gezogenen Gegners zur Figur in Welteinheiten ({@value}). */
@@ -38,13 +40,22 @@ final class HitReactions {
 
     private final GameRun run;
 
+    /**
+     * Merkt sich den Tauchgang; Figur, Werte und Zufallsstrom werden bei jedem Aufruf neu gelesen.
+     *
+     * @param run laufender Tauchgang
+     */
     HitReactions(GameRun run) {
         this.run = run;
     }
 
     /**
-     * Negativer Rückstoss zieht den Gegner vor die Figur. Der Rückstoss klingt mit {@code e^-9t}
-     * ab, daher legt ein Anfangstempo von 9 · d ungefähr die Strecke d zurück.
+     * Negativer Rückstoss zieht den Gegner vor die Figur und betäubt ihn kurz; Geschütze und
+     * versteckte Gegner bleiben stehen. Der Rückstoss klingt mit {@code e^-9t} ab, daher legt ein
+     * Anfangstempo von {@value #PULL_DECAY_PER_SECOND} · d ungefähr die Strecke d zurück.
+     *
+     * @param e gezogener Gegner
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten
      */
     private void pull(Enemy e, double sourceX) {
         if (e.kind == EnemyKind.TURRET || e.state == Enemy.State.HIDDEN) return;
@@ -54,6 +65,17 @@ final class HitReactions {
         e.stun(PULL_STUN_SECONDS);
     }
 
+    /**
+     * Stösst den Gegner vom Treffer weg und lässt ihn taumeln. Ein negativer Rückstoss zieht statt
+     * zu stossen; Geschütze und versteckte Gegner bewegen sich nicht. Beim Anlauf und beim Erholen
+     * taumelt der Gegner immer; beim Ausholen zieht ein direkter Treffer einen Zufallswert für den
+     * Ballastgurt, auch ohne Ballastgurt.
+     *
+     * @param e getroffener Gegner
+     * @param knockback Rückstoss in Einheiten pro Sekunde, negativ für Sog
+     * @param sourceX x-Lage der Trefferquelle in Welteinheiten
+     * @param direct {@code true} für Nahkampf und Geschoss
+     */
     void applyKnockback(Enemy e, double knockback, double sourceX, boolean direct) {
         if (knockback < 0) {
             pull(e, sourceX);
@@ -72,6 +94,13 @@ final class HitReactions {
             e.stun(BALLAST_STUN_SECONDS);
     }
 
+    /**
+     * Setzt Brand und Kälte nach den Chancen der Figur. Zieht je Zustand einen Zufallswert, aber
+     * nur, wenn seine Chance über 0 liegt.
+     *
+     * @param e getroffener Gegner
+     * @param base Grundschaden des Treffers vor Faktoren
+     */
     void applyStatuses(Enemy e, double base) {
         var s = run.player.stats;
         if (s.burnChance() > 0 && run.rng.nextDouble() < s.burnChance())
