@@ -1,16 +1,16 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Rotation der Angriffsmuster eines Wächters: je Phase die feste Folge der Mustercodes, wahlweise
- * mit einem zweiten Satz für spätere Durchläufe.
+ * Rotation der Angriffsmuster eines Bosses: je Phase die feste Folge der Mustercodes, wahlweise mit
+ * einem zweiten Satz für spätere Durchläufe.
  *
  * <p>Nicht zuständig für den Platz in der Folge: Die Tabelle führt keinen eigenen Zeiger. Der Platz
- * ist der Angriffszähler des Wächters ({@code enemy.attacks}); ein erzwungenes Muster belegt
- * deshalb den nächsten Platz der Folge, und ein abgebrochener Angriff lässt den Platz stehen.
+ * ist der Angriffszähler des Bosses ({@code enemy.attacks}); ein erzwungenes Muster belegt deshalb
+ * den nächsten Platz der Folge, und ein abgebrochener Angriff lässt den Platz stehen.
  *
  * <p>Unveränderlich: Die Folgen werden beim Anlegen kopiert und nie herausgegeben.
  *
- * <p>Datentabelle: Zeile = Phase, Spalte = Platz in der Folge, Wert = Mustercode des Wächters.
+ * <p>Datentabelle: Zeile = Phase, Spalte = Platz in der Folge, Wert = Mustercode des Bosses.
  */
 final class AttackRotation {
     /** Folgen des ersten Durchlaufs, Index = Phase. */
@@ -50,8 +50,8 @@ final class AttackRotation {
      * Liest das Muster, das an der Reihe ist: Die Folge beginnt nach ihrem letzten Platz wieder von
      * vorn.
      *
-     * @param phase Phase des Wächters, 0 bis 2
-     * @param attacks Angriffszähler des Wächters, mindestens 0
+     * @param phase Phase des Bosses, 0 bis 2
+     * @param attacks Angriffszähler des Bosses, mindestens 0
      * @param runCycle Durchlauf des Tauchgangs, 0 für den ersten
      * @return Mustercode an diesem Platz der Folge
      */
@@ -63,7 +63,7 @@ final class AttackRotation {
     /**
      * Liest die Länge der laufenden Folge, etwa um volle Umläufe der Rotation zu zählen.
      *
-     * @param phase Phase des Wächters, 0 bis 2
+     * @param phase Phase des Bosses, 0 bis 2
      * @param runCycle Durchlauf des Tauchgangs, 0 für den ersten
      * @return Anzahl Plätze der Folge dieser Phase
      */
