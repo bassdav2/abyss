@@ -182,15 +182,20 @@ final class SkillTreePage {
                     node.title().toUpperCase(),
                     owned ? Gui.TEXT : reachable ? Gui.MUTED : Gui.DIM,
                     NODE_TITLE_MAX_LINES);
-            if (node.weapon() == null)
-                g.wrap(
-                        x + NODE_TEXT_X_UI_PX,
-                        y + NODE_EFFECT_Y_UI_PX,
-                        w - NODE_TEXT_MARGINS_UI_PX,
-                        node.effect(),
-                        Gui.DIM,
-                        NODE_EFFECT_MAX_LINES);
+            nodeEffect(g, node, x, y, w);
         }
         return shown;
+    }
+
+    /** Zeichnet die Wirkung auf eine Knotenkarte ohne Waffensymbol. */
+    private static void nodeEffect(Gui g, SkillTree.SkillNode node, int x, int y, int w) {
+        if (node.weapon() == null)
+            g.wrap(
+                    x + NODE_TEXT_X_UI_PX,
+                    y + NODE_EFFECT_Y_UI_PX,
+                    w - NODE_TEXT_MARGINS_UI_PX,
+                    node.effect(),
+                    Gui.DIM,
+                    NODE_EFFECT_MAX_LINES);
     }
 }
