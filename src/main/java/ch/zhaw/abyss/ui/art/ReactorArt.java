@@ -10,14 +10,37 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class ReactorArt {
-    private ReactorArt() {}
+    private final Painter p;
+    private final Anim anim;
+    private final int f;
+    private final boolean open;
+    private final double cx;
+    private final double cy;
+
+    private ReactorArt(Painter p, Anim anim, int f) {
+        this.p = p;
+        this.anim = anim;
+        this.f = f;
+        int bob = Gait.heavyBob(anim, f);
+        this.open = anim == Anim.RECOVER;
+        this.cx = 48;
+        this.cy = 34 + bob + (open ? 4 : 0);
+    }
 
     // --- Der Reaktorkern: sechsbeiniger Läufer mit offenem Energiekern ------------------------
 
     static void draw(Painter p, Anim anim, int f) {
-        int bob = Gait.heavyBob(anim, f);
-        boolean open = anim == Anim.RECOVER;
-        double cx = 48, cy = 34 + bob + (open ? 4 : 0);
+        new ReactorArt(p, anim, f).paint();
+    }
+
+    private void paint() {
+        legs();
+        cageAndCore();
+        cageBars();
+        chimney();
+    }
+
+    private void legs() {
         // Beine: drei hinten (dunkel), drei vorne
         for (int layer = 0; layer < 2; layer++)
             for (int i = 0; i < 3; i++) {
@@ -39,6 +62,9 @@ final class ReactorArt {
                     p.light((int) kneeX, (int) kneeY - 1, Pal.GREEN_4);
                 }
             }
+    }
+
+    private void cageAndCore() {
         // Käfig und Kern
         p.sphere(cx, cy, 19, 17, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5});
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
@@ -56,6 +82,9 @@ final class ReactorArt {
                 int c = d < .35 ? glow[3] : d < .6 ? glow[2] : d < .85 ? glow[1] : glow[0];
                 p.light((int) cx + x, (int) cy + y, c);
             }
+    }
+
+    private void cageBars() {
         if (!open)
             for (int bar = -12; bar <= 12; bar += 6)
                 for (int y = -13; y <= 13; y++) {
@@ -63,6 +92,9 @@ final class ReactorArt {
                     p.px((int) Math.round(cx + x), (int) cy + y, Pal.STEEL_3);
                 }
         p.rect((int) cx - 12, (int) cy - 1, 25, 2, Pal.STEEL_4);
+    }
+
+    private void chimney() {
         // Kamin und Warnlichter
         p.box((int) cx - 4, (int) cy - 26, 9, 9, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
         p.rect((int) cx - 5, (int) cy - 27, 11, 2, Pal.STEEL_5);
