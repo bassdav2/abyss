@@ -26,7 +26,7 @@ import java.util.Comparator;
  */
 final class UpgradeGrid implements HudElement {
     /** Module, die unten rechts höchstens sichtbar sind; der Rest steht unter Tab. */
-    static final int MODULE_COLUMNS = 14, MODULE_ROWS = 2;
+    static final int UPGRADE_COLUMNS = 14, UPGRADE_ROWS = 2;
 
     /** Rasterweite einer Kachel samt Fuge in Oberflächenpixeln: {@value}. */
     private static final int CELL_SIZE_UI_PX = 20;
@@ -80,16 +80,16 @@ final class UpgradeGrid implements HudElement {
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
         var items = sortedUpgrades(p);
-        int capacity = MODULE_COLUMNS * MODULE_ROWS;
+        int capacity = UPGRADE_COLUMNS * UPGRADE_ROWS;
         int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);
         int cell = CELL_SIZE_UI_PX;
         int right = W - EDGE_MARGIN_UI_PX;
         for (int i = 0; i < shown; i++) {
             var item = items.get(i);
-            int col = i % MODULE_COLUMNS, row = i / MODULE_COLUMNS;
-            int x = right - (MODULE_COLUMNS - col) * cell;
-            int y = H - EDGE_MARGIN_UI_PX - (MODULE_ROWS - row) * cell;
-            if (items.size() <= MODULE_COLUMNS) y = H - EDGE_MARGIN_UI_PX - cell;
+            int col = i % UPGRADE_COLUMNS, row = i / UPGRADE_COLUMNS;
+            int x = right - (UPGRADE_COLUMNS - col) * cell;
+            int y = H - EDGE_MARGIN_UI_PX - (UPGRADE_ROWS - row) * cell;
+            if (items.size() <= UPGRADE_COLUMNS) y = H - EDGE_MARGIN_UI_PX - cell;
             int border =
                     item.evolution()
                             ? Pal.prism(
@@ -149,7 +149,7 @@ final class UpgradeGrid implements HudElement {
                 f,
                 "TAB · ALLE UPGRADES",
                 right - font.width("TAB · ALLE UPGRADES"),
-                H - EDGE_MARGIN_UI_PX - MODULE_ROWS * cell - HINT_GAP_UI_PX,
+                H - EDGE_MARGIN_UI_PX - UPGRADE_ROWS * cell - HINT_GAP_UI_PX,
                 DIM,
                 SHADOW,
                 1);
