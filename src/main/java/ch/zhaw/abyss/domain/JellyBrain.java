@@ -9,47 +9,47 @@ package ch.zhaw.abyss.domain;
  */
 final class JellyBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.face(e, run);
-        double bob = Math.sin(run.elapsed() * 1.7 + e.id) * 20;
-        Steering.flyTo(e, run.player.x, run.player.y - 40 + bob, Steering.speed(e));
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.face(enemy, run);
+        double bob = Math.sin(run.elapsed() * 1.7 + enemy.id) * 20;
+        Steering.flyTo(enemy, run.player.x, run.player.y - 40 + bob, Steering.speed(enemy));
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.hypot(Steering.dx(e, run), run.player.centerY() - e.centerY()) < 175;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY()) < 175;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .8;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 165, 0);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), 165, 0);
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        run.emit(new GameEvent(GameEvent.Type.SHOCK, e.x, e.centerY(), 165, ""));
-        if (Math.hypot(Steering.dx(e, run), run.player.centerY() - e.centerY()) < 165
-                && run.combat.hurtPlayer(12 * run.enemyDamage(), e.x, e, false))
+    void strikeStart(Enemy enemy, GameRun run) {
+        run.emit(new GameEvent(GameEvent.Type.SHOCK, enemy.x, enemy.centerY(), 165, ""));
+        if (Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY()) < 165
+                && run.combat.hurtPlayer(12 * run.enemyDamage(), enemy.x, enemy, false))
             run.player.statuses.apply(Status.SHOCK, 1.0);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .25;
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return 1.0;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 1.4;
     }
 }
