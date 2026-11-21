@@ -18,7 +18,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet unten links Waffe, Fähigkeit und Ausweichen mit Abklingzeit und Stufe.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Feld der Liste {@link HudElement}.
+ * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
+ * HudElement}. Zustandslos.
  */
 final class LoadoutPanel implements HudElement {
     /** Höhe der Feldreihe, gleich der Kantenlänge eines Felds, in Oberflächenpixeln: {@value}. */
@@ -77,14 +78,24 @@ final class LoadoutPanel implements HudElement {
     /** Textoberkante der Fähigkeit ab Feldoberkante in Oberflächenpixeln: {@value}. */
     private static final int ABILITY_TEXT_OFFSET_Y_UI_PX = 30;
 
+    /** Pixelschrift. */
     private final PixelFont font;
+
+    /** Bausteine für die drei Felder. */
     private final HudWidgets widgets;
 
+    /**
+     * Baut das Ausrüstungsfeld.
+     *
+     * @param font Pixelschrift
+     * @param widgets Bausteine des HUD
+     */
     LoadoutPanel(PixelFont font, HudWidgets widgets) {
         this.font = font;
         this.widgets = widgets;
     }
 
+    /** Zeichnet Waffe, Fähigkeit und Ausweichen als Felder und daneben die Textspalte. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
         var p = run.player();
