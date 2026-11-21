@@ -170,22 +170,51 @@ public final class GameRun {
     public static GameRun restore(
             RunCheckpoint saved, Set<Item> itemPool, Set<Weapon> weaponPool, MetaBonus meta) {
         CheckpointValidator.requirePlausibleValues(saved);
-        var setup =
-                new RunSetup(
-                        saved.seed(),
-                        saved.diver(),
-                        saved.weapon(),
-                        saved.module(),
-                        saved.explorer(),
-                        saved.pressure(),
-                        itemPool,
-                        weaponPool,
-                        saved.bonusHealth(),
-                        0,
-                        0,
-                        meta);
-        var run = new GameRun(setup);
-        var p = run.player;
+        var run = new GameRun(resumedSetup(saved, itemPool, weaponPool, meta));
+        run.restoreBuild(saved);
+        CheckpointValidator.requireResourcesWithinLimits(saved, run.player);
+        run.cycle = saved.cycle();
+        run.generator = new RoomGenerator(saved.seed(), saved.cycle(), saved.pressure());
+        CheckpointValidator.requireReachableRoom(saved, run.generator);
+        CheckpointValidator.requireConsistentRoute(saved);
+        CheckpointValidator.requireExistingRooms(saved, run.generator);
+        run.restoreProgress(saved);
+        run.route.clear();
+        run.route.addAll(saved.route().subList(0, saved.depth()));
+        run.enterRoom(run.generator.room(saved.depth(), saved.branch()));
+        run.levelUps.restoreOffers();
+        run.eventLog.discardAll();
+        return run;
+    }
+
+    /**
+     * Baut die Startbedingungen eines fortgesetzten Tauchgangs: ohne zusätzliche Medkits und ohne
+     * Startschrott, weil der Spielstand beide Bestände selbst trägt.
+     */
+    private static RunSetup resumedSetup(
+            RunCheckpoint saved, Set<Item> itemPool, Set<Weapon> weaponPool, MetaBonus meta) {
+        return new RunSetup(
+                saved.seed(),
+                saved.diver(),
+                saved.weapon(),
+                saved.module(),
+                saved.explorer(),
+                saved.pressure(),
+                itemPool,
+                weaponPool,
+                saved.bonusHealth(),
+                0,
+                0,
+                meta);
+    }
+
+    /**
+     * Ersetzt die Upgrades der Figur durch die gespeicherten, setzt Waffenstufe und Lebensopfer,
+     * rechnet die Werte neu und merkt die schon vollständigen Synergien als gemeldet. Lehnt eine
+     * ungültige Stufe ab, bevor das Upgrade eingesetzt wird.
+     */
+    private void restoreBuild(RunCheckpoint saved) {
+        var p = player;
         p.items.clear();
         int breaks = saved.items().getOrDefault(Item.LIMIT_BREAK, 0);
         for (var entry : saved.items().entrySet()) {
@@ -195,13 +224,12 @@ public final class GameRun {
         p.weaponLevel = saved.weaponLevel();
         p.healthPenalty = saved.healthPenalty();
         p.recompute();
-        run.resonances.addAll(Synergy.activeIn(p.items));
-        CheckpointValidator.requireResourcesWithinLimits(saved, p);
-        run.cycle = saved.cycle();
-        run.generator = new RoomGenerator(saved.seed(), saved.cycle(), saved.pressure());
-        CheckpointValidator.requireReachableRoom(saved, run.generator);
-        CheckpointValidator.requireConsistentRoute(saved);
-        CheckpointValidator.requireExistingRooms(saved, run.generator);
+        resonances.addAll(Synergy.activeIn(p.items));
+    }
+
+    /** Überschreibt Ressourcen und Level der Figur, Abschüsse und Tauchzeit mit dem Spielstand. */
+    private void restoreProgress(RunCheckpoint saved) {
+        var p = player;
         p.health = saved.health();
         p.energy = saved.energy();
         p.salvage = saved.salvage();
@@ -212,14 +240,8 @@ public final class GameRun {
         p.level = saved.level();
         p.xp = Math.min(saved.xp(), xpToNext(saved.level()));
         p.pendingLevelUps = saved.pendingLevelUps();
-        run.kills = saved.kills();
-        run.elapsed = saved.elapsed();
-        run.route.clear();
-        run.route.addAll(saved.route().subList(0, saved.depth()));
-        run.enterRoom(run.generator.room(saved.depth(), saved.branch()));
-        run.levelUps.restoreOffers();
-        run.eventLog.discardAll();
-        return run;
+        kills = saved.kills();
+        elapsed = saved.elapsed();
     }
 
     // ---------------------------------------------------------------------------------------------
