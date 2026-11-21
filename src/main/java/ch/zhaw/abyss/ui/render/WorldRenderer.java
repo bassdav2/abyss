@@ -63,6 +63,7 @@ public final class WorldRenderer {
     private final Frame emissive = new Frame(W, H);
     private final WorldCanvas canvas = new WorldCanvas(frame, emissive);
     private final RoomPropPainter roomProps = new RoomPropPainter(canvas);
+    private final WaterPainter water = new WaterPainter(canvas);
     private final MachinePainter machines = new MachinePainter(frame, emissive);
     private final LightMap lights = new LightMap(W, H, 2);
     private final PostProcess post = new PostProcess(W, H);
@@ -303,43 +304,6 @@ public final class WorldRenderer {
         ambientParticles(run, dt, room);
     }
 
-    /** Hüllenbruch: Wasser steigt über den Boden und wird nach dem Abdichten abgepumpt. */
-    private void drawFlood(GameRun run, FrameView view) {
-        int camY = view.camY();
-        double level = run.breachLevel();
-        if (level <= 0) return;
-        int floor = RoomArt.FLOOR + camY, depth = (int) Math.round(level * 22);
-        for (int x = 0; x < W; x++) {
-            int surface = floor - depth + (int) Math.round(Math.sin(x * .12 + time * 2.4) * 1.2);
-            frame.fill(x, surface, 1, floor + 4 - surface, 0x5A2E6E8C);
-            frame.pixel(x, surface, 0xB0A8D8E8);
-            if ((x + (int) (time * 20)) % 17 == 0) emissive.add(x, surface, 0xFF4A8AA8, .4);
-        }
-    }
-
-    /** Druckleck: Wasserstrahlen von der Decke über den zusätzlichen Dampfaustritten. */
-    private void drawLeaks(GameRun run, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        if (run.room().condition() != RoomCondition.LEAK) return;
-        int floor = RoomArt.FLOOR + camY;
-        for (var h : run.hazards()) {
-            if (h.kind() != Hazard.Kind.STEAM) continue;
-            int x = toPixels(h.x()) - camX + 16;
-            if (x < -16 || x > W + 16) continue;
-            for (int y = 22 + camY; y < floor; y++) {
-                double phase = (time * 110 + y + x) % 11;
-                frame.pixel(x, y, phase < 5 ? 0xB08FD4F0 : 0x605A9AB8);
-                frame.pixel(x + 1, y, phase < 7 ? 0x807FC8E8 : 0x405A9AB8);
-                if (phase < 2) frame.pixel(x - 1, y, 0x607FC8E8);
-                if (phase < 5) emissive.add(x, y, 0xFF3A7A9A, .15);
-            }
-            frame.fill(x - 1, 20 + camY, 4, 3, 0xFF2A3440);
-            for (int dx = -14; dx <= 14; dx++)
-                frame.pixel(
-                        x + dx, floor, Frame.alpha(0xFF6FB8D8, .55 * (1 - Math.abs(dx) / 15.0)));
-        }
-    }
-
     private void ambientParticles(GameRun run, double dt, RoomArt room) {
         var r = fx.random();
         machines.particles(run, fx, dt);
@@ -510,7 +474,7 @@ public final class WorldRenderer {
         roomProps.draw(room, view);
         fx.drawDecals(frame, camX, camY);
         for (var h : run.hazards()) hazards.draw(h, view);
-        drawLeaks(run, view);
+        water.drawLeaks(run, view);
         drawFixtures(run, view);
         machines.drawBack(run, camX, camY, calm ? 0 : time);
         for (var crate : run.crates()) {
@@ -539,7 +503,7 @@ public final class WorldRenderer {
         for (var pickup : run.pickups()) drawPickup(pickup, view);
         actors.drawSmear(run.player(), camX, camY);
         machines.drawFront(run, camX, camY, time);
-        drawFlood(run, view);
+        water.drawFlood(run, view);
         fx.draw(frame, emissive, camX, camY);
 
         lightScene(run, room, camX, calm);
