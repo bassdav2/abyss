@@ -63,10 +63,24 @@ final class MetalClank extends DrumSound {
     /** Ausgangspegel der Summe. */
     private static final double OUTPUT_LEVEL = .9;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Bandpass des Klangs; der Anschlag setzt seinen Zustand zurück. */
     private final Svf band = new Svf();
+
+    /**
+     * Phasen von Träger, Modulator und den zwei Teiltönen in Umdrehungen; der Anschlag setzt sie
+     * auf 0.
+     */
     private double phase, phase2, phase3, phase4;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     MetalClank(double tune, long seed) {
         super(seed);
         this.tune = tune;

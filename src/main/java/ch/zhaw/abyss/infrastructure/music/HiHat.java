@@ -38,11 +38,25 @@ final class HiHat extends DrumSound {
     /** Ausgangsverstärkung. */
     private static final double OUTPUT_GAIN = 1.6;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** {@code true} für die geschlossene, {@code false} für die offene Hi-Hat. */
     private final boolean closed;
+
+    /** Band- und Hochpass des Klangs; der Anschlag setzt ihren Zustand zurück. */
     private final Svf band = new Svf(), high = new Svf();
+
+    /** Metallischer Grundklang; seine Phasen laufen über Anschläge hinweg weiter. */
     private final MetalOscillators metal;
 
+    /**
+     * Baut eine Hi-Hat.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     * @param closed {@code true} für die geschlossene, {@code false} für die offene Hi-Hat
+     */
     HiHat(double tune, long seed, boolean closed) {
         super(seed);
         this.tune = tune;

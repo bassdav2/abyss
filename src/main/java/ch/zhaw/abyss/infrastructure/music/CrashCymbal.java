@@ -37,10 +37,21 @@ final class CrashCymbal extends DrumSound {
     /** Ausgangsverstärkung. */
     private static final double OUTPUT_GAIN = 1.1;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Band- und Hochpass des Klangs; der Anschlag setzt ihren Zustand zurück. */
     private final Svf band = new Svf(), high = new Svf();
+
+    /** Metallischer Grundklang; seine Phasen laufen über Anschläge hinweg weiter. */
     private final MetalOscillators metal;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     CrashCymbal(double tune, long seed) {
         super(seed);
         this.tune = tune;

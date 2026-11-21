@@ -36,10 +36,21 @@ final class TomDrum extends DrumSound {
     /** Verstärkung vor der Sättigung. */
     private static final double DRIVE_FACTOR = 1.3;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Tiefpass für das Rauschen; der Anschlag setzt seinen Zustand zurück. */
     private final Svf tone = new Svf();
+
+    /** Phase des Sinusoszillators in Umdrehungen; der Anschlag setzt sie auf 0. */
     private double phase;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     TomDrum(double tune, long seed) {
         super(seed);
         this.tune = tune;

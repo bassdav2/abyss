@@ -36,9 +36,18 @@ final class ClapDrum extends DrumSound {
     /** Ausgangsverstärkung. */
     private static final double OUTPUT_GAIN = 1.8;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Bandpass des Klangs; der Anschlag setzt seinen Zustand zurück. */
     private final Svf band = new Svf();
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     ClapDrum(double tune, long seed) {
         super(seed);
         this.tune = tune;

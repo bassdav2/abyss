@@ -12,14 +12,38 @@ abstract class DrumSound {
     /** Kürzeste Notenlänge in Sekunden, mit der ein Anschlag rechnet. */
     private static final double MIN_LENGTH_SECONDS = .05;
 
+    /** Rauschquelle der Stimme; der Anschlag setzt ihre Saat nicht zurück. */
     private final Noise noise;
-    private double t, velocity, length;
+
+    /** Sekunden seit dem Anschlag, als fortlaufende Summe der Abtastschritte. */
+    private double t;
+
+    /** Anschlagstärke 0 bis 1, mit der jeder Abtastwert multipliziert wird. */
+    private double velocity;
+
+    /** Notenlänge in Sekunden, mindestens {@link #MIN_LENGTH_SECONDS}. */
+    private double length;
+
+    /** {@code true} vom Anschlag bis zum Abschalten. */
     private boolean active;
 
+    /**
+     * Baut das Gerüst einer Stimme.
+     *
+     * @param seed Rauschsaat der Stimme
+     */
     DrumSound(long seed) {
         noise = new Noise(seed);
     }
 
+    /**
+     * Baut das Rezept einer Schlagzeugart.
+     *
+     * @param kind Schlagzeugart
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     * @return neues, stilles Rezept der Art
+     */
     static DrumSound create(DrumVoice.Kind kind, double tune, long seed) {
         return switch (kind) {
             case KICK -> new KickDrum(tune, seed);
@@ -39,17 +63,26 @@ abstract class DrumSound {
         };
     }
 
+    /**
+     * Sagt, ob die Stimme klingt.
+     *
+     * @return {@code true} vom Anschlag bis zum Abschalten
+     */
     final boolean active() {
         return active;
     }
 
+    /** Schaltet die Stimme sofort ab. */
     final void stop() {
         active = false;
     }
 
     /**
-     * @param vel Anschlagstärke
-     * @param seconds Notenlänge (nur für den Rauschanstieg von Bedeutung)
+     * Schlägt die Stimme an: setzt Zeit, Anschlagstärke und Notenlänge, schaltet die Stimme ein und
+     * ruft dann den Haken {@link #prepare}. Rauschsaat und Metallphasen bleiben.
+     *
+     * @param vel Anschlagstärke 0 bis 1
+     * @param seconds Notenlänge in Sekunden (nur für den Rauschanstieg von Bedeutung)
      */
     final void trigger(double vel, double seconds) {
         t = 0;
@@ -59,7 +92,15 @@ abstract class DrumSound {
         prepare();
     }
 
-    /** Rendert additiv in einen Monopuffer. */
+    /**
+     * Rendert additiv in einen Monopuffer: je Abtastwert den Haken {@link #sample} mal
+     * Anschlagstärke, solange die Stimme klingt. Schaltet ein Rezept ab, wird der laufende
+     * Abtastwert noch ausgegeben.
+     *
+     * @param out Monopuffer
+     * @param offset erster Index im Puffer
+     * @param n höchstens zu rendernde Abtastwerte
+     */
     final void render(double[] out, int offset, int n) {
         for (int s = 0; s < n && active; s++) {
             out[offset + s] += sample(t) * velocity;
@@ -67,19 +108,45 @@ abstract class DrumSound {
         }
     }
 
+    /**
+     * Zieht den nächsten Rauschwert aus der Rauschquelle der Stimme.
+     *
+     * @return Rauschwert in [-1, 1)
+     */
     final double noise() {
         return noise.next();
     }
 
+    /**
+     * Liefert die Notenlänge des letzten Anschlags.
+     *
+     * @return Notenlänge in Sekunden
+     */
     final double length() {
         return length;
     }
 
+    /**
+     * Schaltet die Stimme ab, sobald mehr als {@code limit} Sekunden seit dem Anschlag vergangen
+     * sind; der laufende Abtastwert wird noch ausgegeben.
+     *
+     * @param limit Ausklingzeit in Sekunden
+     */
     final void expireAfter(double limit) {
         if (t > limit) active = false;
     }
 
+    /**
+     * Haken: läuft am Ende jedes Anschlags; setzt Phasen und Filterzustand der Art zurück und
+     * stellt die Filter ein.
+     */
     abstract void prepare();
 
+    /**
+     * Haken: liefert einen Abtastwert der Art und ruft dazu zuerst {@link #expireAfter}.
+     *
+     * @param t Sekunden seit dem Anschlag
+     * @return Abtastwert vor der Anschlagstärke, ungefähr in [-1, 1]
+     */
     abstract double sample(double t);
 }

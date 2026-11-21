@@ -13,15 +13,29 @@ final class MetalOscillators {
     /** Anteil der Periode, in dem ein Rechteck oben liegt. */
     private static final double DUTY_SHARE = .5;
 
+    /** Grundfrequenzen der sechs Oszillatoren in Hertz vor dem Stimmfaktor. */
     private static final double[] METAL = {205.3, 304.4, 369.6, 522.7, 540.0, 800.0};
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Phasen der sechs Oszillatoren in Umdrehungen von 0 bis 1. */
     private final double[] metal = new double[METAL.length];
 
+    /**
+     * Baut die Oszillatoren mit Phase 0.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     */
     MetalOscillators(double tune) {
         this.tune = tune;
     }
 
+    /**
+     * Schreitet alle Phasen um einen Abtastschritt fort.
+     *
+     * @return Mittel der sechs Rechtecke in [-1, 1]
+     */
     double next() {
         double sum = 0;
         for (int i = 0; i < METAL.length; i++) {

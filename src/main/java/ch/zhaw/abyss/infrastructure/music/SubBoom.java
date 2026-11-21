@@ -27,9 +27,18 @@ final class SubBoom extends DrumSound {
     /** Ausgangspegel nach der Sättigung. */
     private static final double OUTPUT_LEVEL = .9;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Phase des Sinusoszillators in Umdrehungen; der Anschlag setzt sie auf 0. */
     private double phase;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     SubBoom(double tune, long seed) {
         super(seed);
         this.tune = tune;

@@ -43,11 +43,24 @@ final class RideCymbal extends DrumSound {
     /** Pegel des Glockentons. */
     private static final double BELL_LEVEL = .06;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Band- und Hochpass des Klangs; der Anschlag setzt ihren Zustand zurück. */
     private final Svf band = new Svf(), high = new Svf();
+
+    /** Metallischer Grundklang; seine Phasen laufen über Anschläge hinweg weiter. */
     private final MetalOscillators metal;
+
+    /** Phase des Sinusoszillators in Umdrehungen; der Anschlag setzt sie auf 0. */
     private double phase;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     RideCymbal(double tune, long seed) {
         super(seed);
         this.tune = tune;

@@ -27,10 +27,21 @@ final class RimShot extends DrumSound {
     /** Zeitkonstante des Ausklangs in Sekunden. */
     private static final double DECAY_SECONDS = .011;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Bandpass des Klangs; der Anschlag setzt seinen Zustand zurück. */
     private final Svf band = new Svf();
+
+    /** Phase des Sinusoszillators in Umdrehungen; der Anschlag setzt sie auf 0. */
     private double phase;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     RimShot(double tune, long seed) {
         super(seed);
         this.tune = tune;

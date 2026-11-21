@@ -48,10 +48,21 @@ final class SnareDrum extends DrumSound {
     /** Pegel des Teppichs in der Summe. */
     private static final double RATTLE_LEVEL = .9;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Band- und Hochpass des Klangs; der Anschlag setzt ihren Zustand zurück. */
     private final Svf band = new Svf(), high = new Svf();
+
+    /** Phasen von Grund- und Oberton in Umdrehungen; der Anschlag setzt sie auf 0. */
     private double phase, phase2;
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     SnareDrum(double tune, long seed) {
         super(seed);
         this.tune = tune;

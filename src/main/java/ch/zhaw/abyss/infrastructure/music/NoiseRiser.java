@@ -18,9 +18,18 @@ final class NoiseRiser extends DrumSound {
     /** Ausgangsverstärkung. */
     private static final double OUTPUT_GAIN = 1.5;
 
+    /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
+
+    /** Bandpass des Klangs; der Anschlag setzt seinen Zustand zurück. */
     private final Svf band = new Svf();
 
+    /**
+     * Baut das Rezept.
+     *
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Stimme
+     */
     NoiseRiser(double tune, long seed) {
         super(seed);
         this.tune = tune;
