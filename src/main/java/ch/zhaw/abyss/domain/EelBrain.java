@@ -3,7 +3,8 @@ package ch.zhaw.abyss.domain;
 import ch.zhaw.abyss.domain.Enemy.State;
 
 /**
- * Tiefseeaal: lauert unter den Bodengittern und schnellt heraus.
+ * Verhalten des Tiefseeaals, eines lauernden Bodengegners: gleitet verborgen unter den Bodengittern
+ * zur Figur, schnellt unter ihr heraus und trifft bei Berührung.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -49,23 +50,31 @@ final class EelBrain extends Brain {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.3;
 
+    /** Taucht nach dem Auftritt sofort unter; die Zeit folgt nach dem Zustandswechsel. */
     @Override
     void spawned(Enemy enemy, GameRun run) {
         enemy.state = State.HIDDEN;
         enemy.stateTime = FIRST_LURK_SECONDS;
     }
 
+    /** Taucht wieder unter, sobald der Aal nach Erholung oder Betäubung ins Annähern kommt. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         enemy.state = State.HIDDEN;
         enemy.stateTime = LURK_SECONDS;
     }
 
+    /** Aus dem Annähern holt der Aal nie aus; das Ausholen beginnt in {@link #hidden}. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return false;
     }
 
+    /**
+     * Zählt die Zeit im Verborgenen selbst herunter (auch unter null), hält den Aal auf Bodenhöhe
+     * und schiebt ihn waagrecht zur Figur. Nach der Mindestzeit beginnt das Ausholen, sobald die
+     * Figur nah ist oder die Überzeit abgelaufen ist.
+     */
     @Override
     void hidden(Enemy enemy, GameRun run, double seconds) {
         enemy.stateTime -= seconds;
@@ -78,11 +87,13 @@ final class EelBrain extends Brain {
             beginWindup(enemy, run);
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenvorwarnung auf Bodenhöhe beidseits des Aals. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -93,11 +104,13 @@ final class EelBrain extends Brain {
                 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Schnellt nach oben aus dem Boden und meldet {@code SPAWN} auf Bodenhöhe. */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         enemy.vy = -LEAP_SPEED;
@@ -105,6 +118,10 @@ final class EelBrain extends Brain {
         run.emit(GameEvent.at(GameEvent.Type.SPAWN, enemy.x, GameRun.FLOOR));
     }
 
+    /**
+     * Treibt im Sprung in Blickrichtung und prüft den einmaligen Kontaktschaden. Ist der Aal nach
+     * dem Absprung wieder gelandet, endet der Angriff in diesem Schritt.
+     */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         enemy.vx = enemy.facing * LEAP_DRIFT_SPEED;
@@ -113,6 +130,7 @@ final class EelBrain extends Brain {
             enemy.stateTime = 0;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
