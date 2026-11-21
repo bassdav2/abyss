@@ -137,12 +137,17 @@ final class Rewards {
         if (run.phase() != GameRun.Phase.ROOM_CLEARED
                 || !available && !shop()
                 || !offers.contains(offer)) return false;
-        var p = run.player;
-        if (p.salvage < offer.price() || !apply(p, offer)) return false;
-        p.salvage -= offer.price();
+        var player = run.player;
+        if (player.salvage < offer.price() || !apply(player, offer)) return false;
+        player.salvage -= offer.price();
         if (offer.price() > 0)
             run.emit(
-                    new GameEvent(GameEvent.Type.PURCHASE, p.x, p.y, offer.price(), offer.title()));
+                    new GameEvent(
+                            GameEvent.Type.PURCHASE,
+                            player.x,
+                            player.y,
+                            offer.price(),
+                            offer.title()));
         if (shop()) {
             var remaining = new ArrayList<>(offers);
             if (offer.type() != Offer.Type.REPAIR_KIT && offer.type() != Offer.Type.HEAL)
@@ -171,12 +176,12 @@ final class Rewards {
     /**
      * Gewährt die Belohnung eines Angebots: prüft, wendet an und meldet.
      *
-     * @param p Figur
+     * @param player Figur
      * @param offer Angebot
      * @return {@code true}, wenn die Belohnung angewendet wurde
      */
-    private boolean apply(Player p, Offer offer) {
-        return offer.reward().grant(run, p);
+    private boolean apply(Player player, Offer offer) {
+        return offer.reward().grant(run, player);
     }
 
     /**
@@ -200,19 +205,19 @@ final class Rewards {
                 || run.room().kind() != RoomPlan.Kind.SHRINE
                 || dealTaken
                 || !deals.contains(deal)) return false;
-        var p = run.player;
+        var player = run.player;
         var sacrifice = deal.sacrifice();
-        if (sacrifice.refusedBy(p)) return false;
-        sacrifice.payBy(p);
-        deal.gain().applyAsPart(run, p);
+        if (sacrifice.refusedBy(player)) return false;
+        sacrifice.payBy(player);
+        deal.gain().applyAsPart(run, player);
         dealTaken = true;
         available = false;
         boolean curse = deal.cursedUpgrade() != null;
         run.emit(
                 new GameEvent(
                         curse ? GameEvent.Type.CURSE : GameEvent.Type.UPGRADE,
-                        p.x,
-                        p.y,
+                        player.x,
+                        player.y,
                         0,
                         deal.title()));
         return true;
