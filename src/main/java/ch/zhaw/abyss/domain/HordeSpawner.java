@@ -63,8 +63,7 @@ final class HordeSpawner {
     void update(double dt) {
         int remaining = remaining();
         if (remaining == 0 || !run.player.alive()) return;
-        int alive = 0;
-        for (var e : run.enemies) if (e.alive()) alive++;
+        int alive = aliveCount();
         int cap = run.hordeCap();
         // Schübe: jede Lüftung speit gleich einen Pulk aus, grosse Horden kommen als Flut.
         int e = run.escalation();
@@ -72,15 +71,7 @@ final class HordeSpawner {
         hordeTimer -= dt;
         int guard = 0;
         while (hordeTimer <= 0 && alive < cap && remaining > 0 && guard++ < 4) {
-            int roll = run.rng.nextInt(remaining);
-            EnemyKind kind = null;
-            for (var entry : hordeLeft.entrySet()) {
-                roll -= entry.getValue();
-                if (roll < 0) {
-                    kind = entry.getKey();
-                    break;
-                }
-            }
+            EnemyKind kind = drawKind(remaining);
             int pack =
                     Math.min(
                             Math.min(hordeLeft.get(kind), cap - alive),
@@ -92,5 +83,24 @@ final class HordeSpawner {
             hordeTimer += 1 / rate;
         }
         hordeTimer = Math.max(hordeTimer, -.25);
+    }
+
+    private int aliveCount() {
+        int alive = 0;
+        for (var e : run.enemies) if (e.alive()) alive++;
+        return alive;
+    }
+
+    private EnemyKind drawKind(int remaining) {
+        int roll = run.rng.nextInt(remaining);
+        EnemyKind kind = null;
+        for (var entry : hordeLeft.entrySet()) {
+            roll -= entry.getValue();
+            if (roll < 0) {
+                kind = entry.getKey();
+                break;
+            }
+        }
+        return kind;
     }
 }
