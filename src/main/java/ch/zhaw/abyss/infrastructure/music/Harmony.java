@@ -12,6 +12,12 @@ import java.util.List;
  * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link ChordSymbols}.
  */
 final class Harmony {
+    /** Wiederholungen eines Symbols ohne {@code *n}: {@value}. */
+    private static final int DEFAULT_REPEAT_COUNT = 1;
+
+    /** Toleranz in Schlägen, damit Rundungsfehler einen Schlag nicht über eine Grenze schieben. */
+    private static final double BEAT_TOLERANCE = 1e-9;
+
     private Harmony() {}
 
     /** Harmoniefolge, ein Symbol pro Takt. */
@@ -20,7 +26,7 @@ final class Harmony {
         double beat = 0;
         for (String token : text.trim().split("\\s+")) {
             if (token.equals("|")) continue;
-            int repeat = 1;
+            int repeat = DEFAULT_REPEAT_COUNT;
             int star = token.indexOf('*');
             if (star > 0) {
                 repeat = Integer.parseInt(token.substring(star + 1));
@@ -41,8 +47,8 @@ final class Harmony {
         double total = harmony.getLast().beat() + harmony.getLast().length();
         double b = beat % total;
         for (var span : harmony)
-            if (b >= span.beat() - 1e-9 && b < span.beat() + span.length() - 1e-9)
-                return span.chord();
+            if (b >= span.beat() - BEAT_TOLERANCE
+                    && b < span.beat() + span.length() - BEAT_TOLERANCE) return span.chord();
         return harmony.getLast().chord();
     }
 }
