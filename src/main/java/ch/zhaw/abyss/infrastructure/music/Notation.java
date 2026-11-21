@@ -1,6 +1,5 @@
 package ch.zhaw.abyss.infrastructure.music;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -77,7 +76,9 @@ final class Notation {
         double[] pitches(String token, Chord chord);
     }
 
-    /** Wendet ein taktweise wiederholtes Muster auf die Harmonie über das ganze Stück an. */
+    /**
+     * Leitet weiter an {@link Accompaniment#follow(List, String, int, double, double, StepMapper)}.
+     */
     static List<Note> follow(
             List<Span> harmony,
             String figure,
@@ -85,27 +86,7 @@ final class Notation {
             double barBeats,
             double totalBeats,
             StepMapper mapper) {
-        var tokens = tokens(figure, res);
-        double step = barBeats / res;
-        int steps = (int) Math.round(totalBeats / step);
-        var notes = new ArrayList<Note>();
-        var open = new ArrayList<double[]>();
-        for (int i = 0; i < steps; i++) {
-            String token = tokens.get(i % tokens.size());
-            double beat = i * step;
-            if (token.equals("-")) {
-                for (double[] o : open) o[1] += step;
-                continue;
-            }
-            StepPattern.close(open, notes);
-            if (token.equals(".")) continue;
-            double velocity = StepPattern.velocity(token);
-            String core = token.replaceAll("[!?]", "");
-            for (double pitch : mapper.pitches(core, chordAt(harmony, beat)))
-                open.add(new double[] {beat, step, pitch, velocity});
-        }
-        StepPattern.close(open, notes);
-        return notes;
+        return Accompaniment.follow(harmony, figure, res, barBeats, totalBeats, mapper);
     }
 
     /** Leitet weiter an {@link VoiceLeading#voicing(Chord, double, int[])}. */
@@ -118,25 +99,14 @@ final class Notation {
         return VoiceLeading.bassNote(chord, base);
     }
 
-    /** Liegende Akkordflächen, ein Akkord pro Harmonieabschnitt. */
+    /** Leitet weiter an {@link Accompaniment#pad(List, double, double)}. */
     static List<Note> pad(List<Span> harmony, double center, double velocity) {
-        var notes = new ArrayList<Note>();
-        int[] previous = null;
-        for (var span : harmony) {
-            int[] voicing = voicing(span.chord(), center, previous);
-            for (int pitch : voicing)
-                notes.add(new Note(span.beat(), span.length(), pitch, velocity));
-            previous = voicing;
-        }
-        return notes;
+        return Accompaniment.pad(harmony, center, velocity);
     }
 
-    /** Grundtöne als liegende Noten. */
+    /** Leitet weiter an {@link Accompaniment#roots(List, int, double)}. */
     static List<Note> roots(List<Span> harmony, int base, double velocity) {
-        var notes = new ArrayList<Note>();
-        for (var span : harmony)
-            notes.add(new Note(span.beat(), span.length(), bassNote(span.chord(), base), velocity));
-        return notes;
+        return Accompaniment.roots(harmony, base, velocity);
     }
 
     /** Leitet weiter an {@link BassFigure}. */
