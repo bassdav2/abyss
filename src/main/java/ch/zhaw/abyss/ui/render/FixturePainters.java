@@ -29,13 +29,29 @@ final class FixturePainters {
     /** Rand ausserhalb des Bildes, in dem Anlagenlichter noch eingetragen werden, in Pixeln. */
     private static final int LIGHT_MARGIN_PX = 60;
 
+    /** Partikelstrom je Renderer, {@code Random(7)}; Züge nur in {@link #particles}. */
     private final Random random = new Random(PARTICLE_SEED);
+
     private final Map<Fixture.Kind, FixturePainter> painters = new EnumMap<>(Fixture.Kind.class);
 
+    /**
+     * Baut je Anlagenart einen Zeichner, in der Reihenfolge von {@link Fixture.Kind}.
+     *
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     */
     FixturePainters(Frame frame, Frame emissive) {
         for (var kind : Fixture.Kind.values()) painters.put(kind, create(kind, frame, emissive));
     }
 
+    /**
+     * Erzeugt den Zeichner einer Anlagenart.
+     *
+     * @param kind Anlagenart
+     * @param frame Farbebene
+     * @param emissive Leuchtebene
+     * @return neuer, zustandsloser Zeichner
+     */
     static FixturePainter create(Fixture.Kind kind, Frame frame, Frame emissive) {
         return switch (kind) {
             case CONVEYOR -> new ConveyorPainter(frame, emissive);
@@ -47,7 +63,15 @@ final class FixturePainters {
         };
     }
 
-    /** Teile hinter den Figuren: Bänder, Düsen, Gehäuse, Emitter, Konsolen. */
+    /**
+     * Zeichnet die Teile hinter den Figuren (Bänder, Düsen, Gehäuse, Emitter, Konsolen) für jede
+     * Anlage nahe dem Bildausschnitt, in der Reihenfolge der Anlagen.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Kante des Bildausschnitts in Pixeln
+     * @param camY senkrechter Wackelversatz in Pixeln
+     * @param time Uhr der Anlagen in Sekunden
+     */
     void drawBack(GameRun run, int camX, int camY, double time) {
         int floor = RoomArt.FLOOR + camY;
         var pass = new FixturePainter.Pass(floor, time, camY);
@@ -58,7 +82,15 @@ final class FixturePainters {
         }
     }
 
-    /** Teile vor den Figuren: Pressenstempel und Laserstrahlen. */
+    /**
+     * Zeichnet die Teile vor den Figuren (Pressenstempel und Laserstrahlen) für jede Anlage nahe
+     * dem Bildausschnitt.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Kante des Bildausschnitts in Pixeln
+     * @param camY senkrechter Wackelversatz in Pixeln
+     * @param time Uhr der Anlagen in Sekunden
+     */
     void drawFront(GameRun run, int camX, int camY, double time) {
         int floor = RoomArt.FLOOR + camY;
         var pass = new FixturePainter.Pass(floor, time, camY);
@@ -69,7 +101,13 @@ final class FixturePainters {
         }
     }
 
-    /** Lichtquellen der Anlagen. */
+    /**
+     * Trägt die Lichtquellen der Anlagen nahe dem Bildausschnitt in die Lichtkarte ein.
+     *
+     * @param run laufender Tauchgang
+     * @param lights Lichtkarte des Bildes
+     * @param camX linke Kante des Bildausschnitts in Pixeln
+     */
     void light(GameRun run, LightMap lights, int camX) {
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX;
@@ -78,7 +116,14 @@ final class FixturePainters {
         }
     }
 
-    /** Laufende Partikel: Dampf über Düsen, Windstreifen, Funken an Emittern. */
+    /**
+     * Erzeugt die laufenden Partikel aller Anlagen (Dampf über Düsen, Windstreifen, Funken an
+     * Emittern), auch ausserhalb des Bildes; zieht dabei aus {@link #random}.
+     *
+     * @param run laufender Tauchgang
+     * @param fx Effekte, in die die Partikel gehen
+     * @param dt Schrittweite in Sekunden
+     */
     void particles(GameRun run, Effects fx, double dt) {
         for (var m : run.fixtures()) {
             double x = m.x() * PIXELS_PER_UNIT;
