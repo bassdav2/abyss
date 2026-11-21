@@ -368,7 +368,7 @@ public final class Effects {
             frame.draw(g.sprite, g.x - camX, g.y + camY, g.flip, g.color, .75, a * .55);
             emissive.drawAdd(g.sprite, g.x - camX, g.y + camY, g.flip, a * .12);
         }
-        for (var b : blasts) drawBlast(frame, emissive, b, camX, camY);
+        for (var b : blasts) b.draw(frame, emissive, camX, camY);
         for (var p : particles) {
             int x = (int) Math.round(p.x) - camX, y = (int) Math.round(p.y) + camY;
             double t = p.life / p.max;
@@ -436,31 +436,6 @@ public final class Effects {
         for (var b : bolts) b.draw(frame, emissive, camX, camY, random);
     }
 
-    private void drawBlast(Frame frame, Frame emissive, ExplosionEffect b, int camX, int camY) {
-        double t = b.progress();
-        int cx = (int) Math.round(b.x) - camX, cy = (int) Math.round(b.y) + camY;
-        double r = b.radius * (.35 + .75 * Math.sqrt(t));
-        int[] hot =
-                b.cold
-                        ? new int[] {Pal.WHITE, Pal.TEAL_6, Pal.TEAL_5, Pal.TEAL_3}
-                        : new int[] {Pal.WHITE, Pal.RUST_7, Pal.RUST_5, Pal.RED_3};
-        int ri = (int) Math.ceil(r);
-        for (int y = -ri; y <= ri; y++)
-            for (int x = -ri; x <= ri; x++) {
-                double d = Math.hypot(x, y) / r;
-                if (d > 1) continue;
-                double heat = (1 - d) * (1.25 - t * 1.4) + (((x + y) & 1) == 0 ? .06 : -.06);
-                if (heat <= 0) {
-                    if (t > .4 && d > .6 && ((x ^ y) & 1) == 0)
-                        frame.pixel(cx + x, cy + y, Frame.alpha(0xFF2A2424, .5 * (1 - t)));
-                    continue;
-                }
-                int c = heat > .75 ? hot[0] : heat > .5 ? hot[1] : heat > .25 ? hot[2] : hot[3];
-                frame.pixel(cx + x, cy + y, c);
-                emissive.add(cx + x, cy + y, c, Math.min(1, heat + .2));
-            }
-    }
-
     /**
      * Zeichnet schwebende Texte nach der Nachbearbeitung, damit sie scharf bleiben.
      *
@@ -501,15 +476,7 @@ public final class Effects {
             double t = f.progress();
             lights.point(f.x - camX, f.y, f.radius, f.color, f.intensity * (1 - t) * (1 - t));
         }
-        for (var b : blasts) {
-            double t = b.progress();
-            lights.point(
-                    b.x - camX,
-                    b.y,
-                    b.radius * 2.4,
-                    b.cold ? Pal.TEAL_5 : 0xFFFF9A40,
-                    1.2 * (1 - t));
-        }
+        for (var b : blasts) b.light(lights, camX);
         int budget = 0;
         for (var p : particles)
             if (p.glow && (p.kind == Kind.EMBER || p.kind == Kind.FLAME) && budget++ < 30)
