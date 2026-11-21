@@ -5,13 +5,14 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Führt den gemeinsamen Bildzustand der Bedienelemente (höchstens eine Auslösung pro Bild,
- * Rückmeldung beim Auslösen) und zeichnet die auslösenden Elemente Taste und Kippschalter.
+ * Rückmeldung beim Auslösen) und zeichnet die Taste; den Kippschalter zeichnet {@link
+ * ToggleSwitch}.
  *
  * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
  * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
  *
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiInput}, {@link
- * FocusMap}, {@link ValueControls} und {@link HologramCard}.
+ * FocusMap}, {@link ValueControls}, {@link HologramCard} und {@link ToggleSwitch}.
  */
 final class Controls {
     /**
@@ -56,37 +57,11 @@ final class Controls {
     /** Schriftgrösse einer normalen Tastenbeschriftung: {@value}. */
     private static final int NORMAL_LABEL_SCALE = 1;
 
-    /** Höhe der Zeile eines Kippschalters samt Fokusrahmen in Oberflächenpixeln: {@value}. */
-    private static final int TOGGLE_ROW_HEIGHT_UI_PX = 20;
-
-    /** Breite der Schiene eines Kippschalters in Oberflächenpixeln: {@value}. */
-    private static final int TOGGLE_TRACK_WIDTH_UI_PX = 26;
-
-    /** Höhe der Schiene eines Kippschalters in Oberflächenpixeln: {@value}. */
-    private static final int TOGGLE_TRACK_HEIGHT_UI_PX = 12;
-
-    /**
-     * Lage des Knopfs eines eingeschalteten Kippschalters ab der linken Kante in Oberflächenpixeln:
-     * {@value}.
-     */
-    private static final int TOGGLE_KNOB_ON_X_UI_PX = 14;
-
-    /** Breite des Knopfs eines Kippschalters in Oberflächenpixeln: {@value}. */
-    private static final int TOGGLE_KNOB_WIDTH_UI_PX = 11;
-
-    /**
-     * Abstand der Beschriftung von der linken Kante eines Kippschalters in Oberflächenpixeln:
-     * {@value}.
-     */
-    private static final int TOGGLE_LABEL_X_UI_PX = 36;
-
-    /** Deckkraft des Fokusrahmens eines Kippschalters: {@value}. */
-    private static final double TOGGLE_FOCUS_ALPHA = .6;
-
     private final Gui gui;
     private final GuiInput input;
     private final FocusMap focusMap;
     private final ControlShapes shapes;
+    private final ToggleSwitch toggleSwitch;
 
     /** Ob im laufenden Bild schon ein Element ausgelöst hat; höchstens eines löst pro Bild aus. */
     private boolean fired;
@@ -106,6 +81,7 @@ final class Controls {
         this.input = input;
         this.focusMap = focusMap;
         shapes = new ControlShapes(gui);
+        toggleSwitch = new ToggleSwitch(gui, this);
     }
 
     private Frame f() {
@@ -263,7 +239,7 @@ final class Controls {
     }
 
     /**
-     * Zeichnet einen Kippschalter mit Beschriftung und wertet ihn aus; siehe {@link Gui#toggle}.
+     * Leitet weiter an {@link ToggleSwitch#toggle}.
      *
      * @param id eindeutiger Name im Bildschirm
      * @param x linke Kante der Schiene in Oberflächenpixeln
@@ -274,22 +250,6 @@ final class Controls {
      * @return neuer Zustand, umgeschaltet beim Auslösen
      */
     boolean toggle(String id, int x, int y, int w, String label, boolean value) {
-        boolean hit = activated(id, x - 4, y - 4, w, TOGGLE_ROW_HEIGHT_UI_PX, true);
-        boolean next = hit != value;
-        boolean focused = gui.focused(id);
-        f().fill(x, y, TOGGLE_TRACK_WIDTH_UI_PX, TOGGLE_TRACK_HEIGHT_UI_PX, Pal.OUTLINE);
-        f().fill(x + 1, y + 1, 24, 10, next ? Pal.TEAL_1 : GuiColors.STEEL_SHADE);
-        int knob = next ? x + TOGGLE_KNOB_ON_X_UI_PX : x + 1;
-        f().fill(knob, y + 1, TOGGLE_KNOB_WIDTH_UI_PX, 10, next ? Pal.TEAL_5 : Pal.STEEL_4);
-        f().fill(knob, y + 1, TOGGLE_KNOB_WIDTH_UI_PX, 2, next ? Pal.TEAL_6 : Pal.STEEL_6);
-        gui.text(x + TOGGLE_LABEL_X_UI_PX, y + 3, label, focused ? Gui.TEXT : Gui.MUTED);
-        if (focused)
-            f().rect(
-                            x - 4,
-                            y - 4,
-                            w,
-                            TOGGLE_ROW_HEIGHT_UI_PX,
-                            Frame.alpha(Pal.RUST_6, TOGGLE_FOCUS_ALPHA));
-        return next;
+        return toggleSwitch.toggle(id, x, y, w, label, value);
     }
 }
