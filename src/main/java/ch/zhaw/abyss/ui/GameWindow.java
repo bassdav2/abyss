@@ -24,11 +24,8 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
-
-import javax.imageio.ImageIO;
 
 /**
  * Hauptfenster: Spielschleife mit festem Simulationsschritt, Eingabeübersetzung und Wechsel der
@@ -72,6 +69,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final WindowControls controls;
     private Screen screen = Screen.TITLE;
     private final SimulationClock clock = new SimulationClock();
+    private final ScreenshotWriter screenshots = new ScreenshotWriter(clock);
     private final RunSession session;
     private final FrameLoop frameLoop;
     private AnimationTimer loop;
@@ -217,11 +215,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         }
         if (code == KeyCode.F12) {
             try {
-                capture(
-                        Path.of(
-                                System.getProperty("user.home"),
-                                "Desktop",
-                                "Abyss-" + System.currentTimeMillis() + ".png"));
+                capture(ScreenshotWriter.desktopFile());
                 toast("Bildschirmfoto gespeichert");
             } catch (IOException e) {
                 toast("Bildschirmfoto fehlgeschlagen");
@@ -616,12 +610,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @throws IOException bei Schreibfehlern
      */
     public void capture(Path file) throws IOException {
-        var buffered = controls.snapshot();
-        if (file.toAbsolutePath().getParent() != null)
-            Files.createDirectories(file.toAbsolutePath().getParent());
-        ImageIO.write(buffered, "png", file.toFile());
-        System.out.println(
-                "ABYSS_CAPTURE " + file + " frames=" + clock.frames() + " dt=" + clock.lastDt());
+        screenshots.write(controls.snapshot(), file);
     }
 
     /** Hält die Spielschleife an und gibt Audio frei. */
