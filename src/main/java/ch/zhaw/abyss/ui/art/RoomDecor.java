@@ -42,6 +42,7 @@ final class RoomDecor {
     private final GlowingFurniture glowing;
     private final CargoFurniture cargo;
     private final MachineFurniture machines;
+    private final ComputerFurniture computers;
     private final LabFurniture lab;
     private final Centerpieces centerpieces;
 
@@ -51,6 +52,7 @@ final class RoomDecor {
         glowing = new GlowingFurniture(canvas);
         cargo = new CargoFurniture(canvas);
         machines = new MachineFurniture(canvas);
+        computers = new ComputerFurniture(canvas);
         lab = new LabFurniture(canvas);
         centerpieces = new Centerpieces(canvas);
     }
@@ -97,12 +99,12 @@ final class RoomDecor {
                             : choice == 2 ? machines.pump(p, x) : cargo.barrels(p, x, r);
             case COOLING, BALLAST ->
                     choice < 2 ? lab.tank(p, x, Pal.TEAL_4, false) : machines.pump(p, x);
-            case REACTOR -> choice < 2 ? machines.pump(p, x) : machines.console(p, x, Pal.GREEN_4);
+            case REACTOR -> choice < 2 ? machines.pump(p, x) : computers.console(p, x, Pal.GREEN_4);
             case LAB ->
                     choice < 2
                             ? lab.labBench(p, x, r)
                             : choice == 2
-                                    ? machines.console(p, x, Pal.VIOLET_4)
+                                    ? computers.console(p, x, Pal.VIOLET_4)
                                     : lab.tank(p, x, Pal.VIOLET_4, true);
             case GARDEN -> choice < 3 ? lab.planter(p, x, r) : lab.tank(p, x, Pal.GREEN_4, true);
             case MEDBAY ->
@@ -110,15 +112,15 @@ final class RoomDecor {
                             ? living.medBed(p, x)
                             : choice == 2
                                     ? living.locker(p, x, r)
-                                    : machines.console(p, x, Pal.TEAL_5);
+                                    : computers.console(p, x, Pal.TEAL_5);
             case AQUARIUM, HATCHERY ->
                     choice < 3 ? lab.tank(p, x, Pal.TEAL_5, true) : lab.labBench(p, x, r);
             case SECURITY ->
-                    choice < 2 ? living.locker(p, x, r) : machines.console(p, x, Pal.RED_4);
+                    choice < 2 ? living.locker(p, x, r) : computers.console(p, x, Pal.RED_4);
             case OBSERVATORY, SIGNAL ->
-                    choice < 3 ? machines.console(p, x, Pal.TEAL_5) : cargo.crates(p, x, r);
+                    choice < 3 ? computers.console(p, x, Pal.TEAL_5) : cargo.crates(p, x, r);
             case COMMAND_HALL, BRIDGE ->
-                    choice < 2 ? machines.console(p, x, Pal.TEAL_5) : lab.mapTable(p, x);
+                    choice < 2 ? computers.console(p, x, Pal.TEAL_5) : lab.mapTable(p, x);
             case WORKSHOP ->
                     choice < 2
                             ? lab.workbench(p, x)
@@ -132,12 +134,14 @@ final class RoomDecor {
             case LAUNDRY -> choice < 3 ? glowing.washer(p, x) : cargo.barrels(p, x, r);
             case BOILER -> choice < 2 ? machines.boiler(p, x) : machines.pump(p, x);
             case GENERATOR ->
-                    choice < 2 ? machines.generator(p, x) : machines.console(p, x, Pal.RUST_6);
+                    choice < 2 ? machines.generator(p, x) : computers.console(p, x, Pal.RUST_6);
             case ARCHIVE ->
-                    choice < 3 ? machines.serverRack(p, x, r) : machines.console(p, x, Pal.TEAL_5);
+                    choice < 3
+                            ? computers.serverRack(p, x, r)
+                            : computers.console(p, x, Pal.TEAL_5);
             case CRYO -> choice < 3 ? lab.cryoPod(p, x, r) : lab.labBench(p, x, r);
             case ARMORY -> choice < 2 ? cargo.weaponRack(p, x, r) : living.locker(p, x, r);
-            case MAPROOM -> choice < 2 ? lab.mapTable(p, x) : machines.console(p, x, Pal.GREEN_4);
+            case MAPROOM -> choice < 2 ? lab.mapTable(p, x) : computers.console(p, x, Pal.GREEN_4);
         };
     }
 }

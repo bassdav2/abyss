@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Maschinen eines Raums: Kessel, Generator, Rechnerschrank, Turbine, Pumpe und Konsole; jedes Möbel
- * malt sich an eine Stelle und liefert seine belegte Breite.
+ * Maschinen eines Raums: Kessel, Generator, Turbine und Pumpe; jedes Möbel malt sich an eine Stelle
+ * und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
  *
@@ -66,42 +66,6 @@ final class MachineFurniture {
     /** Belegte Breite des Generators in Pixeln. */
     private static final int GENERATOR_WIDTH_PX = 44;
 
-    /** Höchstzahl der Rechnerschränke nebeneinander. */
-    private static final int MAX_SERVER_RACKS = 3;
-
-    /** Abstand der Rechnerschränke von Kante zu Kante in Pixeln. */
-    private static final int SERVER_RACK_PITCH_PX = 21;
-
-    /** Schattenton eines Rechnerschranks. */
-    private static final int RACK_SHADOW = 0xFF0C1016;
-
-    /** Grundton eines Rechnerschranks. */
-    private static final int RACK_BODY = 0xFF1A2230;
-
-    /** Lichtton eines Rechnerschranks. */
-    private static final int RACK_HIGHLIGHT = 0xFF2E3A4C;
-
-    /** Farbe eines Einschubs im Rechnerschrank. */
-    private static final int RACK_SLOT = 0xFF10161E;
-
-    /** Höhe des obersten Einschubs über dem Boden in Pixeln. */
-    private static final int RACK_SLOT_TOP_PX = 58;
-
-    /** Höhe über dem Boden, ab der kein Einschub mehr folgt, in Pixeln. */
-    private static final int RACK_SLOT_BOTTOM_PX = 4;
-
-    /** Abstand zweier Einschübe im Rechnerschrank in Pixeln. */
-    private static final int RACK_SLOT_PITCH_PX = 6;
-
-    /** Ein Einschub von so vielen blinkt bernsteinfarben statt türkis. */
-    private static final int AMBER_BLINK_ODDS = 4;
-
-    /** Radius des gemeinsamen Lichts der Rechnerschränke in Pixeln. */
-    private static final int RACK_LIGHT_RADIUS_PX = 34;
-
-    /** Helligkeit des gemeinsamen Lichts der Rechnerschränke. */
-    private static final double RACK_LIGHT_INTENSITY = .35;
-
     /** Kleinster Radius einer Turbine in Pixeln. */
     private static final int TURBINE_MIN_RADIUS_PX = 18;
 
@@ -113,15 +77,6 @@ final class MachineFurniture {
 
     /** Belegte Breite der Pumpe in Pixeln. */
     private static final int PUMP_WIDTH_PX = 24;
-
-    /** Radius des Bildschirmlichts einer Konsole in Pixeln. */
-    private static final int CONSOLE_LIGHT_RADIUS_PX = 34;
-
-    /** Helligkeit des Bildschirmlichts einer Konsole. */
-    private static final double CONSOLE_LIGHT_INTENSITY = .5;
-
-    /** Belegte Breite einer Konsole in Pixeln. */
-    private static final int CONSOLE_WIDTH_PX = 30;
 
     private final RoomScheme scheme;
     private final List<Light> lights;
@@ -186,36 +141,6 @@ final class MachineFurniture {
         return GENERATOR_WIDTH_PX;
     }
 
-    int serverRack(Painter p, int x, Random r) {
-        int n = 1 + r.nextInt(MAX_SERVER_RACKS);
-        for (int i = 0; i < n; i++) {
-            int rx = x + i * SERVER_RACK_PITCH_PX;
-            p.box(rx, FLOOR - 62, 20, 62, new int[] {RACK_SHADOW, RACK_BODY, RACK_HIGHLIGHT});
-            for (int y = FLOOR - RACK_SLOT_TOP_PX;
-                    y < FLOOR - RACK_SLOT_BOTTOM_PX;
-                    y += RACK_SLOT_PITCH_PX) {
-                p.rect(rx + 2, y, 16, 4, RACK_SLOT);
-                props.add(
-                        new Prop(
-                                PropKind.BLINK,
-                                rx + 3,
-                                y + 1,
-                                12,
-                                1,
-                                r.nextInt(AMBER_BLINK_ODDS) == 0 ? Pal.RUST_6 : Pal.TEAL_5));
-            }
-        }
-        lights.add(
-                new Light(
-                        x + n * 10,
-                        FLOOR - 30,
-                        RACK_LIGHT_RADIUS_PX,
-                        Pal.TEAL_4,
-                        RACK_LIGHT_INTENSITY,
-                        RoomArt.FLICKER_FLICKERING));
-        return n * SERVER_RACK_PITCH_PX;
-    }
-
     int turbine(Painter p, int x, Random r) {
         int radius = TURBINE_MIN_RADIUS_PX + r.nextInt(TURBINE_RADIUS_RANGE_PX);
         int cx = x + radius + 2, cy = FLOOR - radius - 6;
@@ -248,26 +173,5 @@ final class MachineFurniture {
         props.add(new Prop(PropKind.BLINK, x + 3, FLOOR - 8, 6, 2, Pal.GREEN_4));
         props.add(new Prop(PropKind.STEAM, x + 6, FLOOR - 44, 4, 30, Pal.STEEL_6));
         return PUMP_WIDTH_PX;
-    }
-
-    int console(Painter p, int x, int screen) {
-        p.box(x, FLOOR - 22, 30, 22, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
-        p.poly(
-                new double[] {x, x + 30, x + 26, x + 4},
-                new double[] {FLOOR - 22, FLOOR - 22, FLOOR - 26, FLOOR - 26},
-                Pal.STEEL_3);
-        p.rect(x + 3, FLOOR - 44, 24, 16, Pal.STEEL_2);
-        p.rect(x + 5, FLOOR - 42, 20, 12, Pal.INK);
-        props.add(new Prop(PropKind.SCREEN, x + 5, FLOOR - 42, 20, 12, screen));
-        props.add(new Prop(PropKind.BLINK, x + 4, FLOOR - 20, 22, 3, screen));
-        lights.add(
-                new Light(
-                        x + 15,
-                        FLOOR - 36,
-                        CONSOLE_LIGHT_RADIUS_PX,
-                        screen,
-                        CONSOLE_LIGHT_INTENSITY,
-                        RoomArt.FLICKER_FLICKERING));
-        return CONSOLE_WIDTH_PX;
     }
 }
