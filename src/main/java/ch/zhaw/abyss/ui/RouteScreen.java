@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
+import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomCondition;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.domain.RoomPlan;
@@ -13,6 +14,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.List;
 
@@ -24,6 +26,16 @@ import java.util.List;
  * Musters State.
  */
 final class RouteScreen {
+    /**
+     * Bildschirmfläche des Kamerabilds einer Routenkarte in Oberflächenpixeln.
+     *
+     * @param left linke Kante
+     * @param top obere Kante
+     * @param width Breite
+     * @param height Höhe
+     */
+    private record Monitor(int left, int top, int width, int height) {}
+
     private final Navigator nav;
 
     RouteScreen(Navigator nav) {
@@ -85,6 +97,20 @@ final class RouteScreen {
         int mx = x + 8, my = y + 20, mw = w - 16, mh = 176;
         g.screen(mx, my, mw, mh, Tone.TEAL);
         var art = nav.bank().room(room, run.seed());
+        drawCameraPicture(g, f, art, index, new Monitor(mx, my, mw, mh));
+        drawCameraOverlay(g, f, room, index, new Monitor(mx, my, mw, mh));
+        var threat = room.threat();
+        drawBanners(g, f, room, threat, new Monitor(mx, my, mw, mh));
+        // Beschreibung
+        int ty = my + mh + 12;
+        drawRoomTitle(g, room, index, x, ty);
+        int dy = ty + 44;
+        drawRoomDetails(g, run, room, threat, x, dy, w);
+        g.text(x + 12, y + h - 20, threat(room), Pal.mix(accent, Pal.WHITE, .2));
+    }
+
+    private static void drawCameraPicture(Gui g, Frame f, RoomArt art, int index, Monitor m) {
+        int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         int sw = mw / 2, sh = mh / 2;
         int srcLeft = Math.max(0, Math.min(art.width() - sw, art.width() / 2 - sw / 2));
         int srcTop = RoomArt.FLOOR - sh + 12;
@@ -97,6 +123,10 @@ final class RouteScreen {
                 if (yy % 2 == 0) c = Pal.mix(c, 0xFF000000, .2);
                 f.fill(mx + xx * 2, my + yy * 2, 2, 2, Pal.mix(0xFF000000, c, flicker));
             }
+    }
+
+    private static void drawCameraOverlay(Gui g, Frame f, RoomPlan room, int index, Monitor m) {
+        int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         int noise = (int) (g.time() * 60) + index * 17;
         for (int k = 0; k < 20; k++) {
             int nx = mx + 2 + Math.floorMod(noise * 31 + k * 97, mw - 4);
@@ -105,7 +135,10 @@ final class RouteScreen {
         }
         g.text(mx + 8, my + 6, String.format("CAM %02d", room.depth() + 1), Pal.TEAL_5);
         if (((int) (g.time() * 2)) % 2 == 0) f.fill(mx + mw - 18, my + 7, 8, 8, Pal.RED_3);
-        var threat = room.threat();
+    }
+
+    private static void drawBanners(Gui g, Frame f, RoomPlan room, Threat threat, Monitor m) {
+        int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         if (threat != Threat.NONE) {
             f.fill(mx + 2, my + 24, mw - 4, 18, 0xD0400A30);
             f.fill(mx + 2, my + 41, mw - 4, 1, Pal.MYTHIC);
@@ -127,8 +160,9 @@ final class RouteScreen {
                             + (blink ? " !" : "  "),
                     Pal.RED_5);
         }
-        // Beschreibung
-        int ty = my + mh + 12;
+    }
+
+    private static void drawRoomTitle(Gui g, RoomPlan room, int index, int x, int ty) {
         g.icon(IconArt.misc(iconName(room.kind())), x + 10, ty - 2, 2);
         g.text(
                 x + 50,
@@ -136,7 +170,10 @@ final class RouteScreen {
                 (index + 1) + " · " + room.typeName().toUpperCase() + " · " + room.sectorName(),
                 Gui.DIM);
         g.big(x + 50, ty + 14, room.title().toUpperCase(), Gui.TEXT, 2);
-        int dy = ty + 44;
+    }
+
+    private static void drawRoomDetails(
+            Gui g, GameRun run, RoomPlan room, Threat threat, int x, int dy, int w) {
         if (threat != Threat.NONE) {
             dy += g.wrap(x + 12, dy, w - 24, threat.description(), Pal.RED_4, 2) + 4;
             boolean ready = threat.prepared(run.player());
@@ -157,7 +194,6 @@ final class RouteScreen {
             g.wrap(x + 12, dy, w - 24, room.condition().description(), Pal.RED_4, 2);
         else if (threat == Threat.NONE)
             g.wrap(x + 12, dy, w - 24, room.description(), Gui.MUTED, 3);
-        g.text(x + 12, y + h - 20, threat(room), Pal.mix(accent, Pal.WHITE, .2));
     }
 
     /**
