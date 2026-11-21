@@ -14,6 +14,12 @@ import java.util.Random;
  * Malt einen Raumstreifen in der festen Folge der Malschritte und besitzt dafür den einzigen
  * Zufallsstrom des Raums.
  *
+ * <p>Je Raumbild entsteht ein Exemplar. Es erzeugt den Malstrom genau einmal aus Routen-Seed, Tiefe
+ * und Zweig und reicht dasselbe Objekt an jeden Malschritt weiter. Die Folge der Schritte ist Teil
+ * des Ergebnisses, weil fast alle aus diesem Strom ziehen: Wand, Rippenlagen, Felder zwischen den
+ * Rippen, Rippen, Decke, Sockel, Möbel, Beschriftung, Boden, Laufstege, linke Tür, rechter Rahmen,
+ * Schmutz, Übernahme der Pixel und Vordergrund. Jeder Schritt wird einzeln aufgerufen.
+ *
  * <p>Muster: Erbauer (als Methodenobjekt je Raumbild), Produkt {@link RoomArt}.
  */
 final class RoomArtBuilder {
@@ -50,9 +56,15 @@ final class RoomArtBuilder {
     /** Verschiebung der Abweichung, damit sie um null schwankt, in Pixeln. */
     private static final int RIB_JITTER_OFFSET_PX = 6;
 
+    /** Raumplan des Bilds. */
     private final RoomPlan plan;
+
+    /** Entstehendes Raumbild. */
     private final RoomArt art;
+
+    /** Gemeinsamer Malkontext aller Maler. */
     private final RoomCanvas canvas;
+
     private final WallPainter walls;
     private final HullPainter hull;
     private final CeilingPainter ceilingPainter;
@@ -60,10 +72,24 @@ final class RoomArtBuilder {
     private final CatwalkPainter catwalks;
     private final RoomDetailPainter details;
     private final RoomDecor decor;
+
+    /**
+     * Malstrom des Raumbilds; einziger Zufallsstrom, an jeden Schritt als dasselbe Objekt gereicht.
+     */
     private final Random random;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
+    /** Pixelfeld des Raumbilds, in das die fertige Leinwand kopiert wird. */
     private final int[] pixels;
 
+    /**
+     * Legt Raumbild, Malstrom, Leinwand, Malkontext und alle Maler an; zieht noch keinen Zufall.
+     *
+     * @param plan Raumplan
+     * @param seed Routen-Seed für Variation
+     */
     RoomArtBuilder(RoomPlan plan, long seed) {
         this.plan = plan;
         width = (int) Math.round(plan.layout().width() * PX);
@@ -85,11 +111,24 @@ final class RoomArtBuilder {
         decor = new RoomDecor(canvas);
     }
 
+    /**
+     * Führt alle Malschritte einmal in fester Folge aus.
+     *
+     * @return fertiges Raumbild samt Lichtern, Animationen, Vordergrund und Fenstern
+     */
     RoomArt build() {
         paint(plan, random);
         return art;
     }
 
+    /**
+     * Ruft die Malschritte in der Folge auf, die das Ergebnis bestimmt; zieht selbst nach der Wand
+     * den Rippenabstand, die Lage der ersten Rippe und je Rippe die Abweichung des nächsten
+     * Abstands.
+     *
+     * @param plan Raumplan
+     * @param r Malstrom des Raumbilds
+     */
     private void paint(RoomPlan plan, Random r) {
         var p = canvas.painter();
         var theme = plan.theme();
