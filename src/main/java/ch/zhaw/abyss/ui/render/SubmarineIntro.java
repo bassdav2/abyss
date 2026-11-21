@@ -175,6 +175,13 @@ final class SubmarineIntro {
         double out = Math.max(0, Math.min(1, (TEXT_GONE_AT_SECONDS - t) * 2));
         drawStoryLines(lines, t, out);
         drawIntroTitle(t, out);
+        drawSkipHint();
+        if (t > BLACKOUT_AT_SECONDS)
+            post.flash(frame, Pal.INK, Math.min(1, (t - BLACKOUT_AT_SECONDS) / BLACKOUT_SECONDS));
+    }
+
+    /** Zeichnet rechts unten den Hinweis, dass eine Taste den Auftakt überspringt. */
+    private void drawSkipHint() {
         String skip = "TASTE · ÜBERSPRINGEN";
         font.drawShadow(
                 frame,
@@ -184,8 +191,6 @@ final class SubmarineIntro {
                 SKIP_COLOR,
                 Pal.OUTLINE,
                 1);
-        if (t > BLACKOUT_AT_SECONDS)
-            post.flash(frame, Pal.INK, Math.min(1, (t - BLACKOUT_AT_SECONDS) / BLACKOUT_SECONDS));
     }
 
     /**
