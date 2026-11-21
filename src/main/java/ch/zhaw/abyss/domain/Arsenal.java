@@ -13,9 +13,8 @@ final class Arsenal {
     private final AbsoluteZero absoluteZero;
     private final TeslaField teslaField;
     private final HarpoonVolley harpoonVolley;
-    private final BladeWaves bladeWaves;
-    private final StrikeZone strikeZone;
     private final MeleeStrike meleeStrike;
+    private final SlamStrike slamStrike;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -26,9 +25,10 @@ final class Arsenal {
         this.absoluteZero = new AbsoluteZero(run);
         this.teslaField = new TeslaField(run);
         this.harpoonVolley = new HarpoonVolley(run, new PlasmaVolley(run));
-        this.bladeWaves = new BladeWaves(run);
-        this.strikeZone = new StrikeZone(run);
+        var strikeZone = new StrikeZone(run);
+        var bladeWaves = new BladeWaves(run);
         this.meleeStrike = new MeleeStrike(run, strikeZone, bladeWaves);
+        this.slamStrike = new SlamStrike(run, strikeZone, bladeWaves);
     }
 
     /**
@@ -112,9 +112,7 @@ final class Arsenal {
         if (swing == null) return;
         p.swingTime += dt * attackSpeed();
         if (swing.style() == Swing.Style.SLAM) {
-            if (p.slamming)
-                p.swingTime = Math.min(p.swingTime, swing.windup() + swing.active() * .5);
-            if (p.slamming && run.phase() == GameRun.Phase.RUNNING) strikeZone.hit(swing, true);
+            slamStrike.update(swing);
         } else if (swing.ranged()) {
             if (!p.swingFired && p.swingTime >= swing.windup()) {
                 p.swingFired = true;
@@ -124,30 +122,9 @@ final class Arsenal {
         if (p.swingTime >= swing.duration() && !p.slamming) p.swing = null;
     }
 
-    /** Beendet einen Bodenstampfer bei der Landung mit Flächenschaden. */
+    /** Leitet weiter an {@link SlamStrike#impact()}. */
     void slamImpact() {
-        var p = run.player;
-        var swing = p.swing;
-        p.slamming = false;
-        if (swing == null) return;
-        p.swingTime = swing.windup() + swing.active();
-        double radius = 170 * p.stats.area();
-        run.emit(new GameEvent(GameEvent.Type.SLAM, p.x, p.y, radius, "player"));
-        if (run.phase() != GameRun.Phase.RUNNING) return;
-        if (p.stacks(Item.BLADE_WAVE) > 0) {
-            bladeWaves.fire(swing, -1);
-            bladeWaves.fire(swing, 1);
-        }
-        for (var e : run.grid().around(p.x, p.y - 60, radius + 120)) {
-            if (e.alive()
-                    && !e.untargetable()
-                    && Math.abs(e.x - p.x) < radius + e.width / 2
-                    && Math.abs(e.y - p.y) < 140)
-                run.combat.hitEnemy(e, swing.damage(), Combat.Source.MELEE, swing.knockback(), p.x);
-        }
-        for (var crate : run.crates)
-            if (crate.intact() && Math.abs(crate.x() - p.x) < 170 && crate.hit(999))
-                run.loot.breakCrate(crate);
+        slamStrike.impact();
     }
 
     private void useAbility() {
