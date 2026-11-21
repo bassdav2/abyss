@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * zurück ins Menü oder in den nächsten Tauchgang.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State.
+ * Musters State; Mitspieler {@link OutcomeBuild} und {@link OutcomeFooter}.
  */
 final class OutcomeScreen {
     /** Oberkante der Tafel mit den Kennzahlen in Oberflächenpixeln: {@value}. */
@@ -87,11 +87,22 @@ final class OutcomeScreen {
     private final Navigator nav;
     private final OutcomeFooter footer;
 
+    /**
+     * Erzeugt den Ergebnisbildschirm mit seiner Fusszeile.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     OutcomeScreen(Navigator nav) {
         this.nav = nav;
         this.footer = new OutcomeFooter(nav);
     }
 
+    /**
+     * Zeichnet das Ergebnis. Tauchgang und Dienst werden einmal am Anfang gelesen; die Tasten
+     * stehen am Ende, weil sie den Bildschirm sofort wechseln.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var service = nav.service();
@@ -113,6 +124,15 @@ final class OutcomeScreen {
         footer.drawFooter(g, service, won);
     }
 
+    /**
+     * Zeichnet die vier grossen Kennzahlen und die Unterzeile.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     * @param service Anwendungsdienst, am Anfang des Bildes gelesen
+     * @param won ob der Tauchgang mit dem Sieg endete
+     */
     private static void drawStats(Gui g, Frame f, GameRun run, GameService service, boolean won) {
         g.panel(
                 MARGIN_UI_PX,
@@ -154,6 +174,13 @@ final class OutcomeScreen {
                 Gui.MUTED);
     }
 
+    /**
+     * Zeichnet den Laufbahnbericht, falls der Tauchgang Rang-XP gebracht hat.
+     *
+     * @param g Oberfläche des Bildes
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     * @param service Anwendungsdienst, am Anfang des Bildes gelesen
+     */
     private static void drawCareer(Gui g, GameRun run, GameService service) {
         var report = service.lastCareer();
         if (report.xp() > 0) {

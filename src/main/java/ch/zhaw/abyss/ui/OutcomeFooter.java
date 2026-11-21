@@ -58,10 +58,22 @@ final class OutcomeFooter {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Fusszeile des Ergebnisbildschirms.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     OutcomeFooter(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet die Fusszeile mit vier Tasten; jede wechselt den Bildschirm sofort.
+     *
+     * @param g Oberfläche des Bildes
+     * @param service Anwendungsdienst, am Anfang des Bildes gelesen
+     * @param won ob der Tauchgang mit dem Sieg endete
+     */
     void drawFooter(Gui g, GameService service, boolean won) {
         var fb = g.frame();
         fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, H - FOOT + FOOT_RAISE_UI_PX, FOOT_BAR);
@@ -89,6 +101,11 @@ final class OutcomeFooter {
         g.prefer("primary");
     }
 
+    /**
+     * Zeichnet die Tasten zum Hauptmenü, zu Talenten und zu Freischaltungen.
+     *
+     * @param g Oberfläche des Bildes
+     */
     private void drawMenuButtons(Gui g) {
         if (g.button(
                 "menu",

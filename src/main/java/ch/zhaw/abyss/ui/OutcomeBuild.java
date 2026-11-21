@@ -60,6 +60,13 @@ final class OutcomeBuild {
 
     private OutcomeBuild() {}
 
+    /**
+     * Zeichnet die Symbole der Upgrades und die Waffe.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     */
     static void drawBuild(Gui g, Frame f, GameRun run) {
         g.text(MARGIN_UI_PX, BUILD_LABEL_Y_UI_PX, "BUILD", Pal.TEAL_5);
         int i = 0;
