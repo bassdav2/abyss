@@ -72,6 +72,8 @@ final class ComboAttack {
     }
 
     /**
+     * Ob die Figur jetzt einen neuen Schlag beginnen darf.
+     *
      * @return {@code true}, wenn weder Ausweichen noch Stampfer laufen und der laufende Schlag
      *     fehlt oder sein Abbruchfenster erreicht hat
      */
@@ -81,6 +83,12 @@ final class ComboAttack {
         return p.swing == null || p.swingTime >= p.swing.cancelTime();
     }
 
+    /**
+     * Angriffstempo der Figur aus Werten, Überlastung und Blutrausch, in dieser Reihenfolge
+     * multipliziert.
+     *
+     * @return Faktor auf die Schlagzeit, 1 ist Grundtempo
+     */
     private double attackSpeed() {
         var p = run.player;
         return p.stats.attackSpeed()
