@@ -108,34 +108,14 @@ final class Notation {
         return notes;
     }
 
-    /** Engste Lage um {@code center}, möglichst nah an der vorherigen Lage. */
+    /** Leitet weiter an {@link VoiceLeading#voicing(Chord, double, int[])}. */
     static int[] voicing(Chord chord, double center, int[] previous) {
-        int[] pcs = chord.pitchClasses();
-        int[] best = null;
-        double bestScore = Double.MAX_VALUE;
-        for (int start = (int) center - 9; start <= (int) center + 3; start++) {
-            if (!chord.contains(Math.floorMod(start, 12))) continue;
-            int[] candidate = new int[pcs.length];
-            int count = 0;
-            for (int p = start; count < pcs.length && p < start + 12; p++)
-                if (chord.contains(Math.floorMod(p, 12))) candidate[count++] = p;
-            double mean = Arrays.stream(candidate).average().orElse(center);
-            double score = .5 * Math.abs(mean - center);
-            if (previous != null && previous.length == candidate.length)
-                for (int i = 0; i < candidate.length; i++)
-                    score += Math.abs(candidate[i] - previous[i]);
-            if (score < bestScore) {
-                bestScore = score;
-                best = candidate;
-            }
-        }
-        return best;
+        return VoiceLeading.voicing(chord, center, previous);
     }
 
-    /** Tiefster Ton ab {@code base} mit dem Grund- oder Basston des Akkords. */
+    /** Leitet weiter an {@link VoiceLeading#bassNote(Chord, int)}. */
     static int bassNote(Chord chord, int base) {
-        int pc = chord.bass() >= 0 ? chord.bass() : chord.root();
-        return base + Math.floorMod(pc - base, 12);
+        return VoiceLeading.bassNote(chord, base);
     }
 
     /** Liegende Akkordflächen, ein Akkord pro Harmonieabschnitt. */
