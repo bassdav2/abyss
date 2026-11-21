@@ -2,7 +2,7 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Ewiger Regenbogen der Prismenkaiserin: drei bis vier Spiralarme aus Prismageschossen drehen sich
- * um sie.
+ * um sie. Die Kaiserin steuert während des Angriffs nicht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EmpressBrain}.
  *
@@ -54,11 +54,13 @@ final class EmpressRainbow implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.1;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden; länger ab der mittleren Phase. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return enemy.phase >= BossBrain.MIDDLE_PHASE
@@ -66,7 +68,12 @@ final class EmpressRainbow implements BossAttack {
                 : OPENING_STRIKE_SECONDS;
     }
 
-    /** Ewiger Regenbogen: drei bis vier Spiralarme aus Prismageschossen. */
+    /**
+     * Feuert jedes Mal, wenn die Uhr des Angriffs eine Salvengrenze überschreitet, aus jedem
+     * Spiralarm ein Geschoss; in der letzten Phase hat die Spirale einen Arm mehr. Der Winkel der
+     * Arme folgt der Uhr und der Drehrichtung in {@code aux}, die {@link
+     * EmpressBrain#selectPattern} gesetzt hat. Verbraucht je Geschoss eine Kennung.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -91,6 +98,7 @@ final class EmpressRainbow implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
