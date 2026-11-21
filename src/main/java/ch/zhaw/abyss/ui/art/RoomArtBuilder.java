@@ -54,6 +54,7 @@ final class RoomArtBuilder {
     private final RoomArt art;
     private final RoomCanvas canvas;
     private final HullPainter hull;
+    private final CeilingPainter ceilingPainter;
     private final DeckPainter deck;
     private final RoomDetailPainter details;
     private final RoomDecor decor;
@@ -74,6 +75,7 @@ final class RoomArtBuilder {
         pixels = art.pixels();
         canvas = new RoomCanvas(new Painter(width, HEIGHT), random, scheme, art);
         hull = new HullPainter(canvas);
+        ceilingPainter = new CeilingPainter(canvas);
         deck = new DeckPainter(canvas);
         details = new RoomDetailPainter(canvas);
         decor = new RoomDecor(canvas);
@@ -102,7 +104,7 @@ final class RoomArtBuilder {
             ribs.add(x);
         hull.windowsBetween(p, r, ribs, bigWindows, theme);
         for (int x : ribs) hull.rib(p, x, r);
-        hull.ceiling(p, r);
+        ceilingPainter.ceiling(p, r);
         hull.wainscot(p, r);
         decor.props(p, r, plan);
         details.signage(p, r, plan);
