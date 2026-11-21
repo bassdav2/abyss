@@ -7,11 +7,18 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}.
  */
 final class SynthTrackVoices implements TrackVoices {
+    /** Abstand der Rauschsaat zwischen zwei Stimmen einer Spur (Primzahl); Wert nie ändern. */
+    private static final long VOICE_SEED_STEP = 7919L;
+
+    /** Spielraum in Schlägen, damit ein Ton genau am Ende des vorigen noch gebunden wird. */
+    private static final double END_BEAT_MARGIN = 1e-6;
+
     private final SynthVoice[] voices;
 
     SynthTrackVoices(Patch patch, long seed) {
         voices = new SynthVoice[Math.max(1, patch.polyphony)];
-        for (int i = 0; i < voices.length; i++) voices[i] = new SynthVoice(patch, seed + i * 7919L);
+        for (int i = 0; i < voices.length; i++)
+            voices[i] = new SynthVoice(patch, seed + i * VOICE_SEED_STEP);
     }
 
     @Override
@@ -24,11 +31,11 @@ final class SynthTrackVoices implements TrackVoices {
             legato =
                     patch.glide > 0
                             && voice.held
-                            && voice.endBeat >= player.clock() - 1e-6
+                            && voice.endBeat >= player.clock() - END_BEAT_MARGIN
                             && voice.active();
         } else voice = free();
         voice.start(note.pitch(), note.velocity(), legato);
-        voice.endBeat = player.clock() + note.length() - 1e-6;
+        voice.endBeat = player.clock() + note.length() - END_BEAT_MARGIN;
         voice.order = track.counter++;
     }
 

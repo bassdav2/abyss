@@ -7,18 +7,26 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}.
  */
 final class DrumTrackVoices implements TrackVoices {
+    /** Stimmen je Schlagzeugspur, reihum angeschlagen. */
+    private static final int DRUM_VOICE_COUNT = 4;
+
+    /** Abstand der Rauschsaat zwischen zwei Stimmen einer Spur (Primzahl); Wert nie ändern. */
+    private static final long VOICE_SEED_STEP = 104729L;
+
     private final DrumVoice[] drums;
 
     DrumTrackVoices(DrumVoice.Kind kind, double tune, long seed) {
-        drums = new DrumVoice[4];
+        drums = new DrumVoice[DRUM_VOICE_COUNT];
         for (int i = 0; i < drums.length; i++)
-            drums[i] = new DrumVoice(kind, tune, seed + i * 104729L);
+            drums[i] = new DrumVoice(kind, tune, seed + i * VOICE_SEED_STEP);
     }
 
     @Override
     public void play(Track track, Note note, SongPlayer player) {
         var drum = drums[(int) (track.counter++ % drums.length)];
-        drum.trigger(note.velocity(), note.length() * 60 / (player.song.bpm * player.tempo));
+        drum.trigger(
+                note.velocity(),
+                note.length() * SongPlayer.SECONDS_PER_MINUTE / (player.song.bpm * player.tempo));
         if (track.part.sidechain)
             player.pump(note.velocity() * Math.max(track.level, track.target));
     }
