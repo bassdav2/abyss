@@ -10,7 +10,7 @@ package ch.zhaw.abyss.domain;
  */
 final class CaptainRhythm implements BossAttack {
     /** Rhythmus des Taktfeuers: t = tief (springen), h = hoch (unten bleiben). */
-    private static final String[] RHYTHMS = {"thththt", "tthththt", "thhttththt"};
+    private static final String[] BEATS_BY_PHASE = {"thththt", "tthththt", "thhttththt"};
 
     @Override
     public double windupSeconds(Enemy enemy) {
@@ -19,7 +19,7 @@ final class CaptainRhythm implements BossAttack {
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .9 + RHYTHMS[Math.min(enemy.phase, 2)].length() * rhythmSpacing(enemy);
+        return .9 + BEATS_BY_PHASE[Math.min(enemy.phase, 2)].length() * beatSpacing(enemy);
     }
 
     @Override
@@ -35,8 +35,8 @@ final class CaptainRhythm implements BossAttack {
     /** Taktfeuer: Lanzen von wechselnden Wänden im Takt, tief zum Springen, hoch zum Bleiben. */
     static void fire(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        String beats = RHYTHMS[Math.min(enemy.phase, RHYTHMS.length - 1)];
-        double spacing = rhythmSpacing(enemy);
+        String beats = BEATS_BY_PHASE[Math.min(enemy.phase, BEATS_BY_PHASE.length - 1)];
+        double spacing = beatSpacing(enemy);
         for (int i = 0; i < beats.length(); i++) {
             boolean left = i % 2 == 0;
             double y = beats.charAt(i) == 't' ? CaptainBrain.LOW : CaptainBrain.HIGH;
@@ -52,7 +52,7 @@ final class CaptainRhythm implements BossAttack {
         }
     }
 
-    private static double rhythmSpacing(Enemy enemy) {
+    private static double beatSpacing(Enemy enemy) {
         return .62 - .06 * enemy.phase;
     }
 }
