@@ -12,6 +12,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
  * Zeichnet die Warnlinien der Lichtlanzen und die Lichtstrahlen; kennt die Farbe je Lanzenart.
+ * Zieht keinen Zufall. Der Renderer zeichnet die Lanzen vor, die Strahlen nach den Figuren.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -118,11 +119,21 @@ final class BeamPainter {
     private final Frame frame;
     private final Frame emissive;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     BeamPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
     }
 
+    /**
+     * Farbe einer Lichtlanze; auch Lanzengeschosse und ihr Licht im Renderer benutzen sie.
+     *
+     * @param style Art der Lanze oder {@code null} für die schillernde Grundform
+     * @param hue Farbton im Regenbogen für die schillernden Arten, 0 bis 1 je Umlauf
+     * @return Farbe ARGB
+     */
     static int lanceColor(Lance.Style style, double hue) {
         if (style == null) return Pal.prism(hue);
         return switch (style) {
@@ -133,7 +144,13 @@ final class BeamPainter {
         };
     }
 
-    /** Warnlinien der Lichtlanzen: werden dichter und heller, kurz vor dem Schuss blinken sie. */
+    /**
+     * Warnlinien der Lichtlanzen: werden dichter und heller, kurz vor dem Schuss blinken sie. Jede
+     * Lanze bekommt ein Mündungslicht am Bildrand.
+     *
+     * @param run Tauchgang mit den Lanzen und der Raumbreite in Welteinheiten
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawLances(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         double width = run.layout().width();
@@ -171,6 +188,14 @@ final class BeamPainter {
         }
     }
 
+    /**
+     * Mündungslicht einer Lanze, an den Bildrand geklemmt; wächst mit dem Aufbau.
+     *
+     * @param mx Lage im Bild in Pixeln vor dem Klemmen
+     * @param my Lage im Bild in Pixeln vor dem Klemmen
+     * @param color Farbe der Lanze ARGB
+     * @param progress Aufbau der Lanze 0 bis 1
+     */
     private void drawMuzzle(int mx, int my, int color, double progress) {
         emissive.glow(
                 Math.max(
@@ -184,7 +209,12 @@ final class BeamPainter {
                 LANCE_MUZZLE_BASE_INTENSITY + LANCE_MUZZLE_INTENSITY_PER_PROGRESS * progress);
     }
 
-    /** Lichtstrahlen: dünne Vorwarnlinien, im Einsatz ein gleissender Strahl mit Farbsaum. */
+    /**
+     * Lichtstrahlen: dünne Vorwarnlinien, im Einsatz ein gleissender Strahl mit Farbsaum.
+     *
+     * @param run Tauchgang mit den Strahlen in Welteinheiten
+     * @param view Kameraversatz und Uhr dieses Bildes
+     */
     void drawBeams(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         for (var beam : run.beams()) {
@@ -219,6 +249,14 @@ final class BeamPainter {
         }
     }
 
+    /**
+     * Ein pulsierender Punkt der Strahl-Vorwarnung.
+     *
+     * @param cx Lage im Bild in Pixeln, wird abgeschnitten
+     * @param cy Lage im Bild in Pixeln, wird abgeschnitten
+     * @param color Strahlfarbe ARGB
+     * @param view Uhr dieses Bildes
+     */
     private void drawWarningDot(double cx, double cy, int color, FrameView view) {
         frame.pixel(
                 (int) cx,
@@ -232,6 +270,16 @@ final class BeamPainter {
                                                         * BEAM_WARNING_PULSE_RADIANS_PER_SECOND)));
     }
 
+    /**
+     * Ein Pixel im Querschnitt eines aktiven Strahls: weisser Kern, aufgehellter Körper, halb
+     * durchsichtiger Rand.
+     *
+     * @param x Lage im Bild in Pixeln
+     * @param y Lage im Bild in Pixeln
+     * @param k Abstand von der Strahlmitte quer zum Strahl in Pixeln, -half bis half
+     * @param half halbe Strahlbreite in Pixeln
+     * @param color Strahlfarbe ARGB
+     */
     private void drawBeamPixel(int x, int y, int k, int half, int color) {
         int c =
                 Math.abs(k) <= half / BEAM_CORE_DIVISOR
