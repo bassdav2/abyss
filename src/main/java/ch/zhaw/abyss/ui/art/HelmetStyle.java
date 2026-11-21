@@ -58,10 +58,22 @@ final class HelmetStyle {
     /** Zeichnung dieser Helmform. */
     private final Shape shape;
 
+    /**
+     * Legt eine Helmform mit ihrer Zeichnung an; nur für die vier Konstanten.
+     *
+     * @param shape Zeichnung der Helmform
+     */
     private HelmetStyle(Shape shape) {
         this.shape = shape;
     }
 
+    /**
+     * Liefert die Helmform zu einem gespeicherten Index; jeder andere Index fällt wie bisher auf
+     * den Rundhelm zurück.
+     *
+     * @param index gespeicherter Helmindex aus dem Aussehen, 0 bis 3
+     * @return geteiltes Exemplar der Helmform
+     */
     static HelmetStyle of(int index) {
         return switch (index) {
             case GLASS_DOME_INDEX -> GLASS_DOME;
@@ -71,12 +83,29 @@ final class HelmetStyle {
         };
     }
 
+    /**
+     * Malt den Helm samt Helmlampe um die Helmmitte.
+     *
+     * @param p Leinwand der Figur
+     * @param cx Helmmitte, Spalte in Pixeln
+     * @param cy Helmmitte, Zeile in Pixeln
+     * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz
+     * @param visor Visierfarbe (ARGB), leuchtet
+     */
     void paint(Painter p, double cx, double cy, int[] trim, int visor) {
         shape.paint(p, cx, cy, trim, visor);
     }
 
+    /**
+     * Malt den klassischen Rundhelm mit Frontbullauge, Nieten und Halsring.
+     *
+     * @param p Leinwand der Figur
+     * @param cx Helmmitte, Spalte in Pixeln
+     * @param cy Helmmitte, Zeile in Pixeln
+     * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz
+     * @param visor Visierfarbe (ARGB), leuchtet
+     */
     private static void roundHelmet(Painter p, double cx, double cy, int[] trim, int visor) {
-        // Klassischer Rundhelm mit Frontbullauge, Nieten und Halsring.
         int visorDark = Pal.mix(visor, Pal.INK, VISOR_DARK_INK_SHARE);
         p.rect((int) cx - 6, (int) cy + 4, 13, 3, trim[0]);
         p.rect((int) cx - 5, (int) cy + 4, 11, 1, trim[1]);
@@ -95,8 +124,16 @@ final class HelmetStyle {
         lamp(p, cx + 2, cy - 8);
     }
 
+    /**
+     * Malt die Glaskuppel: dunkles Glas mit Glanzlicht, darin das leuchtende Gesichtsfeld.
+     *
+     * @param p Leinwand der Figur
+     * @param cx Helmmitte, Spalte in Pixeln
+     * @param cy Helmmitte, Zeile in Pixeln
+     * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz
+     * @param visor Visierfarbe (ARGB), leuchtet
+     */
     private static void glassDome(Painter p, double cx, double cy, int[] trim, int visor) {
-        // Glaskuppel: dunkles Glas mit Glanzlicht, darin das leuchtende Gesichtsfeld.
         int visorDark = Pal.mix(visor, Pal.INK, VISOR_DARK_INK_SHARE);
         p.rect((int) cx - 6, (int) cy + 4, 13, 3, trim[1]);
         p.rect((int) cx - 6, (int) cy + 6, 13, 1, trim[0]);
@@ -111,8 +148,16 @@ final class HelmetStyle {
         lamp(p, cx + 1, cy - 8);
     }
 
+    /**
+     * Malt den Panzerhelm: kantig, mit durchgehendem leuchtendem Sehschlitz.
+     *
+     * @param p Leinwand der Figur
+     * @param cx Helmmitte, Spalte in Pixeln
+     * @param cy Helmmitte, Zeile in Pixeln
+     * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz
+     * @param visor Visierfarbe (ARGB), leuchtet
+     */
     private static void armoredHelmet(Painter p, double cx, double cy, int[] trim, int visor) {
-        // Panzerhelm: kantig mit durchgehendem Sehschlitz.
         double[] xs = {cx - 7, cx + 5, cx + 8, cx + 8, cx - 7};
         double[] ys = {cy - 6, cy - 7, cy - 3, cy + 6, cy + 6};
         p.poly(xs, ys, trim[1]);
@@ -131,8 +176,17 @@ final class HelmetStyle {
         lamp(p, cx - 2, cy - 8);
     }
 
+    /**
+     * Malt den Laternenhelm: kleiner Rundhelm mit Köderlampe an einer Antenne; er trägt keine
+     * Helmlampe.
+     *
+     * @param p Leinwand der Figur
+     * @param cx Helmmitte, Spalte in Pixeln
+     * @param cy Helmmitte, Zeile in Pixeln
+     * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz
+     * @param visor Visierfarbe (ARGB), leuchtet
+     */
     private static void lanternHelmet(Painter p, double cx, double cy, int[] trim, int visor) {
-        // Laternenhelm: kleiner Rundhelm mit Köderlampe an einer Antenne.
         int visorDark = Pal.mix(visor, Pal.INK, VISOR_DARK_INK_SHARE);
         p.rect((int) cx - 5, (int) cy + 4, 11, 2, trim[0]);
         p.sphere(cx, cy, 6.5, 6.5, trim);
@@ -148,6 +202,13 @@ final class HelmetStyle {
         p.light((int) cx + 7, (int) cy - 9, Pal.RUST_6);
     }
 
+    /**
+     * Malt die Helmlampe mit leuchtendem Strahler.
+     *
+     * @param p Leinwand der Figur
+     * @param x Lampe, Spalte in Pixeln (wird gerundet)
+     * @param y Lampe, Zeile in Pixeln (wird gerundet)
+     */
     private static void lamp(Painter p, double x, double y) {
         int lx = (int) Math.round(x), ly = (int) Math.round(y);
         p.rect(lx - 1, ly, 3, 2, Pal.STEEL_3);
@@ -156,8 +217,18 @@ final class HelmetStyle {
         p.light(lx + 2, ly + 1, Pal.RUST_7);
     }
 
+    /** Zeichnung einer Helmform. */
     @FunctionalInterface
     private interface Shape {
+        /**
+         * Malt die Helmform um die Helmmitte.
+         *
+         * @param p Leinwand der Figur
+         * @param cx Helmmitte, Spalte in Pixeln
+         * @param cy Helmmitte, Zeile in Pixeln
+         * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz
+         * @param visor Visierfarbe (ARGB), leuchtet
+         */
         void paint(Painter p, double cx, double cy, int[] trim, int visor);
     }
 }
