@@ -1,7 +1,11 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Beurteilt, ob der Build einer Figur auf die Bedrohung eines Raums vorbereitet ist.
+ * Beurteilt, ob der Build einer Figur auf die Bedrohung eines Raums vorbereitet ist: je Bedrohung
+ * eine benannte Regel mit eigenen Schwellen.
+ *
+ * <p>Nicht zuständig für die Anzeigetexte der Bedrohung ({@link Threat}) und für ihre Wirkung im
+ * Raum. Zustandslos: Die Regeln lesen Figur und Kennwerte nur.
  *
  * <p>Muster: Pure Fabrication (aus {@link Threat} gelöst), Mitspieler {@link Player}.
  */
@@ -54,7 +58,8 @@ final class BuildReadiness {
 
     /**
      * Prüft, ob ein Build auf die Bedrohung vorbereitet ist. Die Schwellen sind bewusst so gewählt,
-     * dass ein breiter Allround-Build sie selten erfüllt.
+     * dass ein breiter Allround-Build sie selten erfüllt. Die Kennwerte der Figur werden einmal
+     * gelesen und an die Regeln gereicht, die sie brauchen.
      *
      * @param threat Bedrohung des Raums
      * @param player Figur mit aktuellem Build
@@ -74,6 +79,10 @@ final class BuildReadiness {
         };
     }
 
+    /**
+     * Panzerschwarm: vorbereitet ist, wer oft kritisch trifft, oft entzündet oder genug Stufen der
+     * Kettenreaktion oder der Teslaspule hat; diese Treffer wirken trotz Panzer voll.
+     */
     private static boolean armored(Player player, StatSheet stats) {
         return stats.critChance() >= ARMORED_CRIT_CHANCE
                 || stats.burnChance() >= ARMORED_BURN_CHANCE
@@ -81,6 +90,11 @@ final class BuildReadiness {
                 || player.stacks(Item.ARC_COIL) >= ARMORED_ARC_COIL_COUNT;
     }
 
+    /**
+     * Flutwelle: vorbereitet ist, wer genug Stufen der Flächen-Upgrades Kreiselmesser, Teslafeld,
+     * Kettenreaktion, Druckwellenkern, Klingenwelle und Druckkammer hat; jede Evolution zählt
+     * mehrfach.
+     */
     private static boolean flood(Player player) {
         return player.stacks(Item.ORBITAL)
                         + player.stacks(Item.TESLA_FIELD)
@@ -92,11 +106,19 @@ final class BuildReadiness {
                 >= FLOOD_AREA_COUNT;
     }
 
+    /**
+     * Kolosse: vorbereitet ist, wer je Treffer genug Schaden erwarten kann, gerechnet als
+     * Schadensfaktor mal dem Mittel aus normalen und kritischen Treffern.
+     */
     private static boolean colossus(StatSheet stats) {
         return stats.damage() * (1 + stats.critChance() * (stats.critDamage() - 1))
                 >= COLOSSUS_EXPECTED_DAMAGE_FACTOR;
     }
 
+    /**
+     * Luftschlag: vorbereitet ist, wer Harpunenwerfer oder Plasmawerfer führt oder genug Stufen der
+     * Upgrades Mehrfachlader, Zielsucher, Teslafeld, Kreiselmesser und Druckluftdüse hat.
+     */
     private static boolean sky(Player player) {
         return player.weapon() == Weapon.HARPOON
                 || player.weapon() == Weapon.PLASMA
@@ -108,10 +130,16 @@ final class BuildReadiness {
                         >= SKY_REACH_COUNT;
     }
 
+    /** Brutnester: vorbereitet ist, wer hohen Schaden oder eine weit ausgebaute Waffe hat. */
     private static boolean nests(Player player, StatSheet stats) {
         return stats.damage() >= NESTS_DAMAGE_FACTOR || player.weaponLevel() >= NESTS_WEAPON_LEVEL;
     }
 
+    /**
+     * Sperrfeuer: vorbereitet ist, wer genug Stufen der Upgrades Schildzelle, Barrierenfeld,
+     * Verbundpanzerung, Strömungsantrieb und Kühlkreislauf hat oder die Fähigkeit Schildimpuls oder
+     * Druckschild trägt.
+     */
     private static boolean barrage(Player player) {
         return player.stacks(Item.SHIELD_CELL)
                                 + player.stacks(Item.BARRIER)
@@ -123,10 +151,17 @@ final class BuildReadiness {
                 || player.module() == ActiveModule.AEGIS;
     }
 
+    /** Regeneration: vorbereitet ist, wer oft entzündet oder oft Kälte auslöst. */
     private static boolean regen(StatSheet stats) {
         return stats.burnChance() >= REGEN_BURN_CHANCE || stats.chillChance() >= REGEN_CHILL_CHANCE;
     }
 
+    /**
+     * Zählt die Evolutionen im Build.
+     *
+     * @param player Figur mit aktuellem Build
+     * @return Zahl der Evolutionen mit mindestens einer Stufe
+     */
     private static int evolved(Player player) {
         int count = 0;
         for (var item : Item.values()) if (item.evolution() && player.stacks(item) > 0) count++;
