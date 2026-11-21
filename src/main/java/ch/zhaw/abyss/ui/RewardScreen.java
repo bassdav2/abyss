@@ -2,6 +2,10 @@ package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_TOP_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_WIDTH_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
 
@@ -21,6 +25,30 @@ import java.util.List;
  * Musters State; Mitspieler {@link OfferCards}.
  */
 final class RewardScreen {
+    /** Höchstzahl der Angebote, die als grosse Karten nebeneinander stehen: {@value}. */
+    private static final int MAX_LARGE_CARDS = 4;
+
+    /** Kompakte Karten je Reihe: {@value}. */
+    private static final int GRID_COLUMNS = 4;
+
+    /** Breite einer kompakten Karte in Oberflächenpixeln: {@value}. */
+    private static final int COMPACT_WIDTH_UI_PX = 222;
+
+    /** Höhe einer kompakten Karte in Oberflächenpixeln: {@value}. */
+    private static final int COMPACT_HEIGHT_UI_PX = 168;
+
+    /** Waagrechter Abstand zweier kompakter Karten in Oberflächenpixeln: {@value}. */
+    private static final int COMPACT_GAP_UI_PX = 12;
+
+    /** Oberkante der ersten Reihe kompakter Karten in Oberflächenpixeln: {@value}. */
+    private static final int GRID_Y_UI_PX = 72;
+
+    /** Senkrechter Abstand zweier Reihen kompakter Karten in Oberflächenpixeln: {@value}. */
+    private static final int GRID_ROW_GAP_UI_PX = 14;
+
+    /** Oberkante der grossen Karten in Oberflächenpixeln: {@value}. */
+    private static final int CARDS_Y_UI_PX = 76;
+
     private final Navigator nav;
     private final OfferCards cards;
 
@@ -65,8 +93,11 @@ final class RewardScreen {
     }
 
     private void drawOffers(Gui g, List<Offer> offers, boolean shop) {
-        if (shop || offers.size() > 4) {
-            int columns = 4, w = 222, h = 168, gap = 12;
+        if (shop || offers.size() > MAX_LARGE_CARDS) {
+            int columns = GRID_COLUMNS,
+                    w = COMPACT_WIDTH_UI_PX,
+                    h = COMPACT_HEIGHT_UI_PX,
+                    gap = COMPACT_GAP_UI_PX;
             int left = CX - (columns * w + (columns - 1) * gap) / 2;
             for (int i = 0; i < offers.size(); i++)
                 cards.compactCard(
@@ -74,10 +105,10 @@ final class RewardScreen {
                         offers.get(i),
                         i,
                         left + (i % columns) * (w + gap),
-                        72 + (i / columns) * (h + 14),
+                        GRID_Y_UI_PX + (i / columns) * (h + GRID_ROW_GAP_UI_PX),
                         w,
                         h);
-        } else cards.cards(g, offers, 76);
+        } else cards.cards(g, offers, CARDS_Y_UI_PX);
     }
 
     private void drawFooter(Gui g, Player p, List<Offer> offers, boolean shop) {
@@ -89,8 +120,15 @@ final class RewardScreen {
                 p.health(),
                 p.maxHealth());
         String leave = offers.isEmpty() || shop ? "FERTIG  →" : "SPÄTER";
-        if (g.button("leave", W - 16 - 160, FOOT + 10, 160, 30, leave, Tone.STEEL, true))
-            nav.play();
+        if (g.button(
+                "leave",
+                W - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
+                FOOT + FOOT_BUTTON_TOP_UI_PX,
+                FOOT_BUTTON_WIDTH_UI_PX,
+                FOOT_BUTTON_HEIGHT_UI_PX,
+                leave,
+                Tone.STEEL,
+                true)) nav.play();
     }
 
     /**
