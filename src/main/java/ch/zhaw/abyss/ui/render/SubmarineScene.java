@@ -141,7 +141,7 @@ public final class SubmarineScene {
                         MAP_HULL_HEIGHT_PX),
                 time,
                 current,
-                bossDepths ? 1 : 0,
+                bossDepths ? SubmarineHull.MARKS_SHOWN : SubmarineHull.MARKS_HIDDEN,
                 false);
         lights.apply(frame, emissive, 0);
         post.bloom(frame, emissive, MAP_BLOOM_STRENGTH);
