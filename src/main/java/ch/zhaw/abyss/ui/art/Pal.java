@@ -5,6 +5,51 @@ package ch.zhaw.abyss.ui.art;
  * und Effekte zusammenpassen.
  */
 public final class Pal {
+    /** Zahl der Farbtonsektoren der HSV-Umrechnung. */
+    private static final int HUE_SECTOR_COUNT = 6;
+
+    /** Höchstwert eines Farbkanals. */
+    private static final int CHANNEL_MAX = 255;
+
+    /** Maske eines Farbkanals nach dem Schieben. */
+    private static final int CHANNEL_MASK = 255;
+
+    /** Schiebeweite des Rotkanals in Bit. */
+    private static final int RED_SHIFT = 16;
+
+    /** Schiebeweite des Grünkanals in Bit. */
+    private static final int GREEN_SHIFT = 8;
+
+    /** Alphakanal einer voll deckenden Farbe, zugleich Maske des Alphakanals. */
+    private static final int OPAQUE = 0xFF000000;
+
+    /** Vorgabesättigung der schillernden Farbe, Anteil 0 bis 1. */
+    private static final double DEFAULT_PRISM_SATURATION = .62;
+
+    /** Helligkeitsfaktor der dunklen Rampenstufe. */
+    private static final double DARK_SHADE_FACTOR = .55;
+
+    /** Nachtblau, in das die dunkle Rampenstufe getönt wird. */
+    private static final int NIGHT_TINT = 0xFF101428;
+
+    /** Anteil der Nachtblau-Tönung in der dunklen Rampenstufe. */
+    private static final double DARK_TINT_SHARE = .25;
+
+    /** Helligkeitsfaktor der hellen Rampenstufe. */
+    private static final double LIGHT_SHADE_FACTOR = 1.25;
+
+    /** Warmweiss, in das die helle Rampenstufe getönt wird. */
+    private static final int WARM_TINT = 0xFFFFF0D0;
+
+    /** Anteil der Warmweiss-Tönung in der hellen Rampenstufe. */
+    private static final double LIGHT_TINT_SHARE = .15;
+
+    /** Helligkeitsfaktor der Glanzstufe. */
+    private static final double GLOSS_SHADE_FACTOR = 1.5;
+
+    /** Anteil der Weiss-Tönung in der Glanzstufe. */
+    private static final double GLOSS_TINT_SHARE = .35;
+
     private Pal() {}
 
     // Konturen und Tinte
@@ -73,6 +118,24 @@ public final class Pal {
     public static final int PAPER = 0xFFD9D4C3;
     public static final int WHITE = 0xFFFFFFFF;
 
+    /** Farbwert «transparent»: Alpha 0, löscht beim Malen ein Pixel. */
+    public static final int TRANSPARENT = 0;
+
+    /** Heller Flammenkern, etwa in Laternen und Kerzen. */
+    public static final int FLAME_LIGHT = 0xFFFFD27A;
+
+    /** Tiefe Flammenfarbe, wechselt mit {@link #FLAME_LIGHT} beim Flackern. */
+    public static final int FLAME_DEEP = 0xFFFFB050;
+
+    /** Bläulicher Schweissfunke. */
+    public static final int WELD_SPARK = 0xFFBFE8FF;
+
+    /** Helles Mündungs- und Brennerfeuer. */
+    public static final int MUZZLE_FLASH = 0xFFFFE9A8;
+
+    /** Kryoblau für Eis und Kühlung. */
+    public static final int CRYO_BLUE = 0xFF4A8ACF;
+
     /** Schillerndes Rosa der Entfesselungen. */
     public static final int MYTHIC = 0xFFFF8AE6;
 
@@ -84,7 +147,7 @@ public final class Pal {
      * @return helle, gesättigte Farbe
      */
     public static int prism(double hue, double saturation) {
-        double h = (hue % 1 + 1) % 1 * 6;
+        double h = (hue % 1 + 1) % 1 * HUE_SECTOR_COUNT;
         int sector = (int) h;
         double f = h - sector;
         double v = 1, p = 1 - saturation, q = 1 - saturation * f, t = 1 - saturation * (1 - f);
@@ -125,10 +188,10 @@ public final class Pal {
     }
 
     private static int pack(double r, double g, double b) {
-        return 0xFF000000
-                | (int) Math.round(r * 255) << 16
-                | (int) Math.round(g * 255) << 8
-                | (int) Math.round(b * 255);
+        return OPAQUE
+                | (int) Math.round(r * CHANNEL_MAX) << RED_SHIFT
+                | (int) Math.round(g * CHANNEL_MAX) << GREEN_SHIFT
+                | (int) Math.round(b * CHANNEL_MAX);
     }
 
     /**
@@ -136,7 +199,7 @@ public final class Pal {
      * @return schillernde Farbe mittlerer Sättigung
      */
     public static int prism(double hue) {
-        return prism(hue, .62);
+        return prism(hue, DEFAULT_PRISM_SATURATION);
     }
 
     /**
@@ -147,11 +210,11 @@ public final class Pal {
      * @return neue Farbe mit gleichem Alpha
      */
     public static int shade(int argb, double factor) {
-        int a = argb & 0xFF000000;
-        int r = (int) Math.min(255, ((argb >> 16) & 255) * factor);
-        int g = (int) Math.min(255, ((argb >> 8) & 255) * factor);
-        int b = (int) Math.min(255, (argb & 255) * factor);
-        return a | r << 16 | g << 8 | b;
+        int a = argb & OPAQUE;
+        int r = (int) Math.min(CHANNEL_MAX, ((argb >> RED_SHIFT) & CHANNEL_MASK) * factor);
+        int g = (int) Math.min(CHANNEL_MAX, ((argb >> GREEN_SHIFT) & CHANNEL_MASK) * factor);
+        int b = (int) Math.min(CHANNEL_MAX, (argb & CHANNEL_MASK) * factor);
+        return a | r << RED_SHIFT | g << GREEN_SHIFT | b;
     }
 
     /**
@@ -163,10 +226,18 @@ public final class Pal {
      * @return Mischfarbe mit Alpha von {@code a}
      */
     public static int mix(int a, int b, double t) {
-        int r = (int) Math.round(((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
-        int g = (int) Math.round(((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
-        int bl = (int) Math.round((a & 255) * (1 - t) + (b & 255) * t);
-        return (a & 0xFF000000) | r << 16 | g << 8 | bl;
+        int r =
+                (int)
+                        Math.round(
+                                ((a >> RED_SHIFT) & CHANNEL_MASK) * (1 - t)
+                                        + ((b >> RED_SHIFT) & CHANNEL_MASK) * t);
+        int g =
+                (int)
+                        Math.round(
+                                ((a >> GREEN_SHIFT) & CHANNEL_MASK) * (1 - t)
+                                        + ((b >> GREEN_SHIFT) & CHANNEL_MASK) * t);
+        int bl = (int) Math.round((a & CHANNEL_MASK) * (1 - t) + (b & CHANNEL_MASK) * t);
+        return (a & OPAQUE) | r << RED_SHIFT | g << GREEN_SHIFT | bl;
     }
 
     /**
@@ -177,10 +248,10 @@ public final class Pal {
      */
     public static int[] ramp(int base) {
         return new int[] {
-            mix(shade(base, .55), 0xFF101428, .25),
+            mix(shade(base, DARK_SHADE_FACTOR), NIGHT_TINT, DARK_TINT_SHARE),
             base,
-            mix(shade(base, 1.25), 0xFFFFF0D0, .15),
-            mix(shade(base, 1.5), 0xFFFFFFFF, .35)
+            mix(shade(base, LIGHT_SHADE_FACTOR), WARM_TINT, LIGHT_TINT_SHARE),
+            mix(shade(base, GLOSS_SHADE_FACTOR), WHITE, GLOSS_TINT_SHARE)
         };
     }
 }
