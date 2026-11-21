@@ -8,16 +8,12 @@ package ch.zhaw.abyss.infrastructure.music;
 final class SynthVoice {
     private final Patch p;
     private final boolean stereo, formant;
-    private final double[] phase = new double[Patch.MAX_UNISON];
-    private final double[] ratio = new double[Patch.MAX_UNISON];
-    private final double[] gainL = new double[Patch.MAX_UNISON];
-    private final double[] gainR = new double[Patch.MAX_UNISON];
-    private final double ratio2, driveGain, driveMakeup;
+    private final OscillatorBank oscillators;
+    private final double driveGain, driveMakeup;
     private final Envelope amp = new Envelope(), filterEnv = new Envelope();
     private final Svf left = new Svf(), right = new Svf(), left2 = new Svf(), right2 = new Svf();
-    private double phase2, phaseSub, phaseFm, lfoPhase, vibratoPhase;
+    private double lfoPhase, vibratoPhase;
     private double pitch, target, velocity, age;
-    private final Noise noise;
 
     /** Absoluter Schlag, an dem der Sequenzer die Stimme loslässt. */
     double endBeat;
@@ -29,25 +25,12 @@ final class SynthVoice {
 
     SynthVoice(Patch patch, long seed) {
         p = patch;
-        noise = new Noise(seed);
         stereo = patch.unison > 1;
         formant = patch.formant1 > 0;
         amp.set(patch.attack, patch.decay, patch.sustain, patch.release);
         filterEnv.set(
                 patch.filterAttack, patch.filterDecay, patch.filterSustain, patch.filterRelease);
-        int n = patch.unison;
-        double norm = Math.sqrt(2) / Math.sqrt(n);
-        for (int i = 0; i < n; i++) {
-            double position = n == 1 ? 0 : i / (n - 1.0) - .5;
-            ratio[i] = Math.pow(2, position * patch.spread / 12);
-            double pan =
-                    n == 1 ? 0 : (i % 2 == 0 ? -1 : 1) * patch.width * (.35 + Math.abs(position));
-            pan = Math.max(-1, Math.min(1, pan));
-            gainL[i] = Math.cos((pan + 1) * Math.PI / 4) * norm;
-            gainR[i] = Math.sin((pan + 1) * Math.PI / 4) * norm;
-            phase[i] = (noise.next() + 1) / 2;
-        }
-        ratio2 = Math.pow(2, patch.detune2 / 12);
+        oscillators = new OscillatorBank(patch, seed);
         driveGain = 1 + patch.drive * 5;
         driveMakeup = patch.drive > 0 ? 1 / Dsp.soft(driveGain * .5) * .5 : 1;
     }
@@ -77,7 +60,7 @@ final class SynthVoice {
         }
         pitch = midi;
         age = 0;
-        phaseFm = 0;
+        oscillators.restartModulator();
         vibratoPhase = 0;
         amp.gate(true);
         filterEnv.gate(true);
@@ -135,42 +118,12 @@ final class SynthVoice {
         double pw = Math.max(.05, Math.min(.95, p.pulseWidth + p.pwm * lfo * .4));
         age += seconds;
         double level = velocity * p.gain;
-        int voices = p.unison;
         for (int s = 0; s < n; s++) {
             double env = amp.next();
             filterEnv.next();
-            double modulation = 0;
-            if (fm > 0) {
-                phaseFm += inc * p.fmRatio;
-                if (phaseFm >= 1) phaseFm -= Math.floor(phaseFm);
-                modulation = fm * Dsp.sin(phaseFm);
-            }
-            double l = 0, r = 0;
-            for (int i = 0; i < voices; i++) {
-                double step = inc * ratio[i];
-                double ph = phase[i] + step;
-                if (ph >= 1) ph -= 1;
-                phase[i] = ph;
-                double v = wave(p.wave1, ph, step, pw, modulation);
-                l += v * gainL[i];
-                r += v * gainR[i];
-            }
-            double center = 0;
-            if (p.wave2 != Patch.Wave.NONE) {
-                double step = inc * ratio2;
-                phase2 += step;
-                if (phase2 >= 1) phase2 -= Math.floor(phase2);
-                center += p.mix2 * wave(p.wave2, phase2, step, pw, 0);
-            }
-            if (p.sub > 0) {
-                double step = inc * .5;
-                phaseSub += step;
-                if (phaseSub >= 1) phaseSub -= 1;
-                center += p.sub * wave(Patch.Wave.SQUARE, phaseSub, step, .5, 0);
-            }
-            if (p.noise > 0) {
-                center += p.noise * noise.next();
-            }
+            oscillators.next(inc, fm, pw);
+            double l = oscillators.left(), r = oscillators.right();
+            double center = oscillators.center();
             double yl, yr;
             if (stereo) {
                 yl = filter(left, left2, l + center);
@@ -200,24 +153,5 @@ final class SynthVoice {
             case BAND -> first.band / Math.max(1, p.resonance);
             case HIGH -> first.high;
         };
-    }
-
-    private double wave(Patch.Wave type, double ph, double dt, double pw, double modulation) {
-        switch (type) {
-            case SAW:
-                return 2 * ph - 1 - Dsp.blep(ph, dt);
-            case SQUARE:
-                double t2 = ph - pw;
-                if (t2 < 0) t2 += 1;
-                return (ph < pw ? 1 : -1) + Dsp.blep(ph, dt) - Dsp.blep(t2, dt);
-            case TRIANGLE:
-                return 4 * Math.abs(ph - .5) - 1;
-            case SINE:
-                return Dsp.sin(ph + modulation);
-            case NOISE:
-                return noise.next();
-            default:
-                return 0;
-        }
     }
 }
