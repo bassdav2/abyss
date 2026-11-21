@@ -40,8 +40,9 @@ final class CaptainCrossfire implements BossAttack {
     private static final double RECOVER_SECONDS = 1.6;
 
     /**
-     * Kreuzfeuer: Harpunengeschütze an beiden Wänden zielen zuerst auf Kopfhöhe der Figur, dann in
-     * Sprunghöhe. Erst ducken bleiben, dann springen.
+     * Setzt schon beim Ansagen von jeder Wand zwei Stahllanzen: die erste auf der Höhe der
+     * Figurmitte, aber nie tiefer als die Mindesthöhe über dem Boden, die zweite später in
+     * Sprunghöhe.
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
@@ -72,16 +73,21 @@ final class CaptainCrossfire implements BossAttack {
         }
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /**
+     * Angriffsdauer in Sekunden; der Angriff selbst tut nichts mehr, die Lanzen fliegen von allein.
+     */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
