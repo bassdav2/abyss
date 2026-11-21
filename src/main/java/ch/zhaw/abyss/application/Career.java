@@ -26,11 +26,6 @@ public record Career(
     /** Leere Laufbahn. */
     public static final Career NEW = new Career(0, Map.of(), Map.of(), Set.of());
 
-    /** Kumulierte Meisterschaftserfahrung je Stufe 1 bis 10. */
-    private static final long[] MASTERY = {
-        150, 400, 800, 1400, 2200, 3200, 4500, 6000, 8000, 10500
-    };
-
     /** Prüft und kopiert die Werte; unbekannte Knoten werden verworfen. */
     public Career {
         if (xp < 0) throw new IllegalArgumentException("Ungültige Talentdaten");
@@ -107,9 +102,7 @@ public record Career(
      */
     public int mastery(Weapon weapon) {
         long value = weaponXp.getOrDefault(weapon, 0L);
-        int level = 0;
-        while (level < MASTERY.length && value >= MASTERY[level]) level++;
-        return level;
+        return WeaponMastery.levelFor(value);
     }
 
     /**
@@ -117,11 +110,8 @@ public record Career(
      * @return Anteil 0 bis 1 zur nächsten Meisterschaftsstufe, 1 auf der Höchststufe
      */
     public double masteryProgress(Weapon weapon) {
-        int level = mastery(weapon);
-        if (level >= MASTERY.length) return 1;
         long value = weaponXp.getOrDefault(weapon, 0L);
-        long from = level == 0 ? 0 : MASTERY[level - 1];
-        return (value - from) / (double) (MASTERY[level] - from);
+        return WeaponMastery.progress(value);
     }
 
     /**
