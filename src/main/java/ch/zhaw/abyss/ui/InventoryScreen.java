@@ -1,7 +1,14 @@
 package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BAR;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_TOP_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_WIDTH_UI_PX;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE;
+import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.H;
+import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
 import ch.zhaw.abyss.domain.Item;
@@ -28,6 +35,255 @@ import java.util.Locale;
  * Musters State.
  */
 final class InventoryScreen {
+    /**
+     * Oberkante der Figurentafel und der Tafeln für Waffe und Fähigkeit in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int TOP_PANEL_Y_UI_PX = 66;
+
+    /** Breite der Figurentafel in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_PANEL_WIDTH_UI_PX = 300;
+
+    /** Höhe der Figurentafel in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_PANEL_HEIGHT_UI_PX = 414;
+
+    /** Linke Kante des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_SCREEN_X_UI_PX = 28;
+
+    /** Oberkante des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_SCREEN_Y_UI_PX = 78;
+
+    /** Breite des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_SCREEN_WIDTH_UI_PX = 276;
+
+    /** Höhe des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_SCREEN_HEIGHT_UI_PX = 124;
+
+    /** Linke Kante des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_GLOW_X_UI_PX = 116;
+
+    /** Oberkante des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_GLOW_Y_UI_PX = 84;
+
+    /** Breite des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_GLOW_WIDTH_UI_PX = 100;
+
+    /** Höhe des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_GLOW_HEIGHT_UI_PX = 112;
+
+    /** Farbe des Lichtkegels hinter der Figur (ARGB). */
+    private static final int FIGURE_GLOW = 0xFFB8E0FF;
+
+    /** Deckkraft des Lichtkegels hinter der Figur: {@value}. */
+    private static final double FIGURE_GLOW_ALPHA = .05;
+
+    /** Bilder der Ruheanimation der Figur je Sekunde: {@value}. */
+    private static final int IDLE_FRAMES_PER_SECOND = 4;
+
+    /** Mitte der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_X_UI_PX = 166;
+
+    /** Fusslinie der Figur in Oberflächenpixeln: {@value}. */
+    private static final int FIGURE_FEET_Y_UI_PX = 198;
+
+    /** Vergrösserung der Figur: {@value}. */
+    private static final int FIGURE_SCALE = 2;
+
+    /** Oberkante des ersten Werts in Oberflächenpixeln: {@value}. */
+    private static final int STAT_Y_UI_PX = 214;
+
+    /** Abstand zweier Werte in Oberflächenpixeln: {@value}. */
+    private static final int STAT_SPACING_UI_PX = 17;
+
+    /** Linke Kante der Wertnamen in Oberflächenpixeln: {@value}. */
+    private static final int STAT_LABEL_X_UI_PX = 30;
+
+    /** Rechte Kante der Werte in Oberflächenpixeln: {@value}. */
+    private static final int STAT_VALUE_RIGHT_UI_PX = 302;
+
+    /** Linke Kante der rechten Spalte in Oberflächenpixeln: {@value}. */
+    private static final int RIGHT_COLUMN_X_UI_PX = 328;
+
+    /** Breite der rechten Spalte in Oberflächenpixeln: {@value}. */
+    private static final int RIGHT_COLUMN_WIDTH_UI_PX = 616;
+
+    /** Breite der Tafeln für Waffe und Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int GEAR_PANEL_WIDTH_UI_PX = 302;
+
+    /** Höhe der Tafeln für Waffe und Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int GEAR_PANEL_HEIGHT_UI_PX = 60;
+
+    /** Linke Kante der Tafel für die Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int MODULE_PANEL_X_UI_PX = 642;
+
+    /** Linke Kante des Waffensymbols in Oberflächenpixeln: {@value}. */
+    private static final int WEAPON_ICON_X_UI_PX = 340;
+
+    /** Linke Kante des Fähigkeitssymbols in Oberflächenpixeln: {@value}. */
+    private static final int MODULE_ICON_X_UI_PX = 654;
+
+    /** Oberkante der Symbole für Waffe und Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int GEAR_ICON_Y_UI_PX = 78;
+
+    /** Vergrösserung der Symbole für Waffe und Fähigkeit: {@value}. */
+    private static final int GEAR_ICON_SCALE = 2;
+
+    /** Linke Kante der Texte zur Waffe in Oberflächenpixeln: {@value}. */
+    private static final int WEAPON_TEXT_X_UI_PX = 384;
+
+    /** Linke Kante der Texte zur Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int MODULE_TEXT_X_UI_PX = 698;
+
+    /** Oberkante der Namen von Waffe und Fähigkeit in Oberflächenpixeln: {@value}. */
+    private static final int GEAR_TITLE_Y_UI_PX = 78;
+
+    /** Vergrösserung der Namen von Waffe und Fähigkeit: {@value}. */
+    private static final int GEAR_TITLE_SCALE = 2;
+
+    /**
+     * Oberkante der Zeile unter den Namen von Waffe und Fähigkeit in Oberflächenpixeln: {@value}.
+     */
+    private static final int GEAR_LINE_Y_UI_PX = 100;
+
+    /** Oberkante der Tafel mit dem Upgrade-Raster in Oberflächenpixeln: {@value}. */
+    private static final int GRID_PANEL_Y_UI_PX = 134;
+
+    /** Höhe der Tafel mit dem Upgrade-Raster in Oberflächenpixeln: {@value}. */
+    private static final int GRID_PANEL_HEIGHT_UI_PX = 180;
+
+    /** Höchstzahl der Felder im Upgrade-Raster: {@value}. */
+    private static final int GRID_MAX_ITEMS = 60;
+
+    /** Felder je Reihe im Upgrade-Raster: {@value}. */
+    private static final int GRID_COLUMNS = 15;
+
+    /** Linke Kante des Upgrade-Rasters in Oberflächenpixeln: {@value}. */
+    private static final int GRID_X_UI_PX = 340;
+
+    /** Oberkante des Upgrade-Rasters in Oberflächenpixeln: {@value}. */
+    private static final int GRID_Y_UI_PX = 144;
+
+    /** Rasterabstand der Upgrade-Felder in Oberflächenpixeln: {@value}. */
+    private static final int GRID_SPACING_UI_PX = 40;
+
+    /** Seitenlänge eines Upgrade-Feldes in Oberflächenpixeln: {@value}. */
+    private static final int GRID_CELL_UI_PX = 36;
+
+    /** Abstand des Symbols vom Rand seines Feldes in Oberflächenpixeln: {@value}. */
+    private static final int GRID_ICON_INSET_UI_PX = 2;
+
+    /** Vergrösserung der Symbole im Upgrade-Raster: {@value}. */
+    private static final int GRID_ICON_SCALE = 2;
+
+    /** Stapelzahl, bis zu der ein Feld keine Zahl trägt: {@value}. */
+    private static final int SINGLE_STACK = 1;
+
+    /** Rechte Kante der Stapelzahl ab dem linken Feldrand in Oberflächenpixeln: {@value}. */
+    private static final int BADGE_RIGHT_UI_PX = 34;
+
+    /** Rand links der Stapelzahl in Oberflächenpixeln: {@value}. */
+    private static final int BADGE_PAD_LEFT_UI_PX = 3;
+
+    /**
+     * Breite der Ränder links und rechts der Stapelzahl zusammen in Oberflächenpixeln: {@value}.
+     */
+    private static final int BADGE_PADDING_UI_PX = 4;
+
+    /**
+     * Oberkante des Grunds der Stapelzahl ab dem oberen Feldrand in Oberflächenpixeln: {@value}.
+     */
+    private static final int BADGE_Y_UI_PX = 24;
+
+    /** Höhe des Grunds der Stapelzahl in Oberflächenpixeln: {@value}. */
+    private static final int BADGE_HEIGHT_UI_PX = 11;
+
+    /** Grund der Stapelzahl, fast deckend (ARGB). */
+    private static final int BADGE_FILL = 0xE0000000;
+
+    /** Oberkante der Stapelzahl ab dem oberen Feldrand in Oberflächenpixeln: {@value}. */
+    private static final int BADGE_TEXT_Y_UI_PX = 26;
+
+    /** Vergrösserung der Stapelzahl: {@value}. */
+    private static final int BADGE_TEXT_SCALE = 1;
+
+    /** Oberkante des Detailmonitors in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_Y_UI_PX = 322;
+
+    /** Höhe des Detailmonitors in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_HEIGHT_UI_PX = 158;
+
+    /** Linke Kante des Hinweises ohne Upgrades in Oberflächenpixeln: {@value}. */
+    private static final int EMPTY_TEXT_X_UI_PX = 344;
+
+    /** Oberkante des Hinweises ohne Upgrades in Oberflächenpixeln: {@value}. */
+    private static final int EMPTY_TEXT_Y_UI_PX = 338;
+
+    /** Breite des Hinweises ohne Upgrades in Oberflächenpixeln: {@value}. */
+    private static final int EMPTY_TEXT_WIDTH_UI_PX = 584;
+
+    /** Höchstzahl Zeilen des Hinweises ohne Upgrades: {@value}. */
+    private static final int EMPTY_TEXT_MAX_LINES = 3;
+
+    /** Seitenlänge des Fokusziels ohne Upgrades in Oberflächenpixeln: {@value}. */
+    private static final int EMPTY_TARGET_UI_PX = 1;
+
+    /** Linke Kante von Symbol und Texten im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_X_UI_PX = 340;
+
+    /** Oberkante des Symbols im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_ICON_Y_UI_PX = 334;
+
+    /** Vergrösserung des Symbols im Detailmonitor: {@value}. */
+    private static final int DETAIL_ICON_SCALE = 3;
+
+    /** Linke Kante von Name und Seltenheit im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_TEXT_X_UI_PX = 400;
+
+    /** Oberkante des Namens im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_TITLE_Y_UI_PX = 334;
+
+    /** Vergrösserung des Namens im Detailmonitor: {@value}. */
+    private static final int DETAIL_TITLE_SCALE = 2;
+
+    /** Oberkante der Seltenheitszeile im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_RARITY_Y_UI_PX = 358;
+
+    /** Oberkante der Wirkung im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_BODY_Y_UI_PX = 386;
+
+    /** Breite von Wirkung und Beschreibung im Detailmonitor in Oberflächenpixeln: {@value}. */
+    private static final int DETAIL_TEXT_WIDTH_UI_PX = 588;
+
+    /** Höchstzahl Zeilen der Wirkung: {@value}. */
+    private static final int EFFECT_MAX_LINES = 2;
+
+    /** Abstand nach der Wirkung in Oberflächenpixeln: {@value}. */
+    private static final int EFFECT_GAP_UI_PX = 4;
+
+    /** Höchstzahl Zeilen der Beschreibung: {@value}. */
+    private static final int DESCRIPTION_MAX_LINES = 1;
+
+    /** Abstand nach der Beschreibung in Oberflächenpixeln: {@value}. */
+    private static final int DESCRIPTION_GAP_UI_PX = 6;
+
+    /** Abstand der Synergiezeile von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int SYNERGY_TOP_UI_PX = 12;
+
+    /** Breite der Synergiezeile in Oberflächenpixeln: {@value}. */
+    private static final int SYNERGY_WIDTH_UI_PX = 740;
+
+    /** Höchstzahl Zeilen der Synergiezeile: {@value}. */
+    private static final int SYNERGY_MAX_LINES = 2;
+
+    /**
+     * Abstand des Hinweises ohne Synergie von der Oberkante der Fusszeile in Oberflächenpixeln:
+     * {@value}.
+     */
+    private static final int NO_SYNERGY_TOP_UI_PX = 18;
+
+    /** Deckkraft des Evolutionshinweises, solange Stufe oder Partner fehlen: {@value}. */
+    private static final double HINT_INCOMPLETE_ALPHA = .75;
+
     private final Navigator nav;
 
     InventoryScreen(Navigator nav) {
@@ -51,17 +307,43 @@ final class InventoryScreen {
         drawDetail(g, p, shown);
         drawSynergies(g, p);
         g.prefer(items.isEmpty() ? "resume" : "item." + items.getFirst().name());
-        if (g.button("resume", W - 16 - 160, FOOT + 10, 160, 30, "WEITER  →", Tone.AMBER, true))
-            nav.play();
+        if (g.button(
+                "resume",
+                W - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
+                FOOT + FOOT_BUTTON_TOP_UI_PX,
+                FOOT_BUTTON_WIDTH_UI_PX,
+                FOOT_BUTTON_HEIGHT_UI_PX,
+                "WEITER  →",
+                Tone.AMBER,
+                true)) nav.play();
     }
 
     private void drawFigure(Gui g, Frame f, Player p, StatSheet s) {
-        g.panel(16, 66, 300, 414);
-        g.screen(28, 78, 276, 124, Tone.TEAL);
+        g.panel(
+                MARGIN_UI_PX,
+                TOP_PANEL_Y_UI_PX,
+                FIGURE_PANEL_WIDTH_UI_PX,
+                FIGURE_PANEL_HEIGHT_UI_PX);
+        g.screen(
+                FIGURE_SCREEN_X_UI_PX,
+                FIGURE_SCREEN_Y_UI_PX,
+                FIGURE_SCREEN_WIDTH_UI_PX,
+                FIGURE_SCREEN_HEIGHT_UI_PX,
+                Tone.TEAL);
         var look = nav.service().profile().cosmetics();
         var idle = nav.bank().diver(look, p.weapon(), p.diver()).get(DiverArt.Anim.IDLE);
-        f.addRect(116, 84, 100, 112, 0xFFB8E0FF, .05);
-        g.sprite(idle.get(((int) (g.time() * 4)) % idle.size()), 166, 198, 2);
+        f.addRect(
+                FIGURE_GLOW_X_UI_PX,
+                FIGURE_GLOW_Y_UI_PX,
+                FIGURE_GLOW_WIDTH_UI_PX,
+                FIGURE_GLOW_HEIGHT_UI_PX,
+                FIGURE_GLOW,
+                FIGURE_GLOW_ALPHA);
+        g.sprite(
+                idle.get(((int) (g.time() * IDLE_FRAMES_PER_SECOND)) % idle.size()),
+                FIGURE_X_UI_PX,
+                FIGURE_FEET_Y_UI_PX,
+                FIGURE_SCALE);
         String[][] stats = {
             {"LEBEN", Math.round(p.health()) + " / " + Math.round(p.maxHealth())},
             {"SCHILD", Math.round(p.shield()) + " / " + Math.round(s.maxShield())},
@@ -83,69 +365,150 @@ final class InventoryScreen {
             {"XP-GEWINN", pct(s.xpGain())},
         };
         for (int i = 0; i < stats.length; i++) {
-            int y = 214 + i * 17;
-            g.text(30, y, stats[i][0], Gui.DIM);
-            g.right(302, y, stats[i][1], Pal.RUST_6);
+            int y = STAT_Y_UI_PX + i * STAT_SPACING_UI_PX;
+            g.text(STAT_LABEL_X_UI_PX, y, stats[i][0], Gui.DIM);
+            g.right(STAT_VALUE_RIGHT_UI_PX, y, stats[i][1], Pal.RUST_6);
         }
     }
 
     private static void drawGear(Gui g, Player p) {
-        g.panel(328, 66, 302, 60);
-        g.icon(IconArt.weapon(p.weapon()), 340, 78, 2);
-        g.big(384, 78, p.weapon().title().toUpperCase(), Gui.TEXT, 2);
-        g.text(384, 100, "STUFE " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL, Pal.RUST_6);
-        g.panel(642, 66, 302, 60);
-        g.icon(IconArt.module(p.module()), 654, 78, 2);
-        g.big(698, 78, p.module().title().toUpperCase(), Gui.TEXT, 2);
-        g.text(698, 100, p.module().cost() + " ENERGIE", Pal.TEAL_5);
+        g.panel(
+                RIGHT_COLUMN_X_UI_PX,
+                TOP_PANEL_Y_UI_PX,
+                GEAR_PANEL_WIDTH_UI_PX,
+                GEAR_PANEL_HEIGHT_UI_PX);
+        g.icon(IconArt.weapon(p.weapon()), WEAPON_ICON_X_UI_PX, GEAR_ICON_Y_UI_PX, GEAR_ICON_SCALE);
+        g.big(
+                WEAPON_TEXT_X_UI_PX,
+                GEAR_TITLE_Y_UI_PX,
+                p.weapon().title().toUpperCase(),
+                Gui.TEXT,
+                GEAR_TITLE_SCALE);
+        g.text(
+                WEAPON_TEXT_X_UI_PX,
+                GEAR_LINE_Y_UI_PX,
+                "STUFE " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL,
+                Pal.RUST_6);
+        g.panel(
+                MODULE_PANEL_X_UI_PX,
+                TOP_PANEL_Y_UI_PX,
+                GEAR_PANEL_WIDTH_UI_PX,
+                GEAR_PANEL_HEIGHT_UI_PX);
+        g.icon(IconArt.module(p.module()), MODULE_ICON_X_UI_PX, GEAR_ICON_Y_UI_PX, GEAR_ICON_SCALE);
+        g.big(
+                MODULE_TEXT_X_UI_PX,
+                GEAR_TITLE_Y_UI_PX,
+                p.module().title().toUpperCase(),
+                Gui.TEXT,
+                GEAR_TITLE_SCALE);
+        g.text(MODULE_TEXT_X_UI_PX, GEAR_LINE_Y_UI_PX, p.module().cost() + " ENERGIE", Pal.TEAL_5);
     }
 
     private static Item drawGrid(Gui g, Frame f, Player p, List<Item> items) {
-        g.panel(328, 134, 616, 180);
+        g.panel(
+                RIGHT_COLUMN_X_UI_PX,
+                GRID_PANEL_Y_UI_PX,
+                RIGHT_COLUMN_WIDTH_UI_PX,
+                GRID_PANEL_HEIGHT_UI_PX);
         Item shown = null;
-        for (int i = 0; i < Math.min(items.size(), 60); i++) {
+        for (int i = 0; i < Math.min(items.size(), GRID_MAX_ITEMS); i++) {
             var item = items.get(i);
-            int x = 340 + (i % 15) * 40, y = 144 + (i / 15) * 40;
+            int x = GRID_X_UI_PX + (i % GRID_COLUMNS) * GRID_SPACING_UI_PX,
+                    y = GRID_Y_UI_PX + (i / GRID_COLUMNS) * GRID_SPACING_UI_PX;
             String id = "item." + item.name();
-            g.card(id, x, y, 36, 36, MenuScreens.rarityColor(item.rarity()), true);
+            g.card(
+                    id,
+                    x,
+                    y,
+                    GRID_CELL_UI_PX,
+                    GRID_CELL_UI_PX,
+                    MenuScreens.rarityColor(item.rarity()),
+                    true);
             if (g.focused(id) || shown == null) shown = item;
-            g.icon(IconArt.item(item), x + 2, y + 2, 2);
-            if (p.stacks(item) > 1) {
+            g.icon(
+                    IconArt.item(item),
+                    x + GRID_ICON_INSET_UI_PX,
+                    y + GRID_ICON_INSET_UI_PX,
+                    GRID_ICON_SCALE);
+            if (p.stacks(item) > SINGLE_STACK) {
                 String n = "" + p.stacks(item);
-                f.fill(x + 34 - g.width(n) - 3, y + 24, g.width(n) + 4, 11, 0xE0000000);
-                g.font().draw(f, n, x + 34 - g.width(n) - 1, y + 26, Pal.RUST_6, 1);
+                f.fill(
+                        x + BADGE_RIGHT_UI_PX - g.width(n) - BADGE_PAD_LEFT_UI_PX,
+                        y + BADGE_Y_UI_PX,
+                        g.width(n) + BADGE_PADDING_UI_PX,
+                        BADGE_HEIGHT_UI_PX,
+                        BADGE_FILL);
+                g.font()
+                        .draw(
+                                f,
+                                n,
+                                x + BADGE_RIGHT_UI_PX - g.width(n) - 1,
+                                y + BADGE_TEXT_Y_UI_PX,
+                                Pal.RUST_6,
+                                BADGE_TEXT_SCALE);
             }
         }
         return shown;
     }
 
     private static void drawDetail(Gui g, Player p, Item shown) {
-        g.screen(328, 322, 616, 158, Tone.TEAL);
+        g.screen(
+                RIGHT_COLUMN_X_UI_PX,
+                DETAIL_Y_UI_PX,
+                RIGHT_COLUMN_WIDTH_UI_PX,
+                DETAIL_HEIGHT_UI_PX,
+                Tone.TEAL);
         if (shown == null) {
             g.wrap(
-                    344,
-                    338,
-                    584,
+                    EMPTY_TEXT_X_UI_PX,
+                    EMPTY_TEXT_Y_UI_PX,
+                    EMPTY_TEXT_WIDTH_UI_PX,
                     "Noch keine Upgrades. Beute und Händler liefern sie.",
                     Gui.MUTED,
-                    3);
-            g.target("empty", 328, 322, 1, 1);
+                    EMPTY_TEXT_MAX_LINES);
+            g.target(
+                    "empty",
+                    RIGHT_COLUMN_X_UI_PX,
+                    DETAIL_Y_UI_PX,
+                    EMPTY_TARGET_UI_PX,
+                    EMPTY_TARGET_UI_PX);
         } else {
-            g.icon(IconArt.item(shown), 340, 334, 3);
-            g.big(400, 334, shown.title().toUpperCase(), Gui.TEXT, 2);
+            g.icon(IconArt.item(shown), DETAIL_X_UI_PX, DETAIL_ICON_Y_UI_PX, DETAIL_ICON_SCALE);
+            g.big(
+                    DETAIL_TEXT_X_UI_PX,
+                    DETAIL_TITLE_Y_UI_PX,
+                    shown.title().toUpperCase(),
+                    Gui.TEXT,
+                    DETAIL_TITLE_SCALE);
             g.text(
-                    400,
-                    358,
+                    DETAIL_TEXT_X_UI_PX,
+                    DETAIL_RARITY_Y_UI_PX,
                     shown.rarity().title().toUpperCase()
                             + "  ·  STUFE "
                             + p.stacks(shown)
                             + "/"
                             + p.maxStacks(shown),
                     MenuScreens.rarityColor(shown.rarity()));
-            int ty = 386;
-            ty += g.wrap(340, ty, 588, shown.effect().replace('\n', ' '), Pal.RUST_6, 2) + 4;
-            ty += g.wrap(340, ty, 588, shown.description(), Gui.MUTED, 1) + 6;
-            evolutionHint(g, p, shown, 340, ty);
+            int ty = DETAIL_BODY_Y_UI_PX;
+            ty +=
+                    g.wrap(
+                                    DETAIL_X_UI_PX,
+                                    ty,
+                                    DETAIL_TEXT_WIDTH_UI_PX,
+                                    shown.effect().replace('\n', ' '),
+                                    Pal.RUST_6,
+                                    EFFECT_MAX_LINES)
+                            + EFFECT_GAP_UI_PX;
+            ty +=
+                    g.wrap(
+                                    DETAIL_X_UI_PX,
+                                    ty,
+                                    DETAIL_TEXT_WIDTH_UI_PX,
+                                    shown.description(),
+                                    Gui.MUTED,
+                                    DESCRIPTION_MAX_LINES)
+                            + DESCRIPTION_GAP_UI_PX;
+            evolutionHint(g, p, shown, DETAIL_X_UI_PX, ty);
         }
     }
 
@@ -156,10 +519,22 @@ final class InventoryScreen {
             text.append(text.isEmpty() ? "SYNERGIE: " : "  ·  ")
                     .append(synergy.title().toUpperCase());
         var fb = g.frame();
-        fb.fill(0, FOOT, W, H - FOOT, 0xF0070B10);
-        fb.fill(0, FOOT, W, 2, 0xFF2A3440);
-        if (!text.isEmpty()) g.wrap(16, FOOT + 12, 740, text.toString(), Pal.VIOLET_4, 2);
-        else g.text(16, FOOT + 18, "Noch keine Synergie aktiv.", Gui.DIM);
+        fb.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
+        fb.fill(0, FOOT, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        if (!text.isEmpty())
+            g.wrap(
+                    MARGIN_UI_PX,
+                    FOOT + SYNERGY_TOP_UI_PX,
+                    SYNERGY_WIDTH_UI_PX,
+                    text.toString(),
+                    Pal.VIOLET_4,
+                    SYNERGY_MAX_LINES);
+        else
+            g.text(
+                    MARGIN_UI_PX,
+                    FOOT + NO_SYNERGY_TOP_UI_PX,
+                    "Noch keine Synergie aktiv.",
+                    Gui.DIM);
     }
 
     /** Zeigt, wohin ein Modul führt: die Entfesselung, ihr Partner und wie weit der Build ist. */
@@ -201,7 +576,7 @@ final class InventoryScreen {
                         + "  ·  "
                         + target.partner().title()
                         + (partner ? " ✓" : " fehlt"),
-                full && partner ? Pal.MYTHIC : Frame.alpha(Pal.MYTHIC, .75));
+                full && partner ? Pal.MYTHIC : Frame.alpha(Pal.MYTHIC, HINT_INCOMPLETE_ALPHA));
     }
 
     private static String pct(double factor) {
