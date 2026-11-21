@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Prismaqualle: schwebt über dem Kampf und entlässt Ringe aus Prismageschossen.
+ * Verhalten der Prismaqualle, eines fliegenden Schwarmgegners: schwebt seitlich hoch über dem Kampf
+ * und entlässt Ringe aus Prismageschossen in alle Richtungen.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -79,6 +80,10 @@ final class PrismBrain extends Brain {
     /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
     private static final double COOLDOWN_STAGGER_SECONDS = .35;
 
+    /**
+     * Blickt zur Figur und fliegt wippend ihren Schwebeplatz an: auf der Seite der Figur, auf der
+     * die Qualle gerade ist, hoch über dem Boden. Die Kennung staffelt Seitenabstand und Höhe.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
@@ -97,17 +102,26 @@ final class PrismBrain extends Brain {
         Steering.flyTo(enemy, hoverX, hoverY, Steering.speed(enemy));
     }
 
+    /** Holt aus, sobald die Mitte der Figur in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                 < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /**
+     * Entlässt zu Beginn des Angriffs einen Ring gleichmässig verteilter Prismageschosse aus der
+     * Mitte der Qualle und meldet danach einmal {@code SHOT}. Kennung und Angriffszähler drehen den
+     * Ring, damit die Lücken wandern; der Farbton läuft über den Ring und mit der Spielzeit. Jedes
+     * Geschoss verbraucht eine Kennung des Tauchgangs, auch wenn es wegen der Obergrenze verworfen
+     * wird.
+     */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         double ringOffset =
@@ -130,11 +144,16 @@ final class PrismBrain extends Brain {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /**
+     * Abklingzeit bis zum nächsten Ausholen in Sekunden; die Kennung staffelt sie, damit die Ringe
+     * eines Schwarms nicht gleichzeitig kommen.
+     */
     @Override
     double cooldown(Enemy enemy) {
         return BASE_COOLDOWN_SECONDS
