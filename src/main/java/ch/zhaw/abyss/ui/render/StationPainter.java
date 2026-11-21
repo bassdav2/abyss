@@ -17,6 +17,72 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class StationPainter {
+    /** Bildwechsel der Stationsgrafiken je Sekunde. */
+    private static final int ANIMATION_FRAMES_PER_SECOND = 5;
+
+    /** Anzahl der Bilder einer Stationsgrafik. */
+    private static final int ANIMATION_FRAME_COUNT = 4;
+
+    /** Bild des ganz geöffneten Ausgangsschotts. */
+    private static final int DOOR_OPEN_FRAME = 4;
+
+    /** Öffnungstempo des Ausgangsschotts in Bildern je Sekunde. */
+    private static final int DOOR_FRAMES_PER_SECOND = 6;
+
+    /** Bildzähler des Schotts läuft nach dieser Zahl wieder bei 0 an. */
+    private static final int DOOR_FRAME_WRAP = 100;
+
+    /** Abstand des Schotts vor dem rechten Raumende in Pixeln. */
+    private static final int DOOR_INSET_PX = 15;
+
+    /** Abstand des Pfeils vor dem Schott in Pixeln. */
+    private static final int ARROW_GAP_PX = 26;
+
+    /** Kreisfrequenz des Pendelns des Pfeils in Bogenmass je Sekunde. */
+    private static final int ARROW_BOB_RADIANS_PER_SECOND = 5;
+
+    /** Pendelausschlag des Pfeils in Pixeln. */
+    private static final int ARROW_BOB_AMPLITUDE_PX = 3;
+
+    /** Pixel je Schenkel des Pfeils. */
+    private static final int ARROW_ARM_PIXELS = 4;
+
+    /** Höhe der Pfeilspitze über dem Boden in Pixeln. */
+    private static final int ARROW_HEIGHT_PX = 30;
+
+    /** Leuchtstärke des Pfeils. */
+    private static final double ARROW_GLOW_INTENSITY = .8;
+
+    /** Höhe des Leuchtens über der geschlossenen Beutekapsel in Pixeln. */
+    private static final int POD_GLOW_HEIGHT_PX = 16;
+
+    /** Radius des Leuchtens über der geschlossenen Beutekapsel in Pixeln. */
+    private static final int POD_GLOW_RADIUS_PX = 18;
+
+    /** Grundstärke des Leuchtens über der Beutekapsel. */
+    private static final double POD_GLOW_BASE = .25;
+
+    /** Pulsanteil des Leuchtens über der Beutekapsel. */
+    private static final double POD_GLOW_PULSE = .1;
+
+    /** Pulsfrequenz des Leuchtens über der Beutekapsel in Bogenmass je Sekunde. */
+    private static final int POD_GLOW_PULSE_RADIANS_PER_SECOND = 4;
+
+    /** Wahrscheinlichkeit je Bild, dass die Beutekapsel eine Blase ausstösst. */
+    private static final double POD_BUBBLE_CHANCE = .05;
+
+    /** Höhe des Blasenaustritts über dem Boden in Pixeln. */
+    private static final int POD_BUBBLE_HEIGHT_PX = 20;
+
+    /** Blasen je Ausstoss vor dem Effektbudget. */
+    private static final int POD_BUBBLE_COUNT = 1;
+
+    /** Grundtempo der Blasen in Pixeln je Sekunde. */
+    private static final int POD_BUBBLE_SPEED_PX_PER_SECOND = 20;
+
+    /** Streuung der Blasen in Bogenmass. */
+    private static final int POD_BUBBLE_SPREAD_RADIANS = 1;
+
     private final WorldCanvas canvas;
     private final Frame frame;
     private final Frame emissive;
@@ -33,7 +99,7 @@ final class StationPainter {
         int camX = view.camX(), camY = view.camY();
         var layout = run.layout();
         int rx = toPixels(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
-        int frameIndex = (int) (view.time() * 5) % 4;
+        int frameIndex = (int) (view.time() * ANIMATION_FRAMES_PER_SECOND) % ANIMATION_FRAME_COUNT;
         switch (run.room().kind()) {
             case MERCHANT ->
                     canvas.drawSprite(PropArt.merchant(frameIndex), rx, floor, false, 0, 0);
@@ -57,33 +123,48 @@ final class StationPainter {
     private void drawExit(GameRun run, FrameView view, RoomLayout layout, int camX, int floor) {
         int doorOpen =
                 run.phase() == GameRun.Phase.ROOM_CLEARED
-                        ? Math.min(4, (int) (run.roomTime() * 6) % 100)
+                        ? Math.min(
+                                DOOR_OPEN_FRAME,
+                                (int) (run.roomTime() * DOOR_FRAMES_PER_SECOND) % DOOR_FRAME_WRAP)
                         : 0;
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = 4;
-        int dx = toPixels(layout.width()) - 15 - camX;
+        if (run.phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = DOOR_OPEN_FRAME;
+        int dx = toPixels(layout.width()) - DOOR_INSET_PX - camX;
         canvas.drawSprite(PropArt.door(doorOpen), dx, floor, false, 0, 0);
         if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
-            int ax = dx - 26 + (int) Math.round(Math.sin(view.time() * 5) * 3);
-            for (int i = 0; i < 4; i++) {
-                frame.pixel(ax + i, floor - 30 - i, Pal.TEAL_5);
-                frame.pixel(ax + i, floor - 30 + i, Pal.TEAL_5);
-                emissive.add(ax + i, floor - 30 - i, Pal.TEAL_5, .8);
-                emissive.add(ax + i, floor - 30 + i, Pal.TEAL_5, .8);
+            int ax =
+                    dx
+                            - ARROW_GAP_PX
+                            + (int)
+                                    Math.round(
+                                            Math.sin(view.time() * ARROW_BOB_RADIANS_PER_SECOND)
+                                                    * ARROW_BOB_AMPLITUDE_PX);
+            for (int i = 0; i < ARROW_ARM_PIXELS; i++) {
+                frame.pixel(ax + i, floor - ARROW_HEIGHT_PX - i, Pal.TEAL_5);
+                frame.pixel(ax + i, floor - ARROW_HEIGHT_PX + i, Pal.TEAL_5);
+                emissive.add(ax + i, floor - ARROW_HEIGHT_PX - i, Pal.TEAL_5, ARROW_GLOW_INTENSITY);
+                emissive.add(ax + i, floor - ARROW_HEIGHT_PX + i, Pal.TEAL_5, ARROW_GLOW_INTENSITY);
             }
         }
     }
 
     private void drawClosedPodLure(FrameView view, RoomLayout layout, int rx, int floor) {
-        emissive.glow(rx, floor - 16, 18, Pal.TEAL_5, .25 + .1 * Math.sin(view.time() * 4));
-        if (fx.random().nextDouble() < .05)
+        emissive.glow(
+                rx,
+                floor - POD_GLOW_HEIGHT_PX,
+                POD_GLOW_RADIUS_PX,
+                Pal.TEAL_5,
+                POD_GLOW_BASE
+                        + POD_GLOW_PULSE
+                                * Math.sin(view.time() * POD_GLOW_PULSE_RADIANS_PER_SECOND));
+        if (fx.random().nextDouble() < POD_BUBBLE_CHANCE)
             fx.burst(
                     Effects.Kind.BUBBLE,
                     toPixels(layout.rewardX()),
-                    RoomArt.FLOOR - 20,
-                    1,
-                    20,
+                    RoomArt.FLOOR - POD_BUBBLE_HEIGHT_PX,
+                    POD_BUBBLE_COUNT,
+                    POD_BUBBLE_SPEED_PX_PER_SECOND,
                     -Math.PI / 2,
-                    1,
+                    POD_BUBBLE_SPREAD_RADIANS,
                     Pal.TEAL_6);
     }
 }
