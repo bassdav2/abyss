@@ -44,6 +44,14 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Schablonenmethode (Gerüst) und Strategie (Kontext), Mitspieler {@link BossAttack}.
  */
 abstract class BossBrain extends Brain {
+    /** Nummer der ersten Phase eines Bosses, wie sie in {@code enemy.phase} steht ({@value}). */
+    static final int OPENING_PHASE = 0;
+
+    /** Nummer der mittleren Phase eines Bosses, ab dem ersten Phasenwechsel ({@value}). */
+    static final int MIDDLE_PHASE = 1;
+
+    /** Nummer der letzten Phase eines Bosses ({@value}). */
+    static final int FINAL_PHASE = 2;
 
     /**
      * Liefert die Tabelle der Angriffsmuster dieses Wächters. Der Index ist der Mustercode ({@code
