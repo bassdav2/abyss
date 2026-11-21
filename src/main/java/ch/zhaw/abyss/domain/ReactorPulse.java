@@ -21,22 +21,29 @@ final class ReactorPulse implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.6;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis um den Kern mit dem Impulsradius. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
                 Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), ReactorBrain.PULSE_RADIUS, 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Meldet den Impuls (negativer Radius im Ereignis = feindlich) und trifft die Figur, wenn ihr
+     * Mittelpunkt innerhalb des Impulsradius liegt.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.emit(
@@ -51,6 +58,7 @@ final class ReactorPulse implements BossAttack {
             run.combat.hurtPlayer(PULSE_DAMAGE * run.enemyDamage(), enemy.x, enemy, false);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
