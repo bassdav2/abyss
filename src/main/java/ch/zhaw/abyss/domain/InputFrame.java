@@ -30,9 +30,15 @@ public record InputFrame(
     /** Keine Eingabe. */
     public static final InputFrame NONE = builder().build();
 
+    /** Blickrichtung nach links; kleinster erlaubter Wert. */
+    private static final int AIM_LEFT = -1;
+
+    /** Blickrichtung nach rechts; grösster erlaubter Wert. */
+    private static final int AIM_RIGHT = 1;
+
     /** Prüft die Blickrichtung. */
     public InputFrame {
-        if (aimDirection < -1 || aimDirection > 1)
+        if (aimDirection < AIM_LEFT || aimDirection > AIM_RIGHT)
             throw new IllegalArgumentException("Ungültige Blickrichtung");
     }
 
