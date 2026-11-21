@@ -10,6 +10,7 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.List;
+import java.util.function.IntConsumer;
 
 /**
  * Zeichnet Angebote als Hologramm-Karten: grosse Karten nebeneinander für Bergung und
@@ -20,18 +21,14 @@ import java.util.List;
  */
 final class OfferCards {
     private final Navigator nav;
-    private final RunScreens screens;
     private final OfferPresentation presentation;
 
-    /**
-     * Während der Levelauswahl lösen Karten {@link RunScreens#chooseLevel(int)} statt einer Bergung
-     * aus.
-     */
-    boolean levelMode;
+    /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
+    private final IntConsumer select;
 
-    OfferCards(Navigator nav, RunScreens screens) {
+    OfferCards(Navigator nav, IntConsumer select) {
         this.nav = nav;
-        this.screens = screens;
+        this.select = select;
         this.presentation = new OfferPresentation(nav);
     }
 
@@ -51,10 +48,7 @@ final class OfferCards {
         boolean enabled = presentation.possible(offer);
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
-        if (g.card(id, x, y, w, h, accent, enabled)) {
-            if (levelMode) screens.chooseLevel(index);
-            else screens.choose(index);
-        }
+        if (g.card(id, x, y, w, h, accent, enabled)) select.accept(index);
         boolean focused = g.focused(id);
         var f = g.frame();
         boolean evolution = offer.type() == Offer.Type.ITEM && offer.item().evolution();
@@ -137,7 +131,7 @@ final class OfferCards {
         boolean enabled = presentation.possible(offer) && affordable;
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
-        if (g.card(id, x, y, w, h, accent, enabled)) screens.choose(index);
+        if (g.card(id, x, y, w, h, accent, enabled)) select.accept(index);
         g.text(x + 8, y + 4, presentation.tag(offer), Pal.mix(accent, Pal.WHITE, .2));
         g.icon(presentation.icon(offer), x + 10, y + 26, 3);
         g.wrap(x + 66, y + 28, w - 76, offer.title().toUpperCase(), Gui.TEXT, 3);

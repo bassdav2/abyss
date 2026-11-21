@@ -26,7 +26,8 @@ final class RunScreens {
     private final InventoryScreen inventoryScreen;
     private final ShrineScreen shrineScreen;
     private final RouteScreen routeScreen;
-    private final OfferCards offerCards;
+    private final OfferCards rewardCards;
+    private final OfferCards levelCards;
 
     RunScreens(Navigator nav) {
         this.nav = nav;
@@ -36,7 +37,8 @@ final class RunScreens {
         this.inventoryScreen = new InventoryScreen(nav);
         this.shrineScreen = new ShrineScreen(nav);
         this.routeScreen = new RouteScreen(nav);
-        this.offerCards = new OfferCards(nav, this);
+        this.rewardCards = new OfferCards(nav, this::choose);
+        this.levelCards = new OfferCards(nav, this::chooseLevel);
     }
 
     /**
@@ -147,7 +149,7 @@ final class RunScreens {
             int columns = 4, w = 222, h = 168, gap = 12;
             int left = CX - (columns * w + (columns - 1) * gap) / 2;
             for (int i = 0; i < offers.size(); i++)
-                offerCards.compactCard(
+                rewardCards.compactCard(
                         g,
                         offers.get(i),
                         i,
@@ -155,7 +157,7 @@ final class RunScreens {
                         72 + (i / columns) * (h + 14),
                         w,
                         h);
-        } else offerCards.cards(g, offers, 76);
+        } else rewardCards.cards(g, offers, 76);
         g.prefer("offer.0");
         footer(
                 g,
@@ -181,9 +183,7 @@ final class RunScreens {
                         ? "WÄHLE · NOCH " + (run.pendingLevelUps() - 1) + " WEITERE"
                         : "WÄHLE EIN UPGRADE",
                 Tone.VIOLET);
-        offerCards.levelMode = true;
-        offerCards.cards(g, run.levelOffers(), 76);
-        offerCards.levelMode = false;
+        levelCards.cards(g, run.levelOffers(), 76);
         g.prefer("offer.0");
         var f = g.frame();
         f.fill(0, FOOT, W, H - FOOT, 0xF0070B10);
