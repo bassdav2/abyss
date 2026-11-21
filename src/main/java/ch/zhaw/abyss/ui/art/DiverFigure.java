@@ -18,6 +18,15 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * HelmetStyle}, {@link WeaponStamps}.
  */
 final class DiverFigure {
+    /** Stufe der Anzugrampe für die Lichtkante. */
+    private static final int SUIT_LIGHT = 2;
+
+    /** Stufe der Metallrampe für die helle Fläche. */
+    private static final int TRIM_LIGHT = 2;
+
+    /** Stufe der Metallrampe für den Glanz. */
+    private static final int TRIM_GLOSS = 3;
+
     /** Hüfte in Ruhe, Spalte in Pixeln (unter dem Anker). */
     private static final int HIP_X_PX = 24;
 
@@ -223,16 +232,16 @@ final class DiverFigure {
         int x = (int) Math.round(hipX - w / 2.0 + tilt * 3), y = (int) Math.round(hipY - 11);
         p.rect(x + 1, y, w - 2, 12, suit[1]);
         p.rect(x, y + 1, w, 10, suit[1]);
-        p.rect(x + 1, y + 1, 2, 8, suit[2]);
+        p.rect(x + 1, y + 1, 2, 8, suit[SUIT_LIGHT]);
         p.rect(x + w - 2, y + 2, 1, 9, suit[0]);
         // Brustplatte mit Nieten.
         p.box(x + 3, y + 2, w - 5, 5, trim);
-        p.px(x + 4, y + 3, trim[3]);
+        p.px(x + 4, y + 3, trim[TRIM_GLOSS]);
         p.px(x + w - 4, y + 3, trim[0]);
         if (heavy) p.rect(x + 2, y + 7, w - 4, 1, trim[0]);
         // Gürtel mit Schnalle.
         p.rect(x, y + 10, w, 2, Pal.RUST_1);
-        p.rect(x + w / 2, y + 10, 2, 2, trim[2]);
+        p.rect(x + w / 2, y + 10, 2, 2, trim[TRIM_LIGHT]);
     }
 
     private void antenna(double x, double y) {
@@ -286,7 +295,7 @@ final class DiverFigure {
     private Sprite down() {
         // Zusammengesunkene Figur am Boden für die Niederlage.
         p.rect(12, 38, 18, 5, suit[1]);
-        p.rect(12, 38, 18, 1, suit[2]);
+        p.rect(12, 38, 18, 1, suit[SUIT_LIGHT]);
         p.rect(28, 39, 7, 4, Pal.STEEL_2);
         p.rect(8, 37, 6, 6, Pal.STEEL_4);
         p.sphere(34, 37, 6, 5.5, trim);
