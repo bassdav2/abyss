@@ -148,22 +148,28 @@ final class ExplosionEffect extends TimedEffect {
                 -Math.PI / 2,
                 Math.PI * SMOKE_SPREAD_PI_FACTOR,
                 cold ? ICE_SMOKE_COLOR : FIRE_SMOKE_COLOR);
-        if (!cold)
-            fx.burst(
-                    Kind.EMBER,
-                    x,
-                    y,
-                    (int) (radius * EMBERS_PER_RADIUS_PX),
-                    radius * EMBER_SPEED_PER_RADIUS_PX,
-                    -Math.PI / 2,
-                    Math.PI,
-                    Pal.RUST_5);
-        if (y > RoomArt.FLOOR - radius)
-            fx.decal(
-                    x,
-                    RoomArt.FLOOR,
-                    radius * DECAL_WIDTH_FACTOR,
-                    cold ? FROST_DECAL_COLOR : SCORCH_DECAL_COLOR);
+        if (!cold) scatterEmbers(fx, x, y, radius);
+        if (y > RoomArt.FLOOR - radius) scatterDecal(fx, x, radius, cold);
+    }
+
+    private static void scatterEmbers(Effects fx, double x, double y, double radius) {
+        fx.burst(
+                Kind.EMBER,
+                x,
+                y,
+                (int) (radius * EMBERS_PER_RADIUS_PX),
+                radius * EMBER_SPEED_PER_RADIUS_PX,
+                -Math.PI / 2,
+                Math.PI,
+                Pal.RUST_5);
+    }
+
+    private static void scatterDecal(Effects fx, double x, double radius, boolean cold) {
+        fx.decal(
+                x,
+                RoomArt.FLOOR,
+                radius * DECAL_WIDTH_FACTOR,
+                cold ? FROST_DECAL_COLOR : SCORCH_DECAL_COLOR);
     }
 
     void draw(Frame frame, Frame emissive, int camX, int camY) {
