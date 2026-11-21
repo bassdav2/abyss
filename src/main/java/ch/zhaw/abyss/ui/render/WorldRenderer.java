@@ -73,6 +73,7 @@ public final class WorldRenderer {
     private final HazardPainter hazards = new HazardPainter(canvas, fx, camera);
     private final StationPainter stations = new StationPainter(canvas, fx);
     private final LootPainter loot = new LootPainter(canvas);
+    private final TelegraphPainter telegraphs = new TelegraphPainter(canvas);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
     private final SubmarineScene submarine;
@@ -479,7 +480,7 @@ public final class WorldRenderer {
         stations.draw(run, view);
         machines.drawBack(run, camX, camY, calm ? 0 : time);
         loot.drawCrates(run, view);
-        for (var e : run.enemies()) if (e.alive()) drawTelegraph(e, view);
+        for (var e : run.enemies()) if (e.alive()) telegraphs.draw(e, view);
         drawLances(run, view);
         for (var e : run.enemies())
             if (e.alive() && e.kind() == EnemyKind.EMPRESS) drawEmpressAura(e, view);
@@ -582,77 +583,6 @@ public final class WorldRenderer {
             case 2 -> new int[] {0xFF1A1036, 0xFFE0C8FF};
             default -> new int[] {0xFF0A1A36, 0xFFB8E0FF};
         };
-    }
-
-    private void drawTelegraph(Enemy e, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        var t = e.telegraph();
-        if (t == null) return;
-        boolean blink = ((int) (time * 14)) % 2 == 0;
-        int color = blink ? Pal.RED_4 : Pal.RED_3;
-        switch (t.shape()) {
-            case AIM -> {
-                int x1 = toPixels(t.x1()) - camX,
-                        y1 = toPixels(t.y1()) + camY,
-                        x2 = toPixels(t.x2()) - camX,
-                        y2 = toPixels(t.y2()) + camY;
-                double len = Math.hypot(x2 - x1, y2 - y1);
-                for (int i = 0; i < len; i += 2) {
-                    if ((i / 4) % 2 == 1) continue;
-                    int x = (int) Math.round(x1 + (x2 - x1) * i / len),
-                            y = (int) Math.round(y1 + (y2 - y1) * i / len);
-                    frame.pixel(x, y, Frame.alpha(color, .8));
-                    emissive.add(x, y, Pal.RED_4, .5);
-                }
-                frame.circle(x2, y2, 4, color);
-                emissive.add(x2, y2, Pal.RED_4, 1);
-            }
-            case FLOOR -> {
-                int a = toPixels(Math.min(t.x1(), t.x2())) - camX,
-                        b = toPixels(Math.max(t.x1(), t.x2())) - camX;
-                int y = toPixels(t.y1() > 0 ? t.y1() : GameRun.FLOOR) + camY;
-                for (int x = a; x <= b; x++) {
-                    boolean stripe = ((x + (int) (time * 20)) / 3) % 2 == 0;
-                    frame.pixel(x, y - 1, stripe ? color : Frame.alpha(Pal.RED_2, .6));
-                    if (stripe) emissive.add(x, y - 1, Pal.RED_4, .7);
-                    if (stripe && blink) frame.pixel(x, y - 2, Frame.alpha(Pal.RED_4, .5));
-                }
-            }
-            case CIRCLE -> {
-                int r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
-                int cx = toPixels(t.x1()) - camX, cy = toPixels(t.y1()) + camY;
-                int steps = Math.max(16, r * 5);
-                for (int i = 0; i < steps; i += 2) {
-                    double ang = i * Math.PI * 2 / steps + time;
-                    int x = (int) Math.round(cx + Math.cos(ang) * r),
-                            y = (int) Math.round(cy + Math.sin(ang) * r);
-                    frame.pixel(x, y, color);
-                    emissive.add(x, y, Pal.RED_4, .6);
-                }
-            }
-            case BEAM -> {
-                int y = toPixels(t.y1()) + camY;
-                double progress = 1 - Math.max(0, e.stateTime()) / 1.1;
-                for (int x = 0; x < W; x++) {
-                    if (((x + (int) (time * 30)) / 4) % 2 == 0) frame.pixel(x, y, color);
-                    emissive.add(x, y, Pal.GREEN_4, .25 + .5 * progress);
-                }
-                if (progress > .6) {
-                    for (int x = 0; x < W; x += 2) emissive.add(x, y - 1, Pal.GREEN_4, .4);
-                }
-            }
-            case COLUMN -> {
-                int x = toPixels(t.x1()) - camX, r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
-                for (int yy = 20; yy < RoomArt.FLOOR; yy += 3) {
-                    frame.pixel(x - r, yy + camY, Frame.alpha(Pal.RED_4, .5));
-                    frame.pixel(x + r, yy + camY, Frame.alpha(Pal.RED_4, .5));
-                }
-                for (int xx = x - r; xx <= x + r; xx++) {
-                    frame.pixel(xx, RoomArt.FLOOR - 1 + camY, color);
-                    emissive.add(xx, RoomArt.FLOOR - 1 + camY, Pal.RED_4, .6);
-                }
-            }
-        }
     }
 
     private void drawProjectile(Projectile q, GameRun run, FrameView view) {
