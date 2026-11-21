@@ -56,8 +56,7 @@ public abstract class Actor extends Body {
         double min = RoomLayout.WALL + width / 2, max = layout.width() - min;
         x = GameRun.clamp(x + vx * dt, min, max);
         if (flying()) {
-            y = GameRun.clamp(y + vy * dt, height + 30, GameRun.FLOOR);
-            grounded = y >= GameRun.FLOOR;
+            moveFlying(dt);
             return;
         }
         dropTime = Math.max(0, dropTime - dt);
@@ -72,6 +71,27 @@ public abstract class Actor extends Body {
             return;
         }
         if (vy < 0 || dropTime > 0) return;
+        landOnPlatform(layout, previousY);
+    }
+
+    /**
+     * Bewegt eine schwebende Figur senkrecht zwischen Decke und Boden.
+     *
+     * @param dt Sekunden
+     */
+    private void moveFlying(double dt) {
+        y = GameRun.clamp(y + vy * dt, height + 30, GameRun.FLOOR);
+        grounded = y >= GameRun.FLOOR;
+    }
+
+    /**
+     * Setzt eine fallende Figur auf den ersten Steg der Raumliste, den ihre Füsse in diesem Schritt
+     * von oben erreicht haben.
+     *
+     * @param layout Raumgeometrie
+     * @param previousY Fusshöhe vor dem Schritt
+     */
+    private void landOnPlatform(RoomLayout layout, double previousY) {
         for (Platform candidate : layout.platforms()) {
             if (previousY <= candidate.y() + 1 && y >= candidate.y() && candidate.covers(x)) {
                 y = candidate.y();
