@@ -1,14 +1,9 @@
 package ch.zhaw.abyss.infrastructure;
 
-import static ch.zhaw.abyss.infrastructure.PropertyReader.flag;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.integer;
-import static ch.zhaw.abyss.infrastructure.PropertyReader.list;
 import static ch.zhaw.abyss.infrastructure.PropertyReader.number;
 
-import ch.zhaw.abyss.application.Achievement;
-import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameRepository;
-import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.ActiveModule;
@@ -22,7 +17,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -73,67 +67,11 @@ public final class FileGameRepository implements GameRepository {
         try {
             var p = files.read(path);
             String version = p.getProperty("version");
-            var unlocks = new HashSet<String>();
-            int bestRoom = integer(p, "bestRoom", 0);
-            int cores = integer(p, "cores", 0);
             if (!VERSION.equals(version)) {
                 files.preserveOriginal(path);
-                int oldRooms = "1".equals(version) ? 12 : 18;
-                if (bestRoom < 0 || bestRoom > oldRooms)
-                    throw new IllegalArgumentException("Ungültiger alter Fortschritt");
-                bestRoom =
-                        (int) Math.round(bestRoom * (double) RoomGenerator.ROOM_COUNT / oldRooms);
-                for (String key : p.getProperty("unlocked", "PULSE").split(",")) {
-                    var module = ActiveModule.valueOf(key.trim());
-                    if (!module.startsUnlocked()) unlocks.add(Unlock.of(module));
-                }
-                // Dankeschön für bisherigen Fortschritt: ein Kern pro zwei Tauchgänge, höchstens
-                // 20.
-                cores = Math.min(20, integer(p, "runs", 0) / 2);
-            } else {
-                for (String id : list(p, "unlocks"))
-                    if (Unlock.find(id).isPresent()) unlocks.add(id);
+                return readLegacyProfile(p, version);
             }
-            var discovered = EnumSet.noneOf(Item.class);
-            for (String name : list(p, "discovered")) {
-                var item = Item.parse(name);
-                if (item != null) discovered.add(item);
-            }
-            var achievements = EnumSet.noneOf(Achievement.class);
-            for (String name : list(p, "achievements"))
-                for (var achievement : Achievement.values())
-                    if (achievement.name().equals(name)) achievements.add(achievement);
-            var settings = SettingsCodec.read(p);
-            var cosmetics =
-                    new Cosmetics(
-                            integer(p, "suit", 0),
-                            integer(p, "helmet", 0),
-                            integer(p, "visor", 0),
-                            integer(p, "trim", 0));
-            var loadout = Loadout.DEFAULT;
-            if (p.getProperty("loadout.diver") != null)
-                loadout =
-                        new Loadout(
-                                DiverClass.valueOf(p.getProperty("loadout.diver")),
-                                Weapon.valueOf(p.getProperty("loadout.weapon")),
-                                ActiveModule.valueOf(p.getProperty("loadout.module")),
-                                integer(p, "loadout.pressure", 0),
-                                flag(p, "loadout.explorer", false));
-            return new Profile(
-                    integer(p, "runs", 0),
-                    integer(p, "wins", 0),
-                    bestRoom,
-                    integer(p, "bestCycle", 0),
-                    integer(p, "kills", 0),
-                    cores,
-                    integer(p, "maxPressure", 0),
-                    unlocks,
-                    discovered,
-                    achievements,
-                    cosmetics,
-                    loadout,
-                    settings,
-                    CareerCodec.read(p));
+            return ProfileCodec.read(p);
         } catch (IllegalArgumentException | IOException e) {
             files.preserveOriginal(path);
             throw new IOException(
@@ -164,41 +102,7 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public void saveProfile(Profile profile) throws IOException {
-        var p = new Properties();
-        CareerCodec.write(p, profile.career());
-        p.setProperty("runs", "" + profile.runs());
-        p.setProperty("wins", "" + profile.wins());
-        p.setProperty("bestRoom", "" + profile.bestRoom());
-        p.setProperty("bestCycle", "" + profile.bestCycle());
-        p.setProperty("kills", "" + profile.totalKills());
-        p.setProperty("cores", "" + profile.cores());
-        p.setProperty("maxPressure", "" + profile.maxPressure());
-        p.setProperty(
-                "unlocks", profile.unlocks().stream().sorted().collect(Collectors.joining(",")));
-        p.setProperty(
-                "discovered",
-                profile.discovered().stream()
-                        .map(Enum::name)
-                        .sorted()
-                        .collect(Collectors.joining(",")));
-        p.setProperty(
-                "achievements",
-                profile.achievements().stream()
-                        .map(Enum::name)
-                        .sorted()
-                        .collect(Collectors.joining(",")));
-        var c = profile.cosmetics();
-        p.setProperty("suit", "" + c.suit());
-        p.setProperty("helmet", "" + c.helmet());
-        p.setProperty("visor", "" + c.visor());
-        p.setProperty("trim", "" + c.trim());
-        var l = profile.loadout();
-        p.setProperty("loadout.diver", l.diver().name());
-        p.setProperty("loadout.weapon", l.weapon().name());
-        p.setProperty("loadout.module", l.module().name());
-        p.setProperty("loadout.pressure", "" + l.pressure());
-        p.setProperty("loadout.explorer", "" + l.explorer());
-        SettingsCodec.write(p, profile.settings());
+        var p = ProfileCodec.write(profile);
         files.write(files.path("profile.properties"), p);
     }
 
@@ -211,6 +115,25 @@ public final class FileGameRepository implements GameRepository {
     @Override
     public void clearCheckpoint() throws IOException {
         files.delete(files.path("checkpoint.properties"));
+    }
+
+    /** Überträgt ein Profil der Formate 1 und 2 direkt ins heutige Profil. */
+    private static Profile readLegacyProfile(Properties p, String version) {
+        var unlocks = new HashSet<String>();
+        int bestRoom = integer(p, "bestRoom", 0);
+        int cores = integer(p, "cores", 0);
+        int oldRooms = "1".equals(version) ? 12 : 18;
+        if (bestRoom < 0 || bestRoom > oldRooms)
+            throw new IllegalArgumentException("Ungültiger alter Fortschritt");
+        bestRoom = (int) Math.round(bestRoom * (double) RoomGenerator.ROOM_COUNT / oldRooms);
+        for (String key : p.getProperty("unlocked", "PULSE").split(",")) {
+            var module = ActiveModule.valueOf(key.trim());
+            if (!module.startsUnlocked()) unlocks.add(Unlock.of(module));
+        }
+        // Dankeschön für bisherigen Fortschritt: ein Kern pro zwei Tauchgänge, höchstens
+        // 20.
+        cores = Math.min(20, integer(p, "runs", 0) / 2);
+        return ProfileCodec.read(p, bestRoom, cores, unlocks);
     }
 
     /**
