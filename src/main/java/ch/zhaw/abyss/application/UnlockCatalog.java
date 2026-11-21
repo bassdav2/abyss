@@ -25,7 +25,7 @@ final class UnlockCatalog {
         modules(list);
         items(list);
         gear(list);
-        cosmeticArrays(list);
+        cosmetics(list);
         return List.copyOf(list);
     }
 
@@ -122,21 +122,14 @@ final class UnlockCatalog {
      *
      * @param list wachsender Katalog
      */
-    private static void cosmeticArrays(List<Unlock> list) {
-        String[][] cosmetics = {
-            {"suit", "Anzugfarbe"},
-            {"helmet", "Helmform"},
-            {"visor", "Visierfarbe"},
-            {"trim", "Metallton"}
-        };
-        int[] counts = {Cosmetics.SUITS, Cosmetics.HELMETS, Cosmetics.VISORS, Cosmetics.TRIMS};
-        for (int c = 0; c < cosmetics.length; c++)
-            for (int i = 2; i < counts[c]; i++)
+    private static void cosmetics(List<Unlock> list) {
+        for (var slot : CosmeticSlot.ALL)
+            for (int i = 2; i < slot.options(); i++)
                 list.add(
                         new Unlock(
-                                Cosmetics.unlockId(cosmetics[c][0], i),
+                                slot.unlockId(i),
                                 Unlock.Category.COSMETIC,
-                                cosmetics[c][1] + " " + (i + 1),
+                                slot.title() + " " + (i + 1),
                                 "Neue Option für dein Aussehen.",
                                 2 + i / 2,
                                 null));
