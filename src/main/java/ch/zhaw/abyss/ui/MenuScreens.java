@@ -11,7 +11,6 @@ import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameService;
-import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.ActiveModule;
@@ -55,7 +54,7 @@ final class MenuScreens {
     private final TitleScreen titleScreen;
     private final HelpScreen helpScreen;
     private final SettingsScreen settingsScreen;
-    private Loadout loadout;
+    private final LoadoutDraft draft = new LoadoutDraft();
     private Cosmetics look;
     private String seed = "";
     private int archiveTab, archivePage;
@@ -73,14 +72,7 @@ final class MenuScreens {
 
     void openLoadout() {
         var profile = nav.service().profile();
-        if (loadout == null) loadout = profile.loadout();
-        if (!profile.owns(loadout.diver())) loadout = loadout.withDiver(DiverClass.MECHANIC);
-        if (!profile.owns(loadout.module()) && loadout.module() != loadout.diver().module())
-            loadout = loadout.withModule(loadout.diver().module());
-        if (!profile.owns(loadout.weapon()) && loadout.weapon() != loadout.diver().weapon())
-            loadout = loadout.withWeapon(loadout.diver().weapon());
-        if (loadout.pressure() > profile.maxPressure())
-            loadout = loadout.withPressure(profile.maxPressure());
+        draft.fitTo(profile);
     }
 
     void openWardrobe() {
@@ -337,22 +329,22 @@ final class MenuScreens {
         g.prefer("dive");
         // Spinde mit den Klassen
         var divers = DiverClass.values();
-        DiverClass shown = loadout.diver();
+        DiverClass shown = draft.current().diver();
         for (int i = 0; i < divers.length; i++) {
             var diver = divers[i];
             int x = 16 + i * 122, y = 70;
             boolean owned = profile.owns(diver);
-            boolean selected = loadout.diver() == diver;
+            boolean selected = draft.current().diver() == diver;
             int accent = selected ? Pal.RUST_6 : owned ? Pal.STEEL_5 : Pal.RED_3;
             String id = "diver." + i;
             if (g.card(id, x, y, 114, 178, accent, true)) {
-                if (owned) loadout = loadout.withDiver(diver);
+                if (owned) draft.replace(draft.current().withDiver(diver));
                 else
                     Unlock.find(Unlock.of(diver))
                             .ifPresent(
                                     unlock -> {
                                         if (service.purchase(unlock)) {
-                                            loadout = loadout.withDiver(diver);
+                                            draft.replace(draft.current().withDiver(diver));
                                             nav.toast(diver.title() + " freigeschaltet");
                                         } else nav.toast("Nicht genug Kerne");
                                     });
@@ -404,7 +396,7 @@ final class MenuScreens {
                 "START: " + shown.weapon().title() + " · " + shown.module().title(),
                 Gui.DIM);
         String status =
-                loadout.diver() == shown
+                draft.current().diver() == shown
                         ? "AUSGEWÄHLT"
                         : profile.owns(shown)
                                 ? "ENTER · WÄHLEN"
@@ -413,7 +405,7 @@ final class MenuScreens {
                 648,
                 230,
                 status,
-                loadout.diver() == shown
+                draft.current().diver() == shown
                         ? Pal.RUST_6
                         : profile.owns(shown) || profile.cores() >= shown.unlockCost()
                                 ? Pal.TEAL_5
@@ -421,49 +413,53 @@ final class MenuScreens {
         // Waffe, Modul, Druck
         var weapons = new ArrayList<Weapon>();
         for (var weapon : Weapon.values())
-            if (profile.owns(weapon) || weapon == loadout.diver().weapon()) weapons.add(weapon);
+            if (profile.owns(weapon) || weapon == draft.current().diver().weapon())
+                weapons.add(weapon);
         var modules = new ArrayList<ActiveModule>();
         for (var module : ActiveModule.values())
-            if (profile.owns(module) || module == loadout.diver().module()) modules.add(module);
+            if (profile.owns(module) || module == draft.current().diver().module())
+                modules.add(module);
         int d =
                 selector(
                         g,
                         "weapon",
                         16,
                         "WAFFE",
-                        IconArt.weapon(loadout.weapon()),
-                        loadout.weapon().title(),
-                        loadout.weapon().description());
+                        IconArt.weapon(draft.current().weapon()),
+                        draft.current().weapon().title(),
+                        draft.current().weapon().description());
         if (d != 0)
-            loadout =
-                    loadout.withWeapon(
-                            weapons.get(
-                                    Math.floorMod(
-                                            weapons.indexOf(loadout.weapon()) + d,
-                                            weapons.size())));
+            draft.replace(
+                    draft.current()
+                            .withWeapon(
+                                    weapons.get(
+                                            Math.floorMod(
+                                                    weapons.indexOf(draft.current().weapon()) + d,
+                                                    weapons.size()))));
         d =
                 selector(
                         g,
                         "module",
                         328,
-                        "FÄHIGKEIT · " + loadout.module().cost() + " E",
-                        IconArt.module(loadout.module()),
-                        loadout.module().title(),
-                        loadout.module().description());
+                        "FÄHIGKEIT · " + draft.current().module().cost() + " E",
+                        IconArt.module(draft.current().module()),
+                        draft.current().module().title(),
+                        draft.current().module().description());
         if (d != 0)
-            loadout =
-                    loadout.withModule(
-                            modules.get(
-                                    Math.floorMod(
-                                            modules.indexOf(loadout.module()) + d,
-                                            modules.size())));
+            draft.replace(
+                    draft.current()
+                            .withModule(
+                                    modules.get(
+                                            Math.floorMod(
+                                                    modules.indexOf(draft.current().module()) + d,
+                                                    modules.size()))));
         String pressureInfo =
-                loadout.pressure() == 0
+                draft.current().pressure() == 0
                         ? "Ein Sieg schaltet Schwierigkeit 1 frei."
                         : "+"
-                                + loadout.pressure() * 12
+                                + draft.current().pressure() * 12
                                 + " % Gegnerleben, +"
-                                + loadout.pressure() * 10
+                                + draft.current().pressure() * 10
                                 + " % Schaden.";
         d =
                 selector(
@@ -475,12 +471,17 @@ final class MenuScreens {
                                 + "/"
                                 + RunSetup.MAX_PRESSURE,
                         IconArt.misc("skull"),
-                        loadout.pressure() == 0 ? "Normal" : "Schwierigkeit " + loadout.pressure(),
+                        draft.current().pressure() == 0
+                                ? "Normal"
+                                : "Schwierigkeit " + draft.current().pressure(),
                         pressureInfo);
         if (d != 0)
-            loadout =
-                    loadout.withPressure(
-                            Math.floorMod(loadout.pressure() + d, profile.maxPressure() + 1));
+            draft.replace(
+                    draft.current()
+                            .withPressure(
+                                    Math.floorMod(
+                                            draft.current().pressure() + d,
+                                            profile.maxPressure() + 1)));
         // Startoptionen
         g.panel(16, 368, 612, 104);
         boolean explorer =
@@ -490,19 +491,20 @@ final class MenuScreens {
                         386,
                         576,
                         "Entdecker · mehr Leben, mehr Schaden",
-                        loadout.explorer());
-        if (explorer != loadout.explorer()) loadout = loadout.withExplorer(explorer);
+                        draft.current().explorer());
+        if (explorer != draft.current().explorer())
+            draft.replace(draft.current().withExplorer(explorer));
         g.text(36, 430, "SEED", Gui.DIM);
         seed = g.field("seed", 80, 424, 220, seed, "zufällig");
         if (g.button("daily", 316, 422, 292, 26, "TAGESTAUCHGANG", Tone.TEAL, true))
             seed = "" + GameService.dailySeed(LocalDate.now());
         foot(g);
         if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) {
-            service.rememberLoadout(loadout);
+            service.rememberLoadout(draft.current());
             nav.title();
         }
         if (g.button("wardrobe", 172, FOOT + 4, 180, 32, "AUSSEHEN", Tone.STEEL, true)) {
-            service.rememberLoadout(loadout);
+            service.rememberLoadout(draft.current());
             nav.wardrobe();
         }
         // Tauchhebel
@@ -512,7 +514,7 @@ final class MenuScreens {
         f.fill(920, 380, 10, 10, lamp ? Pal.GREEN_4 : Pal.GREEN_1);
         if (g.button("dive", 656, 400, 272, 48, "TAUCHEN  →", Tone.AMBER, true)) {
             long value = seed.isBlank() ? System.nanoTime() : Long.parseLong(seed);
-            nav.startRun(loadout, value);
+            nav.startRun(draft.current(), value);
         }
         g.center(792, 456, seed.isBlank() ? "ZUFÄLLIGE ROUTE" : "SEED " + seed, Gui.DIM);
     }
@@ -536,8 +538,9 @@ final class MenuScreens {
         var f = g.frame();
         g.header("AUSSEHEN", "DEIN ANZUG. DEINE FARBEN.", Tone.TEAL);
         cores(g, profile.cores());
-        var diver = loadout != null ? loadout.diver() : profile.loadout().diver();
-        var weapon = loadout != null ? loadout.weapon() : profile.loadout().weapon();
+        var diver = draft.current() != null ? draft.current().diver() : profile.loadout().diver();
+        var weapon =
+                draft.current() != null ? draft.current().weapon() : profile.loadout().weapon();
         var anims = nav.bank().diver(look, weapon, diver);
         // Spiegel
         g.panel(16, 68, 336, 412);
@@ -601,7 +604,7 @@ final class MenuScreens {
 
     private void leaveWardrobe() {
         look = null;
-        if (loadout != null) nav.loadout();
+        if (draft.current() != null) nav.loadout();
         else nav.title();
     }
 
