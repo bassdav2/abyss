@@ -2,7 +2,8 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Entrückung der Prismenkaiserin nach jedem Phasenwechsel: Sie steigt unangreifbar auf und lässt
- * dann einen geschlossenen Ring aus Prismageschossen los.
+ * dann einen geschlossenen Ring aus Prismageschossen los. Das Muster steht nicht in der Rotation;
+ * {@link EmpressBrain#selectPattern} erzwingt es und macht die Kaiserin dabei unangreifbar.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EmpressBrain}.
  *
@@ -33,11 +34,13 @@ final class EmpressAscend implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final int RECOVER_SECONDS = 1;
 
+    /** Ausholzeit in Sekunden: so lange ist die Kaiserin unangreifbar. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis um die Kaiserin, derselbe wie vor dem Sternenbruch. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -48,6 +51,7 @@ final class EmpressAscend implements BossAttack {
                 0);
     }
 
+    /** Steigt über der Raummitte auf. */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         double center = run.layout().width() / 2;
@@ -55,11 +59,18 @@ final class EmpressAscend implements BossAttack {
                 enemy, center, GameRun.FLOOR - ASCENT_HEIGHT + enemy.height / 2, ASCENT_SPEED);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Macht die Kaiserin wieder angreifbar, feuert den geschlossenen Ring über {@link
+     * EmpressBrain#ring} und meldet danach einen Stoss. Der Ring liest die Uhr, die {@link
+     * EmpressBrain#beforeBegin} eben zurückgesetzt hat, als Drehwinkel. Verbraucht je Geschoss eine
+     * Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         enemy.veiled = false;
@@ -69,12 +80,14 @@ final class EmpressAscend implements BossAttack {
                         GameEvent.Type.PULSE, enemy.x, enemy.centerY(), PULSE_EVENT_RADIUS, ""));
     }
 
+    /** Schwebt im Ruheverhalten der Kaiserin. */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         brain.idle(enemy, run, seconds);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
