@@ -33,6 +33,14 @@ final class DiverPoses {
 
     private DiverPoses() {}
 
+    /**
+     * Liefert die Posen einer Animation in Bildfolge. Die Länge der Liste ist die Bildzahl der
+     * Animation; auch {@link Anim#DOWN} braucht genau einen Eintrag, obwohl die Figur dessen Werte
+     * nicht liest.
+     *
+     * @param anim Animation
+     * @return neue, veränderbare Liste mit einer Pose je Einzelbild
+     */
     static List<Pose> poses(Anim anim) {
         var list = new ArrayList<Pose>();
         switch (anim) {
@@ -55,6 +63,11 @@ final class DiverPoses {
         return list;
     }
 
+    /**
+     * Ruhe: aufrechte Haltung, ab dem dritten Bild um ein Pixel abgesenkt.
+     *
+     * @param list Liste, an die die Posen angehängt werden
+     */
     private static void idle(List<Pose> list) {
         int[] bobs = {0, 0, 1, 1};
         for (int i = 0; i < IDLE_FRAME_COUNT; i++) {
@@ -63,6 +76,12 @@ final class DiverPoses {
         }
     }
 
+    /**
+     * Laufzyklus: Füsse und Hände pendeln gegenläufig auf einer Kosinuswelle, der Körper wippt
+     * zweimal je Zyklus.
+     *
+     * @param list Liste, an die die Posen angehängt werden
+     */
     private static void run(List<Pose> list) {
         for (int i = 0; i < RUN_FRAME_COUNT; i++) {
             double t = i / RUN_FRAME_COUNT_D * Math.PI * 2;
