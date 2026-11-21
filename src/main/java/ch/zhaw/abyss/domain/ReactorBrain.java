@@ -14,11 +14,14 @@ final class ReactorBrain extends BossBrain {
     /** Dauer der Vorwarnung einer Kernschmelze. */
     static final double MELTDOWN_TIME = 4.2;
 
-    private static final int[][] CYCLES = {
-        {FAN, WAVE, SPIRAL, FAN, WAVE},
-        {GRID, FAN, BEAM, SPIRAL, WAVE, BEAM},
-        {MELTDOWN, SPIRAL, BEAM, GRID, PULSE, FAN, BEAM}
-    };
+    /** Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. */
+    private static final AttackRotation ROTATION =
+            AttackRotation.of(
+                    new int[][] {
+                        {FAN, WAVE, SPIRAL, FAN, WAVE},
+                        {GRID, FAN, BEAM, SPIRAL, WAVE, BEAM},
+                        {MELTDOWN, SPIRAL, BEAM, GRID, PULSE, FAN, BEAM}
+                    });
 
     /** Angriffsmuster des Reaktorkerns, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
@@ -50,8 +53,7 @@ final class ReactorBrain extends BossBrain {
 
     @Override
     void selectPattern(Enemy e, GameRun run) {
-        var cycle = CYCLES[e.phase];
-        e.pattern = cycle[e.attacks % cycle.length];
+        e.pattern = ROTATION.patternAt(e.phase, e.attacks, run.cycle());
     }
 
     @Override
