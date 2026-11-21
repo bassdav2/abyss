@@ -21,6 +21,45 @@ public final class RoomArt {
     /** Bodenhöhe in Pixeln. */
     public static final int FLOOR = (int) Math.round(GameRun.FLOOR * PX);
 
+    /** Unterkante der Decke in Pixeln; darunter beginnen Wand, Rippen und Kabel. */
+    static final int CEILING_BOTTOM_PX = 26;
+
+    /** Flackerart {@link Light#flicker()}: ruhiges Licht. */
+    static final int FLICKER_STEADY = 0;
+
+    /** Flackerart {@link Light#flicker()}: flackerndes Licht. */
+    static final int FLICKER_FLICKERING = 1;
+
+    /** Flackerart {@link Light#flicker()}: pulsierendes Licht. */
+    static final int FLICKER_PULSING = 2;
+
+    /** Flackerart {@link Light#flicker()}: defektes Licht, das aussetzt. */
+    static final int FLICKER_BROKEN = 3;
+
+    /** Vordergrundart {@link Foreground#kind()}: hängendes Kabel. */
+    static final int FOREGROUND_CABLE = 0;
+
+    /** Vordergrundart {@link Foreground#kind()}: senkrechtes Rohr. */
+    static final int FOREGROUND_PIPE = 1;
+
+    /** Vordergrundart {@link Foreground#kind()}: Strebe. */
+    static final int FOREGROUND_STRUT = 2;
+
+    /** Vordergrundart {@link Foreground#kind()}: Maschine am unteren Rand. */
+    static final int FOREGROUND_MACHINE = 3;
+
+    /** Vordergrundart {@link Foreground#kind()}: Kette. */
+    static final int FOREGROUND_CHAIN = 4;
+
+    /** Sektionsnummer der Hecksektion. */
+    static final int STERN_SECTION = 0;
+
+    /** Sektionsnummer des Maschinendecks. */
+    static final int ENGINE_DECK = 1;
+
+    /** Sektionsnummer des Forschungsdecks. */
+    static final int RESEARCH_DECK = 2;
+
     /**
      * Statische Lichtquelle.
      *
