@@ -14,6 +14,78 @@ import ch.zhaw.abyss.ui.render.SubmarineHull.Placement;
  * <p>Muster: Pure Fabrication (aus {@link SubmarineHull} gelöst).
  */
 final class SubmarineRoomWindows {
+    /** Grundhelligkeit eines flackernden Raumfensters als Faktor. */
+    private static final double FLICKER_BASE_FACTOR = .75;
+
+    /** Schwankung der Helligkeit eines Raumfensters als Faktor. */
+    private static final double FLICKER_RANGE_FACTOR = .25;
+
+    /** Phasenversatz des Flackerns je Raum in Bogenmass. */
+    private static final double FLICKER_PHASE_STEP_RADIANS = 1.7;
+
+    /** Schritt der Folge, in der die Räume kurz ausfallen. */
+    private static final int DROPOUT_ROOM_STEP = 7;
+
+    /** Takt der Ausfälle in Schritten je Sekunde. */
+    private static final int DROPOUT_STEPS_PER_SECOND = 3;
+
+    /** Periode der Ausfallfolge in Schritten. */
+    private static final int DROPOUT_PERIOD = 23;
+
+    /** Helligkeit eines ausfallenden Raumfensters als Faktor. */
+    private static final double DROPOUT_FLICKER_FACTOR = .3;
+
+    /** Schwarz zum Abdunkeln durchquerter Räume. */
+    private static final int BLACK = 0xFF000000;
+
+    /** Anteil Schwarz im Licht eines durchquerten Raums. */
+    private static final double PASSED_DARKEN_SHARE = .5;
+
+    /** Radius des Raumlichts in Pixeln. */
+    private static final int ROOM_LIGHT_RADIUS_PX = 24;
+
+    /** Grösste Stärke des Raumlichts. */
+    private static final double ROOM_LIGHT_INTENSITY = .35;
+
+    /** Farbe des Messingrahmens über dem Fenster. */
+    private static final int BRASS = 0xFF8A7A58;
+
+    /** Farbe des dunklen Glases. */
+    private static final int GLASS_DARK = 0xFF0A0E14;
+
+    /** Unterste Zeile der leuchtenden Glasfläche (ausschliesslich) in Pixeln. */
+    private static final int GLASS_BOTTOM_ROW_PX = 17;
+
+    /** Abstand der leuchtenden Glasfläche vom rechten Rand in Pixeln. */
+    private static final int GLASS_RIGHT_INSET_PX = 3;
+
+    /** Zeilen, über die das Glas nach unten ausblendet, in Pixeln. */
+    private static final double GLASS_FADE_ROWS_PX = 18.0;
+
+    /** Geringster Anteil der Raumfarbe im Glas. */
+    private static final double GLASS_MIN_SHARE = .45;
+
+    /** Leuchtstärke des Glases. */
+    private static final double GLASS_GLOW_INTENSITY = .28;
+
+    /** Mitte des auf 0 bis 1 abgebildeten Sinuspulses. */
+    private static final double PULSE_CENTER = .5;
+
+    /** Pulsfrequenz der Positionsmarke in Bogenmass je Sekunde. */
+    private static final int MARKER_PULSE_RADIANS_PER_SECOND = 6;
+
+    /** Radius des Leuchtens der Positionsmarke in Pixeln. */
+    private static final int MARKER_GLOW_RADIUS_PX = 12;
+
+    /** Anzahl der Zeilen des Widerscheins unter dem Fenster. */
+    private static final int REFLECTION_ROW_COUNT = 4;
+
+    /** Zeilenzahl {@link #REFLECTION_ROW_COUNT} als Gleitkommazahl. */
+    private static final double REFLECTION_ROW_COUNT_D = REFLECTION_ROW_COUNT;
+
+    /** Deckkraft der obersten Zeile des Widerscheins. */
+    private static final double REFLECTION_ALPHA = .22;
+
     private static final int[] SECTOR_LIGHT = {0xFFFFB866, 0xFF9CFF8A, 0xFFC8A4FF, 0xFF8AD4FF};
     private final Frame frame, emissive;
     private final LightMap lights;
@@ -34,29 +106,42 @@ final class SubmarineRoomWindows {
             int sector = i / RoomGenerator.SECTOR_ROOMS;
             int light = SECTOR_LIGHT[sector];
             boolean boss = RoomGenerator.bossDepth(i);
-            double flicker = calm ? 1 : .75 + .25 * Math.sin(time * 2 + i * 1.7);
-            if (!calm && (i * 7 + (int) (time * 3)) % 23 == 0) flicker = .3;
+            double flicker =
+                    calm
+                            ? 1
+                            : FLICKER_BASE_FACTOR
+                                    + FLICKER_RANGE_FACTOR
+                                            * Math.sin(time * 2 + i * FLICKER_PHASE_STEP_RADIANS);
+            if (!calm
+                    && (i * DROPOUT_ROOM_STEP + (int) (time * DROPOUT_STEPS_PER_SECOND))
+                                    % DROPOUT_PERIOD
+                            == 0) flicker = DROPOUT_FLICKER_FACTOR;
             boolean passed = current >= 0 && i < current;
             boolean here = i == current;
-            int fill = passed ? Pal.mix(light, 0xFF000000, .5) : light;
+            int fill = passed ? Pal.mix(light, BLACK, PASSED_DARKEN_SHARE) : light;
             drawRoomGlass(rx, ry, roomW, fill, flicker);
             if (boss && marks > 0) drawBossMarker(rx, ry, roomW);
             if (here) drawPositionMarker(rx, ry, roomW, time);
             drawRoomReflection(rx, ry, roomW, fill, flicker);
-            lights.point(rx + roomW / 2.0, ry + 8, 24, light, .35 * flicker);
+            lights.point(
+                    rx + roomW / 2.0,
+                    ry + 8,
+                    ROOM_LIGHT_RADIUS_PX,
+                    light,
+                    ROOM_LIGHT_INTENSITY * flicker);
         }
     }
 
     private void drawRoomGlass(int rx, int ry, int roomW, int fill, double flicker) {
         frame.rect(rx, ry - 1, roomW, 20, Pal.OUTLINE);
-        frame.fill(rx + 1, ry - 1, roomW - 2, 1, 0xFF8A7A58);
-        frame.fill(rx + 1, ry, roomW - 2, 18, 0xFF0A0E14);
-        for (int yy = 1; yy < 17; yy++)
-            for (int xx = 2; xx < roomW - 3; xx++) {
-                double v = (1 - yy / 18.0) * flicker;
-                int c = Pal.mix(0xFF0A0E14, fill, .45 + .5 * v);
+        frame.fill(rx + 1, ry - 1, roomW - 2, 1, BRASS);
+        frame.fill(rx + 1, ry, roomW - 2, 18, GLASS_DARK);
+        for (int yy = 1; yy < GLASS_BOTTOM_ROW_PX; yy++)
+            for (int xx = 2; xx < roomW - GLASS_RIGHT_INSET_PX; xx++) {
+                double v = (1 - yy / GLASS_FADE_ROWS_PX) * flicker;
+                int c = Pal.mix(GLASS_DARK, fill, GLASS_MIN_SHARE + .5 * v);
                 frame.pixel(rx + xx, ry + yy, c);
-                emissive.add(rx + xx, ry + yy, fill, .28 * v);
+                emissive.add(rx + xx, ry + yy, fill, GLASS_GLOW_INTENSITY * v);
             }
     }
 
@@ -66,20 +151,21 @@ final class SubmarineRoomWindows {
     }
 
     private void drawPositionMarker(int rx, int ry, int roomW, double time) {
-        double pulse = .5 + .5 * Math.sin(time * 6);
+        double pulse = PULSE_CENTER + .5 * Math.sin(time * MARKER_PULSE_RADIANS_PER_SECOND);
         frame.rect(rx, ry - 1, roomW, 20, Pal.WHITE);
-        emissive.glow(rx + roomW / 2, ry + 9, 12, Pal.WHITE, .5 * pulse);
+        emissive.glow(rx + roomW / 2, ry + 9, MARKER_GLOW_RADIUS_PX, Pal.WHITE, .5 * pulse);
         frame.fill(rx + roomW / 2 - 1, ry + 12, 3, 5, Pal.RUST_6);
         frame.fill(rx + roomW / 2 - 2, ry + 9, 5, 3, Pal.RUST_6);
     }
 
     private void drawRoomReflection(int rx, int ry, int roomW, int fill, double flicker) {
-        for (int k = 0; k < 4; k++)
+        for (int k = 0; k < REFLECTION_ROW_COUNT; k++)
             frame.fill(
                     rx + 2,
                     ry + 19 + k,
                     roomW - 4,
                     1,
-                    Frame.alpha(fill, .22 * flicker * (1 - k / 4.0)));
+                    Frame.alpha(
+                            fill, REFLECTION_ALPHA * flicker * (1 - k / REFLECTION_ROW_COUNT_D)));
     }
 }
