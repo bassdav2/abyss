@@ -8,10 +8,13 @@ import java.util.Random;
  * Erzeugt die Schwarmkontingente je Welle eines Raums aus einem eigenen Strom, der für alle Wellen
  * des Raums derselbe bleibt.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link SectorProfile}.
+ * <p>Nicht zuständig für die Wellen fest platzierter Gegner ({@link WaveGenerator}).
+ *
+ * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link HordeMix},
+ * {@link SectorProfile}. Zustandslos.
  */
 final class HordeGenerator {
-    /** Obergrenze der Schwarmgegner pro Welle. */
+    /** Obergrenze der Schwarmgegner pro Welle; ohne Nutzer ausserhalb dieser Klasse. */
     static final int MAX_HORDE = 4000;
 
     /** Schwarmgegner je Welle im allerersten Raum. */
@@ -84,6 +87,13 @@ final class HordeGenerator {
      * Schwarmkontingente je Welle. Sie wachsen mit Raumtiefe, Zyklus und Druckstufe: früh begleiten
      * eine Handvoll Milben die Patrouille, im Endgame strömen hunderte Gegner nach. Eigener
      * Zufallsstrom, damit die übrigen Raumdaten unverändert bleiben.
+     *
+     * @param context Eckdaten des Raums
+     * @param waveCount Anzahl der Wellen fest platzierter Gegner
+     * @param condition Raumzustand
+     * @param threat Bedrohung des Raums
+     * @param random Strom der Schwärme, einer für alle Wellen; Wellen ohne Schwarm ziehen nicht
+     * @return Kontingente je Welle, so viele Einträge wie Wellen
      */
     List<List<RoomPlan.Horde>> hordes(
             RoomContext context,
@@ -150,7 +160,7 @@ final class HordeGenerator {
     }
 
     /**
-     * Ohne Aufrufer ausserhalb; paketintern wie bisher.
+     * Ohne Aufrufer ausserhalb dieser Klasse; paketintern wie zuvor in {@link RoomGenerator}.
      *
      * @return Vervielfacher der Schwarmgrösse aus der Druckstufe, ab 1
      */
@@ -176,6 +186,12 @@ final class HordeGenerator {
     /**
      * Teilt die Gesamtzahl nach Anteilen auf die Arten auf. Zieht je Art ausser der letzten genau
      * einen Wert; die letzte Art bekommt den Rest.
+     *
+     * @param kinds Schwarmarten; wird nur gelesen
+     * @param share Anteil je Art (0 bis 1); wird nur gelesen
+     * @param total Schwarmgegner der Welle, positiv
+     * @param random Strom der Schwärme
+     * @return Kontingente je Art, ohne leere
      */
     private static List<RoomPlan.Horde> distribute(
             EnemyKind[] kinds, double[] share, int total, Random random) {
