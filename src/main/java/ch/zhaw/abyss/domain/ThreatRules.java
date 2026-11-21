@@ -4,7 +4,8 @@ package ch.zhaw.abyss.domain;
  * Wendet die Laufzeitregeln der Bedrohung eines Raums an: Ansage, Sperrfeuer, Panzerung, Kolosse,
  * Regeneration und Flutwelle.
  *
- * <p>Nicht zuständig für Bedrohungen, die nur die Raumerzeugung prägen ({@link RoomGenerator}).
+ * <p>Nicht zuständig für die Wirkung der Bedrohungen auf die Raumerzeugung ({@link RoomGenerator});
+ * Luftschlag und Brutnester wirken nur dort.
  *
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Threat}.
  */
@@ -75,20 +76,38 @@ final class ThreatRules {
     /** Faktor auf das Leben der Schwarmgegner unter der Bedrohung Flutwelle (1 = unverändert). */
     private static final double FLOOD_SWARM_HEALTH_FACTOR = .5;
 
+    /** Tauchgang, dessen Raum, Figur, Zufallsstrom und Gefahren die Regeln lesen und ändern. */
     private final GameRun run;
+
+    /** Sekunden bis zur nächsten Salve des Sperrfeuers; zählt nur unter dieser Bedrohung. */
     private double barrageTimer;
+
+    /** Ob die Bedrohung in diesem Raum schon gemeldet ist. */
     private boolean threatAnnounced;
 
+    /**
+     * Legt nur den Verweis ab.
+     *
+     * @param run Tauchgang; beim Erzeugen sind Raum und Figur noch nicht gesetzt
+     */
     ThreatRules(GameRun run) {
         this.run = run;
     }
 
+    /** Setzt Ansage und Takt des Sperrfeuers für den neu betretenen Raum zurück. */
     void enterRoom() {
         barrageTimer = BARRAGE_FIRST_DELAY_SECONDS;
         threatAnnounced = false;
     }
 
-    /** Bedrohungen mit eigenem Takt: Sperrfeuer lässt Einschläge um die Figur niedergehen. */
+    /**
+     * Meldet die Bedrohung des Raums und lässt unter Sperrfeuer im Takt Salven niedergehen.
+     *
+     * <p>Reihenfolge je Schritt: Ansage, Takt herunterzählen, bei abgelaufenem Takt eine Salve.
+     * Ohne Bedrohung geschieht nichts.
+     *
+     * @param seconds Schrittweite in Sekunden
+     */
     void update(double seconds) {
         if (run.room().threat() == Threat.NONE) return;
         announceOnce();
@@ -98,7 +117,10 @@ final class ThreatRules {
         launchVolley();
     }
 
-    /** Meldet die Bedrohung einmal je Raum. */
+    /**
+     * Meldet die Bedrohung einmal je Raum mit {@link GameEvent.Type#THREAT}, sobald die Raumzeit
+     * {@value #ANNOUNCE_AT_SECONDS} Sekunden übersteigt.
+     */
     private void announceOnce() {
         // Erst nach der Raumkarte, damit sich Banner und Titel nicht überlagern.
         if (!threatAnnounced && run.roomTime() > ANNOUNCE_AT_SECONDS) {
@@ -113,7 +135,12 @@ final class ThreatRules {
         }
     }
 
-    /** Stellt den Takt des Sperrfeuers neu und lässt eine Salve um die Figur niedergehen. */
+    /**
+     * Stellt den Takt des Sperrfeuers neu und lässt eine Salve um die Figur niedergehen.
+     *
+     * <p>Zieht je Einschlag einen Zufallszug für den Versatz, in der Folge der Einschläge von links
+     * nach rechts.
+     */
     private void launchVolley() {
         barrageTimer =
                 Math.max(
@@ -143,11 +170,22 @@ final class ThreatRules {
         }
     }
 
-    /** Wendet die Bedrohung des Raums auf einen neuen Gegner an. */
+    /**
+     * Panzert einen neuen Gegner unter der Bedrohung Panzerschwarm; Bosse bleiben ungepanzert.
+     *
+     * @param enemy eben erzeugter Gegner
+     */
     void fortify(Enemy enemy) {
         if (run.room().threat() == Threat.ARMORED && !enemy.kind.boss()) enemy.plated = true;
     }
 
+    /**
+     * Macht einen neuen Gegner unter der Bedrohung Kolosse grösser und zäher und füllt sein Leben
+     * auf; Bosse bleiben unverändert.
+     *
+     * @param enemy eben erzeugter Gegner einer Welle
+     * @param kind Gegnerart laut Wellenplan; entscheidet, ob der Gegner als Boss gilt
+     */
     void enlargeColossus(Enemy enemy, EnemyKind kind) {
         if (run.room().threat() == Threat.COLOSSUS && !kind.boss()) {
             enemy.maxHealth *= COLOSSUS_TOUGHNESS_FACTOR;
@@ -159,6 +197,13 @@ final class ThreatRules {
         }
     }
 
+    /**
+     * Heilt einen Gegner unter der Bedrohung Regeneration, solange weder Brand noch Kälte noch
+     * Frost auf ihm liegt und seine Treffersperre weit genug abgelaufen ist.
+     *
+     * @param enemy lebender Gegner
+     * @param seconds Schrittweite in Sekunden
+     */
     void regenerate(Enemy enemy, double seconds) {
         if (run.room().threat() == Threat.REGEN
                 && enemy.regenDelay <= REGEN_MAX_DELAY_REMAINING_SECONDS
@@ -171,6 +216,11 @@ final class ThreatRules {
                             enemy.health + enemy.maxHealth * REGEN_SHARE_PER_SECOND * seconds);
     }
 
+    /**
+     * Liefert den Faktor der Bedrohung Flutwelle auf das Leben der Schwarmgegner.
+     *
+     * @return {@value #FLOOD_SWARM_HEALTH_FACTOR} unter Flutwelle, sonst 1
+     */
     double swarmHealthFactor() {
         return run.room().threat() == Threat.FLOOD ? FLOOD_SWARM_HEALTH_FACTOR : 1;
     }
