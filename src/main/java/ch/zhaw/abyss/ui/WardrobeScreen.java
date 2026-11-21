@@ -10,17 +10,10 @@ import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.Unlock;
-import ch.zhaw.abyss.domain.DiverClass;
-import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.pixel.Frame;
-import ch.zhaw.abyss.ui.pixel.Sprite;
-
-import java.util.List;
-import java.util.Map;
 
 /**
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
@@ -31,11 +24,13 @@ import java.util.Map;
 final class WardrobeScreen {
     private final Navigator nav;
     private final LoadoutDraft draft;
+    private final WardrobeMirror mirror;
     private Cosmetics look;
 
     WardrobeScreen(Navigator nav, LoadoutDraft draft) {
         this.nav = nav;
         this.draft = draft;
+        this.mirror = new WardrobeMirror(nav);
     }
 
     void open() {
@@ -51,32 +46,11 @@ final class WardrobeScreen {
         var diver = draft.current() != null ? draft.current().diver() : profile.loadout().diver();
         var weapon =
                 draft.current() != null ? draft.current().weapon() : profile.loadout().weapon();
-        mirror(g, f, diver, weapon);
+        mirror.draw(g, f, look, diver, weapon);
         boolean allOwned = selectors(g, service, profile);
         foot(g);
         footerButtons(g, service, allOwned);
         g.prefer("look.0");
-    }
-
-    private void mirror(Gui g, Frame f, DiverClass diver, Weapon weapon) {
-        var anims = nav.bank().diver(look, weapon, diver);
-        // Spiegel
-        g.panel(16, 68, 336, 412);
-        g.screen(28, 80, 312, 284, Tone.TEAL);
-        f.addRect(80, 96, 208, 256, 0xFFB8E0FF, .05);
-        var idle = anims.get(DiverArt.Anim.IDLE);
-        g.sprite(idle.get(((int) (g.time() * 4)) % idle.size()), 184, 352, 6);
-        previews(g, anims, weapon);
-    }
-
-    /** Zeichnet unter dem Spiegel die kleinen Vorschauen für Angriff, Laufen und Springen. */
-    private static void previews(Gui g, Map<DiverArt.Anim, List<Sprite>> anims, Weapon weapon) {
-        var attack = anims.get(DiverArt.of(weapon.combo().getFirst().style()));
-        var run = anims.get(DiverArt.Anim.RUN);
-        var jump = anims.get(DiverArt.Anim.JUMP);
-        g.sprite(attack.get(((int) (g.time() * 8)) % attack.size()), 84, 466, 2);
-        g.sprite(run.get(((int) (g.time() * 10)) % run.size()), 184, 466, 2);
-        g.sprite(jump.get(((int) (g.time() * 3)) % jump.size()), 284, 466, 2);
     }
 
     private boolean selectors(Gui g, GameService service, Profile profile) {
