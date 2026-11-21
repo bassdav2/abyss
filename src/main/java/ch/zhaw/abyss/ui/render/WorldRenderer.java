@@ -105,6 +105,7 @@ public final class WorldRenderer {
     private final ForegroundPainter foreground = new ForegroundPainter(canvas);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
+    private final PowerSupply supply;
     private final SubmarineScene submarine;
     private final EventEffects events;
     private final ActorPainter actors;
@@ -118,9 +119,6 @@ public final class WorldRenderer {
     /** Phase des Pulsierens bei niedriger Gesundheit in Bogenmass; steht bei voller Gesundheit. */
     private double lowHealthPulse;
 
-    /** Stromversorgung im Raum: 0 bei Stromausfall, steigt nach dem Sichern wieder auf 1. */
-    private double power = 1;
-
     private final ScreenFeel feel = new ScreenFeel();
     private final HitStopBudget hitStops = new HitStopBudget();
 
@@ -132,6 +130,7 @@ public final class WorldRenderer {
         this.font = font;
         this.bank = bank;
         this.hud = new HudRenderer(font);
+        this.supply = new PowerSupply(hud);
         this.overlay = new WorldOverlay(ui, hud);
         this.submarine = new SubmarineScene(frame, emissive, lights, post, ocean, font);
         this.events = new EventEffects(fx, camera, hud, feel);
@@ -302,19 +301,14 @@ public final class WorldRenderer {
         hud.update(dt);
         if (run == null) return;
         var room = bank.room(run.room(), run.seed());
-        boolean dark =
-                run.room().condition() == RoomCondition.BLACKOUT
-                        && run.phase() == GameRun.Phase.RUNNING;
+        boolean dark = PowerSupply.blackout(run);
         if (transition.enter(run.room())) {
             camera.snap(run.player().x() * PIXELS_PER_UNIT, room.width(), W);
             fx.clear();
             transition.start();
-            power = dark ? 0 : 1;
+            supply.reset(dark);
         }
-        if (!dark && power < 1) {
-            if (power == 0) hud.toast("Strom wiederhergestellt", Pal.RUST_6);
-            power = Math.min(1, power + dt * .7);
-        }
+        supply.update(dark, dt);
         var p = run.player();
         camera.follow(
                 p.x() * PIXELS_PER_UNIT,
@@ -643,8 +637,7 @@ public final class WorldRenderer {
         boolean alarm =
                 run.room().condition() == RoomCondition.ALARM
                         && run.phase() == GameRun.Phase.RUNNING;
-        // Beim Wiederherstellen flackert das Licht, bevor es ruhig brennt.
-        double lit = power < 1 && power > 0 && !calm && Math.sin(t * 31) < -.3 ? power * .3 : power;
+        double lit = supply.level(t, calm);
         ambient *= .3 + .7 * lit;
         // Tintenwolke: fast alles Licht erlischt, nur Köder und Stirnlampe bleiben.
         double ink = run.ink();
