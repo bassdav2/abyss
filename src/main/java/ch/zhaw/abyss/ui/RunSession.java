@@ -45,9 +45,10 @@ final class RunSession {
      */
     private double outcomeDelay;
 
-    // Sekunden in der Siegesszene.
+    /** Uhr der Siegesszene; zählt Sekunden, solange die Szene läuft. */
     private final SceneTimer ending = new SceneTimer();
-    // Sekunden im Auftakt vor dem ersten Tauchgang.
+
+    /** Uhr des Auftakts vor dem ersten Tauchgang; zählt Sekunden, solange der Auftakt läuft. */
     private final SceneTimer intro = new SceneTimer();
 
     /**
