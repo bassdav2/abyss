@@ -11,8 +11,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Eigene Bitmap-Schrift mit variabler Zeichenbreite für HUD und Effekte in Pixelauflösung. Die
- * Glyphen werden aus einer Textressource gelesen ({@code #} ist gesetzt).
+ * Misst, rastert und bricht Text in einer eigenen Bitmap-Schrift mit variabler Zeichenbreite um,
+ * für HUD und Effekte in Pixelauflösung. Die Glyphen werden aus einer Textressource gelesen.
+ *
+ * <p>Fehlt einem Zeichen die Glyphe, gilt die Ersatzkette: das Zeichen selbst, sein Grossbuchstabe,
+ * ein typografischer Ersatz, zuletzt {@code ?}.
  */
 public final class PixelFont {
     /** Zeilenhöhe in Pixeln bei Skalierung 1. */
@@ -30,14 +33,24 @@ public final class PixelFont {
     /** Breite einer Glyphe ohne Zeilen in Pixeln. */
     private static final int EMPTY_GLYPH_WIDTH_PX = 1;
 
+    /**
+     * Rasterbild eines Zeichens.
+     *
+     * @param bits gesetzte Pixel zeilenweise, Index {@code y * width + x}
+     * @param width Breite in Pixeln bei Skalierung 1
+     * @param height Höhe in Pixeln bei Skalierung 1
+     */
     private record Glyph(boolean[] bits, int width, int height) {}
 
+    /** Glyphen je Codepunkt; nach dem Konstruktor unverändert. */
     private final Map<Integer, Glyph> glyphs = new HashMap<>();
 
     /**
-     * Lädt eine Schrift.
+     * Liest eine Schrift: {@code @X} beginnt die Glyphe von X, die folgenden nicht leeren Zeilen
+     * sind ihr Raster ({@code #} gesetzt); {@code #}-Zeilen vor der ersten Glyphe sind Kommentare.
+     * Das Leerzeichen wird danach immer als leere Glyphe gesetzt.
      *
-     * @param stream UTF-8-Ressource
+     * @param stream Ressource in UTF-8; wird geschlossen
      * @throws IOException bei Lesefehlern
      */
     public PixelFont(InputStream stream) throws IOException {
@@ -60,7 +73,10 @@ public final class PixelFont {
     }
 
     /**
-     * @return Standardschrift aus den Ressourcen
+     * Lädt die Standardschrift aus der Ressource {@code /pixel/font.txt}.
+     *
+     * @return Standardschrift
+     * @throws IllegalStateException wenn die Ressource fehlt oder nicht lesbar ist
      */
     public static PixelFont load() {
         try (var stream = PixelFont.class.getResourceAsStream("/pixel/font.txt")) {
@@ -71,6 +87,12 @@ public final class PixelFont {
         }
     }
 
+    /**
+     * Baut eine Glyphe aus ihren Rasterzeilen; die längste Zeile bestimmt die Breite.
+     *
+     * @param rows Rasterzeilen, {@code #} ist gesetzt
+     * @return Glyphe
+     */
     private static Glyph parse(List<String> rows) {
         int width = rows.stream().mapToInt(String::length).max().orElse(EMPTY_GLYPH_WIDTH_PX);
         var bits = new boolean[width * rows.size()];
@@ -80,6 +102,12 @@ public final class PixelFont {
         return new Glyph(bits, width, rows.size());
     }
 
+    /**
+     * Sucht die Glyphe eines Zeichens über die Ersatzkette.
+     *
+     * @param codePoint Unicode-Codepunkt
+     * @return Glyphe des Zeichens oder eines Ersatzes
+     */
     private Glyph glyph(int codePoint) {
         var glyph = glyphs.get(codePoint);
         if (glyph == null) glyph = glyphs.get(Character.toUpperCase(codePoint));
@@ -87,7 +115,12 @@ public final class PixelFont {
         return glyph == null ? glyphs.get((int) '?') : glyph;
     }
 
-    /** Ersatz für typografische Zeichen ohne eigene Glyphe. */
+    /**
+     * Bildet typografische Zeichen ohne eigene Glyphe auf ein einfaches Zeichen ab.
+     *
+     * @param codePoint Unicode-Codepunkt
+     * @return Codepunkt des Ersatzes oder der Codepunkt selbst
+     */
     private static int substitute(int codePoint) {
         return switch (codePoint) {
             case '\u2212', '\u2010', '\u2011' -> '-'; // Minus, Bindestriche
@@ -101,9 +134,11 @@ public final class PixelFont {
     }
 
     /**
-     * @param text Text
-     * @param scale ganzzahlige Vergrösserung
-     * @return Breite in Pixeln
+     * Misst die Breite einer Textzeile ohne Abstand nach dem letzten Zeichen.
+     *
+     * @param text Text ohne Zeilenumbruch
+     * @param scale ganzzahlige Vergrösserung ab 1
+     * @return Breite in Pixeln, nie negativ
      */
     public int width(String text, int scale) {
         int width = 0;
@@ -118,22 +153,24 @@ public final class PixelFont {
     }
 
     /**
-     * @param text Text
-     * @return Breite bei Skalierung 1
+     * Misst die Breite einer Textzeile bei Skalierung 1.
+     *
+     * @param text Text ohne Zeilenumbruch
+     * @return Breite in Pixeln
      */
     public int width(String text) {
         return width(text, 1);
     }
 
     /**
-     * Zeichnet Text; y ist die Oberkante der Versalien.
+     * Zeichnet eine Textzeile; y ist die Oberkante der Versalien.
      *
      * @param frame Ziel
-     * @param text Text
-     * @param x linke Kante
-     * @param y Oberkante
-     * @param argb Farbe
-     * @param scale Vergrösserung
+     * @param text Text ohne Zeilenumbruch
+     * @param x linke Kante in Pixeln
+     * @param y Oberkante in Pixeln
+     * @param argb Farbe mit Alpha
+     * @param scale ganzzahlige Vergrösserung ab 1
      */
     public void draw(Frame frame, String text, int x, int y, int argb, int scale) {
         render(
@@ -147,10 +184,12 @@ public final class PixelFont {
                 });
     }
 
-    /** Empfänger gesetzter Glyphenpixel. */
+    /** Empfängt die gesetzten Pixel eines Textes von {@link #render}; ein Rückruf. */
     @FunctionalInterface
     public interface PixelSink {
         /**
+         * Nimmt ein gesetztes, gegebenenfalls vergrössertes Pixel entgegen.
+         *
          * @param x linke Kante des Pixels
          * @param y obere Kante des Pixels
          */
@@ -160,10 +199,10 @@ public final class PixelFont {
     /**
      * Liefert alle gesetzten Pixel eines Textes an einen Empfänger, etwa zum Einmalen in Grafiken.
      *
-     * @param text Text
-     * @param x linke Kante
-     * @param y Oberkante
-     * @param scale Vergrösserung
+     * @param text Text ohne Zeilenumbruch
+     * @param x linke Kante in Pixeln
+     * @param y Oberkante in Pixeln
+     * @param scale ganzzahlige Vergrösserung ab 1
      * @param sink Empfänger; erhält die linke obere Ecke jedes vergrösserten Pixels
      */
     public void render(String text, int x, int y, int scale, PixelSink sink) {
@@ -181,15 +220,16 @@ public final class PixelFont {
     }
 
     /**
-     * Zeichnet Text mit dunklem Schatten unten rechts für Lesbarkeit auf jedem Hintergrund.
+     * Zeichnet Text mit Schatten um ein vergrössertes Pixel nach unten rechts, für Lesbarkeit auf
+     * jedem Hintergrund.
      *
      * @param frame Ziel
-     * @param text Text
-     * @param x linke Kante
-     * @param y Oberkante
-     * @param argb Farbe
-     * @param shadow Schattenfarbe
-     * @param scale Vergrösserung
+     * @param text Text ohne Zeilenumbruch
+     * @param x linke Kante in Pixeln
+     * @param y Oberkante in Pixeln
+     * @param argb Farbe mit Alpha
+     * @param shadow Schattenfarbe mit Alpha
+     * @param scale ganzzahlige Vergrösserung ab 1
      */
     public void drawShadow(
             Frame frame, String text, int x, int y, int argb, int shadow, int scale) {
@@ -198,15 +238,15 @@ public final class PixelFont {
     }
 
     /**
-     * Zeichnet zentrierten Text mit Schatten.
+     * Zeichnet waagrecht zentrierten Text mit Schatten; die halbe Breite wird abgerundet.
      *
      * @param frame Ziel
-     * @param text Text
-     * @param cx horizontale Mitte
-     * @param y Oberkante
-     * @param argb Farbe
-     * @param shadow Schattenfarbe
-     * @param scale Vergrösserung
+     * @param text Text ohne Zeilenumbruch
+     * @param cx waagrechte Mitte in Pixeln
+     * @param y Oberkante in Pixeln
+     * @param argb Farbe mit Alpha
+     * @param shadow Schattenfarbe mit Alpha
+     * @param scale ganzzahlige Vergrösserung ab 1
      */
     public void drawCentered(
             Frame frame, String text, int cx, int y, int argb, int shadow, int scale) {
@@ -214,15 +254,16 @@ public final class PixelFont {
     }
 
     /**
-     * Zeichnet Text mit einem Pixel dunkler Kontur rundherum.
+     * Zeichnet Text mit einer Kontur von einem vergrösserten Pixel rundherum: erst achtmal versetzt
+     * in der Konturfarbe, dann darüber in der Textfarbe.
      *
      * @param frame Ziel
-     * @param text Text
-     * @param x linke Kante
-     * @param y Oberkante
-     * @param argb Farbe
-     * @param outline Konturfarbe
-     * @param scale Vergrösserung
+     * @param text Text ohne Zeilenumbruch
+     * @param x linke Kante in Pixeln
+     * @param y Oberkante in Pixeln
+     * @param argb Farbe mit Alpha
+     * @param outline Konturfarbe mit Alpha
+     * @param scale ganzzahlige Vergrösserung ab 1
      */
     public void drawOutlined(
             Frame frame, String text, int x, int y, int argb, int outline, int scale) {
@@ -234,11 +275,12 @@ public final class PixelFont {
     }
 
     /**
-     * Bricht Text an Wortgrenzen um.
+     * Bricht Text an Leerzeichen um, gemessen bei Skalierung 1. Ein einzelnes Wort, das breiter ist
+     * als erlaubt, bleibt ungeteilt auf seiner Zeile.
      *
-     * @param text Text, Zeilenumbrüche werden übernommen
-     * @param maxWidth maximale Breite in Pixeln
-     * @return Zeilen
+     * @param text Text; vorhandene Zeilenumbrüche werden übernommen
+     * @param maxWidth grösste Zeilenbreite in Pixeln
+     * @return Zeilen in Lesereihenfolge
      */
     public List<String> wrap(String text, int maxWidth) {
         var lines = new ArrayList<String>();
