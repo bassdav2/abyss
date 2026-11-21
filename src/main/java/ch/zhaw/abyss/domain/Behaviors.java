@@ -42,50 +42,6 @@ final class Behaviors {
 
     private Behaviors() {}
 
-    /** Schildträger: blockt frontal und rammt; nur von hinten oder nach dem Stoss verwundbar. */
-    static final class ShieldBearer extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            Brain.close(e, run, 140);
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.abs(dx(e, run)) < 180 && Math.abs(dy(e, run)) < 70;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .9;
-        }
-
-        @Override
-        Telegraph telegraph(Enemy e, GameRun run) {
-            return new Telegraph(Telegraph.Shape.FLOOR, e.x, e.y, e.x + e.facing * 240, e.y);
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .3;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            e.vx = e.facing * 520;
-            if (melee(e, run, 95, 115, 13)) run.player.vx += e.facing * 300;
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return 1.1;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return 1.0;
-        }
-    }
-
     // --- Schwarmgegner: einfache, günstige Verhaltensweisen für Horden --------------------------
 
     /**

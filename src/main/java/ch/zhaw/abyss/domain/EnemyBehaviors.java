@@ -40,7 +40,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior EEL = new EelBrain();
 
     /** Verhalten des Schildträgers ({@link EnemyKind#SHIELDBEARER}). */
-    static final EnemyBehavior SHIELDBEARER = new Behaviors.ShieldBearer();
+    static final EnemyBehavior SHIELDBEARER = new ShieldBearerBrain();
 
     /** Verhalten des Sicherheitsautomaten ({@link EnemyKind#ENFORCER}). */
     static final EnemyBehavior ENFORCER = new EnforcerBrain();
