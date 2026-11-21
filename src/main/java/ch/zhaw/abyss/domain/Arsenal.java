@@ -11,6 +11,7 @@ final class Arsenal {
     private final OrbitalBlades orbitalBlades;
     private final MissileSwarm missileSwarm;
     private final AbsoluteZero absoluteZero;
+    private final TeslaField teslaField;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -19,6 +20,7 @@ final class Arsenal {
         this.orbitalBlades = new OrbitalBlades(run);
         this.missileSwarm = new MissileSwarm(run);
         this.absoluteZero = new AbsoluteZero(run);
+        this.teslaField = new TeslaField(run);
     }
 
     /**
@@ -349,8 +351,6 @@ final class Arsenal {
         droneCompanion.update(dt);
     }
 
-    // --- Horden-Werkzeuge: Blutrausch, Kreiselmesser, Teslafeld -------------------------------
-
     /**
      * Leitet weiter an {@link OrbitalBlades#orbitalCount(Player)}.
      *
@@ -377,29 +377,10 @@ final class Arsenal {
      * @param dt Schrittweite
      */
     void updateHordeWeapons(double dt) {
-        var p = run.player;
         bloodrush.update(dt);
         orbitalBlades.update(dt);
         missileSwarm.update(dt);
         absoluteZero.update(dt);
-        int tesla = p.stacks(Item.TESLA_FIELD);
-        if (tesla > 0) {
-            boolean thunder = p.stacks(Item.THUNDERHEAD) > 0;
-            p.teslaTime -= dt;
-            if (p.teslaTime <= 0) {
-                p.teslaTime = thunder ? .4 : 1.2 * Math.pow(.9, tesla - 1);
-                double range = 340 * p.stats.area() * (thunder ? 1.5 : 1);
-                var targets = run.grid().nearest(p.x, p.centerY(), range, thunder ? 8 : 1 + tesla);
-                double damage = (14 + 3 * tesla) * (thunder ? 2.5 : 1);
-                for (var e : targets) {
-                    // Gewitterkern: der Blitz fällt von der Decke und springt weiter.
-                    double fromX = thunder ? e.x + (e.id % 7 - 3) * 12 : p.x;
-                    double fromY = thunder ? 30 : p.centerY() - 20;
-                    run.emit(GameEvent.link(GameEvent.Type.CHAIN, fromX, fromY, e.x, e.centerY()));
-                    run.combat.hitEnemy(e, damage, Combat.Source.CHAIN, 40, p.x);
-                    if (thunder && e.alive()) run.combat.chain(e, damage * .6, 300, 3);
-                }
-            }
-        }
+        teslaField.update(dt);
     }
 }
