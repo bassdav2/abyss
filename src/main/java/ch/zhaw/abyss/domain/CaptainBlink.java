@@ -9,39 +9,74 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link CaptainBrain}.
  */
 final class CaptainBlink implements BossAttack {
+    /** Abstand zur Figur in Welteinheiten, in dem der Lotse erscheint ({@value}). */
+    private static final int AMBUSH_DISTANCE = 130;
+
+    /** Mindestabstand des Erscheinungsorts zu den Wänden in Welteinheiten ({@value}). */
+    private static final int WALL_MARGIN = 140;
+
+    /** Ausholzeit in Sekunden in der ersten Phase ({@value}). */
+    private static final double WINDUP_SECONDS = .6;
+
+    /** Sekunden, um die die Ausholzeit mit jeder Phase schrumpft ({@value}). */
+    private static final double WINDUP_CUT_SECONDS_PER_PHASE = .06;
+
+    /** Radius der Kreisvorwarnung um den Lotsen in Welteinheiten ({@value}). */
+    private static final int TELEGRAPH_RADIUS = 175;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Reichweite des Hiebs vor dem Lotsen in Welteinheiten ({@value}). */
+    private static final int MELEE_REACH = 190;
+
+    /** Höhe des Hiebs ab dem Fusspunkt in Welteinheiten ({@value}). */
+    private static final int MELEE_HEIGHT = 170;
+
+    /** Schaden des Hiebs vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int MELEE_DAMAGE = 22;
+
+    /** Radius des Staubrings im Ereignis {@code SLAM} in Welteinheiten ({@value}). */
+    private static final int SLAM_RING_RADIUS = 90;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.6;
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         // Erscheint hinter der Figur, mit Blick auf sie.
-        double behind = run.player.x - run.player.facing * 130;
+        double behind = run.player.x - run.player.facing * AMBUSH_DISTANCE;
         double width = run.layout().width();
-        if (behind < 140 || behind > width - 140) behind = run.player.x + run.player.facing * 130;
-        CaptainTeleport.jumpTo(enemy, run, GameRun.clamp(behind, 140, width - 140));
+        if (behind < WALL_MARGIN || behind > width - WALL_MARGIN)
+            behind = run.player.x + run.player.facing * AMBUSH_DISTANCE;
+        CaptainTeleport.jumpTo(enemy, run, GameRun.clamp(behind, WALL_MARGIN, width - WALL_MARGIN));
         Steering.face(enemy, run);
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .6 - .06 * enemy.phase;
+        return WINDUP_SECONDS - WINDUP_CUT_SECONDS_PER_PHASE * enemy.phase;
     }
 
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, 175, 0);
+        return new Telegraph(
+                Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, TELEGRAPH_RADIUS, 0);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        Strikes.melee(enemy, run, 190, 170, 22);
-        run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 90, ""));
+        Strikes.melee(enemy, run, MELEE_REACH, MELEE_HEIGHT, MELEE_DAMAGE);
+        run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, SLAM_RING_RADIUS, ""));
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.6;
+        return RECOVER_SECONDS;
     }
 }
