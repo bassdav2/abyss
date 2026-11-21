@@ -32,13 +32,6 @@ public final class Effects {
         FLAME
     }
 
-    private static final class Particle {
-        Kind kind;
-        double x, y, vx, vy, life, max, size, gravity;
-        int color;
-        boolean glow;
-    }
-
     private record Ring(
             double x, double y, double r0, double r1, double max, int color, double[] age) {}
 
