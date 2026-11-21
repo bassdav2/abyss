@@ -4,7 +4,6 @@ import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
-import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.art.IconArt;
@@ -32,12 +31,14 @@ final class ArchiveScreen {
     };
 
     private final Navigator nav;
+    private final AchievementPage achievements;
     private final CollectionPage collection;
     private final UnlockPage unlocks;
     private int archiveTab;
 
     ArchiveScreen(Navigator nav) {
         this.nav = nav;
+        this.achievements = new AchievementPage(nav);
         this.collection = new CollectionPage(nav);
         this.unlocks = new UnlockPage(nav);
     }
@@ -76,43 +77,10 @@ final class ArchiveScreen {
         g.panel(AX - 4, AY, AW + 8, AH);
         switch (archiveTab) {
             case 6 -> collection.draw(g);
-            case 7 -> logbook(g);
+            case 7 -> achievements.draw(g);
             case 8 -> resonances(g);
             default -> unlocks.draw(g, Unlock.Category.values()[archiveTab]);
         }
-    }
-
-    private void logbook(Gui g) {
-        var earned = nav.service().profile().achievements();
-        var entries = Achievement.values();
-        g.text(AX + 8, AY + 10, "ERREICHT " + earned.size() + "/" + entries.length, Pal.TEAL_5);
-        Achievement shown = null;
-        var f = g.frame();
-        int rows = (entries.length + 2) / 3;
-        for (int i = 0; i < entries.length; i++) {
-            var entry = entries[i];
-            boolean done = earned.contains(entry);
-            // Drei Spalten, damit alle Einträge über das Detailfeld passen.
-            int x = AX + 8 + (i / rows) * 240, y = AY + 30 + (i % rows) * 22;
-            String id = "feat." + entry.name();
-            g.target(id, x, y - 3, 234, 20);
-            if (g.focused(id) || shown == null) shown = entry;
-            boolean focused = g.focused(id);
-            if (focused) f.fill(x, y - 3, 234, 20, 0x40F5C45E);
-            f.fill(x + 2, y + 1, 8, 8, done ? Pal.GREEN_4 : 0xFF1A232C);
-            f.rect(x, y - 1, 12, 12, done ? Pal.GREEN_2 : Pal.STEEL_3);
-            g.text(x + 20, y + 1, entry.title(), done ? Gui.TEXT : focused ? Gui.TEXT : Gui.MUTED);
-        }
-        g.screen(AX, 376, AW, 106, Tone.TEAL);
-        g.big(AX + 16, 388, shown.title().toUpperCase(), Gui.TEXT, 2);
-        g.wrap(AX + 16, 416, AW - 32, shown.description(), Gui.MUTED, 2);
-        boolean done = earned.contains(shown);
-        g.big(
-                AX + 16,
-                452,
-                done ? "ERREICHT" : "BELOHNUNG  +" + shown.reward() + " ♦",
-                done ? Pal.GREEN_4 : Pal.RUST_6,
-                2);
     }
 
     private void resonances(Gui g) {
