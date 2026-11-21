@@ -9,6 +9,69 @@ import ch.zhaw.abyss.domain.Combat.Source;
  * <p>Muster: Pure Fabrication (aus {@link EnemyHit} gelöst), Mitspieler {@link EnemyHit}.
  */
 final class DamageFactors {
+    /** Schadensfaktor des Entdeckers auf Waffenschaden ({@value}). */
+    private static final double EXPLORER_DAMAGE_FACTOR = 1.2;
+
+    /** Zuschlag je weiterer Überkritikstufe als Anteil des kritischen Schadens ({@value}). */
+    private static final double OVERCRIT_SHARE_PER_TIER = .6;
+
+    /** Schadensfaktor des Todesblicks bei Überkritik ({@value}). */
+    private static final double DEATH_EYE_OVERCRIT_FACTOR = 1.5;
+
+    /** Schadensfaktor eines geladenen Nachbrenners ({@value}). */
+    private static final double AFTERBURNER_DAMAGE_FACTOR = 1.6;
+
+    /** Schadensfaktor gegen markierte Gegner ({@value}). */
+    private static final double MARK_DAMAGE_FACTOR = 1.5;
+
+    /** Schadensfaktor, wenn ein Schildträger frontal blockt ({@value}). */
+    private static final double FRONT_BLOCK_DAMAGE_FACTOR = .15;
+
+    /** Schadensfaktor gegen Panzerschwarm-Gegner bei normalen Treffern ({@value}). */
+    private static final double PLATED_DAMAGE_FACTOR = .35;
+
+    /** Schadensfaktor gegen die Schale der Panzerkrabbe von vorn ({@value}). */
+    private static final double CRAB_SHELL_DAMAGE_FACTOR = .2;
+
+    /** Die Krabbenschale meldet einen Block nur bei einem von so vielen Treffern ({@value}). */
+    private static final int CRAB_BLOCK_EVENT_ONE_IN = 4;
+
+    /** Schadensfaktor von Nullpunkt gegen eingefrorene Gegner ({@value}). */
+    private static final int ABSOLUTE_ZERO_DAMAGE_FACTOR = 2;
+
+    /** Schadensfaktor gegen Gegner mit dem Affix Gepanzert ({@value}). */
+    private static final double ARMORED_AFFIX_DAMAGE_FACTOR = .6;
+
+    /** Prallt mehr als dieser Anteil ab, kann die Deckung einen Block melden ({@value}). */
+    private static final double GUARD_BLOCK_EVENT_SHARE = .5;
+
+    /** Die Deckung meldet einen Block nur bei einem von so vielen Treffern ({@value}). */
+    private static final int GUARD_BLOCK_EVENT_ONE_IN = 5;
+
+    /** Schadenszuschlag je Tiefenrausch-Stapel ({@value}). */
+    private static final double DEPTH_RUSH_SHARE_PER_STACK = .03;
+
+    /** Unter diesem Anteil am maximalen Leben wirkt Adrenalin ({@value}). */
+    private static final double ADRENALINE_HEALTH_SHARE = .35;
+
+    /** Schadenszuschlag je Stufe Adrenalin ({@value}). */
+    private static final double ADRENALINE_SHARE_PER_STACK = .3;
+
+    /** Schadenszuschlag je Stufe Hinterhalt bei Treffern in den Rücken ({@value}). */
+    private static final double AMBUSH_SHARE_PER_STACK = .35;
+
+    /** Reichweite des Laternenkegels vor der Figur in Welteinheiten ({@value}). */
+    private static final int LANTERN_REACH = 340;
+
+    /** Höhe der Kegelmitte über den Füssen der Figur in Welteinheiten ({@value}). */
+    private static final int LANTERN_HEIGHT = 100;
+
+    /** Halbe Höhe des Laternenkegels in Welteinheiten ({@value}). */
+    private static final int LANTERN_HALF_HEIGHT = 130;
+
+    /** Schadenszuschlag je Stufe Laterne im Lichtkegel ({@value}). */
+    private static final double LANTERN_SHARE_PER_STACK = .2;
+
     private final GameRun run;
 
     DamageFactors(GameRun run) {
@@ -27,7 +90,7 @@ final class DamageFactors {
         var s = hit.stats();
         switch (hit.source()) {
             case MELEE, PROJECTILE, CHAIN, DASH, ORBIT ->
-                    damage *= s.damage() * (p.explorer ? 1.2 : 1);
+                    damage *= s.damage() * (p.explorer ? EXPLORER_DAMAGE_FACTOR : 1);
             case ABILITY, EXPLOSION, DRONE -> damage *= s.abilityDamage();
             case BURN, MACHINE -> {}
         }
@@ -48,8 +111,8 @@ final class DamageFactors {
         var s = hit.stats();
         if (crit) {
             // Überkritik: jede weitere Stufe legt 60 % des kritischen Schadens drauf.
-            damage *= s.critDamage() * (1 + .6 * (tier - 1));
-            if (tier > 1 && p.stacks(Item.DEATH_EYE) > 0) damage *= 1.5;
+            damage *= s.critDamage() * (1 + OVERCRIT_SHARE_PER_TIER * (tier - 1));
+            if (tier > 1 && p.stacks(Item.DEATH_EYE) > 0) damage *= DEATH_EYE_OVERCRIT_FACTOR;
         }
         return damage;
     }
@@ -66,11 +129,11 @@ final class DamageFactors {
         var e = hit.target();
         var p = hit.player();
         if (hit.direct() && p.afterburner) {
-            damage *= 1.6;
+            damage *= AFTERBURNER_DAMAGE_FACTOR;
             p.afterburner = false;
         }
         if (hit.source() != Source.BURN) damage *= situational(e);
-        if (e.statuses.active(Status.MARK)) damage *= 1.5;
+        if (e.statuses.active(Status.MARK)) damage *= MARK_DAMAGE_FACTOR;
         return damage;
     }
 
@@ -87,7 +150,7 @@ final class DamageFactors {
         var e = hit.target();
         var source = hit.source();
         if (source != Source.BURN && source != Source.MACHINE && blocksFront(e, hit.sourceX())) {
-            damage *= .15;
+            damage *= FRONT_BLOCK_DAMAGE_FACTOR;
             run.emit(GameEvent.at(GameEvent.Type.BLOCK, e.x, e.centerY()));
         }
         if (e.armored() && source != Source.MACHINE) damage *= e.kind.armor();
@@ -98,11 +161,11 @@ final class DamageFactors {
                                 || source == Source.ORBIT
                                 || source == Source.DASH
                                 || source == Source.DRONE);
-        if (e.plated && plain) damage *= .35;
+        if (e.plated && plain) damage *= PLATED_DAMAGE_FACTOR;
         // Im Panzerschwarm ersetzt der Panzer die Schale, sonst wären Krabben fast unverwundbar.
         if (e.kind == EnemyKind.CRAB && plain && !e.plated && shellFront(e, hit.sourceX())) {
-            damage *= .2;
-            if (run.rng.nextInt(4) == 0)
+            damage *= CRAB_SHELL_DAMAGE_FACTOR;
+            if (run.rng.nextInt(CRAB_BLOCK_EVENT_ONE_IN) == 0)
                 run.emit(GameEvent.at(GameEvent.Type.BLOCK, e.x, e.centerY()));
         }
         return damage;
@@ -118,8 +181,9 @@ final class DamageFactors {
     static double scaleByTargetState(EnemyHit.Hit hit, double damage) {
         var e = hit.target();
         var p = hit.player();
-        if (p.stacks(Item.ABSOLUTE_ZERO) > 0 && e.statuses.active(Status.FREEZE)) damage *= 2;
-        if (e.affix == Affix.ARMORED) damage *= .6;
+        if (p.stacks(Item.ABSOLUTE_ZERO) > 0 && e.statuses.active(Status.FREEZE))
+            damage *= ABSOLUTE_ZERO_DAMAGE_FACTOR;
+        if (e.affix == Affix.ARMORED) damage *= ARMORED_AFFIX_DAMAGE_FACTOR;
         if (e.eliteShield > 0) {
             double absorbed = Math.min(e.eliteShield, damage);
             e.eliteShield -= absorbed;
@@ -143,22 +207,24 @@ final class DamageFactors {
         // Anlagen schlagen durch, das ist die Belohnung fürs Mitdenken.
         double allowed = Math.min(damage, Math.max(0, e.guard));
         e.guard -= allowed;
-        if (allowed < damage * .5 && run.rng.nextInt(5) == 0)
+        if (allowed < damage * GUARD_BLOCK_EVENT_SHARE
+                && run.rng.nextInt(GUARD_BLOCK_EVENT_ONE_IN) == 0)
             run.emit(GameEvent.at(GameEvent.Type.BLOCK, e.x, e.centerY()));
         return allowed;
     }
 
     private double situational(Enemy e) {
         var p = run.player;
-        double factor = 1 + .03 * p.rushStacks;
-        if (p.health < p.maxHealth * .35) factor *= 1 + .3 * p.stacks(Item.ADRENALINE);
+        double factor = 1 + DEPTH_RUSH_SHARE_PER_STACK * p.rushStacks;
+        if (p.health < p.maxHealth * ADRENALINE_HEALTH_SHARE)
+            factor *= 1 + ADRENALINE_SHARE_PER_STACK * p.stacks(Item.ADRENALINE);
         boolean behind = e.facing == (int) Math.signum(e.x - p.x);
-        if (behind) factor *= 1 + .35 * p.stacks(Item.AMBUSH);
+        if (behind) factor *= 1 + AMBUSH_SHARE_PER_STACK * p.stacks(Item.AMBUSH);
         boolean lit =
                 (e.x - p.x) * p.facing > 0
-                        && Math.abs(e.x - p.x) < 340
-                        && Math.abs(e.centerY() - (p.y - 100)) < 130;
-        if (lit) factor *= 1 + .2 * p.stacks(Item.LANTERN);
+                        && Math.abs(e.x - p.x) < LANTERN_REACH
+                        && Math.abs(e.centerY() - (p.y - LANTERN_HEIGHT)) < LANTERN_HALF_HEIGHT;
+        if (lit) factor *= 1 + LANTERN_SHARE_PER_STACK * p.stacks(Item.LANTERN);
         return factor;
     }
 
