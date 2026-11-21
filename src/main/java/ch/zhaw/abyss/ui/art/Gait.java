@@ -25,6 +25,15 @@ final class Gait {
 
     private Gait() {}
 
+    /**
+     * Wippen der leichten Gegner: in Ruhe ab Bild {@value #IDLE_LOWERED_FROM_FRAME}, beim Gehen in
+     * jedem dritten Bild, beim Ausholen und in der Erholung immer ein Pixel tiefer; beim Angriff
+     * und Treffer nicht.
+     *
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     * @return Versatz nach unten in Pixeln, 0 oder 1
+     */
     static int bob(Anim anim, int f) {
         return switch (anim) {
             case IDLE -> f >= IDLE_LOWERED_FROM_FRAME ? 1 : 0;
@@ -35,16 +44,38 @@ final class Gait {
         };
     }
 
+    /**
+     * Wippen der schweren Wächter (Schottmeister, Reaktorkern): in Ruhe ab Bild {@value
+     * #IDLE_LOWERED_FROM_FRAME}, beim Gehen in jedem zweiten Bild ein Pixel tiefer, sonst nicht.
+     *
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     * @return Versatz nach unten in Pixeln, 0 oder 1
+     */
     static int heavyBob(Anim anim, int f) {
         return anim == Anim.IDLE
                 ? (f >= IDLE_LOWERED_FROM_FRAME ? 1 : 0)
                 : anim == Anim.MOVE ? f % 2 : 0;
     }
 
+    /**
+     * Sinusphase eines Beins im Laufzyklus von {@value #WALK_CYCLE_FRAMES} Bildern.
+     *
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     * @param offset Phasenversatz des Beins als Anteil des Laufzyklus
+     * @return Auslenkung von -1 bis 1
+     */
     static double walkCycle(int f, double offset) {
         return Math.sin((f / WALK_CYCLE_FRAMES + offset) * Math.PI * 2);
     }
 
+    /**
+     * Schrittpendel der Füsse im Laufzyklus von {@value #WALK_CYCLE_FRAMES} Bildern.
+     *
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     * @param amplitude Ausschlag in Pixeln
+     * @return Versatz in Pixeln, von minus bis plus Ausschlag
+     */
     static double stride(int f, double amplitude) {
         return Math.sin(f / WALK_CYCLE_FRAMES * Math.PI * 2) * amplitude;
     }
