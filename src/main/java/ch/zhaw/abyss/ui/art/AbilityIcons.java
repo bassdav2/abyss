@@ -12,6 +12,21 @@ import java.util.Map;
  * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
  */
 final class AbilityIcons {
+    /** Stufe des innersten Sonarbogens; der Radius ist ein Vielfaches davon. */
+    private static final int SONAR_RING_MIN = 2;
+
+    /** Stufe des äussersten Sonarbogens, der gedämpft leuchtet. */
+    private static final int SONAR_RING_MAX = 6;
+
+    /** Abstand der Stufen zweier Sonarbögen. */
+    private static final int SONAR_RING_STEP = 2;
+
+    /** Zahl der Punkte eines Sonarbogens je Seite der Mittelachse. */
+    private static final int SONAR_ARC_HALF_STEPS = 4;
+
+    /** Winkelabstand zweier Punkte eines Sonarbogens in Radiant. */
+    private static final double SONAR_ARC_STEP_RADIANS = .18;
+
     private AbilityIcons() {}
 
     /**
@@ -55,19 +70,19 @@ final class AbilityIcons {
     }
 
     private static void sonar(Painter p) {
-        for (int rr = 2; rr <= 6; rr += 2)
-            for (int k = -4; k <= 4; k++) {
-                double a = k * .18;
+        for (int rr = SONAR_RING_MIN; rr <= SONAR_RING_MAX; rr += SONAR_RING_STEP)
+            for (int k = -SONAR_ARC_HALF_STEPS; k <= SONAR_ARC_HALF_STEPS; k++) {
+                double a = k * SONAR_ARC_STEP_RADIANS;
                 p.light(
                         (int) Math.round(3 + Math.cos(a) * rr * 1.8),
                         (int) Math.round(8 + Math.sin(a) * rr * 1.8),
-                        rr == 6 ? Pal.TEAL_4 : Pal.TEAL_6);
+                        rr == SONAR_RING_MAX ? Pal.TEAL_4 : Pal.TEAL_6);
             }
         p.rect(1, 7, 3, 3, Pal.STEEL_5);
     }
 
     private static void cryo(Painter p) {
-        p.sphere(8, 9, 5, 5, IconMotifs.ramp(0xFF4A8ACF));
+        p.sphere(8, 9, 5, 5, IconMotifs.ramp(Pal.CRYO_BLUE));
         p.rect(7, 2, 2, 3, Pal.STEEL_5);
         IconMotifs.snowflake(p, 8, 9, Pal.WHITE);
     }
