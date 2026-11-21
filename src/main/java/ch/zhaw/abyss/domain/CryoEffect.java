@@ -6,22 +6,52 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link AbilityEffect}.
  */
 final class CryoEffect implements AbilityEffect {
+    /** Abstand des Abwurfpunkts vor der Figur in Welteinheiten ({@value}). */
+    private static final int MUZZLE_OFFSET_X = 30;
+
+    /** Höhe des Abwurfpunkts über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int MUZZLE_HEIGHT = 90;
+
+    /** Waagrechtes Wurftempo in Einheiten pro Sekunde ({@value}). */
+    private static final int THROW_SPEED = 620;
+
+    /** Senkrechtes Wurftempo in Einheiten pro Sekunde, negativ nach oben ({@value}). */
+    private static final int THROW_LIFT_SPEED = -520;
+
+    /** Schaden der Granate beim Aufprall ({@value}). */
+    private static final int GRENADE_DAMAGE = 20;
+
+    /** Trefferradius der Granate in Welteinheiten ({@value}). */
+    private static final int GRENADE_RADIUS = 12;
+
+    /** Lebensdauer der Granate in Sekunden ({@value}). */
+    private static final int GRENADE_LIFE_SECONDS = 3;
+
+    /** Schwerkraft der Granate in Einheiten pro Quadratsekunde ({@value}). */
+    private static final int GRENADE_GRAVITY = 1500;
+
+    /** Explosionsradius vor dem Flächenfaktor in Welteinheiten ({@value}). */
+    private static final int EXPLOSION_RADIUS = 175;
+
+    /** Höhe des Ereignisankers über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int EVENT_HEIGHT = 90;
+
     @Override
     public void apply(GameRun run, Player p) {
         var grenade =
                 run.shoot(
                         Projectile.Kind.CRYO,
                         true,
-                        p.x + p.facing * 30,
-                        p.y - 90,
-                        p.facing * 620,
-                        -520,
-                        20,
-                        12,
-                        3);
-        grenade.gravity = 1500;
-        grenade.explosionRadius = 175 * p.stats.area();
+                        p.x + p.facing * MUZZLE_OFFSET_X,
+                        p.y - MUZZLE_HEIGHT,
+                        p.facing * THROW_SPEED,
+                        THROW_LIFT_SPEED,
+                        GRENADE_DAMAGE,
+                        GRENADE_RADIUS,
+                        GRENADE_LIFE_SECONDS);
+        grenade.gravity = GRENADE_GRAVITY;
+        grenade.explosionRadius = EXPLOSION_RADIUS * p.stats.area();
         grenade.status = Status.FREEZE;
-        run.emit(GameEvent.at(GameEvent.Type.SHOT, p.x, p.y - 90));
+        run.emit(GameEvent.at(GameEvent.Type.SHOT, p.x, p.y - EVENT_HEIGHT));
     }
 }
