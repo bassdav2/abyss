@@ -91,10 +91,21 @@ final class AchievementPage {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Seite Erfolge.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     AchievementPage(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet die Zahl der erreichten Erfolge, die Liste aller Erfolge und das Detailfeld des
+     * gezeigten Erfolgs.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var earned = nav.service().profile().achievements();
         var entries = Achievement.values();
