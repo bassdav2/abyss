@@ -138,21 +138,7 @@ final class MasteryPage {
                     "STUFE " + level + "/10",
                     level >= MAX_LEVEL ? Pal.RUST_6 : Pal.VIOLET_5);
             masteryBar(f, career, weapon, x, y);
-            String note =
-                    owned
-                            ? "+"
-                                    + (DAMAGE_PERCENT_PER_LEVEL * level)
-                                    + " % Schaden"
-                                    + (level >= CRIT_LEVEL
-                                            ? ", +"
-                                                    + (level >= MAX_LEVEL
-                                                            ? MAX_CRIT_PERCENT
-                                                            : CRIT_PERCENT)
-                                                    + " % Krit"
-                                            : "")
-                            : weapon.career()
-                                    ? "Talente: letzter Knoten eines Klassenbaums"
-                                    : "Freischalten: für Kerne";
+            String note = bonusNote(weapon, owned, level);
             g.text(x + TEXT_X_UI_PX, y + NOTE_OFFSET_Y_UI_PX, note, owned ? Gui.MUTED : Gui.DIM);
         }
         g.center(
@@ -160,6 +146,26 @@ final class MasteryPage {
                 FOOT - HINT_ABOVE_FOOT_UI_PX,
                 "Abschüsse mit einer Waffe steigern ihre Meisterschaft.",
                 Gui.DIM);
+    }
+
+    /** Bonustext einer Waffe: Bonus der Meisterschaft oder Weg zum Freischalten. */
+    private static String bonusNote(Weapon weapon, boolean owned, int level) {
+        String note =
+                owned
+                        ? "+"
+                                + (DAMAGE_PERCENT_PER_LEVEL * level)
+                                + " % Schaden"
+                                + (level >= CRIT_LEVEL
+                                        ? ", +"
+                                                + (level >= MAX_LEVEL
+                                                        ? MAX_CRIT_PERCENT
+                                                        : CRIT_PERCENT)
+                                                + " % Krit"
+                                        : "")
+                        : weapon.career()
+                                ? "Talente: letzter Knoten eines Klassenbaums"
+                                : "Freischalten: für Kerne";
+        return note;
     }
 
     private static void masteryBar(Frame f, Career career, Weapon weapon, int x, int y) {
