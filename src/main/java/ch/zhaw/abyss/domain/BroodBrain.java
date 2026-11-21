@@ -15,6 +15,51 @@ final class BroodBrain extends Brain {
     /** Dauer der Tintenwolke. */
     static final double INK_TIME = 6.5;
 
+    /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
+    private static final double HOVER_BOB_RADIANS_PER_SECOND = 1.3;
+
+    /** Ausschlag der Schwebewelle um die Schwebehöhe in Welteinheiten ({@value}). */
+    private static final int HOVER_BOB_AMPLITUDE = 20;
+
+    /** Tempo zurück zur Schwebehöhe in der Ruhe in Welteinheiten je Sekunde ({@value}). */
+    private static final int IDLE_SPEED = 90;
+
+    /** Seitlicher Abstand zur Figur, den die Brutmutter im Annähern hält ({@value}). */
+    private static final int APPROACH_SIDE_DISTANCE = 270;
+
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden, für alle Muster gleich ({@value}). */
+    private static final double COOLDOWN_SECONDS = .4;
+
+    /** Abstand des Mauls vor der Körpermitte in Welteinheiten ({@value}). */
+    private static final int MOUTH_FORWARD_OFFSET = 70;
+
+    /** Flugzeit der Säureklumpen der ersten Salve bis zum Ziel in Sekunden ({@value}). */
+    private static final double ACID_FLIGHT_SECONDS = .9;
+
+    /** Zusätzliche Flugzeit je weiterer Salve in Sekunden ({@value}). */
+    private static final double ACID_FLIGHT_SECONDS_PER_VOLLEY = .25;
+
+    /** Seitliche Streuung benachbarter Klumpen in Welteinheiten je Sekunde ({@value}). */
+    private static final int ACID_SPREAD_SPEED = 140;
+
+    /** Steigtempo der Klumpen der ersten Salve in Welteinheiten je Sekunde ({@value}). */
+    private static final int ACID_RISE_SPEED = 480;
+
+    /** Zusätzliches Steigtempo je weiterer Salve in Welteinheiten je Sekunde ({@value}). */
+    private static final int ACID_RISE_SPEED_PER_VOLLEY = 140;
+
+    /** Schaden eines Säureklumpens vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int ACID_DAMAGE = 10;
+
+    /** Radius eines Säureklumpens in Welteinheiten ({@value}). */
+    private static final int ACID_RADIUS = 14;
+
+    /** Lebensdauer eines Säureklumpens in Sekunden ({@value}). */
+    private static final int ACID_LIFETIME_SECONDS = 5;
+
+    /** Fallbeschleunigung eines Säureklumpens in Welteinheiten je Quadratsekunde ({@value}). */
+    private static final int ACID_GRAVITY = 1500;
+
     private static final int[][] CYCLES = {
         {SPIT, LUNGE, EGGS, SPIT, LUNGE},
         {INK, LUNGE, LUNGE, SPAWN, WHIRL, SPIT, EGGS},
@@ -28,14 +73,26 @@ final class BroodBrain extends Brain {
 
     @Override
     void idle(Enemy e, GameRun run, double dt) {
-        flyTo(e, e.x, HOVER + Math.sin(run.elapsed() * 1.3) * 20, 90);
+        flyTo(
+                e,
+                e.x,
+                HOVER
+                        + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
+                                * HOVER_BOB_AMPLITUDE,
+                IDLE_SPEED);
     }
 
     @Override
     void approach(Enemy e, GameRun run, double dt) {
         face(e, run);
-        double side = e.x < run.player.x ? -270 : 270;
-        flyTo(e, run.player.x + side, HOVER + Math.sin(run.elapsed() * 1.3) * 20, speed(e));
+        double side = e.x < run.player.x ? -APPROACH_SIDE_DISTANCE : APPROACH_SIDE_DISTANCE;
+        flyTo(
+                e,
+                run.player.x + side,
+                HOVER
+                        + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
+                                * HOVER_BOB_AMPLITUDE,
+                speed(e));
     }
 
     @Override
@@ -171,14 +228,17 @@ final class BroodBrain extends Brain {
                         run.shoot(
                                 Projectile.Kind.ACID,
                                 false,
-                                e.x + e.facing * 70,
+                                e.x + e.facing * MOUTH_FORWARD_OFFSET,
                                 e.centerY(),
-                                (e.targetX - e.x) / (.9 + v * .25) + i * 140,
-                                -480 - v * 140,
-                                10 * run.enemyDamage(),
-                                14,
-                                5);
-                acid.gravity = 1500;
+                                (e.targetX - e.x)
+                                                / (ACID_FLIGHT_SECONDS
+                                                        + v * ACID_FLIGHT_SECONDS_PER_VOLLEY)
+                                        + i * ACID_SPREAD_SPEED,
+                                -ACID_RISE_SPEED - v * ACID_RISE_SPEED_PER_VOLLEY,
+                                ACID_DAMAGE * run.enemyDamage(),
+                                ACID_RADIUS,
+                                ACID_LIFETIME_SECONDS);
+                acid.gravity = ACID_GRAVITY;
             }
         run.emit(GameEvent.at(GameEvent.Type.SHOT, e.x, e.centerY()));
     }
@@ -275,6 +335,6 @@ final class BroodBrain extends Brain {
 
     @Override
     double cooldown(Enemy e) {
-        return .4;
+        return COOLDOWN_SECONDS;
     }
 }
