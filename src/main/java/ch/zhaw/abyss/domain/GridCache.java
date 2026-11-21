@@ -9,7 +9,7 @@ package ch.zhaw.abyss.domain;
 final class GridCache {
     private final GameRun run;
     private final EnemyGrid grid = new EnemyGrid();
-    private boolean gridDirty = true;
+    private boolean dirty = true;
 
     GridCache(GameRun run) {
         this.run = run;
@@ -17,11 +17,11 @@ final class GridCache {
 
     void rebuild() {
         grid.rebuild(run.enemies, run.layout().width());
-        gridDirty = false;
+        dirty = false;
     }
 
     void invalidate() {
-        gridDirty = true;
+        dirty = true;
     }
 
     /**
@@ -31,9 +31,9 @@ final class GridCache {
      * @return aktuelles Raster
      */
     EnemyGrid current() {
-        if (gridDirty || grid.built != run.enemies.size()) {
+        if (dirty || grid.built != run.enemies.size()) {
             grid.rebuild(run.enemies, run.layout().width());
-            gridDirty = false;
+            dirty = false;
         }
         return grid;
     }
