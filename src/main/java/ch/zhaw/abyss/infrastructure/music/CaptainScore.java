@@ -44,55 +44,62 @@ final class CaptainScore {
      * Endgegner-Themen; die Phasen des Lotsen schalten die Stimmen zu.
      */
     static Song build() {
-        var s = new Song(SongIds.CAPTAIN, "Letzte Order", 126, 32);
-        room(s);
-        s.harmony(
+        var song = new Song(SongIds.CAPTAIN, "Letzte Order", 126, 32);
+        room(song);
+        song.harmony(
                 "Em Em C D Em Em C B Cmaj7 D Em B7 Cmaj7 D Am B7"
                         + " Am Am Em Em C C D B Em Em C D Em Em C B");
-        alwaysPlaying(s);
-        fromClearedRoom(s);
-        fromCombat(s);
-        fromSecondBossPhase(s);
-        atFullForce(s);
-        return s;
+        alwaysPlaying(song);
+        fromClearedRoom(song);
+        fromCombat(song);
+        fromSecondBossPhase(song);
+        atFullForce(song);
+        return song;
     }
 
     /** Setzt Pegel, Hall und Echo des Stücks. */
-    private static void room(Song s) {
-        s.gain = .7;
-        s.reverbSize = .8;
-        s.reverbSeconds = 1.3;
-        s.reverbBrightness = .6;
-        s.delayBeats = .5;
-        s.delayFeedback = .25;
+    private static void room(Song song) {
+        song.gain = .7;
+        song.reverbSize = .8;
+        song.reverbSeconds = 1.3;
+        song.reverbBrightness = .6;
+        song.delayBeats = .5;
+        song.delayFeedback = .25;
     }
 
     /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
-    private static void alwaysPlaying(Song s) {
-        s.synth("bass", Instruments.chipBass())
-                .add(s.bass(40, "x o x o x o x o", 8))
+    private static void alwaysPlaying(Song song) {
+        song.synth("bass", Instruments.chipBass())
+                .add(song.bass(40, "x o x o x o x o", 8))
                 .gain(.3)
                 .duck(.25);
-        s.drum("kick", KICK).add(s.hits("X . . . . . X . X . . . . . X .")).gain(.45).sidechain();
+        song.drum("kick", KICK)
+                .add(song.hits("X . . . . . X . X . . . . . X ."))
+                .gain(.45)
+                .sidechain();
     }
 
     /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
-    private static void fromClearedRoom(Song s) {
-        s.drum("hat", HAT).add(s.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.7);
+    private static void fromClearedRoom(Song song) {
+        song.drum("hat", HAT).add(song.hits(EIGHTHS)).layer(Layers.CLEARED_ROOM).gain(.7);
     }
 
     /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
-    private static void fromCombat(Song s) {
-        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.4).sends(0, .15);
-        s.synth("riff", Instruments.chipLead())
-                .add(s.melody(1, RIFF))
-                .add(s.melody(17, CLIMB))
-                .add(s.melody(25, RIFF))
+    private static void fromCombat(Song song) {
+        song.drum("snare", SNARE)
+                .add(song.hits(BACKBEAT))
+                .layer(Layers.COMBAT)
+                .gain(.4)
+                .sends(0, .15);
+        song.synth("riff", Instruments.chipLead())
+                .add(song.melody(1, RIFF))
+                .add(song.melody(17, CLIMB))
+                .add(song.melody(25, RIFF))
                 .layer(Layers.COMBAT)
                 .gain(.3)
                 .sends(.15, .1);
-        s.synth("theme", Instruments.chipLead())
-                .add(s.melody(9, THEME))
+        song.synth("theme", Instruments.chipLead())
+                .add(song.melody(9, THEME))
                 .transpose(2)
                 .layer(Layers.COMBAT)
                 .gain(.3)
@@ -100,9 +107,9 @@ final class CaptainScore {
     }
 
     /** Legt die Stimmen ab {@link Layers#SECOND_BOSS_PHASE} an. */
-    private static void fromSecondBossPhase(Song s) {
-        s.synth("arp", Instruments.chipArp())
-                .add(s.arp(76, "0 1 2 3 2 1 0 1 2 3 4 3 2 1 0 1"))
+    private static void fromSecondBossPhase(Song song) {
+        song.synth("arp", Instruments.chipArp())
+                .add(song.arp(76, "0 1 2 3 2 1 0 1 2 3 4 3 2 1 0 1"))
                 .layer(Layers.SECOND_BOSS_PHASE)
                 .gain(.14)
                 .sends(.15, .05)
@@ -110,17 +117,23 @@ final class CaptainScore {
     }
 
     /** Legt die Stimmen ab {@link Layers#FULL_FORCE} an. */
-    private static void atFullForce(Song s) {
-        s.synth("double", Instruments.chipThin())
-                .add(s.melody(1, RIFF))
-                .add(s.melody(17, CLIMB))
-                .add(s.melody(25, RIFF))
+    private static void atFullForce(Song song) {
+        song.synth("double", Instruments.chipThin())
+                .add(song.melody(1, RIFF))
+                .add(song.melody(17, CLIMB))
+                .add(song.melody(25, RIFF))
                 .transpose(12)
                 .layer(Layers.FULL_FORCE)
                 .gain(.11)
                 .pan(-.3)
                 .sends(.15, .05);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.FULL_FORCE).gain(.22);
-        s.drum("roll", SNARE).add(s.hits("8,16,24,32", ROLL)).layer(Layers.FULL_FORCE).gain(.3);
+        song.drum("crash", CRASH)
+                .add(song.hits("1,9,17,25", ONE))
+                .layer(Layers.FULL_FORCE)
+                .gain(.22);
+        song.drum("roll", SNARE)
+                .add(song.hits("8,16,24,32", ROLL))
+                .layer(Layers.FULL_FORCE)
+                .gain(.3);
     }
 }

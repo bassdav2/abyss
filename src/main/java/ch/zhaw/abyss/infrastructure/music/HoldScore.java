@@ -39,103 +39,110 @@ final class HoldScore {
 
     /** Hecksektion: Rost, Metallschläge, pulsierender Bass. */
     static Song build() {
-        var s = new Song(SongIds.HOLD, "Rost im Heck", 100, 32);
-        room(s);
-        s.harmony(
+        var song = new Song(SongIds.HOLD, "Rost im Heck", 100, 32);
+        room(song);
+        song.harmony(
                 "Dm Dm Bb C Dm Dm Bb A Gm Gm Dm Dm Bb C Dm A "
                         + THEME_CHORDS
                         + " Dm Dm Bb C Dm Dm Bb A");
-        alwaysPlaying(s);
-        fromClearedRoom(s);
-        fromCombat(s);
-        fromHeavyCombat(s);
-        return s;
+        alwaysPlaying(song);
+        fromClearedRoom(song);
+        fromCombat(song);
+        fromHeavyCombat(song);
+        return song;
     }
 
     /** Setzt Pegel, Hall und Echo des Stücks. */
-    private static void room(Song s) {
-        s.gain = .72;
-        s.reverbSize = 1.3;
-        s.reverbSeconds = 3.5;
-        s.reverbBrightness = .35;
-        s.delayFeedback = .4;
+    private static void room(Song song) {
+        song.gain = .72;
+        song.reverbSize = 1.3;
+        song.reverbSeconds = 3.5;
+        song.reverbBrightness = .35;
+        song.delayFeedback = .4;
     }
 
     /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
-    private static void alwaysPlaying(Song s) {
-        s.synth("pad", Instruments.darkPad()).add(s.pad(57)).gain(.135).sends(0, .4);
-        s.synth("sub", Instruments.sub()).add(s.roots(26)).gain(.125);
-        s.drum("clank", CLANK)
-                .add(s.hits(ONE + " | . . . . . . . . . . o . . . . ."))
+    private static void alwaysPlaying(Song song) {
+        song.synth("pad", Instruments.darkPad()).add(song.pad(57)).gain(.135).sends(0, .4);
+        song.synth("sub", Instruments.sub()).add(song.roots(26)).gain(.125);
+        song.drum("clank", CLANK)
+                .add(song.hits(ONE + " | . . . . . . . . . . o . . . . ."))
                 .gain(.3)
                 .sends(.3, .5);
-        s.synth("sonar", Instruments.sonar())
-                .add(s.loop(4, s.melody(1, "a5:4 .:12 | .:16 | .:16 | .:16")))
+        song.synth("sonar", Instruments.sonar())
+                .add(song.loop(4, song.melody(1, "a5:4 .:12 | .:16 | .:16 | .:16")))
                 .gain(.12)
                 .sends(.5, .6);
     }
 
     /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
-    private static void fromClearedRoom(Song s) {
-        s.synth("bass", Instruments.pulseBass())
-                .add(s.bass(38, "x . x x . x . x x . x . x x . x"))
+    private static void fromClearedRoom(Song song) {
+        song.synth("bass", Instruments.pulseBass())
+                .add(song.bass(38, "x . x x . x . x x . x . x x . x"))
                 .layer(Layers.CLEARED_ROOM)
                 .gain(.551)
                 .duck(.45);
-        s.drum("hat", HAT).add(s.hits(OFFBEAT)).layer(Layers.CLEARED_ROOM).gain(1.12);
-        s.drum("shaker", SHAKER)
-                .add(s.hits("o o x o o o x o o o x o o o x o"))
+        song.drum("hat", HAT).add(song.hits(OFFBEAT)).layer(Layers.CLEARED_ROOM).gain(1.12);
+        song.drum("shaker", SHAKER)
+                .add(song.hits("o o x o o o x o o o x o o o x o"))
                 .layer(Layers.CLEARED_ROOM)
                 .gain(.39)
                 .pan(.3);
     }
 
     /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
-    private static void fromCombat(Song s) {
-        s.drum("kick", KICK)
-                .add(s.hits("X . . . . . x . X . . . . . . . | X . . . . . x . X . . x . . . ."))
+    private static void fromCombat(Song song) {
+        song.drum("kick", KICK)
+                .add(song.hits("X . . . . . x . X . . . . . . . | X . . . . . x . X . . x . . . ."))
                 .layer(Layers.COMBAT)
                 .gain(.44)
                 .sidechain();
-        s.drum("snare", SNARE).add(s.hits(BACKBEAT)).layer(Layers.COMBAT).gain(.425).sends(0, .25);
-        s.drum("clang", CLANK)
+        song.drum("snare", SNARE)
+                .add(song.hits(BACKBEAT))
+                .layer(Layers.COMBAT)
+                .gain(.425)
+                .sends(0, .25);
+        song.drum("clang", CLANK)
                 .tune(1.6)
-                .add(s.hits(". . . . x . . . . . . . x . . ."))
+                .add(song.hits(". . . . x . . . . . . . x . . ."))
                 .layer(Layers.COMBAT)
                 .gain(.16)
                 .sends(.2, .3);
-        s.synth("arp", Instruments.pluck())
-                .add(s.arp(62, "0 1 2 1 3 2 1 2 0 1 2 1 3 2 4 2"))
+        song.synth("arp", Instruments.pluck())
+                .add(song.arp(62, "0 1 2 1 3 2 1 2 0 1 2 1 3 2 4 2"))
                 .layer(Layers.COMBAT)
                 .gain(.16)
                 .sends(.35, .2)
                 .duck(.4);
-        s.synth("bells", Instruments.bell())
-                .add(s.melody(17, THEME))
+        song.synth("bells", Instruments.bell())
+                .add(song.melody(17, THEME))
                 .layer(Layers.COMBAT)
                 .gain(.085)
                 .sends(.3, .3);
     }
 
     /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
-    private static void fromHeavyCombat(Song s) {
-        s.synth("riff", Instruments.sawLead())
-                .add(s.melody(1, RIFF_A))
-                .add(s.melody(9, RIFF_B))
-                .add(s.melody(25, RIFF_A))
+    private static void fromHeavyCombat(Song song) {
+        song.synth("riff", Instruments.sawLead())
+                .add(song.melody(1, RIFF_A))
+                .add(song.melody(9, RIFF_B))
+                .add(song.melody(25, RIFF_A))
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.336)
                 .sends(.3, .25);
-        s.synth("theme", Instruments.lead())
-                .add(s.melody(17, THEME))
+        song.synth("theme", Instruments.lead())
+                .add(song.melody(17, THEME))
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.39)
                 .sends(.35, .3);
-        s.drum("tom", TOM)
-                .add(s.hits("8,16,24,32", FILL))
+        song.drum("tom", TOM)
+                .add(song.hits("8,16,24,32", FILL))
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.21)
                 .sends(0, .25);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.HEAVY_COMBAT).gain(.22);
+        song.drum("crash", CRASH)
+                .add(song.hits("1,9,17,25", ONE))
+                .layer(Layers.HEAVY_COMBAT)
+                .gain(.22);
     }
 }

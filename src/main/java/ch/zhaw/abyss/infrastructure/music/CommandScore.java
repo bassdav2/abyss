@@ -31,96 +31,99 @@ final class CommandScore {
 
     /** Kommandodeck: Marschtrommel, Streicher-Ostinato, Bläser, das Motiv heroisch. */
     static Song build() {
-        var s = new Song(SongIds.COMMAND, "Kommandobrücke", 126, 32);
-        room(s);
-        s.harmony(
+        var song = new Song(SongIds.COMMAND, "Kommandobrücke", 126, 32);
+        room(song);
+        song.harmony(
                 "Gm Eb Bb F Gm Eb Cm D Ebmaj7 F Gm D7 Ebmaj7 F Cm D7"
                         + " Cm Cm Eb Eb Gm Gm D D Ebmaj7 F Gm D7 Ebmaj7 F Cm D7");
-        alwaysPlaying(s);
-        fromClearedRoom(s);
-        fromCombat(s);
-        fromHeavyCombat(s);
-        return s;
+        alwaysPlaying(song);
+        fromClearedRoom(song);
+        fromCombat(song);
+        fromHeavyCombat(song);
+        return song;
     }
 
     /** Setzt Pegel, Hall und Echo des Stücks. */
-    private static void room(Song s) {
-        s.gain = .68;
-        s.reverbSeconds = 3.4;
-        s.reverbSize = 1.3;
-        s.delayFeedback = .35;
+    private static void room(Song song) {
+        song.gain = .68;
+        song.reverbSeconds = 3.4;
+        song.reverbSize = 1.3;
+        song.delayFeedback = .35;
     }
 
     /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
-    private static void alwaysPlaying(Song s) {
-        s.synth("strings", Instruments.strings())
-                .add(s.arp(55, "0 0 1 0 2 0 1 0", 8))
+    private static void alwaysPlaying(Song song) {
+        song.synth("strings", Instruments.strings())
+                .add(song.arp(55, "0 0 1 0 2 0 1 0", 8))
                 .gain(.2)
                 .sends(0, .3)
                 .duck(.3);
-        s.synth("pad", Instruments.darkPad()).add(s.pad(60)).gain(.099).sends(0, .4);
-        s.synth("sub", Instruments.sub()).add(s.roots(31)).gain(.119);
+        song.synth("pad", Instruments.darkPad()).add(song.pad(60)).gain(.099).sends(0, .4);
+        song.synth("sub", Instruments.sub()).add(song.roots(31)).gain(.119);
     }
 
     /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
-    private static void fromClearedRoom(Song s) {
-        s.synth("bass", Instruments.pulseBass())
-                .add(s.bass(31, "x o x o x o x o", 8))
+    private static void fromClearedRoom(Song song) {
+        song.synth("bass", Instruments.pulseBass())
+                .add(song.bass(31, "x o x o x o x o", 8))
                 .layer(Layers.CLEARED_ROOM)
                 .gain(.493)
                 .duck(.4);
-        s.drum("timpani", TOM)
+        song.drum("timpani", TOM)
                 .tune(.7)
-                .add(s.hits("X . . . . . . . x . . . . . . ."))
+                .add(song.hits("X . . . . . . . x . . . . . . ."))
                 .layer(Layers.CLEARED_ROOM)
                 .gain(.228)
                 .sends(0, .35);
     }
 
     /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
-    private static void fromCombat(Song s) {
-        s.drum("kick", KICK).add(s.hits(FOUR)).layer(Layers.COMBAT).gain(.44).sidechain();
-        s.drum("snare", SNARE)
+    private static void fromCombat(Song song) {
+        song.drum("kick", KICK).add(song.hits(FOUR)).layer(Layers.COMBAT).gain(.44).sidechain();
+        song.drum("snare", SNARE)
                 .add(
-                        s.hits(
+                        song.hits(
                                 ". . . . X . . o . o . . X . o o | . . . . X . . o . o . . X . X o"
                                         + " | . . . . X . . o . o . . X . o o"
                                         + " | . . o . X . o o X o X o X X X X"))
                 .layer(Layers.COMBAT)
                 .gain(.357)
                 .sends(0, .25);
-        s.synth("brass", Instruments.brass())
-                .add(s.stabs(60, "X . . . . . . . . . . . . . x ."))
+        song.synth("brass", Instruments.brass())
+                .add(song.stabs(60, "X . . . . . . . . . . . . . x ."))
                 .layer(Layers.COMBAT)
                 .gain(.176)
                 .sends(.2, .3);
-        s.drum("hat", HAT)
-                .add(s.hits("x . x . x . x . x . x . x . x ."))
+        song.drum("hat", HAT)
+                .add(song.hits("x . x . x . x . x . x . x . x ."))
                 .layer(Layers.COMBAT)
                 .gain(.672);
     }
 
     /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
-    private static void fromHeavyCombat(Song s) {
-        s.synth("riff", Instruments.sawLead())
-                .add(s.melody(1, RIFF_A))
-                .add(s.melody(17, RIFF_C))
+    private static void fromHeavyCombat(Song song) {
+        song.synth("riff", Instruments.sawLead())
+                .add(song.melody(1, RIFF_A))
+                .add(song.melody(17, RIFF_C))
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.336)
                 .sends(.3, .25);
-        s.synth("theme", Instruments.lead())
-                .add(s.melody(9, THEME))
-                .add(s.melody(25, THEME))
+        song.synth("theme", Instruments.lead())
+                .add(song.melody(9, THEME))
+                .add(song.melody(25, THEME))
                 .transpose(5)
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.312)
                 .sends(.35, .3);
-        s.synth("choir", Instruments.choir())
-                .add(s.pad(62))
+        song.synth("choir", Instruments.choir())
+                .add(song.pad(62))
                 .bars("17-32")
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.16)
                 .sends(0, .5);
-        s.drum("crash", CRASH).add(s.hits("1,9,17,25", ONE)).layer(Layers.HEAVY_COMBAT).gain(.22);
+        song.drum("crash", CRASH)
+                .add(song.hits("1,9,17,25", ONE))
+                .layer(Layers.HEAVY_COMBAT)
+                .gain(.22);
     }
 }
