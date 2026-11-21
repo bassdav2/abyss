@@ -1,9 +1,16 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Spielt ein Stück in Endlosschleife: Sequenzer, Stimmenverwaltung, Schichten nach Intensität,
- * Sidechain-Pumpen, Echo und Hall. Schichten wechseln nur auf Taktgrenzen, damit Einsätze
- * musikalisch klingen. Nach dem Aufbau teilt der Abspieler keinen Speicher mehr zu.
+ * Spielt ein Stück in Endlosschleife: Sequenzer, Schichten nach Intensität, Sidechain-Pumpen, Echo,
+ * Hall und Überblendung.
+ *
+ * <p>Schichten wechseln nur auf Taktgrenzen, damit Einsätze musikalisch klingen. Die Reihenfolge
+ * der Spuren folgt den Stimmen der Partitur und bestimmt Rauschsaat und Summationsfolge. Nach dem
+ * Aufbau teilt der Abspieler keinen Speicher mehr zu.
+ *
+ * <p>Nicht zuständig für das Anschlagen und Rendern der Stimmen einer Spur ({@link TrackVoices}).
+ *
+ * <p>Muster: Information Expert, Mitspieler {@link Track}, {@link TrackVoices}.
  */
 final class SongPlayer {
     /** Sekunden je Minute, für Tempoangaben in Schlägen je Minute. */
@@ -33,17 +40,42 @@ final class SongPlayer {
     /** Ausblenden einer Schicht in Schlägen. */
     private static final double FADE_OUT_BEATS = 1.5;
 
+    /** Gespieltes Stück; {@link Soundtrack} liest seine Kennung. */
     final Song song;
+
+    /** Spuren in der Reihenfolge der Stimmen der Partitur. */
     private final Track[] tracks;
+
     private final PingPong delay;
     private final Reverb reverb;
+
+    /** Mischbus einer Spur für einen Steuerblock, links und rechts. */
     private final double[] busL = new double[Dsp.CONTROL], busR = new double[Dsp.CONTROL];
+
+    /** Trockensumme und Sendewege für Echo und Hall, je Kapazität des Abspielers lang. */
     private final double[] dryL, dryR, delayL, delayR, reverbL, reverbR;
+
+    /**
+     * Schlagposition in der Schleife, fortlaufende Schläge seit dem Start, geglättetes Pumpen und
+     * sein Spitzenwert (0 bis 1).
+     */
     private double position, clock, duck, duckHold;
+
+    /** Falsch bis zum ersten Steuerblock; dann setzen die Schichten ohne Blende ein. */
     private boolean primed;
+
+    /** Pegel der Überblendung, ihr Ziel (0 bis 1) und die Änderung je Abtastwert. */
     private double gain, gainTarget, gainStep;
+
+    /** Tempofaktor, 1 ist das notierte Tempo; {@link Soundtrack} setzt ihn je Block. */
     double tempo = 1;
 
+    /**
+     * Baut den Abspieler mit einer Spur je Stimme; jede Spur bekommt ihre eigene Rauschsaat.
+     *
+     * @param song Stück
+     * @param capacity grösste Zahl Abtastwerte je {@link #render(double[], double[], int, double)}
+     */
     SongPlayer(Song song, int capacity) {
         this.song = song;
         tracks = new Track[song.parts.size()];
@@ -61,23 +93,46 @@ final class SongPlayer {
         reverbR = new double[capacity];
     }
 
-    /** Blendet über {@code seconds} auf {@code value}. */
+    /**
+     * Blendet linear auf einen Pegel.
+     *
+     * @param value Zielpegel 0 bis 1
+     * @param seconds Dauer in Sekunden; 0 oder weniger setzt den Pegel sofort
+     */
     void fade(double value, double seconds) {
         gainTarget = value;
         gainStep = Math.abs(value - gain) / Math.max(1, seconds * Dsp.RATE);
         if (seconds <= 0) gain = value;
     }
 
+    /**
+     * Sagt, ob der Abspieler ausgeblendet ist.
+     *
+     * @return {@code true}, wenn Pegel und Ziel bei 0 liegen
+     */
     boolean silent() {
         return gain <= 0 && gainTarget <= 0;
     }
 
-    /** Schlagposition innerhalb der Schleife (für Tests). */
+    /**
+     * Schlagposition innerhalb der Schleife (für Tests).
+     *
+     * @return Position in Schlägen ab Schleifenanfang
+     */
     double position() {
         return position;
     }
 
-    /** Rendert n Abtastwerte (höchstens die Kapazität) additiv in die Ausgänge. */
+    /**
+     * Rendert n Abtastwerte (höchstens die Kapazität) additiv in die Ausgänge. Je Steuerblock:
+     * Schichten an Taktgrenzen, Noten auslösen, fällige Töne loslassen, Pumpen, Spuren mischen;
+     * danach Echo, Hall und Überblendung.
+     *
+     * @param outL linker Ausgang, wird aufaddiert
+     * @param outR rechter Ausgang, wird aufaddiert
+     * @param n Abtastwerte
+     * @param intensity geglättete Intensität 0 bis 1, entscheidet über die Schichten
+     */
     void render(double[] outL, double[] outR, int n, double intensity) {
         java.util.Arrays.fill(dryL, 0, n, 0);
         java.util.Arrays.fill(dryR, 0, n, 0);
@@ -119,6 +174,12 @@ final class SongPlayer {
         }
     }
 
+    /**
+     * Schaltet die Schichten nach der Intensität; eine klingende Spur bleibt bis {@link
+     * #LAYER_HYSTERESIS} unter ihrer Schwelle an. Vor dem ersten Block setzen die Pegel sofort.
+     *
+     * @param intensity Intensität 0 bis 1
+     */
     private void layers(double intensity) {
         for (var track : tracks) {
             boolean on =
@@ -130,6 +191,12 @@ final class SongPlayer {
         }
     }
 
+    /**
+     * Löst die Noten des Steuerblocks aus, am Schleifenende in zwei Teilen; {@code clock} wächst
+     * erst nach dem Auslösen.
+     *
+     * @param beats Länge des Steuerblocks in Schlägen
+     */
     private void sequence(double beats) {
         double end = position + beats;
         double loop = song.beats();
@@ -143,6 +210,12 @@ final class SongPlayer {
         clock += beats;
     }
 
+    /**
+     * Löst die Noten aller Spuren im Schlagbereich aus; stumme Spuren überspringen ihre Noten.
+     *
+     * @param from Anfang in Schlägen, einschliesslich
+     * @param to Ende in Schlägen, ausschliesslich
+     */
     private void trigger(double from, double to) {
         for (var track : tracks) {
             var notes = track.notes;
@@ -155,22 +228,48 @@ final class SongPlayer {
         }
     }
 
+    /**
+     * Schlägt eine Note auf den Stimmen der Spur an.
+     *
+     * @param track Spur der Note
+     * @param note Note
+     */
     private void play(Track track, Note note) {
         track.voices.play(track, note, this);
     }
 
+    /**
+     * Fortlaufende Schläge seit dem Start, Stand am Anfang des laufenden Steuerblocks.
+     *
+     * @return Schläge
+     */
     double clock() {
         return clock;
     }
 
+    /**
+     * Hebt den Spitzenwert des Pumpens an; ein schwächerer Anschlag senkt ihn nicht.
+     *
+     * @param amount Pumpstärke 0 bis 1
+     */
     void pump(double amount) {
         duckHold = Math.max(duckHold, amount);
     }
 
+    /** Lässt alle Töne los, deren Ende bis zum aktuellen Schlag erreicht ist. */
     private void release() {
         for (var track : tracks) track.voices.releaseDue(clock);
     }
 
+    /**
+     * Mischt eine Spur in die Summe: Schichtpegel nachführen, unhörbare Spur stilllegen, Stimmen in
+     * den Bus rendern, Pegelrampe mit Pumpen, dann Panorama und Sendewege aufaddieren.
+     *
+     * @param track Spur
+     * @param offset Lage des Steuerblocks in den Puffern
+     * @param m Abtastwerte im Steuerblock
+     * @param beats Länge des Steuerblocks in Schlägen
+     */
     private void mix(Track track, int offset, int m, double beats) {
         double fadeIn = beats / FADE_IN_BEATS, fadeOut = beats / FADE_OUT_BEATS;
         if (track.level < track.target) track.level = Math.min(track.target, track.level + fadeIn);
