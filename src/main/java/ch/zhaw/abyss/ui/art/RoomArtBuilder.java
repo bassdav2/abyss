@@ -26,6 +26,7 @@ import java.util.Random;
 final class RoomArtBuilder {
     private final RoomPlan plan;
     private final RoomArt art;
+    private final RoomCanvas canvas;
     private final Random random;
     private final int width;
     private final RoomScheme scheme;
@@ -46,6 +47,7 @@ final class RoomArtBuilder {
         props = art.props();
         foreground = art.foreground();
         windows = art.windows();
+        canvas = new RoomCanvas(new Painter(width, HEIGHT), random, scheme, art);
     }
 
     RoomArt build() {
@@ -54,7 +56,7 @@ final class RoomArtBuilder {
     }
 
     private void paint(RoomPlan plan, Random r) {
-        var p = new Painter(width, HEIGHT);
+        var p = canvas.painter();
         var theme = plan.theme();
         boolean bigWindows =
                 theme == RoomTheme.OBSERVATORY
@@ -202,18 +204,14 @@ final class RoomArtBuilder {
         p.rect(0, 0, width, 26, c[0]);
         for (int x = 0; x < width; x += 22) p.rect(x, 0, 1, 26, Pal.OUTLINE);
         p.rect(0, 25, width, 1, c[3]);
-        pipe(p, 0, width, 9, 5, scheme.pipe(), r, true);
-        pipe(
-                p,
-                0,
-                width,
+        canvas.pipe(9, 5, scheme.pipe(), true);
+        canvas.pipe(
                 19,
                 3,
                 RoomScheme.ramp(
                         scheme.pipe()[2] == 0
                                 ? Pal.STEEL_4
                                 : Pal.mix(scheme.pipe()[2], Pal.STEEL_4, .6)),
-                r,
                 false);
         // Durchhängende Kabel
         for (int x = r.nextInt(40); x < width - 40; x += 60 + r.nextInt(50)) {
@@ -236,24 +234,6 @@ final class RoomArtBuilder {
         }
     }
 
-    private void pipe(
-            Painter p, int x0, int x1, int y, int radius, int[] ramp, Random r, boolean valves) {
-        for (int yy = -radius; yy <= radius; yy++) {
-            double t = (yy + radius) / (2.0 * radius);
-            int c = t < .2 ? ramp[3] : t < .45 ? ramp[2] : t < .8 ? ramp[1] : ramp[0];
-            p.rect(x0, y + yy, x1 - x0, 1, c);
-        }
-        for (int x = x0 + r.nextInt(30); x < x1; x += 48 + r.nextInt(30)) {
-            p.rect(x, y - radius - 1, 3, radius * 2 + 3, ramp[0]);
-            p.rect(x, y - radius - 1, 1, radius * 2 + 3, ramp[3]);
-            if (valves && r.nextInt(4) == 0) {
-                p.rect(x + 8, y + radius, 2, 4, Pal.STEEL_2);
-                p.ellipse(x + 9, y + radius + 5, 3.5, 1.5, Pal.RED_2);
-                p.px(x + 9, y + radius + 5, Pal.RED_4);
-            }
-        }
-    }
-
     private void wainscot(Painter p, Random r) {
         int[] c = scheme.wall();
         p.rect(0, 150, width, FLOOR - 150, c[1]);
@@ -264,7 +244,7 @@ final class RoomArtBuilder {
             p.px(x + 3, 155, c[4]);
             p.px(x + 3, FLOOR - 4, c[0]);
         }
-        pipe(p, 0, width, 160, 2, scheme.pipe(), r, false);
+        canvas.pipe(160, 2, scheme.pipe(), false);
         for (int y = FLOOR - 6; y < FLOOR; y++)
             for (int x = (y & 1); x < width; x += 2) p.px(x, y, c[0]);
     }
@@ -284,24 +264,8 @@ final class RoomArtBuilder {
             p.rect(x, FLOOR + 11, 1, HEIGHT - FLOOR - 11, f[1]);
             for (int k = 0; k < 6; k++) p.px(x + k, FLOOR + 12 + k, f[1]);
         }
-        pipe(
-                p,
-                0,
-                width,
-                FLOOR + 30,
-                4,
-                RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .6)),
-                r,
-                false);
-        pipe(
-                p,
-                0,
-                width,
-                FLOOR + 48,
-                2,
-                RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .5)),
-                r,
-                false);
+        canvas.pipe(FLOOR + 30, 4, RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .6)), false);
+        canvas.pipe(FLOOR + 48, 2, RoomScheme.ramp(Pal.shade(scheme.pipe()[2], .5)), false);
         // Bilge: trübes Wasser im Unterdeck, nach unten dunkler
         int bilge = FLOOR + 60;
         for (int y = bilge; y < HEIGHT; y++) {
