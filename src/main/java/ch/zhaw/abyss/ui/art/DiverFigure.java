@@ -55,21 +55,47 @@ final class DiverFigure {
     /** Phasenversatz der Schalwelle je Glied in Radiant. */
     private static final double SCARF_WAVE_PER_SEGMENT = .9;
 
+    /** Leinwand und Anker jedes Einzelbilds. */
     private static final SpriteSpec SPEC =
             new SpriteSpec(DiverArt.SIZE, DiverArt.SIZE, DiverArt.ANCHOR_X, DiverArt.ANCHOR_Y);
 
+    /** Leinwand dieses Einzelbilds. */
     private final Painter p;
+
+    /** Aussehen; liefert den Helmindex. */
     private final Cosmetics look;
+
+    /** Waffe in der vorderen Hand. */
     private final Weapon weapon;
+
+    /** Klasse; bestimmt Statur und Zubehör. */
     private final DiverClass diver;
+
+    /** Pose dieses Einzelbilds. */
     private final Pose pose;
+
+    /** Animation, zu der das Bild gehört. */
     private final Anim anim;
+
+    /** Anzugrampe, vier Stufen von dunkel bis hell. */
     private final int[] suit;
+
+    /** Rampe des Metalltons, vier Stufen von dunkel bis Glanz. */
     private final int[] trim;
+
+    /** Visierfarbe (ARGB). */
     private final int visor;
+
+    /** Schwere Statur des Kolosses: breitere Glieder, Flaschen und Rumpf. */
     private final boolean heavy;
+
+    /** Maler der Gliedmassen auf derselben Leinwand. */
     private final DiverLimbs limbs;
 
+    /**
+     * Legt die Leinwand an und löst die Farben des Aussehens auf; Parameter wie {@link #paint(
+     * Cosmetics, Weapon, DiverClass, Pose, Anim)}.
+     */
     private DiverFigure(Cosmetics look, Weapon weapon, DiverClass diver, Pose pose, Anim anim) {
         this.look = look;
         this.weapon = weapon;
@@ -85,10 +111,24 @@ final class DiverFigure {
         this.limbs = new DiverLimbs(p, heavy);
     }
 
+    /**
+     * Malt ein Einzelbild der Figur.
+     *
+     * @param look Aussehen
+     * @param weapon Waffe in der Hand
+     * @param diver Klasse, bestimmt Statur und Zubehör
+     * @param pose Pose des Bilds
+     * @param anim Animation; bei {@link Anim#DOWN} entsteht die zusammengesunkene Figur
+     * @return fertiges Einzelbild mit Kontur und Anker in der Fussmitte
+     */
     static Sprite paint(Cosmetics look, Weapon weapon, DiverClass diver, Pose pose, Anim anim) {
         return new DiverFigure(look, weapon, diver, pose, anim).paint();
     }
 
+    /**
+     * Malt die Teile in Übermalreihenfolge; die Niederlage verlässt die Methode vor allen anderen
+     * Teilen und zeigt weder Waffe noch Zubehör.
+     */
     private Sprite paint() {
         double hipX = HIP_X_PX + pose.lean(), hipY = HIP_Y_PX + pose.bob();
         if (anim == Anim.DOWN) return down();
@@ -119,9 +159,9 @@ final class DiverFigure {
         return SPEC.finish(p);
     }
 
+    /** Malt hinteres Bein und hinteren Arm, die im Schatten liegen; Koordinaten in Pixeln. */
     private void shadowSide(
             double hipX, double hipY, double backShoulderX, double shoulderY, int legWidth) {
-        // Hinteres Bein und hinterer Arm liegen im Schatten.
         limbs.leg(
                 new Limb(hipX - 1.5, hipY, pose.backFootX(), pose.backFootY()),
                 legWidth,
@@ -134,8 +174,8 @@ final class DiverFigure {
                 Pal.STEEL_1);
     }
 
+    /** Malt die Atemflaschen auf dem Rücken, dann Antenne oder Schal der Klasse. */
     private void back(double hipX, double hipY) {
-        // Atemflaschen auf dem Rücken.
         double tankX = hipX - 9 + pose.tilt() * 5;
         tanks(tankX, hipY - 13);
 
@@ -143,8 +183,8 @@ final class DiverFigure {
         if (diver == DiverClass.HARPOONER) scarf(hipX - 4 + pose.tilt() * 6, hipY - 11);
     }
 
+    /** Malt die Waffe hinter der vorderen Hand, danach Arm und Handschuh. */
     private void weaponHand(double frontShoulderX, double shoulderY) {
-        // Waffe hinter der vorderen Hand, danach Arm und Handschuh.
         WeaponStamps.paint(
                 p,
                 weapon,
@@ -159,6 +199,7 @@ final class DiverFigure {
         else limbs.glove(pose.frontHandX(), pose.frontHandY());
     }
 
+    /** Malt die zwei Atemflaschen ab ihrer linken oberen Ecke (gerundet). */
     private void tanks(double x, double y) {
         int tx = (int) Math.round(x), ty = (int) Math.round(y);
         int w = heavy ? 5 : 4;
@@ -169,6 +210,7 @@ final class DiverFigure {
         p.rect(tx, ty + 5, w + 1, 1, trim[0]);
     }
 
+    /** Malt Rumpf, Brustplatte und Gürtel; {@code tilt} verschiebt den Rumpf als Faktor. */
     private void torso(double hipX, double hipY, double tilt) {
         int w = heavy ? 13 : 11;
         int x = (int) Math.round(hipX - w / 2.0 + tilt * 3), y = (int) Math.round(hipY - 11);
@@ -186,6 +228,7 @@ final class DiverFigure {
         p.rect(x + w / 2, y + 10, 2, 2, trim[TRIM_LIGHT]);
     }
 
+    /** Malt die Funkantenne der Funkerin mit leuchtender Spitze ab ihrem Fuss. */
     private void antenna(double x, double y) {
         int ax = (int) Math.round(x), ay = (int) Math.round(y);
         p.line(ax, ay, ax - 2, ay - 11, Pal.STEEL_4);
@@ -194,6 +237,7 @@ final class DiverFigure {
         p.px(ax - 3, ay - 8, Pal.STEEL_5);
     }
 
+    /** Malt den wehenden Schal des Harpuniers; die Welle folgt Wippen und Neigung der Pose. */
     private void scarf(double x, double y) {
         double wave = pose.bob() * SCARF_WAVE_PER_BOB + pose.lean() * SCARF_WAVE_PER_LEAN;
         for (int i = 0; i < SCARF_SEGMENT_COUNT; i++) {
@@ -208,6 +252,7 @@ final class DiverFigure {
         }
     }
 
+    /** Malt das Zubehör der Klasse vor dem Rumpf, bezogen auf die Hüfte. */
     private void accessory(double hipX, double hipY) {
         int x = (int) Math.round(hipX), y = (int) Math.round(hipY);
         switch (diver) {
@@ -234,6 +279,7 @@ final class DiverFigure {
         }
     }
 
+    /** Malt die zusammengesunkene Figur am Boden in festen Koordinaten und schliesst ab. */
     private Sprite down() {
         // Zusammengesunkene Figur am Boden für die Niederlage.
         p.rect(12, 38, 18, 5, suit[1]);
