@@ -19,6 +19,15 @@ sealed interface Sacrifice {
     /** Alle Medkits; mindestens eines muss vorhanden sein. */
     Sacrifice ALL_MEDKITS = new AllMedkits();
 
+    /** Anteil des maximalen Lebens, den {@link HealthShare} dauerhaft abzieht. */
+    double HEALTH_SACRIFICE_SHARE = .25;
+
+    /** Schrott, den {@link Scrap} kostet; der Text von {@link ShrineDeal} nennt ihn. */
+    int SCRAP_SACRIFICE = 40;
+
+    /** Mindestzahl der Medkits für {@link AllMedkits}. */
+    int MIN_MEDKITS_COUNT = 1;
+
     /**
      * @param player Figur
      * @return {@code true}, wenn die Figur das Opfer nicht bringen kann
@@ -44,7 +53,7 @@ sealed interface Sacrifice {
     record HealthShare() implements Sacrifice {
         @Override
         public void payBy(Player player) {
-            player.healthPenalty += player.maxHealth * .25;
+            player.healthPenalty += player.maxHealth * HEALTH_SACRIFICE_SHARE;
             player.recompute();
         }
     }
@@ -53,12 +62,12 @@ sealed interface Sacrifice {
     record Scrap() implements Sacrifice {
         @Override
         public boolean refusedBy(Player player) {
-            return player.salvage < 40;
+            return player.salvage < SCRAP_SACRIFICE;
         }
 
         @Override
         public void payBy(Player player) {
-            player.salvage -= 40;
+            player.salvage -= SCRAP_SACRIFICE;
         }
     }
 
@@ -66,7 +75,7 @@ sealed interface Sacrifice {
     record AllMedkits() implements Sacrifice {
         @Override
         public boolean refusedBy(Player player) {
-            return player.repairKits < 1;
+            return player.repairKits < MIN_MEDKITS_COUNT;
         }
 
         @Override
