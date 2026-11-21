@@ -44,57 +44,6 @@ final class Behaviors {
 
     // --- Schwarmgegner: einfache, günstige Verhaltensweisen für Horden --------------------------
 
-    /** Glimmfisch: schwimmt in Wellenlinien heran und schiesst dann blitzartig auf die Figur. */
-    static final class Glowfish extends Brain {
-        @Override
-        void approach(Enemy e, GameRun run, double dt) {
-            double wobble = Math.sin(e.animationTime * 5 + e.id) * 55;
-            flyTo(
-                    e,
-                    run.player.x - Math.signum(dx(e, run)) * 40,
-                    run.player.centerY() + wobble,
-                    speed(e));
-            e.facing = e.vx >= 0 ? 1 : -1;
-        }
-
-        @Override
-        boolean ready(Enemy e, GameRun run) {
-            return Math.hypot(dx(e, run), run.player.centerY() - e.centerY()) < 110;
-        }
-
-        @Override
-        double windupTime(Enemy e) {
-            return .3;
-        }
-
-        @Override
-        double strikeTime(Enemy e) {
-            return .3;
-        }
-
-        @Override
-        void strikeStart(Enemy e, GameRun run) {
-            double angle = Math.atan2(e.targetY - e.centerY(), e.targetX - e.x);
-            e.vx = Math.cos(angle) * speed(e) * 2.5;
-            e.vy = Math.sin(angle) * speed(e) * 2.5;
-        }
-
-        @Override
-        void strike(Enemy e, GameRun run, double dt) {
-            contact(e, run, 6);
-        }
-
-        @Override
-        double recoverTime(Enemy e) {
-            return .5;
-        }
-
-        @Override
-        double cooldown(Enemy e) {
-            return .5 + (e.id % 3) * .1;
-        }
-    }
-
     /**
      * Nanodrohne: kreist im Pulk über der Figur und stürzt sich nacheinander herab. Der Versatz
      * über die Kennung verteilt die Drohnen gleichmässig auf dem Kreis.
