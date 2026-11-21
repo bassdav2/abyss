@@ -57,16 +57,23 @@ final class BroodSpores implements BossAttack {
     /** Grösste Abweichung des Farbtons vom mittleren, je nach Flugrichtung ({@value}). */
     private static final double SPORE_HUE_SWING = .15;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Stösst einen Sporenring aus, wenn die Uhr des Angriffs eine Taktgrenze überschreitet.
+     *
+     * @param clockBefore Uhrstand in Sekunden vor dem Fortschreiben in diesem Schritt
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -74,12 +81,21 @@ final class BroodSpores implements BossAttack {
                 != Math.floor(enemy.clock / RING_INTERVAL_SECONDS)) sporeRing(enemy, run);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
-    /** Leuchtsporen: Ringe aus Prismageschossen aus dem Köder, jeder Ring etwas verdreht. */
+    /**
+     * Stösst einen Ring aus Prismageschossen aus dem Köder: je besetztem Platz ein Geschoss und
+     * eine Kennung, zwei gegenüberliegende Plätze bleiben frei. Der Ring ist um die Uhr des
+     * Angriffs ({@code enemy.clock}) und um den Angriffszähler ({@code enemy.attacks}, je Angriff
+     * ein Radiant) verdreht, sodass die Lücken von Ring zu Ring wandern.
+     *
+     * @param enemy gesteuerter Boss
+     * @param run laufender Tauchgang
+     */
     private static void sporeRing(Enemy enemy, GameRun run) {
         int count = RING_SLOT_COUNT;
         double offset = enemy.clock * RING_TURN_RADIANS_PER_SECOND + enemy.attacks;
