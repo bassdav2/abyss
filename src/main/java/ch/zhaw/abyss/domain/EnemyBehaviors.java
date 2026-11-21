@@ -20,7 +20,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior SHIELDBEARER = new Behaviors.ShieldBearer();
     static final EnemyBehavior ENFORCER = new EnforcerBrain();
     static final EnemyBehavior SEEKER = new SeekerBrain();
-    static final EnemyBehavior SMUGGLER = new Behaviors.Smuggler();
+    static final EnemyBehavior SMUGGLER = new SmugglerBrain();
     static final EnemyBehavior MITE = new Behaviors.Mite();
     static final EnemyBehavior GLOWFISH = new Behaviors.Glowfish();
     static final EnemyBehavior NANODRONE = new Behaviors.Nanodrone();
