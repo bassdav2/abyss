@@ -43,7 +43,10 @@ public final class RoomGenerator {
     /** Höhe der obersten Stege des Oberdecks in Welteinheiten. */
     private static final double SKY = 215;
 
-    /** Kennung des Nebenabzweigs; der Hauptweg hat die Kennung 0. */
+    /** Kennung des Hauptwegs, des kleinsten gültigen Abzweigs. */
+    private static final int MAIN_BRANCH = 0;
+
+    /** Kennung des Nebenabzweigs. */
     private static final int SIDE_BRANCH = 1;
 
     /** Höchstzahl wählbarer Räume an einer Position. */
@@ -706,7 +709,7 @@ public final class RoomGenerator {
     public RoomPlan room(int depth, int branch) {
         if (depth < 0
                 || depth >= ROOM_COUNT
-                || branch < 0
+                || branch < MAIN_BRANCH
                 || branch > SIDE_BRANCH
                 || branch == SIDE_BRANCH && fixed(depth))
             throw new IllegalArgumentException("Ungültiger Raum");
