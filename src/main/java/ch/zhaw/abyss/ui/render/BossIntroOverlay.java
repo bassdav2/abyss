@@ -60,14 +60,29 @@ final class BossIntroOverlay {
     /** Höhe der Linie über dem Bossnamen in Oberflächenpixeln: {@value}. */
     private static final int INTRO_RULE_HEIGHT_UI_PX = 2;
 
+    /** Pixelschrift für Namen und Untertitel. */
     private final PixelFont font;
+
+    /** Modell der Meldungen, nur gelesen. */
     private final HudMessages messages;
 
+    /**
+     * Baut die Zeichnung des Boss-Auftritts.
+     *
+     * @param font Pixelschrift
+     * @param messages Modell der Meldungen, geteilt mit der Fassade
+     */
     BossIntroOverlay(PixelFont font, HudMessages messages) {
         this.font = font;
         this.messages = messages;
     }
 
+    /**
+     * Zeichnet den laufenden Boss-Auftritt: zuerst die Kinobalken, dann, sobald die Schrift
+     * eingeblendet ist, Namen, Untertitel und Linie. Ohne Auftritt zeichnet sie nichts.
+     *
+     * @param f Ziel auf der Oberflächenebene (960 × 540)
+     */
     void draw(Frame f) {
         if (messages.bossName() == null) return;
         double t = messages.bossTime();
@@ -84,6 +99,12 @@ final class BossIntroOverlay {
         drawTitle(f, t, a);
     }
 
+    /**
+     * Zeichnet die schwarzen Balken oben und unten, die ein- und wieder ausfahren.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param t verstrichene Zeit des Auftritts in Sekunden
+     */
     private void drawCinemaBars(Frame f, double t) {
         double bars =
                 Math.min(1, t * INTRO_BARS_FADE_PER_SECOND)
@@ -93,6 +114,13 @@ final class BossIntroOverlay {
         f.fill(0, H - h, W, h, Pal.INK);
     }
 
+    /**
+     * Zeichnet den von rechts einrutschenden Bossnamen, den Untertitel und die Linie darüber.
+     *
+     * @param f Ziel auf der Oberflächenebene
+     * @param t verstrichene Zeit des Auftritts in Sekunden
+     * @param a Deckkraft der Schrift, grösser als 0 und höchstens 1
+     */
     private void drawTitle(Frame f, double t, double a) {
         String name = messages.bossName().toUpperCase();
         int scale =
