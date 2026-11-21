@@ -91,6 +91,7 @@ public final class WorldRenderer {
     private final MachinePainter machines = new MachinePainter(frame, emissive);
     private final LightMap lights = new LightMap(W, H, LIGHT_MAP_SCALE);
     private final PostProcess post = new PostProcess(W, H);
+    private final RoomTransition transition = new RoomTransition(frame, post);
     private final PixelFont font;
     private final SpriteBank bank;
     private final Effects fx = new Effects();
@@ -110,16 +111,12 @@ public final class WorldRenderer {
     private final ProjectilePainter projectiles;
     private final WorldOverlay overlay;
     private Cosmetics look = Cosmetics.DEFAULT;
-    private RoomPlan lastRoom;
 
     /** Uhr des Renderers in Sekunden; läuft auch ohne Tauchgang und bei ruhiger Darstellung. */
     private double time;
 
     /** Phase des Pulsierens bei niedriger Gesundheit in Bogenmass; steht bei voller Gesundheit. */
     private double lowHealthPulse;
-
-    /** Restdauer der Schottblende nach einem Raumwechsel in Sekunden. */
-    private double fadeIn;
 
     /** Stromversorgung im Raum: 0 bei Stromausfall, steigt nach dem Sichern wieder auf 1. */
     private double power = 1;
@@ -298,7 +295,7 @@ public final class WorldRenderer {
         events.frame();
         actors.prepare(time, look);
         feel.update(dt);
-        fadeIn = Math.max(0, fadeIn - dt);
+        transition.update(dt);
         fx.budget(settings.reducedMotion() ? REDUCED_MOTION_EFFECT_SHARE : FULL_EFFECT_SHARE);
         fx.update(dt);
         ocean.update(dt);
@@ -308,11 +305,10 @@ public final class WorldRenderer {
         boolean dark =
                 run.room().condition() == RoomCondition.BLACKOUT
                         && run.phase() == GameRun.Phase.RUNNING;
-        if (run.room() != lastRoom) {
-            lastRoom = run.room();
+        if (transition.enter(run.room())) {
             camera.snap(run.player().x() * PIXELS_PER_UNIT, room.width(), W);
             fx.clear();
-            fadeIn = .45;
+            transition.start();
             power = dark ? 0 : 1;
         }
         if (!dark && power < 1) {
@@ -566,7 +562,7 @@ public final class WorldRenderer {
         if (feel.aberration > 0 && !calm) post.aberration(frame, feel.aberration > .12 ? 2 : 1);
         if (feel.flash > 0) post.flash(frame, feel.flashColor, Math.min(.6, feel.flash));
         if (!calm) tilt(run.listTilt());
-        if (fadeIn > 0) bulkhead(Math.min(1, fadeIn / .45), calm);
+        transition.draw(calm);
         compose();
         fx.drawTexts(ui, font, camX, camY, UI);
         overlay.drawPrompts(run, view);
@@ -593,40 +589,6 @@ public final class WorldRenderer {
                 int sy = Math.max(0, Math.min(H - 1, y - offset));
                 px[y * W + x] = tiltBuffer[sy * W + x];
             }
-        }
-    }
-
-    /**
-     * Raumwechsel: Zwei Schotthälften gleiten auseinander.
-     *
-     * @param closed 1 geschlossen, 0 offen
-     * @param calm ruhige Darstellung ersetzt die Bewegung durch eine Blende
-     */
-    private void bulkhead(double closed, boolean calm) {
-        if (calm) {
-            post.flash(frame, Pal.INK, closed);
-            return;
-        }
-        double ease = closed * closed * (3 - 2 * closed);
-        int half = (int) Math.round(W / 2.0 * ease);
-        if (half <= 0) return;
-        for (int side = 0; side < 2; side++) {
-            int x0 = side == 0 ? 0 : W - half;
-            int edge = side == 0 ? half - 1 : W - half;
-            frame.fill(x0, 0, half, H, 0xFF1C2530);
-            for (int y = 0; y < H; y += 30) {
-                frame.fill(x0, y, half, 1, 0xFF2E3A48);
-                frame.fill(x0, y + 29, half, 1, 0xFF10161E);
-                for (int x = x0 + 6; x < x0 + half - 3; x += 24) frame.pixel(x, y + 4, 0xFF4E6072);
-            }
-            // Warnstreifen an der Kante
-            for (int y = 0; y < H; y++)
-                for (int k = 0; k < 8; k++) {
-                    int x = side == 0 ? edge - k : edge + k;
-                    boolean stripe = ((y + (side == 0 ? k : -k)) / 6) % 2 == 0;
-                    frame.pixel(x, y, stripe ? 0xFFE0A030 : 0xFF14100A);
-                }
-            frame.fill(side == 0 ? edge : edge - 1, 0, 2, H, Pal.OUTLINE);
         }
     }
 
