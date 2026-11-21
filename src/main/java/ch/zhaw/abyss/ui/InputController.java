@@ -11,10 +11,22 @@ import java.util.EnumSet;
  * Simulationsschritt, damit ein Tastendruck nicht mehrfach auslöst.
  */
 final class InputController {
+    /** Mausposition, solange die Maus noch nicht bewegt wurde. */
+    private static final int NO_POINTER_X = -1;
+
+    /** Zielrichtung nach rechts. */
+    private static final int AIM_RIGHT = 1;
+
+    /** Zielrichtung nach links. */
+    private static final int AIM_LEFT = -1;
+
+    /** Keine Zielrichtung: die Figur zielt in Blickrichtung. */
+    private static final int NO_AIM = 0;
+
     private final EnumSet<KeyCode> held = EnumSet.noneOf(KeyCode.class);
     private final EnumSet<KeyCode> pressed = EnumSet.noneOf(KeyCode.class);
     private boolean mouseAttack, mouseAbility;
-    private double pointerX = -1;
+    private double pointerX = NO_POINTER_X;
 
     void down(KeyCode key) {
         if (held.add(key)) pressed.add(key);
@@ -61,7 +73,9 @@ final class InputController {
                         pressed.contains(KeyCode.SHIFT) || pressed.contains(KeyCode.L),
                         held.contains(KeyCode.J) || mouseAttack,
                         pressed.contains(KeyCode.K) || mouseAbility,
-                        mouse && pointerX >= 0 ? (pointerX >= playerScreenX ? 1 : -1) : 0,
+                        mouse && pointerX >= 0
+                                ? (pointerX >= playerScreenX ? AIM_RIGHT : AIM_LEFT)
+                                : NO_AIM,
                         pressed.contains(KeyCode.Q));
         pressed.clear();
         mouseAbility = false;
