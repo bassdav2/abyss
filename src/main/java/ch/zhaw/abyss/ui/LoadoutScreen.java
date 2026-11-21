@@ -10,6 +10,7 @@ import ch.zhaw.abyss.domain.DiverClass;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.gui.UiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.time.LocalDate;
@@ -21,6 +22,103 @@ import java.time.LocalDate;
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst), Mitspieler {@link LoadoutDraft}.
  */
 final class LoadoutScreen {
+    /** Oberkante der Platten für Startoptionen und Tauchhebel in Oberflächenpixeln: {@value}. */
+    private static final int LOWER_ROW_Y_UI_PX = 368;
+
+    /** Höhe der Platten für Startoptionen und Tauchhebel in Oberflächenpixeln: {@value}. */
+    private static final int LOWER_ROW_HEIGHT_UI_PX = 104;
+
+    /** Breite der Platte mit den Startoptionen in Oberflächenpixeln: {@value}. */
+    private static final int OPTIONS_PANEL_WIDTH_UI_PX = 612;
+
+    /** Linke Kante von Entdecker-Schalter und Seed-Beschriftung in Oberflächenpixeln: {@value}. */
+    private static final int OPTIONS_CONTENT_X_UI_PX = 36;
+
+    /** Oberkante des Entdecker-Schalters in Oberflächenpixeln: {@value}. */
+    private static final int EXPLORER_TOGGLE_Y_UI_PX = 386;
+
+    /** Breite des Entdecker-Schalters in Oberflächenpixeln: {@value}. */
+    private static final int EXPLORER_TOGGLE_WIDTH_UI_PX = 576;
+
+    /** Oberkante der Beschriftung SEED in Oberflächenpixeln: {@value}. */
+    private static final int SEED_LABEL_Y_UI_PX = 430;
+
+    /** Linke Kante des Eingabefelds für den Seed in Oberflächenpixeln: {@value}. */
+    private static final int SEED_FIELD_X_UI_PX = 80;
+
+    /** Oberkante des Eingabefelds für den Seed in Oberflächenpixeln: {@value}. */
+    private static final int SEED_FIELD_Y_UI_PX = 424;
+
+    /** Breite des Eingabefelds für den Seed in Oberflächenpixeln: {@value}. */
+    private static final int SEED_FIELD_WIDTH_UI_PX = 220;
+
+    /** Linke Kante der Taste Tagestauchgang in Oberflächenpixeln: {@value}. */
+    private static final int DAILY_BUTTON_X_UI_PX = 316;
+
+    /** Oberkante der Taste Tagestauchgang in Oberflächenpixeln: {@value}. */
+    private static final int DAILY_BUTTON_Y_UI_PX = 422;
+
+    /** Breite der Taste Tagestauchgang in Oberflächenpixeln: {@value}. */
+    private static final int DAILY_BUTTON_WIDTH_UI_PX = 292;
+
+    /** Höhe der Taste Tagestauchgang in Oberflächenpixeln: {@value}. */
+    private static final int DAILY_BUTTON_HEIGHT_UI_PX = 26;
+
+    /** Linke Kante der Taste Aussehen in der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int WARDROBE_BUTTON_X_UI_PX = 172;
+
+    /**
+     * Abstand der Taste Aussehen von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}.
+     */
+    private static final int WARDROBE_BUTTON_OFFSET_Y_UI_PX = 4;
+
+    /** Breite der Taste Aussehen in Oberflächenpixeln: {@value}. */
+    private static final int WARDROBE_BUTTON_WIDTH_UI_PX = 180;
+
+    /** Höhe der Taste Aussehen in Oberflächenpixeln: {@value}. */
+    private static final int WARDROBE_BUTTON_HEIGHT_UI_PX = 32;
+
+    /** Linke Kante der Platte mit dem Tauchhebel in Oberflächenpixeln: {@value}. */
+    private static final int LEVER_PANEL_X_UI_PX = 640;
+
+    /** Breite der Platte mit dem Tauchhebel in Oberflächenpixeln: {@value}. */
+    private static final int LEVER_PANEL_WIDTH_UI_PX = 304;
+
+    /** Linke Kante von Titel und Taste im Tauchhebel in Oberflächenpixeln: {@value}. */
+    private static final int LEVER_CONTENT_X_UI_PX = 656;
+
+    /** Oberkante des Titels im Tauchhebel in Oberflächenpixeln: {@value}. */
+    private static final int LEVER_TITLE_Y_UI_PX = 380;
+
+    /** Wechsel der Bereitschaftslampe zwischen an und aus pro Sekunde: {@value}. */
+    private static final int LAMP_PHASES_PER_SECOND = 2;
+
+    /** Linke Kante der Bereitschaftslampe in Oberflächenpixeln: {@value}. */
+    private static final int LAMP_X_UI_PX = 920;
+
+    /** Oberkante der Bereitschaftslampe in Oberflächenpixeln: {@value}. */
+    private static final int LAMP_Y_UI_PX = 380;
+
+    /** Kantenlänge der quadratischen Bereitschaftslampe in Oberflächenpixeln: {@value}. */
+    private static final int LAMP_SIZE_UI_PX = 10;
+
+    /** Oberkante der Taste Tauchen in Oberflächenpixeln: {@value}. */
+    private static final int DIVE_BUTTON_Y_UI_PX = 400;
+
+    /** Breite der Taste Tauchen in Oberflächenpixeln: {@value}. */
+    private static final int DIVE_BUTTON_WIDTH_UI_PX = 272;
+
+    /** Höhe der Taste Tauchen in Oberflächenpixeln: {@value}. */
+    private static final int DIVE_BUTTON_HEIGHT_UI_PX = 48;
+
+    /**
+     * Waagrechte Mitte des Seed-Hinweises unter der Taste Tauchen in Oberflächenpixeln: {@value}.
+     */
+    private static final int SEED_HINT_CENTER_X_UI_PX = 792;
+
+    /** Oberkante des Seed-Hinweises unter der Taste Tauchen in Oberflächenpixeln: {@value}. */
+    private static final int SEED_HINT_Y_UI_PX = 456;
+
     private final Navigator nav;
     private final LoadoutDraft draft;
     private final DiverLockers lockers;
@@ -59,21 +157,39 @@ final class LoadoutScreen {
 
     private void startOptions(Gui g) {
         // Startoptionen
-        g.panel(16, 368, 612, 104);
+        g.panel(
+                UiMetrics.SCREEN_MARGIN_UI_PX,
+                LOWER_ROW_Y_UI_PX,
+                OPTIONS_PANEL_WIDTH_UI_PX,
+                LOWER_ROW_HEIGHT_UI_PX);
         boolean explorer =
                 g.toggle(
                         "explorer",
-                        36,
-                        386,
-                        576,
+                        OPTIONS_CONTENT_X_UI_PX,
+                        EXPLORER_TOGGLE_Y_UI_PX,
+                        EXPLORER_TOGGLE_WIDTH_UI_PX,
                         "Entdecker · mehr Leben, mehr Schaden",
                         draft.current().explorer());
         if (explorer != draft.current().explorer())
             draft.replace(draft.current().withExplorer(explorer));
-        g.text(36, 430, "SEED", Gui.DIM);
-        seed = g.field("seed", 80, 424, 220, seed, "zufällig");
-        if (g.button("daily", 316, 422, 292, 26, "TAGESTAUCHGANG", Tone.TEAL, true))
-            seed = "" + GameService.dailySeed(LocalDate.now());
+        g.text(OPTIONS_CONTENT_X_UI_PX, SEED_LABEL_Y_UI_PX, "SEED", Gui.DIM);
+        seed =
+                g.field(
+                        "seed",
+                        SEED_FIELD_X_UI_PX,
+                        SEED_FIELD_Y_UI_PX,
+                        SEED_FIELD_WIDTH_UI_PX,
+                        seed,
+                        "zufällig");
+        if (g.button(
+                "daily",
+                DAILY_BUTTON_X_UI_PX,
+                DAILY_BUTTON_Y_UI_PX,
+                DAILY_BUTTON_WIDTH_UI_PX,
+                DAILY_BUTTON_HEIGHT_UI_PX,
+                "TAGESTAUCHGANG",
+                Tone.TEAL,
+                true)) seed = "" + GameService.dailySeed(LocalDate.now());
     }
 
     private void footerButtons(Gui g, GameService service) {
@@ -81,7 +197,15 @@ final class LoadoutScreen {
             service.rememberLoadout(draft.current());
             nav.title();
         }
-        if (g.button("wardrobe", 172, FOOT + 4, 180, 32, "AUSSEHEN", Tone.STEEL, true)) {
+        if (g.button(
+                "wardrobe",
+                WARDROBE_BUTTON_X_UI_PX,
+                FOOT + WARDROBE_BUTTON_OFFSET_Y_UI_PX,
+                WARDROBE_BUTTON_WIDTH_UI_PX,
+                WARDROBE_BUTTON_HEIGHT_UI_PX,
+                "AUSSEHEN",
+                Tone.STEEL,
+                true)) {
             service.rememberLoadout(draft.current());
             nav.wardrobe();
         }
@@ -89,14 +213,35 @@ final class LoadoutScreen {
 
     private void diveLever(Gui g, Frame f) {
         // Tauchhebel
-        g.panel(640, 368, 304, 104);
-        g.text(656, 380, "BEREIT ZUM TAUCHEN", Pal.TEAL_5);
-        boolean lamp = ((int) (g.time() * 2)) % 2 == 0;
-        f.fill(920, 380, 10, 10, lamp ? Pal.GREEN_4 : Pal.GREEN_1);
-        if (g.button("dive", 656, 400, 272, 48, "TAUCHEN  →", Tone.AMBER, true)) {
+        g.panel(
+                LEVER_PANEL_X_UI_PX,
+                LOWER_ROW_Y_UI_PX,
+                LEVER_PANEL_WIDTH_UI_PX,
+                LOWER_ROW_HEIGHT_UI_PX);
+        g.text(LEVER_CONTENT_X_UI_PX, LEVER_TITLE_Y_UI_PX, "BEREIT ZUM TAUCHEN", Pal.TEAL_5);
+        boolean lamp = ((int) (g.time() * LAMP_PHASES_PER_SECOND)) % 2 == 0;
+        f.fill(
+                LAMP_X_UI_PX,
+                LAMP_Y_UI_PX,
+                LAMP_SIZE_UI_PX,
+                LAMP_SIZE_UI_PX,
+                lamp ? Pal.GREEN_4 : Pal.GREEN_1);
+        if (g.button(
+                "dive",
+                LEVER_CONTENT_X_UI_PX,
+                DIVE_BUTTON_Y_UI_PX,
+                DIVE_BUTTON_WIDTH_UI_PX,
+                DIVE_BUTTON_HEIGHT_UI_PX,
+                "TAUCHEN  →",
+                Tone.AMBER,
+                true)) {
             long value = seed.isBlank() ? System.nanoTime() : Long.parseLong(seed);
             nav.startRun(draft.current(), value);
         }
-        g.center(792, 456, seed.isBlank() ? "ZUFÄLLIGE ROUTE" : "SEED " + seed, Gui.DIM);
+        g.center(
+                SEED_HINT_CENTER_X_UI_PX,
+                SEED_HINT_Y_UI_PX,
+                seed.isBlank() ? "ZUFÄLLIGE ROUTE" : "SEED " + seed,
+                Gui.DIM);
     }
 }
