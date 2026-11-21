@@ -57,12 +57,9 @@ final class EventEffects {
 
     /** Trägt für jede Ereignisart ihre Reaktion ein; Arten ohne Rückmeldung ausdrücklich leer. */
     private void registerReactions() {
+        new MovementFeedback(fx, feel).register(reactions);
         new KillFeedback(fx, camera, hud, feel, budget).register(reactions);
         new HitFeedback(fx, camera, feel, budget).register(reactions);
-        reactions.put(GameEvent.Type.DASH, this::dash);
-        reactions.put(GameEvent.Type.JUMP, this::jump);
-        reactions.put(GameEvent.Type.AIR_JUMP, this::airJump);
-        reactions.put(GameEvent.Type.LAND, this::land);
         reactions.put(GameEvent.Type.PULSE, this::pulse);
         reactions.put(GameEvent.Type.ARC, this::arc);
         reactions.put(GameEvent.Type.CHAIN, this::chain);
@@ -106,29 +103,6 @@ final class EventEffects {
         reactions.put(GameEvent.Type.EVOLUTION, this::evolution);
         reactions.put(GameEvent.Type.SWING, EventReaction.NONE);
         reactions.put(GameEvent.Type.TELEGRAPH, EventReaction.NONE);
-    }
-
-    private void dash(EventContext context) {
-        double x = context.x(), y = context.y();
-        feel.dashGhost = 0;
-        fx.burst(Effects.Kind.DUST, x, y, 6, 60, Math.PI, 1, Pal.STEEL_6);
-    }
-
-    private void jump(EventContext context) {
-        double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.DUST, x, y, 5, 50, -Math.PI / 2, 2.5, Pal.STEEL_6);
-    }
-
-    private void airJump(EventContext context) {
-        double x = context.x(), y = context.y();
-        fx.ring(x, y, 2, 12, .3, Pal.TEAL_5);
-        fx.burst(Effects.Kind.BUBBLE, x, y, 8, 40, Math.PI / 2, 2, Pal.TEAL_6);
-    }
-
-    private void land(EventContext context) {
-        double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.DUST, x - 3, y, 4, 60, Math.PI, .6, Pal.STEEL_6);
-        fx.burst(Effects.Kind.DUST, x + 3, y, 4, 60, 0, .6, Pal.STEEL_6);
     }
 
     private void pulse(EventContext context) {
