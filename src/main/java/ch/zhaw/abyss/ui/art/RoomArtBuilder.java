@@ -53,6 +53,7 @@ final class RoomArtBuilder {
     private final RoomPlan plan;
     private final RoomArt art;
     private final RoomCanvas canvas;
+    private final WallPainter walls;
     private final HullPainter hull;
     private final CeilingPainter ceilingPainter;
     private final DeckPainter deck;
@@ -74,6 +75,7 @@ final class RoomArtBuilder {
                                 + plan.branch() * BRANCH_SALT);
         pixels = art.pixels();
         canvas = new RoomCanvas(new Painter(width, HEIGHT), random, scheme, art);
+        walls = new WallPainter(canvas);
         hull = new HullPainter(canvas);
         ceilingPainter = new CeilingPainter(canvas);
         deck = new DeckPainter(canvas);
@@ -95,7 +97,7 @@ final class RoomArtBuilder {
                         || theme == RoomTheme.BRIDGE
                         || theme == RoomTheme.HATCHERY
                         || theme == RoomTheme.GARDEN;
-        hull.wall(p, r);
+        walls.wall(p, r);
         int ribSpacing = RIB_SPACING_PX + r.nextInt(RIB_SPACING_VARIANTS) * RIB_SPACING_STEP_PX;
         var ribs = new ArrayList<Integer>();
         for (int x = FIRST_RIB_PX + r.nextInt(FIRST_RIB_RANGE_PX);
@@ -105,7 +107,7 @@ final class RoomArtBuilder {
         hull.windowsBetween(p, r, ribs, bigWindows, theme);
         for (int x : ribs) hull.rib(p, x, r);
         ceilingPainter.ceiling(p, r);
-        hull.wainscot(p, r);
+        walls.wainscot(p, r);
         decor.props(p, r, plan);
         details.signage(p, r, plan);
         deck.floor(p, r);
