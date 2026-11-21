@@ -18,6 +18,48 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * HelmetStyle}, {@link WeaponStamps}.
  */
 final class DiverFigure {
+    /** Hüfte in Ruhe, Spalte in Pixeln (unter dem Anker). */
+    private static final int HIP_X_PX = 24;
+
+    /** Hüfte in Ruhe, Zeile in Pixeln. */
+    private static final int HIP_Y_PX = 31;
+
+    /** Länge von Ober- und Unterschenkel in Pixeln. */
+    private static final double LEG_SEGMENT_PX = 6.6;
+
+    /** Beugerichtung des Knies: nach vorn. */
+    private static final int KNEE_BEND = 1;
+
+    /** Länge von Ober- und Unterarm in Pixeln. */
+    private static final double ARM_SEGMENT_PX = 5.2;
+
+    /** Beugerichtung des Ellbogens: nach hinten. */
+    private static final int ELBOW_BEND = -1;
+
+    /** Helligkeit des hinteren Beins im Schatten, Faktor auf die dunkle Anzugstufe. */
+    private static final double SHADOW_SIDE_SHADE_FACTOR = .9;
+
+    /** Helligkeit des Glanzpunkts auf dem Stiefel, Faktor auf die Stiefelfarbe. */
+    private static final double BOOT_GLINT_SHADE_FACTOR = 1.6;
+
+    /** Anteil Tinte im erloschenen Visier der zusammengesunkenen Figur. */
+    private static final double DOWN_VISOR_INK_SHARE = .5;
+
+    /** Zahl der Glieder des Schals. */
+    private static final int SCARF_SEGMENT_COUNT = 9;
+
+    /** Jedes wievielte Schalglied hell ist. */
+    private static final int SCARF_STRIPE_PERIOD = 3;
+
+    /** Phasenversatz der Schalwelle je Pixel Wippen in Radiant. */
+    private static final double SCARF_WAVE_PER_BOB = .8;
+
+    /** Phasenversatz der Schalwelle je Pixel Neigung in Radiant. */
+    private static final double SCARF_WAVE_PER_LEAN = .5;
+
+    /** Phasenversatz der Schalwelle je Glied in Radiant. */
+    private static final double SCARF_WAVE_PER_SEGMENT = .9;
+
     private static final SpriteSpec SPEC =
             new SpriteSpec(DiverArt.SIZE, DiverArt.SIZE, DiverArt.ANCHOR_X, DiverArt.ANCHOR_Y);
 
@@ -51,7 +93,7 @@ final class DiverFigure {
     }
 
     private Sprite paint() {
-        double hipX = 24 + pose.lean(), hipY = 31 + pose.bob();
+        double hipX = HIP_X_PX + pose.lean(), hipY = HIP_Y_PX + pose.bob();
         if (anim == Anim.DOWN) return down();
         double shoulderY = hipY - 9;
         double frontShoulderX = hipX + 3 + pose.tilt() * 6,
@@ -86,7 +128,7 @@ final class DiverFigure {
         leg(
                 new Limb(hipX - 1.5, hipY, pose.backFootX(), pose.backFootY()),
                 legWidth,
-                Pal.shade(suit[0], .9),
+                Pal.shade(suit[0], SHADOW_SIDE_SHADE_FACTOR),
                 Pal.STEEL_1,
                 trim[0]);
         arm(
@@ -123,7 +165,7 @@ final class DiverFigure {
     private void leg(Limb limb, int width, int color, int boot, int trimColor) {
         double hipX = limb.rootX(), hipY = limb.rootY(), footX = limb.endX(), footY = limb.endY();
         double ankleX = footX, ankleY = footY - 3;
-        double[] knee = new Kinematics(6.6, 1).joint(hipX, hipY, ankleX, ankleY);
+        double[] knee = new Kinematics(LEG_SEGMENT_PX, KNEE_BEND).joint(hipX, hipY, ankleX, ankleY);
         p.thick(hipX, hipY, knee[0], knee[1], width, color);
         p.thick(knee[0], knee[1], ankleX, ankleY, width - 1, color);
         // Taucherstiefel mit schwerer Sohle und Messingkappe.
@@ -131,7 +173,7 @@ final class DiverFigure {
         p.rect(bx, by, 6, 3, boot);
         p.rect(bx, by + 3, 7, 1, Pal.STEEL_0);
         p.rect(bx + 5, by + 1, 2, 2, trimColor);
-        p.px(bx + 1, by, Pal.shade(boot, 1.6));
+        p.px(bx + 1, by, Pal.shade(boot, BOOT_GLINT_SHADE_FACTOR));
     }
 
     private void arm(Limb limb, int color, int cuff) {
@@ -139,7 +181,9 @@ final class DiverFigure {
                 shoulderY = limb.rootY(),
                 handX = limb.endX(),
                 handY = limb.endY();
-        double[] elbow = new Kinematics(5.2, -1).joint(shoulderX, shoulderY, handX, handY);
+        double[] elbow =
+                new Kinematics(ARM_SEGMENT_PX, ELBOW_BEND)
+                        .joint(shoulderX, shoulderY, handX, handY);
         p.thick(shoulderX, shoulderY, elbow[0], elbow[1], heavy ? 4 : 3, color);
         p.thick(elbow[0], elbow[1], handX, handY, heavy ? 4 : 3, color);
         p.thick(
@@ -200,16 +244,16 @@ final class DiverFigure {
     }
 
     private void scarf(double x, double y) {
-        double wave = pose.bob() * .8 + pose.lean() * .5;
-        for (int i = 0; i < 9; i++) {
+        double wave = pose.bob() * SCARF_WAVE_PER_BOB + pose.lean() * SCARF_WAVE_PER_LEAN;
+        for (int i = 0; i < SCARF_SEGMENT_COUNT; i++) {
             double sx = x - i * 1.1 - Math.max(0, pose.lean()) * i * .25;
-            double sy = y + i * .55 + Math.sin(i * .9 + wave) * .8;
+            double sy = y + i * .55 + Math.sin(i * SCARF_WAVE_PER_SEGMENT + wave) * .8;
             p.rect(
                     (int) Math.round(sx),
                     (int) Math.round(sy),
                     2,
                     2,
-                    i % 3 == 0 ? Pal.RED_3 : Pal.RED_2);
+                    i % SCARF_STRIPE_PERIOD == 0 ? Pal.RED_3 : Pal.RED_2);
         }
     }
 
@@ -246,7 +290,7 @@ final class DiverFigure {
         p.rect(28, 39, 7, 4, Pal.STEEL_2);
         p.rect(8, 37, 6, 6, Pal.STEEL_4);
         p.sphere(34, 37, 6, 5.5, trim);
-        p.light(37, 36, Pal.mix(visor, Pal.INK, .5));
+        p.light(37, 36, Pal.mix(visor, Pal.INK, DOWN_VISOR_INK_SHARE));
         return SPEC.finish(p);
     }
 
