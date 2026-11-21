@@ -32,7 +32,7 @@ public final class PropArt {
      * @return Bergungskapsel
      */
     public static Sprite pod(boolean open, int frame) {
-        return CACHE.get("pod-" + open + frame, key -> StationArt.paintPod(open, frame));
+        return CACHE.get("pod-" + open + frame, key -> StationArt.pod(open, frame));
     }
 
     /**
@@ -40,7 +40,7 @@ public final class PropArt {
      * @return Händlerin mit Laterne
      */
     public static Sprite merchant(int frame) {
-        return CACHE.get("merchant-" + frame, key -> StationArt.paintMerchant(frame));
+        return CACHE.get("merchant-" + frame, key -> StationArt.merchant(frame));
     }
 
     /**
@@ -49,7 +49,7 @@ public final class PropArt {
      * @return Altar der Druckkapelle
      */
     public static Sprite shrine(int frame, boolean spent) {
-        return CACHE.get("shrine-" + frame + spent, key -> StationArt.paintShrine(frame, spent));
+        return CACHE.get("shrine-" + frame + spent, key -> StationArt.shrine(frame, spent));
     }
 
     /**
@@ -57,7 +57,7 @@ public final class PropArt {
      * @return Werkbank mit Roboterarm
      */
     public static Sprite workbench(int frame) {
-        return CACHE.get("bench-" + frame, key -> StationArt.paintBench(frame));
+        return CACHE.get("bench-" + frame, key -> StationArt.workbench(frame));
     }
 
     /**
@@ -65,7 +65,7 @@ public final class PropArt {
      * @return Ausgangsschott
      */
     public static Sprite door(int open) {
-        return CACHE.get("door-" + open, key -> StationArt.paintDoor(open));
+        return CACHE.get("door-" + open, key -> StationArt.door(open));
     }
 
     /**

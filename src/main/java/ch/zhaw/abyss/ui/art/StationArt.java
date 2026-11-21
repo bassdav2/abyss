@@ -18,7 +18,7 @@ final class StationArt {
 
     private StationArt() {}
 
-    static Sprite paintPod(boolean open, int frame) {
+    static Sprite pod(boolean open, int frame) {
         var p = POD.canvas();
         p.box(3, 22, 24, 6, Ramps.STEEL_1_3_4);
         p.rect(6, 27, 18, 1, Pal.STEEL_0);
@@ -38,7 +38,7 @@ final class StationArt {
         return POD.finish(p);
     }
 
-    static Sprite paintMerchant(int frame) {
+    static Sprite merchant(int frame) {
         var p = MERCHANT.canvas();
         int bob = frame >= 2 ? 1 : 0;
         // Kapuzenmantel
@@ -65,7 +65,7 @@ final class StationArt {
         return MERCHANT.finish(p);
     }
 
-    static Sprite paintShrine(int frame, boolean spent) {
+    static Sprite shrine(int frame, boolean spent) {
         var p = SHRINE.canvas();
         p.box(8, 44, 28, 10, new int[] {0xFF1C1420, 0xFF2A1E2E, 0xFF3C2C40});
         p.box(12, 30, 20, 14, new int[] {0xFF1C1420, 0xFF2A1E2E, 0xFF3C2C40});
@@ -95,7 +95,7 @@ final class StationArt {
         return SHRINE.finish(p);
     }
 
-    static Sprite paintBench(int frame) {
+    static Sprite workbench(int frame) {
         var p = BENCH.canvas();
         p.box(4, 30, 46, 5, new int[] {Pal.RUST_1, Pal.RUST_2, Pal.RUST_4});
         p.rect(6, 35, 4, 13, Pal.STEEL_2);
@@ -119,7 +119,7 @@ final class StationArt {
         return BENCH.finish(p);
     }
 
-    static Sprite paintDoor(int open) {
+    static Sprite door(int open) {
         var p = DOOR.canvas();
         int lift = open * 14;
         p.box(0, 0, 30, 6, Ramps.STEEL_1_3_4);
