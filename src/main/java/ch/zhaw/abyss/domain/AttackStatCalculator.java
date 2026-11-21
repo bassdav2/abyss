@@ -6,6 +6,10 @@ import java.util.Map;
  * Berechnet die Angriffswerte einer Figur: Schaden, Tempo, Reichweite, Kritik, Rückstoss, Brand,
  * Kälte, Fläche und Zusatzgeschosse.
  *
+ * <p>Nicht zuständig für Synergien und Kappungen ({@link StatAdjustments}). Ein Exemplar entsteht
+ * je Berechnung; jede Methode rechnet genau einen Ausdruck in fester Folge der Faktoren und zieht
+ * keinen Zufall.
+ *
  * <p>Muster: Pure Fabrication (aus {@link StatCalculator} gelöst), Mitspieler {@link
  * StatAdjustments}.
  */
@@ -88,6 +92,15 @@ final class AttackStatCalculator {
     private final MetaBonus meta;
     private final StatCalculator.Stacks s;
 
+    /**
+     * Legt den Rechner für eine Berechnung an.
+     *
+     * @param diver gewählte Klasse
+     * @param weapon aktuelle Waffe
+     * @param weaponLevel Werkstattstufe der Waffe
+     * @param items installierte Upgrades mit Stufen
+     * @param meta Verstärkungen aus den Talenten
+     */
     AttackStatCalculator(
             DiverClass diver,
             Weapon weapon,
@@ -102,6 +115,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Schadensfaktor als Produkt in fester Folge der Faktoren.
+     *
      * @return Schadensfaktor für Waffe und Geschosse vor Synergien
      */
     double damage() {
@@ -114,6 +129,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Schadensfaktor der Fähigkeit; sie wächst mit der halben Werkstattstufe.
+     *
      * @return Schadensfaktor der Fähigkeit
      */
     double abilityDamage() {
@@ -127,6 +144,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Tempofaktor der Angriffe.
+     *
      * @return Tempofaktor der Angriffe vor der Kappung
      */
     double attackSpeed() {
@@ -137,6 +156,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Reichweitenfaktor.
+     *
      * @return Reichweitenfaktor
      */
     double reach() {
@@ -144,7 +165,10 @@ final class AttackStatCalculator {
     }
 
     /**
-     * @return kritische Trefferchance samt Todesblick, vor Synergien und Kappung
+     * Rechnet die kritische Trefferchance samt Zuschlag des Todesblicks.
+     *
+     * @return kritische Trefferchance samt Todesblick, vor Synergien und Kappung; über 1 ist
+     *     Überkritik
      */
     double critChance() {
         double crit =
@@ -159,6 +183,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den kritischen Schadensfaktor.
+     *
      * @return kritischer Schadensfaktor
      */
     double critDamage() {
@@ -168,6 +194,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Rückstossfaktor.
+     *
      * @return Rückstossfaktor
      */
     double knockback() {
@@ -175,7 +203,9 @@ final class AttackStatCalculator {
     }
 
     /**
-     * @return Brandchance je Treffer samt Inferno, vor der Kappung
+     * Rechnet die Brandchance samt Zuschlag der Höllenglut.
+     *
+     * @return Brandchance je Treffer samt Höllenglut, vor der Kappung
      */
     double burnChance() {
         double burn =
@@ -188,6 +218,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet die Kältechance.
+     *
      * @return Kältechance je Treffer vor Synergien und Kappung
      */
     double chillChance() {
@@ -195,6 +227,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Faktor für Brandschaden.
+     *
      * @return Faktor für Brandschaden vor Synergien
      */
     double burnPower() {
@@ -203,6 +237,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Rechnet den Flächenfaktor von Schlägen und Explosionen.
+     *
      * @return Faktor des Wirkungsbereichs vor der Kappung
      */
     double area() {
@@ -210,6 +246,8 @@ final class AttackStatCalculator {
     }
 
     /**
+     * Zählt die zusätzlichen Geschosse je Schuss.
+     *
      * @return zusätzliche Geschosse je Schuss
      */
     int extraProjectiles() {
