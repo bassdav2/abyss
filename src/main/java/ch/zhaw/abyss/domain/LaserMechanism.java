@@ -20,11 +20,23 @@ final class LaserMechanism implements FixtureMechanism {
     /** Zahlwert des Ereignisses {@code "LASER"}: keiner. */
     private static final int NO_EVENT_AMOUNT = 0;
 
+    /**
+     * @return immer {@code true}: die Anlage ruht nach dem Sichern
+     */
     @Override
     public boolean restsAfterClear() {
         return true;
     }
 
+    /**
+     * Trifft während der Wirkphase die Figur einmal (Merker {@code struck}, gesetzt nur bei
+     * tatsächlichem Schaden) und jeden lebenden Gegner einmal je Aktivierung (Kennungen in {@code
+     * hitEnemies}); je Treffer folgt das Ereignis {@code "LASER"}, bei Gegnern nach dem Freilegen.
+     * Ausserhalb der Wirkphase werden beide Merker zurückgesetzt.
+     *
+     * @param m Lasergitter
+     * @param run laufender Tauchgang
+     */
     @Override
     public void update(Fixture m, GameRun run) {
         if (!m.active()) {
