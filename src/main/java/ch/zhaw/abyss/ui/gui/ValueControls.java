@@ -145,20 +145,7 @@ final class ValueControls {
         int color = focused ? Pal.RUST_6 : Pal.STEEL_5;
         shapes.arrow(x + STEPPER_LEFT_ARROW_X_UI_PX, y + h / 2 - 3, color, true);
         shapes.arrow(x + w - STEPPER_RIGHT_ARROW_INSET_UI_PX, y + h / 2 - 3, color, false);
-        if (focused)
-            f().rect(
-                            x,
-                            y,
-                            w,
-                            h,
-                            Frame.alpha(
-                                    Pal.RUST_6,
-                                    STEPPER_PULSE_BASE_ALPHA
-                                            + STEPPER_PULSE_SWING_ALPHA
-                                                    * Math.sin(
-                                                            gui.time()
-                                                                    * GuiMetrics
-                                                                            .FOCUS_PULSE_RADIANS_PER_SECOND)));
+        if (focused) drawStepperFocus(x, y, w, h);
         if (delta != 0) controls.notifyConfirm();
         return delta;
     }
@@ -175,6 +162,39 @@ final class ValueControls {
                         Math.min(
                                 1, Math.round(next * SLIDER_RASTER_STEPS) / SLIDER_RASTER_STEPS_D));
         boolean focused = gui.focused(id);
+        drawSegments(x, y, w, next);
+        if (focused)
+            f().rect(
+                            x - 3,
+                            y - 3,
+                            w + 5,
+                            SLIDER_FOCUS_HEIGHT_UI_PX,
+                            Frame.alpha(Pal.RUST_6, SLIDER_FOCUS_ALPHA));
+        gui.right(
+                x + w + SLIDER_VALUE_RIGHT_UI_PX,
+                y + 1,
+                Math.round(next * 100) + " %",
+                focused ? Gui.TEXT : Gui.MUTED);
+        return next;
+    }
+
+    private void drawStepperFocus(int x, int y, int w, int h) {
+        f().rect(
+                        x,
+                        y,
+                        w,
+                        h,
+                        Frame.alpha(
+                                Pal.RUST_6,
+                                STEPPER_PULSE_BASE_ALPHA
+                                        + STEPPER_PULSE_SWING_ALPHA
+                                                * Math.sin(
+                                                        gui.time()
+                                                                * GuiMetrics
+                                                                        .FOCUS_PULSE_RADIANS_PER_SECOND)));
+    }
+
+    private void drawSegments(int x, int y, int w, double next) {
         int segments = SLIDER_SEGMENT_COUNT,
                 seg = (w - (segments - 1) * SLIDER_SEGMENT_GAP_UI_PX) / segments;
         for (int i = 0; i < segments; i++) {
@@ -197,19 +217,6 @@ final class ValueControls {
                                 2,
                                 Pal.mix(c, Pal.WHITE, SLIDER_SEGMENT_SHINE_SHARE));
         }
-        if (focused)
-            f().rect(
-                            x - 3,
-                            y - 3,
-                            w + 5,
-                            SLIDER_FOCUS_HEIGHT_UI_PX,
-                            Frame.alpha(Pal.RUST_6, SLIDER_FOCUS_ALPHA));
-        gui.right(
-                x + w + SLIDER_VALUE_RIGHT_UI_PX,
-                y + 1,
-                Math.round(next * 100) + " %",
-                focused ? Gui.TEXT : Gui.MUTED);
-        return next;
     }
 
     String field(String id, int x, int y, int w, String value, String placeholder) {
