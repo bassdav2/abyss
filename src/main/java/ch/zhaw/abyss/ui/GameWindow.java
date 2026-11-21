@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.application.Settings;
+import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.infrastructure.AudioSystem;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -77,6 +78,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private Screen screen = Screen.TITLE;
     private final SimulationClock clock = new SimulationClock();
     private final RunSession session;
+    private final FrameLoop frameLoop;
     private AnimationTimer loop;
     private boolean inGameModal;
 
@@ -90,6 +92,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.service = service;
         this.arguments = arguments;
         this.session = new RunSession(this, clock);
+        this.frameLoop = new FrameLoop(this, clock, session);
         this.menus = new MenuScreens(this);
         this.runScreens = new RunScreens(this);
         gui.onConfirm(() -> audio.play("click"));
@@ -127,79 +130,15 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 new AnimationTimer() {
                     @Override
                     public void handle(long now) {
-                        tick(now);
+                        frameLoop.tick(now);
                     }
                 };
         loop.start();
         automation();
     }
 
-    private void tick(long now) {
-        double dt = clock.frameSeconds(now);
-        var settings = service.profile().settings();
-        if (screen == Screen.PLAY && session.run() != null && session.intro().playing()) {
-            session.intro().advance(dt);
-            renderer.update(dt, null, settings);
-            renderer.renderIntro(session.intro().seconds(), settings);
-            if (session.intro().seconds() > 9) skipIntro();
-        } else if (screen == Screen.PLAY && session.run() != null) {
-            clock.accumulate(dt, renderer.timeScale());
-            while (clock.stepDue()) {
-                service.step(
-                        SimulationClock.STEP,
-                        input.frame(renderer.screenX(session.run().player().x())));
-                clock.consumeStep();
-            }
-            for (var event : session.run().drainEvents()) {
-                renderer.event(event, session.run(), settings);
-                audio.event(event);
-            }
-            clock.holdHitStop(renderer.takeHitStop());
-            session.update(dt);
-            renderer.update(dt, session.run(), settings);
-            renderer.render(session.run(), settings, true);
-        } else if (session.run() != null && inGameScreen()) {
-            if (screen == Screen.OUTCOME && session.ending().playing()) {
-                session.ending().advance(dt);
-                renderer.update(dt, null, settings);
-                renderer.renderEnding(session.ending().seconds(), settings);
-                if (session.ending().seconds() > 10) session.finishEnding();
-            } else if (screen == Screen.MAP) {
-                renderer.update(dt, null, settings);
-                renderer.renderMap(session.run());
-                drawScreen(dt);
-            } else {
-                renderer.update(dt, session.run(), settings);
-                renderer.render(session.run(), settings, false);
-                renderer.dim(screen == Screen.OUTCOME ? .78 : .6);
-                drawScreen(dt);
-            }
-        } else {
-            clock.resetAccumulator();
-            renderer.update(dt, null, settings);
-            renderer.renderTitle(settings, screen == Screen.TITLE);
-            if (screen != Screen.TITLE) renderer.dim(.62);
-            drawScreen(dt);
-        }
-        audio.context(session.run(), !inGameScreen() && screen != Screen.PLAY, overlay());
-        view.present(renderer.ui(), settings.retroFilter());
-        String message = service.takeStorageMessage();
-        if (!message.isBlank()) toast(message);
-        for (var achievement : service.takeAchievements()) {
-            renderer.hud()
-                    .toast(
-                            "ERFOLG: "
-                                    + achievement.title()
-                                    + " · +"
-                                    + achievement.reward()
-                                    + " KERNE",
-                            Pal.RUST_6);
-            audio.play("upgrade");
-        }
-    }
-
     /** Zeichnet das Bordsystem des aktuellen Bildschirms über das fertige Weltbild. */
-    private void drawScreen(double dt) {
+    void drawScreen(double dt) {
         gui.begin(renderer.ui(), dt);
         switch (screen) {
             case TITLE -> menus.title(gui);
@@ -225,7 +164,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /** Wie stark die Musik unter einem Bordsystem-Bildschirm gedämpft klingt. */
-    private double overlay() {
+    double overlay() {
         return switch (screen) {
             case PAUSE, INVENTORY, MAP -> .72;
             case SETTINGS, HELP -> inGameModal ? .72 : 0;
@@ -234,7 +173,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         };
     }
 
-    private boolean inGameScreen() {
+    boolean inGameScreen() {
         return switch (screen) {
             case PAUSE, REWARD, LEVEL_UP, SHRINE, ROUTE, INVENTORY, MAP, OUTCOME -> true;
             case SETTINGS, HELP -> inGameModal;
@@ -603,6 +542,22 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     void playSound(String name) {
         audio.play(name);
+    }
+
+    PixelView view() {
+        return view;
+    }
+
+    Screen screen() {
+        return screen;
+    }
+
+    void audioEvent(GameEvent event) {
+        audio.event(event);
+    }
+
+    void audioContext(GameRun run, boolean title, double overlay) {
+        audio.context(run, title, overlay);
     }
 
     @Override

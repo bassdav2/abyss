@@ -1,0 +1,99 @@
+package ch.zhaw.abyss.ui;
+
+import ch.zhaw.abyss.application.GameService;
+import ch.zhaw.abyss.ui.GameWindow.Screen;
+import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.render.WorldRenderer;
+
+/**
+ * Ein Bild des Fensters: Bildzeit messen, simulieren, Hintergrund und Bildschirm zeichnen, das Bild
+ * ausgeben und Meldungen des Dienstes zeigen.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
+ */
+final class FrameLoop {
+    private final GameWindow window;
+    private final SimulationClock clock;
+    private final RunSession session;
+    private final GameService service;
+    private final WorldRenderer renderer;
+    private final InputController input;
+    private final PixelView view;
+
+    FrameLoop(GameWindow window, SimulationClock clock, RunSession session) {
+        this.window = window;
+        this.clock = clock;
+        this.session = session;
+        this.service = window.service();
+        this.renderer = window.renderer();
+        this.input = window.input();
+        this.view = window.view();
+    }
+
+    void tick(long now) {
+        double dt = clock.frameSeconds(now);
+        var settings = service.profile().settings();
+        if (window.screen() == Screen.PLAY && session.run() != null && session.intro().playing()) {
+            session.intro().advance(dt);
+            renderer.update(dt, null, settings);
+            renderer.renderIntro(session.intro().seconds(), settings);
+            if (session.intro().seconds() > 9) window.skipIntro();
+        } else if (window.screen() == Screen.PLAY && session.run() != null) {
+            clock.accumulate(dt, renderer.timeScale());
+            while (clock.stepDue()) {
+                service.step(
+                        SimulationClock.STEP,
+                        input.frame(renderer.screenX(session.run().player().x())));
+                clock.consumeStep();
+            }
+            for (var event : session.run().drainEvents()) {
+                renderer.event(event, session.run(), settings);
+                window.audioEvent(event);
+            }
+            clock.holdHitStop(renderer.takeHitStop());
+            session.update(dt);
+            renderer.update(dt, session.run(), settings);
+            renderer.render(session.run(), settings, true);
+        } else if (session.run() != null && window.inGameScreen()) {
+            if (window.screen() == Screen.OUTCOME && session.ending().playing()) {
+                session.ending().advance(dt);
+                renderer.update(dt, null, settings);
+                renderer.renderEnding(session.ending().seconds(), settings);
+                if (session.ending().seconds() > 10) session.finishEnding();
+            } else if (window.screen() == Screen.MAP) {
+                renderer.update(dt, null, settings);
+                renderer.renderMap(session.run());
+                window.drawScreen(dt);
+            } else {
+                renderer.update(dt, session.run(), settings);
+                renderer.render(session.run(), settings, false);
+                renderer.dim(window.screen() == Screen.OUTCOME ? .78 : .6);
+                window.drawScreen(dt);
+            }
+        } else {
+            clock.resetAccumulator();
+            renderer.update(dt, null, settings);
+            renderer.renderTitle(settings, window.screen() == Screen.TITLE);
+            if (window.screen() != Screen.TITLE) renderer.dim(.62);
+            window.drawScreen(dt);
+        }
+        window.audioContext(
+                session.run(),
+                !window.inGameScreen() && window.screen() != Screen.PLAY,
+                window.overlay());
+        view.present(renderer.ui(), settings.retroFilter());
+        String message = service.takeStorageMessage();
+        if (!message.isBlank()) window.toast(message);
+        for (var achievement : service.takeAchievements()) {
+            renderer.hud()
+                    .toast(
+                            "ERFOLG: "
+                                    + achievement.title()
+                                    + " · +"
+                                    + achievement.reward()
+                                    + " KERNE",
+                            Pal.RUST_6);
+            window.playSound("upgrade");
+        }
+    }
+}
