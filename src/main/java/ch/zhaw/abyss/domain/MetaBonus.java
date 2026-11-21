@@ -61,6 +61,24 @@ public record MetaBonus(
     /** Höchste Meisterschaftsstufe einer Waffe. */
     public static final int MAX_MASTERY = 10;
 
+    /** Schadenszuschlag der Meisterschaft je Stufe als Anteil. */
+    private static final double MASTERY_DAMAGE_PER_LEVEL = .04;
+
+    /** Zusätzliche Krit-Chance je erreichter Meisterschaftsschwelle als Anteil. */
+    private static final double MASTERY_CRIT_BONUS = .05;
+
+    /** Meisterschaftsstufe der ersten Krit-Schwelle. */
+    private static final int MASTERY_FIRST_CRIT_LEVEL = 5;
+
+    /** Meisterschaftsstufe der zweiten Krit-Schwelle; bewusst nicht aus MAX_MASTERY abgeleitet. */
+    private static final int MASTERY_SECOND_CRIT_LEVEL = 10;
+
+    /** Neutraler Faktor (1 = unverändert); auch Vorgabe im {@link MetaBonusBuilder}. */
+    static final int NEUTRAL_FACTOR = 1;
+
+    /** Neutraler Zuschlag oder neutrale Anzahl. */
+    private static final int NO_BONUS = 0;
+
     /** Prüft die Werte und kopiert die Meisterschaften. */
     public MetaBonus {
         requirePositive(damage);
@@ -132,21 +150,21 @@ public record MetaBonus(
                 pickup,
                 crit,
                 choices,
-                0,
-                1,
-                1,
-                0,
-                1,
-                1,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                1,
+                NO_BONUS,
+                NEUTRAL_FACTOR,
+                NEUTRAL_FACTOR,
+                NO_BONUS,
+                NEUTRAL_FACTOR,
+                NEUTRAL_FACTOR,
+                NO_BONUS,
+                NO_BONUS,
+                NO_BONUS,
+                NO_BONUS,
+                NO_BONUS,
+                NO_BONUS,
+                NO_BONUS,
+                NO_BONUS,
+                NEUTRAL_FACTOR,
                 Map.of());
     }
 
@@ -172,7 +190,7 @@ public record MetaBonus(
      * @return Schadensfaktor der Meisterschaft: +4 % je Stufe
      */
     public double masteryDamage(Weapon weapon) {
-        return 1 + .04 * mastery(weapon);
+        return 1 + MASTERY_DAMAGE_PER_LEVEL * mastery(weapon);
     }
 
     /**
@@ -181,6 +199,7 @@ public record MetaBonus(
      */
     public double masteryCrit(Weapon weapon) {
         int level = mastery(weapon);
-        return (level >= 5 ? .05 : 0) + (level >= 10 ? .05 : 0);
+        return (level >= MASTERY_FIRST_CRIT_LEVEL ? MASTERY_CRIT_BONUS : NO_BONUS)
+                + (level >= MASTERY_SECOND_CRIT_LEVEL ? MASTERY_CRIT_BONUS : NO_BONUS);
     }
 }
