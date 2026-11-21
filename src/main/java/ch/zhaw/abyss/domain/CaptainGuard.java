@@ -20,6 +20,16 @@ final class CaptainGuard {
 
     private CaptainGuard() {}
 
+    /**
+     * Füllt die Deckung für einen Schritt nach, in dieser Folge: Öffnet sich der Lotse in diesem
+     * Schritt, steigt sie mindestens auf den Stoss (in der Betäubung den grösseren); schliesst er
+     * sich, wird sie auf die geschlossene Obergrenze gekappt. Danach wächst sie mit der Füllrate
+     * bis zur Obergrenze, die gerade gilt.
+     *
+     * @param enemy Lotse, dessen Deckung gefüllt wird
+     * @param run laufender Tauchgang; im Entdecker-Modus füllt sich die Deckung schneller
+     * @param seconds bereits um Kälte verlangsamte Schrittweite in Sekunden
+     */
     static void refill(Enemy enemy, GameRun run, double seconds) {
         boolean open = enemy.state == State.RECOVER || enemy.state == State.STUNNED;
         double easy = run.player.explorer ? EXPLORER_REFILL_FACTOR : 1;
@@ -40,6 +50,11 @@ final class CaptainGuard {
         if (enemy.guard < cap) enemy.guard = Math.min(cap, enemy.guard + rate * seconds);
     }
 
+    /**
+     * Setzt die Deckung auf die geschlossene Obergrenze, mit der der Lotse den Kampf beginnt.
+     *
+     * @param enemy Lotse am Ende seines Auftritts
+     */
     static void fillToClosedCap(Enemy enemy) {
         enemy.guard = enemy.maxHealth * CaptainBrain.CLOSED_CAP;
     }
