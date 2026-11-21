@@ -54,7 +54,7 @@ final class EnemyBehaviors {
     // --- Schwarmgegner ---
 
     /** Verhalten der Rostmilbe ({@link EnemyKind#MITE}). */
-    static final EnemyBehavior MITE = new Behaviors.Mite();
+    static final EnemyBehavior MITE = new MiteBrain();
 
     /** Verhalten des Glimmfischs ({@link EnemyKind#GLOWFISH}). */
     static final EnemyBehavior GLOWFISH = new Behaviors.Glowfish();
