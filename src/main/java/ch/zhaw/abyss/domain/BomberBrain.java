@@ -9,34 +9,35 @@ package ch.zhaw.abyss.domain;
  */
 final class BomberBrain extends Brain {
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 40);
-        e.animationTime += dt * 2;
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 40);
+        enemy.animationTime += seconds * 2;
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 100 && Math.abs(Steering.dy(e, run)) < 80;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 100 && Math.abs(Steering.dy(enemy, run)) < 80;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .6;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 140, 0);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), 140, 0);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .05;
     }
 
     @Override
-    void strikeStart(Enemy e, GameRun run) {
-        run.combat.explode(e.x, e.centerY(), 140, 22 * run.enemyDamage(), true, false, null);
-        e.health = 0;
+    void strikeStart(Enemy enemy, GameRun run) {
+        run.combat.explode(
+                enemy.x, enemy.centerY(), 140, 22 * run.enemyDamage(), true, false, null);
+        enemy.health = 0;
     }
 }
