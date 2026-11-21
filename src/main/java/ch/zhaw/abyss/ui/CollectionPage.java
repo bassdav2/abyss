@@ -6,6 +6,7 @@ import static ch.zhaw.abyss.ui.ArchiveScreen.AY;
 import static ch.zhaw.abyss.ui.IconStyle.rarityColor;
 import static ch.zhaw.abyss.ui.IconStyle.silhouette;
 
+import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.art.IconArt;
@@ -29,30 +30,8 @@ final class CollectionPage {
     void draw(Gui g) {
         var profile = nav.service().profile();
         var items = Item.values();
-        g.text(
-                AX + 8,
-                AY + 10,
-                "ENTDECKT "
-                        + profile.discovered().size()
-                        + "/"
-                        + items.length
-                        + "   ·   "
-                        + profile.totalKills()
-                        + " GEGNER   ·   "
-                        + profile.wins()
-                        + " SIEGE",
-                Pal.TEAL_5);
-        Item shown = null;
-        for (int i = 0; i < items.length; i++) {
-            var item = items[i];
-            int x = AX + 8 + (i % 18) * 40, y = AY + 28 + (i / 18) * 40;
-            boolean known = profile.discovered().contains(item);
-            String id = "item." + item.name();
-            g.card(id, x, y, 36, 36, known ? rarityColor(item.rarity()) : Pal.STEEL_3, true);
-            if (g.focused(id) || shown == null) shown = item;
-            var icon = IconArt.item(item);
-            g.icon(known ? icon : silhouette(icon), x + 2, y + 2, 2);
-        }
+        discoveryLine(g, profile, items);
+        Item shown = itemGrid(g, profile, items);
         g.screen(AX, 376, AW, 106, Tone.TEAL);
         boolean known = profile.discovered().contains(shown);
         var icon = IconArt.item(shown);
@@ -69,6 +48,41 @@ final class CollectionPage {
                     3);
             return;
         }
+        itemDetail(g, shown, tx);
+    }
+
+    private static void discoveryLine(Gui g, Profile profile, Item[] items) {
+        g.text(
+                AX + 8,
+                AY + 10,
+                "ENTDECKT "
+                        + profile.discovered().size()
+                        + "/"
+                        + items.length
+                        + "   ·   "
+                        + profile.totalKills()
+                        + " GEGNER   ·   "
+                        + profile.wins()
+                        + " SIEGE",
+                Pal.TEAL_5);
+    }
+
+    private static Item itemGrid(Gui g, Profile profile, Item[] items) {
+        Item shown = null;
+        for (int i = 0; i < items.length; i++) {
+            var item = items[i];
+            int x = AX + 8 + (i % 18) * 40, y = AY + 28 + (i / 18) * 40;
+            boolean known = profile.discovered().contains(item);
+            String id = "item." + item.name();
+            g.card(id, x, y, 36, 36, known ? rarityColor(item.rarity()) : Pal.STEEL_3, true);
+            if (g.focused(id) || shown == null) shown = item;
+            var icon = IconArt.item(item);
+            g.icon(known ? icon : silhouette(icon), x + 2, y + 2, 2);
+        }
+        return shown;
+    }
+
+    private static void itemDetail(Gui g, Item shown, int tx) {
         g.big(tx, 386, shown.title().toUpperCase(), Gui.TEXT, 2);
         g.text(
                 tx,
