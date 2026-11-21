@@ -326,18 +326,18 @@ final class OfferCards {
                 SHAFT_UI_PX,
                 SHAFT_UI_PX,
                 Frame.alpha(accent, SHAFT_EDGE_ALPHA));
-        if (focused)
-            f.addRect(
-                    cx - FOCUS_GLOW_HALF_UI_PX,
-                    y + FOCUS_GLOW_Y_UI_PX,
-                    FOCUS_GLOW_UI_PX,
-                    FOCUS_GLOW_UI_PX,
-                    accent,
-                    FOCUS_GLOW_ALPHA
-                            + FOCUS_PULSE_ALPHA
-                                    * Math.sin(g.time() * FOCUS_PULSE_RADIANS_PER_SECOND));
+        if (focused) drawFocusGlow(g, f, accent, cx, y);
         g.icon(presentation.icon(offer), cx - ICON_HALF_UI_PX, y + ICON_Y_UI_PX, ICON_SCALE);
         int ty = y + TITLE_Y_UI_PX;
+        ty = drawTitleAndEffect(g, offer, x, ty, w);
+        drawOrigin(g, offer, evolution, x, ty, w);
+        if (offer.type() == Offer.Type.ITEM && !evolution) {
+            drawItemHints(g, f, p, offer, cx, new CardBounds(x, y, w, h));
+        }
+        drawActionLine(g, offer, index, enabled, cx, new CardBounds(x, y, w, h));
+    }
+
+    private static int drawTitleAndEffect(Gui g, Offer offer, int x, int ty, int w) {
         ty +=
                 g.wrap(
                                 x + TEXT_X_UI_PX,
@@ -363,11 +363,18 @@ final class OfferCards {
                                         : EFFECT_MAX_LINES,
                                 scale)
                         + BLOCK_GAP_UI_PX;
-        drawOrigin(g, offer, evolution, x, ty, w);
-        if (offer.type() == Offer.Type.ITEM && !evolution) {
-            drawItemHints(g, f, p, offer, cx, new CardBounds(x, y, w, h));
-        }
-        drawActionLine(g, offer, index, enabled, cx, new CardBounds(x, y, w, h));
+        return ty;
+    }
+
+    private static void drawFocusGlow(Gui g, Frame f, int accent, int cx, int y) {
+        f.addRect(
+                cx - FOCUS_GLOW_HALF_UI_PX,
+                y + FOCUS_GLOW_Y_UI_PX,
+                FOCUS_GLOW_UI_PX,
+                FOCUS_GLOW_UI_PX,
+                accent,
+                FOCUS_GLOW_ALPHA
+                        + FOCUS_PULSE_ALPHA * Math.sin(g.time() * FOCUS_PULSE_RADIANS_PER_SECOND));
     }
 
     private static void drawPrismFrame(Gui g, Frame f, CardBounds b) {
@@ -487,6 +494,12 @@ final class OfferCards {
                 offer.effect().replace('\n', ' '),
                 Pal.RUST_6,
                 COMPACT_EFFECT_MAX_LINES);
+        drawCompactSynergy(g, p, offer, new CardBounds(x, y, w, h));
+        drawCompactPrice(g, offer, index, affordable, new CardBounds(x, y, w, h));
+    }
+
+    private static void drawCompactSynergy(Gui g, Player p, Offer offer, CardBounds b) {
+        int x = b.x(), y = b.y(), h = b.height();
         if (offer.type() == Offer.Type.ITEM) {
             var completes = Synergy.completedBy(p.items(), offer.item());
             if (!completes.isEmpty())
@@ -496,6 +509,10 @@ final class OfferCards {
                         "+ SYNERGIE " + completes.getFirst().title().toUpperCase(),
                         Pal.VIOLET_4);
         }
+    }
+
+    private void drawCompactPrice(Gui g, Offer offer, int index, boolean affordable, CardBounds b) {
+        int x = b.x(), y = b.y(), w = b.width(), h = b.height();
         String price = offer.price() > 0 ? offer.price() + " SCHROTT" : "GRATIS";
         g.text(
                 x + COMPACT_TEXT_X_UI_PX,
