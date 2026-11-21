@@ -24,16 +24,23 @@ final class CaptainBoarding implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.0;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Ruft je einen Sicherheitsautomaten an beide Wände und meldet {@code MACHINE} mit dem Text
+     * «BOARDING», wenn weniger Begleiter leben als die Obergrenze; sonst geschieht nichts.
+     * Verbraucht je Sicherheitsautomat eine Kennung.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT) {
@@ -44,6 +51,7 @@ final class CaptainBoarding implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
