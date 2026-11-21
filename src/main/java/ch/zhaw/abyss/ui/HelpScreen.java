@@ -79,10 +79,22 @@ final class HelpScreen {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt den Bildschirm Steuerung.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     HelpScreen(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet die Tastenbelegung; die Taste VERSTANDEN führt zurück.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param inGame {@code true}, wenn die Steuerung aus der Pause geöffnet wurde; der Rückweg
+     *     führt dann in die Pause, sonst zum Titel
+     */
     void draw(Gui g, boolean inGame) {
         g.header("STEUERUNG", "LIES DEN RAUM. DANN HANDLE.", Tone.AMBER);
         String[][] controls = {
