@@ -48,10 +48,7 @@ final class DiverLockers {
             if (g.card(id, x, y, 114, 178, accent, true)) pickDiver(service, diver, owned);
             if (g.focused(id)) shown = diver;
             // Spindrückwand, Lampe, Figur
-            f.fill(x + 8, y + 22, 98, 132, 0xFF0B1118);
-            for (int yy = y + 30; yy < y + 152; yy += 12) f.fill(x + 12, yy, 90, 2, 0xFF111922);
-            f.fill(x + 44, y + 22, 26, 4, selected ? Pal.RUST_6 : 0xFF2A3440);
-            if (selected) f.addRect(x + 20, y + 26, 74, 124, 0xFFFFD890, .10);
+            lockerBack(f, x, y, selected);
             var sprite =
                     nav.bank()
                             .diver(profile.cosmetics(), diver.weapon(), diver)
@@ -66,6 +63,13 @@ final class DiverLockers {
             g.center(x + 57, y + 159, shortName(diver), selected ? Pal.RUST_6 : Gui.DIM);
         }
         return shown;
+    }
+
+    private static void lockerBack(Frame f, int x, int y, boolean selected) {
+        f.fill(x + 8, y + 22, 98, 132, 0xFF0B1118);
+        for (int yy = y + 30; yy < y + 152; yy += 12) f.fill(x + 12, yy, 90, 2, 0xFF111922);
+        f.fill(x + 44, y + 22, 26, 4, selected ? Pal.RUST_6 : 0xFF2A3440);
+        if (selected) f.addRect(x + 20, y + 26, 74, 124, 0xFFFFD890, .10);
     }
 
     private void pickDiver(GameService service, DiverClass diver, boolean owned) {
