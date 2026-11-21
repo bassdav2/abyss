@@ -25,9 +25,7 @@ package ch.zhaw.abyss.domain;
  * {@link BossAttack}, {@link AttackRotation}.
  */
 final class EmpressBrain extends BossBrain {
-    /**
-     * Mustercode der Prismenbolzen ({@value}). Die Zahlenwerte der Codes lesen auch Tests und QA.
-     */
+    /** Mustercode der Prismenbolzen ({@value}); die Zahlenwerte lesen auch Tests und QA. */
     static final int BOLTS = 0;
 
     /** Mustercode der Lichtlanzen ({@value}). */
@@ -51,27 +49,16 @@ final class EmpressBrain extends BossBrain {
     /** Mustercode des Sternenbruchs ({@value}). */
     static final int STARBURST = 7;
 
-    /**
-     * Mustercode der Entrückung nach einem Phasenwechsel; steht nicht in der Rotation ({@value}).
-     */
+    /** Mustercode der Entrückung ({@value}); erzwungen, steht nicht in der Rotation. */
     static final int ASCEND = 8;
 
-    /**
-     * Kampfdauer in Sekunden, nach der die Kaiserin zu rasen beginnt ({@value}); gemessen an {@code
-     * animationTime} des Gegners.
-     */
+    /** Kampfdauer in Sekunden nach {@code animationTime}, ab der die Kaiserin rast ({@value}). */
     static final double FURY = 240;
 
-    /**
-     * Schwebehöhe als y-Koordinate der Unterkante der Kaiserin, 250 Welteinheiten über dem Boden:
-     * mit einem Sprung oder von den Stegen aus erreichbar.
-     */
+    /** Schwebehöhe (y der Unterkante): mit einem Sprung oder von den Stegen aus erreichbar. */
     static final double HOVER = GameRun.FLOOR - 250;
 
-    /**
-     * Ruhehöhe als y-Koordinate der Unterkante der Kaiserin, 120 Welteinheiten über dem Boden:
-     * Erschöpft sinkt sie nach jedem Muster so tief herab, das Fenster zum Zuschlagen.
-     */
+    /** Ruhehöhe (y der Unterkante) nach jedem Muster: das Fenster zum Zuschlagen. */
     static final double LOW = GameRun.FLOOR - 120;
 
     /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
@@ -125,10 +112,7 @@ final class EmpressBrain extends BossBrain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = .3;
 
-    /**
-     * Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. Die Entrückung steht nicht
-     * darin.
-     */
+    /** Rotation der Muster je Phase, in jedem Durchlauf dieselbe; ohne die Entrückung. */
     private static final AttackRotation ROTATION =
             AttackRotation.of(
                     new int[][] {
@@ -232,10 +216,7 @@ final class EmpressBrain extends BossBrain {
         return run.enemyDamage() * (enemy.furious ? FURIOUS_DAMAGE_FACTOR : 1);
     }
 
-    /**
-     * Setzt vor jedem Angriff die Uhr zurück; der Ring der Entrückung liest sie gleich danach als
-     * Drehwinkel.
-     */
+    /** Setzt vor jedem Angriff die Uhr zurück; der Ring der Entrückung liest sie danach. */
     @Override
     void beforeBegin(Enemy enemy, GameRun run) {
         enemy.clock = 0;
@@ -290,10 +271,7 @@ final class EmpressBrain extends BossBrain {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
-    /**
-     * Erholung nach jedem Muster: Die Kaiserin sinkt auf die Ruhehöhe herab und ist dort leichter
-     * zu erreichen.
-     */
+    /** Erholung nach jedem Muster: Die Kaiserin sinkt auf die Ruhehöhe herab. */
     @Override
     void rest(Enemy enemy, GameRun run, double seconds) {
         Steering.flyTo(enemy, enemy.x, LOW, REST_SPEED);
