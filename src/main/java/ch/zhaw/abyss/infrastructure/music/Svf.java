@@ -5,7 +5,19 @@ package ch.zhaw.abyss.infrastructure.music;
  * modulierter Grenzfrequenz; liefert Tief-, Band- und Hochpass aus einem Durchlauf.
  */
 final class Svf {
-    private double ic1, ic2, a1, a2, a3, k = 1.4;
+    /** Dämpfung vor dem ersten Einstellen (ungefähr 1 / 0,707, neutrale Güte). */
+    private static final double INITIAL_DAMPING = 1.4;
+
+    /** Kleinste Grenzfrequenz in Hertz. */
+    private static final int MIN_CUTOFF_HZ = 16;
+
+    /** Grösste Grenzfrequenz als Anteil der Abtastrate, knapp unter der Nyquistgrenze. */
+    private static final double MAX_CUTOFF_SHARE = .45;
+
+    /** Kleinste Güte. */
+    private static final double MIN_Q = .3;
+
+    private double ic1, ic2, a1, a2, a3, k = INITIAL_DAMPING;
     double low, band, high;
 
     /**
@@ -13,9 +25,9 @@ final class Svf {
      * @param q Güte (0.5 weich, 0.707 neutral, über 4 stark resonant)
      */
     void set(double cutoff, double q) {
-        double fc = Math.max(16, Math.min(cutoff, Dsp.RATE * .45));
+        double fc = Math.max(MIN_CUTOFF_HZ, Math.min(cutoff, Dsp.RATE * MAX_CUTOFF_SHARE));
         double g = Math.tan(Math.PI * fc / Dsp.RATE);
-        k = 1 / Math.max(.3, q);
+        k = 1 / Math.max(MIN_Q, q);
         a1 = 1 / (1 + g * (g + k));
         a2 = g * a1;
         a3 = g * a2;
