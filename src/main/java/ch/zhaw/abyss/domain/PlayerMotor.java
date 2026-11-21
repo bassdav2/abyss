@@ -9,7 +9,7 @@ package ch.zhaw.abyss.domain;
  * {@link #move(double, InputFrame)}. Der Motor hält nur {@code run} und liest die Figur bei jedem
  * Aufruf neu.
  *
- * <p>Muster: Pure Fabrication, Mitspieler {@link Player}, {@link MoveState}.
+ * <p>Muster: Pure Fabrication, Mitspieler {@link Player}, {@link MoveState}, {@link PlayerDash}.
  */
 final class PlayerMotor {
     /** Schildsperre in Sekunden, unter der das Bollwerk den Schild schon wieder lädt. */
@@ -59,7 +59,10 @@ final class PlayerMotor {
     /** Absprungtempo eines Luftsprungs als Anteil des Bodensprungs. */
     private static final double AIR_JUMP_FACTOR = .92;
 
+    /** Tauchgang, dessen Figur bewegt wird; die Figur wird bei jedem Aufruf neu gelesen. */
     private final GameRun run;
+
+    /** Beginn des Ausweichens, Nachbilder und Klingenrumpf. */
     private final PlayerDash dash;
 
     /**
