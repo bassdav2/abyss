@@ -17,6 +17,14 @@ final class RouteMap {
 
     static final int ROOM_COUNT = SECTORS * SECTOR_ROOMS;
 
+    private static final int FIRST_FIXED_SLOT = 4;
+    private static final int BOSS_SLOT = 4;
+    private static final int WORKSHOP_SLOT = 5;
+    private static final int BRIDGE_SECTOR = 3;
+    private static final int LAST_WORKSHOP_FROM_END = 2;
+    private static final long SPECIALS_SECTOR_MIX_FACTOR = 104_729L;
+    private static final long SPECIALS_CYCLE_MIX_FACTOR = 17L;
+
     private final long seed;
     private final int cycle;
 
@@ -26,15 +34,17 @@ final class RouteMap {
     }
 
     static boolean fixed(int depth) {
-        return depth == 0 || depth % SECTOR_ROOMS >= 4;
+        return depth == 0 || depth % SECTOR_ROOMS >= FIRST_FIXED_SLOT;
     }
 
     static boolean bossDepth(int depth) {
-        return depth == ROOM_COUNT - 1 || depth % SECTOR_ROOMS == 4 && depth / SECTOR_ROOMS < 3;
+        return depth == ROOM_COUNT - 1
+                || depth % SECTOR_ROOMS == BOSS_SLOT && depth / SECTOR_ROOMS < BRIDGE_SECTOR;
     }
 
     static boolean workshopDepth(int depth) {
-        return depth == ROOM_COUNT - 2 || depth % SECTOR_ROOMS == 5 && depth / SECTOR_ROOMS < 3;
+        return depth == ROOM_COUNT - LAST_WORKSHOP_FROM_END
+                || depth % SECTOR_ROOMS == WORKSHOP_SLOT && depth / SECTOR_ROOMS < BRIDGE_SECTOR;
     }
 
     RoomPlan.Kind kind(int depth, int branch) {
@@ -50,7 +60,12 @@ final class RouteMap {
                                 RoomPlan.Kind.MERCHANT,
                                 RoomPlan.Kind.SHRINE,
                                 RoomPlan.Kind.CACHE));
-        Collections.shuffle(specials, new Random(seed ^ sector * 104_729L ^ cycle * 17L));
+        Collections.shuffle(
+                specials,
+                new Random(
+                        seed
+                                ^ sector * SPECIALS_SECTOR_MIX_FACTOR
+                                ^ cycle * SPECIALS_CYCLE_MIX_FACTOR));
         if (sector == 0) {
             // Die erste Sektion hat nur drei Abzweige; der Schwarzmarkt soll früh erreichbar sein.
             specials.remove(RoomPlan.Kind.MERCHANT);
