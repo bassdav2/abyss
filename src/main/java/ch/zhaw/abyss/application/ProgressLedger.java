@@ -12,18 +12,40 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Merkt, was von einem Tauchgang schon verbucht ist, und rechnet den Zuwachs ins Profil.
+ * Merkt, was von einem Tauchgang schon verbucht ist, und rechnet den Zuwachs ins Profil: Kerne,
+ * Erfahrung der Talente, Waffenmeisterschaft, Statistik und neue Erfolge.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProgressRules}.
+ * <p>Nicht zuständig für die Höhe der Belohnungen ({@link ProgressRules}) und fürs Speichern
+ * ({@link GameService}). Setzt keine Folge der Systemoperationen voraus: {@link #bank} und {@link
+ * #settle} sind in jeder Phase und beliebig oft aufrufbar.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProgressRules},
+ * {@link Achievement}.
  */
 final class ProgressLedger {
-    private int accountedKills, accountedCores;
+    /** Schon verbuchte Abschüsse des Tauchgangs. */
+    private int accountedKills;
+
+    /** Schon verbuchte getragene Kerne des Tauchgangs. */
+    private int accountedCores;
+
+    /** Schon verbuchte Abschüsse je Waffe. */
     private final java.util.EnumMap<Weapon, Integer> accountedWeaponKills =
             new java.util.EnumMap<>(Weapon.class);
+
+    /** Ergebnis der Talente seit dem letzten {@link #begin} oder {@link #resumeFrom}. */
     private CareerReport lastCareer = CareerReport.NONE;
+
+    /** Kerne des letzten Abschlusses; jede Verbuchung setzt den Wert zuerst auf 0. */
     private int lastCoreReward;
+
+    /** Neue Erfolge, die die Anzeige noch nicht entnommen hat. */
     private final List<Achievement> newAchievements = new ArrayList<>();
 
+    /**
+     * Beginnt einen neuen Tauchgang: nichts ist verbucht, das Ergebnis ist leer. Die Kerne des
+     * letzten Abschlusses und offene Erfolge bleiben.
+     */
     void begin() {
         accountedKills = 0;
         accountedCores = 0;
@@ -31,6 +53,12 @@ final class ProgressLedger {
         lastCareer = CareerReport.NONE;
     }
 
+    /**
+     * Setzt einen Tauchgang fort: Abschüsse und Kerne bis zum Spielstand gelten als verbucht, die
+     * Waffen nicht. Die Kerne des letzten Abschlusses und offene Erfolge bleiben.
+     *
+     * @param run hergestellter Tauchgang
+     */
     void resumeFrom(GameRun run) {
         accountedKills = run.kills();
         accountedCores = run.player().cores();
@@ -38,14 +66,40 @@ final class ProgressLedger {
         lastCareer = CareerReport.NONE;
     }
 
+    /**
+     * Verbucht Zwischenstände am Raumeingang.
+     *
+     * @param run laufender Tauchgang
+     * @param profile aktuelles Profil
+     * @return Profil mit Zuwachs und neuen Erfolgen
+     */
     Profile bank(GameRun run, Profile profile) {
         return book(run, profile, false, false);
     }
 
+    /**
+     * Verbucht das Ende eines Durchlaufs samt Abschlussprämie und Abschlusserfahrung.
+     *
+     * @param run beendeter Tauchgang
+     * @param profile aktuelles Profil
+     * @param win {@code true} bei einem Sieg
+     * @return Profil mit Zuwachs und neuen Erfolgen
+     */
     Profile settle(GameRun run, Profile profile, boolean win) {
         return book(run, profile, win, true);
     }
 
+    /**
+     * Gemeinsamer Ablauf von {@link #bank} und {@link #settle}: Die Abschlusserfahrung kommt vor
+     * der einen Multiplikation und der einen Rundung dazu, danach folgt genau ein Aufruf von {@link
+     * Career#gain}. Das Profil wird zweimal gebaut, die Erfolge prüfen gegen den ersten Bau.
+     *
+     * @param run laufender oder beendeter Tauchgang
+     * @param profile aktuelles Profil
+     * @param win {@code true} bei einem Sieg
+     * @param finished {@code true} beim Abschluss eines Durchlaufs
+     * @return Profil mit Zuwachs und neuen Erfolgen
+     */
     private Profile book(GameRun run, Profile profile, boolean win, boolean finished) {
         int reached =
                 run.phase() == GameRun.Phase.DEFEAT ? run.room().depth() : run.room().depth() + 1;
@@ -61,7 +115,7 @@ final class ProgressLedger {
             newCores += bonus;
             lastCoreReward = run.player().cores() + bonus;
         }
-        // Laufbahn: Abschüsse zählen sofort, Tiefe, Wächter und Sieg beim Abschluss.
+        // Talente: Abschüsse zählen sofort, Tiefe, Bosse und Sieg beim Abschluss.
         double multiplier = ProgressRules.xpMultiplier(run);
         long gained =
                 ProgressRules.killCredit(run.kills())
@@ -83,7 +137,7 @@ final class ProgressLedger {
             edit.wins++;
             if (run.pressure() >= edit.maxPressure) edit.maxPressure = run.pressure() + 1;
         }
-        // Logbuch: erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
+        // Erfolge erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
         return awardAchievements(run, edit.build());
     }
 
@@ -166,16 +220,31 @@ final class ProgressLedger {
         return edit.build();
     }
 
+    /**
+     * Entnimmt die neuen Erfolge für die Anzeige.
+     *
+     * @return seit dem letzten Aufruf erreichte Erfolge in Deklarationsfolge
+     */
     List<Achievement> drainAchievements() {
         var result = List.copyOf(newAchievements);
         newAchievements.clear();
         return result;
     }
 
+    /**
+     * Liefert das Ergebnis der Talente seit dem letzten Beginn oder Fortsetzen.
+     *
+     * @return Ergebnis für die Auswertung
+     */
     CareerReport lastCareer() {
         return lastCareer;
     }
 
+    /**
+     * Liefert die Kerne des letzten Abschlusses.
+     *
+     * @return insgesamt gutgeschriebene Kerne des letzten Abschlusses, 0 nach einer Zwischenbuchung
+     */
     int lastCoreReward() {
         return lastCoreReward;
     }
