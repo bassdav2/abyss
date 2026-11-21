@@ -51,6 +51,11 @@ final class SceneLighting {
         int ambientColor = room.ambient();
         if (alarm) ambientColor = Pal.mix(ambientColor, 0xFFFF2A1A, .3 + .15 * Math.sin(t * 5));
         lights.ambient(ambientColor, ambient);
+        lightLamps(room, camX, t, alarm, lit);
+        lightWindows(room, camX, lit);
+    }
+
+    private void lightLamps(RoomArt room, int camX, double t, boolean alarm, double lit) {
         var roomLights = room.lights();
         for (int i = 0; i < roomLights.size(); i++) {
             var l = roomLights.get(i);
@@ -85,6 +90,9 @@ final class SceneLighting {
                 lights.cone(
                         x, l.y(), Math.PI / 2, .6, l.radius() * 1.6, l.color(), intensity * .45);
         }
+    }
+
+    private void lightWindows(RoomArt room, int camX, double lit) {
         for (var w : room.windows()) {
             int x = w.x() - camX;
             if (x + w.w() < -40 || x > WIDTH_PX + 40) continue;
