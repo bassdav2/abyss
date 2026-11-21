@@ -129,27 +129,36 @@ final class Loot {
                 pickup.vy = (ty - pickup.y) / Math.max(1, distance) * pull;
                 pickup.advance(seconds);
             } else {
-                pickup.fall(Pickup.GRAVITY, Double.MAX_VALUE, seconds);
-                pickup.x =
-                        GameRun.clamp(
-                                pickup.x + pickup.vx * seconds,
-                                WALL_MARGIN,
-                                layout.width() - WALL_MARGIN);
-                pickup.y += pickup.vy * seconds;
-                double surface =
-                        layout.surfaceBelow(
-                                pickup.x, pickup.y - SURFACE_PROBE_HEIGHT - pickup.vy * seconds);
-                if (pickup.y >= surface && pickup.vy > 0) {
-                    pickup.y = surface;
-                    pickup.vy =
-                            Math.abs(pickup.vy) > BOUNCE_MIN_SPEED ? -pickup.vy * BOUNCE_FACTOR : 0;
-                    pickup.vx *= LANDING_FRICTION_FACTOR;
-                }
+                fallAndBounce(pickup, layout, seconds);
             }
             if (distance < COLLECT_RADIUS && pickup.age > COLLECT_DELAY_SECONDS && player.alive())
                 collect(pickup);
         }
         run.pickups.removeIf(pickup -> pickup.collected);
+    }
+
+    /**
+     * Lässt ein nicht angezogenes Fundstück fallen, hält es zwischen den Wänden und lässt es beim
+     * Aufsetzen abprallen und bremsen.
+     *
+     * @param pickup Fundstück
+     * @param layout Raumform dieses Schritts
+     * @param seconds Schrittweite in Sekunden
+     */
+    private void fallAndBounce(Pickup pickup, RoomLayout layout, double seconds) {
+        pickup.fall(Pickup.GRAVITY, Double.MAX_VALUE, seconds);
+        pickup.x =
+                GameRun.clamp(
+                        pickup.x + pickup.vx * seconds, WALL_MARGIN, layout.width() - WALL_MARGIN);
+        pickup.y += pickup.vy * seconds;
+        double surface =
+                layout.surfaceBelow(
+                        pickup.x, pickup.y - SURFACE_PROBE_HEIGHT - pickup.vy * seconds);
+        if (pickup.y >= surface && pickup.vy > 0) {
+            pickup.y = surface;
+            pickup.vy = Math.abs(pickup.vy) > BOUNCE_MIN_SPEED ? -pickup.vy * BOUNCE_FACTOR : 0;
+            pickup.vx *= LANDING_FRICTION_FACTOR;
+        }
     }
 
     /** Schreibt alle liegenden Fundstücke sofort gut, etwa beim Raumwechsel oder Sieg. */
