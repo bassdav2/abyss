@@ -7,6 +7,10 @@ import ch.zhaw.abyss.application.Cosmetics;
  * Visier in Farbrampen und Farbe auf.
  *
  * <p>Muster: Information Expert (Farben des Aussehens), Mitspieler {@link DiverArt}.
+ *
+ * @param suit Rampe der Anzugfarbe, vier Stufen von dunkel bis hell ({@link Pal#ramp})
+ * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz; geteilt, nie beschrieben
+ * @param visor Visierfarbe (ARGB)
  */
 record DiverLooks(int[] suit, int[] trim, int visor) {
     /** Mittlere Stufe des Metalltons Kupfer. */
@@ -18,6 +22,10 @@ record DiverLooks(int[] suit, int[] trim, int visor) {
     /** Glanzstufe des Metalltons Kupfer. */
     private static final int COPPER_GLOSS = 0xFFF6B889;
 
+    /**
+     * Rampen der Metalltöne Messing, Stahl, Kupfer und Brüniert; der Index ist der gespeicherte
+     * Metallton und folgt {@link DiverArt#TRIM_NAMES}.
+     */
     private static final int[][] TRIMS = {
         {Pal.RUST_3, Pal.RUST_5, Pal.RUST_6, Pal.RUST_7},
         {Pal.STEEL_3, Pal.STEEL_5, Pal.STEEL_6, Pal.STEEL_7},
@@ -25,6 +33,12 @@ record DiverLooks(int[] suit, int[] trim, int visor) {
         {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5}
     };
 
+    /**
+     * Löst ein Aussehen in seine Farben auf: Anzug, Metallton, Visier in dieser Folge.
+     *
+     * @param look Aussehen mit gespeicherten Indizes
+     * @return Farben des Aussehens; die Anzugrampe ist je Aufruf neu, die Metallrampe geteilt
+     */
     static DiverLooks of(Cosmetics look) {
         int[] suit = Pal.ramp(DiverArt.SUITS[look.suit()]);
         int[] trim = TRIMS[look.trim()];
