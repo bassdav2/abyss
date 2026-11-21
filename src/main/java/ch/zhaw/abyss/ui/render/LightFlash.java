@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
+import ch.zhaw.abyss.ui.pixel.LightMap;
+
 /**
  * Kurzes Blitzlicht, das nur in der Lichtkarte erscheint und quadratisch abklingt.
  *
@@ -17,5 +19,10 @@ final class LightFlash extends TimedEffect {
         this.radius = radius;
         this.color = color;
         this.intensity = intensity;
+    }
+
+    void light(LightMap lights, int camX) {
+        double t = progress();
+        lights.point(x - camX, y, radius, color, intensity * (1 - t) * (1 - t));
     }
 }

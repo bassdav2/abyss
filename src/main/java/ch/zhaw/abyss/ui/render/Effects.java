@@ -452,10 +452,7 @@ public final class Effects {
      * @param camX Kameraversatz
      */
     public void light(LightMap lights, int camX) {
-        for (var f : flashes) {
-            double t = f.progress();
-            lights.point(f.x - camX, f.y, f.radius, f.color, f.intensity * (1 - t) * (1 - t));
-        }
+        for (var f : flashes) f.light(lights, camX);
         for (var b : blasts) b.light(lights, camX);
         int budget = 0;
         for (var p : particles)
