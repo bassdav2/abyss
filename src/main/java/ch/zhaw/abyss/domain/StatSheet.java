@@ -103,6 +103,9 @@ public record StatSheet(
         return adjustments.sheet(values, attack, bonusHealth);
     }
 
+    /** Höchste Stufe eines kritischen Treffers ({@value}). */
+    private static final int MAX_CRIT_TIER = 3;
+
     /** Höchste kritische Chance: drei volle Stufen Überkritik und ein halber Schritt darüber. */
     public static final double MAX_CRIT = 3.5;
 
@@ -123,6 +126,6 @@ public record StatSheet(
     public static int critTier(double chance, double roll) {
         int tier = (int) Math.floor(chance);
         if (roll < chance - tier) tier++;
-        return Math.max(0, Math.min(3, tier));
+        return Math.max(0, Math.min(MAX_CRIT_TIER, tier));
     }
 }
