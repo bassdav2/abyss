@@ -5,8 +5,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Resonanzen: Paare passiver Module, die zusammen einen zusätzlichen Bonus freischalten. Die Werte
- * wirken über {@link StatSheet}; die Resonanz selbst ist reine Bedingung.
+ * Katalog der neun Synergien: Paare von Upgrades, die zusammen einen zusätzlichen Bonus
+ * freischalten. Hier stehen nur Bedingung und Text; die Werte rechnet {@link StatSheet}.
+ *
+ * <p>Die Reihenfolge der Konstanten bestimmt die Folge der Synergie-Meldungen und der
+ * Bonusanwendung und ändert sich nie.
  */
 public enum Synergy {
     /** Brand und Angriffstempo. */
@@ -36,6 +39,12 @@ public enum Synergy {
     private final Item first, second;
     private final String effect;
 
+    /**
+     * @param title Anzeigename
+     * @param first erstes beteiligtes Upgrade
+     * @param second zweites beteiligtes Upgrade
+     * @param effect Bonus in einem Satz
+     */
     Synergy(String title, Item first, Item second, String effect) {
         this.title = title;
         this.first = first;
@@ -51,37 +60,37 @@ public enum Synergy {
     }
 
     /**
-     * @return erstes beteiligtes Modul
+     * @return erstes beteiligtes Upgrade
      */
     public Item first() {
         return first;
     }
 
     /**
-     * @return zweites beteiligtes Modul
+     * @return zweites beteiligtes Upgrade
      */
     public Item second() {
         return second;
     }
 
     /**
-     * @return Bonus in einem Satz
+     * @return Bonus in einem Satz; die Zahlen wiederholen die Werte in {@link StatSheet}
      */
     public String effect() {
         return effect;
     }
 
     /**
-     * @param items installierte Module mit Stufen
-     * @return {@code true}, wenn beide Module installiert sind
+     * @param items installierte Upgrades mit Stufen
+     * @return {@code true}, wenn beide Upgrades installiert sind
      */
     public boolean active(Map<Item, Integer> items) {
         return items.getOrDefault(first, 0) > 0 && items.getOrDefault(second, 0) > 0;
     }
 
     /**
-     * @param items installierte Module mit Stufen
-     * @return alle aktiven Resonanzen
+     * @param items installierte Upgrades mit Stufen
+     * @return alle aktiven Synergien in Katalogreihenfolge, unveränderlich
      */
     public static List<Synergy> activeIn(Map<Item, Integer> items) {
         var result = new ArrayList<Synergy>();
@@ -90,11 +99,11 @@ public enum Synergy {
     }
 
     /**
-     * Resonanzen, die ein zusätzliches Modul neu vervollständigen würde.
+     * Synergien, die ein zusätzliches Upgrade neu vervollständigen würde.
      *
-     * @param items installierte Module mit Stufen
-     * @param candidate angebotenes Modul
-     * @return neu entstehende Resonanzen
+     * @param items installierte Upgrades mit Stufen
+     * @param candidate angebotenes Upgrade
+     * @return neu entstehende Synergien in Katalogreihenfolge, unveränderlich
      */
     public static List<Synergy> completedBy(Map<Item, Integer> items, Item candidate) {
         var result = new ArrayList<Synergy>();
