@@ -12,6 +12,9 @@ import javafx.scene.input.KeyEvent;
  * <p>Muster: Adapter (aus {@link GameWindow} gelöst).
  */
 final class KeyBindings implements KeyRouter.Press {
+    /** Ergebnis von {@link #digit()} für eine Taste ohne Ziffer. */
+    private static final int NO_DIGIT = -1;
+
     private final KeyEvent event;
     private final KeyCode code;
     private final InputController input;
@@ -49,7 +52,7 @@ final class KeyBindings implements KeyRouter.Press {
             case DIGIT4, NUMPAD4 -> 3;
             case DIGIT5, NUMPAD5 -> 4;
             case DIGIT6, NUMPAD6 -> 5;
-            default -> -1;
+            default -> NO_DIGIT;
         };
     }
 
