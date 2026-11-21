@@ -52,12 +52,24 @@ final class Centerpieces {
     private final List<Prop> props;
     private final List<Window> windows;
 
+    /**
+     * Übernimmt die Listen für Lichter, animierte Elemente und Fenster aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     Centerpieces(RoomCanvas canvas) {
         lights = canvas.lights();
         props = canvas.props();
         windows = canvas.windows();
     }
 
+    /**
+     * Malt den Reaktorkern mit Sockel, Haube und Stahlbändern und meldet sein Leuchten und sein
+     * pulsierendes Licht; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     */
     void reactorCore(Painter p, int x) {
         p.box(x - 6, FLOOR - 20, 52, 20, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
         p.box(x - 6, 36, 52, 16, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
@@ -76,6 +88,13 @@ final class Centerpieces {
                         RoomArt.FLICKER_PULSING));
     }
 
+    /**
+     * Malt das geborstene Becken mit durchsichtigem Glas und Sprüngen und meldet das Glas als
+     * Fenster; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     */
     void brokenTank(Painter p, int x) {
         int w = 72, h = 120;
         p.box(x - 4, FLOOR - 10, w + 8, 10, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_4});
@@ -91,6 +110,14 @@ final class Centerpieces {
         windows.add(new Window(x, FLOOR - h, w, h - 10));
     }
 
+    /**
+     * Malt eine Warnleuchte und meldet ihr Drehlicht und ein pulsierendes Licht; zieht keinen
+     * Zufall.
+     *
+     * @param p Leinwand
+     * @param x waagrechte Mitte in Pixeln des Streifens
+     * @param y Oberkante der Halterung in Pixeln, von oben
+     */
     void beacon(Painter p, int x, int y) {
         p.rect(x - 3, y - 2, 7, 3, Pal.STEEL_2);
         p.ellipse(x + .5, y + 3, 3, 3, Pal.RED_1);
@@ -105,6 +132,12 @@ final class Centerpieces {
                         RoomArt.FLICKER_PULSING));
     }
 
+    /**
+     * Malt das Steuerrad auf seiner Säule; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x waagrechte Mitte in Pixeln des Streifens
+     */
     void helm(Painter p, int x) {
         p.rect(x - 2, FLOOR - 30, 5, 30, Pal.RUST_2);
         for (int k = 0; k < HELM_RIM_DOTS; k++) {
