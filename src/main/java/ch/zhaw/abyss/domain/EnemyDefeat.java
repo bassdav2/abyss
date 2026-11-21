@@ -1,10 +1,11 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Wickelt die Folgen eines Abschusses ab: Zählung, Beute, Brut, Auslöser-Upgrades und
+ * Wickelt die Folgen eines Abschusses ab: Zählung, Beute, Brut, Schmuggler, Upgrade-Wirkungen und
  * Todesexplosionen.
  *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
+ * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link EnemyHit}, {@link
+ * KillUpgrades}, {@link Combat}.
  */
 final class EnemyDefeat {
     /** Schrott eines beschworenen Gegners ({@value}). */
@@ -38,12 +39,26 @@ final class EnemyDefeat {
     private final Combat combat;
     private final KillUpgrades upgrades;
 
+    /**
+     * Merkt sich Tauchgang und Fassade und baut die Upgrade-Wirkungen.
+     *
+     * @param run laufender Tauchgang
+     * @param combat Fassade für Explosionen
+     */
     EnemyDefeat(GameRun run, Combat combat) {
         this.run = run;
         this.combat = combat;
         this.upgrades = new KillUpgrades(run, combat);
     }
 
+    /**
+     * Wickelt einen Abschuss ab. Nicht gegen Wiederholung geschützt: stirbt ein Gegner an einer
+     * Folge des eigenen Treffers, läuft der Abschuss heute zweimal, mit doppelter Beute, doppelten
+     * Zufallszügen und Kennungen. Explosionen, die hier entstehen, werden sofort ausgewertet, wenn
+     * keine Auswertung läuft; ihre Ereignisse liegen dann vor dem Abschussereignis.
+     *
+     * @param e besiegter Gegner
+     */
     void apply(Enemy e) {
         var p = run.player;
         countAndDropLoot(e, p);
