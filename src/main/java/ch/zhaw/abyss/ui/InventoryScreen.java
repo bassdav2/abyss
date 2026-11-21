@@ -13,10 +13,8 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Player;
-import ch.zhaw.abyss.domain.StatSheet;
 import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.domain.Weapon;
-import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -25,7 +23,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Zeichnet die Ausrüstung während eines Tauchgangs: Figur mit Werten, Waffe und Fähigkeit,
@@ -39,67 +36,7 @@ final class InventoryScreen {
      * Oberkante der Figurentafel und der Tafeln für Waffe und Fähigkeit in Oberflächenpixeln:
      * {@value}.
      */
-    private static final int TOP_PANEL_Y_UI_PX = 66;
-
-    /** Breite der Figurentafel in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_PANEL_WIDTH_UI_PX = 300;
-
-    /** Höhe der Figurentafel in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_PANEL_HEIGHT_UI_PX = 414;
-
-    /** Linke Kante des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_SCREEN_X_UI_PX = 28;
-
-    /** Oberkante des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_SCREEN_Y_UI_PX = 78;
-
-    /** Breite des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_SCREEN_WIDTH_UI_PX = 276;
-
-    /** Höhe des Monitors mit der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_SCREEN_HEIGHT_UI_PX = 124;
-
-    /** Linke Kante des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_GLOW_X_UI_PX = 116;
-
-    /** Oberkante des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_GLOW_Y_UI_PX = 84;
-
-    /** Breite des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_GLOW_WIDTH_UI_PX = 100;
-
-    /** Höhe des Lichtkegels hinter der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_GLOW_HEIGHT_UI_PX = 112;
-
-    /** Farbe des Lichtkegels hinter der Figur (ARGB). */
-    private static final int FIGURE_GLOW = 0xFFB8E0FF;
-
-    /** Deckkraft des Lichtkegels hinter der Figur: {@value}. */
-    private static final double FIGURE_GLOW_ALPHA = .05;
-
-    /** Bilder der Ruheanimation der Figur je Sekunde: {@value}. */
-    private static final int IDLE_FRAMES_PER_SECOND = 4;
-
-    /** Mitte der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_X_UI_PX = 166;
-
-    /** Fusslinie der Figur in Oberflächenpixeln: {@value}. */
-    private static final int FIGURE_FEET_Y_UI_PX = 198;
-
-    /** Vergrösserung der Figur: {@value}. */
-    private static final int FIGURE_SCALE = 2;
-
-    /** Oberkante des ersten Werts in Oberflächenpixeln: {@value}. */
-    private static final int STAT_Y_UI_PX = 214;
-
-    /** Abstand zweier Werte in Oberflächenpixeln: {@value}. */
-    private static final int STAT_SPACING_UI_PX = 17;
-
-    /** Linke Kante der Wertnamen in Oberflächenpixeln: {@value}. */
-    private static final int STAT_LABEL_X_UI_PX = 30;
-
-    /** Rechte Kante der Werte in Oberflächenpixeln: {@value}. */
-    private static final int STAT_VALUE_RIGHT_UI_PX = 302;
+    static final int TOP_PANEL_Y_UI_PX = 66;
 
     /** Linke Kante der rechten Spalte in Oberflächenpixeln: {@value}. */
     private static final int RIGHT_COLUMN_X_UI_PX = 328;
@@ -285,9 +222,11 @@ final class InventoryScreen {
     private static final double HINT_INCOMPLETE_ALPHA = .75;
 
     private final Navigator nav;
+    private final InventoryFigure figure;
 
     InventoryScreen(Navigator nav) {
         this.nav = nav;
+        this.figure = new InventoryFigure(nav);
     }
 
     void draw(Gui g) {
@@ -297,7 +236,7 @@ final class InventoryScreen {
         var f = g.frame();
         g.header("AUSRÜSTUNG", p.diver().title().toUpperCase(), Tone.TEAL);
         // Figur und Werte
-        drawFigure(g, f, p, s);
+        figure.drawFigure(g, f, p, s);
         // Waffe und Modul
         drawGear(g, p);
         // Modulraster
@@ -316,63 +255,6 @@ final class InventoryScreen {
                 "WEITER  →",
                 Tone.AMBER,
                 true)) nav.play();
-    }
-
-    private void drawFigure(Gui g, Frame f, Player p, StatSheet s) {
-        g.panel(
-                MARGIN_UI_PX,
-                TOP_PANEL_Y_UI_PX,
-                FIGURE_PANEL_WIDTH_UI_PX,
-                FIGURE_PANEL_HEIGHT_UI_PX);
-        g.screen(
-                FIGURE_SCREEN_X_UI_PX,
-                FIGURE_SCREEN_Y_UI_PX,
-                FIGURE_SCREEN_WIDTH_UI_PX,
-                FIGURE_SCREEN_HEIGHT_UI_PX,
-                Tone.TEAL);
-        var look = nav.service().profile().cosmetics();
-        var idle = nav.bank().diver(look, p.weapon(), p.diver()).get(DiverArt.Anim.IDLE);
-        f.addRect(
-                FIGURE_GLOW_X_UI_PX,
-                FIGURE_GLOW_Y_UI_PX,
-                FIGURE_GLOW_WIDTH_UI_PX,
-                FIGURE_GLOW_HEIGHT_UI_PX,
-                FIGURE_GLOW,
-                FIGURE_GLOW_ALPHA);
-        g.sprite(
-                idle.get(((int) (g.time() * IDLE_FRAMES_PER_SECOND)) % idle.size()),
-                FIGURE_X_UI_PX,
-                FIGURE_FEET_Y_UI_PX,
-                FIGURE_SCALE);
-        drawStats(g, p, s);
-    }
-
-    private static void drawStats(Gui g, Player p, StatSheet s) {
-        String[][] stats = {
-            {"LEBEN", Math.round(p.health()) + " / " + Math.round(p.maxHealth())},
-            {"SCHILD", Math.round(p.shield()) + " / " + Math.round(s.maxShield())},
-            {"SCHADEN", pct(s.damage())},
-            {"FÄHIGKEITSSCHADEN", pct(s.abilityDamage())},
-            {"ANGRIFFSTEMPO", pct(s.attackSpeed())},
-            {"REICHWEITE · FLÄCHE", pct(s.reach()) + " · " + pct(s.area())},
-            {"LAUFTEMPO", pct(s.moveSpeed())},
-            {"KRIT-CHANCE", Math.round(s.critChance() * 100) + " %"},
-            {"KRIT-SCHADEN", "×" + String.format(Locale.ROOT, "%.1f", s.critDamage())},
-            {"ERLITTEN", Math.round(s.damageTaken() * 100) + " %"},
-            {"ABKLINGZEIT", Math.round(s.cooldown() * 100) + " %"},
-            {
-                "BRAND / KÄLTE",
-                Math.round(s.burnChance() * 100) + " / " + Math.round(s.chillChance() * 100) + " %"
-            },
-            {"LEBENSRAUB", Math.round(s.lifesteal() * 100) + " %"},
-            {"ZUSÄTZL. GESCHOSSE", "+" + s.extraProjectiles()},
-            {"XP-GEWINN", pct(s.xpGain())},
-        };
-        for (int i = 0; i < stats.length; i++) {
-            int y = STAT_Y_UI_PX + i * STAT_SPACING_UI_PX;
-            g.text(STAT_LABEL_X_UI_PX, y, stats[i][0], Gui.DIM);
-            g.right(STAT_VALUE_RIGHT_UI_PX, y, stats[i][1], Pal.RUST_6);
-        }
     }
 
     private static void drawGear(Gui g, Player p) {
@@ -589,9 +471,5 @@ final class InventoryScreen {
                         + target.partner().title()
                         + (partner ? " ✓" : " fehlt"),
                 full && partner ? Pal.MYTHIC : Frame.alpha(Pal.MYTHIC, HINT_INCOMPLETE_ALPHA));
-    }
-
-    private static String pct(double factor) {
-        return Math.round(factor * 100) + " %";
     }
 }
