@@ -7,6 +7,42 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link PlasmaVolley}.
  */
 final class HarpoonVolley {
+    /** Abstand des Abschusspunkts vor der Figur in Welteinheiten ({@value}). */
+    private static final int MUZZLE_OFFSET_X = 40;
+
+    /** Höhe des Abschusspunkts über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
+    private static final int MUZZLE_HEIGHT = 62;
+
+    /** Winkel zwischen benachbarten Harpunen in Radiant ({@value}). */
+    private static final double FAN_STEP_RADIANS = .12;
+
+    /** Tempo einer Harpune in Einheiten pro Sekunde ({@value}). */
+    private static final int HARPOON_SPEED = 1150;
+
+    /** Schadenszuschlag je Stufe des Zielsuchers als Anteil ({@value}). */
+    private static final double HOMING_DAMAGE_PER_STACK_SHARE = .2;
+
+    /** Trefferradius einer Harpune in Welteinheiten ({@value}). */
+    private static final int HARPOON_RADIUS = 12;
+
+    /** Lebensdauer einer Harpune in Sekunden ({@value}). */
+    private static final double HARPOON_LIFE_SECONDS = 1.1;
+
+    /** Durchschlag der Harpune im dritten Schlag ohne Klingenwelle ({@value}). */
+    private static final int HEAVY_PIERCE_COUNT = 3;
+
+    /** Durchschlag der Harpune sonst ohne Klingenwelle ({@value}). */
+    private static final int BASE_PIERCE_COUNT = 1;
+
+    /** Grösster waagrechter Zielabstand der Zielhilfe in Welteinheiten ({@value}). */
+    private static final int AIM_RANGE = 900;
+
+    /** Kleinster waagrechter Zielabstand der Zielhilfe in Welteinheiten ({@value}). */
+    private static final int AIM_MIN_DISTANCE = 20;
+
+    /** Grösster Neigungswinkel der Zielhilfe in Radiant, rund 35 Grad ({@value}). */
+    private static final double AIM_MAX_ANGLE_RADIANS = .62;
+
     private final GameRun run;
     private final PlasmaVolley plasmaVolley;
 
@@ -28,7 +64,7 @@ final class HarpoonVolley {
      */
     void fire(Swing swing) {
         var p = run.player;
-        double originX = p.x + p.facing * 40, originY = p.y - 62;
+        double originX = p.x + p.facing * MUZZLE_OFFSET_X, originY = p.y - MUZZLE_HEIGHT;
         double aim = aimAssist(originX, originY);
         int count = 1 + p.stats.extraProjectiles();
         if (p.weapon == Weapon.PLASMA) {
@@ -36,23 +72,28 @@ final class HarpoonVolley {
             return;
         }
         for (int i = 0; i < count; i++) {
-            double angle = aim + (i - (count - 1) / 2.0) * .12;
+            double angle = aim + (i - (count - 1) / 2.0) * FAN_STEP_RADIANS;
             var harpoon =
                     run.shoot(
                             Projectile.Kind.HARPOON,
                             true,
                             originX,
                             originY,
-                            p.facing * Math.cos(angle) * 1150,
-                            Math.sin(angle) * 1150,
-                            swing.damage() * (1 + .2 * p.stacks(Item.HOMING)),
-                            12,
-                            1.1);
-            harpoon.pierce = (p.swingIndex == 2 ? 3 : 1) + p.stacks(Item.BLADE_WAVE);
+                            p.facing * Math.cos(angle) * HARPOON_SPEED,
+                            Math.sin(angle) * HARPOON_SPEED,
+                            swing.damage()
+                                    * (1 + HOMING_DAMAGE_PER_STACK_SHARE * p.stacks(Item.HOMING)),
+                            HARPOON_RADIUS,
+                            HARPOON_LIFE_SECONDS);
+            harpoon.pierce =
+                    (p.swingIndex == ComboAttack.THIRD_SWING_INDEX
+                                    ? HEAVY_PIERCE_COUNT
+                                    : BASE_PIERCE_COUNT)
+                            + p.stacks(Item.BLADE_WAVE);
             harpoon.knockback = swing.knockback();
             harpoon.homing = p.stacks(Item.HOMING) > 0;
         }
-        p.lungeVelocity = p.facing * swing.lunge() * 11;
+        p.lungeVelocity = p.facing * swing.lunge() * ComboAttack.LUNGE_SPEED_FACTOR;
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, originX, originY));
     }
 
@@ -64,13 +105,13 @@ final class HarpoonVolley {
     private double aimAssist(double originX, double originY) {
         var p = run.player;
         Enemy best = null;
-        double bestDistance = 900;
+        double bestDistance = AIM_RANGE;
         for (var e : run.enemies) {
             if (!e.alive() || e.untargetable()) continue;
             double dx = (e.x - originX) * p.facing;
-            if (dx < 20 || dx > 900) continue;
+            if (dx < AIM_MIN_DISTANCE || dx > AIM_RANGE) continue;
             double dy = e.centerY() - originY;
-            if (Math.abs(Math.atan2(dy, dx)) > .62) continue;
+            if (Math.abs(Math.atan2(dy, dx)) > AIM_MAX_ANGLE_RADIANS) continue;
             if (dx < bestDistance) {
                 bestDistance = dx;
                 best = e;
