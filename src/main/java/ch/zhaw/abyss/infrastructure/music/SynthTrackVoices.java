@@ -4,7 +4,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Stimmen einer Synthesizerspur: wählt eine freie oder die älteste Stimme, bindet Töne einer
  * einstimmigen Stimme und lässt fällige Töne los.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}. Hält die Stimmen der
+ * Spur.
  */
 final class SynthTrackVoices implements TrackVoices {
     /** Abstand der Rauschsaat zwischen zwei Stimmen einer Spur (Primzahl); Wert nie ändern. */
@@ -13,8 +14,15 @@ final class SynthTrackVoices implements TrackVoices {
     /** Spielraum in Schlägen, damit ein Ton genau am Ende des vorigen noch gebunden wird. */
     private static final double END_BEAT_MARGIN = 1e-6;
 
+    /** Stimmen der Spur, mindestens eine. */
     private final SynthVoice[] voices;
 
+    /**
+     * Baut so viele Stimmen, wie der Klang Polyfonie hat, mindestens eine.
+     *
+     * @param patch Klang der Spur
+     * @param seed Rauschsaat der Spur
+     */
     SynthTrackVoices(Patch patch, long seed) {
         voices = new SynthVoice[Math.max(1, patch.polyphony)];
         for (int i = 0; i < voices.length; i++)
@@ -39,6 +47,12 @@ final class SynthTrackVoices implements TrackVoices {
         voice.order = track.counter++;
     }
 
+    /**
+     * Wählt eine Stimme für einen neuen Ton: die erste stille, sonst die älteste losgelassene,
+     * sonst die älteste überhaupt.
+     *
+     * @return gewählte Stimme
+     */
     private SynthVoice free() {
         SynthVoice oldest = null, oldestReleased = null;
         for (var voice : voices) {

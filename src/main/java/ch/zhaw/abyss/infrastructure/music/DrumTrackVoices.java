@@ -4,7 +4,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Stimmen einer Schlagzeugspur: vier Stimmen reihum, das Pumpen der Bassdrum meldet sie dem
  * Abspieler.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}. Hält die Stimmen der
+ * Spur.
  */
 final class DrumTrackVoices implements TrackVoices {
     /** Stimmen je Schlagzeugspur, reihum angeschlagen. */
@@ -13,8 +14,16 @@ final class DrumTrackVoices implements TrackVoices {
     /** Abstand der Rauschsaat zwischen zwei Stimmen einer Spur (Primzahl); Wert nie ändern. */
     private static final long VOICE_SEED_STEP = 104729L;
 
+    /** Stimmen der Spur, reihum angeschlagen. */
     private final DrumVoice[] drums;
 
+    /**
+     * Baut {@link #DRUM_VOICE_COUNT} Stimmen derselben Art.
+     *
+     * @param kind Schlagzeugart
+     * @param tune Stimmfaktor, 1 ist die Grundstimmung
+     * @param seed Rauschsaat der Spur
+     */
     DrumTrackVoices(DrumVoice.Kind kind, double tune, long seed) {
         drums = new DrumVoice[DRUM_VOICE_COUNT];
         for (int i = 0; i < drums.length; i++)
