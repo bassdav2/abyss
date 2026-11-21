@@ -44,11 +44,25 @@ final class EnemyGaugePainter {
     private final Frame frame;
     private final PixelFont font;
 
+    /**
+     * Merkt sich Farbebene und Schrift.
+     *
+     * @param frame Farbebene
+     * @param font Schrift für das Ausrufezeichen
+     */
     EnemyGaugePainter(Frame frame, PixelFont font) {
         this.frame = frame;
         this.font = font;
     }
 
+    /**
+     * Zeichnet den Lebensbalken über dem Kopf, bei Elite-Gegnern in der Farbe des Affixes, und
+     * darüber den Balken des Eliteschilds.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     */
     void drawHealthBar(Enemy e, int x, int y) {
         int w = Math.max(HEALTH_BAR_MIN_WIDTH_PX, toPixels(e.width()));
         int by = y - toPixels(e.height()) - HEALTH_BAR_LIFT_PX;
@@ -81,6 +95,14 @@ final class EnemyGaugePainter {
                     Pal.TEAL_5);
     }
 
+    /**
+     * Zeichnet das blinkende Ausrufezeichen über dem Kopf eines ausholenden Gegners.
+     *
+     * @param e Gegner
+     * @param x Bildposition des Gegners x in Pixeln
+     * @param y Bildposition des Gegners y (Fusspunkt) in Pixeln
+     * @param time Animationszeit in Sekunden
+     */
     void drawAlert(Enemy e, int x, int y, double time) {
         int ey = y - toPixels(e.height()) - ALERT_LIFT_PX;
         font.drawOutlined(
