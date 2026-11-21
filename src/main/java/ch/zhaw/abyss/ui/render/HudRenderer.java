@@ -1,5 +1,10 @@
 package ch.zhaw.abyss.ui.render;
 
+import static ch.zhaw.abyss.ui.render.HudStyle.DIM;
+import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
+import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
+import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
+
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomCondition;
@@ -30,9 +35,6 @@ public final class HudRenderer {
 
     /** Höhe der Oberflächenebene. */
     public static final int H = WorldRenderer.UH;
-
-    private static final int TEXT = Pal.BONE, MUTED = 0xFF8FA6B2, DIM = 0xFF55646F;
-    private static final int SHADOW = Pal.OUTLINE;
 
     /** Module, die unten rechts höchstens sichtbar sind; der Rest steht unter Tab. */
     static final int MODULE_COLUMNS = 14, MODULE_ROWS = 2;
