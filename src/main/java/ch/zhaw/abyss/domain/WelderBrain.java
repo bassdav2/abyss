@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Schweissroboter mit kurzem Flammenstrahl, der entzündet.
+ * Verhalten des Schweissroboters, eines Bodengegners: rückt heran und hält einen kurzen
+ * Flammenstrahl in Blickrichtung, der die Figur trifft und entzündet.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -59,22 +60,26 @@ final class WelderBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.3;
 
+    /** Rückt bis auf Flammenreichweite an die Figur heran. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
     }
 
+    /** Holt aus, sobald die Figur waagrecht und in der Höhe in Reichweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE
                 && Math.abs(Steering.dy(enemy, run)) < ATTACK_HEIGHT_GAP;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Bodenvorwarnung vom Roboter bis zum fernen Flammenende. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -85,11 +90,13 @@ final class WelderBrain extends Brain {
                 enemy.y);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Meldet das Ereignis {@code FLAME} vor dem Roboter. */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         run.emit(
@@ -99,6 +106,10 @@ final class WelderBrain extends Brain {
                         enemy.y - FLAME_EVENT_HEIGHT));
     }
 
+    /**
+     * Prüft jeden Schritt, ob die Flammenzone die Figur erreicht. Nur ein angenommener Treffer
+     * entzündet sie; die Trefferprüfung kann über die Figur auf den Roboter zurückwirken.
+     */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         double left = enemy.facing > 0 ? enemy.x + FLAME_START_OFFSET : enemy.x - FLAME_REACH;
@@ -110,11 +121,13 @@ final class WelderBrain extends Brain {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
