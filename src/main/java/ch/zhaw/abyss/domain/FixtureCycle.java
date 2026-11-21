@@ -1,0 +1,87 @@
+package ch.zhaw.abyss.domain;
+
+/**
+ * Takt einer Anlage, die periodisch warnt und wirkt. Die Zeit im Takt liefert {@link
+ * Fixture#phase()}; sie bleibt stets kleiner als die Taktlänge.
+ *
+ * <p>Muster: Datentabelle (eine Zeile je Anlagenart mit Takt).
+ *
+ * @param length Taktlänge in Sekunden
+ * @param warningAt Beginn der Warnung im Takt in Sekunden
+ * @param activeAt Beginn der Wirkung im Takt in Sekunden, zugleich Ende der Warnung
+ * @param activeUntil Ende der Wirkung im Takt in Sekunden
+ */
+record FixtureCycle(double length, double warningAt, double activeAt, double activeUntil) {
+    /** Taktlänge der Presse in Sekunden. */
+    static final double PRESS_CYCLE = 4.4;
+
+    /** Taktlänge des Windes in Sekunden. */
+    static final double FAN_CYCLE = 7;
+
+    /** Taktlänge des Lasers in Sekunden. */
+    static final double LASER_CYCLE = 5;
+
+    /** Beginn der Warnung des Windes im Takt in Sekunden. */
+    private static final int FAN_WARNING_AT_SECONDS = 3;
+
+    /** Beginn der Wirkung des Windes im Takt in Sekunden; er wirkt bis zum Taktende. */
+    private static final int FAN_ACTIVE_AT_SECONDS = 4;
+
+    /** Beginn der Warnung der Presse im Takt in Sekunden. */
+    private static final double PRESS_WARNING_AT_SECONDS = 2.5;
+
+    /** Beginn des Schlags der Presse im Takt in Sekunden. */
+    static final double PRESS_STRIKE_AT_SECONDS = 3.3;
+
+    /** Ende des Schlags der Presse im Takt in Sekunden; der Stempel ist dann unten. */
+    static final double PRESS_STRIKE_UNTIL_SECONDS = 3.55;
+
+    /** Beginn der Warnung des Lasers im Takt in Sekunden. */
+    private static final int LASER_WARNING_AT_SECONDS = 2;
+
+    /** Beginn der Wirkung des Lasers im Takt in Sekunden; er wirkt bis zum Taktende. */
+    private static final double LASER_ACTIVE_AT_SECONDS = 2.6;
+
+    /** Millisekunden je Sekunde; der Takt rechnet in ganzen Millisekunden. */
+    private static final int MILLISECONDS_PER_SECOND = 1000;
+
+    /** {@link #MILLISECONDS_PER_SECOND} als Gleitkommazahl für die Rückrechnung in Sekunden. */
+    private static final double MILLISECONDS_PER_SECOND_D = MILLISECONDS_PER_SECOND;
+
+    static final FixtureCycle FAN =
+            new FixtureCycle(FAN_CYCLE, FAN_WARNING_AT_SECONDS, FAN_ACTIVE_AT_SECONDS, FAN_CYCLE);
+
+    static final FixtureCycle PRESS =
+            new FixtureCycle(
+                    PRESS_CYCLE,
+                    PRESS_WARNING_AT_SECONDS,
+                    PRESS_STRIKE_AT_SECONDS,
+                    PRESS_STRIKE_UNTIL_SECONDS);
+
+    static final FixtureCycle LASER =
+            new FixtureCycle(
+                    LASER_CYCLE, LASER_WARNING_AT_SECONDS, LASER_ACTIVE_AT_SECONDS, LASER_CYCLE);
+
+    double phase(double time) {
+        return Math.floorMod(
+                        (long) (time * MILLISECONDS_PER_SECOND),
+                        (long) (length * MILLISECONDS_PER_SECOND))
+                / MILLISECONDS_PER_SECOND_D;
+    }
+
+    /**
+     * @param t Zeit im Takt in Sekunden
+     * @return {@code true} im Warnfenster
+     */
+    boolean warning(double t) {
+        return t >= warningAt && t < activeAt;
+    }
+
+    /**
+     * @param t Zeit im Takt in Sekunden
+     * @return {@code true} im Wirkfenster
+     */
+    boolean active(double t) {
+        return t >= activeAt && t < activeUntil;
+    }
+}

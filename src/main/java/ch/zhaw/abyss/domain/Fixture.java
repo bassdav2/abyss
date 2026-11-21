@@ -27,28 +27,11 @@ public final class Fixture {
         /** Dampfdüse im Boden, schleudert die Figur hoch hinauf. */
         VENT_PAD("Dampfdüse", 64, null),
         /** Turbinenwind, der in Abständen alles in eine Richtung drückt. */
-        FAN(
-                "Turbinenwind",
-                560,
-                new Cycle(FAN_CYCLE, FAN_WARNING_AT_SECONDS, FAN_ACTIVE_AT_SECONDS, FAN_CYCLE)),
+        FAN("Turbinenwind", 560, FixtureCycle.FAN),
         /** Hydraulikpresse, die periodisch auf den Boden stampft. */
-        PRESS(
-                "Hydraulikpresse",
-                96,
-                new Cycle(
-                        PRESS_CYCLE,
-                        PRESS_WARNING_AT_SECONDS,
-                        PRESS_STRIKE_AT_SECONDS,
-                        PRESS_STRIKE_UNTIL_SECONDS)),
+        PRESS("Hydraulikpresse", 96, FixtureCycle.PRESS),
         /** Senkrechtes Lasergitter mit Takt. */
-        LASER(
-                "Lasergitter",
-                18,
-                new Cycle(
-                        LASER_CYCLE,
-                        LASER_WARNING_AT_SECONDS,
-                        LASER_ACTIVE_AT_SECONDS,
-                        LASER_CYCLE)),
+        LASER("Lasergitter", 18, FixtureCycle.LASER),
         /** Notschalter, der einen Effekt der Sektion auslöst. */
         CONSOLE("Notschalter", 60, null);
 
@@ -59,46 +42,17 @@ public final class Fixture {
         private final double width;
 
         /** Takt der Anlage oder {@code null} für Anlagen ohne Takt. */
-        private final Cycle cycle;
+        private final FixtureCycle cycle;
 
         /**
          * @param title Anzeigename
          * @param width Breite der Wirkzone in Welteinheiten
          * @param cycle Takt oder {@code null} für Anlagen ohne Takt
          */
-        Kind(String title, double width, Cycle cycle) {
+        Kind(String title, double width, FixtureCycle cycle) {
             this.title = title;
             this.width = width;
             this.cycle = cycle;
-        }
-
-        /**
-         * Takt einer Anlage, die periodisch warnt und wirkt. Die Zeit im Takt liefert {@link
-         * Fixture#phase()}; sie bleibt stets kleiner als die Taktlänge.
-         *
-         * <p>Muster: Datentabelle (eine Zeile je Anlagenart mit Takt).
-         *
-         * @param length Taktlänge in Sekunden
-         * @param warningAt Beginn der Warnung im Takt in Sekunden
-         * @param activeAt Beginn der Wirkung im Takt in Sekunden, zugleich Ende der Warnung
-         * @param activeUntil Ende der Wirkung im Takt in Sekunden
-         */
-        record Cycle(double length, double warningAt, double activeAt, double activeUntil) {
-            /**
-             * @param t Zeit im Takt in Sekunden
-             * @return {@code true} im Warnfenster
-             */
-            boolean warning(double t) {
-                return t >= warningAt && t < activeAt;
-            }
-
-            /**
-             * @param t Zeit im Takt in Sekunden
-             * @return {@code true} im Wirkfenster
-             */
-            boolean active(double t) {
-                return t >= activeAt && t < activeUntil;
-            }
         }
 
         /**
@@ -118,37 +72,13 @@ public final class Fixture {
         /**
          * @return Takt der Anlage oder {@code null} für Anlagen ohne Takt
          */
-        Cycle cycle() {
+        FixtureCycle cycle() {
             return cycle;
         }
     }
 
-    /** Taktlänge der Presse in Sekunden. */
-    static final double PRESS_CYCLE = 4.4;
-
-    /** Taktlänge des Windes in Sekunden. */
-    static final double FAN_CYCLE = 7;
-
-    /** Taktlänge des Lasers in Sekunden. */
-    static final double LASER_CYCLE = 5;
-
     /** Abklingzeit eines Notschalters in Sekunden. */
     static final double CONSOLE_COOLDOWN = 14;
-
-    /** Beginn der Warnung des Windes im Takt in Sekunden. */
-    private static final int FAN_WARNING_AT_SECONDS = 3;
-
-    /** Beginn der Wirkung des Windes im Takt in Sekunden; er wirkt bis zum Taktende. */
-    private static final int FAN_ACTIVE_AT_SECONDS = 4;
-
-    /** Beginn der Warnung der Presse im Takt in Sekunden. */
-    private static final double PRESS_WARNING_AT_SECONDS = 2.5;
-
-    /** Beginn des Schlags der Presse im Takt in Sekunden. */
-    private static final double PRESS_STRIKE_AT_SECONDS = 3.3;
-
-    /** Ende des Schlags der Presse im Takt in Sekunden; der Stempel ist dann unten. */
-    private static final double PRESS_STRIKE_UNTIL_SECONDS = 3.55;
 
     /** Dauer, in der der Stempel herunterfährt, in Sekunden (eigener Wert, nicht abgeleitet). */
     private static final double PRESS_STRIKE_SECONDS = .25;
@@ -158,18 +88,6 @@ public final class Fixture {
 
     /** Dauer, in der sich der Stempel ganz hebt, in Sekunden. */
     private static final double PRESS_LIFT_SECONDS = .5;
-
-    /** Beginn der Warnung des Lasers im Takt in Sekunden. */
-    private static final int LASER_WARNING_AT_SECONDS = 2;
-
-    /** Beginn der Wirkung des Lasers im Takt in Sekunden; er wirkt bis zum Taktende. */
-    private static final double LASER_ACTIVE_AT_SECONDS = 2.6;
-
-    /** Millisekunden je Sekunde; der Takt rechnet in ganzen Millisekunden. */
-    private static final int MILLISECONDS_PER_SECOND = 1000;
-
-    /** {@link #MILLISECONDS_PER_SECOND} als Gleitkommazahl für die Rückrechnung in Sekunden. */
-    private static final double MILLISECONDS_PER_SECOND_D = MILLISECONDS_PER_SECOND;
 
     /** Höhe der Trefferzone der Presse über dem Boden in Welteinheiten. */
     private static final int PRESS_ZONE_HEIGHT = 170;
@@ -278,10 +196,7 @@ public final class Fixture {
     public double phase() {
         var cycle = kind.cycle();
         if (cycle == null) return time;
-        return Math.floorMod(
-                        (long) (time * MILLISECONDS_PER_SECOND),
-                        (long) (cycle.length() * MILLISECONDS_PER_SECOND))
-                / MILLISECONDS_PER_SECOND_D;
+        return cycle.phase(time);
     }
 
     /**
@@ -316,9 +231,9 @@ public final class Fixture {
      */
     public double pressHeight() {
         double t = phase();
-        if (t < PRESS_STRIKE_AT_SECONDS) return 1;
-        if (t < PRESS_STRIKE_UNTIL_SECONDS)
-            return 1 - (t - PRESS_STRIKE_AT_SECONDS) / PRESS_STRIKE_SECONDS;
+        if (t < FixtureCycle.PRESS_STRIKE_AT_SECONDS) return 1;
+        if (t < FixtureCycle.PRESS_STRIKE_UNTIL_SECONDS)
+            return 1 - (t - FixtureCycle.PRESS_STRIKE_AT_SECONDS) / PRESS_STRIKE_SECONDS;
         if (t < PRESS_LIFT_AT_SECONDS) return 0;
         return Math.min(1, (t - PRESS_LIFT_AT_SECONDS) / PRESS_LIFT_SECONDS);
     }
