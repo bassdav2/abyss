@@ -15,6 +15,7 @@ final class Arsenal {
     private final HarpoonVolley harpoonVolley;
     private final BladeWaves bladeWaves;
     private final StrikeZone strikeZone;
+    private final MeleeStrike meleeStrike;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -27,6 +28,7 @@ final class Arsenal {
         this.harpoonVolley = new HarpoonVolley(run, new PlasmaVolley(run));
         this.bladeWaves = new BladeWaves(run);
         this.strikeZone = new StrikeZone(run);
+        this.meleeStrike = new MeleeStrike(run, strikeZone, bladeWaves);
     }
 
     /**
@@ -118,36 +120,8 @@ final class Arsenal {
                 p.swingFired = true;
                 harpoonVolley.fire(swing);
             }
-        } else if (p.swingTime >= swing.windup()
-                && p.swingTime <= swing.windup() + swing.active()) {
-            if (!p.waveFired && p.stacks(Item.BLADE_WAVE) > 0) {
-                p.waveFired = true;
-                bladeWaves.fire(swing, p.facing);
-            }
-            strikeZone.hit(swing, false);
-            if (p.weapon == Weapon.ANCHOR && p.swingIndex == 1 && !p.swingFired) anchorWaves(swing);
-        }
+        } else meleeStrike.update(swing);
         if (p.swingTime >= swing.duration() && !p.slamming) p.swing = null;
-    }
-
-    private void anchorWaves(Swing swing) {
-        var p = run.player;
-        p.swingFired = true;
-        for (int side : new int[] {-1, 1}) {
-            var wave =
-                    run.shoot(
-                            Projectile.Kind.SHOCKWAVE,
-                            true,
-                            p.x + side * 60,
-                            p.y - 18,
-                            side * 620,
-                            0,
-                            swing.damage() * .6,
-                            24,
-                            .7);
-            wave.knockback = 300;
-        }
-        run.emit(new GameEvent(GameEvent.Type.SLAM, p.x + p.facing * 80, p.y, 120, "player"));
     }
 
     /** Beendet einen Bodenstampfer bei der Landung mit Flächenschaden. */
