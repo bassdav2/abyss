@@ -9,54 +9,59 @@ package ch.zhaw.abyss.domain;
  */
 final class TurretBrain extends Brain {
     @Override
-    void idle(Enemy e, GameRun run, double dt) {
-        e.vx = 0;
-        e.vy = 0;
+    void idle(Enemy enemy, GameRun run, double seconds) {
+        enemy.vx = 0;
+        enemy.vy = 0;
     }
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        idle(e, run, dt);
-        Steering.face(e, run);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        idle(enemy, run, seconds);
+        Steering.face(enemy, run);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
-        return Math.abs(Steering.dx(e, run)) < 720;
+    boolean ready(Enemy enemy, GameRun run) {
+        return Math.abs(Steering.dx(enemy, run)) < 720;
     }
 
     @Override
-    double windupTime(Enemy e) {
+    double windupTime(Enemy enemy) {
         return .8;
     }
 
     @Override
-    Telegraph telegraph(Enemy e, GameRun run) {
-        return new Telegraph(Telegraph.Shape.AIM, e.x, e.y - e.height * .55, e.targetX, e.targetY);
+    Telegraph telegraph(Enemy enemy, GameRun run) {
+        return new Telegraph(
+                Telegraph.Shape.AIM,
+                enemy.x,
+                enemy.y - enemy.height * .55,
+                enemy.targetX,
+                enemy.targetY);
     }
 
     @Override
-    double strikeTime(Enemy e) {
+    double strikeTime(Enemy enemy) {
         return .5;
     }
 
     @Override
-    void strike(Enemy e, GameRun run, double dt) {
-        idle(e, run, dt);
-        if (e.burst < 3 && e.stateTime <= .5 - e.burst * .15) {
-            Steering.face(e, run);
-            Strikes.shootAt(e, run, 0, 600, 8, run.player.x, run.player.centerY());
-            e.burst++;
+    void strike(Enemy enemy, GameRun run, double seconds) {
+        idle(enemy, run, seconds);
+        if (enemy.burst < 3 && enemy.stateTime <= .5 - enemy.burst * .15) {
+            Steering.face(enemy, run);
+            Strikes.shootAt(enemy, run, 0, 600, 8, run.player.x, run.player.centerY());
+            enemy.burst++;
         }
     }
 
     @Override
-    double recoverTime(Enemy e) {
+    double recoverTime(Enemy enemy) {
         return .3;
     }
 
     @Override
-    double cooldown(Enemy e) {
+    double cooldown(Enemy enemy) {
         return 1.9;
     }
 }
