@@ -5,6 +5,98 @@ package ch.zhaw.abyss.domain;
  * mit Koyotezeit und Sprungpuffer, Luftsprünge, Abtauchen durch Laufstege und Ausweichen.
  */
 final class PlayerMotor {
+    /** Schildsperre in Sekunden, unter der das Bollwerk den Schild schon wieder lädt. */
+    private static final int BASTION_REGEN_DELAY_SECONDS = 3;
+
+    /** Schildladung je Sekunde mit Bollwerk. */
+    private static final int BASTION_SHIELD_PER_SECOND = 40;
+
+    /** Schildladung je Sekunde ohne Bollwerk. */
+    private static final int SHIELD_PER_SECOND = 6;
+
+    /**
+     * Tempofaktor während der Überlastung; wertgleich mit dem Angriffstempo in {@link ComboAttack}.
+     */
+    private static final double OVERDRIVE_SPEED_FACTOR = 1.4;
+
+    /** Tempofaktor unter Schock; wirkt neben {@link StatusSet#slowFactor()}. */
+    private static final double SHOCK_SPEED_FACTOR = .55;
+
+    /** Ausweichtempo in Welteinheiten je Sekunde vor dem Tempofaktor. */
+    private static final int DASH_SPEED = 820;
+
+    /** Lauftempofaktor am Boden, solange die Figur im Schlag gebunden ist. */
+    private static final double COMMITTED_GROUND_SPEED_FACTOR = .3;
+
+    /**
+     * Abklingrate des Vorwärtsschubs je Sekunde; gleich dem Vorstossfaktor {@link
+     * ComboAttack#LUNGE_SPEED_FACTOR}, damit ein Schub vom Tempo 11 · d die Strecke d zurücklegt.
+     */
+    private static final int LUNGE_DECAY_PER_SECOND = 11;
+
+    /** Vorwärtsschub in Welteinheiten je Sekunde, unter dem der Rest auf 0 fällt. */
+    private static final int MIN_LUNGE_SPEED = 4;
+
+    /** Fallgeschwindigkeit in Welteinheiten je Sekunde, ab der eine Landung gemeldet wird. */
+    private static final int LANDING_EVENT_MIN_FALL_SPEED = 380;
+
+    /** Steigtempo in Welteinheiten je Sekunde, auf das ein losgelassener Sprung gekappt wird. */
+    private static final int JUMP_CUT_SPEED = 400;
+
+    /** Sperre gegen das Landen auf Stegen nach dem Abtauchen, in Sekunden. */
+    private static final double DROP_THROUGH_SECONDS = .28;
+
+    /** Versatz nach unten beim Abtauchen in Welteinheiten, damit die Füsse den Steg verlassen. */
+    private static final int DROP_THROUGH_NUDGE = 2;
+
+    /** Absprungtempo eines Luftsprungs als Anteil des Bodensprungs. */
+    private static final double AIR_JUMP_FACTOR = .92;
+
+    /** Dauer des Ausweichens in Sekunden. */
+    private static final double DASH_SECONDS = .18;
+
+    /** Grundabklingzeit des Ausweichens in Sekunden vor den Faktoren. */
+    private static final double DASH_COOLDOWN_SECONDS = .9;
+
+    /** Abklingfaktor des Ausweichens mit Phasensturm. */
+    private static final double PHASE_STORM_COOLDOWN_FACTOR = .5;
+
+    /** Unverwundbarkeit, die ein Ausweichen mindestens gibt, in Sekunden. */
+    private static final double DASH_INVULNERABLE_SECONDS = .26;
+
+    /** Nachbilder je Ausweichen mit Phasensturm. */
+    private static final int STORM_AFTERIMAGE_COUNT = 4;
+
+    /** Nachbilder je Ausweichen ohne Phasensturm. */
+    private static final int AFTERIMAGE_COUNT = 1;
+
+    /** Abstand der Nachbilder entlang der Ausweichrichtung in Welteinheiten. */
+    private static final int AFTERIMAGE_SPACING = 40;
+
+    /** Schaden eines Nachbilds mit Phasensturm. */
+    private static final int STORM_AFTERIMAGE_DAMAGE = 60;
+
+    /** Schaden eines Nachbilds ohne Phasensturm. */
+    private static final int AFTERIMAGE_DAMAGE = 34;
+
+    /** Trefferradius eines Nachbilds in Welteinheiten. */
+    private static final int AFTERIMAGE_RADIUS = 30;
+
+    /** Lebensdauer des ersten Nachbilds in Sekunden. */
+    private static final double AFTERIMAGE_LIFE_SECONDS = .55;
+
+    /** Zusätzliche Lebensdauer je weiterem Nachbild in Sekunden. */
+    private static final double AFTERIMAGE_LIFE_STEP_SECONDS = .08;
+
+    /** Explosionsradius eines Nachbilds in Welteinheiten vor dem Flächenfaktor. */
+    private static final int AFTERIMAGE_BLAST_RADIUS = 150;
+
+    /** Schaden des Klingenrumpfs je Stufe. */
+    private static final int DASH_BLADE_DAMAGE_PER_STACK = 18;
+
+    /** Rückstoss des Klingenrumpfs. */
+    private static final int DASH_BLADE_KNOCKBACK = 120;
+
     private final GameRun run;
 
     PlayerMotor(GameRun run) {
@@ -22,9 +114,15 @@ final class PlayerMotor {
         advanceTimers(p, dt);
         p.addEnergy(s.energyRegen() * dt);
         boolean bastion = p.stacks(Item.BASTION) > 0;
-        if ((p.shieldRegenDelay <= 0 || bastion && p.shieldRegenDelay <= 3)
+        if ((p.shieldRegenDelay <= 0
+                        || bastion && p.shieldRegenDelay <= BASTION_REGEN_DELAY_SECONDS)
                 && p.shield < s.maxShield())
-            p.shield = Math.min(s.maxShield(), p.shield + (bastion ? 40 : 6) * dt);
+            p.shield =
+                    Math.min(
+                            s.maxShield(),
+                            p.shield
+                                    + (bastion ? BASTION_SHIELD_PER_SECOND : SHIELD_PER_SECOND)
+                                            * dt);
     }
 
     /**
@@ -80,9 +178,9 @@ final class PlayerMotor {
      */
     private static double moveSpeed(Player p) {
         return p.stats.moveSpeed()
-                * (p.overdriveTime > 0 ? 1.4 : 1)
+                * (p.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
                 * p.statuses.slowFactor()
-                * (p.statuses.active(Status.SHOCK) ? .55 : 1);
+                * (p.statuses.active(Status.SHOCK) ? SHOCK_SPEED_FACTOR : 1);
     }
 
     /**
@@ -113,10 +211,10 @@ final class PlayerMotor {
      */
     private void applyVelocity(Player p, int direction, double speed, boolean committed) {
         if (p.dashTime > 0) {
-            p.vx = p.facing * 820 * speed;
+            p.vx = p.facing * DASH_SPEED * speed;
             p.vy = 0;
         } else {
-            double factor = committed && p.grounded ? .3 : 1;
+            double factor = committed && p.grounded ? COMMITTED_GROUND_SPEED_FACTOR : 1;
             p.vx = direction * GameRun.RUN * speed * factor + p.lungeVelocity;
         }
         if (p.dashTime <= 0) p.vx += run.machinery.push(p) + run.pullOn(p);
@@ -129,8 +227,8 @@ final class PlayerMotor {
      * @param dt Sekunden
      */
     private static void decayLunge(Player p, double dt) {
-        p.lungeVelocity *= Math.exp(-11 * dt);
-        if (Math.abs(p.lungeVelocity) < 4) p.lungeVelocity = 0;
+        p.lungeVelocity *= Math.exp(-LUNGE_DECAY_PER_SECOND * dt);
+        if (Math.abs(p.lungeVelocity) < MIN_LUNGE_SPEED) p.lungeVelocity = 0;
     }
 
     /**
@@ -146,7 +244,7 @@ final class PlayerMotor {
         p.move(run.layout(), dt);
         if (!wasGrounded && p.grounded) {
             if (p.slamming) run.arsenal.slamImpact();
-            else if (fallSpeed > 380)
+            else if (fallSpeed > LANDING_EVENT_MIN_FALL_SPEED)
                 run.emit(new GameEvent(GameEvent.Type.LAND, p.x, p.y, fallSpeed, ""));
         }
     }
@@ -163,7 +261,7 @@ final class PlayerMotor {
         p.moves.updateGroundContact(p.grounded, dt);
         p.moves.updateJumpBuffer(input.jump(), dt);
         if (p.moves.jumpBuffered() && p.dashTime <= 0 && !p.slamming) takeOff(p, input);
-        if (!input.jumpHeld() && p.vy < -400 && !p.slamming) p.vy = -400;
+        if (!input.jumpHeld() && p.vy < -JUMP_CUT_SPEED && !p.slamming) p.vy = -JUMP_CUT_SPEED;
     }
 
     /**
@@ -175,9 +273,9 @@ final class PlayerMotor {
      */
     private void takeOff(Player p, InputFrame input) {
         if (input.down() && p.grounded && p.platform != null) {
-            p.dropTime = .28;
+            p.dropTime = DROP_THROUGH_SECONDS;
             p.grounded = false;
-            p.y += 2;
+            p.y += DROP_THROUGH_NUDGE;
             p.moves.clearJumpBuffer();
         } else if (p.moves.withinCoyoteTime()) {
             p.vy = -GameRun.JUMP;
@@ -185,7 +283,7 @@ final class PlayerMotor {
             p.grounded = false;
             run.emit(GameEvent.at(GameEvent.Type.JUMP, p.x, p.y));
         } else if (p.moves.airJumpLeft(p.stats.extraJumps())) {
-            p.vy = -GameRun.JUMP * .92;
+            p.vy = -GameRun.JUMP * AIR_JUMP_FACTOR;
             p.moves.consumeAirJump();
             run.emit(GameEvent.at(GameEvent.Type.AIR_JUMP, p.x, p.y));
         }
@@ -193,9 +291,12 @@ final class PlayerMotor {
 
     private void startDash() {
         var p = run.player;
-        p.dashTime = .18;
-        p.dashCooldown = .9 * p.stats.cooldown() * (p.stacks(Item.PHASE_STORM) > 0 ? .5 : 1);
-        p.invulnerableTime = Math.max(.26, p.invulnerableTime);
+        p.dashTime = DASH_SECONDS;
+        p.dashCooldown =
+                DASH_COOLDOWN_SECONDS
+                        * p.stats.cooldown()
+                        * (p.stacks(Item.PHASE_STORM) > 0 ? PHASE_STORM_COOLDOWN_FACTOR : 1);
+        p.invulnerableTime = Math.max(DASH_INVULNERABLE_SECONDS, p.invulnerableTime);
         if (!p.grounded) p.moves.useAirDash();
         p.swing = null;
         p.moves.clearDashHits();
@@ -214,19 +315,19 @@ final class PlayerMotor {
     private void spawnAfterimages(Player p) {
         boolean storm = p.stacks(Item.PHASE_STORM) > 0;
         // Phasensturm: eine Spur aus Nachbildern entlang der Ausweichstrecke.
-        for (int i = 0; i < (storm ? 4 : 1); i++) {
+        for (int i = 0; i < (storm ? STORM_AFTERIMAGE_COUNT : AFTERIMAGE_COUNT); i++) {
             var image =
                     run.shoot(
                             Projectile.Kind.AFTERIMAGE,
                             true,
-                            p.x + p.facing * i * 40,
+                            p.x + p.facing * i * AFTERIMAGE_SPACING,
                             p.centerY(),
                             0,
                             0,
-                            storm ? 60 : 34,
-                            30,
-                            .55 + i * .08);
-            image.explosionRadius = 150 * (storm ? p.stats.area() : 1);
+                            storm ? STORM_AFTERIMAGE_DAMAGE : AFTERIMAGE_DAMAGE,
+                            AFTERIMAGE_RADIUS,
+                            AFTERIMAGE_LIFE_SECONDS + i * AFTERIMAGE_LIFE_STEP_SECONDS);
+            image.explosionRadius = AFTERIMAGE_BLAST_RADIUS * (storm ? p.stats.area() : 1);
         }
     }
 
@@ -237,7 +338,11 @@ final class PlayerMotor {
             if (e.alive() && !p.moves.hitByDash(e.id) && e.bounds().intersects(p.bounds())) {
                 p.moves.rememberDashHit(e.id);
                 run.combat.hitEnemy(
-                        e, 18 * p.stacks(Item.DASH_BLADE), Combat.Source.DASH, 120, p.x);
+                        e,
+                        DASH_BLADE_DAMAGE_PER_STACK * p.stacks(Item.DASH_BLADE),
+                        Combat.Source.DASH,
+                        DASH_BLADE_KNOCKBACK,
+                        p.x);
             }
         }
     }
