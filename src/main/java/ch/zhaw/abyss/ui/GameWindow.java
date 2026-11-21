@@ -27,9 +27,15 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * Hauptfenster: Spielschleife mit festem Simulationsschritt, Eingabeübersetzung und Wechsel der
- * Bildschirme. Enthält keine Spielregeln; Interaktionen fragt es bei der Domäne ab ({@link
- * GameRun#interaction()}) und ruft dann Anwendungsfälle auf.
+ * JavaFX-Hülle des Spiels: baut Fenster und Szene, nimmt rohe Eingaben entgegen und führt den
+ * aktuellen Bildschirm samt Wechsel. Enthält keine Spielregeln.
+ *
+ * <p>Nicht zuständig für den Ablauf eines Bildes ({@link FrameLoop}), den Tauchgang im Fenster
+ * ({@link RunSession}), die Verteilung der Tasten ({@link KeyRouter}) und die Startparameter
+ * ({@link StartupAutomation}).
+ *
+ * <p>Muster: Fassade (öffentlicher Vertrag für Startpunkt und Oberflächenprüfung), Mitspieler
+ * {@link FrameLoop}, {@link RunSession}, {@link KeyRouter}, {@link WindowControls}.
  */
 public final class GameWindow implements AutoCloseable, Navigator {
     /** Startbreite des Fensters in Bildschirmpixeln. */
@@ -50,22 +56,39 @@ public final class GameWindow implements AutoCloseable, Navigator {
     /** Dämpfung der Musik unter den Auswahlbildschirmen des Tauchgangs (0 bis 1). */
     private static final double CHOICE_MUSIC_DAMPING_SHARE = .45;
 
+    /** Bildschirm, den das Fenster zeigt; die Namen sind Vertrag von {@link #screenName()}. */
     enum Screen {
+        /** Titel. */
         TITLE,
+        /** Vorbereitung eines Tauchgangs. */
         LOADOUT,
+        /** Aussehen der Figur. */
         WARDROBE,
+        /** Freischalten mit Sammlung, Erfolgen und Synergien. */
         ARCHIVE,
+        /** Talente mit Rängen, Skill-Bäumen und Waffenmeisterschaft. */
         CAREER,
+        /** Optionen. */
         SETTINGS,
+        /** Steuerung. */
         HELP,
+        /** Spiel ohne Bildschirm darüber. */
         PLAY,
+        /** Pause. */
         PAUSE,
+        /** Beute, Werkstatt oder Händler. */
         REWARD,
+        /** Level-Up mit Kartenwahl. */
         LEVEL_UP,
+        /** Schrein. */
         SHRINE,
+        /** Wahl des nächsten Raums. */
         ROUTE,
+        /** Ausrüstung. */
         INVENTORY,
+        /** Bootskarte. */
         MAP,
+        /** Ergebnis des Tauchgangs, nach dem ersten Sieg mit Siegesszene davor. */
         OUTCOME
     }
 
@@ -91,9 +114,13 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final RunSession session;
     private final FrameLoop frameLoop;
     private AnimationTimer loop;
+
+    /** Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden. */
     private boolean inGameModal;
 
     /**
+     * Baut Fenster, Szene und Mitarbeiter und verdrahtet die Eingabe; zeigt noch nichts.
+     *
      * @param stage Fenster
      * @param service Anwendungsdienst
      * @param arguments benannte Startparameter, etwa für automatische Bildschirmfotos
@@ -152,7 +179,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
         new StartupAutomation(this, options, controls).perform();
     }
 
-    /** Zeichnet das Bordsystem des aktuellen Bildschirms über das fertige Weltbild. */
+    /**
+     * Zeichnet das Bordsystem des aktuellen Bildschirms und die Meldungen über das fertige
+     * Weltbild. Wechselt ein Bildschirm dabei, zeichnet der alte sein Bild zu Ende.
+     *
+     * @param dt Bildzeit in Sekunden
+     */
     void drawScreen(double dt) {
         gui.begin(renderer.ui(), dt);
         switch (screen) {
@@ -178,7 +210,11 @@ public final class GameWindow implements AutoCloseable, Navigator {
         gui.end();
     }
 
-    /** Wie stark die Musik unter einem Bordsystem-Bildschirm gedämpft klingt. */
+    /**
+     * Wie stark die Musik unter einem Bordsystem-Bildschirm gedämpft klingt.
+     *
+     * @return Dämpfung von 0 (keine) bis 1
+     */
     double overlay() {
         return switch (screen) {
             case PAUSE, INVENTORY, MAP -> PAUSE_MUSIC_DAMPING_SHARE;
@@ -188,6 +224,13 @@ public final class GameWindow implements AutoCloseable, Navigator {
         };
     }
 
+    /**
+     * Ob der aktuelle Bildschirm über der angehaltenen Welt eines Tauchgangs liegt; das Spiel
+     * selbst zählt nicht dazu.
+     *
+     * @return {@code true} für die Bildschirme des Tauchgangs und für Optionen oder Steuerung aus
+     *     der Pause
+     */
     boolean inGameScreen() {
         return switch (screen) {
             case PAUSE, REWARD, LEVEL_UP, SHRINE, ROUTE, INVENTORY, MAP, OUTCOME -> true;
@@ -230,6 +273,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
         keys.route(new KeyBindings(event, input));
     }
 
+    /**
+     * Wechselt sofort den Bildschirm: löscht Meldungen beim Wechsel zwischen Tauchgang und Menüs,
+     * vergisst Tasten und Fokus und stellt den Mauszeiger um.
+     *
+     * @param next neuer Bildschirm
+     */
     void setScreen(Screen next) {
         boolean wasInRun = screen == Screen.PLAY || inGameScreen();
         screen = next;
@@ -321,7 +370,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
-     * Öffnet die Laufbahn auf einem bestimmten Reiter, etwa für die Oberflächenprüfung.
+     * Öffnet die Talente auf einem bestimmten Reiter, etwa für die Oberflächenprüfung.
      *
      * @param tab Reiter: Bäume in Aufzählungsreihenfolge, danach die Waffenmeisterschaft
      */
@@ -330,13 +379,13 @@ public final class GameWindow implements AutoCloseable, Navigator {
         setScreen(Screen.CAREER);
     }
 
-    /** Öffnet die Auswahl eines offenen Levelaufstiegs, etwa für die Oberflächenprüfung. */
+    /** Öffnet die Auswahl eines offenen Level-Ups, etwa für die Oberflächenprüfung. */
     public void levelUp() {
         setScreen(Screen.LEVEL_UP);
     }
 
     /**
-     * Wählt eine Karte des offenen Levelaufstiegs wie per Zifferntaste.
+     * Wählt eine Karte des offenen Level-Ups wie per Zifferntaste.
      *
      * @param index Kartenindex ab 0
      */
@@ -360,13 +409,18 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
+     * Ob die Siegesszene läuft. Leitet weiter an {@link RunSession#endingPlaying()}.
+     *
      * @return {@code true}, solange die Siegesszene läuft
      */
     public boolean endingPlaying() {
         return session.endingPlaying();
     }
 
-    /** Überspringt die Siegesszene wie die Leertaste. */
+    /**
+     * Überspringt die Siegesszene wie die Leertaste. Leitet weiter an {@link
+     * RunSession#skipEnding()}.
+     */
     public void skipEnding() {
         session.skipEnding();
     }
@@ -377,13 +431,17 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
+     * Ob der Auftakt läuft. Leitet weiter an {@link RunSession#introPlaying()}.
+     *
      * @return {@code true}, solange der Auftakt vor dem ersten Tauchgang läuft
      */
     public boolean introPlaying() {
         return session.introPlaying();
     }
 
-    /** Beendet den Auftakt und zeigt die Raumkarte. */
+    /**
+     * Beendet den Auftakt und zeigt die Raumkarte. Leitet weiter an {@link RunSession#skipIntro()}.
+     */
     public void skipIntro() {
         session.skipIntro();
     }
@@ -425,42 +483,94 @@ public final class GameWindow implements AutoCloseable, Navigator {
         return session.run();
     }
 
+    /**
+     * Liefert den Zeichner der Welt für die Mitarbeiter des Fensters.
+     *
+     * @return Zeichner des Fensters
+     */
     WorldRenderer renderer() {
         return renderer;
     }
 
+    /**
+     * Liefert die Eingabe des Spiels für die Mitarbeiter des Fensters.
+     *
+     * @return Eingabe des Fensters
+     */
     InputController input() {
         return input;
     }
 
+    /**
+     * Liefert die Bedienoberfläche für die Mitarbeiter des Fensters.
+     *
+     * @return Bedienoberfläche des Fensters
+     */
     Gui gui() {
         return gui;
     }
 
+    /**
+     * Spielt einen Klang über den Ton des Fensters.
+     *
+     * @param name Klangname, etwa {@code "upgrade"}
+     */
     void playSound(String name) {
         audio.play(name);
     }
 
+    /**
+     * Liefert die Ausgabe auf die Zeichenfläche für die Bildschleife.
+     *
+     * @return Ausgabe des Fensters
+     */
     PixelView view() {
         return view;
     }
 
+    /**
+     * Liefert den aktuellen Bildschirm; er kann sich mitten in einem Bild ändern.
+     *
+     * @return aktueller Bildschirm
+     */
     Screen screen() {
         return screen;
     }
 
+    /**
+     * Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden.
+     *
+     * @return {@code true}, wenn Escape in die Pause zurückführt
+     */
     boolean inGameModal() {
         return inGameModal;
     }
 
+    /**
+     * Liefert die Bildschirme des Tauchgangs für die Tastenwahl.
+     *
+     * @return Bildschirme des Tauchgangs
+     */
     RunScreens runScreens() {
         return runScreens;
     }
 
+    /**
+     * Gibt ein Ereignis des Tauchgangs an den Ton weiter.
+     *
+     * @param event Ereignis aus dem letzten Bild
+     */
     void audioEvent(GameEvent event) {
         audio.event(event);
     }
 
+    /**
+     * Stellt die Musikregie auf den Stand des Bildes ein.
+     *
+     * @param run laufender Tauchgang oder {@code null}
+     * @param title Titel und Menüs ausserhalb eines Tauchgangs
+     * @param overlay Dämpfung durch einen Bildschirm über dem Spiel, 0 bis 1
+     */
     void audioContext(GameRun run, boolean title, double overlay) {
         audio.context(run, title, overlay);
     }
@@ -471,7 +581,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
-     * Speichert den aktuellen Fensterinhalt als PNG.
+     * Speichert den aktuellen Fensterinhalt als PNG und meldet ihn im Startprotokoll.
      *
      * @param file Ziel
      * @throws IOException bei Schreibfehlern
@@ -488,6 +598,8 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
+     * Name des angezeigten Bildschirms für die Oberflächenprüfung.
+     *
      * @return aktuell angezeigter Bildschirm, für Komponententests
      */
     public String screenName() {
@@ -495,6 +607,8 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
+     * Laufender Tauchgang für die Oberflächenprüfung. Leitet weiter an {@link RunSession#run()}.
+     *
      * @return laufender Tauchgang, für Komponententests
      */
     public GameRun currentRun() {
@@ -502,6 +616,9 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
+     * Ob die Interaktionstaste gerade etwas auslösen würde. Ohne Aufrufer; bleibt wegen des
+     * öffentlichen Vertrags. Leitet weiter an {@link RunSession#interactionAvailable()}.
+     *
      * @return {@code true}, wenn die Interaktionstaste gerade etwas auslösen würde
      */
     public boolean interactionAvailable() {
