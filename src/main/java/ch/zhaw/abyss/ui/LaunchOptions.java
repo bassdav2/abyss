@@ -9,6 +9,15 @@ import java.util.Map;
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
  */
 final class LaunchOptions {
+    /** Startwert des Zufalls für {@code --start} ohne {@code --seed}. */
+    private static final String DEFAULT_SEED = "73419";
+
+    /** Reiter beim Freischalten für {@code --qa-screen=archive} ohne {@code --tab}. */
+    private static final String DEFAULT_ARCHIVE_TAB = "0";
+
+    /** Wartezeit vor dem Bildschirmfoto in Sekunden für {@code --capture} ohne {@code --after}. */
+    private static final String DEFAULT_CAPTURE_DELAY_SECONDS = "2";
+
     private final Map<String, String> arguments;
 
     LaunchOptions(Map<String, String> arguments) {
@@ -24,7 +33,7 @@ final class LaunchOptions {
     }
 
     long seed() {
-        return Long.parseLong(arguments.getOrDefault("seed", "73419"));
+        return Long.parseLong(arguments.getOrDefault("seed", DEFAULT_SEED));
     }
 
     boolean resumeRequested() {
@@ -40,7 +49,7 @@ final class LaunchOptions {
     }
 
     int archiveTab() {
-        return Integer.parseInt(arguments.getOrDefault("tab", "0"));
+        return Integer.parseInt(arguments.getOrDefault("tab", DEFAULT_ARCHIVE_TAB));
     }
 
     boolean captureRequested() {
@@ -48,7 +57,7 @@ final class LaunchOptions {
     }
 
     double captureDelaySeconds() {
-        return Double.parseDouble(arguments.getOrDefault("after", "2"));
+        return Double.parseDouble(arguments.getOrDefault("after", DEFAULT_CAPTURE_DELAY_SECONDS));
     }
 
     Path captureFile() {
