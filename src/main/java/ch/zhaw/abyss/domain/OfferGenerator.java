@@ -5,10 +5,14 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Erzeugt und bepreist die Angebote, die ein gesicherter Raum auslegt.
+ * Erzeugt und bepreist die Angebote, die ein gesicherter Raum auslegt: Beute, Schwarzmarkt,
+ * Werkstatt und Schreinhandel, dazu Evolution und Grenzbrecher als Sonderkarten.
+ *
+ * <p>Nicht zuständig für Auslage und Abrechnung ({@link Rewards}). Hält keinen eigenen Zustand;
+ * Figur, Raum und Zufallsstrom werden bei jedem Aufruf aus {@link GameRun} gelesen.
  *
  * <p>Muster: Simple Factory (Fabrik der Angebote, aus {@link Rewards} gelöst), Mitspieler {@link
- * UpgradeRoller}.
+ * UpgradeRoller}, {@link Offer}.
  */
 final class OfferGenerator {
     /** Spannweite eines Prozentwurfs: {@code nextInt} liefert 0 bis {@value} - 1. */
@@ -59,15 +63,23 @@ final class OfferGenerator {
     private final GameRun run;
     private final UpgradeRoller roller;
 
+    /**
+     * @param run laufender Tauchgang, beim Bau noch ohne Figur und Raum
+     * @param roller gewichtete Ziehung der Upgrades
+     */
     OfferGenerator(GameRun run, UpgradeRoller roller) {
         this.run = run;
         this.roller = roller;
     }
 
     /**
+     * Prüft das Rezept einer Evolution gegen die Kataloggrenze der Grundlage, nicht gegen die vom
+     * Grenzbrecher angehobene Grenze der Figur.
+     *
      * @param p Figur
-     * @param evolution Entfesselung
-     * @return {@code true}, wenn Grundmodul ausgereizt und Partner installiert sind
+     * @param evolution Evolution
+     * @return {@code true}, wenn die Evolution fehlt, die Grundlage ausgereizt und der Partner
+     *     installiert ist
      */
     static boolean evolvable(Player p, Item evolution) {
         return evolution.evolution()
@@ -77,7 +89,10 @@ final class OfferGenerator {
     }
 
     /**
-     * @return eine jetzt mögliche Entfesselung oder {@code null}
+     * Wählt eine jetzt mögliche Evolution; zieht genau einen Zufallswert, wenn mindestens eine
+     * möglich ist, sonst keinen.
+     *
+     * @return eine jetzt mögliche Evolution oder {@code null}
      */
     Item evolution() {
         var p = run.player;
@@ -87,7 +102,10 @@ final class OfferGenerator {
     }
 
     /**
-     * @return {@code true}, wenn ein Grenzbrecher angeboten werden soll: mehrere Module stehen an
+     * Entscheidet über einen Grenzbrecher; zieht nur dann einen Zufallswert, wenn er nicht
+     * ausgereizt ist und genug Upgrades an ihrer Grenze stehen.
+     *
+     * @return {@code true}, wenn ein Grenzbrecher angeboten werden soll: mehrere Upgrades stehen an
      *     ihrer Grenze
      */
     boolean limitBreakDue() {
@@ -103,6 +121,13 @@ final class OfferGenerator {
                 && run.rng.nextInt(PERCENT) < LIMIT_BREAK_CHANCE_PERCENT;
     }
 
+    /**
+     * Würfelt die kostenlose Beute eines Kampfraums. Zugfolge: Evolution (nur ab selten), Upgrades,
+     * dann nur bei Standardbeute der Wurf für die Waffenkarte und die Wahl der Waffe.
+     *
+     * @param minimum Mindestseltenheit der Beute
+     * @return unveränderliche Liste der Karten
+     */
     List<Offer> rewardOffers(Rarity minimum) {
         var player = run.player;
         int count = BASE_REWARD_CHOICES_COUNT + player.stacks(Item.COMPASS);
@@ -127,6 +152,13 @@ final class OfferGenerator {
         return List.copyOf(result);
     }
 
+    /**
+     * Würfelt das Sortiment des Schwarzmarkts; Upgrades werden mit Sektion und Druckstufe teurer,
+     * Medkit und Heilung haben feste Preise.
+     *
+     * @param room Schwarzmarkt
+     * @return unveränderliche Liste der Angebote mit Schrottpreisen
+     */
     List<Offer> merchantOffers(RoomPlan room) {
         var result = new ArrayList<Offer>();
         double scale =
@@ -140,10 +172,19 @@ final class OfferGenerator {
         return List.copyOf(result);
     }
 
+    /**
+     * @return Preisfaktor der Werkstatt für die Figur; 1 bedeutet unverändert
+     */
     private double discount() {
         return run.player.diver == DiverClass.MECHANIC ? MECHANIC_PRICE_FACTOR : 1;
     }
 
+    /**
+     * Würfelt das Sortiment der Werkstatt: Upgrades und Medkit zum Pauschalpreis, dazu die nächste
+     * Waffenstufe.
+     *
+     * @return unveränderliche Liste der Angebote mit Schrottpreisen
+     */
     List<Offer> workshopOffers() {
         var result = new ArrayList<Offer>();
         for (var item : roller.rollItems(WORKSHOP_UPGRADE_COUNT, Rarity.COMMON))
@@ -155,6 +196,9 @@ final class OfferGenerator {
         return List.copyOf(result);
     }
 
+    /**
+     * @return Angebot der nächsten Waffenstufe, leer bei ausgereizter Waffe
+     */
     java.util.Optional<Offer> upgradeOffer() {
         int level = run.player.weaponLevel;
         if (level >= Weapon.MAX_LEVEL) return java.util.Optional.empty();
@@ -164,6 +208,12 @@ final class OfferGenerator {
                         (int) Math.round(Weapon.upgradePrice(level) * discount())));
     }
 
+    /**
+     * Mischt die Schreinhandel ohne bereits getragene Flüche mit dem Zufallsstrom und nimmt die
+     * ersten.
+     *
+     * @return unveränderliche Liste von höchstens {@value #SHRINE_DEAL_COUNT} Handeln
+     */
     List<ShrineDeal> shrineDeals() {
         var player = run.player;
         var pool = new ArrayList<ShrineDeal>();
