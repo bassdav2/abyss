@@ -8,7 +8,7 @@ import java.util.Random;
  * Setzt die Hindernisse und Vorräte eines Raums aus dem Hauptstrom: dauerhafte Rohrgefahren in
  * Kampfräumen ab dem Maschinendeck und die Vorratskisten.
  *
- * <p>Nicht zuständig für die Lecks und Notkisten des Raumzustands ({@link RoomGenerator}).
+ * <p>Nicht zuständig für die Lecks und Notkisten des Raumzustands ({@link ConditionRules}).
  *
  * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomDraft}.
  * Zustandslos.
@@ -62,7 +62,13 @@ final class ObstaclePlacer {
     /** Anzahl der Kisteninhalte, aus denen gezogen wird. */
     private static final int CRATE_CONTENT_COUNT = 4;
 
-    /** Setzt in Kampfräumen ab dem Maschinendeck dauerhafte Gefahren; zieht aus dem Hauptstrom. */
+    /**
+     * Setzt in Kampfräumen ab dem Maschinendeck dauerhafte Gefahren; je Gefahr ein Zug für die Lage
+     * und einer für die Art.
+     *
+     * @param draft Entwurf des Raums mit fertiger Geometrie; die Gefahren werden angehängt
+     * @param random Hauptstrom
+     */
     static void addPipeHazards(RoomDraft draft, Random random) {
         var context = draft.context();
         if (context.sector() > 0
@@ -89,6 +95,11 @@ final class ObstaclePlacer {
      * Verteilt Kisten: erst die Anzahl, dann je Kiste Lage, Steg-Züge nur bei vorhandenen Stegen
      * und der Inhalt; die erste Kiste eines Versorgungsraums ist ohne Inhaltszug eine
      * Reparaturkiste.
+     *
+     * @param kind Raumart
+     * @param layout begehbare Geometrie des Raums
+     * @param random Hauptstrom
+     * @return Vorratskisten in Reihenfolge
      */
     static List<RoomPlan.CrateSlot> crates(RoomPlan.Kind kind, RoomLayout layout, Random random) {
         var crates = new ArrayList<RoomPlan.CrateSlot>();
