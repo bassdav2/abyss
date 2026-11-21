@@ -19,6 +19,10 @@ record SmallSprite(String name, Drawing drawing) {
     /** Helle Stufe der Kryokugel, Reifblau. */
     private static final int CRYO_FROST = 0xFF8AC0F0;
 
+    /**
+     * Alle kleinen Grafiken in Suchreihenfolge; {@code scrap0} und {@code scrap1} sowie {@code
+     * drone0} und {@code drone1} sind je zwei Bilder derselben Zeichnung.
+     */
     private static final List<SmallSprite> ALL =
             List.of(
                     new SmallSprite("scrap0", p -> scrap(p, false)),
@@ -46,6 +50,12 @@ record SmallSprite(String name, Drawing drawing) {
         return fallback;
     }
 
+    /**
+     * Schrottstück als Zahnrad mit vier Zacken.
+     *
+     * @param p Leinwand
+     * @param turn {@code true}: Zacken auf den Achsen, {@code false}: Zacken schräg
+     */
     private static void scrap(Painter p, boolean turn) {
         p.ellipse(10, 6, 3, 3, Pal.RUST_4);
         if (turn) {
@@ -114,6 +124,12 @@ record SmallSprite(String name, Drawing drawing) {
         p.light(10, 6, Pal.TEAL_6);
     }
 
+    /**
+     * Drohne mit Rotorblatt über dem Rumpf.
+     *
+     * @param p Leinwand
+     * @param wide {@code true}: Rotor breit ausgestreckt, {@code false}: Rotor schmal
+     */
     private static void drone(Painter p, boolean wide) {
         p.rect(wide ? 4 : 7, 1, wide ? 12 : 6, 1, Pal.STEEL_6);
         p.rect(9, 2, 2, 2, Pal.STEEL_3);
