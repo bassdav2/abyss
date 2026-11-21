@@ -49,12 +49,30 @@ final class EmpressWings {
     /** Helligkeit der unteren Federn (0 bis 1). */
     private static final double LOWER_FEATHER_SHADE = .7;
 
+    /** Leinwand des Bildes. */
     private final Painter p;
+
+    /** Spalte der Körpermitte in Pixeln. */
     private final double cx;
+
+    /** Höhenversatz des Körpers in Pixeln (positiv nach unten). */
     private final double lift;
+
+    /** Heben der Federspitzen in Pixeln (negativ nach oben). */
     private final double raise;
+
+    /** Ob die Kaiserin angreift; die oberen Federn fächern sich dann auf. */
     private final boolean spread;
 
+    /**
+     * Hält die Werte eines Bildes für beide Flügel.
+     *
+     * @param p Leinwand des Bildes
+     * @param cx Spalte der Körpermitte in Pixeln
+     * @param lift Höhenversatz des Körpers in Pixeln (positiv nach unten)
+     * @param raise Heben der Federspitzen in Pixeln (negativ nach oben)
+     * @param spread ob die Kaiserin angreift
+     */
     EmpressWings(Painter p, double cx, double lift, double raise, boolean spread) {
         this.p = p;
         this.cx = cx;
@@ -63,6 +81,7 @@ final class EmpressWings {
         this.spread = spread;
     }
 
+    /** Malt erst den linken, dann den rechten Flügel, je oberes vor unterem Federpaar. */
     void paint() {
         for (int side = -1; side <= 1; side += SIDE_STEP) {
             upperFeathers(side);
@@ -70,6 +89,11 @@ final class EmpressWings {
         }
     }
 
+    /**
+     * Malt das obere Federpaar einer Seite mit leuchtenden Spitzen.
+     *
+     * @param side Seite, -1 links und 1 rechts
+     */
     private void upperFeathers(int side) {
         for (int k = 0; k < UPPER_FEATHER_COUNT; k++) {
             double sx = cx + side * 7, sy = 42 + lift;
@@ -89,6 +113,11 @@ final class EmpressWings {
         }
     }
 
+    /**
+     * Malt das untere Federpaar einer Seite.
+     *
+     * @param side Seite, -1 links und 1 rechts
+     */
     private void lowerFeathers(int side) {
         for (int k = 0; k < LOWER_FEATHER_COUNT; k++) {
             double sx = cx + side * 6, sy = 54 + lift;
