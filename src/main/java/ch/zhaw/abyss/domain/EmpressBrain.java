@@ -21,11 +21,14 @@ final class EmpressBrain extends BossBrain {
     /** Erschöpft sinkt sie nach jedem Muster tief herab: das Fenster zum Zuschlagen. */
     static final double LOW = GameRun.FLOOR - 120;
 
-    private static final int[][] CYCLES = {
-        {BOLTS, LANCES, DASH, RAINBOW, LANCES, SUN_DANCE},
-        {SUN_DANCE, BOLTS, RAIN, DASH, BROOD, RAINBOW, LANCES},
-        {STARBURST, DASH, SUN_DANCE, RAIN, BOLTS, DASH, RAINBOW, LANCES}
-    };
+    /** Rotation der Muster je Phase; sie ist in jedem Durchlauf dieselbe. */
+    private static final AttackRotation ROTATION =
+            AttackRotation.of(
+                    new int[][] {
+                        {BOLTS, LANCES, DASH, RAINBOW, LANCES, SUN_DANCE},
+                        {SUN_DANCE, BOLTS, RAIN, DASH, BROOD, RAINBOW, LANCES},
+                        {STARBURST, DASH, SUN_DANCE, RAIN, BOLTS, DASH, RAINBOW, LANCES}
+                    });
 
     /** Angriffsmuster der Prismenkaiserin, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
@@ -76,9 +79,8 @@ final class EmpressBrain extends BossBrain {
             e.veiled = true;
             return;
         }
-        var cycle = CYCLES[e.phase];
-        e.pattern = cycle[e.attacks % cycle.length];
-        e.aux = (e.attacks / cycle.length) % 2 == 0 ? 1 : -1;
+        e.pattern = ROTATION.patternAt(e.phase, e.attacks, run.cycle());
+        e.aux = (e.attacks / ROTATION.lengthAt(e.phase, run.cycle())) % 2 == 0 ? 1 : -1;
     }
 
     static double power(Enemy e, GameRun run) {
