@@ -9,7 +9,6 @@ import ch.zhaw.abyss.domain.RunSetup;
 import ch.zhaw.abyss.domain.Weapon;
 
 import java.util.EnumSet;
-import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -201,8 +200,8 @@ public record Profile(
     /**
      * @return veränderliche Kopie für Änderungen
      */
-    Builder edit() {
-        return new Builder(this);
+    ProfileBuilder edit() {
+        return new ProfileBuilder(this);
     }
 
     /**
@@ -211,59 +210,5 @@ public record Profile(
      */
     public Profile withSettings(Settings next) {
         return edit().settings(next).build();
-    }
-
-    /** Veränderlicher Baukasten für Profiländerungen innerhalb der Anwendungsschicht. */
-    static final class Builder {
-        int runs, wins, bestRoom, bestCycle, totalKills, cores, maxPressure;
-        final Set<String> unlocks;
-        final Set<Item> discovered;
-        final Set<Achievement> achievements;
-        Cosmetics cosmetics;
-        Loadout loadout;
-        Settings settings;
-        Career career;
-
-        private Builder(Profile p) {
-            career = p.career;
-            runs = p.runs;
-            wins = p.wins;
-            bestRoom = p.bestRoom;
-            bestCycle = p.bestCycle;
-            totalKills = p.totalKills;
-            cores = p.cores;
-            maxPressure = p.maxPressure;
-            unlocks = new HashSet<>(p.unlocks);
-            discovered = EnumSet.noneOf(Item.class);
-            discovered.addAll(p.discovered);
-            achievements = EnumSet.noneOf(Achievement.class);
-            achievements.addAll(p.achievements);
-            cosmetics = p.cosmetics;
-            loadout = p.loadout;
-            settings = p.settings;
-        }
-
-        Builder settings(Settings value) {
-            settings = value;
-            return this;
-        }
-
-        Profile build() {
-            return new Profile(
-                    runs,
-                    wins,
-                    Math.min(RoomGenerator.ROOM_COUNT, bestRoom),
-                    bestCycle,
-                    totalKills,
-                    Math.min(99_999, cores),
-                    Math.min(RunSetup.MAX_PRESSURE, maxPressure),
-                    unlocks,
-                    discovered,
-                    achievements,
-                    cosmetics,
-                    loadout,
-                    settings,
-                    career);
-        }
     }
 }
