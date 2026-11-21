@@ -36,10 +36,10 @@ final class WaveSequence {
         waveDelay = NOT_ANNOUNCED;
     }
 
-    void update(double dt) {
+    void update(double seconds) {
         if (run.phase() != GameRun.Phase.RUNNING || !run.player.alive()) return;
         if (run.room().condition() == RoomCondition.BREACH) {
-            run.hullBreach.update(dt);
+            run.hullBreach.update(seconds);
             return;
         }
         if (run.hordeRemaining() > 0 || run.enemies.stream().anyMatch(Enemy::alive)) return;
@@ -54,7 +54,7 @@ final class WaveSequence {
                                 wave + ANNOUNCED_WAVE_NUMBER_OFFSET,
                                 "Weitere Patrouille nähert sich"));
             } else {
-                waveDelay -= dt;
+                waveDelay -= seconds;
                 if (waveDelay <= 0) {
                     wave++;
                     spawnCurrentWave();
