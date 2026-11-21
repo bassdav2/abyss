@@ -59,11 +59,28 @@ final class RouteBanners {
 
     private RouteBanners() {}
 
+    /**
+     * Zeichnet die Banner für Bedrohung und Raumzustand über das Kamerabild.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param room Raumplan des nächsten Raums
+     * @param threat Bedrohung des Raums
+     * @param m Bildschirmfläche des Kamerabilds
+     */
     static void drawBanners(Gui g, Frame f, RoomPlan room, Threat threat, Monitor m) {
         drawThreatBanner(g, f, threat, m);
         drawConditionBanner(g, f, room, m);
     }
 
+    /**
+     * Zeichnet oben im Kamerabild das Bedrohungsbanner, falls der Raum eine Bedrohung hat.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param threat Bedrohung des Raums
+     * @param m Bildschirmfläche des Kamerabilds
+     */
     private static void drawThreatBanner(Gui g, Frame f, Threat threat, Monitor m) {
         int mx = m.left(), my = m.top(), mw = m.width();
         if (threat != Threat.NONE) {
@@ -87,6 +104,15 @@ final class RouteBanners {
         }
     }
 
+    /**
+     * Zeichnet unten im Kamerabild das Zustandsbanner mit blinkenden Ausrufezeichen, falls der Raum
+     * einen Zustand hat.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param room Raumplan des nächsten Raums
+     * @param m Bildschirmfläche des Kamerabilds
+     */
     private static void drawConditionBanner(Gui g, Frame f, RoomPlan room, Monitor m) {
         int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         if (room.condition() != RoomCondition.NONE) {

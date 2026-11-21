@@ -19,7 +19,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Karte mit Kamerabild, Bedrohung und Raumzustand; betritt den gewählten Raum.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State.
+ * Musters State; Mitspieler {@link RouteCard}.
  */
 final class RouteScreen {
     /** Linke Kante des ersten Raumpunkts der Routenleiste in Oberflächenpixeln: {@value}. */
@@ -111,11 +111,22 @@ final class RouteScreen {
     private final Navigator nav;
     private final RouteCard card;
 
+    /**
+     * Erzeugt die Routenwahl mit ihrer Routenkarte.
+     *
+     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     */
     RouteScreen(Navigator nav) {
         this.nav = nav;
         this.card = new RouteCard(nav, this::chooseRoute);
     }
 
+    /**
+     * Zeichnet Routenleiste, je nächstem Raum eine Karte und die Taste zum Bleiben. Der Tauchgang
+     * wird einmal am Anfang gelesen.
+     *
+     * @param g Oberfläche des Bildes
+     */
     void draw(Gui g) {
         var run = nav.run();
         var f = g.frame();
@@ -140,6 +151,14 @@ final class RouteScreen {
         g.right(W - MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "[1] / [2] ODER ENTER", Gui.DIM);
     }
 
+    /**
+     * Zeichnet die Routenleiste: Verbindungslinien, Raumpunkte, Bossmarken, den blinkenden
+     * Wahlrahmen am nächsten Raum und die Sektionskürzel.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     */
     private static void drawRouteBar(Gui g, Frame f, GameRun run) {
         // Routenleiste
         int count = RoomGenerator.ROOM_COUNT;
@@ -174,6 +193,14 @@ final class RouteScreen {
         }
     }
 
+    /**
+     * Zeichnet einen Raumpunkt oder, in einer Bosstiefe, die Bossmarke mit Dorn.
+     *
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param x linke Kante des Raumpunkts in Oberflächenpixeln
+     * @param boss ob der Raum in einer Bosstiefe liegt
+     * @param color Farbe der Marke (ARGB)
+     */
     private static void drawRoomMark(Frame f, int x, boolean boss, int color) {
         if (boss) {
             f.fill(x - 1, BOSS_MARK_Y_UI_PX, BOSS_MARK_UI_PX, BOSS_MARK_UI_PX, color);
@@ -186,12 +213,13 @@ final class RouteScreen {
         } else f.fill(x + 1, DOT_Y_UI_PX, DOT_UI_PX, DOT_UI_PX, color);
     }
 
+    /** Räume je Sektion, für die Kürzel der Routenleiste: {@value}. */
     private static final int SECTOR = RoomGenerator.SECTOR_ROOMS;
 
     /**
      * Betritt einen Raum per Index.
      *
-     * @param index Index
+     * @param index Index des nächsten Raums in der Routenwahl
      */
     void chooseRoute(int index) {
         if (nav.service().chooseNextRoom(index)) nav.play();

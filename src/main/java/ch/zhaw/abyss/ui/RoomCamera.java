@@ -107,6 +107,15 @@ final class RoomCamera {
 
     private RoomCamera() {}
 
+    /**
+     * Zeichnet den Bildausschnitt des Raumbilds verdoppelt, mit dunklen Zeilen und Flimmern.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param art Raumbild des nächsten Raums
+     * @param index Index der Karte, zugleich Versatz von Flimmern und Rauschen
+     * @param m Bildschirmfläche des Kamerabilds
+     */
     static void drawCameraPicture(Gui g, Frame f, RoomArt art, int index, Monitor m) {
         int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         int sw = mw / 2, sh = mh / 2;
@@ -131,6 +140,15 @@ final class RoomCamera {
             }
     }
 
+    /**
+     * Zeichnet Rauschen, Kamerakennung und blinkendes Aufnahmelicht über das Kamerabild.
+     *
+     * @param g Oberfläche des Bildes
+     * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen
+     * @param room Raumplan des nächsten Raums
+     * @param index Index der Karte, zugleich Versatz von Flimmern und Rauschen
+     * @param m Bildschirmfläche des Kamerabilds
+     */
     static void drawCameraOverlay(Gui g, Frame f, RoomPlan room, int index, Monitor m) {
         int mx = m.left(), my = m.top(), mw = m.width(), mh = m.height();
         int noise = (int) (g.time() * NOISE_FRAMES_PER_SECOND) + index * NOISE_CARD_SALT;

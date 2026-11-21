@@ -97,6 +97,18 @@ final class RouteCard {
         this.choose = choose;
     }
 
+    /**
+     * Zeichnet die Karte eines nächsten Raums; ein Klick löst die Wahl sofort aus, die Karte
+     * zeichnet danach zu Ende.
+     *
+     * @param g Oberfläche des Bildes
+     * @param room Raumplan des nächsten Raums
+     * @param index Index der Wahl
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y Oberkante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     */
     void routeCard(Gui g, RoomPlan room, int index, int x, int y, int w, int h) {
         var run = nav.run();
         var f = g.frame();
@@ -131,6 +143,15 @@ final class RouteCard {
                 Pal.mix(accent, Pal.WHITE, LABEL_WHITE_SHARE));
     }
 
+    /**
+     * Zeichnet Raumartsymbol, Kennzeile und Raumnamen.
+     *
+     * @param g Oberfläche des Bildes
+     * @param room Raumplan des nächsten Raums
+     * @param index Index der Wahl
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param ty Oberkante der Kennzeile in Oberflächenpixeln
+     */
     private static void drawRoomTitle(Gui g, RoomPlan room, int index, int x, int ty) {
         g.icon(
                 IconArt.misc(iconName(room.kind())),
@@ -150,6 +171,17 @@ final class RouteCard {
                 TITLE_SCALE);
     }
 
+    /**
+     * Zeichnet Bedrohung, Vorbereitung, Raumzustand oder Beschreibung untereinander.
+     *
+     * @param g Oberfläche des Bildes
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     * @param room Raumplan des nächsten Raums
+     * @param threat Bedrohung des Raums
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param dy Oberkante des ersten Texts in Oberflächenpixeln
+     * @param w Breite der Karte in Oberflächenpixeln
+     */
     private static void drawRoomDetails(
             Gui g, GameRun run, RoomPlan room, Threat threat, int x, int dy, int w) {
         if (threat != Threat.NONE) dy = drawThreatDetails(g, run, threat, x, dy, w);
@@ -171,6 +203,17 @@ final class RouteCard {
                     DESCRIPTION_MAX_LINES);
     }
 
+    /**
+     * Zeichnet die Beschreibung der Bedrohung und ob der Build darauf vorbereitet ist.
+     *
+     * @param g Oberfläche des Bildes
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     * @param threat Bedrohung des Raums, nicht {@code Threat.NONE}
+     * @param x linke Kante der Karte in Oberflächenpixeln
+     * @param dy Oberkante des ersten Texts in Oberflächenpixeln
+     * @param w Breite der Karte in Oberflächenpixeln
+     * @return Oberkante unter beiden Texten in Oberflächenpixeln
+     */
     private static int drawThreatDetails(Gui g, GameRun run, Threat threat, int x, int dy, int w) {
         dy +=
                 g.wrap(
@@ -197,6 +240,12 @@ final class RouteCard {
         return dy;
     }
 
+    /**
+     * Beschreibt die Gegner eines Raums: Wellen, Gegnerzahl, Schwarm und Elite.
+     *
+     * @param room Raumplan
+     * @return Gegnerzeile der Karte
+     */
     private static String threat(RoomPlan room) {
         if (!room.hostile()) return "KEINE GEGNER";
         int count = room.waves().stream().mapToInt(List::size).sum();
@@ -212,6 +261,12 @@ final class RouteCard {
                 + (elite ? " · ELITE" : "");
     }
 
+    /**
+     * Ordnet einer Raumart ihr Symbol zu.
+     *
+     * @param kind Raumart
+     * @return Name des Symbols in {@code IconArt.misc}
+     */
     private static String iconName(RoomPlan.Kind kind) {
         return switch (kind) {
             case COMBAT -> "combat";
