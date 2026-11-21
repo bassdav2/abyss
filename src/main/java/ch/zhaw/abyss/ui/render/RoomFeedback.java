@@ -82,6 +82,11 @@ final class RoomFeedback {
         reactions.put(GameEvent.Type.ESCALATION, this::escalation);
     }
 
+    /**
+     * Reagiert auf das Auftauchen eines Gegners: Text {@code "hatch"} für ein schlüpfendes Ei,
+     * {@code "vent"} für einen Schwarm aus der Lüftung, sonst Blasen; die Schmugglerdrohne
+     * (Ordnungszahl im Betrag) meldet sich zusätzlich.
+     */
     private void spawn(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -129,11 +134,16 @@ final class RoomFeedback {
         }
     }
 
+    /** Zeigt die Raumkarte beim Durchgang; ein negativer Betrag bleibt ohne Karte. */
     private void door(EventContext context) {
         GameEvent e = context.event();
         if (e.amount() >= 0) hud.roomCard(context.run().room());
     }
 
+    /**
+     * Meldet eine Bedrohung, wenn der Betrag positiv ist; der Text ist der Name der {@link
+     * ch.zhaw.abyss.domain.Threat} und muss gültig sein.
+     */
     private void threat(EventContext context) {
         GameEvent e = context.event();
         if (e.amount() > 0) {
