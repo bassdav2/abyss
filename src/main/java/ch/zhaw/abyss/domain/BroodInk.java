@@ -9,6 +9,15 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link BroodBrain}.
  */
 final class BroodInk implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .8;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .25;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .8;
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         run.ink = BroodBrain.INK_TIME;
@@ -16,12 +25,12 @@ final class BroodInk implements BossAttack {
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .8;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .25;
+        return STRIKE_SECONDS;
     }
 
     @Override
@@ -31,6 +40,6 @@ final class BroodInk implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .8;
+        return RECOVER_SECONDS;
     }
 }
