@@ -20,7 +20,16 @@ import java.util.Random;
  * <p>Muster: Simple Factory ({@link #create}) und Kontext der Strategie {@link FixturePainter}.
  */
 final class FixturePainters {
-    private final Random random = new Random(7);
+    /** Saat der Zufallsquelle der Anlagenpartikel; Wert nie ändern, er bestimmt das Bild. */
+    private static final int PARTICLE_SEED = 7;
+
+    /** Rand ausserhalb des Bildes, in dem Anlagenteile noch gezeichnet werden, in Pixeln. */
+    private static final int DRAW_MARGIN_PX = 20;
+
+    /** Rand ausserhalb des Bildes, in dem Anlagenlichter noch eingetragen werden, in Pixeln. */
+    private static final int LIGHT_MARGIN_PX = 60;
+
+    private final Random random = new Random(PARTICLE_SEED);
     private final Map<Fixture.Kind, FixturePainter> painters = new EnumMap<>(Fixture.Kind.class);
 
     FixturePainters(Frame frame, Frame emissive) {
@@ -44,7 +53,7 @@ final class FixturePainters {
         var pass = new FixturePainter.Pass(floor, time, camY);
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX, half = toPixels(m.width() / 2);
-            if (x + half < -20 || x - half > WorldRenderer.W + 20) continue;
+            if (x + half < -DRAW_MARGIN_PX || x - half > WorldRenderer.W + DRAW_MARGIN_PX) continue;
             painters.get(m.kind()).drawBack(m, x, half, pass);
         }
     }
@@ -55,7 +64,7 @@ final class FixturePainters {
         var pass = new FixturePainter.Pass(floor, time, camY);
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX, half = toPixels(m.width() / 2);
-            if (x + half < -20 || x - half > WorldRenderer.W + 20) continue;
+            if (x + half < -DRAW_MARGIN_PX || x - half > WorldRenderer.W + DRAW_MARGIN_PX) continue;
             painters.get(m.kind()).drawFront(m, x, half, pass);
         }
     }
@@ -64,7 +73,7 @@ final class FixturePainters {
     void light(GameRun run, LightMap lights, int camX) {
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX;
-            if (x < -60 || x > WorldRenderer.W + 60) continue;
+            if (x < -LIGHT_MARGIN_PX || x > WorldRenderer.W + LIGHT_MARGIN_PX) continue;
             painters.get(m.kind()).addLights(m, x, lights);
         }
     }
