@@ -1,12 +1,15 @@
 package ch.zhaw.abyss.application;
 
 import ch.zhaw.abyss.application.GameService.CareerReport;
+import ch.zhaw.abyss.domain.DiverClass;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Weapon;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Merkt, was von einem Tauchgang schon verbucht ist, und rechnet den Zuwachs ins Profil.
@@ -69,7 +72,34 @@ final class ProgressLedger {
                         - ProgressRules.killCredit(run.kills() - newKills);
         if (finished) gained += 50 + reached * 25L + (reached / 6) * 150L + (win ? 600 : 0);
         gained = Math.round(gained * multiplier);
+        var weaponGains = takeWeaponGains(run);
+        var diver = run.player().diver();
+        var updated = career.gain(gained, diver, weaponGains);
+        int rankUps = reportCareer(diver, career, updated, gained, weaponGains);
+        edit.career = updated;
+        newCores += 3 * Math.max(0, rankUps);
+        edit.totalKills += newKills;
+        edit.cores += newCores;
+        edit.bestRoom = Math.max(edit.bestRoom, reached);
+        edit.bestCycle = Math.max(edit.bestCycle, run.cycle());
+        edit.discovered.addAll(run.player().items().keySet());
+        if (win) {
+            edit.wins++;
+            if (run.pressure() >= edit.maxPressure) edit.maxPressure = run.pressure() + 1;
+        }
+        // Logbuch: erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
+        return awardAchievements(run, edit.build());
+    }
+
+    /**
+     * Schreibt die Meisterschafts-Gutschrift je Waffe seit der letzten Verbuchung fort.
+     *
+     * @param run laufender oder beendeter Tauchgang
+     * @return neue Meisterschaftserfahrung je Waffe vor Boni, nur Waffen mit Zuwachs
+     */
+    private EnumMap<Weapon, Integer> takeWeaponGains(GameRun run) {
         var weaponGains = new java.util.EnumMap<Weapon, Integer>(Weapon.class);
+        // Bitgenau (V5): läuft über Map.copyOf in zufälliger Folge; schreibt je Waffe unabhängig.
         run.weaponKills()
                 .forEach(
                         (weapon, kills) -> {
@@ -82,10 +112,28 @@ final class ProgressLedger {
                             if (fresh > 0) weaponGains.put(weapon, fresh);
                             accountedWeaponKills.put(weapon, kills);
                         });
-        var diver = run.player().diver();
-        var updated = career.gain(gained, diver, weaponGains);
+        return weaponGains;
+    }
+
+    /**
+     * Ergänzt den Bericht für die Auswertung um eine Verbuchung.
+     *
+     * @param diver gespielte Klasse
+     * @param career Laufbahn vor der Verbuchung
+     * @param updated Laufbahn nach der Verbuchung
+     * @param gained verbuchte Laufbahnerfahrung
+     * @param weaponGains neue Meisterschaftserfahrung je Waffe
+     * @return gewonnene Laufbahnränge
+     */
+    private int reportCareer(
+            DiverClass diver,
+            Career career,
+            Career updated,
+            long gained,
+            Map<Weapon, Integer> weaponGains) {
         int rankUps = updated.rank() - career.rank();
         var masteryUps = new ArrayList<Weapon>();
+        // Bitgenau (V5): Folge der EnumMap bestimmt die Anzeigefolge der Meisterschaften.
         for (var weapon : weaponGains.keySet())
             if (updated.mastery(weapon) > career.mastery(weapon)) masteryUps.add(weapon);
         lastCareer =
@@ -96,22 +144,22 @@ final class ProgressLedger {
                         updated.rank(diver),
                         updated.rank(diver) - career.rank(diver),
                         masteryUps);
-        edit.career = updated;
-        newCores += 3 * Math.max(0, rankUps);
-        edit.totalKills += newKills;
-        edit.cores += newCores;
-        edit.bestRoom = Math.max(edit.bestRoom, reached);
-        edit.bestCycle = Math.max(edit.bestCycle, run.cycle());
-        edit.discovered.addAll(run.player().items().keySet());
-        if (win) {
-            edit.wins++;
-            if (run.pressure() >= edit.maxPressure) edit.maxPressure = run.pressure() + 1;
-        }
-        profile = edit.build();
-        // Logbuch: erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
+        return rankUps;
+    }
+
+    /**
+     * Prüft die Erfolge in Deklarationsfolge gegen das schon verbuchte Profil und schreibt neue
+     * Erfolge samt Kernen ein.
+     *
+     * @param run laufender oder beendeter Tauchgang
+     * @param profile Profil nach der Verbuchung des Fortschritts
+     * @return Profil mit den neuen Erfolgen
+     */
+    private Profile awardAchievements(GameRun run, Profile profile) {
         var earned = EnumSet.noneOf(Achievement.class);
         earned.addAll(profile.achievements());
-        edit = profile.edit();
+        var edit = profile.edit();
+        // Bitgenau (V4): eine Schleife; earned wächst darin, ALL_CLASSES liest es.
         for (var achievement : Achievement.values())
             if (!earned.contains(achievement) && achievement.met(run, profile, earned)) {
                 earned.add(achievement);
