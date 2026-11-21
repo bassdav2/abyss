@@ -54,7 +54,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
 
     private final Stage stage;
     private final GameService service;
-    private final Map<String, String> arguments;
+    private final LaunchOptions options;
     private final PixelFont font = PixelFont.load();
     private final SpriteBank bank = new SpriteBank();
     private final WorldRenderer renderer = new WorldRenderer(font, bank);
@@ -83,7 +83,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public GameWindow(Stage stage, GameService service, Map<String, String> arguments) {
         this.stage = stage;
         this.service = service;
-        this.arguments = arguments;
+        this.options = new LaunchOptions(arguments);
         this.session = new RunSession(this, clock);
         this.frameLoop = new FrameLoop(this, clock, session);
         this.menus = new MenuScreens(this);
@@ -103,7 +103,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         controls = new WindowControls(stage, scene, canvas);
         controls.onFocusLost(
                 () -> {
-                    if (screen == Screen.PLAY && !arguments.containsKey("capture")) pause();
+                    if (screen == Screen.PLAY && !options.keepsRunningUnfocused()) pause();
                 });
         renderer.look(service.profile().cosmetics());
         installInput();
@@ -557,16 +557,13 @@ public final class GameWindow implements AutoCloseable, Navigator {
     // ---------------------------------------------------------------------------------------------
 
     private void automation() {
-        if (arguments.containsKey("start"))
-            startRun(
-                    service.profile().loadout(),
-                    Long.parseLong(arguments.getOrDefault("seed", "73419")));
-        if (arguments.containsKey("resume")) resume();
-        if (arguments.containsKey("qa-screen")) {
-            switch (arguments.get("qa-screen")) {
+        if (options.startRequested()) startRun(service.profile().loadout(), options.seed());
+        if (options.resumeRequested()) resume();
+        if (options.qaScreenRequested()) {
+            switch (options.qaScreen()) {
                 case "loadout" -> loadout();
                 case "wardrobe" -> wardrobe();
-                case "archive" -> archive(Integer.parseInt(arguments.getOrDefault("tab", "0")));
+                case "archive" -> archive(options.archiveTab());
                 case "settings" -> settings(false);
                 case "help" -> help(false);
                 case "inventory" -> {
@@ -589,16 +586,16 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 default -> {}
             }
         }
-        if (arguments.containsKey("capture")) {
+        if (options.captureRequested()) {
             controls.afterSeconds(
-                    Double.parseDouble(arguments.getOrDefault("after", "2")),
+                    options.captureDelaySeconds(),
                     () -> {
                         try {
-                            capture(Path.of(arguments.get("capture")));
+                            capture(options.captureFile());
                         } catch (IOException error) {
                             error.printStackTrace();
                         }
-                        if (arguments.containsKey("exit")) controls.quit();
+                        if (options.exitAfterCapture()) controls.quit();
                     });
         }
     }
