@@ -13,6 +13,7 @@ final class Arsenal {
     private final AbsoluteZero absoluteZero;
     private final TeslaField teslaField;
     private final HarpoonVolley harpoonVolley;
+    private final BladeWaves bladeWaves;
 
     Arsenal(GameRun run) {
         this.run = run;
@@ -23,6 +24,7 @@ final class Arsenal {
         this.absoluteZero = new AbsoluteZero(run);
         this.teslaField = new TeslaField(run);
         this.harpoonVolley = new HarpoonVolley(run, new PlasmaVolley(run));
+        this.bladeWaves = new BladeWaves(run);
     }
 
     /**
@@ -118,7 +120,7 @@ final class Arsenal {
                 && p.swingTime <= swing.windup() + swing.active()) {
             if (!p.waveFired && p.stacks(Item.BLADE_WAVE) > 0) {
                 p.waveFired = true;
-                bladeWaves(swing, p.facing);
+                bladeWaves.fire(swing, p.facing);
             }
             meleeHits(swing, false);
             if (p.weapon == Weapon.ANCHOR && p.swingIndex == 1 && !p.swingFired) anchorWaves(swing);
@@ -144,37 +146,6 @@ final class Arsenal {
             wave.knockback = 300;
         }
         run.emit(new GameEvent(GameEvent.Type.SLAM, p.x + p.facing * 80, p.y, 120, "player"));
-    }
-
-    /**
-     * Druckklingen der Klingenwelle: mit dem Mehrfachlader fächern mehrere Klingen auf.
-     *
-     * @param swing aktueller Schlag
-     * @param direction Flugrichtung
-     */
-    private void bladeWaves(Swing swing, int direction) {
-        var p = run.player;
-        int stacks = p.stacks(Item.BLADE_WAVE);
-        boolean tempest = p.stacks(Item.TEMPEST) > 0;
-        // Klingenorkan: ein breiter Fächer aus durchschlagenden Klingen.
-        int count = 1 + p.stats.extraProjectiles() + (tempest ? 4 : 0);
-        double area = p.stats.area();
-        for (int i = 0; i < count; i++) {
-            double spread = (i - (count - 1) / 2.0) * (tempest ? .2 : .14);
-            var blade =
-                    run.shoot(
-                            Projectile.Kind.BLADE,
-                            true,
-                            p.x + direction * 50,
-                            p.y - 62,
-                            direction * Math.cos(spread) * 980,
-                            Math.sin(spread) * 980,
-                            swing.damage() * (.4 + .1 * (stacks - 1)),
-                            26 * area,
-                            .5 + .06 * stacks);
-            blade.pierce = tempest ? Integer.MAX_VALUE : 2 + stacks;
-            blade.knockback = swing.knockback() * .4;
-        }
     }
 
     private void meleeHits(Swing swing, boolean slam) {
@@ -244,8 +215,8 @@ final class Arsenal {
         run.emit(new GameEvent(GameEvent.Type.SLAM, p.x, p.y, radius, "player"));
         if (run.phase() != GameRun.Phase.RUNNING) return;
         if (p.stacks(Item.BLADE_WAVE) > 0) {
-            bladeWaves(swing, -1);
-            bladeWaves(swing, 1);
+            bladeWaves.fire(swing, -1);
+            bladeWaves.fire(swing, 1);
         }
         for (var e : run.grid().around(p.x, p.y - 60, radius + 120)) {
             if (e.alive()
