@@ -56,6 +56,7 @@ final class EventEffects {
 
     /** Trägt für jede Ereignisart ihre Reaktion ein; Arten ohne Rückmeldung ausdrücklich leer. */
     private void registerReactions() {
+        new BossFeedback(camera, hud, feel).register(reactions);
         new ProgressFeedback(fx, camera, hud, feel).register(reactions);
         new AbilityFeedback(fx, camera, hud, feel).register(reactions);
         new MovementFeedback(fx, feel).register(reactions);
@@ -63,8 +64,6 @@ final class EventEffects {
         new HitFeedback(fx, camera, feel, budget).register(reactions);
         reactions.put(GameEvent.Type.SPAWN, this::spawn);
         reactions.put(GameEvent.Type.ROOM_CLEAR, this::roomClear);
-        reactions.put(GameEvent.Type.BOSS_INTRO, this::bossIntro);
-        reactions.put(GameEvent.Type.BOSS_PHASE, this::bossPhase);
         reactions.put(GameEvent.Type.REINFORCEMENTS, this::reinforcements);
         reactions.put(GameEvent.Type.MACHINE, this::machine);
         reactions.put(GameEvent.Type.CONDITION, this::condition);
@@ -99,19 +98,6 @@ final class EventEffects {
         hud.banner("RAUM GESICHERT", "Beute im Raum · Tür rechts offen", Pal.TEAL_5, 2.4);
         feel.flash = .15;
         feel.flashColor = Pal.TEAL_5;
-    }
-
-    private void bossIntro(EventContext context) {
-        GameEvent e = context.event();
-        hud.bossIntro(e.text(), bossSubtitle(e.text()));
-    }
-
-    private void bossPhase(EventContext context) {
-        GameEvent e = context.event();
-        feel.flash = .35;
-        feel.flashColor = Pal.RED_3;
-        camera.shake(.5 * context.shake());
-        hud.banner(e.amount() >= 2 ? "LETZTE PHASE" : "NOTFALLPROTOKOLL", e.text(), Pal.RED_4, 1.8);
     }
 
     private void reinforcements(EventContext context) {
@@ -300,15 +286,5 @@ final class EventEffects {
         feel.flash = Math.max(feel.flash, .4);
         feel.flashColor = Pal.MYTHIC;
         camera.shake(.6 * context.shake());
-    }
-
-    private static String bossSubtitle(String name) {
-        return switch (name) {
-            case "Der Schottmeister" -> "Wächter der Hecksektion";
-            case "Der Reaktorkern" -> "Herz des Maschinendecks";
-            case "Die Brutmutter" -> "Was im Labor entkam";
-            case "Die Prismenkaiserin" -> "Licht am Grund des Abgrunds";
-            default -> "Herr über die Brücke";
-        };
     }
 }
