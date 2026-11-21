@@ -169,46 +169,8 @@ final class HordeGenerator {
      */
     private static List<RoomPlan.Horde> split(
             RoomContext context, Threat threat, int total, Random random) {
-        EnemyKind[] kinds;
-        double[] share;
-        if (threat == Threat.SKY) {
-            kinds =
-                    new EnemyKind[] {
-                        EnemyKind.GLOWFISH, EnemyKind.NANODRONE, EnemyKind.LANCER, EnemyKind.PRISM
-                    };
-            share = new double[] {.3, .3, .2, .2};
-        } else if (threat == Threat.BARRAGE) {
-            kinds =
-                    new EnemyKind[] {
-                        EnemyKind.SPITTER, EnemyKind.PRISM, EnemyKind.MITE, EnemyKind.FUSE
-                    };
-            share = new double[] {.35, .3, .2, .15};
-        } else if (threat == Threat.ARMORED) {
-            kinds = new EnemyKind[] {EnemyKind.CRAB, EnemyKind.MITE, EnemyKind.SPITTER};
-            share = new double[] {.3, .4, .3};
-        } else if (threat == Threat.FLOOD) {
-            kinds = new EnemyKind[] {EnemyKind.MITE, EnemyKind.FUSE, EnemyKind.GLOWFISH};
-            share = new double[] {.5, .25, .25};
-        } else if (context.escalation() > 0) {
-            // Im Endgame mischt der Abgrund alle Schwärme: acht Arten, acht Angriffe.
-            kinds =
-                    new EnemyKind[] {
-                        EnemyKind.MITE,
-                        EnemyKind.NANODRONE,
-                        EnemyKind.GLOWFISH,
-                        EnemyKind.FUSE,
-                        EnemyKind.SPITTER,
-                        EnemyKind.CRAB,
-                        EnemyKind.LANCER,
-                        EnemyKind.PRISM
-                    };
-            share = new double[] {.17, .14, .12, .13, .12, .11, .11, .10};
-        } else {
-            var profile = SectorProfile.of(context.sector());
-            kinds = profile.swarmKinds(context.depth());
-            share = profile.swarmShares(context.depth());
-        }
-        return distribute(kinds, share, total, random);
+        var mix = HordeMix.of(context, threat);
+        return distribute(mix.kinds(), mix.shares(), total, random);
     }
 
     /**
