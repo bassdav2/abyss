@@ -29,21 +29,7 @@ final class StatusLine implements HudElement {
     public void draw(Frame f, GameRun run, double time) {
         int cx = W / 2;
         double breach = run.breachRemaining();
-        if (breach > 0) {
-            boolean blink = breach < 10 && ((int) (time * 4)) % 2 == 0;
-            String text = String.format("HÜLLENBRUCH  00:%02d", (int) Math.ceil(breach));
-            font.drawOutlined(
-                    f,
-                    text,
-                    cx - font.width(text, 2) / 2,
-                    10,
-                    blink ? Pal.WHITE : Pal.RED_4,
-                    Pal.OUTLINE,
-                    2);
-            int w = 200, filled = (int) Math.round(w * breach / GameRun.BREACH_TIME);
-            f.fill(cx - w / 2, 30, w, 4, Pal.OUTLINE);
-            f.fill(cx - w / 2 + 1, 31, Math.max(0, filled - 2), 2, Pal.RED_4);
-        }
+        if (breach > 0) drawBreach(f, cx, breach, time);
         if (run.phase() != GameRun.Phase.RUNNING) return;
         int swarm = run.hordeRemaining();
         for (var e : run.enemies()) if (e.alive() && e.kind().swarm()) swarm++;
@@ -59,6 +45,26 @@ final class StatusLine implements HudElement {
             font.drawCentered(f, line, cx, y, swarm > 0 ? Pal.RED_4 : MUTED, SHADOW, 1);
             y += 16;
         }
+        drawThreat(f, run, cx, y, time);
+    }
+
+    private void drawBreach(Frame f, int cx, double breach, double time) {
+        boolean blink = breach < 10 && ((int) (time * 4)) % 2 == 0;
+        String text = String.format("HÜLLENBRUCH  00:%02d", (int) Math.ceil(breach));
+        font.drawOutlined(
+                f,
+                text,
+                cx - font.width(text, 2) / 2,
+                10,
+                blink ? Pal.WHITE : Pal.RED_4,
+                Pal.OUTLINE,
+                2);
+        int w = 200, filled = (int) Math.round(w * breach / GameRun.BREACH_TIME);
+        f.fill(cx - w / 2, 30, w, 4, Pal.OUTLINE);
+        f.fill(cx - w / 2 + 1, 31, Math.max(0, filled - 2), 2, Pal.RED_4);
+    }
+
+    private void drawThreat(Frame f, GameRun run, int cx, int y, double time) {
         var threat = run.room().threat();
         if (threat != Threat.NONE) {
             String text = "BEDROHUNG · " + threat.title().toUpperCase();
