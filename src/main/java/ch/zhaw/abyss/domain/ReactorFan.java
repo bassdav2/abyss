@@ -9,9 +9,45 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link ReactorBrain}.
  */
 final class ReactorFan implements BossAttack {
+    /** Ausholzeit in Sekunden vor dem ersten Phasenwechsel ({@value}). */
+    private static final double WINDUP_SECONDS = 1.0;
+
+    /** Ausholzeit in Sekunden ab dem ersten Phasenwechsel ({@value}). */
+    private static final double ENRAGED_WINDUP_SECONDS = .8;
+
+    /** Höhe der Mündung über dem Fusspunkt als Anteil der Körperhöhe ({@value}). */
+    private static final double MUZZLE_HEIGHT_SHARE = .55;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Bolzen beidseits der Ziellinie in der ersten Phase ({@value}). */
+    private static final int OPENING_SPREAD_COUNT = 2;
+
+    /** Bolzen beidseits der Ziellinie ab der mittleren Phase ({@value}). */
+    private static final int LATER_SPREAD_COUNT = 3;
+
+    /** Winkel zwischen zwei benachbarten Bolzen in Radiant ({@value}). */
+    private static final double BOLT_SPACING_RADIANS = .16;
+
+    /** Tempo der Bolzen des ersten Fächers in Welteinheiten je Sekunde ({@value}). */
+    private static final int BOLT_SPEED = 380;
+
+    /** Schaden eines Bolzens vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int BOLT_DAMAGE = 10;
+
+    /** Versatz des zweiten Fächers in Bolzenabständen: Er zielt in die Lücken ({@value}). */
+    private static final double SECOND_FAN_OFFSET = .5;
+
+    /** Tempo der Bolzen des zweiten Fächers in Welteinheiten je Sekunde ({@value}). */
+    private static final int SECOND_FAN_BOLT_SPEED = 300;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.3;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return enemy.enraged ? .8 : 1.0;
+        return enemy.enraged ? ENRAGED_WINDUP_SECONDS : WINDUP_SECONDS;
     }
 
     @Override
@@ -19,28 +55,43 @@ final class ReactorFan implements BossAttack {
         return new Telegraph(
                 Telegraph.Shape.AIM,
                 enemy.x,
-                enemy.y - enemy.height * .55,
+                enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE,
                 enemy.targetX,
                 enemy.targetY);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        int spread = enemy.phase == 0 ? 2 : 3;
+        int spread =
+                enemy.phase == BossBrain.OPENING_PHASE ? OPENING_SPREAD_COUNT : LATER_SPREAD_COUNT;
         for (int i = -spread; i <= spread; i++)
-            Strikes.shootAt(enemy, run, i * .16, 380, 10, enemy.targetX, enemy.targetY);
-        if (enemy.phase >= 1)
+            Strikes.shootAt(
+                    enemy,
+                    run,
+                    i * BOLT_SPACING_RADIANS,
+                    BOLT_SPEED,
+                    BOLT_DAMAGE,
+                    enemy.targetX,
+                    enemy.targetY);
+        if (enemy.phase >= BossBrain.MIDDLE_PHASE)
             for (int i = -spread; i < spread; i++)
-                Strikes.shootAt(enemy, run, (i + .5) * .16, 300, 10, enemy.targetX, enemy.targetY);
+                Strikes.shootAt(
+                        enemy,
+                        run,
+                        (i + SECOND_FAN_OFFSET) * BOLT_SPACING_RADIANS,
+                        SECOND_FAN_BOLT_SPEED,
+                        BOLT_DAMAGE,
+                        enemy.targetX,
+                        enemy.targetY);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.3;
+        return RECOVER_SECONDS;
     }
 }
