@@ -89,7 +89,7 @@ public class Enemy extends Actor {
     }
 
     /**
-     * Simple Factory: Wächterarten werden als {@link Boss} erzeugt, alle anderen als {@code Enemy}.
+     * Leitet weiter an {@link EnemyFactory#create}.
      *
      * @param id eindeutige Nummer
      * @param kind Gegnerart
@@ -108,9 +108,7 @@ public class Enemy extends Actor {
             double y,
             double strength,
             double delay) {
-        return kind.boss()
-                ? new Boss(id, kind, affix, x, y, strength, delay)
-                : new Enemy(id, kind, affix, x, y, strength, delay);
+        return EnemyFactory.create(id, kind, affix, x, y, strength, delay);
     }
 
     @Override
