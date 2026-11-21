@@ -12,6 +12,45 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class DroneArt {
+    /** Warmes Weiss des Scheinwerfers der Suchlichtsonde in Ruhe. */
+    private static final int SEARCHLIGHT_WARM = 0xFFFFF0B8;
+
+    /** Halbe Kantenlänge des Rasters um die Scheinwerferlinse in Pixeln. */
+    private static final int LENS_REACH_PX = 2;
+
+    /** Quadrat des Linsenradius der Suchlichtsonde in Pixeln zum Quadrat. */
+    private static final int LENS_RADIUS_SQUARED = 5;
+
+    /** Schritt von der linken Seite (-1) zur rechten (+1). */
+    private static final int SIDE_STEP = 2;
+
+    /** Länge eines Laufzyklus in Animationsbildern (Bildzahl von {@link Anim#MOVE}). */
+    private static final double MOVE_CYCLE_FRAMES = 6.0;
+
+    /** Periode, durch die das Bild ausserhalb der Bewegung geteilt wird, in Animationsbildern. */
+    private static final double IDLE_CYCLE_FRAMES = 4.0;
+
+    /** Anteil des Zyklus, um den die Leuchtbänder ausserhalb der Bewegung weiterwandern. */
+    private static final double IDLE_BAND_DRIFT_SHARE = .2;
+
+    /** Zahl der umlaufenden Leuchtbänder der Kugelbombe. */
+    private static final int BAND_COUNT = 2;
+
+    /** Halbe Höhe eines Leuchtbands in Pixeln. */
+    private static final int BAND_HALF_HEIGHT_PX = 5;
+
+    /** Radius der Kugelbombe, innerhalb dessen das Leuchtband sichtbar ist, in Pixeln. */
+    private static final int BOMB_RADIUS_PX = 7;
+
+    /** Halbe Kantenlänge des Blinkrasters der scharfen Kugelbombe in Pixeln. */
+    private static final int BLINK_REACH_PX = 6;
+
+    /** Abstand der Punkte im Blinkraster in Pixeln. */
+    private static final int BLINK_SPACING_PX = 3;
+
+    /** Radius, innerhalb dessen das Blinkraster leuchtet, in Pixeln. */
+    private static final double BLINK_RADIUS_PX = 6.5;
+
     private DroneArt() {}
 
     // --- Wachdrohne: Kugel mit Rotor und Linse ---------------------------------------------------
@@ -55,10 +94,11 @@ final class DroneArt {
         // Scheinwerfer vorn
         p.ellipse(cx + 7, cy, 4, 4, Pal.STEEL_1);
         p.ellipse(cx + 7.5, cy, 3, 3, Pal.INK);
-        int lens = charged ? Pal.WHITE : 0xFFFFF0B8;
-        for (int y = -2; y <= 2; y++)
-            for (int x = -2; x <= 2; x++)
-                if (x * x + y * y <= 5) p.light((int) cx + 8 + x, (int) cy + y, lens);
+        int lens = charged ? Pal.WHITE : SEARCHLIGHT_WARM;
+        for (int y = -LENS_REACH_PX; y <= LENS_REACH_PX; y++)
+            for (int x = -LENS_REACH_PX; x <= LENS_REACH_PX; x++)
+                if (x * x + y * y <= LENS_RADIUS_SQUARED)
+                    p.light((int) cx + 8 + x, (int) cy + y, lens);
         if (charged) p.light((int) cx + 11, (int) cy, Pal.RED_5);
         // Düsen unten
         int jet = f % 2 == 0 ? Pal.TEAL_5 : Pal.TEAL_4;
@@ -77,7 +117,7 @@ final class DroneArt {
         int bob = f % 2;
         double cx = 19, cy = 12 + bob;
         boolean wide = f % 2 == 0;
-        for (int side = -1; side <= 1; side += 2) {
+        for (int side = -1; side <= 1; side += SIDE_STEP) {
             int rx = (int) cx + side * 10;
             p.rect(rx - 1, (int) cy - 6, 2, 4, Pal.STEEL_3);
             p.rect(rx - (wide ? 6 : 3), (int) cy - 7, wide ? 12 : 6, 1, Pal.STEEL_6);
@@ -100,14 +140,17 @@ final class DroneArt {
     static void bomber(Painter p, Anim anim, int f) {
         double cx = 13, cy = 13;
         p.sphere(cx, cy, 7.5, 7.5, EnemyRamps.DARK);
-        double phase = anim == Anim.MOVE ? f / 6.0 : f / 4.0 * .2;
-        for (int k = 0; k < 2; k++) {
+        double phase =
+                anim == Anim.MOVE
+                        ? f / MOVE_CYCLE_FRAMES
+                        : f / IDLE_CYCLE_FRAMES * IDLE_BAND_DRIFT_SHARE;
+        for (int k = 0; k < BAND_COUNT; k++) {
             double a = (phase + k * .5) * Math.PI * 2;
             double sx = Math.sin(a);
             if (Math.cos(a) < 0) continue;
             int x = (int) Math.round(cx + sx * 6);
-            for (int y = -5; y <= 5; y++)
-                if (Math.hypot(x - cx, y) < 7) p.light(x, (int) cy + y, Pal.RUST_5);
+            for (int y = -BAND_HALF_HEIGHT_PX; y <= BAND_HALF_HEIGHT_PX; y++)
+                if (Math.hypot(x - cx, y) < BOMB_RADIUS_PX) p.light(x, (int) cy + y, Pal.RUST_5);
         }
         p.rect((int) cx - 1, (int) cy - 10, 2, 3, Pal.STEEL_3);
         boolean blink = anim == Anim.WINDUP && f % 2 == 0 || anim == Anim.STRIKE;
@@ -115,9 +158,10 @@ final class DroneArt {
         p.light((int) cx + 3, (int) cy - 2, blink ? Pal.RED_5 : Pal.RED_3);
         p.light((int) cx + 4, (int) cy - 2, blink ? Pal.RED_5 : Pal.RED_3);
         if (blink)
-            for (int y = -6; y <= 6; y += 3)
-                for (int x = -6; x <= 6; x += 3)
-                    if (Math.hypot(x, y) < 6.5) p.light((int) cx + x, (int) cy + y, Pal.RED_3);
+            for (int y = -BLINK_REACH_PX; y <= BLINK_REACH_PX; y += BLINK_SPACING_PX)
+                for (int x = -BLINK_REACH_PX; x <= BLINK_REACH_PX; x += BLINK_SPACING_PX)
+                    if (Math.hypot(x, y) < BLINK_RADIUS_PX)
+                        p.light((int) cx + x, (int) cy + y, Pal.RED_3);
     }
 
     // --- Nanodrohne: Kugel mit zwei Rotorblättern und rotem Auge
