@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Deckenmontierter Geschützturm, feuert Dreiersalven.
+ * Verhalten des Geschützturms, eines ortsfesten Schützen an der Decke: bleibt stehen, zielt und
+ * feuert eine Dreiersalve, die der Figur nachgeführt wird.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -41,28 +42,33 @@ final class TurretBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.9;
 
+    /** Hält den Turm an seinem Ort: kein Tempo in beiden Achsen. */
     @Override
     void idle(Enemy enemy, GameRun run, double seconds) {
         enemy.vx = 0;
         enemy.vy = 0;
     }
 
+    /** Bleibt stehen und dreht sich zur Figur. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         idle(enemy, run, seconds);
         Steering.face(enemy, run);
     }
 
+    /** Holt aus, sobald die Figur waagrecht in Schussweite ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.abs(Steering.dx(enemy, run)) < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Zielstrahl von der Mündung zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(
@@ -73,11 +79,16 @@ final class TurretBrain extends Brain {
                 enemy.targetY);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Feuert die Salve im Takt der ablaufenden Angriffszeit, höchstens einen Schuss je Schritt.
+     * Jeder Schuss zielt neu auf die aktuelle Lage der Figur und verbraucht eine Kennung.
+     */
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
         idle(enemy, run, seconds);
@@ -96,11 +107,13 @@ final class TurretBrain extends Brain {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
