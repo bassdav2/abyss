@@ -7,6 +7,18 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Muster: Pure Fabrication (aus {@link SynthVoice} gelöst), Mitspieler {@link Svf}.
  */
 final class VoiceFilter {
+    /** Güte des ersten Formantfilters. */
+    private static final int FIRST_FORMANT_Q = 5;
+
+    /** Güte des zweiten Formantfilters. */
+    private static final int SECOND_FORMANT_Q = 6;
+
+    /** Pegel des ersten Formants vor dem Ausgleich seiner Güte. */
+    private static final double FIRST_FORMANT_LEVEL = 1.6;
+
+    /** Pegel des zweiten Formants vor dem Ausgleich seiner Güte. */
+    private static final double SECOND_FORMANT_LEVEL = 1.1;
+
     private final Patch p;
     private final boolean stereo, formant;
     private final Svf left = new Svf(), right = new Svf(), left2 = new Svf(), right2 = new Svf();
@@ -27,11 +39,11 @@ final class VoiceFilter {
 
     void tune(double cutoff) {
         if (formant) {
-            left.set(p.formant1, 5);
-            left2.set(p.formant2, 6);
+            left.set(p.formant1, FIRST_FORMANT_Q);
+            left2.set(p.formant2, SECOND_FORMANT_Q);
             if (stereo) {
-                right.set(p.formant1, 5);
-                right2.set(p.formant2, 6);
+                right.set(p.formant1, FIRST_FORMANT_Q);
+                right2.set(p.formant2, SECOND_FORMANT_Q);
             }
         } else {
             left.set(cutoff, p.resonance);
@@ -63,7 +75,8 @@ final class VoiceFilter {
         if (formant) {
             first.process(x);
             second.process(x);
-            return first.band * (1.6 / 5) + second.band * (1.1 / 6);
+            return first.band * (FIRST_FORMANT_LEVEL / FIRST_FORMANT_Q)
+                    + second.band * (SECOND_FORMANT_LEVEL / SECOND_FORMANT_Q);
         }
         double low = first.process(x);
         return switch (p.mode) {
