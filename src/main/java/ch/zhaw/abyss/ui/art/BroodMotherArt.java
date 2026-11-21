@@ -7,6 +7,9 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Zeichnungsdaten: Raster 110 x 84 Pixel, Ursprung oben links.
  *
+ * <p>Zustandslos. Alle Felder sind final; je Aufruf von {@code draw} entsteht ein eigenes Exemplar
+ * (Methodenobjekt), das die Werte des Bildes für die Körperteile hält.
+ *
  * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
  */
 final class BroodMotherArt {
@@ -54,14 +57,34 @@ final class BroodMotherArt {
     /** Quadrat des weiss leuchtenden Köderkerns in Pixeln zum Quadrat. */
     private static final int LURE_CORE_RADIUS_SQUARED = 1;
 
+    /** Leinwand dieses Bildes. */
     private final Painter p;
+
+    /** Körperwelle des Bildes, von -1 bis 1; treibt Schwanzflosse, Brustflosse und Köder. */
     private final double wave;
+
+    /** Ob das Maul offen ist (Ausholen oder Angriff). */
     private final boolean open;
+
+    /** Ob die Brutmutter sich erholt: Körper abgesenkt, Köder hängt tiefer. */
     private final boolean resting;
+
+    /** Spalte der Körpermitte in Pixeln. */
     private final double cx;
+
+    /** Zeile der Körpermitte in Pixeln samt Welle oder Absenken. */
     private final double cy;
+
+    /** Vierstufige Farbrampe des Körpers. */
     private final int[] body;
 
+    /**
+     * Berechnet Körperwelle, Maul, Erholung, Körpermitte und Körperrampe des Bildes.
+     *
+     * @param p Leinwand des Bildes
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     private BroodMotherArt(Painter p, Anim anim, int f) {
         this.p = p;
         this.wave =
@@ -77,12 +100,21 @@ final class BroodMotherArt {
         this.body = new int[] {Pal.VIOLET_0, DEEP_VIOLET, Pal.VIOLET_1, Pal.VIOLET_2};
     }
 
-    // --- Die Brutmutter: Anglerfisch mit Leuchtköder ------------------------------------------
-
+    /**
+     * Malt ein Bild der Animation; Einstieg für das Register von {@link EnemyArt}.
+     *
+     * @param p Leinwand 110 x 84 Pixel
+     * @param anim Animation
+     * @param f Bildnummer innerhalb der Animation, ab 0
+     */
     static void draw(Painter p, Anim anim, int f) {
         new BroodMotherArt(p, anim, f).paint();
     }
 
+    /**
+     * Malt die Teile in Übermalreihenfolge: Schwanzflosse, Rückenstacheln, Körper, Maul, Auge,
+     * Brustflosse, Leuchtpunkte, Köder.
+     */
     private void paint() {
         tail();
         spines();
@@ -94,8 +126,8 @@ final class BroodMotherArt {
         lure();
     }
 
+    /** Malt die Schwanzflosse, die mit der Körperwelle schlägt. */
     private void tail() {
-        // Schwanzflosse
         double tailY = cy + wave * 4;
         p.poly(
                 new double[] {cx - 26, cx - 44, cx - 40, cx - 44},
@@ -107,16 +139,16 @@ final class BroodMotherArt {
                 Pal.VIOLET_1);
     }
 
+    /** Malt die Rückenstacheln; der mittlere ist der längste. */
     private void spines() {
-        // Rückenstacheln
         for (int i = 0; i < SPINE_COUNT; i++) {
             double x = cx - 16 + i * 7;
             p.thick(x, cy - 17, x - 3, cy - 26 + Math.abs(i - 2), 2, Pal.VIOLET_1);
         }
     }
 
+    /** Malt den Körper und den helleren Bauch. */
     private void body() {
-        // Körper
         p.sphere(cx, cy, 30, 20, body);
         p.sphere(
                 cx - 4,
@@ -126,8 +158,11 @@ final class BroodMotherArt {
                 new int[] {DEEP_VIOLET, Pal.VIOLET_1, Pal.VIOLET_2, Pal.VIOLET_3});
     }
 
+    /**
+     * Malt das Maul mit Zahnreihen oben und unten; es öffnet sich beim Angriff weit und in der
+     * Erholung kaum.
+     */
     private void mouth() {
-        // Maul
         double jaw = open ? 12 : resting ? 3 : 6;
         p.poly(
                 new double[] {cx + 14, cx + 33, cx + 32, cx + 14},
@@ -146,15 +181,15 @@ final class BroodMotherArt {
         }
     }
 
+    /** Malt das Auge, das beim Angriff rot leuchtet. */
     private void eye() {
-        // Auge
         p.ellipse(cx + 12, cy - 9, 3, 3, Pal.INK);
         p.light((int) cx + 13, (int) cy - 10, open ? Pal.RED_5 : Pal.RUST_6);
         p.light((int) cx + 12, (int) cy - 10, Pal.RUST_5);
     }
 
+    /** Malt die Brustflosse, die mit der Körperwelle schlägt. */
     private void pectoralFin() {
-        // Brustflosse
         double fin = wave * 5;
         p.poly(
                 new double[] {cx - 2, cx - 16, cx - 8},
@@ -162,14 +197,14 @@ final class BroodMotherArt {
                 Pal.VIOLET_2);
     }
 
+    /** Malt die Leuchtpunkte auf dem Körper. */
     private void glowSpots() {
-        // Leuchtpunkte
         int[][] spots = {{-18, -6}, {-10, -12}, {-2, -15}, {6, -14}, {-20, 4}, {-12, 12}, {0, 13}};
         for (int[] s : spots) p.light((int) cx + s[0], (int) cy + s[1], Pal.TEAL_5);
     }
 
+    /** Malt die Angel als Bézierkurve vom Kopf zum Köder und den leuchtenden Köder. */
     private void lure() {
-        // Köder an der Angel
         double stalkX = cx + 8, stalkY = cy - 19;
         double lureX = cx + 34 + wave * 2, lureY = cy - 34 + (resting ? 16 : 0);
         double midX = cx + 22, midY = cy - 42 + (resting ? 12 : 0);
