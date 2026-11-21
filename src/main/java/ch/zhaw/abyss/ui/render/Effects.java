@@ -44,7 +44,7 @@ public final class Effects {
     private final EffectList<Bolt> bolts = new EffectList<>(Bolt.MAX_COUNT);
     private final EffectList<FloatingText> texts = new EffectList<>(41);
     private final EffectList<AfterImage> ghosts = new EffectList<>(Integer.MAX_VALUE);
-    private final EffectList<ExplosionEffect> blasts = new EffectList<>(48);
+    private final EffectList<ExplosionEffect> blasts = new EffectList<>(ExplosionEffect.MAX_COUNT);
     private final EffectList<LightFlash> flashes = new EffectList<>(40);
     private final EffectList<Decal> decals = new EffectList<>(31);
     private final Random random = new Random(4711);
@@ -161,7 +161,14 @@ public final class Effects {
      * @param cold Kälteexplosion statt Feuer
      */
     public void explosion(double x, double y, double radius, boolean cold) {
-        blasts.add(new ExplosionEffect(x, y, radius, .45 + radius / 140, cold));
+        blasts.add(
+                new ExplosionEffect(
+                        x,
+                        y,
+                        radius,
+                        ExplosionEffect.BASE_SECONDS
+                                + radius / ExplosionEffect.RADIUS_PX_PER_EXTRA_SECOND,
+                        cold));
         ExplosionEffect.scatter(this, x, y, radius, cold);
     }
 

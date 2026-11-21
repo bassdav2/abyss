@@ -12,6 +12,105 @@ import ch.zhaw.abyss.ui.render.Effects.Kind;
  * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
  */
 final class ExplosionEffect extends TimedEffect {
+    /** Höchstzahl gleichzeitig lebender Explosionen; die älteste weicht der neuen. */
+    static final int MAX_COUNT = 48;
+
+    /** Lebensdauer einer Explosion ohne Radius in Sekunden. */
+    static final double BASE_SECONDS = .45;
+
+    /** Radius in Pixeln, der eine Sekunde Lebensdauer dazugibt. */
+    static final int RADIUS_PX_PER_EXTRA_SECOND = 140;
+
+    /** Radius des Blitzlichts als Vielfaches des Explosionsradius. */
+    private static final double FLASH_RADIUS_FACTOR = 3.2;
+
+    /** Farbe des Blitzlichts einer Feuerexplosion. */
+    private static final int FIRE_FLASH_COLOR = 0xFFFFB060;
+
+    /** Stärke des Blitzlichts. */
+    private static final double FLASH_INTENSITY = 1.6;
+
+    /** Dauer des Blitzlichts in Sekunden. */
+    private static final double FLASH_SECONDS = .35;
+
+    /** Funken je Pixel Radius. */
+    private static final double SPARKS_PER_RADIUS_PX = 1.1;
+
+    /** Grundtempo der Funken je Pixel Radius, in Pixeln pro Sekunde. */
+    private static final int SPARK_SPEED_PER_RADIUS_PX = 7;
+
+    /** Grundtempo des Rauchs je Pixel Radius, in Pixeln pro Sekunde. */
+    private static final double SMOKE_SPEED_PER_RADIUS_PX = 1.6;
+
+    /** Streuung des Rauchs als Vielfaches von Pi; fast ein Kreis, nach oben offen. */
+    private static final double SMOKE_SPREAD_PI_FACTOR = 1.6;
+
+    /** Rauchfarbe einer Kälteexplosion. */
+    private static final int ICE_SMOKE_COLOR = 0xFF8AB8D0;
+
+    /** Rauchfarbe einer Feuerexplosion. */
+    private static final int FIRE_SMOKE_COLOR = 0xFF3A3434;
+
+    /** Glutstücke je Pixel Radius. */
+    private static final double EMBERS_PER_RADIUS_PX = .4;
+
+    /** Grundtempo der Glut je Pixel Radius, in Pixeln pro Sekunde. */
+    private static final int EMBER_SPEED_PER_RADIUS_PX = 3;
+
+    /** Breite des Bodenflecks als Vielfaches des Radius. */
+    private static final double DECAL_WIDTH_FACTOR = 1.4;
+
+    /** Farbe des Reifflecks einer Kälteexplosion. */
+    private static final int FROST_DECAL_COLOR = 0xFF9ACBE0;
+
+    /** Farbe des Brandflecks einer Feuerexplosion. */
+    private static final int SCORCH_DECAL_COLOR = 0xFF140E0C;
+
+    /** Anfangsgrösse des Feuerballs als Anteil des Radius. */
+    private static final double START_RADIUS_SHARE = .35;
+
+    /** Wachstum des Feuerballs als Anteil des Radius, mit der Wurzel des Fortschritts. */
+    private static final double GROWTH_RADIUS_SHARE = .75;
+
+    /** Hitze in der Mitte zu Beginn; über 1, damit der Kern weiss glüht. */
+    private static final double CORE_HEAT = 1.25;
+
+    /** Abkühlung der Hitze über die ganze Lebensdauer. */
+    private static final double COOLING_FACTOR = 1.4;
+
+    /** Hitzeversatz des Schachbrettrasters, mit dem der Rand flimmert. */
+    private static final double DITHER_HEAT = .06;
+
+    /** Fortschritt (0 bis 1), ab dem am kalten Rand Rauch erscheint. */
+    private static final double SMOKE_FROM_SHARE = .4;
+
+    /** Abstand zur Mitte als Anteil des Radius, ab dem Rauch erscheint. */
+    private static final double SMOKE_RING_SHARE = .6;
+
+    /** Farbe des Rauchs am kalten Rand. */
+    private static final int SMOKE_COLOR = 0xFF2A2424;
+
+    /** Hitze, ab der ein Pixel die heisseste Farbe bekommt. */
+    private static final double WHITE_HEAT = .75;
+
+    /** Hitze, ab der ein Pixel die zweite Farbe bekommt. */
+    private static final double BRIGHT_HEAT = .5;
+
+    /** Hitze, ab der ein Pixel die dritte Farbe bekommt; darunter die kühlste. */
+    private static final double WARM_HEAT = .25;
+
+    /** Zuschlag auf die Hitze für die Stärke des Leuchtens. */
+    private static final double GLOW_HEAT_BONUS = .2;
+
+    /** Lichtradius als Vielfaches des Explosionsradius. */
+    private static final double LIGHT_RADIUS_FACTOR = 2.4;
+
+    /** Lichtfarbe einer Feuerexplosion. */
+    private static final int FIRE_LIGHT_COLOR = 0xFFFF9A40;
+
+    /** Anfangsstärke des Lichts; klingt linear ab. */
+    private static final double LIGHT_INTENSITY = 1.2;
+
     final double x, y, radius;
     final boolean cold;
 
@@ -24,13 +123,19 @@ final class ExplosionEffect extends TimedEffect {
     }
 
     static void scatter(Effects fx, double x, double y, double radius, boolean cold) {
-        fx.flash(x, y, radius * 3.2, cold ? Pal.TEAL_5 : 0xFFFFB060, 1.6, .35);
+        fx.flash(
+                x,
+                y,
+                radius * FLASH_RADIUS_FACTOR,
+                cold ? Pal.TEAL_5 : FIRE_FLASH_COLOR,
+                FLASH_INTENSITY,
+                FLASH_SECONDS);
         fx.burst(
                 cold ? Kind.ICE : Kind.SPARK,
                 x,
                 y,
-                (int) (radius * 1.1),
-                radius * 7,
+                (int) (radius * SPARKS_PER_RADIUS_PX),
+                radius * SPARK_SPEED_PER_RADIUS_PX,
                 0,
                 Math.PI * 2,
                 cold ? Pal.TEAL_6 : Pal.RUST_6);
@@ -39,28 +144,32 @@ final class ExplosionEffect extends TimedEffect {
                 x,
                 y,
                 (int) (radius * .5),
-                radius * 1.6,
+                radius * SMOKE_SPEED_PER_RADIUS_PX,
                 -Math.PI / 2,
-                Math.PI * 1.6,
-                cold ? 0xFF8AB8D0 : 0xFF3A3434);
+                Math.PI * SMOKE_SPREAD_PI_FACTOR,
+                cold ? ICE_SMOKE_COLOR : FIRE_SMOKE_COLOR);
         if (!cold)
             fx.burst(
                     Kind.EMBER,
                     x,
                     y,
-                    (int) (radius * .4),
-                    radius * 3,
+                    (int) (radius * EMBERS_PER_RADIUS_PX),
+                    radius * EMBER_SPEED_PER_RADIUS_PX,
                     -Math.PI / 2,
                     Math.PI,
                     Pal.RUST_5);
         if (y > RoomArt.FLOOR - radius)
-            fx.decal(x, RoomArt.FLOOR, radius * 1.4, cold ? 0xFF9ACBE0 : 0xFF140E0C);
+            fx.decal(
+                    x,
+                    RoomArt.FLOOR,
+                    radius * DECAL_WIDTH_FACTOR,
+                    cold ? FROST_DECAL_COLOR : SCORCH_DECAL_COLOR);
     }
 
     void draw(Frame frame, Frame emissive, int camX, int camY) {
         double t = progress();
         int cx = (int) Math.round(this.x) - camX, cy = (int) Math.round(this.y) + camY;
-        double r = radius * (.35 + .75 * Math.sqrt(t));
+        double r = radius * (START_RADIUS_SHARE + GROWTH_RADIUS_SHARE * Math.sqrt(t));
         int[] hot =
                 cold
                         ? new int[] {Pal.WHITE, Pal.TEAL_6, Pal.TEAL_5, Pal.TEAL_3}
@@ -70,20 +179,30 @@ final class ExplosionEffect extends TimedEffect {
             for (int x = -ri; x <= ri; x++) {
                 double d = Math.hypot(x, y) / r;
                 if (d > 1) continue;
-                double heat = (1 - d) * (1.25 - t * 1.4) + (((x + y) & 1) == 0 ? .06 : -.06);
+                double heat =
+                        (1 - d) * (CORE_HEAT - t * COOLING_FACTOR)
+                                + (((x + y) & 1) == 0 ? DITHER_HEAT : -DITHER_HEAT);
                 if (heat <= 0) {
-                    if (t > .4 && d > .6 && ((x ^ y) & 1) == 0)
-                        frame.pixel(cx + x, cy + y, Frame.alpha(0xFF2A2424, .5 * (1 - t)));
+                    if (t > SMOKE_FROM_SHARE && d > SMOKE_RING_SHARE && ((x ^ y) & 1) == 0)
+                        frame.pixel(cx + x, cy + y, Frame.alpha(SMOKE_COLOR, .5 * (1 - t)));
                     continue;
                 }
-                int c = heat > .75 ? hot[0] : heat > .5 ? hot[1] : heat > .25 ? hot[2] : hot[3];
+                int c =
+                        heat > WHITE_HEAT
+                                ? hot[0]
+                                : heat > BRIGHT_HEAT ? hot[1] : heat > WARM_HEAT ? hot[2] : hot[3];
                 frame.pixel(cx + x, cy + y, c);
-                emissive.add(cx + x, cy + y, c, Math.min(1, heat + .2));
+                emissive.add(cx + x, cy + y, c, Math.min(1, heat + GLOW_HEAT_BONUS));
             }
     }
 
     void light(LightMap lights, int camX) {
         double t = progress();
-        lights.point(x - camX, y, radius * 2.4, cold ? Pal.TEAL_5 : 0xFFFF9A40, 1.2 * (1 - t));
+        lights.point(
+                x - camX,
+                y,
+                radius * LIGHT_RADIUS_FACTOR,
+                cold ? Pal.TEAL_5 : FIRE_LIGHT_COLOR,
+                LIGHT_INTENSITY * (1 - t));
     }
 }
