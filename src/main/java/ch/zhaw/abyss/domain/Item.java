@@ -1,7 +1,9 @@
 package ch.zhaw.abyss.domain;
 
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Passive Module eines Tauchgangs. Werte-Module wirken über {@link StatSheet}; Auslöser-Module
@@ -382,6 +384,29 @@ public enum Item {
     private final int maxStacks;
     private final boolean startsUnlocked;
 
+    /** Rezepte der elf Evolutionen; die Tabelle entsteht träge nach allen Konstanten. */
+    private static final class Recipes {
+        static final Map<Item, EvolutionRecipe> BY_EVOLUTION = table();
+
+        private Recipes() {}
+
+        private static Map<Item, EvolutionRecipe> table() {
+            var table = new EnumMap<Item, EvolutionRecipe>(Item.class);
+            table.put(STORM_BLADES, new EvolutionRecipe(ORBITAL, AREA));
+            table.put(THUNDERHEAD, new EvolutionRecipe(TESLA_FIELD, ARC_COIL));
+            table.put(SUPERNOVA, new EvolutionRecipe(CHAIN_REACTION, NOVA));
+            table.put(TEMPEST, new EvolutionRecipe(BLADE_WAVE, MULTISHOT));
+            table.put(MISSILE_SWARM, new EvolutionRecipe(HOMING, CAPACITOR));
+            table.put(DEATH_EYE, new EvolutionRecipe(LENS, CRIT_DAMAGE));
+            table.put(BASTION, new EvolutionRecipe(SHIELD_CELL, PLATING));
+            table.put(INFERNO, new EvolutionRecipe(IGNITER, OVERCLOCK));
+            table.put(ABSOLUTE_ZERO, new EvolutionRecipe(CRYO_COIL, COOLANT));
+            table.put(BLOOD_PACT, new EvolutionRecipe(NANITES, RECOVERY));
+            table.put(PHASE_STORM, new EvolutionRecipe(PHASE_CORE, DASH_BLADE));
+            return table;
+        }
+    }
+
     Item(String title, String effect, String description, Rarity rarity) {
         this(title, effect, description, rarity, rarity.defaultMaxStacks(), true);
     }
@@ -483,43 +508,28 @@ public enum Item {
     }
 
     /**
+     * Rezept einer Evolution.
+     *
+     * @return Rezept oder {@code null} für alle übrigen Upgrades
+     */
+    EvolutionRecipe recipe() {
+        return Recipes.BY_EVOLUTION.get(this);
+    }
+
+    /**
      * @return Modul, das ausgereizt sein muss, oder {@code null} ausser bei Entfesselungen
      */
     public Item base() {
-        return switch (this) {
-            case STORM_BLADES -> ORBITAL;
-            case THUNDERHEAD -> TESLA_FIELD;
-            case SUPERNOVA -> CHAIN_REACTION;
-            case TEMPEST -> BLADE_WAVE;
-            case MISSILE_SWARM -> HOMING;
-            case DEATH_EYE -> LENS;
-            case BASTION -> SHIELD_CELL;
-            case INFERNO -> IGNITER;
-            case ABSOLUTE_ZERO -> CRYO_COIL;
-            case BLOOD_PACT -> NANITES;
-            case PHASE_STORM -> PHASE_CORE;
-            default -> null;
-        };
+        var recipe = recipe();
+        return recipe == null ? null : recipe.base();
     }
 
     /**
      * @return Partnermodul, das mindestens einmal installiert sein muss, oder {@code null}
      */
     public Item partner() {
-        return switch (this) {
-            case STORM_BLADES -> AREA;
-            case THUNDERHEAD -> ARC_COIL;
-            case SUPERNOVA -> NOVA;
-            case TEMPEST -> MULTISHOT;
-            case MISSILE_SWARM -> CAPACITOR;
-            case DEATH_EYE -> CRIT_DAMAGE;
-            case BASTION -> PLATING;
-            case INFERNO -> OVERCLOCK;
-            case ABSOLUTE_ZERO -> COOLANT;
-            case BLOOD_PACT -> RECOVERY;
-            case PHASE_STORM -> DASH_BLADE;
-            default -> null;
-        };
+        var recipe = recipe();
+        return recipe == null ? null : recipe.partner();
     }
 
     /**
