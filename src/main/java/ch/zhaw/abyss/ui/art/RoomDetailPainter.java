@@ -126,16 +126,36 @@ final class RoomDetailPainter {
     /** Grösse einer Maschinensilhouette. */
     private static final int MACHINE_SILHOUETTE_SIZE = 30;
 
+    /** Farbstimmung des Raums. */
     private final RoomScheme scheme;
+
+    /** Breite des Streifens in Pixeln. */
     private final int width;
+
     private final List<Foreground> foreground;
 
+    /**
+     * Übernimmt Farbstimmung, Breite und die Liste der Vordergrundsilhouetten aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     RoomDetailPainter(RoomCanvas canvas) {
         scheme = canvas.scheme();
         width = canvas.width();
         foreground = canvas.foreground();
     }
 
+    /**
+     * Schabloniert den Sektionscode mit Tiefe an die Wand, darunter gegebenenfalls Warnstreifen,
+     * und den Text des Themas, falls es einen hat.
+     *
+     * <p>Zieht aus dem Malstrom die Lage des Codes, dann, ob Warnstreifen folgen, und nur bei einem
+     * Thementext dessen Versatz.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     * @param plan Raumplan; liefert Sektion, Tiefe und Thema
+     */
     void signage(Painter p, Random r, RoomPlan plan) {
         var font = ArtFont.get();
         String code = String.format("%s-%02d", sectorCode(plan.sector()), plan.depth() + 1);
@@ -154,6 +174,12 @@ final class RoomDetailPainter {
                     Pal.mix(scheme.accent(), scheme.wall()[1], LABEL_WALL_SHARE));
     }
 
+    /**
+     * Malt ein Band schräger Warnstreifen unter dem Sektionscode.
+     *
+     * @param p Leinwand
+     * @param x linke Kante des Bands in Pixeln
+     */
     private void warningStripes(Painter p, int x) {
         for (int i = 0; i < STRIPE_BAND_LENGTH_PX; i++)
             for (int y = 0; y < STRIPE_BAND_HEIGHT_PX; y++)
@@ -165,6 +191,12 @@ final class RoomDetailPainter {
                                 : scheme.wall()[0]);
     }
 
+    /**
+     * Liefert den Wandtext eines Themas.
+     *
+     * @param theme Thema des Raums
+     * @return Text in Grossbuchstaben oder {@code null}, wenn das Thema keinen hat
+     */
     private static String themeLabel(RoomTheme theme) {
         return switch (theme) {
             case TORPEDO -> "TORPEDO";
@@ -185,6 +217,12 @@ final class RoomDetailPainter {
         };
     }
 
+    /**
+     * Liefert das Kürzel einer Sektion für den Sektionscode.
+     *
+     * @param sector Sektionsnummer
+     * @return Kürzel aus zwei Buchstaben; unbekannte Nummern ergeben das Kürzel des Kommandodecks
+     */
     private static String sectorCode(int sector) {
         return switch (sector) {
             case RoomArt.STERN_SECTION -> "HK";
@@ -194,6 +232,18 @@ final class RoomDetailPainter {
         };
     }
 
+    /**
+     * Verschmutzt die Wand: dunkelt zufällige deckende Pixel ab, legt in der Hecksektion und im
+     * Ballastraum Roststreifen und im Forschungsdeck Algenbüschel an.
+     *
+     * <p>Zieht je Fleck Spalte und Zeile, je Roststreifen Spalte, Zeile und Länge, je Algenbüschel
+     * Spalte und Zeile und je Punkt Versatz, Höhe und Farbe; die Zahl der Züge hängt von der Breite
+     * ab.
+     *
+     * @param p Leinwand
+     * @param r Malstrom des Raumbilds
+     * @param plan Raumplan; liefert Sektion und Thema
+     */
     void grime(Painter p, Random r, RoomPlan plan) {
         int count = width * GRIME_SPOTS_PER_COLUMN;
         for (int i = 0; i < count; i++) {
@@ -227,6 +277,16 @@ final class RoomDetailPainter {
         }
     }
 
+    /**
+     * Legt die Vordergrundsilhouetten über die um den Parallaxenfaktor verbreiterte Ebene und in
+     * Maschinen- und Pumpenräumen zusätzlich Maschinen in festem Abstand.
+     *
+     * <p>Zieht die Lage der ersten Silhouette, dann je Silhouette Art und Grösse und danach den
+     * Abstand zur nächsten.
+     *
+     * @param r Malstrom des Raumbilds
+     * @param plan Raumplan; liefert das Thema
+     */
     void foregroundLayer(Random r, RoomPlan plan) {
         int w = (int) (width * FOREGROUND_PARALLAX_FACTOR) + FOREGROUND_EXTRA_PX;
         for (int x = r.nextInt(FOREGROUND_START_RANGE_PX);
