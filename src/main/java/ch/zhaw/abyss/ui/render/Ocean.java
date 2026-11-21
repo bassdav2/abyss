@@ -17,6 +17,10 @@ public final class Ocean {
         {0xFF1C2448, 0xFF10142C, 0xFF060816},
         {0xFF0E2A4A, 0xFF08172C, 0xFF030912}
     };
+
+    /** Geordnete 4 x 4-Rastermatrix (Bayer) für den Farbverlauf, Werte 0 bis 15. */
+    private static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+
     private final int width, height;
     private final int[] gradient;
     private final double[] snowX, snowY, snowSpeed;
@@ -109,11 +113,10 @@ public final class Ocean {
     private void buildGradient(int sector) {
         this.sector = sector;
         int[] c = SECTOR_COLORS[Math.max(0, Math.min(3, sector))];
-        int[] bayer = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
         for (int y = 0; y < height; y++) {
             double t = y / (double) height;
             for (int x = 0; x < width; x++) {
-                double v = t * 6 + (bayer[(y & 3) * 4 + (x & 3)] / 16.0 - .5);
+                double v = t * 6 + (BAYER[(y & 3) * 4 + (x & 3)] / 16.0 - .5);
                 int step = (int) Math.max(0, Math.min(6, Math.floor(v)));
                 int color =
                         step < 3
