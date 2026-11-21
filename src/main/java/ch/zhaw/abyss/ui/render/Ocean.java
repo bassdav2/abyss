@@ -70,6 +70,17 @@ public final class Ocean {
         if (sector != this.sector) buildGradient(sector);
         System.arraycopy(gradient, 0, frame.pixels(), 0, gradient.length);
         double t = calm ? 0 : time;
+        drawLightShafts(frame, camX, t);
+        int far = SECTOR_COLORS[Math.max(0, Math.min(3, sector))][2];
+        drawRockNeedles(frame, camX, far);
+        drawKelp(frame, camX, t, far);
+        drawLeviathan(frame, emissive, t, calm, far);
+        drawFishSchools(frame, camX, t, far);
+        drawGlowCreatures(frame, emissive, camX, t, far);
+        drawMarineSnow(frame, camX, t);
+    }
+
+    private void drawLightShafts(Frame frame, double camX, double t) {
         // Lichtschächte von oben
         for (int s = 0; s < 4; s++) {
             double base =
@@ -85,8 +96,10 @@ public final class Ocean {
                     if (((x0 + w + y) & 3) != 0) frame.add(x0 + w, y, 0xFF6FB8C8, .06 * fade);
             }
         }
+    }
+
+    private void drawRockNeedles(Frame frame, double camX, int far) {
         // Ferne Felsnadeln
-        int far = SECTOR_COLORS[Math.max(0, Math.min(3, sector))][2];
         int rockColor = Pal.mix(far, 0xFF000000, .3);
         for (int x = 0; x < width; x++) {
             int index = (int) ((x + camX * .15) % rocks.length);
@@ -94,6 +107,9 @@ public final class Ocean {
             int top = height - rocks[index];
             frame.fill(x, top, 1, height - top, rockColor);
         }
+    }
+
+    private void drawKelp(Frame frame, double camX, double t, int far) {
         // Tang
         for (int k = 0; k < 14; k++) {
             double x = ((k * 91 - camX * .32) % (width + 60) + width + 60) % (width + 60) - 30;
@@ -104,6 +120,9 @@ public final class Ocean {
                 if (y % 9 == 4) frame.pixel(px + 1, height - y, Pal.GREEN_1);
             }
         }
+    }
+
+    private void drawLeviathan(Frame frame, Frame emissive, double t, boolean calm, int far) {
         // Leviathan zieht alle 45 Sekunden vorbei
         double cycle = t % 45;
         if (!calm && cycle < 14) {
@@ -119,6 +138,9 @@ public final class Ocean {
             emissive.add((int) lx + 14, ly - 4, Pal.RUST_6, .9);
             emissive.add((int) lx + 15, ly - 4, Pal.RUST_5, .6);
         }
+    }
+
+    private void drawFishSchools(Frame frame, double camX, double t, int far) {
         // Fischschwarm
         for (int k = 0; k < 3; k++) {
             double sx =
@@ -133,6 +155,9 @@ public final class Ocean {
                 frame.pixel(fx - 1, fy, Pal.mix(far, Pal.TIDE, .4));
             }
         }
+    }
+
+    private void drawGlowCreatures(Frame frame, Frame emissive, double camX, double t, int far) {
         // Ferne Leuchtwesen
         for (int k = 0; k < 8; k++) {
             double x = ((k * 67 + Math.sin(t * .3 + k) * 20 - camX * .25) % width + width) % width;
@@ -142,6 +167,9 @@ public final class Ocean {
             emissive.add((int) x, (int) y, color, .35 * pulse);
             frame.pixel((int) x, (int) y, Pal.mix(far, color, .5));
         }
+    }
+
+    private void drawMarineSnow(Frame frame, double camX, double t) {
         // Meeresschnee driftet nach hinten
         for (int i = 0; i < snowX.length; i++) {
             double x =
