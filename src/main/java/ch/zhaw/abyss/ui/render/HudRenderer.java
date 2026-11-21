@@ -32,9 +32,6 @@ public final class HudRenderer {
      */
     public static final int H = WorldRenderer.UH;
 
-    /** Pixelschrift; ohne Leser seit dem Umbau, die Teile bekommen sie im Konstruktor. */
-    private final PixelFont font;
-
     /** Modell der Meldungen, geteilt mit Ansicht und Bossleiste. */
     private final HudMessages messages = new HudMessages();
 
@@ -65,7 +62,6 @@ public final class HudRenderer {
      * @param font Pixelschrift für alle Teile
      */
     public HudRenderer(PixelFont font) {
-        this.font = font;
         this.overlay = new MessageOverlay(font, messages);
         this.bossIntroOverlay = new BossIntroOverlay(font, messages);
         this.widgets = new HudWidgets(font);
