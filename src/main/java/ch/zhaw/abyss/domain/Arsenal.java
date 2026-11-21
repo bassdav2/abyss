@@ -6,9 +6,11 @@ package ch.zhaw.abyss.domain;
  */
 final class Arsenal {
     private final GameRun run;
+    private final DroneCompanion droneCompanion;
 
     Arsenal(GameRun run) {
         this.run = run;
+        this.droneCompanion = new DroneCompanion(run);
     }
 
     /**
@@ -329,32 +331,12 @@ final class Arsenal {
     }
 
     /**
-     * Lässt die Begleitdrohne auf den nächsten Gegner feuern.
+     * Leitet weiter an {@link DroneCompanion#update(double)}.
      *
      * @param dt Sekunden
      */
     void updateDrone(double dt) {
-        var p = run.player;
-        if (p.droneTime <= 0) return;
-        p.droneTime = Math.max(0, p.droneTime - dt);
-        p.droneCooldown -= dt;
-        if (p.droneCooldown > 0 || run.phase() != GameRun.Phase.RUNNING) return;
-        double originX = p.x - p.facing * 40, originY = p.y - 150;
-        var targets = run.grid().nearest(p.x, p.centerY(), 720, 1 + p.stats.extraProjectiles());
-        for (var e : targets) {
-            double angle = Math.atan2(e.centerY() - originY, e.x - originX);
-            run.shoot(
-                    Projectile.Kind.DRONE_SHOT,
-                    true,
-                    originX,
-                    originY,
-                    Math.cos(angle) * 900,
-                    Math.sin(angle) * 900,
-                    9,
-                    7,
-                    1.2);
-            p.droneCooldown = .42;
-        }
+        droneCompanion.update(dt);
     }
 
     // --- Horden-Werkzeuge: Blutrausch, Kreiselmesser, Teslafeld -------------------------------
