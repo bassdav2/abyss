@@ -14,14 +14,32 @@ import ch.zhaw.abyss.domain.DiverClass;
 final class LoadoutDraft {
     private Loadout loadout;
 
+    /**
+     * Liefert den Entwurf der Vorbereitung.
+     *
+     * @return aktueller Entwurf; {@code null}, bis die Vorbereitung zum ersten Mal geöffnet wurde
+     */
     Loadout current() {
         return loadout;
     }
 
+    /**
+     * Ersetzt den Entwurf der Vorbereitung.
+     *
+     * @param next neuer Entwurf
+     */
     void replace(Loadout next) {
         loadout = next;
     }
 
+    /**
+     * Legt den Entwurf beim ersten Aufruf aus der letzten Vorbereitung des Profils an und passt ihn
+     * an das Profil an, in dieser Reihenfolge: Eine nicht freigeschaltete Klasse wird zum
+     * Mechaniker, eine nicht freigeschaltete Fähigkeit oder Waffe wird die der Klasse, eine zu hohe
+     * Schwierigkeit wird die höchste erlaubte.
+     *
+     * @param profile Profil mit Freischaltungen, letzter Vorbereitung und höchster Schwierigkeit
+     */
     void fitTo(Profile profile) {
         if (loadout == null) loadout = profile.loadout();
         if (!profile.owns(loadout.diver())) loadout = loadout.withDiver(DiverClass.MECHANIC);
