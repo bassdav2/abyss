@@ -110,10 +110,21 @@ final class MasteryPage {
 
     private final Navigator nav;
 
+    /**
+     * Erzeugt die Seite Waffenmeisterschaft.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     */
     MasteryPage(Navigator nav) {
         this.nav = nav;
     }
 
+    /**
+     * Zeichnet für jede Waffe Stufe, Fortschritt und Bonus der Waffenmeisterschaft.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param career Talentstand mit den Stufen der Waffenmeisterschaft
+     */
     void draw(Gui g, Career career) {
         var profile = nav.service().profile();
         var f = g.frame();
