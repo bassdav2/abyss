@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 
 import ch.zhaw.abyss.domain.GameRun;
+import ch.zhaw.abyss.domain.RoomLayout;
 import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.PropArt;
@@ -46,27 +47,14 @@ final class StationPainter {
                         && run.room().kind() != RoomPlan.Kind.BRIDGE) {
                     boolean open = !run.rewardAvailable();
                     canvas.drawSprite(PropArt.pod(open, frameIndex), rx, floor, false, 0, 0);
-                    if (!open) {
-                        emissive.glow(
-                                rx,
-                                floor - 16,
-                                18,
-                                Pal.TEAL_5,
-                                .25 + .1 * Math.sin(view.time() * 4));
-                        if (fx.random().nextDouble() < .05)
-                            fx.burst(
-                                    Effects.Kind.BUBBLE,
-                                    toPixels(layout.rewardX()),
-                                    RoomArt.FLOOR - 20,
-                                    1,
-                                    20,
-                                    -Math.PI / 2,
-                                    1,
-                                    Pal.TEAL_6);
-                    }
+                    if (!open) drawClosedPodLure(view, layout, rx, floor);
                 }
             }
         }
+        drawExit(run, view, layout, camX, floor);
+    }
+
+    private void drawExit(GameRun run, FrameView view, RoomLayout layout, int camX, int floor) {
         int doorOpen =
                 run.phase() == GameRun.Phase.ROOM_CLEARED
                         ? Math.min(4, (int) (run.roomTime() * 6) % 100)
@@ -83,5 +71,19 @@ final class StationPainter {
                 emissive.add(ax + i, floor - 30 + i, Pal.TEAL_5, .8);
             }
         }
+    }
+
+    private void drawClosedPodLure(FrameView view, RoomLayout layout, int rx, int floor) {
+        emissive.glow(rx, floor - 16, 18, Pal.TEAL_5, .25 + .1 * Math.sin(view.time() * 4));
+        if (fx.random().nextDouble() < .05)
+            fx.burst(
+                    Effects.Kind.BUBBLE,
+                    toPixels(layout.rewardX()),
+                    RoomArt.FLOOR - 20,
+                    1,
+                    20,
+                    -Math.PI / 2,
+                    1,
+                    Pal.TEAL_6);
     }
 }
