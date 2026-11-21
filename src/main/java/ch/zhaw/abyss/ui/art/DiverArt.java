@@ -224,7 +224,7 @@ public final class DiverArt {
             int boot,
             int trim) {
         double ankleX = footX, ankleY = footY - 3;
-        double[] knee = joint(hipX, hipY, ankleX, ankleY, 6.6, 1);
+        double[] knee = new Kinematics(6.6, 1).joint(hipX, hipY, ankleX, ankleY);
         p.thick(hipX, hipY, knee[0], knee[1], width, color);
         p.thick(knee[0], knee[1], ankleX, ankleY, width - 1, color);
         // Taucherstiefel mit schwerer Sohle und Messingkappe.
@@ -244,7 +244,7 @@ public final class DiverArt {
             int color,
             int cuff,
             boolean heavy) {
-        double[] elbow = joint(shoulderX, shoulderY, handX, handY, 5.2, -1);
+        double[] elbow = new Kinematics(5.2, -1).joint(shoulderX, shoulderY, handX, handY);
         p.thick(shoulderX, shoulderY, elbow[0], elbow[1], heavy ? 4 : 3, color);
         p.thick(elbow[0], elbow[1], handX, handY, heavy ? 4 : 3, color);
         p.thick(
@@ -267,20 +267,6 @@ public final class DiverArt {
         p.light((int) x + 2, (int) y - 1, Pal.TEAL_6);
         p.light((int) x + 3, (int) y + 1, Pal.TEAL_5);
         p.light((int) x, (int) y - 4, Pal.TEAL_5);
-    }
-
-    private static double[] joint(
-            double ax, double ay, double bx, double by, double segment, int bend) {
-        double dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy);
-        double mx = (ax + bx) / 2, my = (ay + by) / 2;
-        if (d >= segment * 2 || d < .01) return new double[] {mx, my};
-        double h = Math.sqrt(segment * segment - (d / 2) * (d / 2));
-        double nx = -dy / d, ny = dx / d;
-        if (nx * bend < 0) {
-            nx = -nx;
-            ny = -ny;
-        }
-        return new double[] {mx + nx * h, my + ny * h};
     }
 
     private static void tanks(Painter p, double x, double y, int[] trim, boolean heavy) {
