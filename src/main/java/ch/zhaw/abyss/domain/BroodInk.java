@@ -18,26 +18,34 @@ final class BroodInk implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .8;
 
+    /**
+     * Setzt die Dauer der Tintenwolke schon bei der Wahl, also vor dem Ausholen. Eine laufende
+     * Wolke wird dabei neu gesetzt, nicht verlängert.
+     */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         run.ink = BroodBrain.INK_TIME;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Meldet {@code MACHINE} mit dem Text «INK», an dem Darstellung und Ton die Tinte erkennen. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "INK"));
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
