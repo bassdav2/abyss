@@ -22,7 +22,6 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Zeichnet die Ausrüstung während eines Tauchgangs: Figur mit Werten, Waffe und Fähigkeit,
@@ -39,10 +38,10 @@ final class InventoryScreen {
     static final int TOP_PANEL_Y_UI_PX = 66;
 
     /** Linke Kante der rechten Spalte in Oberflächenpixeln: {@value}. */
-    private static final int RIGHT_COLUMN_X_UI_PX = 328;
+    static final int RIGHT_COLUMN_X_UI_PX = 328;
 
     /** Breite der rechten Spalte in Oberflächenpixeln: {@value}. */
-    private static final int RIGHT_COLUMN_WIDTH_UI_PX = 616;
+    static final int RIGHT_COLUMN_WIDTH_UI_PX = 616;
 
     /** Breite der Tafeln für Waffe und Fähigkeit in Oberflächenpixeln: {@value}. */
     private static final int GEAR_PANEL_WIDTH_UI_PX = 302;
@@ -81,67 +80,6 @@ final class InventoryScreen {
      * Oberkante der Zeile unter den Namen von Waffe und Fähigkeit in Oberflächenpixeln: {@value}.
      */
     private static final int GEAR_LINE_Y_UI_PX = 100;
-
-    /** Oberkante der Tafel mit dem Upgrade-Raster in Oberflächenpixeln: {@value}. */
-    private static final int GRID_PANEL_Y_UI_PX = 134;
-
-    /** Höhe der Tafel mit dem Upgrade-Raster in Oberflächenpixeln: {@value}. */
-    private static final int GRID_PANEL_HEIGHT_UI_PX = 180;
-
-    /** Höchstzahl der Felder im Upgrade-Raster: {@value}. */
-    private static final int GRID_MAX_ITEMS = 60;
-
-    /** Felder je Reihe im Upgrade-Raster: {@value}. */
-    private static final int GRID_COLUMNS = 15;
-
-    /** Linke Kante des Upgrade-Rasters in Oberflächenpixeln: {@value}. */
-    private static final int GRID_X_UI_PX = 340;
-
-    /** Oberkante des Upgrade-Rasters in Oberflächenpixeln: {@value}. */
-    private static final int GRID_Y_UI_PX = 144;
-
-    /** Rasterabstand der Upgrade-Felder in Oberflächenpixeln: {@value}. */
-    private static final int GRID_SPACING_UI_PX = 40;
-
-    /** Seitenlänge eines Upgrade-Feldes in Oberflächenpixeln: {@value}. */
-    private static final int GRID_CELL_UI_PX = 36;
-
-    /** Abstand des Symbols vom Rand seines Feldes in Oberflächenpixeln: {@value}. */
-    private static final int GRID_ICON_INSET_UI_PX = 2;
-
-    /** Vergrösserung der Symbole im Upgrade-Raster: {@value}. */
-    private static final int GRID_ICON_SCALE = 2;
-
-    /** Stapelzahl, bis zu der ein Feld keine Zahl trägt: {@value}. */
-    private static final int SINGLE_STACK = 1;
-
-    /** Rechte Kante der Stapelzahl ab dem linken Feldrand in Oberflächenpixeln: {@value}. */
-    private static final int BADGE_RIGHT_UI_PX = 34;
-
-    /** Rand links der Stapelzahl in Oberflächenpixeln: {@value}. */
-    private static final int BADGE_PAD_LEFT_UI_PX = 3;
-
-    /**
-     * Breite der Ränder links und rechts der Stapelzahl zusammen in Oberflächenpixeln: {@value}.
-     */
-    private static final int BADGE_PADDING_UI_PX = 4;
-
-    /**
-     * Oberkante des Grunds der Stapelzahl ab dem oberen Feldrand in Oberflächenpixeln: {@value}.
-     */
-    private static final int BADGE_Y_UI_PX = 24;
-
-    /** Höhe des Grunds der Stapelzahl in Oberflächenpixeln: {@value}. */
-    private static final int BADGE_HEIGHT_UI_PX = 11;
-
-    /** Grund der Stapelzahl, fast deckend (ARGB). */
-    private static final int BADGE_FILL = 0xE0000000;
-
-    /** Oberkante der Stapelzahl ab dem oberen Feldrand in Oberflächenpixeln: {@value}. */
-    private static final int BADGE_TEXT_Y_UI_PX = 26;
-
-    /** Vergrösserung der Stapelzahl: {@value}. */
-    private static final int BADGE_TEXT_SCALE = 1;
 
     /** Oberkante des Detailmonitors in Oberflächenpixeln: {@value}. */
     private static final int DETAIL_Y_UI_PX = 322;
@@ -242,7 +180,7 @@ final class InventoryScreen {
         // Modulraster
         var items = new ArrayList<Item>();
         for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
-        Item shown = drawGrid(g, f, p, items);
+        Item shown = InventoryGrid.drawGrid(g, f, p, items);
         drawDetail(g, p, shown);
         drawSynergies(g, p);
         g.prefer(items.isEmpty() ? "resume" : "item." + items.getFirst().name());
@@ -288,57 +226,6 @@ final class InventoryScreen {
                 Gui.TEXT,
                 GEAR_TITLE_SCALE);
         g.text(MODULE_TEXT_X_UI_PX, GEAR_LINE_Y_UI_PX, p.module().cost() + " ENERGIE", Pal.TEAL_5);
-    }
-
-    private static Item drawGrid(Gui g, Frame f, Player p, List<Item> items) {
-        g.panel(
-                RIGHT_COLUMN_X_UI_PX,
-                GRID_PANEL_Y_UI_PX,
-                RIGHT_COLUMN_WIDTH_UI_PX,
-                GRID_PANEL_HEIGHT_UI_PX);
-        Item shown = null;
-        for (int i = 0; i < Math.min(items.size(), GRID_MAX_ITEMS); i++) {
-            var item = items.get(i);
-            int x = GRID_X_UI_PX + (i % GRID_COLUMNS) * GRID_SPACING_UI_PX,
-                    y = GRID_Y_UI_PX + (i / GRID_COLUMNS) * GRID_SPACING_UI_PX;
-            String id = "item." + item.name();
-            g.card(
-                    id,
-                    x,
-                    y,
-                    GRID_CELL_UI_PX,
-                    GRID_CELL_UI_PX,
-                    MenuScreens.rarityColor(item.rarity()),
-                    true);
-            if (g.focused(id) || shown == null) shown = item;
-            g.icon(
-                    IconArt.item(item),
-                    x + GRID_ICON_INSET_UI_PX,
-                    y + GRID_ICON_INSET_UI_PX,
-                    GRID_ICON_SCALE);
-            if (p.stacks(item) > SINGLE_STACK) {
-                String n = "" + p.stacks(item);
-                drawStackBadge(g, f, n, x, y);
-            }
-        }
-        return shown;
-    }
-
-    private static void drawStackBadge(Gui g, Frame f, String n, int x, int y) {
-        f.fill(
-                x + BADGE_RIGHT_UI_PX - g.width(n) - BADGE_PAD_LEFT_UI_PX,
-                y + BADGE_Y_UI_PX,
-                g.width(n) + BADGE_PADDING_UI_PX,
-                BADGE_HEIGHT_UI_PX,
-                BADGE_FILL);
-        g.font()
-                .draw(
-                        f,
-                        n,
-                        x + BADGE_RIGHT_UI_PX - g.width(n) - 1,
-                        y + BADGE_TEXT_Y_UI_PX,
-                        Pal.RUST_6,
-                        BADGE_TEXT_SCALE);
     }
 
     private static void drawDetail(Gui g, Player p, Item shown) {
