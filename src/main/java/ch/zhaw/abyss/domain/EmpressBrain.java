@@ -27,9 +27,6 @@ final class EmpressBrain extends BossBrain {
         {STARBURST, DASH, SUN_DANCE, RAIN, BOLTS, DASH, RAINBOW, LANCES}
     };
 
-    /** Übergang: steht für jedes Muster, das noch keine eigene Klasse hat. */
-    private static final BossAttack LEGACY = new EmpressLegacyAttack();
-
     /** Angriffsmuster der Prismenkaiserin, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new EmpressBolts(),
@@ -38,9 +35,9 @@ final class EmpressBrain extends BossBrain {
         new EmpressDash(),
         new EmpressRainbow(),
         new EmpressLanceRain(),
-        LEGACY, // BROOD
-        LEGACY, // STARBURST
-        LEGACY // ASCEND
+        new EmpressBrood(),
+        new EmpressStarburst(),
+        new EmpressAscend()
     };
 
     @Override
@@ -88,66 +85,9 @@ final class EmpressBrain extends BossBrain {
         return run.enemyDamage() * (e.furious ? 1.5 : 1);
     }
 
-    /** Übergang: Ausholzeit für Muster ohne eigene Klasse. */
-    static double legacyWindupTime(Enemy e) {
-        return switch (e.pattern) {
-            case BROOD -> .8;
-            case STARBURST -> .9;
-            default -> 2.2;
-        };
-    }
-
-    /** Übergang: Vorwarnung für Muster ohne eigene Klasse. */
-    static Telegraph legacyTelegraph(Enemy e, GameRun run) {
-        return switch (e.pattern) {
-            case STARBURST, ASCEND ->
-                    new Telegraph(Telegraph.Shape.CIRCLE, e.x, e.centerY(), 180, 0);
-            default -> null;
-        };
-    }
-
-    /** Übergang: Ausholen für Muster ohne eigene Klasse. */
-    static void legacyWindup(BossBrain brain, Enemy e, GameRun run, double dt) {
-        double center = run.layout().width() / 2;
-        switch (e.pattern) {
-            case ASCEND -> Steering.flyTo(e, center, GameRun.FLOOR - 420 + e.height / 2, 700);
-            default -> brain.idle(e, run, dt);
-        }
-    }
-
-    /** Übergang: Angriffsdauer für Muster ohne eigene Klasse. */
-    static double legacyStrikeTime(Enemy e) {
-        return switch (e.pattern) {
-            case STARBURST -> 1.6;
-            case ASCEND -> 1.2;
-            default -> .3;
-        };
-    }
-
     @Override
     void beforeBegin(Enemy e, GameRun run) {
         e.clock = 0;
-    }
-
-    /** Übergang: Angriffsbeginn für Muster ohne eigene Klasse. */
-    static void legacyStrikeStart(Enemy e, GameRun run) {
-        switch (e.pattern) {
-            case BROOD -> {
-                if (minions(e, run) < 4)
-                    for (int i = 0; i < 3; i++)
-                        run.summon(
-                                EnemyKind.PRISM,
-                                e.x + (i - 1) * 220,
-                                GameRun.FLOOR - 260 - (i % 2) * 80,
-                                e);
-            }
-            case ASCEND -> {
-                e.veiled = false;
-                ring(e, run, 32, 300, Double.NaN);
-                run.emit(new GameEvent(GameEvent.Type.PULSE, e.x, e.centerY(), -500, ""));
-            }
-            default -> {}
-        }
     }
 
     @Override
@@ -157,28 +97,11 @@ final class EmpressBrain extends BossBrain {
         return before;
     }
 
-    /** Übergang: Angriffsschritt für Muster ohne eigene Klasse. */
-    static void legacyStrike(BossBrain brain, Enemy e, GameRun run, double dt, double before) {
-        switch (e.pattern) {
-            case STARBURST -> {
-                for (int k = 0; k < 3; k++)
-                    if (before <= k * .5 && e.clock > k * .5)
-                        ring(
-                                e,
-                                run,
-                                22,
-                                230 + k * 30,
-                                Math.atan2(run.player.centerY() - e.centerY(), run.player.x - e.x));
-            }
-            default -> brain.idle(e, run, dt);
-        }
-    }
-
     /**
      * Sternenbruch: ein Ring aus Prismageschossen mit einer Lücke in Richtung {@code gapAngle}. Mit
      * {@link Double#NaN} schliesst sich der Ring vollständig.
      */
-    private static void ring(Enemy e, GameRun run, int count, double speed, double gapAngle) {
+    static void ring(Enemy e, GameRun run, int count, double speed, double gapAngle) {
         for (int k = 0; k < count; k++) {
             double angle = k * Math.PI * 2 / count + e.clock;
             if (!Double.isNaN(gapAngle)
@@ -208,14 +131,6 @@ final class EmpressBrain extends BossBrain {
     @Override
     void beforeEnd(Enemy e, GameRun run) {
         e.veiled = false;
-    }
-
-    /** Übergang: Erholungszeit für Muster ohne eigene Klasse. */
-    static double legacyRecoverTime(Enemy e) {
-        return switch (e.pattern) {
-            case ASCEND -> 1;
-            default -> .9;
-        };
     }
 
     @Override
