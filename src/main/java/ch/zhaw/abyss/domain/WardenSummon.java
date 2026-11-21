@@ -24,16 +24,23 @@ final class WardenSummon implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = .9;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Ruft Begleiter, wenn weniger als die Obergrenze leben: je einen links und rechts am Boden, im
+     * ersten Durchlauf Schrottläufer, danach Zündmilben und dazu eine Panzerkrabbe am Standort des
+     * Schottmeisters. Verbraucht je Begleiter eine Kennung, in dieser Folge.
+     */
     @Override
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT_COUNT) {
@@ -44,6 +51,7 @@ final class WardenSummon implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
