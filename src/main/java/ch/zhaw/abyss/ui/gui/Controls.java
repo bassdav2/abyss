@@ -7,6 +7,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Führt den gemeinsamen Bildzustand der Bedienelemente (höchstens eine Auslösung pro Bild,
  * Rückmeldung beim Auslösen) und zeichnet die auslösenden Elemente Taste und Kippschalter.
  *
+ * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
+ * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiInput}, {@link
  * FocusMap}, {@link ValueControls} und {@link HologramCard}.
  */
@@ -84,9 +87,20 @@ final class Controls {
     private final GuiInput input;
     private final FocusMap focusMap;
     private final ControlShapes shapes;
+
+    /** Ob im laufenden Bild schon ein Element ausgelöst hat; höchstens eines löst pro Bild aus. */
     private boolean fired;
+
+    /** Rückmeldung beim Auslösen, etwa ein Klickgeräusch; anfangs ohne Wirkung. */
     private Runnable onConfirm = () -> {};
 
+    /**
+     * Erzeugt die auslösenden Bedienelemente mit leerem Bildzustand.
+     *
+     * @param gui Oberfläche mit Zielbild, Zeit, Text und Fokusabfrage
+     * @param input Eingabe des Bildes
+     * @param focusMap Fokuskarte, die beim Auslösen den Fokus setzt
+     */
     Controls(Gui gui, GuiInput input, FocusMap focusMap) {
         this.gui = gui;
         this.input = input;
@@ -98,30 +112,51 @@ final class Controls {
         return gui.frame();
     }
 
+    /**
+     * Setzt die Rückmeldung beim Auslösen.
+     *
+     * @param action Rückmeldung, etwa ein Klickgeräusch
+     */
     void onConfirm(Runnable action) {
         onConfirm = action;
     }
 
+    /** Beginnt ein Bild: noch kein Element hat ausgelöst. */
     void begin() {
         fired = false;
     }
 
+    /**
+     * Fragt, ob im laufenden Bild schon ein Element ausgelöst hat.
+     *
+     * @return {@code true}, wenn ja
+     */
     boolean fired() {
         return fired;
     }
 
+    /** Vermerkt, dass im laufenden Bild ein Element ausgelöst hat. */
     void markFired() {
         fired = true;
     }
 
+    /** Führt die Rückmeldung beim Auslösen aus. */
     void notifyConfirm() {
         onConfirm.run();
     }
 
     /**
-     * Registriert eine Fläche und prüft, ob sie ausgelöst wurde.
+     * Registriert eine Fläche und prüft, ob sie ausgelöst wurde. Löst sie aus, verbraucht sie Klick
+     * und Bestätigung, erhält den Fokus und führt die Rückmeldung aus.
      *
-     * @return {@code true} bei Klick oder Bestätigung mit Fokus
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param enabled auslösbar
+     * @return {@code true} bei Klick oder Bestätigung mit Fokus, sofern in diesem Bild noch nichts
+     *     ausgelöst hat
      */
     boolean activated(String id, int x, int y, int w, int h, boolean enabled) {
         gui.target(id, x, y, w, h);
@@ -139,6 +174,19 @@ final class Controls {
         return hit;
     }
 
+    /**
+     * Zeichnet eine Taste und wertet sie aus; siehe {@link Gui#button}.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante in Oberflächenpixeln
+     * @param y obere Kante in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param label Beschriftung
+     * @param tone Farbfamilie; {@link Gui.Tone#QUIET} zeichnet nur die Beschriftung
+     * @param enabled auslösbar
+     * @return {@code true}, wenn die Taste in diesem Bild ausgelöst wurde
+     */
     boolean button(
             String id, int x, int y, int w, int h, String label, Gui.Tone tone, boolean enabled) {
         boolean hit = activated(id, x, y, w, h, enabled);
@@ -177,6 +225,16 @@ final class Controls {
         return hit;
     }
 
+    /**
+     * Zeichnet die Fokuszeichen einer Taste: pulsierenden Rahmen, aufgehellte Lichtkante und zwei
+     * Winkelpfeile.
+     *
+     * @param x linke Kante in Oberflächenpixeln
+     * @param top Oberkante des Tastenkörpers, eingesunken um den Druck, in Oberflächenpixeln
+     * @param w Breite in Oberflächenpixeln
+     * @param h Höhe in Oberflächenpixeln
+     * @param t wirksame Farbfamilie
+     */
     private void drawFocus(int x, int top, int w, int h, Gui.Tone t) {
         double pulse =
                 BUTTON_PULSE_BASE_ALPHA
@@ -188,6 +246,15 @@ final class Controls {
         shapes.chevron(x + w + 2, top + h / 2 - 3, t.glow, true);
     }
 
+    /**
+     * Wählt die Schriftgrösse der Beschriftung: doppelt bei hohen Tasten, sofern sie mit Rand
+     * hineinpasst.
+     *
+     * @param w Breite der Taste in Oberflächenpixeln
+     * @param h Höhe der Taste in Oberflächenpixeln
+     * @param label Beschriftung
+     * @return {@link #BIG_LABEL_SCALE} oder {@link #NORMAL_LABEL_SCALE}
+     */
     private int labelScale(int w, int h, String label) {
         return h >= BIG_LABEL_MIN_HEIGHT_UI_PX
                         && gui.width(label) * BIG_LABEL_SCALE <= w - BIG_LABEL_MARGIN_UI_PX
@@ -195,6 +262,17 @@ final class Controls {
                 : NORMAL_LABEL_SCALE;
     }
 
+    /**
+     * Zeichnet einen Kippschalter mit Beschriftung und wertet ihn aus; siehe {@link Gui#toggle}.
+     *
+     * @param id eindeutiger Name im Bildschirm
+     * @param x linke Kante der Schiene in Oberflächenpixeln
+     * @param y obere Kante der Schiene in Oberflächenpixeln
+     * @param w Breite der ganzen Zeile in Oberflächenpixeln
+     * @param label Beschriftung
+     * @param value bisheriger Zustand
+     * @return neuer Zustand, umgeschaltet beim Auslösen
+     */
     boolean toggle(String id, int x, int y, int w, String label, boolean value) {
         boolean hit = activated(id, x - 4, y - 4, w, TOGGLE_ROW_HEIGHT_UI_PX, true);
         boolean next = hit != value;
