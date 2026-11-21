@@ -163,6 +163,14 @@ final class SubmarineTitle {
     private final PixelFont font;
     private final SubmarineHull hull;
 
+    /**
+     * Merkt sich Zeichenziele und Mitarbeiter der Titelszene.
+     *
+     * @param stage Zeichenziele der Szene (Farb- und Leuchtebene, Lichtkarte, Nachbearbeitung)
+     * @param ocean Meer hinter dem Boot
+     * @param font Schrift für den Schriftzug
+     * @param hull Zeichner des Rumpfs
+     */
     SubmarineTitle(SubmarineScene.Stage stage, Ocean ocean, PixelFont font, SubmarineHull hull) {
         this.frame = stage.frame();
         this.emissive = stage.emissive();
@@ -173,6 +181,14 @@ final class SubmarineTitle {
         this.hull = hull;
     }
 
+    /**
+     * Zeichnet das Titelbild: Meer, Lichtschächte, Boot, Licht, Nachbearbeitung und auf Wunsch den
+     * Schriftzug, in dieser Reihenfolge.
+     *
+     * @param time Zeit in Sekunden
+     * @param calm ruhige Darstellung ohne Bewegung
+     * @param showTitle Schriftzug zeichnen
+     */
     void draw(double time, boolean calm, boolean showTitle) {
         emissive.clear(0);
         double drift = calm ? 0 : time * DRIFT_PX_PER_SECOND;
@@ -208,6 +224,12 @@ final class SubmarineTitle {
         if (showTitle) drawLogo();
     }
 
+    /**
+     * Zeichnet die schräg einfallenden Lichtschächte von der Oberfläche.
+     *
+     * @param time Zeit in Sekunden
+     * @param calm ruhige Darstellung ohne Schwanken
+     */
     private void drawSurfaceShafts(double time, boolean calm) {
         // Lichtschächte von der Oberfläche
         for (int k = 0; k < SHAFT_COUNT; k++) {
@@ -232,6 +254,10 @@ final class SubmarineTitle {
         }
     }
 
+    /**
+     * Zeichnet den Schriftzug, färbt seine untere Hälfte im fertigen Bild zum Türkis um und setzt
+     * die Unterzeile darunter.
+     */
     private void drawLogo() {
         int w = font.width("ABYSS", LOGO_SCALE);
         int x = CENTER_X_PX - w / 2, y = LOGO_Y_PX;
