@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Leuchtqualle: treibt heran und entlädt einen Stromstoss.
+ * Verhalten der Leuchtqualle, eines schwebenden Gegners: treibt wippend auf die Figur zu und
+ * entlädt in ihrer Nähe einen Stromstoss im Kreis, der schockt.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
@@ -41,6 +42,7 @@ final class JellyBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.4;
 
+    /** Treibt wippend auf einen Punkt knapp über dem Fusspunkt der Figur zu. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
@@ -52,22 +54,30 @@ final class JellyBrain extends Brain {
                 Steering.speed(enemy));
     }
 
+    /** Holt aus, sobald die Mitte der Figur nah genug an der Mitte der Qualle ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                 < ATTACK_RANGE;
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     double windupTime(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreisvorwarnung um die Qualle mit dem Radius des Stromstosses. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), SHOCK_RADIUS, 0);
     }
 
+    /**
+     * Meldet {@code SHOCK} mit dem Radius als Betrag und trifft die Figur, wenn ihre Mitte im
+     * Radius liegt. Nur ein angenommener Treffer schockt; die Trefferprüfung läuft erst nach der
+     * Abstandsprüfung und kann über die Figur auf die Qualle zurückwirken.
+     */
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         run.emit(new GameEvent(GameEvent.Type.SHOCK, enemy.x, enemy.centerY(), SHOCK_RADIUS, ""));
@@ -77,16 +87,19 @@ final class JellyBrain extends Brain {
             run.player.statuses.apply(Status.SHOCK, SHOCK_SECONDS);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     double strikeTime(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     double recoverTime(Enemy enemy) {
         return RECOVER_SECONDS;
     }
 
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden. */
     @Override
     double cooldown(Enemy enemy) {
         return COOLDOWN_SECONDS;
