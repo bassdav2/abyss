@@ -18,27 +18,45 @@ import static ch.zhaw.abyss.infrastructure.music.Motifs.THEME;
  * Tonhöhen, Takte, Pegel und Sendeanteile.
  */
 final class ResearchScore {
+    /** Hauptriff der Takte 1 bis 8 und 25 bis 32, acht Takte in Sechzehnteln. */
+    private static final String RIFF_A =
+            "c5:3 f5:3 ab5:2 g5:4 f5:4 | c5:12 .:4 | c5:3 f5:3 ab5:2 c6:4 bb5:4 | ab5:12 .:4"
+                    + " | bb4:3 db5:3 f5:2 ab5:4 f5:4 | db5:12 .:4 | c5:3 e5:3 g5:2 bb5:4 g5:4"
+                    + " | e5:12 .:4";
+
+    /** Riff des dritten Teils (Takte 17 bis 24), acht Takte in Sechzehnteln. */
+    private static final String RIFF_C =
+            "bb4:8 db5:4 f5:4 | eb5:8 c5:8 | bb4:8 db5:4 gb5:4 | f5:12 .:4 | gb5:4 f5:4 eb5:4"
+                    + " db5:4 | f5:8 c5:4 ab4:4 | g4:8 c5:4 e5:4 | g5:12 .:4";
+
     private ResearchScore() {}
 
     /** Forschungsdeck: gläserne Glocken, gebrochener Rhythmus, phrygische Farben. */
     static Song build() {
         var s = new Song(SongIds.RESEARCH, "Glasgarten", 108, 32);
+        room(s);
+        s.harmony(
+                "Fm Fm Dbmaj7 Dbmaj7 Bbm Bbm C C Dbmaj7 Eb Fm C7 Dbmaj7 Eb Bbm C7"
+                        + " Gbmaj7 Fm Gbmaj7 Fm Ebm Dbmaj7 C C Fm Fm Dbmaj7 Dbmaj7 Bbm Bbm C C");
+        alwaysPlaying(s);
+        fromClearedRoom(s);
+        fromCombat(s);
+        fromHeavyCombat(s);
+        return s;
+    }
+
+    /** Setzt Pegel, Hall und Echo des Stücks. */
+    private static void room(Song s) {
         s.gain = .83;
         s.reverbSize = 1.5;
         s.reverbSeconds = 4.2;
         s.reverbBrightness = .6;
         s.delayBeats = 1.5;
         s.delayFeedback = .45;
-        s.harmony(
-                "Fm Fm Dbmaj7 Dbmaj7 Bbm Bbm C C Dbmaj7 Eb Fm C7 Dbmaj7 Eb Bbm C7"
-                        + " Gbmaj7 Fm Gbmaj7 Fm Ebm Dbmaj7 C C Fm Fm Dbmaj7 Dbmaj7 Bbm Bbm C C");
-        String riffA =
-                "c5:3 f5:3 ab5:2 g5:4 f5:4 | c5:12 .:4 | c5:3 f5:3 ab5:2 c6:4 bb5:4 | ab5:12 .:4"
-                        + " | bb4:3 db5:3 f5:2 ab5:4 f5:4 | db5:12 .:4 | c5:3 e5:3 g5:2 bb5:4 g5:4"
-                        + " | e5:12 .:4";
-        String riffC =
-                "bb4:8 db5:4 f5:4 | eb5:8 c5:8 | bb4:8 db5:4 gb5:4 | f5:12 .:4 | gb5:4 f5:4 eb5:4"
-                        + " db5:4 | f5:8 c5:4 ab4:4 | g4:8 c5:4 e5:4 | g5:12 .:4";
+    }
+
+    /** Legt die Stimmen ohne Schicht an; sie spielen bei jeder Intensität. */
+    private static void alwaysPlaying(Song s) {
         s.synth("pad", Instruments.glassPad()).add(s.pad(65)).gain(.126).sends(0, .5);
         s.synth("bells", Instruments.glass())
                 .add(s.arp(65, "0 . . 1 . . 2 . 3 . . 2 . . 4 ."))
@@ -49,6 +67,10 @@ final class ResearchScore {
                 .gain(.1)
                 .sends(.5, .6);
         s.synth("sub", Instruments.sub()).add(s.roots(29)).gain(.119);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#CLEARED_ROOM} an. */
+    private static void fromClearedRoom(Song s) {
         s.drum("rim", RIM)
                 .add(s.hits(". . . . x . . x . . . . x . . ."))
                 .layer(Layers.CLEARED_ROOM)
@@ -60,6 +82,10 @@ final class ResearchScore {
                 .layer(Layers.CLEARED_ROOM)
                 .gain(.325)
                 .pan(-.3);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#COMBAT} an. */
+    private static void fromCombat(Song s) {
         s.drum("kick", KICK).add(s.hits(BREAK)).layer(Layers.COMBAT).gain(.429).sidechain();
         s.drum("snare", SNARE)
                 .add(s.hits(". . . . X . . o . o . . X . . o"))
@@ -76,10 +102,14 @@ final class ResearchScore {
                 .gain(.13)
                 .sends(.35, .25)
                 .duck(.35);
+    }
+
+    /** Legt die Stimmen ab {@link Layers#HEAVY_COMBAT} an. */
+    private static void fromHeavyCombat(Song s) {
         s.synth("riff", Instruments.glassLead())
-                .add(s.melody(1, riffA))
-                .add(s.melody(17, riffC))
-                .add(s.melody(25, riffA))
+                .add(s.melody(1, RIFF_A))
+                .add(s.melody(17, RIFF_C))
+                .add(s.melody(25, RIFF_A))
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.21)
                 .sends(.4, .35);
@@ -101,6 +131,5 @@ final class ResearchScore {
                 .layer(Layers.HEAVY_COMBAT)
                 .gain(.2)
                 .sends(.2, .3);
-        return s;
     }
 }
