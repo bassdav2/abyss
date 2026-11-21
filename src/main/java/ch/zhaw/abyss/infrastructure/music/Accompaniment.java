@@ -33,7 +33,7 @@ final class Accompaniment {
             String token = tokens.get(i % tokens.size());
             double beat = i * step;
             if (token.equals("-")) {
-                for (double[] o : open) o[1] += step;
+                for (double[] o : open) o[StepPattern.OPEN_LENGTH] += step;
                 continue;
             }
             StepPattern.close(open, notes);
