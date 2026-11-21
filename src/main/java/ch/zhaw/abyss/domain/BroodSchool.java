@@ -15,43 +15,93 @@ final class BroodSchool implements BossAttack {
         GameRun.FLOOR - 40, GameRun.FLOOR - 190, GameRun.FLOOR - 340
     };
 
+    /** Anzahl Höhen, auf denen Fische ziehen können ({@value}). */
+    private static final int ROW_COUNT = 3;
+
+    /** Anzahl Höhen, die für die Lücke des zweiten Zugs übrig bleiben ({@value}). */
+    private static final int OTHER_ROW_COUNT = 2;
+
+    /** Anzahl Züge je Fischzug; der zweite kommt von der Gegenseite ({@value}). */
+    private static final int PASS_COUNT = 2;
+
+    /** Anzahl Fische je Höhe und Zug ({@value}). */
+    private static final int FISH_PER_ROW_COUNT = 3;
+
+    /** Abstand des vordersten Fischs hinter dem Raumrand in Welteinheiten ({@value}). */
+    private static final int START_MARGIN = 40;
+
+    /** Abstand hintereinander ziehender Fische in Welteinheiten ({@value}). */
+    private static final int FISH_SPACING = 70;
+
+    /** Höhenversatz aufeinanderfolgender Fische einer Reihe in Welteinheiten ({@value}). */
+    private static final int FISH_STAGGER = 22;
+
+    /** Flugrichtung nach rechts in Radiant, für Fische vom linken Rand ({@value}). */
+    private static final int RIGHTWARD_RADIANS = 0;
+
+    /** Tempo der Fische in Welteinheiten je Sekunde ({@value}). */
+    private static final int FISH_SPEED = 1150;
+
+    /** Schaden eines Fischs vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int FISH_DAMAGE = 12;
+
+    /** Vorwarnzeit des ersten Zugs in Sekunden ({@value}). */
+    private static final double FIRST_PASS_WARNING_SECONDS = 1.1;
+
+    /** Zusätzliche Vorwarnzeit je weiterem Zug in Sekunden ({@value}). */
+    private static final double WARNING_SECONDS_PER_PASS = 1.1;
+
+    /** Farbton der Fische als Anteil des Farbkreises ({@value}). */
+    private static final double FISH_HUE = .5;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .6;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .25;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .8;
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        int first = run.rng.nextInt(3);
-        int second = (first + 1 + run.rng.nextInt(2)) % 3;
-        for (int round = 0; round < 2; round++) {
+        int first = run.rng.nextInt(ROW_COUNT);
+        int second = (first + 1 + run.rng.nextInt(OTHER_ROW_COUNT)) % ROW_COUNT;
+        for (int round = 0; round < PASS_COUNT; round++) {
             boolean fromLeft = (round == 0) == (run.player.x > width / 2);
             int gap = round == 0 ? first : second;
-            for (int row = 0; row < 3; row++) {
+            for (int row = 0; row < ROW_COUNT; row++) {
                 if (row == gap) continue;
-                for (int k = 0; k < 3; k++)
+                for (int k = 0; k < FISH_PER_ROW_COUNT; k++)
                     run.lance(
                             new Lance(
-                                    fromLeft ? -40 - k * 70 : width + 40 + k * 70,
-                                    ROW_HEIGHTS[row] + (k - 1) * 22,
-                                    fromLeft ? 0 : Math.PI,
-                                    1150,
-                                    12 * run.enemyDamage(),
-                                    1.1 + round * 1.1,
+                                    fromLeft
+                                            ? -START_MARGIN - k * FISH_SPACING
+                                            : width + START_MARGIN + k * FISH_SPACING,
+                                    ROW_HEIGHTS[row] + (k - 1) * FISH_STAGGER,
+                                    fromLeft ? RIGHTWARD_RADIANS : Math.PI,
+                                    FISH_SPEED,
+                                    FISH_DAMAGE * run.enemyDamage(),
+                                    FIRST_PASS_WARNING_SECONDS + round * WARNING_SECONDS_PER_PASS,
                                     Lance.Style.FISH,
-                                    .5));
+                                    FISH_HUE));
             }
         }
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .6;
+        return WINDUP_SECONDS;
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .25;
+        return STRIKE_SECONDS;
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return .8;
+        return RECOVER_SECONDS;
     }
 }
