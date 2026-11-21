@@ -18,6 +18,18 @@ public final class PixelFont {
     /** Zeilenhöhe in Pixeln bei Skalierung 1. */
     public static final int LINE = 11;
 
+    /** Breite des Leerzeichens in Pixeln bei Skalierung 1. */
+    private static final int SPACE_WIDTH_PX = 3;
+
+    /** Abstand zwischen zwei Glyphen in Pixeln bei Skalierung 1. */
+    private static final int GLYPH_GAP_PX = 1;
+
+    /** Länge der Marke {@code @}, auf die in der Ressource das Zeichen einer Glyphe folgt. */
+    private static final int GLYPH_MARKER_LENGTH = 1;
+
+    /** Breite einer Glyphe ohne Zeilen in Pixeln. */
+    private static final int EMPTY_GLYPH_WIDTH_PX = 1;
+
     private record Glyph(boolean[] bits, int width, int height) {}
 
     private final Map<Integer, Glyph> glyphs = new HashMap<>();
@@ -36,15 +48,15 @@ public final class PixelFont {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith("#") && current == null) continue;
-                if (line.startsWith("@") && line.length() > 1) {
+                if (line.startsWith("@") && line.length() > GLYPH_MARKER_LENGTH) {
                     if (current != null) glyphs.put(current, parse(rows));
-                    current = line.codePointAt(1);
+                    current = line.codePointAt(GLYPH_MARKER_LENGTH);
                     rows.clear();
                 } else if (current != null && !line.isEmpty()) rows.add(line);
             }
             if (current != null) glyphs.put(current, parse(rows));
         }
-        glyphs.put((int) ' ', new Glyph(new boolean[0], 3, 0));
+        glyphs.put((int) ' ', new Glyph(new boolean[0], SPACE_WIDTH_PX, 0));
     }
 
     /**
@@ -60,7 +72,7 @@ public final class PixelFont {
     }
 
     private static Glyph parse(List<String> rows) {
-        int width = rows.stream().mapToInt(String::length).max().orElse(1);
+        int width = rows.stream().mapToInt(String::length).max().orElse(EMPTY_GLYPH_WIDTH_PX);
         var bits = new boolean[width * rows.size()];
         for (int y = 0; y < rows.size(); y++)
             for (int x = 0; x < rows.get(y).length(); x++)
@@ -78,12 +90,12 @@ public final class PixelFont {
     /** Ersatz für typografische Zeichen ohne eigene Glyphe. */
     private static int substitute(int codePoint) {
         return switch (codePoint) {
-            case 0x2212, 0x2010, 0x2011 -> '-';
-            case 0x2014 -> 0x2013;
-            case 0x2019, 0x2018, 0x201A -> '\'';
-            case 0x00BB, 0x203A -> '>';
-            case 0x00AB, 0x2039 -> '<';
-            case 0x00A0 -> ' ';
+            case '\u2212', '\u2010', '\u2011' -> '-'; // Minus, Bindestriche
+            case '\u2014' -> '\u2013'; // Geviertstrich wird Halbgeviertstrich
+            case '\u2019', '\u2018', '\u201A' -> '\''; // einfache Anführungszeichen
+            case '\u00BB', '\u203A' -> '>'; // Guillemets nach rechts
+            case '\u00AB', '\u2039' -> '<'; // Guillemets nach links
+            case '\u00A0' -> ' '; // geschütztes Leerzeichen
             default -> codePoint;
         };
     }
@@ -98,11 +110,11 @@ public final class PixelFont {
         int count = 0;
         for (int i = 0; i < text.length(); ) {
             int cp = text.codePointAt(i);
-            width += glyph(cp).width + 1;
+            width += glyph(cp).width + GLYPH_GAP_PX;
             count++;
             i += Character.charCount(cp);
         }
-        return Math.max(0, (width - (count > 0 ? 1 : 0)) * scale);
+        return Math.max(0, (width - (count > 0 ? GLYPH_GAP_PX : 0)) * scale);
     }
 
     /**
@@ -163,7 +175,7 @@ public final class PixelFont {
                 for (int gx = 0; gx < glyph.width; gx++)
                     if (glyph.bits[gy * glyph.width + gx])
                         sink.set(cursor + gx * scale, y + gy * scale);
-            cursor += (glyph.width + 1) * scale;
+            cursor += (glyph.width + GLYPH_GAP_PX) * scale;
             i += Character.charCount(cp);
         }
     }
