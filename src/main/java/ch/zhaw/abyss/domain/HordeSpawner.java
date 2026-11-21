@@ -56,41 +56,45 @@ final class HordeSpawner {
     private static final double MAX_BACKLOG_SECONDS = .25;
 
     private final GameRun run;
-    private final EnumMap<EnemyKind, Integer> hordeLeft = new EnumMap<>(EnemyKind.class);
-    private double hordeTimer;
+    private final EnumMap<EnemyKind, Integer> pendingByKind = new EnumMap<>(EnemyKind.class);
+    private double packTimer;
 
     HordeSpawner(GameRun run) {
         this.run = run;
     }
 
     void enterRoom() {
-        hordeLeft.clear();
-        hordeTimer = 0;
+        pendingByKind.clear();
+        packTimer = 0;
     }
 
     void queue(List<RoomPlan.Horde> hordes) {
         double factor = run.setup.meta().hordes();
         for (var horde : hordes) {
             int count = (int) Math.round(horde.count() * factor);
-            if (count > 0) hordeLeft.merge(horde.kind(), count, Integer::sum);
+            if (count > 0) pendingByKind.merge(horde.kind(), count, Integer::sum);
         }
-        if (!hordes.isEmpty()) hordeTimer = Math.max(hordeTimer, MIN_DELAY_AFTER_QUEUE_SECONDS);
+        if (!hordes.isEmpty()) packTimer = Math.max(packTimer, MIN_DELAY_AFTER_QUEUE_SECONDS);
     }
 
     /** Entfernt ausstehende Schwärme ohne Abschuss, etwa für Tests und Raumwechsel. */
     void clear() {
-        hordeLeft.clear();
+        pendingByKind.clear();
     }
 
     /** Beendet nachströmende Schwärme, etwa wenn ein Wächter fällt. */
     void cancel() {
-        hordeLeft.clear();
-        for (var e : run.enemies)
-            if (e.alive() && e.kind.swarm()) {
-                e.health = 0;
+        pendingByKind.clear();
+        for (var enemy : run.enemies)
+            if (enemy.alive() && enemy.kind.swarm()) {
+                enemy.health = 0;
                 run.emit(
                         new GameEvent(
-                                GameEvent.Type.ENEMY_DOWN, e.x, e.centerY(), e.kind.ordinal(), ""));
+                                GameEvent.Type.ENEMY_DOWN,
+                                enemy.x,
+                                enemy.centerY(),
+                                enemy.kind.ordinal(),
+                                ""));
             }
     }
 
@@ -99,58 +103,62 @@ final class HordeSpawner {
      */
     int remaining() {
         int sum = 0;
-        for (int count : hordeLeft.values()) sum += count;
+        for (int count : pendingByKind.values()) sum += count;
         return sum;
     }
 
     /** Lässt Schwarmgegner im Takt aus Schotts und Lüftungen nachströmen. */
-    void update(double dt) {
-        int remaining = remaining();
-        if (remaining == 0 || !run.player.alive()) return;
+    void update(double seconds) {
+        int pending = remaining();
+        if (pending == 0 || !run.player.alive()) return;
         int alive = aliveCount();
         int cap = run.hordeCap();
         // Schübe: jede Lüftung speit gleich einen Pulk aus, grosse Horden kommen als Flut.
-        int e = run.escalation();
-        double rate =
+        int escalation = run.escalation();
+        double packsPerSecond =
                 Math.min(
                         RATE_CAP_BASE_PER_SECOND
                                 + Math.min(
                                         RATE_CAP_MAX_ESCALATION_BONUS_PER_SECOND,
-                                        e * RATE_CAP_BONUS_PER_ESCALATION),
-                        BASE_RATE_PER_SECOND + remaining / PENDING_PER_RATE_GROWTH);
-        hordeTimer -= dt;
-        int guard = 0;
-        while (hordeTimer <= 0 && alive < cap && remaining > 0 && guard++ < MAX_PACKS_PER_STEP) {
-            EnemyKind kind = drawKind(remaining);
-            int pack =
+                                        escalation * RATE_CAP_BONUS_PER_ESCALATION),
+                        BASE_RATE_PER_SECOND + pending / PENDING_PER_RATE_GROWTH);
+        packTimer -= seconds;
+        int packsThisStep = 0;
+        while (packTimer <= 0
+                && alive < cap
+                && pending > 0
+                && packsThisStep++ < MAX_PACKS_PER_STEP) {
+            EnemyKind kind = drawKind(pending);
+            int packSize =
                     Math.min(
-                            Math.min(hordeLeft.get(kind), cap - alive),
+                            Math.min(pendingByKind.get(kind), cap - alive),
                             PACK_BASE_SIZE
                                     + (int)
                                             Math.min(
                                                     PACK_GROWTH_CAP
                                                             + Math.min(
-                                                                    PACK_GROWTH_CAP_MAX_BONUS, e),
-                                                    remaining / PENDING_PER_PACK_GROWTH));
-            run.spawner.spawnPack(kind, pack);
-            if (hordeLeft.merge(kind, -pack, Integer::sum) <= 0) hordeLeft.remove(kind);
-            remaining -= pack;
-            alive += pack;
-            hordeTimer += 1 / rate;
+                                                                    PACK_GROWTH_CAP_MAX_BONUS,
+                                                                    escalation),
+                                                    pending / PENDING_PER_PACK_GROWTH));
+            run.spawner.spawnPack(kind, packSize);
+            if (pendingByKind.merge(kind, -packSize, Integer::sum) <= 0) pendingByKind.remove(kind);
+            pending -= packSize;
+            alive += packSize;
+            packTimer += 1 / packsPerSecond;
         }
-        hordeTimer = Math.max(hordeTimer, -MAX_BACKLOG_SECONDS);
+        packTimer = Math.max(packTimer, -MAX_BACKLOG_SECONDS);
     }
 
     private int aliveCount() {
         int alive = 0;
-        for (var e : run.enemies) if (e.alive()) alive++;
+        for (var enemy : run.enemies) if (enemy.alive()) alive++;
         return alive;
     }
 
-    private EnemyKind drawKind(int remaining) {
-        int roll = run.rng.nextInt(remaining);
+    private EnemyKind drawKind(int pending) {
+        int roll = run.rng.nextInt(pending);
         EnemyKind kind = null;
-        for (var entry : hordeLeft.entrySet()) {
+        for (var entry : pendingByKind.entrySet()) {
             roll -= entry.getValue();
             if (roll < 0) {
                 kind = entry.getKey();
