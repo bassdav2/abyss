@@ -8,6 +8,39 @@ package ch.zhaw.abyss.domain;
  * StrikeZone}, {@link BladeWaves}.
  */
 final class MeleeStrike {
+    /** Schlagindex des zweiten Schlags, mit dem der Ankerhammer Bodenwellen auslöst ({@value}). */
+    private static final int SECOND_SWING_INDEX = 1;
+
+    /** Abstand des Startpunkts einer Bodenwelle neben der Figur in Welteinheiten ({@value}). */
+    private static final int WAVE_OFFSET_X = 60;
+
+    /**
+     * Höhe des Startpunkts einer Bodenwelle über dem Fusspunkt der Figur in Welteinheiten
+     * ({@value}).
+     */
+    private static final int WAVE_HEIGHT = 18;
+
+    /** Tempo einer Bodenwelle in Einheiten pro Sekunde ({@value}). */
+    private static final int WAVE_SPEED = 620;
+
+    /** Anteil am Schlagschaden je Bodenwelle ({@value}). */
+    private static final double WAVE_DAMAGE_SHARE = .6;
+
+    /** Trefferradius einer Bodenwelle in Welteinheiten ({@value}). */
+    private static final int WAVE_RADIUS = 24;
+
+    /** Lebensdauer einer Bodenwelle in Sekunden ({@value}). */
+    private static final double WAVE_LIFE_SECONDS = .7;
+
+    /** Rückstoss einer Bodenwelle in Einheiten pro Sekunde ({@value}). */
+    private static final int WAVE_KNOCKBACK = 300;
+
+    /** Abstand des Ereignisankers vor der Figur in Welteinheiten ({@value}). */
+    private static final int EVENT_OFFSET_X = 80;
+
+    /** Gemeldeter Radius der Bodenwellen in Welteinheiten ({@value}). */
+    private static final int EVENT_RADIUS = 120;
+
     private final GameRun run;
     private final StrikeZone strikeZone;
     private final BladeWaves bladeWaves;
@@ -39,7 +72,8 @@ final class MeleeStrike {
                 bladeWaves.fire(swing, p.facing);
             }
             strikeZone.hit(swing, false);
-            if (p.weapon == Weapon.ANCHOR && p.swingIndex == 1 && !p.swingFired) anchorWaves(swing);
+            if (p.weapon == Weapon.ANCHOR && p.swingIndex == SECOND_SWING_INDEX && !p.swingFired)
+                anchorWaves(swing);
         }
     }
 
@@ -51,15 +85,21 @@ final class MeleeStrike {
                     run.shoot(
                             Projectile.Kind.SHOCKWAVE,
                             true,
-                            p.x + side * 60,
-                            p.y - 18,
-                            side * 620,
+                            p.x + side * WAVE_OFFSET_X,
+                            p.y - WAVE_HEIGHT,
+                            side * WAVE_SPEED,
                             0,
-                            swing.damage() * .6,
-                            24,
-                            .7);
-            wave.knockback = 300;
+                            swing.damage() * WAVE_DAMAGE_SHARE,
+                            WAVE_RADIUS,
+                            WAVE_LIFE_SECONDS);
+            wave.knockback = WAVE_KNOCKBACK;
         }
-        run.emit(new GameEvent(GameEvent.Type.SLAM, p.x + p.facing * 80, p.y, 120, "player"));
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.SLAM,
+                        p.x + p.facing * EVENT_OFFSET_X,
+                        p.y,
+                        EVENT_RADIUS,
+                        "player"));
     }
 }
