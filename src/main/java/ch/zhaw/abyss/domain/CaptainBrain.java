@@ -45,6 +45,33 @@ final class CaptainBrain extends BossBrain {
 
     static final double CLOSED_RATE = .004, CLOSED_CAP = .012;
 
+    /**
+     * Flugrichtung einer Lanze nach rechts in Radiant ({@value}); nach links ist es π, senkrecht
+     * nach unten π/2.
+     */
+    static final int LANCE_RIGHTWARD_RADIANS = 0;
+
+    /** Farbton der Stahllanzen und ihrer Geschosse ({@value}). */
+    private static final int STEEL_LANCE_HUE = 0;
+
+    /** Abstand zur Figur in Welteinheiten, unter dem der Lotse zurückweicht ({@value}). */
+    private static final int KEEP_DISTANCE_MIN = 300;
+
+    /** Abstand zur Figur in Welteinheiten, über dem der Lotse heranläuft ({@value}). */
+    private static final int KEEP_DISTANCE_MAX = 430;
+
+    /** Abstand zur Figur in Welteinheiten, unter dem der Lotse wegblinzelt ({@value}). */
+    private static final int BLINK_TRIGGER_DISTANCE = 150;
+
+    /** Dauer des Verschwindens beim Phasenwechsel in Sekunden ({@value}). */
+    private static final double HIDDEN_SECONDS = 2.4;
+
+    /** Abklingzeit in Sekunden nach der Rückkehr, bevor der Lotse wieder ausholt ({@value}). */
+    private static final double RETURN_COOLDOWN_SECONDS = .4;
+
+    /** Abklingzeit bis zum nächsten Ausholen in Sekunden, für alle Muster gleich ({@value}). */
+    private static final double COOLDOWN_SECONDS = .25;
+
     /** Angriffsmuster des Lotsen, Index = Mustercode. */
     private static final BossAttack[] ATTACKS = {
         new CaptainHarpoon(),
@@ -75,19 +102,19 @@ final class CaptainBrain extends BossBrain {
 
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
-        Steering.keepDistance(enemy, run, 300, 430);
+        Steering.keepDistance(enemy, run, KEEP_DISTANCE_MIN, KEEP_DISTANCE_MAX);
         // Nahkämpfern blinzelt er davon: Schaden gibt es in seinen Pausen, nicht im Gedränge.
-        if (enemy.blinkCooldown <= 0 && Math.abs(Steering.dx(enemy, run)) < 150)
+        if (enemy.blinkCooldown <= 0 && Math.abs(Steering.dx(enemy, run)) < BLINK_TRIGGER_DISTANCE)
             CaptainTeleport.blinkAway(enemy, run);
     }
 
     @Override
     void phaseChanged(Enemy enemy, GameRun run) {
         enemy.state = State.HIDDEN;
-        enemy.stateTime = 2.4;
+        enemy.stateTime = HIDDEN_SECONDS;
         enemy.telegraph = null;
         anchors(enemy, run, true);
-        if (enemy.phase == 2)
+        if (enemy.phase == FINAL_PHASE)
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "ORDER"));
     }
 
@@ -97,7 +124,7 @@ final class CaptainBrain extends BossBrain {
         if (enemy.stateTime > 0) return;
         CaptainTeleport.reappear(enemy, run);
         enemy.state = State.APPROACH;
-        enemy.actionCooldown = .4;
+        enemy.actionCooldown = RETURN_COOLDOWN_SECONDS;
     }
 
     @Override
@@ -125,7 +152,7 @@ final class CaptainBrain extends BossBrain {
 
     @Override
     double cooldownSeconds(Enemy enemy) {
-        return .25;
+        return COOLDOWN_SECONDS;
     }
 
     static Lance steelLance(
@@ -137,7 +164,14 @@ final class CaptainBrain extends BossBrain {
             double damage,
             double warning) {
         return new Lance(
-                x, y, angle, speed, damage * run.enemyDamage(), warning, Lance.Style.STEEL, 0);
+                x,
+                y,
+                angle,
+                speed,
+                damage * run.enemyDamage(),
+                warning,
+                Lance.Style.STEEL,
+                STEEL_LANCE_HUE);
     }
 
     /** Leitet weiter an {@link CaptainRhythm#fire(Enemy, GameRun)}. */
