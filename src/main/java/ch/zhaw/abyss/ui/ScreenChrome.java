@@ -43,6 +43,30 @@ final class ScreenChrome {
     /** Abstand der Haupttaste von der Oberkante der Fusszeile in Oberflächenpixeln. */
     static final int PRIMARY_BUTTON_OFFSET_Y_UI_PX = 2;
 
+    /** Abstand der Zurück-Taste von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
+    private static final int BACK_BUTTON_OFFSET_Y_UI_PX = 10;
+
+    /** Breite der Zurück-Taste in Oberflächenpixeln: {@value}. */
+    private static final int BACK_BUTTON_WIDTH_UI_PX = 140;
+
+    /** Höhe der Zurück-Taste in Oberflächenpixeln: {@value}. */
+    private static final int BACK_BUTTON_HEIGHT_UI_PX = 24;
+
+    /** Oberkante des Detailfelds unter Raster, Karten und Knoten in Oberflächenpixeln: {@value}. */
+    static final int DETAIL_Y_UI_PX = 376;
+
+    /** Höhe des Detailfelds in Oberflächenpixeln: {@value}. */
+    static final int DETAIL_HEIGHT_UI_PX = 106;
+
+    /**
+     * Vergrösserung der grossen Pixelschrift für Namen und Werte in Karten und Detailfeldern:
+     * {@value}.
+     */
+    static final int BIG_TEXT_SCALE = 2;
+
+    /** Vergrösserung der Symbole und Figuren in Karten, Listen und Spinden: {@value}. */
+    static final int ICON_SCALE = 2;
+
     private ScreenChrome() {}
 
     /** Dunkle Fusszeile über die ganze Breite. */
@@ -79,7 +103,15 @@ final class ScreenChrome {
      * @return {@code true} im Bild, in dem die Taste ausgelöst wurde
      */
     static boolean backButton(Gui g) {
-        return g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true);
+        return g.button(
+                "back",
+                UiMetrics.SCREEN_MARGIN_UI_PX,
+                FOOT + BACK_BUTTON_OFFSET_Y_UI_PX,
+                BACK_BUTTON_WIDTH_UI_PX,
+                BACK_BUTTON_HEIGHT_UI_PX,
+                "← ZURÜCK",
+                Tone.QUIET,
+                true);
     }
 
     static void back(Navigator nav, boolean inGame) {
