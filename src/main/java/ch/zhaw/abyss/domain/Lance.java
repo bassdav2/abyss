@@ -1,9 +1,16 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Lichtlanze mit Warnlinie. Sie erscheint zuerst als dünne Linie und schiesst nach Ablauf der
- * Vorwarnzeit geradlinig los. Bossmuster bauen daraus Reihen, Gitter und Kreuzfeuer mit Lücken, die
- * sich lernen lassen.
+ * Lichtlanze mit Warnlinie: hält Startpunkt, Flugdaten und die laufende Vorwarnzeit einer Lanze.
+ * Sie erscheint zuerst als dünne Linie und schiesst nach Ablauf der Vorwarnzeit geradlinig los.
+ * Bossmuster bauen daraus Reihen, Gitter und Kreuzfeuer mit Lücken, die sich lernen lassen.
+ *
+ * <p>Kein Wertobjekt: die Restzeit {@link #delay} ist veränderlich. Nicht zuständig für das
+ * Herunterzählen und das Abfeuern als Geschoss {@code Projectile.Kind.LANCE}; beides macht heute
+ * {@link GameRun} direkt auf den paketinternen Feldern.
+ *
+ * <p>Muster: Information Expert (Fortschritt der Vorwarnung für Darstellung und Testspieler),
+ * Mitspieler {@link GameRun}.
  */
 public final class Lance {
     /** Kürzeste Vorwarnzeit in Sekunden, auch wenn ein Muster weniger verlangt ({@value}). */
@@ -21,18 +28,47 @@ public final class Lance {
         CORE
     }
 
-    final double x, y, angle, speed, damage, warning;
+    /** Startpunkt x in Welteinheiten; gelesen beim Abfeuern und in Tests. */
+    final double x;
+
+    /** Startpunkt y in Welteinheiten; gelesen beim Abfeuern und in Tests. */
+    final double y;
+
+    /** Flugrichtung im Bogenmass (0 rechts, π/2 abwärts, π links). */
+    final double angle;
+
+    /** Fluggeschwindigkeit in Welteinheiten je Sekunde. */
+    final double speed;
+
+    /** Bereits skalierter Schaden des abgefeuerten Geschosses. */
+    final double damage;
+
+    /** Ganze Vorwarnzeit in Sekunden, mindestens {@value #MIN_WARNING_SECONDS}. */
+    final double warning;
+
+    /** Herkunft und Farbe; geht beim Abfeuern an das Geschoss über. */
     final Style style;
+
+    /** Farbton 0 bis 1, sichtbar nur bei {@link Style#PRISM}; geht an das Geschoss über. */
     final double hue;
+
+    /**
+     * Restzeit der Vorwarnung in Sekunden; startet bei {@link #warning}. {@link GameRun} zieht je
+     * Schritt die Schrittweite ab und feuert, sobald der Wert nicht mehr über 0 liegt; danach kann
+     * er negativ sein.
+     */
     double delay;
 
     /**
-     * @param x Startpunkt
-     * @param y Startpunkt
+     * Erzeugt eine Lanze, deren Vorwarnung sofort zu laufen beginnt.
+     *
+     * @param x Startpunkt in Welteinheiten
+     * @param y Startpunkt in Welteinheiten
      * @param angle Flugrichtung im Bogenmass
-     * @param speed Fluggeschwindigkeit
+     * @param speed Fluggeschwindigkeit in Welteinheiten je Sekunde
      * @param damage bereits skalierter Schaden
-     * @param warning Vorwarnzeit in Sekunden
+     * @param warning Vorwarnzeit in Sekunden; kürzere Werte werden auf {@value
+     *     #MIN_WARNING_SECONDS} angehoben
      * @param style Darstellung
      * @param hue Farbton 0 bis 1 für schillernde Lanzen
      */
@@ -57,20 +93,26 @@ public final class Lance {
     }
 
     /**
-     * @return Startpunkt x
+     * Startpunkt der Lanze, waagrecht.
+     *
+     * @return Startpunkt x in Welteinheiten
      */
     public double x() {
         return x;
     }
 
     /**
-     * @return Startpunkt y
+     * Startpunkt der Lanze, senkrecht.
+     *
+     * @return Startpunkt y in Welteinheiten
      */
     public double y() {
         return y;
     }
 
     /**
+     * Richtung, in die die Lanze fliegen wird.
+     *
      * @return Flugrichtung im Bogenmass
      */
     public double angle() {
@@ -78,6 +120,8 @@ public final class Lance {
     }
 
     /**
+     * Herkunft und Farbe für die Darstellung.
+     *
      * @return Darstellung
      */
     public Style style() {
@@ -85,6 +129,8 @@ public final class Lance {
     }
 
     /**
+     * Farbton schillernder Lanzen.
+     *
      * @return Farbton 0 bis 1
      */
     public double hue() {
@@ -92,13 +138,17 @@ public final class Lance {
     }
 
     /**
-     * @return Sekunden bis zum Abschuss
+     * Restzeit der Vorwarnung, nie negativ.
+     *
+     * @return Sekunden bis zum Abschuss, 0 bei fälligen Lanzen
      */
     public double remaining() {
         return Math.max(0, delay);
     }
 
     /**
+     * Fortschritt der Vorwarnung für die Darstellung der Warnlinie.
+     *
      * @return Anteil 0 bis 1 der abgelaufenen Vorwarnzeit
      */
     public double progress() {
