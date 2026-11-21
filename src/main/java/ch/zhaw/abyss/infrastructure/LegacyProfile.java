@@ -11,7 +11,18 @@ import ch.zhaw.abyss.domain.RoomGenerator;
 import java.util.HashSet;
 import java.util.Properties;
 
-/** Überträgt ein Profil der Formate 1 und 2 direkt ins heutige Profil. */
+/**
+ * Überträgt ein Profil der Formate 1 und 2 direkt ins heutige Profil, ohne Zwischenschritt über das
+ * Format 2.
+ *
+ * <p>Nicht zuständig für die Werte, die alle Formate gleich schreiben ({@link ProfileCodec}), und
+ * für das Vormerken des alten Profils ({@link FileGameRepository}).
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
+ * ProfileCodec}.
+ */
 final class LegacyProfile {
     /** Räume je Durchlauf im Format 1. */
     private static final int FORMAT_1_ROOM_COUNT = 12;
@@ -19,7 +30,7 @@ final class LegacyProfile {
     /** Räume je Durchlauf im Format 2. */
     private static final int FORMAT_2_ROOM_COUNT = 18;
 
-    /** Höchstzahl der Kerne als Dank für alten Fortschritt. */
+    /** Höchstzahl der Kerne als Dank für alten Fortschritt; alte Kerne verfallen. */
     private static final int MAX_THANKS_CORES = 20;
 
     /** Begonnene Tauchgänge je Kern des Danks. */
@@ -34,11 +45,19 @@ final class LegacyProfile {
     private LegacyProfile() {}
 
     /**
-     * Überträgt ein Profil der Formate 1 und 2 direkt ins heutige Profil.
+     * Überträgt ein Profil der Formate 1 und 2 direkt ins heutige Profil. Die weiteste Raumnummer
+     * wird auf die heutige Raumzahl umgerechnet, freigeschaltete Fähigkeiten werden zu
+     * Freischaltungen, und die Kerne sind ein Dank für die begonnenen Tauchgänge.
      *
      * @param p Einträge im Format 1 oder 2
-     * @param version gelesener Formatstempel
+     * @param version gelesener Formatstempel, {@code "1"} oder {@code "2"}
      * @return übertragenes Profil
+     * @throws NumberFormatException wenn eine Zahl unlesbar ist, auch der danach verworfene Wert
+     *     der alten Kerne
+     * @throws IllegalArgumentException wenn die alte Raumnummer ausserhalb des alten Formats liegt
+     *     oder eine Fähigkeit unbekannt ist
+     * @throws NullPointerException wie {@link ProfileCodec#read(Properties, int, int,
+     *     java.util.Set)}
      */
     static Profile read(Properties p, String version) {
         var unlocks = new HashSet<String>();
@@ -53,8 +72,8 @@ final class LegacyProfile {
             var module = ActiveModule.valueOf(key.trim());
             if (!module.startsUnlocked()) unlocks.add(Unlock.of(module));
         }
-        // Dankeschön für bisherigen Fortschritt: ein Kern pro zwei Tauchgänge, höchstens
-        // 20.
+        // Dank für bisherigen Fortschritt: ein Kern je RUNS_PER_THANKS_CORE begonnene Tauchgänge,
+        // höchstens MAX_THANKS_CORES.
         cores =
                 Math.min(
                         MAX_THANKS_CORES,
