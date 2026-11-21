@@ -9,12 +9,17 @@ import java.util.List;
  * <p>Nicht zuständig für den Sektionsnamen ({@link RoomPlan#sectorName(int)}).
  *
  * <p>Muster: Datentabelle (eine Zeile je Sektion, Rückfall auf die letzte), Mitspieler {@link
- * RoomGenerator}.
+ * RoomGenerator}, {@link WeightedTable}. Zustandslos.
+ *
+ * <p>Datentabelle: eine Zeile je Sektion als Konstante. Eine Klasse statt einer Aufzählung, weil
+ * der Golden Master der Tabellen jede neue Aufzählung der Produktion als fehlende Tabelle meldet.
  */
 final class SectorProfile {
     // Spaltenfolge: Bossthema, Bosstext, Wächter, Wächter ab dem zweiten Zyklus, Gegnerauswahl,
     // Gegnerauswahl vor Tiefe 2, Schwarmarten und -anteile, dieselben vor Tiefe 3, Technikauswahl,
     // Anlagen der Bossarena.
+
+    /** Hecksektion (Sektorindex 0). */
     static final SectorProfile STERN =
             new SectorProfile(
                     RoomTheme.BULKHEAD,
@@ -50,6 +55,7 @@ final class SectorProfile {
                             new ArenaFixture(Fixture.Kind.PRESS, .38, 1, -1),
                             new ArenaFixture(Fixture.Kind.PRESS, .66, 1, -2.2)));
 
+    /** Maschinendeck (Sektorindex 1). */
     static final SectorProfile ENGINE_DECK =
             new SectorProfile(
                     RoomTheme.REACTOR,
@@ -87,6 +93,7 @@ final class SectorProfile {
                             new ArenaFixture(Fixture.Kind.CONSOLE, .55, 1, 0),
                             new ArenaFixture(Fixture.Kind.VENT_PAD, .72, 1, 0)));
 
+    /** Forschungsdeck (Sektorindex 2). */
     static final SectorProfile RESEARCH_DECK =
             new SectorProfile(
                     RoomTheme.HATCHERY,
@@ -130,6 +137,8 @@ final class SectorProfile {
 
     // Der Bossraum dieser Sektion ist die Brücke; Bossthema und Bosstext sind unerreicht und
     // entsprechen dem bisherigen Rückfall.
+
+    /** Kommandodeck (Sektorindex 3 und jeder Index ausserhalb 0 bis 2). */
     static final SectorProfile COMMAND_DECK =
             new SectorProfile(
                     RoomTheme.HATCHERY,
@@ -185,23 +194,64 @@ final class SectorProfile {
      */
     record ArenaFixture(Fixture.Kind kind, double widthShare, int direction, double start) {}
 
+    /** Raumposition, ab der die volle Gegnerauswahl gilt; davor die flache Auswahl. */
     private static final int FULL_CREW_DEPTH = 2;
+
+    /** Raumposition, ab der die volle Schwarmmischung gilt; davor die flache Mischung. */
     private static final int FULL_SWARM_DEPTH = 3;
 
+    /** Thema des Wächterraums. */
     private final RoomTheme bossTheme;
+
+    /** Kurzbeschreibung des Wächterraums. */
     private final String bossDescription;
+
+    /** Wächter im ersten Zyklus. */
     private final EnemyKind boss;
+
+    /** Wächter ab dem zweiten Zyklus. */
     private final EnemyKind laterBoss;
+
+    /** Gegnerauswahl ab {@link #FULL_CREW_DEPTH}. */
     private final WeightedTable<EnemyKind> crew;
+
+    /** Gegnerauswahl vor {@link #FULL_CREW_DEPTH}. */
     private final WeightedTable<EnemyKind> shallowCrew;
+
+    /** Schwarmarten ab {@link #FULL_SWARM_DEPTH}; nie beschrieben. */
     private final EnemyKind[] swarmKinds;
+
+    /** Anteile der Schwarmarten (0 bis 1) ab {@link #FULL_SWARM_DEPTH}; nie beschrieben. */
     private final double[] swarmShares;
+
+    /** Schwarmarten vor {@link #FULL_SWARM_DEPTH}; nie beschrieben. */
     private final EnemyKind[] shallowSwarmKinds;
+
+    /** Anteile der Schwarmarten (0 bis 1) vor {@link #FULL_SWARM_DEPTH}; nie beschrieben. */
     private final double[] shallowSwarmShares;
+
+    /** Auswahl der Raumtechnik in Kampfräumen. */
     private final WeightedTable<Fixture.Kind> fixtures;
+
+    /** Feste Anlagen der Bossarena in Reihenfolge. */
     private final List<ArenaFixture> arena;
 
-    /** Fehlende Spalten für die flachen Räume übernehmen die Werte der tiefen Räume. */
+    /**
+     * Fehlende Spalten für die flachen Räume ({@code null}) übernehmen die Werte der tiefen Räume.
+     *
+     * @param bossTheme Thema des Wächterraums
+     * @param bossDescription Kurzbeschreibung des Wächterraums
+     * @param boss Wächter im ersten Zyklus
+     * @param laterBoss Wächter ab dem zweiten Zyklus
+     * @param crew volle Gegnerauswahl
+     * @param shallowCrew flache Gegnerauswahl oder {@code null}
+     * @param swarmKinds volle Schwarmarten
+     * @param swarmShares Anteile der vollen Schwarmarten (0 bis 1)
+     * @param shallowSwarmKinds flache Schwarmarten oder {@code null}
+     * @param shallowSwarmShares Anteile der flachen Schwarmarten oder {@code null}
+     * @param fixtures Auswahl der Raumtechnik
+     * @param arena Anlagen der Bossarena
+     */
     private SectorProfile(
             RoomTheme bossTheme,
             String bossDescription,
@@ -229,6 +279,13 @@ final class SectorProfile {
         this.arena = arena;
     }
 
+    /**
+     * Schlägt die Zeile einer Sektion nach; jeder Index ausserhalb 0 bis 2 fällt wie in allen
+     * bisherigen Fallunterscheidungen auf das Kommandodeck.
+     *
+     * @param sector Sektorindex
+     * @return Zeile der Sektion
+     */
     static SectorProfile of(int sector) {
         return switch (sector) {
             case 0 -> STERN;
@@ -238,34 +295,62 @@ final class SectorProfile {
         };
     }
 
+    /**
+     * @return Thema des Wächterraums
+     */
     RoomTheme bossTheme() {
         return bossTheme;
     }
 
+    /**
+     * @return Kurzbeschreibung des Wächterraums
+     */
     String bossDescription() {
         return bossDescription;
     }
 
+    /**
+     * @param cycle Zyklus ab 0
+     * @return Wächter; auf dem Kommandodeck ab dem zweiten Zyklus die Prismenkaiserin
+     */
     EnemyKind boss(int cycle) {
         return cycle > 0 ? laterBoss : boss;
     }
 
+    /**
+     * @param depth Raumposition ab 0, auch im Endgame die Position des aktuellen Raums
+     * @return Gegnerauswahl für diese Position
+     */
     WeightedTable<EnemyKind> crew(int depth) {
         return depth >= FULL_CREW_DEPTH ? crew : shallowCrew;
     }
 
+    /**
+     * @param depth Raumposition ab 0
+     * @return Schwarmarten für diese Position; der Aufrufer liest das Array nur
+     */
     EnemyKind[] swarmKinds(int depth) {
         return depth >= FULL_SWARM_DEPTH ? swarmKinds : shallowSwarmKinds;
     }
 
+    /**
+     * @param depth Raumposition ab 0
+     * @return Anteile der Schwarmarten (0 bis 1); der Aufrufer liest das Array nur
+     */
     double[] swarmShares(int depth) {
         return depth >= FULL_SWARM_DEPTH ? swarmShares : shallowSwarmShares;
     }
 
+    /**
+     * @return Auswahl der Raumtechnik in Kampfräumen
+     */
     WeightedTable<Fixture.Kind> fixtures() {
         return fixtures;
     }
 
+    /**
+     * @return feste Anlagen der Bossarena in Reihenfolge
+     */
     List<ArenaFixture> arena() {
         return arena;
     }
