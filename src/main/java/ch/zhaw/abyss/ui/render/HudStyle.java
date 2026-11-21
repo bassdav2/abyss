@@ -3,12 +3,24 @@ package ch.zhaw.abyss.ui.render;
 import ch.zhaw.abyss.ui.art.Pal;
 
 /**
- * Hält die gemeinsamen Farben und Masse aller Teile des HUD.
+ * Hält die gemeinsamen Farben und Masse aller Teile des HUD. Masse sind Pixel der Oberflächenebene
+ * (960 × 540).
  *
  * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Konstantenhalter der HUD-Klassen.
  */
 final class HudStyle {
-    static final int TEXT = Pal.BONE, MUTED = 0xFF8FA6B2, DIM = 0xFF55646F;
+    /** Farbe des normalen Texts, gleich {@link Pal#BONE}. */
+    static final int TEXT = Pal.BONE;
+
+    /**
+     * Farbe gedämpfter Texte und Rahmen; fast, aber nicht genau gleich {@code Gui.MUTED} der Menüs.
+     */
+    static final int MUTED = 0xFF8FA6B2;
+
+    /** Farbe schwacher Hinweistexte. */
+    static final int DIM = 0xFF55646F;
+
+    /** Farbe der Schatten und Umrisse unter Texten, gleich {@link Pal#OUTLINE}. */
     static final int SHADOW = Pal.OUTLINE;
 
     /** Abstand der Felder zum Bildrand in Oberflächenpixeln: {@value}. */
@@ -23,5 +35,6 @@ final class HudStyle {
     /** Halbdurchsichtige Füllung hinter einer Textzeile in der Bildmitte. */
     static final int TEXT_PLATE_FILL = 0x9005080E;
 
+    /** Verhindert Exemplare; die Klasse hält nur Konstanten. */
     private HudStyle() {}
 }
