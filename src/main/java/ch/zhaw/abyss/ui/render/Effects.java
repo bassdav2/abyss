@@ -335,23 +335,7 @@ public final class Effects {
      * @param camY vertikaler Versatz
      */
     public void drawDecals(Frame frame, int camX, int camY) {
-        for (var d : decals) {
-            double fade = Math.max(0, 1 - d.progress());
-            int half = (int) (d.width / 2);
-            for (int i = -half; i <= half; i++) {
-                double edge = 1 - Math.abs(i) / (double) Math.max(1, half);
-                if ((i * 7 + (int) d.x) % 3 == 0 && edge < .5) continue;
-                frame.pixel(
-                        (int) d.x + i - camX,
-                        (int) d.y + camY,
-                        Frame.alpha(d.color, .55 * fade * edge + .1 * fade));
-                if (edge > .4)
-                    frame.pixel(
-                            (int) d.x + i - camX,
-                            (int) d.y + 1 + camY,
-                            Frame.alpha(d.color, .4 * fade));
-            }
-        }
+        for (var d : decals) d.draw(frame, camX, camY);
     }
 
     /**
