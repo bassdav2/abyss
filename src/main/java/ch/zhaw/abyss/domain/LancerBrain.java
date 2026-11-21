@@ -8,26 +8,89 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
  */
 final class LancerBrain extends Brain {
+    /** Tempo des Stosses in Welteinheiten je Sekunde ({@value}). */
     static final double DASH_SPEED = 950;
+
+    /** Kleinster waagrechter Abstand des Lauerplatzes zur Figur in Welteinheiten ({@value}). */
+    private static final int BASE_SIDE_DISTANCE = 540;
+
+    /** Anzahl der Staffeln, auf die die Kennung die Seitenabstände verteilt ({@value}). */
+    private static final int SIDE_STAGGER_COUNT = 4;
+
+    /** Zuschlag auf den Seitenabstand je Staffel in Welteinheiten ({@value}). */
+    private static final int SIDE_STAGGER = 50;
+
+    /**
+     * Anzahl der Höhenbahnen, auf die die Kennung die Lauerplätze verteilt ({@value}): unter, auf
+     * und über der Höhe der Figurmitte.
+     */
+    private static final int HEIGHT_LANE_COUNT = 3;
+
+    /** Abstand zwischen zwei Höhenbahnen in Welteinheiten ({@value}). */
+    private static final int HEIGHT_LANE_SPACING = 90;
+
+    /** Mindesthöhe des Lauerplatzes über dem Boden in Welteinheiten ({@value}). */
+    private static final int MIN_HEIGHT_ABOVE_FLOOR = 30;
+
+    /** Abstand zur Mitte der Figur in Welteinheiten, unter dem der Fisch ausholt ({@value}). */
+    private static final int ATTACK_RANGE = 820;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .75;
+
+    /** Länge der Ziellinie in Welteinheiten ({@value}). */
+    private static final int TELEGRAPH_LENGTH = 700;
+
+    /** Dauer des Stosses in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .75;
+
+    /** Schaden der Berührung vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int CONTACT_DAMAGE = 9;
+
+    /** Anteil des Tempos, der nach dem Stoss bleibt ({@value}). */
+    private static final double BRAKE_SHARE = .2;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = .9;
+
+    /** Kürzeste Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
+    private static final double BASE_COOLDOWN_SECONDS = 1.8;
+
+    /**
+     * Anzahl der Staffeln, auf die die Kennung die Abklingzeiten des Schwarms verteilt ({@value}).
+     */
+    private static final int COOLDOWN_STAGGER_COUNT = 4;
+
+    /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
+    private static final double COOLDOWN_STAGGER_SECONDS = .3;
 
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         double side = enemy.x < run.player.x ? -1 : 1;
-        double stationX = run.player.x + side * (540 + (enemy.id % 4) * 50);
-        double stationY = run.player.centerY() + ((enemy.id % 3) - 1) * 90;
+        double stationX =
+                run.player.x
+                        + side
+                                * (BASE_SIDE_DISTANCE
+                                        + (enemy.id % SIDE_STAGGER_COUNT) * SIDE_STAGGER);
+        double stationY =
+                run.player.centerY() + ((enemy.id % HEIGHT_LANE_COUNT) - 1) * HEIGHT_LANE_SPACING;
         Steering.flyTo(
-                enemy, stationX, Math.min(GameRun.FLOOR - 30, stationY), Steering.speed(enemy));
+                enemy,
+                stationX,
+                Math.min(GameRun.FLOOR - MIN_HEIGHT_ABOVE_FLOOR, stationY),
+                Steering.speed(enemy));
         Steering.face(enemy, run);
     }
 
     @Override
     boolean ready(Enemy enemy, GameRun run) {
-        return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY()) < 820;
+        return Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
+                < ATTACK_RANGE;
     }
 
     @Override
     double windupTime(Enemy enemy) {
-        return .75;
+        return WINDUP_SECONDS;
     }
 
     @Override
@@ -37,13 +100,13 @@ final class LancerBrain extends Brain {
                 Telegraph.Shape.AIM,
                 enemy.x,
                 enemy.centerY(),
-                enemy.x + Math.cos(angle) * 700,
-                enemy.centerY() + Math.sin(angle) * 700);
+                enemy.x + Math.cos(angle) * TELEGRAPH_LENGTH,
+                enemy.centerY() + Math.sin(angle) * TELEGRAPH_LENGTH);
     }
 
     @Override
     double strikeTime(Enemy enemy) {
-        return .75;
+        return STRIKE_SECONDS;
     }
 
     @Override
@@ -56,22 +119,23 @@ final class LancerBrain extends Brain {
 
     @Override
     void strike(Enemy enemy, GameRun run, double seconds) {
-        Strikes.contact(enemy, run, 9);
+        Strikes.contact(enemy, run, CONTACT_DAMAGE);
     }
 
     @Override
     void strikeEnd(Enemy enemy, GameRun run) {
-        enemy.vx *= .2;
-        enemy.vy *= .2;
+        enemy.vx *= BRAKE_SHARE;
+        enemy.vy *= BRAKE_SHARE;
     }
 
     @Override
     double recoverTime(Enemy enemy) {
-        return .9;
+        return RECOVER_SECONDS;
     }
 
     @Override
     double cooldown(Enemy enemy) {
-        return 1.8 + (enemy.id % 4) * .3;
+        return BASE_COOLDOWN_SECONDS
+                + (enemy.id % COOLDOWN_STAGGER_COUNT) * COOLDOWN_STAGGER_SECONDS;
     }
 }
