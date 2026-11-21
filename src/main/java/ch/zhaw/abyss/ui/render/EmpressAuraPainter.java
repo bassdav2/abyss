@@ -126,6 +126,17 @@ final class EmpressAuraPainter {
                 cy = toPixels(e.y() - e.height() * AURA_CENTER_HEIGHT_SHARE) + camY;
         double beat = Math.sin(view.time() * WING_BEAT_RADIANS_PER_SECOND) * WING_BEAT_RADIANS;
         double alpha = e.untargetable() ? UNTARGETABLE_ALPHA : FULL_ALPHA;
+        drawWings(cx, cy, beat, alpha, view);
+        drawHalo(cx, cy, alpha, view);
+        emissive.glow(
+                cx,
+                cy,
+                CENTER_GLOW_RADIUS_PX,
+                Pal.prism(view.time() * CENTER_GLOW_HUE_PER_SECOND),
+                CENTER_GLOW_INTENSITY * alpha);
+    }
+
+    private void drawWings(int cx, int cy, double beat, double alpha, FrameView view) {
         for (int wing = 0; wing < WING_COUNT; wing++) {
             int side = wing % 2 == 0 ? -1 : 1;
             boolean upper = wing < UPPER_WING_COUNT;
@@ -150,6 +161,9 @@ final class EmpressAuraPainter {
                 }
             }
         }
+    }
+
+    private void drawHalo(int cx, int cy, double alpha, FrameView view) {
         for (int i = 0; i < HALO_DOT_COUNT; i++) {
             double a = i * Math.PI / HALO_DOTS_PER_HALF_TURN + view.time();
             int x = (int) Math.round(cx + Math.cos(a) * HALO_RADIUS_X_PX),
@@ -160,11 +174,5 @@ final class EmpressAuraPainter {
                     Pal.prism(i / HALO_DOT_COUNT_D + view.time() * HALO_HUE_PER_SECOND),
                     HALO_INTENSITY * alpha);
         }
-        emissive.glow(
-                cx,
-                cy,
-                CENTER_GLOW_RADIUS_PX,
-                Pal.prism(view.time() * CENTER_GLOW_HUE_PER_SECOND),
-                CENTER_GLOW_INTENSITY * alpha);
     }
 }
