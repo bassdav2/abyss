@@ -30,6 +30,8 @@ import java.util.List;
  * <p>Datentabelle: je Knoten eine Zeile aus Kennung, Name, Wirkungstext, Punkten, Art und Stärke
  * der Wirkung; je Ast eine Tabelle von links nach rechts, dazu der Schlussknoten. Die Reihenfolge
  * der Zeilen ist die Reihenfolge im Katalog. Kennungen stehen in Spielständen und ändern sich nie.
+ * Die Stärke hat die Einheit der Art: Anteil (.08 = 8 %), Anzahl oder Lebenspunkte; die Ziffer im
+ * Wirkungstext nennt denselben Wert.
  *
  * <p>Nicht zuständig für Spalte, Zeile und Voraussetzungen ({@link TreeBlueprint}).
  */
@@ -135,6 +137,7 @@ final class AccountTrees {
                     PROJECTILE,
                     1);
 
+    /** Nur statische Mitglieder. */
     private AccountTrees() {}
 
     /**
