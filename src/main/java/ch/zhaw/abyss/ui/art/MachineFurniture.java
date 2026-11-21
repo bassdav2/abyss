@@ -78,16 +78,31 @@ final class MachineFurniture {
     /** Belegte Breite der Pumpe in Pixeln. */
     private static final int PUMP_WIDTH_PX = 24;
 
+    /** Farbstimmung des Raums; liefert die Rohrtöne der Maschinen. */
     private final RoomScheme scheme;
+
     private final List<Light> lights;
     private final List<Prop> props;
 
+    /**
+     * Übernimmt Farbstimmung und die Listen für Lichter und animierte Elemente aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     MachineFurniture(RoomCanvas canvas) {
         scheme = canvas.scheme();
         lights = canvas.lights();
         props = canvas.props();
     }
 
+    /**
+     * Malt einen Kessel mit Nieten, Manometer, Feuerloch und Rohr zur Decke und meldet Dampf und
+     * Feuerlicht; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int boiler(Painter p, int x) {
         int w = 34, h = 58;
         p.rect(x, FLOOR - h, w, h, Pal.RUST_2);
@@ -118,6 +133,14 @@ final class MachineFurniture {
         return w + BOILER_MARGIN_PX;
     }
 
+    /**
+     * Malt einen Generator mit Spulen und meldet Blinkleiste und ein defekt aussetzendes Licht;
+     * zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int generator(Painter p, int x) {
         p.box(x, FLOOR - 14, 42, 14, new int[] {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4});
         for (int k = 0; k < GENERATOR_COIL_COUNT; k++) {
@@ -141,6 +164,14 @@ final class MachineFurniture {
         return GENERATOR_WIDTH_PX;
     }
 
+    /**
+     * Malt eine Turbine im Rohrton der Stimmung und meldet ihr Rad; zieht den Radius.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int turbine(Painter p, int x, Random r) {
         int radius = TURBINE_MIN_RADIUS_PX + r.nextInt(TURBINE_RADIUS_RANGE_PX);
         int cx = x + radius + 2, cy = FLOOR - radius - 6;
@@ -159,6 +190,14 @@ final class MachineFurniture {
         return radius * 2 + TURBINE_MARGINS_PX;
     }
 
+    /**
+     * Malt eine Pumpe mit Steigrohr und Manometer und meldet Blinklicht und Dampf; zieht keinen
+     * Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int pump(Painter p, int x) {
         p.box(
                 x,
