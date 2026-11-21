@@ -97,102 +97,21 @@ public final class IconArt {
             case CRYO_COIL -> CommonUpgradeIcons.cryoCoil(p);
             case TOOLBELT -> CommonUpgradeIcons.toolbelt(p);
             case SPIKES -> CommonUpgradeIcons.spikes(p);
-            case ARC_COIL -> {
-                for (int i = 0; i < 5; i++) p.rect(5, 3 + i * 2, 6, 1, Pal.RUST_4);
-                p.rect(7, 2, 2, 11, Pal.STEEL_3);
-                IconMotifs.bolt(p, 11, 2, Pal.TEAL_6);
-            }
-            case JETPACK -> {
-                p.box(4, 3, 4, 10, IconMotifs.r(Pal.STEEL_4));
-                p.box(9, 3, 4, 10, IconMotifs.r(Pal.STEEL_4));
-                p.light(5, 14, Pal.RUST_6);
-                p.light(11, 14, Pal.RUST_6);
-                p.light(6, 15, Pal.RUST_5);
-                p.light(10, 15, Pal.RUST_5);
-            }
-            case ADRENALINE -> {
-                p.rect(7, 1, 2, 4, Pal.STEEL_5);
-                p.box(5, 5, 6, 8, IconMotifs.r(Pal.RED_2));
-                p.lightRect(6, 7, 4, 4, Pal.RED_4);
-                p.rect(7, 13, 2, 2, Pal.STEEL_6);
-            }
-            case AMBUSH -> {
-                p.sphere(8, 8, 6, 6, IconMotifs.r(Pal.STEEL_2));
-                p.rect(3, 7, 10, 2, Pal.INK);
-                p.light(10, 7, Pal.RED_4);
-                p.light(11, 7, Pal.RED_4);
-            }
-            case AFTERBURNER -> {
-                for (int i = 0; i < 3; i++)
-                    p.thick(2 + i, 4 + i * 3, 9, 4 + i * 3, 1.5, Pal.RUST_4);
-                IconMotifs.flame(p, 12, 12, .7);
-            }
-            case DASH_BLADE -> {
-                p.poly(new double[] {2, 14, 10}, new double[] {12, 4, 12}, Pal.STEEL_6);
-                p.line(3, 12, 13, 5, Pal.WHITE);
-            }
-            case VALVE -> {
-                p.ellipse(8, 8, 6, 6, Pal.RED_2);
-                p.ellipse(8, 8, 4, 4, Pal.INK);
-                for (int k = 0; k < 4; k++) {
-                    double a = k * Math.PI / 2 + .4;
-                    p.line(
-                            8,
-                            8,
-                            (int) Math.round(8 + Math.cos(a) * 5),
-                            (int) Math.round(8 + Math.sin(a) * 5),
-                            Pal.RED_4);
-                }
-            }
-            case CHAIN_REACTION -> {
-                p.sphere(8, 9, 5, 5, IconMotifs.r(Pal.STEEL_2));
-                p.light(8, 3, Pal.RUST_6);
-                p.light(9, 2, Pal.WHITE);
-                p.light(6, 9, Pal.RUST_5);
-            }
-            case NANITES -> {
-                for (int i = 0; i < 7; i++) {
-                    int x = 3 + (i * 5) % 10, y = 3 + (i * 7) % 10;
-                    p.rect(x, y, 2, 2, Pal.STEEL_5);
-                    p.light(x, y, Pal.GREEN_4);
-                }
-            }
-            case BARRIER -> {
-                for (int k = 0; k < 6; k++) {
-                    double a = k * Math.PI / 3;
-                    p.line(
-                            (int) Math.round(8 + Math.cos(a) * 6),
-                            (int) Math.round(8 + Math.sin(a) * 6),
-                            (int) Math.round(8 + Math.cos(a + Math.PI / 3) * 6),
-                            (int) Math.round(8 + Math.sin(a + Math.PI / 3) * 6),
-                            Pal.TEAL_4);
-                }
-                p.light(8, 8, Pal.TEAL_6);
-            }
-            case LANTERN -> {
-                p.rect(7, 1, 2, 2, Pal.STEEL_4);
-                p.box(5, 3, 6, 10, IconMotifs.r(Pal.RUST_3));
-                p.lightRect(6, 5, 4, 6, Pal.RUST_7);
-            }
-            case DEPTH_RUSH -> {
-                p.thick(8, 2, 8, 12, 2, Pal.TEAL_3);
-                p.poly(new double[] {3, 13, 8}, new double[] {10, 10, 15}, Pal.TEAL_4);
-                p.light(8, 13, Pal.TEAL_6);
-            }
-            case SHIELD_CELL -> {
-                IconMotifs.shield(p, IconMotifs.r(Pal.TEAL_2), Pal.TEAL_4);
-                p.lightRect(7, 5, 2, 6, Pal.TEAL_6);
-            }
-            case HOMING -> {
-                p.ellipse(8, 8, 6, 6, Pal.RED_2);
-                p.ellipse(8, 8, 4, 4, Pal.INK);
-                p.ellipse(8, 8, 2, 2, Pal.RED_2);
-                p.light(8, 8, Pal.RED_4);
-            }
-            case CRIT_DAMAGE -> {
-                p.poly(new double[] {8, 12, 8, 4}, new double[] {1, 8, 15, 8}, Pal.RUST_4);
-                p.poly(new double[] {8, 10, 8, 6}, new double[] {4, 8, 12, 8}, Pal.RUST_6);
-            }
+            case ARC_COIL -> RareUpgradeIcons.arcCoil(p);
+            case JETPACK -> RareUpgradeIcons.jetpack(p);
+            case ADRENALINE -> RareUpgradeIcons.adrenaline(p);
+            case AMBUSH -> RareUpgradeIcons.ambush(p);
+            case AFTERBURNER -> RareUpgradeIcons.afterburner(p);
+            case DASH_BLADE -> RareUpgradeIcons.dashBlade(p);
+            case VALVE -> RareUpgradeIcons.valve(p);
+            case CHAIN_REACTION -> RareUpgradeIcons.chainReaction(p);
+            case NANITES -> RareUpgradeIcons.nanites(p);
+            case BARRIER -> RareUpgradeIcons.barrier(p);
+            case LANTERN -> RareUpgradeIcons.lantern(p);
+            case DEPTH_RUSH -> RareUpgradeIcons.depthRush(p);
+            case SHIELD_CELL -> RareUpgradeIcons.shieldCell(p);
+            case HOMING -> RareUpgradeIcons.homing(p);
+            case CRIT_DAMAGE -> RareUpgradeIcons.critDamage(p);
             case COMPASS -> {
                 p.ellipse(8, 8, 6.5, 6.5, Pal.RUST_4);
                 p.ellipse(8, 8, 5, 5, Pal.PAPER);
@@ -248,43 +167,10 @@ public final class IconArt {
             case AREA -> CommonUpgradeIcons.area(p);
             case CHARGER -> CommonUpgradeIcons.charger(p);
             case BLOODRUSH -> CommonUpgradeIcons.bloodrush(p);
-            case BLADE_WAVE -> {
-                for (int k = 0; k < 3; k++)
-                    p.thick(3 + k * 3, 14, 7 + k * 3, 2, 1.6, k == 2 ? Pal.TEAL_6 : Pal.TEAL_4);
-                p.light(13, 2, Pal.WHITE);
-            }
-            case ORBITAL -> {
-                p.ellipse(8, 8, 2.5, 2.5, Pal.STEEL_5);
-                for (int k = 0; k < 3; k++) {
-                    double a = k * Math.PI * 2 / 3;
-                    double bx = 8 + Math.cos(a) * 5.5, by = 8 + Math.sin(a) * 5.5;
-                    p.thick(8, 8, bx, by, 1, Pal.STEEL_3);
-                    p.thick(
-                            bx,
-                            by,
-                            bx + Math.cos(a + 1.6) * 3,
-                            by + Math.sin(a + 1.6) * 3,
-                            2,
-                            Pal.STEEL_7);
-                }
-            }
-            case TESLA_FIELD -> {
-                p.box(5, 8, 6, 7, IconMotifs.r(Pal.STEEL_4));
-                p.rect(7, 3, 2, 5, Pal.RUST_4);
-                p.ellipse(8, 3, 2.5, 2.5, Pal.TEAL_3);
-                IconMotifs.bolt(p, 3, 1, Pal.TEAL_6);
-                p.light(13, 4, Pal.TEAL_6);
-            }
-            case MULTISHOT -> {
-                for (int k = 0; k < 3; k++) {
-                    int y = 3 + k * 4;
-                    p.thick(2, y + 1, 11, y + 1, 1.4, Pal.STEEL_5);
-                    p.poly(
-                            new double[] {11, 15, 11},
-                            new double[] {y - 1, y + 1, y + 3},
-                            Pal.STEEL_7);
-                }
-            }
+            case BLADE_WAVE -> RareUpgradeIcons.bladeWave(p);
+            case ORBITAL -> RareUpgradeIcons.orbital(p);
+            case TESLA_FIELD -> RareUpgradeIcons.teslaField(p);
+            case MULTISHOT -> RareUpgradeIcons.multishot(p);
             case OVERCHARGE -> {
                 p.sphere(8, 8, 5.5, 5.5, IconMotifs.r(Pal.VIOLET_3));
                 p.ellipse(8, 8, 3, 3, Pal.VIOLET_5);
