@@ -9,9 +9,21 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link ReactorBrain}.
  */
 final class ReactorPulse implements BossAttack {
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = 1.2;
+
+    /** Angriffsdauer in Sekunden ({@value}). */
+    private static final double STRIKE_SECONDS = .2;
+
+    /** Schaden des Impulses vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int PULSE_DAMAGE = 16;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.6;
+
     @Override
     public double windupSeconds(Enemy enemy) {
-        return 1.2;
+        return WINDUP_SECONDS;
     }
 
     @Override
@@ -22,7 +34,7 @@ final class ReactorPulse implements BossAttack {
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return .2;
+        return STRIKE_SECONDS;
     }
 
     @Override
@@ -36,11 +48,11 @@ final class ReactorPulse implements BossAttack {
                         ""));
         if (Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                 < ReactorBrain.PULSE_RADIUS)
-            run.combat.hurtPlayer(16 * run.enemyDamage(), enemy.x, enemy, false);
+            run.combat.hurtPlayer(PULSE_DAMAGE * run.enemyDamage(), enemy.x, enemy, false);
     }
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.6;
+        return RECOVER_SECONDS;
     }
 }
