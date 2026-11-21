@@ -29,6 +29,139 @@ public final class GameRun {
     /** Lauftempo der spielenden Figur ohne Module. */
     static final double RUN = 320;
 
+    /** Dauer eines Hüllenbruchs in Sekunden. Leitet weiter an {@link HullBreach}. */
+    public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
+
+    /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
+    public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
+
+    /** Höchstzahl feindlicher Geschosse gleichzeitig. */
+    static final int MAX_HOSTILE_SHOTS = 650;
+
+    /** Höchstzahl aller Geschosse gleichzeitig. */
+    static final int MAX_SHOTS = 2400;
+
+    /** Grösste erlaubte Schrittweite eines Simulationsschritts in Sekunden (1/30 s). */
+    private static final double MAX_STEP_SECONDS = 1.0 / 30;
+
+    /** Spielraum über der grössten Schrittweite in Sekunden, damit Rundung nicht ablehnt. */
+    private static final double STEP_TOLERANCE_SECONDS = 1e-8;
+
+    /**
+     * Saat des Platzhalterstroms, der bis zum ersten Raumeintritt im Feld {@link #rng} steht. Wert
+     * nie ändern.
+     */
+    private static final int PLACEHOLDER_SEED = 1;
+
+    /** Erste Kennung, die ein Raum vergibt; die Figur trägt die Kennung 1. */
+    private static final int FIRST_ROOM_ID = 10;
+
+    /** Faktor auf den Seed des Tauchgangs in der Saat des Raumstroms. Wert nie ändern. */
+    private static final int ROOM_SEED_SALT = 31;
+
+    /** Faktor auf die Raumposition in der Saat des Raumstroms. Wert nie ändern. */
+    private static final long ROOM_DEPTH_SALT = 7919L;
+
+    /** Faktor auf den Abzweig in der Saat des Raumstroms. Wert nie ändern. */
+    private static final long ROOM_BRANCH_SALT = 131L;
+
+    /** Faktor auf den Durchlauf in der Saat des Raumstroms. Wert nie ändern. */
+    private static final long ROOM_RUN_CYCLE_SALT = 1_000_003L;
+
+    /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
+    private static final int ENTRANCE_X = 170;
+
+    /** Blickrichtung nach rechts. */
+    private static final int FACING_RIGHT = 1;
+
+    /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden. */
+    private static final int ENTRY_INVULNERABLE_SECONDS = 1;
+
+    /** Erster Schritt der Schlagkombination. */
+    private static final int FIRST_COMBO_STEP = 0;
+
+    /**
+     * Horizontale Position der Tür, an der die Ansagen eines Raums erscheinen, in Welteinheiten.
+     */
+    private static final int DOOR_X = 90;
+
+    /**
+     * Betrag des Ereignisses {@link GameEvent.Type#THREAT} beim Raumeintritt: ohne Banner. Das
+     * Banner meldet {@link ThreatRules} später mit einem eigenen Betrag.
+     */
+    private static final int THREAT_ENTRY_EVENT_AMOUNT = 0;
+
+    /** Erste Eskalationsstufe; nur sie wird beim Raumeintritt angesagt. */
+    private static final int FIRST_ESCALATION = 1;
+
+    /**
+     * Tempo in Welteinheiten je Sekunde, über dem die Animationsuhr der Figur im vollen Takt läuft.
+     */
+    private static final int MOVING_SPEED_THRESHOLD = 1;
+
+    /** Faktor auf den Takt der Animationsuhr, solange die Figur steht (1 = unverändert). */
+    private static final double IDLE_ANIMATION_FACTOR = .6;
+
+    /** Dauer des Brands in Sekunden, den ein Treffer einer Feuergefahr auslöst. */
+    private static final int FIRE_BURN_SECONDS = 2;
+
+    /** Schaden je Sekunde des Brands, den ein Treffer einer Feuergefahr auslöst. */
+    private static final int FIRE_BURN_DAMAGE_PER_SECOND = 3;
+
+    /**
+     * Leben, das die Figur beim Sichern eines Raums je Stufe von {@link Item#REGEN} erhält.
+     * Dieselbe Zahl steht im Text des Upgrades («+8 Leben nach jedem Raum»).
+     */
+    private static final int REGEN_HEAL_PER_STACK = 8;
+
+    /** Höhe über dem Boden, in der der Schrott eines gesicherten Raums erscheint. */
+    private static final int SCRAP_REWARD_HEIGHT = 60;
+
+    /** Höhe über dem Boden, in der der Kern einer bestandenen Bedrohung erscheint. */
+    private static final int TRIAL_REWARD_HEIGHT = 80;
+
+    /** Kerne für eine bestandene Bedrohung. */
+    private static final int TRIAL_REWARD_CORES = 1;
+
+    /**
+     * Leben, das ein Medkit heilt. Dieselbe Zahl steht im Text des Ereignisses {@code SUPPLY}
+     * («Medkit · +35 Leben»).
+     */
+    private static final int MEDKIT_HEAL = 35;
+
+    /** Höhe über den Füssen der Figur, in der die Meldung des Medkits erscheint. */
+    private static final int MEDKIT_EVENT_HEIGHT = 65;
+
+    /** Abstand vor dem Ausgang in Welteinheiten, ab dem die Interaktionstaste den Ausgang meint. */
+    private static final int EXIT_REACH = 150;
+
+    /** Grösster Abstand zur Belohnung in Welteinheiten, in dem die Interaktionstaste sie meint. */
+    private static final int REWARD_REACH = 150;
+
+    /** Höchster Durchlauf; danach zählt ein weiterer Sieg nicht mehr hoch. */
+    private static final int MAX_RUN_CYCLE = 99;
+
+    /** Anteil des Höchstlebens, den die Figur zu Beginn eines weiteren Durchlaufs erhält. */
+    private static final double NEXT_RUN_CYCLE_HEAL_SHARE = .5;
+
+    /** Abstand der beiden Druckwellen von ihrem Ursprung beim Entstehen in Welteinheiten. */
+    private static final int SHOCKWAVE_OFFSET = 70;
+
+    /** Höhe der Druckwellen über dem Boden in Welteinheiten. */
+    private static final int SHOCKWAVE_HEIGHT = 18;
+
+    /** Radius einer Druckwelle in Welteinheiten. */
+    private static final int SHOCKWAVE_RADIUS = 22;
+
+    /** Lebensdauer einer Druckwelle in Sekunden. */
+    private static final int SHOCKWAVE_LIFE_SECONDS = 4;
+
+    /** Zusätzliche Medkits eines fortgesetzten Tauchgangs: keine. */
+    private static final int RESUMED_BONUS_KITS = 0;
+
+    /** Startschrott eines fortgesetzten Tauchgangs: keiner. */
+    private static final int RESUMED_START_SALVAGE = 0;
+
     /** Ablauf eines Tauchgangs. */
     public enum Phase {
         RUNNING,
@@ -101,7 +234,7 @@ public final class GameRun {
     /** Feindliche Geschosse in der Liste; begrenzt Sperrfeuer in riesigen Schwärmen. */
     int hostileShots;
 
-    Random rng = new Random(1);
+    Random rng = new Random(PLACEHOLDER_SEED);
     private final List<Integer> route = new ArrayList<>();
     private final Set<RoomCondition> clearedConditions = EnumSet.noneOf(RoomCondition.class);
     private final Set<Threat> clearedThreats = EnumSet.noneOf(Threat.class);
@@ -112,10 +245,7 @@ public final class GameRun {
     private int cycle, kills;
     int smugglersCaught;
 
-    /** Dauer eines Hüllenbruchs in Sekunden. Leitet weiter an {@link HullBreach}. */
-    public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
-
-    private long nextId = 10;
+    private long nextId = FIRST_ROOM_ID;
     private double elapsed, roomTime;
     double clearTime;
     private RunCheckpoint checkpoint;
@@ -203,8 +333,8 @@ public final class GameRun {
                 itemPool,
                 weaponPool,
                 saved.bonusHealth(),
-                0,
-                0,
+                RESUMED_BONUS_KITS,
+                RESUMED_START_SALVAGE,
                 meta);
     }
 
@@ -256,7 +386,7 @@ public final class GameRun {
      */
     public void update(double seconds, InputFrame input) {
         if (seconds <= 0 || !Double.isFinite(seconds)) return;
-        if (seconds > 1.0 / 30 + 1e-8)
+        if (seconds > MAX_STEP_SECONDS + STEP_TOLERANCE_SECONDS)
             throw new IllegalArgumentException("Simulationsschritt zu gross");
         if (phase == Phase.DEFEAT || phase == Phase.VICTORY) return;
         elapsed += seconds;
@@ -304,7 +434,8 @@ public final class GameRun {
         motor.move(dt, input);
         arsenal.update(dt, input);
         if (phase == Phase.RUNNING) arsenal.updateHordeWeapons(dt);
-        player.animationTime += dt * (Math.abs(player.vx) > 1 ? 1 : .6);
+        player.animationTime +=
+                dt * (Math.abs(player.vx) > MOVING_SPEED_THRESHOLD ? 1 : IDLE_ANIMATION_FACTOR);
     }
 
     private void updateHazards(double dt) {
@@ -312,7 +443,8 @@ public final class GameRun {
             hazard.update(dt);
             if (hazard.active() && hazard.bounds().intersects(player.bounds())) {
                 if (combat.hurtPlayer(hazard.damage() * enemyDamage(), hazard.x(), null, false)
-                        && hazard.kind() == Hazard.Kind.FIRE) player.statuses.ignite(2, 3);
+                        && hazard.kind() == Hazard.Kind.FIRE)
+                    player.statuses.ignite(FIRE_BURN_SECONDS, FIRE_BURN_DAMAGE_PER_SECOND);
             }
         }
         hazards.removeIf(Hazard::expired);
@@ -338,15 +470,15 @@ public final class GameRun {
 
     private void enterRoom(RoomPlan next) {
         room = next;
-        nextId = 10;
+        nextId = FIRST_ROOM_ID;
         resetRoomState();
         rewards.reset();
         rng =
                 new Random(
-                        setup.seed() * 31
-                                + next.depth() * 7919L
-                                + next.branch() * 131L
-                                + cycle * 1_000_003L);
+                        setup.seed() * ROOM_SEED_SALT
+                                + next.depth() * ROOM_DEPTH_SALT
+                                + next.branch() * ROOM_BRANCH_SALT
+                                + cycle * ROOM_RUN_CYCLE_SALT);
         resetPlayerForRoom();
         route.add(next.branch());
         furnishRoom(next);
@@ -384,25 +516,25 @@ public final class GameRun {
      */
     private void resetPlayerForRoom() {
         var p = player;
-        p.x = 170;
+        p.x = ENTRANCE_X;
         p.y = FLOOR;
         p.vx = 0;
         p.vy = 0;
-        p.facing = 1;
+        p.facing = FACING_RIGHT;
         p.grounded = true;
         p.platform = null;
         p.swing = null;
         p.slamming = false;
         p.dashTime = 0;
         p.dashCooldown = 0;
-        p.invulnerableTime = 1;
+        p.invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
         p.shieldTime = 0;
         p.overdriveTime = 0;
         p.droneTime = 0;
         p.abilityCooldown = 0;
         p.hurtTime = 0;
         p.lungeVelocity = 0;
-        p.comboStep = 0;
+        p.comboStep = FIRST_COMBO_STEP;
         p.comboTimer = 0;
         p.animationTime = 0;
         p.afterburner = false;
@@ -422,13 +554,31 @@ public final class GameRun {
 
     /** Meldet Tür, Raumzustand, Bedrohung und die erste Eskalationsstufe, in dieser Reihenfolge. */
     private void announceRoom(RoomPlan next) {
-        emit(new GameEvent(GameEvent.Type.DOOR, 90, FLOOR, next.depth(), next.title()));
+        emit(new GameEvent(GameEvent.Type.DOOR, DOOR_X, FLOOR, next.depth(), next.title()));
         if (next.condition() != RoomCondition.NONE)
-            emit(new GameEvent(GameEvent.Type.CONDITION, 90, FLOOR, 0, next.condition().name()));
+            emit(
+                    new GameEvent(
+                            GameEvent.Type.CONDITION,
+                            DOOR_X,
+                            FLOOR,
+                            GameEvent.NO_AMOUNT,
+                            next.condition().name()));
         if (next.threat() != Threat.NONE)
-            emit(new GameEvent(GameEvent.Type.THREAT, 90, FLOOR, 0, next.threat().name()));
-        if (escalation() == 1 && next.hostile())
-            emit(new GameEvent(GameEvent.Type.ESCALATION, 90, FLOOR, 1, "Der Abgrund erwacht"));
+            emit(
+                    new GameEvent(
+                            GameEvent.Type.THREAT,
+                            DOOR_X,
+                            FLOOR,
+                            THREAT_ENTRY_EVENT_AMOUNT,
+                            next.threat().name()));
+        if (escalation() == FIRST_ESCALATION && next.hostile())
+            emit(
+                    new GameEvent(
+                            GameEvent.Type.ESCALATION,
+                            DOOR_X,
+                            FLOOR,
+                            FIRST_ESCALATION,
+                            "Der Abgrund erwacht"));
     }
 
     /** Raum-Sicherung des aktuellen Stands am Raumeingang. */
@@ -547,9 +697,6 @@ public final class GameRun {
         return scaling.hordeCap();
     }
 
-    /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
-    public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
-
     /**
      * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
      *
@@ -646,7 +793,7 @@ public final class GameRun {
      */
     void clearRoom() {
         removeHostileRemains();
-        player.heal(8 * player.stacks(Item.REGEN));
+        player.heal(REGEN_HEAL_PER_STACK * player.stacks(Item.REGEN));
         if (room.kind() == RoomPlan.Kind.BRIDGE) {
             winRun();
             return;
@@ -656,10 +803,16 @@ public final class GameRun {
         clearedConditions.add(room.condition());
         if (room.threat() != Threat.NONE) rewardTrial();
         if (room.salvageReward() > 0)
-            dropScrap(layout().rewardX(), FLOOR - 60, room.salvageReward());
+            dropScrap(layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
         rewards.open(room);
         if (room.hostile())
-            emit(new GameEvent(GameEvent.Type.ROOM_CLEAR, player.x, player.y, 0, room.title()));
+            emit(
+                    new GameEvent(
+                            GameEvent.Type.ROOM_CLEAR,
+                            player.x,
+                            player.y,
+                            GameEvent.NO_AMOUNT,
+                            room.title()));
     }
 
     /** Räumt feindliche Geschosse, wartende Lanzen und vorübergehende Gefahren ab. */
@@ -684,13 +837,13 @@ public final class GameRun {
     /** Verbucht die bestandene Bedrohung des Raums, lässt einen Kern fallen und meldet sie. */
     private void rewardTrial() {
         clearedThreats.add(room.threat());
-        drop(Pickup.Kind.CORE, 1, layout().rewardX(), FLOOR - 80);
+        drop(Pickup.Kind.CORE, TRIAL_REWARD_CORES, layout().rewardX(), FLOOR - TRIAL_REWARD_HEIGHT);
         emit(
                 new GameEvent(
                         GameEvent.Type.MACHINE,
                         player.x,
                         player.y,
-                        0,
+                        GameEvent.NO_AMOUNT,
                         "TRIAL:" + room.threat().title()));
     }
 
@@ -727,7 +880,13 @@ public final class GameRun {
     void announceResonances() {
         for (var synergy : Synergy.activeIn(player.items))
             if (resonances.add(synergy))
-                emit(new GameEvent(GameEvent.Type.SYNERGY, player.x, player.y, 0, synergy.title()));
+                emit(
+                        new GameEvent(
+                                GameEvent.Type.SYNERGY,
+                                player.x,
+                                player.y,
+                                GameEvent.NO_AMOUNT,
+                                synergy.title()));
     }
 
     /**
@@ -742,8 +901,14 @@ public final class GameRun {
                 || p.repairKits <= 0
                 || p.health >= p.maxHealth) return false;
         p.repairKits--;
-        p.heal(35);
-        emit(new GameEvent(GameEvent.Type.SUPPLY, p.x, p.y - 65, 35, "Medkit · +35 Leben"));
+        p.heal(MEDKIT_HEAL);
+        emit(
+                new GameEvent(
+                        GameEvent.Type.SUPPLY,
+                        p.x,
+                        p.y - MEDKIT_EVENT_HEIGHT,
+                        MEDKIT_HEAL,
+                        "Medkit · +35 Leben"));
         return true;
     }
 
@@ -768,9 +933,9 @@ public final class GameRun {
             var console = machinery.console();
             if (console != null && console.active()) return Interaction.CONSOLE;
         }
-        if (x > layout().exitX() - 150)
+        if (x > layout().exitX() - EXIT_REACH)
             return phase == Phase.ROOM_CLEARED ? Interaction.EXIT : Interaction.LOCKED;
-        if (phase != Phase.ROOM_CLEARED || Math.abs(x - layout().rewardX()) > 150)
+        if (phase != Phase.ROOM_CLEARED || Math.abs(x - layout().rewardX()) > REWARD_REACH)
             return Interaction.NONE;
         return switch (room.kind()) {
             case WORKSHOP -> Interaction.WORKSHOP;
@@ -811,9 +976,9 @@ public final class GameRun {
      */
     public boolean nextCycle() {
         if (phase != Phase.VICTORY) return false;
-        if (cycle < 99) cycle++;
+        if (cycle < MAX_RUN_CYCLE) cycle++;
         generator = new RoomGenerator(setup.seed(), cycle, setup.pressure());
-        player.heal(player.maxHealth * .5);
+        player.heal(player.maxHealth * NEXT_RUN_CYCLE_HEAL_SHARE);
         player.energy = player.maxEnergy();
         route.clear();
         enterRoom(generator.room(0, 0));
@@ -843,12 +1008,6 @@ public final class GameRun {
         projectiles.add(projectile);
         return projectile;
     }
-
-    /** Höchstzahl feindlicher Geschosse gleichzeitig. */
-    static final int MAX_HOSTILE_SHOTS = 650;
-
-    /** Höchstzahl aller Geschosse gleichzeitig. */
-    static final int MAX_SHOTS = 2400;
 
     /**
      * Setzt eine Lichtlanze mit Warnlinie. Leitet weiter an {@link LanceLauncher#queue(Lance)}.
@@ -886,13 +1045,13 @@ public final class GameRun {
             shoot(
                     Projectile.Kind.SHOCKWAVE,
                     false,
-                    x + side * 70,
-                    FLOOR - 18,
+                    x + side * SHOCKWAVE_OFFSET,
+                    FLOOR - SHOCKWAVE_HEIGHT,
                     side * speed,
                     0,
                     damage,
-                    22,
-                    4);
+                    SHOCKWAVE_RADIUS,
+                    SHOCKWAVE_LIFE_SECONDS);
     }
 
     void addHazard(Hazard hazard) {
