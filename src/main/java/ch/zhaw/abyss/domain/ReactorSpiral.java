@@ -58,21 +58,30 @@ final class ReactorSpiral implements BossAttack {
     /** Erholungszeit in Sekunden ({@value}). */
     private static final double RECOVER_SECONDS = 1.2;
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Kreis um den Kern. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), TELEGRAPH_RADIUS, 0);
     }
 
+    /** Angriffsdauer in Sekunden. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /**
+     * Schreibt die Uhr des Angriffs selbst fort ({@code clockBefore} bleibt ungenutzt) und feuert
+     * jedes Mal, wenn sie eine Salvengrenze überschreitet, aus jedem Arm ein Geschoss. Der Winkel
+     * der Arme folgt der Uhr und der Drehrichtung in {@code aux}, die {@link
+     * ReactorBrain#beforeBegin} gezogen hat. Verbraucht je Geschoss eine Kennung.
+     */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
@@ -112,6 +121,7 @@ final class ReactorSpiral implements BossAttack {
         }
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
