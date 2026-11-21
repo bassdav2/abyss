@@ -8,17 +8,20 @@ import java.util.Set;
  * Unveränderliche Startbedingungen eines Tauchgangs, zusammengestellt aus Vorbereitung und
  * dauerhaftem Profil.
  *
+ * <p>Muster: Simple Factory (benannte Erzeuger {@link #standard} und {@link #resumed}).
+ *
  * @param seed Routen-Seed
  * @param diver gewählte Klasse
  * @param weapon Startwaffe
- * @param module aktives Modul
+ * @param module Fähigkeit
  * @param explorer zugänglicherer Entdeckermodus
- * @param pressure Druckstufe ab 0
- * @param itemPool freigeschaltete Module für Bergungen
+ * @param pressure Schwierigkeit von 0 bis {@value #MAX_PRESSURE}
+ * @param itemPool freigeschaltete Upgrades für die Beute
  * @param weaponPool freigeschaltete Waffen für Waffenkisten
- * @param bonusHealth dauerhafte Bonusintegrität
- * @param bonusKits zusätzliche Reparatursets beim Start
- * @param startSalvage Schrott beim Start
+ * @param bonusHealth dauerhaftes Bonusleben in Lebenspunkten, ab 0
+ * @param bonusKits zusätzliche Medkits beim Start, ab 0
+ * @param startSalvage Schrott beim Start, ab 0
+ * @param meta Verstärkungen aus den Talenten; {@code null} wird {@link MetaBonus#NONE}
  */
 public record RunSetup(
         long seed,
@@ -33,10 +36,10 @@ public record RunSetup(
         int bonusKits,
         int startSalvage,
         MetaBonus meta) {
-    /** Höchste wählbare Druckstufe. */
+    /** Höchste wählbare Schwierigkeit. */
     public static final int MAX_PRESSURE = 5;
 
-    /** Tiefste Druckstufe, die des Standardstarts. */
+    /** Tiefste Schwierigkeit, die des Standardstarts. */
     private static final int LOWEST_PRESSURE = 0;
 
     /** Kein zusätzliches Leben beim Standardstart, in Lebenspunkten. */
@@ -48,7 +51,12 @@ public record RunSetup(
     /** Kein Schrott beim Start. */
     private static final int NO_START_SALVAGE = 0;
 
-    /** Prüft Werte und kopiert Mengen unveränderlich. */
+    /**
+     * Prüft Werte und kopiert Mengen unveränderlich.
+     *
+     * @throws IllegalArgumentException bei fehlender Ausrüstung oder Startwerten ausserhalb der
+     *     Grenzen
+     */
     public RunSetup {
         requireEquipment(diver, weapon, module);
         requireStartValues(pressure, bonusHealth, bonusKits, startSalvage);
@@ -57,11 +65,13 @@ public record RunSetup(
         weaponPool = weaponPool.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(weaponPool));
     }
 
+    /** Lehnt fehlende Klasse, Waffe oder Fähigkeit ab; geprüft vor den Startwerten. */
     private static void requireEquipment(DiverClass diver, Weapon weapon, ActiveModule module) {
         if (diver == null || weapon == null || module == null)
             throw new IllegalArgumentException("Unvollständige Ausrüstung");
     }
 
+    /** Lehnt Schwierigkeit, Bonusleben, Medkits oder Startschrott ausserhalb der Grenzen ab. */
     // Bitgenau (V31): Die Vergleiche lassen NaN bei bonusHealth wie bisher durch.
     private static void requireStartValues(
             int pressure, double bonusHealth, int bonusKits, int startSalvage) {
@@ -73,19 +83,20 @@ public record RunSetup(
     }
 
     /**
-     * Startbedingungen ohne Verstärkungen aus dem Tiefenbaum.
+     * Startbedingungen ohne Verstärkungen aus den Talenten.
      *
      * @param seed Routen-Seed
      * @param diver Klasse
      * @param weapon Startwaffe
-     * @param module aktives Modul
+     * @param module Fähigkeit
      * @param explorer Entdeckermodus
-     * @param pressure Druckstufe
-     * @param itemPool Module in Bergungen
-     * @param weaponPool Waffen in Bergungen
-     * @param bonusHealth zusätzliche Integrität
-     * @param bonusKits zusätzliche Reparatursets
+     * @param pressure Schwierigkeit
+     * @param itemPool Upgrades in der Beute
+     * @param weaponPool Waffen in der Beute
+     * @param bonusHealth zusätzliches Leben in Lebenspunkten
+     * @param bonusKits zusätzliche Medkits
      * @param startSalvage Startschrott
+     * @throws IllegalArgumentException wie der kanonische Konstruktor
      */
     public RunSetup(
             long seed,
@@ -139,7 +150,7 @@ public record RunSetup(
     /**
      * Startbedingungen eines fortgesetzten Tauchgangs: Ausrüstung, Schwierigkeit und Bonusleben
      * stammen aus der Sicherung; zusätzliche Medkits und Startschrott sind 0, weil die
-     * Wiederherstellung beides aus der Sicherung setzt. Noch ohne Aufrufer; Angebot für die
+     * Wiederherstellung beides aus der Sicherung setzt. Ohne Aufrufer; bleibt als Angebot für die
      * Wiederherstellung in {@link GameRun}, die heute denselben Positionsaufruf schreibt.
      *
      * @param saved geprüfte Raum-Sicherung, nie {@code null}
@@ -167,7 +178,7 @@ public record RunSetup(
     }
 
     /**
-     * @return Module, die ohne Freischaltung im Pool liegen
+     * @return Upgrades, die ohne Freischaltung in der Beute liegen (ohne Verfluchte)
      */
     public static Set<Item> defaultItems() {
         var items = EnumSet.noneOf(Item.class);
@@ -207,7 +218,7 @@ public record RunSetup(
     }
 
     /**
-     * @param bonus Verstärkungen aus dem Tiefenbaum
+     * @param bonus Verstärkungen aus den Talenten
      * @return gleiche Bedingungen mit anderen Verstärkungen
      */
     public RunSetup withMeta(MetaBonus bonus) {
