@@ -72,7 +72,7 @@ final class EnemyBehaviors {
     static final EnemyBehavior PRISM = new PrismBrain();
 
     /** Verhalten des Speerfischs ({@link EnemyKind#LANCER}). */
-    static final EnemyBehavior LANCER = new Behaviors.Lancer();
+    static final EnemyBehavior LANCER = new LancerBrain();
 
     /** Verhalten der Panzerkrabbe ({@link EnemyKind#CRAB}). */
     static final EnemyBehavior CRAB = new Behaviors.Crab();
