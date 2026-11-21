@@ -12,7 +12,6 @@ import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Hazard;
 import ch.zhaw.abyss.domain.Interaction;
-import ch.zhaw.abyss.domain.Lance;
 import ch.zhaw.abyss.domain.Projectile;
 import ch.zhaw.abyss.domain.RoomCondition;
 import ch.zhaw.abyss.domain.RoomPlan;
@@ -74,6 +73,7 @@ public final class WorldRenderer {
     private final StationPainter stations = new StationPainter(canvas, fx);
     private final LootPainter loot = new LootPainter(canvas);
     private final TelegraphPainter telegraphs = new TelegraphPainter(canvas);
+    private final BeamPainter beams = new BeamPainter(canvas);
     private final Ocean ocean = new Ocean(W, H);
     private final HudRenderer hud;
     private final SubmarineScene submarine;
@@ -481,13 +481,13 @@ public final class WorldRenderer {
         machines.drawBack(run, camX, camY, calm ? 0 : time);
         loot.drawCrates(run, view);
         for (var e : run.enemies()) if (e.alive()) telegraphs.draw(e, view);
-        drawLances(run, view);
+        beams.drawLances(run, view);
         for (var e : run.enemies())
             if (e.alive() && e.kind() == EnemyKind.EMPRESS) drawEmpressAura(e, view);
         for (var e : run.enemies()) if (e.alive()) actors.drawEnemy(e, camX, camY);
         actors.drawPlayer(run, camX, camY);
         drawOrbitals(run, view);
-        drawBeams(run, view);
+        beams.drawBeams(run, view);
         for (var q : run.projectiles()) drawProjectile(q, run, view);
         for (var pickup : run.pickups()) loot.drawPickup(pickup, view);
         actors.drawSmear(run.player(), camX, camY);
@@ -613,7 +613,7 @@ public final class WorldRenderer {
                 emissive.glow(x, y, 5, color, .9);
             }
             case LANCE -> {
-                int color = lanceColor(q.style(), q.hue());
+                int color = BeamPainter.lanceColor(q.style(), q.hue());
                 double speed = Math.max(1, Math.hypot(q.vx(), q.vy()));
                 int len = 16;
                 int tx = x - (int) Math.round(q.vx() / speed * len),
@@ -744,91 +744,6 @@ public final class WorldRenderer {
                         run.player().facing() < 0,
                         Frame.alpha(Pal.VIOLET_4, .5 * a));
                 emissive.glow(x, y, 10, Pal.VIOLET_4, .5 * a);
-            }
-        }
-    }
-
-    private static int lanceColor(Lance.Style style, double hue) {
-        if (style == null) return Pal.prism(hue);
-        return switch (style) {
-            case PRISM -> Pal.prism(hue);
-            case STEEL -> Pal.RED_4;
-            case FISH -> Pal.TEAL_5;
-            case CORE -> Pal.GREEN_4;
-        };
-    }
-
-    /** Warnlinien der Lichtlanzen: werden dichter und heller, kurz vor dem Schuss blinken sie. */
-    private void drawLances(GameRun run, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        double width = run.layout().width();
-        boolean blink = ((int) (time * 18)) % 2 == 0;
-        for (var lance : run.lances()) {
-            double progress = lance.progress();
-            int color = lanceColor(lance.style(), lance.hue() + time * .1);
-            double alpha = .38 + .5 * progress;
-            if (progress > .8 && blink) alpha = 1;
-            double cos = Math.cos(lance.angle()), sin = Math.sin(lance.angle());
-            double reach = Math.max(width, GameRun.HEIGHT) + 200;
-            int x0 = toPixels(lance.x()) - camX, y0 = toPixels(lance.y()) + camY;
-            int steps = (int) (reach * PIXELS_PER_UNIT);
-            int stride = progress > .3 ? 1 : 2;
-            for (int i = 0; i < steps; i += stride) {
-                int x = (int) Math.round(x0 + cos * i), y = (int) Math.round(y0 + sin * i);
-                if (x < 0 || x >= W) {
-                    if ((cos > 0 && x >= W) || (cos < 0 && x < 0)) break;
-                    continue;
-                }
-                if (y < 0 || y >= H) {
-                    if ((sin > 0 && y >= H) || (sin < 0 && y < 0)) break;
-                    continue;
-                }
-                frame.pixel(x, y, Frame.alpha(color, alpha));
-                emissive.add(x, y, color, .12 + .3 * progress);
-            }
-            // Mündung der Lanze: ein pulsierender Lichtpunkt am Rand
-            int mx = (int) Math.round(x0 + cos * 6), my = (int) Math.round(y0 + sin * 6);
-            emissive.glow(
-                    Math.max(2, Math.min(W - 3, mx)),
-                    Math.max(2, Math.min(H - 3, my)),
-                    3 + (int) (progress * 4),
-                    color,
-                    .6 + .4 * progress);
-        }
-    }
-
-    /** Lichtstrahlen: dünne Vorwarnlinien, im Einsatz ein gleissender Strahl mit Farbsaum. */
-    private void drawBeams(GameRun run, FrameView view) {
-        int camX = view.camX(), camY = view.camY();
-        for (var beam : run.beams()) {
-            int x0 = toPixels(beam.x1()) - camX, y0 = toPixels(beam.y1()) + camY;
-            int x1 = toPixels(beam.x2()) - camX, y1 = toPixels(beam.y2()) + camY;
-            double length = Math.hypot(x1 - x0, y1 - y0);
-            if (length < 1) continue;
-            double nx = -(y1 - y0) / length, ny = (x1 - x0) / length;
-            int color = Pal.prism(beam.hue() + time * .2);
-            int half =
-                    beam.live()
-                            ? Math.max(1, (int) Math.round(beam.width() * PIXELS_PER_UNIT / 2))
-                            : 0;
-            for (int i = 0; i < length; i++) {
-                double t = i / length;
-                double cx = x0 + (x1 - x0) * t, cy = y0 + (y1 - y0) * t;
-                if (cx < -8 || cx > W + 8 || cy < -8 || cy > H + 8) continue;
-                if (!beam.live()) {
-                    if (i % 3 == 0)
-                        frame.pixel(
-                                (int) cx,
-                                (int) cy,
-                                Frame.alpha(color, .35 + .2 * Math.sin(time * 20)));
-                    continue;
-                }
-                for (int k = -half; k <= half; k++) {
-                    int x = (int) Math.round(cx + nx * k), y = (int) Math.round(cy + ny * k);
-                    int c = Math.abs(k) <= half / 3 ? Pal.WHITE : Pal.mix(color, Pal.WHITE, .25);
-                    frame.pixel(x, y, Math.abs(k) == half ? Frame.alpha(color, .6) : c);
-                    emissive.add(x, y, color, Math.abs(k) <= 1 ? 1 : .6);
-                }
             }
         }
     }
@@ -1025,7 +940,7 @@ public final class WorldRenderer {
                         case ACID, GLOB -> Pal.GREEN_4;
                         case AFTERIMAGE, PLASMA -> Pal.VIOLET_4;
                         case PRISM -> Pal.prism(q.hue() + time * .15);
-                        case LANCE -> lanceColor(q.style(), q.hue());
+                        case LANCE -> BeamPainter.lanceColor(q.style(), q.hue());
                         case SHOCKWAVE -> q.friendly() ? Pal.TEAL_5 : Pal.RUST_5;
                         default -> Pal.RUST_6;
                     };
