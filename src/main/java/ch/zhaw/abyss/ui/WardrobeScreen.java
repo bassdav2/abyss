@@ -115,16 +115,31 @@ final class WardrobeScreen {
     private final WardrobeMirror mirror;
     private Cosmetics look;
 
+    /**
+     * Erzeugt den Bildschirm Aussehen.
+     *
+     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param draft Entwurf der Vorbereitung; liefert Klasse und Waffe der Figur und bestimmt den
+     *     Rückweg
+     */
     WardrobeScreen(Navigator nav, LoadoutDraft draft) {
         this.nav = nav;
         this.draft = draft;
         this.mirror = new WardrobeMirror(nav);
     }
 
+    /** Lädt das gespeicherte Aussehen des Profils in den Entwurf des Aussehens. */
     void open() {
         look = nav.service().profile().cosmetics();
     }
 
+    /**
+     * Zeichnet das Aussehen und führt Wahl, Kauf und Übernehmen aus. Die Figur trägt Klasse und
+     * Waffe des Entwurfs der Vorbereitung; gibt es noch keinen, die der letzten gespeicherten
+     * Vorbereitung.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     */
     void draw(Gui g) {
         var service = nav.service();
         var profile = service.profile();
