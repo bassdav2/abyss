@@ -12,6 +12,16 @@ final class PitchNames {
     static final int SEMITONES_PER_OCTAVE = 12;
 
     private static final Pattern NOTE = Pattern.compile("([a-g])([#b]?)(-?\\d)");
+
+    /** Gruppe des Tonbuchstabens in {@link #NOTE}. */
+    private static final int LETTER_GROUP = 1;
+
+    /** Gruppe des Vorzeichens ({@code #}, {@code b} oder leer) in {@link #NOTE}. */
+    private static final int ACCIDENTAL_GROUP = 2;
+
+    /** Gruppe der Oktavzahl in {@link #NOTE}. */
+    private static final int OCTAVE_GROUP = 3;
+
     private static final int[] NATURAL = {9, 11, 0, 2, 4, 5, 7};
 
     private PitchNames() {}
@@ -20,10 +30,10 @@ final class PitchNames {
     static double pitch(String name) {
         var m = NOTE.matcher(name);
         if (!m.matches()) throw new IllegalArgumentException("Unbekannter Ton: " + name);
-        int pc = NATURAL[m.group(1).charAt(0) - 'a'];
-        if (m.group(2).equals("#")) pc++;
-        if (m.group(2).equals("b")) pc--;
-        return SEMITONES_PER_OCTAVE * (Integer.parseInt(m.group(3)) + 1) + pc;
+        int pc = NATURAL[m.group(LETTER_GROUP).charAt(0) - 'a'];
+        if (m.group(ACCIDENTAL_GROUP).equals("#")) pc++;
+        if (m.group(ACCIDENTAL_GROUP).equals("b")) pc--;
+        return SEMITONES_PER_OCTAVE * (Integer.parseInt(m.group(OCTAVE_GROUP)) + 1) + pc;
     }
 
     static int pitchClass(String name) {
