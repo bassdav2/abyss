@@ -24,14 +24,7 @@ final class EnemySpawner {
             double strength =
                     spawn.kind().boss() ? run.scaling.bossHealth() : run.scaling.coreHealth();
             if (wave > 0 && !spawn.kind().boss() && !spawn.kind().stationary()) {
-                int side = i % 2 == 0 ? 1 : -1;
-                if (run.player.x + side * 400 > run.layout().width() - 150
-                        || run.player.x + side * 400 < 150) side = -side;
-                x =
-                        WorldGeometry.clamp(
-                                run.player.x + side * (380 + 95 * (i / 2)),
-                                150,
-                                run.layout().width() - 150);
+                x = flankX(i);
                 if (!spawn.kind().flying() && spawn.kind() != EnemyKind.EEL)
                     y = WorldGeometry.FLOOR;
             }
@@ -47,16 +40,28 @@ final class EnemySpawner {
             run.threats.fortify(enemy);
             run.threats.enlargeColossus(enemy, spawn.kind());
             run.enemies.add(enemy);
-            run.emit(new GameEvent(GameEvent.Type.SPAWN, x, y, spawn.kind().ordinal(), ""));
-            if (spawn.kind().boss())
-                run.emit(
-                        new GameEvent(
-                                GameEvent.Type.BOSS_INTRO,
-                                x,
-                                y,
-                                spawn.kind().ordinal(),
-                                spawn.kind().title()));
+            announce(spawn, x, y);
         }
+    }
+
+    private double flankX(int i) {
+        int side = i % 2 == 0 ? 1 : -1;
+        if (run.player.x + side * 400 > run.layout().width() - 150
+                || run.player.x + side * 400 < 150) side = -side;
+        return WorldGeometry.clamp(
+                run.player.x + side * (380 + 95 * (i / 2)), 150, run.layout().width() - 150);
+    }
+
+    private void announce(RoomPlan.Spawn spawn, double x, double y) {
+        run.emit(new GameEvent(GameEvent.Type.SPAWN, x, y, spawn.kind().ordinal(), ""));
+        if (spawn.kind().boss())
+            run.emit(
+                    new GameEvent(
+                            GameEvent.Type.BOSS_INTRO,
+                            x,
+                            y,
+                            spawn.kind().ordinal(),
+                            spawn.kind().title()));
     }
 
     /** Ein Pulk Schwarmgegner quillt aus einer Lüftung oder einem Schott. */
