@@ -83,10 +83,10 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private AnimationTimer loop;
     private long previous;
     private double accumulator, hitStop, outcomeDelay, lastDt;
-    // Sekunden in der Siegesszene; negativ, solange sie nicht läuft.
-    private double ending = -1;
-    // Sekunden im Auftakt vor dem ersten Tauchgang; negativ, solange er nicht läuft.
-    private double intro = -1;
+    // Sekunden in der Siegesszene.
+    private final SceneTimer ending = new SceneTimer();
+    // Sekunden im Auftakt vor dem ersten Tauchgang.
+    private final SceneTimer intro = new SceneTimer();
     private boolean endingSeen;
     private int frames;
     private boolean inGameModal;
@@ -151,11 +151,11 @@ public final class GameWindow implements AutoCloseable, Navigator {
         lastDt = dt;
         frames++;
         var settings = service.profile().settings();
-        if (screen == Screen.PLAY && run != null && intro >= 0) {
-            intro += dt;
+        if (screen == Screen.PLAY && run != null && intro.playing()) {
+            intro.advance(dt);
             renderer.update(dt, null, settings);
-            renderer.renderIntro(intro, settings);
-            if (intro > 9) skipIntro();
+            renderer.renderIntro(intro.seconds(), settings);
+            if (intro.seconds() > 9) skipIntro();
         } else if (screen == Screen.PLAY && run != null) {
             double sim = dt * renderer.timeScale();
             if (hitStop > 0) {
@@ -185,11 +185,11 @@ public final class GameWindow implements AutoCloseable, Navigator {
             renderer.update(dt, run, settings);
             renderer.render(run, settings, true);
         } else if (run != null && inGameScreen()) {
-            if (screen == Screen.OUTCOME && ending >= 0) {
-                ending += dt;
+            if (screen == Screen.OUTCOME && ending.playing()) {
+                ending.advance(dt);
                 renderer.update(dt, null, settings);
-                renderer.renderEnding(ending, settings);
-                if (ending > 10) finishEnding();
+                renderer.renderEnding(ending.seconds(), settings);
+                if (ending.seconds() > 10) finishEnding();
             } else if (screen == Screen.MAP) {
                 renderer.update(dt, null, settings);
                 renderer.renderMap(run);
@@ -326,7 +326,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         if (code == KeyCode.ESCAPE) {
             switch (screen) {
                 case PLAY -> {
-                    if (intro >= 0) skipIntro();
+                    if (intro.playing()) skipIntro();
                     else pause();
                 }
                 case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> play();
@@ -336,7 +336,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                     else title();
                 }
                 case OUTCOME -> {
-                    if (ending >= 0) finishEnding();
+                    if (ending.playing()) finishEnding();
                 }
                 default -> title();
             }
@@ -344,10 +344,11 @@ public final class GameWindow implements AutoCloseable, Navigator {
             return;
         }
         int digit = digit(event);
-        if (screen != Screen.PLAY && !(screen == Screen.OUTCOME && ending >= 0)) menuKey(event);
+        if (screen != Screen.PLAY && !(screen == Screen.OUTCOME && ending.playing()))
+            menuKey(event);
         switch (screen) {
             case PLAY -> {
-                if (intro >= 0) skipIntro();
+                if (intro.playing()) skipIntro();
                 else if (code == KeyCode.I || code == KeyCode.TAB) inventory();
                 else if (code == KeyCode.M) map();
                 else if (code == KeyCode.E) interact();
@@ -374,7 +375,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 if (code == KeyCode.M) play();
             }
             case OUTCOME -> {
-                if (ending >= 0
+                if (ending.playing()
                         && (code == KeyCode.SPACE || code == KeyCode.ENTER || code == KeyCode.E))
                     finishEnding();
                 else if (code == KeyCode.R && run != null && run.phase() == GameRun.Phase.DEFEAT)
@@ -572,14 +573,14 @@ public final class GameWindow implements AutoCloseable, Navigator {
         if (run != null && run.phase() == GameRun.Phase.VICTORY && !endingSeen) {
             // Erst die Siegesszene zeigen, danach die Auswertung.
             endingSeen = true;
-            ending = 0;
+            ending.start();
             return;
         }
-        ending = -1;
+        ending.stop();
     }
 
     private void finishEnding() {
-        ending = -1;
+        ending.stop();
         gui.reset();
     }
 
@@ -587,12 +588,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @return {@code true}, solange die Siegesszene läuft
      */
     public boolean endingPlaying() {
-        return ending >= 0;
+        return ending.playing();
     }
 
     /** Überspringt die Siegesszene wie die Leertaste. */
     public void skipEnding() {
-        if (ending >= 0) finishEnding();
+        if (ending.playing()) finishEnding();
     }
 
     @Override
@@ -606,20 +607,20 @@ public final class GameWindow implements AutoCloseable, Navigator {
         begin();
         toast("Kämpf dich zur Brücke vor. Die Tür rechts führt weiter.");
         // Auftakt, bis zum ersten Mal ein Raum gesichert wurde (auch nach Übernahme alter Stände).
-        if (!service.profile().achievements().contains(Achievement.FIRST_ROOM)) intro = 0;
+        if (!service.profile().achievements().contains(Achievement.FIRST_ROOM)) intro.start();
     }
 
     /**
      * @return {@code true}, solange der Auftakt vor dem ersten Tauchgang läuft
      */
     public boolean introPlaying() {
-        return intro >= 0;
+        return intro.playing();
     }
 
     /** Beendet den Auftakt und zeigt die Raumkarte. */
     public void skipIntro() {
-        if (intro < 0) return;
-        intro = -1;
+        if (intro.stopped()) return;
+        intro.stop();
         input.clear();
         renderer.hud().roomCard(run.room());
     }
@@ -637,9 +638,9 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     private void begin() {
-        intro = -1;
+        intro.stop();
         outcomeDelay = 0;
-        ending = -1;
+        ending.stop();
         endingSeen = false;
         hitStop = 0;
         renderer.look(service.profile().cosmetics());
@@ -652,7 +653,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public void nextCycle() {
         if (service.nextCycle()) {
             outcomeDelay = 0;
-            ending = -1;
+            ending.stop();
             endingSeen = false;
             renderer.clearEffects();
             renderer.hud()
