@@ -11,14 +11,20 @@ final class HitStopBudget {
     /** Höchster Anteil der Spielzeit, den Trefferpausen anhalten dürfen. */
     static final double HIT_STOP_SHARE = .03;
 
+    /** Grösstes Budget an Trefferpausen in Sekunden; zugleich der Startwert. */
+    private static final double MAX_BUDGET_SECONDS = .12;
+
+    /** Mindestabstand zweier gewährter Trefferpausen in Sekunden der Uhr des Renderers. */
+    private static final double MIN_GAP_SECONDS = .25;
+
     /** Zeitpunkt der Uhr des Renderers in Sekunden, ab dem die nächste Trefferpause erlaubt ist. */
     private double hitStopReady;
 
     /** Verfügbares Budget an Trefferpausen in Sekunden; füllt sich mit der Spielzeit auf. */
-    private double hitStopBudget = .12;
+    private double hitStopBudget = MAX_BUDGET_SECONDS;
 
     void update(double dt) {
-        hitStopBudget = Math.min(.12, hitStopBudget + HIT_STOP_SHARE * dt);
+        hitStopBudget = Math.min(MAX_BUDGET_SECONDS, hitStopBudget + HIT_STOP_SHARE * dt);
     }
 
     double take(double value, double time) {
@@ -26,7 +32,7 @@ final class HitStopBudget {
         // erlaubt im Dauerfeuer höchstens 3 % Stillstand; der erste Treffer eines Kampfes sitzt.
         if (value <= 0 || time < hitStopReady || hitStopBudget < value) return 0;
         hitStopBudget -= value;
-        hitStopReady = time + .25;
+        hitStopReady = time + MIN_GAP_SECONDS;
         return value;
     }
 }
