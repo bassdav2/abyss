@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * Rückmeldung auf Anlagenereignisse ({@code MACHINE}): je Anlagentext Dampf, Funken, Ringe,
  * Wackeln, Meldungen und Banner; unbekannte Texte bleiben still, bestandene Prüfungen erkennt sie
- * am Präfix «TRIAL:».
+ * am Präfix «TRIAL:». Die Schlagseite zieht direkt aus dem Zufallsstrom der Effekte.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
@@ -166,6 +166,9 @@ final class MachineFeedback {
         fx.flash(x, y, 18, LASER_FLASH_COLOR, .8, .12);
     }
 
+    /**
+     * Lässt Dampf über die ganze Raumbreite steigen; der Betrag ist die Breite in Welteinheiten.
+     */
     private void steamValve(EventContext context) {
         GameEvent e = context.event();
         double y = context.y();
@@ -175,6 +178,7 @@ final class MachineFeedback {
         hud.toast("DAMPFVENTIL GEÖFFNET", STEAM_WHITE);
     }
 
+    /** Rauch beim Verschwinden der Schmugglerdrohne; nur {@code "ESCAPE"} meldet die Flucht. */
     private void smugglerGone(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -194,6 +198,10 @@ final class MachineFeedback {
         camera.shake(LIST_WARNING_SHAKE_TRAUMA * context.shake());
     }
 
+    /**
+     * Lässt bei Schlagseite Staub über die Bildbreite von der Decke rieseln. Zieht je Staubstoss
+     * einen Zug aus dem Zufallsstrom für die waagrechte Lage.
+     */
     private void listing(EventContext context) {
         var r = context.random();
         camera.shake(LIST_SHAKE_TRAUMA * context.shake());
@@ -258,6 +266,10 @@ final class MachineFeedback {
         feel.flashColor = Pal.WHITE;
     }
 
+    /**
+     * Reagiert auf einen Notschalter; der Betrag ist die Sektion, deren Wirkung die Farbe und die
+     * Meldung bestimmt. Der Dampfschalter der Sektion 1 meldet nichts.
+     */
     private void console(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -279,6 +291,7 @@ final class MachineFeedback {
         }
     }
 
+    /** Meldet eine bestandene Prüfung, wenn der Text mit «TRIAL:» beginnt; sonst nichts. */
     private void trialPassed(EventContext context) {
         GameEvent e = context.event();
         if (e.text().startsWith("TRIAL:"))
