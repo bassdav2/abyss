@@ -9,17 +9,77 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link EmpressBrain}.
  */
 final class EmpressDash implements BossAttack {
+    /** Abstand des Startplatzes vom Raumrand in Welteinheiten ({@value}). */
+    private static final int START_WALL_DISTANCE = 110;
+
+    /** Grösste Höhe der Sturzbahn über dem Boden in Welteinheiten ({@value}). */
+    private static final int HIGHEST_PATH_HEIGHT = 430;
+
+    /** Kleinste Höhe der Sturzbahn über dem Boden in Welteinheiten ({@value}). */
+    private static final int LOWEST_PATH_HEIGHT = 60;
+
+    /** Ausholzeit in Sekunden ({@value}). */
+    private static final double WINDUP_SECONDS = .9;
+
+    /** Flugtempo zum Startplatz in Welteinheiten je Sekunde ({@value}). */
+    private static final int APPROACH_SPEED = 1500;
+
+    /** Angriffsdauer in Sekunden, falls die Kaiserin die Wand nicht früher erreicht ({@value}). */
+    private static final double STRIKE_SECONDS = 1.4;
+
+    /** Tempo des Sturzes in Welteinheiten je Sekunde ({@value}). */
+    private static final int DASH_SPEED = 1700;
+
+    /** Steiggeschwindigkeit je Welteinheit Abstand zur Sturzbahn, je Sekunde ({@value}). */
+    private static final int PATH_CORRECTION_PER_SECOND = 4;
+
+    /** Schaden der Berührung vor dem Schadensfaktor des Tauchgangs ({@value}). */
+    private static final int CONTACT_DAMAGE = 22;
+
+    /** Faktor auf den Schaden der Berührung, wenn die Kaiserin rast ({@value}). */
+    private static final int FURIOUS_CONTACT_FACTOR = 2;
+
+    /** Abstand zwischen zwei Funken der Spur in Sekunden ({@value}). */
+    private static final double SPARK_INTERVAL_SECONDS = .06;
+
+    /** Zeit in Sekunden, die der Sturz mindestens dauert, bevor er an der Wand endet ({@value}). */
+    private static final double MIN_DASH_SECONDS = .2;
+
+    /** Falltempo eines Funkens beim Entstehen in Welteinheiten je Sekunde ({@value}). */
+    private static final int SPARK_FALL_SPEED = 60;
+
+    /** Schaden eines Funkens vor Schadensfaktor und Raserei ({@value}). */
+    private static final int SPARK_DAMAGE = 8;
+
+    /** Radius eines Funkens in Welteinheiten ({@value}). */
+    private static final int SPARK_RADIUS = 8;
+
+    /** Lebensdauer eines Funkens in Sekunden ({@value}). */
+    private static final double SPARK_LIFETIME_SECONDS = 3.2;
+
+    /** Schwerkraft auf einen Funken in Welteinheiten je Quadratsekunde ({@value}). */
+    private static final int SPARK_GRAVITY = 160;
+
+    /** Wanderung des Farbtons der Funken in Umläufen des Farbkreises je Sekunde ({@value}). */
+    private static final int SPARK_HUE_TURNS_PER_SECOND = 2;
+
+    /** Erholungszeit in Sekunden ({@value}). */
+    private static final double RECOVER_SECONDS = 1.2;
+
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        enemy.homeX = run.player.x < width / 2 ? width - 110 : 110;
+        enemy.homeX = run.player.x < width / 2 ? width - START_WALL_DISTANCE : START_WALL_DISTANCE;
         enemy.targetY =
-                GameRun.clamp(run.player.centerY(), GameRun.FLOOR - 430, GameRun.FLOOR - 60);
+                GameRun.clamp(
+                        run.player.centerY(),
+                        GameRun.FLOOR - HIGHEST_PATH_HEIGHT,
+                        GameRun.FLOOR - LOWEST_PATH_HEIGHT);
     }
 
     @Override
     public double windupSeconds(Enemy enemy) {
-        return .9;
+        return WINDUP_SECONDS;
     }
 
     @Override
@@ -34,12 +94,12 @@ final class EmpressDash implements BossAttack {
 
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        Steering.flyTo(enemy, enemy.homeX, enemy.targetY + enemy.height / 2, 1500);
+        Steering.flyTo(enemy, enemy.homeX, enemy.targetY + enemy.height / 2, APPROACH_SPEED);
     }
 
     @Override
     public double strikeSeconds(Enemy enemy) {
-        return 1.4;
+        return STRIKE_SECONDS;
     }
 
     @Override
@@ -51,11 +111,12 @@ final class EmpressDash implements BossAttack {
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
-        enemy.vx = enemy.facing * 1700;
-        enemy.vy = (enemy.targetY + enemy.height / 2 - enemy.y) * 4;
-        Strikes.contact(enemy, run, 22 * (enemy.furious ? 2 : 1));
-        if (Math.floor(clockBefore / .06) != Math.floor(enemy.clock / .06)) trail(enemy, run);
-        if (Steering.atWall(enemy, run) && enemy.clock > .2) enemy.stateTime = 0;
+        enemy.vx = enemy.facing * DASH_SPEED;
+        enemy.vy = (enemy.targetY + enemy.height / 2 - enemy.y) * PATH_CORRECTION_PER_SECOND;
+        Strikes.contact(enemy, run, CONTACT_DAMAGE * (enemy.furious ? FURIOUS_CONTACT_FACTOR : 1));
+        if (Math.floor(clockBefore / SPARK_INTERVAL_SECONDS)
+                != Math.floor(enemy.clock / SPARK_INTERVAL_SECONDS)) trail(enemy, run);
+        if (Steering.atWall(enemy, run) && enemy.clock > MIN_DASH_SECONDS) enemy.stateTime = 0;
     }
 
     /** Lichtsturz: hinter der Kaiserin bleibt eine Spur langsam fallender Funken. */
@@ -67,12 +128,12 @@ final class EmpressDash implements BossAttack {
                         enemy.x,
                         enemy.centerY(),
                         0,
-                        60,
-                        8 * EmpressBrain.power(enemy, run),
-                        8,
-                        3.2);
-        spark.gravity = 160;
-        spark.hue = (enemy.clock * 2) % 1;
+                        SPARK_FALL_SPEED,
+                        SPARK_DAMAGE * EmpressBrain.power(enemy, run),
+                        SPARK_RADIUS,
+                        SPARK_LIFETIME_SECONDS);
+        spark.gravity = SPARK_GRAVITY;
+        spark.hue = (enemy.clock * SPARK_HUE_TURNS_PER_SECOND) % 1;
     }
 
     @Override
@@ -83,6 +144,6 @@ final class EmpressDash implements BossAttack {
 
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return 1.2;
+        return RECOVER_SECONDS;
     }
 }
