@@ -100,11 +100,24 @@ final class GlowingFurniture {
     private final List<Light> lights;
     private final List<Prop> props;
 
+    /**
+     * Übernimmt die Listen für Lichter und animierte Elemente aus dem Malkontext.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     GlowingFurniture(RoomCanvas canvas) {
         lights = canvas.lights();
         props = canvas.props();
     }
 
+    /**
+     * Malt einen Herd mit Kochplatten und Abzug und meldet Glutleiste, Dampf und Glutlicht; zieht
+     * keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int stove(Painter p, int x) {
         p.box(x, FLOOR - 18, 36, 18, new int[] {Pal.STEEL_1, Pal.STEEL_3, Pal.STEEL_5});
         p.rect(x + 2, FLOOR - 12, 32, 8, Pal.STEEL_2);
@@ -129,6 +142,13 @@ final class GlowingFurniture {
         return STOVE_WIDTH_PX;
     }
 
+    /**
+     * Malt eine Waschmaschine und meldet das drehende Wasser als Rad; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int washer(Painter p, int x) {
         int[] shell = {WASHER_SHADOW, WASHER_BODY, WASHER_HIGHLIGHT};
         p.box(x, FLOOR - 28, 26, 28, shell);
@@ -140,6 +160,13 @@ final class GlowingFurniture {
         return WASHER_WIDTH_PX;
     }
 
+    /**
+     * Malt eine Laterne, die von der Decke hängt, und meldet ihr Licht; zieht keinen Zufall.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @return belegte Breite in Pixeln
+     */
     int lantern(Painter p, int x) {
         p.rect(x + 4, 26, 1, 70, Pal.STEEL_2);
         p.rect(x, 96, 9, 10, Pal.RUST_2);
@@ -155,6 +182,15 @@ final class GlowingFurniture {
         return LANTERN_WIDTH_PX;
     }
 
+    /**
+     * Malt eine Reihe Kerzen und meldet je Kerze die Flamme und am Ende ein gemeinsames Licht;
+     * zieht zuerst ihre Zahl, dann je Kerze ihre Höhe.
+     *
+     * @param p Leinwand
+     * @param x linke Kante in Pixeln des Streifens
+     * @param r Malstrom des Raumbilds
+     * @return belegte Breite in Pixeln
+     */
     int candles(Painter p, int x, Random r) {
         int n = MIN_CANDLES + r.nextInt(CANDLE_COUNT_RANGE);
         for (int i = 0; i < n; i++) {
