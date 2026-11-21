@@ -10,6 +10,15 @@ import java.util.HashMap;
  * Ausgangsschott, Beute und Geschosse. Einmal gemalt und zwischengespeichert.
  */
 public final class PropArt {
+    /** Index der hellen Stufe der Kistenrampe. */
+    private static final int RAMP_LIGHT = 2;
+
+    /** Erste Spalte der Zündschnur auf der Sprengkiste in Pixeln. */
+    private static final int FUSE_FIRST_X = 6;
+
+    /** Spalte, vor der die Zündschnur endet, in Pixeln. */
+    private static final int FUSE_END_X = 14;
+
     private static final SpriteCache<String> CACHE = new SpriteCache<>(new HashMap<>());
     private static final SpriteSpec CRATE = new SpriteSpec(20, 22, 10, 20);
     private static final SpriteSpec SMALL = new SpriteSpec(20, 12, 10, 6);
@@ -83,12 +92,13 @@ public final class PropArt {
         if (kind == SupplyCrate.Kind.EXPLOSIVE) {
             int[] c = {Pal.RED_1, Pal.RED_2, Pal.RED_3};
             p.rect(4, 3, 12, 17, c[1]);
-            p.rect(5, 3, 3, 17, c[2]);
+            p.rect(5, 3, 3, 17, c[RAMP_LIGHT]);
             p.rect(14, 3, 2, 17, c[0]);
             p.rect(4, 2, 12, 1, Pal.RED_4);
             p.rect(4, 8, 12, 1, c[0]);
             p.rect(4, 15, 12, 1, c[0]);
-            for (int x = 6; x < 14; x++) p.px(x, 11, (x % 2 == 0) ? Pal.RUST_6 : Pal.INK);
+            for (int x = FUSE_FIRST_X; x < FUSE_END_X; x++)
+                p.px(x, 11, (x % 2 == 0) ? Pal.RUST_6 : Pal.INK);
             p.light(9, 5, Pal.RUST_6);
         } else {
             int[] c = Ramps.RUST_1_2_3;
