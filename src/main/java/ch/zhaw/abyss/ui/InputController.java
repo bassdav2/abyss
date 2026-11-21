@@ -26,33 +26,62 @@ final class InputController {
     private final EnumSet<KeyCode> held = EnumSet.noneOf(KeyCode.class);
     private final EnumSet<KeyCode> pressed = EnumSet.noneOf(KeyCode.class);
     private boolean mouseAttack, mouseAbility;
+
+    /**
+     * Waagrechte Mausposition in Pixeln der Pixelwelt; {@value #NO_POINTER_X}, solange keine Maus
+     * bewegt wurde.
+     */
     private double pointerX = NO_POINTER_X;
 
+    /**
+     * Merkt eine gedrückte Taste. Ein neuer Druck gilt zusätzlich bis zum nächsten
+     * Simulationsschritt als frisch gedrückt; gehaltene Wiederholungen zählen nicht erneut.
+     *
+     * @param key gedrückte Taste
+     */
     void down(KeyCode key) {
         if (held.add(key)) pressed.add(key);
     }
 
+    /**
+     * Vergisst eine losgelassene Taste.
+     *
+     * @param key losgelassene Taste
+     */
     void up(KeyCode key) {
         held.remove(key);
     }
 
+    /**
+     * Setzt, ob die Angriffstaste der Maus gehalten wird.
+     *
+     * @param value {@code true}, solange gehalten
+     */
     void mouseAttack(boolean value) {
         mouseAttack = value;
     }
 
+    /**
+     * Meldet einen Fähigkeitsklick der Maus; er gilt bis zum nächsten Simulationsschritt.
+     *
+     * @param value {@code true} beim Drücken
+     */
     void mouseAbility(boolean value) {
         mouseAbility = value;
     }
 
     /**
-     * @param x Mausposition in Bildpixeln
+     * Merkt die waagrechte Mausposition für die Zielrichtung.
+     *
+     * @param x Mausposition in Pixeln der Pixelwelt
      */
     void pointer(double x) {
         pointerX = x;
     }
 
     /**
-     * Erzeugt die Eingabe eines Schritts.
+     * Erzeugt die Eingabe eines Simulationsschritts und verbraucht dabei die frisch gedrückten
+     * Tasten und den Fähigkeitsklick der Maus.
      *
      * @param playerScreenX Position der Spielfigur in Bildpixeln für die Mausrichtung
      * @return Eingabe
@@ -82,6 +111,7 @@ final class InputController {
         return result;
     }
 
+    /** Vergisst alle Tasten und Mausknöpfe, etwa beim Wechsel des Bildschirms. */
     void clear() {
         held.clear();
         pressed.clear();
