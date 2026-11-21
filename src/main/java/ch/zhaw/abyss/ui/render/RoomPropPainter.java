@@ -7,8 +7,13 @@ import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet die animierten Requisiten eines Raums (Lüfter, Bildschirme, Blinklichter, Kern, Tanks,
- * Leuchtfeuer, Wasser, Kerzen) über das Raumbild.
+ * Zeichnet die animierten Requisiten eines Raums über das Raumbild: Tanks, Leuchtfeuer, Wasser und
+ * Kerzen selbst, die Geräte (Lüfter, Bildschirme, Blinkleisten, Kern) über {@link
+ * DevicePropPainter}. Zieht keinen Zufall; alle Bewegungen laufen mit der Bewegungsuhr ({@link
+ * FrameView#motionTime()}) und stehen bei ruhiger Darstellung still.
+ *
+ * <p>Die privaten Zeichenschritte bekommen die Requisite, ihre Bildposition in Pixeln der Pixelwelt
+ * und die Bewegungsuhr in Sekunden.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -101,12 +106,22 @@ final class RoomPropPainter {
     private final Frame emissive;
     private final DevicePropPainter devices;
 
+    /**
+     * @param canvas Zeichenfläche des Renderers; Farb- und Leuchtebene werden geteilt
+     */
     RoomPropPainter(WorldCanvas canvas) {
         this.frame = canvas.frame();
         this.emissive = canvas.emissive();
         this.devices = new DevicePropPainter(canvas);
     }
 
+    /**
+     * Zeichnet alle Requisiten, die im Bild oder im schmalen Rand daneben liegen. Dampf und Tropfen
+     * zeichnet der Renderer als Partikel, nicht hier.
+     *
+     * @param room Raumbild mit den Requisiten in Pixeln der Pixelwelt
+     * @param view Kameraversatz und Uhren dieses Bildes
+     */
     void draw(RoomArt room, FrameView view) {
         int camX = view.camX(), camY = view.camY();
         double t = view.motionTime();
