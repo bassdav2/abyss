@@ -8,6 +8,18 @@ package ch.zhaw.abyss.domain;
  * Machinery}. Zustandslos.
  */
 final class LaserMechanism implements FixtureMechanism {
+    /** Schaden an der Figur vor der Skalierung mit der Gegnerstärke. */
+    private static final int PLAYER_DAMAGE = 14;
+
+    /** Grundschaden an einem Gegner. */
+    private static final int ENEMY_DAMAGE = 35;
+
+    /** Rückstoss des Lasers: keiner. */
+    private static final int NO_KNOCKBACK = 0;
+
+    /** Zahlwert des Ereignisses {@code "LASER"}: keiner. */
+    private static final int NO_EVENT_AMOUNT = 0;
+
     @Override
     public boolean restsAfterClear() {
         return true;
@@ -23,16 +35,27 @@ final class LaserMechanism implements FixtureMechanism {
         var zone = m.strikeZone();
         if (!m.struck
                 && zone.intersects(run.player.bounds())
-                && run.combat.hurtPlayer(14 * run.enemyDamage(), m.x(), null, false)) {
+                && run.combat.hurtPlayer(PLAYER_DAMAGE * run.enemyDamage(), m.x(), null, false)) {
             m.struck = true;
             run.emit(
-                    new GameEvent(GameEvent.Type.MACHINE, m.x(), run.player.centerY(), 0, "LASER"));
+                    new GameEvent(
+                            GameEvent.Type.MACHINE,
+                            m.x(),
+                            run.player.centerY(),
+                            NO_EVENT_AMOUNT,
+                            "LASER"));
         }
         for (var e : run.enemies)
             if (e.alive() && zone.intersects(e.bounds()) && m.hitEnemies.add(e.id)) {
-                run.combat.hitEnemy(e, 35, Combat.Source.MACHINE, 0, m.x());
+                run.combat.hitEnemy(e, ENEMY_DAMAGE, Combat.Source.MACHINE, NO_KNOCKBACK, m.x());
                 FixtureMechanism.expose(run, e);
-                run.emit(new GameEvent(GameEvent.Type.MACHINE, m.x(), e.centerY(), 0, "LASER"));
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.MACHINE,
+                                m.x(),
+                                e.centerY(),
+                                NO_EVENT_AMOUNT,
+                                "LASER"));
             }
     }
 }
