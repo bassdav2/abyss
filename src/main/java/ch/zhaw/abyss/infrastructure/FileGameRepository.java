@@ -12,7 +12,6 @@ import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameRepository;
 import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.application.Profile;
-import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.ActiveModule;
 import ch.zhaw.abyss.domain.DiverClass;
@@ -107,16 +106,7 @@ public final class FileGameRepository implements GameRepository {
             for (String name : list(p, "achievements"))
                 for (var achievement : Achievement.values())
                     if (achievement.name().equals(name)) achievements.add(achievement);
-            var settings =
-                    new Settings(
-                            number(p, "volume", .65),
-                            number(p, "music", .45),
-                            flag(p, "reducedMotion", false),
-                            flag(p, "fullscreen", false),
-                            flag(p, "explorer", false),
-                            number(p, "screenShake", .8),
-                            flag(p, "retroFilter", true),
-                            flag(p, "damageNumbers", true));
+            var settings = SettingsCodec.read(p);
             var cosmetics =
                     new Cosmetics(
                             integer(p, "suit", 0),
@@ -233,15 +223,7 @@ public final class FileGameRepository implements GameRepository {
         p.setProperty("loadout.module", l.module().name());
         p.setProperty("loadout.pressure", "" + l.pressure());
         p.setProperty("loadout.explorer", "" + l.explorer());
-        var s = profile.settings();
-        p.setProperty("volume", "" + s.masterVolume());
-        p.setProperty("music", "" + s.musicVolume());
-        p.setProperty("reducedMotion", "" + s.reducedMotion());
-        p.setProperty("fullscreen", "" + s.fullscreen());
-        p.setProperty("explorer", "" + s.explorer());
-        p.setProperty("screenShake", "" + s.screenShake());
-        p.setProperty("retroFilter", "" + s.retroFilter());
-        p.setProperty("damageNumbers", "" + s.damageNumbers());
+        SettingsCodec.write(p, profile.settings());
         files.write(files.path("profile.properties"), p);
     }
 
