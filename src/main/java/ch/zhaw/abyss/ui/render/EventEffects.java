@@ -8,6 +8,9 @@ import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /**
  * Übersetzt Domänenereignisse in sichtbare Rückmeldung: Funken, Trümmer, Explosionen, Ringe,
  * Kamerawackeln, Trefferpausen, Blitze, Meldungen und Banner. Wirkt nie auf die Spielregeln zurück.
@@ -22,6 +25,10 @@ final class EventEffects {
     /** Effektbudget pro Bild: im Schwarm bleiben Funken, Trümmer und Wackeln im Rahmen. */
     private final EffectBudget budget = new EffectBudget();
 
+    /** Verteiltabelle: Reaktion je Ereignisart, für alle Arten eingetragen. */
+    private final Map<GameEvent.Type, EventReaction> reactions =
+            new EnumMap<>(GameEvent.Type.class);
+
     /** Setzt das Effektbudget für ein neues Bild zurück. */
     void frame() {
         budget.reset();
@@ -32,6 +39,7 @@ final class EventEffects {
         this.camera = camera;
         this.hud = hud;
         this.feel = feel;
+        registerReactions();
     }
 
     /**
@@ -44,58 +52,66 @@ final class EventEffects {
     void apply(GameEvent e, GameRun run, Settings settings) {
         double x = e.x() * PX, y = e.y() * PX;
         double shake = settings.reducedMotion() ? 0 : settings.screenShake();
-        var context = new EventContext(e, run, settings, x, y, shake, fx.random());
-        switch (e.type()) {
-            case HIT -> hit(context);
-            case CRIT -> crit(context);
-            case PLAYER_HIT -> playerHit(context);
-            case SHIELD_HIT, BLOCK -> block(context);
-            case ENEMY_DOWN, ELITE_DOWN -> enemyDown(context);
-            case BOSS_DOWN -> bossDown(context);
-            case DASH -> dash(context);
-            case JUMP -> jump(context);
-            case AIR_JUMP -> airJump(context);
-            case LAND -> land(context);
-            case PULSE -> pulse(context);
-            case ARC -> arc(context);
-            case CHAIN -> chain(context);
-            case SHIELD -> shield(context);
-            case SHOT, HARPOON, TORPEDO -> shot(context);
-            case EXPLOSION -> explosion(context);
-            case FREEZE -> freeze(context);
-            case SONAR -> sonar(context);
-            case OVERDRIVE -> overdrive(context);
-            case DRONE -> drone(context);
-            case FLAME -> flame(context);
-            case SHOCK -> shock(context);
-            case SLAM -> slam(context);
-            case SPAWN -> spawn(context);
-            case LEVEL_UP -> levelUp(context);
-            case NOVA -> nova(context);
-            case ROOM_CLEAR -> roomClear(context);
-            case UPGRADE, WEAPON -> equip(context);
-            case SYNERGY -> synergy(context);
-            case HEAL -> heal(context);
-            case PURCHASE -> purchase(context);
-            case CURSE -> curse(context);
-            case DEFEAT -> defeat(context);
-            case VICTORY -> victory(context);
-            case REVIVE -> revive(context);
-            case BOSS_INTRO -> bossIntro(context);
-            case BOSS_PHASE -> bossPhase(context);
-            case SUPPLY -> supply(context);
-            case CRATE_BREAK -> crateBreak(context);
-            case PICKUP -> pickup(context);
-            case CORE -> coreCollected(context);
-            case REINFORCEMENTS -> reinforcements(context);
-            case MACHINE -> machine(context);
-            case CONDITION -> condition(context);
-            case DOOR -> door(context);
-            case THREAT -> threat(context);
-            case ESCALATION -> escalation(context);
-            case EVOLUTION -> evolution(context);
-            case SWING, TELEGRAPH -> {}
-        }
+        reactions.get(e.type()).react(new EventContext(e, run, settings, x, y, shake, fx.random()));
+    }
+
+    /** Trägt für jede Ereignisart ihre Reaktion ein; Arten ohne Rückmeldung ausdrücklich leer. */
+    private void registerReactions() {
+        reactions.put(GameEvent.Type.HIT, this::hit);
+        reactions.put(GameEvent.Type.CRIT, this::crit);
+        reactions.put(GameEvent.Type.PLAYER_HIT, this::playerHit);
+        reactions.put(GameEvent.Type.SHIELD_HIT, this::block);
+        reactions.put(GameEvent.Type.BLOCK, this::block);
+        reactions.put(GameEvent.Type.ENEMY_DOWN, this::enemyDown);
+        reactions.put(GameEvent.Type.ELITE_DOWN, this::enemyDown);
+        reactions.put(GameEvent.Type.BOSS_DOWN, this::bossDown);
+        reactions.put(GameEvent.Type.DASH, this::dash);
+        reactions.put(GameEvent.Type.JUMP, this::jump);
+        reactions.put(GameEvent.Type.AIR_JUMP, this::airJump);
+        reactions.put(GameEvent.Type.LAND, this::land);
+        reactions.put(GameEvent.Type.PULSE, this::pulse);
+        reactions.put(GameEvent.Type.ARC, this::arc);
+        reactions.put(GameEvent.Type.CHAIN, this::chain);
+        reactions.put(GameEvent.Type.SHIELD, this::shield);
+        reactions.put(GameEvent.Type.SHOT, this::shot);
+        reactions.put(GameEvent.Type.HARPOON, this::shot);
+        reactions.put(GameEvent.Type.TORPEDO, this::shot);
+        reactions.put(GameEvent.Type.EXPLOSION, this::explosion);
+        reactions.put(GameEvent.Type.FREEZE, this::freeze);
+        reactions.put(GameEvent.Type.SONAR, this::sonar);
+        reactions.put(GameEvent.Type.OVERDRIVE, this::overdrive);
+        reactions.put(GameEvent.Type.DRONE, this::drone);
+        reactions.put(GameEvent.Type.FLAME, this::flame);
+        reactions.put(GameEvent.Type.SHOCK, this::shock);
+        reactions.put(GameEvent.Type.SLAM, this::slam);
+        reactions.put(GameEvent.Type.SPAWN, this::spawn);
+        reactions.put(GameEvent.Type.LEVEL_UP, this::levelUp);
+        reactions.put(GameEvent.Type.NOVA, this::nova);
+        reactions.put(GameEvent.Type.ROOM_CLEAR, this::roomClear);
+        reactions.put(GameEvent.Type.UPGRADE, this::equip);
+        reactions.put(GameEvent.Type.WEAPON, this::equip);
+        reactions.put(GameEvent.Type.SYNERGY, this::synergy);
+        reactions.put(GameEvent.Type.HEAL, this::heal);
+        reactions.put(GameEvent.Type.PURCHASE, this::purchase);
+        reactions.put(GameEvent.Type.CURSE, this::curse);
+        reactions.put(GameEvent.Type.DEFEAT, this::defeat);
+        reactions.put(GameEvent.Type.VICTORY, this::victory);
+        reactions.put(GameEvent.Type.REVIVE, this::revive);
+        reactions.put(GameEvent.Type.BOSS_INTRO, this::bossIntro);
+        reactions.put(GameEvent.Type.BOSS_PHASE, this::bossPhase);
+        reactions.put(GameEvent.Type.SUPPLY, this::supply);
+        reactions.put(GameEvent.Type.CRATE_BREAK, this::crateBreak);
+        reactions.put(GameEvent.Type.PICKUP, this::pickup);
+        reactions.put(GameEvent.Type.CORE, this::coreCollected);
+        reactions.put(GameEvent.Type.REINFORCEMENTS, this::reinforcements);
+        reactions.put(GameEvent.Type.MACHINE, this::machine);
+        reactions.put(GameEvent.Type.CONDITION, this::condition);
+        reactions.put(GameEvent.Type.DOOR, this::door);
+        reactions.put(GameEvent.Type.THREAT, this::threat);
+        reactions.put(GameEvent.Type.ESCALATION, this::escalation);
+        reactions.put(GameEvent.Type.EVOLUTION, this::evolution);
+        reactions.put(GameEvent.Type.SWING, EventReaction.NONE);
+        reactions.put(GameEvent.Type.TELEGRAPH, EventReaction.NONE);
     }
 
     private void hit(EventContext context) {
