@@ -1,18 +1,57 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Die Brutmutter, Wächterin des Forschungsdecks: ein schwimmendes Tiefseewesen mit Leuchtköder.
- * Stösst herab, spuckt Säure und legt Eier, die zu Milben schlüpfen, wenn man sie nicht rechtzeitig
- * zerschlägt. Später hüllt sie die Arena in Tinte, in der nur ihr Köder leuchtet, zieht die Figur
- * mit einem Sog heran und stürzt sich von oben herab. Ab dem zweiten Zyklus entfesselt:
- * Leuchtsporenringe und Fischzüge auf drei Höhen.
+ * Verhalten der Brutmutter, des Bosses des Forschungsdecks: schwebt neben der Figur auf und ab,
+ * wählt das nächste Angriffsmuster aus der Rotation und führt die Uhr des Angriffs, an der Sog und
+ * Leuchtsporen ihren Takt ablesen.
+ *
+ * <p>Die neun Muster stehen je in einer eigenen Klasse: Stoss ({@link BroodLunge}), Säurefontäne
+ * ({@link BroodSpit}) und Eierregen ({@link BroodEggs}); ab der mittleren Phase Tinte ({@link
+ * BroodInk}), Brut ({@link BroodSpawn}) und Sog ({@link BroodWhirl}); in der letzten Phase der
+ * Sturz ({@link BroodDive}). Ab dem zweiten Durchlauf kommen Leuchtsporen ({@link BroodSpores}) und
+ * Fischzug ({@link BroodSchool}) dazu.
+ *
+ * <p>Bausteine und Zahlen, die mehrere Muster teilen, stehen hier, damit kein Muster von einem
+ * anderen abhängt: {@link #spit}, {@link #aimTelegraph}, {@link #touchesFloor} und {@link
+ * #sinkToFloor}.
+ *
+ * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
+ *
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link BossBrain},
+ * {@link BossAttack}, {@link AttackRotation}.
  */
 final class BroodBrain extends BossBrain {
-    static final int LUNGE = 0, SPIT = 1, SPAWN = 2, DIVE = 3, EGGS = 4, INK = 5, WHIRL = 6;
-    static final int SPORES = 7, SCHOOL = 8;
+    /** Mustercode des Stosses ({@value}). Die Zahlenwerte der Codes lesen auch Tests. */
+    static final int LUNGE = 0;
+
+    /** Mustercode der Säurefontäne ({@value}). */
+    static final int SPIT = 1;
+
+    /** Mustercode der Brut ({@value}). */
+    static final int SPAWN = 2;
+
+    /** Mustercode des Sturzes ({@value}). */
+    static final int DIVE = 3;
+
+    /** Mustercode des Eierregens ({@value}). */
+    static final int EGGS = 4;
+
+    /** Mustercode der Tinte ({@value}). */
+    static final int INK = 5;
+
+    /** Mustercode des Sogs ({@value}). */
+    static final int WHIRL = 6;
+
+    /** Mustercode der Leuchtsporen ({@value}). */
+    static final int SPORES = 7;
+
+    /** Mustercode des Fischzugs ({@value}). */
+    static final int SCHOOL = 8;
+
+    /** Schwebehöhe des Fusspunkts in Welteinheiten: 230 über dem Boden. */
     static final double HOVER = GameRun.FLOOR - 230;
 
-    /** Dauer der Tintenwolke. */
+    /** Dauer der Tintenwolke in Sekunden ({@value}). */
     static final double INK_TIME = 6.5;
 
     /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
@@ -24,7 +63,7 @@ final class BroodBrain extends BossBrain {
     /** Tempo zurück zur Schwebehöhe in der Ruhe in Welteinheiten je Sekunde ({@value}). */
     private static final int IDLE_SPEED = 90;
 
-    /** Seitlicher Abstand zur Figur, den die Brutmutter im Annähern hält ({@value}). */
+    /** Seitlicher Abstand zur Figur im Annähern in Welteinheiten ({@value}). */
     private static final int APPROACH_SIDE_DISTANCE = 270;
 
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden, für alle Muster gleich ({@value}). */
@@ -68,7 +107,10 @@ final class BroodBrain extends BossBrain {
     /** Wunschtempo des Absinkens nach Stoss und Sturz in Welteinheiten je Sekunde ({@value}). */
     private static final int SINK_SPEED = 220;
 
-    /** Rotation der Muster je Phase, mit einem eigenen Satz ab dem zweiten Durchlauf. */
+    /**
+     * Rotation der Muster je Phase: der erste Satz gilt im ersten Durchlauf, der zweite mit
+     * Leuchtsporen und Fischzug ab dem zweiten.
+     */
     private static final AttackRotation ROTATION =
             AttackRotation.of(
                     new int[][] {
@@ -95,6 +137,10 @@ final class BroodBrain extends BossBrain {
         new BroodSchool()
     };
 
+    /**
+     * Kehrt an Ort und Stelle zur Schwebehöhe zurück, die mit der Zeit des Tauchgangs auf und ab
+     * schwingt. Gilt auch als Vorgabe im Ausholen und in der Erholung.
+     */
     @Override
     void idle(Enemy enemy, GameRun run, double seconds) {
         Steering.flyTo(
@@ -106,6 +152,10 @@ final class BroodBrain extends BossBrain {
                 IDLE_SPEED);
     }
 
+    /**
+     * Wendet sich der Figur zu und fliegt neben sie: im festen Abstand auf der Seite, auf der die
+     * Brutmutter gerade ist, auf der schwingenden Schwebehöhe.
+     */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
@@ -119,26 +169,39 @@ final class BroodBrain extends BossBrain {
                 Steering.speed(enemy));
     }
 
+    /** Holt aus, sobald die Abklingzeit abgelaufen ist. */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
+    /** Liefert die neun Muster der Brutmutter, Index = Mustercode. */
     @Override
     BossAttack[] attacks() {
         return ATTACKS;
     }
 
+    /**
+     * Wählt das Muster, das in der Rotation der laufenden Phase und des laufenden Durchlaufs an der
+     * Reihe ist.
+     */
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
         enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
+    /** Setzt vor jedem Angriff die Uhr zurück. */
     @Override
     void beforeBegin(Enemy enemy, GameRun run) {
         enemy.clock = 0;
     }
 
+    /**
+     * Schreibt die Uhr des Angriffs für jedes Muster um die Schrittweite fort.
+     *
+     * @return Uhrstand in Sekunden vor dem Fortschreiben; Sog und Leuchtsporen erkennen daran, ob
+     *     die Uhr in diesem Schritt eine Taktgrenze überschritten hat
+     */
     @Override
     double beforeStrike(Enemy enemy, GameRun run, double seconds) {
         double before = enemy.clock;
@@ -146,24 +209,40 @@ final class BroodBrain extends BossBrain {
         return before;
     }
 
+    /** Hält die Brutmutter nach jedem abgeschlossenen Angriff an. */
     @Override
     void beforeEnd(Enemy enemy, GameRun run) {
         enemy.vx = 0;
         enemy.vy = 0;
     }
 
+    /** Abklingzeit in Sekunden, für alle Muster gleich. */
     @Override
     double cooldownSeconds(Enemy enemy) {
         return COOLDOWN_SECONDS;
     }
 
-    /** Zielstrahl von der Körpermitte zum Ziel, das beim Ausholen gemerkt wurde. */
+    /**
+     * Baut die Vorwarnung, die Stoss und Säurefontäne teilen.
+     *
+     * @param enemy gesteuerter Boss
+     * @return Zielstrahl von der Körpermitte zum Ziel, das beim Ausholen gemerkt wurde
+     */
     static Telegraph aimTelegraph(Enemy enemy) {
         return new Telegraph(
                 Telegraph.Shape.AIM, enemy.x, enemy.centerY(), enemy.targetX, enemy.targetY);
     }
 
-    /** Säurefontäne: Klumpen im Bogen, in späteren Phasen eine zweite, weitere Salve. */
+    /**
+     * Spuckt die Säurefontäne, die Säurefontäne und Sog teilen: je Salve drei Klumpen aus dem Maul
+     * im Bogen auf das gemerkte Ziel ({@code enemy.targetX}), nebeneinander gestreut; jede weitere
+     * Salve steigt höher und fliegt länger. Verbraucht je Klumpen eine Kennung und meldet am Ende
+     * einmal {@code SHOT}.
+     *
+     * @param enemy gesteuerter Boss
+     * @param run laufender Tauchgang
+     * @param volleys Anzahl Salven
+     */
     static void spit(Enemy enemy, GameRun run, int volleys) {
         for (int volley = 0; volley < volleys; volley++)
             for (int i = -1; i <= 1; i++) {
@@ -186,12 +265,22 @@ final class BroodBrain extends BossBrain {
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }
 
-    /** Prüft, ob die Brutmutter den Boden erreicht hat. */
+    /**
+     * Prüft für Stoss und Sturz, ob die Brutmutter den Boden erreicht hat.
+     *
+     * @param enemy gesteuerter Boss
+     * @return {@code true}, wenn der Fusspunkt höchstens die Toleranz über dem Boden liegt
+     */
     static boolean touchesFloor(Enemy enemy) {
         return enemy.y >= GameRun.FLOOR - FLOOR_TOLERANCE;
     }
 
-    /** Erholung nach Stoss und Sturz: sinkt an Ort und Stelle zum Boden. */
+    /**
+     * Erholung nach Stoss und Sturz: sinkt an Ort und Stelle zum Boden, statt zur Schwebehöhe
+     * zurückzukehren.
+     *
+     * @param enemy gesteuerter Boss
+     */
     static void sinkToFloor(Enemy enemy) {
         Steering.flyTo(enemy, enemy.x, GameRun.FLOOR, SINK_SPEED);
     }
