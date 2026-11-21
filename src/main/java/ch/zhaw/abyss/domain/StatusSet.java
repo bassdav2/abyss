@@ -2,19 +2,26 @@ package ch.zhaw.abyss.domain;
 
 import java.util.EnumMap;
 
-/** Verwaltet Restdauern und Brandstärke der Zustände einer einzelnen Figur. */
+/**
+ * Verwaltet Restdauern und Brandstärke der Zustände einer einzelnen Figur.
+ *
+ * <p>Nicht zuständig für die Wirkung von Schock und Markierung; die werten Bewegung und Kampf aus.
+ */
 public final class StatusSet {
     /** Faktor der Kälte auf Bewegung und Zeitabläufe ({@value}). */
     private static final double CHILL_SLOW_FACTOR = .6;
 
+    /** Restdauer je wirkendem Zustand in Sekunden. */
     private final EnumMap<Status, Double> remaining = new EnumMap<>(Status.class);
+
+    /** Brandschaden je Sekunde; 0, sobald kein Brand wirkt. */
     private double burnPerSecond;
 
     /**
      * Setzt oder verlängert einen Zustand; kürzere neue Dauern verkürzen nichts.
      *
      * @param status Zustand
-     * @param seconds Dauer
+     * @param seconds Dauer in Sekunden
      */
     void apply(Status status, double seconds) {
         remaining.merge(status, seconds, Math::max);
@@ -23,8 +30,8 @@ public final class StatusSet {
     /**
      * Entzündet die Figur. Stärkerer Brand ersetzt schwächeren.
      *
-     * @param seconds Dauer
-     * @param damagePerSecond Schaden pro Sekunde
+     * @param seconds Dauer in Sekunden
+     * @param damagePerSecond Schaden je Sekunde
      */
     void ignite(double seconds, double damagePerSecond) {
         apply(Status.BURN, seconds);
@@ -32,9 +39,10 @@ public final class StatusSet {
     }
 
     /**
-     * Lässt Zeit vergehen.
+     * Lässt Zeit vergehen: rechnet den Brandschaden mit der Stärke vor dem Schritt, zählt alle
+     * Restdauern herunter und entfernt abgelaufene Zustände.
      *
-     * @param dt Sekunden
+     * @param dt Schrittweite in Sekunden
      * @return in diesem Schritt entstandener Brandschaden
      */
     double update(double dt) {
@@ -46,6 +54,8 @@ public final class StatusSet {
     }
 
     /**
+     * Fragt, ob ein Zustand wirkt.
+     *
      * @param status Zustand
      * @return {@code true}, solange der Zustand wirkt
      */
@@ -54,8 +64,10 @@ public final class StatusSet {
     }
 
     /**
+     * Liefert die Restdauer eines Zustands; gelesen vom Zustandsabdruck des Netzes.
+     *
      * @param status Zustand
-     * @return Restdauer in Sekunden
+     * @return Restdauer in Sekunden, 0 ohne Zustand
      */
     public double remaining(Status status) {
         return remaining.getOrDefault(status, 0.0);
@@ -68,7 +80,9 @@ public final class StatusSet {
     }
 
     /**
-     * @return Faktor für Bewegung und Zeitabläufe durch Kälte
+     * Liefert den Bremsfaktor der Kälte.
+     *
+     * @return Faktor für Bewegung und Zeitabläufe; 1 ohne Kälte
      */
     double slowFactor() {
         return active(Status.CHILL) ? CHILL_SLOW_FACTOR : 1;
