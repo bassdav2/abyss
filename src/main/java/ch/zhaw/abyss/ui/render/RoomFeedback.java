@@ -14,6 +14,39 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class RoomFeedback {
+    /**
+     * Farbe des Rauchs aus einer Lüftung; derselbe Wert wie der Maschinenrauch in {@link
+     * KillFeedback}.
+     */
+    private static final int SMOKE_COLOR = 0xFF3A3434;
+
+    /** Anzeigedauer des Banners «RAUM GESICHERT» in Sekunden. */
+    private static final double ROOM_CLEAR_BANNER_SECONDS = 2.4;
+
+    /** Stärke des Bildblitzes beim gesicherten Raum (0 bis 1). */
+    private static final double ROOM_CLEAR_FLASH_SHARE = .15;
+
+    /** Anzeigedauer des Banners «VERSTÄRKUNG» in Sekunden. */
+    private static final double REINFORCEMENTS_BANNER_SECONDS = 1.6;
+
+    /** Mindeststärke des roten Bildblitzes beim Alarm (0 bis 1). */
+    private static final double ALARM_FLASH_SHARE = .22;
+
+    /** Anzeigedauer des Bedrohungsbanners in Sekunden. */
+    private static final double THREAT_BANNER_SECONDS = 2.2;
+
+    /** Mindeststärke des roten Bildblitzes bei einer Bedrohung (0 bis 1). */
+    private static final double THREAT_FLASH_SHARE = .15;
+
+    /** Anzeigedauer des Eskalationsbanners in Sekunden. */
+    private static final double ESCALATION_BANNER_SECONDS = 3.4;
+
+    /** Mindeststärke des Bildblitzes bei der Eskalation (0 bis 1). */
+    private static final double ESCALATION_FLASH_SHARE = .4;
+
+    /** Trauma (0 bis 1) der Eskalation vor dem Wackelfaktor der Einstellungen. */
+    private static final double ESCALATION_SHAKE_TRAUMA = .6;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -58,7 +91,7 @@ final class RoomFeedback {
         }
         if ("vent".equals(e.text())) {
             // Lüftung speit einen Schwarm aus
-            fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, 0xFF3A3434);
+            fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, SMOKE_COLOR);
             fx.burst(Effects.Kind.DEBRIS, x, y - 4, 5, 110, -Math.PI / 2, 2, Pal.STEEL_4);
             fx.ring(x, y - 6, 2, 18, .3, Pal.RED_4);
             return;
@@ -70,20 +103,28 @@ final class RoomFeedback {
     }
 
     private void roomClear(EventContext context) {
-        hud.banner("RAUM GESICHERT", "Beute im Raum · Tür rechts offen", Pal.TEAL_5, 2.4);
-        feel.flash = .15;
+        hud.banner(
+                "RAUM GESICHERT",
+                "Beute im Raum · Tür rechts offen",
+                Pal.TEAL_5,
+                ROOM_CLEAR_BANNER_SECONDS);
+        feel.flash = ROOM_CLEAR_FLASH_SHARE;
         feel.flashColor = Pal.TEAL_5;
     }
 
     private void reinforcements(EventContext context) {
         GameEvent e = context.event();
-        hud.banner("VERSTÄRKUNG", "Welle " + Math.round(e.amount()), Pal.RED_4, 1.6);
+        hud.banner(
+                "VERSTÄRKUNG",
+                "Welle " + Math.round(e.amount()),
+                Pal.RED_4,
+                REINFORCEMENTS_BANNER_SECONDS);
     }
 
     private void condition(EventContext context) {
         GameEvent e = context.event();
         if ("ALARM".equals(e.text())) {
-            feel.flash = Math.max(feel.flash, .22);
+            feel.flash = Math.max(feel.flash, ALARM_FLASH_SHARE);
             feel.flashColor = Pal.RED_3;
         }
     }
@@ -101,16 +142,20 @@ final class RoomFeedback {
                     "BEDROHUNG · " + threat.title().toUpperCase(),
                     "Hilft: " + threat.counter(),
                     Pal.RED_4,
-                    2.2);
-            feel.flash = Math.max(feel.flash, .15);
+                    THREAT_BANNER_SECONDS);
+            feel.flash = Math.max(feel.flash, THREAT_FLASH_SHARE);
             feel.flashColor = Pal.RED_3;
         }
     }
 
     private void escalation(EventContext context) {
-        hud.banner("DER ABGRUND ERWACHT", "Ab jetzt eskaliert jeder Raum", Pal.MYTHIC, 3.4);
-        feel.flash = Math.max(feel.flash, .4);
+        hud.banner(
+                "DER ABGRUND ERWACHT",
+                "Ab jetzt eskaliert jeder Raum",
+                Pal.MYTHIC,
+                ESCALATION_BANNER_SECONDS);
+        feel.flash = Math.max(feel.flash, ESCALATION_FLASH_SHARE);
         feel.flashColor = Pal.MYTHIC;
-        camera.shake(.6 * context.shake());
+        camera.shake(ESCALATION_SHAKE_TRAUMA * context.shake());
     }
 }
