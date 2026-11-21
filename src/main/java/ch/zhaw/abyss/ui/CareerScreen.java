@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui;
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.application.Career;
@@ -54,7 +55,7 @@ final class CareerScreen {
         tabs(g, profile, trees, f);
         g.prefer("ctab." + careerTab);
         foot(g);
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) nav.title();
+        if (backButton(g)) nav.title();
         rankBar(g, career, f);
         if (careerTab == trees.length) {
             masteryPage.draw(g, career);

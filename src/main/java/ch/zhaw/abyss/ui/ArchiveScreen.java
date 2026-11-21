@@ -1,6 +1,6 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
@@ -72,7 +72,7 @@ final class ArchiveScreen {
         }
         g.prefer("tab." + archiveTab);
         foot(g);
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) nav.title();
+        if (backButton(g)) nav.title();
         g.panel(AX - 4, AY, AW + 8, AH);
         switch (archiveTab) {
             case 6 -> collection.draw(g);

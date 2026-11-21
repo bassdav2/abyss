@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
 import ch.zhaw.abyss.application.Settings;
@@ -58,8 +59,7 @@ final class SettingsScreen {
                         flags[1]);
         g.prefer("slider.0");
         foot(g);
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true))
-            ScreenChrome.back(nav, inGame);
+        if (backButton(g)) ScreenChrome.back(nav, inGame);
         if (g.button("apply", W - 16 - 200, FOOT + 2, 200, 38, "ÜBERNEHMEN", Tone.AMBER, true)) {
             nav.applySettings(draft);
             ScreenChrome.back(nav, inGame);

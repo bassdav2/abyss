@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.gui.GuiColors;
 import ch.zhaw.abyss.ui.gui.UiMetrics;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
@@ -69,6 +70,16 @@ final class ScreenChrome {
                 label,
                 Pal.TEAL_5,
                 CORES_TEXT_SCALE);
+    }
+
+    /**
+     * Zeichnet die Zurück-Taste unten links in der Fusszeile.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @return {@code true} im Bild, in dem die Taste ausgelöst wurde
+     */
+    static boolean backButton(Gui g) {
+        return g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true);
     }
 
     static void back(Navigator nav, boolean inGame) {

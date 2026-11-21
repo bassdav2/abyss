@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.IconStyle.silhouette;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
@@ -186,7 +187,7 @@ final class LoadoutScreen {
     }
 
     private void footerButtons(Gui g, GameService service) {
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) {
+        if (backButton(g)) {
             service.rememberLoadout(draft.current());
             nav.title();
         }

@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
@@ -109,7 +110,7 @@ final class WardrobeScreen {
     }
 
     private void footerButtons(Gui g, GameService service, boolean allOwned) {
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true)) leaveWardrobe();
+        if (backButton(g)) leaveWardrobe();
         if (g.button(
                 "apply", W - 16 - 200, FOOT + 2, 200, 38, "ÜBERNEHMEN", Tone.AMBER, allOwned)) {
             if (service.cosmetics(look)) {
