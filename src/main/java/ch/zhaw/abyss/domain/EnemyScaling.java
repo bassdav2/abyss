@@ -38,19 +38,19 @@ final class EnemyScaling {
     private static final double HEALTH_GROWTH_PER_DEPTH_FACTOR = 1.075;
 
     /** Obergrenze des Lebensfaktors aus den Durchläufen. */
-    private static final int HEALTH_CYCLE_MAX_FACTOR = 400;
+    private static final int HEALTH_RUN_CYCLE_MAX_FACTOR = 400;
 
     /** Zuwachs des Lebensfaktors je Durchlauf. */
-    private static final double HEALTH_PER_CYCLE = 3.5;
+    private static final double HEALTH_PER_RUN_CYCLE = 3.5;
 
     /** Zuwachs des Lebensfaktors je Quadrat des Durchlaufs. */
-    private static final double HEALTH_CYCLE_CURVE = 1.2;
+    private static final double HEALTH_RUN_CYCLE_CURVE = 1.2;
 
     /** Mehr Leben je Stufe der Schwierigkeit, als Anteil (0 bis 1). */
     private static final double HEALTH_PER_PRESSURE_SHARE = .15;
 
     /** Mehr Leben fest platzierter Gegner je Eskalationsstufe, als Anteil (0 bis 1). */
-    private static final double CORE_HEALTH_PER_ESCALATION_SHARE = .05;
+    private static final double PLACED_HEALTH_PER_ESCALATION_SHARE = .05;
 
     /** Mehr Leben der Schwarmgegner je Eskalationsstufe, als Anteil (0 bis 1). */
     private static final double SWARM_HEALTH_PER_ESCALATION_SHARE = .015;
@@ -77,13 +77,13 @@ final class EnemyScaling {
     private static final double DAMAGE_GROWTH_PER_DEPTH_FACTOR = 1.045;
 
     /** Obergrenze des Schadensfaktors aus den Durchläufen. */
-    private static final int DAMAGE_CYCLE_MAX_FACTOR = 10;
+    private static final int DAMAGE_RUN_CYCLE_MAX_FACTOR = 10;
 
     /** Zuwachs des Schadensfaktors je Durchlauf. */
-    private static final double DAMAGE_PER_CYCLE = .7;
+    private static final double DAMAGE_PER_RUN_CYCLE = .7;
 
     /** Zuwachs des Schadensfaktors je Quadrat des Durchlaufs. */
-    private static final double DAMAGE_CYCLE_CURVE = .1;
+    private static final double DAMAGE_RUN_CYCLE_CURVE = .1;
 
     /** Mehr Schaden je Eskalationsstufe, als Anteil (0 bis 1). */
     private static final double DAMAGE_PER_ESCALATION_SHARE = .02;
@@ -134,10 +134,10 @@ final class EnemyScaling {
         // Exponentiell mit der Raumtiefe, damit Gegner mit dem wachsenden Build Schritt halten.
         return Math.pow(HEALTH_GROWTH_PER_DEPTH_FACTOR, run.room().depth())
                 * Math.min(
-                        HEALTH_CYCLE_MAX_FACTOR,
+                        HEALTH_RUN_CYCLE_MAX_FACTOR,
                         1
-                                + run.cycle() * HEALTH_PER_CYCLE
-                                + run.cycle() * run.cycle() * HEALTH_CYCLE_CURVE)
+                                + run.cycle() * HEALTH_PER_RUN_CYCLE
+                                + run.cycle() * run.cycle() * HEALTH_RUN_CYCLE_CURVE)
                 * (1 + run.setup.pressure() * HEALTH_PER_PRESSURE_SHARE);
     }
 
@@ -145,7 +145,7 @@ final class EnemyScaling {
      * @return Stärke fest platzierter Gegner: im Endgame deutlich zäher als der Schwarm
      */
     double coreHealth() {
-        return enemyHealth() * (1 + CORE_HEALTH_PER_ESCALATION_SHARE * run.escalation());
+        return enemyHealth() * (1 + PLACED_HEALTH_PER_ESCALATION_SHARE * run.escalation());
     }
 
     /**
@@ -180,10 +180,10 @@ final class EnemyScaling {
     double enemyDamage() {
         return Math.pow(DAMAGE_GROWTH_PER_DEPTH_FACTOR, run.room().depth())
                 * Math.min(
-                        DAMAGE_CYCLE_MAX_FACTOR,
+                        DAMAGE_RUN_CYCLE_MAX_FACTOR,
                         1
-                                + run.cycle() * DAMAGE_PER_CYCLE
-                                + run.cycle() * run.cycle() * DAMAGE_CYCLE_CURVE)
+                                + run.cycle() * DAMAGE_PER_RUN_CYCLE
+                                + run.cycle() * run.cycle() * DAMAGE_RUN_CYCLE_CURVE)
                 * (1 + DAMAGE_PER_ESCALATION_SHARE * run.escalation())
                 * (1 + run.setup.pressure() * DAMAGE_PER_PRESSURE_SHARE)
                 * (run.player.stacks(Item.GREED) > 0 ? GREED_DAMAGE_FACTOR : 1)
