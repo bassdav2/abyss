@@ -9,7 +9,8 @@ import java.util.Map;
 /**
  * Rückmeldung auf Treffer: Funken, Schadenszahlen, Trefferpausen und Kamerawackeln bei Treffern,
  * kritischen Treffern, Treffern an der Figur sowie Schild- und Blocktreffern; hält sich an das
- * gemeinsame Effektbudget pro Bild ({@link EffectBudget}).
+ * gemeinsame Effektbudget pro Bild ({@link EffectBudget}). Treffer und kritische Treffer zählen
+ * gemeinsam.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
@@ -141,6 +142,11 @@ final class HitFeedback {
         reactions.put(GameEvent.Type.BLOCK, this::block);
     }
 
+    /**
+     * Reagiert auf einen gewöhnlichen Treffer; Brandschaden ({@code "BURN"}) zeigt keine Funken.
+     * Zieht nach dem Funkenstoss einen Zug aus dem Zufallsstrom für die Lage der Schadenszahl, wenn
+     * sie erscheint.
+     */
     private void hit(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -175,6 +181,10 @@ final class HitFeedback {
                     1);
     }
 
+    /**
+     * Reagiert auf einen kritischen Treffer; die Stufe steht als letzte Ziffer nach {@code "#"} im
+     * Text und bestimmt Farbe, Sterne, Blitz und Ausrufezeichen.
+     */
     private void crit(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
@@ -244,7 +254,13 @@ final class HitFeedback {
         }
     }
 
-    /** Kurze Schadenszahl: ab zehntausend mit K, ab einer Million mit M. */
+    /**
+     * Kürzt eine Schadenszahl: ab zehntausend mit K, ab einer Million mit M und einer
+     * Nachkommastelle im Format der Standardsprache der JVM.
+     *
+     * @param amount Schaden, wird gerundet
+     * @return Anzeigetext der Zahl
+     */
     static String number(double amount) {
         long value = Math.round(amount);
         if (value >= MILLION) return String.format("%.1fM", value / MILLION_D);
@@ -252,6 +268,13 @@ final class HitFeedback {
         return Long.toString(value);
     }
 
+    /**
+     * Liefert die Richtung der Trefferfunken, schräg von der Figur weg.
+     *
+     * @param run laufender Tauchgang
+     * @param x Lage des Treffers in Pixeln der Pixelwelt
+     * @return Winkel in Bogenmass
+     */
     private double direction(GameRun run, double x) {
         return x >= run.player().x() * PX ? -SPARK_TILT_RADIANS : Math.PI + SPARK_TILT_RADIANS;
     }
