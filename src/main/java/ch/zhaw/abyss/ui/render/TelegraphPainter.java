@@ -17,6 +17,93 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class TelegraphPainter {
+    /** Blinktakt aller Vorwarnungen in Schritten je Sekunde. */
+    private static final int BLINK_STEPS_PER_SECOND = 14;
+
+    /** Lauftempo der Streifen einer Bodenwarnung in Pixeln je Sekunde. */
+    private static final int FLOOR_STRIPE_PX_PER_SECOND = 20;
+
+    /** Breite eines Streifens der Bodenwarnung in Pixeln. */
+    private static final int FLOOR_STRIPE_WIDTH_PX = 3;
+
+    /** Deckkraft der Lücken zwischen den Streifen der Bodenwarnung. */
+    private static final double FLOOR_GAP_ALPHA = .6;
+
+    /** Leuchtstärke eines Streifens der Bodenwarnung. */
+    private static final double FLOOR_STRIPE_GLOW_INTENSITY = .7;
+
+    /** Höhe der blinkenden Funken über der Bodenwarnung in Pixeln. */
+    private static final int FLOOR_SPARK_LIFT_PX = 2;
+
+    /** Deckkraft der blinkenden Funken über der Bodenwarnung. */
+    private static final double FLOOR_SPARK_ALPHA = .5;
+
+    /** Abstand der Punkte einer Ziellinie in Pixeln. */
+    private static final int AIM_DOT_STEP_PX = 2;
+
+    /** Länge eines Strichs und einer Lücke der Ziellinie in Pixeln. */
+    private static final int AIM_DASH_LENGTH_PX = 4;
+
+    /** Deckkraft eines Punkts der Ziellinie. */
+    private static final double AIM_DOT_ALPHA = .8;
+
+    /** Leuchtstärke eines Punkts der Ziellinie. */
+    private static final double AIM_DOT_GLOW_INTENSITY = .5;
+
+    /** Radius des Zielkreises am Ende der Ziellinie in Pixeln. */
+    private static final int AIM_TARGET_RADIUS_PX = 4;
+
+    /** Leuchtstärke der Mitte des Zielkreises. */
+    private static final int AIM_TARGET_GLOW_INTENSITY = 1;
+
+    /** Kleinste Anzahl Schritte rund um eine Kreiswarnung. */
+    private static final int CIRCLE_MIN_STEPS = 16;
+
+    /** Schritte rund um eine Kreiswarnung je Pixel Radius. */
+    private static final int CIRCLE_STEPS_PER_PX = 5;
+
+    /** Jeder wievielte Schritt der Kreiswarnung einen Punkt zeichnet. */
+    private static final int CIRCLE_DOT_STEP = 2;
+
+    /** Leuchtstärke eines Punkts der Kreiswarnung. */
+    private static final double CIRCLE_GLOW_INTENSITY = .6;
+
+    /** Aufladezeit des Reaktorstrahls in Sekunden; Kopie des Werts für BEAM in ReactorBrain. */
+    private static final double BEAM_WINDUP_SECONDS = 1.1;
+
+    /** Lauftempo der Striche einer Strahlwarnung in Pixeln je Sekunde. */
+    private static final int BEAM_DASH_PX_PER_SECOND = 30;
+
+    /** Länge eines Strichs und einer Lücke der Strahlwarnung in Pixeln. */
+    private static final int BEAM_DASH_LENGTH_PX = 4;
+
+    /** Grundstärke des Leuchtens der Strahlwarnung. */
+    private static final double BEAM_GLOW_BASE = .25;
+
+    /** Zuwachs des Leuchtens der Strahlwarnung über die ganze Aufladung. */
+    private static final double BEAM_GLOW_PER_PROGRESS = .5;
+
+    /** Aufladung (0 bis 1), ab der die Strahlwarnung eine zweite Leuchtlinie bekommt. */
+    private static final double BEAM_FLARE_PROGRESS = .6;
+
+    /** Abstand der Punkte der zweiten Leuchtlinie in Pixeln. */
+    private static final int BEAM_FLARE_DOT_STEP_PX = 2;
+
+    /** Leuchtstärke der zweiten Leuchtlinie. */
+    private static final double BEAM_FLARE_INTENSITY = .4;
+
+    /** Oberes Ende einer Säulenwarnung ohne Kameraversatz in Pixeln. */
+    private static final int COLUMN_TOP_PX = 20;
+
+    /** Abstand der Punkte an den Säulenrändern in Pixeln. */
+    private static final int COLUMN_DOT_SPACING_PX = 3;
+
+    /** Deckkraft der Säulenränder. */
+    private static final double COLUMN_EDGE_ALPHA = .5;
+
+    /** Leuchtstärke des Bodenstreifens einer Säulenwarnung. */
+    private static final double COLUMN_GLOW_INTENSITY = .6;
+
     private final Frame frame;
     private final Frame emissive;
 
@@ -29,7 +116,7 @@ final class TelegraphPainter {
         int camX = view.camX(), camY = view.camY();
         var t = e.telegraph();
         if (t == null) return;
-        boolean blink = ((int) (view.time() * 14)) % 2 == 0;
+        boolean blink = ((int) (view.time() * BLINK_STEPS_PER_SECOND)) % 2 == 0;
         int color = blink ? Pal.RED_4 : Pal.RED_3;
         switch (t.shape()) {
             case AIM -> drawAim(t, camX, camY, color);
@@ -38,10 +125,18 @@ final class TelegraphPainter {
                         b = toPixels(Math.max(t.x1(), t.x2())) - camX;
                 int y = toPixels(t.y1() > 0 ? t.y1() : GameRun.FLOOR) + camY;
                 for (int x = a; x <= b; x++) {
-                    boolean stripe = ((x + (int) (view.time() * 20)) / 3) % 2 == 0;
-                    frame.pixel(x, y - 1, stripe ? color : Frame.alpha(Pal.RED_2, .6));
-                    if (stripe) emissive.add(x, y - 1, Pal.RED_4, .7);
-                    if (stripe && blink) frame.pixel(x, y - 2, Frame.alpha(Pal.RED_4, .5));
+                    boolean stripe =
+                            ((x + (int) (view.time() * FLOOR_STRIPE_PX_PER_SECOND))
+                                                    / FLOOR_STRIPE_WIDTH_PX)
+                                            % 2
+                                    == 0;
+                    frame.pixel(x, y - 1, stripe ? color : Frame.alpha(Pal.RED_2, FLOOR_GAP_ALPHA));
+                    if (stripe) emissive.add(x, y - 1, Pal.RED_4, FLOOR_STRIPE_GLOW_INTENSITY);
+                    if (stripe && blink)
+                        frame.pixel(
+                                x,
+                                y - FLOOR_SPARK_LIFT_PX,
+                                Frame.alpha(Pal.RED_4, FLOOR_SPARK_ALPHA));
                 }
             }
             case CIRCLE -> drawCircle(t, camX, camY, color, view);
@@ -56,51 +151,53 @@ final class TelegraphPainter {
                 x2 = toPixels(t.x2()) - camX,
                 y2 = toPixels(t.y2()) + camY;
         double len = Math.hypot(x2 - x1, y2 - y1);
-        for (int i = 0; i < len; i += 2) {
-            if ((i / 4) % 2 == 1) continue;
+        for (int i = 0; i < len; i += AIM_DOT_STEP_PX) {
+            if ((i / AIM_DASH_LENGTH_PX) % 2 == 1) continue;
             int x = (int) Math.round(x1 + (x2 - x1) * i / len),
                     y = (int) Math.round(y1 + (y2 - y1) * i / len);
-            frame.pixel(x, y, Frame.alpha(color, .8));
-            emissive.add(x, y, Pal.RED_4, .5);
+            frame.pixel(x, y, Frame.alpha(color, AIM_DOT_ALPHA));
+            emissive.add(x, y, Pal.RED_4, AIM_DOT_GLOW_INTENSITY);
         }
-        frame.circle(x2, y2, 4, color);
-        emissive.add(x2, y2, Pal.RED_4, 1);
+        frame.circle(x2, y2, AIM_TARGET_RADIUS_PX, color);
+        emissive.add(x2, y2, Pal.RED_4, AIM_TARGET_GLOW_INTENSITY);
     }
 
     private void drawCircle(Telegraph t, int camX, int camY, int color, FrameView view) {
         int r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
         int cx = toPixels(t.x1()) - camX, cy = toPixels(t.y1()) + camY;
-        int steps = Math.max(16, r * 5);
-        for (int i = 0; i < steps; i += 2) {
+        int steps = Math.max(CIRCLE_MIN_STEPS, r * CIRCLE_STEPS_PER_PX);
+        for (int i = 0; i < steps; i += CIRCLE_DOT_STEP) {
             double ang = i * Math.PI * 2 / steps + view.time();
             int x = (int) Math.round(cx + Math.cos(ang) * r),
                     y = (int) Math.round(cy + Math.sin(ang) * r);
             frame.pixel(x, y, color);
-            emissive.add(x, y, Pal.RED_4, .6);
+            emissive.add(x, y, Pal.RED_4, CIRCLE_GLOW_INTENSITY);
         }
     }
 
     private void drawBeam(Enemy e, Telegraph t, int camY, int color, FrameView view) {
         int y = toPixels(t.y1()) + camY;
-        double progress = 1 - Math.max(0, e.stateTime()) / 1.1;
+        double progress = 1 - Math.max(0, e.stateTime()) / BEAM_WINDUP_SECONDS;
         for (int x = 0; x < WIDTH_PX; x++) {
-            if (((x + (int) (view.time() * 30)) / 4) % 2 == 0) frame.pixel(x, y, color);
-            emissive.add(x, y, Pal.GREEN_4, .25 + .5 * progress);
+            if (((x + (int) (view.time() * BEAM_DASH_PX_PER_SECOND)) / BEAM_DASH_LENGTH_PX) % 2
+                    == 0) frame.pixel(x, y, color);
+            emissive.add(x, y, Pal.GREEN_4, BEAM_GLOW_BASE + BEAM_GLOW_PER_PROGRESS * progress);
         }
-        if (progress > .6) {
-            for (int x = 0; x < WIDTH_PX; x += 2) emissive.add(x, y - 1, Pal.GREEN_4, .4);
+        if (progress > BEAM_FLARE_PROGRESS) {
+            for (int x = 0; x < WIDTH_PX; x += BEAM_FLARE_DOT_STEP_PX)
+                emissive.add(x, y - 1, Pal.GREEN_4, BEAM_FLARE_INTENSITY);
         }
     }
 
     private void drawColumn(Telegraph t, int camX, int camY, int color) {
         int x = toPixels(t.x1()) - camX, r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
-        for (int yy = 20; yy < RoomArt.FLOOR; yy += 3) {
-            frame.pixel(x - r, yy + camY, Frame.alpha(Pal.RED_4, .5));
-            frame.pixel(x + r, yy + camY, Frame.alpha(Pal.RED_4, .5));
+        for (int yy = COLUMN_TOP_PX; yy < RoomArt.FLOOR; yy += COLUMN_DOT_SPACING_PX) {
+            frame.pixel(x - r, yy + camY, Frame.alpha(Pal.RED_4, COLUMN_EDGE_ALPHA));
+            frame.pixel(x + r, yy + camY, Frame.alpha(Pal.RED_4, COLUMN_EDGE_ALPHA));
         }
         for (int xx = x - r; xx <= x + r; xx++) {
             frame.pixel(xx, RoomArt.FLOOR - 1 + camY, color);
-            emissive.add(xx, RoomArt.FLOOR - 1 + camY, Pal.RED_4, .6);
+            emissive.add(xx, RoomArt.FLOOR - 1 + camY, Pal.RED_4, COLUMN_GLOW_INTENSITY);
         }
     }
 }
