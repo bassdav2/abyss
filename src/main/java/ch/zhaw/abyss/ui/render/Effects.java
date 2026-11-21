@@ -1,7 +1,5 @@
 package ch.zhaw.abyss.ui.render;
 
-import ch.zhaw.abyss.ui.art.Pal;
-import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
@@ -164,37 +162,7 @@ public final class Effects {
      */
     public void explosion(double x, double y, double radius, boolean cold) {
         blasts.add(new ExplosionEffect(x, y, radius, .45 + radius / 140, cold));
-        flash(x, y, radius * 3.2, cold ? Pal.TEAL_5 : 0xFFFFB060, 1.6, .35);
-        burst(
-                cold ? Kind.ICE : Kind.SPARK,
-                x,
-                y,
-                (int) (radius * 1.1),
-                radius * 7,
-                0,
-                Math.PI * 2,
-                cold ? Pal.TEAL_6 : Pal.RUST_6);
-        burst(
-                Kind.SMOKE,
-                x,
-                y,
-                (int) (radius * .5),
-                radius * 1.6,
-                -Math.PI / 2,
-                Math.PI * 1.6,
-                cold ? 0xFF8AB8D0 : 0xFF3A3434);
-        if (!cold)
-            burst(
-                    Kind.EMBER,
-                    x,
-                    y,
-                    (int) (radius * .4),
-                    radius * 3,
-                    -Math.PI / 2,
-                    Math.PI,
-                    Pal.RUST_5);
-        if (y > RoomArt.FLOOR - radius)
-            decal(x, RoomArt.FLOOR, radius * 1.4, cold ? 0xFF9ACBE0 : 0xFF140E0C);
+        ExplosionEffect.scatter(this, x, y, radius, cold);
     }
 
     /**
