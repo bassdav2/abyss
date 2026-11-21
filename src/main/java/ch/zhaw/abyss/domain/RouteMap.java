@@ -8,45 +8,93 @@ import java.util.Random;
 /**
  * Legt den Aufbau der Route fest: Sektionen, feste Positionen und die Raumart jeder Position.
  *
+ * <p>Nicht zuständig für den Inhalt der Räume ({@link RoomGenerator}).
+ *
  * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
  */
 final class RouteMap {
+    /** Anzahl Sektionen des Bootes: {@value}. */
     static final int SECTORS = 4;
 
+    /** Räume je Sektion: {@value}. */
     static final int SECTOR_ROOMS = 6;
 
+    /** Gesamtzahl der Raumpositionen vom Heck bis zur Brücke. */
     static final int ROOM_COUNT = SECTORS * SECTOR_ROOMS;
 
+    /** Platz im Sektor ab 0, ab dem die Räume fest sind (Wächter und Werkstatt). */
     private static final int FIRST_FIXED_SLOT = 4;
+
+    /** Platz des Wächterraums im Sektor ab 0. */
     private static final int BOSS_SLOT = 4;
+
+    /** Platz der Werkstatt im Sektor ab 0. */
     private static final int WORKSHOP_SLOT = 5;
+
+    /**
+     * Sektorindex des Kommandodecks, das statt Wächter und Werkstatt am Sektorende die Brücke hat.
+     */
     private static final int BRIDGE_SECTOR = 3;
+
+    /** Abstand der letzten Werkstatt vom Routenende in Räumen. */
     private static final int LAST_WORKSHOP_FROM_END = 2;
+
+    /** Mischfaktor der Sektion im Seed der Sonderraumreihenfolge; Wert nie ändern. */
     private static final long SPECIALS_SECTOR_MIX_FACTOR = 104_729L;
+
+    /** Mischfaktor des Zyklus im Seed der Sonderraumreihenfolge; Wert nie ändern. */
     private static final long SPECIALS_CYCLE_MIX_FACTOR = 17L;
 
+    /** Routen-Seed. */
     private final long seed;
+
+    /** Zyklus ab 0. */
     private final int cycle;
 
+    /**
+     * @param seed Routen-Seed
+     * @param cycle Zyklus ab 0
+     */
     RouteMap(long seed, int cycle) {
         this.seed = seed;
         this.cycle = cycle;
     }
 
+    /**
+     * @param depth Raumposition ab 0
+     * @return {@code true}, wenn es an dieser Position keine Wahl gibt
+     */
     static boolean fixed(int depth) {
         return depth == 0 || depth % SECTOR_ROOMS >= FIRST_FIXED_SLOT;
     }
 
+    /**
+     * @param depth Raumposition ab 0
+     * @return {@code true} für Wächterräume und Brücke
+     */
     static boolean bossDepth(int depth) {
         return depth == ROOM_COUNT - 1
                 || depth % SECTOR_ROOMS == BOSS_SLOT && depth / SECTOR_ROOMS < BRIDGE_SECTOR;
     }
 
+    /**
+     * @param depth Raumposition ab 0
+     * @return {@code true} für Werkstätten
+     */
     static boolean workshopDepth(int depth) {
         return depth == ROOM_COUNT - LAST_WORKSHOP_FROM_END
                 || depth % SECTOR_ROOMS == WORKSHOP_SLOT && depth / SECTOR_ROOMS < BRIDGE_SECTOR;
     }
 
+    /**
+     * Bestimmt die Raumart einer Position. Sonderräume des Nebenabzweigs folgen je Sektion einer
+     * gemischten Reihenfolge aus einem eigenen {@link Random}; der Hauptstrom des Raums bleibt
+     * unberührt.
+     *
+     * @param depth Raumposition ab 0
+     * @param branch Abzweig 0 (Hauptweg) oder 1 (Nebenabzweig)
+     * @return Raumart
+     */
     RoomPlan.Kind kind(int depth, int branch) {
         if (depth == ROOM_COUNT - 1) return RoomPlan.Kind.BRIDGE;
         if (bossDepth(depth)) return RoomPlan.Kind.BOSS;
