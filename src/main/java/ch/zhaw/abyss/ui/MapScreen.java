@@ -9,10 +9,12 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_TEXT_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
+import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
+import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
@@ -97,36 +99,7 @@ final class MapScreen {
         var run = nav.run();
         var f = g.frame();
         g.header("BOOTSKARTE", "VIERUNDZWANZIG RÄUME.", Tone.TEAL);
-        String[] sectors = {"HECK", "MASCHINEN", "FORSCHUNG", "KOMMANDO"};
-        String[] bosses = {"SCHOTTMEISTER", "REAKTORKERN", "BRUTMUTTER", "LOTSE"};
-        int roomW = (HULL_LENGTH_PX - HULL_WITHOUT_ROOMS_PX) / RoomGenerator.ROOM_COUNT;
-        for (int i = 0; i < RoomGenerator.SECTORS; i++) {
-            // Positionen der Pixelwelt-Karte, auf die feine Ebene übertragen
-            int cx =
-                    (HULL_LEFT_PX
-                                    + FIRST_ROOM_OFFSET_PX
-                                    + i * RoomGenerator.SECTOR_ROOMS * roomW
-                                    + SECTOR_CENTER_ROOMS * roomW)
-                            * WorldRenderer.UI;
-            boolean here = i == run.room().sector();
-            g.bigCenter(
-                    cx,
-                    SECTOR_NAME_Y_UI_PX,
-                    sectors[i],
-                    here ? Pal.RUST_6 : Pal.TEAL_5,
-                    SECTOR_NAME_SCALE);
-            f.fill(
-                    cx - SECTOR_RULE_HALF_UI_PX,
-                    SECTOR_RULE_Y_UI_PX,
-                    SECTOR_RULE_LENGTH_UI_PX,
-                    SECTOR_RULE_THICKNESS_UI_PX,
-                    here ? Pal.RUST_4 : SECTOR_RULE_IDLE);
-            String boss =
-                    i == RoomGenerator.SECTORS - 1 && run.cycle() > 0
-                            ? "PRISMENKAISERIN"
-                            : bosses[i];
-            g.center(cx, BOSS_NAME_Y_UI_PX + (i % 2) * BOSS_NAME_STAGGER_UI_PX, boss, Gui.DIM);
-        }
+        drawSectors(g, f, run);
         var room = run.room();
         g.panel(MARGIN_UI_PX, INFO_PANEL_Y_UI_PX, INFO_PANEL_WIDTH_UI_PX, INFO_PANEL_HEIGHT_UI_PX);
         g.center(
@@ -157,5 +130,38 @@ final class MapScreen {
                 Tone.AMBER,
                 true)) nav.play();
         g.text(MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "M · ZURÜCK", Gui.DIM);
+    }
+
+    private static void drawSectors(Gui g, Frame f, GameRun run) {
+        String[] sectors = {"HECK", "MASCHINEN", "FORSCHUNG", "KOMMANDO"};
+        String[] bosses = {"SCHOTTMEISTER", "REAKTORKERN", "BRUTMUTTER", "LOTSE"};
+        int roomW = (HULL_LENGTH_PX - HULL_WITHOUT_ROOMS_PX) / RoomGenerator.ROOM_COUNT;
+        for (int i = 0; i < RoomGenerator.SECTORS; i++) {
+            // Positionen der Pixelwelt-Karte, auf die feine Ebene übertragen
+            int cx =
+                    (HULL_LEFT_PX
+                                    + FIRST_ROOM_OFFSET_PX
+                                    + i * RoomGenerator.SECTOR_ROOMS * roomW
+                                    + SECTOR_CENTER_ROOMS * roomW)
+                            * WorldRenderer.UI;
+            boolean here = i == run.room().sector();
+            g.bigCenter(
+                    cx,
+                    SECTOR_NAME_Y_UI_PX,
+                    sectors[i],
+                    here ? Pal.RUST_6 : Pal.TEAL_5,
+                    SECTOR_NAME_SCALE);
+            f.fill(
+                    cx - SECTOR_RULE_HALF_UI_PX,
+                    SECTOR_RULE_Y_UI_PX,
+                    SECTOR_RULE_LENGTH_UI_PX,
+                    SECTOR_RULE_THICKNESS_UI_PX,
+                    here ? Pal.RUST_4 : SECTOR_RULE_IDLE);
+            String boss =
+                    i == RoomGenerator.SECTORS - 1 && run.cycle() > 0
+                            ? "PRISMENKAISERIN"
+                            : bosses[i];
+            g.center(cx, BOSS_NAME_Y_UI_PX + (i % 2) * BOSS_NAME_STAGGER_UI_PX, boss, Gui.DIM);
+        }
     }
 }
