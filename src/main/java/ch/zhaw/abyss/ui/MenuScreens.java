@@ -12,7 +12,6 @@ import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Loadout;
-import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.domain.ActiveModule;
@@ -55,9 +54,9 @@ final class MenuScreens {
     private final Navigator nav;
     private final TitleScreen titleScreen;
     private final HelpScreen helpScreen;
+    private final SettingsScreen settingsScreen;
     private Loadout loadout;
     private Cosmetics look;
-    private Settings draft;
     private String seed = "";
     private int archiveTab, archivePage;
     private int careerTab;
@@ -67,6 +66,7 @@ final class MenuScreens {
         this.nav = nav;
         this.titleScreen = new TitleScreen(nav);
         this.helpScreen = new HelpScreen(nav);
+        this.settingsScreen = new SettingsScreen(nav);
     }
 
     // --- Öffnen: setzt den Auswahlzustand zurück -------------------------------------------------
@@ -92,8 +92,9 @@ final class MenuScreens {
         archivePage = 0;
     }
 
+    /** Leitet weiter an {@link SettingsScreen#open()}. */
     void openSettings() {
-        draft = nav.service().profile().settings();
+        settingsScreen.open();
     }
 
     private static SkillTree treeOf(DiverClass diver) {
@@ -886,44 +887,14 @@ final class MenuScreens {
 
     // --- Bordcomputer und Steuerung --------------------------------------------------------------
 
+    /**
+     * Leitet weiter an {@link SettingsScreen#draw(Gui, boolean)}.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param inGame {@code true}, wenn die Optionen aus der Pause geöffnet wurden
+     */
     void settings(Gui g, boolean inGame) {
-        g.header("BORDCOMPUTER", "EINSTELLUNGEN", Tone.TEAL);
-        g.panel(120, 72, 720, 404);
-        g.screen(136, 88, 688, 372, Tone.TEAL);
-        String[] labels = {"GESAMTLAUTSTÄRKE", "MUSIK", "KAMERAWACKELN"};
-        double[] values = {draft.masterVolume(), draft.musicVolume(), draft.screenShake()};
-        for (int i = 0; i < 3; i++) {
-            g.big(160, 110 + i * 38, labels[i], Gui.MUTED, 1);
-            values[i] = g.slider("slider." + i, 420, 108 + i * 38, 300, values[i]);
-        }
-        String[] toggles = {
-            "Röhrenfilter · feine Bildschirmzeilen",
-            "Schadenszahlen anzeigen",
-            "Ruhige Darstellung · weniger Partikel",
-            "Vollbild (auch F11)",
-            "Entdecker als Vorgabe"
-        };
-        boolean[] flags = {
-            draft.retroFilter(),
-            draft.damageNumbers(),
-            draft.reducedMotion(),
-            draft.fullscreen(),
-            draft.explorer()
-        };
-        for (int i = 0; i < toggles.length; i++)
-            flags[i] = g.toggle("toggle." + i, 160, 240 + i * 40, 640, toggles[i], flags[i]);
-        draft =
-                new Settings(
-                        values[0], values[1], flags[2], flags[3], flags[4], values[2], flags[0],
-                        flags[1]);
-        g.prefer("slider.0");
-        foot(g);
-        if (g.button("back", 16, FOOT + 10, 140, 24, "← ZURÜCK", Tone.QUIET, true))
-            ScreenChrome.back(nav, inGame);
-        if (g.button("apply", W - 16 - 200, FOOT + 2, 200, 38, "ÜBERNEHMEN", Tone.AMBER, true)) {
-            nav.applySettings(draft);
-            ScreenChrome.back(nav, inGame);
-        }
+        settingsScreen.draw(g, inGame);
     }
 
     /**
