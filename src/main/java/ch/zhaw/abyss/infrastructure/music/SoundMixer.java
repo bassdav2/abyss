@@ -9,6 +9,15 @@ package ch.zhaw.abyss.infrastructure.music;
 final class SoundMixer {
     static final int VOICES = 24, PER_SOUND = 3, QUEUE = SoundQueue.CAPACITY;
 
+    /** Klangnummer einer freien Stimme. */
+    private static final int NO_SOUND = -1;
+
+    /** Stimmennummer für «keine gefunden». */
+    private static final int NO_VOICE = -1;
+
+    /** Pegel der Atmosphäre, unter dem sie nicht mehr gerechnet wird. */
+    private static final double SILENCE_LEVEL = 1e-4;
+
     private final SoundQueue queue = new SoundQueue();
     private final int[] sound = new int[VOICES], position = new int[VOICES];
     private final float[] gain = new float[VOICES];
@@ -20,7 +29,7 @@ final class SoundMixer {
     private SoundBank bank;
 
     SoundMixer() {
-        java.util.Arrays.fill(sound, -1);
+        java.util.Arrays.fill(sound, NO_SOUND);
     }
 
     void bank(SoundBank value) {
@@ -75,7 +84,7 @@ final class SoundMixer {
             if (sound[v] < 0) continue;
             float[] data = bank.samples(sound[v]);
             if (data == null) {
-                sound[v] = -1;
+                sound[v] = NO_SOUND;
                 continue;
             }
             int frames = data.length / 2, p = position[v];
@@ -86,7 +95,7 @@ final class SoundMixer {
                 right[s] += data[(p + s) * 2 + 1] * g;
             }
             position[v] = p + count;
-            if (position[v] >= frames) sound[v] = -1;
+            if (position[v] >= frames) sound[v] = NO_SOUND;
         }
         ambience(left, right, n);
     }
@@ -94,7 +103,8 @@ final class SoundMixer {
     private void ambience(double[] left, double[] right, int n) {
         float[] data = bank.samples(SoundBank.id("ambience"));
         double target = ambienceTarget;
-        if (data == null || data.length == 0 || target <= 0 && ambienceLevel <= 1e-4) return;
+        if (data == null || data.length == 0 || target <= 0 && ambienceLevel <= SILENCE_LEVEL)
+            return;
         int frames = data.length / 2;
         double step = (target - ambienceLevel) / n;
         for (int s = 0; s < n; s++) {
@@ -110,7 +120,7 @@ final class SoundMixer {
     }
 
     private void start(int id, float level) {
-        int same = 0, oldestSame = -1, free = -1, oldest = 0;
+        int same = 0, oldestSame = NO_VOICE, free = NO_VOICE, oldest = 0;
         for (int v = 0; v < VOICES; v++) {
             if (sound[v] < 0) {
                 if (free < 0) free = v;
