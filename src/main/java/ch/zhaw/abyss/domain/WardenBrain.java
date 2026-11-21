@@ -43,12 +43,12 @@ final class WardenBrain extends BossBrain {
     };
 
     @Override
-    void approach(Enemy e, GameRun run, double dt) {
-        Steering.close(e, run, 280);
+    void approach(Enemy enemy, GameRun run, double seconds) {
+        Steering.close(enemy, run, 280);
     }
 
     @Override
-    boolean ready(Enemy e, GameRun run) {
+    boolean ready(Enemy enemy, GameRun run) {
         return true;
     }
 
@@ -58,35 +58,35 @@ final class WardenBrain extends BossBrain {
     }
 
     @Override
-    void selectPattern(Enemy e, GameRun run) {
-        if (e.step == HOOKED) {
-            e.step = 0;
-            e.pattern = SLAM;
-            e.aux = 1;
+    void selectPattern(Enemy enemy, GameRun run) {
+        if (enemy.step == HOOKED) {
+            enemy.step = 0;
+            enemy.pattern = SLAM;
+            enemy.aux = 1;
             return;
         }
-        e.aux = 0;
-        e.pattern = ROTATION.patternAt(e.phase, e.attacks, run.cycle());
+        enemy.aux = 0;
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
     }
 
     @Override
-    void beforeBegin(Enemy e, GameRun run) {
-        e.clock = 0;
+    void beforeBegin(Enemy enemy, GameRun run) {
+        enemy.clock = 0;
     }
 
     @Override
-    double beforeStrike(Enemy e, GameRun run, double dt) {
-        e.clock += dt;
-        return e.clock;
+    double beforeStrike(Enemy enemy, GameRun run, double seconds) {
+        enemy.clock += seconds;
+        return enemy.clock;
     }
 
     @Override
-    void beforeEnd(Enemy e, GameRun run) {
-        if (e.step != HOOKED) e.step = 0;
+    void beforeEnd(Enemy enemy, GameRun run) {
+        if (enemy.step != HOOKED) enemy.step = 0;
     }
 
     @Override
-    double cooldownSeconds(Enemy e) {
+    double cooldownSeconds(Enemy enemy) {
         return .4;
     }
 
@@ -131,10 +131,10 @@ final class WardenBrain extends BossBrain {
         return new Telegraph(Telegraph.Shape.FLOOR, 60, GameRun.FLOOR, width - 60, 0);
     }
 
-    static void slam(Enemy e, GameRun run, double damage) {
-        run.shockwaves(e.x, damage * run.enemyDamage(), e.enraged ? 520 : 430);
-        run.emit(new GameEvent(GameEvent.Type.SLAM, e.x, e.y, 170, ""));
-        if (Math.abs(Steering.dx(e, run)) < 170 && run.player.grounded)
-            run.combat.hurtPlayer(18 * run.enemyDamage(), e.x, e, true);
+    static void slam(Enemy enemy, GameRun run, double damage) {
+        run.shockwaves(enemy.x, damage * run.enemyDamage(), enemy.enraged ? 520 : 430);
+        run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, 170, ""));
+        if (Math.abs(Steering.dx(enemy, run)) < 170 && run.player.grounded)
+            run.combat.hurtPlayer(18 * run.enemyDamage(), enemy.x, enemy, true);
     }
 }
