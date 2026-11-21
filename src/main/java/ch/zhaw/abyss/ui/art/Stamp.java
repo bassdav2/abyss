@@ -12,6 +12,9 @@ package ch.zhaw.abyss.ui.art;
  * @param pivotY Drehpunkt in der Bitmap, Zeile in Pixeln
  */
 record Stamp(String[] rows, StampLegend legend, double pivotX, double pivotY) {
+    /** Abtastpunkt in der Mitte eines Zielpixels, Anteil einer Pixelkante. */
+    private static final double PIXEL_CENTER = .5;
+
     void paint(Painter painter, double x, double y, double angle, boolean flip) {
         int h = rows.length, w = 0;
         for (String row : rows) w = Math.max(w, row.length());
@@ -19,7 +22,7 @@ record Stamp(String[] rows, StampLegend legend, double pivotX, double pivotY) {
         double cos = Math.cos(-angle), sin = Math.sin(-angle);
         for (int ty = (int) (y - reach); ty <= (int) (y + reach); ty++)
             for (int tx = (int) (x - reach); tx <= (int) (x + reach); tx++) {
-                double dx = tx + .5 - x, dy = ty + .5 - y;
+                double dx = tx + PIXEL_CENTER - x, dy = ty + PIXEL_CENTER - y;
                 double lx = dx * cos - dy * sin, ly = dx * sin + dy * cos;
                 if (flip) lx = -lx;
                 int sx = (int) Math.floor(lx + pivotX), sy = (int) Math.floor(ly + pivotY);
