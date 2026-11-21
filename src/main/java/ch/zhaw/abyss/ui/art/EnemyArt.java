@@ -36,9 +36,6 @@ public final class EnemyArt {
         }
     }
 
-    private static final int[] RUST = {Pal.RUST_1, Pal.RUST_3, Pal.RUST_4, Pal.RUST_6};
-    private static final int[] STEEL = {Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_5, Pal.STEEL_7};
-    private static final int[] DARK = {Pal.STEEL_1, Pal.STEEL_2, Pal.STEEL_4, Pal.STEEL_6};
     private static final int[] BLUE = {0xFF1B2A44, 0xFF2D4A72, 0xFF4A6E9E, 0xFF8FB2D8};
 
     private EnemyArt() {}
@@ -139,7 +136,7 @@ public final class EnemyArt {
             p.thick(kneeX, kneeY, footX, footY, 2, color);
             p.px((int) kneeX, (int) kneeY, Pal.STEEL_5);
         }
-        p.sphere(cx, cy, 8.5, 5.5, RUST);
+        p.sphere(cx, cy, 8.5, 5.5, EnemyRamps.RUST);
         p.rect((int) cx - 7, (int) cy + 2, 15, 2, Pal.RUST_2);
         p.rect((int) cx - 5, (int) cy - 1, 1, 3, Pal.RUST_2);
         p.rect((int) cx + 1, (int) cy - 3, 1, 3, Pal.RUST_2);
@@ -166,7 +163,7 @@ public final class EnemyArt {
         p.rect(wide ? 6 : 10, (int) cy - 11, wide ? 20 : 12, 1, Pal.STEEL_5);
         p.rect(wide ? 9 : 12, (int) cy - 12, wide ? 14 : 8, 1, Pal.STEEL_6);
         p.rect(7, (int) cy - 1, 3, 4, Pal.STEEL_3);
-        p.sphere(cx, cy, 7, 6.5, STEEL);
+        p.sphere(cx, cy, 7, 6.5, EnemyRamps.STEEL);
         p.rect((int) cx - 6, (int) cy + 1, 13, 1, Pal.STEEL_3);
         p.rect((int) cx + 2, (int) cy + 5, 7, 2, Pal.STEEL_2);
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
@@ -229,7 +226,7 @@ public final class EnemyArt {
         p.px((int) hipX + 4, (int) hipY - 12, Pal.STEEL_6);
         p.rect((int) hipX - 8, (int) hipY - 1, 16, 2, Pal.STEEL_1);
         // Schulterplatte
-        p.sphere(hipX - 6, hipY - 15, 5, 4, STEEL);
+        p.sphere(hipX - 6, hipY - 15, 5, 4, EnemyRamps.STEEL);
         // Helm mit rotem Schlitz
         p.box(
                 (int) hipX - 4,
@@ -358,7 +355,7 @@ public final class EnemyArt {
         p.rect((int) cx - 13, (int) cy - 1, 4, 2, Pal.STEEL_3);
         p.rect((int) cx - 14, (int) cy - 3, 2, 6, Pal.STEEL_2);
         // Körper
-        p.sphere(cx, cy, 10, 5.5, STEEL);
+        p.sphere(cx, cy, 10, 5.5, EnemyRamps.STEEL);
         p.rect((int) cx - 9, (int) cy + 2, 19, 1, Pal.STEEL_2);
         p.rect((int) cx - 6, (int) cy - 5, 9, 1, Pal.STEEL_6);
         // Scheinwerfer vorn
@@ -391,7 +388,7 @@ public final class EnemyArt {
             p.rect(rx - 1, (int) cy - 6, 2, 4, Pal.STEEL_3);
             p.rect(rx - (wide ? 6 : 3), (int) cy - 7, wide ? 12 : 6, 1, Pal.STEEL_6);
         }
-        p.sphere(cx, cy, 8, 5, STEEL);
+        p.sphere(cx, cy, 8, 5, EnemyRamps.STEEL);
         p.rect((int) cx - 7, (int) cy + 2, 15, 1, Pal.STEEL_2);
         p.light((int) cx + 4, (int) cy - 1, Pal.RUST_6);
         p.light((int) cx + 5, (int) cy - 1, f % 2 == 0 ? Pal.RUST_7 : Pal.RUST_5);
@@ -408,7 +405,7 @@ public final class EnemyArt {
 
     private static void bomber(Painter p, Anim anim, int f) {
         double cx = 13, cy = 13;
-        p.sphere(cx, cy, 7.5, 7.5, DARK);
+        p.sphere(cx, cy, 7.5, 7.5, EnemyRamps.DARK);
         double phase = anim == Anim.MOVE ? f / 6.0 : f / 4.0 * .2;
         for (int k = 0; k < 2; k++) {
             double a = (phase + k * .5) * Math.PI * 2;
@@ -444,7 +441,7 @@ public final class EnemyArt {
             p.rect(12 + x, 24 + bob, 2, 3, Pal.INK);
         }
         p.rect(12, 23 + bob, 18, 1, Pal.RUST_2);
-        p.sphere(19, 12 + bob, 5.5, 4.5, STEEL);
+        p.sphere(19, 12 + bob, 5.5, 4.5, EnemyRamps.STEEL);
         p.rect(19, 11 + bob, 6, 2, Pal.INK);
         for (int x = 19; x < 25; x++) p.light(x, 11 + bob, Pal.GREEN_4);
         p.rect(8, 16 + bob, 4, 8, Pal.STEEL_3);
@@ -470,7 +467,7 @@ public final class EnemyArt {
         double recoil = anim == Anim.STRIKE && f == 0 ? -2 : 0;
         p.thick(cx + 3, cy + 2, cx + 13 + recoil, cy + 8, 3, Pal.STEEL_2);
         p.rect((int) (cx + 12 + recoil), (int) cy + 7, 3, 3, Pal.STEEL_4);
-        p.sphere(cx, cy, 8, 7, STEEL);
+        p.sphere(cx, cy, 8, 7, EnemyRamps.STEEL);
         p.rect((int) cx - 8, (int) cy - 1, 17, 2, Pal.STEEL_3);
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
         p.ellipse(cx + 3, cy + 2, 2.6, 2.6, Pal.INK);
@@ -494,7 +491,7 @@ public final class EnemyArt {
         p.rect(8, 19 + bob, 28, 1, 0xFF2F3B2A);
         // Minen auf dem Heck
         for (int i = 0; i < 3; i++) {
-            p.sphere(12 + i * 5, 10 + bob, 2.4, 2.4, DARK);
+            p.sphere(12 + i * 5, 10 + bob, 2.4, 2.4, EnemyRamps.DARK);
             p.light(12 + i * 5, 9 + bob, Pal.RED_4);
         }
         double angle = anim == Anim.STRIKE ? -.7 : anim == Anim.WINDUP ? -1.0 : -.85;
@@ -644,7 +641,7 @@ public final class EnemyArt {
                 p.line((int) hip, (int) cy + 2, (int) foot, 13, i == 1 ? Pal.STEEL_3 : Pal.STEEL_2);
             }
         }
-        p.sphere(cx, cy, 4.8, 3.6, RUST);
+        p.sphere(cx, cy, 4.8, 3.6, EnemyRamps.RUST);
         p.rect((int) cx - 4, (int) cy + 1, 9, 1, Pal.RUST_2);
         p.px((int) cx - 2, (int) cy - 2, Pal.RUST_6);
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
@@ -683,7 +680,7 @@ public final class EnemyArt {
         boolean wide = f % 2 == 0;
         p.rect(9, (int) cy - 6, 2, 2, Pal.STEEL_3);
         p.rect(wide ? 3 : 6, (int) cy - 7, wide ? 14 : 8, 1, Pal.STEEL_5);
-        p.sphere(cx, cy, 4.6, 4.2, DARK);
+        p.sphere(cx, cy, 4.6, 4.2, EnemyRamps.DARK);
         p.rect((int) cx - 4, (int) cy + 1, 9, 1, Pal.STEEL_2);
         boolean charged = anim == Anim.WINDUP || anim == Anim.STRIKE;
         p.light((int) cx + 2, (int) cy - 1, charged ? Pal.WHITE : Pal.RED_4);
@@ -737,7 +734,7 @@ public final class EnemyArt {
                 p.line((int) hip, (int) cy + 2, (int) foot, 15, Pal.STEEL_2);
             }
         }
-        p.sphere(cx + 2, cy + 1, 5, 3.4, RUST);
+        p.sphere(cx + 2, cy + 1, 5, 3.4, EnemyRamps.RUST);
         boolean blink = charged && f % 2 == 0;
         int[] bomb =
                 blink
@@ -828,7 +825,7 @@ public final class EnemyArt {
                         i == 1 ? Pal.STEEL_3 : Pal.STEEL_2);
             }
         }
-        p.sphere(cx, cy, 11, 6, STEEL);
+        p.sphere(cx, cy, 11, 6, EnemyRamps.STEEL);
         for (int x = (int) cx - 9; x <= cx + 9; x += 3) p.px(x, (int) cy - 4, Pal.STEEL_7);
         p.rect((int) cx - 10, (int) cy + 3, 21, 1, Pal.STEEL_1);
         p.rect((int) cx - 6, (int) cy - 2, 2, 2, Pal.RUST_3);
@@ -881,7 +878,7 @@ public final class EnemyArt {
             p.px((int) (cx + Math.cos(a) * 15), (int) (base - 12 + Math.sin(a) * 9), Pal.RUST_5);
         }
         if (anim == Anim.STRIKE) {
-            p.sphere(cx + 4, base - 7, 3, 2.4, RUST);
+            p.sphere(cx + 4, base - 7, 3, 2.4, EnemyRamps.RUST);
             p.light((int) cx + 6, (int) base - 8, Pal.RED_5);
         }
         if (anim == Anim.HURT) p.light((int) cx, (int) base - 14, Pal.WHITE);
