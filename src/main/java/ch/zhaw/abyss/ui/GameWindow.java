@@ -63,7 +63,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
         OUTCOME
     }
 
-    private static final double STEP = 1.0 / 120;
     private final Stage stage;
     private final GameService service;
     private final Map<String, String> arguments;
@@ -80,15 +79,14 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final Scene scene;
     private Screen screen = Screen.TITLE;
     private GameRun run;
+    private final SimulationClock clock = new SimulationClock();
     private AnimationTimer loop;
-    private long previous;
-    private double accumulator, hitStop, outcomeDelay, lastDt;
+    private double outcomeDelay;
     // Sekunden in der Siegesszene.
     private final SceneTimer ending = new SceneTimer();
     // Sekunden im Auftakt vor dem ersten Tauchgang.
     private final SceneTimer intro = new SceneTimer();
     private boolean endingSeen;
-    private int frames;
     private boolean inGameModal;
 
     /**
@@ -145,11 +143,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     private void tick(long now) {
-        if (previous == 0) previous = now;
-        double dt = Math.min(.1, (now - previous) / 1e9);
-        previous = now;
-        lastDt = dt;
-        frames++;
+        double dt = clock.frameSeconds(now);
         var settings = service.profile().settings();
         if (screen == Screen.PLAY && run != null && intro.playing()) {
             intro.advance(dt);
@@ -157,21 +151,16 @@ public final class GameWindow implements AutoCloseable, Navigator {
             renderer.renderIntro(intro.seconds(), settings);
             if (intro.seconds() > 9) skipIntro();
         } else if (screen == Screen.PLAY && run != null) {
-            double sim = dt * renderer.timeScale();
-            if (hitStop > 0) {
-                hitStop -= dt;
-                sim = 0;
-            }
-            accumulator += sim;
-            while (accumulator >= STEP) {
-                service.step(STEP, input.frame(renderer.screenX(run.player().x())));
-                accumulator -= STEP;
+            clock.accumulate(dt, renderer.timeScale());
+            while (clock.stepDue()) {
+                service.step(SimulationClock.STEP, input.frame(renderer.screenX(run.player().x())));
+                clock.consumeStep();
             }
             for (var event : run.drainEvents()) {
                 renderer.event(event, run, settings);
                 audio.event(event);
             }
-            hitStop = Math.max(hitStop, renderer.takeHitStop());
+            clock.holdHitStop(renderer.takeHitStop());
             if (run.pendingLevelUps() > 0
                     && (run.phase() == GameRun.Phase.RUNNING
                             || run.phase() == GameRun.Phase.ROOM_CLEARED)) {
@@ -201,7 +190,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 drawScreen(dt);
             }
         } else {
-            accumulator = 0;
+            clock.resetAccumulator();
             renderer.update(dt, null, settings);
             renderer.renderTitle(settings, screen == Screen.TITLE);
             if (screen != Screen.TITLE) renderer.dim(.62);
@@ -642,7 +631,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         outcomeDelay = 0;
         ending.stop();
         endingSeen = false;
-        hitStop = 0;
+        clock.clearHitStop();
         renderer.look(service.profile().cosmetics());
         renderer.clearEffects();
         renderer.hud().roomCard(run.room());
@@ -768,7 +757,8 @@ public final class GameWindow implements AutoCloseable, Navigator {
         if (file.toAbsolutePath().getParent() != null)
             Files.createDirectories(file.toAbsolutePath().getParent());
         ImageIO.write(buffered, "png", file.toFile());
-        System.out.println("ABYSS_CAPTURE " + file + " frames=" + frames + " dt=" + lastDt);
+        System.out.println(
+                "ABYSS_CAPTURE " + file + " frames=" + clock.frames() + " dt=" + clock.lastDt());
     }
 
     /** Hält die Spielschleife an und gibt Audio frei. */
