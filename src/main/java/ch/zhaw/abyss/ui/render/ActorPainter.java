@@ -7,7 +7,6 @@ import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.domain.Status;
 import ch.zhaw.abyss.ui.art.EnemyArt;
 import ch.zhaw.abyss.ui.art.Pal;
-import ch.zhaw.abyss.ui.art.PropArt;
 import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
@@ -23,6 +22,7 @@ final class ActorPainter {
     private final SpriteBank bank;
     private final PixelFont font;
     private final DiverAnimator diverAnimator;
+    private final PlayerPainter players;
     private final SwingSmearPainter smears;
     private double time;
     private Cosmetics look = Cosmetics.DEFAULT;
@@ -33,6 +33,7 @@ final class ActorPainter {
         this.bank = bank;
         this.font = font;
         this.diverAnimator = new DiverAnimator(bank);
+        this.players = new PlayerPainter(frame, emissive, diverAnimator);
         this.smears = new SwingSmearPainter(frame, emissive);
     }
 
@@ -47,11 +48,6 @@ final class ActorPainter {
 
     private static int px(double units) {
         return (int) Math.round(units * PX);
-    }
-
-    private void drawSprite(Sprite sprite, int x, int y, boolean flip) {
-        frame.draw(sprite, x, y, flip);
-        if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
     }
 
     void drawEnemy(Enemy e, int camX, int camY) {
@@ -191,47 +187,15 @@ final class ActorPainter {
         return diverAnimator.sprite(run, look, time);
     }
 
+    /**
+     * Leitet weiter an {@link PlayerPainter#draw}.
+     *
+     * @param run laufender Tauchgang
+     * @param camX linke Bildkante in Pixeln
+     * @param camY senkrechter Kameraversatz in Pixeln
+     */
     void drawPlayer(GameRun run, int camX, int camY) {
-        var p = run.player();
-        var sprite = playerSprite(run);
-        int x = px(p.x()) - camX, y = px(p.y()) + camY;
-        boolean flip = p.facing() < 0;
-        boolean blink =
-                p.invulnerableTime() > .1
-                        && p.dashTime() <= 0
-                        && ((int) (time * 20)) % 2 == 0
-                        && run.phase() == GameRun.Phase.RUNNING;
-        // Kurzer weisser Blitz, danach rötlich nachglühend: die Figur bleibt lesbar.
-        int tint =
-                p.hurtTime() > .19
-                        ? Pal.WHITE
-                        : p.hurtTime() > .08 ? Pal.RED_4 : p.overdriveTime() > 0 ? Pal.RUST_6 : 0;
-        double amount =
-                p.hurtTime() > .19
-                        ? .7
-                        : p.hurtTime() > .08 ? .35 : p.overdriveTime() > 0 ? .15 : 0;
-        frame.draw(sprite, x, y, flip, tint, amount, blink ? .45 : 1);
-        if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
-        if (p.shieldTime() > 0
-                || p.shield() > 0
-                        && p.shield() >= p.stats().maxShield() * .99
-                        && p.stats().maxShield() > 0
-                        && ((int) (time * 2)) % 4 == 0) {
-            double strength = p.shieldTime() > 0 ? .9 : .25;
-            int cx = x, cy = y - 17;
-            for (int i = 0; i < 40; i++) {
-                double a = i * Math.PI / 20 + time * 3;
-                int bx = (int) Math.round(cx + Math.cos(a) * 15),
-                        by = (int) Math.round(cy + Math.sin(a) * 20);
-                if ((i + (int) (time * 12)) % 3 == 0) frame.pixel(bx, by, Pal.TEAL_6);
-                emissive.add(bx, by, Pal.TEAL_5, strength * .6);
-            }
-        }
-        if (p.droneTime() > 0) {
-            int dx = x - p.facing() * 12, dy = y - 44 + (int) Math.round(Math.sin(time * 4) * 2);
-            var drone = PropArt.small(((int) (time * 20)) % 2 == 0 ? "drone0" : "drone1");
-            drawSprite(drone, dx, dy, flip);
-        }
+        players.draw(run, camX, camY, time, look);
     }
 
     /**
