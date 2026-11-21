@@ -23,6 +23,27 @@ final class BlastQueue {
     /** Höchstzahl ausgewerteter Explosionen pro Simulationsschritt; der Rest folgt danach. */
     static final int BLASTS_PER_STEP = 160;
 
+    /** Zuschlag auf den Radius für die Rastersuche nach Gegnern in Welteinheiten ({@value}). */
+    private static final int GRID_SEARCH_MARGIN = 120;
+
+    /** Dauer der Vereisung durch eine Frostexplosion in Sekunden ({@value}). */
+    private static final double FREEZE_SECONDS = 2.2;
+
+    /** Dauer anderer Zustände aus einer Explosion in Sekunden ({@value}). */
+    private static final int STATUS_SECONDS = 3;
+
+    /** Rückstoss einer Explosion in Einheiten pro Sekunde ({@value}). */
+    private static final int BLAST_KNOCKBACK = 260;
+
+    /** Höhe der Kistenmitte über ihrem Fusspunkt in Welteinheiten ({@value}). */
+    private static final int CRATE_CENTER_HEIGHT = 24;
+
+    /** Zuschlag auf den Radius für Kisten in Welteinheiten ({@value}). */
+    private static final int CRATE_HIT_RADIUS = 26;
+
+    /** Schaden an einer Kiste, der sie sicher bricht ({@value}). */
+    private static final int CRATE_BREAK_DAMAGE = 999;
+
     private final GameRun run;
     private final Combat combat;
     private final ArrayDeque<Blast> blasts = new ArrayDeque<>();
@@ -86,17 +107,19 @@ final class BlastQueue {
                         radius,
                         hurtsPlayer ? "hostile" : "friendly"));
         if (hurtsEnemies) {
-            for (var e : run.grid().around(x, y, radius + 120)) {
+            for (var e : run.grid().around(x, y, radius + GRID_SEARCH_MARGIN)) {
                 if (!e.alive() || e.untargetable()) continue;
                 if (Math.hypot(e.x - x, e.centerY() - y) > radius + e.width / 2) continue;
                 if (status != null)
-                    combat.applyStatus(e, status, status == Status.FREEZE ? 2.2 : 3);
-                combat.hitEnemy(e, damage, b.source(), 260, x);
+                    combat.applyStatus(
+                            e, status, status == Status.FREEZE ? FREEZE_SECONDS : STATUS_SECONDS);
+                combat.hitEnemy(e, damage, b.source(), BLAST_KNOCKBACK, x);
             }
             for (var crate : run.crates)
                 if (crate.intact()
-                        && Math.hypot(crate.x() - x, crate.y() - 24 - y) < radius + 26
-                        && crate.hit(999)) run.breakCrate(crate);
+                        && Math.hypot(crate.x() - x, crate.y() - CRATE_CENTER_HEIGHT - y)
+                                < radius + CRATE_HIT_RADIUS
+                        && crate.hit(CRATE_BREAK_DAMAGE)) run.breakCrate(crate);
         }
         if (hurtsPlayer
                 && Math.hypot(run.player.x - x, run.player.centerY() - y)
