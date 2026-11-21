@@ -10,7 +10,7 @@ import ch.zhaw.abyss.infrastructure.music.Notation.StepMapper;
  * {@code o} Oktave, {@code 5} Quinte, {@code 3} Terz, {@code 7} Septime; Grossbuchstaben sind
  * Akzente.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link Notation}, {@link StepMapper}.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link Accompaniment}, {@link StepMapper}.
  *
  * <p>Zustandslos.
  */
@@ -33,12 +33,26 @@ final class BassFigure implements StepMapper {
     /** Ersatz für eine fehlende Septime: kleine Septime, {@value} Halbtöne. */
     private static final int FALLBACK_SEVENTH_SEMITONES = 10;
 
+    /** Tiefste erlaubte MIDI-Tonhöhe des Basstons. */
     private final int base;
 
+    /**
+     * Bassfigur ab einer tiefsten Tonhöhe.
+     *
+     * @param base tiefste erlaubte MIDI-Tonhöhe des Grundtons
+     */
     BassFigure(int base) {
         this.base = base;
     }
 
+    /**
+     * Basston eines Schritts; fehlt dem Akkord das Intervall, gilt das Ersatzintervall.
+     *
+     * @param token {@code x}, {@code o}, {@code 5}, {@code 3} oder {@code 7}, gross oder klein
+     * @param chord Akkord, der zum Schritt klingt
+     * @return MIDI-Tonhöhe des Basstons als einziges Element
+     * @throws IllegalArgumentException bei einem anderen Schritt
+     */
     @Override
     public double[] pitches(String token, Chord chord) {
         int root = VoiceLeading.bassNote(chord, base);
