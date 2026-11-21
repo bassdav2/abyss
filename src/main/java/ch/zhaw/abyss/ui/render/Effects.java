@@ -12,6 +12,12 @@ import java.util.Random;
  * Brandflecken, Blitzlichter und schwebende Zahlen. Nichts davon wirkt auf die Spielregeln zurück.
  */
 public final class Effects {
+    /**
+     * Startwert des gemeinsamen Zufallsstroms der Darstellung; bestimmt jedes Bild, Wert nie
+     * ändern.
+     */
+    private static final int RANDOM_SEED = 4711;
+
     /** Partikelarten mit eigener Physik und Darstellung. */
     public enum Kind {
         SPARK(.18, .25, 260, true),
@@ -47,7 +53,7 @@ public final class Effects {
     private final EffectList<ExplosionEffect> blasts = new EffectList<>(ExplosionEffect.MAX_COUNT);
     private final EffectList<LightFlash> flashes = new EffectList<>(LightFlash.MAX_COUNT);
     private final EffectList<Decal> decals = new EffectList<>(Decal.MAX_COUNT);
-    private final Random random = new Random(4711);
+    private final Random random = new Random(RANDOM_SEED);
     private final ParticleSystem particles = new ParticleSystem(random, this);
 
     /**
