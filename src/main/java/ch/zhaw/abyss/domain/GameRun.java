@@ -54,7 +54,8 @@ public final class GameRun {
     final List<Fixture> fixtures = new ArrayList<>();
     final Machinery machinery = new Machinery(this);
     final ThreatRules threats = new ThreatRules(this);
-    private final EnemyScaling scaling = new EnemyScaling(this);
+    final EnemyScaling scaling = new EnemyScaling(this);
+    final EnemySpawner spawner = new EnemySpawner(this);
     private final EnemyGrid grid = new EnemyGrid();
     private boolean gridDirty = true;
     private final EnumMap<EnemyKind, Integer> hordeLeft = new EnumMap<>(EnemyKind.class);
@@ -559,34 +560,7 @@ public final class GameRun {
     }
 
     private void spawnWave() {
-        var spawns = room.waves().get(wave);
-        for (int i = 0; i < spawns.size(); i++) {
-            var spawn = spawns.get(i);
-            double x = spawn.x(), y = spawn.y();
-            double strength = spawn.kind().boss() ? scaling.bossHealth() : scaling.coreHealth();
-            if (wave > 0 && !spawn.kind().boss() && !spawn.kind().stationary()) {
-                int side = i % 2 == 0 ? 1 : -1;
-                if (player.x + side * 400 > layout().width() - 150 || player.x + side * 400 < 150)
-                    side = -side;
-                x = clamp(player.x + side * (380 + 95 * (i / 2)), 150, layout().width() - 150);
-                if (!spawn.kind().flying() && spawn.kind() != EnemyKind.EEL) y = FLOOR;
-            }
-            var enemy =
-                    Enemy.create(
-                            nextId++, spawn.kind(), spawn.affix(), x, y, strength, 1.1 + i * .35);
-            threats.fortify(enemy);
-            threats.enlargeColossus(enemy, spawn.kind());
-            enemies.add(enemy);
-            emit(new GameEvent(GameEvent.Type.SPAWN, x, y, spawn.kind().ordinal(), ""));
-            if (spawn.kind().boss())
-                emit(
-                        new GameEvent(
-                                GameEvent.Type.BOSS_INTRO,
-                                x,
-                                y,
-                                spawn.kind().ordinal(),
-                                spawn.kind().title()));
-        }
+        spawner.spawnWave(wave);
         if (wave < room.hordes().size()) queueHordes(room.hordes().get(wave));
     }
 
@@ -681,52 +655,13 @@ public final class GameRun {
                     Math.min(
                             Math.min(hordeLeft.get(kind), cap - alive),
                             2 + (int) Math.min(22 + Math.min(40, e), remaining / 15.0));
-            spawnPack(kind, pack);
+            spawner.spawnPack(kind, pack);
             if (hordeLeft.merge(kind, -pack, Integer::sum) <= 0) hordeLeft.remove(kind);
             remaining -= pack;
             alive += pack;
             hordeTimer += 1 / rate;
         }
         hordeTimer = Math.max(hordeTimer, -.25);
-    }
-
-    /** Ein Pulk Schwarmgegner quillt aus einer Lüftung oder einem Schott. */
-    private void spawnPack(EnemyKind kind, int count) {
-        double width = layout().width();
-        double min = RoomLayout.WALL + 40, max = width - RoomLayout.WALL - 40;
-        double x, y;
-        if (kind.flying()) {
-            x = min + rng.nextDouble() * (max - min);
-            y = FLOOR - 190 - rng.nextDouble() * 230;
-        } else if (rng.nextInt(3) > 0) {
-            x = rng.nextBoolean() ? min : max;
-            y = FLOOR;
-        } else {
-            x = min + rng.nextDouble() * (max - min);
-            y = FLOOR;
-        }
-        if (Math.abs(x - player.x) < 320) {
-            double away = x < player.x ? -1 : 1;
-            x = player.x + away * 320;
-            if (x < min || x > max) x = player.x - away * 320;
-        }
-        x = clamp(x, min, max);
-        emit(new GameEvent(GameEvent.Type.SPAWN, x, y, kind.ordinal(), "vent"));
-        for (int i = 0; i < count; i++) {
-            double ex = clamp(x + (rng.nextDouble() - .5) * 90, min, max);
-            double ey = kind.flying() ? y + (rng.nextDouble() - .5) * 70 : y;
-            var enemy =
-                    Enemy.create(
-                            nextId++,
-                            kind,
-                            Affix.NONE,
-                            ex,
-                            ey,
-                            scaling.swarmHealth(),
-                            .2 + rng.nextDouble() * .6);
-            threats.fortify(enemy);
-            enemies.add(enemy);
-        }
     }
 
     /**
@@ -853,21 +788,7 @@ public final class GameRun {
      * @return neuer Gegner
      */
     Enemy summon(EnemyKind kind, double x, double y, Enemy parent) {
-        var enemy =
-                Enemy.create(
-                        nextId++,
-                        kind,
-                        Affix.NONE,
-                        clamp(x, 120, layout().width() - 120),
-                        y,
-                        (kind.swarm() ? scaling.swarmHealth() : enemyHealth()) * .8,
-                        .9);
-        threats.fortify(enemy);
-        enemy.parentId = parent.id;
-        enemies.add(enemy);
-        parent.children.add(enemy.id);
-        emit(new GameEvent(GameEvent.Type.SPAWN, enemy.x, y, kind.ordinal(), ""));
-        return enemy;
+        return spawner.summon(kind, x, y, parent);
     }
 
     private void clearRoom() {
