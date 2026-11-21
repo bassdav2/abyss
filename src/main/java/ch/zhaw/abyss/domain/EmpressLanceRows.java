@@ -3,7 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Lichtlanzen der Prismenkaiserin: zehn Reihen waagrechter Lanzen von einer Seite, drei benachbarte
  * Reihen bleiben frei. Jede weitere Welle kommt von der anderen Seite mit verschobener Lücke. In
- * der ersten Phase liegt die Lücke immer am Boden.
+ * der ersten Phase liegt die Lücke abwechselnd am Boden und eine Reihe darüber; ab der mittleren
+ * Phase kommt eine Welle dazu, und die Lücke wandert zufällig.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EmpressBrain}.
  *
@@ -79,9 +80,11 @@ final class EmpressLanceRows implements BossAttack {
     private static final double RECOVER_SECONDS = 1.6;
 
     /**
-     * Lichtlanzen: zehn Reihen von einer Seite, drei benachbarte Reihen bleiben frei. Die zweite
-     * Welle kommt von der anderen Seite mit verschobener Lücke. In der ersten Phase liegt die Lücke
-     * immer am Boden.
+     * Setzt schon bei der Wahl alle Wellen als Lanzen mit eigener Warnlinie; das Muster zeigt
+     * deshalb keine weitere Vorwarnung. Die erste Welle kommt von der Seite, die der Figur
+     * gegenüberliegt, jede weitere von der anderen Seite und später. Zufallszüge fallen nur ab der
+     * mittleren Phase: einer für die Lage der ersten Lücke und nach jeder Welle, auch nach der
+     * letzten, einer für die Verschiebung der Lücke.
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
@@ -108,6 +111,7 @@ final class EmpressLanceRows implements BossAttack {
                                 row / ROW_COUNT_D));
             }
             fromLeft = !fromLeft;
+            // Bitgenau (V1): Der Zug für die Verschiebung fällt auch nach der letzten Welle.
             gap =
                     enemy.phase == BossBrain.OPENING_PHASE
                             ? (gap == FLOOR_GAP_ROW ? RAISED_GAP_ROW : FLOOR_GAP_ROW)
@@ -116,22 +120,26 @@ final class EmpressLanceRows implements BossAttack {
         }
     }
 
+    /** Ausholzeit in Sekunden. */
     @Override
     public double windupSeconds(Enemy enemy) {
         return WINDUP_SECONDS;
     }
 
+    /** Angriffsdauer in Sekunden; die Lanzen fliegen unabhängig davon nach ihrer Vorwarnzeit. */
     @Override
     public double strikeSeconds(Enemy enemy) {
         return STRIKE_SECONDS;
     }
 
+    /** Schwebt im Ruheverhalten der Kaiserin. */
     @Override
     public void strike(
             BossBrain brain, Enemy enemy, GameRun run, double seconds, double clockBefore) {
         brain.idle(enemy, run, seconds);
     }
 
+    /** Erholungszeit in Sekunden. */
     @Override
     public double recoverSeconds(Enemy enemy) {
         return RECOVER_SECONDS;
