@@ -57,7 +57,7 @@ final class ActorPainter {
     }
 
     /**
-     * Leitet weiter an {@link EnemyPainter#draw}.
+     * Zeichnet einen Gegner mit der Animationszeit dieses Bildes. Siehe {@link EnemyPainter#draw}.
      *
      * @param e Gegner
      * @param camX linke Bildkante in Pixeln
@@ -68,7 +68,8 @@ final class ActorPainter {
     }
 
     /**
-     * Leitet weiter an {@link DiverAnimator#sprite}.
+     * Liefert das Einzelbild der Spielfigur zu Zeit und Aussehen dieses Bildes. Siehe {@link
+     * DiverAnimator#sprite}.
      *
      * @param run laufender Tauchgang
      * @return aktuelles Einzelbild der Spielfigur
@@ -78,7 +79,8 @@ final class ActorPainter {
     }
 
     /**
-     * Leitet weiter an {@link PlayerPainter#draw}.
+     * Zeichnet die Spielfigur mit Zeit und Aussehen dieses Bildes. Siehe {@link
+     * PlayerPainter#draw}.
      *
      * @param run laufender Tauchgang
      * @param camX linke Bildkante in Pixeln
@@ -89,7 +91,8 @@ final class ActorPainter {
     }
 
     /**
-     * Leitet weiter an {@link PlayerPainter#drawOrbitals}.
+     * Zeichnet die Klingen des Kreiselmessers auf ihrer Bahn um die Figur. Siehe {@link
+     * PlayerPainter#drawOrbitals}.
      *
      * @param run laufender Tauchgang mit den Lagen der Klingen
      * @param view Kamera und Uhr dieses Bildes
@@ -99,7 +102,7 @@ final class ActorPainter {
     }
 
     /**
-     * Leitet weiter an {@link SwingSmearPainter#draw}.
+     * Zeichnet die Hiebspur der Nahkampfwaffe der Spielfigur. Siehe {@link SwingSmearPainter#draw}.
      *
      * @param p Spielfigur
      * @param camX linke Bildkante in Pixeln

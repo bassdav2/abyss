@@ -253,7 +253,7 @@ public final class RoomArt {
     /**
      * Liefert die Lampenfarbe der Farbstimmung.
      *
-     * <p>Ohne Aufrufer in src/main; gelesen vom Netz (qa ArtGolden).
+     * <p>Ohne Aufrufer in {@code src/main}; Einstieg für die Tests ({@code ArtGolden}).
      *
      * @return Lampenfarbe der Sektion (ARGB)
      */
@@ -262,7 +262,7 @@ public final class RoomArt {
     }
 
     /**
-     * Malt einen Raum. Leitet weiter an {@link RoomArtBuilder}, der für dieses Bild einen eigenen
+     * Malt einen Raum mit einem neuen {@link RoomArtBuilder}, der für dieses Bild einen eigenen
      * Malstrom aus Seed, Tiefe und Zweig erzeugt.
      *
      * @param plan Raumplan

@@ -132,7 +132,7 @@ public final class Painter {
     }
 
     /**
-     * Rechteck mit Lichtkante oben/links und Schattenkante unten/rechts. Leitet weiter an {@link
+     * Rechteck mit Lichtkante oben/links und Schattenkante unten/rechts. Siehe {@link
      * ShapeRasterizer#box}.
      *
      * @param x linke Kante
@@ -146,7 +146,7 @@ public final class Painter {
     }
 
     /**
-     * Gefüllte Ellipse. Leitet weiter an {@link ShapeRasterizer#ellipse}.
+     * Gefüllte Ellipse. Siehe {@link ShapeRasterizer#ellipse}.
      *
      * @param cx Mitte
      * @param cy Mitte
@@ -159,8 +159,8 @@ public final class Painter {
     }
 
     /**
-     * Ellipse mit Kugelschattierung: Glanz oben links, Schatten unten rechts. Leitet weiter an
-     * {@link ShapeRasterizer#sphere}.
+     * Ellipse mit Kugelschattierung: Glanz oben links, Schatten unten rechts. Siehe {@link
+     * ShapeRasterizer#sphere}.
      *
      * @param cx Mitte
      * @param cy Mitte
@@ -173,7 +173,7 @@ public final class Painter {
     }
 
     /**
-     * Linie mit Pinselbreite (Kapsel). Leitet weiter an {@link ShapeRasterizer#thick}.
+     * Linie mit Pinselbreite (Kapsel). Siehe {@link ShapeRasterizer#thick}.
      *
      * @param x0 Start
      * @param y0 Start
@@ -187,7 +187,7 @@ public final class Painter {
     }
 
     /**
-     * Einpixelige Linie. Leitet weiter an {@link ShapeRasterizer#line}.
+     * Einpixelige Linie. Siehe {@link ShapeRasterizer#line}.
      *
      * @param x0 Start
      * @param y0 Start
@@ -200,7 +200,7 @@ public final class Painter {
     }
 
     /**
-     * Gefülltes Polygon. Leitet weiter an {@link ShapeRasterizer#poly}.
+     * Gefülltes Polygon. Siehe {@link ShapeRasterizer#poly}.
      *
      * @param xs x-Koordinaten
      * @param ys y-Koordinaten
@@ -211,8 +211,8 @@ public final class Painter {
     }
 
     /**
-     * Stempelt eine kleine Bitmap gedreht um einen Drehpunkt (inverse Abbildung, lückenlos). Leitet
-     * weiter an {@link Stamp#paint}.
+     * Stempelt eine kleine Bitmap gedreht um einen Drehpunkt (inverse Abbildung, lückenlos). Siehe
+     * {@link Stamp#paint}.
      *
      * @param rows Zeilen; Zeichen werden über {@code colors} aufgelöst, {@code .} ist leer
      * @param colors Zuordnung Zeichen zu Farbe als Paare {@code "a", 0xFF...}
@@ -236,7 +236,8 @@ public final class Painter {
     }
 
     /**
-     * Zeichnet eine Bitmap ungedreht. Leitet weiter an {@link Stamp#paintUpright}.
+     * Zeichnet eine Bitmap ungedreht. Siehe {@link Stamp#paintUpright}; Einstieg für die Tests
+     * ({@code PixelGoldenPainter}).
      *
      * @param rows Zeilen
      * @param colors Zuordnung Zeichen zu Farbe; Grossbuchstaben leuchten
@@ -248,8 +249,7 @@ public final class Painter {
     }
 
     /**
-     * Legt eine einpixelige Kontur um alle deckenden Pixel. Leitet weiter an {@link
-     * CanvasPasses#outline}.
+     * Legt eine einpixelige Kontur um alle deckenden Pixel. Siehe {@link CanvasPasses#outline}.
      *
      * @param c Konturfarbe
      */
@@ -259,8 +259,8 @@ public final class Painter {
 
     /**
      * Setzt eine innere Kante in der Farbe {@code c} auf Pixel, die an Transparenz grenzen und eine
-     * der angegebenen Richtungen haben. Nützlich für Randlicht. Leitet weiter an {@link
-     * CanvasPasses#rim}.
+     * der angegebenen Richtungen haben. Nützlich für Randlicht. Siehe {@link CanvasPasses#rim};
+     * Einstieg für die Tests ({@code PixelGoldenPainter}).
      *
      * @param c Farbe
      * @param dx Richtung x (-1 links, 1 rechts)
@@ -271,7 +271,8 @@ public final class Painter {
     }
 
     /**
-     * Ersetzt eine Farbe. Leitet weiter an {@link CanvasPasses#replace}.
+     * Ersetzt eine Farbe. Siehe {@link CanvasPasses#replace}; Einstieg für die Tests ({@code
+     * PixelGoldenPainter}).
      *
      * @param from alte Farbe
      * @param to neue Farbe
@@ -281,7 +282,7 @@ public final class Painter {
     }
 
     /**
-     * Erzeugt das Sprite samt Leuchtebene. Leitet weiter an {@link CanvasPasses#sprite}.
+     * Erzeugt das Sprite samt Leuchtebene. Siehe {@link CanvasPasses#sprite}.
      *
      * @param anchorX Ankerpunkt
      * @param anchorY Ankerpunkt
@@ -291,7 +292,10 @@ public final class Painter {
         return new CanvasPasses(this).sprite(anchorX, anchorY);
     }
 
-    /** Löscht beide Ebenen. Leitet weiter an {@link CanvasPasses#clear}. */
+    /**
+     * Löscht beide Ebenen. Siehe {@link CanvasPasses#clear}; Einstieg für die Tests ({@code
+     * PixelGoldenPainter}).
+     */
     public void clear() {
         new CanvasPasses(this).clear();
     }

@@ -21,21 +21,20 @@ public final class Pal {
     public static final int INK = 0xFF05070D;
 
     /**
-     * Nachtblau, dunkelster Ton der Tiefsee; in {@code src/main} ohne Aufrufer, bleibt wegen des
-     * Netzes.
+     * Nachtblau, dunkelster Ton der Tiefsee; ohne Leser in {@code src/main}, bleibt für die Tests.
      */
     public static final int NIGHT = 0xFF0A1020;
 
-    /** Tiefseeblau, zweite Stufe; in {@code src/main} ohne Aufrufer, bleibt wegen des Netzes. */
+    /** Tiefseeblau, zweite Stufe; ohne Leser in {@code src/main}, bleibt für die Tests. */
     public static final int DEEP = 0xFF0F1A2E;
 
-    /** Abgrundblau, dritte Stufe; in {@code src/main} ohne Aufrufer, bleibt wegen des Netzes. */
+    /** Abgrundblau, dritte Stufe; ohne Leser in {@code src/main}, bleibt für die Tests. */
     public static final int ABYSS = 0xFF16263D;
 
-    /** Dämmerblau, vierte Stufe; in {@code src/main} ohne Aufrufer, bleibt wegen des Netzes. */
+    /** Dämmerblau, vierte Stufe; ohne Leser in {@code src/main}, bleibt für die Tests. */
     public static final int DUSK = 0xFF1F3550;
 
-    /** Meerblau, fünfte Stufe; in {@code src/main} ohne Aufrufer, bleibt wegen des Netzes. */
+    /** Meerblau, fünfte Stufe; ohne Leser in {@code src/main}, bleibt für die Tests. */
     public static final int SEA = 0xFF2B4766;
 
     /** Gezeitenblau, hellster Ton der Tiefsee. */
@@ -201,8 +200,8 @@ public final class Pal {
     public static final int MYTHIC = 0xFFFF8AE6;
 
     /**
-     * Schillernde Regenbogenfarbe für Prismageschosse und die Prismenkaiserin. Leitet weiter an
-     * {@link ColorMath#prism}.
+     * Schillernde Regenbogenfarbe für Prismageschosse und die Prismenkaiserin. Siehe {@link
+     * ColorMath#prism}.
      *
      * @param hue Farbton, wird auf 0 bis 1 gefaltet
      * @param saturation Sättigung 0 bis 1
@@ -223,7 +222,7 @@ public final class Pal {
     }
 
     /**
-     * Hellt eine Farbe auf oder dunkelt sie ab. Leitet weiter an {@link ColorMath#shade}.
+     * Hellt eine Farbe auf oder dunkelt sie ab. Siehe {@link ColorMath#shade}.
      *
      * @param argb Farbe
      * @param factor Faktor; über 1 heller, unter 1 dunkler
@@ -234,7 +233,7 @@ public final class Pal {
     }
 
     /**
-     * Verschiebt eine Farbe zur Zielfarbe. Leitet weiter an {@link ColorMath#mix}.
+     * Verschiebt eine Farbe zur Zielfarbe. Siehe {@link ColorMath#mix}.
      *
      * @param a Ausgangsfarbe
      * @param b Zielfarbe
@@ -246,8 +245,7 @@ public final class Pal {
     }
 
     /**
-     * Farbrampe aus einer Grundfarbe: dunkel, mittel, hell, Glanz. Leitet weiter an {@link
-     * ColorMath#ramp}.
+     * Farbrampe aus einer Grundfarbe: dunkel, mittel, hell, Glanz. Siehe {@link ColorMath#ramp}.
      *
      * @param base Grundfarbe
      * @return vier Stufen

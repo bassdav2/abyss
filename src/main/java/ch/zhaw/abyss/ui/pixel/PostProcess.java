@@ -58,7 +58,7 @@ public final class PostProcess {
      * Addiert einen weichen Schein um helle Leuchtpixel: verkleinern, zweimal waagrecht und
      * senkrecht weichzeichnen, bilinear vergrössern und gesättigt addieren.
      *
-     * <p>Leitet weiter an {@code Bloom.apply}.
+     * <p>Siehe {@code Bloom.apply}.
      *
      * @param frame Ziel in der Grösse dieses Exemplars
      * @param emissive Leuchtebene in derselben Grösse
@@ -73,7 +73,7 @@ public final class PostProcess {
      * {@code highlight} verschoben, dazu leicht erhöhter Kontrast. Die Farbtabellen werden nur neu
      * gebaut, wenn sich der Schlüssel aus Farben und Stärke ändert.
      *
-     * <p>Leitet weiter an {@code ColorGrade.apply}.
+     * <p>Siehe {@code ColorGrade.apply}.
      *
      * @param frame Ziel in der Grösse dieses Exemplars
      * @param shadow Farbe der Schatten als RGB
@@ -88,7 +88,7 @@ public final class PostProcess {
     /**
      * Dunkelt die Bildränder ab oder färbt sie ein, etwa Rot bei niedrigem Leben.
      *
-     * <p>Leitet weiter an {@code Vignette.apply}.
+     * <p>Siehe {@code Vignette.apply}.
      *
      * @param frame Ziel in der Grösse dieses Exemplars
      * @param strength Faktor auf die Vignettenmaske, üblich 0 bis 1
@@ -138,8 +138,8 @@ public final class PostProcess {
     /**
      * Verschiebt die Bildzeilen sinusförmig waagrecht, etwa bei Druckwellen oder Wassereinbruch.
      *
-     * <p>Im Spiel ohne Aufrufer; bleibt wegen der öffentlichen Signatur und weil das
-     * Golden-Master-Netz sie prüft.
+     * <p>Ohne Aufrufer in {@code src/main}; bleibt wegen der öffentlichen Signatur und als Einstieg
+     * für die Tests ({@code RenderPartsGolden}, {@code WorldFrameStills}).
      *
      * @param frame Ziel in der Grösse dieses Exemplars
      * @param time Zeit in Sekunden
