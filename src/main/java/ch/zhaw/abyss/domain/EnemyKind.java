@@ -8,7 +8,7 @@ import java.util.Set;
  * lauernd.
  *
  * <p>Nicht zuständig für das Verhalten einer Art ({@link EnemyBehaviors}) und für die Anpassung der
- * Werte an Tiefe, Schwierigkeit und Bedrohung ({@link GameRun}).
+ * Werte an Tiefe, Schwierigkeit und Bedrohung ({@link EnemyScaling}, {@link ThreatRules}).
  *
  * <p>Datentabelle: je Art eine Zeile mit den Spalten Anzeigename, Grundleben, Breite und Höhe der
  * Trefferzone in Welteinheiten, Grundtempo in Welteinheiten je Sekunde, Bedrohungspunkte, früheste

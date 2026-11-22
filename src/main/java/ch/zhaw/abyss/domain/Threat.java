@@ -7,7 +7,7 @@ package ch.zhaw.abyss.domain;
  * seltenere Beute und einen Kern.
  *
  * <p>Nicht zuständig für die Regeln der Vorbereitung ({@link BuildReadiness}) und für die Wirkung
- * der Bedrohung im Raum ({@link GameRun}, {@link RoomGenerator}, {@link Combat}).
+ * der Bedrohung im Raum ({@link ThreatRules}, {@link RoomGenerator}, {@link Combat}).
  *
  * <p>Datentabelle: je Bedrohung Anzeigename, Wirkung und Gegenmittel als Spieltext. Namen,
  * Reihenfolge und Anzahl der Konstanten sind Spielregel: Die Raumerzeugung wählt über die Position,
