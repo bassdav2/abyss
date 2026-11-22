@@ -10,8 +10,10 @@ import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
  * chromatische Aberration, Bildblitz und Wellenverzerrung. Reine Pixelarithmetik ohne JavaFX.
  *
  * <p>Nicht zuständig für Reihenfolge und Parameter der Schritte; die wählt der Aufrufer je Bild.
- * Ein Exemplar gehört zu einer Bildgrösse und hält Arbeitspuffer, die vorberechnete Vignettenmaske
- * und den Zwischenspeicher der Farbstimmung.
+ * Ein Exemplar gehört zu einer Bildgrösse. Bloom, Farbstimmung und Vignette halten ihre Puffer,
+ * Farbtabellen und Maske selbst; Aberration, Bildblitz und Welle rechnet die Klasse direkt.
+ *
+ * <p>Muster: Fassade, Mitspieler {@code Bloom}, {@code ColorGrade}, {@code Vignette}.
  */
 public final class PostProcess {
     /** Maske des Grünkanals in einer gepackten Farbe. */
