@@ -36,7 +36,7 @@ final class OfferGenerator {
     /** Aufschlag des Schwarzmarkts je Sektion als Anteil des Grundpreises. */
     private static final double MARKUP_PER_SECTOR_SHARE = .1;
 
-    /** Aufschlag des Schwarzmarkts je Druckstufe als Anteil des Grundpreises. */
+    /** Aufschlag des Schwarzmarkts je Schwierigkeitsstufe als Anteil des Grundpreises. */
     private static final double MARKUP_PER_PRESSURE_SHARE = .1;
 
     /** Zahl der Upgrades im Sortiment des Schwarzmarkts. */
@@ -153,8 +153,8 @@ final class OfferGenerator {
     }
 
     /**
-     * Würfelt das Sortiment des Schwarzmarkts; Upgrades werden mit Sektion und Druckstufe teurer,
-     * Medkit und Heilung haben feste Preise.
+     * Würfelt das Sortiment des Schwarzmarkts; Upgrades werden mit Sektion und Schwierigkeit
+     * teurer, Medkit und Heilung haben feste Preise.
      *
      * @param room Schwarzmarkt
      * @return unveränderliche Liste der Angebote mit Schrottpreisen
