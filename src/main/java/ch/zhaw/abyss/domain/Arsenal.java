@@ -108,7 +108,7 @@ final class Arsenal {
      * Leitet weiter an {@link OrbitalBlades#orbitalCount(Player)}. Benutzt von Tests.
      *
      * @param p Figur
-     * @return Kreiselmesser aus Modulen und Laufbahn
+     * @return Kreiselmesser aus Upgrades und Talenten
      */
     static int orbitalCount(Player p) {
         return OrbitalBlades.orbitalCount(p);
