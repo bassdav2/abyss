@@ -212,32 +212,6 @@ public class Enemy extends Actor {
     }
 
     /**
-     * Erzeugt einen Gegner oder Boss der Art.
-     *
-     * <p>Übergang: leitet weiter an {@link EnemyFactory#create}; bleibt, solange der
-     * Gegnernachschub ({@link EnemySpawner}) und Tests diese Methode rufen.
-     *
-     * @param id eindeutige Kennung im Raum
-     * @param kind Gegnerart
-     * @param affix Elite-Eigenschaft
-     * @param x Lage der Mitte in Welteinheiten
-     * @param y Fusshöhe in Welteinheiten
-     * @param strength Faktor auf das Grundleben der Art (1 = unverändert)
-     * @param delay Verzögerung in Sekunden bis zum ersten Angriff
-     * @return neuer Gegner
-     */
-    static Enemy create(
-            long id,
-            EnemyKind kind,
-            Affix affix,
-            double x,
-            double y,
-            double strength,
-            double delay) {
-        return EnemyFactory.create(id, kind, affix, x, y, strength, delay);
-    }
-
-    /**
      * @return {@code true}, wenn die Art des Gegners keine Schwerkraft hat
      */
     @Override
