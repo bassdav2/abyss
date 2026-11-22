@@ -256,7 +256,7 @@ final class BroodBrain extends BossBrain {
                                                         + volley * ACID_FLIGHT_SECONDS_PER_VOLLEY)
                                         + i * ACID_SPREAD_SPEED,
                                 -ACID_RISE_SPEED - volley * ACID_RISE_SPEED_PER_VOLLEY,
-                                ACID_DAMAGE * run.enemyDamage(),
+                                ACID_DAMAGE * run.scaling.enemyDamage(),
                                 ACID_RADIUS,
                                 ACID_LIFETIME_SECONDS);
                 acid.gravity = ACID_GRAVITY;

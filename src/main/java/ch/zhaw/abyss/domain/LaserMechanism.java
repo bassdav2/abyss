@@ -47,7 +47,8 @@ final class LaserMechanism implements FixtureMechanism {
         var zone = m.strikeZone();
         if (!m.struck
                 && zone.intersects(run.player.bounds())
-                && run.combat.hurtPlayer(PLAYER_DAMAGE * run.enemyDamage(), m.x(), null, false)) {
+                && run.combat.hurtPlayer(
+                        PLAYER_DAMAGE * run.scaling.enemyDamage(), m.x(), null, false)) {
             m.struck = true;
             run.emit(
                     new GameEvent(

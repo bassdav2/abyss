@@ -263,7 +263,7 @@ final class CaptainBrain extends BossBrain {
                 y,
                 angle,
                 speed,
-                damage * run.enemyDamage(),
+                damage * run.scaling.enemyDamage(),
                 warning,
                 Lance.Style.STEEL,
                 STEEL_LANCE_HUE);

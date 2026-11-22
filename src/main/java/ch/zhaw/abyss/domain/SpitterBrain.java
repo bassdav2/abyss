@@ -117,7 +117,7 @@ final class SpitterBrain extends Brain {
                         muzzleY,
                         velocityX,
                         velocityY,
-                        GLOB_DAMAGE * run.enemyDamage(),
+                        GLOB_DAMAGE * run.scaling.enemyDamage(),
                         GLOB_RADIUS,
                         GLOB_LIFE_SECONDS);
         glob.gravity = GLOB_GRAVITY;

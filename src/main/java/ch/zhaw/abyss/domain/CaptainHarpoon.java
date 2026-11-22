@@ -89,7 +89,7 @@ final class CaptainHarpoon implements BossAttack {
                             * HARPOON_SPEED,
                     Math.sin(angle + (i - (shots - 1) / 2.0) * HARPOON_SPACING_RADIANS)
                             * HARPOON_SPEED,
-                    HARPOON_DAMAGE * run.enemyDamage(),
+                    HARPOON_DAMAGE * run.scaling.enemyDamage(),
                     HARPOON_RADIUS,
                     HARPOON_LIFETIME_SECONDS);
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, enemy.x, y));

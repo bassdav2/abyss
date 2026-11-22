@@ -103,7 +103,7 @@ final class CaptainRings implements BossAttack {
                         y,
                         Math.cos(angle) * speed,
                         Math.sin(angle) * speed,
-                        BOLT_DAMAGE * run.enemyDamage(),
+                        BOLT_DAMAGE * run.scaling.enemyDamage(),
                         BOLT_RADIUS,
                         BOLT_LIFETIME_SECONDS);
             }

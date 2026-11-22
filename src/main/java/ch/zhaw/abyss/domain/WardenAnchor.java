@@ -78,7 +78,7 @@ final class WardenAnchor implements BossAttack {
                         y,
                         Math.cos(angle) * ANCHOR_SPEED,
                         Math.sin(angle) * ANCHOR_SPEED,
-                        ANCHOR_DAMAGE * run.enemyDamage(),
+                        ANCHOR_DAMAGE * run.scaling.enemyDamage(),
                         ANCHOR_RADIUS,
                         ANCHOR_LIFETIME_SECONDS);
         anchor.hook = true;

@@ -262,7 +262,7 @@ final class EnemySpawner {
                         WorldGeometry.clamp(
                                 x, SUMMON_WALL_MARGIN, run.layout().width() - SUMMON_WALL_MARGIN),
                         y,
-                        (kind.swarm() ? run.scaling.swarmHealth() : run.enemyHealth())
+                        (kind.swarm() ? run.scaling.swarmHealth() : run.scaling.enemyHealth())
                                 * SUMMON_HEALTH_FACTOR,
                         SUMMON_ATTACK_DELAY_SECONDS);
         run.threats.fortify(enemy);

@@ -136,7 +136,7 @@ final class PrismBrain extends Brain {
                             enemy.centerY(),
                             Math.cos(angle) * BOLT_SPEED,
                             Math.sin(angle) * BOLT_SPEED,
-                            BOLT_DAMAGE * run.enemyDamage(),
+                            BOLT_DAMAGE * run.scaling.enemyDamage(),
                             BOLT_RADIUS,
                             BOLT_LIFE_SECONDS);
             bolt.hue = (k / (double) RING_BOLT_COUNT + run.elapsed() * HUE_DRIFT_PER_SECOND) % 1;

@@ -112,7 +112,7 @@ final class BroodSpores implements BossAttack {
                             lureY,
                             Math.cos(angle) * SPORE_SPEED,
                             Math.sin(angle) * SPORE_SPEED,
-                            SPORE_DAMAGE * run.enemyDamage(),
+                            SPORE_DAMAGE * run.scaling.enemyDamage(),
                             SPORE_RADIUS,
                             SPORE_LIFETIME_SECONDS);
             spore.hue = SPORE_HUE + SPORE_HUE_SWING * Math.sin(angle);

@@ -74,9 +74,9 @@ final class ReactorMeltdown implements BossAttack {
         run.emit(
                 new GameEvent(
                         GameEvent.Type.PULSE, enemy.x, enemy.centerY(), -run.layout().width(), ""));
-        run.combat.hurtPlayer(BLAST_DAMAGE * run.enemyDamage(), enemy.x, enemy, false);
+        run.combat.hurtPlayer(BLAST_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, false);
         run.projectileSpawner.shockwaves(
-                enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
+                enemy.x, SHOCKWAVE_DAMAGE * run.scaling.enemyDamage(), SHOCKWAVE_SPEED);
     }
 
     /** Erholungszeit in Sekunden. */

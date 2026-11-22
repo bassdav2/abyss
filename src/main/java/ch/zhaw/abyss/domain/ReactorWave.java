@@ -52,7 +52,7 @@ final class ReactorWave implements BossAttack {
     @Override
     public void begin(Enemy enemy, GameRun run) {
         run.projectileSpawner.shockwaves(
-                enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
+                enemy.x, SHOCKWAVE_DAMAGE * run.scaling.enemyDamage(), SHOCKWAVE_SPEED);
     }
 
     /** Erholungszeit in Sekunden. */

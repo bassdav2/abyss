@@ -115,7 +115,7 @@ final class WardenRivets implements BossAttack {
                     enemy.centerY() - MUZZLE_HEIGHT_ABOVE_CENTER,
                     Math.cos(angle) * RIVET_SPEED,
                     Math.sin(angle) * RIVET_SPEED,
-                    RIVET_DAMAGE * run.enemyDamage(),
+                    RIVET_DAMAGE * run.scaling.enemyDamage(),
                     RIVET_RADIUS,
                     RIVET_LIFETIME_SECONDS);
         }
@@ -141,7 +141,7 @@ final class WardenRivets implements BossAttack {
                         GameRun.FLOOR - UPPER_WAVE_HEIGHT_ABOVE_FLOOR,
                         side * UPPER_WAVE_SPEED,
                         0,
-                        UPPER_WAVE_DAMAGE * run.enemyDamage(),
+                        UPPER_WAVE_DAMAGE * run.scaling.enemyDamage(),
                         UPPER_WAVE_RADIUS,
                         UPPER_WAVE_LIFETIME_SECONDS);
         }

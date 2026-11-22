@@ -51,7 +51,7 @@ final class ReactorPulse implements BossAttack {
         run.emit(new GameEvent(GameEvent.Type.PULSE, enemy.x, enemy.centerY(), -PULSE_RADIUS, ""));
         if (Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                 < PULSE_RADIUS)
-            run.combat.hurtPlayer(PULSE_DAMAGE * run.enemyDamage(), enemy.x, enemy, false);
+            run.combat.hurtPlayer(PULSE_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, false);
     }
 
     /** Erholungszeit in Sekunden. */

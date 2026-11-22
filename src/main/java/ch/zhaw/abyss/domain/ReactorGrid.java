@@ -76,7 +76,7 @@ final class ReactorGrid implements BossAttack {
                                 LANCE_START_Y,
                                 Math.PI / 2,
                                 LANCE_SPEED,
-                                LANCE_DAMAGE * run.enemyDamage(),
+                                LANCE_DAMAGE * run.scaling.enemyDamage(),
                                 FIRST_ROW_WARNING_SECONDS + round * ROW_DELAY_SECONDS,
                                 Lance.Style.CORE,
                                 LANCE_HUE));

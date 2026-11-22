@@ -45,7 +45,7 @@ final class Strikes {
         var zone = new Bounds(left, enemy.y - height, reach + MELEE_REAR_OVERLAP, height);
         if (!zone.intersects(run.player.bounds())) return false;
         enemy.strikeHit = true;
-        run.combat.hurtPlayer(damage * run.enemyDamage(), enemy.x, enemy, true);
+        run.combat.hurtPlayer(damage * run.scaling.enemyDamage(), enemy.x, enemy, true);
         return true;
     }
 
@@ -62,7 +62,7 @@ final class Strikes {
     static boolean contact(Enemy enemy, GameRun run, double damage) {
         if (enemy.strikeHit || !enemy.bounds().intersects(run.player.bounds())) return false;
         enemy.strikeHit = true;
-        run.combat.hurtPlayer(damage * run.enemyDamage(), enemy.x, enemy, true);
+        run.combat.hurtPlayer(damage * run.scaling.enemyDamage(), enemy.x, enemy, true);
         return true;
     }
 
@@ -95,7 +95,7 @@ final class Strikes {
                 originY,
                 Math.cos(angle) * speed,
                 Math.sin(angle) * speed,
-                damage * run.enemyDamage(),
+                damage * run.scaling.enemyDamage(),
                 BOLT_RADIUS,
                 BOLT_LIFE_SECONDS);
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, originY));

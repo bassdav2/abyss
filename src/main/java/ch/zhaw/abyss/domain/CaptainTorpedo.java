@@ -92,7 +92,7 @@ final class CaptainTorpedo implements BossAttack {
                             y,
                             Math.cos(angle) * LAUNCH_SPEED + enemy.facing * FORWARD_DRIFT_SPEED,
                             Math.sin(angle) * LAUNCH_SPEED,
-                            TORPEDO_DAMAGE * run.enemyDamage(),
+                            TORPEDO_DAMAGE * run.scaling.enemyDamage(),
                             TORPEDO_RADIUS,
                             TORPEDO_LIFETIME_SECONDS);
             torpedo.homing = true;

@@ -101,7 +101,7 @@ final class ReactorBeam implements BossAttack {
                             BEAM_THICKNESS);
             if (beam.intersects(run.player.bounds())
                     && run.combat.hurtPlayer(
-                            BEAM_DAMAGE * run.enemyDamage(), enemy.x, enemy, false))
+                            BEAM_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, false))
                 enemy.strikeHit = true;
         }
     }

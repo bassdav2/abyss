@@ -213,7 +213,7 @@ final class EmpressBrain extends BossBrain {
      * @return Faktor auf den Grundschaden eines Musters
      */
     static double power(Enemy enemy, GameRun run) {
-        return run.enemyDamage() * (enemy.furious ? FURIOUS_DAMAGE_FACTOR : 1);
+        return run.scaling.enemyDamage() * (enemy.furious ? FURIOUS_DAMAGE_FACTOR : 1);
     }
 
     /** Setzt vor jedem Angriff die Uhr zurück; der Ring der Entrückung liest sie danach. */

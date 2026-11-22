@@ -282,10 +282,11 @@ final class WardenBrain extends BossBrain {
     static void slam(Enemy enemy, GameRun run, double damage) {
         run.projectileSpawner.shockwaves(
                 enemy.x,
-                damage * run.enemyDamage(),
+                damage * run.scaling.enemyDamage(),
                 enemy.enraged ? ENRAGED_SHOCKWAVE_SPEED : SHOCKWAVE_SPEED);
         run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, SLAM_REACH, ""));
         if (Math.abs(Steering.dx(enemy, run)) < SLAM_REACH && run.player.grounded)
-            run.combat.hurtPlayer(SLAM_DIRECT_DAMAGE * run.enemyDamage(), enemy.x, enemy, true);
+            run.combat.hurtPlayer(
+                    SLAM_DIRECT_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, true);
     }
 }

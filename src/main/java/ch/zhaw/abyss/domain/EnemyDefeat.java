@@ -144,7 +144,7 @@ final class EnemyDefeat {
                     e.x,
                     e.centerY(),
                     VOLATILE_BLAST_RADIUS,
-                    VOLATILE_BLAST_DAMAGE * run.enemyDamage(),
+                    VOLATILE_BLAST_DAMAGE * run.scaling.enemyDamage(),
                     true,
                     false,
                     null);

@@ -110,9 +110,10 @@ final class WelderBrain extends Brain {
         double left = enemy.facing > 0 ? enemy.x + FLAME_START_OFFSET : enemy.x - FLAME_REACH;
         var flame = new Bounds(left, enemy.y - FLAME_TOP_HEIGHT, FLAME_LENGTH, FLAME_HEIGHT);
         if (flame.intersects(run.player.bounds())) {
-            if (run.combat.hurtPlayer(FLAME_DAMAGE * run.enemyDamage(), enemy.x, enemy, false))
+            if (run.combat.hurtPlayer(
+                    FLAME_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, false))
                 run.player.statuses.ignite(
-                        BURN_SECONDS, BURN_DAMAGE_PER_SECOND * run.enemyDamage());
+                        BURN_SECONDS, BURN_DAMAGE_PER_SECOND * run.scaling.enemyDamage());
         }
     }
 

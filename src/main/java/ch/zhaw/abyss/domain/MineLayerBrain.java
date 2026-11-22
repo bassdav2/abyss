@@ -101,7 +101,7 @@ final class MineLayerBrain extends Brain {
                         enemy.y - enemy.height,
                         (enemy.targetX - enemy.x) / flightSeconds,
                         -MINE_LAUNCH_SPEED,
-                        MINE_DAMAGE * run.enemyDamage(),
+                        MINE_DAMAGE * run.scaling.enemyDamage(),
                         MINE_RADIUS,
                         MINE_LIFE_SECONDS);
         mine.gravity = MINE_GRAVITY;

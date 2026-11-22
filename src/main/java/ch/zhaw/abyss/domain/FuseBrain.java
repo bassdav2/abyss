@@ -66,7 +66,7 @@ final class FuseBrain extends Brain {
                 enemy.x,
                 enemy.centerY(),
                 BLAST_RADIUS,
-                BLAST_DAMAGE * run.enemyDamage(),
+                BLAST_DAMAGE * run.scaling.enemyDamage(),
                 true,
                 false,
                 null);

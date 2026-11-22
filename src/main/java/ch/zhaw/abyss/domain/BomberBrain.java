@@ -77,7 +77,7 @@ final class BomberBrain extends Brain {
                 enemy.x,
                 enemy.centerY(),
                 BLAST_RADIUS,
-                BLAST_DAMAGE * run.enemyDamage(),
+                BLAST_DAMAGE * run.scaling.enemyDamage(),
                 true,
                 false,
                 null);

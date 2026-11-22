@@ -114,7 +114,7 @@ final class ReactorSpiral implements BossAttack {
                             enemy.centerY() + Math.sin(angle) * MUZZLE_DISTANCE,
                             Math.cos(angle) * BOLT_SPEED,
                             Math.sin(angle) * BOLT_SPEED,
-                            BOLT_DAMAGE * run.enemyDamage(),
+                            BOLT_DAMAGE * run.scaling.enemyDamage(),
                             BOLT_RADIUS,
                             BOLT_LIFETIME_SECONDS);
             bolt.hue = (k / (double) arms + enemy.clock * HUE_TURNS_PER_SECOND) % 1;

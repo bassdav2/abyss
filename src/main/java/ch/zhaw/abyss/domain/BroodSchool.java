@@ -88,7 +88,7 @@ final class BroodSchool implements BossAttack {
                                     ROW_HEIGHTS[row] + (k - 1) * FISH_STAGGER,
                                     fromLeft ? RIGHTWARD_RADIANS : Math.PI,
                                     FISH_SPEED,
-                                    FISH_DAMAGE * run.enemyDamage(),
+                                    FISH_DAMAGE * run.scaling.enemyDamage(),
                                     FIRST_PASS_WARNING_SECONDS + round * WARNING_SECONDS_PER_PASS,
                                     Lance.Style.FISH,
                                     FISH_HUE));

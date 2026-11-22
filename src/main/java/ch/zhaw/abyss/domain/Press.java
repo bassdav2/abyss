@@ -50,7 +50,7 @@ final class Press implements FixtureMechanism {
         run.emit(new GameEvent(GameEvent.Type.SLAM, m.x(), GameRun.FLOOR, SLAM_RADIUS, "press"));
         var zone = m.strikeZone();
         if (zone.intersects(run.player.bounds()))
-            run.combat.hurtPlayer(PLAYER_DAMAGE * run.enemyDamage(), m.x(), null, false);
+            run.combat.hurtPlayer(PLAYER_DAMAGE * run.scaling.enemyDamage(), m.x(), null, false);
         for (var e : run.enemies)
             if (e.alive() && !e.flying() && zone.intersects(e.bounds())) {
                 run.combat.hitEnemy(e, ENEMY_DAMAGE, Combat.Source.MACHINE, NO_KNOCKBACK, m.x());

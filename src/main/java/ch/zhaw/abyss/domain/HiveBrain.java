@@ -61,7 +61,7 @@ final class HiveBrain extends Brain {
      */
     @Override
     boolean ready(Enemy enemy, GameRun run) {
-        if (minions(enemy, run) < run.hiveBrood()) return true;
+        if (minions(enemy, run) < run.scaling.hiveBrood()) return true;
         enemy.actionCooldown = FULL_BROOD_RETRY_SECONDS;
         return false;
     }

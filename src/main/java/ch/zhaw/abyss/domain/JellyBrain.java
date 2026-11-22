@@ -83,7 +83,8 @@ final class JellyBrain extends Brain {
         run.emit(new GameEvent(GameEvent.Type.SHOCK, enemy.x, enemy.centerY(), SHOCK_RADIUS, ""));
         if (Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
                         < SHOCK_RADIUS
-                && run.combat.hurtPlayer(SHOCK_DAMAGE * run.enemyDamage(), enemy.x, enemy, false))
+                && run.combat.hurtPlayer(
+                        SHOCK_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, false))
             run.player.statuses.apply(Status.SHOCK, SHOCK_SECONDS);
     }
 

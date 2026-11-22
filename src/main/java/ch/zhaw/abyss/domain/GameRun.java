@@ -610,7 +610,8 @@ public final class GameRun {
         for (var hazard : hazards) {
             hazard.update(seconds);
             if (hazard.active() && hazard.bounds().intersects(player.bounds())) {
-                if (combat.hurtPlayer(hazard.damage() * enemyDamage(), hazard.x(), null, false)
+                if (combat.hurtPlayer(
+                                hazard.damage() * scaling.enemyDamage(), hazard.x(), null, false)
                         && hazard.kind() == Hazard.Kind.FIRE)
                     player.statuses.ignite(FIRE_BURN_SECONDS, FIRE_BURN_DAMAGE_PER_SECOND);
             }
@@ -992,33 +993,6 @@ public final class GameRun {
     /** Zählt einen Abschuss; gerufen von {@link Combat}. */
     void countKill() {
         kills++;
-    }
-
-    /**
-     * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
-     *
-     * @return Höchstzahl lebender Milben je Brutnest
-     */
-    int hiveBrood() {
-        return scaling.hiveBrood();
-    }
-
-    /**
-     * Leitet weiter an {@link EnemyScaling#enemyHealth()}.
-     *
-     * @return Faktor auf das Leben der Gegnerart
-     */
-    double enemyHealth() {
-        return scaling.enemyHealth();
-    }
-
-    /**
-     * Leitet weiter an {@link EnemyScaling#enemyDamage()}.
-     *
-     * @return Faktor auf jeden Grundschaden eines Gegners
-     */
-    double enemyDamage() {
-        return scaling.enemyDamage();
     }
 
     /**
