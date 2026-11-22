@@ -29,7 +29,12 @@ public final class Gui {
      */
     public enum Tone {
         /** Graues Metall für normale Tasten. */
-        STEEL(0xFF151B22, 0xFF26303A, 0xFF3E4A56, Pal.STEEL_6, Pal.BONE),
+        STEEL(
+                GuiColors.STEEL_SHADE,
+                GuiColors.STEEL_BODY,
+                GuiColors.STEEL_LIGHT,
+                Pal.STEEL_6,
+                Pal.BONE),
         /** Messing für die Hauptaktion. */
         AMBER(Pal.RUST_2, Pal.RUST_4, Pal.RUST_5, Pal.RUST_6, Pal.INK),
         /** Türkis des Bordsystems. */
@@ -39,7 +44,12 @@ public final class Gui {
         /** Violett des Schreins und der Synergien. */
         VIOLET(Pal.VIOLET_0, Pal.VIOLET_1, Pal.VIOLET_2, Pal.VIOLET_4, Pal.VIOLET_5),
         /** Zurückhaltende Textaktion ohne Tastenkörper. */
-        QUIET(0x00000000, 0x00000000, 0x00000000, Pal.STEEL_6, Pal.STEEL_6);
+        QUIET(
+                GuiColors.TRANSPARENT,
+                GuiColors.TRANSPARENT,
+                GuiColors.TRANSPARENT,
+                Pal.STEEL_6,
+                Pal.STEEL_6);
 
         /** Schattenkante, Tastenkörper, Lichtkante, Leuchtfarbe und Beschriftung (ARGB). */
         final int dark, base, light, glow, label;
@@ -75,7 +85,7 @@ public final class Gui {
     }
 
     /** Textfarben der Oberfläche (ARGB): Inhalt, Nebentext, Gesperrtes und Platzhalter. */
-    public static final int TEXT = Pal.BONE, MUTED = 0xFF8FA3B0, DIM = 0xFF55646F;
+    public static final int TEXT = Pal.BONE, MUTED = GuiColors.MUTED_TEXT, DIM = GuiColors.DIM_TEXT;
 
     /** Zeilenhöhe der Pixelschrift in Oberflächenpixeln: {@value}. */
     public static final int LINE = PixelFont.LINE;
