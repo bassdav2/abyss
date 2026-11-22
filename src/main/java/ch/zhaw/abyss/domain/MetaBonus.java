@@ -7,9 +7,8 @@ import java.util.Map;
  * Dauerhafte Verstärkungen aus den Talenten: Knoten der Skill-Bäume und Waffenmeisterschaft. Sie
  * gelten für jeden Tauchgang und wirken als Faktoren oder Zuschläge auf die Werte der Figur.
  *
- * <p>Muster: Erbauer (Produkt), Mitspieler {@link MetaBonusBuilder}.
- *
- * <p>Muster: Null-Objekt (neutrales Exemplar {@link #NONE}).
+ * <p>Muster: Erbauer (Produkt) und Null-Objekt (neutrales Exemplar {@link #NONE}), Mitspieler
+ * {@link MetaBonusBuilder}.
  *
  * @param damage Faktor auf Werkzeugschaden (1 = unverändert)
  * @param attackSpeed Faktor auf das Angriffstempo (1 = unverändert)
