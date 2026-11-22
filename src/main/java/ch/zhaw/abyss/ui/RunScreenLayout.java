@@ -3,7 +3,7 @@ package ch.zhaw.abyss.ui;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
@@ -23,10 +23,10 @@ final class RunScreenLayout {
     static final int CX = W / 2;
 
     /** Oberkante der Fusszeile mit Ressourcen und Haupttaste. */
-    static final int FOOT = H - UiMetrics.FOOTER_HEIGHT_UI_PX;
+    static final int FOOT = H - GuiMetrics.FOOTER_HEIGHT_UI_PX;
 
     /** Abstand der Inhalte vom linken und rechten Bildrand in Oberflächenpixeln: {@value}. */
-    static final int MARGIN_UI_PX = UiMetrics.SCREEN_MARGIN_UI_PX;
+    static final int MARGIN_UI_PX = GuiMetrics.SCREEN_MARGIN_UI_PX;
 
     /** Fläche der Fusszeile, fast deckend (ARGB). */
     static final int FOOT_BAR = 0xF0070B10;

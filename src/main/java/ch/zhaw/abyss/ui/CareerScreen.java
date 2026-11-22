@@ -13,7 +13,7 @@ import ch.zhaw.abyss.application.SkillTree;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -204,7 +204,7 @@ final class CareerScreen implements Screen {
                 RANK_FILL_HEIGHT_UI_PX,
                 Pal.VIOLET_4);
         g.right(
-                W - UiMetrics.SCREEN_MARGIN_UI_PX,
+                W - GuiMetrics.SCREEN_MARGIN_UI_PX,
                 FOOT + XP_OFFSET_Y_UI_PX,
                 career.xp() + " EP",
                 Pal.VIOLET_5);

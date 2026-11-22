@@ -18,7 +18,7 @@ import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 
 /**
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
@@ -230,7 +230,7 @@ final class WardrobeScreen implements Screen {
         if (backButton(g)) leaveWardrobe();
         if (g.button(
                 "apply",
-                W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                W - GuiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
                 FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
                 PRIMARY_BUTTON_WIDTH_UI_PX,
                 PRIMARY_BUTTON_HEIGHT_UI_PX,

@@ -4,7 +4,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.gui.GuiColors;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
@@ -24,7 +24,7 @@ final class ScreenChrome {
     static final int CX = W / 2;
 
     /** Oberkante der Fusszeile mit Zurück- und Haupttaste. */
-    static final int FOOT = H - UiMetrics.FOOTER_HEIGHT_UI_PX;
+    static final int FOOT = H - GuiMetrics.FOOTER_HEIGHT_UI_PX;
 
     /** Wie weit der Balken der Fusszeile über ihre Oberkante hinausragt, in Oberflächenpixeln. */
     private static final int FOOTER_OVERHANG_UI_PX = 4;
@@ -106,7 +106,7 @@ final class ScreenChrome {
     static void cores(Gui g, int cores) {
         String label = "♦ " + cores + " KERNE";
         g.big(
-                W - UiMetrics.SCREEN_MARGIN_UI_PX - g.font().width(label, CORES_TEXT_SCALE),
+                W - GuiMetrics.SCREEN_MARGIN_UI_PX - g.font().width(label, CORES_TEXT_SCALE),
                 CORES_Y_UI_PX,
                 label,
                 Pal.TEAL_5,
@@ -122,7 +122,7 @@ final class ScreenChrome {
     static boolean backButton(Gui g) {
         return g.button(
                 "back",
-                UiMetrics.SCREEN_MARGIN_UI_PX,
+                GuiMetrics.SCREEN_MARGIN_UI_PX,
                 FOOT + BACK_BUTTON_OFFSET_Y_UI_PX,
                 BACK_BUTTON_WIDTH_UI_PX,
                 BACK_BUTTON_HEIGHT_UI_PX,

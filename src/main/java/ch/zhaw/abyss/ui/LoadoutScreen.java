@@ -10,7 +10,7 @@ import ch.zhaw.abyss.domain.DiverClass;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.time.LocalDate;
@@ -180,7 +180,7 @@ final class LoadoutScreen implements Screen {
     private void startOptions(Gui g) {
         // Startoptionen
         g.panel(
-                UiMetrics.SCREEN_MARGIN_UI_PX,
+                GuiMetrics.SCREEN_MARGIN_UI_PX,
                 LOWER_ROW_Y_UI_PX,
                 OPTIONS_PANEL_WIDTH_UI_PX,
                 LOWER_ROW_HEIGHT_UI_PX);

@@ -7,7 +7,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 import ch.zhaw.abyss.application.Unlock;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 
 /**
  * Zeichnet den Bildschirm Freischalten mit neun Reitern und der Seite des gewählten Reiters:
@@ -162,7 +162,7 @@ final class ArchiveScreen implements Screen {
         g.header("FREISCHALTEN", "WAS DU FINDEST, BLEIBT.", Tone.TEAL);
         cores(g, profile.cores());
         g.panel(
-                UiMetrics.SCREEN_MARGIN_UI_PX,
+                GuiMetrics.SCREEN_MARGIN_UI_PX,
                 TAB_PANEL_Y_UI_PX,
                 TAB_PANEL_WIDTH_UI_PX,
                 TAB_PANEL_HEIGHT_UI_PX);

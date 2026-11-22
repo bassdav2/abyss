@@ -81,7 +81,7 @@ public final class Gui {
     public static final int LINE = PixelFont.LINE;
 
     /** Höhe der Kopfzeile eines Bildschirms in Oberflächenpixeln: {@value}. */
-    public static final int HEADER = UiMetrics.HEADER_HEIGHT_UI_PX;
+    public static final int HEADER = GuiMetrics.HEADER_HEIGHT_UI_PX;
 
     /** Deckkraft, mit der Sprites und Symbole voll deckend gezeichnet werden: {@value}. */
     private static final int OPAQUE_ALPHA = 1;

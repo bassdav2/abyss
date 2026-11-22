@@ -10,7 +10,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 
 /**
  * Zeichnet den Bildschirm Steuerung mit der Tastenbelegung für Tauchgang und Menüs.
@@ -126,7 +126,7 @@ final class HelpScreen implements Screen {
         foot(g);
         if (g.button(
                 "ok",
-                W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                W - GuiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
                 FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
                 PRIMARY_BUTTON_WIDTH_UI_PX,
                 PRIMARY_BUTTON_HEIGHT_UI_PX,

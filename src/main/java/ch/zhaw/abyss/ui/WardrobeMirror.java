@@ -6,7 +6,7 @@ import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
@@ -119,7 +119,7 @@ final class WardrobeMirror {
         var anims = services.bank().diver(look, weapon, diver);
         // Spiegel
         g.panel(
-                UiMetrics.SCREEN_MARGIN_UI_PX,
+                GuiMetrics.SCREEN_MARGIN_UI_PX,
                 MIRROR_PANEL_Y_UI_PX,
                 MIRROR_PANEL_WIDTH_UI_PX,
                 MIRROR_PANEL_HEIGHT_UI_PX);

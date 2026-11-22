@@ -11,7 +11,7 @@ import ch.zhaw.abyss.ui.art.DiverArt;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
-import ch.zhaw.abyss.ui.gui.UiMetrics;
+import ch.zhaw.abyss.ui.gui.GuiMetrics;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
@@ -188,7 +188,7 @@ final class DiverLockers {
         DiverClass shown = draft.current().diver();
         for (int i = 0; i < divers.length; i++) {
             var diver = divers[i];
-            int x = UiMetrics.SCREEN_MARGIN_UI_PX + i * LOCKER_PITCH_UI_PX, y = LOCKER_Y_UI_PX;
+            int x = GuiMetrics.SCREEN_MARGIN_UI_PX + i * LOCKER_PITCH_UI_PX, y = LOCKER_Y_UI_PX;
             boolean owned = profile.owns(diver);
             boolean selected = draft.current().diver() == diver;
             int accent = selected ? Pal.RUST_6 : owned ? Pal.STEEL_5 : Pal.RED_3;
