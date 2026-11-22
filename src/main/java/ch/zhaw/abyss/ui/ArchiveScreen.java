@@ -9,6 +9,11 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.gui.GuiMetrics;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Consumer;
+
 /**
  * Zeichnet den Bildschirm Freischalten mit neun Reitern und der Seite des gewählten Reiters:
  * Freischaltungen je Kategorie, Sammlung, Erfolge oder Synergien.
@@ -16,15 +21,6 @@ import ch.zhaw.abyss.ui.gui.GuiMetrics;
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class ArchiveScreen implements Screen {
-    /** Reiter der Seite Sammlung: {@value}. */
-    private static final int COLLECTION_TAB = 6;
-
-    /** Reiter der Seite Erfolge: {@value}. */
-    private static final int ACHIEVEMENT_TAB = 7;
-
-    /** Reiter der Seite Synergien: {@value}. */
-    private static final int SYNERGY_TAB = 8;
-
     /** Oberkante der Platte mit den Reitern in Oberflächenpixeln: {@value}. */
     private static final int TAB_PANEL_Y_UI_PX = 66;
 
@@ -88,28 +84,13 @@ final class ArchiveScreen implements Screen {
      */
     static final int DETAIL_TEXT_MARGINS_UI_PX = 32;
 
-    /**
-     * Beschriftungen der Reiter in Reiterreihenfolge. Die ersten sechs Reiter zeigen die
-     * Freischaltungen der Kategorie mit gleichem Index in {@link Unlock.Category}.
-     */
-    private static final String[] TABS = {
-        "TAUCHER",
-        "WAFFEN",
-        "FÄHIGKEITEN",
-        "BAUPLÄNE",
-        "AUSRÜSTUNG",
-        "AUSSEHEN",
-        "SAMMLUNG",
-        "ERFOLGE",
-        "SYNERGIEN"
-    };
-
     private final ScreenNavigation navigation;
     private final ScreenServices services;
     private final SynergyPage synergies;
     private final AchievementPage achievements;
     private final CollectionPage collection;
     private final UnlockPage unlocks;
+    private final List<Tab> tabs;
     private int archiveTab;
 
     /**
@@ -125,7 +106,25 @@ final class ArchiveScreen implements Screen {
         this.achievements = new AchievementPage(services);
         this.collection = new CollectionPage(services);
         this.unlocks = new UnlockPage(services);
+        var all = new ArrayList<Tab>();
+        for (var category : Unlock.Category.values())
+            all.add(
+                    new Tab(
+                            category.title().toUpperCase(Locale.ROOT),
+                            g -> unlocks.draw(g, category)));
+        all.add(new Tab("SAMMLUNG", collection::draw));
+        all.add(new Tab("ERFOLGE", achievements::draw));
+        all.add(new Tab("SYNERGIEN", synergies::draw));
+        this.tabs = List.copyOf(all);
     }
+
+    /**
+     * Reiter: Beschriftung und die Seite, die er zeichnet.
+     *
+     * @param label Beschriftung der Reitertaste
+     * @param page zeichnet die Seite des Reiters
+     */
+    private record Tab(String label, Consumer<Gui> page) {}
 
     /**
      * Öffnet Freischalten im Reiter und schlägt die erste Seite auf.
@@ -133,7 +132,7 @@ final class ArchiveScreen implements Screen {
      * @param tab Reiter, wird auf die vorhandenen Reiter begrenzt
      */
     void open(int tab) {
-        archiveTab = Math.max(0, Math.min(TABS.length - 1, tab));
+        archiveTab = Math.max(0, Math.min(tabs.size() - 1, tab));
         unlocks.firstPage();
     }
 
@@ -166,7 +165,7 @@ final class ArchiveScreen implements Screen {
                 TAB_PANEL_Y_UI_PX,
                 TAB_PANEL_WIDTH_UI_PX,
                 TAB_PANEL_HEIGHT_UI_PX);
-        for (int i = 0; i < TABS.length; i++) {
+        for (int i = 0; i < tabs.size(); i++) {
             boolean active = i == archiveTab;
             if (g.button(
                     "tab." + i,
@@ -174,7 +173,7 @@ final class ArchiveScreen implements Screen {
                     TAB_Y_UI_PX + i * TAB_STEP_UI_PX,
                     TAB_WIDTH_UI_PX,
                     TAB_HEIGHT_UI_PX,
-                    TABS[i],
+                    tabs.get(i).label(),
                     active ? Tone.AMBER : Tone.STEEL,
                     true)) {
                 archiveTab = i;
@@ -185,11 +184,6 @@ final class ArchiveScreen implements Screen {
         foot(g);
         if (backButton(g)) navigation.title();
         g.panel(AX - CONTENT_FRAME_INSET_UI_PX, AY, AW + CONTENT_FRAME_EXTRA_WIDTH_UI_PX, AH);
-        switch (archiveTab) {
-            case COLLECTION_TAB -> collection.draw(g);
-            case ACHIEVEMENT_TAB -> achievements.draw(g);
-            case SYNERGY_TAB -> synergies.draw(g);
-            default -> unlocks.draw(g, Unlock.Category.values()[archiveTab]);
-        }
+        tabs.get(archiveTab).page().accept(g);
     }
 }
