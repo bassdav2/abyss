@@ -80,15 +80,6 @@ public final class Fixture {
     /** Dauer, in der sich der Stempel ganz hebt, in Sekunden. */
     private static final double PRESS_LIFT_SECONDS = .5;
 
-    /** Höhe der Trefferzone der Presse über dem Boden in Welteinheiten. */
-    private static final int PRESS_ZONE_HEIGHT = 170;
-
-    /** Oberkante der Trefferzone des Lasers in Welteinheiten von oben. */
-    private static final int LASER_ZONE_TOP = 60;
-
-    /** Höhe der Trefferzone am Boden für die übrigen Arten in Welteinheiten. */
-    private static final int FLOOR_ZONE_HEIGHT = 40;
-
     /** Art der Anlage. */
     private final Kind kind;
 
@@ -229,34 +220,6 @@ public final class Fixture {
     /** Verbleibende Sekunden, in denen die Anlage abgeschaltet ist. */
     public double disabled() {
         return disabled;
-    }
-
-    /**
-     * Der letzte Zweig (Zone am Boden) ist unerreichbar: aufgerufen wird nur für Presse und Laser.
-     *
-     * @return Trefferzone von Presse und Laser in Welteinheiten
-     */
-    Bounds strikeZone() {
-        return switch (kind) {
-            case PRESS ->
-                    new Bounds(
-                            x - width() / 2,
-                            GameRun.FLOOR - PRESS_ZONE_HEIGHT,
-                            width(),
-                            PRESS_ZONE_HEIGHT);
-            case LASER ->
-                    new Bounds(
-                            x - width() / 2,
-                            LASER_ZONE_TOP,
-                            width(),
-                            GameRun.FLOOR - LASER_ZONE_TOP);
-            default ->
-                    new Bounds(
-                            x - width() / 2,
-                            GameRun.FLOOR - FLOOR_ZONE_HEIGHT,
-                            width(),
-                            FLOOR_ZONE_HEIGHT);
-        };
     }
 
     /**

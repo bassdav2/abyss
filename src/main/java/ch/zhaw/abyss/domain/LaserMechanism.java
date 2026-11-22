@@ -20,6 +20,9 @@ final class LaserMechanism implements FixtureMechanism {
     /** Zahlwert des Ereignisses {@code "LASER"}: keiner. */
     private static final int NO_EVENT_AMOUNT = 0;
 
+    /** Oberkante der Trefferzone in Welteinheiten von oben. */
+    private static final int ZONE_TOP = 60;
+
     /** Immer {@code true}: die Anlage ruht nach dem Sichern. */
     @Override
     public boolean restsAfterClear() {
@@ -42,7 +45,7 @@ final class LaserMechanism implements FixtureMechanism {
             m.hitEnemies.clear();
             return;
         }
-        var zone = m.strikeZone();
+        var zone = zone(m);
         if (!m.struck
                 && zone.intersects(run.player.bounds())
                 && run.combat.hurtPlayer(
@@ -68,5 +71,13 @@ final class LaserMechanism implements FixtureMechanism {
                                 NO_EVENT_AMOUNT,
                                 "LASER"));
             }
+    }
+
+    /**
+     * @param m Lasergitter
+     * @return Trefferzone von der Oberkante bis zum Boden in Welteinheiten
+     */
+    private static Bounds zone(Fixture m) {
+        return new Bounds(m.x() - m.width() / 2, ZONE_TOP, m.width(), GameRun.FLOOR - ZONE_TOP);
     }
 }

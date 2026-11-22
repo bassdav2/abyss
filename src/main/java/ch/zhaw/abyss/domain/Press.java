@@ -23,6 +23,9 @@ final class Press implements FixtureMechanism {
     /** Betäubung eines getroffenen Gegners in Sekunden. */
     private static final double STUN_SECONDS = .6;
 
+    /** Höhe der Trefferzone über dem Boden in Welteinheiten. */
+    private static final int ZONE_HEIGHT = 170;
+
     /** Immer {@code true}: die Anlage ruht nach dem Sichern. */
     @Override
     public boolean restsAfterClear() {
@@ -46,7 +49,7 @@ final class Press implements FixtureMechanism {
         if (m.struck) return;
         m.struck = true;
         run.emit(new GameEvent(GameEvent.Type.SLAM, m.x(), GameRun.FLOOR, SLAM_RADIUS, "press"));
-        var zone = m.strikeZone();
+        var zone = zone(m);
         if (zone.intersects(run.player.bounds()))
             run.combat.hurtPlayer(PLAYER_DAMAGE * run.scaling.enemyDamage(), m.x(), null, false);
         for (var e : run.enemies)
@@ -55,5 +58,14 @@ final class Press implements FixtureMechanism {
                 if (e.alive()) e.stun(STUN_SECONDS);
                 FixtureMechanism.expose(run, e);
             }
+    }
+
+    /**
+     * @param m Hydraulikpresse
+     * @return Trefferzone unter dem Stempel in Welteinheiten
+     */
+    private static Bounds zone(Fixture m) {
+        return new Bounds(
+                m.x() - m.width() / 2, GameRun.FLOOR - ZONE_HEIGHT, m.width(), ZONE_HEIGHT);
     }
 }
