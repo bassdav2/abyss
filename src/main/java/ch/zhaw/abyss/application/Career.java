@@ -66,7 +66,8 @@ public record Career(
     }
 
     /**
-     * Leitet weiter an {@link RankCurve#xpForRank}.
+     * Nennt die Erfahrung, die der nächste Aufstieg ab einem Rang braucht. Einstieg für die Tests
+     * ({@code CareerTest}, {@code ProgressionGolden}, {@code TablesCareer}).
      *
      * @param rank aktueller Rang
      * @return Erfahrung vom Rang zum nächsten Rang
@@ -76,7 +77,7 @@ public record Career(
     }
 
     /**
-     * Leitet weiter an {@link RankCurve#rankFor}.
+     * Rechnet gesammelte Erfahrung in den erreichten Rang um; siehe {@link RankCurve}.
      *
      * @param xp gesammelte Erfahrung
      * @return erreichter Rang
@@ -86,7 +87,8 @@ public record Career(
     }
 
     /**
-     * Leitet weiter an {@link RankCurve#rankProgress}.
+     * Rechnet gesammelte Erfahrung in den Fortschritt zum nächsten Rang um, etwa für den
+     * Rangbalken.
      *
      * @param xp gesammelte Erfahrung
      * @return Anteil 0 bis 1 auf dem Weg zum nächsten Rang
@@ -95,21 +97,12 @@ public record Career(
         return RankCurve.rankProgress(xp);
     }
 
-    /**
-     * Liefert den Rang des Kontos.
-     *
-     * @return Rang des Kontos
-     */
+    /** Rang des Kontos. */
     public int rank() {
         return rankFor(xp);
     }
 
-    /**
-     * Liefert den Rang einer Klasse.
-     *
-     * @param diver Klasse
-     * @return Rang der Klasse
-     */
+    /** Rang einer Klasse. */
     public int rank(DiverClass diver) {
         return rankFor(diverXp.getOrDefault(diver, 0L));
     }

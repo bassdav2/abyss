@@ -62,29 +62,19 @@ public enum SkillTree {
     }
 
     /**
-     * Liefert die kurze Beschriftung des Reiters. Ohne Aufrufer; bleibt wegen des öffentlichen
-     * Vertrags der Anwendungsschicht.
-     *
-     * @return kurze Beschriftung des Reiters
+     * Kurze Beschriftung des Reiters. Die Oberfläche liest sie nicht; Einstieg für die Tests
+     * ({@code EnumGolden}, {@code ApplicationCatalogTables}).
      */
     public String tab() {
         return tab;
     }
 
-    /**
-     * Liefert den Namen, den die Oberfläche zeigt.
-     *
-     * @return Name des Baums
-     */
+    /** Name des Baums, den die Oberfläche zeigt. */
     public String title() {
         return title;
     }
 
-    /**
-     * Liefert die Klasse, für die ein Klassenbaum gilt.
-     *
-     * @return Klasse eines Klassenbaums, sonst {@code null}
-     */
+    /** Klasse eines Klassenbaums, sonst {@code null}. */
     public DiverClass diver() {
         return diver;
     }
@@ -224,17 +214,13 @@ public enum SkillTree {
                 throw new IllegalArgumentException("Waffenknoten ohne Waffe");
         }
 
-        /**
-         * Leitet weiter an den Katalog ({@code SkillCatalog.nodes()}).
-         *
-         * @return alle Knoten aller Bäume in fester Reihenfolge, unveränderlich
-         */
+        /** Alle Knoten aller Bäume in fester Reihenfolge, unveränderlich ({@code SkillCatalog}). */
         public static List<SkillNode> catalog() {
             return SkillCatalog.nodes();
         }
 
         /**
-         * Leitet weiter an den Katalog ({@code SkillCatalog.find(String)}).
+         * Sucht der Reihe nach den ersten Knoten des Katalogs mit der Kennung.
          *
          * @param id Kennung; {@code null} ergibt leer
          * @return Knoten oder leer
