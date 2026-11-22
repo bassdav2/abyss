@@ -82,13 +82,13 @@ public final class FileGameRepository implements GameRepository {
         var path = files.path(PROFILE_FILE);
         if (!files.exists(path)) return Profile.fresh();
         try {
-            var p = files.read(path);
-            String version = p.getProperty(SaveFiles.KEY_VERSION);
+            var properties = files.read(path);
+            String version = properties.getProperty(SaveFiles.KEY_VERSION);
             if (!VERSION.equals(version)) {
                 files.preserveOriginal(path);
-                return LegacyProfile.read(p, version);
+                return LegacyProfile.read(properties, version);
             }
-            return ProfileCodec.read(p);
+            return ProfileCodec.read(properties);
         } catch (IllegalArgumentException | IOException e) {
             files.preserveOriginal(path);
             throw new IOException(
@@ -108,12 +108,12 @@ public final class FileGameRepository implements GameRepository {
         var path = files.path(CHECKPOINT_FILE);
         if (!files.exists(path)) return Optional.empty();
         try {
-            var p = files.read(path);
-            if (!VERSION.equals(p.getProperty(SaveFiles.KEY_VERSION))) {
-                LegacyCheckpoint.migrate(p);
+            var properties = files.read(path);
+            if (!VERSION.equals(properties.getProperty(SaveFiles.KEY_VERSION))) {
+                LegacyCheckpoint.migrate(properties);
                 files.preserveOriginal(path);
             }
-            return Optional.of(CheckpointCodec.read(p));
+            return Optional.of(CheckpointCodec.read(properties));
         } catch (IllegalArgumentException | NullPointerException | IOException e) {
             files.preserveOriginal(path);
             throw new IOException(
@@ -125,14 +125,14 @@ public final class FileGameRepository implements GameRepository {
 
     @Override
     public void saveProfile(Profile profile) throws IOException {
-        var p = ProfileCodec.write(profile);
-        files.write(files.path(PROFILE_FILE), p);
+        var properties = ProfileCodec.write(profile);
+        files.write(files.path(PROFILE_FILE), properties);
     }
 
     @Override
-    public void saveCheckpoint(RunCheckpoint c) throws IOException {
-        var p = CheckpointCodec.write(c);
-        files.write(files.path(CHECKPOINT_FILE), p);
+    public void saveCheckpoint(RunCheckpoint checkpoint) throws IOException {
+        var properties = CheckpointCodec.write(checkpoint);
+        files.write(files.path(CHECKPOINT_FILE), properties);
     }
 
     /**
