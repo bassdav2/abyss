@@ -66,18 +66,6 @@ public final class GameRun {
     /** Erste Kennung, die ein Raum vergibt; die Figur trägt die Kennung 1. */
     private static final int FIRST_ROOM_ID = 10;
 
-    /** Faktor auf den Seed des Tauchgangs in der Saat des Raumstroms. Wert nie ändern. */
-    private static final int ROOM_SEED_SALT = 31;
-
-    /** Faktor auf die Raumposition in der Saat des Raumstroms. Wert nie ändern. */
-    private static final long ROOM_DEPTH_SALT = 7919L;
-
-    /** Faktor auf den Abzweig in der Saat des Raumstroms. Wert nie ändern. */
-    private static final long ROOM_BRANCH_SALT = 131L;
-
-    /** Faktor auf den Durchlauf in der Saat des Raumstroms. Wert nie ändern. */
-    private static final long ROOM_RUN_CYCLE_SALT = 1_000_003L;
-
     /**
      * Leben, das die Figur beim Sichern eines Raums je Stufe von {@link Item#REGEN} erhält.
      * Dieselbe Zahl steht im Text des Upgrades («+8 Leben nach jedem Raum»).
@@ -544,12 +532,7 @@ public final class GameRun {
         nextId = FIRST_ROOM_ID;
         resetRoomState();
         rewards.reset();
-        rng =
-                new Random(
-                        setup.seed() * ROOM_SEED_SALT
-                                + next.depth() * ROOM_DEPTH_SALT
-                                + next.branch() * ROOM_BRANCH_SALT
-                                + cycle * ROOM_RUN_CYCLE_SALT);
+        rng = new Random(RoomSeed.of(setup.seed(), next, cycle));
         player.enterRoom();
         route.add(next.branch());
         furnishRoom(next);
