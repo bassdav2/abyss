@@ -145,7 +145,7 @@ Der Einstieg ist **[docs/README.md](docs/README.md)**. Die Dokumentation ist nac
 | M3 Prototyp | [TECHNISCHER_BERICHT_II.md](docs/m3-prototyp/TECHNISCHER_BERICHT_II.md) | [Sprechtext](docs/praesentationen/ABYSS_Aufbau_und_Architektur_Sprechtext.md) |
 | KI-Einsatz | [KI_EINSATZ.md](docs/KI_EINSATZ.md) | – |
 
-Fachdokumente: [Anforderungen](docs/ANFORDERUNGEN.md), [Architektur](docs/ARCHITEKTUR.md), [Teststrategie](docs/TESTSTRATEGIE.md), [Glossar](docs/GLOSSAR.md), 13 [UML-Diagramme](docs/diagrams). Die Originalunterlagen aus Moodle sind aus urheberrechtlichen Gründen nicht enthalten.
+Fachdokumente: [Anforderungen](docs/ANFORDERUNGEN.md), [Architektur](docs/ARCHITEKTUR.md), [Entwurfsentscheide](docs/ENTWURFSENTSCHEIDE.md), [Teststrategie](docs/TESTSTRATEGIE.md), [Glossar](docs/GLOSSAR.md), 13 [UML-Diagramme](docs/diagrams). Die Originalunterlagen aus Moodle sind aus urheberrechtlichen Gründen nicht enthalten.
 
 ![Logische Architektur](docs/diagrams/03-architecture.svg)
 
@@ -156,6 +156,7 @@ Voraussetzung: **JDK 25**; beim ersten Build lädt Gradle JavaFX 26.0.2.
 ```sh
 ./gradlew run                     # Spiel
 ./gradlew test checkJavaFormat javadoc
+python3 tools/pruefen.py schnell  # Tests, Format, Golden Master (Umbauprüfung)
 ./gradlew uiSmoke                 # JavaFX-Komponentenprüfung aller Bildschirme
 ./gradlew renderSoak --args='--seconds=60'
 ./gradlew swarmBench              # Zeichenzeit bei hunderten Gegnern (Druckstufe 5)
@@ -165,7 +166,7 @@ Voraussetzung: **JDK 25**; beim ersten Build lädt Gradle JavaFX 26.0.2.
 ./gradlew musicRender             # Soundtrack als WAV-Dateien nach build/music
 ./gradlew renderDemo              # Gameplay-Video (benötigt ffmpeg)
 python3 tools/package_mac.py      # dist/Abyss.app
-python3 tools/write_diagrams.py   # UML aus docs/diagrams
+plantuml -charset UTF-8 -tsvg docs/diagrams/*.puml   # UML neu rendern (ebenso -tpng)
 python3 tools/create_slides.py    # Präsentationen nach docs/praesentationen
 ```
 

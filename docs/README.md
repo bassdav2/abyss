@@ -18,10 +18,11 @@ Stellen mit `[TEAM]` ergänzt oder bestätigt das Projektteam: Namen, Rollen, St
 | Dokument | Inhalt |
 |---|---|
 | [ANFORDERUNGEN.md](ANFORDERUNGEN.md) | Use Cases UC-01 bis UC-03 mit Rang und Abhängigkeiten, UC-01 fully dressed, Arbeitspakete, funktionale (F-xx) und nicht-funktionale Anforderungen nach FURPS+ (Q-xx) |
-| [ARCHITEKTUR.md](ARCHITEKTUR.md) | Schichten, Pakete, Architekturentscheidungen ADR-01 bis ADR-10, Muster, Ereignisse |
+| [ARCHITEKTUR.md](ARCHITEKTUR.md) | Schichten und ihre Regeln (`ArchitectureTest`), Aufbau je Bereich mit Musterrollen, Architekturentscheidungen ADR-01 bis ADR-18 |
+| [ENTWURFSENTSCHEIDE.md](ENTWURFSENTSCHEIDE.md) | Entwurfsentscheide der Überarbeitung für den dritten Meilenstein: Ausgangslage, Muster, Begründung, verworfene Alternative, Fundstelle; Nachweis der Verhaltensgleichheit |
 | [ARCHITEKTUR_ANALYSE.md](ARCHITEKTUR_ANALYSE.md) | Gemessene Code-Qualität (Kohäsion, Kopplung, Kapselung, Schichten), Schwachstellen S1–S7, Refactoring-Plan pro Paket |
 | [ENTWURF_BELOHNUNG.md](ENTWURF_BELOHNUNG.md) | Begriffe und Verantwortlichkeiten von Belohnung, Angebot, Handel und Station; Varianten, gewählter Entwurf mit Composite, Entscheid zur Raumwelt |
-| [TESTSTRATEGIE.md](TESTSTRATEGIE.md) | Teststufen, 106 JUnit-Tests, UI-Prüfung, Render-Dauertest, Balance-Testspieler |
+| [TESTSTRATEGIE.md](TESTSTRATEGIE.md) | Teststufen, JUnit-Tests, Golden-Master-Netz und Prüfwerkzeug `tools/pruefen.py`, UI-Prüfung, Render-Dauertest, Balance-Testspieler |
 | [GLOSSAR.md](GLOSSAR.md) | Fachbegriffe (Tauchgang, Bergung, Raumzustand, Resonanz …) |
 | [INHALTE.md](INHALTE.md) | Generierter Katalog aller Inhalte: Gegner, Module, Räume, Zustände, Logbuch |
 | [PROJEKTMANAGEMENT.md](PROJEKTMANAGEMENT.md) | Iterationen, Planung, offene Punkte |
@@ -31,7 +32,7 @@ Stellen mit `[TEAM]` ergänzt oder bestätigt das Projektteam: Namen, Rollen, St
 
 ## UML-Diagramme
 
-Quellen als PlantUML (`.puml`), gerendert als SVG und PNG. Neu erzeugen: `python3 tools/write_diagrams.py`.
+Quellen als PlantUML (`.puml`), gerendert als SVG und PNG. Die `.puml`-Dateien hier sind die Quellen; ein Diagramm neu erzeugen: `plantuml -charset UTF-8 -tsvg <Name>.puml` und `plantuml -charset UTF-8 -tpng <Name>.puml`. `tools/write_diagrams.py` enthält einen älteren Stand der Quellen und würde die Dateien hier überschreiben.
 
 | Nr. | Diagramm | Verwendet in |
 |---|---|---|
@@ -42,7 +43,7 @@ Quellen als PlantUML (`.puml`), gerendert als SVG und PNG. Neu erzeugen: `python
 | 05 | [Systemsequenzdiagramm UC-01](diagrams/05-ssd-progress.svg) | M2 |
 | 06 | [Sequenz: Tauchgang starten](diagrams/06-start-sequence.svg) | M2 |
 | 07 | [Sequenz: Kampfschritt](diagrams/07-combat-sequence.svg) | M2 |
-| 08 | [Sequenz: Bergung wählen](diagrams/08-reward-sequence.svg) | M2 |
+| 08 | [Sequenz: Beute wählen](diagrams/08-reward-sequence.svg) | M2 |
 | 09 | [Sequenz: Raumwechsel und Sicherung](diagrams/09-room-sequence.svg) | M2 |
 | 10 | [Sequenz: Fortsetzen](diagrams/10-resume-sequence.svg) | M2 |
 | 11 | [Zustandsmaschine Gegner](diagrams/11-enemy-state.svg) | M3 |
