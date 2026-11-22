@@ -65,16 +65,6 @@ final class ActorPainter {
     }
 
     /**
-     * Leitet weiter an {@link EnemyPainter#affixColor}.
-     *
-     * @param e Gegner
-     * @return Farbe seines Affixes ARGB
-     */
-    static int affixColor(Enemy e) {
-        return EnemyPainter.affixColor(e);
-    }
-
-    /**
      * Leitet weiter an {@link DiverAnimator#sprite}.
      *
      * @param run laufender Tauchgang

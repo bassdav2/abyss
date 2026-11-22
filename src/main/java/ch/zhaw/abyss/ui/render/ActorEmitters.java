@@ -208,7 +208,7 @@ final class ActorEmitters {
                     ELITE_EMBER_SPEED,
                     -Math.PI / 2,
                     ELITE_EMBER_SPREAD,
-                    ActorPainter.affixColor(e));
+                    EnemyPainter.affixColor(e));
     }
 
     /**
