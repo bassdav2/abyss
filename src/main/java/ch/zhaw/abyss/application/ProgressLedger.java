@@ -102,10 +102,7 @@ final class ProgressLedger {
      * @return Profil mit Zuwachs und neuen Erfolgen
      */
     private Profile book(GameRun run, Profile profile, boolean win, boolean finished) {
-        int reached =
-                run.view().phase() == GameRun.Phase.DEFEAT
-                        ? run.view().room().depth()
-                        : run.view().room().depth() + 1;
+        int reached = roomsReached(run);
         var edit = profile.edit();
         int newKills = Math.max(0, run.view().kills() - accountedKills);
         accountedKills = run.view().kills();
@@ -143,6 +140,19 @@ final class ProgressLedger {
         }
         // Erfolge erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
         return awardAchievements(run, edit.build());
+    }
+
+    /**
+     * Zählt die erreichten Räume für die Verbuchung: nach einer Niederlage die Position des
+     * aktuellen Raums, sonst eine mehr.
+     *
+     * @param run verbuchter Tauchgang
+     * @return erreichte Räume ab 0
+     */
+    private static int roomsReached(GameRun run) {
+        return run.view().phase() == GameRun.Phase.DEFEAT
+                ? run.view().room().depth()
+                : run.view().room().depth() + 1;
     }
 
     /**
