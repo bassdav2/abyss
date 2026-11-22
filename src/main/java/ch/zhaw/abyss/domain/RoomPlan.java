@@ -6,6 +6,8 @@ import java.util.List;
  * Unveränderlicher Bauplan eines Raums: Art, Thema, Geometrie, Gegnerwellen, Gefahren und Kisten.
  * Derselbe Seed erzeugt immer denselben Plan.
  *
+ * <p>Muster: Erbauer (Produkt), Mitspieler {@link RoomDraft}, {@link RoomGenerator}.
+ *
  * @param depth Position auf der Route ab 0
  * @param branch gewählter Abzweig 0 oder 1
  * @param sector Sektor 0 bis 3 aus der Position
@@ -55,7 +57,7 @@ public record RoomPlan(
         MERCHANT,
         /** Schrein: Macht gegen ein Opfer. */
         SHRINE,
-        /** Arena eines Sektorwächters. */
+        /** Arena eines Wächters. */
         BOSS,
         /** Brücke am Ende der Route mit dem letzten Wächter. */
         BRIDGE
