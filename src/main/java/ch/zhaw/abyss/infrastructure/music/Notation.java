@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Hält die Begriffe der kleinen Notenschrift (Akkord, Harmonieabschnitt, Schrittübersetzer) und
- * bietet ihre Lese- und Begleitaufrufe an einer Stelle an.
+ * Hält die Begriffe der kleinen Notenschrift: Akkord ({@link Chord}), Harmonieabschnitt ({@link
+ * Span}) und Schrittübersetzer der Begleitfiguren ({@link StepMapper}).
  *
  * <p>Die Notenschrift ist an Tracker angelehnt:
  *
@@ -25,13 +25,10 @@ import java.util.List;
  * mit den Begleitfiguren {@link BassFigure}, {@link Arpeggio} und {@link ChordStabs} sowie {@link
  * NoteLists}.
  *
- * <p>Muster: Fassade (Fassade), Mitspieler {@link StepPattern}, {@link Accompaniment}, {@link
- * Harmony}.
- *
- * <p>Übergang: Die statischen Methoden sind einzeilige Weiterleitungen. {@link Song} und {@link
- * Part} rufen die Fachklassen direkt; die Weiterleitungen bleiben, solange die Leseklassen und
- * Tests des Netzes ({@code MusicNotationLines}, {@code MusicEngineTest}) sie rufen. Die Typen
- * {@link Chord} und {@link Span} bleiben hier, weil das Netz sie unter diesem Namen nennt.
+ * <p>Das Spiel ruft die Fachklassen direkt. Die fünf statischen Methoden ({@link #harmony}, {@link
+ * #bassStep}, {@link #arpStep}, {@link #tile}, {@link #only}) leiten unter einem anderen Namen als
+ * ihr Ziel weiter und haben im Spiel keinen Aufrufer; sie bleiben, weil die Sollzeilen der
+ * Notenschrift ({@code MusicNotationLines}) sie unter diesem Namen rufen.
  */
 final class Notation {
     /**
@@ -83,7 +80,8 @@ final class Notation {
     private Notation() {}
 
     /**
-     * Leitet weiter an {@link Harmony#parse(String, double)}.
+     * Leitet weiter an {@link Harmony#parse(String, double)}. Ohne Aufrufer im Spiel; bleibt unter
+     * diesem Namen, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines}) ihn rufen.
      *
      * @param text Harmoniefolge, ein Akkordsymbol pro Takt
      * @param barBeats Taktlänge in Schlägen
@@ -113,7 +111,9 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link BassFigure}, je Aufruf ein neues Exemplar.
+     * Leitet weiter an {@link BassFigure}, je Aufruf ein neues Exemplar. Ohne Aufrufer im Spiel;
+     * bleibt, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines}) einen einzelnen
+     * Bassschritt unter diesem Namen rufen.
      *
      * @param token Schritt der Bassfigur
      * @param chord Akkord, der zum Schritt klingt
@@ -125,7 +125,9 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link Arpeggio}, je Aufruf ein neues Exemplar.
+     * Leitet weiter an {@link Arpeggio}, je Aufruf ein neues Exemplar. Ohne Aufrufer im Spiel;
+     * bleibt, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines}) einen einzelnen
+     * Arpeggioschritt unter diesem Namen rufen.
      *
      * @param token Ziffer des Akkordtons, ab 0
      * @param chord Akkord, der zum Schritt klingt
@@ -137,7 +139,9 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link NoteLists#repeat(List, double, double)}.
+     * Leitet weiter an {@link NoteLists#repeat(List, double, double)}. Ohne Aufrufer im Spiel;
+     * bleibt unter diesem Namen, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines})
+     * ihn rufen.
      *
      * @param pattern Noten eines Musters
      * @param patternBeats Musterlänge in Schlägen
@@ -149,7 +153,9 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link NoteLists#inBars(List, String, double)}.
+     * Leitet weiter an {@link NoteLists#inBars(List, String, double)}. Ohne Aufrufer im Spiel;
+     * bleibt unter diesem Namen, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines})
+     * ihn rufen.
      *
      * @param notes Noten
      * @param bars Taktbereiche wie {@code "9-16,25-32"}, ab 1
