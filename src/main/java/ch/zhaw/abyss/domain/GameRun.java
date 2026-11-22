@@ -354,44 +354,23 @@ public final class GameRun {
             RunCheckpoint saved, Set<Item> itemPool, Set<Weapon> weaponPool, MetaBonus meta) {
         CheckpointValidator.requirePlausibleValues(saved);
         var run = new GameRun(RunSetup.resumed(saved, itemPool, weaponPool, meta));
-        run.restoreBuild(saved);
+        run.player.restoreBuild(saved);
+        run.synergies.markActive();
         CheckpointValidator.requireResourcesWithinLimits(saved, run.player);
         run.cycle = saved.cycle();
         run.generator = new RoomGenerator(saved.seed(), saved.cycle(), saved.pressure());
         CheckpointValidator.requireReachableRoom(saved, run.generator);
         CheckpointValidator.requireConsistentRoute(saved);
         CheckpointValidator.requireExistingRooms(saved, run.generator);
-        run.restoreProgress(saved);
+        run.player.restoreResources(saved);
+        run.kills = saved.kills();
+        run.elapsed = saved.elapsed();
         run.route.clear();
         run.route.addAll(saved.route().subList(0, saved.depth()));
         run.enterRoom(run.generator.room(saved.depth(), saved.branch()));
         run.levelUps.restoreOffers();
         run.eventLog.discardAll();
         return run;
-    }
-
-    /**
-     * Ersetzt die Upgrades der Figur durch die gespeicherten ({@link Player#restoreBuild}) und
-     * merkt danach die schon vollständigen Synergien als gemeldet.
-     *
-     * @param saved Spielstand
-     * @throws IllegalArgumentException bei einer ungültigen Stufe eines Upgrades
-     */
-    private void restoreBuild(RunCheckpoint saved) {
-        player.restoreBuild(saved);
-        synergies.markActive();
-    }
-
-    /**
-     * Überschreibt Ressourcen und Level der Figur ({@link Player#restoreResources}), danach
-     * Abschüsse und Tauchzeit mit dem Spielstand.
-     *
-     * @param saved Spielstand, schon gegen die Höchstwerte der Figur geprüft
-     */
-    private void restoreProgress(RunCheckpoint saved) {
-        player.restoreResources(saved);
-        kills = saved.kills();
-        elapsed = saved.elapsed();
     }
 
     /**
