@@ -72,7 +72,7 @@ class MusicEngineTest {
                 if (!melodic.contains(part.name)) continue;
                 for (var note : part.sorted(0)) {
                     if (note.length() < 1) continue;
-                    var chord = Notation.chordAt(song.harmony(), note.beat());
+                    var chord = Harmony.chordAt(song.harmony(), note.beat());
                     int interval = Math.floorMod((int) note.pitch() - chord.root(), 12);
                     boolean major = chord.contains((chord.root() + 4) % 12);
                     boolean minor = chord.contains((chord.root() + 3) % 12);

@@ -94,17 +94,6 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link Harmony#chordAt(List, double)}.
-     *
-     * @param harmony Harmonieabschnitte, nicht leer
-     * @param beat Zeitpunkt in Schlägen ab Stückbeginn
-     * @return Akkord, der zu diesem Schlag klingt
-     */
-    static Chord chordAt(List<Span> harmony, double beat) {
-        return Harmony.chordAt(harmony, beat);
-    }
-
-    /**
      * Leitet weiter an {@link StepPattern#tokens(String, int)}.
      *
      * @param text Muster der Notenschrift

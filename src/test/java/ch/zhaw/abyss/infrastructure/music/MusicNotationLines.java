@@ -109,7 +109,7 @@ final class MusicNotationLines {
         lines.add("harmoniefolge " + MusicScoreLines.harmonyText(spans));
         var chords = new StringJoiner(" ");
         for (double beat : CHORD_BEATS)
-            chords.add(beat + "=" + MusicScoreLines.chordText(Notation.chordAt(spans, beat)));
+            chords.add(beat + "=" + MusicScoreLines.chordText(Harmony.chordAt(spans, beat)));
         lines.add("akkord am schlag: " + chords);
         return lines;
     }
