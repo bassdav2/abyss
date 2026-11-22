@@ -19,8 +19,6 @@ import java.util.ArrayList;
  * Zeichnet oben in der Mitte den Countdown des Hüllenbruchs, die Zeile zu Welle und Schwarm sowie
  * die Bedrohung.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
- *
  * <p>Zustandslos.
  */
 final class StatusLine implements HudElement {

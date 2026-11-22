@@ -6,9 +6,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Ein Feld des HUD, das sich aus dem Zustand des Tauchgangs auf die Oberflächenebene zeichnet.
  *
- * <p>Muster: Strategie (Strategie), Mitspieler {@link HudRenderer} (Kontext), {@link VitalsPanel},
- * {@link RunInfoPanel}, {@link StatusLine}, {@link LoadoutPanel}, {@link UpgradeGrid}, {@link
- * TutorialHints} und {@link BossBar} (konkrete Strategien).
+ * <p>Die Fassade {@link HudRenderer} hält ihre sieben Felder ({@link VitalsPanel}, {@link
+ * RunInfoPanel}, {@link StatusLine}, {@link LoadoutPanel}, {@link UpgradeGrid}, {@link
+ * TutorialHints}, {@link BossBar}) in einer Liste und zeichnet sie je Bild in dieser Reihenfolge.
  */
 interface HudElement {
     /**

@@ -21,8 +21,6 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet oben links Leben, Schild, Energie, Medkits sowie Stufe und XP. Nicht zustandslos: hält
  * die nachlaufende Lebensanzeige, die sich beim Zeichnen fortschreibt.
- *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
  */
 final class VitalsPanel implements HudElement {
     /** Anteil des Abstands, den die nachlaufende Lebensanzeige je Aufruf aufholt: {@value}. */
