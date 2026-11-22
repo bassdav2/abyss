@@ -15,20 +15,15 @@ import java.util.Random;
  * {@link WaveGenerator}, {@link ConditionRules}, {@link SectorProfile}. Zustandslos.
  */
 final class EnemyPicker {
-    /** Sektorindex, ab dem Kolosse Schweisser bringen. */
-    private static final int WELDER_MIN_SECTOR = 1;
+    /** Flieger der Bedrohung Himmel in Auswahlreihenfolge; die Wachdrohne zählt doppelt. */
+    private static final EnemyKind[] SKY_POOL = {
+        EnemyKind.DRONE, EnemyKind.DRONE, EnemyKind.JELLY, EnemyKind.SEEKER
+    };
 
-    /** Sektorindex, ab dem Kolosse Schildträger bringen. */
-    private static final int SHIELDBEARER_MIN_SECTOR = 2;
-
-    /** Sektorindex, ab dem Kolosse Vollstrecker bringen. */
-    private static final int ENFORCER_MIN_SECTOR = 3;
-
-    /** Sektorindex, ab dem die Bedrohung Himmel Quallen bringt. */
-    private static final int JELLY_MIN_SECTOR = 2;
-
-    /** Sektorindex, ab dem die Bedrohung Himmel Sucher bringt. */
-    private static final int SEEKER_MIN_SECTOR = 3;
+    /** Schwere Bodengegner der Bedrohung Kolosse in Auswahlreihenfolge. */
+    private static final EnemyKind[] HEAVY_POOL = {
+        EnemyKind.SENTINEL, EnemyKind.WELDER, EnemyKind.SHIELDBEARER, EnemyKind.ENFORCER
+    };
 
     /** Gewicht der eigenen Sektion beim Mischen der Besatzungen im Endgame. */
     private static final int ENDGAME_MIX_ODDS = 8;
@@ -94,11 +89,7 @@ final class EnemyPicker {
      */
     static EnemyKind pick(RoomContext context, Random random, Threat threat) {
         if (threat == Threat.SKY) {
-            var pool = new ArrayList<EnemyKind>(List.of(EnemyKind.DRONE, EnemyKind.DRONE));
-            if (context.sector() >= JELLY_MIN_SECTOR || context.escalation() > 0)
-                pool.add(EnemyKind.JELLY);
-            if (context.sector() >= SEEKER_MIN_SECTOR || context.escalation() > 0)
-                pool.add(EnemyKind.SEEKER);
+            var pool = available(SKY_POOL, context);
             return pool.get(random.nextInt(pool.size()));
         }
         // Im Endgame mischt der Abgrund die Besatzungen aller Decks.
@@ -129,14 +120,23 @@ final class EnemyPicker {
      * @return gewählte Gegnerart
      */
     static EnemyKind heavy(RoomContext context, Random random) {
-        var pool = new ArrayList<EnemyKind>(List.of(EnemyKind.SENTINEL));
-        if (context.sector() >= WELDER_MIN_SECTOR || context.escalation() > 0)
-            pool.add(EnemyKind.WELDER);
-        if (context.sector() >= SHIELDBEARER_MIN_SECTOR || context.escalation() > 0)
-            pool.add(EnemyKind.SHIELDBEARER);
-        if (context.sector() >= ENFORCER_MIN_SECTOR || context.escalation() > 0)
-            pool.add(EnemyKind.ENFORCER);
+        var pool = available(HEAVY_POOL, context);
         return pool.get(random.nextInt(pool.size()));
+    }
+
+    /**
+     * Sammelt in Tabellenreihenfolge die Arten, die in der Sektion schon auftauchen ({@link
+     * EnemyKind#minSector}); im Endgame alle. Zieht nicht.
+     *
+     * @param pool Tabelle der Arten
+     * @param context Eckdaten des Raums
+     * @return offene Arten in Tabellenreihenfolge, nie leer
+     */
+    private static List<EnemyKind> available(EnemyKind[] pool, RoomContext context) {
+        var result = new ArrayList<EnemyKind>();
+        for (var kind : pool)
+            if (context.sector() >= kind.minSector() || context.escalation() > 0) result.add(kind);
+        return result;
     }
 
     /**
