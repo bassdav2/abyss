@@ -56,10 +56,10 @@ final class EmpressBrain extends BossBrain {
     static final double FURY = 240;
 
     /** Schwebehöhe (y der Unterkante): mit einem Sprung oder von den Stegen aus erreichbar. */
-    static final double HOVER = GameRun.FLOOR - 250;
+    static final double HOVER_BOTTOM_Y = GameRun.FLOOR - 250;
 
     /** Ruhehöhe (y der Unterkante) nach jedem Muster: das Fenster zum Zuschlagen. */
-    static final double LOW = GameRun.FLOOR - 120;
+    static final double REST_BOTTOM_Y = GameRun.FLOOR - 120;
 
     /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
     private static final double BOB_RADIANS_PER_SECOND = 1.1;
@@ -143,7 +143,7 @@ final class EmpressBrain extends BossBrain {
         Steering.flyTo(
                 enemy,
                 enemy.x,
-                HOVER + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
+                HOVER_BOTTOM_Y + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
                 IDLE_SPEED);
     }
 
@@ -160,7 +160,7 @@ final class EmpressBrain extends BossBrain {
         Steering.flyTo(
                 enemy,
                 swayX,
-                HOVER + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
+                HOVER_BOTTOM_Y + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
                 Steering.speed(enemy));
         if (!enemy.furious && enemy.animationTime > FURY) {
             enemy.furious = true;
@@ -274,7 +274,7 @@ final class EmpressBrain extends BossBrain {
     /** Erholung nach jedem Muster: Die Kaiserin sinkt auf die Ruhehöhe herab. */
     @Override
     void rest(Enemy enemy, GameRun run, double seconds) {
-        Steering.flyTo(enemy, enemy.x, LOW, REST_SPEED);
+        Steering.flyTo(enemy, enemy.x, REST_BOTTOM_Y, REST_SPEED);
     }
 
     /** Hebt am Ende jedes Angriffs die Entrückung auf. */
