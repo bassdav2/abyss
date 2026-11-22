@@ -50,12 +50,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
     /** Kleinste Fensterhöhe in Bildschirmpixeln. */
     private static final int MIN_HEIGHT_SCREEN_PX = 560;
 
-    /** Dämpfung der Musik unter Pause, Ausrüstung, Bootskarte und Menüs aus der Pause (0 bis 1). */
-    private static final double PAUSE_MUSIC_DAMPING_SHARE = .72;
-
-    /** Dämpfung der Musik unter den Auswahlbildschirmen des Tauchgangs (0 bis 1). */
-    private static final double CHOICE_MUSIC_DAMPING_SHARE = .45;
-
     /** Bildschirm, den das Fenster zeigt; die Namen sind Vertrag von {@link #screenName()}. */
     enum Screen {
         /** Titel. */
@@ -103,20 +97,15 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final Gui gui = new Gui(font);
     private final InputController input = new InputController();
     private final AudioSystem audio = new AudioSystem();
-    private final MenuScreens menus;
-    private final RunScreens runScreens;
     private final Scene scene;
     private final WindowControls controls;
+    private final ScreenFlow screens;
     private final KeyRouter keys;
-    private Screen screen = Screen.TITLE;
     private final SimulationClock clock = new SimulationClock();
     private final ScreenshotWriter screenshots = new ScreenshotWriter(clock);
     private final RunSession session;
     private final FrameLoop frameLoop;
     private AnimationTimer loop;
-
-    /** Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden. */
-    private boolean inGameModal;
 
     /**
      * Baut Fenster, Szene und Mitarbeiter und verdrahtet die Eingabe; zeigt noch nichts.
@@ -130,9 +119,8 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.service = service;
         this.options = new LaunchOptions(arguments);
         this.session = new RunSession(this, clock);
-        this.frameLoop = new FrameLoop(this, clock, session);
-        this.menus = new MenuScreens(this);
-        this.runScreens = new RunScreens(this);
+        var menus = new MenuScreens(this);
+        var runScreens = new RunScreens(this);
         gui.onConfirm(() -> audio.play("click"));
         var root = new StackPane(canvas);
         root.setStyle("-fx-background-color: " + PixelView.BACKDROP_CSS_COLOR + ";");
@@ -151,9 +139,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
         stage.setMinHeight(MIN_HEIGHT_SCREEN_PX);
         stage.setFullScreenExitHint("");
         controls = new WindowControls(stage, scene, canvas);
+        screens = new ScreenFlow(this, session, menus, runScreens, controls);
+        this.frameLoop = new FrameLoop(this, clock, session, screens);
         controls.onFocusLost(
                 () -> {
-                    if (screen == Screen.PLAY && !options.keepsRunningUnfocused()) pause();
+                    if (screens.screen() == Screen.PLAY && !options.keepsRunningUnfocused())
+                        pause();
                 });
         keys = new KeyRouter(this, session, controls);
         renderer.look(service.profile().cosmetics());
@@ -179,66 +170,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
         new StartupAutomation(this, options, controls).perform();
     }
 
-    /**
-     * Zeichnet das Bordsystem des aktuellen Bildschirms und die Meldungen über das fertige
-     * Weltbild. Wechselt ein Bildschirm dabei, zeichnet der alte sein Bild zu Ende.
-     *
-     * @param dt Bildzeit in Sekunden
-     */
-    void drawScreen(double dt) {
-        gui.begin(renderer.ui(), dt);
-        switch (screen) {
-            case TITLE -> menus.title(gui);
-            case LOADOUT -> menus.loadout(gui);
-            case WARDROBE -> menus.wardrobe(gui);
-            case ARCHIVE -> menus.archive(gui);
-            case CAREER -> menus.career(gui);
-            case SETTINGS -> menus.settings(gui, inGameModal);
-            case HELP -> menus.help(gui, inGameModal);
-            case PAUSE -> runScreens.pause(gui);
-            case REWARD -> runScreens.reward(gui);
-            case LEVEL_UP -> runScreens.levelUp(gui);
-            case SHRINE -> runScreens.shrine(gui);
-            case ROUTE -> runScreens.route(gui);
-            case INVENTORY -> runScreens.inventory(gui);
-            case MAP -> runScreens.map(gui);
-            case OUTCOME -> runScreens.outcome(gui);
-            case PLAY -> {}
-        }
-        if (screen == Screen.TITLE) renderer.hud().drawMessagesOnly(renderer.ui());
-        else renderer.hud().drawMessagesCompact(renderer.ui());
-        gui.end();
-    }
-
-    /**
-     * Wie stark die Musik unter einem Bordsystem-Bildschirm gedämpft klingt.
-     *
-     * @return Dämpfung von 0 (keine) bis 1
-     */
-    double overlay() {
-        return switch (screen) {
-            case PAUSE, INVENTORY, MAP -> PAUSE_MUSIC_DAMPING_SHARE;
-            case SETTINGS, HELP -> inGameModal ? PAUSE_MUSIC_DAMPING_SHARE : 0;
-            case LEVEL_UP, REWARD, SHRINE, ROUTE -> CHOICE_MUSIC_DAMPING_SHARE;
-            default -> 0;
-        };
-    }
-
-    /**
-     * Ob der aktuelle Bildschirm über der angehaltenen Welt eines Tauchgangs liegt; das Spiel
-     * selbst zählt nicht dazu.
-     *
-     * @return {@code true} für die Bildschirme des Tauchgangs und für Optionen oder Steuerung aus
-     *     der Pause
-     */
-    boolean inGameScreen() {
-        return switch (screen) {
-            case PAUSE, REWARD, LEVEL_UP, SHRINE, ROUTE, INVENTORY, MAP, OUTCOME -> true;
-            case SETTINGS, HELP -> inGameModal;
-            default -> false;
-        };
-    }
-
     private void installInput() {
         scene.addEventFilter(KeyEvent.KEY_PRESSED, this::keyPressed);
         scene.addEventFilter(KeyEvent.KEY_RELEASED, event -> input.up(event.getCode()));
@@ -246,7 +177,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 MouseEvent.MOUSE_PRESSED,
                 event -> {
                     pointer(event);
-                    if (screen != Screen.PLAY) {
+                    if (screens.screen() != Screen.PLAY) {
                         if (event.getButton() == MouseButton.PRIMARY) gui.mouseButton(true);
                         return;
                     }
@@ -273,100 +204,64 @@ public final class GameWindow implements AutoCloseable, Navigator {
         keys.route(new KeyBindings(event, input));
     }
 
-    /**
-     * Wechselt sofort den Bildschirm: löscht Meldungen beim Wechsel zwischen Tauchgang und Menüs,
-     * vergisst Tasten und Fokus und stellt den Mauszeiger um.
-     *
-     * @param next neuer Bildschirm
-     */
-    void setScreen(Screen next) {
-        boolean wasInRun = screen == Screen.PLAY || inGameScreen();
-        screen = next;
-        // Meldungen aus dem Tauchgang gehören nicht in die Menüs und umgekehrt.
-        if (wasInRun != (screen == Screen.PLAY || inGameScreen())) renderer.hud().clearToasts();
-        input.clear();
-        gui.reset();
-        gui.cursor(next != Screen.PLAY);
-        controls.aimCursor(next == Screen.PLAY);
-    }
-
     @Override
     public void title() {
-        setScreen(Screen.TITLE);
-        inGameModal = false;
-        session.clear();
-        renderer.clearEffects();
+        screens.title();
     }
 
     @Override
     public void loadout() {
-        menus.openLoadout();
-        setScreen(Screen.LOADOUT);
+        screens.loadout();
     }
 
     @Override
     public void wardrobe() {
-        menus.openWardrobe();
-        setScreen(Screen.WARDROBE);
+        screens.wardrobe();
     }
 
     @Override
     public void archive(int tab) {
-        menus.openArchive(tab);
-        setScreen(Screen.ARCHIVE);
-        session.clear();
+        screens.archive(tab);
     }
 
     @Override
     public void settings(boolean inGame) {
-        inGameModal = inGame;
-        menus.openSettings();
-        setScreen(Screen.SETTINGS);
+        screens.settings(inGame);
     }
 
     @Override
     public void help(boolean inGame) {
-        inGameModal = inGame;
-        setScreen(Screen.HELP);
+        screens.help(inGame);
     }
 
     @Override
     public void play() {
-        if (session.run() == null) return;
-        setScreen(Screen.PLAY);
-        inGameModal = false;
-        controls.focusGame();
+        screens.play();
     }
 
     @Override
     public void pause() {
-        if (session.run() == null) return;
-        setScreen(Screen.PAUSE);
+        screens.pause();
     }
 
     @Override
     public void route() {
-        setScreen(Screen.ROUTE);
+        screens.route();
     }
 
     @Override
     public void reward() {
-        setScreen(Screen.REWARD);
+        screens.reward();
     }
 
     @Override
     public void shrine() {
-        setScreen(Screen.SHRINE);
+        screens.shrine();
     }
 
     @Override
     public void career() {
-        int tab = 0;
-        if (session.run() != null && screen == Screen.OUTCOME)
-            for (var tree : ch.zhaw.abyss.application.SkillTree.values())
-                if (tree.diver() == session.run().player().diver()) tab = tree.ordinal();
-        menus.openCareer(tab);
-        setScreen(Screen.CAREER);
+        screens.career();
     }
 
     /**
@@ -375,13 +270,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @param tab Reiter: Bäume in Aufzählungsreihenfolge, danach die Waffenmeisterschaft
      */
     public void career(int tab) {
-        menus.openCareer(tab);
-        setScreen(Screen.CAREER);
+        screens.career(tab);
     }
 
     /** Öffnet die Auswahl eines offenen Level-Ups, etwa für die Oberflächenprüfung. */
     public void levelUp() {
-        setScreen(Screen.LEVEL_UP);
+        screens.levelUp();
     }
 
     /**
@@ -390,17 +284,17 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @param index Kartenindex ab 0
      */
     public void chooseLevel(int index) {
-        runScreens.chooseLevel(index);
+        screens.chooseLevel(index);
     }
 
     @Override
     public void inventory() {
-        setScreen(Screen.INVENTORY);
+        screens.inventory();
     }
 
     @Override
     public void map() {
-        setScreen(Screen.MAP);
+        screens.map();
     }
 
     @Override
@@ -529,30 +423,12 @@ public final class GameWindow implements AutoCloseable, Navigator {
     }
 
     /**
-     * Liefert den aktuellen Bildschirm; er kann sich mitten in einem Bild ändern.
+     * Liefert den Bildschirmzustand für die Mitarbeiter des Fensters.
      *
-     * @return aktueller Bildschirm
+     * @return Bildschirmzustand des Fensters
      */
-    Screen screen() {
-        return screen;
-    }
-
-    /**
-     * Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden.
-     *
-     * @return {@code true}, wenn Escape in die Pause zurückführt
-     */
-    boolean inGameModal() {
-        return inGameModal;
-    }
-
-    /**
-     * Liefert die Bildschirme des Tauchgangs für die Tastenwahl.
-     *
-     * @return Bildschirme des Tauchgangs
-     */
-    RunScreens runScreens() {
-        return runScreens;
+    ScreenFlow screenFlow() {
+        return screens;
     }
 
     /**
@@ -603,7 +479,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
      * @return aktuell angezeigter Bildschirm, für Komponententests
      */
     public String screenName() {
-        return screen.name();
+        return screens.screen().name();
     }
 
     /**

@@ -32,6 +32,7 @@ final class FrameLoop {
     private final GameWindow window;
     private final SimulationClock clock;
     private final RunSession session;
+    private final ScreenFlow screens;
     private final GameService service;
     private final WorldRenderer renderer;
     private final InputController input;
@@ -44,11 +45,13 @@ final class FrameLoop {
      * @param window Fenster mit Bildschirmzustand, Ton und Meldungen
      * @param clock Takt des Fensters
      * @param session Tauchgang im Fenster
+     * @param screens Bildschirmzustand des Fensters
      */
-    FrameLoop(GameWindow window, SimulationClock clock, RunSession session) {
+    FrameLoop(GameWindow window, SimulationClock clock, RunSession session, ScreenFlow screens) {
         this.window = window;
         this.clock = clock;
         this.session = session;
+        this.screens = screens;
         this.service = window.service();
         this.renderer = window.renderer();
         this.input = window.input();
@@ -65,11 +68,11 @@ final class FrameLoop {
     void tick(long now) {
         double dt = clock.frameSeconds(now);
         var settings = service.profile().settings();
-        if (window.screen() == Screen.PLAY && session.run() != null && session.intro().playing()) {
+        if (screens.screen() == Screen.PLAY && session.run() != null && session.intro().playing()) {
             playIntro(dt, settings);
-        } else if (window.screen() == Screen.PLAY && session.run() != null) {
+        } else if (screens.screen() == Screen.PLAY && session.run() != null) {
             simulate(dt, settings);
-        } else if (session.run() != null && window.inGameScreen()) {
+        } else if (session.run() != null && screens.inGameScreen()) {
             drawOverPausedRun(dt, settings);
         } else {
             drawOverTitle(dt, settings);
@@ -125,20 +128,20 @@ final class FrameLoop {
      * @param settings aktuelle Einstellungen
      */
     private void drawOverPausedRun(double dt, Settings settings) {
-        if (window.screen() == Screen.OUTCOME && session.ending().playing()) {
+        if (screens.screen() == Screen.OUTCOME && session.ending().playing()) {
             session.ending().advance(dt);
             renderer.update(dt, null, settings);
             renderer.renderEnding(session.ending().seconds(), settings);
             if (session.ending().seconds() > ENDING_LENGTH_SECONDS) session.finishEnding();
-        } else if (window.screen() == Screen.MAP) {
+        } else if (screens.screen() == Screen.MAP) {
             renderer.update(dt, null, settings);
             renderer.renderMap(session.run());
-            window.drawScreen(dt);
+            screens.drawScreen(dt);
         } else {
             renderer.update(dt, session.run(), settings);
             renderer.render(session.run(), settings, false);
-            renderer.dim(window.screen() == Screen.OUTCOME ? OUTCOME_DIM_SHARE : PAUSED_DIM_SHARE);
-            window.drawScreen(dt);
+            renderer.dim(screens.screen() == Screen.OUTCOME ? OUTCOME_DIM_SHARE : PAUSED_DIM_SHARE);
+            screens.drawScreen(dt);
         }
     }
 
@@ -152,9 +155,9 @@ final class FrameLoop {
     private void drawOverTitle(double dt, Settings settings) {
         clock.resetAccumulator();
         renderer.update(dt, null, settings);
-        renderer.renderTitle(settings, window.screen() == Screen.TITLE);
-        if (window.screen() != Screen.TITLE) renderer.dim(MENU_DIM_SHARE);
-        window.drawScreen(dt);
+        renderer.renderTitle(settings, screens.screen() == Screen.TITLE);
+        if (screens.screen() != Screen.TITLE) renderer.dim(MENU_DIM_SHARE);
+        screens.drawScreen(dt);
     }
 
     /**
@@ -166,8 +169,8 @@ final class FrameLoop {
     private void present(Settings settings) {
         window.audioContext(
                 session.run(),
-                !window.inGameScreen() && window.screen() != Screen.PLAY,
-                window.overlay());
+                !screens.inGameScreen() && screens.screen() != Screen.PLAY,
+                screens.overlay());
         view.present(renderer.ui(), settings.retroFilter());
         String message = service.takeStorageMessage();
         if (!message.isBlank()) window.toast(message);

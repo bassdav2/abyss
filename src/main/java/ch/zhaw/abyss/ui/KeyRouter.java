@@ -98,6 +98,7 @@ final class KeyRouter {
     private final WindowControls controls;
     private final GameService service;
     private final Gui gui;
+    private final ScreenFlow screens;
     private final RunScreens runScreens;
 
     /**
@@ -114,7 +115,8 @@ final class KeyRouter {
         this.controls = controls;
         this.service = window.service();
         this.gui = window.gui();
-        this.runScreens = window.runScreens();
+        this.screens = window.screenFlow();
+        this.runScreens = screens.runScreens();
     }
 
     /**
@@ -142,8 +144,8 @@ final class KeyRouter {
             return;
         }
         int digit = key.digit();
-        if (window.screen() != Screen.PLAY
-                && !(window.screen() == Screen.OUTCOME && session.endingPlaying()))
+        if (screens.screen() != Screen.PLAY
+                && !(screens.screen() == Screen.OUTCOME && session.endingPlaying()))
             key.sendToMenu(gui);
         screenKey(key, digit);
     }
@@ -164,7 +166,7 @@ final class KeyRouter {
      * im Ergebnis die Siegesszene beenden, sonst zum Titel.
      */
     private void escape() {
-        switch (window.screen()) {
+        switch (screens.screen()) {
             case PLAY -> {
                 if (session.introPlaying()) window.skipIntro();
                 else window.pause();
@@ -172,7 +174,7 @@ final class KeyRouter {
             case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> window.play();
             case LEVEL_UP -> window.pause();
             case SETTINGS, HELP -> {
-                if (window.inGameModal()) window.pause();
+                if (screens.inGameModal()) window.pause();
                 else window.title();
             }
             case OUTCOME -> {
@@ -190,7 +192,7 @@ final class KeyRouter {
      * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
      */
     private void screenKey(Press key, int digit) {
-        switch (window.screen()) {
+        switch (screens.screen()) {
             case PLAY -> {
                 if (session.introPlaying()) window.skipIntro();
                 else if (key.togglesInventory()) window.inventory();
