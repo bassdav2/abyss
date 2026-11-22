@@ -40,6 +40,69 @@ final class EnemyMachineFeedback {
     /** Mindeststärke des Bildblitzes beim Notschalter (0 bis 1). */
     private static final double CONSOLE_FLASH_SHARE = .15;
 
+    /** Rauchwolken beim Verschwinden der Schmugglerdrohne. */
+    private static final int SMUGGLER_SMOKE_COUNT = 8;
+
+    /** Grundtempo des Drohnenrauchs in Pixeln je Sekunde. */
+    private static final int SMUGGLER_SMOKE_SPEED_PX_PER_SECOND = 40;
+
+    /** Streuung des Drohnenrauchs in Bogenmass. */
+    private static final int SMUGGLER_SMOKE_SPREAD_RADIANS = 2;
+
+    /** Sterne beim Abfangen der Schmugglerdrohne. */
+    private static final int CAUGHT_STAR_COUNT = 24;
+
+    /** Grundtempo der Sterne beim Abfangen in Pixeln je Sekunde. */
+    private static final int CAUGHT_STAR_SPEED_PX_PER_SECOND = 110;
+
+    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
+    private static final double FULL_SPREAD_RADIANS = 6.3;
+
+    /** Startradius des Rings beim Abfangen in Pixeln. */
+    private static final int CAUGHT_RING_START_PX = 4;
+
+    /** Endradius des Rings beim Abfangen in Pixeln. */
+    private static final int CAUGHT_RING_END_PX = 34;
+
+    /** Dauer des Rings beim Abfangen in Sekunden. */
+    private static final double CAUGHT_RING_SECONDS = .5;
+
+    /** Startradius des Rings um den freigelegten Kern in Pixeln. */
+    private static final int EXPOSED_RING_START_PX = 4;
+
+    /** Endradius des Rings um den freigelegten Kern in Pixeln. */
+    private static final int EXPOSED_RING_END_PX = 40;
+
+    /** Dauer des Rings um den freigelegten Kern in Sekunden. */
+    private static final double EXPOSED_RING_SECONDS = .45;
+
+    /** Funken am freigelegten Kern. */
+    private static final int EXPOSED_SPARK_COUNT = 16;
+
+    /** Grundtempo der Funken am freigelegten Kern in Pixeln je Sekunde. */
+    private static final int EXPOSED_SPARK_SPEED_PX_PER_SECOND = 140;
+
+    /** Dampfwolken beim Kühlen des Kerns. */
+    private static final int VENTED_STEAM_COUNT = 30;
+
+    /** Grundtempo des Kühldampfs in Pixeln je Sekunde. */
+    private static final int VENTED_STEAM_SPEED_PX_PER_SECOND = 140;
+
+    /** Streuung des Kühldampfs in Bogenmass. */
+    private static final int VENTED_STEAM_SPREAD_RADIANS = 3;
+
+    /** Höhe des Rings über dem Notschalter in Pixeln. */
+    private static final int CONSOLE_RING_HEIGHT_PX = 12;
+
+    /** Startradius des Rings am Notschalter in Pixeln. */
+    private static final int CONSOLE_RING_START_PX = 4;
+
+    /** Endradius des Rings am Notschalter in Pixeln. */
+    private static final int CONSOLE_RING_END_PX = 40;
+
+    /** Dauer des Rings am Notschalter in Sekunden. */
+    private static final double CONSOLE_RING_SECONDS = .5;
+
     private final Effects fx;
     private final HudRenderer hud;
     private final ScreenFeel feel;
@@ -80,21 +143,45 @@ final class EnemyMachineFeedback {
     private void smugglerGone(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.SMOKE, x, y, 8, 40, -Math.PI / 2, 2, Pal.STEEL_5);
+        fx.burst(
+                Effects.Kind.SMOKE,
+                x,
+                y,
+                SMUGGLER_SMOKE_COUNT,
+                SMUGGLER_SMOKE_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                SMUGGLER_SMOKE_SPREAD_RADIANS,
+                Pal.STEEL_5);
         if (e.text().equals("ESCAPE")) hud.toast("SCHMUGGLERDROHNE ENTKOMMEN", Pal.STEEL_6);
     }
 
     private void smugglerCaught(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.STAR, x, y, 24, 110, 0, 6.3, Pal.RUST_6);
-        fx.ring(x, y, 4, 34, .5, Pal.RUST_6);
+        fx.burst(
+                Effects.Kind.STAR,
+                x,
+                y,
+                CAUGHT_STAR_COUNT,
+                CAUGHT_STAR_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.RUST_6);
+        fx.ring(x, y, CAUGHT_RING_START_PX, CAUGHT_RING_END_PX, CAUGHT_RING_SECONDS, Pal.RUST_6);
         hud.toast("BEUTE GESICHERT · +1 KERN", Pal.RUST_6);
     }
 
     private void coreExposed(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.ring(x, y, 4, 40, .45, Pal.RUST_6);
-        fx.burst(Effects.Kind.SPARK, x, y, 16, 140, 0, 6.3, Pal.RUST_6);
+        fx.ring(x, y, EXPOSED_RING_START_PX, EXPOSED_RING_END_PX, EXPOSED_RING_SECONDS, Pal.RUST_6);
+        fx.burst(
+                Effects.Kind.SPARK,
+                x,
+                y,
+                EXPOSED_SPARK_COUNT,
+                EXPOSED_SPARK_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.RUST_6);
         hud.toast("KERN FREIGELEGT · JETZT ANGREIFEN", Pal.RUST_6);
     }
 
@@ -114,7 +201,15 @@ final class EnemyMachineFeedback {
 
     private void coreVented(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.STEAM, x, y, 30, 140, -Math.PI / 2, 3, MachineFeedback.STEAM_WHITE);
+        fx.burst(
+                Effects.Kind.STEAM,
+                x,
+                y,
+                VENTED_STEAM_COUNT,
+                VENTED_STEAM_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                VENTED_STEAM_SPREAD_RADIANS,
+                MachineFeedback.STEAM_WHITE);
         hud.banner(
                 "KERN GEKÜHLT",
                 "Der Kern liegt frei · jetzt angreifen",
@@ -151,7 +246,13 @@ final class EnemyMachineFeedback {
                     case CRYO_SECTOR -> Pal.TEAL_5;
                     default -> Pal.RED_4;
                 };
-        fx.ring(x, y - 12, 4, 40, .5, color);
+        fx.ring(
+                x,
+                y - CONSOLE_RING_HEIGHT_PX,
+                CONSOLE_RING_START_PX,
+                CONSOLE_RING_END_PX,
+                CONSOLE_RING_SECONDS,
+                color);
         feel.flash = Math.max(feel.flash, CONSOLE_FLASH_SHARE);
         feel.flashColor = color;
         switch ((int) e.amount()) {
