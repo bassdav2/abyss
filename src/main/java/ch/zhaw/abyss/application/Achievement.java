@@ -5,6 +5,7 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Rarity;
 import ch.zhaw.abyss.domain.RoomCondition;
+import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.domain.Synergy;
 
 import java.util.Set;
@@ -203,10 +204,10 @@ public enum Achievement {
         static final int WARDEN_ROOMS = 5;
 
         /** Geschaffte Räume bis einschliesslich des Raums des zweiten Bosses. */
-        static final int REACTOR_ROOMS = 11;
+        static final int REACTOR_ROOMS = RoomGenerator.SECTOR_ROOMS + WARDEN_ROOMS;
 
         /** Geschaffte Räume bis einschliesslich des Raums des dritten Bosses. */
-        static final int BROOD_ROOMS = 17;
+        static final int BROOD_ROOMS = 2 * RoomGenerator.SECTOR_ROOMS + WARDEN_ROOMS;
 
         /** Mindeststufe der Schwierigkeit für {@link Achievement#PRESSURE}. */
         static final int PRESSURE_LEVEL = 3;
