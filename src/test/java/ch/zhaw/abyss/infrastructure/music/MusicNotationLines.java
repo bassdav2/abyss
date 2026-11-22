@@ -116,18 +116,19 @@ final class MusicNotationLines {
 
     private static List<String> patterns() {
         var lines = new ArrayList<String>();
-        lines.add("schritte mit taktstrich: " + Notation.tokens("d5:3 . | x:2 .:2 | a - - b", 4));
-        lines.add("schritte ohne taktstrich: " + Notation.tokens("a:2 b . - c:3", 4));
-        lines.add("schritte mit leerem takt: " + Notation.tokens(" | a b c d | | e:4 |", 4));
+        lines.add(
+                "schritte mit taktstrich: " + StepPattern.tokens("d5:3 . | x:2 .:2 | a - - b", 4));
+        lines.add("schritte ohne taktstrich: " + StepPattern.tokens("a:2 b . - c:3", 4));
+        lines.add("schritte mit leerem takt: " + StepPattern.tokens(" | a b c d | | e:4 |", 4));
         lines.add(
                 "melodie "
                         + notes(
-                                Notation.melody(
+                                StepPattern.melody(
                                         "d5:12 f5:4 | e5 - . c5!+e5 .:4 bb3? c#4:7", 16, BAR)));
         lines.add(
                 "melodie in achteln "
-                        + notes(Notation.melody("a4 - c5+e5+g5 . b4? - - -", 8, BAR)));
-        lines.add("schlaege " + notes(Notation.hits("x X o . - x:3 | X:4 o:4", 8, BAR)));
+                        + notes(StepPattern.melody("a4 - c5+e5+g5 . b4? - - -", 8, BAR)));
+        lines.add("schlaege " + notes(StepPattern.hits("x X o . - x:3 | X:4 o:4", 8, BAR)));
         return lines;
     }
 
@@ -140,7 +141,7 @@ final class MusicNotationLines {
         lines.add("grundtoene ab 26 " + notes(Notation.roots(spans, 26, .85)));
         lines.addAll(figures(spans, total));
         lines.addAll(voicings());
-        var pattern = Notation.hits(RHYTHM_EIGHTHS, 8, BAR);
+        var pattern = StepPattern.hits(RHYTHM_EIGHTHS, 8, BAR);
         lines.add("gekachelt bis 7 " + notes(Notation.tile(pattern, BAR, 7)));
         var tiled = Notation.tile(pattern, BAR, total);
         lines.add("nur takt 2 " + notes(Notation.only(tiled, "2", BAR)));
@@ -211,9 +212,9 @@ final class MusicNotationLines {
         lines.add(error("ton c", () -> PitchNames.pitch("c")));
         lines.add(error("akkord Hmaj7", () -> ChordSymbols.chord("Hmaj7")));
         lines.add(error("akkord Cxyz", () -> ChordSymbols.chord("Cxyz")));
-        lines.add(error("takt zu kurz", () -> Notation.tokens("a b c | d e f g", 4)));
-        lines.add(error("kein vielfaches", () -> Notation.tokens("a b c", 4)));
-        lines.add(error("schlag y", () -> Notation.hits("x y", 2, BAR)));
+        lines.add(error("takt zu kurz", () -> StepPattern.tokens("a b c | d e f g", 4)));
+        lines.add(error("kein vielfaches", () -> StepPattern.tokens("a b c", 4)));
+        lines.add(error("schlag y", () -> StepPattern.hits("x y", 2, BAR)));
         lines.add(error("basston q", () -> Notation.bassStep("q", chord, 36)));
         lines.add(
                 error("harmonie zu kurz", () -> new Song("probe", "Probe", 120, 4).harmony("C G")));

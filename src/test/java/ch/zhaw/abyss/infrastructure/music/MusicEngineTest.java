@@ -24,14 +24,15 @@ class MusicEngineTest {
 
     @Test
     void melodiesHoldRestAndValidateEveryBar() {
-        var notes = Notation.melody("d5:12 f5:4 | e5 - . c5!+e5 .:12", 16, 4);
+        var notes = StepPattern.melody("d5:12 f5:4 | e5 - . c5!+e5 .:12", 16, 4);
         assertEquals(5, notes.size());
         assertEquals(3, notes.get(0).length(), 1e-9);
         assertEquals(.5, notes.get(2).length(), 1e-9);
         assertEquals(1, notes.get(3).velocity(), 1e-9);
         assertEquals(4 + .75, notes.get(4).beat(), 1e-9);
         assertThrows(
-                IllegalArgumentException.class, () -> Notation.melody("d5:12 f5:3 | e5:16", 16, 4));
+                IllegalArgumentException.class,
+                () -> StepPattern.melody("d5:12 f5:3 | e5:16", 16, 4));
     }
 
     @Test

@@ -94,41 +94,6 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link StepPattern#tokens(String, int)}.
-     *
-     * @param text Muster der Notenschrift
-     * @param res Schritte je Takt
-     * @return Schritte in Folge, mit aufgelösten Kurzformen
-     */
-    static List<String> tokens(String text, int res) {
-        return StepPattern.tokens(text, res);
-    }
-
-    /**
-     * Leitet weiter an {@link StepPattern#melody(String, int, double)}.
-     *
-     * @param text Melodie der Notenschrift
-     * @param res Schritte je Takt
-     * @param barBeats Taktlänge in Schlägen
-     * @return Noten der Melodie
-     */
-    static List<Note> melody(String text, int res, double barBeats) {
-        return StepPattern.melody(text, res, barBeats);
-    }
-
-    /**
-     * Leitet weiter an {@link StepPattern#hits(String, int, double)}.
-     *
-     * @param text Schlagmuster der Notenschrift
-     * @param res Schritte je Takt
-     * @param barBeats Taktlänge in Schlägen
-     * @return Schlagzeugnoten
-     */
-    static List<Note> hits(String text, int res, double barBeats) {
-        return StepPattern.hits(text, res, barBeats);
-    }
-
-    /**
      * Übersetzt einen klingenden Schritt einer Begleitfigur in Töne zum aktuellen Akkord.
      *
      * <p>Schnittstelle der Begleitstrategien: {@link Accompaniment#follow} ist der Kontext, {@link
