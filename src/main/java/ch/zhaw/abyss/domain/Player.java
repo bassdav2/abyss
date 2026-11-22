@@ -80,7 +80,7 @@ public final class Player extends Actor {
      * @param build Ausstattung zum Start: Klasse, Startwaffe, Fähigkeit, Modus, Grundleben, Talente
      */
     Player(Build build) {
-        super(PLAYER_ID, START_X, GameRun.FLOOR, HIT_WIDTH, HEIGHT, PLACEHOLDER_HEALTH);
+        super(PLAYER_ID, START_X, WorldGeometry.FLOOR, HIT_WIDTH, HEIGHT, PLACEHOLDER_HEALTH);
         this.build = build;
         supplies = new Supplies(build);
         recompute();

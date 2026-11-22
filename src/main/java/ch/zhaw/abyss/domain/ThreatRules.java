@@ -241,7 +241,7 @@ final class ThreatRules {
                 Pickup.Kind.CORE,
                 TRIAL_REWARD_CORES,
                 run.view().layout().rewardX(),
-                GameRun.FLOOR - TRIAL_REWARD_HEIGHT);
+                WorldGeometry.FLOOR - TRIAL_REWARD_HEIGHT);
         run.emit(
                 new GameEvent(
                         GameEvent.Type.MACHINE,
