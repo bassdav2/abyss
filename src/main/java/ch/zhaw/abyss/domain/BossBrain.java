@@ -124,25 +124,27 @@ abstract class BossBrain extends Brain {
         attack(enemy).chosen(enemy, run);
     }
 
-    /** Leitet weiter an {@link BossAttack#windupSeconds} des gewählten Musters. */
+    /** Liefert die Ausholzeit des gewählten Musters; siehe {@link BossAttack#windupSeconds}. */
     @Override
     final double windupTime(Enemy enemy) {
         return attack(enemy).windupSeconds(enemy);
     }
 
-    /** Leitet weiter an {@link BossAttack#telegraph} des gewählten Musters. */
+    /** Liefert die Vorwarnung des gewählten Musters; siehe {@link BossAttack#telegraph}. */
     @Override
     final Telegraph telegraph(Enemy enemy, GameRun run) {
         return attack(enemy).telegraph(enemy, run);
     }
 
-    /** Leitet weiter an {@link BossAttack#windup} des gewählten Musters. */
+    /**
+     * Führt einen Schritt des Ausholens im gewählten Muster aus; siehe {@link BossAttack#windup}.
+     */
     @Override
     final void windup(Enemy enemy, GameRun run, double seconds) {
         attack(enemy).windup(this, enemy, run, seconds);
     }
 
-    /** Leitet weiter an {@link BossAttack#strikeSeconds} des gewählten Musters. */
+    /** Liefert die Angriffsdauer des gewählten Musters; siehe {@link BossAttack#strikeSeconds}. */
     @Override
     final double strikeTime(Enemy enemy) {
         return attack(enemy).strikeSeconds(enemy);
@@ -172,19 +174,24 @@ abstract class BossBrain extends Brain {
         attack(enemy).end(enemy, run);
     }
 
-    /** Leitet weiter an {@link BossAttack#recoverSeconds} des gewählten Musters. */
+    /** Liefert die Erholungszeit des gewählten Musters; siehe {@link BossAttack#recoverSeconds}. */
     @Override
     final double recoverTime(Enemy enemy) {
         return attack(enemy).recoverSeconds(enemy);
     }
 
-    /** Leitet weiter an {@link BossAttack#cooldownSeconds} des gewählten Musters. */
+    /**
+     * Liefert die Abklingzeit nach dem gewählten Muster; siehe {@link BossAttack#cooldownSeconds}.
+     */
     @Override
     final double cooldown(Enemy enemy) {
         return attack(enemy).cooldownSeconds(this, enemy);
     }
 
-    /** Leitet weiter an {@link BossAttack#recover} des gewählten Musters. */
+    /**
+     * Führt einen Schritt der Erholung nach dem gewählten Muster aus; siehe {@link
+     * BossAttack#recover}.
+     */
     @Override
     final void recover(Enemy enemy, GameRun run, double seconds) {
         attack(enemy).recover(this, enemy, run, seconds);
