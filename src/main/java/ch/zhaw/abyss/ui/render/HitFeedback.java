@@ -280,6 +280,8 @@ final class HitFeedback {
      * @return Winkel in Bogenmass
      */
     private double direction(GameRun run, double x) {
-        return x >= run.player().x() * PX ? -SPARK_TILT_RADIANS : Math.PI + SPARK_TILT_RADIANS;
+        return x >= run.view().player().x() * PX
+                ? -SPARK_TILT_RADIANS
+                : Math.PI + SPARK_TILT_RADIANS;
     }
 }

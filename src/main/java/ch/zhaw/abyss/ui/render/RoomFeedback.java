@@ -265,7 +265,7 @@ final class RoomFeedback {
     /** Zeigt die Raumkarte beim Durchgang; ein negativer Betrag bleibt ohne Karte. */
     private void door(EventContext context) {
         GameEvent e = context.event();
-        if (e.amount() >= 0) hud.roomCard(context.run().room());
+        if (e.amount() >= 0) hud.roomCard(context.run().view().room());
     }
 
     /**

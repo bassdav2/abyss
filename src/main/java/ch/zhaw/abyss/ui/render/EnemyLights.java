@@ -109,7 +109,7 @@ final class EnemyLights {
      */
     void light(GameRun run, int camX, double time, int px, int py) {
         int swarmLights = 0;
-        for (var e : run.enemies()) {
+        for (var e : run.view().enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN) continue;
             int ex = toPixels(e.x()) - camX, ey = toPixels(e.y() - e.height() * LIGHT_HEIGHT_SHARE);
             if (e.kind().swarm()) {

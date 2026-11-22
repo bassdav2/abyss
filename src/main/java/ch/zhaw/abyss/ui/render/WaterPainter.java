@@ -139,7 +139,7 @@ final class WaterPainter {
      */
     void drawFlood(GameRun run, FrameView view) {
         int camY = view.camY();
-        double level = run.breachLevel();
+        double level = run.view().breachLevel();
         if (level <= 0) return;
         int floor = RoomArt.FLOOR + camY, depth = (int) Math.round(level * FLOOD_MAX_DEPTH_PX);
         for (int x = 0; x < WIDTH_PX; x++) {
@@ -168,9 +168,9 @@ final class WaterPainter {
      */
     void drawLeaks(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        if (run.room().condition() != RoomCondition.LEAK) return;
+        if (run.view().room().condition() != RoomCondition.LEAK) return;
         int floor = RoomArt.FLOOR + camY;
-        for (var h : run.hazards()) {
+        for (var h : run.view().hazards()) {
             if (h.kind() != Hazard.Kind.STEAM) continue;
             int x = toPixels(h.x()) - camX + LEAK_JET_OFFSET_PX;
             if (x < -LEAK_VISIBILITY_MARGIN_PX || x > WIDTH_PX + LEAK_VISIBILITY_MARGIN_PX)

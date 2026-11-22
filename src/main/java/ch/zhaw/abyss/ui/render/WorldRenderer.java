@@ -177,7 +177,7 @@ public final class WorldRenderer {
      * @param run Tauchgang
      */
     public void renderMap(GameRun run) {
-        submarine.map(time, run.room().depth(), true);
+        submarine.map(time, run.view().room().depth(), true);
         compose();
     }
 
@@ -302,16 +302,16 @@ public final class WorldRenderer {
         ocean.update(dt);
         hud.update(dt);
         if (run == null) return;
-        var room = bank.room(run.room(), run.seed());
+        var room = bank.room(run.view().room(), run.view().seed());
         boolean dark = PowerSupply.blackout(run);
-        if (transition.enter(run.room())) {
-            camera.snap(run.player().x() * PIXELS_PER_UNIT, room.width(), W);
+        if (transition.enter(run.view().room())) {
+            camera.snap(run.view().player().x() * PIXELS_PER_UNIT, room.width(), W);
             fx.clear();
             transition.start();
             supply.reset(dark);
         }
         supply.update(dark, dt);
-        var p = run.player();
+        var p = run.view().player();
         camera.follow(
                 p.x() * PIXELS_PER_UNIT,
                 p.facing(),
@@ -335,7 +335,7 @@ public final class WorldRenderer {
      * @param showHud HUD anzeigen
      */
     public void render(GameRun run, Settings settings, boolean showHud) {
-        var room = bank.room(run.room(), run.seed());
+        var room = bank.room(run.view().room(), run.view().seed());
         actors.prepare(time, look);
         boolean calm = settings.reducedMotion();
         int camX = camera.left(), camY = calm ? 0 : camera.offsetY();
@@ -360,26 +360,26 @@ public final class WorldRenderer {
         int camX = view.camX(), camY = view.camY();
         boolean calm = view.calm();
         emissive.clear(0);
-        ocean.draw(frame, emissive, camX, run.room().sector(), calm);
+        ocean.draw(frame, emissive, camX, run.view().room().sector(), calm);
         frame.copyStrip(room.pixels(), room.width(), camX, camY, RoomArt.HEIGHT);
         roomProps.draw(room, view);
         fx.drawDecals(frame, camX, camY);
-        for (var h : run.hazards()) hazards.draw(h, view);
+        for (var h : run.view().hazards()) hazards.draw(h, view);
         water.drawLeaks(run, view);
         stations.draw(run, view);
         machines.drawBack(run, camX, camY, calm ? 0 : time);
         loot.drawCrates(run, view);
-        for (var e : run.enemies()) if (e.alive()) telegraphs.draw(e, view);
+        for (var e : run.view().enemies()) if (e.alive()) telegraphs.draw(e, view);
         beams.drawLances(run, view);
-        for (var e : run.enemies())
+        for (var e : run.view().enemies())
             if (e.alive() && e.kind() == EnemyKind.EMPRESS) empressAura.draw(e, view);
-        for (var e : run.enemies()) if (e.alive()) actors.drawEnemy(e, camX, camY);
+        for (var e : run.view().enemies()) if (e.alive()) actors.drawEnemy(e, camX, camY);
         actors.drawPlayer(run, camX, camY);
         actors.drawOrbitals(run, view);
         beams.drawBeams(run, view);
-        for (var q : run.projectiles()) projectiles.draw(q, run, view);
-        for (var pickup : run.pickups()) loot.drawPickup(pickup, view);
-        actors.drawSmear(run.player(), camX, camY);
+        for (var q : run.view().projectiles()) projectiles.draw(q, run, view);
+        for (var pickup : run.view().pickups()) loot.drawPickup(pickup, view);
+        actors.drawSmear(run.view().player(), camX, camY);
         machines.drawFront(run, camX, camY, time);
         water.drawFlood(run, view);
         fx.draw(frame, emissive, camX, camY);

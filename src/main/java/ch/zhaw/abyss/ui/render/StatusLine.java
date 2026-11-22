@@ -113,14 +113,14 @@ final class StatusLine implements HudElement {
     @Override
     public void draw(Frame f, GameRun run, double time) {
         int cx = W / 2;
-        double breach = run.breachRemaining();
+        double breach = run.view().breachRemaining();
         if (breach > 0) drawBreach(f, cx, breach, time);
-        if (run.phase() != GameRun.Phase.RUNNING) return;
-        int swarm = run.hordeRemaining();
-        for (var e : run.enemies()) if (e.alive() && e.kind().swarm()) swarm++;
+        if (run.view().phase() != GameRun.Phase.RUNNING) return;
+        int swarm = run.view().hordeRemaining();
+        for (var e : run.view().enemies()) if (e.alive() && e.kind().swarm()) swarm++;
         var parts = new ArrayList<String>();
-        if (run.room().waveCount() > SINGLE_WAVE_COUNT)
-            parts.add("WELLE " + (run.wave() + 1) + "/" + run.room().waveCount());
+        if (run.view().room().waveCount() > SINGLE_WAVE_COUNT)
+            parts.add("WELLE " + (run.view().wave() + 1) + "/" + run.view().room().waveCount());
         if (swarm > 0) parts.add("SCHWARM " + swarm);
         int y = breach > 0 ? LINE_Y_BELOW_BREACH_UI_PX : LINE_Y_UI_PX;
         if (!parts.isEmpty()) {
@@ -162,7 +162,7 @@ final class StatusLine implements HudElement {
     }
 
     private void drawThreat(Frame f, GameRun run, int cx, int y, double time) {
-        var threat = run.room().threat();
+        var threat = run.view().room().threat();
         if (threat != Threat.NONE) {
             String text = "BEDROHUNG · " + threat.title().toUpperCase();
             int w = font.width(text) + THREAT_PADDING_UI_PX;

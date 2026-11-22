@@ -11,6 +11,7 @@ import static ch.zhaw.abyss.ui.render.HudWidgets.panel;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Player;
+import ch.zhaw.abyss.domain.RunView;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Argb;
@@ -175,7 +176,7 @@ final class VitalsPanel implements HudElement {
     /** Zeichnet Leben, Energie, Medkits und Stufe in dieser Reihenfolge. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
-        var p = run.player();
+        var p = run.view().player();
         drawHealth(f, p);
         drawEnergy(f, p);
         drawRepairKits(f, p);
@@ -266,9 +267,10 @@ final class VitalsPanel implements HudElement {
 
     private void drawLevel(Frame f, GameRun run, Player p, double time) {
         // XP: violette Leiste zur nächsten Stufe, Stufe als grosse Zahl
-        double need = GameRun.xpToNext(p.level());
+        double need = RunView.xpToNext(p.level());
         boolean pending =
-                run.pendingLevelUps() > 0 && ((int) (time * LEVEL_BLINK_PER_SECOND)) % 2 == 0;
+                run.view().pendingLevelUps() > 0
+                        && ((int) (time * LEVEL_BLINK_PER_SECOND)) % 2 == 0;
         String level = "" + p.level();
         font.drawOutlined(
                 f,

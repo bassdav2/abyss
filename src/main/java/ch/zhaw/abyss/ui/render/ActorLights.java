@@ -144,7 +144,7 @@ final class ActorLights {
      * @param time Uhr des Renderers in Sekunden, auch bei ruhiger Darstellung laufend
      */
     void light(GameRun run, int camX, double time) {
-        var p = run.player();
+        var p = run.view().player();
         int px = toPixels(p.x()) - camX, py = toPixels(p.y());
         lightPlayer(p, px, py);
         enemyLights.light(run, camX, time, px, py);
@@ -197,7 +197,7 @@ final class ActorLights {
      */
     private void lightProjectiles(GameRun run, int camX, double time) {
         int shotLights = 0;
-        for (var q : run.projectiles()) {
+        for (var q : run.view().projectiles()) {
             int sx = toPixels(q.x()) - camX;
             // Bitgenau (V4): Der Zähler steigt in der Bedingung und nur für Geschosse im Bild
             // (Kurzschluss); ab dem Überschreiten der Grenze bleiben alle weiteren ohne Licht.
@@ -231,7 +231,7 @@ final class ActorLights {
      * @param time Uhr des Renderers in Sekunden; Takt des Flackerns
      */
     private void lightHazards(GameRun run, int camX, double time) {
-        for (var h : run.hazards()) {
+        for (var h : run.view().hazards()) {
             if (h.kind() == Hazard.Kind.ELECTRIC && h.active())
                 lights.point(
                         toPixels(h.x()) - camX,
@@ -259,7 +259,7 @@ final class ActorLights {
      * @param camX linke Bildkante in Pixeln
      */
     private void lightBeams(GameRun run, int camX) {
-        for (var beam : run.beams())
+        for (var beam : run.view().beams())
             if (beam.live())
                 for (int i = 1; i <= BEAM_LIGHT_COUNT; i++) {
                     double along = i / BEAM_LIGHT_DIVISOR;

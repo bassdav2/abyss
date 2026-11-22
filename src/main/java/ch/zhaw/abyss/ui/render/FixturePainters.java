@@ -76,7 +76,7 @@ final class FixturePainters {
     void drawBack(GameRun run, int camX, int camY, double time) {
         int floor = RoomArt.FLOOR + camY;
         var pass = new FixturePainter.Pass(floor, time, camY);
-        for (var m : run.fixtures()) {
+        for (var m : run.view().fixtures()) {
             int x = toPixels(m.x()) - camX, half = toPixels(m.width() / 2);
             if (x + half < -DRAW_MARGIN_PX || x - half > Viewport.WIDTH_PX + DRAW_MARGIN_PX)
                 continue;
@@ -96,7 +96,7 @@ final class FixturePainters {
     void drawFront(GameRun run, int camX, int camY, double time) {
         int floor = RoomArt.FLOOR + camY;
         var pass = new FixturePainter.Pass(floor, time, camY);
-        for (var m : run.fixtures()) {
+        for (var m : run.view().fixtures()) {
             int x = toPixels(m.x()) - camX, half = toPixels(m.width() / 2);
             if (x + half < -DRAW_MARGIN_PX || x - half > Viewport.WIDTH_PX + DRAW_MARGIN_PX)
                 continue;
@@ -112,7 +112,7 @@ final class FixturePainters {
      * @param camX linke Kante des Bildausschnitts in Pixeln
      */
     void light(GameRun run, LightMap lights, int camX) {
-        for (var m : run.fixtures()) {
+        for (var m : run.view().fixtures()) {
             int x = toPixels(m.x()) - camX;
             if (x < -LIGHT_MARGIN_PX || x > Viewport.WIDTH_PX + LIGHT_MARGIN_PX) continue;
             painters.get(m.kind()).addLights(m, x, lights);
@@ -128,7 +128,7 @@ final class FixturePainters {
      * @param dt Schrittweite in Sekunden
      */
     void particles(GameRun run, Effects fx, double dt) {
-        for (var m : run.fixtures()) {
+        for (var m : run.view().fixtures()) {
             double x = m.x() * PIXELS_PER_UNIT;
             painters.get(m.kind()).emitParticles(m, x, fx, dt, random);
         }

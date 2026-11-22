@@ -51,17 +51,17 @@ final class TutorialHints implements HudElement {
     /** Zeichnet die Hinweise passend zur Phase des Raums, sonst nichts. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
-        if (run.room().depth() != 0 || run.cycle() != 0) return;
+        if (run.view().room().depth() != 0 || run.view().cycle() != 0) return;
         String[] lines;
-        if (run.phase() == GameRun.Phase.RUNNING && run.roomTime() < HINT_SECONDS)
+        if (run.view().phase() == GameRun.Phase.RUNNING && run.view().roomTime() < HINT_SECONDS)
             lines =
                     new String[] {
                         "A/D BEWEGEN  ·  LEERTASTE SPRINGEN  ·  J ANGREIFEN",
                         "SHIFT AUSWEICHEN  ·  K FÄHIGKEIT  ·  ROTE MARKIERUNGEN = ANGRIFF"
                     };
-        else if (run.phase() == GameRun.Phase.ROOM_CLEARED)
+        else if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
             lines =
-                    run.rewardAvailable()
+                    run.view().rewardAvailable()
                             ? new String[] {
                                 "E AN DER BEUTEKAPSEL: UPGRADE WÄHLEN",
                                 "DANACH RECHTS DURCH DIE TÜR"

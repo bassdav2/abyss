@@ -97,7 +97,7 @@ final class LootPainter {
      */
     void drawCrates(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        for (var crate : run.crates()) {
+        for (var crate : run.view().crates()) {
             if (!crate.intact()) continue;
             int shake =
                     crate.hitTime() > 0

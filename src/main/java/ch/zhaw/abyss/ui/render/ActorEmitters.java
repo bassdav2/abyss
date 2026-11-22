@@ -130,7 +130,7 @@ final class ActorEmitters {
      * @param dt reale Sekunden seit dem letzten Aufruf
      */
     void emitDashGhost(GameRun run, double dt) {
-        var p = run.player();
+        var p = run.view().player();
         if (p.dashTime() > 0) {
             feel.dashGhost -= dt;
             if (feel.dashGhost <= 0) {

@@ -125,10 +125,10 @@ final class RunInfoPanel implements HudElement {
     /** Zeichnet Raum, Durchlauf und Eskalation, danach Schrott und Kerne. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
-        var p = run.player();
+        var p = run.view().player();
         int x = W - EDGE_MARGIN_UI_PX - PANEL_WIDTH_UI_PX;
         panel(f, x, EDGE_MARGIN_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
-        String depth = String.format("%02d", run.room().depth() + 1);
+        String depth = String.format("%02d", run.view().room().depth() + 1);
         font.drawShadow(
                 f, depth, x + TEXT_INSET_X_UI_PX, DEPTH_Y_UI_PX, TEXT, SHADOW, DEPTH_TEXT_SCALE);
         font.drawShadow(
@@ -141,20 +141,20 @@ final class RunInfoPanel implements HudElement {
                 1);
         String cycle =
                 "DURCHLAUF "
-                        + (run.cycle() + 1)
-                        + (run.pressure() > 0 ? " · S" + run.pressure() : "");
+                        + (run.view().cycle() + 1)
+                        + (run.view().pressure() > 0 ? " · S" + run.view().pressure() : "");
         font.drawShadow(
                 f,
                 cycle,
                 x + TEXT_INSET_X_UI_PX,
                 CYCLE_Y_UI_PX,
-                run.pressure() > 0 ? Pal.RED_4 : MUTED,
+                run.view().pressure() > 0 ? Pal.RED_4 : MUTED,
                 SHADOW,
                 1);
-        if (run.escalation() > 0)
+        if (run.view().escalation() > 0)
             font.drawShadow(
                     f,
-                    "ESKALATION " + run.escalation(),
+                    "ESKALATION " + run.view().escalation(),
                     x + TEXT_INSET_X_UI_PX,
                     ESCALATION_Y_UI_PX,
                     Pal.prism(time * ESCALATION_HUE_PER_SECOND, ESCALATION_SATURATION_SHARE),

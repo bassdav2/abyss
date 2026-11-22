@@ -111,21 +111,26 @@ final class StationPainter {
      */
     void draw(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        var layout = run.layout();
+        var layout = run.view().layout();
         int rx = toPixels(layout.rewardX()) - camX, floor = RoomArt.FLOOR + camY;
         int frameIndex = (int) (view.time() * ANIMATION_FRAMES_PER_SECOND) % ANIMATION_FRAME_COUNT;
-        switch (run.room().kind()) {
+        switch (run.view().room().kind()) {
             case MERCHANT ->
                     canvas.drawSprite(PropArt.merchant(frameIndex), rx, floor, false, 0, 0);
             case SHRINE ->
                     canvas.drawSprite(
-                            PropArt.shrine(frameIndex, run.dealTaken()), rx, floor, false, 0, 0);
+                            PropArt.shrine(frameIndex, run.view().dealTaken()),
+                            rx,
+                            floor,
+                            false,
+                            0,
+                            0);
             case WORKSHOP ->
                     canvas.drawSprite(PropArt.workbench(frameIndex), rx, floor, false, 0, 0);
             default -> {
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED
-                        && run.room().kind() != RoomPlan.Kind.BRIDGE) {
-                    boolean open = !run.rewardAvailable();
+                if (run.view().phase() == GameRun.Phase.ROOM_CLEARED
+                        && run.view().room().kind() != RoomPlan.Kind.BRIDGE) {
+                    boolean open = !run.view().rewardAvailable();
                     canvas.drawSprite(PropArt.pod(open, frameIndex), rx, floor, false, 0, 0);
                     if (!open) drawClosedPodLure(view, layout, rx, floor);
                 }
@@ -145,15 +150,16 @@ final class StationPainter {
      */
     private void drawExit(GameRun run, FrameView view, RoomLayout layout, int camX, int floor) {
         int doorOpen =
-                run.phase() == GameRun.Phase.ROOM_CLEARED
+                run.view().phase() == GameRun.Phase.ROOM_CLEARED
                         ? Math.min(
                                 DOOR_OPEN_FRAME,
-                                (int) (run.roomTime() * DOOR_FRAMES_PER_SECOND) % DOOR_FRAME_WRAP)
+                                (int) (run.view().roomTime() * DOOR_FRAMES_PER_SECOND)
+                                        % DOOR_FRAME_WRAP)
                         : 0;
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = DOOR_OPEN_FRAME;
+        if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) doorOpen = DOOR_OPEN_FRAME;
         int dx = toPixels(layout.width()) - DOOR_INSET_PX - camX;
         canvas.drawSprite(PropArt.door(doorOpen), dx, floor, false, 0, 0);
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
+        if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) {
             int ax =
                     dx
                             - ARROW_GAP_PX

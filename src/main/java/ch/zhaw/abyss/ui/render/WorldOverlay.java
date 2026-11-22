@@ -91,7 +91,7 @@ final class WorldOverlay {
      */
     void drawPrompts(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        var interaction = run.interaction();
+        var interaction = run.view().interaction();
         if (interaction == Interaction.NONE || interaction == Interaction.LOCKED) return;
         if (interaction == Interaction.CONSOLE) {
             drawConsolePrompts(run, interaction, view);
@@ -99,15 +99,15 @@ final class WorldOverlay {
         }
         int x, y;
         if (interaction == Interaction.EXIT) {
-            x = toPixels(run.layout().width()) - EXIT_PROMPT_INSET_PX - camX;
+            x = toPixels(run.view().layout().width()) - EXIT_PROMPT_INSET_PX - camX;
             y = RoomArt.FLOOR - EXIT_PROMPT_HEIGHT_PX + camY;
         } else {
-            x = toPixels(run.layout().rewardX()) - camX;
+            x = toPixels(run.view().layout().rewardX()) - camX;
             y =
                     RoomArt.FLOOR
-                            - (run.room().kind() == RoomPlan.Kind.SHRINE
+                            - (run.view().room().kind() == RoomPlan.Kind.SHRINE
                                     ? SHRINE_PROMPT_HEIGHT_PX
-                                    : run.room().kind() == RoomPlan.Kind.MERCHANT
+                                    : run.view().room().kind() == RoomPlan.Kind.MERCHANT
                                             ? MERCHANT_PROMPT_HEIGHT_PX
                                             : STATION_PROMPT_HEIGHT_PX)
                             + camY;
@@ -129,9 +129,9 @@ final class WorldOverlay {
      */
     private void drawConsolePrompts(GameRun run, Interaction interaction, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        for (var m : run.fixtures())
+        for (var m : run.view().fixtures())
             if (m.kind() == Fixture.Kind.CONSOLE
-                    && Math.abs(m.x() - run.player().x()) < CONSOLE_PROMPT_RANGE) {
+                    && Math.abs(m.x() - run.view().player().x()) < CONSOLE_PROMPT_RANGE) {
                 int bob =
                         (int)
                                 Math.round(
@@ -155,7 +155,7 @@ final class WorldOverlay {
      */
     void drawOffscreenMarkers(GameRun run, FrameView view) {
         int camX = view.camX();
-        for (var e : run.enemies()) {
+        for (var e : run.view().enemies()) {
             if (!e.alive() || e.state() == Enemy.State.HIDDEN || e.kind().swarm()) continue;
             int x = toPixels(e.x()) - camX;
             if (x >= -MARKER_VISIBLE_MARGIN_PX && x <= WIDTH_PX + MARKER_VISIBLE_MARGIN_PX)

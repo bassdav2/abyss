@@ -132,17 +132,20 @@ final class SceneLighting {
     void lightRoom(GameRun run, RoomArt room, int camX, boolean calm, double time) {
         double ambient =
                 room.ambientLevel()
-                        + (run.phase() == GameRun.Phase.ROOM_CLEARED ? CLEARED_AMBIENT_BONUS : 0);
-        if (run.room().kind() == RoomPlan.Kind.BOSS || run.room().kind() == RoomPlan.Kind.BRIDGE)
+                        + (run.view().phase() == GameRun.Phase.ROOM_CLEARED
+                                ? CLEARED_AMBIENT_BONUS
+                                : 0);
+        if (run.view().room().kind() == RoomPlan.Kind.BOSS
+                || run.view().room().kind() == RoomPlan.Kind.BRIDGE)
             ambient -= BOSS_AMBIENT_PENALTY;
         double t = calm ? 0 : time;
         boolean alarm =
-                run.room().condition() == RoomCondition.ALARM
-                        && run.phase() == GameRun.Phase.RUNNING;
+                run.view().room().condition() == RoomCondition.ALARM
+                        && run.view().phase() == GameRun.Phase.RUNNING;
         double lit = supply.level(t, calm);
         ambient *= AMBIENT_UNPOWERED_SHARE + AMBIENT_POWERED_SHARE * lit;
         // Tintenwolke: fast alles Licht erlischt, nur Köder und Stirnlampe bleiben.
-        double ink = run.ink();
+        double ink = run.view().ink();
         ambient *= 1 - INK_AMBIENT_LOSS * ink;
         lit *= 1 - INK_LAMP_LOSS * ink;
         int ambientColor = room.ambient();
@@ -196,9 +199,9 @@ final class SceneLighting {
      * @param camX linke Bildkante in Pixeln
      */
     void lightRewardAndEffects(GameRun run, int camX) {
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED && run.rewardAvailable())
+        if (run.view().phase() == GameRun.Phase.ROOM_CLEARED && run.view().rewardAvailable())
             lights.point(
-                    toPixels(run.layout().rewardX()) - camX,
+                    toPixels(run.view().layout().rewardX()) - camX,
                     RoomArt.FLOOR - REWARD_LIGHT_HEIGHT_PX,
                     REWARD_LIGHT_RADIUS,
                     Pal.TEAL_5,

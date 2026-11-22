@@ -156,7 +156,7 @@ final class PlayerPainter {
      * @param look Aussehen der Spielfigur
      */
     void draw(GameRun run, int camX, int camY, double time, Cosmetics look) {
-        var p = run.player();
+        var p = run.view().player();
         var sprite = animator.sprite(run, look, time);
         int x = toPixels(p.x()) - camX, y = toPixels(p.y()) + camY;
         boolean flip = p.facing() < 0;
@@ -164,7 +164,7 @@ final class PlayerPainter {
                 p.invulnerableTime() > INVULNERABLE_BLINK_MIN_SECONDS
                         && p.dashTime() <= 0
                         && ((int) (time * INVULNERABLE_BLINK_STEPS_PER_SECOND)) % 2 == 0
-                        && run.phase() == GameRun.Phase.RUNNING;
+                        && run.view().phase() == GameRun.Phase.RUNNING;
         // Kurzer weisser Blitz, danach rötlich nachglühend: die Figur bleibt lesbar.
         int tint =
                 p.hurtTime() > HURT_FLASH_MIN_SECONDS
@@ -253,7 +253,7 @@ final class PlayerPainter {
      */
     void drawOrbitals(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        var blades = run.orbitals();
+        var blades = run.view().orbitals();
         for (int i = 0; i < blades.length; i += COORDINATES_PER_BLADE) {
             int x = toPixels(blades[i]) - camX, y = toPixels(blades[i + 1]) + camY;
             double a = view.time() * BLADE_SPIN_RADIANS_PER_SECOND + i;

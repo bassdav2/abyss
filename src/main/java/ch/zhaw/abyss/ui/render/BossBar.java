@@ -73,7 +73,7 @@ final class BossBar implements HudElement {
      */
     @Override
     public void draw(Frame f, GameRun run, double time) {
-        var boss = run.boss();
+        var boss = run.view().boss();
         if (boss == null
                 || boss.state() == ch.zhaw.abyss.domain.Enemy.State.SPAWNING
                         && messages.bossName() != null) return;

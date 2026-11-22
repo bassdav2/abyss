@@ -124,16 +124,16 @@ final class AmbientEmitters {
     private void ambientParticles(GameRun run, double dt, RoomArt room) {
         var r = fx.random();
         machines.particles(run, fx, dt);
-        var p = run.player();
+        var p = run.view().player();
         emitLeak(run, dt, r);
         actorSources.emitFromPlayer(p, dt, r);
-        for (var e : run.enemies()) {
+        for (var e : run.view().enemies()) {
             if (!e.alive()) continue;
             double ex = e.x() * PIXELS_PER_UNIT, ey = e.centerY() * PIXELS_PER_UNIT;
             actorSources.emitFromEnemyStatus(e, ex, ey, dt, r);
             actorSources.emitFromEnemyKind(e, ex, ey, dt, r);
         }
-        for (var h : run.hazards()) hazardSources.emitFromHazard(h, dt, r);
+        for (var h : run.view().hazards()) hazardSources.emitFromHazard(h, dt, r);
         emitFromSteamProps(room, dt, r);
     }
 
@@ -148,8 +148,8 @@ final class AmbientEmitters {
      * @param r Effektzufall
      */
     private void emitLeak(GameRun run, double dt, Random r) {
-        if (run.room().condition() == RoomCondition.LEAK)
-            for (var h : run.hazards())
+        if (run.view().room().condition() == RoomCondition.LEAK)
+            for (var h : run.view().hazards())
                 if (h.kind() == Hazard.Kind.STEAM && r.nextDouble() < dt * LEAK_SPRAY_PER_SECOND)
                     fx.burst(
                             Effects.Kind.GOO,
@@ -160,7 +160,7 @@ final class AmbientEmitters {
                             -Math.PI / 2,
                             LEAK_SPRAY_SPREAD,
                             LEAK_SPRAY_WATER);
-        if (run.room().condition() == RoomCondition.LEAK
+        if (run.view().room().condition() == RoomCondition.LEAK
                 && r.nextDouble() < dt * LEAK_DRIP_PER_SECOND)
             fx.burst(
                     Effects.Kind.GOO,

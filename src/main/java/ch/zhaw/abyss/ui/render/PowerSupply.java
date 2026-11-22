@@ -49,8 +49,8 @@ final class PowerSupply {
      * @return {@code true}, solange der Raum dunkel bleibt
      */
     static boolean blackout(GameRun run) {
-        return run.room().condition() == RoomCondition.BLACKOUT
-                && run.phase() == GameRun.Phase.RUNNING;
+        return run.view().room().condition() == RoomCondition.BLACKOUT
+                && run.view().phase() == GameRun.Phase.RUNNING;
     }
 
     /**

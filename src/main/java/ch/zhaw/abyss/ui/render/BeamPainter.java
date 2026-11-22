@@ -154,9 +154,9 @@ final class BeamPainter {
      */
     void drawLances(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         boolean blink = ((int) (view.time() * LANCE_BLINK_STEPS_PER_SECOND)) % 2 == 0;
-        for (var lance : run.lances()) {
+        for (var lance : run.view().lances()) {
             double progress = lance.progress();
             int color = lanceColor(lance.style(), lance.hue() + view.time() * LANCE_HUE_PER_SECOND);
             double alpha = LANCE_BASE_ALPHA + LANCE_ALPHA_PER_PROGRESS * progress;
@@ -218,7 +218,7 @@ final class BeamPainter {
      */
     void drawBeams(GameRun run, FrameView view) {
         int camX = view.camX(), camY = view.camY();
-        for (var beam : run.beams()) {
+        for (var beam : run.view().beams()) {
             int x0 = toPixels(beam.x1()) - camX, y0 = toPixels(beam.y1()) + camY;
             int x1 = toPixels(beam.x2()) - camX, y1 = toPixels(beam.y2()) + camY;
             double length = Math.hypot(x1 - x0, y1 - y0);

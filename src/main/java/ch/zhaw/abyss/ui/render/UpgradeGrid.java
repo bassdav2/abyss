@@ -93,7 +93,7 @@ final class UpgradeGrid implements HudElement {
      */
     @Override
     public void draw(Frame f, GameRun run, double time) {
-        var p = run.player();
+        var p = run.view().player();
         var items = sortedUpgrades(p);
         int capacity = UPGRADE_COLUMNS * UPGRADE_ROWS;
         int shown = Math.min(items.size(), items.size() > capacity ? capacity - 1 : capacity);

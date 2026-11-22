@@ -127,23 +127,24 @@ final class ScreenFinish {
      */
     void apply(GameRun run, boolean calm) {
         post.bloom(frame, emissive, BLOOM_STRENGTH);
-        int sector = run.room().sector();
+        int sector = run.view().room().sector();
         var grade = SectorGrade.of(sector);
         int shadow = grade.shadow();
         int highlight = grade.highlight();
         // Eskalation: das Licht kippt mit jedem Raum weiter ins Violette des Abgrunds.
-        double abyss = Math.min(ABYSS_TINT_MAX_SHARE, run.escalation() * ABYSS_TINT_PER_ESCALATION);
+        double abyss =
+                Math.min(ABYSS_TINT_MAX_SHARE, run.view().escalation() * ABYSS_TINT_PER_ESCALATION);
         if (abyss > 0) {
             shadow = Pal.mix(shadow, ABYSS_SHADOW, abyss);
             highlight = Pal.mix(highlight, ABYSS_HIGHLIGHT, abyss * ABYSS_HIGHLIGHT_FACTOR);
         }
         post.grade(frame, shadow, highlight, GRADE_STRENGTH, 0);
         double lowHealth =
-                run.player().health() < run.player().maxHealth() * LOW_HEALTH_SHARE
+                run.view().player().health() < run.view().player().maxHealth() * LOW_HEALTH_SHARE
                         ? LOW_HEALTH_VIGNETTE_BASE
                                 + LOW_HEALTH_VIGNETTE_SWING * Math.sin(lowHealthPulse)
                         : 0;
-        post.vignette(frame, INK_VIGNETTE_BASE + INK_VIGNETTE_PER_INK * run.ink(), Pal.INK);
+        post.vignette(frame, INK_VIGNETTE_BASE + INK_VIGNETTE_PER_INK * run.view().ink(), Pal.INK);
         if (lowHealth > 0) post.vignette(frame, lowHealth, Pal.RED_1);
         if (feel.aberration > 0 && !calm)
             post.aberration(
@@ -153,7 +154,7 @@ final class ScreenFinish {
                             : WEAK_ABERRATION_PX);
         if (feel.flash > 0)
             post.flash(frame, feel.flashColor, Math.min(FLASH_MAX_SHARE, feel.flash));
-        if (!calm) tilt(run.listTilt());
+        if (!calm) tilt(run.view().listTilt());
     }
 
     /**

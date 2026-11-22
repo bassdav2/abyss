@@ -54,11 +54,11 @@ final class DiverAnimator {
      * @return aktuelles Einzelbild
      */
     Sprite sprite(GameRun run, Cosmetics look, double time) {
-        var p = run.player();
+        var p = run.view().player();
         var anims = bank.diver(look, p.weapon(), p.diver());
         DiverArt.Anim anim;
         int index = 0;
-        if (run.phase() == GameRun.Phase.DEFEAT) anim = DiverArt.Anim.DOWN;
+        if (run.view().phase() == GameRun.Phase.DEFEAT) anim = DiverArt.Anim.DOWN;
         else if (p.hurtTime() > HURT_ANIMATION_MIN_SECONDS) {
             anim = DiverArt.Anim.HURT;
             index = p.hurtTime() > HURT_FIRST_FRAME_MIN_SECONDS ? 0 : 1;

@@ -251,7 +251,7 @@ final class ProjectilePainter {
                 sprite,
                 x,
                 y + AFTERIMAGE_FOOT_OFFSET_PX,
-                run.player().facing() < 0,
+                run.view().player().facing() < 0,
                 Argb.alpha(Pal.VIOLET_4, AFTERIMAGE_ALPHA * a));
         emissive.glow(x, y, AFTERIMAGE_GLOW_RADIUS_PX, Pal.VIOLET_4, AFTERIMAGE_GLOW_INTENSITY * a);
     }

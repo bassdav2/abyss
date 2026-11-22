@@ -37,7 +37,7 @@ record EventContext(
      * @return Mitte der Figur in Pixeln der Pixelwelt
      */
     double playerX() {
-        return run.player().x() * PX;
+        return run.view().player().x() * PX;
     }
 
     /**
@@ -46,6 +46,6 @@ record EventContext(
      * @return Mitte der Figur in Pixeln der Pixelwelt
      */
     double playerY() {
-        return run.player().centerY() * PX;
+        return run.view().player().centerY() * PX;
     }
 }

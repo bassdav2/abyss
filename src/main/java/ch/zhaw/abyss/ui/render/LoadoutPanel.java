@@ -99,7 +99,7 @@ final class LoadoutPanel implements HudElement {
     /** Zeichnet Waffe, Fähigkeit und Ausweichen als Felder und daneben die Textspalte. */
     @Override
     public void draw(Frame f, GameRun run, double time) {
-        var p = run.player();
+        var p = run.view().player();
         int y = H - EDGE_MARGIN_UI_PX - ROW_HEIGHT_UI_PX;
         widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
         drawWeaponPips(f, p, y);
