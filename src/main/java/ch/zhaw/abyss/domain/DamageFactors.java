@@ -165,7 +165,7 @@ final class DamageFactors {
                                 || source == Source.DRONE);
         if (e.plated && plain) damage *= PLATED_DAMAGE_FACTOR;
         // Im Panzerschwarm ersetzt der Panzer die Schale, sonst wären Krabben fast unverwundbar.
-        if (e.kind == EnemyKind.CRAB && plain && !e.plated && shellFront(e, hit.sourceX())) {
+        if (e.behavior.bearsShell() && plain && !e.plated && shellFront(e, hit.sourceX())) {
             damage *= CRAB_SHELL_DAMAGE_FACTOR;
             if (run.rng.nextInt(CRAB_BLOCK_EVENT_ONE_IN) == 0)
                 run.emit(GameEvent.at(GameEvent.Type.BLOCK, e.x, e.centerY()));
@@ -237,9 +237,9 @@ final class DamageFactors {
     }
 
     /**
-     * Die Schale der Panzerkrabbe schützt vorn, solange sie nicht zuschlägt oder betäubt ist.
+     * Eine Schale schützt vorn, solange ihr Träger nicht zuschlägt oder betäubt ist.
      *
-     * @param e Panzerkrabbe
+     * @param e Gegner mit Schale ({@link EnemyBehavior#bearsShell})
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten
      * @return {@code true}, wenn der Treffer von vorn auf die Schale geht
      */
@@ -250,14 +250,15 @@ final class DamageFactors {
     }
 
     /**
-     * Ein Schildträger blockt von vorn, solange er sich nicht erholt oder betäubt ist.
+     * Ein Gegner mit Schild ({@link EnemyBehavior#bearsShield}) blockt von vorn, solange er sich
+     * nicht erholt oder betäubt ist.
      *
      * @param e getroffener Gegner
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten
-     * @return {@code true}, wenn ein Schildträger den Treffer frontal blockt
+     * @return {@code true}, wenn der Gegner einen Schild trägt und den Treffer frontal blockt
      */
     private static boolean blocksFront(Enemy e, double sourceX) {
-        return e.kind == EnemyKind.SHIELDBEARER
+        return e.behavior.bearsShield()
                 && e.state != Enemy.State.RECOVER
                 && e.state != Enemy.State.STUNNED
                 && Math.signum(sourceX - e.x) == e.facing;
