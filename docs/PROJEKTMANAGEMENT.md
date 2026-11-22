@@ -41,7 +41,7 @@ Diese Spannen sind neue Schätzungen, keine erfassten Ist-Zeiten. Reihenfolge un
 
 ## Risikoliste
 
-Stand Iteration 3 (26.10.2026), Nummern wie in der Projektskizze M1, fortgeführt. Visualisiert in `docs/diagrams/15-risikomatrix.svg` (Quelle: `RISKS` in `tools/write_diagrams.py`).
+Stand Iteration 3 (26.10.2026), Nummern wie in der Projektskizze M1, fortgeführt. Visualisiert in `docs/diagrams/15-risikomatrix.svg` (Quelle: `RISKS` in `tools/risikomatrix.py`).
 
 | Nr. | Risiko | Wahrsch. / Schaden | Änderung seit Iteration 2 | Massnahme / Status |
 |---|---|---|---|---|

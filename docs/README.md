@@ -32,7 +32,7 @@ Stellen mit `[TEAM]` ergänzt oder bestätigt das Projektteam: Namen, Rollen, St
 
 ## UML-Diagramme
 
-Quellen als PlantUML (`.puml`), gerendert als SVG und PNG. Die `.puml`-Dateien hier sind die Quellen; ein Diagramm neu erzeugen: `plantuml -charset UTF-8 -tsvg <Name>.puml` und `plantuml -charset UTF-8 -tpng <Name>.puml`. `tools/write_diagrams.py` enthält einen älteren Stand der Quellen und würde die Dateien hier überschreiben.
+Quellen als PlantUML (`.puml`), gerendert als SVG und PNG. Die `.puml`-Dateien unter `docs/diagrams` sind die Quellen; ein Diagramm nach einer Änderung neu erzeugen: `python3 tools/render_diagrams.py docs/diagrams/<Name>.puml` (ruft `plantuml` auf, schreibt SVG und PNG neben die Quelle und löscht nichts). Die Risikomatrix hat keine `.puml`-Quelle; sie entsteht mit `python3 tools/risikomatrix.py` aus der Risikoliste im Skript.
 
 | Nr. | Diagramm | Verwendet in |
 |---|---|---|
