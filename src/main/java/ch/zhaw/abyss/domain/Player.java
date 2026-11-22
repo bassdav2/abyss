@@ -118,9 +118,6 @@ public final class Player extends Actor {
      */
     double deathEyeTime, bastionTime;
 
-    /** Druckwellenkern: Abschüsse seit der letzten Druckwelle. */
-    int novaKills;
-
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
 
@@ -153,9 +150,6 @@ public final class Player extends Actor {
 
     /** Verbleibende Ladungen des Barrierenfelds im Raum. */
     int barrierCharges;
-
-    /** Tiefenrausch: Abschüsse zur nächsten Stufe. */
-    int killsTowardRush;
 
     /** Tiefenrausch: gesammelte Stufen; Teil des Spielstands. */
     int rushStacks;

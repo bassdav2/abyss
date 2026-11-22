@@ -86,6 +86,12 @@ final class KillUpgrades {
     private final GameRun run;
     private final Combat combat;
 
+    /** Tiefenrausch: Abschüsse zur nächsten Stufe, ab 0. */
+    private int killsTowardRush;
+
+    /** Druckwellenkern: Abschüsse seit der letzten Nova, ab 0. */
+    private int novaKills;
+
     /**
      * Merkt sich Tauchgang und Fassade; Figur und Werte werden je Abschuss neu gelesen.
      *
@@ -110,8 +116,8 @@ final class KillUpgrades {
         if (p.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * BLOOD_PACT_HEAL_SHARE);
         if (p.stacks(Item.PHASE_STORM) > 0 && p.dashTime > 0) p.dashCooldown = 0;
         if (p.stacks(Item.INFERNO) > 0 && e.statuses.active(Status.BURN)) spread(e);
-        if (p.stacks(Item.DEPTH_RUSH) > 0 && ++p.killsTowardRush >= DEPTH_RUSH_KILLS) {
-            p.killsTowardRush = 0;
+        if (p.stacks(Item.DEPTH_RUSH) > 0 && ++killsTowardRush >= DEPTH_RUSH_KILLS) {
+            killsTowardRush = 0;
             p.rushStacks += p.stacks(Item.DEPTH_RUSH);
         }
         if (p.stacks(Item.BLOODRUSH) > 0) {
@@ -131,8 +137,8 @@ final class KillUpgrades {
                 supernova
                         ? SUPERNOVA_KILLS_PER_NOVA
                         : NOVA_BASE_KILLS - NOVA_KILLS_SAVED_PER_STACK * p.stacks(Item.NOVA);
-        if (p.stacks(Item.NOVA) > 0 && ++p.novaKills >= novaEvery) {
-            p.novaKills = 0;
+        if (p.stacks(Item.NOVA) > 0 && ++novaKills >= novaEvery) {
+            novaKills = 0;
             double radius =
                     (NOVA_BASE_RADIUS + NOVA_RADIUS_PER_STACK * p.stacks(Item.NOVA))
                             * p.stats.area()
