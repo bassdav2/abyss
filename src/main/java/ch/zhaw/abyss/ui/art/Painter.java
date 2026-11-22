@@ -22,7 +22,7 @@ public final class Painter {
     /** Höhe der Leinwand in Pixeln. */
     final int height;
 
-    /** Farbebene als ARGB, zeilenweise; {@link RoomArt} liest sie direkt. */
+    /** Farbebene als ARGB, zeilenweise; {@link RoomArtBuilder} liest sie direkt. */
     final int[] color;
 
     /** Leuchtebene als ARGB, zeilenweise; {@link Pal#TRANSPARENT} heisst «leuchtet nicht». */
