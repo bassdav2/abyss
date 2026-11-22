@@ -214,59 +214,33 @@ public final class GameService {
         return true;
     }
 
-    /**
-     * Übernimmt ein Angebot aus Beute, Schwarzmarkt oder Werkstatt.
-     *
-     * @param offer Angebot
-     * @return {@code true}, wenn das Angebot übernommen wurde
-     */
+    /** Übernimmt ein Angebot aus Beute, Schwarzmarkt oder Werkstatt; meldet, ob es gelang. */
     public boolean take(Offer offer) {
         return run != null && run.take(offer);
     }
 
-    /**
-     * Wählt eine Verbesserung beim Level-Up.
-     *
-     * @param offer gewählte Verbesserung
-     * @return {@code true}, wenn sie übernommen wurde
-     */
+    /** Wählt eine Verbesserung beim Level-Up; meldet, ob sie übernommen wurde. */
     public boolean chooseLevelUp(Offer offer) {
         return run != null && run.chooseLevelUp(offer);
     }
 
-    /**
-     * Nimmt einen Handel am Schrein an.
-     *
-     * @param deal Handel
-     * @return {@code true}, wenn der Handel zustande kam
-     */
+    /** Nimmt einen Handel am Schrein an; meldet, ob er zustande kam. */
     public boolean acceptDeal(ShrineDeal deal) {
         return run != null && run.acceptDeal(deal);
     }
 
-    /**
-     * Nutzt die einmalige Gratisreparatur der Werkstatt.
-     *
-     * @return {@code true}, wenn repariert wurde
-     */
+    /** Nutzt die einmalige Gratisreparatur der Werkstatt; meldet, ob repariert wurde. */
     public boolean repair() {
         return run != null && run.repair();
     }
 
-    /**
-     * Löst den Notschalter des aktuellen Raums aus.
-     *
-     * @return {@code true}, wenn der Schalter bereit war
-     */
+    /** Löst den Notschalter des aktuellen Raums aus; meldet, ob er bereit war. */
     public boolean useConsole() {
         return run != null && run.useConsole();
     }
 
     /**
-     * Gibt neu erreichte Erfolge einmalig zur Anzeige heraus; leitet weiter an {@link
-     * ProgressLedger#drainAchievements}.
-     *
-     * @return seit dem letzten Aufruf erreichte Erfolge in Deklarationsfolge
+     * Gibt die seit dem letzten Aufruf erreichten Erfolge einmalig heraus, in Deklarationsfolge.
      */
     public List<Achievement> takeAchievements() {
         return ledger.drainAchievements();
@@ -285,12 +259,7 @@ public final class GameService {
         return true;
     }
 
-    /**
-     * Liefert das Ergebnis der Talente seit dem letzten Start oder Fortsetzen; leitet weiter an
-     * {@link ProgressLedger#lastCareer}.
-     *
-     * @return Ergebnis der Talente für die Auswertung
-     */
+    /** Ergebnis der Talente seit dem letzten Start oder Fortsetzen, für die Auswertung. */
     public CareerReport lastCareer() {
         return ledger.lastCareer();
     }
@@ -402,50 +371,30 @@ public final class GameService {
         }
     }
 
-    /**
-     * Liefert das aktuelle Profil.
-     *
-     * @return aktuelles Profil
-     */
+    /** Aktuelles Profil. */
     public Profile profile() {
         return profile;
     }
 
-    /**
-     * Liefert den zuletzt gesicherten Spielstand. Nach einem fehlgeschlagenen Schreiben liegt er
-     * nur im Speicher, nicht auf der Platte.
-     *
-     * @return Spielstand oder leer
-     */
+    /** Zuletzt gesicherter Spielstand oder leer; nach einem Schreibfehler nur im Speicher. */
     public Optional<RunCheckpoint> saved() {
         return saved;
     }
 
     /**
-     * Liefert den laufenden Tauchgang. Ohne Aufrufer in der Oberfläche (sie hält die Referenz aus
-     * {@link #start} und {@link #resume} selbst); bleibt, weil öffentlicher Vertrag.
-     *
-     * @return laufender Tauchgang oder {@code null}
+     * Laufender Tauchgang oder {@code null}. Die Oberfläche hält ihn selbst aus {@link #start} und
+     * {@link #resume}; Einstieg für die Tests ({@code ApplicationSession}).
      */
     public GameRun run() {
         return run;
     }
 
-    /**
-     * Liefert die Kerne des letzten Abschlusses; leitet weiter an {@link
-     * ProgressLedger#lastCoreReward}.
-     *
-     * @return beim letzten Abschluss insgesamt gutgeschriebene Kerne, 0 nach einer Zwischenbuchung
-     */
+    /** Beim letzten Abschluss insgesamt gutgeschriebene Kerne; 0 nach einer Zwischenbuchung. */
     public int lastCoreReward() {
         return ledger.lastCoreReward();
     }
 
-    /**
-     * Entnimmt die letzte Speichermeldung.
-     *
-     * @return Meldung oder leerer Text
-     */
+    /** Entnimmt die letzte Speichermeldung; leerer Text, wenn keine vorliegt. */
     public String takeStorageMessage() {
         var message = storageMessage;
         storageMessage = "";
