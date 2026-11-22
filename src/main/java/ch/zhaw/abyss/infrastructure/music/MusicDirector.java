@@ -7,10 +7,10 @@ import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.domain.Threat;
 
 /**
- * Musikregie: wählt aus dem Spielzustand Stück, Intensität, Dämpfung und Tempo.
+ * Wählt als Musikregie aus dem Spielzustand Stück, Intensität, Dämpfung und Tempo.
  *
- * <p>Rein lesend und ohne Ton, daher ohne Ausgabegerät testbar. Die Stück- und Sektionskennungen
- * sind Zeichenketten und müssen zu den Kennungen in {@link Scores} passen.
+ * <p>Rein lesend und ohne Ton, daher ohne Ausgabegerät testbar. Die Stückkennungen kommen aus
+ * {@link SongIds}, unter denen auch der Katalog {@link Scores} die Stücke führt.
  *
  * <p>Muster: Pure Fabrication, Mitspieler {@link GameRun}. Zustandslos.
  */

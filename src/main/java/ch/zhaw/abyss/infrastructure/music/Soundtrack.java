@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Musikspur des Bordaudios: wechselt das Stück mit Überblendung, glättet Intensität und Tempo und
- * rendert den aktuellen und die ausklingenden Abspieler.
+ * Führt die Musikspur des Bordaudios: wechselt das Stück mit Überblendung, glättet Intensität und
+ * Tempo und rendert den aktuellen und die ausklingenden Abspieler.
  *
  * <p>Zwei Einstiege, weil Wechsel und Glättung auch bei stummer Musik laufen ({@link
  * #update(double)}), das Rendern aber nur bei hörbarer ({@link #render(double[], double[], int)}).

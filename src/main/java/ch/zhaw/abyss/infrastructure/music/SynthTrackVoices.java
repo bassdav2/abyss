@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Stimmen einer Synthesizerspur: wählt eine freie oder die älteste Stimme, bindet Töne einer
- * einstimmigen Stimme und lässt fällige Töne los.
+ * Spielt die Stimmen einer Synthesizerspur: wählt eine freie oder die älteste Stimme, bindet Töne
+ * einer einstimmigen Stimme und lässt fällige Töne los.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}. Hält die Stimmen der
  * Spur.

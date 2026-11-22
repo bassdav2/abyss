@@ -5,8 +5,8 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Eine Stimme der Partitur: Instrument, Noten und Mischung. {@code layer} ist die Intensität, ab
- * der die Stimme einsetzt; so baut sich jedes Stück mit dem Kampfgeschehen auf.
+ * Beschreibt eine Stimme der Partitur: Instrument, Noten und Mischung. {@code layer} ist die
+ * Intensität, ab der die Stimme einsetzt; so baut sich jedes Stück mit dem Kampfgeschehen auf.
  *
  * <p>Genau eines von {@link #patch} und {@link #drum} ist gesetzt. Die Setter geben die Stimme
  * zurück; {@link #bars} und {@link #transpose} wirken nur auf die bis dahin eingetragenen Noten.

@@ -3,8 +3,8 @@ package ch.zhaw.abyss.infrastructure.music;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Begrenzte Warteschlange der Klanganforderungen zwischen Spiel-Thread (schreibt) und Audio-Thread
- * (entnimmt), als Ringpuffer ohne Sperren.
+ * Reicht Klanganforderungen vom Spiel-Thread (schreibt) an den Audio-Thread (entnimmt) weiter, als
+ * begrenzter Ringpuffer ohne Sperren.
  *
  * <p>Muster: Pure Fabrication (aus {@link SoundMixer} gelöst), Mitspieler {@link SoundMixer}.
  */

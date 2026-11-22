@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Stimmen einer Schlagzeugspur: vier Stimmen reihum, das Pumpen der Bassdrum meldet sie dem
- * Abspieler.
+ * Spielt die Stimmen einer Schlagzeugspur: vier Klangrezepte ({@link DrumSound}) reihum; das Pumpen
+ * der Bassdrum meldet sie dem Abspieler.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link TrackVoices}. Hält die Stimmen der
  * Spur.

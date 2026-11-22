@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Die Stimmen einer Spur: löst Noten aus, lässt sie los, rendert und verstummt.
+ * Spielt die Stimmen einer Spur: löst Noten aus, lässt sie los, rendert und verstummt.
  *
  * <p>Die Umsetzung folgt fest aus der Spurart ({@link Track}); sie ersetzt die frühere
  * Fallunterscheidung nach Spurart im {@link SongPlayer} durch Polymorphie. Nicht zustandslos: jede

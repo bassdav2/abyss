@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Ein Musikstück: Tempo, Länge, Harmonie, Stimmen und Raumklang. Die Hilfsmethoden erzeugen
- * Begleitungen aus der Harmonie, damit die Partituren kurz und lesbar bleiben.
+ * Beschreibt ein Musikstück: Tempo, Länge, Harmonie, Stimmen und Raumklang. Die Hilfsmethoden
+ * erzeugen Begleitungen aus der Harmonie, damit die Partituren kurz und lesbar bleiben.
  *
  * <p>Die Partituren schreiben Raumklang, Swing und Pegel direkt in die Felder; danach wird das
  * Stück nur noch gelesen. Die Begleitmethoden brauchen eine vorher gesetzte {@link
  * #harmony(String)}.
+ *
+ * <p>Muster: Creator (legt seine Stimmen {@link Part} an), Mitspieler {@link Accompaniment}, {@link
+ * StepPattern}, {@link NoteLists}.
  */
 final class Song {
     /** Schläge je Takt. */

@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Summe des Bordaudios: Rumpelfilter, Unterwasserfilter und Pegel der Musik, dazu die Klänge,
- * danach Begrenzer und weiche Kappung.
+ * Bildet die Summe des Bordaudios: Rumpelfilter, Unterwasserfilter und Pegel der Musik, dazu die
+ * Klänge, danach Begrenzer und weiche Kappung.
  *
  * <p>Die Ziele für Dämpfung und Lautstärke schreibt der Spiel-Thread; Glättung und Summe laufen im
  * Audio-Thread. Der Filterzustand wird nie zurückgesetzt, auch nicht, solange der Unterwasserfilter
