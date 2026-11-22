@@ -20,9 +20,6 @@ final class AbilityFeedback {
     /** Trauma (0 bis 1) eines Pulses vor dem Wackelfaktor der Einstellungen. */
     private static final double PULSE_SHAKE_TRAUMA = .2;
 
-    /** Trauma (0 bis 1) eines Strahls des Reaktors vor dem Wackelfaktor der Einstellungen. */
-    private static final double BEAM_SHAKE_TRAUMA = .25;
-
     /** Grösstes Trauma (0 bis 1) einer Explosion vor dem Wackelfaktor der Einstellungen. */
     private static final double EXPLOSION_MAX_SHAKE_TRAUMA = .8;
 
@@ -51,6 +48,7 @@ final class AbilityFeedback {
     private final Camera camera;
     private final HudRenderer hud;
     private final ScreenFeel feel;
+    private final WeaponFeedback weapons;
 
     /**
      * Legt die Gruppe mit den Mitspielern an, auf die ihre Reaktionen wirken.
@@ -65,6 +63,7 @@ final class AbilityFeedback {
         this.camera = camera;
         this.hud = hud;
         this.feel = feel;
+        this.weapons = new WeaponFeedback(fx, camera);
     }
 
     /**
@@ -74,21 +73,16 @@ final class AbilityFeedback {
      */
     void register(Map<GameEvent.Type, EventReaction> reactions) {
         reactions.put(GameEvent.Type.PULSE, this::pulse);
-        reactions.put(GameEvent.Type.ARC, this::arc);
-        reactions.put(GameEvent.Type.CHAIN, this::chain);
         reactions.put(GameEvent.Type.SHIELD, this::shield);
-        reactions.put(GameEvent.Type.SHOT, this::shot);
-        reactions.put(GameEvent.Type.HARPOON, this::shot);
-        reactions.put(GameEvent.Type.TORPEDO, this::shot);
         reactions.put(GameEvent.Type.EXPLOSION, this::explosion);
         reactions.put(GameEvent.Type.FREEZE, this::freeze);
         reactions.put(GameEvent.Type.SONAR, this::sonar);
         reactions.put(GameEvent.Type.OVERDRIVE, this::overdrive);
         reactions.put(GameEvent.Type.DRONE, this::drone);
-        reactions.put(GameEvent.Type.FLAME, this::flame);
         reactions.put(GameEvent.Type.SHOCK, this::shock);
         reactions.put(GameEvent.Type.SLAM, this::slam);
         reactions.put(GameEvent.Type.NOVA, this::nova);
+        weapons.register(reactions);
     }
 
     /** Reagiert auf einen Puls; der Betrag ist der Radius, ein negativer Betrag ein feindlicher. */
@@ -104,35 +98,9 @@ final class AbilityFeedback {
         camera.shake(PULSE_SHAKE_TRAUMA * context.shake());
     }
 
-    /** Reagiert auf einen Lichtbogen; Text {@code "beam"} steht für den Strahl des Reaktors. */
-    private void arc(EventContext context) {
-        GameEvent e = context.event();
-        double x = context.x(), y = context.y();
-        if ("beam".equals(e.text())) {
-            fx.flash(x, y, 200, Pal.GREEN_4, 1.2, .45);
-            camera.shake(BEAM_SHAKE_TRAUMA * context.shake());
-        } else {
-            fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, Pal.TEAL_6);
-            fx.flash(x, y, 50, Pal.TEAL_5, .9, .2);
-        }
-    }
-
-    private void chain(EventContext context) {
-        GameEvent e = context.event();
-        double x = context.x(), y = context.y();
-        fx.bolt(e.x2() * PX, e.y2() * PX, x, y, .18, Pal.TEAL_5);
-        fx.flash(x, y, 36, Pal.TEAL_5, .8, .15);
-    }
-
     private void shield(EventContext context) {
         double x = context.x(), y = context.y();
         fx.ring(x, y, 6, 22, .4, Pal.TEAL_5);
-    }
-
-    private void shot(EventContext context) {
-        double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.SPARK, x, y, 4, 80, 0, 6.3, Pal.RUST_6);
-        fx.flash(x, y, 30, Pal.RUST_6, .7, .08);
     }
 
     /**
@@ -181,11 +149,6 @@ final class AbilityFeedback {
     private void drone(EventContext context) {
         double x = context.x(), y = context.y();
         fx.burst(Effects.Kind.STAR, x, y, 8, 40, 0, 6.3, Pal.TEAL_5);
-    }
-
-    private void flame(EventContext context) {
-        double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.FLAME, x, y, 6, 60, 0, 6.3, Pal.RUST_6);
     }
 
     /**
