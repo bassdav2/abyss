@@ -1,7 +1,6 @@
 package ch.zhaw.abyss.domain;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
@@ -711,7 +710,8 @@ public final class GameRun {
         clearedConditions.add(room.condition());
         if (room.threat() != Threat.NONE) rewardTrial();
         if (room.salvageReward() > 0)
-            loot.dropScrap(layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
+            loot.dropScrap(
+                    view.layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
         rewards.open(room);
         if (room.hostile())
             emit(
@@ -758,7 +758,7 @@ public final class GameRun {
         loot.drop(
                 Pickup.Kind.CORE,
                 TRIAL_REWARD_CORES,
-                layout().rewardX(),
+                view.layout().rewardX(),
                 FLOOR - TRIAL_REWARD_HEIGHT);
         emit(
                 new GameEvent(
@@ -770,26 +770,15 @@ public final class GameRun {
     }
 
     /**
-     * Liefert die Räume, die nach dem aktuellen gewählt werden können.
-     *
-     * @return wählbare nächste Räume, leer auf der Brücke
-     */
-    public List<RoomPlan> nextRooms() {
-        return room.depth() < RoomGenerator.ROOM_COUNT - 1
-                ? generator.choices(room.depth() + 1)
-                : List.of();
-    }
-
-    /**
      * Betritt den gewählten nächsten Raum; liegende Fundstücke werden vorher gutgeschrieben. Nur
      * nach dem Sichern des aktuellen Raums möglich.
      *
-     * @param branch Index in {@link #nextRooms()}
+     * @param branch Index in {@link RunView#nextRooms()}
      * @return {@code true}, wenn der Raum gewechselt wurde
      */
     public boolean chooseNextRoom(int branch) {
         if (phase != Phase.ROOM_CLEARED) return false;
-        var choices = nextRooms();
+        var choices = view.nextRooms();
         if (branch < 0 || branch >= choices.size()) return false;
         loot.collectAll();
         enterRoom(choices.get(branch));
@@ -823,7 +812,7 @@ public final class GameRun {
      * schliessen die übrigen; gekaufte Ware des Schwarzmarkts verschwindet einzeln. Leitet weiter
      * an {@link Rewards}.
      *
-     * @param offer eines der aktuellen {@link #offers()}
+     * @param offer eines der aktuellen {@link RunView#offers()}
      * @return {@code true}, wenn das Angebot angenommen und abgerechnet wurde
      */
     public boolean take(Offer offer) {
@@ -836,7 +825,7 @@ public final class GameRun {
      * Nimmt einen Handel des Schreins an und meldet danach neu vervollständigte Synergien. Je
      * Schrein ist genau ein Handel möglich. Leitet weiter an {@link Rewards}.
      *
-     * @param deal einer der aktuellen {@link #deals()}
+     * @param deal einer der aktuellen {@link RunView#deals()}
      * @return {@code true}, wenn Opfer und Belohnung verbucht wurden
      */
     public boolean acceptDeal(ShrineDeal deal) {
@@ -909,25 +898,11 @@ public final class GameRun {
      * Wählt die Belohnung eines Level-Ups. Die Figur ist danach kurz unverwundbar, weil die Auswahl
      * mitten im Kampf erscheinen kann. Leitet weiter an {@link LevelUps#choose(Offer)}.
      *
-     * @param offer eine der {@link #levelOffers()}
+     * @param offer eine der {@link RunView#levelOffers()}
      * @return {@code true}, wenn die Belohnung verbucht wurde
      */
     public boolean chooseLevelUp(Offer offer) {
         return levelUps.choose(offer);
-    }
-
-    /**
-     * Entscheidet, was die Interaktionstaste an der aktuellen Position der Figur auslösen würde. In
-     * dieser Rangfolge: nichts nach Niederlage oder Sieg; der bereite Notschalter in Reichweite,
-     * solange der Raum läuft; der Ausgang (verriegelt, solange der Raum läuft); im gesicherten Raum
-     * in Reichweite der Belohnung je Raumart die Werkstatt, der Schwarzmarkt, der Schrein (solange
-     * dort nicht gehandelt wurde) oder die Beute (solange sie offen ist). Leitet weiter an {@link
-     * InteractionRules#current()}.
-     *
-     * @return Interaktion, nie {@code null}
-     */
-    public Interaction interaction() {
-        return interactionRules.current();
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -956,365 +931,6 @@ public final class GameRun {
     /** Zählt einen Abschuss; gerufen von {@link Combat}. */
     void countKill() {
         kills++;
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    // Leseabfragen für Anwendung, Darstellung und Klang
-    // ---------------------------------------------------------------------------------------------
-
-    /**
-     * @return Startbedingungen
-     */
-    public RunSetup setup() {
-        return setup;
-    }
-
-    /**
-     * @return Seed der Route
-     */
-    public long seed() {
-        return setup.seed();
-    }
-
-    /**
-     * @return Durchlauf ab 0
-     */
-    public int cycle() {
-        return cycle;
-    }
-
-    /**
-     * @return Schwierigkeit 0 bis {@link RunSetup#MAX_PRESSURE}
-     */
-    public int pressure() {
-        return setup.pressure();
-    }
-
-    /**
-     * @return Ablaufphase
-     */
-    public Phase phase() {
-        return phase;
-    }
-
-    /**
-     * @return Tauchzeit in Sekunden
-     */
-    public double elapsed() {
-        return elapsed;
-    }
-
-    /**
-     * @return Abschüsse im Tauchgang
-     */
-    public int kills() {
-        return kills;
-    }
-
-    /**
-     * Liefert die Abschüsse je Waffe als unveränderliche Kopie.
-     *
-     * @return Abschüsse je Waffe seit Beginn oder Fortsetzen des Tauchgangs
-     */
-    public java.util.Map<Weapon, Integer> weaponKills() {
-        return java.util.Map.copyOf(weaponKills);
-    }
-
-    /**
-     * Liefert die Zahl der abgeschossenen Schmugglerdrohnen.
-     *
-     * @return abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen des Tauchgangs
-     */
-    public int smugglersCaught() {
-        return smugglersCaught;
-    }
-
-    /**
-     * @return Raumzustände, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde
-     */
-    public Set<RoomCondition> clearedConditions() {
-        return Collections.unmodifiableSet(clearedConditions);
-    }
-
-    /**
-     * @return Bedrohungen, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde
-     */
-    public Set<Threat> clearedThreats() {
-        return Collections.unmodifiableSet(clearedThreats);
-    }
-
-    /**
-     * @return Spielstand des aktuellen Raumeingangs
-     */
-    public RunCheckpoint checkpoint() {
-        return checkpoint;
-    }
-
-    /**
-     * @return Kopie der gewählten Abzweige vom Raum 0 bis zum aktuellen Raum
-     */
-    public List<Integer> route() {
-        return List.copyOf(route);
-    }
-
-    /**
-     * @return veränderliche Kopie der Upgrades, die in der Beute auftauchen können
-     */
-    public Set<Item> itemPool() {
-        return setup.itemPool().isEmpty()
-                ? EnumSet.noneOf(Item.class)
-                : EnumSet.copyOf(setup.itemPool());
-    }
-
-    /**
-     * @return aktueller Raumplan
-     */
-    public RoomPlan room() {
-        return room;
-    }
-
-    /**
-     * @return Geometrie des aktuellen Raums
-     */
-    public RoomLayout layout() {
-        return room.layout();
-    }
-
-    /**
-     * @return Raumposition über alle Durchläufe ab 0
-     */
-    public int globalDepth() {
-        return cycle * RoomGenerator.ROOM_COUNT + room.depth();
-    }
-
-    /**
-     * @return Eskalationsstufe: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum
-     */
-    public int escalation() {
-        return RoomGenerator.escalation(cycle, room.depth());
-    }
-
-    /**
-     * @return Zeit im aktuellen Raum in Sekunden
-     */
-    public double roomTime() {
-        return roomTime;
-    }
-
-    /**
-     * Leitet weiter an {@link WaveSequence#wave()}.
-     *
-     * @return aktuelle Welle ab 0
-     */
-    public int wave() {
-        return waves.wave();
-    }
-
-    /**
-     * Leitet weiter an {@link WaveSequence#waveDelay()}. In {@code src/main} ohne Aufrufer; bleibt
-     * wegen der öffentlichen Signatur.
-     *
-     * @return verbleibende Zeit bis zur nächsten Welle oder -1
-     */
-    public double waveDelay() {
-        return waves.waveDelay();
-    }
-
-    /**
-     * Leitet weiter an {@link HordeSpawner#remaining()}.
-     *
-     * @return Schwarmgegner, die in diesem Raum noch nachströmen
-     */
-    public int hordeRemaining() {
-        return hordes.remaining();
-    }
-
-    /**
-     * Leitet weiter an {@link EnemyScaling#hordeCap()}.
-     *
-     * @return Höchstzahl gleichzeitig lebender Gegner, bis zu der Schwärme nachströmen
-     */
-    public int hordeCap() {
-        return scaling.hordeCap();
-    }
-
-    /**
-     * Leitet weiter an {@link ShipListing#tilt()}.
-     *
-     * @return Neigung des Bootes -1 bis 1 während einer Krängung, sonst 0
-     */
-    public double listTilt() {
-        return listing.tilt();
-    }
-
-    /**
-     * Leitet weiter an {@link HullBreach#remaining()}.
-     *
-     * @return verbleibende Sekunden eines Hüllenbruchs, sonst 0
-     */
-    public double breachRemaining() {
-        return hullBreach.remaining();
-    }
-
-    /**
-     * Leitet weiter an {@link HullBreach#level()}.
-     *
-     * @return Wasserstand eines Hüllenbruchs 0 bis 1; nach dem Abdichten wird abgepumpt
-     */
-    public double breachLevel() {
-        return hullBreach.level();
-    }
-
-    /**
-     * Leitet weiter an {@link RoomEffects#inkStrength()}.
-     *
-     * @return Stärke der Tintenwolke 0 bis 1
-     */
-    public double ink() {
-        return roomEffects.inkStrength();
-    }
-
-    /**
-     * @return spielende Figur
-     */
-    public Player player() {
-        return player;
-    }
-
-    /**
-     * @return lebende und gerade besiegte Gegner (nur lesend)
-     */
-    public List<Enemy> enemies() {
-        return Collections.unmodifiableList(enemies);
-    }
-
-    /**
-     * @return erster lebender Boss des Raums in Listenreihenfolge oder {@code null}
-     */
-    public Enemy boss() {
-        for (var enemy : enemies) if (enemy.kind.boss() && enemy.alive()) return enemy;
-        return null;
-    }
-
-    /**
-     * @return aktive Geschosse (nur lesend)
-     */
-    public List<Projectile> projectiles() {
-        return Collections.unmodifiableList(projectiles);
-    }
-
-    /**
-     * @return Raumgefahren (nur lesend)
-     */
-    public List<Hazard> hazards() {
-        return Collections.unmodifiableList(hazards);
-    }
-
-    /**
-     * @return liegende Fundstücke (nur lesend)
-     */
-    public List<Pickup> pickups() {
-        return Collections.unmodifiableList(pickups);
-    }
-
-    /**
-     * @return Vorratskisten (nur lesend)
-     */
-    public List<SupplyCrate> crates() {
-        return Collections.unmodifiableList(crates);
-    }
-
-    /**
-     * @return eingebaute Raumtechnik des aktuellen Raums
-     */
-    public List<Fixture> fixtures() {
-        return Collections.unmodifiableList(fixtures);
-    }
-
-    /**
-     * @return wartende Lichtlanzen mit Warnlinie (nur lesend)
-     */
-    public List<Lance> lances() {
-        return Collections.unmodifiableList(lances);
-    }
-
-    /**
-     * @return aktuelle Lichtstrahlen (nur lesend)
-     */
-    public List<Beam> beams() {
-        return Collections.unmodifiableList(beams);
-    }
-
-    /**
-     * Leitet weiter an {@link Arsenal} mit der aktuellen Tauchzeit.
-     *
-     * @return Positionen der Kreiselmesser als Paare (x, y), leer ohne Kreiselmesser
-     */
-    public double[] orbitals() {
-        return arsenal.orbitals(elapsed);
-    }
-
-    /**
-     * @return {@code true}, solange die Beute dieses Raums offen ist
-     */
-    public boolean rewardAvailable() {
-        return rewards.available;
-    }
-
-    /**
-     * @return {@code true}, wenn die Werkstattreparatur verbraucht ist
-     */
-    public boolean repaired() {
-        return rewards.repaired;
-    }
-
-    /**
-     * @return {@code true}, wenn an diesem Schrein bereits gehandelt wurde
-     */
-    public boolean dealTaken() {
-        return rewards.dealTaken;
-    }
-
-    /**
-     * @return aktuelle Angebote des gesicherten Raums
-     */
-    public List<Offer> offers() {
-        return rewards.offers;
-    }
-
-    /**
-     * @return Handel des Schreins
-     */
-    public List<ShrineDeal> deals() {
-        return rewards.deals;
-    }
-
-    /**
-     * Liefert die Zahl der Level-Ups, deren Wahl noch aussteht.
-     *
-     * @return offene Level-Ups
-     */
-    public int pendingLevelUps() {
-        return player.pendingLevelUps;
-    }
-
-    /**
-     * Leitet weiter an {@link LevelUps#offers()}.
-     *
-     * @return Auswahl des nächsten offenen Level-Ups, leer ohne offene Level-Ups
-     */
-    public List<Offer> levelOffers() {
-        return levelUps.offers();
-    }
-
-    /**
-     * Leitet weiter an {@link LevelUps#xpToNext(int)}.
-     *
-     * @param level aktuelles Level
-     * @return benötigte XP bis zum nächsten Level
-     */
-    public static double xpToNext(int level) {
-        return LevelUps.xpToNext(level);
     }
 
     /** Liefert die nur lesende Sicht auf diesen Tauchgang; immer dasselbe Exemplar. */

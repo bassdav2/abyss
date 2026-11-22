@@ -151,7 +151,7 @@ final class HordeSpawner {
      *
      * <p>Ohne ausstehende Schwarmgegner oder mit besiegter Figur geschieht nichts, auch der Takt
      * steht. Sonst je Schritt höchstens {@value #MAX_PACKS_PER_STEP} Schübe, solange der Takt
-     * fällig ist und die Schwarmgrenze ({@link GameRun#hordeCap()}) nicht erreicht ist. Je Schub:
+     * fällig ist und die Schwarmgrenze ({@link RunView#hordeCap()}) nicht erreicht ist. Je Schub:
      * ein Zufallszug für die Art, die Pulkgrösse, weitere Züge und Kennungen im {@link
      * EnemySpawner}, dann der Abzug vom Kontingent.
      *
