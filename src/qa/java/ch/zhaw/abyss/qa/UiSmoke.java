@@ -403,7 +403,7 @@ public final class UiSmoke extends Application {
     }
 
     private GameRun run() {
-        return window.currentRun();
+        return window.run();
     }
 
     private void simulate(double seconds) {

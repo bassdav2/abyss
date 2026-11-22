@@ -4,7 +4,6 @@ import ch.zhaw.abyss.application.Achievement;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.domain.GameRun;
-import ch.zhaw.abyss.domain.Interaction;
 import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -274,14 +273,5 @@ final class RunSession {
                             CYCLE_BANNER_SECONDS);
             window.play();
         }
-    }
-
-    /**
-     * Ob die Interaktionstaste gerade etwas auslösen würde.
-     *
-     * @return {@code true} mit laufendem Tauchgang und möglicher Interaktion
-     */
-    boolean interactionAvailable() {
-        return run != null && run.interaction() != Interaction.NONE;
     }
 }

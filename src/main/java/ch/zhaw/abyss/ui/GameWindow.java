@@ -445,23 +445,4 @@ public final class GameWindow implements AutoCloseable, Navigator {
     public String screenName() {
         return screens.screen().name();
     }
-
-    /**
-     * Laufender Tauchgang für die Oberflächenprüfung. Leitet weiter an {@link RunSession#run()}.
-     *
-     * @return laufender Tauchgang, für Komponententests
-     */
-    public GameRun currentRun() {
-        return session.run();
-    }
-
-    /**
-     * Ob die Interaktionstaste gerade etwas auslösen würde. Ohne Aufrufer; bleibt wegen des
-     * öffentlichen Vertrags. Leitet weiter an {@link RunSession#interactionAvailable()}.
-     *
-     * @return {@code true}, wenn die Interaktionstaste gerade etwas auslösen würde
-     */
-    public boolean interactionAvailable() {
-        return session.interactionAvailable();
-    }
 }
