@@ -45,7 +45,7 @@ final class Gait {
     }
 
     /**
-     * Wippen der schweren Wächter (Schottmeister, Reaktorkern): in Ruhe ab Bild {@value
+     * Wippen der schweren Bosse (Schottmeister, Reaktorkern): in Ruhe ab Bild {@value
      * #IDLE_LOWERED_FROM_FRAME}, beim Gehen in jedem zweiten Bild ein Pixel tiefer, sonst nicht.
      *
      * @param anim Animation
