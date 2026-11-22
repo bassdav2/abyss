@@ -134,29 +134,6 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link VoiceLeading#voicing(Chord, double, int[])}.
-     *
-     * @param chord Akkord
-     * @param center Lagenmitte als MIDI-Tonhöhe
-     * @param previous vorherige Lage oder {@code null}
-     * @return MIDI-Tonhöhen der gewählten Lage
-     */
-    static int[] voicing(Chord chord, double center, int[] previous) {
-        return VoiceLeading.voicing(chord, center, previous);
-    }
-
-    /**
-     * Leitet weiter an {@link VoiceLeading#bassNote(Chord, int)}.
-     *
-     * @param chord Akkord
-     * @param base tiefste erlaubte MIDI-Tonhöhe
-     * @return MIDI-Tonhöhe des Basstons
-     */
-    static int bassNote(Chord chord, int base) {
-        return VoiceLeading.bassNote(chord, base);
-    }
-
-    /**
      * Leitet weiter an {@link Accompaniment#pad(List, double, double)}.
      *
      * @param harmony Harmonieabschnitte des Stücks

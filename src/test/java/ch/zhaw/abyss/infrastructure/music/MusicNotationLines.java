@@ -174,16 +174,16 @@ final class MusicNotationLines {
         int[] previous = null;
         for (String symbol : new String[] {"Dm", "C/E", "Bbmaj7", "A7", "Cm9", "C5"}) {
             var chord = ChordSymbols.chord(symbol);
-            int[] voicing = Notation.voicing(chord, 60, previous);
+            int[] voicing = VoiceLeading.voicing(chord, 60, previous);
             lines.add(
                     "lage "
                             + symbol
                             + " um 60: "
                             + java.util.Arrays.toString(voicing)
                             + " frei um 71.5: "
-                            + java.util.Arrays.toString(Notation.voicing(chord, 71.5, null))
+                            + java.util.Arrays.toString(VoiceLeading.voicing(chord, 71.5, null))
                             + " basston ab 36: "
-                            + Notation.bassNote(chord, 36));
+                            + VoiceLeading.bassNote(chord, 36));
             previous = voicing;
         }
         lines.add("bassschritte ueber C5: " + bassSteps("C5") + " ueber C7: " + bassSteps("C7"));
@@ -202,7 +202,8 @@ final class MusicNotationLines {
     }
 
     private static String voicingAfter(int[] previous) {
-        return java.util.Arrays.toString(Notation.voicing(ChordSymbols.chord("Eb"), 60, previous));
+        return java.util.Arrays.toString(
+                VoiceLeading.voicing(ChordSymbols.chord("Eb"), 60, previous));
     }
 
     private static List<String> errors() {
