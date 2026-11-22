@@ -27,14 +27,17 @@ abstract class Brain implements EnemyBehavior {
     /** Anteil des Lebens, unter dem die letzte Bossphase beginnt (ein Drittel). */
     private static final double FINAL_PHASE_BELOW_HEALTH_SHARE = 1 / 3.0;
 
-    /** Nummer der ersten Bossphase bei vollem Leben ({@value}). */
-    private static final int OPENING_PHASE = 0;
+    /**
+     * Nummer der ersten Bossphase bei vollem Leben, wie sie in {@code enemy.phase} steht
+     * ({@value}).
+     */
+    static final int OPENING_PHASE = 0;
 
-    /** Nummer der mittleren Bossphase ({@value}). */
-    private static final int MIDDLE_PHASE = 1;
+    /** Nummer der mittleren Bossphase, ab dem ersten Phasenwechsel ({@value}). */
+    static final int MIDDLE_PHASE = 1;
 
     /** Nummer der letzten Bossphase ({@value}). */
-    private static final int FINAL_PHASE = 2;
+    static final int FINAL_PHASE = 2;
 
     /** Dämpfung des Tempos eines ruhenden Fliegers je Schritt, nicht je Sekunde ({@value}). */
     private static final double IDLE_DRIFT_FACTOR_PER_STEP = .9;
