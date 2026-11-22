@@ -77,18 +77,21 @@ final class LegacyCheckpoint {
      * Überträgt einen Spielstand der Formate 1 und 2 bestmöglich: gleiche Sektion, gültige
      * Abzweige, bekannte Upgrades. Die Mechanikerin mit Rohrzange übernimmt den alten Build.
      *
-     * @param p Einträge im Format 1 oder 2; werden an Ort und Stelle geändert, der Formatstempel
-     *     bleibt
+     * @param properties Einträge im Format 1 oder 2; werden an Ort und Stelle geändert, der
+     *     Formatstempel bleibt
      * @throws NumberFormatException wenn eine Zahl oder ein Eintrag der Route unlesbar ist
      * @throws IllegalArgumentException wenn die alte Route nicht zur alten Raumposition passt
      * @throws ArrayIndexOutOfBoundsException wenn ein Spielstand im Format 1 eine Raumposition über
      *     11 nennt; der Adapter fängt sie nicht
      */
-    static void migrate(Properties p) {
-        boolean first = SaveFiles.FORMAT_1.equals(p.getProperty(SaveFiles.KEY_VERSION));
-        int oldDepth = integer(p, KEY_DEPTH, 0);
+    static void migrate(Properties properties) {
+        boolean first = SaveFiles.FORMAT_1.equals(properties.getProperty(SaveFiles.KEY_VERSION));
+        int oldDepth = integer(properties, KEY_DEPTH, 0);
         var oldRoute =
-                Arrays.stream(p.getProperty(KEY_ROUTE, DEFAULT_ROUTE).split(LIST_SEPARATOR))
+                Arrays.stream(
+                                properties
+                                        .getProperty(KEY_ROUTE, DEFAULT_ROUTE)
+                                        .split(LIST_SEPARATOR))
                         .map(String::trim)
                         .map(Integer::parseInt)
                         .toList();
@@ -97,15 +100,15 @@ final class LegacyCheckpoint {
         int depth = first ? FORMAT_1_ROOM_INDEX[oldDepth] : oldDepth;
         depth = Math.min(depth, DEEPEST_MIGRATED_ROOM);
         var route = migratedRoute(oldRoute, depth, first);
-        p.setProperty(KEY_DEPTH, "" + depth);
-        p.setProperty(KEY_BRANCH, "" + route.getLast());
-        p.setProperty(
+        properties.setProperty(KEY_DEPTH, "" + depth);
+        properties.setProperty(KEY_BRANCH, "" + route.getLast());
+        properties.setProperty(
                 KEY_ROUTE,
                 route.stream().map(String::valueOf).collect(Collectors.joining(LIST_SEPARATOR)));
-        p.setProperty(KEY_DIVER, DiverClass.MECHANIC.name());
-        p.setProperty(KEY_WEAPON, Weapon.WRENCH.name());
-        migrateUpgrades(p);
-        capResources(p);
+        properties.setProperty(KEY_DIVER, DiverClass.MECHANIC.name());
+        properties.setProperty(KEY_WEAPON, Weapon.WRENCH.name());
+        migrateUpgrades(properties);
+        capResources(properties);
     }
 
     /**
@@ -134,39 +137,39 @@ final class LegacyCheckpoint {
      * Ersetzt jeden Eintrag {@code upgrade.<Name>} durch {@code item.<NAME>}, gedeckelt auf die
      * höchste Stufe; unbekannte Upgrades fallen weg.
      *
-     * @param p Einträge; werden an Ort und Stelle geändert
+     * @param properties Einträge; werden an Ort und Stelle geändert
      */
-    private static void migrateUpgrades(Properties p) {
+    private static void migrateUpgrades(Properties properties) {
         // Bitgenau (V5): Durchlauf über eine Kopie der Schlüsselmenge in ihrer Iterationsfolge.
-        for (String key : List.copyOf(p.stringPropertyNames())) {
+        for (String key : List.copyOf(properties.stringPropertyNames())) {
             if (!key.startsWith(KEY_UPGRADE_PREFIX)) continue;
             var item = Item.parse(key.substring(KEY_UPGRADE_PREFIX.length()));
             if (item != null)
-                p.setProperty(
+                properties.setProperty(
                         KEY_ITEM_PREFIX + item.name(),
-                        "" + Math.min(item.maxStacks(), integer(p, key, 0)));
-            p.remove(key);
+                        "" + Math.min(item.maxStacks(), integer(properties, key, 0)));
+            properties.remove(key);
         }
     }
 
     /**
      * Begrenzt Leben, Energie und Medkits auf die Grenzen der alten Formate.
      *
-     * @param p Einträge; werden an Ort und Stelle geändert
+     * @param properties Einträge; werden an Ort und Stelle geändert
      */
-    private static void capResources(Properties p) {
-        double health = number(p, KEY_HEALTH, DEFAULT_HEALTH);
-        p.setProperty(
+    private static void capResources(Properties properties) {
+        double health = number(properties, KEY_HEALTH, DEFAULT_HEALTH);
+        properties.setProperty(
                 KEY_HEALTH,
                 "" + Math.max(MIN_MIGRATED_HEALTH, Math.min(health, MAX_LEGACY_HEALTH)));
-        p.setProperty(
+        properties.setProperty(
                 KEY_ENERGY,
-                "" + Math.min(number(p, KEY_ENERGY, DEFAULT_ENERGY), MAX_LEGACY_ENERGY));
-        p.setProperty(
+                "" + Math.min(number(properties, KEY_ENERGY, DEFAULT_ENERGY), MAX_LEGACY_ENERGY));
+        properties.setProperty(
                 KEY_REPAIR_KITS,
                 ""
                         + Math.min(
                                 MAX_LEGACY_REPAIR_KITS,
-                                integer(p, KEY_REPAIR_KITS, DEFAULT_REPAIR_KITS)));
+                                integer(properties, KEY_REPAIR_KITS, DEFAULT_REPAIR_KITS)));
     }
 }
