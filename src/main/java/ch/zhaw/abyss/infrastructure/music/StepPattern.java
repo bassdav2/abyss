@@ -6,9 +6,6 @@ import java.util.List;
 /**
  * Zerlegt Muster der Notenschrift ({@link Notation}) in Schritte und liest daraus Melodien und
  * Schlagmuster mit ihren Anschlagstärken.
- *
- * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link PitchNames}, {@link
- * Accompaniment}.
  */
 final class StepPattern {
     /** MIDI-Tonhöhe der Schlagzeugnoten: {@value}; Schlagzeugstimmen werten sie nicht als Ton. */

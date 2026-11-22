@@ -6,11 +6,7 @@ import ch.zhaw.abyss.infrastructure.music.Notation.Span;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Liest eine Harmoniefolge aus Akkordsymbolen und schlägt den Akkord zu einem Schlag nach.
- *
- * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link ChordSymbols}.
- */
+/** Liest eine Harmoniefolge aus Akkordsymbolen und schlägt den Akkord zu einem Schlag nach. */
 final class Harmony {
     /** Wiederholungen eines Symbols ohne {@code *n}: {@value}. */
     private static final int DEFAULT_REPEAT_COUNT = 1;

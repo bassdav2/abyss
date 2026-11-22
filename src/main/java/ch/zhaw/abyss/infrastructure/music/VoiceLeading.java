@@ -9,9 +9,6 @@ import java.util.Arrays;
 /**
  * Wählt Lagen eines Akkords: die engste Lage nahe der vorherigen und den tiefsten Basston ab einer
  * Grenze.
- *
- * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link Accompaniment},
- * {@link BassFigure}.
  */
 final class VoiceLeading {
     /** Tiefster Startton der Lagensuche, in Halbtönen unter der Lagenmitte. */

@@ -2,11 +2,7 @@ package ch.zhaw.abyss.infrastructure.music;
 
 import java.util.regex.Pattern;
 
-/**
- * Liest Tonnamen der Notenschrift ({@link Notation}) als MIDI-Tonhöhe und als Tonklasse.
- *
- * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link ChordSymbols}.
- */
+/** Liest Tonnamen der Notenschrift ({@link Notation}) als MIDI-Tonhöhe und als Tonklasse. */
 final class PitchNames {
     /** Halbtöne je Oktave: {@value}; gilt für die ganze Notenschrift. */
     static final int SEMITONES_PER_OCTAVE = 12;

@@ -6,8 +6,6 @@ import java.util.List;
 /**
  * Bearbeitet fertige Notenlisten: wiederholt ein Muster bis zur Stücklänge und behält nur Noten in
  * bestimmten Takten.
- *
- * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst).
  */
 final class NoteLists {
     /** Toleranz in Schlägen, damit Rundungsfehler eine Note nicht über eine Grenze schieben. */
