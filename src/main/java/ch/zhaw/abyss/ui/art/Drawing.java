@@ -4,7 +4,8 @@ package ch.zhaw.abyss.ui.art;
  * Eine Zeichnung: malt ein Motiv auf eine vorbereitete Leinwand.
  *
  * <p>Muster: Strategie (Schnittstelle); die konkreten Strategien sind Methodenreferenzen der
- * Symboltabellen, Mitspieler {@link IconArt}.
+ * Symboltabellen sowie von {@link Symbol} und {@link SmallSprite}, Kontext {@link IconArt} und
+ * {@link PropArt}.
  */
 @FunctionalInterface
 interface Drawing {
