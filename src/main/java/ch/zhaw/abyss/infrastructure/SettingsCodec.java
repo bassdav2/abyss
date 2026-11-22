@@ -62,38 +62,38 @@ final class SettingsCodec {
     /**
      * Liest die Einstellungen; fehlende Werte nehmen die Vorgaben.
      *
-     * @param p Einträge der Profildatei
+     * @param properties Einträge der Profildatei
      * @return gelesene Einstellungen
      * @throws NumberFormatException wenn eine Lautstärke oder das Bildschirmwackeln unlesbar ist
      * @throws IllegalArgumentException wenn ein Anteil nicht endlich ist oder ausserhalb von 0 bis
      *     1 liegt
      */
-    static Settings read(Properties p) {
+    static Settings read(Properties properties) {
         return new Settings(
-                number(p, KEY_VOLUME, DEFAULT_VOLUME),
-                number(p, KEY_MUSIC, DEFAULT_MUSIC),
-                flag(p, KEY_REDUCED_MOTION, false),
-                flag(p, KEY_FULLSCREEN, false),
-                flag(p, KEY_EXPLORER, false),
-                number(p, KEY_SCREEN_SHAKE, DEFAULT_SCREEN_SHAKE),
-                flag(p, KEY_RETRO_FILTER, true),
-                flag(p, KEY_DAMAGE_NUMBERS, true));
+                number(properties, KEY_VOLUME, DEFAULT_VOLUME),
+                number(properties, KEY_MUSIC, DEFAULT_MUSIC),
+                flag(properties, KEY_REDUCED_MOTION, false),
+                flag(properties, KEY_FULLSCREEN, false),
+                flag(properties, KEY_EXPLORER, false),
+                number(properties, KEY_SCREEN_SHAKE, DEFAULT_SCREEN_SHAKE),
+                flag(properties, KEY_RETRO_FILTER, true),
+                flag(properties, KEY_DAMAGE_NUMBERS, true));
     }
 
     /**
      * Ergänzt die Einträge um die Einstellungen.
      *
-     * @param p Einträge der Profildatei
-     * @param s Einstellungen
+     * @param properties Einträge der Profildatei
+     * @param settings Einstellungen
      */
-    static void write(Properties p, Settings s) {
-        p.setProperty(KEY_VOLUME, "" + s.masterVolume());
-        p.setProperty(KEY_MUSIC, "" + s.musicVolume());
-        p.setProperty(KEY_REDUCED_MOTION, "" + s.reducedMotion());
-        p.setProperty(KEY_FULLSCREEN, "" + s.fullscreen());
-        p.setProperty(KEY_EXPLORER, "" + s.explorer());
-        p.setProperty(KEY_SCREEN_SHAKE, "" + s.screenShake());
-        p.setProperty(KEY_RETRO_FILTER, "" + s.retroFilter());
-        p.setProperty(KEY_DAMAGE_NUMBERS, "" + s.damageNumbers());
+    static void write(Properties properties, Settings settings) {
+        properties.setProperty(KEY_VOLUME, "" + settings.masterVolume());
+        properties.setProperty(KEY_MUSIC, "" + settings.musicVolume());
+        properties.setProperty(KEY_REDUCED_MOTION, "" + settings.reducedMotion());
+        properties.setProperty(KEY_FULLSCREEN, "" + settings.fullscreen());
+        properties.setProperty(KEY_EXPLORER, "" + settings.explorer());
+        properties.setProperty(KEY_SCREEN_SHAKE, "" + settings.screenShake());
+        properties.setProperty(KEY_RETRO_FILTER, "" + settings.retroFilter());
+        properties.setProperty(KEY_DAMAGE_NUMBERS, "" + settings.damageNumbers());
     }
 }
