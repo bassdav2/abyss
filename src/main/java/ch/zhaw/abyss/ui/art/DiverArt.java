@@ -23,6 +23,12 @@ import java.util.Map;
  * DiverFigure}.
  */
 public final class DiverArt {
+    /** Bildrate der Ruheanimation {@link Anim#IDLE} in Bildern je Sekunde: {@value}. */
+    public static final int IDLE_FRAMES_PER_SECOND = 4;
+
+    /** Zahl der Bilder der Ruheanimation {@link Anim#IDLE}: {@value}. */
+    public static final int IDLE_FRAME_COUNT = 4;
+
     /** Anzugfarbe «Signalgelb». */
     private static final int SUIT_SIGNAL_YELLOW = 0xFFE0A526;
 

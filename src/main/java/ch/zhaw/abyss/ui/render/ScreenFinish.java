@@ -16,8 +16,11 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
  * <p>Nicht zuständig für die Schottblende ({@link RoomTransition}).
  */
 final class ScreenFinish {
-    /** Anteil der Höchstgesundheit, unter dem die Warnung bei niedriger Gesundheit gilt. */
-    private static final double LOW_HEALTH_SHARE = .3;
+    /**
+     * Anteil der Höchstgesundheit, unter dem die Warnung bei niedriger Gesundheit gilt; aus {@link
+     * HudStyle#LOW_HEALTH_SHARE}.
+     */
+    private static final double LOW_HEALTH_SHARE = HudStyle.LOW_HEALTH_SHARE;
 
     /** Kreisfrequenz des Pulsierens bei niedriger Gesundheit in Bogenmass je Sekunde. */
     private static final int LOW_HEALTH_PULSE_RADIANS_PER_SECOND = 5;

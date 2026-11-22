@@ -5,6 +5,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.PostProcess;
+import ch.zhaw.abyss.ui.pixel.Viewport;
 
 /**
  * Zeichnet die Szenen mit dem Boot im Längsschnitt: Titelbild, Auftakt und Siegesszene über je eine
@@ -15,6 +16,9 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
  * {@link SubmarineEnding} und {@link SubmarineHull}.
  */
 public final class SubmarineScene {
+    /** Waagrechte Bildmitte der Pixelwelt in Pixeln: {@value}. */
+    static final int CENTER_X_PX = Viewport.WIDTH_PX / 2;
+
     /** Tempo, mit dem das Meer hinter der Bootskarte vorbeizieht, in Pixeln je Sekunde. */
     private static final int MAP_DRIFT_PX_PER_SECOND = 4;
 

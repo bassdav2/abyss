@@ -93,8 +93,8 @@ final class SubmarineIntro {
     /** Einblendtempo der Schrift in Deckkraft je Sekunde. */
     private static final double FADE_IN_PER_SECOND = 1.5;
 
-    /** Waagrechte Bildmitte in Pixeln. */
-    private static final int CENTER_X_PX = 240;
+    /** Waagrechte Bildmitte in Pixeln, aus {@link SubmarineScene#CENTER_X_PX}. */
+    private static final int CENTER_X_PX = SubmarineScene.CENTER_X_PX;
 
     /** Grundlinie der ersten Erzählzeile in Pixeln. */
     private static final int STORY_TOP_PX = 44;

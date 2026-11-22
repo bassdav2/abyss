@@ -131,8 +131,8 @@ final class SubmarineTitle {
     /** Vergrösserung des Schriftzugs. */
     private static final int LOGO_SCALE = 7;
 
-    /** Waagrechte Bildmitte in Pixeln. */
-    private static final int CENTER_X_PX = 240;
+    /** Waagrechte Bildmitte in Pixeln, aus {@link SubmarineScene#CENTER_X_PX}. */
+    private static final int CENTER_X_PX = SubmarineScene.CENTER_X_PX;
 
     /** Oberkante des Schriftzugs in Pixeln. */
     private static final int LOGO_Y_PX = 30;

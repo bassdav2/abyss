@@ -50,8 +50,11 @@ final class VitalsPanel implements HudElement {
     /** Höhe der Lebensleiste in Oberflächenpixeln: {@value}. */
     private static final int HEALTH_BAR_HEIGHT_UI_PX = 12;
 
-    /** Unter diesem Anteil am Höchstleben färbt sich die Lebensleiste alarmrot: {@value}. */
-    private static final double LOW_HEALTH_SHARE = .3;
+    /**
+     * Unter diesem Anteil am Höchstleben färbt sich die Lebensleiste alarmrot; aus {@link
+     * HudStyle#LOW_HEALTH_SHARE}: {@value}.
+     */
+    private static final double LOW_HEALTH_SHARE = HudStyle.LOW_HEALTH_SHARE;
 
     /** Leben je Teilstrich der Lebensleiste: {@value}. */
     private static final int HEALTH_PER_TICK = 10;

@@ -11,8 +11,8 @@ import java.util.List;
  * <p>Zeichnungsdaten: Koordinaten im Raster 48 x 48 Pixel, Ursprung oben links.
  */
 final class DiverPoses {
-    /** Bildzahl der Ruhe. */
-    private static final int IDLE_FRAME_COUNT = 4;
+    /** Bildzahl der Ruhe, aus {@link DiverArt#IDLE_FRAME_COUNT}. */
+    private static final int IDLE_FRAME_COUNT = DiverArt.IDLE_FRAME_COUNT;
 
     /** Bildzahl des Laufzyklus. */
     private static final int RUN_FRAME_COUNT = 8;

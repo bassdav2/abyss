@@ -33,6 +33,12 @@ final class HudStyle {
     /** Halbdurchsichtige Füllung hinter einer Textzeile in der Bildmitte. */
     static final int TEXT_PLATE_FILL = 0x9005080E;
 
+    /**
+     * Unter diesem Anteil am Höchstleben gilt die Figur als schwer verletzt (Warnvignette, rote
+     * Lebensleiste): {@value}.
+     */
+    static final double LOW_HEALTH_SHARE = .3;
+
     /** Verhindert Exemplare; die Klasse hält nur Konstanten. */
     private HudStyle() {}
 }

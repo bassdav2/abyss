@@ -28,8 +28,11 @@ final class DiverAnimator {
     /** Bildrate der Laufanimation in Bildern je Sekunde. */
     private static final int RUN_FRAMES_PER_SECOND = 14;
 
-    /** Bildrate der Standanimation in Bildern je Sekunde. */
-    private static final int IDLE_FRAMES_PER_SECOND = 4;
+    /**
+     * Bildrate der Standanimation in Bildern je Sekunde, aus {@link
+     * DiverArt#IDLE_FRAMES_PER_SECOND}.
+     */
+    private static final int IDLE_FRAMES_PER_SECOND = DiverArt.IDLE_FRAMES_PER_SECOND;
 
     private final SpriteBank bank;
 
