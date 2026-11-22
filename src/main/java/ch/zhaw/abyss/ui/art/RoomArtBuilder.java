@@ -144,7 +144,7 @@ final class RoomArtBuilder {
         hull.windowsBetween(p, r, ribs, bigWindows);
         for (int x : ribs) hull.rib(p, x, r);
         ceilingPainter.ceiling(p, r);
-        walls.wainscot(p, r);
+        walls.wainscot(p);
         decor.props(p, r, plan);
         details.signage(p, r, plan);
         deck.floor(p, r);

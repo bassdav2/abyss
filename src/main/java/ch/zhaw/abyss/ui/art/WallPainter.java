@@ -168,13 +168,12 @@ final class WallPainter {
     /**
      * Malt den Sockel mit Fugen, das Sockelrohr und den gerasterten Schatten über dem Boden.
      *
-     * <p>Zieht nicht über den Parameter, aber über das Sockelrohr aus demselben Malstrom ({@link
+     * <p>Zieht selbst nicht; das Sockelrohr zieht aus dem Malstrom des Raumbilds ({@link
      * RoomCanvas#pipe(int, int, int[], boolean)}).
      *
      * @param p Leinwand
-     * @param r Malstrom des Raumbilds; wird hier nicht gelesen
      */
-    void wainscot(Painter p, Random r) {
+    void wainscot(Painter p) {
         int[] c = scheme.wall();
         p.rect(0, WAINSCOT_TOP_PX, width, FLOOR - WAINSCOT_TOP_PX, c[1]);
         p.rect(0, WAINSCOT_TOP_PX, width, 1, c[4]);
