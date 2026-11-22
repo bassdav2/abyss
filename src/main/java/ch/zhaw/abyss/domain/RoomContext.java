@@ -10,7 +10,7 @@ package ch.zhaw.abyss.domain;
  * @param depth Raumposition ab 0
  * @param branch Abzweig 0 oder 1
  * @param sector Sektorindex aus der Raumposition
- * @param cycle Zyklus ab 0
+ * @param cycle Durchlauf ab 0
  * @param escalation Eskalationsstufe ab 0
  * @param kind Raumart an dieser Position
  */
@@ -18,11 +18,11 @@ record RoomContext(
         int depth, int branch, int sector, int cycle, int escalation, RoomPlan.Kind kind) {
 
     /**
-     * Leitet Sektion, Eskalationsstufe und Raumart aus Position und Zyklus ab; sie sind nicht frei
-     * setzbar. Zieht nicht aus den Strömen des Raums.
+     * Leitet Sektion, Eskalationsstufe und Raumart aus Position und Durchlauf ab; sie sind nicht
+     * frei setzbar. Zieht nicht aus den Strömen des Raums.
      *
      * @param route Aufbau der Route für die Raumart
-     * @param cycle Zyklus ab 0
+     * @param cycle Durchlauf ab 0
      * @param depth Raumposition ab 0
      * @param branch Abzweig 0 oder 1
      * @return Eckdaten des Raums
