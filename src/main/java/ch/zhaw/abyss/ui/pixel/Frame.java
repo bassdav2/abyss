@@ -2,9 +2,7 @@ package ch.zhaw.abyss.ui.pixel;
 
 import static ch.zhaw.abyss.ui.pixel.Argb.ALPHA_SHIFT;
 import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX;
-import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX_D;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
-import static ch.zhaw.abyss.ui.pixel.Argb.RGB_MASK;
 
 import java.util.Arrays;
 
@@ -40,9 +38,10 @@ public final class Frame {
      * Clipping-Rechteck in Pixeln: linke und obere Kante einschliesslich, rechte und untere Kante
      * ausschliesslich; liegt immer innerhalb des Bildes.
      */
-    private int clipX0, clipY0, clipX1, clipY1;
+    int clipX0, clipY0, clipX1, clipY1;
 
     private final FrameShapes shapes = new FrameShapes(this);
+    private final FrameSprites sprites = new FrameSprites(this);
 
     /**
      * Legt ein Bild an, dessen Pixel alle 0 (transparentes Schwarz) sind, ohne Clipping.
@@ -299,6 +298,8 @@ public final class Frame {
      * Zeichnet ein Sprite an seinem Ankerpunkt mit Einfärbung und Transparenz. Voll deckende Pixel
      * werden direkt geschrieben, die übrigen gemischt.
      *
+     * <p>Leitet weiter an {@code FrameSprites.draw}.
+     *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x Zielspalte des Ankers in Pixeln
      * @param y Zielzeile des Ankers in Pixeln
@@ -309,31 +310,14 @@ public final class Frame {
      */
     public void draw(
             Sprite s, int x, int y, boolean flip, int tint, double tintAmount, double alpha) {
-        if (s == null || alpha <= 0) return;
-        int left = flip ? x - (s.width - 1 - s.anchorX) : x - s.anchorX;
-        int top = y - s.anchorY;
-        int x0 = Math.max(clipX0, left), y0 = Math.max(clipY0, top);
-        int x1 = Math.min(clipX1, left + s.width), y1 = Math.min(clipY1, top + s.height);
-        int ta = (int) Math.round(Math.max(0, Math.min(1, tintAmount)) * CHANNEL_MAX);
-        int globalAlpha = (int) Math.round(Math.min(1, alpha) * CHANNEL_MAX);
-        for (int yy = y0; yy < y1; yy++) {
-            int srcRow = (yy - top) * s.width, dstRow = yy * width;
-            for (int xx = x0; xx < x1; xx++) {
-                int sx = xx - left;
-                int c = s.pixels[srcRow + (flip ? s.width - 1 - sx : sx)];
-                int a = c >>> ALPHA_SHIFT;
-                if (a == 0) continue;
-                if (ta > 0) c = Argb.blend(c, tint, ta);
-                a = a * globalAlpha / CHANNEL_MAX;
-                int i = dstRow + xx;
-                pixels[i] = a >= CHANNEL_MAX ? c | OPAQUE_ALPHA : Argb.blend(pixels[i], c, a);
-            }
-        }
+        sprites.draw(s, x, y, flip, tint, tintAmount, alpha);
     }
 
     /**
      * Zeichnet ein Sprite ganzzahlig vergrössert mit der linken oberen Ecke an (x, y), etwa für
      * Symbole und Vorschaubilder in Menüs.
+     *
+     * <p>Leitet weiter an {@code FrameSprites.drawScaled}.
      *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x linke Kante in Pixeln
@@ -342,20 +326,7 @@ public final class Frame {
      * @param alpha Deckkraft 0 bis 1
      */
     public void drawScaled(Sprite s, int x, int y, int scale, double alpha) {
-        if (s == null || alpha <= 0 || scale < 1) return;
-        int globalAlpha = (int) Math.round(Math.min(1, alpha) * CHANNEL_MAX);
-        for (int sy = 0; sy < s.height; sy++)
-            for (int sx = 0; sx < s.width; sx++) {
-                int c = s.pixels[sy * s.width + sx];
-                int a = (c >>> ALPHA_SHIFT) * globalAlpha / CHANNEL_MAX;
-                if (a == 0) continue;
-                fill(
-                        x + sx * scale,
-                        y + sy * scale,
-                        scale,
-                        scale,
-                        (a << ALPHA_SHIFT) | (c & RGB_MASK));
-            }
+        sprites.drawScaled(s, x, y, scale, alpha);
     }
 
     /**
@@ -384,6 +355,8 @@ public final class Frame {
      * Zeichnet ein Sprite additiv an seinem Ankerpunkt, etwa Leuchtebenen oder Effekte; das Alpha
      * jedes Pixels skaliert seine Intensität.
      *
+     * <p>Leitet weiter an {@code FrameSprites.drawAdd}.
+     *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x Zielspalte des Ankers in Pixeln
      * @param y Zielzeile des Ankers in Pixeln
@@ -391,27 +364,14 @@ public final class Frame {
      * @param intensity Faktor auf die Farbe, üblich 0 bis 1; bis 0 zeichnet nichts
      */
     public void drawAdd(Sprite s, int x, int y, boolean flip, double intensity) {
-        if (s == null || intensity <= 0) return;
-        int left = flip ? x - (s.width - 1 - s.anchorX) : x - s.anchorX;
-        int top = y - s.anchorY;
-        int x0 = Math.max(clipX0, left), y0 = Math.max(clipY0, top);
-        int x1 = Math.min(clipX1, left + s.width), y1 = Math.min(clipY1, top + s.height);
-        for (int yy = y0; yy < y1; yy++) {
-            int srcRow = (yy - top) * s.width, dstRow = yy * width;
-            for (int xx = x0; xx < x1; xx++) {
-                int sx = xx - left;
-                int c = s.pixels[srcRow + (flip ? s.width - 1 - sx : sx)];
-                int a = c >>> ALPHA_SHIFT;
-                if (a == 0) continue;
-                pixels[dstRow + xx] =
-                        Argb.addColor(pixels[dstRow + xx], c, intensity * a / CHANNEL_MAX_D);
-            }
-        }
+        sprites.drawAdd(s, x, y, flip, intensity);
     }
 
     /**
      * Zeichnet ein Sprite einfarbig, etwa als Silhouette oder Umriss: jedes nicht transparente
      * Pixel wird über {@link #pixel} mit der Farbe gemischt.
+     *
+     * <p>Leitet weiter an {@code FrameSprites.silhouette}.
      *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x Zielspalte des Ankers in Pixeln
@@ -420,14 +380,7 @@ public final class Frame {
      * @param argb Farbe mit Alpha
      */
     public void silhouette(Sprite s, int x, int y, boolean flip, int argb) {
-        if (s == null) return;
-        int left = flip ? x - (s.width - 1 - s.anchorX) : x - s.anchorX;
-        int top = y - s.anchorY;
-        for (int yy = 0; yy < s.height; yy++)
-            for (int xx = 0; xx < s.width; xx++) {
-                int c = s.pixels[yy * s.width + (flip ? s.width - 1 - xx : xx)];
-                if (c >>> ALPHA_SHIFT != 0) pixel(left + xx, top + yy, argb);
-            }
+        sprites.silhouette(s, x, y, flip, argb);
     }
 
     /**
