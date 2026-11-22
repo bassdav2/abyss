@@ -13,6 +13,54 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class MovementFeedback {
+    /** Staubkörner beim Sprint. */
+    private static final int DASH_DUST_COUNT = 6;
+
+    /** Grundtempo des Sprintstaubs in Pixeln je Sekunde. */
+    private static final int DASH_DUST_SPEED_PX_PER_SECOND = 60;
+
+    /** Streuung des Sprintstaubs in Bogenmass. */
+    private static final int DASH_DUST_SPREAD_RADIANS = 1;
+
+    /** Staubkörner beim Sprung. */
+    private static final int JUMP_DUST_COUNT = 5;
+
+    /** Grundtempo des Sprungstaubs in Pixeln je Sekunde. */
+    private static final int JUMP_DUST_SPEED_PX_PER_SECOND = 50;
+
+    /** Streuung des Sprungstaubs in Bogenmass. */
+    private static final double JUMP_DUST_SPREAD_RADIANS = 2.5;
+
+    /** Startradius des Rings beim Luftsprung in Pixeln. */
+    private static final int AIR_JUMP_RING_START_PX = 2;
+
+    /** Endradius des Rings beim Luftsprung in Pixeln. */
+    private static final int AIR_JUMP_RING_END_PX = 12;
+
+    /** Dauer des Rings beim Luftsprung in Sekunden. */
+    private static final double AIR_JUMP_RING_SECONDS = .3;
+
+    /** Blasen beim Luftsprung. */
+    private static final int AIR_JUMP_BUBBLE_COUNT = 8;
+
+    /** Grundtempo der Blasen beim Luftsprung in Pixeln je Sekunde. */
+    private static final int AIR_JUMP_BUBBLE_SPEED_PX_PER_SECOND = 40;
+
+    /** Streuung der Blasen beim Luftsprung in Bogenmass. */
+    private static final int AIR_JUMP_BUBBLE_SPREAD_RADIANS = 2;
+
+    /** Waagrechter Abstand der beiden Staubwolken der Landung zur Mitte in Pixeln. */
+    private static final int LAND_DUST_OFFSET_PX = 3;
+
+    /** Staubkörner je Seite bei der Landung. */
+    private static final int LAND_DUST_COUNT = 4;
+
+    /** Grundtempo des Landestaubs in Pixeln je Sekunde. */
+    private static final int LAND_DUST_SPEED_PX_PER_SECOND = 60;
+
+    /** Streuung des Landestaubs je Seite in Bogenmass. */
+    private static final double LAND_DUST_SPREAD_RADIANS = .6;
+
     private final Effects fx;
     private final ScreenFeel feel;
 
@@ -42,23 +90,69 @@ final class MovementFeedback {
     private void dash(EventContext context) {
         double x = context.x(), y = context.y();
         feel.dashGhost = 0;
-        fx.burst(Effects.Kind.DUST, x, y, 6, 60, Math.PI, 1, Pal.STEEL_6);
+        fx.burst(
+                Effects.Kind.DUST,
+                x,
+                y,
+                DASH_DUST_COUNT,
+                DASH_DUST_SPEED_PX_PER_SECOND,
+                Math.PI,
+                DASH_DUST_SPREAD_RADIANS,
+                Pal.STEEL_6);
     }
 
     private void jump(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.DUST, x, y, 5, 50, -Math.PI / 2, 2.5, Pal.STEEL_6);
+        fx.burst(
+                Effects.Kind.DUST,
+                x,
+                y,
+                JUMP_DUST_COUNT,
+                JUMP_DUST_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                JUMP_DUST_SPREAD_RADIANS,
+                Pal.STEEL_6);
     }
 
     private void airJump(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.ring(x, y, 2, 12, .3, Pal.TEAL_5);
-        fx.burst(Effects.Kind.BUBBLE, x, y, 8, 40, Math.PI / 2, 2, Pal.TEAL_6);
+        fx.ring(
+                x,
+                y,
+                AIR_JUMP_RING_START_PX,
+                AIR_JUMP_RING_END_PX,
+                AIR_JUMP_RING_SECONDS,
+                Pal.TEAL_5);
+        fx.burst(
+                Effects.Kind.BUBBLE,
+                x,
+                y,
+                AIR_JUMP_BUBBLE_COUNT,
+                AIR_JUMP_BUBBLE_SPEED_PX_PER_SECOND,
+                Math.PI / 2,
+                AIR_JUMP_BUBBLE_SPREAD_RADIANS,
+                Pal.TEAL_6);
     }
 
     private void land(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.DUST, x - 3, y, 4, 60, Math.PI, .6, Pal.STEEL_6);
-        fx.burst(Effects.Kind.DUST, x + 3, y, 4, 60, 0, .6, Pal.STEEL_6);
+        fx.burst(
+                Effects.Kind.DUST,
+                x - LAND_DUST_OFFSET_PX,
+                y,
+                LAND_DUST_COUNT,
+                LAND_DUST_SPEED_PX_PER_SECOND,
+                Math.PI,
+                LAND_DUST_SPREAD_RADIANS,
+                Pal.STEEL_6);
+        fx.burst(
+                Effects.Kind.DUST,
+                x + LAND_DUST_OFFSET_PX,
+                y,
+                LAND_DUST_COUNT,
+                LAND_DUST_SPEED_PX_PER_SECOND,
+                0,
+                LAND_DUST_SPREAD_RADIANS,
+                Pal.STEEL_6);
     }
 }
