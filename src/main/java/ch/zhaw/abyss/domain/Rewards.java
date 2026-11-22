@@ -138,7 +138,7 @@ final class Rewards {
                 || !available && !shop()
                 || !offers.contains(offer)) return false;
         var player = run.player;
-        if (player.salvage < offer.price() || !apply(player, offer)) return false;
+        if (player.salvage < offer.price() || !offer.reward().grant(run, player)) return false;
         player.salvage -= offer.price();
         if (offer.price() > 0)
             run.emit(
@@ -170,18 +170,7 @@ final class Rewards {
      * @return {@code true}, wenn es angewendet wurde
      */
     boolean grant(Offer offer) {
-        return apply(run.player, offer);
-    }
-
-    /**
-     * Gewährt die Belohnung eines Angebots: prüft, wendet an und meldet.
-     *
-     * @param player Figur
-     * @param offer Angebot
-     * @return {@code true}, wenn die Belohnung angewendet wurde
-     */
-    private boolean apply(Player player, Offer offer) {
-        return offer.reward().grant(run, player);
+        return offer.reward().grant(run, run.player);
     }
 
     /**
