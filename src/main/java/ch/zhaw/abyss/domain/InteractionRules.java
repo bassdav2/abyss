@@ -32,7 +32,8 @@ final class InteractionRules {
      * dieser Rangfolge: nichts nach Niederlage oder Sieg; der bereite Notschalter in Reichweite,
      * solange der Raum läuft; der Ausgang (verriegelt, solange der Raum läuft); im gesicherten Raum
      * in Reichweite der Belohnung je Raumart die Werkstatt, der Schwarzmarkt, der Schrein (solange
-     * dort nicht gehandelt wurde) oder die Beute (solange sie offen ist).
+     * dort nicht gehandelt wurde) oder die Beute (solange sie offen ist). Gerufen von {@link
+     * RunView#interaction()}.
      *
      * @return Interaktion, nie {@code null}
      */

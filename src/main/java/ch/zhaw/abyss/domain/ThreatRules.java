@@ -2,7 +2,7 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Wendet die Laufzeitregeln der Bedrohung eines Raums an: Ansage, Sperrfeuer, Panzerung, Kolosse,
- * Regeneration und Flutwelle.
+ * Regeneration und Flutwelle, dazu die Belohnung einer bestandenen Bedrohung.
  *
  * <p>Nicht zuständig für die Wirkung der Bedrohungen auf die Raumerzeugung ({@link RoomGenerator});
  * Luftschlag und Brutnester wirken nur dort.
@@ -234,7 +234,9 @@ final class ThreatRules {
 
     /**
      * Verbucht die bestandene Bedrohung des Raums, lässt einen Kern an der Belohnung fallen und
-     * meldet sie als {@code MACHINE} mit dem Text «TRIAL:» und dem Titel der Bedrohung.
+     * meldet sie als {@code MACHINE} mit dem Text «TRIAL:» und dem Titel der Bedrohung. Gerufen von
+     * {@link GameRun#clearRoom} zwischen Phasenwechsel und Schrott; der Kern kann aus dem
+     * Zufallsstrom des Raums ziehen und verbraucht Kennungen.
      */
     void rewardTrial() {
         run.clearedThreats.add(run.room.threat());

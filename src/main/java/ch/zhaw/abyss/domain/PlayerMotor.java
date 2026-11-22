@@ -12,16 +12,10 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication, Mitspieler {@link Player}, {@link MoveState}, {@link PlayerDash}.
  */
 final class PlayerMotor {
-    /**
-     * Sprunggeschwindigkeit der spielenden Figur in Welteinheiten je Sekunde. Einziger Nutzer ist
-     * {@link PlayerMotor}.
-     */
+    /** Sprunggeschwindigkeit der spielenden Figur in Welteinheiten je Sekunde. */
     static final double JUMP = 880;
 
-    /**
-     * Lauftempo der spielenden Figur ohne Upgrades in Welteinheiten je Sekunde. Einziger Nutzer ist
-     * {@link PlayerMotor}.
-     */
+    /** Lauftempo der spielenden Figur ohne Upgrades in Welteinheiten je Sekunde. */
     static final double RUN = 320;
 
     /** Schildsperre in Sekunden, unter der das Bollwerk den Schild schon wieder lädt. */

@@ -9,7 +9,7 @@ import java.util.List;
  * das Würfeln der Angebote ({@link LevelOfferRoller}).
  *
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link LevelOfferRoller},
- * {@link Rewards}.
+ * {@link Rewards}, {@link SynergyAnnouncer}.
  */
 final class LevelUps {
     /** XP, die das Level-Up aus Level 0 kostet ({@value}). */

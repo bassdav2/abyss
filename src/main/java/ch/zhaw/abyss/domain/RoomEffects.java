@@ -16,12 +16,12 @@ final class RoomEffects {
     /** Letzte Sekunden der Tintenwolke, in denen ihre Stärke von 1 auf 0 fällt. */
     private static final double INK_FADE_SECONDS = .6;
 
-    /** Tauchgang, dessen Tintenwolke diese Klasse abklingen lässt. */
+    /** Tauchgang, der diese Wirkungen besitzt. Ohne Leser; bleibt wegen des Konstruktors. */
     private final GameRun run;
 
     /**
      * Tintenwolke der Brutmutter: verbleibende Sekunden Dunkelheit, mindestens 0. Die Brutmutter
-     * setzt den Wert, {@link RoomEffects} lässt ihn abklingen.
+     * setzt den Wert ({@link BroodInk}), {@link #update} lässt ihn abklingen.
      */
     double ink;
 

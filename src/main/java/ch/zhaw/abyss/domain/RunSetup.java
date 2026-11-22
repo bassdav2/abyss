@@ -150,8 +150,8 @@ public record RunSetup(
     /**
      * Startbedingungen eines fortgesetzten Tauchgangs: Ausrüstung, Schwierigkeit und Bonusleben
      * stammen aus dem Spielstand; zusätzliche Medkits und Startschrott sind 0, weil die
-     * Wiederherstellung beides aus dem Spielstand setzt. Ohne Aufrufer; bleibt als Angebot für die
-     * Wiederherstellung in {@link GameRun}, die heute denselben Positionsaufruf schreibt.
+     * Wiederherstellung beides aus dem Spielstand setzt. Gerufen von {@link
+     * GameRun#restore(RunCheckpoint, Set, Set, MetaBonus)}.
      *
      * @param saved geprüfter Spielstand am Raumeingang, nie {@code null}
      * @param itemPool aktuell freigeschaltete Upgrades

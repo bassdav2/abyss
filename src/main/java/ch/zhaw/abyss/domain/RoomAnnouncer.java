@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Meldet die Ansagen an der Tür eines betretenen Raums: Tür, Raumzustand, Bedrohung und die erste
- * Eskalationsstufe.
+ * Meldet die Ansagen eines Raums: an der Tür beim Betreten (Tür, Raumzustand, Bedrohung, erste
+ * Eskalationsstufe) und {@code ROOM_CLEAR} beim Sichern.
  *
  * <p>Nicht zuständig für das Banner der Bedrohung ({@link ThreatRules}) und die Ansage der Wellen
  * ({@link WaveSequence}).
@@ -79,7 +79,7 @@ final class RoomAnnouncer {
 
     /**
      * Meldet {@code ROOM_CLEAR} mit dem Titel des Raums am Ort der Figur, wenn der gesicherte Raum
-     * ein Kampfraum ist.
+     * ein Kampfraum ist. Letzte Anweisung von {@link GameRun#clearRoom}.
      *
      * @param room Plan des gesicherten Raums
      */

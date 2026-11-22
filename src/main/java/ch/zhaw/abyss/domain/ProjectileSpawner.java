@@ -5,8 +5,8 @@ package ch.zhaw.abyss.domain;
  * Druckwellen am Boden.
  *
  * <p>Nicht zuständig für Flug und Treffer ({@link Ballistics}, {@link ProjectileHits}). Liest
- * Kennungszähler, Geschossliste und Zähler der feindlichen Geschosse bei jedem Aufruf aus dem
- * Tauchgang.
+ * Kennungszähler und Geschossliste bei jedem Aufruf aus dem Tauchgang und führt selbst den Zähler
+ * der feindlichen Geschosse.
  *
  * <p>Muster: Creator (aus {@link GameRun} gelöst), Mitspieler {@link Projectile}.
  */
@@ -36,9 +36,10 @@ final class ProjectileSpawner {
     private final GameRun run;
 
     /**
-     * Anzahl feindlicher Geschosse in {@link GameRun#projectiles}, 0 bis {@link
-     * ProjectileSpawner#MAX_HOSTILE_SHOTS}; begrenzt das Sperrfeuer riesiger Schwärme. {@link
-     * ProjectileSpawner} zählt hoch, {@link Ballistics} zählt in jedem Schritt neu.
+     * Anzahl feindlicher Geschosse in {@link GameRun#projectiles}, 0 bis {@value
+     * #MAX_HOSTILE_SHOTS}; begrenzt das Sperrfeuer riesiger Schwärme. {@link #shoot} zählt hoch,
+     * {@link Ballistics} zählt in jedem Schritt neu, {@link GameRun} setzt beim Raumeintritt und
+     * beim Sichern des Raums auf 0.
      */
     int hostileShots;
 
