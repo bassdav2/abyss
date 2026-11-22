@@ -68,7 +68,7 @@ final class EnemyDefeat {
             run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "CAUGHT"));
         }
         e.onDefeated(run);
-        upgrades.triggerKillUpgrades(e, p);
+        upgrades.trigger(e, p);
         boolean supernova = p.stacks(Item.SUPERNOVA) > 0;
         upgrades.triggerNova(p, supernova);
         upgrades.triggerChainReaction(e, p, supernova);
