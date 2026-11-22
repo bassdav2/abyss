@@ -189,9 +189,8 @@ public final class Frame {
     }
 
     /**
-     * Zeichnet einen ein Pixel breiten Rahmen entlang der Kanten eines Rechtecks.
-     *
-     * <p>Leitet weiter an {@code FrameShapes.rect}.
+     * Zeichnet einen ein Pixel breiten Rahmen entlang der Kanten eines Rechtecks. Leitet weiter an
+     * {@code FrameShapes.rect}.
      *
      * @param x linke Kante in Pixeln
      * @param y obere Kante in Pixeln
@@ -205,9 +204,7 @@ public final class Frame {
 
     /**
      * Zeichnet eine Linie nach Bresenham, beide Endpunkte eingeschlossen; bricht nach einer festen
-     * Höchstzahl von Pixeln ab.
-     *
-     * <p>Leitet weiter an {@code FrameShapes.line}.
+     * Höchstzahl von Pixeln ab. Leitet weiter an {@code FrameShapes.line}.
      *
      * @param x0 Startspalte in Pixeln
      * @param y0 Startzeile in Pixeln
@@ -221,9 +218,7 @@ public final class Frame {
 
     /**
      * Zeichnet eine additive Linie nach Bresenham, etwa für Blitze; bricht nach einer festen
-     * Höchstzahl von Pixeln ab.
-     *
-     * <p>Leitet weiter an {@code FrameShapes.lineAdd}.
+     * Höchstzahl von Pixeln ab. Leitet weiter an {@code FrameShapes.lineAdd}.
      *
      * @param x0 Startspalte in Pixeln
      * @param y0 Startzeile in Pixeln
@@ -238,9 +233,7 @@ public final class Frame {
 
     /**
      * Füllt eine Kreisscheibe zeilenweise; der Rand ist mit einem Zuschlag zum Radius leicht nach
-     * aussen gerundet.
-     *
-     * <p>Leitet weiter an {@code FrameShapes.disc}.
+     * aussen gerundet. Leitet weiter an {@code FrameShapes.disc}.
      *
      * @param cx Mittelpunkt, Spalte in Pixeln
      * @param cy Mittelpunkt, Zeile in Pixeln
@@ -253,8 +246,7 @@ public final class Frame {
 
     /**
      * Addiert einen weich auslaufenden Lichtkreis; die Intensität fällt quadratisch zum Rand ab.
-     *
-     * <p>Leitet weiter an {@code FrameShapes.glow}.
+     * Leitet weiter an {@code FrameShapes.glow}.
      *
      * @param cx Mittelpunkt, Spalte in Pixeln
      * @param cy Mittelpunkt, Zeile in Pixeln
@@ -267,9 +259,8 @@ public final class Frame {
     }
 
     /**
-     * Zeichnet eine Kreislinie nach dem Mittelpunktverfahren, acht Pixel je Schritt.
-     *
-     * <p>Leitet weiter an {@code FrameShapes.circle}.
+     * Zeichnet eine Kreislinie nach dem Mittelpunktverfahren, acht Pixel je Schritt. Leitet weiter
+     * an {@code FrameShapes.circle}.
      *
      * @param cx Mittelpunkt, Spalte in Pixeln
      * @param cy Mittelpunkt, Zeile in Pixeln
@@ -294,9 +285,7 @@ public final class Frame {
 
     /**
      * Zeichnet ein Sprite an seinem Ankerpunkt mit Einfärbung und Transparenz. Voll deckende Pixel
-     * werden direkt geschrieben, die übrigen gemischt.
-     *
-     * <p>Leitet weiter an {@code FrameSprites.draw}.
+     * werden direkt geschrieben, die übrigen gemischt. Leitet weiter an {@code FrameSprites.draw}.
      *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x Zielspalte des Ankers in Pixeln
@@ -313,9 +302,7 @@ public final class Frame {
 
     /**
      * Zeichnet ein Sprite ganzzahlig vergrössert mit der linken oberen Ecke an (x, y), etwa für
-     * Symbole und Vorschaubilder in Menüs.
-     *
-     * <p>Leitet weiter an {@code FrameSprites.drawScaled}.
+     * Symbole und Vorschaubilder in Menüs. Leitet weiter an {@code FrameSprites.drawScaled}.
      *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x linke Kante in Pixeln
@@ -329,9 +316,8 @@ public final class Frame {
 
     /**
      * Überträgt ein kleineres Bild pixelgenau vergrössert, etwa die Pixelwelt auf die feinere
-     * Oberflächenebene. Überschreibt den Inhalt deckend und beachtet das Clipping nicht.
-     *
-     * <p>Leitet weiter an {@code FrameTransfer.upscale}.
+     * Oberflächenebene. Überschreibt den Inhalt deckend und beachtet das Clipping nicht. Leitet
+     * weiter an {@code FrameTransfer.upscale}.
      *
      * @param source Quellbild
      * @param factor ganzzahlige Vergrösserung ab 1
@@ -342,9 +328,7 @@ public final class Frame {
 
     /**
      * Zeichnet ein Sprite additiv an seinem Ankerpunkt, etwa Leuchtebenen oder Effekte; das Alpha
-     * jedes Pixels skaliert seine Intensität.
-     *
-     * <p>Leitet weiter an {@code FrameSprites.drawAdd}.
+     * jedes Pixels skaliert seine Intensität. Leitet weiter an {@code FrameSprites.drawAdd}.
      *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x Zielspalte des Ankers in Pixeln
@@ -358,9 +342,8 @@ public final class Frame {
 
     /**
      * Zeichnet ein Sprite einfarbig, etwa als Silhouette oder Umriss: jedes nicht transparente
-     * Pixel wird über {@link #pixel} mit der Farbe gemischt.
-     *
-     * <p>Leitet weiter an {@code FrameSprites.silhouette}.
+     * Pixel wird über {@link #pixel} mit der Farbe gemischt. Leitet weiter an {@code
+     * FrameSprites.silhouette}.
      *
      * @param s Sprite; {@code null} zeichnet nichts
      * @param x Zielspalte des Ankers in Pixeln
@@ -375,9 +358,7 @@ public final class Frame {
     /**
      * Kopiert einen Streifen in voller Bildbreite aus einem anderen Puffer, etwa das Raumbild.
      * Halbtransparente Quellpixel werden gemischt, Spalten ausserhalb der Quelle deckend schwarz;
-     * das Clipping gilt nicht.
-     *
-     * <p>Leitet weiter an {@code FrameTransfer.copyStrip}.
+     * das Clipping gilt nicht. Leitet weiter an {@code FrameTransfer.copyStrip}.
      *
      * @param source Quellpixel zeilenweise als ARGB
      * @param sourceWidth Breite der Quelle in Pixeln
@@ -391,9 +372,7 @@ public final class Frame {
 
     /**
      * Mischt eine Vordergrundfarbe über eine Hintergrundfarbe; jeder Kanal wird ganzzahlig durch
-     * 255 geteilt und damit abgerundet.
-     *
-     * <p>Leitet weiter an {@link Argb#blend}.
+     * 255 geteilt und damit abgerundet. Leitet weiter an {@link Argb#blend}.
      *
      * @param dst Hintergrund als ARGB
      * @param src Vordergrund als ARGB, sein Alpha wird ignoriert
@@ -406,8 +385,7 @@ public final class Frame {
 
     /**
      * Addiert eine Farbe kanalweise mit Sättigung bei 255; der Beitrag je Kanal wird abgeschnitten.
-     *
-     * <p>Leitet weiter an {@link Argb#addColor}.
+     * Leitet weiter an {@link Argb#addColor}.
      *
      * @param dst Ausgangsfarbe als ARGB
      * @param rgb addierte Farbe, Alpha wird ignoriert
@@ -419,9 +397,7 @@ public final class Frame {
     }
 
     /**
-     * Interpoliert linear zwischen zwei Farben.
-     *
-     * <p>Leitet weiter an {@link Argb#mix}.
+     * Interpoliert linear zwischen zwei Farben. Leitet weiter an {@link Argb#mix}.
      *
      * @param a erste Farbe als ARGB
      * @param b zweite Farbe als ARGB
@@ -433,9 +409,7 @@ public final class Frame {
     }
 
     /**
-     * Ersetzt das Alpha einer Farbe.
-     *
-     * <p>Leitet weiter an {@link Argb#alpha}.
+     * Ersetzt das Alpha einer Farbe. Leitet weiter an {@link Argb#alpha}.
      *
      * @param argb Farbe, ihr bisheriges Alpha wird verworfen
      * @param alpha neue Deckkraft, wird auf 0 bis 1 begrenzt und auf 0 bis 255 gerundet
