@@ -72,11 +72,7 @@ final class ScreenFlow implements ScreenNavigation {
         gui.end();
     }
 
-    /**
-     * Wie stark die Musik unter einem Bordsystem-Bildschirm gedämpft klingt.
-     *
-     * @return Dämpfung von 0 (keine) bis 1
-     */
+    /** Dämpfung der Musik unter dem aktuellen Bildschirm, von 0 (keine) bis 1. */
     double overlay() {
         return current().musicDamping(inGameModal);
     }
@@ -261,29 +257,17 @@ final class ScreenFlow implements ScreenNavigation {
         setScreen(ScreenId.MAP);
     }
 
-    /**
-     * Liefert den aktuellen Bildschirm; er kann sich mitten in einem Bild ändern.
-     *
-     * @return aktueller Bildschirm
-     */
+    /** Aktueller Bildschirm; er kann sich mitten in einem Bild ändern. */
     ScreenId screen() {
         return screen;
     }
 
-    /**
-     * Schlägt den Zustand des aktuellen Bildschirms nach; er kann sich mitten in einem Bild ändern.
-     *
-     * @return Zustand des aktuellen Bildschirms
-     */
+    /** Zustand des aktuellen Bildschirms; er kann sich mitten in einem Bild ändern. */
     Screen current() {
         return states.get(screen);
     }
 
-    /**
-     * Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden.
-     *
-     * @return {@code true}, wenn Escape in die Pause zurückführt
-     */
+    /** Ob Optionen oder Steuerung aus der Pause geöffnet wurden; Escape führt dann dorthin. */
     boolean inGameModal() {
         return inGameModal;
     }

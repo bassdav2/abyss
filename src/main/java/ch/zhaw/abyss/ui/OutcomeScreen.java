@@ -232,13 +232,7 @@ final class OutcomeScreen implements Screen {
         }
     }
 
-    /**
-     * Liegt immer über der angehaltenen Welt des Tauchgangs.
-     *
-     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
-     *     geöffnet wurden
-     * @return {@code true}, wenn der Bildschirm über der angehaltenen Welt liegt
-     */
+    /** Liegt immer über der angehaltenen Welt des Tauchgangs. */
     @Override
     public boolean overPausedRun(boolean inGameModal) {
         return true;
@@ -272,11 +266,7 @@ final class OutcomeScreen implements Screen {
             context.session().startRun(context.service().profile().loadout(), System.nanoTime());
     }
 
-    /**
-     * Ist das Ergebnis eines Tauchgangs.
-     *
-     * @return immer {@code true}
-     */
+    /** Ist das Ergebnis eines Tauchgangs: immer {@code true}. */
     @Override
     public boolean showsOutcome() {
         return true;

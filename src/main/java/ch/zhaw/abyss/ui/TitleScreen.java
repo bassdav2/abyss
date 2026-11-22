@@ -221,21 +221,13 @@ final class TitleScreen implements Screen {
                 Gui.MUTED);
     }
 
-    /**
-     * Ist der Titel.
-     *
-     * @return immer {@code true}
-     */
+    /** Ist der Titel: immer {@code true}. */
     @Override
     public boolean showsTitle() {
         return true;
     }
 
-    /**
-     * Zeigt die Titelszene unverdunkelt.
-     *
-     * @return immer {@code false}
-     */
+    /** Zeigt die Titelszene unverdunkelt: immer {@code false}. */
     @Override
     public boolean dimsTitleScene() {
         return false;

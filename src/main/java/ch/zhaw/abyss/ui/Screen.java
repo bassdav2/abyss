@@ -73,58 +73,32 @@ interface Screen {
      */
     default void key(KeyRouter.Press key, int digit, KeyContext context) {}
 
-    /**
-     * Ob dieser Bildschirm das laufende Spiel ohne Bordsystem darüber ist; ohne eigene Angabe
-     * nicht.
-     *
-     * @return {@code true} nur für das Spiel
-     */
+    /** Ob dieser Bildschirm das laufende Spiel ohne Bordsystem ist; ohne eigene Angabe nicht. */
     default boolean showsGame() {
         return false;
     }
 
-    /**
-     * Ob dieser Bildschirm ein Bordsystem zeigt, das Maus und Tasten bedient; ohne eigene Angabe
-     * ja.
-     *
-     * @return {@code false} nur für das Spiel
-     */
+    /** Ob dieser Bildschirm ein Bordsystem für Maus und Tasten zeigt; nur das Spiel nicht. */
     default boolean showsPanel() {
         return true;
     }
 
-    /**
-     * Ob dieser Bildschirm der Titel ist; ohne eigene Angabe nicht.
-     *
-     * @return {@code true} nur für den Titel
-     */
+    /** Ob dieser Bildschirm der Titel ist; ohne eigene Angabe nicht. */
     default boolean showsTitle() {
         return false;
     }
 
-    /**
-     * Ob die Titelszene unter diesem Bildschirm abgedunkelt erscheint; ohne eigene Angabe ja.
-     *
-     * @return {@code false} nur für den Titel
-     */
+    /** Ob die Titelszene unter diesem Bildschirm abgedunkelt erscheint; nur beim Titel nicht. */
     default boolean dimsTitleScene() {
         return true;
     }
 
-    /**
-     * Ob dieser Bildschirm das Ergebnis eines Tauchgangs ist; ohne eigene Angabe nicht.
-     *
-     * @return {@code true} nur für das Ergebnis
-     */
+    /** Ob dieser Bildschirm das Ergebnis eines Tauchgangs ist; ohne eigene Angabe nicht. */
     default boolean showsOutcome() {
         return false;
     }
 
-    /**
-     * Ob dieser Bildschirm die Bootskarte ist; ohne eigene Angabe nicht.
-     *
-     * @return {@code true} nur für die Bootskarte
-     */
+    /** Ob dieser Bildschirm die Bootskarte ist; ohne eigene Angabe nicht. */
     default boolean showsMap() {
         return false;
     }

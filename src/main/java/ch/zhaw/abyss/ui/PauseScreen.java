@@ -255,25 +255,13 @@ final class PauseScreen implements Screen {
         }
     }
 
-    /**
-     * Dämpft die Musik wie unter der Pause.
-     *
-     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
-     *     geöffnet wurden
-     * @return Dämpfung von 0 (keine) bis 1
-     */
+    /** Dämpft die Musik wie unter der Pause. */
     @Override
     public double musicDamping(boolean inGameModal) {
         return PAUSE_MUSIC_DAMPING_SHARE;
     }
 
-    /**
-     * Liegt immer über der angehaltenen Welt des Tauchgangs.
-     *
-     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
-     *     geöffnet wurden
-     * @return {@code true}, wenn der Bildschirm über der angehaltenen Welt liegt
-     */
+    /** Liegt immer über der angehaltenen Welt des Tauchgangs. */
     @Override
     public boolean overPausedRun(boolean inGameModal) {
         return true;
