@@ -111,55 +111,72 @@ final class Bloom {
      */
     private void composite(Frame frame, double strength) {
         int[] px = frame.pixels;
-        for (int y = 0; y < height; y++) {
-            double fy = y / DOWNSAMPLE_FACTOR_D - PIXEL_CENTER_OFFSET;
-            int y0 = Math.max(0, Math.min(bloomHeight - 1, (int) Math.floor(fy)));
-            int y1 = Math.min(bloomHeight - 1, y0 + 1);
-            double ty = Math.max(0, Math.min(1, fy - y0));
-            for (int x = 0; x < width; x++) {
-                double fx = x / DOWNSAMPLE_FACTOR_D - PIXEL_CENTER_OFFSET;
-                int x0 = Math.max(0, Math.min(bloomWidth - 1, (int) Math.floor(fx)));
-                int x1 = Math.min(bloomWidth - 1, x0 + 1);
-                double tx = Math.max(0, Math.min(1, fx - x0));
-                int a = bloom[y0 * bloomWidth + x0], b = bloom[y0 * bloomWidth + x1];
-                int c = bloom[y1 * bloomWidth + x0], d = bloom[y1 * bloomWidth + x1];
-                double r =
-                        lerp2(
-                                a >> RED_SHIFT & CHANNEL_MASK,
-                                b >> RED_SHIFT & CHANNEL_MASK,
-                                c >> RED_SHIFT & CHANNEL_MASK,
-                                d >> RED_SHIFT & CHANNEL_MASK,
-                                tx,
-                                ty);
-                double g =
-                        lerp2(
-                                a >> GREEN_SHIFT & CHANNEL_MASK,
-                                b >> GREEN_SHIFT & CHANNEL_MASK,
-                                c >> GREEN_SHIFT & CHANNEL_MASK,
-                                d >> GREEN_SHIFT & CHANNEL_MASK,
-                                tx,
-                                ty);
-                double bl =
-                        lerp2(
-                                a & CHANNEL_MASK,
-                                b & CHANNEL_MASK,
-                                c & CHANNEL_MASK,
-                                d & CHANNEL_MASK,
-                                tx,
-                                ty);
-                int i = y * width + x, p = px[i];
-                int nr =
-                        Math.min(
-                                CHANNEL_MAX,
-                                (p >> RED_SHIFT & CHANNEL_MASK) + (int) (r * strength));
-                int ng =
-                        Math.min(
-                                CHANNEL_MAX,
-                                (p >> GREEN_SHIFT & CHANNEL_MASK) + (int) (g * strength));
-                int nb = Math.min(CHANNEL_MAX, (p & CHANNEL_MASK) + (int) (bl * strength));
-                px[i] = OPAQUE_ALPHA | nr << RED_SHIFT | ng << GREEN_SHIFT | nb;
-            }
+        for (int y = 0; y < height; y++) compositeRow(px, y, strength);
+    }
+
+    /**
+     * Vergrössert eine Bildzeile des Bloom-Puffers bilinear und addiert sie gesättigt.
+     *
+     * @param px Pixel des Ziels
+     * @param y Bildzeile in Pixeln
+     * @param strength Faktor auf den Schein, üblich 0 bis 1
+     */
+    private void compositeRow(int[] px, int y, double strength) {
+        double fy = y / DOWNSAMPLE_FACTOR_D - PIXEL_CENTER_OFFSET;
+        int y0 = Math.max(0, Math.min(bloomHeight - 1, (int) Math.floor(fy)));
+        int y1 = Math.min(bloomHeight - 1, y0 + 1);
+        double ty = Math.max(0, Math.min(1, fy - y0));
+        for (int x = 0; x < width; x++) {
+            double fx = x / DOWNSAMPLE_FACTOR_D - PIXEL_CENTER_OFFSET;
+            int x0 = Math.max(0, Math.min(bloomWidth - 1, (int) Math.floor(fx)));
+            int x1 = Math.min(bloomWidth - 1, x0 + 1);
+            double tx = Math.max(0, Math.min(1, fx - x0));
+            int a = bloom[y0 * bloomWidth + x0], b = bloom[y0 * bloomWidth + x1];
+            int c = bloom[y1 * bloomWidth + x0], d = bloom[y1 * bloomWidth + x1];
+            double r =
+                    lerp2(
+                            a >> RED_SHIFT & CHANNEL_MASK,
+                            b >> RED_SHIFT & CHANNEL_MASK,
+                            c >> RED_SHIFT & CHANNEL_MASK,
+                            d >> RED_SHIFT & CHANNEL_MASK,
+                            tx,
+                            ty);
+            double g =
+                    lerp2(
+                            a >> GREEN_SHIFT & CHANNEL_MASK,
+                            b >> GREEN_SHIFT & CHANNEL_MASK,
+                            c >> GREEN_SHIFT & CHANNEL_MASK,
+                            d >> GREEN_SHIFT & CHANNEL_MASK,
+                            tx,
+                            ty);
+            double bl =
+                    lerp2(
+                            a & CHANNEL_MASK,
+                            b & CHANNEL_MASK,
+                            c & CHANNEL_MASK,
+                            d & CHANNEL_MASK,
+                            tx,
+                            ty);
+            int i = y * width + x, p = px[i];
+            px[i] = addBloom(p, r, g, bl, strength);
         }
+    }
+
+    /**
+     * Addiert den Schein eines Pixels kanalweise mit Sättigung bei 255.
+     *
+     * @param p Bildpixel als ARGB
+     * @param r interpolierter Rotwert des Scheins
+     * @param g interpolierter Grünwert des Scheins
+     * @param bl interpolierter Blauwert des Scheins
+     * @param strength Faktor auf den Schein
+     * @return deckendes Pixel
+     */
+    private static int addBloom(int p, double r, double g, double bl, double strength) {
+        int nr = Math.min(CHANNEL_MAX, (p >> RED_SHIFT & CHANNEL_MASK) + (int) (r * strength));
+        int ng = Math.min(CHANNEL_MAX, (p >> GREEN_SHIFT & CHANNEL_MASK) + (int) (g * strength));
+        int nb = Math.min(CHANNEL_MAX, (p & CHANNEL_MASK) + (int) (bl * strength));
+        return OPAQUE_ALPHA | nr << RED_SHIFT | ng << GREEN_SHIFT | nb;
     }
 
     /**
