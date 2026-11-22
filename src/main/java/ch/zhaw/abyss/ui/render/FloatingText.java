@@ -8,7 +8,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Schwebender Text wie eine Schadenszahl, der aufsteigt und am Ende ausblendet.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (zeichnet sich aus Text, Lage, Farbe und Schriftgrösse), Mitspieler
+ * {@link TimedEffect}.
  */
 final class FloatingText extends TimedEffect {
     /** Höchstzahl gleichzeitig lebender Texte; der älteste weicht dem neuen. */

@@ -10,8 +10,6 @@ import java.util.Random;
  * Ein Domänenereignis samt den Werten, die jede Reaktion darauf braucht: Lage in Pixeln, Stärke des
  * Kamerawackelns und Zufallsstrom der Effekte. Entsteht je Ereignis neu.
  *
- * <p>Muster: Pure Fabrication (Parameterobjekt aus {@link EventEffects} gelöst).
- *
  * @param event Domänenereignis
  * @param run laufender Tauchgang
  * @param settings Einstellungen

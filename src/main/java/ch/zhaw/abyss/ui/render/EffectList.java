@@ -8,8 +8,6 @@ import java.util.List;
  * Liste einer Effektart mit Höchstzahl: verdrängt beim Hinzufügen den ältesten Effekt und lässt
  * alle gemeinsam altern.
  *
- * <p>Muster: Pure Fabrication (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
- *
  * @param <T> Effektart
  */
 final class EffectList<T extends TimedEffect> implements Iterable<T> {

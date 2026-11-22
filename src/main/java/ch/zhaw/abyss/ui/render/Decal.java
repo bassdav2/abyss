@@ -7,7 +7,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Fleck auf dem Boden, etwa Brandspur oder Schleim, der langsam verblasst und erst nach, nicht
  * schon bei Ablauf seiner Lebensdauer endet.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (zeichnet sich aus Lage, Breite und Farbe), Mitspieler {@link
+ * TimedEffect}.
  */
 final class Decal extends TimedEffect {
     /** Höchstzahl gleichzeitig liegender Flecken; der älteste weicht dem neuen. */

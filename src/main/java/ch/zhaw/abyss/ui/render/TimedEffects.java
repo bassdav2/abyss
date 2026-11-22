@@ -10,8 +10,6 @@ import java.util.Random;
 /**
  * Hält die sieben zeitgesteuerten Effektlisten von {@link Effects}: Ringe, Blitze, Texte,
  * Nachbilder, Explosionen, Blitzlichter und Flecken.
- *
- * <p>Muster: Pure Fabrication (aus {@link Effects} gelöst), Mitspieler {@link EffectList}.
  */
 final class TimedEffects {
     private final EffectList<Ring> rings = new EffectList<>(Ring.MAX_COUNT);

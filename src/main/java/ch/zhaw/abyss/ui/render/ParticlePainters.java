@@ -9,8 +9,6 @@ import ch.zhaw.abyss.ui.render.Effects.Kind;
  * Zeichnet Partikel je Aussehen in Farb- und Leuchtebene. Entsteht einmal je Zeichendurchgang mit
  * den Ebenen und dem Kameraversatz dieses Bildes.
  *
- * <p>Muster: Pure Fabrication (Parameterobjekt, aus {@link ParticleSystem} gelöst).
- *
  * @param frame Farbebene
  * @param emissive Leuchtebene
  * @param camX Kameraversatz in Pixeln

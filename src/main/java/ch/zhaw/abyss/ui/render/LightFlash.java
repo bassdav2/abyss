@@ -5,7 +5,8 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
 /**
  * Kurzes Blitzlicht, das nur in der Lichtkarte erscheint und quadratisch abklingt.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (trägt sein Licht aus Lage, Radius, Farbe und Helligkeit ein),
+ * Mitspieler {@link TimedEffect}.
  */
 final class LightFlash extends TimedEffect {
     /** Höchstzahl gleichzeitig lebender Blitzlichter; das älteste weicht dem neuen. */

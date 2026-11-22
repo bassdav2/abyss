@@ -8,7 +8,8 @@ import java.util.Random;
 /**
  * Elektrischer Blitz zwischen zwei Punkten, dessen Zickzack bei jedem Zeichnen neu gewürfelt wird.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (zeichnet sich aus Endpunkten und Farbe), Mitspieler {@link
+ * TimedEffect}.
  */
 final class Bolt extends TimedEffect {
     /** Höchstzahl gleichzeitig lebender Blitze; der älteste weicht dem neuen. */

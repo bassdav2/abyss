@@ -6,7 +6,8 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 /**
  * Getöntes, verblassendes Nachbild eines Sprites, etwa beim Ausweichen.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (zeichnet sich aus Sprite, Anker und Tönung), Mitspieler {@link
+ * TimedEffect}.
  */
 final class AfterImage extends TimedEffect {
     /** Stärke der Tönung (0 bis 1). */

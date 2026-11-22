@@ -6,7 +6,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Ring, der sich vom Start- zum Endradius ausdehnt und dabei verblasst.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (zeichnet sich aus Lage, Radien und Farbe), Mitspieler {@link
+ * TimedEffect}.
  */
 final class Ring extends TimedEffect {
     /** Höchstzahl gleichzeitig lebender Ringe; der älteste weicht dem neuen. */

@@ -12,8 +12,6 @@ import java.util.Random;
 /**
  * Partikel der Effekte: erzeugen mit Budget und Höchstzahl, Physik je Art, Zeichnen und Leuchten.
  * Zieht aus dem gemeinsamen Zufallsstrom der Darstellung, den {@link Effects} hält.
- *
- * <p>Muster: Pure Fabrication (aus {@link Effects} gelöst), Mitspieler {@link Particle}.
  */
 final class ParticleSystem {
     /** Höchstzahl gleichzeitig lebender Partikel; darüber erzeugt burst nichts und zieht nicht. */

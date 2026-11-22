@@ -6,8 +6,6 @@ package ch.zhaw.abyss.ui.render;
  * ParticleSystem}; Aufrufer mit festen Rezepten entpacken eine solche Beschreibung an der
  * Aufrufstelle, die Ratenprüfung bleibt dort.
  *
- * <p>Muster: Pure Fabrication (Parameterobjekt, aus {@link Effects} gelöst).
- *
  * @param kind Partikelart
  * @param count Anzahl vor dem Partikelbudget
  * @param speed Grundtempo in Pixeln pro Sekunde

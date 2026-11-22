@@ -3,8 +3,6 @@ package ch.zhaw.abyss.ui.render;
 /**
  * Zustand eines einzelnen Partikels in Welt-Pixelkoordinaten: Lage, Tempo, Restlebenszeit, Grösse,
  * Schwerkraft, Farbe und Leuchten.
- *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst).
  */
 final class Particle {
     /** Art; bestimmt Physik, Aussehen und Licht. */

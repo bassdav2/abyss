@@ -10,7 +10,8 @@ import ch.zhaw.abyss.ui.render.Effects.Kind;
 /**
  * Feuerball oder Kältewolke einer Explosion, mit eigenem Beitrag zur Lichtkarte.
  *
- * <p>Muster: Information Expert (aus {@link Effects} gelöst), Mitspieler {@link TimedEffect}.
+ * <p>Muster: Information Expert (zeichnet Feuerball und Licht aus Lage, Radius und Art), Mitspieler
+ * {@link TimedEffect}.
  */
 final class ExplosionEffect extends TimedEffect {
     /** Höchstzahl gleichzeitig lebender Explosionen; die älteste weicht der neuen. */

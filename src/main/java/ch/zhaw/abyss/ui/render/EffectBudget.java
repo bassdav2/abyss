@@ -6,7 +6,8 @@ package ch.zhaw.abyss.ui.render;
  *
  * <p>Nicht zuständig für die Schwellen; die stehen bei den Reaktionen, die zählen.
  *
- * <p>Muster: Pure Fabrication (aus {@link EventEffects} gelöst).
+ * <p>Muster: Pure Fabrication (trennt die gemeinsamen Zähler eines Bildes von den zustandslosen
+ * Reaktionen).
  */
 final class EffectBudget {
     /** Treffer und kritische Treffer seit Bildbeginn, gemeinsam gezählt. */
