@@ -45,7 +45,7 @@ Darstellung, Klang und Anwendung lesen den Tauchgang über `GameRun.view()`; an 
 
 ## Aufbau je Bereich
 
-Alle Klassen eines Bereichs liegen im genannten Paket. «Rolle» nennt die Musterrolle, wie sie auch im Klassenkommentar steht.
+Alle Klassen eines Bereichs liegen im genannten Paket. «Rolle» nennt die Musterrolle aus der Zeile «Muster:» des Klassenkommentars; stehen in einer Zeile mehrere Klassen und gilt die Rolle nicht für alle, steht die Klasse dahinter in Klammern. «–» heisst: Die Klasse trägt keine solche Zeile. Datentabelle, Wertobjekt, Record und Parameterobjekt beschreiben die Bauform, wie sie der Klassenkommentar nennt, und sind keine Muster aus dem Katalog.
 
 ### Tauchgang und Kampf (`domain/`)
 
@@ -53,21 +53,21 @@ Alle Klassen eines Bereichs liegen im genannten Paket. «Rolle» nennt die Muste
 |---|---|---|
 | `GameRun` | Nimmt die Kommandos des Tauchgangs an, erzeugt und verdrahtet die Mitarbeiter, legt die Reihenfolge von Schritt, Raumeintritt, Raumabschluss und Wiederherstellung fest; beantwortet selbst keine Abfragen | Fassade (Kommandoseite), Creator, Urheber des Memento |
 | `RunView` | Lesesicht des Tauchgangs (`GameRun.view()`, immer dasselbe Exemplar): beantwortet alle Abfragen im Moment des Aufrufs, Listen als unveränderliche Sicht oder Kopie | Fassade (Leseseite) |
-| `PlayerStep`, `MedkitUse`, `HazardUpkeep` | Schritt der Figur in fester Folge und Ablauf ihrer Zustände; Medkit einsetzen; Gefahren des Raums ablaufen lassen und die Figur darin verletzen | Pure Fabrication |
-| `RoomSeed`, `SynergyAnnouncer` | Saat des Zufallsstroms eines Raums aus Seed, Raumposition, Abzweig und Durchlauf; jede neu vervollständigte Synergie genau einmal melden | Pure Fabrication; Information Expert |
+| `PlayerStep`, `MedkitUse`, `HazardUpkeep` | Schritt der Figur in fester Folge und Ablauf ihrer Zustände; Medkit einsetzen; Gefahren des Raums ablaufen lassen und die Figur darin verletzen | – |
+| `RoomSeed`, `SynergyAnnouncer` | Saat des Zufallsstroms eines Raums aus Seed, Raumposition, Abzweig und Durchlauf; jede neu vervollständigte Synergie genau einmal melden | Information Expert (`SynergyAnnouncer`) |
 | `Combat` | Einziger Einstieg für Schaden: Treffer auf Gegner und Figur, Zustände, Explosionen, Kettenblitze; rechnet selbst nicht | Fassade |
-| `EnemyHit`, `DamageFactors` | Treffer auf einen Gegner in fester Folge der Faktoren (Herkunft, Krit, Angriffsboni, Block und Panzer, Zustand des Ziels, Deckung), buchen, Folgen auslösen | Pure Fabrication |
-| `HitReactions`, `EnemyDefeat`, `KillUpgrades` | Rückstoss und Zustände nach Treffern; Folgen eines Abschusses; Upgrades, die beim Abschuss wirken | Pure Fabrication |
-| `PlayerHurt`, `ChainLightning`, `BlastQueue` | Treffer auf die Figur; Kettenblitz; Explosionen als Warteschlange mit Budget je Schritt | Pure Fabrication |
-| `Arsenal` | Nimmt Angriffs- und Fähigkeitseingaben an und reicht sie an `ComboAttack`, `SlamStrike`, `DroneCompanion` und die Dauerwerkzeuge weiter | Fassade |
+| `EnemyHit`, `DamageFactors` | Treffer auf einen Gegner in fester Folge der Faktoren (Herkunft, Krit, Angriffsboni, Block und Panzer, Zustand des Ziels, Deckung), buchen, Folgen auslösen | Pure Fabrication (`DamageFactors`) |
+| `HitReactions`, `EnemyDefeat`, `KillUpgrades` | Rückstoss und Zustände nach Treffern; Folgen eines Abschusses; Upgrades, die beim Abschuss wirken | Pure Fabrication; Information Expert (`KillUpgrades`) |
+| `PlayerHurt`, `ChainLightning`, `BlastQueue` | Treffer auf die Figur; Kettenblitz; Explosionen als Warteschlange mit Budget je Schritt | Pure Fabrication (`BlastQueue`) |
+| `Arsenal` | Nimmt Angriffs- und Fähigkeitseingaben an und reicht sie an `ComboAttack`, `SlamStrike`, `DroneCompanion` und die Dauerwerkzeuge weiter | Fassade; Kontext der Strategie `AbilityEffect` |
 | `AbilityEffect`, `AbilityEffects` | Wirkung je Fähigkeit in acht Klassen (`PulseEffect`, `ArcEffect`, `AegisEffect`, `TorpedoEffect`, `SonarEffect`, `CryoEffect`, `DroneEffect`, `OverdriveEffect`); Katalog mit je einem geteilten Exemplar | Strategie; Simple Factory |
-| `PlayerMotor` | Bewegung der Figur: Sprünge, Luftsprünge, Abtauchen, Ausweichen | Pure Fabrication |
-| `Ballistics`, `ProjectileHits`, `ProjectileSpawner` | Flug der Geschosse; ihre Treffer; Erzeugen unter den Obergrenzen des Raums | Pure Fabrication; Creator |
+| `PlayerMotor` | Bewegung der Figur: Sprünge, Luftsprünge, Abtauchen, Ausweichen | – |
+| `Ballistics`, `ProjectileHits`, `ProjectileSpawner` | Flug der Geschosse; ihre Treffer; Erzeugen unter den Obergrenzen des Raums | Creator (`ProjectileSpawner`) |
 | `StatSheet` mit `StatCalculator`, `AttackStatCalculator`, `StatAdjustments` | Unveränderliche Kampfwerte; Grundwerte, Angriffswerte, Synergien und Kappungen in fester Folge | Record; Pure Fabrication |
 | `Loot` | Fundstücke und Kisten im Raum | Pure Fabrication |
-| `EnemySpawner`, `EnemyUpkeep`, `EnemyScaling` | Gegner auf drei Wegen erzeugen (Welle, Schwarm, Beschwörung); Pflege je Schritt; Formeln für Leben, Schaden und Höchstzahlen | Creator; Pure Fabrication |
-| `WaveSequence`, `HordeSpawner`, `HullBreach`, `ShipListing`, `ThreatRules`, `RoomEffects`, `LanceLauncher` | Laufzeitregeln eines Raums: Wellen, Schwärme, Hüllenbruch, Schlagseite, Bedrohungen, Tinte und Sog, Lichtlanzen | Pure Fabrication; Information Expert |
-| `LevelUps`, `LevelOfferRoller`, `CareerStart` | XP und Level-Up-Angebote; Startvorteile der Talente | Pure Fabrication |
+| `EnemySpawner`, `EnemyUpkeep`, `EnemyScaling` | Gegner auf drei Wegen erzeugen (Welle, Schwarm, Beschwörung); Pflege je Schritt; Formeln für Leben, Schaden und Höchstzahlen | Creator (`EnemySpawner`) |
+| `WaveSequence`, `HordeSpawner`, `HullBreach`, `ShipListing`, `ThreatRules`, `RoomEffects`, `LanceLauncher` | Laufzeitregeln eines Raums: Wellen, Schwärme, Hüllenbruch, Schlagseite, Bedrohungen, Tinte und Sog, Lichtlanzen | Information Expert (`HullBreach`, `ShipListing`, `RoomEffects`) |
+| `LevelUps`, `LevelOfferRoller`, `CareerStart` | XP und Level-Up-Angebote; Startvorteile der Talente | – |
 | `EventLog`, `EnemyGrid`, `GridCache` | Ereignisse genau einmal herausgeben; räumliches Raster der Gegner und sein Neuaufbau | Pure Fabrication |
 | `CheckpointValidator` | Lehnt unplausible oder manipulierte Spielstände gestuft ab | Pure Fabrication |
 
@@ -82,9 +82,9 @@ Ablauf eines Kommandos am Beispiel des Schritts: `GameService.step` ruft `GameRu
 | `Player` | Hält die sechs Teile, gibt sie mit `build()`, `supplies()`, `protection()`, `abilities()`, `melee()` und `moves()` zum Lesen heraus und führt die Übergänge aus, die mehrere Teile betreffen: Erzeugen, Startzugaben (`grantStart`), `recompute`, `install`, `heal`, `enterRoom`, Anhalten nach dem Sieg (`haltForVictory`), Wiederherstellen | Information Expert (Verbund) |
 | `Build` | Klasse, Fähigkeit, Waffe, Upgrades mit Stufen, Waffenstufe, Lebensopfer und die daraus berechneten Kampfwerte (`StatSheet`) | Information Expert |
 | `Supplies` | Energie, Schrott, Medkits, Kerne, Notfallkapsel, Tiefenrausch | Information Expert |
-| `Protection` | Unverwundbarkeit, Energieschild mit Ladesperre, Barriere | Information Expert |
-| `AbilityState` | Abklingzeit der Fähigkeit, laufende Wirkungen von Druckschild, Überlastung und Drohne, Sperren, Blutrausch | Information Expert |
-| `MeleeState` | Laufender Schlag mit Merkern und Trefferlisten, Stand der Kombination | Information Expert |
+| `Protection` | Unverwundbarkeit, Energieschild mit Ladesperre, Barriere | – (Zustandsteil ohne eigene Regeln) |
+| `AbilityState` | Abklingzeit der Fähigkeit, laufende Wirkungen von Druckschild, Überlastung und Drohne, Sperren, Blutrausch | – (Zustandsteil ohne eigene Regeln) |
+| `MeleeState` | Laufender Schlag mit Merkern und Trefferlisten, Stand der Kombination | – (Zustandsteil ohne eigene Regeln) |
 | `MoveState` | Sprunggedächtnis, Ausweichen, Vorwärtsschub, Stampfer, Nachbrenner | Information Expert |
 
 Lesen und Schreiben trennt die Sichtbarkeit: Oberfläche und Anwendung lesen über die öffentlichen Abfragen der Teile (etwa `run.view().player().supplies().cores()`), die Mitarbeiter der Domäne schreiben die paketinternen Felder direkt (etwa `player.supplies.repairKits`). Bewegung, Angriff und Schaden bleiben bei `PlayerMotor`, `Arsenal` und `Combat`.
@@ -96,12 +96,12 @@ Lesen und Schreiben trennt die Sichtbarkeit: Oberfläche und Anwendung lesen üb
 | `EnemyBehavior` | Schnittstelle `update(Enemy, GameRun, double)`: Verhalten einer Gegnerart je Schritt. Dazu Haken und Abfragen mit leerer Vorgabe, über die eine Art sagt, was sie sonst von den anderen unterscheidet: die Folgen eines Abschusses (`defeated`, `detonate`), eines Ankertreffers (`anchorLanded`) und feste Eigenschaften (`carriesCore`, `immovable`, `bearsShield`, `bearsShell`) | Strategie |
 | `Brain` | Gerüst des Kampfzyklus: Vorlauf (Abklingzeit, Tick, Phasenprüfung) in der `final`-Methode `update`, danach ein Schritt des aktuellen Zustands; benannte Haken für die Arten; Zustandstabelle `EnumMap<State, BrainState>`, deren Vollständigkeit der statische Initialisierer prüft | Schablonenmethode; Kontext des State |
 | `BrainState` mit `SpawningState`, `ApproachState`, `WindupState`, `StrikeState`, `RecoverState`, `StunnedState`, `HiddenState` | Ein Schritt im jeweiligen Zustand; zustandslos, je Zustand ein geteiltes Exemplar | State |
-| 23 Klassen `<Art>Brain` von `ScuttlerBrain` bis `EggBrain` | Verhalten einer Gegnerart, zustandslos, ein geteiltes Exemplar je Art | konkrete Strategie |
+| 23 Klassen `<Art>Brain` von `ScuttlerBrain` bis `EggBrain` | Verhalten einer Gegnerart, zustandslos, ein geteiltes Exemplar je Art | konkrete Strategie; konkrete Haken der Schablonenmethode |
 | `EnemyBehaviors` | Katalog der 28 geteilten Verhaltensexemplare; `of(EnemyKind)` als erschöpfender `switch`-Ausdruck | Simple Factory |
 | `EnemyFactory` | Einziger Ort, der `Enemy` oder `Boss` erzeugt; holt das Verhalten aus `EnemyBehaviors` und übergibt es dem Konstruktor | Simple Factory |
 | `Enemy`, `Boss` | Zustand eines Gegners und seine Reaktionen auf Treffer, Rückstoss, Betäubung und Raumtechnik; `Boss` überschreibt sie (Phasengrenze, Standfestigkeit, Panzerung) und nennt mit `phaseAt` die Phase zu einem Lebensanteil, die `Brain` im Vorlauf abfragt | Information Expert; Kontext der Strategie |
 | `EnemyKind`, `Affix` | Grundwerte und Einordnung je Art (etwa `flying()`, `lurking()`, `guarded()`); Elite-Eigenschaften mit Faktorspalte | Datentabelle |
-| `Steering`, `Strikes`, `Telegraph` | Bewegung relativ zur Figur; Angriffsbausteine (Nahkampf, Kontakt, Schuss); Vorwarnung als Wertobjekt | Pure Fabrication; Wertobjekt |
+| `Steering`, `Strikes`, `Telegraph` | Bewegung relativ zur Figur; Angriffsbausteine (Nahkampf, Kontakt, Schuss); Vorwarnung als Wertobjekt | Pure Fabrication (`Steering`, `Strikes`); Record |
 
 Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verhalten: `EnemyDefeat` ruft die Haken `defeated` und `detonate` und fragt `carriesCore`, `HitReactions` fragt `immovable`, `DamageFactors` fragt `bearsShield` und `bearsShell`, `ProjectileHits` ruft bei einem Ankertreffer `anchorLanded`. Überschrieben sind Haken und Abfragen nur in den Gehirnen der betroffenen Arten: `HiveBrain` und `SmugglerBrain` (`defeated`, die Schmugglerdrohne zudem `carriesCore`), `FuseBrain` und `BomberBrain` (`detonate`), `TurretBrain` (`immovable`), `ShieldBearerBrain` (`bearsShield`), `CrabBrain` (`bearsShell`) und `WardenBrain` (`anchorLanded`: merkt den Treffer, solange der Ankerwurf läuft). Ebenso fragen die Mitarbeiter die Herkunft eines Treffers nicht einzeln ab: `Combat.Source` beantwortet `direct`, `rollsCrit`, `plain`, `blockable` und `piercesArmor`, gelesen von `EnemyHit` und `DamageFactors`. Ob eine Art lauert, ist dagegen eine Einordnung in der Datentabelle: `EnemyKind.lurking()` lesen `EnemySpawner`, `EnemyPicker` und `Enemy.separable()`.
 
@@ -112,10 +112,10 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 | `BossBrain` | Erbt von `Brain`, leitet jeden musterabhängigen Haken an das gewählte Muster weiter und legt die Hakenfolge fest (Vorspann des Bosses, dann Muster) | Schablonenmethode; Kontext der Strategie |
 | `BossAttack` | Ein Angriffsmuster mit den Haken `chosen`, `windupSeconds`, `telegraph`, `windup`, `strikeSeconds`, `begin`, `strike`, `end`, `recover`, `recoverSeconds`, `cooldownSeconds` | Strategie |
 | 46 Musterklassen: Reaktorkern 7 (`ReactorFan` …), Schottmeister 8 (`WardenSlam` …), Brutmutter 9 (`BroodEggs` …), Prismenkaiserin 9 (`EmpressSunDance` …), Lotse 13 (`CaptainRings` …) | Je ein Muster mit eigenen Zeitkonstanten, zustandslos | konkrete Strategie |
-| `ReactorBrain`, `WardenBrain`, `BroodBrain`, `EmpressBrain`, `CaptainBrain` | Boss-weite Regeln, Musterwahl, Vorspann-Haken, Mustercodes, Tabelle `BossAttack[]` | Strategie der Art |
+| `ReactorBrain`, `WardenBrain`, `BroodBrain`, `EmpressBrain`, `CaptainBrain` | Boss-weite Regeln, Musterwahl, Vorspann-Haken, Mustercodes, Tabelle `BossAttack[]` | konkrete Strategie von `EnemyBehavior`; konkrete Haken von `BossBrain` |
 | `AttackRotation` | Feste Folge der Mustercodes je Phase, wahlweise mit zweitem Satz für spätere Durchläufe; ohne eigenen Zeiger | Datentabelle |
-| `CaptainGuard`, `CaptainTeleport` | Deckung und Teleport des Lotsen | Pure Fabrication |
-| `Lance`, `Beam` | Lichtlanze mit Warnlinie; Lichtstrahl als Strecke | Information Expert |
+| `CaptainGuard`, `CaptainTeleport` | Deckung und Teleport des Lotsen | – |
+| `Lance`, `Beam` | Lichtlanze mit Warnlinie; Lichtstrahl als Strecke | Information Expert (`Lance`) |
 
 ### Räume (`domain/`)
 
@@ -123,25 +123,25 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 |---|---|---|
 | `RoomGenerator` | Ruft die Schritte der Raumerzeugung in fester Folge auf und baut den `RoomPlan` | Fassade |
 | `RoomStreams` | Hauptstrom und sechs Nebenströme eines Raums, je Aufruf genau einmal abgeleitet | Pure Fabrication |
-| `RouteMap`, `Escalation` | Aufbau der Route und Raumart jeder Position (die Raumart `RoomPlan.Kind` beantwortet selbst `fight`, `guardian` und `shop`); Formeln der Eskalation | Pure Fabrication |
-| `RoomContext`, `RoomDraft`, `RoomPlan` | Eckdaten als Parameterobjekt; Sammeln der Teile; unveränderliches Ergebnis | Erbauer |
-| `LayoutGenerator`, `WaveGenerator`, `EnemyPicker`, `HordeGenerator`, `FixturePlacer`, `ObstaclePlacer`, `ThreatPicker`, `ConditionRules`, `SalvagePlanner` | Je ein Schritt der Raumerzeugung; der Zufallsstrom ist immer Parameter | Pure Fabrication |
+| `RouteMap`, `Escalation` | Aufbau der Route und Raumart jeder Position (die Raumart `RoomPlan.Kind` beantwortet selbst `fight`, `guardian` und `shop`); Formeln der Eskalation | – |
+| `RoomContext`, `RoomDraft`, `RoomPlan` | Eckdaten als Parameterobjekt; Sammeln der Teile; unveränderliches Ergebnis | Parameterobjekt; Erbauer; Produkt des Erbauers |
+| `LayoutGenerator`, `WaveGenerator`, `EnemyPicker`, `HordeGenerator`, `FixturePlacer`, `ObstaclePlacer`, `ThreatPicker`, `ConditionRules`, `SalvagePlanner` | Je ein Schritt der Raumerzeugung; der Zufallsstrom ist immer Parameter | Pure Fabrication (`WaveGenerator`, `EnemyPicker`) |
 | `SectorProfile`, `WeightedTable`, `HordeMix`, `PlatformTemplate` | Daten je Sektion mit Rückfall auf die letzte (Name, Kampfthemen, Notschaltereffekt, Wächter, Gegner-, Schwarm- und Technikauswahl); gewichtete Ziehung; Schwarmmischung; Stegvorlagen | Datentabelle |
 | `Machinery` | Führt die Raumtechnik in Listenreihenfolge und bedient die Notschalter | Kontext der Strategie |
 | `FixtureMechanism` mit `Conveyor`, `Fan`, `Vent`, `Press`, `LaserMechanism` | Wirkung je Anlagenart, zugeordnet über eine `EnumMap` in `Machinery`; Notschalter mit Null-Objekt `NONE` | Strategie |
-| `ConsoleEffect` | Sektionseffekt eines Notschalters: abstrakte Klasse mit vier Konstanten mit eigenem Rumpf; welche gilt, steht als Spalte in `SectorProfile` | Enum mit Verhalten |
-| `Fixture` mit `FixtureCycle`, `Hazard` mit `HazardRhythm`, `SupplyCrate` | Anlagen, Gefahren und Kisten mit Takt als Daten | Datentabelle |
+| `ConsoleEffect` | Sektionseffekt eines Notschalters: abstrakte Klasse mit vier Konstanten mit eigenem Rumpf; welche gilt, steht als Spalte in `SectorProfile` | Strategie (konkrete Strategien als Konstanten), Kontext `Machinery` |
+| `Fixture` mit `FixtureCycle`, `Hazard` mit `HazardRhythm`, `SupplyCrate` | Anlagen mit Takt als Daten; Gefahren, deren Rhythmus je Art eine Konstante von `HazardRhythm` rechnet; Kisten | Datentabelle (`Fixture`, `FixtureCycle`); Strategie (`Hazard` als Kontext, `HazardRhythm` als konkrete Strategien) |
 
 ### Belohnungen (`domain/`)
 
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
-| `Rewards` | Auslage eines gesicherten Raums: öffnen, jede Wahl genau einmal abrechnen, schliessen | Fassade des Teilsystems |
+| `Rewards` | Auslage eines gesicherten Raums: öffnen, jede Wahl genau einmal abrechnen, schliessen | Fassade; Information Expert (Zustand der Auslage) |
 | `OfferGenerator`, `UpgradeRoller` | Erzeugt und bepreist die Angebote; zieht Upgrades nach Seltenheitsgewicht | Simple Factory; Pure Fabrication |
-| `Offer` | Angebot als Wertobjekt; `possibleFor(Player)` beantwortet, ob die Figur es noch nehmen kann (der Preis zählt dabei nicht), `affordableFor(Player)`, ob ihr Schrott reicht; `reward()` ist der einzige Verteiler von der Angebotsart zur Belohnung; die Dienstangebote tragen Titel und Wirkung als Spalten von `Offer.Type` | Simple Factory |
-| `Reward` (versiegelt) mit `InstallUpgrade`, `EquipWeapon`, `RaiseWeaponLevel`, `GrantMedkit`, `Heal`, `GrantEnergy`, `GrantScrap`, `RandomUpgrades` | Wirkung einer Belohnung; `grant` = `refusedBy`, `applyTo`, `announce` | Schablonenmethode; Polymorphie |
+| `Offer` | Angebot als Wertobjekt; `possibleFor(Player)` beantwortet, ob die Figur es noch nehmen kann (der Preis zählt dabei nicht), `affordableFor(Player)`, ob ihr Schrott reicht; `reward()` ist der einzige Verteiler von der Angebotsart zur Belohnung; die Dienstangebote tragen Titel und Wirkung als Spalten von `Offer.Type` | Wertobjekt |
+| `Reward` (versiegelt) mit `InstallUpgrade`, `EquipWeapon`, `RaiseWeaponLevel`, `GrantMedkit`, `Heal`, `GrantEnergy`, `GrantScrap`, `RandomUpgrades` | Wirkung einer Belohnung; `grant` = `refusedBy`, `applyTo`, `announce` | Schablonenmethode; Komponente und Blätter des Kompositums |
 | `Reward.Bundle` | Mehrere Belohnungen als eine (Vorräte, zwei Schreingewinne); meldet selbst | Kompositum |
-| `ShrineDeal`, `Sacrifice` | Schreinhandel als Zeile mit Opfer und verfluchtem Upgrade als Spalten; Opfer mit Null-Objekt `NONE` | Datentabelle; Null-Objekt |
+| `ShrineDeal`, `Sacrifice` | Schreinhandel als Zeile mit Opfer und verfluchtem Upgrade als Spalten; Opfer mit Null-Objekt `NONE` | Datentabelle; Strategie mit Null-Objekt |
 | `Item`, `Rarity`, `EvolutionRecipe`, `Weapon`, `Synergy`, `DiverClass`, `MetaBonus` mit `MetaBonusBuilder` | Kataloge mit Spalten; dauerhafte Verstärkungen | Datentabelle; Erbauer |
 
 ### Anwendung (`application/`)
@@ -153,7 +153,7 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 | `ProgressRules`, `ProgressLedger` | Belohnungsregeln als reine Funktionen (etwa `killCredit` für die Erfahrung aus Abschüssen); Verbuchen im Profil (Kerne, Erfahrung, Meisterschaft, Erfolge) | Pure Fabrication |
 | `RunStart`, `ProfileTransitions` | Startprüfung und Startwerte eines Tauchgangs, Seed des Tagestauchgangs; Übergänge des Profils über `ProfileBuilder` | Pure Fabrication |
 | `Achievement`, `AchievementCondition` | Erfolge mit je einer Bedingung als Lambda | Strategie |
-| `Career`, `SkillTree`, `TreeBlueprint`, `UnlockCatalog` | Talente, Bäume und Freischaltungen | Information Expert; Erbauer; Creator |
+| `Career`, `SkillTree`, `TreeBlueprint`, `UnlockCatalog` | Talente, Bäume (Öffnungsbedingung je Baum als `TreeGate`) und Freischaltungen | Information Expert; Kontext der Strategie `TreeGate`; Erbauer; Creator |
 | `GameRepository` | Speichervertrag für Profil und Spielstand | Port |
 
 Der Spielstand eines Raumeingangs ist ein Memento: `RunCheckpoint` (`domain/RunCheckpoint.java`) ist das unveränderliche Memento, `GameRun` der Urheber (hält ihn beim Raumeintritt fest und stellt mit `restore(…)` wieder her; herausgegeben über `RunView.checkpoint()`), `SaveKeeper` (hält den zuletzt gesicherten Spielstand) und `GameRepository` (speichert ihn) verwahren es, ohne es zu deuten: Ob ein geladener Spielstand gilt, prüft `SaveKeeper` mit einer Wiederherstellung zur Probe durch `GameRun.restore(…)`. Wann gesichert und wann der Spielstand entfernt wird, entscheidet `GameService`.
@@ -166,7 +166,7 @@ Der Spielstand eines Raumeingangs ist ein Memento: `RunCheckpoint` (`domain/RunC
 | `SaveFiles` | Sichere Datei-E/A: Grössengrenze, Formatstempel, Schreiben über Zwischendatei, Sicherungskopie | Pure Fabrication |
 | `PropertyReader` | Typisierte Lesearten mit eigener Nachsicht | Pure Fabrication |
 | `ProfileCodec`, `CheckpointCodec`, `CareerCodec`, `SettingsCodec` | Abbildung Profil, Spielstand, Talente und Einstellungen auf Einträge im Format 3 und zurück | Data Mapper |
-| `LegacyProfile`, `LegacyCheckpoint` | Übertragen der Formate 1 und 2 ins heutige Format | Pure Fabrication |
+| `LegacyProfile`, `LegacyCheckpoint` | Übertragen der Formate 1 und 2 ins heutige Format | Data Mapper (`LegacyProfile`); Pure Fabrication (`LegacyCheckpoint`) |
 
 ### Klang (`infrastructure/`, `infrastructure/music/`)
 
@@ -176,7 +176,7 @@ Der Spielstand eines Raumeingangs ist ein Memento: `RunCheckpoint` (`domain/RunC
 | `EventSounds` | Zuordnung Ereignis zu Klangname | Pure Fabrication |
 | `MusicDirector` | Wählt rein lesend Stück, Intensität, Dämpfung und Tempo | Pure Fabrication |
 | `MusicEngine` | Bordaudio: Überblendung (`Soundtrack`), Master mit Tiefpass und Begrenzer (`MasterBus`), Klangmischer (`SoundMixer`), Ausgabe (`AudioOutput`) | Fassade |
-| `Scores` mit `TitleScore` bis `EndingScore`, `Song`, `SongPlayer` | Katalog der elf Stücke; Partitur; Wiedergabe | Information Expert; Creator |
+| `Scores` mit `TitleScore` bis `EndingScore`, `Song`, `SongPlayer` mit `TrackVoices` | Katalog der elf Stücke; Partitur, die ihre Stimmen anlegt; Wiedergabe, die die Stimmen jeder Spur ohne Fallunterscheidung nach Spurart anschlägt und rechnet (`SynthTrackVoices`, `DrumTrackVoices`) | Creator (`Song`); Strategie (`SongPlayer` als Kontext, `TrackVoices`) |
 | `DrumSound` mit 13 Instrumenten (`KickDrum`, `SnareDrum`, `HiHat` …) | Klangrezept einer Schlagzeugart in festem Ablauf; `create` als Fabrik | Schablonenmethode; Simple Factory |
 
 ### Darstellung (`ui/render/`, `ui/art/`, `ui/pixel/`, `ui/gui/`)
@@ -184,13 +184,13 @@ Der Spielstand eines Raumeingangs ist ein Memento: `RunCheckpoint` (`domain/RunC
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
 | `WorldRenderer` | Reihenfolge der Zeichenschritte, Uhr des Renderers | Fassade |
-| `RoomPropPainter`, `HazardPainter`, `ProjectilePainter`, `TelegraphPainter`, `BeamPainter`, `WaterPainter`, `LootPainter` … | Je eine Ebene der Welt | Pure Fabrication |
+| `RoomPropPainter`, `HazardPainter`, `ProjectilePainter`, `TelegraphPainter`, `BeamPainter`, `WaterPainter`, `LootPainter` … | Je eine Ebene der Welt | – |
 | `ActorPainter` mit `EnemyPainter`, `PlayerPainter` | Figuren zeichnen | Fassade |
 | `FixturePainters` mit sechs `FixturePainter` (`ConveyorPainter`, `FanPainter`, `VentPainter`, `PressPainter`, `LaserPainter`, `ConsolePainter`) | Raumtechnik in vier Durchläufen | Simple Factory; Strategie |
 | `EventEffects` mit `EventReaction` und acht Gruppen (`HitFeedback`, `KillFeedback`, `MovementFeedback`, `AbilityFeedback`, `ProgressFeedback`, `BossFeedback`, `RoomFeedback`, `MachineFeedback`) | Verteiltabelle Ereignisart zu Reaktion | Strategie |
 | `Effects`, `HudRenderer` | Partikel und zeitgesteuerte Effekte; HUD aus `HudElement`en | Fassade |
 | `Frame`, `PostProcess`, `Gui` | Framebuffer; Nachbearbeitung; Bordsystem-Oberfläche | Fassade |
-| `EnemyArt`, `DiverArt`, `RoomArt` mit `RoomArtBuilder`, `PropArt`, `IconArt` | Prozedurale Pixel-Art | Fassade; Erbauer |
+| `EnemyArt`, `DiverArt`, `RoomArt` mit `RoomArtBuilder`, `PropArt`, `IconArt` | Prozedurale Pixel-Art; `RoomArtBuilder` malt ein Raumbild in fester Folge der Malschritte aus einem Zufallsstrom | Fassade; `EnemyArt` und `IconArt` zugleich Kontext der Strategien `EnemyDrawing` und `Drawing`; Pure Fabrication (`RoomArtBuilder`) |
 
 ### Oberfläche (`ui/`)
 
@@ -214,17 +214,17 @@ Ablauf eines Bildschirmwechsels: `WindowInput` gibt eine gedrückte Taste an `Ke
 | Muster | Umsetzung | Nutzen |
 |---|---|---|
 | State | `Brain` als Kontext, `BrainState` mit sieben Zuständen (`SpawningState` … `HiddenState`); `ScreenFlow` als Kontext, `Screen` mit 16 Bildschirmklassen (`TitleScreen` … `PlayScreen`) | Kampfzyklus und Bildschirme ohne `switch` über die Zustandskennung (Hintergrund je Bildschirm: siehe «Bekannte Grenzen») |
-| Strategie | `EnemyBehavior` (28: 23 Gegnerarten, 5 Wächter; mit Haken und Abfragen je Art); `BossAttack` (46 Muster); `AbilityEffect` (8); `FixtureMechanism` (5); `FixturePainter` (6); `EventReaction`; `EnemyDrawing` (28 Gegnerzeichnungen als Methodenverweise); `Drawing` (Symbole und kleine Grafiken); `FurniturePicker` (Möbelwahl je Raumthema); `HelmetStyle` (4 Helmformen); `AchievementCondition`; `Weapon` als Daten-Strategie der Angriffe | Neue Gegner, Muster und Fähigkeiten ohne Änderung an `GameRun` |
+| Strategie | `EnemyBehavior` (28: 23 Gegnerarten, 5 Wächter; mit Haken und Abfragen je Art); `BossAttack` (46 Muster); `AbilityEffect` (8); `FixtureMechanism` (5); `FixturePainter` (6); `ConsoleEffect` (4 Konstanten); `HazardRhythm`; `Sacrifice`; `EventReaction`; `EnemyDrawing` (28 Gegnerzeichnungen als Methodenverweise); `Drawing` (Symbole und kleine Grafiken); `FurniturePicker` (Möbelwahl je Raumthema); `HelmetStyle` (4 Helmformen); `TrackVoices` (Stimmen einer Spur, Kontext `SongPlayer`); `Notation.StepMapper` (Begleitfiguren, Kontext `Accompaniment`); `AchievementCondition`; `TreeGate` | Neue Gegner, Muster und Fähigkeiten ohne Änderung an `GameRun` |
 | Schablonenmethode | `Brain.update` (final) mit Haken; `BossBrain` mit fester Hakenfolge; `Reward.grant`; `DrumSound` | Fester Ablauf, Unterschiede an benannten Stellen |
-| Simple Factory | `EnemyBehaviors.of`, `EnemyFactory`, `AbilityEffects`, `OfferGenerator`, `Offer.reward()`, `FixturePainters`, `DrumSound.create`, `Screens` | Erzeugungswissen an einer Stelle; erschöpfender `switch` vom Compiler geprüft |
-| Fassade | `GameRun` (Kommandos) und `RunView` (Abfragen); `Combat`, `Arsenal`, `Rewards`; `RoomGenerator`; `WorldRenderer`, `ActorPainter`, `Effects`, `HudRenderer`, `Gui`, `Frame`, `PostProcess`; `MusicEngine`, `AudioSystem`; `EnemyArt`, `DiverArt`, `RoomArt` | Öffentlicher Vertrag bleibt, Teilsystem dahinter ist geteilt |
+| Simple Factory | `EnemyBehaviors.of`, `EnemyFactory`, `AbilityEffects`, `OfferGenerator`, `FixturePainters`, `DrumSound.create`, `Screens` | Erzeugungswissen an einer Stelle; erschöpfender `switch` vom Compiler geprüft |
+| Fassade | `GameRun` (Kommandos) und `RunView` (Abfragen); `Combat`, `Arsenal`, `Rewards`; `RoomGenerator`; `WorldRenderer`, `ActorPainter`, `Effects`, `HudRenderer`, `Gui`, `Frame`, `PostProcess`; `SubmarineScene`; `MusicEngine`, `AudioSystem`; `EnemyArt`, `DiverArt`, `RoomArt`, `PropArt`, `IconArt`; `GameWindow` | Öffentlicher Vertrag bleibt, Teilsystem dahinter ist geteilt |
 | Controller (GRASP) | `GameService` | Ein Einstieg je Systemoperation |
 | Memento | `RunCheckpoint`, Urheber `GameRun`, Verwahrer `SaveKeeper` und `GameRepository` | Raumeingang sichern und wiederherstellen |
 | Port/Adapter | `GameRepository` / `FileGameRepository` | Speicher austauschbar, Speicher im Arbeitsspeicher für Tests |
-| Data Mapper | `ProfileCodec`, `CheckpointCodec`, `CareerCodec`, `SettingsCodec` | Dateiformat getrennt vom Modell |
+| Data Mapper | `ProfileCodec`, `CheckpointCodec`, `CareerCodec`, `SettingsCodec`; `LegacyProfile` für die Formate 1 und 2 | Dateiformat getrennt vom Modell |
 | Kompositum | `Reward.Bundle` | Bündel aus Einzelbelohnungen |
 | Null-Objekt | `Sacrifice.NONE`, `MetaBonus.NONE`, `FixtureMechanism.NONE`, `EventReaction.NONE`, `GameService.CareerReport.NONE` | Sonderfälle ohne `null` |
-| Erbauer | `RoomDraft`, `MetaBonusBuilder`, `ProfileBuilder`, `TreeBlueprint`, `RoomArtBuilder`, `InputFrame.Builder` | Viele Komponenten, unveränderliches Ergebnis |
+| Erbauer | `RoomDraft`, `MetaBonusBuilder`, `ProfileBuilder`, `TreeBlueprint`, `InputFrame.Builder` | Viele Komponenten, unveränderliches Ergebnis |
 | Datentabelle statt Verzweigung | `EnemyKind`, `Affix`, `Rarity`, `Item`, `Weapon`, `SectorProfile`, `AttackRotation`, `HordeMix`, `PlatformTemplate` | Varianten unterscheiden sich nur in Daten |
 | Ereignisliste mit Abholung (kein Beobachter) | `EventLog` sammelt die `GameEvent` des Tauchgangs; `FrameLoop` entnimmt sie je Bild über `GameService.drainEvents()` und gibt jedes an `WorldRenderer` (Verteiltabelle in `EventEffects`) und an den Ton weiter | Die Regeln kennen ihre Leser nicht, niemand meldet sich an; Effekte und Ton wirken nicht auf die Regeln zurück |
 | Wertobjekte | Records: `RoomPlan`, `RunSetup`, `RunCheckpoint`, `StatSheet`, `Offer`, `Profile` | Unveränderlichkeit, einfache Tests |
