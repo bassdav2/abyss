@@ -110,7 +110,7 @@ final class EnemySpawner {
                 if (!spawn.kind().flying() && !spawn.kind().lurking()) y = WorldGeometry.FLOOR;
             }
             var enemy =
-                    Enemy.create(
+                    EnemyFactory.create(
                             run.nextId(),
                             spawn.kind(),
                             spawn.affix(),
@@ -226,7 +226,7 @@ final class EnemySpawner {
                         ? packY + (run.rng.nextDouble() - .5) * FLYING_PACK_SPREAD_HEIGHT
                         : packY;
         var enemy =
-                Enemy.create(
+                EnemyFactory.create(
                         run.nextId(),
                         kind,
                         Affix.NONE,
@@ -255,7 +255,7 @@ final class EnemySpawner {
      */
     Enemy summon(EnemyKind kind, double x, double y, Enemy parent) {
         var enemy =
-                Enemy.create(
+                EnemyFactory.create(
                         run.nextId(),
                         kind,
                         Affix.NONE,
