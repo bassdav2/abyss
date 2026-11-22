@@ -6,11 +6,8 @@ import java.util.List;
  * Ein wählbares Angebot aus Beute, Werkstatt oder Schwarzmarkt: eine Belohnung zu einem Preis.
  * Beute und Level-Up haben Preis 0.
  *
- * <p>Wertobjekt mit Gleichheit über alle Komponenten; die Wirkung leitet es paketintern aus der Art
- * ab.
- *
- * <p>Muster: Simple Factory (erzeugt die {@link Reward} je Angebotsart), Mitspieler {@link Reward},
- * {@link Rewards}.
+ * <p>Wertobjekt mit Gleichheit über alle Komponenten. Seine Wirkung bildet es paketintern aus der
+ * Art auf eine {@link Reward} ab, die {@link Rewards} gewährt.
  *
  * @param type Angebotsart
  * @param item Upgrade bei {@link Type#ITEM}, sonst {@code null}

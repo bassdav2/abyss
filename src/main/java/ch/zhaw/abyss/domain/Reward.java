@@ -80,7 +80,7 @@ sealed interface Reward
      * Mehrere Wirkungen als eine Belohnung: die Vorräte und zwei Gewinne von Schreinhandeln. Die
      * Teile wirken still in Listenreihenfolge, das Bündel scheitert nie und meldet selbst.
      *
-     * <p>Muster: Kompositum (Kompositum), Blätter sind die übrigen Belohnungen.
+     * <p>Muster: Kompositum, Blätter sind die übrigen Belohnungen.
      *
      * @param announcement Ereignisart der Meldung; {@code null} bei Bündeln, die nur als Gewinn
      *     eines Handels wirken und nie selbst melden
