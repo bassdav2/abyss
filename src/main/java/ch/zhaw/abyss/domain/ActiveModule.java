@@ -99,20 +99,12 @@ public enum ActiveModule {
         this.unlockCost = unlockCost;
     }
 
-    /**
-     * Liefert den angezeigten Namen.
-     *
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * Liefert die Beschreibung der Wirkung.
-     *
-     * @return Wirkung für Auswahl und HUD
-     */
+    /** Beschreibung der Wirkung für Auswahl und HUD. */
     public String description() {
         return description;
     }
@@ -135,11 +127,7 @@ public enum ActiveModule {
         return cooldown;
     }
 
-    /**
-     * Fragt, ob die Fähigkeit von Beginn an verfügbar ist.
-     *
-     * @return {@code true}, wenn die Fähigkeit von Beginn an verfügbar ist
-     */
+    /** Sagt, ob die Fähigkeit von Beginn an verfügbar ist. */
     public boolean startsUnlocked() {
         return startsUnlocked;
     }

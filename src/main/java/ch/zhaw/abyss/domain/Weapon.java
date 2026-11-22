@@ -223,20 +223,12 @@ public enum Weapon {
         this.startsUnlocked = startsUnlocked;
     }
 
-    /**
-     * Liefert den angezeigten Namen.
-     *
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * Liefert die Beschreibung.
-     *
-     * @return Beschreibung für Auswahl und Inventar
-     */
+    /** Beschreibung für Auswahl und Inventar. */
     public String description() {
         return description;
     }
@@ -250,11 +242,7 @@ public enum Weapon {
         return combo;
     }
 
-    /**
-     * Liefert den Luftangriff.
-     *
-     * @return Angriff in der Luft
-     */
+    /** Angriff in der Luft. */
     public Swing air() {
         return air;
     }
@@ -277,11 +265,7 @@ public enum Weapon {
         return burnChance;
     }
 
-    /**
-     * Fragt, ob die Waffe von Beginn an verfügbar ist.
-     *
-     * @return {@code true}, wenn die Waffe ohne Freischaltung im Pool liegt
-     */
+    /** Sagt, ob die Waffe von Beginn an ohne Freischaltung im Pool liegt. */
     public boolean startsUnlocked() {
         return startsUnlocked;
     }
@@ -296,11 +280,7 @@ public enum Weapon {
         return this == TESLA;
     }
 
-    /**
-     * Fragt, ob die Waffe nur über die Talente erhältlich ist.
-     *
-     * @return {@code true}, wenn die Waffe nur über einen Skill-Baum der Talente erhältlich ist
-     */
+    /** Sagt, ob die Waffe nur über einen Skill-Baum der Talente erhältlich ist. */
     public boolean career() {
         return career;
     }

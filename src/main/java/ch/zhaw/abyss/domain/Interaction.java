@@ -47,11 +47,7 @@ public enum Interaction {
         return key;
     }
 
-    /**
-     * Liefert die Kurzbeschriftung der Interaktion.
-     *
-     * @return Kurzbeschriftung für die Anzeige
-     */
+    /** Kurzbeschriftung der Interaktion für die Anzeige. */
     public String label() {
         return label;
     }
