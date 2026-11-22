@@ -8,32 +8,20 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * Führt einen Tauchgang: erzeugt und verdrahtet die Mitarbeiter, legt die Reihenfolge von
- * Simulationsschritt, Raumeintritt, Raumabschluss und Wiederherstellung fest, reicht jedes Kommando
- * an den zuständigen Mitarbeiter weiter und gibt die Leseabfragen für Anwendung, Darstellung und
- * Klang heraus. Läuft ohne JavaFX, Audio oder Dateizugriff.
+ * Nimmt die Kommandos eines Tauchgangs an und legt die Reihenfolge fest, in der seine Mitarbeiter
+ * arbeiten: Simulationsschritt, Raumeintritt, Raumabschluss und Wiederherstellung. Besitzt dafür
+ * Raum, Phase, Durchlauf, Route, Zufallsstrom, Kennungszähler und Spielstand des Raumeingangs.
  *
- * <p>Nicht zuständig für die Regeln selbst: Kampf ({@link Combat}), Bewegung ({@link PlayerMotor}),
- * Angriffe und Fähigkeiten ({@link Arsenal}), Geschossflug ({@link Ballistics}), Fundstücke ({@link
- * Loot}), Belohnungen ({@link Rewards}), Raumtechnik ({@link Machinery}), Bedrohungen ({@link
- * ThreatRules}), Erzeugen und Pflege der Gegner ({@link EnemySpawner}, {@link EnemyUpkeep}), Wellen
- * und Schwärme ({@link WaveSequence}, {@link HordeSpawner}), Level-Ups ({@link LevelUps}), Erzeugen
- * der Geschosse ({@link ProjectileSpawner}), Ansagen an der Tür ({@link RoomAnnouncer}), Wahl der
- * Interaktion ({@link InteractionRules}) und die Prüfung eines Spielstands ({@link
- * CheckpointValidator}).
+ * <p>Nicht zuständig für Abfragen ({@link RunView}) und für die Regeln selbst; die liegen bei den
+ * Mitarbeitern in den Feldern. Läuft ohne JavaFX, Audio oder Dateizugriff.
  *
- * <p>Selbst besitzt die Klasse, was die Reihenfolge bestimmt: den aktuellen Raum, die Phase, den
- * Durchlauf, die Route, den Zufallsstrom des Raums, den Kennungszähler und den Spielstand des
- * Raumeingangs.
+ * <p>Muster: Fassade (Kommandoseite des Tauchgangs), Mitspieler {@link RunView}, {@link Combat},
+ * {@link Rewards}.
  *
- * <p>Muster: Fassade (einziger Einstieg von Anwendung, Darstellung und Klang in einen Tauchgang),
- * Mitspieler {@link Combat}, {@link Arsenal}, {@link Rewards}, {@link LevelUps}.
+ * <p>Muster: Creator (erzeugt Figur, Mitarbeiter und Rauminhalt), Mitspieler {@link Player}, {@link
+ * Hazard}, {@link SupplyCrate}, {@link Fixture}.
  *
- * <p>Muster: Creator (erzeugt die Figur, alle Mitarbeiter und den Rauminhalt aus dem {@link
- * RoomPlan}), Mitspieler {@link Player}, {@link Hazard}, {@link SupplyCrate}, {@link Fixture}.
- *
- * <p>Muster: Memento (Urheber), Mitspieler {@link RunCheckpoint} als Memento; Verwahrer ist die
- * Anwendungsschicht.
+ * <p>Muster: Memento (Urheber), Mitspieler {@link RunCheckpoint}; Verwahrer ist die Anwendung.
  */
 public final class GameRun {
     /** Breite eines Bildschirms in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
@@ -278,14 +266,9 @@ public final class GameRun {
     /** Spielstand des aktuellen Raumeingangs. */
     RunCheckpoint checkpoint;
 
-    // ---------------------------------------------------------------------------------------------
-    // Erzeugen, Spielstand und Wiederherstellen
-    // ---------------------------------------------------------------------------------------------
-
     /**
-     * Beginnt einen neuen Tauchgang im Heck: erzeugt die Figur aus den Startbedingungen, betritt
-     * Raum 0, wendet danach die Startvorteile der Talente an ({@link CareerStart}) und hält erst
-     * dann den Spielstand des Raumeingangs fest.
+     * Beginnt einen neuen Tauchgang im Heck: Figur erzeugen, Raum 0 betreten, Startvorteile der
+     * Talente anwenden ({@link CareerStart}), dann den Spielstand des Raumeingangs festhalten.
      *
      * <p>Bitgenau (V15): Raumeintritt, Startvorteile, Spielstand in dieser Folge. Raumeintritt und
      * Startvorteile können aus dem Zufallsstrom des ersten Raums ziehen und Kennungen verbrauchen.
@@ -312,24 +295,16 @@ public final class GameRun {
     }
 
     /**
-     * Stellt einen Tauchgang am gespeicherten Raumeingang wieder her, ohne Verstärkungen aus den
-     * Talenten: Leben, Energie und Medkits werden gegen die Höchstwerte ohne Talente geprüft.
-     * Leitet weiter an {@link #restore(RunCheckpoint, Set, Set, MetaBonus)} mit {@link
-     * MetaBonus#NONE}.
-     *
-     * @param saved Spielstand
-     * @param itemPool aktuell freigeschaltete Upgrades
-     * @param weaponPool aktuell freigeschaltete Waffen
-     * @return fortgesetzter Tauchgang
-     * @throws IllegalArgumentException bei unplausiblen oder manipulierten Werten
+     * Stellt einen Tauchgang ohne Verstärkungen aus den Talenten wieder her. Leitet weiter an
+     * {@link #restore(RunCheckpoint, Set, Set, MetaBonus)} mit {@link MetaBonus#NONE}; Parameter,
+     * Ergebnis und Ablehnungen wie dort.
      */
     public static GameRun restore(RunCheckpoint saved, Set<Item> itemPool, Set<Weapon> weaponPool) {
         return restore(saved, itemPool, weaponPool, MetaBonus.NONE);
     }
 
     /**
-     * Stellt einen Tauchgang am gespeicherten Raumeingang mit den aktuellen Verstärkungen aus den
-     * Talenten wieder her (Memento, Urheber).
+     * Stellt einen Tauchgang am gespeicherten Raumeingang wieder her (Memento, Urheber).
      *
      * <p>Bitgenau (V14): erst ein frischer Tauchgang, der Raum 0 betritt, dann überschreiben; kein
      * zweiter Bauweg. Die Folge ist fest: rohe Werte prüfen, bauen, Upgrades einsetzen und Werte
@@ -338,10 +313,8 @@ public final class GameRun {
      * Angebote offener Level-Ups neu würfeln, Ereignisse des Aufbaus verwerfen. Jede Prüfung des
      * {@link CheckpointValidator} lehnt an ihrer Stelle mit ihrer eigenen Meldung ab.
      *
-     * <p>Der Raumeintritt und das Würfeln der Angebote können aus dem frisch gesäten Zufallsstrom
-     * des betretenen Raums ziehen. Nicht wiederhergestellt werden die Statistik seit Beginn
-     * (Abschüsse je Waffe, Schmugglerdrohnen, gesicherte Raumzustände und Bedrohungen) und der
-     * Schild der Figur.
+     * <p>Raumeintritt und Angebote können aus dem frisch gesäten Strom des Raums ziehen. Nicht
+     * wiederhergestellt werden die Statistik seit Beginn und der Schild der Figur.
      *
      * @param saved Spielstand
      * @param itemPool aktuell freigeschaltete Upgrades
@@ -373,13 +346,7 @@ public final class GameRun {
         return run;
     }
 
-    /**
-     * Hält den aktuellen Stand als Spielstand fest (Memento, Urheber). Gerufen beim Raumeintritt
-     * nach dem Zurücksetzen der Figur und vor den Ansagen und der ersten Welle; im Konstruktor ein
-     * zweites Mal nach den Startvorteilen.
-     *
-     * @return unveränderlicher Spielstand mit 26 Werten in der Reihenfolge des Records
-     */
+    /** Hält den Stand als Spielstand fest (Memento, Urheber): 26 Werte in der Folge des Records. */
     private RunCheckpoint snapshot() {
         var figure = player;
         var current = room;
@@ -411,10 +378,6 @@ public final class GameRun {
                 figure.xp,
                 figure.pendingLevelUps);
     }
-
-    // ---------------------------------------------------------------------------------------------
-    // Simulationsschritt
-    // ---------------------------------------------------------------------------------------------
 
     /**
      * Führt einen Simulationsschritt aus. Ohne Wirkung bei nicht positiver oder nicht endlicher
@@ -495,10 +458,6 @@ public final class GameRun {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // Raumeintritt, Raumabschluss und Route
-    // ---------------------------------------------------------------------------------------------
-
     /**
      * Betritt einen Raum.
      *
@@ -567,15 +526,13 @@ public final class GameRun {
     }
 
     /**
-     * Sichert den Raum: räumt feindliche Reste ab, heilt die Figur je Stufe des Reparaturschwarms
-     * und beendet auf der Brücke den Tauchgang mit dem Sieg. Sonst wechselt die Phase auf {@code
-     * ROOM_CLEARED}, eine bestandene Bedrohung wird belohnt, der Schrott des Raums fällt, die
-     * Belohnungen öffnen und ein Kampfraum meldet {@code ROOM_CLEAR}.
+     * Sichert den Raum: feindliche Reste abräumen, Figur je Stufe des Reparaturschwarms heilen; auf
+     * der Brücke endet der Tauchgang mit dem Sieg. Sonst Phase {@code ROOM_CLEARED}, bestandene
+     * Bedrohung belohnen, Schrott fallen lassen, Belohnungen öffnen, {@code ROOM_CLEAR} ansagen.
      *
      * <p>Paketintern, weil {@link WaveSequence} und {@link HullBreach} den Raum mitten im Schritt
-     * sichern; die Phase wechselt dabei sofort. Das Öffnen der Belohnungen kann aus dem
-     * Zufallsstrom des Raums ziehen, der Kern einer Bedrohung und der Schrott ziehen und
-     * verbrauchen Kennungen.
+     * sichern; die Phase wechselt sofort. Belohnungen, Kern und Schrott können aus dem Zufallsstrom
+     * des Raums ziehen und Kennungen verbrauchen.
      */
     void clearRoom() {
         removeHostileRemains();
@@ -655,10 +612,6 @@ public final class GameRun {
         return true;
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // Kommandos im Raum
-    // ---------------------------------------------------------------------------------------------
-
     /**
      * Nimmt ein Angebot an und meldet danach neu vervollständigte Synergien. Beuteangebote
      * schliessen die übrigen; gekaufte Ware des Schwarzmarkts verschwindet einzeln. Leitet weiter
@@ -724,10 +677,6 @@ public final class GameRun {
     public boolean chooseLevelUp(Offer offer) {
         return levelUps.choose(offer);
     }
-
-    // ---------------------------------------------------------------------------------------------
-    // Dienste für die Mitarbeiter (paketintern)
-    // ---------------------------------------------------------------------------------------------
 
     /**
      * Meldet ein Ereignis; einziger Eingang in das {@link EventLog}.
