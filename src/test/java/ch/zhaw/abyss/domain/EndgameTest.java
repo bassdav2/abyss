@@ -252,7 +252,7 @@ class EndgameTest {
         TestRuns.seconds(run, InputFrame.NONE, 1.5);
         assertTrue(
                 run.projectiles.stream().filter(q -> q.kind == Projectile.Kind.PRISM).count()
-                        >= Behaviors.Prism.RING - 1);
+                        >= PrismBrain.RING_BOLT_COUNT - 1);
     }
 
     @Test

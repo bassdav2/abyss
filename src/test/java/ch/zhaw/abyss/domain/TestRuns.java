@@ -47,7 +47,7 @@ final class TestRuns {
 
     static Enemy place(GameRun run, EnemyKind kind, double x) {
         var enemy =
-                Enemy.create(
+                EnemyFactory.create(
                         900 + run.enemies.size(),
                         kind,
                         Affix.NONE,

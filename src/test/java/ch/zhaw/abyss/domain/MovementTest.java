@@ -136,7 +136,7 @@ class MovementTest {
         sentinel.platform = new Platform(800, 470, 300);
         sentinel.grounded = true;
         run.player.x = 900;
-        Behaviors.SENTINEL.update(sentinel, run, TestRuns.STEP);
+        EnemyBehaviors.SENTINEL.update(sentinel, run, TestRuns.STEP);
         assertTrue(sentinel.dropTime > 0);
     }
 }
