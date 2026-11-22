@@ -3,8 +3,10 @@ package ch.zhaw.abyss.domain;
 /**
  * Belohnung, die ein Upgrade installiert.
  *
- * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); im Schrein Gewinn eines
- * Handels.
+ * <p>Im Schrein auch Gewinn eines Handels, allein oder als Teil eines Bündels.
+ *
+ * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); Kompositum (Blatt von {@link
+ * Reward.Bundle}).
  *
  * @param item Upgrade
  */

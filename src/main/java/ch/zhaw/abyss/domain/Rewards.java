@@ -10,8 +10,10 @@ import java.util.List;
  * <p>Nicht zuständig für das Erzeugen der Angebote ({@link OfferGenerator}), die Ziehung der
  * Upgrades ({@link UpgradeRoller}) und die Wirkung einer Belohnung ({@link Reward}).
  *
- * <p>Muster: Fassade (des Belohnungsteilsystems für {@link GameRun}), Mitspieler {@link
- * OfferGenerator}, {@link UpgradeRoller}, {@link Reward}, {@link Sacrifice}.
+ * <p>Muster: Fassade (einziger Einstieg von {@link GameRun} und seinen Mitarbeitern in die
+ * Belohnungen) und Information Expert (hält den Zustand der Auslage und rechnet deshalb jede Wahl
+ * selbst ab), Mitspieler {@link OfferGenerator}, {@link UpgradeRoller}, {@link Reward}, {@link
+ * Sacrifice}.
  */
 final class Rewards {
     /** Anteil des maximalen Lebens, den die Beute eines Bosses sofort heilt. */

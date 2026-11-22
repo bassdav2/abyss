@@ -8,9 +8,12 @@ import java.util.List;
  * <p>Nicht zuständig für Auslage und Preis ({@link Rewards}) und für das Opfer eines Handels
  * ({@link Sacrifice}).
  *
+ * <p>Jede Angebotsart hat ihre eigene Umsetzung; über die Art verzweigt nur {@link Offer#reward}.
+ *
  * <p>Muster: Schablonenmethode ({@link #grant} ist das Gerüst, Haken {@link #refusedBy}, {@link
- * #applyTo}, {@link #announce}) und Polymorphie statt Verzweigung über die Angebotsart, Mitspieler
- * {@link Offer}, {@link Rewards}, {@link ShrineDeal}. Zustandslos.
+ * #applyTo}, {@link #announce}) und Kompositum (Komponente; das Kompositum {@link Bundle} wendet
+ * seine Teile über {@link #applyAsPart} an), Mitspieler {@link Offer}, {@link Rewards}, {@link
+ * ShrineDeal}. Zustandslos.
  */
 sealed interface Reward
         permits InstallUpgrade,

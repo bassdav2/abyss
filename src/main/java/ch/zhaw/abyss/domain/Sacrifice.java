@@ -5,8 +5,9 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Die vier Opfer sind geteilte Exemplare. Zustandslos.
  *
- * <p>Muster: Null-Objekt ({@link #NONE} für Handel ohne abtrennbares Opfer), Mitspieler {@link
- * ShrineDeal}, {@link Rewards}.
+ * <p>Muster: Strategie (Schnittstelle der Strategie), Kontext {@link Rewards}, konkrete Strategien
+ * {@link HealthShare}, {@link Scrap} und {@link AllMedkits}; je Handel wählt {@link
+ * ShrineDeal#sacrifice}. Handel ohne abtrennbares Opfer bekommen das Null-Objekt {@link #NONE}.
  */
 sealed interface Sacrifice {
     /** Kein abtrennbares Opfer; das verfluchte Upgrade ist selbst der Preis. */

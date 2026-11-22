@@ -3,8 +3,10 @@ package ch.zhaw.abyss.domain;
 /**
  * Belohnung, die zufällig gezogene Upgrades installiert und jedes einzeln meldet.
  *
- * <p>Muster: Schablonenmethode (konkreter Haken von {@link Reward}); im Schrein Gewinn eines
- * Handels, Mitspieler {@link UpgradeRoller}.
+ * <p>Im Schrein Gewinn eines Handels.
+ *
+ * <p>Muster: Schablonenmethode (konkreter Haken von {@link Reward}), Mitspieler {@link
+ * UpgradeRoller}.
  *
  * @param minimum Mindestseltenheit der Ziehung
  * @param count Zahl der gezogenen Upgrades
