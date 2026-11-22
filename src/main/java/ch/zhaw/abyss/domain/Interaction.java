@@ -2,7 +2,7 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Was die Interaktionstaste an der aktuellen Position der Figur auslöst, samt Taste und
- * Kurzbeschriftung für die Anzeige. Die Entscheidung selbst trifft {@link GameRun#interaction()}.
+ * Kurzbeschriftung für die Anzeige. Die Entscheidung selbst trifft {@link InteractionRules}.
  *
  * <p>Datentabelle: je Konstante die Taste und die Beschriftung, wie die Darstellung sie zeigt.
  */
@@ -23,9 +23,13 @@ public enum Interaction {
     CONSOLE("E", "SCHALTER"),
     /** Ausgang, solange der Raum läuft; die Taste bewirkt nichts. */
     LOCKED("", "VERRIEGELT");
+
+    /** Taste und Kurzbeschriftung für die Anzeige. */
     private final String key, label;
 
     /**
+     * Legt Taste und Beschriftung einer Interaktion fest.
+     *
      * @param key Taste für die Anzeige, leer, wenn die Taste nichts bewirkt
      * @param label Kurzbeschriftung für die Anzeige
      */
@@ -35,6 +39,8 @@ public enum Interaction {
     }
 
     /**
+     * Liefert die Taste, die die Anzeige neben der Beschriftung zeigt.
+     *
      * @return Taste für die Anzeige, leer, wenn die Taste nichts bewirkt
      */
     public String key() {
@@ -42,7 +48,9 @@ public enum Interaction {
     }
 
     /**
-     * @return Kurzbeschreibung für die Anzeige
+     * Liefert die Kurzbeschriftung der Interaktion.
+     *
+     * @return Kurzbeschriftung für die Anzeige
      */
     public String label() {
         return label;
