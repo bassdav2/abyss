@@ -8,7 +8,9 @@ package ch.zhaw.abyss.domain;
  * Zustandslos.
  */
 final class Escalation {
-    /** Raumposition ab 0, ab der im ersten Zyklus die Eskalation einsetzt: {@value} (Raum 20). */
+    /**
+     * Raumposition ab 0, ab der im ersten Durchlauf die Eskalation einsetzt: {@value} (Raum 20).
+     */
     static final int START_DEPTH = 19;
 
     /**
@@ -33,10 +35,10 @@ final class Escalation {
     private Escalation() {}
 
     /**
-     * @param cycle Zyklus ab 0
+     * @param cycle Durchlauf ab 0
      * @param depth Raumposition ab 0
-     * @return Eskalationsstufe ab 0: 0 bis Raum 19 des ersten Zyklus, danach +1 je Raum über alle
-     *     Zyklen
+     * @return Eskalationsstufe ab 0: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum über
+     *     alle Durchläufe
      */
     static int level(int cycle, int depth) {
         return Math.max(0, cycle * RouteMap.ROOM_COUNT + depth - START_DEPTH + 1);
