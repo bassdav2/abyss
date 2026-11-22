@@ -6,8 +6,8 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Die vier Zahlen bedeuten je Form etwas anderes; die Belegung steht an {@link Shape} und ist
  * Vertrag mit der Darstellung. Die Erzeuger {@link #aim}, {@link #floor}, {@link #circle}, {@link
- * #beam} und {@link #column} benennen sie. Ohne Aufrufer; sie bleiben als Ziel für die Verhalten,
- * die ihre Vorwarnungen heute noch über den Konstruktor anlegen.
+ * #beam} und {@link #column} benennen sie; die Verhalten legen ihre Vorwarnungen über diese
+ * Erzeuger an.
  *
  * @param shape Form der Warnung
  * @param x1 erste Zahl in Welteinheiten: Ursprung, ein Ende oder Mitte, je nach Form

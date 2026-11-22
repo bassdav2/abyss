@@ -91,12 +91,8 @@ final class EmpressDash implements BossAttack {
     /** Zielstrahl auf der Höhe der Sturzbahn vom Startplatz bis vor die andere Wand. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.AIM,
-                enemy.homeX,
-                enemy.targetY,
-                run.layout().width() - enemy.homeX,
-                enemy.targetY);
+        return Telegraph.aim(
+                enemy.homeX, enemy.targetY, run.layout().width() - enemy.homeX, enemy.targetY);
     }
 
     /** Fliegt zum Startplatz auf die Höhe der Sturzbahn. */

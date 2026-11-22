@@ -42,12 +42,7 @@ final class EmpressStarburst implements BossAttack {
     /** Kreis um die Kaiserin, derselbe wie vor dem Ring der Entrückung. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.CIRCLE,
-                enemy.x,
-                enemy.centerY(),
-                EmpressBrain.RING_TELEGRAPH_RADIUS,
-                0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), EmpressBrain.RING_TELEGRAPH_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */

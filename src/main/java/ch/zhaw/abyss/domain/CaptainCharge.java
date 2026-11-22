@@ -48,8 +48,7 @@ final class CaptainCharge implements BossAttack {
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        return new Telegraph(
-                Telegraph.Shape.FLOOR,
+        return Telegraph.floor(
                 enemy.x,
                 enemy.y,
                 enemy.facing > 0 ? width - TELEGRAPH_WALL_MARGIN : TELEGRAPH_WALL_MARGIN,

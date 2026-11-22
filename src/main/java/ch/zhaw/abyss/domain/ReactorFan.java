@@ -54,8 +54,7 @@ final class ReactorFan implements BossAttack {
     /** Zielstrahl von der Mündung zum Ziel, das beim Ausholen gemerkt wurde. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.AIM,
+        return Telegraph.aim(
                 enemy.x,
                 enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE,
                 enemy.targetX,

@@ -48,7 +48,7 @@ final class BroodWhirl implements BossAttack {
     /** Kreis um die Brutmutter. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), TELEGRAPH_RADIUS, 0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), TELEGRAPH_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */

@@ -52,7 +52,7 @@ final class BroodDive implements BossAttack {
     /** Einschlagsäule über dem gemerkten Ziel, so breit wie die Sturzzone. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.COLUMN, enemy.targetX, 0, IMPACT_RADIUS, 0);
+        return Telegraph.column(enemy.targetX, IMPACT_RADIUS);
     }
 
     /** Steigt über das gemerkte Ziel bis knapp unter den oberen Raumrand, statt zu ruhen. */

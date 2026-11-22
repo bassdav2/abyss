@@ -66,12 +66,8 @@ final class CaptainRings implements BossAttack {
     /** Kreis um die Ringmitte. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.CIRCLE,
-                enemy.x,
-                enemy.y - enemy.height * RING_HEIGHT_SHARE,
-                TELEGRAPH_RADIUS,
-                0);
+        return Telegraph.circle(
+                enemy.x, enemy.y - enemy.height * RING_HEIGHT_SHARE, TELEGRAPH_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */

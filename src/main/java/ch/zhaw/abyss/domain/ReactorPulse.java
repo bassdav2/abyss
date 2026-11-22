@@ -30,8 +30,7 @@ final class ReactorPulse implements BossAttack {
     /** Kreis um den Kern mit dem Impulsradius. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), ReactorBrain.PULSE_RADIUS, 0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), ReactorBrain.PULSE_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */

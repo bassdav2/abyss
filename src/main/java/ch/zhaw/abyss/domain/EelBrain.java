@@ -96,12 +96,8 @@ final class EelBrain extends Brain {
     /** Bodenvorwarnung auf Bodenhöhe beidseits des Aals. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.FLOOR,
-                enemy.x - TELEGRAPH_HALF_WIDTH,
-                GameRun.FLOOR,
-                enemy.x + TELEGRAPH_HALF_WIDTH,
-                0);
+        return Telegraph.floor(
+                enemy.x - TELEGRAPH_HALF_WIDTH, GameRun.FLOOR, enemy.x + TELEGRAPH_HALF_WIDTH, 0);
     }
 
     /** Angriffsdauer in Sekunden. */

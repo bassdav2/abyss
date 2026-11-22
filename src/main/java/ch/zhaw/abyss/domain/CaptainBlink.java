@@ -66,8 +66,7 @@ final class CaptainBlink implements BossAttack {
     /** Kreis um die Körpermitte des Lotsen an seinem neuen Standort. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.CIRCLE, enemy.x, enemy.y - enemy.height * .5, TELEGRAPH_RADIUS, 0);
+        return Telegraph.circle(enemy.x, enemy.y - enemy.height * .5, TELEGRAPH_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */

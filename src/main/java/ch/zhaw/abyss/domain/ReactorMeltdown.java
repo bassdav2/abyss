@@ -40,8 +40,7 @@ final class ReactorMeltdown implements BossAttack {
     /** Kreis um den Kern, so gross wie der Raum breit ist. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), run.layout().width(), 0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), run.layout().width());
     }
 
     /**

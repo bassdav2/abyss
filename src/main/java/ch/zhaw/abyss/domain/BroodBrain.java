@@ -229,8 +229,7 @@ final class BroodBrain extends BossBrain {
      * @return Zielstrahl von der Körpermitte zum Ziel, das beim Ausholen gemerkt wurde
      */
     static Telegraph aimTelegraph(Enemy enemy) {
-        return new Telegraph(
-                Telegraph.Shape.AIM, enemy.x, enemy.centerY(), enemy.targetX, enemy.targetY);
+        return Telegraph.aim(enemy.x, enemy.centerY(), enemy.targetX, enemy.targetY);
     }
 
     /**

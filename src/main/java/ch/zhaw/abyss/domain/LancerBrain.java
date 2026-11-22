@@ -108,8 +108,7 @@ final class LancerBrain extends Brain {
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         double angle = Math.atan2(enemy.targetY - enemy.centerY(), enemy.targetX - enemy.x);
-        return new Telegraph(
-                Telegraph.Shape.AIM,
+        return Telegraph.aim(
                 enemy.x,
                 enemy.centerY(),
                 enemy.x + Math.cos(angle) * TELEGRAPH_LENGTH,

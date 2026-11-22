@@ -246,8 +246,7 @@ final class WardenBrain extends BossBrain {
      */
     static Telegraph chargeTelegraph(Enemy enemy, GameRun run) {
         double width = run.layout().width();
-        return new Telegraph(
-                Telegraph.Shape.FLOOR,
+        return Telegraph.floor(
                 enemy.x,
                 enemy.y,
                 enemy.facing > 0
@@ -265,12 +264,8 @@ final class WardenBrain extends BossBrain {
      */
     static Telegraph slamTelegraph(GameRun run) {
         double width = run.layout().width();
-        return new Telegraph(
-                Telegraph.Shape.FLOOR,
-                SLAM_TELEGRAPH_WALL_MARGIN,
-                GameRun.FLOOR,
-                width - SLAM_TELEGRAPH_WALL_MARGIN,
-                0);
+        return Telegraph.floor(
+                SLAM_TELEGRAPH_WALL_MARGIN, GameRun.FLOOR, width - SLAM_TELEGRAPH_WALL_MARGIN, 0);
     }
 
     /**

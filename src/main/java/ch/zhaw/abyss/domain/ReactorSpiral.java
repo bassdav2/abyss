@@ -67,7 +67,7 @@ final class ReactorSpiral implements BossAttack {
     /** Kreis um den Kern. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), TELEGRAPH_RADIUS, 0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), TELEGRAPH_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */

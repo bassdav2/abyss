@@ -61,12 +61,8 @@ final class SentinelBrain extends Brain {
     /** Bodenvorwarnung vom Wächter aus in Blickrichtung. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.FLOOR,
-                enemy.x,
-                enemy.y,
-                enemy.x + enemy.facing * TELEGRAPH_LENGTH,
-                enemy.y);
+        return Telegraph.floor(
+                enemy.x, enemy.y, enemy.x + enemy.facing * TELEGRAPH_LENGTH, enemy.y);
     }
 
     /** Angriffsdauer in Sekunden. */

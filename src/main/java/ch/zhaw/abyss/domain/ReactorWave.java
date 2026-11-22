@@ -35,8 +35,7 @@ final class ReactorWave implements BossAttack {
     /** Bodenzone über die ganze Raumbreite, mit Abstand zu beiden Wänden. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.FLOOR,
+        return Telegraph.floor(
                 TELEGRAPH_WALL_MARGIN,
                 GameRun.FLOOR,
                 run.layout().width() - TELEGRAPH_WALL_MARGIN,

@@ -49,8 +49,7 @@ final class WardenAnchor implements BossAttack {
     /** Zielstrahl von der Mündungshöhe zum gemerkten Ziel. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.AIM,
+        return Telegraph.aim(
                 enemy.x,
                 enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE,
                 enemy.targetX,

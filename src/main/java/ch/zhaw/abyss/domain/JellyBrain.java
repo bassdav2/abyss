@@ -70,7 +70,7 @@ final class JellyBrain extends Brain {
     /** Kreisvorwarnung um die Qualle mit dem Radius des Stromstosses. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), SHOCK_RADIUS, 0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), SHOCK_RADIUS);
     }
 
     /**

@@ -51,12 +51,10 @@ final class WardenLeap implements BossAttack {
     /** Kreis am gemerkten Ziel knapp über dem Boden, so gross wie die Reichweite des Stampfers. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(
-                Telegraph.Shape.CIRCLE,
+        return Telegraph.circle(
                 enemy.targetX,
                 GameRun.FLOOR - TELEGRAPH_HEIGHT_ABOVE_FLOOR,
-                WardenBrain.SLAM_REACH,
-                0);
+                WardenBrain.SLAM_REACH);
     }
 
     /** Längste Angriffsdauer in Sekunden. */

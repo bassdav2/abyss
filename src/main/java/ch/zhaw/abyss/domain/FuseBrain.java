@@ -52,7 +52,7 @@ final class FuseBrain extends Brain {
     /** Kreisvorwarnung um die Zündmilbe mit dem Radius der Sprengung. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
-        return new Telegraph(Telegraph.Shape.CIRCLE, enemy.x, enemy.centerY(), BLAST_RADIUS, 0);
+        return Telegraph.circle(enemy.x, enemy.centerY(), BLAST_RADIUS);
     }
 
     /**
