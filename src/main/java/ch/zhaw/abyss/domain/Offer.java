@@ -18,32 +18,62 @@ import java.util.List;
  * @param price Schrottpreis
  */
 public record Offer(Type type, Item item, Weapon weapon, int price) {
-    /** Angebotsarten; Reihenfolge nie ändern. */
+    /**
+     * Angebotsarten; Reihenfolge nie ändern.
+     *
+     * <p>Datentabelle: Die Dienstangebote ohne Nutzlast tragen Titel und Wirkung als Spalten; bei
+     * Upgrade und Waffe nennt beides die Nutzlast.
+     */
     public enum Type {
         /** Ein Upgrade installieren. */
         ITEM,
         /** Eine andere Waffe ausrüsten. */
         WEAPON,
         /** Ein Medkit einstecken. */
-        REPAIR_KIT,
+        REPAIR_KIT("Medkit", "+1 Medkit\nQ: +35 Leben"),
         /** Sofort Leben heilen. */
-        HEAL,
+        HEAL("Heilung", "+40 Leben sofort"),
         /** Die getragene Waffe um eine Stufe verbessern. */
-        WEAPON_UPGRADE,
+        WEAPON_UPGRADE("Waffe verbessern", "+20 % Waffenschaden\nnächste Stufe"),
         /** Vorräte: Leben, Energie, Schrott und ein Medkit zugleich. */
-        SUPPLIES
+        SUPPLIES("Vorräte", "+25 Leben, +35 Energie\n+10 Schrott");
+
+        /** Angezeigter Titel des Dienstangebots; {@code null} bei Arten mit Nutzlast. */
+        private final String serviceTitle;
+
+        /** Angezeigte Wirkung des Dienstangebots; {@code null} bei Arten mit Nutzlast. */
+        private final String serviceEffect;
+
+        /** Art mit Nutzlast: Titel und Wirkung nennt das Upgrade oder die Waffe. */
+        Type() {
+            this(null, null);
+        }
+
+        /**
+         * Dienstangebot ohne Nutzlast.
+         *
+         * @param serviceTitle angezeigter Titel
+         * @param serviceEffect angezeigte Wirkung; ein Zeilenumbruch trennt zwei Zeilen
+         */
+        Type(String serviceTitle, String serviceEffect) {
+            this.serviceTitle = serviceTitle;
+            this.serviceEffect = serviceEffect;
+        }
     }
 
-    /** Leben, das eine gekaufte Heilung heilt; der Text in {@link #effect()} nennt es. */
+    /** Leben, das eine gekaufte Heilung heilt; die Wirkung von {@link Type#HEAL} nennt es. */
     private static final int HEAL_OFFER_HEALTH = 40;
 
-    /** Leben aus den Vorräten; der Text in {@link #effect()} nennt es. */
+    /** Leben aus den Vorräten; die Wirkung von {@link Type#SUPPLIES} nennt es. */
     private static final int SUPPLIES_HEALTH = 25;
 
-    /** Energie aus den Vorräten; der Text in {@link #effect()} nennt sie. */
+    /** Energie aus den Vorräten; die Wirkung von {@link Type#SUPPLIES} nennt sie. */
     private static final int SUPPLIES_ENERGY = 35;
 
-    /** Schrott aus den Vorräten, ohne Schrottfaktor; der Text in {@link #effect()} nennt ihn. */
+    /**
+     * Schrott aus den Vorräten, ohne Schrottfaktor; die Wirkung von {@link Type#SUPPLIES} nennt
+     * ihn.
+     */
     private static final int SUPPLIES_SCRAP = 10;
 
     /**
@@ -85,31 +115,25 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
+     * Nennt den Titel der Nutzlast, bei einem Dienstangebot den festen Titel seiner Art.
+     *
      * @return angezeigter Titel
      */
     public String title() {
-        return switch (type) {
-            case ITEM -> item.title();
-            case WEAPON -> weapon.title();
-            case REPAIR_KIT -> "Medkit";
-            case HEAL -> "Heilung";
-            case WEAPON_UPGRADE -> "Waffe verbessern";
-            case SUPPLIES -> "Vorräte";
-        };
+        if (item != null) return item.title();
+        if (weapon != null) return weapon.title();
+        return type.serviceTitle;
     }
 
     /**
-     * @return angezeigte Wirkung
+     * Nennt die Wirkung der Nutzlast, bei einem Dienstangebot die feste Wirkung seiner Art.
+     *
+     * @return angezeigte Wirkung; ein Zeilenumbruch trennt zwei Zeilen
      */
     public String effect() {
-        return switch (type) {
-            case ITEM -> item.effect();
-            case WEAPON -> weapon.description();
-            case REPAIR_KIT -> "+1 Medkit\nQ: +35 Leben";
-            case HEAL -> "+40 Leben sofort";
-            case WEAPON_UPGRADE -> "+20 % Waffenschaden\nnächste Stufe";
-            case SUPPLIES -> "+25 Leben, +35 Energie\n+10 Schrott";
-        };
+        if (item != null) return item.effect();
+        if (weapon != null) return weapon.description();
+        return type.serviceEffect;
     }
 
     /**
