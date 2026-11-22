@@ -42,6 +42,12 @@ final class TurretBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.9;
 
+    /** Der Turm ist an der Decke montiert: Rückstoss, Sog und Schieben bewegen ihn nicht. */
+    @Override
+    public boolean immovable() {
+        return true;
+    }
+
     /** Hält den Turm an seinem Ort: kein Tempo in beiden Achsen. */
     @Override
     void idle(Enemy enemy, GameRun run, double seconds) {

@@ -256,13 +256,13 @@ public class Enemy extends Actor {
 
     /**
      * @return {@code true}, wenn das Auseinanderschieben eng stehender Gegner ({@link
-     *     SwarmSeparation}) diesen Gegner bewegt: nicht bei standfesten Gegnern, Geschütztürmen,
-     *     Tiefseeaalen und versteckten Gegnern. Rückstoss folgt einer eigenen Regel in {@link
-     *     Combat}
+     *     SwarmSeparation}) diesen Gegner bewegt: nicht bei standfesten Gegnern, fest montierten
+     *     Arten ({@link EnemyBehavior#immovable}), Tiefseeaalen und versteckten Gegnern. Rückstoss
+     *     folgt einer eigenen Regel in {@link Combat}
      */
     boolean separable() {
         return staggerable()
-                && kind != EnemyKind.TURRET
+                && !behavior.immovable()
                 && kind != EnemyKind.EEL
                 && state != State.HIDDEN;
     }

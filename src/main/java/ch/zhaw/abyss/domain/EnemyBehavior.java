@@ -50,4 +50,14 @@ interface EnemyBehavior {
     default boolean carriesCore() {
         return false;
     }
+
+    /**
+     * Sagt, ob Gegner dieser Art fest montiert sind: Weder Rückstoss noch Sog noch das
+     * Auseinanderschieben eng stehender Gegner bewegt sie. Vorgabe: nein.
+     *
+     * @return {@code true}, wenn äussere Kräfte die Art nicht von der Stelle bewegen
+     */
+    default boolean immovable() {
+        return false;
+    }
 }
