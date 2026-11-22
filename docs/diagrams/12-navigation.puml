@@ -17,32 +17,111 @@ skinparam packageBorderColor #6E8B91
 skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
-title Bildschirmnavigation
-[*] --> Titel
-Titel --> Vorbereitung
-Titel --> Archiv
-Titel --> Garderobe
-Titel --> Optionen
-Titel --> Steuerung
-Titel --> Spiel : Fortsetzen
-Vorbereitung --> Garderobe
-Vorbereitung --> Spiel : Tauchen
-Spiel --> Pause : Esc / Fokusverlust
-Pause --> Spiel
-Pause --> Ausrüstung
-Pause --> Bootskarte
-Pause --> Titel
-Spiel --> Ausrüstung : I / Tab
-Spiel --> Bootskarte : M
-Spiel --> Bergung : E an Kapsel / Händlerin / Werkstatt
-Spiel --> Kapelle : E am Altar
-Spiel --> Route : E am Schott
-Bergung --> Spiel
-Kapelle --> Spiel
-Route --> Spiel : Raumwahl
-Spiel --> Ergebnis : Sieg / Niederlage
-Ergebnis --> Spiel : nächster Zyklus / erneut
-Ergebnis --> Archiv
-Ergebnis --> Titel
+title Bildschirmnavigation: State-Muster und Wechsel
+allowmixing
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+package "Struktur (ui)" {
+ class KeyRouter
+ class ScreenFlow <<Kontext State>> {
+  - screen: ScreenId
+  - states: EnumMap<ScreenId, Screen>
+  ~ current(): Screen
+  ~ setScreen(next)
+  ~ drawScreen(dt)
+ }
+ interface ScreenNavigation <<Rolle>> {
+  + title(), loadout(), play(), pause(),
+  + route(), reward(), outcome() …
+ }
+ interface Screen <<State>> {
+  + draw(gui, inGameModal)
+  + escape(context)
+  + key(key, digit, context)
+  + musicDamping(inGameModal): double
+  + showsPanel(): boolean …
+ }
+ class "TitleScreen, LoadoutScreen, PauseScreen,\nRouteScreen, RewardScreen, PlayScreen …\n16 Bildschirmklassen" as Concrete <<konkreter Zustand>>
+ class Screens <<Simple Factory>> {
+  ~ byId(): EnumMap<ScreenId, Screen>
+ }
+ interface ScreenServices <<Rolle>>
+ class GameWindow
+ class KeyContext <<Parameterobjekt>>
+}
+KeyRouter --> ScreenFlow : current()
+KeyRouter ..> KeyContext
+ScreenFlow ..|> ScreenNavigation
+ScreenFlow --> "16" Screen : states
+ScreenFlow ..> Screens : byId()
+Screens ..> Concrete : erzeugt
+Screen <|.. Concrete
+Concrete --> ScreenNavigation : Wechsel
+Concrete --> ScreenServices : Dienst, Tauchgang
+GameWindow ..|> ScreenServices
+
+ state "Titel\nTitleScreen" as Titel
+ state "Vorbereitung\nLoadoutScreen" as Vorbereitung
+ state "Aussehen\nWardrobeScreen" as Aussehen
+ state "Freischalten\nArchiveScreen" as Freischalten
+ state "Talente\nCareerScreen" as Talente
+ state "Optionen\nSettingsScreen" as Optionen
+ state "Steuerung\nHelpScreen" as Steuerung
+ state "Spiel\nPlayScreen" as Spiel
+ state "Pause\nPauseScreen" as Pause
+ state "Ausrüstung\nInventoryScreen" as Ausruestung
+ state "Bootskarte\nMapScreen" as Bootskarte
+ state "Beute\nRewardScreen" as Beute
+ state "Schrein\nShrineScreen" as Schrein
+ state "Route\nRouteScreen" as Route
+ state "Level-Up\nLevelUpScreen" as LevelUp
+ state "Ergebnis\nOutcomeScreen" as Ergebnis
+ state "Programmstart" as Start
+ Start --> Titel
+ Titel --> Vorbereitung : loadout()
+ Titel --> Aussehen : wardrobe()
+ Titel --> Freischalten : archive(0)
+ Titel --> Talente : career()
+ Titel --> Optionen : settings(false)
+ Titel --> Steuerung : help(false)
+ Titel --> Spiel : Fortsetzen, play()
+ Vorbereitung --> Aussehen : wardrobe()
+ Aussehen --> Vorbereitung : loadout()
+ Vorbereitung --> Spiel : Tauchen, play()
+ Spiel --> Pause : pause()\nEsc / Fokusverlust
+ Pause --> Spiel : play()
+ Pause --> Ausruestung : inventory()
+ Pause --> Bootskarte : map()
+ Pause --> Optionen : settings(true)
+ Pause --> Steuerung : help(true)
+ Pause --> Titel : title()
+ Optionen --> Pause : Esc aus der Pause
+ Steuerung --> Pause : Esc aus der Pause
+ Spiel --> Ausruestung : inventory()\nI / Tab
+ Spiel --> Bootskarte : map()\nM
+ Ausruestung --> Spiel : play()
+ Bootskarte --> Spiel : play()
+ Spiel --> Beute : reward()\nE an Kapsel / Händlerin / Werkstatt
+ Spiel --> Schrein : shrine()\nE am Altar
+ Spiel --> Route : route()\nE am Schott
+ Beute --> Spiel : play()
+ Schrein --> Spiel : play()
+ Route --> Spiel : Raumwahl, play()
+ Spiel --> LevelUp : offenes Level-Up\n(RunSession)
+ LevelUp --> Spiel : play()
+ LevelUp --> Pause : Esc
+ Spiel --> Ergebnis : outcome()\nSieg / Niederlage (RunSession)
+ Ergebnis --> Spiel : nächster Durchlauf /\nneuer Tauchgang
+ Ergebnis --> Talente : career()
+ Ergebnis --> Freischalten : archive(0)
+ Ergebnis --> Titel : title()
+legend bottom
+ Jeder Bildschirm ist ein Zustand: ein Objekt einer Klasse, die Screen umsetzt. ScreenFlow ist der Kontext
+ und schlägt den aktuellen Zustand bei jedem Aufruf über seine ScreenId nach; Screens erzeugt alle Zustände
+ einmal je Fenster. Ein Pfeil zwischen zwei Bildschirmen ist ein Wechsel aus ScreenNavigation (das Level-Up öffnet RunSession über
+ ScreenFlow.setScreen); jeder Wechsel wirkt sofort.
+ Escape führt aus Vorbereitung, Aussehen, Freischalten, Talente, Optionen und Steuerung zum Titel
+ (Vorgabe von Screen.escape), aus Optionen und Steuerung nach einem Öffnen aus der Pause zurück in die Pause.
+endlegend
 
 @enduml
