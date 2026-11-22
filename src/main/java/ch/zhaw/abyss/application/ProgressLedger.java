@@ -170,11 +170,11 @@ final class ProgressLedger {
      * Ergänzt den Bericht für die Auswertung um eine Verbuchung.
      *
      * @param diver gespielte Klasse
-     * @param career Laufbahn vor der Verbuchung
-     * @param updated Laufbahn nach der Verbuchung
-     * @param gained verbuchte Laufbahnerfahrung
+     * @param career Talente vor der Verbuchung
+     * @param updated Talente nach der Verbuchung
+     * @param gained verbuchte Erfahrung des Kontos
      * @param weaponGains neue Meisterschaftserfahrung je Waffe
-     * @return gewonnene Laufbahnränge
+     * @return gewonnene Ränge des Kontos
      */
     private int reportCareer(
             DiverClass diver,
