@@ -16,7 +16,7 @@ import java.util.Map;
  * entsteht aus verschobenen Gliedmassen je Bild. Nicht zuständig für die Zeichnungen selbst: Sie
  * stehen in den Familienklassen ({@code CrawlerArt}, {@code DroneArt}, {@code GuardArt}, {@code
  * ShieldbearerArt}, {@code MachineArt}, {@code SeaLifeArt}, {@code JellyArt}, {@code BroodArt}) und
- * in je einer Klasse pro Wächter ({@code WardenArt}, {@code ReactorArt}, {@code BroodMotherArt},
+ * in je einer Klasse pro Boss ({@code WardenArt}, {@code ReactorArt}, {@code BroodMotherArt},
  * {@code CaptainArt}, {@code EmpressArt}).
  *
  * <p>Zeichnungsdaten: Leinwand und Anker je Gegner in Pixeln, Ursprung oben links.
@@ -101,7 +101,7 @@ public final class EnemyArt {
 
     /**
      * Liefert den Registereintrag einer Gegnerart. Der {@code switch} nennt alle Arten ohne {@code
-     * default}; der Compiler prüft so die Vollständigkeit. Die Wächter haben einen eigenen Anker
+     * default}; der Compiler prüft so die Vollständigkeit. Die Bosse haben einen eigenen Anker
      * neben der Mitte, alle anderen einen mittigen ({@link #centered}).
      *
      * @param kind Gegnerart
