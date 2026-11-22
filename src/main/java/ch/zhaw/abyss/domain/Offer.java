@@ -113,6 +113,25 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
+     * Sagt, ob die Figur das Angebot noch nehmen kann; der Preis zählt dabei nicht. Ein Upgrade
+     * braucht einen freien Stapel, ein Medkit einen freien Platz, eine Heilung fehlendes Leben und
+     * die Waffenverbesserung eine Stufe unter der höchsten. Waffen und Vorräte sind immer möglich.
+     *
+     * @param player Figur, die das Angebot nehmen will
+     * @return ob das Angebot möglich ist
+     */
+    public boolean possibleFor(Player player) {
+        return switch (type) {
+            case ITEM -> player.build().stacks(item) < player.build().maxStacks(item);
+            case REPAIR_KIT ->
+                    player.supplies().repairKits() < player.build().stats().maxRepairKits();
+            case HEAL -> player.health() < player.maxHealth();
+            case WEAPON_UPGRADE -> player.build().weaponLevel() < Weapon.MAX_LEVEL;
+            default -> true;
+        };
+    }
+
+    /**
      * Bildet die Art auf ihre Belohnung ab; einziger Verteiler über die Angebotsart in der Wirkung.
      *
      * @return neue Belohnung des Angebots
