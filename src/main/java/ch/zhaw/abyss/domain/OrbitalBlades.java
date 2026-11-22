@@ -7,7 +7,8 @@ import java.util.Map;
  * Dauerwerkzeug Kreiselmesser: Klingen kreisen um die Figur und treffen Gegner in festem Abstand;
  * mit dem Klingensturm dreht ein zweiter Ring gegenläufig und Klingen lösen sich im Takt.
  *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
+ * <p>Muster: Information Expert (Trefferliste und Sturmtakt; aus {@link Arsenal} gelöst),
+ * Mitspieler {@link Combat}.
  */
 final class OrbitalBlades {
     /** Grundradius der Bahn vor dem Flächenfaktor in Welteinheiten ({@value}). */
@@ -115,10 +116,10 @@ final class OrbitalBlades {
     }
 
     /**
-     * Zahl der Kreiselmesser aus Modulstufen, Laufbahn und Klingensturm.
+     * Zahl der Kreiselmesser aus Upgrade-Stufen, Talenten und Klingensturm.
      *
      * @param p Figur
-     * @return Kreiselmesser aus Modulen und Laufbahn, 0 ohne Kreiselmesser
+     * @return Kreiselmesser aus Upgrades und Talenten, 0 ohne Kreiselmesser
      */
     static int orbitalCount(Player p) {
         return p.stacks(Item.ORBITAL) + p.meta.orbitals() + (storm(p) ? STORM_BLADE_COUNT : 0);
