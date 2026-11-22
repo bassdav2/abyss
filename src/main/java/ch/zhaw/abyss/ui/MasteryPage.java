@@ -9,6 +9,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.ICON_SCALE;
 
 import ch.zhaw.abyss.application.Career;
+import ch.zhaw.abyss.domain.MetaBonus;
 import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -51,28 +52,34 @@ final class MasteryPage {
     private static final int LEVEL_OFFSET_Y_UI_PX = 6;
 
     /**
-     * Höchste Meisterschaftsstufe; Kopie von {@code MetaBonus.MAX_MASTERY} und Stufe des grossen
+     * Höchste Meisterschaftsstufe aus {@link MetaBonus#MAX_MASTERY}; zugleich Stufe des grossen
      * Krit-Bonus: {@value}.
      */
-    private static final int MAX_LEVEL = 10;
+    private static final int MAX_LEVEL = MetaBonus.MAX_MASTERY;
 
     /**
-     * Schadensbonus je Stufe im Bonustext in Prozent; Kopie der Regel in {@code MetaBonus}:
-     * {@value}.
+     * Schadensbonus je Stufe im Bonustext in Prozent, aus {@link
+     * MetaBonus#MASTERY_DAMAGE_PERCENT_PER_LEVEL}: {@value}.
      */
-    private static final int DAMAGE_PERCENT_PER_LEVEL = 4;
+    private static final int DAMAGE_PERCENT_PER_LEVEL = MetaBonus.MASTERY_DAMAGE_PERCENT_PER_LEVEL;
 
     /**
-     * Stufe, ab der der Bonustext einen Krit-Bonus nennt; Kopie der Regel in {@code MetaBonus}:
-     * {@value}.
+     * Stufe, ab der der Bonustext einen Krit-Bonus nennt; Kopie von {@code
+     * MetaBonus.MASTERY_FIRST_CRIT_LEVEL}, das dort privat ist: {@value}.
      */
     private static final int CRIT_LEVEL = 5;
 
-    /** Krit-Bonus ab {@link #CRIT_LEVEL} im Bonustext in Prozent: {@value}. */
-    private static final int CRIT_PERCENT = 5;
+    /**
+     * Krit-Bonus ab {@link #CRIT_LEVEL} im Bonustext in Prozent, aus {@link
+     * MetaBonus#MASTERY_CRIT_PERCENT}: {@value}.
+     */
+    private static final int CRIT_PERCENT = MetaBonus.MASTERY_CRIT_PERCENT;
 
-    /** Krit-Bonus ab {@link #MAX_LEVEL} im Bonustext in Prozent: {@value}. */
-    private static final int MAX_CRIT_PERCENT = 10;
+    /**
+     * Krit-Bonus im Bonustext, wenn beide Krit-Schwellen erreicht sind ({@link #MAX_LEVEL}), in
+     * Prozent: {@value}.
+     */
+    private static final int MAX_CRIT_PERCENT = 2 * MetaBonus.MASTERY_CRIT_PERCENT;
 
     /** Versatz des Bonustexts unter die Zeilenoberkante in Oberflächenpixeln: {@value}. */
     private static final int NOTE_OFFSET_Y_UI_PX = 40;
