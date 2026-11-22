@@ -40,4 +40,14 @@ interface EnemyBehavior {
      * @param player Figur, einmal zu Beginn des Abschusses gelesen
      */
     default void detonate(Enemy enemy, GameRun run, Player player) {}
+
+    /**
+     * Sagt, ob jeder Gegner dieser Art einen Kern als Beute trägt, den er beim Abschuss fallen
+     * lässt, auch ohne Elite-Eigenschaft. Vorgabe: nein.
+     *
+     * @return {@code true}, wenn die Art immer einen Kern fallen lässt
+     */
+    default boolean carriesCore() {
+        return false;
+    }
 }

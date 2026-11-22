@@ -88,6 +88,12 @@ final class SmugglerBrain extends Brain {
         return UNUSED_WINDUP_SECONDS;
     }
 
+    /** Die Beute der Drohne ist ein Kern: Sie lässt ihn beim Abschuss immer fallen. */
+    @Override
+    public boolean carriesCore() {
+        return true;
+    }
+
     /**
      * Zählt die abgefangene Drohne im Tauchgang und meldet {@code MACHINE} mit dem Text {@code
      * CAUGHT}.
