@@ -68,8 +68,8 @@ final class HelmetStyle {
     }
 
     /**
-     * Liefert die Helmform zu einem gespeicherten Index; jeder andere Index fällt wie bisher auf
-     * den Rundhelm zurück.
+     * Liefert die Helmform zu einem gespeicherten Index; jeder andere Index fällt auf den Rundhelm
+     * zurück.
      *
      * @param index gespeicherter Helmindex aus dem Aussehen, 0 bis 3
      * @return geteiltes Exemplar der Helmform

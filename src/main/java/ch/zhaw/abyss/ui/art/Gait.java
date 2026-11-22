@@ -5,8 +5,8 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
 /**
  * Wippen und Laufzyklus der Gegner: Höhenversatz je Bild und Sinusphase der Beine.
  *
- * <p>Hier stehen nur die zeichengleich wiederholten Formeln; abweichende Wippformeln bleiben bei
- * ihrer Zeichnung.
+ * <p>Hier stehen nur die Formeln, die mehrere Zeichnungen gleich verwenden; abweichende Wippformeln
+ * stehen bei ihrer Zeichnung.
  */
 final class Gait {
     /** Erstes Bild der Ruhe, ab dem der Körper um ein Pixel absinkt. */
