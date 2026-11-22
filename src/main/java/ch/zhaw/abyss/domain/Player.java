@@ -235,9 +235,6 @@ public final class Player extends Actor {
     /** {@code true}, solange ein Stampfer fällt. */
     boolean slamming;
 
-    /** Ohne Leser und Schreiber; bleibt, bis ein eigener Aufräumschritt es entfernt. */
-    boolean jumpCut;
-
     /** Sekunden seit dem letzten Treffer an der Figur; wird geschrieben, aber nirgends gelesen. */
     double lastHitTime = NO_HIT_YET_SECONDS;
 
