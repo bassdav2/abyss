@@ -26,7 +26,9 @@ public final class MusicDirector {
     public record Cue(String song, double intensity, double muffle, double tempo) {}
 
     /** Stückkennung je Sektion des Tauchgangs, Index ist {@link RoomPlan#sector()}. */
-    private static final String[] SECTORS = {"hold", "engine", "research", "command"};
+    private static final String[] SECTORS = {
+        SongIds.HOLD, SongIds.ENGINE, SongIds.RESEARCH, SongIds.COMMAND
+    };
 
     /** Dämpfung der Musik nach einer Niederlage (0 bis 1). */
     private static final double DEFEAT_MUFFLE = .85;
@@ -88,9 +90,9 @@ public final class MusicDirector {
      * @return passende Anweisung
      */
     public static Cue cue(GameRun run, boolean title, double overlay) {
-        if (title || run == null) return new Cue("title", 1, 0, 1);
+        if (title || run == null) return new Cue(SongIds.TITLE, 1, 0, 1);
         var phase = run.phase();
-        if (phase == GameRun.Phase.VICTORY) return new Cue("ending", 1, 0, 1);
+        if (phase == GameRun.Phase.VICTORY) return new Cue(SongIds.ENDING, 1, 0, 1);
         var room = run.room();
         String sector = sector(room);
         if (phase == GameRun.Phase.DEFEAT)
@@ -187,8 +189,8 @@ public final class MusicDirector {
         var boss = run.boss();
         if (boss != null && run.phase() == GameRun.Phase.RUNNING) return bossSong(boss.kind());
         return switch (room.kind()) {
-            case CACHE, MERCHANT, SHRINE, WORKSHOP -> "haven";
-            case COMBAT, ELITE -> run.escalation() > 0 ? "abyss" : sector;
+            case CACHE, MERCHANT, SHRINE, WORKSHOP -> SongIds.HAVEN;
+            case COMBAT, ELITE -> run.escalation() > 0 ? SongIds.ABYSS : sector;
             default -> sector;
         };
     }
@@ -201,9 +203,9 @@ public final class MusicDirector {
      */
     private static String bossSong(EnemyKind kind) {
         return switch (kind) {
-            case EMPRESS -> "empress";
-            case CAPTAIN -> "lotse";
-            default -> "boss";
+            case EMPRESS -> SongIds.EMPRESS;
+            case CAPTAIN -> SongIds.CAPTAIN;
+            default -> SongIds.BOSS;
         };
     }
 
