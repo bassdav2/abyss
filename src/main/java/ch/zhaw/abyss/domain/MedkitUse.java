@@ -1,6 +1,12 @@
 package ch.zhaw.abyss.domain;
 
-/** Setzt ein Medkit der Figur ein: heilt sie und meldet es. */
+/**
+ * Setzt ein Medkit der Figur ein: prüft die Bedingungen, heilt und meldet {@code SUPPLY}.
+ *
+ * <p>Nicht zuständig für den Vorrat an Medkits; den führt {@link Player}.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Player}. Zustandslos.
+ */
 final class MedkitUse {
     /**
      * Leben, das ein Medkit heilt. Dieselbe Zahl steht im Text des Ereignisses {@code SUPPLY}
@@ -15,9 +21,11 @@ final class MedkitUse {
     private MedkitUse() {}
 
     /**
-     * Setzt ein Medkit ein: heilt die Figur und meldet {@code SUPPLY}. Möglich, solange der Raum
-     * läuft oder gesichert ist, die Figur lebt, ein Medkit hat und ihr Leben fehlt.
+     * Setzt ein Medkit ein: verbraucht es, heilt die Figur um {@value #MEDKIT_HEAL} Leben und
+     * meldet {@code SUPPLY}. Möglich, solange der Raum läuft oder gesichert ist, die Figur lebt,
+     * ein Medkit hat und ihr Leben fehlt. Gerufen von {@link GameRun#useRepairKit()}.
      *
+     * @param run Tauchgang, dessen Figur das Medkit einsetzt
      * @return {@code true}, wenn Leben fehlte und ein Medkit verbraucht wurde
      */
     static boolean use(GameRun run) {
