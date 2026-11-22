@@ -9,6 +9,9 @@ import java.util.List;
  * <p>Wertobjekt mit Gleichheit über alle Komponenten; die Wirkung leitet es paketintern aus der Art
  * ab.
  *
+ * <p>Muster: Simple Factory (erzeugt die {@link Reward} je Angebotsart), Mitspieler {@link Reward},
+ * {@link Rewards}.
+ *
  * @param type Angebotsart
  * @param item Upgrade bei {@link Type#ITEM}, sonst {@code null}
  * @param weapon Waffe bei {@link Type#WEAPON}, sonst {@code null}
