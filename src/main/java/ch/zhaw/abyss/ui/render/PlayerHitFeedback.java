@@ -5,7 +5,14 @@ import ch.zhaw.abyss.ui.art.Pal;
 
 import java.util.Map;
 
-/** Rückmeldung auf Treffer an der Figur sowie auf Schild- und Blocktreffer. */
+/**
+ * Rückmeldung auf Treffer an der Figur sowie Schild- und Blocktreffer: Funken, Trümmer, Wackeln,
+ * Farbverschiebung, Bildblitz, Trefferpause und Meldungen; Blocktreffer halten sich an das
+ * Effektbudget pro Bild ({@link EffectBudget}).
+ *
+ * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
+ * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
+ */
 final class PlayerHitFeedback {
     /** Trauma (0 bis 1) eines Treffers an der Figur vor dem Wackelfaktor der Einstellungen. */
     private static final double PLAYER_HIT_SHAKE_TRAUMA = .35;

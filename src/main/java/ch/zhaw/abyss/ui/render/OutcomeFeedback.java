@@ -5,7 +5,13 @@ import ch.zhaw.abyss.ui.art.Pal;
 
 import java.util.Map;
 
-/** Rückmeldung auf den Ausgang des Tauchgangs: Niederlage, Sieg und Notfallkapsel. */
+/**
+ * Rückmeldung auf den Ausgang des Tauchgangs: Zeitlupe, Bildblitz und Wackeln bei Niederlage und
+ * Sieg, Ring, Sterne und Banner bei der Notfallkapsel.
+ *
+ * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
+ * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
+ */
 final class OutcomeFeedback {
     /** Dauer der Zeitlupe nach der Niederlage in Sekunden. */
     private static final double DEFEAT_SLOW_MOTION_SECONDS = 1.2;

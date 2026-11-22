@@ -4,7 +4,11 @@ import ch.zhaw.abyss.domain.EnemyKind;
 import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.ui.art.Pal;
 
-/** Lässt abgeschossene Gegner ausserhalb des Schwarms zerfliessen oder zerbersten. */
+/**
+ * Lässt abgeschossene Gegner ausserhalb des Schwarms zerfliessen oder zerbersten.
+ *
+ * <p>Nicht zuständig für Wackeln, Trefferpause und Meldung; die löst {@link KillFeedback} aus.
+ */
 final class EnemyRemains {
     /**
      * Farbe des Rauchs zerstörter Maschinen; derselbe Wert wie der Lüftungsrauch in {@link
@@ -74,6 +78,10 @@ final class EnemyRemains {
     /**
      * Lässt einen Gegner ausserhalb des Schwarms zerfliessen (organische Arten) oder mit Trümmern,
      * Rauch und Explosion zerbersten; ein Elitegegner explodiert grösser.
+     *
+     * @param context Ereignis mit Lage in Pixeln der Pixelwelt; seine Art unterscheidet Elite und
+     *     gewöhnlichen Gegner
+     * @param kind Art des abgeschossenen Gegners
      */
     void scatterRemains(EventContext context, EnemyKind kind) {
         GameEvent e = context.event();

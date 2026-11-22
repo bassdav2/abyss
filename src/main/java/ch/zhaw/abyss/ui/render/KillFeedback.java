@@ -7,8 +7,10 @@ import ch.zhaw.abyss.ui.art.Pal;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Abschüsse: Trümmer, Schleim, Explosionen, Wackeln und Meldungen für Gegner, Elite
- * und Wächter; Schwarmabschüsse bleiben im Effektbudget pro Bild ({@link EffectBudget}).
+ * Rückmeldung auf Abschüsse: Wackeln, Trefferpause und Meldung für Gegner und Elite, kleine Trümmer
+ * für Schwarmabschüsse im Effektbudget pro Bild ({@link EffectBudget}) und Explosionen, Ringe und
+ * Zeitlupe beim Sieg über einen Wächter. Die Überreste der übrigen Gegner streut {@link
+ * EnemyRemains}.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.

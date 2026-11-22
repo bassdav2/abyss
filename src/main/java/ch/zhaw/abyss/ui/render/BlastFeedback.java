@@ -5,7 +5,13 @@ import ch.zhaw.abyss.ui.art.Pal;
 
 import java.util.Map;
 
-/** Rückmeldung auf Einschläge mit Radius: Explosion, Frost, Schockwelle und Stampfer. */
+/**
+ * Rückmeldung auf Einschläge mit Radius: Explosion und Säure, Frost, Schockwelle und Stampfer. Die
+ * Schockwelle zieht je Blitz einen Zug aus dem Zufallsstrom.
+ *
+ * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
+ * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
+ */
 final class BlastFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
     private static final double PX = WorldUnits.PIXELS_PER_UNIT;

@@ -6,9 +6,9 @@ import ch.zhaw.abyss.ui.art.Pal;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Waffen und Fähigkeiten: Ringe, Blitze, Funken, Explosionen und Wackeln für Puls,
- * Lichtbogen, Kette, Schild, Schüsse, Explosion, Frost, Sonar, Überlastung, Drohne, Flamme, Schock,
- * Stampfer und Druckwelle.
+ * Rückmeldung auf Fähigkeiten: Ringe, Funken, Licht und Wackeln für Puls, Schild, Sonar,
+ * Überlastung, Drohne und Druckwelle. Die Gruppen {@link WeaponFeedback} und {@link BlastFeedback}
+ * trägt sie mit ein.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.

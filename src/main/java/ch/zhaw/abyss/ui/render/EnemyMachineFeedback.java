@@ -5,7 +5,14 @@ import ch.zhaw.abyss.ui.art.Pal;
 
 import java.util.Map;
 
-/** Rückmeldung auf Anlagenereignisse, die von der Schmugglerdrohne und den Wächtern ausgehen. */
+/**
+ * Rückmeldung auf Anlagenereignisse, die von der Schmugglerdrohne und den Wächtern ausgehen: Flucht
+ * und Fang der Drohne, freigelegter und gekühlter Kern, Leck, Kernschmelze, Tinte, Entern, Raserei
+ * der Kaiserin und Notschalter.
+ *
+ * <p>Muster: Strategie (konkrete Strategien je Anlagentext als Methodenverweise), Kontext {@link
+ * MachineFeedback}, Schnittstelle {@link EventReaction}. Zustandslos.
+ */
 final class EnemyMachineFeedback {
     /** Anzeigedauer des Banners «LECK ABGEDICHTET» in Sekunden. */
     private static final double SEALED_BANNER_SECONDS = 2.2;

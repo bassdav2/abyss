@@ -7,9 +7,9 @@ import ch.zhaw.abyss.ui.art.Pal;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Fortschritt, Beute und Ausgang des Tauchgangs: Level-Up, Ausrüstung, Synergie,
- * Heilung, Kauf, Fluch, Vorräte, Kistenbruch, Beute, Kerne, Evolution, Niederlage, Sieg und
- * Notfallkapsel.
+ * Rückmeldung auf den Aufstieg der Figur: Ringe, Sterne, Licht, Bildblitz und Banner bei Level-Up,
+ * Synergie und Evolution. Die Gruppen {@link LootFeedback} und {@link OutcomeFeedback} trägt sie
+ * mit ein.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.

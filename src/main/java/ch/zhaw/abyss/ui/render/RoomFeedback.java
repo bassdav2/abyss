@@ -16,7 +16,7 @@ import java.util.Map;
 final class RoomFeedback {
     /**
      * Farbe des Rauchs aus einer Lüftung; derselbe Wert wie der Maschinenrauch in {@link
-     * KillFeedback}.
+     * EnemyRemains}.
      */
     private static final int SMOKE_COLOR = 0xFF3A3434;
 

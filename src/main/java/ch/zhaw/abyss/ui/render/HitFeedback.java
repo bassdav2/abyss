@@ -7,10 +7,10 @@ import ch.zhaw.abyss.ui.art.Pal;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Treffer: Funken, Schadenszahlen, Trefferpausen und Kamerawackeln bei Treffern,
- * kritischen Treffern, Treffern an der Figur sowie Schild- und Blocktreffern; hält sich an das
- * gemeinsame Effektbudget pro Bild ({@link EffectBudget}). Treffer und kritische Treffer zählen
- * gemeinsam.
+ * Rückmeldung auf Treffer an Gegnern: Funken, Schadenszahlen, Trefferpausen und Kamerawackeln bei
+ * Treffern und kritischen Treffern; hält sich an das gemeinsame Effektbudget pro Bild ({@link
+ * EffectBudget}). Treffer und kritische Treffer zählen gemeinsam. Treffer an der Figur und
+ * Blocktreffer trägt {@link PlayerHitFeedback} mit ein.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
@@ -91,10 +91,7 @@ final class HitFeedback {
     /** Anzeigedauer der Schadenszahl eines gewöhnlichen Treffers in Sekunden. */
     private static final double HIT_NUMBER_SECONDS = .6;
 
-    /**
-     * Fortschritt der schillernden Krit-Farbe im Spektrum je Sekunde der Uhr von {@link
-     * ScreenFeel}.
-     */
+    /** Fortschritt der schillernden Krit-Farbe im Spektrum je Sekunde der Bilduhr. */
     private static final int CRIT_PRISM_PHASE_PER_SECOND = 2;
 
     /** Funken eines kritischen Treffers. */

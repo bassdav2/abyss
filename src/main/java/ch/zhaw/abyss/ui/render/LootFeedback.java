@@ -5,7 +5,13 @@ import ch.zhaw.abyss.ui.art.Pal;
 
 import java.util.Map;
 
-/** Rückmeldung auf Beute und Handel: Ausrüstung, Heilung, Kauf, Fluch, Vorräte, Kisten, Kerne. */
+/**
+ * Rückmeldung auf Beute und Handel: Sterne, Ringe, Trümmer und Meldungen bei Ausrüstung, Heilung,
+ * Kauf, Fluch, Vorräten, Kistenbruch, Beute und Kernen.
+ *
+ * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
+ * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
+ */
 final class LootFeedback {
     /** Sterne beim Ausrüsten einer Waffe oder eines Upgrades. */
     private static final int EQUIP_STAR_COUNT = 18;

@@ -6,7 +6,11 @@ import ch.zhaw.abyss.ui.art.Pal;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Schüsse und Strahlwaffen: Schuss, Harpune, Torpedo, Lichtbogen, Kette, Flamme.
+ * Rückmeldung auf Schüsse und Strahlwaffen: Funken, Blitze, Licht und Wackeln für Schuss, Harpune,
+ * Torpedo, Lichtbogen samt Reaktorstrahl, Kette und Flamme.
+ *
+ * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
+ * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class WeaponFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */

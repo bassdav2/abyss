@@ -1,6 +1,10 @@
 package ch.zhaw.abyss.ui.render;
 
-/** Kürzt Schadenszahlen für die schwebende Anzeige über einem Treffer. */
+/**
+ * Kürzt Schadenszahlen für die schwebende Anzeige über einem Treffer.
+ *
+ * <p>Nicht zuständig für Lage, Farbe und Dauer der Anzeige; die bestimmt {@link HitFeedback}.
+ */
 final class DamageNumbers {
     /** Betrag, ab dem die Schadenszahl in Millionen erscheint. */
     private static final int MILLION = 1_000_000;

@@ -8,9 +8,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Anlagenereignisse ({@code MACHINE}): je Anlagentext Dampf, Funken, Ringe,
- * Wackeln, Meldungen und Banner; unbekannte Texte bleiben still, bestandene Prüfungen erkennt sie
- * am Präfix «TRIAL:». Die Schlagseite zieht direkt aus dem Zufallsstrom der Effekte.
+ * Rückmeldung auf Anlagenereignisse ({@code MACHINE}): schlägt den Anlagentext in einer Tabelle
+ * nach und reagiert selbst auf Lüftung, Laser, Dampfventil und Schlagseite; unbekannte Texte
+ * bleiben still, bestandene Prüfungen erkennt sie am Präfix «TRIAL:». Die Schlagseite zieht direkt
+ * aus dem Zufallsstrom der Effekte. Die Anlagentexte von Schmugglerdrohne und Wächtern trägt {@link
+ * EnemyMachineFeedback} in dieselbe Tabelle ein.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
