@@ -17,17 +17,36 @@ skinparam packageBorderColor #6E8B91
 skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
-title Zustandsmaschine eines Gegners (Brain)
+title Kampfzyklus eines Gegners: State-Muster (Kontext Brain, je Zustand eine Klasse BrainState)
+state "SPAWNING\n«SpawningState»" as SPAWNING
+state "APPROACH\n«ApproachState»" as APPROACH
+state "WINDUP\n«WindupState»" as WINDUP
+state "STRIKE\n«StrikeState»" as STRIKE
+state "RECOVER\n«RecoverState»" as RECOVER
+state "STUNNED\n«StunnedState»" as STUNNED
+state "HIDDEN\n«HiddenState»" as HIDDEN
 [*] --> SPAWNING
-SPAWNING --> APPROACH : Auftritt vorbei
-APPROACH --> WINDUP : bereit und Abklingzeit 0\n/ Vorwarnung
-WINDUP --> STRIKE : Ausholzeit abgelaufen
-STRIKE --> RECOVER : Angriff beendet
+SPAWNING --> APPROACH : Auftritt vorbei\n/ spawned()
+APPROACH --> WINDUP : Abklingzeit 0 und ready()\n/ beginWindup(): Vorwarnung
+WINDUP --> STRIKE : Ausholzeit abgelaufen\n/ strikeStart()
+STRIKE --> RECOVER : Angriffszeit abgelaufen\n/ finishStrike()
 RECOVER --> APPROACH : Erholung vorbei
-APPROACH --> STUNNED : Treffer / Impuls
-STUNNED --> APPROACH
+STUNNED --> APPROACH : Betäubung vorbei
 APPROACH --> HIDDEN : Aal taucht ab
-HIDDEN --> WINDUP : Figur in Reichweite
+HIDDEN --> WINDUP : Aal: Figur in Reichweite
+HIDDEN --> APPROACH : Lotse kehrt zurück
+note right of STUNNED
+ Von aussen gesetzt (Enemy.stun, Enemy.expose):
+ Trefferreaktionen, Schildimpuls, Presse,
+ Notschalter, umgelenkter Torpedo
+end note
 note right of RECOVER : Bosse: Panzerung aus,\nKern offen
+note as N1
+ Brain.update (final, Schablonenmethode):
+ Abklingzeit senken, tick(), Phasenprüfung,
+ dann STATES.get(enemy.state).update(…).
+ Der Zustand entscheidet, wann ein Haken läuft;
+ die Gegnerart (z. B. EelBrain), was er tut.
+end note
 
 @enduml
