@@ -18,9 +18,6 @@ import java.util.Arrays;
  * Pakete sie über {@code Frame} rufen.
  */
 public final class Frame {
-    /** Farbe der Spalten ausserhalb der Quelle in {@link #copyStrip}: deckendes Schwarz. */
-    private static final int OUTSIDE_SOURCE_COLOR = 0xFF000000;
-
     /** Breite in Pixeln; paketintern gelesen von {@link LightMap} und {@link PostProcess}. */
     final int width;
 
@@ -42,6 +39,7 @@ public final class Frame {
 
     private final FrameShapes shapes = new FrameShapes(this);
     private final FrameSprites sprites = new FrameSprites(this);
+    private final FrameTransfer transfer = new FrameTransfer(this);
 
     /**
      * Legt ein Bild an, dessen Pixel alle 0 (transparentes Schwarz) sind, ohne Clipping.
@@ -333,22 +331,13 @@ public final class Frame {
      * Überträgt ein kleineres Bild pixelgenau vergrössert, etwa die Pixelwelt auf die feinere
      * Oberflächenebene. Überschreibt den Inhalt deckend und beachtet das Clipping nicht.
      *
+     * <p>Leitet weiter an {@code FrameTransfer.upscale}.
+     *
      * @param source Quellbild
      * @param factor ganzzahlige Vergrösserung ab 1
      */
     public void upscale(Frame source, int factor) {
-        int w = Math.min(width, source.width * factor),
-                h = Math.min(height, source.height * factor);
-        for (int y = 0; y < h; y++) {
-            int row = (y / factor) * source.width;
-            int out = y * width;
-            if (y % factor != 0) {
-                System.arraycopy(pixels, (y - 1) * width, pixels, out, w);
-                continue;
-            }
-            for (int x = 0; x < w; x++)
-                pixels[out + x] = source.pixels[row + x / factor] | OPAQUE_ALPHA;
-        }
+        transfer.upscale(source, factor);
     }
 
     /**
@@ -388,6 +377,8 @@ public final class Frame {
      * Halbtransparente Quellpixel werden gemischt, Spalten ausserhalb der Quelle deckend schwarz;
      * das Clipping gilt nicht.
      *
+     * <p>Leitet weiter an {@code FrameTransfer.copyStrip}.
+     *
      * @param source Quellpixel zeilenweise als ARGB
      * @param sourceWidth Breite der Quelle in Pixeln
      * @param sourceX Spalte der Quelle, die auf Spalte 0 dieses Bildes fällt
@@ -395,21 +386,7 @@ public final class Frame {
      * @param rows Zahl der kopierten Zeilen
      */
     public void copyStrip(int[] source, int sourceWidth, int sourceX, int destY, int rows) {
-        int sourceHeight = source.length / sourceWidth;
-        for (int y = 0; y < rows && y + destY < height && y < sourceHeight; y++) {
-            int dy = y + destY;
-            if (dy < 0) continue;
-            for (int x = 0; x < width; x++) {
-                int sx = sourceX + x;
-                int c =
-                        sx < 0 || sx >= sourceWidth
-                                ? OUTSIDE_SOURCE_COLOR
-                                : source[y * sourceWidth + sx];
-                int a = c >>> ALPHA_SHIFT;
-                if (a == CHANNEL_MAX) pixels[dy * width + x] = c;
-                else if (a > 0) pixels[dy * width + x] = Argb.blend(pixels[dy * width + x], c, a);
-            }
-        }
+        transfer.copyStrip(source, sourceWidth, sourceX, destY, rows);
     }
 
     /**
