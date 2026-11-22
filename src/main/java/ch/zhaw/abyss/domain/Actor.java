@@ -95,7 +95,7 @@ public abstract class Actor extends Body {
     void move(RoomLayout layout, double dt) {
         double previousY = y;
         double min = RoomLayout.WALL + width / 2, max = layout.width() - min;
-        x = GameRun.clamp(x + vx * dt, min, max);
+        x = WorldGeometry.clamp(x + vx * dt, min, max);
         if (flying()) {
             moveFlying(dt);
             return;
@@ -121,7 +121,7 @@ public abstract class Actor extends Body {
      * @param dt Sekunden
      */
     private void moveFlying(double dt) {
-        y = GameRun.clamp(y + vy * dt, height + FLYER_CEILING_MARGIN, GameRun.FLOOR);
+        y = WorldGeometry.clamp(y + vy * dt, height + FLYER_CEILING_MARGIN, GameRun.FLOOR);
         grounded = y >= GameRun.FLOOR;
     }
 

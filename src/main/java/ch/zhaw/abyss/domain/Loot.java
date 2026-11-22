@@ -148,7 +148,7 @@ final class Loot {
     private void fallAndBounce(Pickup pickup, RoomLayout layout, double seconds) {
         pickup.fall(Pickup.GRAVITY, Double.MAX_VALUE, seconds);
         pickup.x =
-                GameRun.clamp(
+                WorldGeometry.clamp(
                         pickup.x + pickup.vx * seconds, WALL_MARGIN, layout.width() - WALL_MARGIN);
         pickup.y += pickup.vy * seconds;
         double surface =

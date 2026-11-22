@@ -75,7 +75,7 @@ final class CaptainBeams implements BossAttack {
         double targetX = run.player.x, targetY = run.player.centerY();
         for (int i = 0; i < count; i++) {
             double originX =
-                    GameRun.clamp(
+                    WorldGeometry.clamp(
                             targetX + (i - (count - 1) / 2.0) * ORIGIN_SPACING,
                             WALL_MARGIN,
                             width - WALL_MARGIN);

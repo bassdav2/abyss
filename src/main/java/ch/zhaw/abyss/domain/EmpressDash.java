@@ -76,7 +76,7 @@ final class EmpressDash implements BossAttack {
         double width = run.layout().width();
         enemy.homeX = run.player.x < width / 2 ? width - START_WALL_DISTANCE : START_WALL_DISTANCE;
         enemy.targetY =
-                GameRun.clamp(
+                WorldGeometry.clamp(
                         run.player.centerY(),
                         GameRun.FLOOR - HIGHEST_PATH_HEIGHT,
                         GameRun.FLOOR - LOWEST_PATH_HEIGHT);

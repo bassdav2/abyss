@@ -86,7 +86,7 @@ final class CaptainBarrage implements BossAttack {
         if (enemy.phase < BossBrain.FINAL_PHASE) {
             for (int k = -AIMED_IMPACTS_PER_SIDE; k <= AIMED_IMPACTS_PER_SIDE; k++) {
                 double x =
-                        GameRun.clamp(
+                        WorldGeometry.clamp(
                                 run.player.x + k * AIMED_SPACING,
                                 AIMED_WALL_MARGIN,
                                 width - AIMED_WALL_MARGIN);

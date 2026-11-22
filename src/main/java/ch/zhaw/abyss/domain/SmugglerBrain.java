@@ -68,7 +68,7 @@ final class SmugglerBrain extends Brain {
                         - HOVER_ABOVE_FLOOR
                         + Math.sin(enemy.animationTime * BOB_RADIANS_PER_SECOND + enemy.id)
                                 * BOB_AMPLITUDE;
-        Steering.flyTo(enemy, GameRun.clamp(targetX, minX, maxX), y, Steering.speed(enemy));
+        Steering.flyTo(enemy, WorldGeometry.clamp(targetX, minX, maxX), y, Steering.speed(enemy));
         enemy.facing = enemy.vx >= 0 ? 1 : -1;
         if (enemy.animationTime > ESCAPE_AT_SECONDS && !enemy.escaped) {
             enemy.escaped = true;

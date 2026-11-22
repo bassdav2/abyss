@@ -61,13 +61,13 @@ final class CaptainTeleport {
         double width = run.layout().width();
         double side = run.player.x < width / 2 ? 1 : -1;
         double x =
-                GameRun.clamp(
+                WorldGeometry.clamp(
                         run.player.x + side * BLINK_DISTANCE,
                         BLINK_WALL_MARGIN,
                         width - BLINK_WALL_MARGIN);
         if (Math.abs(x - run.player.x) < MIN_BLINK_DISTANCE)
             x =
-                    GameRun.clamp(
+                    WorldGeometry.clamp(
                             run.player.x - side * BLINK_DISTANCE,
                             BLINK_WALL_MARGIN,
                             width - BLINK_WALL_MARGIN);

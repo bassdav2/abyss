@@ -72,7 +72,7 @@ final class WardenLeap implements BossAttack {
         enemy.vy = JUMP_VELOCITY;
         enemy.grounded = false;
         enemy.homeX =
-                GameRun.clamp(
+                WorldGeometry.clamp(
                         (enemy.targetX - enemy.x) / FLIGHT_SECONDS,
                         -MAX_HORIZONTAL_SPEED,
                         MAX_HORIZONTAL_SPEED);

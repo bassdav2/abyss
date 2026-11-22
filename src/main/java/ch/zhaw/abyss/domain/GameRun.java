@@ -995,18 +995,6 @@ public final class GameRun {
         kills++;
     }
 
-    /**
-     * Leitet weiter an {@link WorldGeometry#clamp(double, double, double)}.
-     *
-     * @param value Wert
-     * @param min untere Grenze
-     * @param max obere Grenze
-     * @return begrenzter Wert
-     */
-    static double clamp(double value, double min, double max) {
-        return WorldGeometry.clamp(value, min, max);
-    }
-
     // ---------------------------------------------------------------------------------------------
     // Leseabfragen für Anwendung, Darstellung und Klang
     // ---------------------------------------------------------------------------------------------

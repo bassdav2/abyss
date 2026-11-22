@@ -53,7 +53,8 @@ final class CaptainBlink implements BossAttack {
         double width = run.layout().width();
         if (behind < WALL_MARGIN || behind > width - WALL_MARGIN)
             behind = run.player.x + run.player.facing * AMBUSH_DISTANCE;
-        CaptainTeleport.jumpTo(enemy, run, GameRun.clamp(behind, WALL_MARGIN, width - WALL_MARGIN));
+        CaptainTeleport.jumpTo(
+                enemy, run, WorldGeometry.clamp(behind, WALL_MARGIN, width - WALL_MARGIN));
         Steering.face(enemy, run);
     }
 
