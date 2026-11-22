@@ -95,10 +95,7 @@ final class DiverLockers {
     /** Farbe der Spindlampe eines nicht gewählten Spinds (ARGB): {@value}. */
     private static final int LAMP_OFF_COLOR = 0xFF2A3440;
 
-    /**
-     * Einzug des Lichtscheins im gewählten Spind von der linken Spindkante in Oberflächenpixeln:
-     * {@value}.
-     */
+    /** Einzug des Lichtscheins von der linken Spindkante in Oberflächenpixeln: {@value}. */
     private static final int GLOW_INSET_X_UI_PX = 20;
 
     /** Abstand des Lichtscheins von der Spindoberkante in Oberflächenpixeln: {@value}. */
@@ -162,10 +159,8 @@ final class DiverLockers {
     private final LoadoutDraft draft;
 
     /**
-     * Erzeugt die Spinde der Vorbereitung.
-     *
-     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
-     * @param draft Entwurf der Vorbereitung, in den die gewählte Klasse geschrieben wird
+     * Erzeugt die Spinde der Vorbereitung über Dienst, Tauchgang, Grafikbank und Meldungen des
+     * Fensters und den Entwurf, in den die gewählte Klasse geschrieben wird.
      */
     DiverLockers(ScreenServices services, LoadoutDraft draft) {
         this.services = services;
