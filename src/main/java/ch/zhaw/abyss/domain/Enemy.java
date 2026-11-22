@@ -211,9 +211,7 @@ public class Enemy extends Actor {
         if (affix == Affix.SHIELDED) eliteShield = maxHealth * SHIELD_HEALTH_SHARE;
     }
 
-    /**
-     * @return {@code true}, wenn die Art des Gegners keine Schwerkraft hat
-     */
+    /** Ob die Art des Gegners keine Schwerkraft hat. */
     @Override
     boolean flying() {
         return kind.flying();
@@ -221,9 +219,7 @@ public class Enemy extends Actor {
 
     // --- Reaktionen, die Boss überschreibt -----------------------------------------------------
 
-    /**
-     * @return {@code true}, wenn sich der Gegner betäuben, hochschleudern oder verschieben lässt
-     */
+    /** Ob sich der Gegner betäuben, hochschleudern oder verschieben lässt. */
     boolean staggerable() {
         return true;
     }
@@ -284,9 +280,7 @@ public class Enemy extends Actor {
         statuses.apply(status, seconds);
     }
 
-    /**
-     * @return Anteil des höchsten Lebens, den ein Torpedotreffer kostet
-     */
+    /** Anteil des höchsten Lebens, den ein Torpedotreffer kostet. */
     double torpedoShare() {
         return TORPEDO_HEALTH_SHARE;
     }
@@ -302,9 +296,7 @@ public class Enemy extends Actor {
         return false;
     }
 
-    /**
-     * @return {@code true}, wenn der Gegner Kampfphasen hat
-     */
+    /** Ob der Gegner Kampfphasen hat. */
     boolean hasPhases() {
         return false;
     }
@@ -333,66 +325,47 @@ public class Enemy extends Actor {
      */
     void onDefeated(GameRun run) {}
 
-    /**
-     * @return Gegnerart
-     */
+    /** Gegnerart. */
     public EnemyKind kind() {
         return kind;
     }
 
-    /**
-     * @return Elite-Eigenschaft oder {@link Affix#NONE}
-     */
+    /** Elite-Eigenschaft oder {@link Affix#NONE}. */
     public Affix affix() {
         return affix;
     }
 
-    /**
-     * @return aktueller Kampfzustand
-     */
+    /** Aktueller Kampfzustand. */
     public State state() {
         return state;
     }
 
-    /**
-     * @return Restdauer des Kampfzustands in Sekunden; kann unter null liegen
-     */
+    /** Restdauer des Kampfzustands in Sekunden; kann unter null liegen. */
     public double stateTime() {
         return stateTime;
     }
 
-    /**
-     * @return Code des gewählten Angriffsmusters
-     */
+    /** Code des gewählten Angriffsmusters. */
     public int pattern() {
         return pattern;
     }
 
-    /**
-     * @return Bossphase 0 bis 2
-     */
+    /** Bossphase 0 bis 2. */
     public int phase() {
         return phase;
     }
 
-    /**
-     * @return Zielpunkt x des laufenden Angriffs in Welteinheiten
-     */
+    /** Zielpunkt x des laufenden Angriffs in Welteinheiten. */
     public double targetX() {
         return targetX;
     }
 
-    /**
-     * @return Zielpunkt y des laufenden Angriffs in Welteinheiten
-     */
+    /** Zielpunkt y des laufenden Angriffs in Welteinheiten. */
     public double targetY() {
         return targetY;
     }
 
-    /**
-     * @return {@code true}, sobald ein Boss den ersten Phasenwechsel hinter sich hat (Leben unter
-     *     zwei Dritteln)
-     */
+    /** Ob ein Boss den ersten Phasenwechsel hinter sich hat (Leben unter zwei Dritteln). */
     public boolean enraged() {
         return enraged;
     }
@@ -404,45 +377,32 @@ public class Enemy extends Actor {
         return state == State.WINDUP ? telegraph : null;
     }
 
-    /**
-     * @return {@code true} in einem Panzerschwarm: nur kritische Treffer, Brand und Explosionen
-     *     wirken voll
-     */
+    /** Ob im Panzerschwarm: Nur kritische Treffer, Brand und Explosionen wirken voll. */
     public boolean plated() {
         return plated;
     }
 
-    /**
-     * @return Darstellungsgrösse als Faktor, 1 für normale Gegner
-     */
+    /** Darstellungsgrösse als Faktor, 1 für normale Gegner. */
     public double size() {
         return size;
     }
 
-    /**
-     * @return freier Schrittzähler der Bosse; Bedeutung je Boss
-     */
+    /** Schrittmarke der Bosse; die Bedeutung je Boss steht im Klassenkommentar. */
     public int step() {
         return step;
     }
 
-    /**
-     * @return Zeitgeber der Bosse in Sekunden, meist seit Beginn des laufenden Angriffs
-     */
+    /** Zeitgeber der Bosse in Sekunden, meist seit Beginn des laufenden Angriffs. */
     public double clock() {
         return clock;
     }
 
-    /**
-     * @return verbleibender Schild der Elite-Eigenschaft «Schildgenerator» in Lebenspunkten
-     */
+    /** Verbleibender Schild der Elite-Eigenschaft «Schildgenerator» in Lebenspunkten. */
     public double eliteShield() {
         return eliteShield;
     }
 
-    /**
-     * @return {@code true}, wenn der Gegner gerade Panzerung trägt
-     */
+    /** Ob der Gegner gerade Panzerung trägt; gewöhnliche Gegner nie. */
     public boolean armored() {
         return false;
     }
@@ -454,9 +414,7 @@ public class Enemy extends Actor {
         return veiled || state == State.HIDDEN;
     }
 
-    /**
-     * @return {@code true}, wenn der Gegner nach zu langem Kampf rast
-     */
+    /** Ob der Gegner nach zu langem Kampf rast. */
     public boolean furious() {
         return furious;
     }
@@ -476,9 +434,7 @@ public class Enemy extends Actor {
         return super.alive() && !escaped;
     }
 
-    /**
-     * @return {@code true}, wenn der Gegner den Raum verlassen hat, etwa eine Schmugglerdrohne
-     */
+    /** Ob der Gegner den Raum verlassen hat, etwa eine Schmugglerdrohne. */
     public boolean escaped() {
         return escaped;
     }
