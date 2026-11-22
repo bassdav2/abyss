@@ -212,7 +212,7 @@ public final class GameRun {
     final HullBreach hullBreach = new HullBreach(this);
 
     /** Raumzustand Schlagseite. */
-    private final ShipListing listing = new ShipListing(this);
+    final ShipListing listing = new ShipListing(this);
 
     /** Pflege aller Gegner je Schritt. */
     private final EnemyUpkeep upkeep = new EnemyUpkeep(this);
@@ -227,13 +227,16 @@ public final class GameRun {
     private final RoomAnnouncer announcer = new RoomAnnouncer(this);
 
     /** Entscheidet, was die Interaktionstaste an der Position der Figur auslöst. */
-    private final InteractionRules interactionRules = new InteractionRules(this);
+    final InteractionRules interactionRules = new InteractionRules(this);
 
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
     final GridCache gridCache = new GridCache(this);
 
     /** Verbucht XP und führt die Angebote des nächsten offenen Level-Ups. */
     final LevelUps levelUps = new LevelUps(this);
+
+    /** Nur lesende Sicht auf diesen Tauchgang; einziger Zugang zu den Leseabfragen. */
+    private final RunView view = new RunView(this);
 
     /**
      * Abschüsse je Waffe seit Beginn oder Fortsetzen des Tauchgangs; {@link Combat} zählt, der
@@ -261,16 +264,16 @@ public final class GameRun {
     Random rng = new Random(PLACEHOLDER_SEED);
 
     /** Gewählte Abzweige vom Raum 0 bis zum aktuellen Raum, je Raumposition einer. */
-    private final List<Integer> route = new ArrayList<>();
+    final List<Integer> route = new ArrayList<>();
 
     /**
      * Raumzustände, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde (auch {@code
      * NONE}).
      */
-    private final Set<RoomCondition> clearedConditions = EnumSet.noneOf(RoomCondition.class);
+    final Set<RoomCondition> clearedConditions = EnumSet.noneOf(RoomCondition.class);
 
     /** Bedrohungen, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde. */
-    private final Set<Threat> clearedThreats = EnumSet.noneOf(Threat.class);
+    final Set<Threat> clearedThreats = EnumSet.noneOf(Threat.class);
 
     /**
      * Synergien, die schon gemeldet sind; nach dem Fortsetzen gelten die bereits vollständigen als
@@ -279,19 +282,19 @@ public final class GameRun {
     private final Set<Synergy> announcedSynergies = EnumSet.noneOf(Synergy.class);
 
     /** Erzeugt die Räume des laufenden Durchlaufs; je Durchlauf und beim Fortsetzen ersetzt. */
-    private RoomGenerator generator;
+    RoomGenerator generator;
 
     /** Plan des aktuellen Raums; erste Zuweisung jedes Raumeintritts. */
-    private RoomPlan room;
+    RoomPlan room;
 
     /** Ablaufphase; wechselt beim Raumeintritt, beim Sichern, bei Niederlage und Sieg sofort. */
-    private Phase phase;
+    Phase phase;
 
     /** Durchlauf ab 0, höchstens {@link #MAX_RUN_CYCLE}. */
-    private int cycle;
+    int cycle;
 
     /** Abschüsse im Tauchgang; der Spielstand trägt den Wert. */
-    private int kills;
+    int kills;
 
     /**
      * Abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen; {@link Combat} zählt, der
@@ -306,10 +309,10 @@ public final class GameRun {
     private long nextId = FIRST_ROOM_ID;
 
     /** Tauchzeit in Sekunden über alle Räume; der Spielstand trägt den Wert. */
-    private double elapsed;
+    double elapsed;
 
     /** Zeit im aktuellen Raum in Sekunden; läuft auch nach dem Sichern weiter. */
-    private double roomTime;
+    double roomTime;
 
     /**
      * Sekunden seit dem Sichern des Raums; {@link Loot} zählt hoch, {@link HullBreach} liest den
@@ -318,7 +321,7 @@ public final class GameRun {
     double clearTime;
 
     /** Spielstand des aktuellen Raumeingangs. */
-    private RunCheckpoint checkpoint;
+    RunCheckpoint checkpoint;
 
     // ---------------------------------------------------------------------------------------------
     // Erzeugen, Spielstand und Wiederherstellen
@@ -1312,6 +1315,11 @@ public final class GameRun {
      */
     public static double xpToNext(int level) {
         return LevelUps.xpToNext(level);
+    }
+
+    /** Liefert die nur lesende Sicht auf diesen Tauchgang; immer dasselbe Exemplar. */
+    public RunView view() {
+        return view;
     }
 
     /**
