@@ -10,6 +10,9 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link ReactorBrain}.
  */
 final class ReactorMeltdown implements BossAttack {
+    /** Dauer der Vorwarnung einer Kernschmelze in Sekunden ({@value}). */
+    private static final double MELTDOWN_TIME = 4.2;
+
     /** Fenster nach Beginn des Ausholens, in dem die Kernschmelze gemeldet wird, in Schritten. */
     private static final double ANNOUNCE_WINDOW_STEPS = 1.5;
 
@@ -34,7 +37,7 @@ final class ReactorMeltdown implements BossAttack {
     /** Ausholzeit in Sekunden: die lange Vorwarnung, in der der Notschalter wirkt. */
     @Override
     public double windupSeconds(Enemy enemy) {
-        return ReactorBrain.MELTDOWN_TIME;
+        return MELTDOWN_TIME;
     }
 
     /** Kreis um den Kern, so gross wie der Raum breit ist. */
@@ -51,7 +54,7 @@ final class ReactorMeltdown implements BossAttack {
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         brain.idle(enemy, run, seconds);
-        if (enemy.stateTime > ReactorBrain.MELTDOWN_TIME - seconds * ANNOUNCE_WINDOW_STEPS)
+        if (enemy.stateTime > MELTDOWN_TIME - seconds * ANNOUNCE_WINDOW_STEPS)
             run.emit(
                     new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "MELTDOWN"));
     }

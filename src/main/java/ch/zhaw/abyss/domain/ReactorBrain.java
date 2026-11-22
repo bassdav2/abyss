@@ -40,12 +40,6 @@ final class ReactorBrain extends BossBrain {
     /** Mustercode der Kernschmelze ({@value}). */
     static final int MELTDOWN = 6;
 
-    /** Radius des Strahlungsimpulses in Welteinheiten ({@value}). */
-    static final double PULSE_RADIUS = 430;
-
-    /** Dauer der Vorwarnung einer Kernschmelze in Sekunden ({@value}). */
-    static final double MELTDOWN_TIME = 4.2;
-
     /** Tempo des Pendelns um die Raummitte in Radiant je Sekunde ({@value}). */
     private static final double SWAY_RADIANS_PER_SECOND = .3;
 

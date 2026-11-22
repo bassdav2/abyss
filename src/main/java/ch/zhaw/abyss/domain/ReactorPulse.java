@@ -9,6 +9,9 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link BossAttack}, {@link ReactorBrain}.
  */
 final class ReactorPulse implements BossAttack {
+    /** Radius des Strahlungsimpulses in Welteinheiten ({@value}). */
+    private static final double PULSE_RADIUS = 430;
+
     /** Ausholzeit in Sekunden ({@value}). */
     private static final double WINDUP_SECONDS = 1.2;
 
@@ -30,7 +33,7 @@ final class ReactorPulse implements BossAttack {
     /** Kreis um den Kern mit dem Impulsradius. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return Telegraph.circle(enemy.x, enemy.centerY(), ReactorBrain.PULSE_RADIUS);
+        return Telegraph.circle(enemy.x, enemy.centerY(), PULSE_RADIUS);
     }
 
     /** Angriffsdauer in Sekunden. */
@@ -45,15 +48,9 @@ final class ReactorPulse implements BossAttack {
      */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.emit(
-                new GameEvent(
-                        GameEvent.Type.PULSE,
-                        enemy.x,
-                        enemy.centerY(),
-                        -ReactorBrain.PULSE_RADIUS,
-                        ""));
+        run.emit(new GameEvent(GameEvent.Type.PULSE, enemy.x, enemy.centerY(), -PULSE_RADIUS, ""));
         if (Math.hypot(Steering.dx(enemy, run), run.player.centerY() - enemy.centerY())
-                < ReactorBrain.PULSE_RADIUS)
+                < PULSE_RADIUS)
             run.combat.hurtPlayer(PULSE_DAMAGE * run.enemyDamage(), enemy.x, enemy, false);
     }
 
