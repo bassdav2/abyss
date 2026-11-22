@@ -107,11 +107,7 @@ public final class GameService {
         run = new GameRun(setup);
         ledger.begin();
         outcomeRecorded = false;
-        var edit = profile.edit();
-        edit.runs++;
-        edit.loadout = loadout;
-        edit.settings = profile.settings().withExplorer(loadout.explorer());
-        profile = edit.build();
+        profile = ProfileTransitions.startedRun(profile, loadout);
         persistProfile();
         saveRoom();
         return run;
@@ -288,9 +284,7 @@ public final class GameService {
      */
     public boolean purchase(SkillTree.SkillNode node) {
         if (!profile.career().canBuy(node, profile)) return false;
-        var edit = profile.edit();
-        edit.career = profile.career().with(node);
-        profile = edit.build();
+        profile = ProfileTransitions.bought(profile, node);
         persistProfile();
         return true;
     }
@@ -362,10 +356,7 @@ public final class GameService {
      */
     public boolean purchase(Unlock unlock) {
         if (!profile.canBuy(unlock)) return false;
-        var edit = profile.edit();
-        edit.cores -= unlock.cost();
-        edit.unlocks.add(unlock.id());
-        profile = edit.build();
+        profile = ProfileTransitions.bought(profile, unlock);
         persistProfile();
         return true;
     }
@@ -381,9 +372,7 @@ public final class GameService {
                 || !profile.owns(Cosmetics.unlockId("helmet", cosmetics.helmet()))
                 || !profile.owns(Cosmetics.unlockId("visor", cosmetics.visor()))
                 || !profile.owns(Cosmetics.unlockId("trim", cosmetics.trim()))) return false;
-        var edit = profile.edit();
-        edit.cosmetics = cosmetics;
-        profile = edit.build();
+        profile = ProfileTransitions.withCosmetics(profile, cosmetics);
         persistProfile();
         return true;
     }
@@ -394,9 +383,7 @@ public final class GameService {
      * @param loadout Auswahl
      */
     public void rememberLoadout(Loadout loadout) {
-        var edit = profile.edit();
-        edit.loadout = loadout;
-        profile = edit.build();
+        profile = ProfileTransitions.withLoadout(profile, loadout);
         persistProfile();
     }
 
