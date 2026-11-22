@@ -4,13 +4,24 @@ import static ch.zhaw.abyss.ui.pixel.Argb.ALPHA_SHIFT;
 import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 
-/** Überträgt ganze Bilder und Bildstreifen ohne Clipping in ein {@link Frame}. */
+/**
+ * Überträgt ganze Bilder und Bildstreifen deckend oder gemischt in ein {@link Frame}, ohne sein
+ * Clipping-Rechteck zu beachten.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Frame} gelöst).
+ */
 final class FrameTransfer {
     /** Farbe der Spalten ausserhalb der Quelle in {@link #copyStrip}: deckendes Schwarz. */
     private static final int OUTSIDE_SOURCE_COLOR = 0xFF000000;
 
+    /** Bild, in das dieses Exemplar zeichnet; es gehört zu genau einem Frame. */
     private final Frame frame;
 
+    /**
+     * Bindet den Mitarbeiter an sein Bild.
+     *
+     * @param frame Bild, in das gezeichnet wird
+     */
     FrameTransfer(Frame frame) {
         this.frame = frame;
     }

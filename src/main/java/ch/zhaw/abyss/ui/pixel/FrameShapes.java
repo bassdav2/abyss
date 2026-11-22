@@ -1,6 +1,11 @@
 package ch.zhaw.abyss.ui.pixel;
 
-/** Zeichnet Linien, Rahmen, Kreise und Lichtkreise über die Pixelprimitive eines {@link Frame}. */
+/**
+ * Zeichnet Linien, Rahmen und Kreise und addiert Licht auf Rechtecke und Kreise, jeweils in ein
+ * {@link Frame} und innerhalb seines Clipping-Rechtecks.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Frame} gelöst).
+ */
 final class FrameShapes {
     /** Höchstzahl gesetzter Pixel einer Linie; schützt vor endlosen Schleifen bei Ausreissern. */
     private static final int MAX_LINE_PIXELS = 4096;
@@ -11,8 +16,14 @@ final class FrameShapes {
     /** Zahl der Zeilen, die Ober- und Unterkante eines Rahmens belegen. */
     private static final int TOP_AND_BOTTOM_ROWS = 2;
 
+    /** Bild, in das dieses Exemplar zeichnet; es gehört zu genau einem Frame. */
     private final Frame frame;
 
+    /**
+     * Bindet den Mitarbeiter an sein Bild.
+     *
+     * @param frame Bild, in das gezeichnet wird
+     */
     FrameShapes(Frame frame) {
         this.frame = frame;
     }

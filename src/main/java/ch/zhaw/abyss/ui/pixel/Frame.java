@@ -16,6 +16,9 @@ import java.util.Arrays;
  * und Farbrechnung stehen in {@link Argb}; die statischen Methoden {@link #blend}, {@link
  * #addColor}, {@link #mix} und {@link #alpha} leiten dorthin weiter, weil Tests, Netz und andere
  * Pakete sie über {@code Frame} rufen.
+ *
+ * <p>Muster: Fassade (Formen, Sprites und Übertragungen), Mitspieler {@code FrameShapes}, {@code
+ * FrameSprites}, {@code FrameTransfer}.
  */
 public final class Frame {
     /** Breite in Pixeln; paketintern gelesen von {@link LightMap} und {@link PostProcess}. */
@@ -33,7 +36,8 @@ public final class Frame {
 
     /**
      * Clipping-Rechteck in Pixeln: linke und obere Kante einschliesslich, rechte und untere Kante
-     * ausschliesslich; liegt immer innerhalb des Bildes.
+     * ausschliesslich; liegt immer innerhalb des Bildes. Paketintern gelesen von {@code
+     * FrameShapes} und {@code FrameSprites}.
      */
     int clipX0, clipY0, clipX1, clipY1;
 

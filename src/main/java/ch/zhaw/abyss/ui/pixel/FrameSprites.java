@@ -6,10 +6,21 @@ import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX_D;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 import static ch.zhaw.abyss.ui.pixel.Argb.RGB_MASK;
 
-/** Zeichnet Sprites in ein {@link Frame}: gemischt, vergrössert, additiv oder als Silhouette. */
+/**
+ * Zeichnet Sprites in ein {@link Frame}: gemischt und eingefärbt, ganzzahlig vergrössert, additiv
+ * oder als einfarbige Silhouette, jeweils innerhalb seines Clipping-Rechtecks.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link Frame} gelöst).
+ */
 final class FrameSprites {
+    /** Bild, in das dieses Exemplar zeichnet; es gehört zu genau einem Frame. */
     private final Frame frame;
 
+    /**
+     * Bindet den Mitarbeiter an sein Bild.
+     *
+     * @param frame Bild, in das gezeichnet wird
+     */
     FrameSprites(Frame frame) {
         this.frame = frame;
     }
