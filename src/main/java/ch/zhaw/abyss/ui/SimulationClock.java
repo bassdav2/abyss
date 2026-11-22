@@ -102,20 +102,12 @@ final class SimulationClock {
         accumulator = 0;
     }
 
-    /**
-     * Liefert die Zahl der bisher gemessenen Bilder für das Startprotokoll.
-     *
-     * @return Zahl der Bilder seit dem Öffnen des Fensters
-     */
+    /** Zahl der gemessenen Bilder seit dem Öffnen des Fensters, für das Startprotokoll. */
     int frames() {
         return frames;
     }
 
-    /**
-     * Liefert die Bildzeit des letzten Bildes für das Startprotokoll.
-     *
-     * @return gekappte Bildzeit in Sekunden
-     */
+    /** Gekappte Bildzeit des letzten Bildes in Sekunden, für das Startprotokoll. */
     double lastDt() {
         return lastDt;
     }

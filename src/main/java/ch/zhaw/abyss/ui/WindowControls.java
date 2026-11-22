@@ -64,11 +64,7 @@ final class WindowControls {
         stage.setFullScreenExitHint("");
     }
 
-    /**
-     * Liefert die Szene des Fensters, an der die Eingabefilter hängen.
-     *
-     * @return Szene des Fensters
-     */
+    /** Szene des Fensters, an der die Eingabefilter hängen. */
     Scene scene() {
         return scene;
     }

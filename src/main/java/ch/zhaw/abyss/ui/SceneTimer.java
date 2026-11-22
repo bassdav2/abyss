@@ -47,11 +47,7 @@ final class SceneTimer {
         seconds += dt;
     }
 
-    /**
-     * Liefert die Zeit in der Szene.
-     *
-     * @return Sekunden seit Beginn der Szene; negativ, solange sie nicht läuft
-     */
+    /** Sekunden seit Beginn der Szene; negativ, solange sie nicht läuft. */
     double seconds() {
         return seconds;
     }

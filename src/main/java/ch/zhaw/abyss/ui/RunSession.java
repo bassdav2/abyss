@@ -70,11 +70,7 @@ final class RunSession {
         this.clock = clock;
     }
 
-    /**
-     * Liefert den laufenden Tauchgang.
-     *
-     * @return laufender Tauchgang oder {@code null} ausserhalb eines Tauchgangs
-     */
+    /** Laufender Tauchgang; {@code null} ausserhalb eines Tauchgangs. */
     GameRun run() {
         return run;
     }
@@ -84,20 +80,12 @@ final class RunSession {
         run = null;
     }
 
-    /**
-     * Liefert die Uhr des Auftakts für die Bildschleife.
-     *
-     * @return Uhr des Auftakts
-     */
+    /** Uhr des Auftakts, für die Bildschleife. */
     SceneTimer intro() {
         return intro;
     }
 
-    /**
-     * Liefert die Uhr der Siegesszene für die Bildschleife.
-     *
-     * @return Uhr der Siegesszene
-     */
+    /** Uhr der Siegesszene, für die Bildschleife. */
     SceneTimer ending() {
         return ending;
     }
@@ -174,11 +162,7 @@ final class RunSession {
         gui.reset();
     }
 
-    /**
-     * Ob die Siegesszene läuft.
-     *
-     * @return {@code true}, solange die Siegesszene läuft
-     */
+    /** Ob die Siegesszene läuft. */
     boolean endingPlaying() {
         return ending.playing();
     }
@@ -208,11 +192,7 @@ final class RunSession {
         if (!service.profile().achievements().contains(Achievement.FIRST_ROOM)) intro.start();
     }
 
-    /**
-     * Ob der Auftakt läuft.
-     *
-     * @return {@code true}, solange der Auftakt vor dem ersten Tauchgang läuft
-     */
+    /** Ob der Auftakt vor dem ersten Tauchgang läuft. */
     boolean introPlaying() {
         return intro.playing();
     }
