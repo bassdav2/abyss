@@ -177,7 +177,7 @@ public enum DiverClass {
     }
 
     // Eigenheiten: Je Abfrage weicht genau eine Klasse vom neutralen Wert ab. Ohne Aufrufer; sie
-    // bleiben als Angebot für StatSheet, Player und OfferGenerator, die heute dieselben Ausdrücke
+    // bleiben als Angebot für StatSheet, Supplies und OfferGenerator, die heute dieselben Ausdrücke
     // «diver == X ? Wert : neutral» selbst schreiben.
 
     /**

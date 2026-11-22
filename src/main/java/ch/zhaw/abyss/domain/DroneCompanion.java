@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  * die nächsten Gegner.
  *
  * <p>Nicht zuständig für das Herbeirufen ({@link DroneEffect}). Dauer und Feuertakt liegen in
- * {@link Player}, weil auch andere Klassen sie lesen und setzen.
+ * {@link AbilityState}, weil auch andere Klassen sie lesen und setzen.
  *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link DroneEffect}.
  */

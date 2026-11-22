@@ -3,7 +3,7 @@ package ch.zhaw.abyss.domain;
 /**
  * Setzt ein Medkit der Figur ein: prüft die Bedingungen, heilt und meldet {@code SUPPLY}.
  *
- * <p>Nicht zuständig für den Vorrat an Medkits; den führt {@link Player}.
+ * <p>Nicht zuständig für den Vorrat an Medkits; den führt {@link Supplies}.
  *
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Player}. Zustandslos.
  */
