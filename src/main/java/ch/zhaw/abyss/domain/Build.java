@@ -1,5 +1,7 @@
 package ch.zhaw.abyss.domain;
 
+import java.util.EnumMap;
+
 /**
  * Ausstattung der Figur: Klasse, Fähigkeit, Waffe, Upgrades mit Stufen, Waffenstufe, Lebensopfer
  * und die daraus berechneten Kampfwerte.
@@ -10,6 +12,9 @@ package ch.zhaw.abyss.domain;
 final class Build {
     /** Zusätzliches Grundleben im Entdeckermodus. */
     private static final int EXPLORER_BONUS_HEALTH = 50;
+
+    /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
+    private static final int STACKS_PER_LIMIT_BREAK = 2;
 
     /** Dauerhafte Boni aus den Talenten. */
     final MetaBonus meta;
@@ -28,6 +33,18 @@ final class Build {
 
     /** Zusätzliches Grundleben aus Vorbereitung und Entdeckermodus. */
     final double bonusHealth;
+
+    /**
+     * Eingebaute Upgrades mit ihrer Stufe, in fester Enum-Reihenfolge. Die Domäne liest dieses
+     * Feld, nie die ungeordnete Kopie aus {@link Player#items()}.
+     */
+    final EnumMap<Item, Integer> items = new EnumMap<>(Item.class);
+
+    /** Waffenstufe aus der Werkstatt, ab 0. */
+    int weaponLevel;
+
+    /** Abzug vom Grundleben durch Opfer am Schrein, in Leben. */
+    double healthPenalty;
 
     /**
      * Legt die Ausstattung zum Start des Tauchgangs fest.
@@ -52,5 +69,72 @@ final class Build {
         this.module = module;
         this.explorer = explorer;
         this.bonusHealth = bonus + (explorer ? EXPLORER_BONUS_HEALTH : 0);
+    }
+
+    /**
+     * Zählt eine weitere Stufe eines Upgrades; die Kampfwerte rechnet erst {@link
+     * Player#recompute()} neu.
+     *
+     * @param item Upgrade
+     * @throws IllegalStateException wenn das Upgrade schon auf Höchststufe ist
+     */
+    void addStack(Item item) {
+        int current = stacks(item);
+        if (current >= maxStacks(item))
+            throw new IllegalStateException("Upgrade bereits auf Höchststufe");
+        items.put(item, current + 1);
+    }
+
+    /**
+     * Ersetzt die Upgrades durch die gespeicherten und setzt Waffenstufe und Lebensopfer. Lehnt
+     * eine ungültige Stufe ab, bevor das Upgrade eingesetzt wird; Stufe 0 wird nicht eingesetzt.
+     * Die Kampfwerte rechnet erst {@link Player#recompute()} neu.
+     *
+     * @param saved Spielstand
+     * @throws IllegalArgumentException bei einer ungültigen Stufe eines Upgrades
+     */
+    void restore(RunCheckpoint saved) {
+        items.clear();
+        int breaks = saved.items().getOrDefault(Item.LIMIT_BREAK, 0);
+        for (var entry : saved.items().entrySet()) {
+            CheckpointValidator.requireValidStacks(entry, breaks);
+            if (entry.getValue() > 0) items.put(entry.getKey(), entry.getValue());
+        }
+        weaponLevel = saved.weaponLevel();
+        healthPenalty = saved.healthPenalty();
+    }
+
+    /**
+     * Liefert die eingebaute Stufe eines Upgrades.
+     *
+     * @param item Upgrade
+     * @return Stufe, 0 wenn nicht eingebaut
+     */
+    int stacks(Item item) {
+        return items.getOrDefault(item, 0);
+    }
+
+    /**
+     * Liefert die Höchststufe eines Upgrades in diesem Tauchgang; Grenzbrecher heben sie für die
+     * Seltenheiten Standard und Selten.
+     *
+     * @param item Upgrade
+     * @return erlaubte Höchststufe
+     */
+    int maxStacks(Item item) {
+        return maxStacks(item, stacks(Item.LIMIT_BREAK));
+    }
+
+    /**
+     * Liefert die Höchststufe eines Upgrades bei einer gegebenen Zahl Grenzbrecher; {@link GameRun}
+     * prüft damit gespeicherte Stände.
+     *
+     * @param item Upgrade
+     * @param breaks eingebaute Grenzbrecher
+     * @return erlaubte Höchststufe
+     */
+    static int maxStacks(Item item, int breaks) {
+        boolean breakable = item.rarity() == Rarity.COMMON || item.rarity() == Rarity.RARE;
+        return item.maxStacks() + (breakable ? STACKS_PER_LIMIT_BREAK * breaks : 0);
     }
 }

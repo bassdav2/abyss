@@ -36,7 +36,7 @@ final class SynergyAnnouncer {
      * {@link GameRun#take}, {@link GameRun#acceptDeal} und {@link LevelUps#choose(Offer)}.
      */
     void announceNew() {
-        for (var synergy : Synergy.activeIn(run.player.items))
+        for (var synergy : Synergy.activeIn(run.player.build.items))
             if (announced.add(synergy))
                 run.emit(
                         new GameEvent(
@@ -53,6 +53,6 @@ final class SynergyAnnouncer {
      * gespeicherten Upgrades.
      */
     void markActive() {
-        announced.addAll(Synergy.activeIn(run.player.items));
+        announced.addAll(Synergy.activeIn(run.player.build.items));
     }
 }

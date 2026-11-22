@@ -68,7 +68,7 @@ sealed interface Sacrifice {
          */
         @Override
         public void payBy(Player player) {
-            player.healthPenalty += player.maxHealth * HEALTH_SACRIFICE_SHARE;
+            player.build.healthPenalty += player.maxHealth * HEALTH_SACRIFICE_SHARE;
             player.recompute();
         }
     }

@@ -78,7 +78,7 @@ final class CheckpointValidator {
     static void requireValidStacks(Map.Entry<Item, Integer> entry, int breaks) {
         if (entry.getKey() == null
                 || entry.getValue() < 0
-                || entry.getValue() > Player.maxStacks(entry.getKey(), breaks))
+                || entry.getValue() > Build.maxStacks(entry.getKey(), breaks))
             throw new IllegalArgumentException("Ungültige Upgradestufe");
     }
 

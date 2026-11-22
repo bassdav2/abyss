@@ -236,7 +236,7 @@ class RewardTest {
     @Test
     void weaponOffersSwapTheWeaponButKeepItsLevel() {
         var run = TestRuns.allItems();
-        run.player.weaponLevel = 2;
+        run.player.build.weaponLevel = 2;
         var offer = Offer.weapon(Weapon.ANCHOR, 0);
         TestRuns.clear(run);
         assertFalse(run.take(offer), "nur tatsächlich angebotene Waffen");

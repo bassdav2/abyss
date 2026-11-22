@@ -111,7 +111,7 @@ final class LevelOfferRoller {
     private void addWeaponUpgrade(ArrayList<Offer> offers, int count) {
         var player = run.player;
         // Bitgenau (V1): Der Zug folgt nur, wenn die Waffe noch nicht auf der höchsten Stufe ist.
-        if (player.weaponLevel < Weapon.MAX_LEVEL
+        if (player.build.weaponLevel < Weapon.MAX_LEVEL
                 && run.rng.nextInt(WEAPON_UPGRADE_ROLL_BOUND) == 0) {
             if (offers.size() >= count) offers.removeLast();
             offers.add(Offer.service(Offer.Type.WEAPON_UPGRADE, NO_PRICE));

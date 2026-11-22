@@ -218,7 +218,7 @@ class SwarmTest {
         TestRuns.empty(run);
         for (var item : Item.lootable())
             while (run.player.stacks(item) < item.maxStacks()) run.player.install(item);
-        run.player.weaponLevel = Weapon.MAX_LEVEL;
+        run.player.build.weaponLevel = Weapon.MAX_LEVEL;
         run.levelUps.gainXp(1000);
         assertTrue(run.view().pendingLevelUps() > 0);
         assertTrue(run.view().levelOffers().contains(Offer.item(Item.OVERCHARGE, 0)));

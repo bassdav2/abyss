@@ -30,7 +30,7 @@ final class CareerStart {
     static void apply(GameRun run, MetaBonus meta) {
         var player = run.player;
         if (meta.startWeaponLevel() > 0) {
-            player.weaponLevel = Math.min(Weapon.MAX_LEVEL, meta.startWeaponLevel());
+            player.build.weaponLevel = Math.min(Weapon.MAX_LEVEL, meta.startWeaponLevel());
             player.recompute();
         }
         for (var item : run.rewards.rollItems(meta.startRare(), Rarity.RARE))

@@ -112,7 +112,7 @@ final class OfferGenerator {
         var player = run.player;
         if (player.stacks(Item.LIMIT_BREAK) >= Item.LIMIT_BREAK.maxStacks()) return false;
         int capped = 0;
-        for (var entry : player.items.entrySet())
+        for (var entry : player.build.items.entrySet())
             if (!entry.getKey().evolution()
                     && entry.getKey().rarity() != Rarity.LEGENDARY
                     && entry.getKey().rarity() != Rarity.CURSED
@@ -200,7 +200,7 @@ final class OfferGenerator {
      * @return Angebot der nächsten Waffenstufe, leer bei ausgereizter Waffe
      */
     java.util.Optional<Offer> upgradeOffer() {
-        int level = run.player.weaponLevel;
+        int level = run.player.build.weaponLevel;
         if (level >= Weapon.MAX_LEVEL) return java.util.Optional.empty();
         return java.util.Optional.of(
                 Offer.service(

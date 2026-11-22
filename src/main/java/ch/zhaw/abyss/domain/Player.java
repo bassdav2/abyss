@@ -1,6 +1,5 @@
 package ch.zhaw.abyss.domain;
 
-import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -66,9 +65,6 @@ public final class Player extends Actor {
     /** Erster Schritt der Schlagkombination. */
     private static final int FIRST_COMBO_STEP = 0;
 
-    /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
-    private static final int STACKS_PER_LIMIT_BREAK = 2;
-
     /**
      * Schadensfaktor im Entdeckermodus ({@value}); gilt für die Anzeige in {@link #attackDamage()}
      * und für jeden Treffer in {@link DamageFactors}.
@@ -77,12 +73,6 @@ public final class Player extends Actor {
 
     /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe und Talente; je Figur ein Exemplar. */
     final Build build;
-
-    /**
-     * Eingebaute Upgrades mit ihrer Stufe, in fester Enum-Reihenfolge. Die Domäne liest dieses
-     * Feld, nie die ungeordnete Kopie aus {@link #items()}.
-     */
-    final EnumMap<Item, Integer> items = new EnumMap<>(Item.class);
 
     /** Level im Tauchgang, ab 0. */
     int level;
@@ -107,9 +97,6 @@ public final class Player extends Actor {
 
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
-
-    /** Waffenstufe aus der Werkstatt, ab 0. */
-    int weaponLevel;
 
     /** Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. */
     StatSheet stats;
@@ -137,9 +124,6 @@ public final class Player extends Actor {
 
     /** Tiefenrausch: gesammelte Stufen; Teil des Spielstands. */
     int rushStacks;
-
-    /** Abzug vom Grundleben durch Opfer am Schrein, in Leben. */
-    double healthPenalty;
 
     /** Laufender Schlag oder {@code null}. */
     Swing swing;
@@ -245,9 +229,9 @@ public final class Player extends Actor {
                 StatSheet.compute(
                         build.diver,
                         build.weapon,
-                        weaponLevel,
-                        items,
-                        build.bonusHealth - healthPenalty,
+                        build.weaponLevel,
+                        build.items,
+                        build.bonusHealth - build.healthPenalty,
                         build.meta);
         maxHealth = stats.maxHealth();
         health = Math.min(health, maxHealth);
@@ -264,10 +248,7 @@ public final class Player extends Actor {
      * @throws IllegalStateException wenn das Upgrade schon auf Höchststufe ist
      */
     void install(Item item) {
-        int current = stacks(item);
-        if (current >= maxStacks(item))
-            throw new IllegalStateException("Upgrade bereits auf Höchststufe");
-        items.put(item, current + 1);
+        build.addStack(item);
         recompute();
         if (item == Item.MEDICAL) heal(MEDICAL_HEAL);
         if (item == Item.CAPACITOR) energy = Math.min(stats.maxEnergy(), energy + CAPACITOR_ENERGY);
@@ -352,14 +333,7 @@ public final class Player extends Actor {
      * @throws IllegalArgumentException bei einer ungültigen Stufe eines Upgrades
      */
     void restoreBuild(RunCheckpoint saved) {
-        items.clear();
-        int breaks = saved.items().getOrDefault(Item.LIMIT_BREAK, 0);
-        for (var entry : saved.items().entrySet()) {
-            CheckpointValidator.requireValidStacks(entry, breaks);
-            if (entry.getValue() > 0) items.put(entry.getKey(), entry.getValue());
-        }
-        weaponLevel = saved.weaponLevel();
-        healthPenalty = saved.healthPenalty();
+        build.restore(saved);
         recompute();
     }
 
@@ -434,7 +408,7 @@ public final class Player extends Actor {
      * @return Waffenstufe, ab 0
      */
     public int weaponLevel() {
-        return weaponLevel;
+        return build.weaponLevel;
     }
 
     /**
@@ -534,7 +508,7 @@ public final class Player extends Actor {
      * @return Stufe, 0 wenn nicht eingebaut
      */
     public int stacks(Item item) {
-        return items.getOrDefault(item, 0);
+        return build.stacks(item);
     }
 
     /**
@@ -545,30 +519,17 @@ public final class Player extends Actor {
      * @return erlaubte Höchststufe
      */
     public int maxStacks(Item item) {
-        return maxStacks(item, stacks(Item.LIMIT_BREAK));
-    }
-
-    /**
-     * Liefert die Höchststufe eines Upgrades bei einer gegebenen Zahl Grenzbrecher; {@link GameRun}
-     * prüft damit gespeicherte Stände.
-     *
-     * @param item Upgrade
-     * @param breaks eingebaute Grenzbrecher
-     * @return erlaubte Höchststufe
-     */
-    static int maxStacks(Item item, int breaks) {
-        boolean breakable = item.rarity() == Rarity.COMMON || item.rarity() == Rarity.RARE;
-        return item.maxStacks() + (breakable ? STACKS_PER_LIMIT_BREAK * breaks : 0);
+        return build.maxStacks(item);
     }
 
     /**
      * Liefert eine unveränderliche Kopie der eingebauten Upgrades. Ihre Reihenfolge ist nicht
-     * festgelegt; die Domäne liest stattdessen das Feld {@link #items}.
+     * festgelegt; die Domäne liest stattdessen das Feld {@link Build#items}.
      *
      * @return Upgrades mit ihrer Stufe
      */
     public Map<Item, Integer> items() {
-        return Map.copyOf(items);
+        return Map.copyOf(build.items);
     }
 
     /**

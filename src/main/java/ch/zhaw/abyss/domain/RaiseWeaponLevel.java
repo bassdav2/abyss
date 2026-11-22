@@ -14,7 +14,7 @@ record RaiseWeaponLevel() implements Reward {
      */
     @Override
     public boolean refusedBy(Player player) {
-        return player.weaponLevel >= Weapon.MAX_LEVEL;
+        return player.build.weaponLevel >= Weapon.MAX_LEVEL;
     }
 
     /**
@@ -25,7 +25,7 @@ record RaiseWeaponLevel() implements Reward {
      */
     @Override
     public void applyTo(GameRun run, Player player) {
-        player.weaponLevel++;
+        player.build.weaponLevel++;
         player.recompute();
     }
 
@@ -43,6 +43,6 @@ record RaiseWeaponLevel() implements Reward {
                         player.x,
                         player.y,
                         0,
-                        player.build.weapon.title() + " Stufe " + player.weaponLevel));
+                        player.build.weapon.title() + " Stufe " + player.build.weaponLevel));
     }
 }
