@@ -4,7 +4,7 @@ package ch.zhaw.abyss.domain;
  * Verhalten des Brutnests, eines ortsfesten Gegners: speit im Takt Rostmilben aus, in eskalierten
  * Tauchgängen auch Zündmilben, bis seine Brut vollzählig ist oder es zerstört wird.
  *
- * <p>Nicht zuständig für das Ende der Brut: Dass sie mit dem Nest stirbt, regelt {@link Combat}.
+ * <p>Fällt das Nest, stirbt seine Brut mit ({@link #defeated}).
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}. Das Mehrzweckfeld {@code
  * aux} des Gegners hält für das Nest die Eskalation des Tauchgangs beim Erscheinen.

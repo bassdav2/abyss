@@ -4,8 +4,8 @@ package ch.zhaw.abyss.domain;
  * Verhalten des Schildträgers, eines schweren Bodengegners: rückt hinter seinem Schild heran und
  * rammt die Figur mit einem Stoss weg.
  *
- * <p>Nicht zuständig für den Schild selbst: Dass Treffer von vorn ausserhalb von Erholung und
- * Betäubung abprallen, regelt {@link Combat}.
+ * <p>Nicht zuständig für die Wirkung des Schilds ({@link #bearsShield}): Dass Treffer von vorn
+ * ausserhalb von Erholung und Betäubung abprallen, rechnet {@link DamageFactors}.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *

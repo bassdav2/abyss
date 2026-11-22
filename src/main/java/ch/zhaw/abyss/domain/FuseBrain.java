@@ -4,8 +4,7 @@ package ch.zhaw.abyss.domain;
  * Verhalten der Zündmilbe, eines Schwarmgegners am Boden: rennt an die Figur heran, glüht auf und
  * sprengt sich selbst.
  *
- * <p>Nicht zuständig für die Ladung einer vorher besiegten Zündmilbe: Dass sie gegen ihre Nachbarn
- * zündet, regelt {@link Combat}.
+ * <p>Wird sie vorher besiegt, zündet ihre Ladung gegen ihre Nachbarn ({@link #detonate}).
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *

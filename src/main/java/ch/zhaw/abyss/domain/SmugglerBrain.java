@@ -5,6 +5,9 @@ package ch.zhaw.abyss.domain;
  * Figur innerhalb der Wände aus und entkommt nach {@value #ESCAPE_AT_SECONDS} Sekunden durch einen
  * Lüftungsschacht.
  *
+ * <p>Ihre Beute ist ein Kern ({@link #carriesCore}); wird sie abgefangen, zählt der Tauchgang sie
+ * ({@link #defeated}).
+ *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.

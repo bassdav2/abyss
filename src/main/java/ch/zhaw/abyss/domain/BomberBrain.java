@@ -4,6 +4,8 @@ package ch.zhaw.abyss.domain;
  * Verhalten der Kugelbombe, eines rollenden Bodengegners: rollt neben die Figur und sprengt sich
  * dort selbst.
  *
+ * <p>Wird sie vorher besiegt, explodiert sie gegen ihre Nachbarn ({@link #detonate}).
+ *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.

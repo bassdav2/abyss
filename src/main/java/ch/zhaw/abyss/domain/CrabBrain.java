@@ -4,8 +4,8 @@ package ch.zhaw.abyss.domain;
  * Verhalten der Panzerkrabbe, eines Schwarmgegners am Boden: rückt an die Figur heran und kneift im
  * Nahkampf.
  *
- * <p>Nicht zuständig für die Schale: Dass sie Treffer von vorn fast ganz abfängt, regelt {@link
- * Combat}.
+ * <p>Nicht zuständig für die Wirkung der Schale ({@link #bearsShell}): Wie stark sie Treffer von
+ * vorn abfängt, rechnet {@link DamageFactors}.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *

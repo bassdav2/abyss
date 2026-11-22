@@ -4,6 +4,11 @@ package ch.zhaw.abyss.domain;
  * Verhalten einer Gegnerart: entscheidet je Simulationsschritt über Bewegung, Kampfzustand und
  * Angriffe eines Gegners.
  *
+ * <p>Was eine Art sonst von den anderen unterscheidet, sagen Haken und Abfragen mit leerer Vorgabe:
+ * die Folgen eines Abschusses ({@link #defeated}, {@link #detonate}) und feste Eigenschaften
+ * ({@link #carriesCore}, {@link #immovable}, {@link #bearsShield}, {@link #bearsShell}). So muss
+ * kein Aufrufer die Gegnerart abfragen.
+ *
  * <p>Zustandslos: Ein Exemplar wird von allen Gegnern derselben Art geteilt, alles Veränderliche
  * liegt am {@link Enemy}.
  *

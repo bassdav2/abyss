@@ -2,7 +2,8 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Verhalten des Geschützturms, eines ortsfesten Schützen an der Decke: bleibt stehen, zielt und
- * feuert eine Dreiersalve, die der Figur nachgeführt wird.
+ * feuert eine Dreiersalve, die der Figur nachgeführt wird. Äussere Kräfte bewegen ihn nicht ({@link
+ * #immovable}).
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
