@@ -50,15 +50,16 @@ final class HitReactions {
     }
 
     /**
-     * Negativer Rückstoss zieht den Gegner vor die Figur und betäubt ihn kurz; Geschütze und
-     * versteckte Gegner bleiben stehen. Der Rückstoss klingt mit {@code e^-9t} ab, daher legt ein
-     * Anfangstempo von {@value #PULL_DECAY_PER_SECOND} · d ungefähr die Strecke d zurück.
+     * Negativer Rückstoss zieht den Gegner vor die Figur und betäubt ihn kurz; fest montierte
+     * ({@link EnemyBehavior#immovable}) und versteckte Gegner bleiben stehen. Der Rückstoss klingt
+     * mit {@code e^-9t} ab, daher legt ein Anfangstempo von {@value #PULL_DECAY_PER_SECOND} · d
+     * ungefähr die Strecke d zurück.
      *
      * @param e gezogener Gegner
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten
      */
     private void pull(Enemy e, double sourceX) {
-        if (e.kind == EnemyKind.TURRET || e.state == Enemy.State.HIDDEN) return;
+        if (e.behavior.immovable() || e.state == Enemy.State.HIDDEN) return;
         double gap = Math.abs(e.x - sourceX) - e.width / 2 - PULL_STOP_DISTANCE;
         if (gap <= 0) return;
         e.knockVx = -Math.signum(e.x - sourceX) * PULL_DECAY_PER_SECOND * gap * e.pullFactor();
@@ -67,9 +68,9 @@ final class HitReactions {
 
     /**
      * Stösst den Gegner vom Treffer weg und lässt ihn taumeln. Ein negativer Rückstoss zieht statt
-     * zu stossen; Geschütze und versteckte Gegner bewegen sich nicht. Beim Anlauf und beim Erholen
-     * taumelt der Gegner immer; beim Ausholen zieht ein direkter Treffer einen Zufallswert für den
-     * Ballastgurt, auch ohne Ballastgurt.
+     * zu stossen; fest montierte und versteckte Gegner bewegen sich nicht. Beim Anlauf und beim
+     * Erholen taumelt der Gegner immer; beim Ausholen zieht ein direkter Treffer einen Zufallswert
+     * für den Ballastgurt, auch ohne Ballastgurt.
      *
      * @param e getroffener Gegner
      * @param knockback Rückstoss in Einheiten pro Sekunde, negativ für Sog
@@ -81,7 +82,7 @@ final class HitReactions {
             pull(e, sourceX);
             return;
         }
-        if (knockback <= 0 || e.kind == EnemyKind.TURRET || e.state == Enemy.State.HIDDEN) return;
+        if (knockback <= 0 || e.behavior.immovable() || e.state == Enemy.State.HIDDEN) return;
         double direction = e.x == sourceX ? run.player.facing : Math.signum(e.x - sourceX);
         e.knockVx =
                 direction * knockback * run.player.build.stats.knockback() * e.knockbackFactor();
