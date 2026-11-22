@@ -115,13 +115,7 @@ final class ProgressLedger {
             newCores += bonus;
             lastCoreReward = run.view().player().supplies().cores() + bonus;
         }
-        // Talente: Abschüsse zählen sofort, Tiefe, Bosse und Sieg beim Abschluss.
-        double multiplier = ProgressRules.xpMultiplier(run);
-        long gained =
-                ProgressRules.killCredit(run.view().kills())
-                        - ProgressRules.killCredit(run.view().kills() - newKills);
-        if (finished) gained += ProgressRules.completionXp(reached, win);
-        gained = Math.round(gained * multiplier);
+        long gained = gainedXp(run, newKills, reached, win, finished);
         var weaponGains = takeWeaponGains(run);
         var diver = run.view().player().build().diver();
         var updated = career.gain(gained, diver, weaponGains);
@@ -130,6 +124,41 @@ final class ProgressLedger {
         newCores += ProgressRules.RANK_UP_CORES * Math.max(0, rankUps);
         edit.totalKills += newKills;
         edit.cores += newCores;
+        bookRecords(edit, run, reached, win);
+        // Erfolge erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
+        return awardAchievements(run, edit.build());
+    }
+
+    /**
+     * Erfahrung dieser Verbuchung: Abschüsse sofort, Tiefe, Bosse und Sieg beim Abschluss; eine
+     * Multiplikation, eine Rundung.
+     *
+     * @param run laufender oder beendeter Tauchgang
+     * @param newKills seit der letzten Verbuchung neu gezählte Abschüsse
+     * @param reached erreichte Räume ab 0
+     * @param win {@code true} bei einem Sieg
+     * @param finished {@code true} beim Abschluss eines Durchlaufs
+     * @return gerundete Erfahrung nach dem Faktor aus {@link ProgressRules#xpMultiplier}
+     */
+    private static long gainedXp(
+            GameRun run, int newKills, int reached, boolean win, boolean finished) {
+        double multiplier = ProgressRules.xpMultiplier(run);
+        long gained =
+                ProgressRules.killCredit(run.view().kills())
+                        - ProgressRules.killCredit(run.view().kills() - newKills);
+        if (finished) gained += ProgressRules.completionXp(reached, win);
+        return Math.round(gained * multiplier);
+    }
+
+    /**
+     * Schreibt Bestwerte, Entdeckungen und Siege ins Profil.
+     *
+     * @param edit Bau des neuen Profils
+     * @param run verbuchter Tauchgang
+     * @param reached erreichte Räume ab 0
+     * @param win {@code true} bei einem Sieg
+     */
+    private static void bookRecords(ProfileBuilder edit, GameRun run, int reached, boolean win) {
         edit.bestRoom = Math.max(edit.bestRoom, reached);
         edit.bestCycle = Math.max(edit.bestCycle, run.view().cycle());
         edit.discovered.addAll(run.view().player().build().items().keySet());
@@ -138,8 +167,6 @@ final class ProgressLedger {
             if (run.view().pressure() >= edit.maxPressure)
                 edit.maxPressure = run.view().pressure() + 1;
         }
-        // Erfolge erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
-        return awardAchievements(run, edit.build());
     }
 
     /**
