@@ -124,7 +124,7 @@ final class LargeOfferCard {
     /** Wanderung der Farben des Prismenrahmens in Farbumläufen pro Sekunde: {@value}. */
     private static final double PRISM_HUE_PER_SECOND = .6;
 
-    private final ScreenServices nav;
+    private final ScreenServices services;
     private final OfferPresentation presentation;
 
     /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
@@ -133,12 +133,12 @@ final class LargeOfferCard {
     /**
      * Erzeugt eine grosse Karte mit fester Auswahlaktion.
      *
-     * @param nav Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param presentation Darstellung der Angebote, mit der kompakten Karte geteilt
      * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
      */
-    LargeOfferCard(ScreenServices nav, OfferPresentation presentation, IntConsumer select) {
-        this.nav = nav;
+    LargeOfferCard(ScreenServices services, OfferPresentation presentation, IntConsumer select) {
+        this.services = services;
         this.presentation = presentation;
         this.select = select;
     }
@@ -156,9 +156,9 @@ final class LargeOfferCard {
      * @param h Höhe in Oberflächenpixeln
      */
     void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
-        var p = nav.run().view().player();
+        var p = services.run().view().player();
         // Bitgenau (V32): Die Regel liest die Figur je Abfrage neu, nicht aus p.
-        boolean enabled = offer.possibleFor(nav.run().view().player());
+        boolean enabled = offer.possibleFor(services.run().view().player());
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
         if (g.card(id, x, y, w, h, accent, enabled)) select.accept(index);

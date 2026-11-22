@@ -13,15 +13,15 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
 final class OfferPresentation {
-    private final ScreenServices nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Darstellungsregeln für Angebote.
      *
-     * @param nav Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    OfferPresentation(ScreenServices nav) {
-        this.nav = nav;
+    OfferPresentation(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -45,7 +45,7 @@ final class OfferPresentation {
      * @return Kennzeile
      */
     String tag(Offer offer) {
-        var p = nav.run().view().player();
+        var p = services.run().view().player();
         return switch (offer.type()) {
             case ITEM ->
                     offer.item().evolution()
@@ -69,7 +69,7 @@ final class OfferPresentation {
      * @return Symbol
      */
     Sprite icon(Offer offer) {
-        var p = nav.run().view().player();
+        var p = services.run().view().player();
         return switch (offer.type()) {
             case ITEM -> IconArt.item(offer.item());
             case WEAPON -> IconArt.weapon(offer.weapon());

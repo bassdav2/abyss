@@ -86,7 +86,7 @@ final class CompactOfferCard {
     /** Vergrösserung des Preises: {@value}. */
     private static final int COMPACT_PRICE_SCALE = 2;
 
-    private final ScreenServices nav;
+    private final ScreenServices services;
     private final OfferPresentation presentation;
 
     /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
@@ -95,12 +95,12 @@ final class CompactOfferCard {
     /**
      * Erzeugt eine kompakte Karte mit fester Auswahlaktion.
      *
-     * @param nav Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param presentation Darstellung der Angebote, mit der grossen Karte geteilt
      * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
      */
-    CompactOfferCard(ScreenServices nav, OfferPresentation presentation, IntConsumer select) {
-        this.nav = nav;
+    CompactOfferCard(ScreenServices services, OfferPresentation presentation, IntConsumer select) {
+        this.services = services;
         this.presentation = presentation;
         this.select = select;
     }
@@ -118,10 +118,10 @@ final class CompactOfferCard {
      * @param h Höhe in Oberflächenpixeln
      */
     void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
-        var p = nav.run().view().player();
+        var p = services.run().view().player();
         boolean affordable = p.supplies().salvage() >= offer.price();
         // Bitgenau (V32): Die Regel liest die Figur je Abfrage neu, nicht aus p.
-        boolean enabled = offer.possibleFor(nav.run().view().player()) && affordable;
+        boolean enabled = offer.possibleFor(services.run().view().player()) && affordable;
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
         if (g.card(id, x, y, w, h, accent, enabled)) select.accept(index);
@@ -192,12 +192,12 @@ final class CompactOfferCard {
                 y + h - COMPACT_KEY_BOTTOM_UI_PX,
                 "[" + (index + 1) + "]",
                 Gui.DIM);
-        String label = offer.possibleFor(nav.run().view().player()) ? price : "VOLL";
+        String label = offer.possibleFor(services.run().view().player()) ? price : "VOLL";
         g.big(
                 x + w - COMPACT_PRICE_RIGHT_UI_PX - g.font().width(label, COMPACT_PRICE_SCALE),
                 y + h - COMPACT_PRICE_BOTTOM_UI_PX,
                 label,
-                !offer.possibleFor(nav.run().view().player())
+                !offer.possibleFor(services.run().view().player())
                         ? Gui.DIM
                         : affordable ? Pal.RUST_6 : Pal.RED_4,
                 COMPACT_PRICE_SCALE);
