@@ -17,18 +17,6 @@ final class EnemyDefeat {
     /** Kerne von Elitegegnern und Schmugglern ({@value}). */
     private static final int CORE_DROP_COUNT = 1;
 
-    /** Grundradius der Explosion einer Zündmilbe in Welteinheiten ({@value}). */
-    private static final int FUSE_BLAST_RADIUS = 80;
-
-    /** Schaden der Explosion einer Zündmilbe ({@value}). */
-    private static final int FUSE_BLAST_DAMAGE = 12;
-
-    /** Radius der Explosion eines Bombers in Welteinheiten ({@value}). */
-    private static final int BOMBER_BLAST_RADIUS = 130;
-
-    /** Schaden der Explosion eines Bombers ({@value}). */
-    private static final int BOMBER_BLAST_DAMAGE = 30;
-
     /** Radius der Explosion des Affixes Explosiv in Welteinheiten ({@value}). */
     private static final int VOLATILE_BLAST_RADIUS = 125;
 
@@ -96,25 +84,14 @@ final class EnemyDefeat {
     }
 
     /**
-     * Todesexplosionen nach Gegnerart und Affix: Zündmilbe, Bomber und Affix Explosiv.
+     * Todesexplosionen: zuerst die der Gegnerart ({@link EnemyBehavior#detonate}), dann die der
+     * Elite-Eigenschaft «Instabil».
      *
      * @param e besiegter Gegner
      * @param p Figur, einmal zu Beginn des Abschusses gelesen
      */
     private void detonateOnDeath(Enemy e, Player p) {
-        if (e.kind == EnemyKind.FUSE)
-            // Eine erwischte Zündmilbe zündet gegen ihre Nachbarn.
-            combat.explode(
-                    e.x,
-                    e.centerY(),
-                    FUSE_BLAST_RADIUS * p.build.stats.area(),
-                    FUSE_BLAST_DAMAGE,
-                    false,
-                    true,
-                    null);
-        if (e.kind == EnemyKind.BOMBER)
-            combat.explode(
-                    e.x, e.centerY(), BOMBER_BLAST_RADIUS, BOMBER_BLAST_DAMAGE, false, true, null);
+        e.behavior.detonate(e, run, p);
         if (e.affix == Affix.VOLATILE)
             combat.explode(
                     e.x,
