@@ -133,12 +133,6 @@ public final class GameRun {
     /** Höhe über den Füssen der Figur, in der die Meldung des Medkits erscheint. */
     private static final int MEDKIT_EVENT_HEIGHT = 65;
 
-    /** Abstand vor dem Ausgang in Welteinheiten, ab dem die Interaktionstaste den Ausgang meint. */
-    private static final int EXIT_REACH = 150;
-
-    /** Grösster Abstand zur Belohnung in Welteinheiten, in dem die Interaktionstaste sie meint. */
-    private static final int REWARD_REACH = 150;
-
     /** Höchster Durchlauf; danach zählt ein weiterer Sieg nicht mehr hoch. */
     private static final int MAX_RUN_CYCLE = 99;
 
@@ -253,6 +247,9 @@ public final class GameRun {
 
     /** Meldet die Ansagen an der Tür eines betretenen Raums. */
     private final RoomAnnouncer announcer = new RoomAnnouncer(this);
+
+    /** Entscheidet, was die Interaktionstaste an der Position der Figur auslöst. */
+    private final InteractionRules interactionRules = new InteractionRules(this);
 
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
     private final GridCache gridCache = new GridCache(this);
@@ -978,38 +975,13 @@ public final class GameRun {
      * dieser Rangfolge: nichts nach Niederlage oder Sieg; der bereite Notschalter in Reichweite,
      * solange der Raum läuft; der Ausgang (verriegelt, solange der Raum läuft); im gesicherten Raum
      * in Reichweite der Belohnung je Raumart die Werkstatt, der Schwarzmarkt, der Schrein (solange
-     * dort nicht gehandelt wurde) oder die Beute (solange sie offen ist).
+     * dort nicht gehandelt wurde) oder die Beute (solange sie offen ist). Leitet weiter an {@link
+     * InteractionRules#current()}.
      *
      * @return Interaktion, nie {@code null}
      */
     public Interaction interaction() {
-        if (phase != Phase.ROOM_CLEARED && phase != Phase.RUNNING) return Interaction.NONE;
-        double x = player.x;
-        if (phase == Phase.RUNNING) {
-            var console = machinery.console();
-            if (console != null && console.active()) return Interaction.CONSOLE;
-        }
-        if (x > layout().exitX() - EXIT_REACH)
-            return phase == Phase.ROOM_CLEARED ? Interaction.EXIT : Interaction.LOCKED;
-        if (phase != Phase.ROOM_CLEARED || Math.abs(x - layout().rewardX()) > REWARD_REACH)
-            return Interaction.NONE;
-        return rewardInteraction();
-    }
-
-    /**
-     * Ordnet der Raumart des gesicherten Raums ihre Interaktion an der Belohnung zu: Werkstatt,
-     * Schwarzmarkt, Schrein (solange dort nicht gehandelt wurde), sonst die Beute (solange sie
-     * offen ist).
-     *
-     * @return Interaktion an der Belohnung, {@code NONE}, wenn sie verbraucht ist
-     */
-    private Interaction rewardInteraction() {
-        return switch (room.kind()) {
-            case WORKSHOP -> Interaction.WORKSHOP;
-            case MERCHANT -> Interaction.MERCHANT;
-            case SHRINE -> rewards.dealTaken ? Interaction.NONE : Interaction.SHRINE;
-            default -> rewards.available ? Interaction.REWARD : Interaction.NONE;
-        };
+        return interactionRules.current();
     }
 
     // ---------------------------------------------------------------------------------------------
