@@ -18,6 +18,27 @@ final class FrameShapes {
     }
 
     /**
+     * Addiert Licht auf ein Rechteck. Anders als {@link Frame#add} ohne Frühausstieg: eine negative
+     * Intensität wird gerechnet.
+     *
+     * @param x linke Kante in Pixeln
+     * @param y obere Kante in Pixeln
+     * @param w Breite in Pixeln
+     * @param h Höhe in Pixeln
+     * @param rgb addierte Farbe, Alpha wird ignoriert
+     * @param intensity Faktor auf die Farbe, üblich 0 bis 1
+     */
+    void addRect(int x, int y, int w, int h, int rgb, double intensity) {
+        int x0 = Math.max(frame.clipX0, x), y0 = Math.max(frame.clipY0, y);
+        int x1 = Math.min(frame.clipX1, x + w), y1 = Math.min(frame.clipY1, y + h);
+        for (int yy = y0; yy < y1; yy++)
+            for (int xx = x0; xx < x1; xx++) {
+                int i = yy * frame.width + xx;
+                frame.pixels[i] = Argb.addColor(frame.pixels[i], rgb, intensity);
+            }
+    }
+
+    /**
      * Zeichnet einen ein Pixel breiten Rahmen entlang der Kanten eines Rechtecks.
      *
      * @param x linke Kante in Pixeln

@@ -169,7 +169,7 @@ public final class Frame {
 
     /**
      * Addiert Licht auf ein Rechteck. Anders als {@link #add} ohne Frühausstieg: eine negative
-     * Intensität wird gerechnet.
+     * Intensität wird gerechnet. Leitet weiter an {@code FrameShapes.addRect}.
      *
      * @param x linke Kante in Pixeln
      * @param y obere Kante in Pixeln
@@ -179,13 +179,7 @@ public final class Frame {
      * @param intensity Faktor auf die Farbe, üblich 0 bis 1
      */
     public void addRect(int x, int y, int w, int h, int rgb, double intensity) {
-        int x0 = Math.max(clipX0, x), y0 = Math.max(clipY0, y);
-        int x1 = Math.min(clipX1, x + w), y1 = Math.min(clipY1, y + h);
-        for (int yy = y0; yy < y1; yy++)
-            for (int xx = x0; xx < x1; xx++) {
-                int i = yy * width + xx;
-                pixels[i] = Argb.addColor(pixels[i], rgb, intensity);
-            }
+        shapes.addRect(x, y, w, h, rgb, intensity);
     }
 
     /**
