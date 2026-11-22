@@ -8,8 +8,7 @@ import java.util.Random;
  * Wählt den Raumzustand eines Kampfraums und wendet seine Regeln auf den Entwurf an; Wahl und
  * Regeln ziehen aus demselben Strom des Raumzustands.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link EnemyPicker},
- * {@link RoomDraft}. Zustandslos.
+ * <p>Die Gegner der Alarmverstärkung wählt und setzt {@link EnemyPicker}. Zustandslos.
  */
 final class ConditionRules {
     /** Raumposition, ab der ein Raumzustand möglich ist. */

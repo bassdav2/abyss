@@ -5,8 +5,7 @@ import java.util.Random;
 /**
  * Zieht einen Eintrag aus einer festen Reihe von Einträgen mit ganzzahligen Gewichten.
  *
- * <p>Muster: Datentabelle (Zeilen aus Eintrag und Gewicht), Mitspieler {@link SectorProfile},
- * {@link FixturePlacer}. Zustandslos.
+ * <p>Benutzt von {@link SectorProfile} und {@link FixturePlacer}. Zustandslos.
  *
  * @param <T> Art der Einträge
  */

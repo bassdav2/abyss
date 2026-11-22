@@ -3,11 +3,10 @@ package ch.zhaw.abyss.domain;
 /**
  * Schwarmmischung einer Welle: welche Arten nachströmen und mit welchem Anteil an der Gesamtzahl.
  *
- * <p>Muster: Datentabelle (eine Zeile je Bedrohung mit eigener Mischung und eine für das Endgame),
- * Mitspieler {@link HordeGenerator}, {@link SectorProfile}.
- *
- * <p>Datentabelle: Arten und Anteile stehen in derselben Reihenfolge; die Arrays werden nie
- * beschrieben und nie herausgereicht.
+ * <p>Datentabelle: eine Zeile je Bedrohung mit eigener Mischung und eine für das Endgame; die
+ * Mischung je Sektion entsteht aus {@link SectorProfile}. Gelesen von {@link HordeGenerator}. Arten
+ * und Anteile stehen in derselben Reihenfolge; die Arrays werden nie beschrieben und nie
+ * herausgereicht.
  *
  * @param kinds Schwarmarten; die letzte bekommt beim Aufteilen den Rest
  * @param shares Anteil je Art (0 bis 1) in derselben Reihenfolge

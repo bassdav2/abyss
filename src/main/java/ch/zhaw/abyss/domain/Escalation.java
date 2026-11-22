@@ -4,8 +4,7 @@ package ch.zhaw.abyss.domain;
  * Rechnet die Formeln der Eskalationsstufe im Endgame: Stufe eines Raums, Schwarmvervielfacher und
  * Höchstzahl fest platzierter Gegner.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
- * Zustandslos.
+ * <p>Zustandslos.
  */
 final class Escalation {
     /**

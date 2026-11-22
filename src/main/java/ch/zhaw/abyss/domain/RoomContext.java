@@ -4,9 +4,6 @@ package ch.zhaw.abyss.domain;
  * Feste Eckdaten des Raums, den {@link RoomGenerator} gerade erzeugt; reist als Parameterobjekt
  * durch die Schritte der Raumerzeugung.
  *
- * <p>Muster: Erbauer (Parameterobjekt der Schritte), Mitspieler {@link RoomGenerator}, {@link
- * RoomDraft}.
- *
  * @param depth Raumposition ab 0
  * @param branch Abzweig 0 oder 1
  * @param sector Sektorindex aus der Raumposition

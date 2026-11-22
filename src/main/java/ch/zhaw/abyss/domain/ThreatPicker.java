@@ -5,8 +5,7 @@ import java.util.Random;
 /**
  * Wählt die Bedrohung eines Kampfraums aus dem eigenen Strom der Bedrohung.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomContext}.
- * Zustandslos.
+ * <p>Zustandslos.
  */
 final class ThreatPicker {
     /** Höchste Chance einer Bedrohung im Endgame in Prozent. */

@@ -10,8 +10,7 @@ import java.util.Random;
  *
  * <p>Nicht zuständig für die Lecks und Notkisten des Raumzustands ({@link ConditionRules}).
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomDraft}.
- * Zustandslos.
+ * <p>Zustandslos.
  */
 final class ObstaclePlacer {
     /** Raumbreite in Welteinheiten, ab der zwei Rohrgefahren entstehen. */

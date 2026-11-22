@@ -10,8 +10,7 @@ import java.util.Random;
  *
  * <p>Nicht zuständig für die Wellen fest platzierter Gegner ({@link WaveGenerator}).
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link HordeMix},
- * {@link SectorProfile}. Zustandslos.
+ * <p>Die Mischung der Arten liefert {@link HordeMix}. Zustandslos.
  */
 final class HordeGenerator {
     /** Obergrenze der Schwarmgegner pro Welle; ohne Nutzer ausserhalb dieser Klasse. */
@@ -160,9 +159,9 @@ final class HordeGenerator {
     }
 
     /**
-     * Ohne Aufrufer ausserhalb dieser Klasse; paketintern wie zuvor in {@link RoomGenerator}.
+     * Vervielfacher der Schwarmgrösse aus der Schwierigkeit; nur in dieser Klasse benutzt.
      *
-     * @return Vervielfacher der Schwarmgrösse aus der Schwierigkeit, ab 1
+     * @return Faktor ab 1
      */
     double hordeScale() {
         return 1 + HORDE_SCALE_PER_PRESSURE * pressure;

@@ -8,8 +8,8 @@ import java.util.Random;
  * Verteilt die Raumtechnik eines Raums: feste Anlagen in Thronsaal und Bossarenen, in Kampfräumen
  * kollisionsfrei gezogene Anlagen aus dem Strom der Technik.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link SectorProfile},
- * {@link WeightedTable}. Zustandslos.
+ * <p>Feste Anlagen und die gewichtete Ziehtabelle ({@link WeightedTable}) je Sektion liefert {@link
+ * SectorProfile}. Zustandslos.
  */
 final class FixturePlacer {
     /** Lage der linken Dampfdüse im Thronsaal als Anteil der Raumbreite. */

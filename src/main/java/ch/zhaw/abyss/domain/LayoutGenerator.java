@@ -7,8 +7,7 @@ import java.util.Random;
 /**
  * Baut die begehbare Geometrie eines Raums: Breite, Laufstege und Lage der Beute.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link
- * PlatformTemplate}. Zustandslos.
+ * <p>Die Stegvorlagen der Kampfräume liefert {@link PlatformTemplate}. Zustandslos.
  */
 final class LayoutGenerator {
     /** Höhe der unteren Stege in Welteinheiten; auch Höhe in {@link PlatformTemplate}. */

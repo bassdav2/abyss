@@ -10,8 +10,7 @@ import java.util.Random;
  *
  * <p>Nicht zuständig für den Inhalt der Räume ({@link RoomGenerator}).
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
- * Zustandslos.
+ * <p>Zustandslos.
  */
 final class RouteMap {
     /** Anzahl Sektionen des Bootes: {@value}. */

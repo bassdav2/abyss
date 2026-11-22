@@ -7,7 +7,8 @@ import java.util.Random;
  * Schwierigkeit, Raumposition und Abzweig ab; alle Ströme entstehen genau einmal je Aufruf von
  * {@link RoomGenerator#room(int, int)}.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
+ * <p>Muster: Pure Fabrication (trennt die Ableitung der Zufallsströme von den Schritten der
+ * Raumerzeugung), Mitspieler {@link RoomGenerator}.
  */
 final class RoomStreams {
     /** Obergrenze eines Prozentzugs aus einem Raumstrom. */

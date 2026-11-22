@@ -6,11 +6,9 @@ import java.util.List;
  * Stegvorlage eines Abschnitts in Kampfräumen: welche Stege der Abschnitt bekommt, als Anteile
  * seiner Breite.
  *
- * <p>Muster: Datentabelle (eine Zeile je Vorlage, der Index ist der Zug {@code nextInt(5)} des
- * Hauptstroms), Mitspieler {@link LayoutGenerator}.
- *
- * <p>Datentabelle: Spalten je Steg sind Lage als Anteil der Abschnittsbreite, Höhe in Welteinheiten
- * und Breite als Anteil der Abschnittsbreite.
+ * <p>Datentabelle: eine Zeile je Vorlage; der Index ist der Zug {@code nextInt(5)} des Hauptstroms
+ * in {@link LayoutGenerator}. Spalten je Steg sind Lage als Anteil der Abschnittsbreite, Höhe in
+ * Welteinheiten und Breite als Anteil der Abschnittsbreite.
  *
  * @param ledges Stege in der Reihenfolge, in der sie entstehen
  */

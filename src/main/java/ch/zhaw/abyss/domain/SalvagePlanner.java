@@ -10,8 +10,7 @@ import java.util.Random;
  *
  * <p>Nicht zuständig für die Schrottfaktoren der Raumzustände ({@link ConditionRules}).
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomDraft}.
- * Zustandslos.
+ * <p>Zustandslos.
  */
 final class SalvagePlanner {
     /** Schrott einer Patrouille in der Hecksektion. */
