@@ -14,18 +14,6 @@ import java.util.Map;
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class KillFeedback {
-    /**
-     * Farbe des Rauchs zerstörter Maschinen; derselbe Wert wie der Lüftungsrauch in {@link
-     * RoomFeedback}.
-     */
-    private static final int SMOKE_COLOR = 0xFF3A3434;
-
-    /** Explosionsradius beim Abschuss eines Elitegegners in Pixeln. */
-    private static final int ELITE_EXPLOSION_RADIUS_PX = 18;
-
-    /** Explosionsradius beim Abschuss eines gewöhnlichen Gegners in Pixeln. */
-    private static final int ENEMY_EXPLOSION_RADIUS_PX = 9;
-
     /** Trauma (0 bis 1) beim Abschuss eines Elitegegners vor dem Wackelfaktor der Einstellungen. */
     private static final double ELITE_DOWN_SHAKE_TRAUMA = .3;
 
@@ -106,6 +94,7 @@ final class KillFeedback {
     private final HudRenderer hud;
     private final ScreenFeel feel;
     private final EffectBudget budget;
+    private final EnemyRemains remains;
 
     /**
      * Legt die Gruppe mit den Mitspielern an, auf die ihre Reaktionen wirken.
@@ -122,6 +111,7 @@ final class KillFeedback {
         this.hud = hud;
         this.feel = feel;
         this.budget = budget;
+        this.remains = new EnemyRemains(fx);
     }
 
     /**
@@ -149,7 +139,7 @@ final class KillFeedback {
             return;
         }
         var kind = down;
-        scatterRemains(context, kind);
+        remains.scatterRemains(context, kind);
         camera.shake(
                 (e.type() == GameEvent.Type.ELITE_DOWN
                                 ? ELITE_DOWN_SHAKE_TRAUMA
@@ -158,44 +148,6 @@ final class KillFeedback {
         feel.hitStop = Math.max(feel.hitStop, ENEMY_DOWN_HIT_STOP_SECONDS);
         if (e.type() == GameEvent.Type.ELITE_DOWN)
             hud.toast("ELITE ZERSTÖRT · +1 KERN", Pal.TEAL_5);
-    }
-
-    /**
-     * Lässt einen Gegner ausserhalb des Schwarms zerfliessen (organische Arten) oder mit Trümmern,
-     * Rauch und Explosion zerbersten; ein Elitegegner explodiert grösser.
-     */
-    private void scatterRemains(EventContext context, EnemyKind kind) {
-        GameEvent e = context.event();
-        double x = context.x(), y = context.y();
-        boolean organic =
-                kind == EnemyKind.JELLY
-                        || kind == EnemyKind.EEL
-                        || kind == EnemyKind.BROOD
-                        || kind == EnemyKind.HIVE
-                        || kind == EnemyKind.EMPRESS;
-        if (organic) {
-            fx.burst(
-                    Effects.Kind.GOO,
-                    x,
-                    y,
-                    22,
-                    150,
-                    -Math.PI / 2,
-                    2.6,
-                    kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
-            fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
-        } else {
-            fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
-            fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
-            fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, SMOKE_COLOR);
-            fx.explosion(
-                    x,
-                    y,
-                    e.type() == GameEvent.Type.ELITE_DOWN
-                            ? ELITE_EXPLOSION_RADIUS_PX
-                            : ENEMY_EXPLOSION_RADIUS_PX,
-                    false);
-        }
     }
 
     /** Schwarmgegner und Eier zerplatzen klein; ab dem Budget je Bild gar nicht mehr. */
