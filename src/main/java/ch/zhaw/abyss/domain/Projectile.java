@@ -147,20 +147,12 @@ public final class Projectile extends Body {
         this.pierce = kind == Kind.ARC || kind == Kind.SHOCKWAVE ? Integer.MAX_VALUE : 0;
     }
 
-    /**
-     * Liefert die Art des Geschosses.
-     *
-     * @return Art
-     */
+    /** Art des Geschosses. */
     public Kind kind() {
         return kind;
     }
 
-    /**
-     * Fragt, ob das Geschoss der Figur gehört.
-     *
-     * @return {@code true} für Geschosse der spielenden Figur
-     */
+    /** Sagt, ob das Geschoss der spielenden Figur gehört. */
     public boolean friendly() {
         return friendly;
     }

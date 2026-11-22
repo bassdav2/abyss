@@ -61,11 +61,7 @@ public abstract class Body {
         y += vy * dt;
     }
 
-    /**
-     * Liefert die Kennung.
-     *
-     * @return Kennung innerhalb des Raums
-     */
+    /** Kennung innerhalb des Raums. */
     public long id() {
         return id;
     }

@@ -146,20 +146,12 @@ public abstract class Actor extends Body {
         }
     }
 
-    /**
-     * Liefert das aktuelle Leben.
-     *
-     * @return aktuelles Leben
-     */
+    /** Aktuelles Leben. */
     public double health() {
         return health;
     }
 
-    /**
-     * Liefert das maximale Leben.
-     *
-     * @return maximales Leben
-     */
+    /** Maximales Leben. */
     public double maxHealth() {
         return maxHealth;
     }
@@ -209,20 +201,12 @@ public abstract class Actor extends Body {
         return animationTime;
     }
 
-    /**
-     * Sagt, ob die Figur auf Boden oder Steg steht.
-     *
-     * @return {@code true} am Boden oder auf einem Steg
-     */
+    /** Sagt, ob die Figur auf Boden oder Steg steht. */
     public boolean grounded() {
         return grounded;
     }
 
-    /**
-     * Liefert die aktiven Zustände.
-     *
-     * @return Zustände der Figur, veränderlich
-     */
+    /** Aktive Zustände der Figur, veränderlich. */
     public StatusSet statuses() {
         return statuses;
     }
