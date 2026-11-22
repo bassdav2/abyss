@@ -16,6 +16,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
+import ch.zhaw.abyss.ui.render.SubmarineScene;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 import java.util.EnumMap;
@@ -27,29 +28,6 @@ import java.util.Map;
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class MapScreen implements Screen {
-    /**
-     * Linke Kante des Rumpfs auf der Pixelwelt-Karte in Pixeln, wie in {@code SubmarineScene}:
-     * {@value}.
-     */
-    private static final int HULL_LEFT_PX = 20;
-
-    /**
-     * Länge des Rumpfs auf der Pixelwelt-Karte in Pixeln, wie in {@code SubmarineScene}: {@value}.
-     */
-    private static final int HULL_LENGTH_PX = 440;
-
-    /**
-     * Teil der Rumpflänge ohne Raumfenster in Pixeln, wie in {@code SubmarineRoomWindows}:
-     * {@value}.
-     */
-    private static final int HULL_WITHOUT_ROOMS_PX = 110;
-
-    /**
-     * Abstand des ersten Raumfensters vom Rumpfanfang in Pixeln, wie in {@code
-     * SubmarineRoomWindows}: {@value}.
-     */
-    private static final int FIRST_ROOM_OFFSET_PX = 40;
-
     /** Raumfenster vom Anfang einer Sektion bis zu ihrer Mitte: {@value}. */
     private static final int SECTOR_CENTER_ROOMS = 3;
 
@@ -173,12 +151,14 @@ final class MapScreen implements Screen {
      */
     private static void drawSectors(Gui g, Frame f, GameRun run) {
         String[] sectors = {"HECK", "MASCHINEN", "FORSCHUNG", "KOMMANDO"};
-        int roomW = (HULL_LENGTH_PX - HULL_WITHOUT_ROOMS_PX) / RoomGenerator.ROOM_COUNT;
+        int roomW =
+                (SubmarineScene.MAP_HULL_LENGTH_PX - SubmarineScene.ROOMLESS_HULL_LENGTH_PX)
+                        / RoomGenerator.ROOM_COUNT;
         for (int i = 0; i < RoomGenerator.SECTORS; i++) {
             // Positionen der Pixelwelt-Karte, auf die feine Ebene übertragen
             int cx =
-                    (HULL_LEFT_PX
-                                    + FIRST_ROOM_OFFSET_PX
+                    (SubmarineScene.MAP_HULL_X_PX
+                                    + SubmarineScene.FIRST_ROOM_OFFSET_PX
                                     + i * RoomGenerator.SECTOR_ROOMS * roomW
                                     + SECTOR_CENTER_ROOMS * roomW)
                             * WorldRenderer.UI;

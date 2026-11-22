@@ -28,13 +28,19 @@ public final class SubmarineScene {
     private static final double MAP_AMBIENT_INTENSITY = .9;
 
     /** Linke Kante des Rumpfs auf der Bootskarte in Pixeln. */
-    private static final int MAP_HULL_X_PX = 20;
+    public static final int MAP_HULL_X_PX = 20;
 
     /** Vertikale Mitte des Rumpfs auf der Bootskarte in Pixeln. */
     private static final int MAP_HULL_CENTER_Y_PX = 138;
 
     /** Länge des Rumpfs auf der Bootskarte in Pixeln. */
-    private static final int MAP_HULL_LENGTH_PX = 440;
+    public static final int MAP_HULL_LENGTH_PX = 440;
+
+    /** Teil der Rumpflänge ohne Raumfenster in Pixeln: {@value}. */
+    public static final int ROOMLESS_HULL_LENGTH_PX = 110;
+
+    /** Abstand des ersten Raumfensters von der linken Rumpfkante in Pixeln: {@value}. */
+    public static final int FIRST_ROOM_OFFSET_PX = 40;
 
     /** Höhe des Rumpfs auf der Bootskarte in Pixeln. */
     private static final int MAP_HULL_HEIGHT_PX = 76;

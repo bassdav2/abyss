@@ -118,9 +118,9 @@ final class SubmarineRoomWindows {
         int x = placement.x(), cy = placement.cy(), w = placement.w();
         // Räume als Fensterreihe
         int rooms = RoomGenerator.ROOM_COUNT;
-        int roomW = (w - 110) / rooms;
+        int roomW = (w - SubmarineScene.ROOMLESS_HULL_LENGTH_PX) / rooms;
         for (int i = 0; i < rooms; i++) {
-            int rx = x + 40 + i * roomW, ry = cy - 10;
+            int rx = x + SubmarineScene.FIRST_ROOM_OFFSET_PX + i * roomW, ry = cy - 10;
             int sector = i / RoomGenerator.SECTOR_ROOMS;
             int light = SECTOR_LIGHT[sector];
             boolean boss = RoomGenerator.bossDepth(i);
