@@ -91,7 +91,7 @@ public final class Effects {
     private final ParticleSystem particles = new ParticleSystem(random, this);
 
     /**
-     * Leitet weiter an das Partikelsystem.
+     * Setzt das Partikelbudget für alle folgenden Stösse. Siehe {@link ParticleSystem#budget}.
      *
      * @param factor Partikelbudget 0 bis 1, reduziert bei ruhiger Darstellung
      */
@@ -116,8 +116,8 @@ public final class Effects {
     }
 
     /**
-     * Streut Partikel. Leitet weiter an das Partikelsystem; zieht je erzeugtem Partikel aus dem
-     * Zufallsstrom, nichts, wenn die Höchstzahl erreicht ist.
+     * Streut Partikel über das Partikelsystem; zieht je erzeugtem Partikel aus dem Zufallsstrom,
+     * nichts, wenn die Höchstzahl erreicht ist.
      *
      * @param kind Art
      * @param x Ursprung in Pixeln der Pixelwelt

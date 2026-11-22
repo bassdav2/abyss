@@ -32,26 +32,21 @@ import ch.zhaw.abyss.ui.pixel.Viewport;
  * <p>Muster: Fassade, Mitspieler {@link WorldCanvas}, {@link FrameView}, {@link EventEffects}.
  */
 public final class WorldRenderer {
-    /** Bildbreite in Pixeln. Leitet weiter an {@link Viewport#WIDTH_PX}. */
+    /** Bildbreite in Pixeln. Siehe {@link Viewport#WIDTH_PX}. */
     public static final int W = Viewport.WIDTH_PX;
 
-    /** Bildhöhe in Pixeln. Leitet weiter an {@link Viewport#HEIGHT_PX}. */
+    /** Bildhöhe in Pixeln. Siehe {@link Viewport#HEIGHT_PX}. */
     public static final int H = Viewport.HEIGHT_PX;
 
     /**
-     * Vergrösserung der Oberflächenebene gegenüber der Pixelwelt. Leitet weiter an {@link
-     * Viewport#UI_SCALE}.
+     * Vergrösserung der Oberflächenebene gegenüber der Pixelwelt. Siehe {@link Viewport#UI_SCALE}.
      */
     public static final int UI = Viewport.UI_SCALE;
 
-    /**
-     * Breite der Oberflächenebene für HUD und Menüs. Leitet weiter an {@link Viewport#WIDTH_UI_PX}.
-     */
+    /** Breite der Oberflächenebene für HUD und Menüs. Siehe {@link Viewport#WIDTH_UI_PX}. */
     public static final int UW = Viewport.WIDTH_UI_PX;
 
-    /**
-     * Höhe der Oberflächenebene für HUD und Menüs. Leitet weiter an {@link Viewport#HEIGHT_UI_PX}.
-     */
+    /** Höhe der Oberflächenebene für HUD und Menüs. Siehe {@link Viewport#HEIGHT_UI_PX}. */
     public static final int UH = Viewport.HEIGHT_UI_PX;
 
     /**
