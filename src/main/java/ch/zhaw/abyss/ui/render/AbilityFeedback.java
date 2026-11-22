@@ -26,6 +26,96 @@ final class AbilityFeedback {
     /** Mindeststärke des Bildblitzes einer Druckwelle (0 bis 1). */
     private static final double NOVA_FLASH_SHARE = .12;
 
+    /** Startradius des äusseren Pulsrings in Pixeln. */
+    private static final int PULSE_OUTER_RING_START_PX = 4;
+
+    /** Dauer des äusseren Pulsrings in Sekunden. */
+    private static final double PULSE_OUTER_RING_SECONDS = .45;
+
+    /** Startradius des inneren, weissen Pulsrings in Pixeln. */
+    private static final int PULSE_INNER_RING_START_PX = 2;
+
+    /** Endradius des inneren Pulsrings als Faktor des Pulsradius. */
+    private static final double PULSE_INNER_RING_END_FACTOR = .7;
+
+    /** Dauer des inneren Pulsrings in Sekunden. */
+    private static final double PULSE_INNER_RING_SECONDS = .35;
+
+    /** Radius des Pulslichts als Faktor des Pulsradius. */
+    private static final double PULSE_FLASH_RADIUS_FACTOR = 1.4;
+
+    /** Dauer des Pulslichts in Sekunden. */
+    private static final double PULSE_FLASH_SECONDS = .3;
+
+    /** Startradius des Schildrings in Pixeln. */
+    private static final int SHIELD_RING_START_PX = 6;
+
+    /** Endradius des Schildrings in Pixeln. */
+    private static final int SHIELD_RING_END_PX = 22;
+
+    /** Dauer des Schildrings in Sekunden. */
+    private static final double SHIELD_RING_SECONDS = .4;
+
+    /** Startradius des äusseren Sonarrings in Pixeln. */
+    private static final int SONAR_OUTER_RING_START_PX = 4;
+
+    /** Endradius des äusseren Sonarrings in Pixeln. */
+    private static final int SONAR_OUTER_RING_END_PX = 320;
+
+    /** Dauer des äusseren Sonarrings in Sekunden. */
+    private static final double SONAR_OUTER_RING_SECONDS = 1.2;
+
+    /** Startradius des inneren Sonarrings in Pixeln. */
+    private static final int SONAR_INNER_RING_START_PX = 2;
+
+    /** Endradius des inneren Sonarrings in Pixeln. */
+    private static final int SONAR_INNER_RING_END_PX = 220;
+
+    /** Dauer des inneren Sonarrings in Sekunden. */
+    private static final double SONAR_INNER_RING_SECONDS = .9;
+
+    /** Funken beim Zünden der Überlastung. */
+    private static final int OVERDRIVE_SPARK_COUNT = 20;
+
+    /** Grundtempo der Überlastungsfunken in Pixeln je Sekunde. */
+    private static final int OVERDRIVE_SPARK_SPEED_PX_PER_SECOND = 150;
+
+    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
+    private static final double FULL_SPREAD_RADIANS = 6.3;
+
+    /** Radius des Überlastungslichts in Pixeln. */
+    private static final int OVERDRIVE_FLASH_RADIUS_PX = 60;
+
+    /** Dauer des Überlastungslichts in Sekunden. */
+    private static final double OVERDRIVE_FLASH_SECONDS = .3;
+
+    /** Sterne beim Aussetzen einer Drohne. */
+    private static final int DRONE_STAR_COUNT = 8;
+
+    /** Grundtempo der Drohnensterne in Pixeln je Sekunde. */
+    private static final int DRONE_STAR_SPEED_PX_PER_SECOND = 40;
+
+    /** Startradius des äusseren Rings einer Druckwelle in Pixeln. */
+    private static final int NOVA_OUTER_RING_START_PX = 8;
+
+    /** Dauer des äusseren Rings einer Druckwelle in Sekunden. */
+    private static final double NOVA_OUTER_RING_SECONDS = .5;
+
+    /** Startradius des inneren, weissen Rings einer Druckwelle in Pixeln. */
+    private static final int NOVA_INNER_RING_START_PX = 4;
+
+    /** Endradius des inneren Rings als Faktor des Radius der Druckwelle. */
+    private static final double NOVA_INNER_RING_END_FACTOR = .7;
+
+    /** Dauer des inneren Rings einer Druckwelle in Sekunden. */
+    private static final double NOVA_INNER_RING_SECONDS = .4;
+
+    /** Helligkeit des Lichts einer Druckwelle zu Beginn. */
+    private static final double NOVA_FLASH_INTENSITY = .9;
+
+    /** Dauer des Lichts einer Druckwelle in Sekunden. */
+    private static final double NOVA_FLASH_SECONDS = .2;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -73,43 +163,83 @@ final class AbilityFeedback {
         double radius = Math.abs(e.amount()) * PX;
         boolean hostile = e.amount() < 0;
         int color = hostile ? Pal.GREEN_4 : Pal.TEAL_5;
-        fx.ring(x, y, 4, radius, .45, color);
-        fx.ring(x, y, 2, radius * .7, .35, Pal.WHITE);
-        fx.flash(x, y, radius * 1.4, color, 1, .3);
+        fx.ring(x, y, PULSE_OUTER_RING_START_PX, radius, PULSE_OUTER_RING_SECONDS, color);
+        fx.ring(
+                x,
+                y,
+                PULSE_INNER_RING_START_PX,
+                radius * PULSE_INNER_RING_END_FACTOR,
+                PULSE_INNER_RING_SECONDS,
+                Pal.WHITE);
+        fx.flash(x, y, radius * PULSE_FLASH_RADIUS_FACTOR, color, 1, PULSE_FLASH_SECONDS);
         camera.shake(PULSE_SHAKE_TRAUMA * context.shake());
     }
 
     private void shield(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.ring(x, y, 6, 22, .4, Pal.TEAL_5);
+        fx.ring(x, y, SHIELD_RING_START_PX, SHIELD_RING_END_PX, SHIELD_RING_SECONDS, Pal.TEAL_5);
     }
 
     private void sonar(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.ring(x, y, 4, 320, 1.2, Pal.TEAL_5);
-        fx.ring(x, y, 2, 220, .9, Pal.TEAL_6);
+        fx.ring(
+                x,
+                y,
+                SONAR_OUTER_RING_START_PX,
+                SONAR_OUTER_RING_END_PX,
+                SONAR_OUTER_RING_SECONDS,
+                Pal.TEAL_5);
+        fx.ring(
+                x,
+                y,
+                SONAR_INNER_RING_START_PX,
+                SONAR_INNER_RING_END_PX,
+                SONAR_INNER_RING_SECONDS,
+                Pal.TEAL_6);
         hud.toast("SONAR · ALLE ZIELE MARKIERT", Pal.TEAL_5);
     }
 
     private void overdrive(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.SPARK, x, y, 20, 150, 0, 6.3, Pal.RUST_6);
-        fx.flash(x, y, 60, Pal.RUST_6, 1, .3);
+        fx.burst(
+                Effects.Kind.SPARK,
+                x,
+                y,
+                OVERDRIVE_SPARK_COUNT,
+                OVERDRIVE_SPARK_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.RUST_6);
+        fx.flash(x, y, OVERDRIVE_FLASH_RADIUS_PX, Pal.RUST_6, 1, OVERDRIVE_FLASH_SECONDS);
         hud.toast("ÜBERLASTUNG", Pal.RUST_6);
     }
 
     private void drone(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.STAR, x, y, 8, 40, 0, 6.3, Pal.TEAL_5);
+        fx.burst(
+                Effects.Kind.STAR,
+                x,
+                y,
+                DRONE_STAR_COUNT,
+                DRONE_STAR_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.TEAL_5);
     }
 
     private void nova(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
         double radius = e.amount() * PX;
-        fx.ring(x, y, 8, radius, .5, Pal.RUST_6);
-        fx.ring(x, y, 4, radius * .7, .4, Pal.WHITE);
-        fx.flash(x, y, radius, Pal.RUST_6, .9, .2);
+        fx.ring(x, y, NOVA_OUTER_RING_START_PX, radius, NOVA_OUTER_RING_SECONDS, Pal.RUST_6);
+        fx.ring(
+                x,
+                y,
+                NOVA_INNER_RING_START_PX,
+                radius * NOVA_INNER_RING_END_FACTOR,
+                NOVA_INNER_RING_SECONDS,
+                Pal.WHITE);
+        fx.flash(x, y, radius, Pal.RUST_6, NOVA_FLASH_INTENSITY, NOVA_FLASH_SECONDS);
         camera.shake(NOVA_SHAKE_TRAUMA * context.shake());
         feel.flash = Math.max(feel.flash, NOVA_FLASH_SHARE);
         feel.flashColor = Pal.RUST_6;
