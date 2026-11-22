@@ -7,12 +7,16 @@ import java.util.Set;
 
 /**
  * Die gesteuerte Figur mit Build, Ressourcen und Kampfzeitgebern. Abgeleitete Werte liegen in
- * {@link StatSheet} und werden bei jeder Änderung des Builds neu berechnet.
+ * {@link StatSheet} und werden bei jeder Änderung des Builds neu berechnet. Beim Raumeintritt setzt
+ * die Figur ihre Raumwerte selbst zurück, beim Wiederherstellen übernimmt sie Build und Ressourcen
+ * aus dem Spielstand.
  *
  * <p>Nicht zuständig für Bewegung ({@link PlayerMotor}), Angriff ({@link Arsenal}) und Schaden
  * ({@link Combat}); diese Mitarbeiter lesen und schreiben die paketsichtbaren Felder direkt. Die
- * Felder bleiben deshalb hier; frei verschiebbar war nur das Sprung- und Ausweichgedächtnis ({@link
- * MoveState}).
+ * Felder bleiben deshalb hier. Zu ihrem einzigen Nutzer gezogen sind das Sprung- und
+ * Ausweichgedächtnis ({@link MoveState}) und die Takte und Zähler einzelner Werkzeuge ({@link
+ * MissileSwarm}, {@link AbsoluteZero}, {@link TeslaField}, {@link OrbitalBlades}, {@link
+ * KillUpgrades}).
  *
  * <p>Muster: Information Expert, Mitspieler {@link MoveState}, {@link StatSheet}.
  */
@@ -24,8 +28,8 @@ public final class Player extends Actor {
     private static final int PLAYER_ID = 1;
 
     /**
-     * Horizontale Startposition beim Erzeugen in Welteinheiten; wertgleich mit dem Raumeintritt in
-     * {@link GameRun}.
+     * Horizontale Startposition beim Erzeugen in Welteinheiten; wertgleich mit {@link #ENTRANCE_X},
+     * das sie beim ersten Raumeintritt überschreibt.
      */
     private static final int START_X = 170;
 
