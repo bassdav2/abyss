@@ -12,11 +12,7 @@ package ch.zhaw.abyss.ui.render;
  * @param calm ruhige Darstellung ({@code Settings.reducedMotion()})
  */
 record FrameView(int camX, int camY, double time, boolean calm) {
-    /**
-     * Uhr für Bewegungen, die bei ruhiger Darstellung stillstehen.
-     *
-     * @return 0 bei ruhiger Darstellung, sonst {@link #time()} in Sekunden
-     */
+    /** Uhr in Sekunden für Bewegungen, die bei ruhiger Darstellung auf 0 stillstehen. */
     double motionTime() {
         return calm ? 0 : time;
     }

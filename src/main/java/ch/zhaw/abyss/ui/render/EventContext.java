@@ -29,20 +29,12 @@ record EventContext(
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
     private static final double PX = WorldUnits.PIXELS_PER_UNIT;
 
-    /**
-     * Liefert die horizontale Lage der Figur, gelesen beim Aufruf.
-     *
-     * @return Mitte der Figur in Pixeln der Pixelwelt
-     */
+    /** Waagrechte Mitte der Figur in Pixeln der Pixelwelt, gelesen beim Aufruf. */
     double playerX() {
         return run.view().player().x() * PX;
     }
 
-    /**
-     * Liefert die vertikale Lage der Figurmitte, gelesen beim Aufruf.
-     *
-     * @return Mitte der Figur in Pixeln der Pixelwelt
-     */
+    /** Senkrechte Mitte der Figur in Pixeln der Pixelwelt, gelesen beim Aufruf. */
     double playerY() {
         return run.view().player().centerY() * PX;
     }

@@ -61,9 +61,7 @@ final class EffectList<T extends TimedEffect> implements Iterable<T> {
         items.removeIf(TimedEffect::expired);
     }
 
-    /**
-     * @return Durchlauf in Anlegereihenfolge, der älteste zuerst
-     */
+    /** Durchlauf in Anlegereihenfolge, der älteste zuerst. */
     @Override
     public Iterator<T> iterator() {
         return items.iterator();

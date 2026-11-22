@@ -104,30 +104,21 @@ public final class Camera {
         trauma = Math.min(1, trauma + amount);
     }
 
-    /**
-     * Linke Kante des Bildausschnitts für das Zeichnen.
-     *
-     * @return linke Kante inklusive Wackeln in Pixeln, gerundet
-     */
+    /** Linke Kante des Bildausschnitts für das Zeichnen, samt Wackeln in Pixeln, gerundet. */
     public int left() {
         return (int) Math.round(x + shakeX);
     }
 
-    /**
-     * Senkrechter Versatz des Bildes durch das Wackeln.
-     *
-     * @return vertikaler Wackelversatz in Pixeln, gerundet
-     */
+    /** Senkrechter Versatz des Bildes durch das Wackeln in Pixeln, gerundet. */
     public int offsetY() {
         return (int) Math.round(shakeY);
     }
 
     /**
-     * Linke Kante des Bildausschnitts ohne Wackeln.
+     * Linke Kante des Bildausschnitts ohne Wackeln in Pixeln, ungerundet.
      *
-     * <p>Ohne Aufrufer; bleibt wegen der öffentlichen Signatur.
-     *
-     * @return ungerundete linke Kante ohne Wackeln in Pixeln
+     * <p>Ohne Aufrufer in der Anwendung; Einstieg für die Tests ({@code WorldFrameCamera}, {@code
+     * RenderPartsGolden}).
      */
     public double exact() {
         return x;

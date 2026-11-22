@@ -21,16 +21,12 @@ final class WorldCanvas {
         this.emissive = emissive;
     }
 
-    /**
-     * @return Farbebene der Pixelwelt
-     */
+    /** Farbebene der Pixelwelt. */
     Frame frame() {
         return frame;
     }
 
-    /**
-     * @return Leuchtebene der Pixelwelt, aus der Bloom und Licht lesen
-     */
+    /** Leuchtebene der Pixelwelt, aus der Bloom und Licht lesen. */
     Frame emissive() {
         return emissive;
     }

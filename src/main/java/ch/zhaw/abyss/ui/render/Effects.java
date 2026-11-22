@@ -106,10 +106,8 @@ public final class Effects {
     }
 
     /**
-     * Gibt den gemeinsamen Zufallsstrom heraus; Zeichner der Welt und die Ereigniseffekte ziehen
-     * daraus.
-     *
-     * @return Zufallsquelle für Effektvariation, immer dieselbe Instanz
+     * Gemeinsamer Zufallsstrom der Darstellung, immer dasselbe Exemplar; Zeichner der Welt und die
+     * Ereigniseffekte ziehen daraus.
      */
     public Random random() {
         return random;

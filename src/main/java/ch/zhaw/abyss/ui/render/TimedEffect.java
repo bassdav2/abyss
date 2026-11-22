@@ -42,11 +42,7 @@ abstract class TimedEffect {
         return age >= duration;
     }
 
-    /**
-     * Fortschritt über die Lebensdauer.
-     *
-     * @return verstrichene Zeit geteilt durch die Lebensdauer, 0 bis etwa 1
-     */
+    /** Fortschritt als verstrichene Zeit geteilt durch die Lebensdauer, 0 bis etwa 1. */
     double progress() {
         return age / duration;
     }

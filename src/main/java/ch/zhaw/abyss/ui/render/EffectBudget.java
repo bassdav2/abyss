@@ -41,11 +41,7 @@ final class EffectBudget {
         return ++hits;
     }
 
-    /**
-     * Liefert die Treffer seit Bildbeginn.
-     *
-     * @return Anzahl Treffer und kritische Treffer
-     */
+    /** Treffer und kritische Treffer seit Bildbeginn. */
     int hits() {
         return hits;
     }
@@ -59,11 +55,7 @@ final class EffectBudget {
         return ++downs;
     }
 
-    /**
-     * Liefert die Schwarmabschüsse seit Bildbeginn.
-     *
-     * @return Anzahl Abschüsse von Schwarmgegnern und Eiern
-     */
+    /** Abschüsse von Schwarmgegnern und Eiern seit Bildbeginn. */
     int swarmDowns() {
         return downs;
     }
@@ -77,19 +69,14 @@ final class EffectBudget {
         return ++blocks;
     }
 
-    /**
-     * Liefert die Schild- und Blocktreffer seit Bildbeginn.
-     *
-     * @return Anzahl Schild- und Blocktreffer
-     */
+    /** Schild- und Blocktreffer seit Bildbeginn. */
     int blocks() {
         return blocks;
     }
 
     /**
-     * Liefert den Zeitpunkt der letzten Blockmeldung.
-     *
-     * @return Uhr von {@link ScreenFeel} in Sekunden; 0, solange keine erschien
+     * Zeitpunkt der letzten Blockmeldung auf der Uhr von {@link ScreenFeel} in Sekunden; 0, solange
+     * keine erschien.
      */
     double lastBlockLabelSeconds() {
         return lastBlock;

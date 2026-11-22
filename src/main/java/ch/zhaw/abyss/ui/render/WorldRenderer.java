@@ -185,20 +185,12 @@ public final class WorldRenderer {
         post.flash(ui, Pal.INK, amount);
     }
 
-    /**
-     * Liefert die Farbebene der Pixelwelt.
-     *
-     * @return Pixelwelt in 480 × 270 ohne HUD, etwa für Tests und Bildproben der Welt
-     */
+    /** Farbebene der Pixelwelt in 480 × 270 ohne HUD, etwa für Tests und Bildproben der Welt. */
     public Frame frame() {
         return frame;
     }
 
-    /**
-     * Liefert das fertige Bild für das Fenster.
-     *
-     * @return fertiges Bild der Oberflächenebene in 960 × 540: Welt, HUD und Menüs
-     */
+    /** Fertiges Bild der Oberflächenebene für das Fenster in 960 × 540: Welt, HUD und Menüs. */
     public Frame ui() {
         return ui;
     }
@@ -218,11 +210,7 @@ public final class WorldRenderer {
         return worldX * PIXELS_PER_UNIT - camera.left();
     }
 
-    /**
-     * Liefert die Anzeige des Renderers.
-     *
-     * @return Anzeige für Meldungen und Banner
-     */
+    /** Anzeige des Renderers für Meldungen und Banner. */
     public HudRenderer hud() {
         return hud;
     }
@@ -248,11 +236,7 @@ public final class WorldRenderer {
         return hitStops.take(value, time);
     }
 
-    /**
-     * Liefert den Zeitfaktor der Simulation.
-     *
-     * @return Zeitfaktor für Zeitlupe, 1 bedeutet normal
-     */
+    /** Zeitfaktor der Simulation für die Zeitlupe; 1 bedeutet normal. */
     public double timeScale() {
         return feel.slowMotion > 0 ? SLOW_MOTION_TIME_FACTOR : NORMAL_TIME_FACTOR;
     }
