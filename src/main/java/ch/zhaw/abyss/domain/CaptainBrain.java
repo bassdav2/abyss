@@ -180,7 +180,7 @@ final class CaptainBrain extends BossBrain {
         enemy.state = State.HIDDEN;
         enemy.stateTime = HIDDEN_SECONDS;
         enemy.telegraph = null;
-        anchors(enemy, run, true);
+        CaptainAnchors.drop(enemy, run, true);
         if (enemy.phase == FINAL_PHASE)
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "ORDER"));
     }
@@ -282,7 +282,7 @@ final class CaptainBrain extends BossBrain {
 
     /**
      * Setzt die Lanzen der Ankerkette. Leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun,
-     * boolean)}; bleibt hier, weil der Phasenwechsel und Tests diese Methode rufen.
+     * boolean)}; bleibt hier, weil Tests diese Methode rufen.
      *
      * @param enemy Lotse; seine Lage bestimmt die Startwand, seine Phase die zweite Welle
      * @param run laufender Tauchgang
