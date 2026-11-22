@@ -175,7 +175,7 @@ public final class RoomGenerator {
         if (depth < 0 || depth >= ROOM_COUNT)
             throw new IllegalArgumentException("Ungültige Raumtiefe");
         var rooms = new ArrayList<RoomPlan>();
-        for (int branch = 0; branch < (fixed(depth) ? 1 : MAX_CHOICES); branch++)
+        for (int branch = 0; branch < (RouteMap.fixed(depth) ? 1 : MAX_CHOICES); branch++)
             rooms.add(room(depth, branch));
         return List.copyOf(rooms);
     }
@@ -196,7 +196,7 @@ public final class RoomGenerator {
                 || depth >= ROOM_COUNT
                 || branch < MAIN_BRANCH
                 || branch > SIDE_BRANCH
-                || branch == SIDE_BRANCH && fixed(depth))
+                || branch == SIDE_BRANCH && RouteMap.fixed(depth))
             throw new IllegalArgumentException("Ungültiger Raum");
         var streams = new RoomStreams(seed, cycle, pressure, depth, branch);
         var random = streams.main();
