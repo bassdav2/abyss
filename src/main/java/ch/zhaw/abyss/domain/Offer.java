@@ -153,6 +153,16 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
+     * Sagt, ob der Schrott der Figur für den Preis reicht.
+     *
+     * @param player Figur, die das Angebot nehmen will
+     * @return ob die Figur das Angebot bezahlen kann
+     */
+    public boolean affordableFor(Player player) {
+        return player.supplies().salvage() >= price;
+    }
+
+    /**
      * Bildet die Art auf ihre Belohnung ab; einziger Verteiler über die Angebotsart in der Wirkung.
      *
      * @return neue Belohnung des Angebots

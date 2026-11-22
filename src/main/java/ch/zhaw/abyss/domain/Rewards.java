@@ -140,8 +140,7 @@ final class Rewards {
                 || !available && !shop()
                 || !offers.contains(offer)) return false;
         var player = run.player;
-        if (player.supplies.salvage < offer.price() || !offer.reward().grant(run, player))
-            return false;
+        if (!offer.affordableFor(player) || !offer.reward().grant(run, player)) return false;
         player.supplies.salvage -= offer.price();
         if (offer.price() > 0)
             run.emit(
