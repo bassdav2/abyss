@@ -25,9 +25,7 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  * <p>Nicht zustandslos: hält die nachlaufende Lebensanzeige, die sich beim Zeichnen fortschreibt.
  */
 final class VitalsPanel implements HudElement {
-    /**
-     * Anteil des Abstands, den die nachlaufende Lebensanzeige je Zeichenaufruf aufholt: {@value}.
-     */
+    /** Anteil des Abstands, den die nachlaufende Lebensanzeige je Aufruf aufholt: {@value}. */
     private static final double HEALTH_TRAIL_CATCH_UP_SHARE = .08;
 
     /** Breite der Platte in Oberflächenpixeln: {@value}. */
