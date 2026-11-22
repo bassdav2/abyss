@@ -28,6 +28,54 @@ final class PlayerHitFeedback {
     /** Mindestabstand zweier Meldungen «GEBLOCKT» in Sekunden der Uhr von {@link ScreenFeel}. */
     private static final double BLOCK_LABEL_GAP_SECONDS = .35;
 
+    /** Funken eines Treffers an der Figur. */
+    private static final int PLAYER_HIT_SPARK_COUNT = 10;
+
+    /** Grundtempo der Funken eines Treffers an der Figur in Pixeln je Sekunde. */
+    private static final int PLAYER_HIT_SPARK_SPEED_PX_PER_SECOND = 120;
+
+    /** Streuung der Funken eines Treffers an der Figur in Bogenmass. */
+    private static final int PLAYER_HIT_SPARK_SPREAD_RADIANS = 3;
+
+    /** Trümmer eines Treffers an der Figur. */
+    private static final int PLAYER_HIT_DEBRIS_COUNT = 4;
+
+    /** Grundtempo der Trümmer eines Treffers an der Figur in Pixeln je Sekunde. */
+    private static final int PLAYER_HIT_DEBRIS_SPEED_PX_PER_SECOND = 90;
+
+    /** Streuung der Trümmer eines Treffers an der Figur in Bogenmass. */
+    private static final int PLAYER_HIT_DEBRIS_SPREAD_RADIANS = 2;
+
+    /** Höhe der Schadenszahl an der Figur über dem Treffer in Pixeln. */
+    private static final int PLAYER_HIT_NUMBER_HEIGHT_PX = 10;
+
+    /** Anzeigedauer der Schadenszahl an der Figur in Sekunden. */
+    private static final double PLAYER_HIT_NUMBER_SECONDS = .8;
+
+    /** Funken eines Schild- oder Blocktreffers. */
+    private static final int BLOCK_SPARK_COUNT = 8;
+
+    /** Grundtempo der Blockfunken in Pixeln je Sekunde. */
+    private static final int BLOCK_SPARK_SPEED_PX_PER_SECOND = 100;
+
+    /** Streuung der Blockfunken in Bogenmass. */
+    private static final int BLOCK_SPARK_SPREAD_RADIANS = 3;
+
+    /** Startradius des Blockrings in Pixeln. */
+    private static final int BLOCK_RING_START_PX = 4;
+
+    /** Endradius des Blockrings in Pixeln. */
+    private static final int BLOCK_RING_END_PX = 16;
+
+    /** Dauer des Blockrings in Sekunden. */
+    private static final double BLOCK_RING_SECONDS = .25;
+
+    /** Höhe der Meldung «GEBLOCKT» über dem Treffer in Pixeln. */
+    private static final int BLOCK_LABEL_HEIGHT_PX = 12;
+
+    /** Anzeigedauer der Meldung «GEBLOCKT» in Sekunden. */
+    private static final double BLOCK_LABEL_SECONDS = .6;
+
     private final Effects fx;
     private final Camera camera;
     private final ScreenFeel feel;
@@ -62,28 +110,58 @@ final class PlayerHitFeedback {
     private void playerHit(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, -Math.PI / 2, 3, Pal.RED_4);
-        fx.burst(Effects.Kind.DEBRIS, x, y, 4, 90, -Math.PI / 2, 2, Pal.STEEL_4);
+        fx.burst(
+                Effects.Kind.SPARK,
+                x,
+                y,
+                PLAYER_HIT_SPARK_COUNT,
+                PLAYER_HIT_SPARK_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                PLAYER_HIT_SPARK_SPREAD_RADIANS,
+                Pal.RED_4);
+        fx.burst(
+                Effects.Kind.DEBRIS,
+                x,
+                y,
+                PLAYER_HIT_DEBRIS_COUNT,
+                PLAYER_HIT_DEBRIS_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                PLAYER_HIT_DEBRIS_SPREAD_RADIANS,
+                Pal.STEEL_4);
         camera.shake(PLAYER_HIT_SHAKE_TRAUMA * context.shake());
         feel.aberration = PLAYER_HIT_ABERRATION_SECONDS;
         feel.flash = PLAYER_HIT_FLASH_SHARE;
         feel.flashColor = Pal.RED_3;
         feel.hitStop = Math.max(feel.hitStop, PLAYER_HIT_STOP_SECONDS);
         if (context.settings().damageNumbers())
-            fx.text("-" + Math.round(e.amount()), x, y - 10, .8, Pal.RED_4, 1);
+            fx.text(
+                    "-" + Math.round(e.amount()),
+                    x,
+                    y - PLAYER_HIT_NUMBER_HEIGHT_PX,
+                    PLAYER_HIT_NUMBER_SECONDS,
+                    Pal.RED_4,
+                    1);
     }
 
     private void block(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
         if (budget.countBlock() > BLOCK_LIMIT_COUNT) return;
-        fx.burst(Effects.Kind.SPARK, x, y, 8, 100, -Math.PI / 2, 3, Pal.TEAL_5);
-        fx.ring(x, y, 4, 16, .25, Pal.TEAL_5);
+        fx.burst(
+                Effects.Kind.SPARK,
+                x,
+                y,
+                BLOCK_SPARK_COUNT,
+                BLOCK_SPARK_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                BLOCK_SPARK_SPREAD_RADIANS,
+                Pal.TEAL_5);
+        fx.ring(x, y, BLOCK_RING_START_PX, BLOCK_RING_END_PX, BLOCK_RING_SECONDS, Pal.TEAL_5);
         if (e.type() == GameEvent.Type.BLOCK
                 && budget.blocks() == FIRST_BLOCK_COUNT
                 && feel.time - budget.lastBlockLabelSeconds() > BLOCK_LABEL_GAP_SECONDS) {
             budget.rememberBlockLabel(feel.time);
-            fx.text("GEBLOCKT", x, y - 12, .6, Pal.TEAL_5, 1);
+            fx.text("GEBLOCKT", x, y - BLOCK_LABEL_HEIGHT_PX, BLOCK_LABEL_SECONDS, Pal.TEAL_5, 1);
         }
     }
 }
