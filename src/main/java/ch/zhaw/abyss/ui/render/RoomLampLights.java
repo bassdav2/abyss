@@ -70,47 +70,38 @@ final class RoomLampLights {
     /** Radius des Leuchtpunkts des Drehlichts in der Leuchtebene in Pixeln. */
     private static final int ALARM_GLOW_RADIUS = 2;
 
-    /** Flackerart: flackernd. */
-    private static final int FLICKER_SHIMMER = 1;
-
-    /** Flackerart: pulsierend. */
-    private static final int FLICKER_BREATH = 2;
-
-    /** Flackerart: defekt. */
-    private static final int FLICKER_FAULTY = 3;
-
     /** Grundanteil einer flackernden Lampe. */
-    private static final double SHIMMER_BASE = .88;
+    private static final double FLICKERING_BASE = .88;
 
     /** Ausschlag einer flackernden Lampe. */
-    private static final double SHIMMER_SWING = .12;
+    private static final double FLICKERING_SWING = .12;
 
     /** Kreisfrequenz einer flackernden Lampe in Bogenmass je Sekunde. */
-    private static final int SHIMMER_RADIANS_PER_SECOND = 17;
+    private static final int FLICKERING_RADIANS_PER_SECOND = 17;
 
     /** Grundanteil einer pulsierenden Lampe. */
-    private static final double BREATH_BASE = .7;
+    private static final double PULSING_BASE = .7;
 
     /** Ausschlag einer pulsierenden Lampe. */
-    private static final double BREATH_SWING = .3;
+    private static final double PULSING_SWING = .3;
 
     /** Kreisfrequenz einer pulsierenden Lampe in Bogenmass je Sekunde. */
-    private static final double BREATH_RADIANS_PER_SECOND = 2.2;
+    private static final double PULSING_RADIANS_PER_SECOND = 2.2;
 
     /** Schnelle Kreisfrequenz einer defekten Lampe in Bogenmass je Sekunde. */
-    private static final int FAULTY_FAST_RADIANS_PER_SECOND = 23;
+    private static final int BROKEN_FAST_RADIANS_PER_SECOND = 23;
 
     /** Sinuswert der schnellen Schwingung, über dem die defekte Lampe brennt. */
-    private static final double FAULTY_FAST_THRESHOLD = .2;
+    private static final double BROKEN_FAST_THRESHOLD = .2;
 
     /** Langsame Kreisfrequenz einer defekten Lampe in Bogenmass je Sekunde. */
-    private static final double FAULTY_SLOW_RADIANS_PER_SECOND = 3.1;
+    private static final double BROKEN_SLOW_RADIANS_PER_SECOND = 3.1;
 
     /** Sinuswert der langsamen Schwingung, über dem die defekte Lampe brennt. */
-    private static final double FAULTY_SLOW_THRESHOLD = .6;
+    private static final double BROKEN_SLOW_THRESHOLD = .6;
 
     /** Restanteil einer defekten Lampe, wenn sie aussetzt. */
-    private static final double FAULTY_DIM_FACTOR = .15;
+    private static final double BROKEN_DIM_FACTOR = .15;
 
     /** Halber Öffnungswinkel des Deckenkegels in Bogenmass. */
     private static final double CEILING_CONE_SPREAD_RADIANS = .6;
@@ -161,26 +152,27 @@ final class RoomLampLights {
             lightAlarmBeacon(x, l, i, t, alarm);
             double intensity = l.intensity() * lit;
             switch (l.flicker()) {
-                case FLICKER_SHIMMER ->
+                case RoomArt.FLICKER_FLICKERING ->
                         intensity *=
-                                SHIMMER_BASE
-                                        + SHIMMER_SWING
-                                                * Math.sin(t * SHIMMER_RADIANS_PER_SECOND + l.x());
-                case FLICKER_BREATH ->
+                                FLICKERING_BASE
+                                        + FLICKERING_SWING
+                                                * Math.sin(
+                                                        t * FLICKERING_RADIANS_PER_SECOND + l.x());
+                case RoomArt.FLICKER_PULSING ->
                         intensity *=
-                                BREATH_BASE
-                                        + BREATH_SWING
-                                                * Math.sin(t * BREATH_RADIANS_PER_SECOND + l.x());
-                case FLICKER_FAULTY ->
+                                PULSING_BASE
+                                        + PULSING_SWING
+                                                * Math.sin(t * PULSING_RADIANS_PER_SECOND + l.x());
+                case RoomArt.FLICKER_BROKEN ->
                         intensity *=
-                                (Math.sin(t * FAULTY_FAST_RADIANS_PER_SECOND + l.x())
-                                                        > FAULTY_FAST_THRESHOLD
+                                (Math.sin(t * BROKEN_FAST_RADIANS_PER_SECOND + l.x())
+                                                        > BROKEN_FAST_THRESHOLD
                                                 || Math.sin(
-                                                                t * FAULTY_SLOW_RADIANS_PER_SECOND
+                                                                t * BROKEN_SLOW_RADIANS_PER_SECOND
                                                                         + l.x())
-                                                        > FAULTY_SLOW_THRESHOLD)
+                                                        > BROKEN_SLOW_THRESHOLD)
                                         ? 1
-                                        : FAULTY_DIM_FACTOR;
+                                        : BROKEN_DIM_FACTOR;
                 default -> {}
             }
             lights.point(x, l.y(), l.radius(), l.color(), intensity);

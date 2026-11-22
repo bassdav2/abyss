@@ -31,16 +31,16 @@ public final class RoomArt {
     static final int CEILING_BOTTOM_PX = 26;
 
     /** Flackerart {@link Light#flicker()}: ruhiges Licht. */
-    static final int FLICKER_STEADY = 0;
+    public static final int FLICKER_STEADY = 0;
 
     /** Flackerart {@link Light#flicker()}: flackerndes Licht. */
-    static final int FLICKER_FLICKERING = 1;
+    public static final int FLICKER_FLICKERING = 1;
 
     /** Flackerart {@link Light#flicker()}: pulsierendes Licht. */
-    static final int FLICKER_PULSING = 2;
+    public static final int FLICKER_PULSING = 2;
 
     /** Flackerart {@link Light#flicker()}: defektes Licht, das aussetzt. */
-    static final int FLICKER_BROKEN = 3;
+    public static final int FLICKER_BROKEN = 3;
 
     /** Vordergrundart {@link Foreground#kind()}: hängendes Kabel. */
     public static final int FOREGROUND_CABLE = 0;
