@@ -53,7 +53,7 @@ final class EmpressBrain extends BossBrain {
     static final int ASCEND = 8;
 
     /** Kampfdauer in Sekunden nach {@code animationTime}, ab der die Kaiserin rast ({@value}). */
-    static final double FURY = 240;
+    static final double FURY_AT_SECONDS = 240;
 
     /** Schwebehöhe (y der Unterkante): mit einem Sprung oder von den Stegen aus erreichbar. */
     static final double HOVER_BOTTOM_Y = WorldGeometry.FLOOR - 250;
@@ -150,8 +150,8 @@ final class EmpressBrain extends BossBrain {
 
     /**
      * Pendelt schwebend um die Raummitte, den Blick zur Figur. Dauert der Kampf länger als {@link
-     * #FURY} Sekunden, beginnt die Kaiserin hier zu rasen: genau einmal, mit dem Ereignis «FURY».
-     * Geprüft wird nur in der Annäherung, nicht mitten in einem Muster.
+     * #FURY_AT_SECONDS} Sekunden, beginnt die Kaiserin hier zu rasen: genau einmal, mit dem
+     * Ereignis «FURY». Geprüft wird nur in der Annäherung, nicht mitten in einem Muster.
      */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
@@ -165,7 +165,7 @@ final class EmpressBrain extends BossBrain {
                 HOVER_BOTTOM_Y
                         + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
                 Steering.speed(enemy));
-        if (!enemy.furious && enemy.animationTime > FURY) {
+        if (!enemy.furious && enemy.animationTime > FURY_AT_SECONDS) {
             enemy.furious = true;
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "FURY"));
         }

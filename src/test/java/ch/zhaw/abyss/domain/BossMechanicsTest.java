@@ -232,7 +232,7 @@ class BossMechanicsTest {
         var run = arena();
         run.player.protection.invulnerableTime = 1e9;
         var empress = boss(run, EnemyKind.EMPRESS, 0);
-        empress.animationTime = EmpressBrain.FURY + 1;
+        empress.animationTime = EmpressBrain.FURY_AT_SECONDS + 1;
         TestRuns.seconds(run, InputFrame.NONE, 4);
         assertTrue(empress.furious());
     }

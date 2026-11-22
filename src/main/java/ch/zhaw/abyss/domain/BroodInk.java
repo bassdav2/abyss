@@ -24,7 +24,7 @@ final class BroodInk implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        run.roomEffects.ink = BroodBrain.INK_TIME;
+        run.roomEffects.ink = BroodBrain.INK_CLOUD_SECONDS;
     }
 
     /** Ausholzeit in Sekunden. */

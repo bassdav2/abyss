@@ -52,7 +52,7 @@ final class BroodBrain extends BossBrain {
     static final double HOVER_FOOT_Y = WorldGeometry.FLOOR - 230;
 
     /** Dauer der Tintenwolke in Sekunden ({@value}). */
-    static final double INK_TIME = 6.5;
+    static final double INK_CLOUD_SECONDS = 6.5;
 
     /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
     private static final double HOVER_BOB_RADIANS_PER_SECOND = 1.3;
