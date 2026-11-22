@@ -3,15 +3,17 @@ package ch.zhaw.abyss.domain;
 /**
  * Einstieg für die Angriffe der spielenden Figur: nimmt Angriffs- und Fähigkeitseingaben entgegen
  * und reicht Schläge, aktive Fähigkeiten, Begleitdrohne und Dauerwerkzeuge an ihre Mitarbeiter
- * weiter. Benutzt von {@link GameRun} und {@link PlayerMotor}.
+ * weiter. Prüft vor einer Fähigkeit selbst, ob sie bereit ist (laufender Tauchgang, Abklingzeit,
+ * Energie), und verbucht ihre Kosten. Benutzt von {@link GameRun} und {@link PlayerMotor}.
  *
  * <p>Nicht zuständig für die Wirkung der Angriffe; sie liegt bei den Mitarbeitern. Zustand und
  * Zeitgeber der Angriffe liegen in den Zustandsteilen der Figur ({@link AbilityState}, {@link
  * MeleeState}).
  *
- * <p>Muster: Fassade, Mitspieler {@link ComboAttack}, {@link SlamStrike}, {@link DroneCompanion},
- * {@link Bloodrush}, {@link OrbitalBlades}, {@link MissileSwarm}, {@link AbsoluteZero}, {@link
- * TeslaField}, {@link AbilityEffects}.
+ * <p>Muster: Fassade und Strategie (Kontext von {@link AbilityEffect}), Mitspieler {@link
+ * ComboAttack}, {@link SlamStrike}, {@link DroneCompanion}, {@link Bloodrush}, {@link
+ * OrbitalBlades}, {@link MissileSwarm}, {@link AbsoluteZero}, {@link TeslaField}, {@link
+ * AbilityEffects}.
  */
 final class Arsenal {
     private final GameRun run;

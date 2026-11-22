@@ -11,7 +11,8 @@ package ch.zhaw.abyss.domain;
  * gemeinsam fort. Der Raumeintritt setzt nur Abklingzeit, Druckschild, Überlastung und
  * Drohneneinsatz zurück; Sperren, Schusstakt der Drohne und Blutrausch behalten ihren Stand.
  *
- * <p>Muster: Information Expert (Fähigkeit der Figur), Mitspieler {@link Player}, {@link Arsenal}.
+ * <p>Zustandsteil von {@link Player} ohne eigene Regeln: hält die Werte und setzt sie beim
+ * Raumeintritt zurück; gesetzt und abgezählt werden sie bei den genannten Nutzern.
  */
 public final class AbilityState {
     /** Restliche Abklingzeit der Fähigkeit in Sekunden, ab 0; bei 0 ist sie bereit. */

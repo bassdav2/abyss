@@ -5,7 +5,8 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Zustandslos. Hält von jeder Wirkung genau ein geteiltes Exemplar.
  *
- * <p>Muster: Simple Factory (Fabrik), Mitspieler {@link AbilityEffect}, {@link ActiveModule}.
+ * <p>Muster: Simple Factory (wählt je {@link ActiveModule} die konkrete Strategie), Produkt {@link
+ * AbilityEffect}, Kunde {@link Arsenal}.
  */
 final class AbilityEffects {
     /** Geteilte Wirkung der Fähigkeit Schildimpuls. */
