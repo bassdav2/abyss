@@ -6,10 +6,10 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
- * Bordsystem-Oberfläche auf der Oberflächenebene in 960 × 540: Menüs, Karten und Regler liegen in
- * einem doppelt so feinen Raster über der Pixelwelt. Fliesstext nutzt die Pixelschrift einfach,
- * Überschriften doppelt; so passt doppelt so viel Inhalt auf den Bildschirm, ohne den Pixelstil zu
- * verlieren.
+ * Zeichnet die Bedienelemente der Bordsystem-Oberfläche auf der Oberflächenebene in 960 × 540 und
+ * wertet sie aus. Menüs, Karten und Regler liegen in einem doppelt so feinen Raster über der
+ * Pixelwelt. Fliesstext nutzt die Pixelschrift einfach, Überschriften doppelt; so passt doppelt so
+ * viel Inhalt auf den Bildschirm, ohne den Pixelstil zu verlieren.
  *
  * <p>Arbeitet im Immediate-Mode: Jeder Bildschirm ruft pro Bild die Bedienelemente auf; diese
  * zeichnen sich und melden zurück, ob sie ausgelöst wurden. Maus und Tastatur werden gesammelt und
