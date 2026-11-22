@@ -62,11 +62,7 @@ final class EnemyDefeat {
     void apply(Enemy e) {
         var p = run.player;
         countAndDropLoot(e, p);
-        if (e.kind == EnemyKind.HIVE) killBrood(e);
-        if (e.kind == EnemyKind.SMUGGLER) {
-            run.smugglersCaught++;
-            run.emit(new GameEvent(GameEvent.Type.MACHINE, e.x, e.centerY(), 0, "CAUGHT"));
-        }
+        e.behavior.defeated(e, run);
         e.onDefeated(run);
         upgrades.trigger(e, p);
         boolean supernova = p.build.stacks(Item.SUPERNOVA) > 0;
@@ -97,26 +93,6 @@ final class EnemyDefeat {
         run.loot.drop(Pickup.Kind.SHARD, e.shardReward(), e.x, e.centerY());
         if (e.affix.elite() || e.kind == EnemyKind.SMUGGLER)
             run.loot.drop(Pickup.Kind.CORE, CORE_DROP_COUNT, e.x, e.centerY());
-    }
-
-    /**
-     * Fällt ein Nest, stirbt seine Brut mit; jedes lebende Brutmitglied meldet einen Abschuss mit
-     * seiner Art als Betrag.
-     *
-     * @param e besiegtes Nest
-     */
-    private void killBrood(Enemy e) {
-        for (var minion : run.enemies)
-            if (e.children.contains(minion.id) && minion.alive()) {
-                minion.health = 0;
-                run.emit(
-                        new GameEvent(
-                                GameEvent.Type.ENEMY_DOWN,
-                                minion.x,
-                                minion.centerY(),
-                                minion.kind.ordinal(),
-                                ""));
-            }
     }
 
     /**
