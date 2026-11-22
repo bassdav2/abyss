@@ -37,8 +37,7 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Vorgaben gibt es nur, wo sie für jeden Boss dasselbe bedeuten: nichts tun, keine Vorwarnung,
  * das Ruhe- und Erholungsverhalten und die Abklingzeit des Bosses. Die drei Zeiten haben keine
- * Vorgabe, weil jeder Boss andere Werte hat: Jedes Muster nennt seine eigenen, auch wenn sie früher
- * im {@code default}-Zweig einer Verzweigung standen.
+ * Vorgabe, weil jeder Boss andere Werte hat: Jedes Muster nennt seine eigenen.
  *
  * <p>Muster: Strategie (Schnittstelle), Mitspieler {@link BossBrain} (Kontext).
  */

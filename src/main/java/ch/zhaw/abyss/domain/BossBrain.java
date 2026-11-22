@@ -30,17 +30,14 @@ package ch.zhaw.abyss.domain;
  *   <li>{@code recover}: {@link BossAttack#recover}, als Vorgabe {@link #rest}.
  * </ol>
  *
- * <p>Einen Boss umstellen (Vorbild: {@link ReactorBrain} mit seinen sieben Mustern): Die Klasse
- * erbt von {@code BossBrain} statt von {@link Brain}. Je Mustercode entsteht eine Klasse, die
- * {@link BossAttack} umsetzt und aus jedem {@code switch (e.pattern)} ihren Zweig übernimmt, auch
- * den Wert eines {@code default}-Zweigs. {@link #attacks} liefert je Code das eine Exemplar. Was
- * heute vor einem {@code switch} steht, zieht mit denselben Zeilen in derselben Folge in den
- * Vorspann: die Wahl aus der Rotation samt erzwungenen Mustern nach {@link #selectPattern}, das
- * Rücksetzen der Uhr und Zufallszüge nach {@link #beforeBegin}, das Fortschreiben der Uhr nach
- * {@link #beforeStrike}, Aufräumen ohne Bezug zum Muster nach {@link #beforeEnd}. Eine Erholung
- * oder Abklingzeit, die für alle Muster gleich ist, steht in {@link #rest} und {@link
- * #cooldownSeconds}. Bausteine, die mehrere Muster eines Bosses teilen, bleiben als statische
- * Methoden beim Boss; ein Muster ruft kein anderes Muster.
+ * <p>Ein Boss erbt von {@code BossBrain} und liefert in {@link #attacks} je Mustercode das eine
+ * Exemplar seiner Musterklasse. Was er vor jedem Muster gleich tut, steht in seinem Vorspann: die
+ * Wahl aus der Rotation samt erzwungenen Mustern in {@link #selectPattern}, das Rücksetzen der Uhr
+ * und Zufallszüge in {@link #beforeBegin}, das Fortschreiben der Uhr in {@link #beforeStrike},
+ * Aufräumen ohne Bezug zum Muster in {@link #beforeEnd}. Eine Erholung oder Abklingzeit, die für
+ * alle Muster gleich ist, steht in {@link #rest} und {@link #cooldownSeconds}. Bausteine, die
+ * mehrere Muster eines Bosses teilen, stehen als statische Methoden beim Boss; ein Muster ruft kein
+ * anderes Muster.
  *
  * <p>Muster: Schablonenmethode (Gerüst) und Strategie (Kontext), Mitspieler {@link BossAttack}.
  */

@@ -144,9 +144,9 @@ final class Boss extends Enemy {
      * zuerst gegen ein Drittel, dann gegen zwei Drittel, mit {@code <} wie {@code
      * Brain.checkPhase}.
      *
-     * <p>Ohne Aufrufer; bleibt als einzige Quelle der Phasenschwellen, auf die {@code
-     * Brain.checkPhase} umgestellt werden kann (heute wiederholt es die Schwellen als eigene
-     * Konstanten).
+     * <p>Ohne Aufrufer; bleibt als Abfrage der Phase zur Tabelle {@link
+     * #PHASE_BOUNDARY_HEALTH_SHARES}. {@code Brain.checkPhase} prüft dieselben Schwellen mit
+     * eigenen Konstanten.
      *
      * @param healthRatio Anteil der verbleibenden Lebenspunkte, 0 bis 1
      * @return Phasennummer: 0 bei vollem Leben, 2 im letzten Drittel
