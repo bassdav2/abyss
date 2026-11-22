@@ -142,7 +142,7 @@ final class RoomLampLights {
      */
     void light(RoomArt room, int camX, double t, boolean alarm, double lit) {
         var roomLights = room.lights();
-        // Bitgenau (V4): Indexschleife; der Index zählt auch Lampen ausserhalb des Bildes und
+        // Bitgenau: Indexschleife; der Index zählt auch Lampen ausserhalb des Bildes und
         // bestimmt, welche Lampe Not- und Drehlicht trägt und mit welcher Phase.
         for (int i = 0; i < roomLights.size(); i++) {
             var l = roomLights.get(i);

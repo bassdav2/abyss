@@ -197,7 +197,7 @@ final class ActorLights {
         int shotLights = 0;
         for (var q : run.view().projectiles()) {
             int sx = toPixels(q.x()) - camX;
-            // Bitgenau (V4): Der Zähler steigt in der Bedingung und nur für Geschosse im Bild
+            // Bitgenau: Der Zähler steigt in der Bedingung und nur für Geschosse im Bild
             // (Kurzschluss); ab dem Überschreiten der Grenze bleiben alle weiteren ohne Licht.
             if (sx < -SHOT_LIGHT_MARGIN_PX
                     || sx > WIDTH_PX + SHOT_LIGHT_MARGIN_PX

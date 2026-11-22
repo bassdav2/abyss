@@ -85,7 +85,7 @@ final class Bolt extends TimedEffect {
                                         / SEGMENT_LENGTH_PX));
         for (int i = 1; i <= segments; i++) {
             double f = i / (double) segments;
-            // Bitgenau (V1): Der Zug steht hinter i == segments; der Endpunkt zieht nicht, x vor y.
+            // Bitgenau: Der Zug steht hinter i == segments; der Endpunkt zieht nicht, x vor y.
             double nx =
                     this.x1
                             + (this.x2 - this.x1) * f

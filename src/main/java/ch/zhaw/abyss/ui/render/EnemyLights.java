@@ -112,7 +112,7 @@ final class EnemyLights {
             int ex = toPixels(e.x()) - camX, ey = toPixels(e.y() - e.height() * LIGHT_HEIGHT_SHARE);
             if (e.kind().swarm()) {
                 // Schwärme: kleine Augenlichter, bei grossen Horden nur ein Teil davon
-                // Bitgenau (V4): Der Zähler steigt in der Bedingung und nur für Schwärme im Bild
+                // Bitgenau: Der Zähler steigt in der Bedingung und nur für Schwärme im Bild
                 // (Kurzschluss); ab dem Überschreiten der Grenze bleiben alle weiteren ohne Licht.
                 if (ex < -SWARM_LIGHT_MARGIN_PX
                         || ex > WIDTH_PX + SWARM_LIGHT_MARGIN_PX
