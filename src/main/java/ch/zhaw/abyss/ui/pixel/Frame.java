@@ -18,7 +18,9 @@ import java.util.Arrays;
  * Tests.
  *
  * <p>Muster: Fassade (Formen, Sprites und Übertragungen), Mitspieler {@code FrameShapes}, {@code
- * FrameSprites}, {@code FrameTransfer}.
+ * FrameSprites}, {@code FrameTransfer}. Anders als bei einer Fassade über ein eigenständiges
+ * Teilsystem kennen die Teile ihre Fassade: Der Zustand bleibt hier, die Teile lesen und schreiben
+ * ihn über einen Rückverweis.
  */
 public final class Frame {
     /** Breite in Pixeln; paketintern gelesen von {@link LightMap} und {@link PostProcess}. */

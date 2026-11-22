@@ -13,7 +13,9 @@ import java.util.Random;
  * Spielregeln zurück. Hält den einen gemeinsamen Zufallsstrom der Darstellung ({@link #random()});
  * Erzeugen und auch Zeichnen ziehen daraus, die Reihenfolge der Aufrufe ist deshalb Verhalten.
  *
- * <p>Muster: Fassade, Mitspieler {@link ParticleSystem}, {@link TimedEffects}.
+ * <p>Muster: Fassade, Mitspieler {@link ParticleSystem}, {@link TimedEffects}. Anders als bei einer
+ * Fassade über ein eigenständiges Teilsystem kennt {@link ParticleSystem} seine Fassade:
+ * Aufprallender Schleim legt seine Flecken über einen Rückverweis bei der Fassade an.
  */
 public final class Effects {
     /**
