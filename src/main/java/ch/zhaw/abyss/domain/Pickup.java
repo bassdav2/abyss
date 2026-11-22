@@ -15,7 +15,7 @@ public final class Pickup extends Body {
         ENERGY,
         /** Kerne für die Talente. */
         CORE,
-        /** Energiesplitter: füllt die Überladung. */
+        /** Energiesplitter: füllt die XP-Leiste. */
         SHARD
     }
 
