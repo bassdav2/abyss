@@ -34,29 +34,17 @@ final class HudMessage {
         this.max = max;
     }
 
-    /**
-     * Liefert den Titel.
-     *
-     * @return Titel der Meldung
-     */
+    /** Titel der Meldung. */
     String text() {
         return text;
     }
 
-    /**
-     * Liefert den Untertitel.
-     *
-     * @return Untertitel, leer für keinen
-     */
+    /** Untertitel, leer für keinen. */
     String sub() {
         return sub;
     }
 
-    /**
-     * Liefert die Farbe.
-     *
-     * @return Farbe als ARGB
-     */
+    /** Farbe als ARGB. */
     int color() {
         return color;
     }

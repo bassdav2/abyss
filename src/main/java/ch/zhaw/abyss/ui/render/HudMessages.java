@@ -190,20 +190,12 @@ final class HudMessages {
         return toasts;
     }
 
-    /**
-     * Liefert das laufende Banner.
-     *
-     * @return Banner oder {@code null}
-     */
+    /** Laufendes Banner oder {@code null}. */
     HudMessage banner() {
         return banner;
     }
 
-    /**
-     * Liefert die laufende Raumkarte.
-     *
-     * @return Raumkarte oder {@code null}
-     */
+    /** Laufende Raumkarte oder {@code null}. */
     HudMessage card() {
         return card;
     }
@@ -217,20 +209,12 @@ final class HudMessages {
         return toastY;
     }
 
-    /**
-     * Liefert den Namen des laufenden Boss-Auftritts.
-     *
-     * @return Name oder {@code null}, wenn kein Auftritt läuft
-     */
+    /** Name des laufenden Boss-Auftritts oder {@code null}, wenn keiner läuft. */
     String bossName() {
         return bossName;
     }
 
-    /**
-     * Liefert den Untertitel des Boss-Auftritts.
-     *
-     * @return Untertitel des letzten Auftritts
-     */
+    /** Untertitel des letzten Boss-Auftritts. */
     String bossSubtitle() {
         return bossSubtitle;
     }
