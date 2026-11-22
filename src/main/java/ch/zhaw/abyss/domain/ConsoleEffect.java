@@ -9,8 +9,8 @@ package ch.zhaw.abyss.domain;
  * <p>Eine Klasse mit vier Konstanten statt eines Enums, weil das Netz jede neue Aufzählung der
  * Produktion zählt; es gibt keine weiteren Exemplare (privater Konstruktor).
  *
- * <p>Muster: Enum mit Verhalten (vier Konstanten mit je eigenem Rumpf), Kontext {@link Machinery}.
- * Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategien als Konstanten mit je eigenem Rumpf), Kontext {@link
+ * Machinery}. Zustandslos.
  */
 abstract class ConsoleEffect {
     /** Abstand des Torpedostarts vor dem Notschalter in Welteinheiten. */

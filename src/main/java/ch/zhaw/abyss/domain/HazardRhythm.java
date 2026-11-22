@@ -11,7 +11,7 @@ package ch.zhaw.abyss.domain;
  * <p>Eine Klasse mit drei Konstanten statt eines Enums, weil das Netz jede neue Aufzählung der
  * Produktion zählt; es gibt keine weiteren Exemplare (privater Konstruktor).
  *
- * <p>Muster: Strategie (Enum mit Verhalten, drei Konstanten mit je eigenem Rumpf), Kontext {@link
+ * <p>Muster: Strategie (konkrete Strategien als Konstanten mit je eigenem Rumpf), Kontext {@link
  * Hazard}. Zustandslos.
  */
 abstract class HazardRhythm {

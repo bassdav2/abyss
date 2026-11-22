@@ -7,8 +7,7 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für Treffer und Entfernen; das macht {@link GameRun}. Kein {@code equals}:
  * Gefahren sind Identitätsobjekte.
  *
- * <p>Muster: Datentabelle (Art mit Schaden, Höhe und Rhythmus als Spalten), Simple Factory
- * (benannte Fabriken), Mitspieler {@link HazardRhythm}.
+ * <p>Muster: Strategie (Kontext), Strategien {@link HazardRhythm} je {@link Kind}.
  */
 public final class Hazard {
     /**

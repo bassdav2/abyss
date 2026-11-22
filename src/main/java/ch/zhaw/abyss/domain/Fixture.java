@@ -10,9 +10,6 @@ import java.util.Set;
  *
  * <p>Die Anlage kennt nur ihren Takt und ihre Merker. Die Wirkung auf Figuren berechnet {@link
  * Machinery}.
- *
- * <p>Muster: Datentabelle (Anlagenart mit Anzeigename, Breite und Takt als Spalten), Mitspieler
- * {@link Machinery}.
  */
 public final class Fixture {
     /**

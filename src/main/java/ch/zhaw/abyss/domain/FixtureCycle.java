@@ -7,8 +7,8 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht vereinheitlicht mit dem Rhythmus der Gefahren ({@link HazardRhythm}): hier rechnet der
  * Takt mit {@code floorMod} in ganzen Millisekunden und verträgt negative Startzeiten.
  *
- * <p>Muster: Datentabelle (eine Zeile je Anlagenart mit Takt: Wind, Presse, Laser), Mitspieler
- * {@link Fixture.Kind}.
+ * <p>Datentabelle: eine Zeile je Anlagenart mit Takt (Wind, Presse, Laser); verwendet von {@link
+ * Fixture.Kind}.
  *
  * @param length Taktlänge in Sekunden
  * @param warningAt Beginn der Warnung im Takt in Sekunden

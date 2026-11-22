@@ -8,9 +8,9 @@ package ch.zhaw.abyss.domain;
  * der {@link Fixture}; eine Strategie hält selbst keinen Zustand und wird von allen Anlagen ihrer
  * Art geteilt.
  *
- * <p>Muster: Strategie (Strategie), Kontext {@link Machinery}, konkrete Strategien {@link
- * Conveyor}, {@link Fan}, {@link Vent}, {@link Press} und {@link LaserMechanism}; der Notschalter
- * bekommt das Null-Objekt {@link #NONE}. Zustandslos.
+ * <p>Muster: Strategie (Schnittstelle der Strategie), Kontext {@link Machinery}, konkrete
+ * Strategien {@link Conveyor}, {@link Fan}, {@link Vent}, {@link Press} und {@link LaserMechanism};
+ * der Notschalter bekommt das Null-Objekt {@link #NONE}. Zustandslos.
  */
 interface FixtureMechanism {
     /** Null-Objekt für Anlagen ohne Schub und ohne Wirkung je Schritt (Notschalter). */
