@@ -22,7 +22,7 @@ public final class Hazard {
         ELECTRIC(6, 34, HazardRhythm.PULSING),
         FIRE(4, 60, HazardRhythm.LINGERING),
         ACID(4, 34, HazardRhythm.LINGERING),
-        BARRAGE(16, GameRun.FLOOR, HazardRhythm.IMPACT);
+        BARRAGE(16, WorldGeometry.FLOOR, HazardRhythm.IMPACT);
 
         /** Schaden pro Treffer vor Skalierung. */
         private final double damage;
@@ -217,6 +217,6 @@ public final class Hazard {
      */
     public Bounds bounds() {
         double h = kind.height();
-        return new Bounds(x - width / 2, GameRun.FLOOR - h, width, h);
+        return new Bounds(x - width / 2, WorldGeometry.FLOOR - h, width, h);
     }
 }

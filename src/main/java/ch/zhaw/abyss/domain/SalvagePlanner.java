@@ -89,7 +89,7 @@ final class SalvagePlanner {
                             draft.layout().width()
                                     * (SMUGGLER_X_SHARE
                                             + smuggler.nextDouble() * SMUGGLER_X_SPREAD_SHARE),
-                            GameRun.FLOOR - SMUGGLER_HEIGHT));
+                            WorldGeometry.FLOOR - SMUGGLER_HEIGHT));
             var copy = new ArrayList<List<RoomPlan.Spawn>>(draft.waves());
             copy.set(0, first);
             draft.waves(copy);

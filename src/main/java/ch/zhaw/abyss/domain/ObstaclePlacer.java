@@ -113,7 +113,7 @@ final class ObstaclePlacer {
                             + (layout.width() - CRATE_MARGINS)
                                     * (i + CRATE_OFFSET_SHARE + random.nextDouble() * .5)
                                     / count;
-            double y = GameRun.FLOOR;
+            double y = WorldGeometry.FLOOR;
             if (!layout.platforms().isEmpty() && random.nextInt(CRATE_PLATFORM_ODDS) == 0) {
                 var platform = layout.platforms().get(random.nextInt(layout.platforms().size()));
                 x =

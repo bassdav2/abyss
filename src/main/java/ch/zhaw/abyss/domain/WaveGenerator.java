@@ -152,11 +152,11 @@ final class WaveGenerator {
                                         Affix.NONE,
                                         BOSS_SPAWN_X,
                                         boss.flying()
-                                                ? GameRun.FLOOR
+                                                ? WorldGeometry.FLOOR
                                                         - (boss == EnemyKind.EMPRESS
                                                                 ? EMPRESS_HOVER_HEIGHT
                                                                 : BOSS_HOVER_HEIGHT)
-                                                : GameRun.FLOOR)));
+                                                : WorldGeometry.FLOOR)));
             }
             case COMBAT, ELITE -> {
                 int count = waveCount(context);
@@ -218,10 +218,16 @@ final class WaveGenerator {
         if (context.depth() == 0 && cycle == 0) {
             spawns.add(
                     new RoomPlan.Spawn(
-                            EnemyKind.SCUTTLER, Affix.NONE, ENTRY_LEFT_SCUTTLER_X, GameRun.FLOOR));
+                            EnemyKind.SCUTTLER,
+                            Affix.NONE,
+                            ENTRY_LEFT_SCUTTLER_X,
+                            WorldGeometry.FLOOR));
             spawns.add(
                     new RoomPlan.Spawn(
-                            EnemyKind.SCUTTLER, Affix.NONE, ENTRY_RIGHT_SCUTTLER_X, GameRun.FLOOR));
+                            EnemyKind.SCUTTLER,
+                            Affix.NONE,
+                            ENTRY_RIGHT_SCUTTLER_X,
+                            WorldGeometry.FLOOR));
             return spawns;
         }
         double budget = waveBudget(context, wave);
@@ -294,7 +300,7 @@ final class WaveGenerator {
                                             + NEST_OFFSET_SHARE
                                             + random.nextDouble() * NEST_SPREAD_SHARE)
                                     / nests;
-            spawns.add(new RoomPlan.Spawn(EnemyKind.HIVE, Affix.NONE, x, GameRun.FLOOR));
+            spawns.add(new RoomPlan.Spawn(EnemyKind.HIVE, Affix.NONE, x, WorldGeometry.FLOOR));
         }
     }
 }

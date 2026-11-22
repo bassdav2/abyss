@@ -233,7 +233,7 @@ final class Loot {
                         kind,
                         value,
                         x,
-                        Math.min(y, GameRun.FLOOR - DROP_FLOOR_CLEARANCE),
+                        Math.min(y, WorldGeometry.FLOOR - DROP_FLOOR_CLEARANCE),
                         Math.cos(angle) * speed,
                         Math.sin(angle) * speed));
     }

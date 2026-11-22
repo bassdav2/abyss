@@ -48,7 +48,9 @@ final class Press implements FixtureMechanism {
         }
         if (m.struck) return;
         m.struck = true;
-        run.emit(new GameEvent(GameEvent.Type.SLAM, m.x(), GameRun.FLOOR, SLAM_RADIUS, "press"));
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.SLAM, m.x(), WorldGeometry.FLOOR, SLAM_RADIUS, "press"));
         var zone = zone(m);
         if (zone.intersects(run.player.bounds()))
             run.combat.hurtPlayer(PLAYER_DAMAGE * run.scaling.enemyDamage(), m.x(), null, false);
@@ -66,6 +68,6 @@ final class Press implements FixtureMechanism {
      */
     private static Bounds zone(Fixture m) {
         return new Bounds(
-                m.x() - m.width() / 2, GameRun.FLOOR - ZONE_HEIGHT, m.width(), ZONE_HEIGHT);
+                m.x() - m.width() / 2, WorldGeometry.FLOOR - ZONE_HEIGHT, m.width(), ZONE_HEIGHT);
     }
 }

@@ -179,7 +179,7 @@ final class ConditionRules {
                                             + (draft.layout().width() - LEAK_CRATE_MARGINS)
                                                     * (i + LEAK_CRATE_OFFSET_SHARE)
                                                     / 2,
-                                    GameRun.FLOOR,
+                                    WorldGeometry.FLOOR,
                                     i == 0 ? SupplyCrate.Kind.REPAIR : SupplyCrate.Kind.ENERGY));
         }
     }

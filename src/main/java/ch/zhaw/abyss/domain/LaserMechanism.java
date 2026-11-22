@@ -78,6 +78,7 @@ final class LaserMechanism implements FixtureMechanism {
      * @return Trefferzone von der Oberkante bis zum Boden in Welteinheiten
      */
     private static Bounds zone(Fixture m) {
-        return new Bounds(m.x() - m.width() / 2, ZONE_TOP, m.width(), GameRun.FLOOR - ZONE_TOP);
+        return new Bounds(
+                m.x() - m.width() / 2, ZONE_TOP, m.width(), WorldGeometry.FLOOR - ZONE_TOP);
     }
 }

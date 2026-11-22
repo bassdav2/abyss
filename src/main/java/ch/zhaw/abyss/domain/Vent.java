@@ -51,7 +51,7 @@ final class Vent implements FixtureMechanism {
                     new GameEvent(
                             GameEvent.Type.MACHINE,
                             m.x(),
-                            GameRun.FLOOR,
+                            WorldGeometry.FLOOR,
                             PLAYER_EVENT_AMOUNT,
                             "VENT"));
             return;
@@ -65,7 +65,7 @@ final class Vent implements FixtureMechanism {
                         new GameEvent(
                                 GameEvent.Type.MACHINE,
                                 m.x(),
-                                GameRun.FLOOR,
+                                WorldGeometry.FLOOR,
                                 ENEMY_EVENT_AMOUNT,
                                 "VENT"));
                 return;

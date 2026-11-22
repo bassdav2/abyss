@@ -34,12 +34,13 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
      */
     public RoomLayout {
         platforms = List.copyOf(platforms);
-        if (width < GameRun.VIEW_WIDTH || width > MAX_WIDTH_IN_VIEWS * GameRun.VIEW_WIDTH)
+        if (width < WorldGeometry.VIEW_WIDTH
+                || width > MAX_WIDTH_IN_VIEWS * WorldGeometry.VIEW_WIDTH)
             throw new IllegalArgumentException("Ungültige Raumbreite");
         if (rewardX < WALL || rewardX > width - WALL)
             throw new IllegalArgumentException("Beute liegt ausserhalb des Raums");
         for (Platform platform : platforms)
-            if (platform.x() < 0 || platform.right() > width || platform.y() >= GameRun.FLOOR)
+            if (platform.x() < 0 || platform.right() > width || platform.y() >= WorldGeometry.FLOOR)
                 throw new IllegalArgumentException("Plattform liegt ausserhalb des Raums");
     }
 
@@ -59,7 +60,7 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
      * @return nächste Fläche unter der Position, mindestens der Boden
      */
     public double surfaceBelow(double x, double fromY) {
-        double best = GameRun.FLOOR;
+        double best = WorldGeometry.FLOOR;
         for (Platform platform : platforms)
             if (platform.covers(x)
                     && platform.y() >= fromY - SURFACE_TOLERANCE
