@@ -6,7 +6,12 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
-/** Zeichnet Symbol und Texte einer Handelskarte des Schreins. */
+/**
+ * Zeichnet Symbol und Texte einer Handelskarte des Schreins: Schreinsymbol mit Schimmer, Name,
+ * Opfer und Gabe. Rahmen, Kennzeile und Aktionszeile zeichnet {@link ShrineScreen}.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link ShrineScreen}.
+ */
 final class ShrineDealCard {
     /** Halbe Breite des Schreinsymbols in Oberflächenpixeln: {@value}. */
     private static final int ICON_HALF_UI_PX = 32;
