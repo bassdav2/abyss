@@ -103,7 +103,8 @@ final class OfferCards {
     }
 
     /**
-     * Leitet weiter an {@link CompactOfferCard#compactCard(Gui, Offer, int, int, int, int, int)}.
+     * Zeichnet eine kompakte Karte mit Preis für Händler und Werkstatt. Siehe {@link
+     * CompactOfferCard#compactCard(Gui, Offer, int, int, int, int, int)}.
      *
      * @param g Oberfläche des Bildes
      * @param offer Angebot der Karte
