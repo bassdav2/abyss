@@ -11,7 +11,9 @@ Aufruf (aus der Projektwurzel):
   tools/pruefen.py schnell      test, checkJavaFormat, goldenMaster (ohne clean, javadoc und Zeittest;
                                 darf neben anderen Läufen auf derselben Maschine laufen)
   tools/pruefen.py voll         clean test checkJavaFormat javadoc goldenMaster
-  tools/pruefen.py masse [PFAD...]   Dateien über 300 und Methoden über 40 Zeilen
+  tools/pruefen.py masse [PFAD...]   Dateien über 300 und Methoden über 40 Zeilen; was eine Methode
+                                     ist, bestimmt tools/kennzahlen.py (Köpfe von Records, Aufzählungen
+                                     und Klassen sind keine), die Länge zählt den Kopf mit
 
 Nur Standardbibliothek. Das JDK kommt aus ABYSS_JDK oder dem Homebrew-Pfad von OpenJDK 25.
 """
@@ -433,11 +435,6 @@ def cmd_gradle(tasks, logname):
 # Grössenmessung (heuristisch, ohne Parser)
 # --------------------------------------------------------------------------------------------
 
-METHOD_HEAD = re.compile(r"(?:^|[;{}])\s*((?:@\w+(?:\([^)]*\))?\s*)*(?:(?:public|protected|private|static|final|abstract|synchronized|default|native)\s+)*"
-                         r"(?:<[^>]+>\s*)?[\w.<>\[\], ?]+?\s+(\w+)\s*\([^;{}]*\)\s*(?:throws [\w., ]+)?)\s*\{", re.S)
-NO_METHOD = {"if", "for", "while", "switch", "catch", "synchronized", "try", "else", "do", "return", "new", "record"}
-
-
 def ohne_kommentare(code):
     out, i, n = [], 0, len(code)
     while i < n:
@@ -468,22 +465,38 @@ def ohne_kommentare(code):
 
 
 def methoden(code):
-    """Liefert (Name, Startzeile, Zeilenzahl) je Methode, über Klammerzählung."""
+    """Liefert (Name, Startzeile, Zeilenzahl) je Methode und Konstruktor mit Rumpf.
+
+    Was eine Methode ist, entscheidet tools/kennzahlen.py (einordnen): Der Kopf eines Typs (Klasse,
+    Schnittstelle, Aufzählung, Record, anonyme Klasse, Rumpf einer Enum-Konstante), kompakte
+    Konstruktoren, Initialisierer-Blöcke und Lambdas sind keine Methoden. Gezählt wird von der
+    ersten Zeile des Kopfs (Annotationen und ein umbrochener Kopf zählen mit) bis zur Zeile der
+    schliessenden Klammer; kennzahlen.py zählt erst ab der Zeile der öffnenden Klammer.
+    """
+    import kennzahlen  # liegt neben diesem Skript; erst hier geladen, die anderen Befehle brauchen es nicht
+
     result = []
-    for m in METHOD_HEAD.finditer(code):
-        if m.group(2) in NO_METHOD:
-            continue
-        depth, i = 0, m.end() - 1
-        while i < len(code):
-            if code[i] == "{":
-                depth += 1
-            elif code[i] == "}":
-                depth -= 1
-                if depth == 0:
-                    break
-            i += 1
-        start = code.count("\n", 0, m.start(1)) + 1
-        result.append((m.group(2), start, code.count("\n", m.start(1), i) + 1))
+    stapel = [kennzahlen.Block("datei", auf=-1)]
+    for i, c in enumerate(code):
+        oben = stapel[-1]
+        if c == "(":
+            oben.klammern += 1
+        elif c == ")":
+            oben.klammern -= 1
+        elif c == ";" and oben.klammern == 0:
+            oben.anweisung_ab = i + 1
+            oben.konstanten_offen = False
+        elif c == "{":
+            art, name, _ = kennzahlen.einordnen(code, i, oben)
+            kopf = oben.anweisung_ab + len(code[oben.anweisung_ab:i]) - len(code[oben.anweisung_ab:i].lstrip())
+            block = kennzahlen.Block(art, name, i)
+            block.kopfzeile = code.count("\n", 0, kopf) + 1
+            stapel.append(block)
+        elif c == "}" and len(stapel) > 1:
+            fertig = stapel.pop()
+            stapel[-1].anweisung_ab = i + 1
+            if fertig.art == "methode":
+                result.append((fertig.name, fertig.kopfzeile, code.count("\n", 0, i) + 1 - fertig.kopfzeile + 1))
     return result
 
 
