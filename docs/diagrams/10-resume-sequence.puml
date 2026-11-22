@@ -35,9 +35,9 @@ F --> S : Optional(RunCheckpoint)
 W -> S : resume()
 S -> R : restore(checkpoint, itemPool, weaponPool, meta)
 R -> V : Werte, Ressourcen, Raum, Route prüfen (gestuft)
-R -> R : RoomGenerator nachbauen, Route übernehmen, enterRoom()
+R -> R : Player.restoreBuild (Build), SynergyAnnouncer.markActive,\nRoomGenerator nachbauen, Player.restoreResources (Supplies),\nRoute übernehmen, enterRoom()
 R --> S : run
-S -> S : ProgressLedger.resumeFrom(run)
+S -> S : ProgressLedger.resumeFrom(run): liest run.view()
 S --> W : Optional(run)
 
 @enduml

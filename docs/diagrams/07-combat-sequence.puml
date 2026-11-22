@@ -21,6 +21,7 @@ title Sequenz: Werkzeugtreffer in einem Simulationsschritt (Systemoperation step
 participant ":FrameLoop" as W
 participant ":GameService" as S
 participant ":GameRun" as R
+participant "PlayerStep" as PS
 participant ":Arsenal" as A
 participant ":Combat\n«Fassade»" as C
 participant ":EnemyHit" as H
@@ -29,7 +30,8 @@ participant ":Brain" as B
 participant ":WorldRenderer" as V
 W -> S : step(1/120 s, input)
 S -> R : update(1/120 s, input)
-R -> A : update(seconds, input)
+R -> PS : update(run, seconds, input)
+PS -> A : update(seconds, input)
 A -> A : ComboAttack: startSwing / updateSwing
 alt aktives Trefferfenster (StrikeZone)
  A -> C : hitEnemy(enemy, schaden, MELEE, rückstoss, x)
@@ -47,5 +49,6 @@ B -> B : Vorlauf, dann BrainState des Zustands:\nVorwarnung, Angriff
 S -> S : recordOutcome()
 W -> R : drainEvents()
 W -> V : event(e, run, settings) → Funken, Zahlen, Trefferpause
+W -> V : render(run, …): liest über run.view()
 
 @enduml

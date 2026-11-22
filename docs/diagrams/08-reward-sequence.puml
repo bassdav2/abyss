@@ -23,29 +23,33 @@ participant ":PlayScreen" as K
 participant ":RunSession" as RS
 participant ":RewardScreen" as U
 participant ":GameService" as S
+participant ":RunView" as RV
 participant ":GameRun" as R
 participant ":Rewards\n«Fassade»" as RW
 participant ":Reward\n(z. B. InstallUpgrade)" as RE
 participant ":Player" as Pl
+participant ":Build" as Bu
+participant ":SynergyAnnouncer" as SA
 P -> K : E
 K -> RS : interact()
-RS -> R : interaction()
-R --> RS : REWARD
-RS -> U : Bildschirm zeigt offers()
+RS -> RV : run.view().interaction()
+RV --> RS : REWARD
+RS -> U : reward(): Bildschirm zeigt run.view().offers()
 P -> U : Angebot 2
-U -> S : take(offers().get(1))
+U -> S : take(run.view().offers().get(1))
 S -> R : take(offer)
 R -> RW : take(offer)
 RW -> RW : Phase, Auslage, Preis prüfen
 RW -> RE : offer.reward().grant(run, player)
 RE -> RE : refusedBy(player)?
 RE -> Pl : applyTo: install(item)
-Pl -> Pl : recompute(): StatSheet
+Pl -> Bu : addStack(item), recompute(): StatSheet
+Pl -> Pl : Leben, Energie, Schild, Medkits kappen
 RE -> R : announce: emit(UPGRADE)
 RE --> RW : true
 RW -> RW : Schrott abziehen, Auslage schliessen
 RW --> R : true
-R -> R : neue Synergien melden
+R -> SA : announceNew(): emit(SYNERGY)
 R --> S : true
 S --> U : true
 U -> U : navigation.play()

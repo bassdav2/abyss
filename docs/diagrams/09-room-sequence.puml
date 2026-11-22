@@ -21,23 +21,26 @@ title Sequenz: Raumwechsel und Sicherung (UC-01, Schritte 6–7, Systemoperation
 participant ":RouteScreen" as U
 participant ":GameService" as S
 participant ":GameRun" as R
+participant ":RunView" as RV
 participant ":RoomGenerator\n«Fassade»" as G
 participant ":GameRepository" as Repo
 U -> S : chooseNextRoom(abzweig)
 S -> R : chooseNextRoom(abzweig)
 R -> R : Phase ROOM_CLEARED prüfen
-R -> G : choices(tiefe + 1)
+R -> RV : nextRooms()
+RV -> G : choices(tiefe + 1)
 loop je Abzweig
  G -> G : room(tiefe, abzweig): RoomStreams,\nSchritte (Layout, Zustand, Bedrohung, Wellen,\nHindernisse, Technik, Schwärme), RoomDraft
 end
-G --> R : RoomPlan (1–2)
+G --> RV : RoomPlan (1–2)
+RV --> R : RoomPlan (1–2)
 R -> R : Loot: Fundstücke einsammeln
-R -> R : enterRoom(plan): Zufallsstrom, Figur, Gefahren,\nKisten, Technik, checkpoint = snapshot()
+R -> R : enterRoom(plan): Zufallsstrom (RoomSeed), Figur an den Eingang\n(Player.enterRoom), Gefahren, Kisten, Technik, checkpoint = snapshot()
 R -> R : WaveSequence: erste Welle oder clearRoom()
 R --> S : true
 S -> S : saveRoom(): ProgressLedger.bank
 S -> Repo : saveProfile(profile)
-S -> Repo : saveCheckpoint(run.checkpoint())
+S -> Repo : saveCheckpoint(run.view().checkpoint())
 S -> S : recordOutcome()
 S --> U : true
 

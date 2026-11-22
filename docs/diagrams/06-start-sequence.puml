@@ -36,7 +36,7 @@ R -> R : enterRoom(room(0,0))
 R -> R : CareerStart.apply(…), checkpoint = snapshot()
 S -> S : ProfileTransitions.startedRun(profile, loadout)
 S -> Repo : saveProfile(profile)
-S -> Repo : saveCheckpoint(run.checkpoint())
+S -> Repo : saveCheckpoint(run.view().checkpoint())
 S --> W : run
 W -> W : begin()
 
