@@ -28,14 +28,16 @@ class CombatTest {
     void comboAdvancesAndResetsAfterAPause() {
         var run = TestRuns.standard();
         TestRuns.empty(run);
-        assertEquals(0, run.player.comboStep());
+        assertEquals(0, run.player.melee.comboStep());
         TestRuns.tick(run, ATTACK, 1);
-        assertEquals(1, run.player.comboStep());
+        assertEquals(1, run.player.melee.comboStep());
         TestRuns.seconds(run, ATTACK, .45);
-        assertTrue(run.player.comboStep() != 1, "gehaltener Angriff führt die Kombination fort");
+        assertTrue(
+                run.player.melee.comboStep() != 1, "gehaltener Angriff führt die Kombination fort");
         TestRuns.seconds(run, InputFrame.NONE, 1.5);
         TestRuns.tick(run, ATTACK, 1);
-        assertEquals(1, run.player.comboStep(), "nach einer Pause beginnt die Kombination neu");
+        assertEquals(
+                1, run.player.melee.comboStep(), "nach einer Pause beginnt die Kombination neu");
     }
 
     @Test
@@ -286,7 +288,8 @@ class CombatTest {
             double energy = run.player.supplies.energy;
             run.update(TestRuns.STEP, InputFrame.builder().ability().build());
             assertTrue(run.player.supplies.energy < energy, module + " verbraucht Energie");
-            assertTrue(run.player.abilityCooldown() > 0, module + " hat eine Abklingzeit");
+            assertTrue(
+                    run.player.abilities.abilityCooldown() > 0, module + " hat eine Abklingzeit");
             assertDoesNotThrow(() -> TestRuns.seconds(run, InputFrame.NONE, 3), module.name());
         }
     }

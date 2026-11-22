@@ -83,22 +83,22 @@ public final class CampaignPilot {
             b.jump();
         }
         if (threatened(run)) {
-            if (p.dashCooldown() <= 0) {
+            if (p.moves().dashCooldown() <= 0) {
                 b.dash();
                 b.move(-toward);
             } else if (p.grounded() && !stayLow) b.jump();
         }
         if (lowDanger(run) && p.grounded() && !stayLow) b.jump();
         if (lance == 1 && p.grounded()) b.jump();
-        if (lance == 2 && p.dashCooldown() <= 0) b.dash();
+        if (lance == 2 && p.moves().dashCooldown() <= 0) b.dash();
         if (highBeam(run)) b.move(toward);
-        if (p.abilityCooldown() <= 0
+        if (p.abilities().abilityCooldown() <= 0
                 && p.supplies().energy() >= p.build().module().cost()
                 && Math.abs(dx) < (ranged ? 700 : 360)) b.ability();
         int dodge = machineDanger(run);
         if (dodge != 0) {
             b.move(dodge);
-            if (p.dashCooldown() <= 0) b.dash();
+            if (p.moves().dashCooldown() <= 0) b.dash();
         }
         if (run.view().interaction() == Interaction.CONSOLE && run.view().enemies().size() >= 2)
             run.useConsole();

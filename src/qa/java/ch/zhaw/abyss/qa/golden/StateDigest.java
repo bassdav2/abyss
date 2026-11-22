@@ -118,14 +118,14 @@ public final class StateDigest {
         actor(hash, player);
         progress(hash, player);
         timers(hash, player);
-        swing(hash, player.swing());
+        swing(hash, player.melee().swing());
         for (Item item : Item.values())
             hash.add(player.build().stacks(item)).add(player.build().maxStacks(item));
         stats(hash, player.build().stats());
     }
 
     private static void progress(Hash64 hash, Player player) {
-        hash.add(player.level()).add(player.xp()).add(player.frenzy());
+        hash.add(player.level()).add(player.xp()).add(player.abilities().frenzy());
         hash.ordinal(player.build().diver())
                 .ordinal(player.build().weapon())
                 .add(player.build().weaponLevel());
@@ -140,13 +140,15 @@ public final class StateDigest {
     }
 
     private static void timers(Hash64 hash, Player player) {
-        hash.add(player.swingTime()).add(player.comboStep());
-        hash.add(player.dashTime())
-                .add(player.dashCooldown())
+        hash.add(player.melee().swingTime()).add(player.melee().comboStep());
+        hash.add(player.moves().dashTime())
+                .add(player.moves().dashCooldown())
                 .add(player.protection().invulnerableTime());
-        hash.add(player.abilityCooldown()).add(player.build().abilityCooldownTotal());
-        hash.add(player.shieldTime()).add(player.overdriveTime()).add(player.droneTime());
-        hash.add(player.slamming()).add(player.attacking());
+        hash.add(player.abilities().abilityCooldown()).add(player.build().abilityCooldownTotal());
+        hash.add(player.abilities().shieldTime())
+                .add(player.abilities().overdriveTime())
+                .add(player.abilities().droneTime());
+        hash.add(player.moves().slamming()).add(player.melee().attacking());
         hash.add(player.attackDamage()).add(player.build().attackReach());
     }
 

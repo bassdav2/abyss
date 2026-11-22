@@ -102,16 +102,16 @@ class MovementTest {
         var run = TestRuns.standard();
         TestRuns.empty(run);
         run.update(TestRuns.STEP, InputFrame.builder().right().dash().build());
-        assertTrue(run.player.dashTime() > 0);
+        assertTrue(run.player.moves.dashTime() > 0);
         assertTrue(run.player.protection.invulnerableTime() > .2);
         double health = run.player.health;
         assertFalse(run.combat.hurtPlayer(50, run.player.x + 30, null, true));
         assertEquals(health, run.player.health);
         TestRuns.seconds(run, InputFrame.NONE, .3);
-        double cooldown = run.player.dashCooldown();
+        double cooldown = run.player.moves.dashCooldown();
         assertTrue(cooldown > 0);
         run.update(TestRuns.STEP, InputFrame.builder().dash().build());
-        assertEquals(0, run.player.dashTime());
+        assertEquals(0, run.player.moves.dashTime());
     }
 
     @Test
@@ -119,12 +119,12 @@ class MovementTest {
         var run = TestRuns.standard();
         TestRuns.empty(run);
         run.update(TestRuns.STEP, InputFrame.builder().dash().build());
-        double normal = run.player.dashCooldown();
+        double normal = run.player.moves.dashCooldown();
         var cooled = TestRuns.standard();
         TestRuns.empty(cooled);
         cooled.player.install(Item.COOLANT);
         cooled.update(TestRuns.STEP, InputFrame.builder().dash().build());
-        assertTrue(cooled.player.dashCooldown() < normal);
+        assertTrue(cooled.player.moves.dashCooldown() < normal);
     }
 
     @Test

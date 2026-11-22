@@ -211,7 +211,7 @@ class SwarmTest {
         assertTrue(
                 run.drainEvents().stream().anyMatch(e -> e.type() == GameEvent.Type.NOVA),
                 "Druckwellenkern entlädt sich");
-        assertTrue(run.view().player().frenzy() > 0);
+        assertTrue(run.view().player().abilities.frenzy() > 0);
         assertTrue(Arsenal.frenzyBonus(run.player) > 0);
     }
 
