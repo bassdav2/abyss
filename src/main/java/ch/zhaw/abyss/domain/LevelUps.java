@@ -25,8 +25,11 @@ final class LevelUps {
     /** Exponent des überlinearen Anteils der Stufenkosten. */
     private static final double XP_CURVE_EXPONENT = 1.5;
 
-    /** Höchste Überladungsstufe; darüber wird Überladung nur noch angesammelt. */
-    private static final int MAX_LEVEL = 999;
+    /**
+     * Höchstes Level ({@value}); darüber werden XP nur noch angesammelt. Auch die Prüfung des
+     * Spielstands ({@link CheckpointValidator}) liest es.
+     */
+    static final int MAX_LEVEL = 999;
 
     /** Höhe über den Füssen der Figur in Welteinheiten, auf der der Levelaufstieg gemeldet wird. */
     private static final int LEVEL_UP_EVENT_HEIGHT = 80;

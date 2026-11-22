@@ -17,9 +17,6 @@ final class CheckpointValidator {
     /** Höchster Abzweig einer Route; an Wahlpositionen gibt es die Abzweige 0 und 1. */
     private static final int MAX_BRANCH = 1;
 
-    /** Höchstes Level, das ein Spielstand nennen darf. */
-    private static final int MAX_LEVEL = 999;
-
     /** Spielraum beim Vergleich von Leben und Energie mit ihren Höchstwerten (Rundung). */
     private static final double RESOURCE_TOLERANCE = 1e-6;
 
@@ -63,7 +60,7 @@ final class CheckpointValidator {
                 || saved.repairKits() < 0
                 || saved.rushStacks() < 0
                 || saved.level() < 0
-                || saved.level() > MAX_LEVEL
+                || saved.level() > LevelUps.MAX_LEVEL
                 || saved.pendingLevelUps() < 0
                 || saved.pendingLevelUps() > saved.level()
                 || !Double.isFinite(saved.xp())
