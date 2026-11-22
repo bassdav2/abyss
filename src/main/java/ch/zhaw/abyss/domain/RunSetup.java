@@ -70,7 +70,7 @@ public record RunSetup(
     }
 
     /** Lehnt Schwierigkeit, Bonusleben, Medkits oder Startschrott ausserhalb der Grenzen ab. */
-    // Bitgenau (V31): Die Vergleiche lassen NaN bei bonusHealth wie bisher durch.
+    // Bitgenau: Die Vergleiche lassen NaN bei bonusHealth durch.
     private static void requireStartValues(
             int pressure, double bonusHealth, int bonusKits, int startSalvage) {
         if (pressure < 0

@@ -6,7 +6,8 @@ import java.util.Map;
 
 /**
  * Katalog der neun Synergien: Paare von Upgrades, die zusammen einen zusätzlichen Bonus
- * freischalten. Hier stehen nur Bedingung und Text; die Werte rechnet {@link StatSheet}.
+ * freischalten. Hier stehen nur Bedingung und Text; die Werte rechnet {@code
+ * StatAdjustments#applySynergies}.
  *
  * <p>Datentabelle: eine Zeile je Synergie aus Anzeigename, zwei Upgrades ({@link Item}) und
  * Bonustext.
@@ -70,7 +71,7 @@ public enum Synergy {
         return second;
     }
 
-    /** Bonus in einem Satz; die Zahlen wiederholen die Werte in {@link StatSheet}. */
+    /** Bonus in einem Satz; die Zahlen wiederholen die Werte in {@code StatAdjustments}. */
     public String effect() {
         return effect;
     }

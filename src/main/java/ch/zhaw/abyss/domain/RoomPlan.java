@@ -165,18 +165,16 @@ public record RoomPlan(
     }
 
     /**
-     * In der Produktion ohne Aufrufer; nur das Netz liest sie für den Zustandsabgleich.
-     *
-     * @return alle Gegner über alle Wellen inklusive Schwärmen
+     * Zahl aller Gegner über alle Wellen samt Schwärmen. Einstieg für die Tests ({@code
+     * StateDigest}).
      */
     public int enemyTotal() {
         return waves.stream().mapToInt(List::size).sum() + hordeTotal();
     }
 
     /**
-     * Nur die Arten der ersten Welle; in der Produktion ohne Aufrufer, Test und Netz lesen sie.
-     *
-     * @return alle Gegner der ersten Welle, für Vorschauen
+     * Arten der Gegner der ersten Welle, für Vorschauen. Einstieg für die Tests ({@code
+     * RoomGeneratorTest}, {@code StateDigest}).
      */
     public List<EnemyKind> enemies() {
         return waves.isEmpty() ? List.of() : waves.getFirst().stream().map(Spawn::kind).toList();
