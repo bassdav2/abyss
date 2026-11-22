@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.application;
 
+import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.InputFrame;
 import ch.zhaw.abyss.domain.Offer;
@@ -191,6 +192,14 @@ public final class GameService {
     /** Löst den Notschalter des aktuellen Raums aus; meldet, ob er bereit war. */
     public boolean useConsole() {
         return run != null && run.useConsole();
+    }
+
+    /**
+     * Entnimmt die Ereignisse des Tauchgangs seit dem letzten Aufruf in Entstehungsfolge, jedes
+     * genau einmal; leer ohne Tauchgang.
+     */
+    public List<GameEvent> drainEvents() {
+        return run == null ? List.of() : run.drainEvents();
     }
 
     /**

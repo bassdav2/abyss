@@ -10,8 +10,9 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
- * Tauchgang im Fenster: einziger Besitzer des laufenden {@link GameRun}, mit Start, Fortsetzen,
- * nächstem Durchlauf, Auftakt, Siegesszene und dem Weg zum Ergebnis.
+ * Tauchgang im Fenster: hält den laufenden {@link GameRun} für die Oberfläche (der Anwendungsdienst
+ * hält denselben), mit Start, Fortsetzen, nächstem Durchlauf, Auftakt, Siegesszene und dem Weg zum
+ * Ergebnis.
  *
  * <p>Nicht zuständig für den Bildschirm, den das Fenster zeigt; Wechsel laufen über {@link
  * GameWindow} und {@link ScreenFlow}.

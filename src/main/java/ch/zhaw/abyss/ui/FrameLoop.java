@@ -111,7 +111,7 @@ final class FrameLoop {
                     input.frame(renderer.screenX(session.run().view().player().x())));
             clock.consumeStep();
         }
-        for (var event : session.run().drainEvents()) {
+        for (var event : service.drainEvents()) {
             renderer.event(event, session.run(), settings);
             window.audioEvent(event);
         }
