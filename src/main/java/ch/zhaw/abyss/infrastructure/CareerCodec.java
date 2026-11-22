@@ -44,41 +44,46 @@ final class CareerCodec {
      * Liest die Talente nachsichtig; wirft nie. Fehlende oder unlesbare Werte älterer Profile
      * beginnen bei 0, negative XP werden auf 0 gehoben.
      *
-     * @param p Einträge der Profildatei
+     * @param properties Einträge der Profildatei
      * @return gelesene Talente mit XP je Klasse und Waffe in der Folge der Enum-Konstanten
      */
-    static Career read(Properties p) {
+    static Career read(Properties properties) {
         var divers = new EnumMap<DiverClass, Long>(DiverClass.class);
         for (var diver : DiverClass.values())
-            divers.put(diver, Math.max(0, longValue(p, KEY_CAREER_DIVER_PREFIX + diver.name())));
+            divers.put(
+                    diver,
+                    Math.max(0, longValue(properties, KEY_CAREER_DIVER_PREFIX + diver.name())));
         var weapons = new EnumMap<Weapon, Long>(Weapon.class);
         for (var weapon : Weapon.values())
             weapons.put(
-                    weapon, Math.max(0, longValue(p, KEY_CAREER_WEAPON_PREFIX + weapon.name())));
+                    weapon,
+                    Math.max(0, longValue(properties, KEY_CAREER_WEAPON_PREFIX + weapon.name())));
         return new Career(
-                Math.max(0, longValue(p, KEY_CAREER_XP)),
+                Math.max(0, longValue(properties, KEY_CAREER_XP)),
                 divers,
                 weapons,
-                new HashSet<>(list(p, KEY_CAREER_NODES)));
+                new HashSet<>(list(properties, KEY_CAREER_NODES)));
     }
 
     /**
      * Ergänzt die Einträge um die Talente.
      *
-     * @param p Einträge der Profildatei
+     * @param properties Einträge der Profildatei
      * @param career Talente
      */
-    static void write(Properties p, Career career) {
-        p.setProperty(KEY_CAREER_XP, "" + career.xp());
+    static void write(Properties properties, Career career) {
+        properties.setProperty(KEY_CAREER_XP, "" + career.xp());
         career.diverXp()
                 .forEach(
                         (diver, xp) ->
-                                p.setProperty(KEY_CAREER_DIVER_PREFIX + diver.name(), "" + xp));
+                                properties.setProperty(
+                                        KEY_CAREER_DIVER_PREFIX + diver.name(), "" + xp));
         career.weaponXp()
                 .forEach(
                         (weapon, xp) ->
-                                p.setProperty(KEY_CAREER_WEAPON_PREFIX + weapon.name(), "" + xp));
-        p.setProperty(
+                                properties.setProperty(
+                                        KEY_CAREER_WEAPON_PREFIX + weapon.name(), "" + xp));
+        properties.setProperty(
                 KEY_CAREER_NODES,
                 career.nodes().stream().sorted().collect(Collectors.joining(LIST_SEPARATOR)));
     }
