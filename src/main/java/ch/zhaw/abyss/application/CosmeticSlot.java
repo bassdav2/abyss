@@ -5,8 +5,7 @@ import java.util.List;
 /**
  * Wählbare Stelle des Aussehens: Schlüssel der Kennung, Anzeigename und Zahl der Optionen.
  *
- * <p>Ein Record mit vier geteilten Exemplaren statt eines Enums, weil das Prüfnetz die Enums der
- * Produktion zählt. Die Exemplare sind Konstanten; es entsteht nie ein weiteres.
+ * <p>Es gibt genau vier geteilte Exemplare als Konstanten; es entsteht nie ein weiteres.
  *
  * <p>Zustandslos.
  *

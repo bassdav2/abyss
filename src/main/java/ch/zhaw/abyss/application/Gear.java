@@ -5,8 +5,7 @@ import java.util.List;
 /**
  * Dauerhafte Ausrüstung aus dem Freischalten: Kennung, Anzeigetexte, Preis und Vorstufe.
  *
- * <p>Ein Record mit fünf geteilten Exemplaren statt eines Enums, weil das Prüfnetz die Enums der
- * Produktion zählt. Die Exemplare sind Konstanten; es entsteht nie ein weiteres.
+ * <p>Es gibt genau fünf geteilte Exemplare als Konstanten; es entsteht nie ein weiteres.
  *
  * <p>Zustandslos.
  *
