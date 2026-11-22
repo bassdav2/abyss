@@ -21,9 +21,26 @@ public record Settings(
         double screenShake,
         boolean retroFilter,
         boolean damageNumbers) {
-    /** Vorgabe für neue Profile; die Datei liest fehlende Werte mit eigenen Rückfallwerten. */
+    /** Vorgabe der Gesamtlautstärke, Anteil 0 bis 1 ({@value}). */
+    public static final double DEFAULT_MASTER_VOLUME = .65;
+
+    /** Vorgabe der Musiklautstärke, Anteil 0 bis 1 ({@value}). */
+    public static final double DEFAULT_MUSIC_VOLUME = .45;
+
+    /** Vorgabe des Kamerawackelns, Anteil 0 bis 1 ({@value}). */
+    public static final double DEFAULT_SCREEN_SHAKE = .8;
+
+    /** Vorgabe für neue Profile und für fehlende Werte in der Profildatei. */
     public static final Settings DEFAULT =
-            new Settings(.65, .45, false, false, false, .8, true, true);
+            new Settings(
+                    DEFAULT_MASTER_VOLUME,
+                    DEFAULT_MUSIC_VOLUME,
+                    false,
+                    false,
+                    false,
+                    DEFAULT_SCREEN_SHAKE,
+                    true,
+                    true);
 
     /**
      * Prüft die Wertebereiche der drei Anteile.

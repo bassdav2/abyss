@@ -44,18 +44,14 @@ final class SettingsCodec {
     /** Dateischlüssel: Schadenszahlen. */
     private static final String KEY_DAMAGE_NUMBERS = "damageNumbers";
 
-    /**
-     * Rückfallwert der Gesamtlautstärke (Anteil 0 bis 1), heute gleich {@code Settings.DEFAULT}.
-     */
-    private static final double DEFAULT_VOLUME = .65;
+    /** Rückfallwert der Gesamtlautstärke: die Vorgabe der Einstellungen. */
+    private static final double DEFAULT_VOLUME = Settings.DEFAULT_MASTER_VOLUME;
 
-    /** Rückfallwert der Musiklautstärke (Anteil 0 bis 1), heute gleich {@code Settings.DEFAULT}. */
-    private static final double DEFAULT_MUSIC = .45;
+    /** Rückfallwert der Musiklautstärke: die Vorgabe der Einstellungen. */
+    private static final double DEFAULT_MUSIC = Settings.DEFAULT_MUSIC_VOLUME;
 
-    /**
-     * Rückfallwert des Bildschirmwackelns (Anteil 0 bis 1), heute gleich {@code Settings.DEFAULT}.
-     */
-    private static final double DEFAULT_SCREEN_SHAKE = .8;
+    /** Rückfallwert des Bildschirmwackelns: die Vorgabe der Einstellungen. */
+    private static final double DEFAULT_SCREEN_SHAKE = Settings.DEFAULT_SCREEN_SHAKE;
 
     private SettingsCodec() {}
 
