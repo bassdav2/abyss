@@ -116,11 +116,17 @@ final class DiverLockers {
     /** Deckkraft des Lichtscheins im gewählten Spind: {@value}. */
     private static final double GLOW_ALPHA = .10;
 
-    /** Bildrate der Ruheanimation im gewählten Spind in Bildern pro Sekunde: {@value}. */
-    private static final int IDLE_FRAMES_PER_SECOND = 4;
+    /**
+     * Bildrate der Ruheanimation im gewählten Spind in Bildern pro Sekunde, aus {@link
+     * DiverArt#IDLE_FRAMES_PER_SECOND}: {@value}.
+     */
+    private static final int IDLE_FRAMES_PER_SECOND = DiverArt.IDLE_FRAMES_PER_SECOND;
 
-    /** Anzahl der Bilder, durch die die Ruheanimation im gewählten Spind läuft: {@value}. */
-    private static final int IDLE_FRAME_COUNT = 4;
+    /**
+     * Anzahl der Bilder, durch die die Ruheanimation im gewählten Spind läuft, aus {@link
+     * DiverArt#IDLE_FRAME_COUNT}: {@value}.
+     */
+    private static final int IDLE_FRAME_COUNT = DiverArt.IDLE_FRAME_COUNT;
 
     /** Fusspunkt der Figur ab der Spindoberkante in Oberflächenpixeln: {@value}. */
     private static final int FIGURE_FOOT_OFFSET_Y_UI_PX = 152;

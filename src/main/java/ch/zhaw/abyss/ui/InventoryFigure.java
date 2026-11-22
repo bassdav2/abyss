@@ -54,8 +54,11 @@ final class InventoryFigure {
     /** Deckkraft des Lichtkegels hinter der Figur: {@value}. */
     private static final double FIGURE_GLOW_ALPHA = .05;
 
-    /** Bilder der Ruheanimation der Figur je Sekunde: {@value}. */
-    private static final int IDLE_FRAMES_PER_SECOND = 4;
+    /**
+     * Bilder der Ruheanimation der Figur je Sekunde, aus {@link DiverArt#IDLE_FRAMES_PER_SECOND}:
+     * {@value}.
+     */
+    private static final int IDLE_FRAMES_PER_SECOND = DiverArt.IDLE_FRAMES_PER_SECOND;
 
     /** Mitte der Figur in Oberflächenpixeln: {@value}. */
     private static final int FIGURE_X_UI_PX = 166;

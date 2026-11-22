@@ -71,8 +71,11 @@ final class WardrobeMirror {
     /** Vergrösserung der grossen Figur im Spiegel: {@value}. */
     private static final int FIGURE_SCALE = 6;
 
-    /** Bildrate der Ruheanimation in Bildern pro Sekunde: {@value}. */
-    private static final int IDLE_FRAMES_PER_SECOND = 4;
+    /**
+     * Bildrate der Ruheanimation in Bildern pro Sekunde, aus {@link
+     * DiverArt#IDLE_FRAMES_PER_SECOND}: {@value}.
+     */
+    private static final int IDLE_FRAMES_PER_SECOND = DiverArt.IDLE_FRAMES_PER_SECOND;
 
     /** Bildrate der Angriffsvorschau in Bildern pro Sekunde: {@value}. */
     private static final int ATTACK_FRAMES_PER_SECOND = 8;
