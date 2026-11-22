@@ -51,7 +51,7 @@ final class MasteryPage {
     private static final int LEVEL_OFFSET_Y_UI_PX = 6;
 
     /**
-     * Höchste Meisterschaftsstufe; Kopie der Länge von {@code Career.MASTERY} und Stufe des grossen
+     * Höchste Meisterschaftsstufe; Kopie von {@code MetaBonus.MAX_MASTERY} und Stufe des grossen
      * Krit-Bonus: {@value}.
      */
     private static final int MAX_LEVEL = 10;

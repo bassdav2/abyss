@@ -37,7 +37,7 @@ final class LoadoutSelectors {
 
     /**
      * Mehr Schaden je Schwierigkeitsstufe im Infotext in Prozent; Kopie der Regel in {@code
-     * GameRun}: {@value}.
+     * EnemyScaling}: {@value}.
      */
     private static final int DAMAGE_PERCENT_PER_PRESSURE = 10;
 

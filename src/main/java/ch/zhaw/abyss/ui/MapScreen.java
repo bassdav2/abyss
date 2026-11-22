@@ -34,12 +34,15 @@ final class MapScreen implements Screen {
      */
     private static final int HULL_LENGTH_PX = 440;
 
-    /** Teil der Rumpflänge ohne Raumfenster in Pixeln, wie in {@code SubmarineScene}: {@value}. */
+    /**
+     * Teil der Rumpflänge ohne Raumfenster in Pixeln, wie in {@code SubmarineRoomWindows}:
+     * {@value}.
+     */
     private static final int HULL_WITHOUT_ROOMS_PX = 110;
 
     /**
-     * Abstand des ersten Raumfensters vom Rumpfanfang in Pixeln, wie in {@code SubmarineScene}:
-     * {@value}.
+     * Abstand des ersten Raumfensters vom Rumpfanfang in Pixeln, wie in {@code
+     * SubmarineRoomWindows}: {@value}.
      */
     private static final int FIRST_ROOM_OFFSET_PX = 40;
 
