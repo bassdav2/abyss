@@ -64,56 +64,32 @@ final class PendingInput {
         typed.setLength(0);
     }
 
-    /**
-     * Fragt, ob sich die Maus seit dem letzten Bild bewegt hat.
-     *
-     * @return {@code true} bei Bewegung
-     */
+    /** Fragt, ob sich die Maus seit dem letzten Bild bewegt hat. */
     boolean mouseMoved() {
         return mouseMoved;
     }
 
-    /**
-     * Fragt, ob seit dem letzten Bild geklickt wurde.
-     *
-     * @return {@code true} bei Klick
-     */
+    /** Fragt, ob seit dem letzten Bild geklickt wurde. */
     boolean clicked() {
         return click;
     }
 
-    /**
-     * Fragt, ob seit dem letzten Bild bestätigt wurde.
-     *
-     * @return {@code true} bei Bestätigung
-     */
+    /** Fragt, ob seit dem letzten Bild bestätigt wurde. */
     boolean confirmed() {
         return confirm;
     }
 
-    /**
-     * Fragt, ob seit dem letzten Bild ein Zeichen gelöscht werden soll.
-     *
-     * @return {@code true} beim Löschen
-     */
+    /** Fragt, ob seit dem letzten Bild ein Zeichen gelöscht werden soll. */
     boolean backspaced() {
         return backspace;
     }
 
-    /**
-     * Liefert die zuletzt gedrückte Richtung.
-     *
-     * @return Richtung oder {@code null} ohne Richtungstaste
-     */
+    /** Zuletzt gedrückte Richtung oder {@code null} ohne Richtungstaste. */
     Gui.Nav navigation() {
         return nav;
     }
 
-    /**
-     * Liefert die seit dem letzten Bild getippten Zeichen.
-     *
-     * @return Zeichen, leer ohne Eingabe
-     */
+    /** Seit dem letzten Bild getippte Zeichen, leer ohne Eingabe. */
     String typed() {
         return typed.toString();
     }

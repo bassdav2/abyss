@@ -104,11 +104,7 @@ final class Controls {
         fired = false;
     }
 
-    /**
-     * Fragt, ob im laufenden Bild schon ein Element ausgelöst hat.
-     *
-     * @return {@code true}, wenn ja
-     */
+    /** Fragt, ob im laufenden Bild schon ein Element ausgelöst hat. */
     boolean fired() {
         return fired;
     }

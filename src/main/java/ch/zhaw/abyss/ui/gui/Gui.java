@@ -62,11 +62,7 @@ public final class Gui {
             this.label = label;
         }
 
-        /**
-         * Liefert die Leuchtfarbe der Familie für Rahmen, Raster und Hervorhebungen.
-         *
-         * @return Leuchtfarbe (ARGB)
-         */
+        /** Leuchtfarbe der Familie für Rahmen, Raster und Hervorhebungen (ARGB). */
         public int glow() {
             return glow;
         }
@@ -241,12 +237,7 @@ public final class Gui {
         focusMap.prefer(id);
     }
 
-    /**
-     * Fragt, ob ein Element den Fokus hat.
-     *
-     * @param id Element
-     * @return {@code true}, wenn es den Fokus hat
-     */
+    /** Fragt, ob das Element {@code id} den Fokus hat. */
     public boolean focused(String id) {
         return focusMap.focused(id);
     }
@@ -261,29 +252,19 @@ public final class Gui {
     }
 
     /**
-     * Liefert die über alle Bilder aufsummierte Zeit; sie läuft nur, während Bildschirme gezeichnet
-     * werden.
-     *
-     * @return Sekunden seit Start, für Animationen
+     * Über alle Bilder aufsummierte Zeit in Sekunden, für Animationen; sie läuft nur, während
+     * Bildschirme gezeichnet werden.
      */
     public double time() {
         return time;
     }
 
-    /**
-     * Liefert das Zielbild, das {@link #begin} gesetzt hat.
-     *
-     * @return Zielbild des aktuellen Bildes
-     */
+    /** Zielbild des laufenden Bildes, gesetzt von {@link #begin}. */
     public Frame frame() {
         return f;
     }
 
-    /**
-     * Liefert die Pixelschrift der Oberfläche.
-     *
-     * @return Pixelschrift
-     */
+    /** Pixelschrift der Oberfläche. */
     public PixelFont font() {
         return font;
     }

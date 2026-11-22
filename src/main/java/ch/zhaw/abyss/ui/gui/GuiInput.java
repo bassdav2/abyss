@@ -140,29 +140,17 @@ final class GuiInput {
         return mouseY;
     }
 
-    /**
-     * Fragt den aktuellen Zustand der linken Maustaste.
-     *
-     * @return {@code true}, solange sie gedrückt ist
-     */
+    /** Fragt, ob die linke Maustaste gerade gedrückt ist. */
     boolean mouseDown() {
         return mouseDown;
     }
 
-    /**
-     * Fragt, ob sich die Maus vor diesem Bild bewegt hat.
-     *
-     * @return {@code true} bei Bewegung
-     */
+    /** Fragt, ob sich die Maus vor diesem Bild bewegt hat. */
     boolean mouseMoved() {
         return mouseMoved;
     }
 
-    /**
-     * Fragt, ob in diesem Bild ein noch nicht verbrauchter Klick vorliegt.
-     *
-     * @return {@code true} bei Klick
-     */
+    /** Fragt, ob in diesem Bild ein noch nicht verbrauchter Klick vorliegt. */
     boolean clicked() {
         return click;
     }
@@ -172,11 +160,7 @@ final class GuiInput {
         click = false;
     }
 
-    /**
-     * Fragt, ob in diesem Bild eine noch nicht verbrauchte Bestätigung vorliegt.
-     *
-     * @return {@code true} bei Bestätigung
-     */
+    /** Fragt, ob in diesem Bild eine noch nicht verbrauchte Bestätigung vorliegt. */
     boolean confirmed() {
         return confirm;
     }
@@ -186,29 +170,17 @@ final class GuiInput {
         confirm = false;
     }
 
-    /**
-     * Fragt, ob in diesem Bild ein Zeichen gelöscht werden soll.
-     *
-     * @return {@code true} beim Löschen
-     */
+    /** Fragt, ob in diesem Bild ein Zeichen gelöscht werden soll. */
     boolean backspaced() {
         return backspace;
     }
 
-    /**
-     * Liefert die Richtungstaste dieses Bildes.
-     *
-     * @return Richtung oder {@code null} ohne Richtungstaste
-     */
+    /** Richtungstaste dieses Bildes oder {@code null} ohne Richtungstaste. */
     Gui.Nav navigation() {
         return nav;
     }
 
-    /**
-     * Fragt, ob ein Element die Richtung dieses Bildes schon verbraucht hat.
-     *
-     * @return {@code true}, wenn verbraucht
-     */
+    /** Fragt, ob ein Element die Richtung dieses Bildes schon verbraucht hat. */
     boolean navUsed() {
         return navUsed;
     }
@@ -218,11 +190,7 @@ final class GuiInput {
         navUsed = true;
     }
 
-    /**
-     * Liefert die in diesem Bild getippten Zeichen.
-     *
-     * @return Zeichen, leer ohne Eingabe
-     */
+    /** In diesem Bild getippte Zeichen, leer ohne Eingabe. */
     String typed() {
         return typed;
     }

@@ -109,12 +109,7 @@ final class FocusMap {
         preferred = id;
     }
 
-    /**
-     * Fragt, ob ein Element den Fokus hat.
-     *
-     * @param id Name des Elements
-     * @return {@code true}, wenn es den Fokus hat
-     */
+    /** Fragt, ob das Element {@code id} den Fokus hat. */
     boolean focused(String id) {
         return id.equals(focus);
     }
