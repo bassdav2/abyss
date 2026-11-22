@@ -40,6 +40,17 @@ Stand 04.10.2026, geprüft auf Apple Silicon macOS mit JDK 25 und JavaFX 26.0.2.
 
 Während der Überarbeitung lief vor jedem Commit `schnell` und musste `GRUEN` melden; Schritte, die nur Konstanten benannten oder Javadoc ergänzten, mussten zusätzlich im Bytecode-Vergleich `GLEICH` sein. Warum diese zwei Prüfungen zusammen die Verhaltensgleichheit belegen, steht in [ENTWURFSENTSCHEIDE.md](ENTWURFSENTSCHEIDE.md#e-11--nachweis-der-verhaltensgleichheit).
 
+## Werkzeuge für Kennzahlen und Dokumentation
+
+Zwei weitere Werkzeuge unter `tools/` prüfen nicht das Verhalten, sondern Umfang und Dokumentation (nur Python-Standardbibliothek):
+
+| Befehl | Leistet | Ergebnis |
+|---|---|---|
+| `python3 tools/kennzahlen.py [Wurzel]` | Misst den Produktionscode unter `src/main/java`: Dateien und Zeilen, Dateien über 300 und 500 Zeilen, Methoden über 40 und 80 Zeilen, längste Methode, Zahlen im Klartext gesamt und je Paket, benannte Konstanten. Zählt heuristisch ohne Java-Parser; der Kopfkommentar nennt, was als Methode und was als Zahl im Klartext gilt. Mit einer Wurzel als Argument misst es einen anderen Arbeitsbaum, etwa den Stand vor der Überarbeitung | Tabelle, mit `--json` maschinenlesbar |
+| `python3 tools/doku_pruefen.py` | Hält die Entwurfsdokumente und die Diagrammquellen 03 bis 12 gegen den Code: Jeder Klassenname in Code-Schreibweise und jeder Typ in einem Diagramm muss unter `src/main`, `src/test` oder `src/qa` existieren, jeder relative Verweis und jeder genannte Pfad auf eine vorhandene Datei zeigen | Fundstellen mit Datei und Zeile, `ERGEBNIS: SAUBER` oder `FUNDE (n)` |
+
+Die Diagramme selbst erzeugt `python3 tools/render_diagrams.py <Datei.puml>` aus ihren Quellen unter `docs/diagrams`.
+
 ## Ergebnisse dieses Stands
 
 | Prüfung | Ergebnis |
