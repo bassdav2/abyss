@@ -110,17 +110,20 @@ final class RouteScreen implements Screen {
     /** Höhe der Taste zum Bleiben in Oberflächenpixeln: {@value}. */
     private static final int STAY_BUTTON_HEIGHT_UI_PX = 24;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private final RouteCard card;
 
     /**
      * Erzeugt die Routenwahl mit ihrer Routenkarte.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    RouteScreen(Navigator nav) {
-        this.nav = nav;
-        this.card = new RouteCard(nav, this::chooseRoute);
+    RouteScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.card = new RouteCard(services, this::chooseRoute);
     }
 
     /**
@@ -132,7 +135,7 @@ final class RouteScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var f = g.frame();
         g.header("NAVIGATION", "DEIN WEG NACH VORN.", Tone.TEAL);
         drawRouteBar(g, f, run);
@@ -151,7 +154,7 @@ final class RouteScreen implements Screen {
                 STAY_BUTTON_HEIGHT_UI_PX,
                 "← NOCH IM RAUM BLEIBEN",
                 Tone.QUIET,
-                true)) nav.play();
+                true)) navigation.play();
         g.right(W - MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "[1] / [2] ODER ENTER", Gui.DIM);
     }
 
@@ -223,7 +226,7 @@ final class RouteScreen implements Screen {
      * @param index Index des nächsten Raums in der Routenwahl
      */
     void chooseRoute(int index) {
-        if (nav.service().chooseNextRoom(index)) nav.play();
+        if (services.service().chooseNextRoom(index)) navigation.play();
     }
 
     /**

@@ -15,7 +15,7 @@ import java.util.EnumMap;
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link MenuScreens},
  * {@link RunScreens}, {@link RunSession}.
  */
-final class ScreenFlow {
+final class ScreenFlow implements ScreenNavigation {
     private final WorldRenderer renderer;
     private final InputController input;
     private final Gui gui;
@@ -38,20 +38,21 @@ final class ScreenFlow {
 
     /**
      * Legt den Bildschirmzustand auf dem Titel an und übernimmt Zeichner, Eingabe und Oberfläche
-     * des Fensters.
+     * des Fensters. Erzeugt danach alle Bildschirme mit diesem Bildschirmzustand als ihren Wechseln
+     * und dem Fenster als ihren Diensten.
      *
-     * @param window Fenster, dessen Zeichner, Eingabe und Oberfläche ein Wechsel zurücksetzt
+     * @param window Fenster, dessen Zeichner, Eingabe und Oberfläche ein Wechsel zurücksetzt und
+     *     dessen Dienste die Bildschirme nutzen
      * @param session Tauchgang im Fenster
-     * @param screens alle Bildschirme des Fensters
      * @param controls JavaFX-Steuerung für Mauszeiger und Fokus
      */
-    ScreenFlow(GameWindow window, RunSession session, Screens screens, WindowControls controls) {
+    ScreenFlow(GameWindow window, RunSession session, WindowControls controls) {
         this.renderer = window.renderer();
         this.input = window.input();
         this.gui = window.gui();
         this.controls = controls;
         this.session = session;
-        this.screens = screens;
+        this.screens = new Screens(this, window);
         this.states = screens.byId();
     }
 
@@ -107,7 +108,8 @@ final class ScreenFlow {
     }
 
     /** Zeigt den Titel, verlässt einen Tauchgang und löscht die Effekte der Welt. */
-    void title() {
+    @Override
+    public void title() {
         setScreen(ScreenId.TITLE);
         inGameModal = false;
         session.clear();
@@ -115,13 +117,15 @@ final class ScreenFlow {
     }
 
     /** Öffnet die Vorbereitung mit frischem Entwurf. */
-    void loadout() {
+    @Override
+    public void loadout() {
         screens.loadout().open();
         setScreen(ScreenId.LOADOUT);
     }
 
     /** Öffnet das Aussehen. */
-    void wardrobe() {
+    @Override
+    public void wardrobe() {
         screens.wardrobe().open();
         setScreen(ScreenId.WARDROBE);
     }
@@ -131,7 +135,8 @@ final class ScreenFlow {
      *
      * @param tab Reiter ab 0
      */
-    void archive(int tab) {
+    @Override
+    public void archive(int tab) {
         screens.archive().open(tab);
         setScreen(ScreenId.ARCHIVE);
         session.clear();
@@ -142,7 +147,8 @@ final class ScreenFlow {
      *
      * @param inGame {@code true}, wenn die Optionen aus der Pause eines Tauchgangs kommen
      */
-    void settings(boolean inGame) {
+    @Override
+    public void settings(boolean inGame) {
         inGameModal = inGame;
         screens.settings().open();
         setScreen(ScreenId.SETTINGS);
@@ -153,13 +159,15 @@ final class ScreenFlow {
      *
      * @param inGame {@code true}, wenn die Steuerung aus der Pause eines Tauchgangs kommt
      */
-    void help(boolean inGame) {
+    @Override
+    public void help(boolean inGame) {
         inGameModal = inGame;
         setScreen(ScreenId.HELP);
     }
 
     /** Kehrt ins Spiel zurück und holt den Fokus; ohne Tauchgang geschieht nichts. */
-    void play() {
+    @Override
+    public void play() {
         if (session.run() == null) return;
         setScreen(ScreenId.PLAY);
         inGameModal = false;
@@ -167,23 +175,27 @@ final class ScreenFlow {
     }
 
     /** Öffnet die Pause; ohne Tauchgang geschieht nichts. */
-    void pause() {
+    @Override
+    public void pause() {
         if (session.run() == null) return;
         setScreen(ScreenId.PAUSE);
     }
 
     /** Öffnet die Wahl des nächsten Raums. */
-    void route() {
+    @Override
+    public void route() {
         setScreen(ScreenId.ROUTE);
     }
 
     /** Öffnet Beute, Werkstatt oder Schwarzmarkt des Raums. */
-    void reward() {
+    @Override
+    public void reward() {
         setScreen(ScreenId.REWARD);
     }
 
     /** Öffnet den Schrein. */
-    void shrine() {
+    @Override
+    public void shrine() {
         setScreen(ScreenId.SHRINE);
     }
 
@@ -191,7 +203,8 @@ final class ScreenFlow {
      * Öffnet die Talente; aus dem Ergebnis eines Tauchgangs auf dem Baum der gespielten Klasse,
      * sonst auf dem ersten Reiter.
      */
-    void career() {
+    @Override
+    public void career() {
         int tab = 0;
         if (session.run() != null && current().showsOutcome())
             for (var tree : ch.zhaw.abyss.application.SkillTree.values())
@@ -224,13 +237,21 @@ final class ScreenFlow {
         screens.levelUp().chooseLevel(index);
     }
 
+    /** Öffnet das Ergebnis; leitet weiter an {@link RunSession#outcome()}. */
+    @Override
+    public void outcome() {
+        session.outcome();
+    }
+
     /** Öffnet die Ausrüstung. */
-    void inventory() {
+    @Override
+    public void inventory() {
         setScreen(ScreenId.INVENTORY);
     }
 
     /** Öffnet die Bootskarte. */
-    void map() {
+    @Override
+    public void map() {
         setScreen(ScreenId.MAP);
     }
 

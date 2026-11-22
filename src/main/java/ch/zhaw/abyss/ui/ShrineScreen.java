@@ -105,15 +105,18 @@ final class ShrineScreen implements Screen {
     /** Vergrösserung der Aktionszeile: {@value}. */
     private static final int ACTION_SCALE = 2;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
 
     /**
      * Erzeugt den Schrein.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    ShrineScreen(Navigator nav) {
-        this.nav = nav;
+    ShrineScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
     }
 
     /**
@@ -125,7 +128,7 @@ final class ShrineScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var f = g.frame();
         g.header("SCHREIN", "EIN OPFER, EIN HANDEL.", Tone.VIOLET);
         var deals = run.deals();
@@ -179,7 +182,7 @@ final class ShrineScreen implements Screen {
                 FOOT_BUTTON_HEIGHT_UI_PX,
                 "GEHEN",
                 Tone.STEEL,
-                true)) nav.play();
+                true)) navigation.play();
     }
 
     /**
@@ -251,10 +254,10 @@ final class ShrineScreen implements Screen {
      * @param index Index des Handels in der Auslage des Schreins
      */
     void acceptDeal(int index) {
-        var run = nav.run();
+        var run = services.run();
         if (index < 0 || index >= run.deals().size()) return;
-        if (nav.service().acceptDeal(run.deals().get(index))) nav.play();
-        else nav.toast("Dafür fehlt dir etwas");
+        if (services.service().acceptDeal(run.deals().get(index))) navigation.play();
+        else services.toast("Dafür fehlt dir etwas");
     }
 
     /**

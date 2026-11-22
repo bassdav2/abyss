@@ -89,15 +89,15 @@ final class AchievementPage {
     /** Oberkante der Belohnungszeile im Detailfeld in Oberflächenpixeln: {@value}. */
     private static final int DETAIL_REWARD_Y_UI_PX = 452;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Seite Erfolge.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    AchievementPage(Navigator nav) {
-        this.nav = nav;
+    AchievementPage(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -107,7 +107,7 @@ final class AchievementPage {
      * @param g Oberfläche des laufenden Bildes
      */
     void draw(Gui g) {
-        var earned = nav.service().profile().achievements();
+        var earned = services.service().profile().achievements();
         var entries = Achievement.values();
         g.text(
                 AX + SUMMARY_INSET_X_UI_PX,

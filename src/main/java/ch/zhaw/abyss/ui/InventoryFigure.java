@@ -80,15 +80,15 @@ final class InventoryFigure {
     /** Rechte Kante der Werte in Oberflächenpixeln: {@value}. */
     private static final int STAT_VALUE_RIGHT_UI_PX = 302;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Figurentafel.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    InventoryFigure(Navigator nav) {
-        this.nav = nav;
+    InventoryFigure(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -111,8 +111,8 @@ final class InventoryFigure {
                 FIGURE_SCREEN_WIDTH_UI_PX,
                 FIGURE_SCREEN_HEIGHT_UI_PX,
                 Tone.TEAL);
-        var look = nav.service().profile().cosmetics();
-        var idle = nav.bank().diver(look, p.weapon(), p.diver()).get(DiverArt.Anim.IDLE);
+        var look = services.service().profile().cosmetics();
+        var idle = services.bank().diver(look, p.weapon(), p.diver()).get(DiverArt.Anim.IDLE);
         f.addRect(
                 FIGURE_GLOW_X_UI_PX,
                 FIGURE_GLOW_Y_UI_PX,

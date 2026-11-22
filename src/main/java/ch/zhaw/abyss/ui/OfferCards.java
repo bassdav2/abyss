@@ -68,13 +68,14 @@ final class OfferCards {
     /**
      * Erzeugt beide Kartenarten mit gemeinsamer Darstellung und fester Auswahlaktion.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
+     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
      * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
      */
-    OfferCards(Navigator nav, IntConsumer select) {
-        var presentation = new OfferPresentation(nav);
-        this.large = new LargeOfferCard(nav, presentation, select);
-        this.compact = new CompactOfferCard(nav, presentation, select);
+    OfferCards(Navigator services, IntConsumer select) {
+        var presentation = new OfferPresentation(services);
+        this.large = new LargeOfferCard(services, presentation, select);
+        this.compact = new CompactOfferCard(services, presentation, select);
     }
 
     /**

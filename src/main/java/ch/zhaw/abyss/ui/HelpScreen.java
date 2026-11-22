@@ -77,15 +77,15 @@ final class HelpScreen implements Screen {
     /** Vergrösserung der Pixelschrift im Warnhinweis. */
     private static final int WARNING_TEXT_SCALE = 1;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
 
     /**
      * Erzeugt den Bildschirm Steuerung.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
      */
-    HelpScreen(Navigator nav) {
-        this.nav = nav;
+    HelpScreen(ScreenNavigation navigation) {
+        this.navigation = navigation;
     }
 
     /**
@@ -132,7 +132,7 @@ final class HelpScreen implements Screen {
                 PRIMARY_BUTTON_HEIGHT_UI_PX,
                 "VERSTANDEN",
                 Tone.AMBER,
-                true)) ScreenChrome.back(nav, inGame);
+                true)) ScreenChrome.back(navigation, inGame);
     }
 
     private static void controlRows(Gui g, String[][] controls) {

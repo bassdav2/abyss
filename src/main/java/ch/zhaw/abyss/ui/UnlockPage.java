@@ -130,16 +130,16 @@ final class UnlockPage {
     /** Oberkante der Statuszeile im Detailfeld in Oberflächenpixeln: {@value}. */
     private static final int DETAIL_STATUS_Y_UI_PX = 462;
 
-    private final Navigator nav;
+    private final ScreenServices services;
     private int archivePage;
 
     /**
      * Erzeugt die Seite der Freischaltungen.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    UnlockPage(Navigator nav) {
-        this.nav = nav;
+    UnlockPage(ScreenServices services) {
+        this.services = services;
     }
 
     /** Schlägt die erste Seite auf. */
@@ -155,7 +155,7 @@ final class UnlockPage {
      * @param category Kategorie des Reiters
      */
     void draw(Gui g, Unlock.Category category) {
-        var service = nav.service();
+        var service = services.service();
         var profile = service.profile();
         List<Unlock> list =
                 Unlock.catalog().stream().filter(u -> u.category() == category).toList();
@@ -186,8 +186,8 @@ final class UnlockPage {
             int accent = owned ? Pal.GREEN_4 : buyable ? Pal.RUST_6 : Pal.STEEL_4;
             String id = "unlock." + unlock.id();
             if (g.card(id, x, y, CARD_WIDTH_UI_PX, CARD_HEIGHT_UI_PX, accent, true) && !owned) {
-                if (service.purchase(unlock)) nav.toast(unlock.title() + " freigeschaltet");
-                else nav.toast(buyable ? "Nicht möglich" : "Nicht genug Kerne");
+                if (service.purchase(unlock)) services.toast(unlock.title() + " freigeschaltet");
+                else services.toast(buyable ? "Nicht möglich" : "Nicht genug Kerne");
             }
             if (g.focused(id) || shown == null) shown = unlock;
             var icon = iconFor(unlock);

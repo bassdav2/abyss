@@ -84,17 +84,20 @@ final class OutcomeScreen implements Screen {
     /** Vergrösserung der Zeile mit den Kernen zum Freischalten: {@value}. */
     private static final int CORES_LINE_SCALE = 2;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private final OutcomeFooter footer;
 
     /**
      * Erzeugt den Ergebnisbildschirm mit seiner Fusszeile.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    OutcomeScreen(Navigator nav) {
-        this.nav = nav;
-        this.footer = new OutcomeFooter(nav);
+    OutcomeScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.footer = new OutcomeFooter(navigation, services);
     }
 
     /**
@@ -106,8 +109,8 @@ final class OutcomeScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
-        var service = nav.service();
+        var run = services.run();
+        var service = services.service();
         var f = g.frame();
         boolean won = run.phase() == GameRun.Phase.VICTORY;
         g.header(

@@ -104,7 +104,8 @@ final class ArchiveScreen implements Screen {
         "SYNERGIEN"
     };
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private final SynergyPage synergies;
     private final AchievementPage achievements;
     private final CollectionPage collection;
@@ -114,14 +115,16 @@ final class ArchiveScreen implements Screen {
     /**
      * Erzeugt den Bildschirm Freischalten mit seinen vier Seiten.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    ArchiveScreen(Navigator nav) {
-        this.nav = nav;
-        this.synergies = new SynergyPage(nav);
-        this.achievements = new AchievementPage(nav);
-        this.collection = new CollectionPage(nav);
-        this.unlocks = new UnlockPage(nav);
+    ArchiveScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.synergies = new SynergyPage(services);
+        this.achievements = new AchievementPage(services);
+        this.collection = new CollectionPage(services);
+        this.unlocks = new UnlockPage(services);
     }
 
     /**
@@ -155,7 +158,7 @@ final class ArchiveScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var profile = nav.service().profile();
+        var profile = services.service().profile();
         g.header("FREISCHALTEN", "WAS DU FINDEST, BLEIBT.", Tone.TEAL);
         cores(g, profile.cores());
         g.panel(
@@ -180,7 +183,7 @@ final class ArchiveScreen implements Screen {
         }
         g.prefer("tab." + archiveTab);
         foot(g);
-        if (backButton(g)) nav.title();
+        if (backButton(g)) navigation.title();
         g.panel(AX - CONTENT_FRAME_INSET_UI_PX, AY, AW + CONTENT_FRAME_EXTRA_WIDTH_UI_PX, AH);
         switch (archiveTab) {
             case COLLECTION_TAB -> collection.draw(g);

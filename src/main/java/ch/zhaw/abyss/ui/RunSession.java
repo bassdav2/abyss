@@ -142,7 +142,7 @@ final class RunSession {
                 window.reward();
             }
             case MERCHANT -> window.reward();
-            case SHRINE -> window.shrine();
+            case SHRINE -> window.screenFlow().shrine();
             case CONSOLE -> service.useConsole();
             case EXIT -> window.route();
             case LOCKED -> window.toast("Verriegelt · Sichere zuerst den Raum");

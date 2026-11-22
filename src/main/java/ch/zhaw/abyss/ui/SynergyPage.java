@@ -90,15 +90,15 @@ final class SynergyPage {
     /** Höchstzahl Zeilen der Wirkung im Detailfeld: {@value}. */
     private static final int DETAIL_EFFECT_MAX_LINES = 3;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Seite Synergien.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    SynergyPage(Navigator nav) {
-        this.nav = nav;
+    SynergyPage(ScreenServices services) {
+        this.services = services;
     }
 
     /**

@@ -93,7 +93,8 @@ final class CareerScreen implements Screen {
      */
     private static final int XP_OFFSET_Y_UI_PX = 17;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private int careerTab;
     private final SkillTreePage treePage;
     private final MasteryPage masteryPage;
@@ -101,12 +102,14 @@ final class CareerScreen implements Screen {
     /**
      * Erzeugt den Bildschirm Talente mit den Seiten Skill-Baum und Waffenmeisterschaft.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    CareerScreen(Navigator nav) {
-        this.nav = nav;
-        this.treePage = new SkillTreePage(nav);
-        this.masteryPage = new MasteryPage(nav);
+    CareerScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.treePage = new SkillTreePage(services);
+        this.masteryPage = new MasteryPage(services);
     }
 
     /**
@@ -129,7 +132,7 @@ final class CareerScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var service = nav.service();
+        var service = services.service();
         var profile = service.profile();
         var career = profile.career();
         var trees = SkillTree.values();
@@ -141,7 +144,7 @@ final class CareerScreen implements Screen {
         tabs(g, profile, trees, f);
         g.prefer("ctab." + careerTab);
         foot(g);
-        if (backButton(g)) nav.title();
+        if (backButton(g)) navigation.title();
         rankBar(g, career, f);
         if (careerTab == trees.length) {
             masteryPage.draw(g, career);

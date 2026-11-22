@@ -108,15 +108,18 @@ final class PauseScreen implements Screen {
     /** Oberkante des Hinweises zum Wiedereinstieg in Oberflächenpixeln: {@value}. */
     private static final int HINT_LINE_Y_UI_PX = 476;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
 
     /**
      * Erzeugt den Pause-Bildschirm.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    PauseScreen(Navigator nav) {
-        this.nav = nav;
+    PauseScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
     }
 
     /**
@@ -128,7 +131,7 @@ final class PauseScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var p = run.player();
         drawMenu(g);
         // Überblick über den laufenden Tauchgang
@@ -177,7 +180,11 @@ final class PauseScreen implements Screen {
         g.center(CX, SUBTITLE_Y_UI_PX, "DAS BOOT WARTET.", Pal.TEAL_5);
         String[] labels = {"WEITERSPIELEN", "AUSRÜSTUNG", "BOOTSKARTE", "OPTIONEN", "STEUERUNG"};
         Runnable[] actions = {
-            nav::play, nav::inventory, nav::map, () -> nav.settings(true), () -> nav.help(true)
+            navigation::play,
+            navigation::inventory,
+            navigation::map,
+            () -> navigation.settings(true),
+            () -> navigation.help(true)
         };
         for (int i = 0; i < labels.length; i++)
             if (g.button(
@@ -197,7 +204,7 @@ final class PauseScreen implements Screen {
                 TITLE_BUTTON_HEIGHT_UI_PX,
                 "ZUM HAUPTMENÜ",
                 Tone.QUIET,
-                true)) nav.title();
+                true)) navigation.title();
         g.prefer("pause.0");
     }
 

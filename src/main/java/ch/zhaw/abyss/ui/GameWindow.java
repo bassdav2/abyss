@@ -85,7 +85,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.service = service;
         this.options = new LaunchOptions(arguments);
         this.session = new RunSession(this, clock);
-        var table = new Screens(this);
         gui.onConfirm(() -> audio.play("click"));
         var root = new StackPane(canvas);
         root.setStyle("-fx-background-color: " + PixelView.BACKDROP_CSS_COLOR + ";");
@@ -104,7 +103,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         stage.setMinHeight(MIN_HEIGHT_SCREEN_PX);
         stage.setFullScreenExitHint("");
         controls = new WindowControls(stage, scene, canvas);
-        screens = new ScreenFlow(this, session, table, controls);
+        screens = new ScreenFlow(this, session, controls);
         this.frameLoop = new FrameLoop(this, clock, session, screens);
         controls.onFocusLost(
                 () -> {
@@ -168,62 +167,66 @@ public final class GameWindow implements AutoCloseable, Navigator {
         keys.route(new KeyBindings(event, input));
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#title()}; Einstieg für Start und Oberflächenprüfung. */
     public void title() {
         screens.title();
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#loadout()}; Einstieg für Start und Oberflächenprüfung. */
     public void loadout() {
         screens.loadout();
     }
 
-    @Override
+    /**
+     * Leitet weiter an {@link ScreenFlow#wardrobe()}; Einstieg für Start und Oberflächenprüfung.
+     */
     public void wardrobe() {
         screens.wardrobe();
     }
 
-    @Override
+    /**
+     * Leitet weiter an {@link ScreenFlow#archive(int)}; Einstieg für Start und Oberflächenprüfung.
+     */
     public void archive(int tab) {
         screens.archive(tab);
     }
 
-    @Override
+    /**
+     * Leitet weiter an {@link ScreenFlow#settings(boolean)}; Einstieg für Start und
+     * Oberflächenprüfung.
+     */
     public void settings(boolean inGame) {
         screens.settings(inGame);
     }
 
-    @Override
+    /**
+     * Leitet weiter an {@link ScreenFlow#help(boolean)}; Einstieg für Start und Oberflächenprüfung.
+     */
     public void help(boolean inGame) {
         screens.help(inGame);
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#play()}; Einstieg für Start und Oberflächenprüfung. */
     public void play() {
         screens.play();
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#pause()}; Einstieg für Start und Oberflächenprüfung. */
     public void pause() {
         screens.pause();
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#route()}; Einstieg für Start und Oberflächenprüfung. */
     public void route() {
         screens.route();
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#reward()}; Einstieg für Start und Oberflächenprüfung. */
     public void reward() {
         screens.reward();
     }
 
-    @Override
-    public void shrine() {
-        screens.shrine();
-    }
-
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#career()}; Einstieg für Start und Oberflächenprüfung. */
     public void career() {
         screens.career();
     }
@@ -251,17 +254,19 @@ public final class GameWindow implements AutoCloseable, Navigator {
         screens.chooseLevel(index);
     }
 
-    @Override
+    /**
+     * Leitet weiter an {@link ScreenFlow#inventory()}; Einstieg für Start und Oberflächenprüfung.
+     */
     public void inventory() {
         screens.inventory();
     }
 
-    @Override
+    /** Leitet weiter an {@link ScreenFlow#map()}; Einstieg für Start und Oberflächenprüfung. */
     public void map() {
         screens.map();
     }
 
-    @Override
+    /** Leitet weiter an {@link RunSession#outcome()}; Einstieg für Start und Oberflächenprüfung. */
     public void outcome() {
         session.outcome();
     }

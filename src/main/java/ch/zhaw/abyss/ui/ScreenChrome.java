@@ -135,11 +135,11 @@ final class ScreenChrome {
      * Führt den Rückweg eines Bildschirms aus, der auch aus der Pause erreichbar ist: zurück in die
      * Pause, sonst zum Titel.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
      * @param inGame {@code true}, wenn der Bildschirm aus der Pause geöffnet wurde
      */
-    static void back(Navigator nav, boolean inGame) {
-        if (inGame) nav.pause();
-        else nav.title();
+    static void back(ScreenNavigation navigation, boolean inGame) {
+        if (inGame) navigation.pause();
+        else navigation.title();
     }
 }

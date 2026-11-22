@@ -48,17 +48,21 @@ final class RewardScreen implements Screen {
     /** Oberkante der grossen Karten in Oberflächenpixeln: {@value}. */
     private static final int CARDS_Y_UI_PX = 76;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final Navigator services;
     private final OfferCards cards;
 
     /**
      * Erzeugt den Bildschirm für Beute, Schwarzmarkt und Werkstatt.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
+     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
      */
-    RewardScreen(Navigator nav) {
-        this.nav = nav;
-        this.cards = new OfferCards(nav, this::choose);
+    RewardScreen(ScreenNavigation navigation, Navigator services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.cards = new OfferCards(services, this::choose);
     }
 
     /**
@@ -69,7 +73,7 @@ final class RewardScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var p = run.player();
         var kind = run.room().kind();
         String kicker, title;
@@ -155,7 +159,7 @@ final class RewardScreen implements Screen {
                 FOOT_BUTTON_HEIGHT_UI_PX,
                 leave,
                 Tone.STEEL,
-                true)) nav.play();
+                true)) navigation.play();
     }
 
     /**
@@ -164,14 +168,14 @@ final class RewardScreen implements Screen {
      * @param index Index in den aktuellen Angeboten
      */
     void choose(int index) {
-        var run = nav.run();
+        var run = services.run();
         if (index < 0 || index >= run.offers().size()) return;
         boolean shop =
                 run.room().kind() == RoomPlan.Kind.MERCHANT
                         || run.room().kind() == RoomPlan.Kind.WORKSHOP;
-        if (nav.service().take(run.offers().get(index))) {
-            if (!shop) nav.play();
-        } else nav.toast("Nicht möglich");
+        if (services.service().take(run.offers().get(index))) {
+            if (!shop) navigation.play();
+        } else services.toast("Nicht möglich");
     }
 
     /**

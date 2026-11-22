@@ -88,15 +88,18 @@ final class MapScreen implements Screen {
     /** Oberkante der Zeile zu Durchlauf, Eskalation und Gegnern in Oberflächenpixeln: {@value}. */
     private static final int RUN_LINE_Y_UI_PX = 440;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Bootskarte.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    MapScreen(Navigator nav) {
-        this.nav = nav;
+    MapScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
     }
 
     /**
@@ -107,7 +110,7 @@ final class MapScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var f = g.frame();
         g.header("BOOTSKARTE", "VIERUNDZWANZIG RÄUME.", Tone.TEAL);
         drawSectors(g, f, run);
@@ -139,7 +142,7 @@ final class MapScreen implements Screen {
                 FOOT_BUTTON_HEIGHT_UI_PX,
                 "WEITER  →",
                 Tone.AMBER,
-                true)) nav.play();
+                true)) navigation.play();
         g.text(MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "M · ZURÜCK", Gui.DIM);
     }
 

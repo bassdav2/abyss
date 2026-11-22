@@ -82,15 +82,18 @@ final class TitleScreen implements Screen {
     /** Grundlinie der Statistikzeile in Oberflächenpixeln: {@value}. */
     private static final int STATS_LINE_Y_UI_PX = 500;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
 
     /**
      * Erzeugt den Titelbildschirm.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    TitleScreen(Navigator nav) {
-        this.nav = nav;
+    TitleScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
     }
 
     /**
@@ -102,7 +105,7 @@ final class TitleScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var service = nav.service();
+        var service = services.service();
         var profile = service.profile();
         boolean saved = service.saved().isPresent();
         int count = saved ? MAIN_ROW_COUNT_WITH_RESUME : MAIN_ROW_COUNT;
@@ -113,7 +116,7 @@ final class TitleScreen implements Screen {
         if (saved) {
             if (g.button(
                     "resume", x, y, w, MAIN_BUTTON_HEIGHT_UI_PX, "FORTSETZEN", Tone.AMBER, true))
-                nav.resume();
+                services.resume();
             x += w + gap;
         }
         menuButtons(g, saved, x, w, gap);
@@ -139,7 +142,7 @@ final class TitleScreen implements Screen {
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "NEUER TAUCHGANG",
                 saved ? Tone.STEEL : Tone.AMBER,
-                true)) nav.loadout();
+                true)) navigation.loadout();
         if (g.button(
                 "archive",
                 x + (w + gap),
@@ -148,7 +151,7 @@ final class TitleScreen implements Screen {
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "FREISCHALTEN",
                 Tone.STEEL,
-                true)) nav.archive(0);
+                true)) navigation.archive(0);
         if (g.button(
                 "wardrobe",
                 x + WARDROBE_SLOT_OFFSET * (w + gap),
@@ -157,7 +160,7 @@ final class TitleScreen implements Screen {
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "AUSSEHEN",
                 Tone.STEEL,
-                true)) nav.wardrobe();
+                true)) navigation.wardrobe();
         if (g.button(
                 "settings",
                 x + SETTINGS_SLOT_OFFSET * (w + gap),
@@ -166,7 +169,7 @@ final class TitleScreen implements Screen {
                 MAIN_BUTTON_HEIGHT_UI_PX,
                 "OPTIONEN",
                 Tone.STEEL,
-                true)) nav.settings(false);
+                true)) navigation.settings(false);
     }
 
     private void secondRow(Gui g, Profile profile) {
@@ -178,7 +181,7 @@ final class TitleScreen implements Screen {
                 CAREER_BUTTON_HEIGHT_UI_PX,
                 "TALENTE · RANG " + profile.career().rank(),
                 Tone.VIOLET,
-                true)) nav.career();
+                true)) navigation.career();
         if (g.button(
                 "help",
                 CX - HELP_BUTTON_LEFT_OF_CENTER_UI_PX,
@@ -187,7 +190,7 @@ final class TitleScreen implements Screen {
                 SMALL_BUTTON_HEIGHT_UI_PX,
                 "STEUERUNG",
                 Tone.QUIET,
-                true)) nav.help(false);
+                true)) navigation.help(false);
         if (g.button(
                 "quit",
                 CX + QUIT_BUTTON_RIGHT_OF_CENTER_UI_PX,
@@ -196,7 +199,7 @@ final class TitleScreen implements Screen {
                 SMALL_BUTTON_HEIGHT_UI_PX,
                 "BEENDEN",
                 Tone.QUIET,
-                true)) nav.quit();
+                true)) services.quit();
     }
 
     private static void statsLine(Gui g, Profile profile) {

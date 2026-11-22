@@ -104,15 +104,15 @@ final class CollectionPage {
     /** Oberkante der Synergiezeile eines bekannten Upgrades in Oberflächenpixeln: {@value}. */
     private static final int KNOWN_SYNERGY_Y_UI_PX = 466;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Seite Sammlung.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    CollectionPage(Navigator nav) {
-        this.nav = nav;
+    CollectionPage(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -122,7 +122,7 @@ final class CollectionPage {
      * @param g Oberfläche des laufenden Bildes
      */
     void draw(Gui g) {
-        var profile = nav.service().profile();
+        var profile = services.service().profile();
         var items = Item.values();
         discoveryLine(g, profile, items);
         Item shown = itemGrid(g, profile, items);

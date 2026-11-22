@@ -79,18 +79,18 @@ final class SkillTreePage {
     /** Höchstzahl Zeilen der Wirkung auf der Karte: {@value}. */
     private static final int NODE_EFFECT_MAX_LINES = 2;
 
-    private final Navigator nav;
+    private final ScreenServices services;
     private final SkillNodeDetail detail;
     private String careerNode;
 
     /**
      * Erzeugt die Seite Skill-Baum.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    SkillTreePage(Navigator nav) {
-        this.nav = nav;
-        this.detail = new SkillNodeDetail(nav);
+    SkillTreePage(ScreenServices services) {
+        this.services = services;
+        this.detail = new SkillNodeDetail(services);
     }
 
     /**
@@ -111,7 +111,7 @@ final class SkillTreePage {
      * @param tree gezeigter Skill-Baum
      */
     void draw(Gui g, Profile profile, SkillTree tree) {
-        var service = nav.service();
+        var service = services.service();
         var career = profile.career();
         var f = g.frame();
         boolean open = tree.open(profile);

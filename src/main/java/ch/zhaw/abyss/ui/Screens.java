@@ -28,25 +28,27 @@ final class Screens {
      * Erzeugt die Menüs ausserhalb des Tauchgangs, danach die Bildschirme des Tauchgangs.
      * Vorbereitung und Aussehen teilen sich den Entwurf der Vorbereitung.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
+     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
      */
-    Screens(Navigator nav) {
+    Screens(ScreenNavigation navigation, Navigator services) {
         var draft = new LoadoutDraft();
-        this.titleScreen = new TitleScreen(nav);
-        this.helpScreen = new HelpScreen(nav);
-        this.settingsScreen = new SettingsScreen(nav);
-        this.loadoutScreen = new LoadoutScreen(nav, draft);
-        this.wardrobeScreen = new WardrobeScreen(nav, draft);
-        this.careerScreen = new CareerScreen(nav);
-        this.archiveScreen = new ArchiveScreen(nav);
-        this.pauseScreen = new PauseScreen(nav);
-        this.mapScreen = new MapScreen(nav);
-        this.outcomeScreen = new OutcomeScreen(nav);
-        this.inventoryScreen = new InventoryScreen(nav);
-        this.shrineScreen = new ShrineScreen(nav);
-        this.routeScreen = new RouteScreen(nav);
-        this.rewardScreen = new RewardScreen(nav);
-        this.levelUpScreen = new LevelUpScreen(nav);
+        this.titleScreen = new TitleScreen(navigation, services);
+        this.helpScreen = new HelpScreen(navigation);
+        this.settingsScreen = new SettingsScreen(navigation, services);
+        this.loadoutScreen = new LoadoutScreen(navigation, services, draft);
+        this.wardrobeScreen = new WardrobeScreen(navigation, services, draft);
+        this.careerScreen = new CareerScreen(navigation, services);
+        this.archiveScreen = new ArchiveScreen(navigation, services);
+        this.pauseScreen = new PauseScreen(navigation, services);
+        this.mapScreen = new MapScreen(navigation, services);
+        this.outcomeScreen = new OutcomeScreen(navigation, services);
+        this.inventoryScreen = new InventoryScreen(navigation, services);
+        this.shrineScreen = new ShrineScreen(navigation, services);
+        this.routeScreen = new RouteScreen(navigation, services);
+        this.rewardScreen = new RewardScreen(navigation, services);
+        this.levelUpScreen = new LevelUpScreen(navigation, services);
     }
 
     /**

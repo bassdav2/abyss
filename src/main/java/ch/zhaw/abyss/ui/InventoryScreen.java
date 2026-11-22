@@ -95,17 +95,20 @@ final class InventoryScreen implements Screen {
      */
     private static final int NO_SYNERGY_TOP_UI_PX = 18;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private final InventoryFigure figure;
 
     /**
      * Erzeugt den Ausrüstungsbildschirm mit seiner Figurentafel.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    InventoryScreen(Navigator nav) {
-        this.nav = nav;
-        this.figure = new InventoryFigure(nav);
+    InventoryScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.figure = new InventoryFigure(services);
     }
 
     /**
@@ -117,7 +120,7 @@ final class InventoryScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var p = run.player();
         var s = p.stats();
         var f = g.frame();
@@ -141,7 +144,7 @@ final class InventoryScreen implements Screen {
                 FOOT_BUTTON_HEIGHT_UI_PX,
                 "WEITER  →",
                 Tone.AMBER,
-                true)) nav.play();
+                true)) navigation.play();
     }
 
     /**

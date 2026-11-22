@@ -61,15 +61,15 @@ final class SkillNodeDetail {
     /** Höhe der Kauftaste in Oberflächenpixeln: {@value}. */
     private static final int BUY_BUTTON_HEIGHT_UI_PX = 36;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt das Detailfeld der Talente.
      *
-     * @param nav Zugang zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    SkillNodeDetail(Navigator nav) {
-        this.nav = nav;
+    SkillNodeDetail(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -164,12 +164,12 @@ final class SkillNodeDetail {
                 Tone.VIOLET,
                 buyable && !owned)) {
             if (service.purchase(shown)) {
-                nav.toast(
+                services.toast(
                         shown.weapon() != null
                                 ? shown.weapon().title()
                                         + " freigeschaltet · in der Vorbereitung wählbar"
                                 : shown.title() + " freigeschaltet");
-            } else nav.toast("Nicht genug Punkte");
+            } else services.toast("Nicht genug Punkte");
         }
     }
 }

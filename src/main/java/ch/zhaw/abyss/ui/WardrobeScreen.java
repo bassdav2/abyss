@@ -110,7 +110,8 @@ final class WardrobeScreen implements Screen {
      */
     private static final int LOCK_HINT_OFFSET_Y_UI_PX = 16;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private final LoadoutDraft draft;
     private final WardrobeMirror mirror;
     private Cosmetics look;
@@ -118,19 +119,21 @@ final class WardrobeScreen implements Screen {
     /**
      * Erzeugt den Bildschirm Aussehen.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param draft Entwurf der Vorbereitung; liefert Klasse und Waffe der Figur und bestimmt den
      *     Rückweg
      */
-    WardrobeScreen(Navigator nav, LoadoutDraft draft) {
-        this.nav = nav;
+    WardrobeScreen(ScreenNavigation navigation, ScreenServices services, LoadoutDraft draft) {
+        this.navigation = navigation;
+        this.services = services;
         this.draft = draft;
-        this.mirror = new WardrobeMirror(nav);
+        this.mirror = new WardrobeMirror(services);
     }
 
     /** Lädt das gespeicherte Aussehen des Profils in den Entwurf des Aussehens. */
     void open() {
-        look = nav.service().profile().cosmetics();
+        look = services.service().profile().cosmetics();
     }
 
     /**
@@ -143,7 +146,7 @@ final class WardrobeScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var service = nav.service();
+        var service = services.service();
         var profile = service.profile();
         var f = g.frame();
         g.header("AUSSEHEN", "DEIN ANZUG. DEINE FARBEN.", Tone.TEAL);
@@ -188,7 +191,7 @@ final class WardrobeScreen implements Screen {
                         unlock.cost() + " ♦ KAUFEN",
                         Tone.AMBER,
                         profile.canBuy(unlock))) {
-                    if (service.purchase(unlock)) nav.toast("Freigeschaltet");
+                    if (service.purchase(unlock)) services.toast("Freigeschaltet");
                 }
             }
         }
@@ -234,7 +237,7 @@ final class WardrobeScreen implements Screen {
                 Tone.AMBER,
                 allOwned)) {
             if (service.cosmetics(look)) {
-                nav.toast("Aussehen gespeichert");
+                services.toast("Aussehen gespeichert");
                 leaveWardrobe();
             }
         }
@@ -248,8 +251,8 @@ final class WardrobeScreen implements Screen {
 
     private void leaveWardrobe() {
         look = null;
-        if (draft.current() != null) nav.loadout();
-        else nav.title();
+        if (draft.current() != null) navigation.loadout();
+        else navigation.title();
     }
 
     private static Cosmetics cycle(Cosmetics look, int category, int delta, int count) {

@@ -100,21 +100,24 @@ final class SettingsScreen implements Screen {
     /** Breite einer Zeile mit Kippschalter in Oberflächenpixeln: {@value}. */
     private static final int TOGGLE_WIDTH_UI_PX = 640;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private Settings draft;
 
     /**
      * Erzeugt den Bildschirm Optionen.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    SettingsScreen(Navigator nav) {
-        this.nav = nav;
+    SettingsScreen(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
     }
 
     /** Lädt die gespeicherten Einstellungen des Profils in den Entwurf. */
     void open() {
-        draft = nav.service().profile().settings();
+        draft = services.service().profile().settings();
     }
 
     /**
@@ -149,7 +152,7 @@ final class SettingsScreen implements Screen {
                         flags[DAMAGE_NUMBERS_TOGGLE]);
         g.prefer("slider.0");
         foot(g);
-        if (backButton(g)) ScreenChrome.back(nav, inGame);
+        if (backButton(g)) ScreenChrome.back(navigation, inGame);
         if (g.button(
                 "apply",
                 W - UiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
@@ -159,8 +162,8 @@ final class SettingsScreen implements Screen {
                 "ÜBERNEHMEN",
                 Tone.AMBER,
                 true)) {
-            nav.applySettings(draft);
-            ScreenChrome.back(nav, inGame);
+            services.applySettings(draft);
+            ScreenChrome.back(navigation, inGame);
         }
     }
 

@@ -81,7 +81,7 @@ final class RouteCard {
     /** Wellenzahl, für die die Einzahl WELLE steht: {@value}. */
     private static final int SINGLE_WAVE = 1;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /** Aktion einer ausgelösten Karte; erhält den Index des Raums. */
     private final IntConsumer choose;
@@ -89,11 +89,11 @@ final class RouteCard {
     /**
      * Erzeugt die Routenkarte mit fester Wahlaktion.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param choose Aktion einer ausgelösten Karte, erhält den Index des nächsten Raums
      */
-    RouteCard(Navigator nav, IntConsumer choose) {
-        this.nav = nav;
+    RouteCard(ScreenServices services, IntConsumer choose) {
+        this.services = services;
         this.choose = choose;
     }
 
@@ -110,7 +110,7 @@ final class RouteCard {
      * @param h Höhe in Oberflächenpixeln
      */
     void routeCard(Gui g, RoomPlan room, int index, int x, int y, int w, int h) {
-        var run = nav.run();
+        var run = services.run();
         var f = g.frame();
         int accent =
                 switch (room.kind()) {
@@ -126,7 +126,7 @@ final class RouteCard {
                 mw = w - MONITOR_INSETS_UI_PX,
                 mh = MONITOR_HEIGHT_UI_PX;
         g.screen(mx, my, mw, mh, Tone.TEAL);
-        var art = nav.bank().room(room, run.seed());
+        var art = services.bank().room(room, run.seed());
         RoomCamera.drawCameraPicture(g, f, art, index, new Monitor(mx, my, mw, mh));
         RoomCamera.drawCameraOverlay(g, f, room, index, new Monitor(mx, my, mw, mh));
         var threat = room.threat();

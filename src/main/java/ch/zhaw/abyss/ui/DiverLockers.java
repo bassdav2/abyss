@@ -151,17 +151,17 @@ final class DiverLockers {
      */
     private static final int NAME_TEXT_OFFSET_Y_UI_PX = 159;
 
-    private final Navigator nav;
+    private final ScreenServices services;
     private final LoadoutDraft draft;
 
     /**
      * Erzeugt die Spinde der Vorbereitung.
      *
-     * @param nav Zugang zur Grafikbank und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param draft Entwurf der Vorbereitung, in den die gewählte Klasse geschrieben wird
      */
-    DiverLockers(Navigator nav, LoadoutDraft draft) {
-        this.nav = nav;
+    DiverLockers(ScreenServices services, LoadoutDraft draft) {
+        this.services = services;
         this.draft = draft;
     }
 
@@ -220,7 +220,7 @@ final class DiverLockers {
      * Spielzeit, sonst steht das erste Bild.
      */
     private Sprite idleSprite(Gui g, Profile profile, DiverClass diver, boolean selected) {
-        return nav.bank()
+        return services.bank()
                 .diver(profile.cosmetics(), diver.weapon(), diver)
                 .get(DiverArt.Anim.IDLE)
                 .get(selected ? ((int) (g.time() * IDLE_FRAMES_PER_SECOND)) % IDLE_FRAME_COUNT : 0);
@@ -291,8 +291,8 @@ final class DiverLockers {
                             unlock -> {
                                 if (service.purchase(unlock)) {
                                     draft.replace(draft.current().withDiver(diver));
-                                    nav.toast(diver.title() + " freigeschaltet");
-                                } else nav.toast("Nicht genug Kerne");
+                                    services.toast(diver.title() + " freigeschaltet");
+                                } else services.toast("Nicht genug Kerne");
                             });
     }
 }

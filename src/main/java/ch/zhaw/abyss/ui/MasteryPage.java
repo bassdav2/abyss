@@ -108,15 +108,15 @@ final class MasteryPage {
     /** Höhe der Balkenfüllung in Oberflächenpixeln: {@value}. */
     private static final int BAR_FILL_HEIGHT_UI_PX = 6;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Seite Waffenmeisterschaft.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    MasteryPage(Navigator nav) {
-        this.nav = nav;
+    MasteryPage(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -126,7 +126,7 @@ final class MasteryPage {
      * @param career Talentstand mit den Stufen der Waffenmeisterschaft
      */
     void draw(Gui g, Career career) {
-        var profile = nav.service().profile();
+        var profile = services.service().profile();
         var f = g.frame();
         g.panel(PAGE_X_UI_PX, PAGE_Y_UI_PX, PAGE_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
         var weapons = Weapon.values();

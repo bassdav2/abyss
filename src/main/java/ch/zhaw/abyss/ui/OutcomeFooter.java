@@ -56,15 +56,18 @@ final class OutcomeFooter {
     /** Höhe der Haupttaste in Oberflächenpixeln: {@value}. */
     private static final int PRIMARY_BUTTON_HEIGHT_UI_PX = 40;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
 
     /**
      * Erzeugt die Fusszeile des Ergebnisbildschirms.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    OutcomeFooter(Navigator nav) {
-        this.nav = nav;
+    OutcomeFooter(ScreenNavigation navigation, ScreenServices services) {
+        this.navigation = navigation;
+        this.services = services;
     }
 
     /**
@@ -88,7 +91,7 @@ final class OutcomeFooter {
                     PRIMARY_BUTTON_HEIGHT_UI_PX,
                     "NÄCHSTER DURCHLAUF  →",
                     Tone.AMBER,
-                    true)) nav.nextCycle();
+                    true)) services.nextCycle();
         } else if (g.button(
                 "primary",
                 W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
@@ -97,7 +100,7 @@ final class OutcomeFooter {
                 PRIMARY_BUTTON_HEIGHT_UI_PX,
                 "ERNEUT TAUCHEN [R]",
                 Tone.AMBER,
-                true)) nav.startRun(service.profile().loadout(), System.nanoTime());
+                true)) services.startRun(service.profile().loadout(), System.nanoTime());
         g.prefer("primary");
     }
 
@@ -115,7 +118,7 @@ final class OutcomeFooter {
                 MENU_BUTTON_HEIGHT_UI_PX,
                 "ZUM HAUPTMENÜ",
                 Tone.QUIET,
-                true)) nav.title();
+                true)) navigation.title();
         if (g.button(
                 "career",
                 CAREER_BUTTON_X_UI_PX,
@@ -124,7 +127,7 @@ final class OutcomeFooter {
                 SIDE_BUTTON_HEIGHT_UI_PX,
                 "TALENTE",
                 Tone.VIOLET,
-                true)) nav.career();
+                true)) navigation.career();
         if (g.button(
                 "archive",
                 ARCHIVE_BUTTON_X_UI_PX,
@@ -133,6 +136,6 @@ final class OutcomeFooter {
                 SIDE_BUTTON_HEIGHT_UI_PX,
                 "FREISCHALTEN",
                 Tone.STEEL,
-                true)) nav.archive(0);
+                true)) navigation.archive(0);
     }
 }

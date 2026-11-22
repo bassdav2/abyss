@@ -95,15 +95,15 @@ final class WardrobeMirror {
     /** Vergrösserung der kleinen Vorschauen: {@value}. */
     private static final int PREVIEW_SCALE = 2;
 
-    private final Navigator nav;
+    private final ScreenServices services;
 
     /**
      * Erzeugt den Spiegel des Aussehens.
      *
-     * @param nav Zugang zur Grafikbank
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    WardrobeMirror(Navigator nav) {
-        this.nav = nav;
+    WardrobeMirror(ScreenServices services) {
+        this.services = services;
     }
 
     /**
@@ -116,7 +116,7 @@ final class WardrobeMirror {
      * @param weapon Waffe der Figur
      */
     void draw(Gui g, Frame f, Cosmetics look, DiverClass diver, Weapon weapon) {
-        var anims = nav.bank().diver(look, weapon, diver);
+        var anims = services.bank().diver(look, weapon, diver);
         // Spiegel
         g.panel(
                 UiMetrics.SCREEN_MARGIN_UI_PX,

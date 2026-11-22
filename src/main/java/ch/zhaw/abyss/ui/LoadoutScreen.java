@@ -119,7 +119,8 @@ final class LoadoutScreen implements Screen {
     /** Oberkante des Seed-Hinweises unter der Taste Tauchen in Oberflächenpixeln: {@value}. */
     private static final int SEED_HINT_Y_UI_PX = 456;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final ScreenServices services;
     private final LoadoutDraft draft;
     private final DiverLockers lockers;
     private final DiverDossier dossier;
@@ -129,13 +130,15 @@ final class LoadoutScreen implements Screen {
     /**
      * Erzeugt die Vorbereitung mit Spinden, Personalakte und Wahlschaltern.
      *
-     * @param nav Navigation zwischen den Bildschirmen, Zugang zum Spieldienst und zu Meldungen
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param draft Entwurf der Vorbereitung, den auch das Aussehen liest
      */
-    LoadoutScreen(Navigator nav, LoadoutDraft draft) {
-        this.nav = nav;
+    LoadoutScreen(ScreenNavigation navigation, ScreenServices services, LoadoutDraft draft) {
+        this.navigation = navigation;
+        this.services = services;
         this.draft = draft;
-        this.lockers = new DiverLockers(nav, draft);
+        this.lockers = new DiverLockers(services, draft);
         this.dossier = new DiverDossier(draft);
         this.selectors = new LoadoutSelectors(draft);
     }
@@ -144,7 +147,7 @@ final class LoadoutScreen implements Screen {
      * Passt den Entwurf beim Öffnen an das Profil an (siehe {@link LoadoutDraft#fitTo(Profile)}).
      */
     void open() {
-        var profile = nav.service().profile();
+        var profile = services.service().profile();
         draft.fitTo(profile);
     }
 
@@ -158,7 +161,7 @@ final class LoadoutScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var service = nav.service();
+        var service = services.service();
         var profile = service.profile();
         var f = g.frame();
         g.header("VORBEREITUNG", "WER TAUCHT HEUTE?", Tone.AMBER);
@@ -213,7 +216,7 @@ final class LoadoutScreen implements Screen {
     private void footerButtons(Gui g, GameService service) {
         if (backButton(g)) {
             service.rememberLoadout(draft.current());
-            nav.title();
+            navigation.title();
         }
         if (g.button(
                 "wardrobe",
@@ -225,7 +228,7 @@ final class LoadoutScreen implements Screen {
                 Tone.STEEL,
                 true)) {
             service.rememberLoadout(draft.current());
-            nav.wardrobe();
+            navigation.wardrobe();
         }
     }
 
@@ -254,7 +257,7 @@ final class LoadoutScreen implements Screen {
                 Tone.AMBER,
                 true)) {
             long value = seed.isBlank() ? System.nanoTime() : Long.parseLong(seed);
-            nav.startRun(draft.current(), value);
+            services.startRun(draft.current(), value);
         }
         g.center(
                 SEED_HINT_CENTER_X_UI_PX,

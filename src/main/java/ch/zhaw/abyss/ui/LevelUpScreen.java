@@ -36,17 +36,21 @@ final class LevelUpScreen implements Screen {
     /** Abstand der Statuszeile von der Oberkante der Fusszeile in Oberflächenpixeln: {@value}. */
     private static final int STATUS_TEXT_TOP_UI_PX = 20;
 
-    private final Navigator nav;
+    private final ScreenNavigation navigation;
+    private final Navigator services;
     private final OfferCards cards;
 
     /**
      * Erzeugt den Bildschirm für das Level-Up.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param navigation Wechsel zwischen den Bildschirmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
+     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
      */
-    LevelUpScreen(Navigator nav) {
-        this.nav = nav;
-        this.cards = new OfferCards(nav, this::chooseLevel);
+    LevelUpScreen(ScreenNavigation navigation, Navigator services) {
+        this.navigation = navigation;
+        this.services = services;
+        this.cards = new OfferCards(services, this::chooseLevel);
     }
 
     /**
@@ -58,7 +62,7 @@ final class LevelUpScreen implements Screen {
      */
     @Override
     public void draw(Gui g, boolean inGameModal) {
-        var run = nav.run();
+        var run = services.run();
         var p = run.player();
         int shown = p.level() - run.pendingLevelUps() + 1;
         g.header(
@@ -98,12 +102,12 @@ final class LevelUpScreen implements Screen {
      * @param index Index in den Angeboten des Level-Ups
      */
     void chooseLevel(int index) {
-        var run = nav.run();
+        var run = services.run();
         var offers = run.levelOffers();
         if (index < 0 || index >= offers.size()) return;
-        if (nav.service().chooseLevelUp(offers.get(index))) {
-            if (run.pendingLevelUps() == 0) nav.play();
-        } else nav.toast("Nicht möglich");
+        if (services.service().chooseLevelUp(offers.get(index))) {
+            if (run.pendingLevelUps() == 0) navigation.play();
+        } else services.toast("Nicht möglich");
     }
 
     /**

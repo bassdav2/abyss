@@ -43,7 +43,7 @@ import javax.imageio.ImageIO;
  * Startwert im Spiel aus der Systemzeit stammen kann. Solche Startwerte erscheinen in keiner
  * Aufzeichnung ({@link #expectSeed(long)}, {@link #nameSeed(long, String)}).
  */
-final class ScreenStage implements Navigator {
+final class ScreenStage implements Navigator, ScreenNavigation {
     /** Ansichten des Hauptfensters mit ihrer festen Bezeichnung in den Solldateien. */
     enum View {
         /** Titelbild. */
@@ -142,7 +142,7 @@ final class ScreenStage implements Navigator {
         this.bank = bank;
         this.renderer = new WorldRenderer(font, bank);
         this.gui = new Gui(font);
-        this.screens = new Screens(this);
+        this.screens = new Screens(this, this);
         this.states = screens.byId();
         this.pictures = pictures;
         gui.onConfirm(() -> confirmations++);
