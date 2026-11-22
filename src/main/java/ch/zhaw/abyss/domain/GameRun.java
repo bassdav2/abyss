@@ -45,7 +45,7 @@ public final class GameRun {
     /** Spielraum über der grössten Schrittweite in Sekunden, damit Rundung nicht ablehnt. */
     private static final double STEP_TOLERANCE_SECONDS = 1e-8;
 
-    /** Saat des Platzhalterstroms im Feld {@link #rng} bis zum ersten Raumeintritt; nie ändern. */
+    /** Saat des Platzhalterstroms in {@link #rng} bis zum ersten Raumeintritt. Wert nie ändern. */
     private static final int PLACEHOLDER_SEED = 1;
 
     /** Erste Kennung, die ein Raum vergibt; die Figur trägt die Kennung 1. */
