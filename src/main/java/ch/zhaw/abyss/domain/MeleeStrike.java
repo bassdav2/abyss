@@ -66,15 +66,16 @@ final class MeleeStrike {
      */
     void update(Swing swing) {
         var p = run.player;
-        if (p.swingTime >= swing.windup() && p.swingTime <= swing.windup() + swing.active()) {
-            if (!p.waveFired && p.build.stacks(Item.BLADE_WAVE) > 0) {
-                p.waveFired = true;
+        if (p.melee.swingTime >= swing.windup()
+                && p.melee.swingTime <= swing.windup() + swing.active()) {
+            if (!p.melee.waveFired && p.build.stacks(Item.BLADE_WAVE) > 0) {
+                p.melee.waveFired = true;
                 bladeWaves.fire(swing, p.facing);
             }
             strikeZone.hit(swing, false);
             if (p.build.weapon == Weapon.ANCHOR
-                    && p.swingIndex == SECOND_SWING_INDEX
-                    && !p.swingFired) anchorWaves(swing);
+                    && p.melee.swingIndex == SECOND_SWING_INDEX
+                    && !p.melee.swingFired) anchorWaves(swing);
         }
     }
 
@@ -87,7 +88,7 @@ final class MeleeStrike {
      */
     private void anchorWaves(Swing swing) {
         var p = run.player;
-        p.swingFired = true;
+        p.melee.swingFired = true;
         for (int side : new int[] {-1, 1}) {
             var wave =
                     run.projectileSpawner.shoot(

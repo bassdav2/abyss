@@ -99,7 +99,8 @@ final class StrikeZone {
                             p.y - height + AIR_ZONE_DROP,
                             reach + AIR_ZONE_BACK_REACH,
                             height);
-        else if (p.build.weapon == Weapon.SCYTHE && p.swingIndex == ComboAttack.THIRD_SWING_INDEX)
+        else if (p.build.weapon == Weapon.SCYTHE
+                && p.melee.swingIndex == ComboAttack.THIRD_SWING_INDEX)
             // Sensenschwung rundherum: trifft vor und hinter der Figur
             zone = new Bounds(p.x - reach, p.y - height - GROUND_ZONE_LIFT, reach * 2, height);
         else
@@ -125,9 +126,9 @@ final class StrikeZone {
         var p = run.player;
         for (var crate : run.crates)
             if (crate.intact()
-                    && !p.swingCrates.contains(crate)
+                    && !p.melee.swingCrates.contains(crate)
                     && zone.intersects(crate.bounds())) {
-                p.swingCrates.add(crate);
+                p.melee.swingCrates.add(crate);
                 if (crate.hit(damage * p.build.stats.damage())) run.loot.breakCrate(crate);
             }
     }
@@ -151,18 +152,18 @@ final class StrikeZone {
                                 zone.x() + zone.width(),
                                 zone.y() + zone.height());
         for (var e : candidates) {
-            if (!e.alive() || e.untargetable() || p.swingHits.contains(e.id)) continue;
+            if (!e.alive() || e.untargetable() || p.melee.swingHits.contains(e.id)) continue;
             if (!zone.intersects(e.bounds())) continue;
-            p.swingHits.add(e.id);
+            p.melee.swingHits.add(e.id);
             run.combat.hitEnemy(e, damage, Combat.Source.MELEE, swing.knockback(), p.x);
-            if (p.chainedThisSwing) continue;
+            if (p.melee.chainedThisSwing) continue;
             if (p.build.weapon.chains()) {
-                p.chainedThisSwing = true;
+                p.melee.chainedThisSwing = true;
                 run.combat.chain(e, damage * WEAPON_CHAIN_DAMAGE_SHARE, WEAPON_CHAIN_RANGE);
             }
-            if (p.swingIndex == ComboAttack.THIRD_SWING_INDEX
+            if (p.melee.swingIndex == ComboAttack.THIRD_SWING_INDEX
                     && p.build.stacks(Item.ARC_COIL) > 0) {
-                p.chainedThisSwing = true;
+                p.melee.chainedThisSwing = true;
                 run.combat.chain(
                         e,
                         ARC_COIL_DAMAGE_PER_STACK * p.build.stacks(Item.ARC_COIL),

@@ -80,7 +80,7 @@ final class ComboAttack {
     boolean canAttack() {
         var p = run.player;
         if (p.dashTime > 0 || p.slamming) return false;
-        return p.swing == null || p.swingTime >= p.swing.cancelTime();
+        return p.melee.swing == null || p.melee.swingTime >= p.melee.swing.cancelTime();
     }
 
     /**
@@ -104,20 +104,20 @@ final class ComboAttack {
         Swing swing;
         if (air) {
             swing = p.build.weapon.air();
-            p.swingIndex = AIR_SWING_INDEX;
+            p.melee.swingIndex = AIR_SWING_INDEX;
         } else {
             if (p.comboTimer <= 0) p.comboStep = FIRST_COMBO_STEP;
-            p.swingIndex = p.comboStep % combo.size();
-            swing = combo.get(p.swingIndex);
-            p.comboStep = (p.swingIndex + 1) % combo.size();
+            p.melee.swingIndex = p.comboStep % combo.size();
+            swing = combo.get(p.melee.swingIndex);
+            p.comboStep = (p.melee.swingIndex + 1) % combo.size();
         }
-        p.swing = swing;
-        p.swingTime = 0;
-        p.swingHits.clear();
-        p.swingCrates.clear();
-        p.swingFired = false;
-        p.waveFired = false;
-        p.chainedThisSwing = false;
+        p.melee.swing = swing;
+        p.melee.swingTime = 0;
+        p.melee.swingHits.clear();
+        p.melee.swingCrates.clear();
+        p.melee.swingFired = false;
+        p.melee.waveFired = false;
+        p.melee.chainedThisSwing = false;
         p.comboTimer = swing.duration() / attackSpeed() + COMBO_GRACE_SECONDS;
         if (!air && !swing.ranged())
             p.lungeVelocity = p.facing * swing.lunge() * LUNGE_SPEED_FACTOR;
@@ -130,7 +130,7 @@ final class ComboAttack {
                         GameEvent.Type.SWING,
                         p.x + p.facing * EVENT_OFFSET_X,
                         p.y - EVENT_HEIGHT,
-                        p.swingIndex,
+                        p.melee.swingIndex,
                         swing.style().name()));
     }
 
@@ -141,17 +141,17 @@ final class ComboAttack {
      */
     void updateSwing(double dt) {
         var p = run.player;
-        var swing = p.swing;
+        var swing = p.melee.swing;
         if (swing == null) return;
-        p.swingTime += dt * attackSpeed();
+        p.melee.swingTime += dt * attackSpeed();
         if (swing.style() == Swing.Style.SLAM) {
             slamStrike.update(swing);
         } else if (swing.ranged()) {
-            if (!p.swingFired && p.swingTime >= swing.windup()) {
-                p.swingFired = true;
+            if (!p.melee.swingFired && p.melee.swingTime >= swing.windup()) {
+                p.melee.swingFired = true;
                 harpoonVolley.fire(swing);
             }
         } else meleeStrike.update(swing);
-        if (p.swingTime >= swing.duration() && !p.slamming) p.swing = null;
+        if (p.melee.swingTime >= swing.duration() && !p.slamming) p.melee.swing = null;
     }
 }

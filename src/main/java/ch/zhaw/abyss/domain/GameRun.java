@@ -417,7 +417,7 @@ public final class GameRun {
     private void endRunIfPlayerFell() {
         if (!player.alive() && phase != Phase.DEFEAT && phase != Phase.VICTORY) {
             phase = Phase.DEFEAT;
-            player.swing = null;
+            player.melee.swing = null;
             emit(GameEvent.at(GameEvent.Type.DEFEAT, player.x, player.y));
         }
     }
@@ -525,7 +525,7 @@ public final class GameRun {
      */
     private void winRun() {
         phase = Phase.VICTORY;
-        player.swing = null;
+        player.melee.swing = null;
         player.dashTime = 0;
         player.abilities.shieldTime = 0;
         player.vx = 0;

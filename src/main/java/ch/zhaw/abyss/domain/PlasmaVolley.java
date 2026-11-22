@@ -53,7 +53,7 @@ final class PlasmaVolley {
      */
     void fire(Swing swing, double originX, double originY, double aim, int count) {
         var p = run.player;
-        boolean heavy = p.swingIndex == ComboAttack.THIRD_SWING_INDEX;
+        boolean heavy = p.melee.swingIndex == ComboAttack.THIRD_SWING_INDEX;
         for (int i = 0; i < count; i++) {
             double angle = aim + (i - (count - 1) / 2.0) * FAN_STEP_RADIANS;
             var plasma =

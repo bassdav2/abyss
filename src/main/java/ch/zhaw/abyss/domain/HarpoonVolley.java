@@ -91,7 +91,7 @@ final class HarpoonVolley {
                             HARPOON_RADIUS,
                             HARPOON_LIFE_SECONDS);
             harpoon.pierce =
-                    (p.swingIndex == ComboAttack.THIRD_SWING_INDEX
+                    (p.melee.swingIndex == ComboAttack.THIRD_SWING_INDEX
                                     ? HEAVY_PIERCE_COUNT
                                     : BASE_PIERCE_COUNT)
                             + p.build.stacks(Item.BLADE_WAVE);

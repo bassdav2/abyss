@@ -1,8 +1,5 @@
 package ch.zhaw.abyss.domain;
 
-import java.util.HashSet;
-import java.util.Set;
-
 /**
  * Die gesteuerte Figur mit Build, Ressourcen und Kampfzeitgebern. Abgeleitete Werte liegen in
  * {@link StatSheet} und werden bei jeder Änderung des Builds neu berechnet. Beim Raumeintritt setzt
@@ -58,6 +55,9 @@ public final class Player extends Actor {
     /** Fähigkeit der Figur: Abklingzeit und laufende Wirkungen. */
     final AbilityState abilities = new AbilityState();
 
+    /** Nahkampf der Figur: laufender Schlag mit Merkern und Trefferlisten. */
+    final MeleeState melee = new MeleeState();
+
     /** Level im Tauchgang, ab 0. */
     int level;
 
@@ -66,15 +66,6 @@ public final class Player extends Actor {
 
     /** Gesammelte XP zum nächsten Level. */
     double xp;
-
-    /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
-    boolean waveFired;
-
-    /** Laufender Schlag oder {@code null}. */
-    Swing swing;
-
-    /** Verstrichene Zeit im laufenden Schlag in Sekunden. */
-    double swingTime;
 
     /** Sekunden, in denen der nächste Schlag die Kombination fortsetzt. */
     double comboTimer;
@@ -85,23 +76,8 @@ public final class Player extends Actor {
     /** Index des nächsten Kombinationsschlags. */
     int comboStep;
 
-    /** Index des laufenden Schlags in der Kombination; -1 steht für den Luftangriff. */
-    int swingIndex;
-
-    /** {@code true}, sobald der laufende Schlag Fernschuss oder Bodenwellen ausgelöst hat. */
-    boolean swingFired;
-
     /** Nachbrenner geladen: Der nächste direkte Treffer nach dem Ausweichen wird verstärkt. */
     boolean afterburner;
-
-    /** {@code true}, sobald der laufende Schlag einen Kettenblitz ausgelöst hat. */
-    boolean chainedThisSwing;
-
-    /** Kennungen der Gegner, die der laufende Schlag schon getroffen hat. */
-    final Set<Long> swingHits = new HashSet<>();
-
-    /** Kisten, die der laufende Schlag schon getroffen hat. */
-    final Set<SupplyCrate> swingCrates = new HashSet<>();
 
     /** Sprung- und Ausweichgedächtnis; nur {@link PlayerMotor} liest und schreibt es. */
     final MoveState moves = new MoveState();
@@ -189,7 +165,7 @@ public final class Player extends Actor {
         facing = FACING_RIGHT;
         grounded = true;
         platform = null;
-        swing = null;
+        melee.swing = null;
         slamming = false;
         dashTime = 0;
         dashCooldown = 0;
@@ -281,7 +257,7 @@ public final class Player extends Actor {
      * @return laufender Schlag oder {@code null}
      */
     public Swing swing() {
-        return swing;
+        return melee.swing;
     }
 
     /**
@@ -290,7 +266,7 @@ public final class Player extends Actor {
      * @return Zeit in Sekunden
      */
     public double swingTime() {
-        return swingTime;
+        return melee.swingTime;
     }
 
     /**
@@ -381,6 +357,6 @@ public final class Player extends Actor {
      * @return {@code true}, solange ein Schlag läuft
      */
     public boolean attacking() {
-        return swing != null;
+        return melee.swing != null;
     }
 }

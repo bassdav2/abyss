@@ -188,7 +188,7 @@ final class PlayerHurt {
     private static void interruptUnlessSwarm(Player p, double direction, boolean swarm) {
         if (!swarm) {
             // Schwarmbisse unterbrechen keine Angriffe, sonst wäre man in Horden wehrlos.
-            p.swing = null;
+            p.melee.swing = null;
             p.slamming = false;
             p.lungeVelocity = direction * HIT_KNOCKBACK_SPEED;
             if (p.grounded) p.vy = HIT_HOP_VELOCITY;

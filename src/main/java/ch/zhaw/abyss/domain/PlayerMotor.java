@@ -240,7 +240,8 @@ final class PlayerMotor {
      * @return {@code true}, solange Ausholen oder Trefferfenster des laufenden Schlags andauern
      */
     static boolean committed(Player p) {
-        return p.swing != null && p.swingTime < p.swing.windup() + p.swing.active();
+        return p.melee.swing != null
+                && p.melee.swingTime < p.melee.swing.windup() + p.melee.swing.active();
     }
 
     /**

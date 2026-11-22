@@ -82,7 +82,7 @@ final class PlayerDash {
         p.protection.invulnerableTime =
                 Math.max(DASH_INVULNERABLE_SECONDS, p.protection.invulnerableTime);
         if (!p.grounded) p.moves.useAirDash();
-        p.swing = null;
+        p.melee.swing = null;
         p.moves.clearDashHits();
         if (p.build.stacks(Item.AFTERBURNER) > 0) p.afterburner = true;
         if (p.build.stacks(Item.PHASE_CORE) > 0 && run.view().phase() == GameRun.Phase.RUNNING)
