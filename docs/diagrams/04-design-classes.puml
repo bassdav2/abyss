@@ -17,7 +17,7 @@ skinparam packageBorderColor #6E8B91
 skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
-title Design-Klassendiagramm: Kern der Domänenschicht (Gegner, Kampf, Spielstand)
+title Design-Klassendiagramm: Kern der Domänenschicht (Tauchgang, Figur, Gegner, Kampf, Spielstand)
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 package "application" {
@@ -47,14 +47,24 @@ package "infrastructure" {
  class CheckpointCodec <<Data Mapper>>
 }
 package "domain" {
- class GameRun <<Fassade>> {
+ class GameRun <<Fassade: Kommandos>> {
   + update(seconds, input)
   + take(offer): boolean
   + chooseNextRoom(branch): boolean
-  + checkpoint(): RunCheckpoint
+  + useConsole(): boolean …
   + {static} restore(checkpoint, itemPool, weaponPool, meta): GameRun
+  + view(): RunView
   + drainEvents(): List<GameEvent>
  }
+ class RunView <<Fassade: Abfragen>> {
+  + phase(): Phase
+  + player(): Player
+  + enemies(): List<Enemy>
+  + offers(): List<Offer>
+  + interaction(): Interaction
+  + checkpoint(): RunCheckpoint …
+ }
+ class "PlayerStep, HazardUpkeep, MedkitUse,\nRoomSeed, SynergyAnnouncer" as RunParts
  class RunCheckpoint <<Memento, Record>>
  class Combat <<Fassade>> {
   ~ hitEnemy(enemy, base, source, knockback, x): double
@@ -73,7 +83,18 @@ package "domain" {
   ~ move(layout, dt)
   + bounds(): Bounds
  }
- class Player
+ class Player <<Verbund>> {
+  ~ recompute()
+  ~ install(item)
+  ~ enterRoom()
+  + build(): Build
+  + supplies(): Supplies
+  + protection(): Protection
+  + abilities(): AbilityState
+  + melee(): MeleeState
+  + moves(): MoveState
+ }
+ class "Build, Supplies, Protection,\nAbilityState, MeleeState, MoveState" as PlayerParts
  class Projectile
  class Pickup
  class Enemy {
@@ -139,6 +160,9 @@ GameService ..> RunCheckpoint : verwahrt
 FileGameRepository ..|> GameRepository
 FileGameRepository ..> CheckpointCodec
 GameRun ..> RunCheckpoint : erzeugt / liest
+GameRun *-- "1" RunView : view()
+RunView ..> GameRun : liest
+GameRun --> RunParts
 GameRun *-- "1" Player
 GameRun *-- "0..*" Enemy
 GameRun *-- "0..*" Projectile
@@ -150,6 +174,7 @@ Body <|-- Actor
 Body <|-- Projectile
 Body <|-- Pickup
 Actor <|-- Player
+Player *-- "je 1" PlayerParts
 Actor <|-- Enemy
 Enemy <|-- Boss
 EnemyFactory ..> Enemy : erzeugt
