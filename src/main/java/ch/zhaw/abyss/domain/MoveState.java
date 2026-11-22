@@ -4,14 +4,17 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Sprung- und Ausweichgedächtnis der Figur: Koyotezeit, Sprungpuffer, verbrauchte Luftsprünge, das
- * Luftausweichen und die Gegner, die der Klingenrumpf im laufenden Ausweichen schon getroffen hat.
+ * Bewegungsgedächtnis der Figur: Sprung (Koyotezeit, Sprungpuffer, verbrauchte Luftsprünge),
+ * Ausweichen samt Dauer, Abklingzeit, Luftausweichen und Treffern des Klingenrumpfs, Vorwärtsschub,
+ * Stampfer und Nachbrenner.
  *
- * <p>Nicht zuständig für Ausweichdauer, Abklingzeit, Vorwärtsschub und Nachbrenner; diese Felder
- * bleiben in {@link Player}, weil Dateien ausserhalb der Bewegung sie lesen. Je Figur ein Exemplar;
- * der Raumeintritt setzt nichts davon zurück.
+ * <p>Oberfläche und Tests sehen nur die drei öffentlichen Abfragen. Das Sprunggedächtnis ist privat
+ * und hat Übergänge als Methoden, die nur {@link PlayerMotor} und {@link PlayerDash} rufen.
+ * Ausweichdauer, Abklingzeit, Schub, Stampfer und Nachbrenner sind paketinterne Felder, weil auch
+ * Angriff und Schaden sie lesen und setzen. Je Figur ein Exemplar; der Raumeintritt setzt diese
+ * fünf Felder zurück, das Sprunggedächtnis nicht.
  *
- * <p>Muster: Information Expert (Zustandsobjekt der Figur), Mitspieler {@link Player}, {@link
+ * <p>Muster: Information Expert (Bewegungsgedächtnis der Figur), Mitspieler {@link Player}, {@link
  * PlayerMotor}.
  */
 public final class MoveState {
@@ -36,10 +39,10 @@ public final class MoveState {
     /** Kennungen der Gegner, die der Klingenrumpf im laufenden Ausweichen getroffen hat. */
     private final Set<Long> dashHits = new HashSet<>();
 
-    /** Restdauer des Ausweichens in Sekunden. */
+    /** Restdauer des Ausweichens in Sekunden, ab 0; über 0 weicht die Figur gerade aus. */
     double dashTime;
 
-    /** Abklingzeit des Ausweichens in Sekunden. */
+    /** Restliche Abklingzeit des Ausweichens in Sekunden, ab 0. */
     double dashCooldown;
 
     /** Vorwärtsschub in Welteinheiten je Sekunde; klingt in {@link PlayerMotor} ab. */
