@@ -62,14 +62,11 @@ public final class GameRun {
     /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
     public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
 
-    /** Höchstzahl feindlicher Geschosse gleichzeitig; weitere verwirft {@link #shoot}. */
-    static final int MAX_HOSTILE_SHOTS = 650;
-
     /**
-     * Höchstzahl aller Geschosse gleichzeitig; darüber verwirft {@link #shoot} weitere Geschosse
-     * der Figur.
+     * Höchstzahl feindlicher Geschosse gleichzeitig. Leitet weiter an {@link
+     * ProjectileSpawner#MAX_HOSTILE_SHOTS}.
      */
-    static final int MAX_SHOTS = 2400;
+    static final int MAX_HOSTILE_SHOTS = ProjectileSpawner.MAX_HOSTILE_SHOTS;
 
     /** Grösste erlaubte Schrittweite eines Simulationsschritts in Sekunden (1/30 s). */
     private static final double MAX_STEP_SECONDS = 1.0 / 30;
@@ -162,18 +159,6 @@ public final class GameRun {
     /** Anteil des Höchstlebens, den die Figur zu Beginn eines weiteren Durchlaufs erhält. */
     private static final double NEXT_RUN_CYCLE_HEAL_SHARE = .5;
 
-    /** Abstand der beiden Druckwellen von ihrem Ursprung beim Entstehen in Welteinheiten. */
-    private static final int SHOCKWAVE_OFFSET = 70;
-
-    /** Höhe der Druckwellen über dem Boden in Welteinheiten. */
-    private static final int SHOCKWAVE_HEIGHT = 18;
-
-    /** Radius einer Druckwelle in Welteinheiten. */
-    private static final int SHOCKWAVE_RADIUS = 22;
-
-    /** Lebensdauer einer Druckwelle in Sekunden. */
-    private static final int SHOCKWAVE_LIFE_SECONDS = 4;
-
     /** Zusätzliche Medkits eines fortgesetzten Tauchgangs: keine. */
     private static final int RESUMED_BONUS_KITS = 0;
 
@@ -234,6 +219,9 @@ public final class GameRun {
 
     /** Flug und Treffer aller Geschosse. */
     final Ballistics ballistics = new Ballistics(this);
+
+    /** Erzeugt Geschosse unter den Obergrenzen des Raums. */
+    private final ProjectileSpawner projectileSpawner = new ProjectileSpawner(this);
 
     /** Fundstücke und Kisten: fallen lassen, anziehen, gutschreiben. */
     final Loot loot = new Loot(this);
@@ -1094,11 +1082,8 @@ public final class GameRun {
     }
 
     /**
-     * Erzeugt ein Geschoss und fügt es in den Raum ein.
-     *
-     * <p>Bitgenau (V2): Die Kennung wird immer verbraucht, auch wenn das Geschoss wegen einer
-     * Obergrenze verworfen wird. Der Aufrufer erhält dann ein Geschoss, das in keiner Liste steht;
-     * er darf es weiter ausstatten, es fliegt aber nie.
+     * Erzeugt ein Geschoss und fügt es in den Raum ein; verbraucht immer eine Kennung, auch für ein
+     * verworfenes Geschoss. Leitet weiter an {@link ProjectileSpawner#shoot}.
      *
      * @param kind Art des Geschosses
      * @param friendly {@code true} für ein Geschoss der Figur
@@ -1121,36 +1106,20 @@ public final class GameRun {
             double damage,
             double radius,
             double life) {
-        var projectile =
-                new Projectile(nextId++, kind, friendly, x, y, vx, vy, damage, radius, life);
-        // Riesige Schwärme dürfen den Raum nicht unbegrenzt mit Geschossen fluten.
-        if (!friendly && hostileShots >= MAX_HOSTILE_SHOTS) return projectile;
-        if (friendly && projectiles.size() >= MAX_SHOTS) return projectile;
-        if (!friendly) hostileShots++;
-        projectiles.add(projectile);
-        return projectile;
+        return projectileSpawner.shoot(kind, friendly, x, y, vx, vy, damage, radius, life);
     }
 
     /**
      * Schickt zwei feindliche Druckwellen am Boden los, eine nach links und eine nach rechts.
-     * Verbraucht zwei Kennungen, zuerst für die linke Welle.
+     * Verbraucht zwei Kennungen, zuerst für die linke Welle. Leitet weiter an {@link
+     * ProjectileSpawner#shockwaves}.
      *
      * @param x Ursprung, horizontal
      * @param damage Schaden je Welle
      * @param speed Tempo in Welteinheiten je Sekunde
      */
     void shockwaves(double x, double damage, double speed) {
-        for (int side : new int[] {-1, 1})
-            shoot(
-                    Projectile.Kind.SHOCKWAVE,
-                    false,
-                    x + side * SHOCKWAVE_OFFSET,
-                    FLOOR - SHOCKWAVE_HEIGHT,
-                    side * speed,
-                    0,
-                    damage,
-                    SHOCKWAVE_RADIUS,
-                    SHOCKWAVE_LIFE_SECONDS);
+        projectileSpawner.shockwaves(x, damage, speed);
     }
 
     /**
