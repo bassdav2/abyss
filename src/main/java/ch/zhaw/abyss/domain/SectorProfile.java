@@ -135,8 +135,8 @@ final class SectorProfile {
                             new ArenaFixture(Fixture.Kind.CONSOLE, .52, 1, 0),
                             new ArenaFixture(Fixture.Kind.VENT_PAD, .66, 1, 0)));
 
-    // Der Bossraum dieser Sektion ist die Brücke; Bossthema und Bosstext sind unerreicht und
-    // entsprechen dem bisherigen Rückfall.
+    // Der Bossraum dieser Sektion ist die Brücke; Bossthema und Bosstext dieser Zeile sind
+    // unerreicht.
 
     /** Kommandodeck (Sektorindex 3 und jeder Index ausserhalb 0 bis 2). */
     static final SectorProfile COMMAND_DECK =
@@ -280,8 +280,8 @@ final class SectorProfile {
     }
 
     /**
-     * Schlägt die Zeile einer Sektion nach; jeder Index ausserhalb 0 bis 2 fällt wie in allen
-     * bisherigen Fallunterscheidungen auf das Kommandodeck.
+     * Schlägt die Zeile einer Sektion nach; jeder Index ausserhalb 0 bis 2 fällt auf das
+     * Kommandodeck, wie beim Sektionsnamen ({@link RoomPlan#sectorName(int)}).
      *
      * @param sector Sektorindex
      * @return Zeile der Sektion
