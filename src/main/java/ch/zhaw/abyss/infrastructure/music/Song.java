@@ -207,20 +207,13 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> stabs(double center, String rhythm, int res) {
-        int[][] previous = {null};
         return Notation.follow(
                 harmony,
                 rhythm.replace("X", "s!").replace("x", "s"),
                 res,
                 BAR,
                 beats(),
-                (t, c) -> {
-                    int[] voicing = Notation.voicing(c, center, previous[0]);
-                    previous[0] = voicing;
-                    double[] pitches = new double[voicing.length];
-                    for (int i = 0; i < voicing.length; i++) pitches[i] = voicing[i];
-                    return pitches;
-                });
+                new ChordStabs(center));
     }
 
     /** Melodie in Sechzehnteln; wie {@link #melody(int, String, int)}. */
