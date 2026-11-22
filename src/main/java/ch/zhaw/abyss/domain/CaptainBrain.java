@@ -270,8 +270,10 @@ final class CaptainBrain extends BossBrain {
     }
 
     /**
-     * Setzt die Lanzen des Taktfeuers. Leitet weiter an {@link CaptainRhythm#fire(Enemy, GameRun)};
-     * bleibt hier, weil Tests diese Methode rufen.
+     * Setzt die Lanzen des Taktfeuers.
+     *
+     * <p>Übergang: leitet weiter an {@link CaptainRhythm#fire(Enemy, GameRun)}; bleibt hier, weil
+     * Tests diese Methode rufen.
      *
      * @param enemy Lotse, dessen Phase die Taktfolge bestimmt
      * @param run laufender Tauchgang
@@ -281,8 +283,10 @@ final class CaptainBrain extends BossBrain {
     }
 
     /**
-     * Setzt die Lanzen der Ankerkette. Leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun,
-     * boolean)}; bleibt hier, weil Tests diese Methode rufen.
+     * Setzt die Lanzen der Ankerkette.
+     *
+     * <p>Übergang: leitet weiter an {@link CaptainAnchors#drop(Enemy, GameRun, boolean)}; bleibt
+     * hier, weil Tests diese Methode rufen.
      *
      * @param enemy Lotse; seine Lage bestimmt die Startwand, seine Phase die zweite Welle
      * @param run laufender Tauchgang
