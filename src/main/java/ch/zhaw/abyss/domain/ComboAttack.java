@@ -5,7 +5,8 @@ package ch.zhaw.abyss.domain;
  * Fortführen des laufenden Schlags bis zu seinem Ende.
  *
  * <p>Nicht zuständig für die Wirkung im Trefferfenster ({@link MeleeStrike}, {@link SlamStrike},
- * {@link HarpoonVolley}). Der laufende Schlag ist ein Feld von {@link Player}.
+ * {@link HarpoonVolley}). Der laufende Schlag und der Stand der Kombination liegen in {@link
+ * MeleeState}.
  *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link MeleeStrike}, {@link
  * SlamStrike}, {@link HarpoonVolley}.

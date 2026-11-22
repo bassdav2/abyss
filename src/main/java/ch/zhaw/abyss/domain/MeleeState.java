@@ -6,6 +6,11 @@ import java.util.Set;
 /**
  * Nahkampf der Figur: laufender Schlag mit Merkern und Trefferlisten, Stand der Kombination.
  *
+ * <p>Oberfläche und Tests sehen nur die öffentlichen Abfragen. Die Felder sind paketintern: {@link
+ * ComboAttack} beginnt und beendet den Schlag und führt die Kombination, {@link StrikeZone} und
+ * {@link MeleeStrike} führen Merker und Trefferlisten. Bitgenau (V5): Die beiden Trefferlisten sind
+ * je Figur dieselben Exemplare und werden nie durchlaufen, nur befragt und geleert.
+ *
  * <p>Muster: Information Expert (Nahkampf der Figur), Mitspieler {@link Player}, {@link
  * ComboAttack}.
  */
@@ -20,7 +25,7 @@ public final class MeleeState {
     /** Laufender Schlag oder {@code null}. */
     Swing swing;
 
-    /** Verstrichene Zeit im laufenden Schlag in Sekunden. */
+    /** Verstrichene Zeit im laufenden Schlag in Sekunden, ab 0. */
     double swingTime;
 
     /** Index des laufenden Schlags in der Kombination; -1 steht für den Luftangriff. */
@@ -41,10 +46,10 @@ public final class MeleeState {
     /** Kisten, die der laufende Schlag schon getroffen hat. */
     final Set<SupplyCrate> swingCrates = new HashSet<>();
 
-    /** Index des nächsten Kombinationsschlags. */
+    /** Index des nächsten Kombinationsschlags, ab {@value #FIRST_COMBO_STEP}. */
     int comboStep;
 
-    /** Sekunden, in denen der nächste Schlag die Kombination fortsetzt. */
+    /** Sekunden, in denen der nächste Schlag die Kombination fortsetzt; bei 0 beginnt sie neu. */
     double comboTimer;
 
     /**
