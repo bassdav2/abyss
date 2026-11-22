@@ -45,19 +45,13 @@ public final class GameRun {
     /** Spielraum über der grössten Schrittweite in Sekunden, damit Rundung nicht ablehnt. */
     private static final double STEP_TOLERANCE_SECONDS = 1e-8;
 
-    /**
-     * Saat des Platzhalterstroms, der bis zum ersten Raumeintritt im Feld {@link #rng} steht. Wert
-     * nie ändern.
-     */
+    /** Saat des Platzhalterstroms im Feld {@link #rng} bis zum ersten Raumeintritt; nie ändern. */
     private static final int PLACEHOLDER_SEED = 1;
 
     /** Erste Kennung, die ein Raum vergibt; die Figur trägt die Kennung 1. */
     private static final int FIRST_ROOM_ID = 10;
 
-    /**
-     * Leben, das die Figur beim Sichern eines Raums je Stufe von {@link Item#REGEN} erhält.
-     * Dieselbe Zahl steht im Text des Upgrades («+8 Leben nach jedem Raum»).
-     */
+    /** Leben je Stufe von {@link Item#REGEN} beim Sichern; dieselbe Zahl steht im Upgrade-Text. */
     private static final int REGEN_HEAL_PER_STACK = 8;
 
     /** Höhe über dem Boden, in der der Schrott eines gesicherten Raums erscheint. */
@@ -87,20 +81,13 @@ public final class GameRun {
     /** Spielende Figur; besteht über alle Räume und Durchläufe des Tauchgangs. */
     final Player player;
 
-    /**
-     * Gegner des Raums in der Reihenfolge ihres Erscheinens, lebende und gerade besiegte. Die Liste
-     * wächst auch mitten im Schritt (Beschwörungen); besiegte entfernt {@link #update}, solange der
-     * Raum läuft.
-     */
+    /** Gegner des Raums in Erscheinungsfolge, auch gerade besiegte; wächst mitten im Schritt. */
     final List<Enemy> enemies = new ArrayList<>();
 
     /** Geschosse des Raums, eigene und feindliche, in der Reihenfolge ihres Entstehens. */
     final List<Projectile> projectiles = new ArrayList<>();
 
-    /**
-     * Gefahren des Raums: die dauerhaften aus dem Raumplan und vorübergehende aus Angriffen; die
-     * vorübergehenden räumt {@link #clearRoom} ab.
-     */
+    /** Gefahren des Raums: dauerhafte aus dem Raumplan und vorübergehende aus Angriffen. */
     final List<Hazard> hazards = new ArrayList<>();
 
     /** Liegende Fundstücke des Raums; {@link Loot} fügt hinzu und sammelt ein. */
@@ -169,7 +156,7 @@ public final class GameRun {
     /** Lässt die Warnlinien der Lichtlanzen ablaufen und feuert fällige Lanzen ab. */
     final LanceLauncher lanceLauncher = new LanceLauncher(this);
 
-    /** Meldet die Ansagen an der Tür eines betretenen Raums. */
+    /** Meldet die Ansagen eines Raums an der Tür und beim Sichern. */
     private final RoomAnnouncer announcer = new RoomAnnouncer(this);
 
     /** Entscheidet, was die Interaktionstaste an der Position der Figur auslöst. */
@@ -181,41 +168,28 @@ public final class GameRun {
     /** Verbucht XP und führt die Angebote des nächsten offenen Level-Ups. */
     final LevelUps levelUps = new LevelUps(this);
 
-    /** Nur lesende Sicht auf diesen Tauchgang; einziger Zugang zu den Leseabfragen. */
+    /** Nur lesende Sicht auf diesen Tauchgang; einziger Zugang zu den Abfragen. */
     private final RunView view = new RunView(this);
 
-    /**
-     * Abschüsse je Waffe seit Beginn oder Fortsetzen des Tauchgangs; {@link Combat} zählt, der
-     * Spielstand trägt den Wert nicht.
-     */
+    /** Abschüsse je Waffe seit Beginn oder Fortsetzen; {@link Combat} zählt, ohne Spielstand. */
     final EnumMap<Weapon, Integer> weaponKills = new EnumMap<>(Weapon.class);
 
-    /**
-     * Wartende Lichtlanzen mit Warnlinie; {@link LanceLauncher} fügt hinzu und feuert fällige ab.
-     * Die Liste bleibt hier, weil Tests sie lesen.
-     */
+    /** Wartende Lichtlanzen mit Warnlinie; {@link LanceLauncher} fügt hinzu und feuert sie ab. */
     final List<Lance> lances = new ArrayList<>();
 
-    /**
-     * Lichtstrahlen dieses Schritts; {@link #update} leert die Liste in jedem Schritt, die Bosse
-     * füllen sie neu.
-     */
+    /** Lichtstrahlen dieses Schritts; jeder Schritt leert die Liste, die Bosse füllen sie neu. */
     final List<Beam> beams = new ArrayList<>();
 
     /**
-     * Zufallsstrom des Raums. {@link #enterRoom} ersetzt ihn bei jedem Raumeintritt durch einen
-     * frisch gesäten; wer zieht, liest das Feld deshalb im Moment des Zugs und merkt es sich nie.
-     * Der Name ist Teil des Vertrags mit den Sonden der Prüfwerkzeuge.
+     * Zufallsstrom des Raums; {@link #enterRoom} ersetzt ihn bei jedem Raumeintritt, wer zieht,
+     * liest das Feld im Moment des Zugs. Der Name ist Vertrag mit den Sonden der Prüfwerkzeuge.
      */
     Random rng = new Random(PLACEHOLDER_SEED);
 
     /** Gewählte Abzweige vom Raum 0 bis zum aktuellen Raum, je Raumposition einer. */
     final List<Integer> route = new ArrayList<>();
 
-    /**
-     * Raumzustände, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde (auch {@code
-     * NONE}).
-     */
+    /** Raumzustände (auch {@code NONE}), unter denen seit Beginn oder Fortsetzen gesichert ist. */
     final Set<RoomCondition> clearedConditions = EnumSet.noneOf(RoomCondition.class);
 
     /** Bedrohungen, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde. */
@@ -239,16 +213,10 @@ public final class GameRun {
     /** Abschüsse im Tauchgang; der Spielstand trägt den Wert. */
     int kills;
 
-    /**
-     * Abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen; {@link Combat} zählt, der
-     * Spielstand trägt den Wert nicht.
-     */
+    /** Abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen; nicht im Spielstand. */
     int smugglersCaught;
 
-    /**
-     * Nächste freie Kennung für Gegner, Geschosse und Fundstücke; beginnt in jedem Raum wieder bei
-     * {@link #FIRST_ROOM_ID}. Der Name ist Teil des Vertrags mit den Sonden der Prüfwerkzeuge.
-     */
+    /** Nächste freie Kennung des Raums; der Name ist Vertrag mit den Sonden der Prüfwerkzeuge. */
     private long nextId = FIRST_ROOM_ID;
 
     /** Tauchzeit in Sekunden über alle Räume; der Spielstand trägt den Wert. */
@@ -257,10 +225,7 @@ public final class GameRun {
     /** Zeit im aktuellen Raum in Sekunden; läuft auch nach dem Sichern weiter. */
     double roomTime;
 
-    /**
-     * Sekunden seit dem Sichern des Raums; {@link Loot} zählt hoch, {@link HullBreach} liest den
-     * Wert für das Abpumpen.
-     */
+    /** Sekunden seit dem Sichern des Raums; {@link Loot} zählt hoch, {@link HullBreach} liest. */
     double clearTime;
 
     /** Spielstand des aktuellen Raumeingangs. */
@@ -437,11 +402,7 @@ public final class GameRun {
         }
     }
 
-    /**
-     * Lässt das Trefferblinken der Vorratskisten abklingen, nie unter 0.
-     *
-     * @param seconds Schrittweite in Sekunden
-     */
+    /** Lässt das Trefferblinken der Vorratskisten abklingen, nie unter 0. */
     private void updateCrates(double seconds) {
         for (var crate : crates) crate.hitTime = Math.max(0, crate.hitTime - seconds);
     }
@@ -510,12 +471,7 @@ public final class GameRun {
         threats.enterRoom();
     }
 
-    /**
-     * Baut Gefahren, Vorratskisten und Raumtechnik aus dem Raumplan, in dieser Reihenfolge und je
-     * in der Reihenfolge des Plans.
-     *
-     * @param next Plan des betretenen Raums
-     */
+    /** Baut Gefahren, Vorratskisten und Raumtechnik aus dem Raumplan, in dieser Folge. */
     private void furnishRoom(RoomPlan next) {
         for (var slot : next.hazards()) hazards.add(Hazard.periodic(slot.x(), slot.kind()));
         for (var slot : next.crates()) crates.add(new SupplyCrate(slot.x(), slot.y(), slot.kind()));
@@ -552,10 +508,7 @@ public final class GameRun {
         announcer.announceCleared(room);
     }
 
-    /**
-     * Räumt feindliche Geschosse, wartende Lanzen und vorübergehende Gefahren ab; die dauerhaften
-     * Gefahren des Raumplans (unendliche Lebensdauer) bleiben.
-     */
+    /** Räumt feindliche Geschosse, Lanzen und vorübergehende Gefahren ab; dauerhafte bleiben. */
     private void removeHostileRemains() {
         projectiles.removeIf(projectile -> !projectile.friendly);
         projectileSpawner.hostileShots = 0;
@@ -564,9 +517,8 @@ public final class GameRun {
     }
 
     /**
-     * Beendet den Tauchgang auf der Brücke mit dem Sieg: Phase wechseln, Schlag, Ausweichen,
-     * Schildzeit und Lauf der Figur anhalten, liegende Fundstücke gutschreiben, {@code VICTORY}
-     * melden.
+     * Beendet den Tauchgang auf der Brücke mit dem Sieg: Phase wechseln, Figur anhalten, liegende
+     * Fundstücke gutschreiben, {@code VICTORY} melden.
      */
     private void winRun() {
         phase = Phase.VICTORY;
@@ -613,9 +565,8 @@ public final class GameRun {
     }
 
     /**
-     * Nimmt ein Angebot an und meldet danach neu vervollständigte Synergien. Beuteangebote
-     * schliessen die übrigen; gekaufte Ware des Schwarzmarkts verschwindet einzeln. Leitet weiter
-     * an {@link Rewards}.
+     * Nimmt ein Angebot an und meldet danach neu vervollständigte Synergien. Leitet weiter an
+     * {@link Rewards#take(Offer)}.
      *
      * @param offer eines der aktuellen {@link RunView#offers()}
      * @return {@code true}, wenn das Angebot angenommen und abgerechnet wurde
@@ -627,8 +578,8 @@ public final class GameRun {
     }
 
     /**
-     * Nimmt einen Handel des Schreins an und meldet danach neu vervollständigte Synergien. Je
-     * Schrein ist genau ein Handel möglich. Leitet weiter an {@link Rewards}.
+     * Nimmt einen Handel des Schreins an und meldet danach neu vervollständigte Synergien. Leitet
+     * weiter an {@link Rewards#accept(ShrineDeal)}.
      *
      * @param deal einer der aktuellen {@link RunView#deals()}
      * @return {@code true}, wenn Opfer und Belohnung verbucht wurden
@@ -639,60 +590,32 @@ public final class GameRun {
         return accepted;
     }
 
-    /**
-     * Kostenlose Reparatur der Werkstatt, einmal je Werkstatt. Leitet weiter an {@link Rewards}.
-     *
-     * @return {@code true}, wenn repariert wurde
-     */
+    /** Repariert einmal je Werkstatt kostenlos. Leitet weiter an {@link Rewards#repair()}. */
     public boolean repair() {
         return rewards.repair();
     }
 
-    /**
-     * Setzt ein Medkit ein: heilt die Figur und meldet {@code SUPPLY}. Möglich, solange der Raum
-     * läuft oder gesichert ist, die Figur lebt, ein Medkit hat und ihr Leben fehlt.
-     *
-     * @return {@code true}, wenn Leben fehlte und ein Medkit verbraucht wurde
-     */
+    /** Setzt ein Medkit ein, wenn Leben fehlt. Leitet weiter an {@link MedkitUse#use(GameRun)}. */
     public boolean useRepairKit() {
         return MedkitUse.use(this);
     }
 
-    /**
-     * Bedient den Notschalter in Reichweite der Figur. Leitet weiter an {@link Machinery}.
-     *
-     * @return {@code true}, wenn ein Effekt ausgelöst wurde
-     */
+    /** Bedient den Notschalter in Reichweite. Leitet weiter an {@link Machinery#use()}. */
     public boolean useConsole() {
         return machinery.use();
     }
 
-    /**
-     * Wählt die Belohnung eines Level-Ups. Die Figur ist danach kurz unverwundbar, weil die Auswahl
-     * mitten im Kampf erscheinen kann. Leitet weiter an {@link LevelUps#choose(Offer)}.
-     *
-     * @param offer eine der {@link RunView#levelOffers()}
-     * @return {@code true}, wenn die Belohnung verbucht wurde
-     */
+    /** Wählt die Belohnung eines Level-Ups. Leitet weiter an {@link LevelUps#choose(Offer)}. */
     public boolean chooseLevelUp(Offer offer) {
         return levelUps.choose(offer);
     }
 
-    /**
-     * Meldet ein Ereignis; einziger Eingang in das {@link EventLog}.
-     *
-     * @param event Ereignis
-     */
+    /** Meldet ein Ereignis; einziger Eingang in das {@link EventLog}. */
     void emit(GameEvent event) {
         eventLog.add(event);
     }
 
-    /**
-     * Verbraucht die nächste freie Kennung. Alle Erzeuger des Raums benutzen diesen einen Zähler;
-     * die Reihenfolge der Aufrufe ist Verhalten.
-     *
-     * @return Kennung, eindeutig innerhalb des Raums
-     */
+    /** Verbraucht die nächste freie Kennung des Raums; die Folge der Aufrufe ist Verhalten. */
     long nextId() {
         return nextId++;
     }
@@ -707,12 +630,7 @@ public final class GameRun {
         return view;
     }
 
-    /**
-     * Entnimmt alle seit dem letzten Aufruf entstandenen Ereignisse; jedes wird genau einmal
-     * herausgegeben. Leitet weiter an {@link EventLog}.
-     *
-     * @return Ereignisse in Entstehungsreihenfolge
-     */
+    /** Entnimmt alle Ereignisse seit dem letzten Aufruf in Entstehungsfolge, jedes genau einmal. */
     public List<GameEvent> drainEvents() {
         return eventLog.drain();
     }
