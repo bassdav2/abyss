@@ -38,7 +38,7 @@ final class BlastQueue {
      * Höchstzahl ausgewerteter Explosionen je Aufruf von {@link #flush()}; der Rest bleibt in der
      * Warteschlange ({@value}).
      */
-    static final int BLASTS_PER_STEP = 160;
+    private static final int BLASTS_PER_FLUSH = 160;
 
     /** Zuschlag auf den Radius für die Rastersuche nach Gegnern in Welteinheiten ({@value}). */
     private static final int GRID_SEARCH_MARGIN = 120;
@@ -113,14 +113,14 @@ final class BlastQueue {
     /**
      * Wertet wartende Explosionen aus. Explosionen, die währenddessen durch Abschüsse entstehen,
      * werden angehängt statt verschachtelt ausgeführt. Je Aufruf werden höchstens {@value
-     * #BLASTS_PER_STEP} ausgewertet; der Rest wartet auf den nächsten Aufruf. Ein Aufruf während
+     * #BLASTS_PER_FLUSH} ausgewertet; der Rest wartet auf den nächsten Aufruf. Ein Aufruf während
      * einer laufenden Auswertung tut nichts.
      */
     void flush() {
         if (blastDepth > 0) return;
         blastDepth++;
         try {
-            int budget = BLASTS_PER_STEP;
+            int budget = BLASTS_PER_FLUSH;
             while (!blasts.isEmpty() && budget-- > 0) detonate(blasts.poll());
         } finally {
             blastDepth--;
