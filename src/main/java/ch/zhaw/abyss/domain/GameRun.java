@@ -95,12 +95,6 @@ public final class GameRun {
     /** Höhe über dem Boden, in der der Schrott eines gesicherten Raums erscheint. */
     private static final int SCRAP_REWARD_HEIGHT = 60;
 
-    /** Höhe über dem Boden, in der der Kern einer bestandenen Bedrohung erscheint. */
-    private static final int TRIAL_REWARD_HEIGHT = 80;
-
-    /** Kerne für eine bestandene Bedrohung. */
-    private static final int TRIAL_REWARD_CORES = 1;
-
     /**
      * Leben, das ein Medkit heilt. Dieselbe Zahl steht im Text des Ereignisses {@code SUPPLY}
      * («Medkit · +35 Leben»).
@@ -680,7 +674,7 @@ public final class GameRun {
         phase = Phase.ROOM_CLEARED;
         clearTime = 0;
         clearedConditions.add(room.condition());
-        if (room.threat() != Threat.NONE) rewardTrial();
+        if (room.threat() != Threat.NONE) threats.rewardTrial();
         if (room.salvageReward() > 0)
             loot.dropScrap(
                     view.layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
@@ -719,26 +713,6 @@ public final class GameRun {
         player.vx = 0;
         loot.collectAll();
         emit(GameEvent.at(GameEvent.Type.VICTORY, player.x, player.y));
-    }
-
-    /**
-     * Verbucht die bestandene Bedrohung des Raums, lässt einen Kern an der Belohnung fallen und
-     * meldet sie als {@code MACHINE} mit dem Text «TRIAL:» und dem Titel der Bedrohung.
-     */
-    private void rewardTrial() {
-        clearedThreats.add(room.threat());
-        loot.drop(
-                Pickup.Kind.CORE,
-                TRIAL_REWARD_CORES,
-                view.layout().rewardX(),
-                FLOOR - TRIAL_REWARD_HEIGHT);
-        emit(
-                new GameEvent(
-                        GameEvent.Type.MACHINE,
-                        player.x,
-                        player.y,
-                        GameEvent.NO_AMOUNT,
-                        "TRIAL:" + room.threat().title()));
     }
 
     /**

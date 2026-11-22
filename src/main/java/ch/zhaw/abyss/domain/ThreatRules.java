@@ -76,6 +76,12 @@ final class ThreatRules {
     /** Faktor auf das Leben der Schwarmgegner unter der Bedrohung Flutwelle (1 = unverändert). */
     private static final double FLOOD_SWARM_HEALTH_FACTOR = .5;
 
+    /** Höhe über dem Boden, in der der Kern einer bestandenen Bedrohung erscheint. */
+    private static final int TRIAL_REWARD_HEIGHT = 80;
+
+    /** Kerne für eine bestandene Bedrohung. */
+    private static final int TRIAL_REWARD_CORES = 1;
+
     /** Tauchgang, dessen Raum, Figur, Zufallsstrom und Gefahren die Regeln lesen und ändern. */
     private final GameRun run;
 
@@ -224,5 +230,25 @@ final class ThreatRules {
      */
     double swarmHealthFactor() {
         return run.view().room().threat() == Threat.FLOOD ? FLOOD_SWARM_HEALTH_FACTOR : 1;
+    }
+
+    /**
+     * Verbucht die bestandene Bedrohung des Raums, lässt einen Kern an der Belohnung fallen und
+     * meldet sie als {@code MACHINE} mit dem Text «TRIAL:» und dem Titel der Bedrohung.
+     */
+    void rewardTrial() {
+        run.clearedThreats.add(run.room.threat());
+        run.loot.drop(
+                Pickup.Kind.CORE,
+                TRIAL_REWARD_CORES,
+                run.view().layout().rewardX(),
+                GameRun.FLOOR - TRIAL_REWARD_HEIGHT);
+        run.emit(
+                new GameEvent(
+                        GameEvent.Type.MACHINE,
+                        run.player.x,
+                        run.player.y,
+                        GameEvent.NO_AMOUNT,
+                        "TRIAL:" + run.room.threat().title()));
     }
 }
