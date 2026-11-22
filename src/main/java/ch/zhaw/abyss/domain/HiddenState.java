@@ -8,7 +8,7 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: State (konkreter Zustand), Mitspieler {@link Brain}, {@link BrainState}.
  */
 final class HiddenState implements BrainState {
-    /** Ruft nur {@link Brain#hidden}: Der Zustand zählt keine Zeit und kennt keinen Übergang. */
+    /** Ruft nur {@link Brain#hidden}: Der Zustand zählt keine Zeit und wechselt nie von selbst. */
     @Override
     public void update(Brain brain, Enemy enemy, GameRun run, double seconds) {
         brain.hidden(enemy, run, seconds);
