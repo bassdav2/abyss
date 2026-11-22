@@ -190,7 +190,7 @@ final class ProgressLedger {
      */
     private EnumMap<Weapon, Integer> takeWeaponGains(GameRun run) {
         var weaponGains = new java.util.EnumMap<Weapon, Integer>(Weapon.class);
-        // Bitgenau (V5): läuft über Map.copyOf in zufälliger Folge; schreibt je Waffe unabhängig.
+        // Bitgenau: läuft über Map.copyOf in zufälliger Folge; schreibt je Waffe unabhängig.
         run.view()
                 .weaponKills()
                 .forEach(
@@ -225,7 +225,7 @@ final class ProgressLedger {
             Map<Weapon, Integer> weaponGains) {
         int rankUps = updated.rank() - career.rank();
         var masteryUps = new ArrayList<Weapon>();
-        // Bitgenau (V5): Folge der EnumMap bestimmt die Anzeigefolge der Meisterschaften.
+        // Bitgenau: Folge der EnumMap bestimmt die Anzeigefolge der Meisterschaften.
         for (var weapon : weaponGains.keySet())
             if (updated.mastery(weapon) > career.mastery(weapon)) masteryUps.add(weapon);
         lastCareer =
@@ -251,7 +251,7 @@ final class ProgressLedger {
         var earned = EnumSet.noneOf(Achievement.class);
         earned.addAll(profile.achievements());
         var edit = profile.edit();
-        // Bitgenau (V4): eine Schleife; earned wächst darin, ALL_CLASSES liest es.
+        // Bitgenau: eine Schleife; earned wächst darin, ALL_CLASSES liest es.
         for (var achievement : Achievement.values())
             if (!earned.contains(achievement) && achievement.met(run, profile, earned)) {
                 earned.add(achievement);

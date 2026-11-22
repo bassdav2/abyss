@@ -140,7 +140,7 @@ final class LegacyCheckpoint {
      * @param properties Einträge; werden an Ort und Stelle geändert
      */
     private static void migrateUpgrades(Properties properties) {
-        // Bitgenau (V5): Durchlauf über eine Kopie der Schlüsselmenge in ihrer Iterationsfolge.
+        // Bitgenau: Durchlauf über eine Kopie der Schlüsselmenge in ihrer Iterationsfolge.
         for (String key : List.copyOf(properties.stringPropertyNames())) {
             if (!key.startsWith(KEY_UPGRADE_PREFIX)) continue;
             var item = Item.parse(key.substring(KEY_UPGRADE_PREFIX.length()));

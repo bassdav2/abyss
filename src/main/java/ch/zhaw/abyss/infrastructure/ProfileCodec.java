@@ -203,7 +203,7 @@ final class ProfileCodec {
      * @return gelesenes Aussehen
      */
     private static Cosmetics cosmetics(Properties properties) {
-        // Bitgenau (V26): trim fällt auf 0 zurück, obwohl Cosmetics.DEFAULT den Metallton 1 hat.
+        // Bitgenau: trim fällt auf 0 zurück, obwohl Cosmetics.DEFAULT den Metallton 1 hat.
         return new Cosmetics(
                 integer(properties, KEY_SUIT, 0),
                 integer(properties, KEY_HELMET, 0),
@@ -219,7 +219,7 @@ final class ProfileCodec {
      */
     private static Loadout loadout(Properties properties) {
         var loadout = Loadout.DEFAULT;
-        // Bitgenau (V26): Fehlen Waffe oder Fähigkeit, wirft valueOf(null) eine
+        // Bitgenau: Fehlen Waffe oder Fähigkeit, wirft valueOf(null) eine
         // NullPointerException.
         if (properties.getProperty(KEY_LOADOUT_DIVER) != null)
             loadout =
