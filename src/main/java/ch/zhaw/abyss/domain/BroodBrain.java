@@ -49,7 +49,7 @@ final class BroodBrain extends BossBrain {
     static final int SCHOOL = 8;
 
     /** Schwebehöhe des Fusspunkts in Welteinheiten: 230 über dem Boden. */
-    static final double HOVER = GameRun.FLOOR - 230;
+    static final double HOVER_FOOT_Y = GameRun.FLOOR - 230;
 
     /** Dauer der Tintenwolke in Sekunden ({@value}). */
     static final double INK_TIME = 6.5;
@@ -146,7 +146,7 @@ final class BroodBrain extends BossBrain {
         Steering.flyTo(
                 enemy,
                 enemy.x,
-                HOVER
+                HOVER_FOOT_Y
                         + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
                 IDLE_SPEED);
@@ -163,7 +163,7 @@ final class BroodBrain extends BossBrain {
         Steering.flyTo(
                 enemy,
                 run.player.x + side,
-                HOVER
+                HOVER_FOOT_Y
                         + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
                 Steering.speed(enemy));
