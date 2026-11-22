@@ -181,6 +181,8 @@ final class HordeSpawner {
     }
 
     /**
+     * Rechnet, wie viele Schübe je Sekunde der Schwarm schickt.
+     *
      * @param pending Summe der ausstehenden Schwarmgegner
      * @param escalation Eskalationsstufe ab 0
      * @return Schübe je Sekunde: wächst mit dem Kontingent, gedeckelt durch einen Wert, den die
@@ -196,6 +198,8 @@ final class HordeSpawner {
     }
 
     /**
+     * Rechnet die Grösse des nächsten Pulks.
+     *
      * @param kind gewählte Schwarmart
      * @param pending Summe der ausstehenden Schwarmgegner
      * @param alive lebende Gegner im Raum
