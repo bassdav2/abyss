@@ -244,12 +244,13 @@ public final class GameRun {
         this.setup = setup;
         player =
                 new Player(
-                        setup.diver(),
-                        setup.weapon(),
-                        setup.module(),
-                        setup.explorer(),
-                        setup.bonusHealth(),
-                        setup.meta());
+                        new Build(
+                                setup.diver(),
+                                setup.weapon(),
+                                setup.module(),
+                                setup.explorer(),
+                                setup.bonusHealth(),
+                                setup.meta()));
         player.repairKits =
                 Math.min(player.build.stats.maxRepairKits(), player.repairKits + setup.bonusKits());
         player.salvage = setup.startSalvage();

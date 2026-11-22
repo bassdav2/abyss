@@ -188,27 +188,17 @@ public final class Player extends Actor {
      * Erzeugt die Figur am Start des Tauchgangs mit vollem Leben, voller Energie, vollem Schild und
      * den Medkits der Klasse.
      *
-     * @param diver Klasse
-     * @param weapon Startwaffe
-     * @param module Fähigkeit
-     * @param explorer {@code true} im Entdeckermodus
-     * @param bonus zusätzliches Grundleben aus der Vorbereitung
-     * @param meta dauerhafte Boni aus den Talenten
+     * @param build Ausstattung zum Start: Klasse, Startwaffe, Fähigkeit, Modus, Grundleben, Talente
      */
-    Player(
-            DiverClass diver,
-            Weapon weapon,
-            ActiveModule module,
-            boolean explorer,
-            double bonus,
-            MetaBonus meta) {
+    Player(Build build) {
         super(PLAYER_ID, START_X, GameRun.FLOOR, HIT_WIDTH, HEIGHT, PLACEHOLDER_HEALTH);
-        build = new Build(diver, weapon, module, explorer, bonus, meta);
+        this.build = build;
         recompute();
         health = maxHealth;
         energy = build.stats.maxEnergy();
         shield = build.stats.maxShield();
-        repairKits = diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
+        repairKits =
+                build.diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
     }
 
     /**
