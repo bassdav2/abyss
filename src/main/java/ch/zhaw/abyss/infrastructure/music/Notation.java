@@ -93,8 +93,8 @@ final class Notation {
     /**
      * Übersetzt einen klingenden Schritt einer Begleitfigur in Töne zum aktuellen Akkord.
      *
-     * <p>Schnittstelle der Begleitstrategien: {@link Accompaniment#follow} ist der Kontext, {@link
-     * BassFigure}, {@link Arpeggio} und {@link ChordStabs} sind konkrete Strategien.
+     * <p>Muster: Strategie (Schnittstelle), Kontext {@link Accompaniment#follow}, konkrete
+     * Strategien {@link BassFigure}, {@link Arpeggio}, {@link ChordStabs}.
      */
     @FunctionalInterface
     interface StepMapper {
