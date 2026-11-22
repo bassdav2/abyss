@@ -8,7 +8,8 @@ import java.util.Arrays;
  * Durchläufe über die ganze Leinwand: Kontur, Randlicht, Farbtausch, Löschen und der Abschluss zum
  * Sprite.
  *
- * <p>Muster: Pure Fabrication (aus {@link Painter} gelöst), Mitspieler {@link Painter}.
+ * <p>Muster: Pure Fabrication (trennt die Durchläufe über die ganze Leinwand von den Malbefehlen in
+ * {@link Painter}).
  */
 final class CanvasPasses {
     /** Schiebeweite des Alphakanals in einer ARGB-Farbe in Bit. */

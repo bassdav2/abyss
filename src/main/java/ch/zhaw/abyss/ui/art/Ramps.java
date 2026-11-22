@@ -6,8 +6,6 @@ package ch.zhaw.abyss.ui.art;
  *
  * <p>Die Arrays werden geteilt und von keiner Zeichnung beschrieben. Drei- und vierstufige Rampen
  * bleiben getrennt, weil {@link Painter#sphere} die vierte Stufe nur bei vier Einträgen malt.
- *
- * <p>Muster: Pure Fabrication (Farbtafel für die Zeichnungen), Mitspieler {@link Painter}.
  */
 final class Ramps {
     /** Dunkler Stahl: Stufen 1, 3 und 4. */

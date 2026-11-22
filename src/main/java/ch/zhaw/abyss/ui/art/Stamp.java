@@ -4,8 +4,6 @@ package ch.zhaw.abyss.ui.art;
  * Kleine Bitmap mit Zeichenlegende und Drehpunkt, die gedreht oder ungedreht auf eine Leinwand
  * gestempelt wird.
  *
- * <p>Muster: Pure Fabrication (aus {@link Painter} gelöst), Mitspieler {@link StampLegend}.
- *
  * @param rows Zeilen der Bitmap, ein Zeichen je Pixel; {@code .} und Leerzeichen bleiben leer
  * @param legend Zuordnung der Zeichen zu Farben
  * @param pivotX Drehpunkt in der Bitmap, Spalte in Pixeln

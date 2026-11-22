@@ -6,8 +6,6 @@ package ch.zhaw.abyss.ui.art;
  *
  * <p>Nicht zuständig für die Farbrechnung ({@link ColorMath}); {@link #prism(double, double)},
  * {@link #shade}, {@link #mix} und {@link #ramp} leiten dorthin weiter.
- *
- * <p>Muster: Pure Fabrication (Farbtafel für alle Zeichner), Mitspieler {@link ColorMath}.
  */
 public final class Pal {
     /** Vorgabesättigung der schillernden Farbe, Anteil 0 bis 1. */

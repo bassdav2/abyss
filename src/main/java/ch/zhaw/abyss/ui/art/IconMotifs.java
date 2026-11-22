@@ -7,8 +7,6 @@ package ch.zhaw.abyss.ui.art;
  * <p>Nicht zuständig für die Farbrampen; die Symboltabellen holen sie bei {@link Pal#ramp}.
  *
  * <p>Zeichnungsdaten: Raster 16 x 16 Pixel, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link IconArt} gelöst), Mitspieler sind die Symboltabellen.
  */
 final class IconMotifs {
     /** Index der hellen Stufe einer Farbrampe aus {@link Pal#ramp}. */

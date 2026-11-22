@@ -4,7 +4,7 @@ package ch.zhaw.abyss.ui.art;
  * Farbrechnung der Palette: schillernde HSV-Farben, Aufhellen und Abdunkeln, Mischen und
  * vierstufige Farbrampen.
  *
- * <p>Muster: Pure Fabrication (aus {@link Pal} gelöst), Mitspieler {@link Pal}.
+ * <p>Muster: Pure Fabrication (trennt die Farbrechnung von der Farbtafel {@link Pal}).
  */
 final class ColorMath {
     /** Zahl der Farbtonsektoren der HSV-Umrechnung. */

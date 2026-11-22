@@ -12,8 +12,6 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  *
  * <p>Nicht zuständig für das Rastern der Formen ({@link ShapeRasterizer}), die Durchläufe über die
  * ganze Leinwand ({@link CanvasPasses}) und das Stempeln ({@link Stamp}).
- *
- * <p>Muster: Pure Fabrication (Malgrundlage aller Grafiken), Mitspieler {@link SpriteSpec}.
  */
 public final class Painter {
     /** Breite der Leinwand in Pixeln. */

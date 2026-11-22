@@ -9,7 +9,8 @@ import java.util.function.Function;
  * Zwischenspeicher «Schlüssel zu Sprite»: jede Grafik wird einmal gemalt und danach als dieselbe
  * Instanz geliefert.
  *
- * <p>Muster: Pure Fabrication (aus {@link IconArt} und {@link PropArt} gelöst).
+ * <p>Muster: Pure Fabrication (trennt das Zwischenspeichern der Grafiken von den Zeichnungen in
+ * {@link IconArt} und {@link PropArt}).
  *
  * @param <K> Schlüssel einer Grafik
  */

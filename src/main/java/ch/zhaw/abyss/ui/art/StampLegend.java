@@ -3,8 +3,6 @@ package ch.zhaw.abyss.ui.art;
 /**
  * Zeichenlegende eines Stempels: löst ein Zeichen einer Bitmap in eine Farbe auf und malt das
  * Pixel, leuchtend oder deckend.
- *
- * <p>Muster: Pure Fabrication (aus {@link Painter} gelöst), Mitspieler {@link Stamp}.
  */
 final class StampLegend {
     /** Einträge je Legendenpaar: Zeichen, dann Farbe. */

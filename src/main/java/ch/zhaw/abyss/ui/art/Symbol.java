@@ -7,8 +7,6 @@ import java.util.List;
  *
  * <p>Zeichnungsdaten: Raster 16 x 16 Pixel, Ursprung oben links.
  *
- * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
- *
  * @param name Name, unter dem ein Aufrufer die Grafik bestellt
  * @param drawing Zeichnung der Grafik
  */

@@ -7,8 +7,6 @@ import java.util.List;
  *
  * <p>Zeichnungsdaten: Leinwand 20 x 12 Pixel, Ursprung oben links.
  *
- * <p>Muster: Strategie (je Grafik eine konkrete {@link Drawing}), Mitspieler {@link PropArt}.
- *
  * @param name Name, unter dem ein Aufrufer die Grafik bestellt
  * @param drawing Zeichnung der Grafik
  */

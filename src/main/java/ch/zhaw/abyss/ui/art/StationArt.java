@@ -8,8 +8,6 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Zeichnungsdaten: Koordinaten in Pixeln der jeweiligen Leinwand, Ursprung oben links; die
  * Leinwand wechselt je Grafik: Beutekapsel 30 x 30, Händlerin 40 x 50, Schrein 44 x 56, Werkbank 54
  * x 50, Ausgangsschott 30 x 72.
- *
- * <p>Muster: Pure Fabrication (aus {@link PropArt} gelöst), Mitspieler {@link SpriteSpec}.
  */
 final class StationArt {
     /** Erste Spalte der Lauflichter auf dem Kapselring in Pixeln. */

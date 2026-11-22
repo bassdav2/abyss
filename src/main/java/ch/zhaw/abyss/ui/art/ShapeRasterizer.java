@@ -6,7 +6,8 @@ import java.util.Arrays;
  * Rastert Formen auf eine Leinwand: schattierte Kästen, Ellipsen, Kugeln, Pinselstriche, Linien und
  * Polygone, je Pixel über {@link Painter#px}.
  *
- * <p>Muster: Pure Fabrication (aus {@link Painter} gelöst), Mitspieler {@link Painter}.
+ * <p>Muster: Pure Fabrication (trennt das Rastern der Formen von den Malbefehlen in {@link
+ * Painter}).
  */
 final class ShapeRasterizer {
     /** Index der dunklen Stufe einer Farbrampe. */
