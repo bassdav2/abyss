@@ -5,8 +5,6 @@ import static ch.zhaw.abyss.ui.art.RoomArt.PX;
 
 import ch.zhaw.abyss.domain.Platform;
 
-import java.util.Random;
-
 /**
  * Malt die Laufstege eines Raums mit Geländer, Trittblech und Stützen zum Boden oder Ketten zur
  * Decke.
@@ -58,9 +56,8 @@ final class CatwalkPainter {
      *
      * @param p Leinwand
      * @param platform Plattform in Welteinheiten
-     * @param r Malstrom des Raumbilds; wird nicht gelesen
      */
-    void catwalk(Painter p, Platform platform, Random r) {
+    void catwalk(Painter p, Platform platform) {
         int x0 = (int) Math.round(platform.x() * PX), x1 = (int) Math.round(platform.right() * PX);
         int y = (int) Math.round(platform.y() * PX);
         int[] f = scheme.floor();

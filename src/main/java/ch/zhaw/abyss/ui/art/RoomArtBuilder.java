@@ -148,7 +148,7 @@ final class RoomArtBuilder {
         decor.props(p, r, plan);
         details.signage(p, r, plan);
         deck.floor(p, r);
-        for (Platform platform : plan.layout().platforms()) catwalks.catwalk(p, platform, r);
+        for (Platform platform : plan.layout().platforms()) catwalks.catwalk(p, platform);
         hull.leftDoor(p);
         hull.rightFrame(p);
         details.grime(p, r, plan);
