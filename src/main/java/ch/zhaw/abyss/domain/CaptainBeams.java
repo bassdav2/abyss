@@ -70,7 +70,7 @@ final class CaptainBeams implements BossAttack {
      */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         int count = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_LANCE_COUNT : LANCE_COUNT;
         double targetX = run.player.x, targetY = run.player.centerY();
         for (int i = 0; i < count; i++) {

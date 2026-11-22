@@ -87,7 +87,7 @@ final class SeekerBrain extends Brain {
         double y =
                 GameRun.FLOOR
                         - HOVER_ABOVE_FLOOR
-                        + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
+                        + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
                                 * BOB_AMPLITUDE;
         double distance = Math.abs(Steering.dx(enemy, run));
         double targetX =

@@ -161,9 +161,9 @@ final class HordeSpawner {
         int pending = remaining();
         if (pending == 0 || !run.player.alive()) return;
         int alive = aliveCount();
-        int cap = run.hordeCap();
+        int cap = run.view().hordeCap();
         // Schübe: jede Lüftung speit gleich einen Pulk aus, grosse Horden kommen als Flut.
-        int escalation = run.escalation();
+        int escalation = run.view().escalation();
         double packsPerSecond =
                 Math.min(
                         RATE_CAP_BASE_PER_SECOND

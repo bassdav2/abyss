@@ -71,7 +71,7 @@ final class BroodSchool implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         int first = run.rng.nextInt(ROW_COUNT);
         int second = (first + 1 + run.rng.nextInt(OTHER_ROW_COUNT)) % ROW_COUNT;
         for (int round = 0; round < PASS_COUNT; round++) {

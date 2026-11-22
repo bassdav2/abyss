@@ -46,7 +46,8 @@ final class JellyBrain extends Brain {
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
-        double bob = Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND + enemy.id) * BOB_AMPLITUDE;
+        double bob =
+                Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id) * BOB_AMPLITUDE;
         Steering.flyTo(
                 enemy,
                 run.player.x,

@@ -43,7 +43,7 @@ final class ReactorMeltdown implements BossAttack {
     /** Kreis um den Kern, so gross wie der Raum breit ist. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return Telegraph.circle(enemy.x, enemy.centerY(), run.layout().width());
+        return Telegraph.circle(enemy.x, enemy.centerY(), run.view().layout().width());
     }
 
     /**
@@ -73,7 +73,11 @@ final class ReactorMeltdown implements BossAttack {
     public void begin(Enemy enemy, GameRun run) {
         run.emit(
                 new GameEvent(
-                        GameEvent.Type.PULSE, enemy.x, enemy.centerY(), -run.layout().width(), ""));
+                        GameEvent.Type.PULSE,
+                        enemy.x,
+                        enemy.centerY(),
+                        -run.view().layout().width(),
+                        ""));
         run.combat.hurtPlayer(BLAST_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, false);
         run.projectileSpawner.shockwaves(
                 enemy.x, SHOCKWAVE_DAMAGE * run.scaling.enemyDamage(), SHOCKWAVE_SPEED);

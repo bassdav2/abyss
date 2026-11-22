@@ -84,7 +84,7 @@ final class PlayerDash {
         p.swing = null;
         p.moves.clearDashHits();
         if (p.stacks(Item.AFTERBURNER) > 0) p.afterburner = true;
-        if (p.stacks(Item.PHASE_CORE) > 0 && run.phase() == GameRun.Phase.RUNNING)
+        if (p.stacks(Item.PHASE_CORE) > 0 && run.view().phase() == GameRun.Phase.RUNNING)
             spawnAfterimages(p);
         run.emit(GameEvent.at(GameEvent.Type.DASH, p.x, p.y));
     }
@@ -122,7 +122,7 @@ final class PlayerDash {
      * @param p Figur
      */
     void dashBlade(Player p) {
-        if (run.phase() != GameRun.Phase.RUNNING) return;
+        if (run.view().phase() != GameRun.Phase.RUNNING) return;
         for (int i = 0; i < run.enemies.size(); i++) {
             var e = run.enemies.get(i);
             if (e.alive() && !p.moves.hitByDash(e.id) && e.bounds().intersects(p.bounds())) {

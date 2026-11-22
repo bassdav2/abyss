@@ -49,7 +49,7 @@ final class EmpressAscend implements BossAttack {
     /** Steigt über der Raummitte auf. */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        double center = run.layout().width() / 2;
+        double center = run.view().layout().width() / 2;
         Steering.flyTo(
                 enemy, center, GameRun.FLOOR - ASCENT_HEIGHT + enemy.height / 2, ASCENT_SPEED);
     }

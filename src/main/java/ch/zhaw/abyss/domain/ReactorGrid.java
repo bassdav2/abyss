@@ -64,7 +64,7 @@ final class ReactorGrid implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         double offset = run.rng.nextInt(START_POSITION_COUNT) * START_SHIFT;
         for (int round = 0; round < ROW_COUNT; round++)
             for (double x = FIRST_LANCE_X + offset + round * ROW_SHIFT;

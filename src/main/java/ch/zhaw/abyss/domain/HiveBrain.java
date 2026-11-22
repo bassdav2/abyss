@@ -81,7 +81,8 @@ final class HiveBrain extends Brain {
     @Override
     void strikeStart(Enemy enemy, GameRun run) {
         var kind =
-                run.escalation() > 0 && enemy.attacks % FUSE_EVERY_ATTACKS == FUSE_ATTACK_REMAINDER
+                run.view().escalation() > 0
+                                && enemy.attacks % FUSE_EVERY_ATTACKS == FUSE_ATTACK_REMAINDER
                         ? EnemyKind.FUSE
                         : EnemyKind.MITE;
         double side = enemy.attacks % 2 == 0 ? -1 : 1;
@@ -114,6 +115,6 @@ final class HiveBrain extends Brain {
     /** Merkt sich am Ende des Auftritts die Eskalation des Tauchgangs im Feld {@code aux}. */
     @Override
     void spawned(Enemy enemy, GameRun run) {
-        enemy.aux = run.escalation();
+        enemy.aux = run.view().escalation();
     }
 }

@@ -147,7 +147,7 @@ final class BroodBrain extends BossBrain {
                 enemy,
                 enemy.x,
                 HOVER_FOOT_Y
-                        + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
+                        + Math.sin(run.view().elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
                 IDLE_SPEED);
     }
@@ -164,7 +164,7 @@ final class BroodBrain extends BossBrain {
                 enemy,
                 run.player.x + side,
                 HOVER_FOOT_Y
-                        + Math.sin(run.elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
+                        + Math.sin(run.view().elapsed() * HOVER_BOB_RADIANS_PER_SECOND)
                                 * HOVER_BOB_AMPLITUDE,
                 Steering.speed(enemy));
     }
@@ -187,7 +187,7 @@ final class BroodBrain extends BossBrain {
      */
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
-        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.view().cycle());
     }
 
     /** Setzt vor jedem Angriff die Uhr zurück. */

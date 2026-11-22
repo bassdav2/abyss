@@ -85,7 +85,7 @@ final class CaptainRhythm implements BossAttack {
      * @param run laufender Tauchgang
      */
     static void fire(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         String beats = BEATS_BY_PHASE[Math.min(enemy.phase, BEATS_BY_PHASE.length - 1)];
         double spacing = beatSpacing(enemy);
         for (int i = 0; i < beats.length(); i++) {

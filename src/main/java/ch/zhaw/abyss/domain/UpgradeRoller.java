@@ -91,7 +91,7 @@ final class UpgradeRoller {
         int base = item.rarity().weight();
         if (minimum != Rarity.COMMON && item.rarity() == Rarity.LEGENDARY)
             base *= LEGENDARY_WEIGHT_FACTOR;
-        int sector = run.room().sector();
+        int sector = run.view().room().sector();
         return Math.max(
                 MIN_WEIGHT,
                 base

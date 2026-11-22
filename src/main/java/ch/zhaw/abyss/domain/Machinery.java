@@ -65,7 +65,7 @@ final class Machinery {
      */
     double push(Actor a) {
         double push = 0;
-        double tilt = run.listTilt();
+        double tilt = run.view().listTilt();
         if (Math.abs(tilt) > TILT_SLIDE_THRESHOLD && !a.flying() && a.grounded)
             push += tilt * TILT_PUSH_SPEED;
         for (var m : run.fixtures) push = MECHANISMS.get(m.kind()).push(m, a, push);
@@ -79,7 +79,7 @@ final class Machinery {
      * @param dt Schrittweite in Sekunden
      */
     void update(double dt) {
-        boolean running = run.phase() == GameRun.Phase.RUNNING;
+        boolean running = run.view().phase() == GameRun.Phase.RUNNING;
         for (var m : run.fixtures) {
             m.update(dt);
             var mechanism = MECHANISMS.get(m.kind());
@@ -112,7 +112,7 @@ final class Machinery {
      */
     boolean use() {
         var m = console();
-        if (m == null || !m.active() || run.phase() != GameRun.Phase.RUNNING) return false;
+        if (m == null || !m.active() || run.view().phase() != GameRun.Phase.RUNNING) return false;
         m.cooldown = Fixture.CONSOLE_COOLDOWN;
         if (ReactorBrain.vent(run)) {
             run.emit(

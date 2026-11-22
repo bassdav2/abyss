@@ -214,7 +214,7 @@ final class CaptainBrain extends BossBrain {
     /** Wählt das Muster, das in der Rotation der laufenden Phase an der Reihe ist. */
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
-        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.view().cycle());
     }
 
     /** Tut nichts: Der Lotse setzt vor einem Angriff keine Uhr und zieht keinen Zufallswert. */

@@ -103,7 +103,7 @@ final class CaptainAnchors implements BossAttack {
      * @param transition {@code true} beim Phasenwechsel: nur die erste Welle
      */
     static void drop(Enemy enemy, GameRun run, boolean transition) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         boolean fromLeft = enemy.x < width / 2;
         int columns = (int) ((width - COLUMN_SPAN_MARGIN) / COLUMN_SPACING) + 1;
         for (int k = 0; k < columns; k++) {
@@ -144,7 +144,8 @@ final class CaptainAnchors implements BossAttack {
      * Phase der Zuschlag für die zweite Welle.
      */
     private static double anchorTime(Enemy enemy, GameRun run) {
-        int columns = (int) ((run.layout().width() - COLUMN_SPAN_MARGIN) / COLUMN_SPACING) + 1;
+        int columns =
+                (int) ((run.view().layout().width() - COLUMN_SPAN_MARGIN) / COLUMN_SPACING) + 1;
         return STRIKE_BASE_SECONDS
                 + columns * COLUMN_DELAY_SECONDS
                 + (enemy.phase >= BossBrain.FINAL_PHASE ? SECOND_WAVE_EXTRA_SECONDS : 0);

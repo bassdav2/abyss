@@ -99,7 +99,7 @@ final class PlayerHurt {
     boolean apply(double amount, double sourceX, Enemy source, boolean melee) {
         var p = run.player;
         boolean swarm = source != null && source.kind.swarm();
-        if (!p.alive() || p.invulnerableTime > 0 || run.phase() != GameRun.Phase.RUNNING)
+        if (!p.alive() || p.invulnerableTime > 0 || run.view().phase() != GameRun.Phase.RUNNING)
             return false;
         if (p.barrierCharges > 0) {
             useBarrier(p);

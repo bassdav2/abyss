@@ -54,7 +54,7 @@ final class SmugglerBrain extends Brain {
     void approach(Enemy enemy, GameRun run, double seconds) {
         double away = enemy.x >= run.player.x ? 1 : -1;
         double minX = RoomLayout.WALL + WALL_MARGIN,
-                maxX = run.layout().width() - RoomLayout.WALL - WALL_MARGIN;
+                maxX = run.view().layout().width() - RoomLayout.WALL - WALL_MARGIN;
         if (enemy.x < minX + TURN_MARGIN) away = 1;
         if (enemy.x > maxX - TURN_MARGIN) away = -1;
         double targetX =

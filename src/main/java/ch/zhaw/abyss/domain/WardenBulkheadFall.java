@@ -59,7 +59,7 @@ final class WardenBulkheadFall implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         int columns = COLUMN_COUNT;
         double span = (width - WALL_MARGIN_BOTH_SIDES) / columns;
         boolean fromLeft = run.player.x < width / 2;

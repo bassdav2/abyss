@@ -50,7 +50,7 @@ final class CaptainBlink implements BossAttack {
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double behind = run.player.x - run.player.facing * AMBUSH_DISTANCE;
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         if (behind < WALL_MARGIN || behind > width - WALL_MARGIN)
             behind = run.player.x + run.player.facing * AMBUSH_DISTANCE;
         CaptainTeleport.jumpTo(

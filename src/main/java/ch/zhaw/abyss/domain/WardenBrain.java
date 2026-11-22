@@ -188,7 +188,7 @@ final class WardenBrain extends BossBrain {
             return;
         }
         enemy.aux = FROM_ROTATION;
-        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.view().cycle());
     }
 
     /** Setzt vor jedem Angriff die Uhr zurück. */
@@ -245,7 +245,7 @@ final class WardenBrain extends BossBrain {
      * @return Bodenlinie vom Standort bis vor die Wand in Blickrichtung
      */
     static Telegraph chargeTelegraph(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         return Telegraph.floor(
                 enemy.x,
                 enemy.y,
@@ -263,7 +263,7 @@ final class WardenBrain extends BossBrain {
      * @return Bodenzone über die Raumbreite
      */
     static Telegraph slamTelegraph(GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         return Telegraph.floor(
                 SLAM_TELEGRAPH_WALL_MARGIN, GameRun.FLOOR, width - SLAM_TELEGRAPH_WALL_MARGIN, 0);
     }

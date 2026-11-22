@@ -49,7 +49,7 @@ final class CaptainCrossfire implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         double low = Math.min(GameRun.FLOOR - FIRST_VOLLEY_MIN_HEIGHT, run.player.centerY());
         double high = GameRun.FLOOR - SECOND_VOLLEY_HEIGHT;
         for (int side : WALL_SIDES) {

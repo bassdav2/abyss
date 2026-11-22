@@ -58,7 +58,7 @@ final class SlamStrike {
         if (p.slamming)
             p.swingTime =
                     Math.min(p.swingTime, swing.windup() + swing.active() * FALL_WINDOW_SHARE);
-        if (p.slamming && run.phase() == GameRun.Phase.RUNNING) strikeZone.hit(swing, true);
+        if (p.slamming && run.view().phase() == GameRun.Phase.RUNNING) strikeZone.hit(swing, true);
     }
 
     /** Beendet einen Bodenstampfer bei der Landung mit Flächenschaden. */
@@ -70,7 +70,7 @@ final class SlamStrike {
         p.swingTime = swing.windup() + swing.active();
         double radius = IMPACT_RADIUS * p.stats.area();
         run.emit(new GameEvent(GameEvent.Type.SLAM, p.x, p.y, radius, "player"));
-        if (run.phase() != GameRun.Phase.RUNNING) return;
+        if (run.view().phase() != GameRun.Phase.RUNNING) return;
         if (p.stacks(Item.BLADE_WAVE) > 0) {
             bladeWaves.fire(swing, -1);
             bladeWaves.fire(swing, 1);

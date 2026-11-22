@@ -55,7 +55,7 @@ final class DroneCompanion {
         if (p.droneTime <= 0) return;
         p.droneTime = Math.max(0, p.droneTime - dt);
         p.droneCooldown -= dt;
-        if (p.droneCooldown > 0 || run.phase() != GameRun.Phase.RUNNING) return;
+        if (p.droneCooldown > 0 || run.view().phase() != GameRun.Phase.RUNNING) return;
         double originX = p.x - p.facing * DRONE_OFFSET_X, originY = p.y - DRONE_HEIGHT;
         var targets =
                 run.gridCache

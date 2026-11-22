@@ -89,7 +89,7 @@ final class ReactorSpiral implements BossAttack {
         enemy.clock += seconds;
         double interval = VOLLEY_INTERVAL_SECONDS;
         if (Math.floor(before / interval) == Math.floor(enemy.clock / interval)) return;
-        boolean prism = run.cycle() > 0;
+        boolean prism = run.view().cycle() > 0;
         int arms =
                 prism
                         ? PRISM_ARM_COUNT

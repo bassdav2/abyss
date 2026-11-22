@@ -96,7 +96,7 @@ final class ShipListing {
                 double x =
                         DEBRIS_LEFT_MARGIN
                                 + run.rng.nextDouble()
-                                        * (run.layout().width() - DEBRIS_EXCLUDED_WIDTH);
+                                        * (run.view().layout().width() - DEBRIS_EXCLUDED_WIDTH);
                 run.hazards.add(
                         new Hazard(
                                 x,
@@ -123,8 +123,8 @@ final class ShipListing {
      * @return Neigung -1 bis 1; 0 ausserhalb eines laufenden Raums mit Schlagseite
      */
     double tilt() {
-        if (run.room().condition() != RoomCondition.LIST || run.phase() != GameRun.Phase.RUNNING)
-            return 0;
+        if (run.view().room().condition() != RoomCondition.LIST
+                || run.view().phase() != GameRun.Phase.RUNNING) return 0;
         double now = clockSeconds % PERIOD_SECONDS;
         if (now >= TILT_AT_SECONDS)
             return side

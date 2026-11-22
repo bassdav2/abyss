@@ -109,9 +109,9 @@ final class ThreatRules {
      * @param seconds Schrittweite in Sekunden
      */
     void update(double seconds) {
-        if (run.room().threat() == Threat.NONE) return;
+        if (run.view().room().threat() == Threat.NONE) return;
         announceOnce();
-        if (run.room().threat() != Threat.BARRAGE) return;
+        if (run.view().room().threat() != Threat.BARRAGE) return;
         barrageTimer -= seconds;
         if (barrageTimer > 0) return;
         launchVolley();
@@ -123,7 +123,7 @@ final class ThreatRules {
      */
     private void announceOnce() {
         // Erst nach der Raumkarte, damit sich Banner und Titel nicht überlagern.
-        if (!threatAnnounced && run.roomTime() > ANNOUNCE_AT_SECONDS) {
+        if (!threatAnnounced && run.view().roomTime() > ANNOUNCE_AT_SECONDS) {
             threatAnnounced = true;
             run.emit(
                     new GameEvent(
@@ -131,7 +131,7 @@ final class ThreatRules {
                             run.player.x,
                             WorldGeometry.FLOOR,
                             BANNER_EVENT_AMOUNT,
-                            run.room().threat().name()));
+                            run.view().room().threat().name()));
         }
     }
 
@@ -146,12 +146,13 @@ final class ThreatRules {
                 Math.max(
                         BARRAGE_MIN_INTERVAL_SECONDS,
                         BARRAGE_BASE_INTERVAL_SECONDS
-                                - run.escalation() * BARRAGE_INTERVAL_CUT_PER_ESCALATION_SECONDS);
+                                - run.view().escalation()
+                                        * BARRAGE_INTERVAL_CUT_PER_ESCALATION_SECONDS);
         int count =
                 BARRAGE_BASE_IMPACT_COUNT
                         + Math.min(
                                 BARRAGE_MAX_EXTRA_IMPACT_COUNT,
-                                run.escalation() / ESCALATIONS_PER_EXTRA_IMPACT);
+                                run.view().escalation() / ESCALATIONS_PER_EXTRA_IMPACT);
         for (int i = 0; i < count; i++) {
             double x =
                     WorldGeometry.clamp(
@@ -159,7 +160,7 @@ final class ThreatRules {
                                     + (i - (count - 1) / 2.0) * BARRAGE_IMPACT_SPACING
                                     + (run.rng.nextDouble() - .5) * BARRAGE_IMPACT_JITTER,
                             BARRAGE_WALL_MARGIN,
-                            run.layout().width() - BARRAGE_WALL_MARGIN);
+                            run.view().layout().width() - BARRAGE_WALL_MARGIN);
             run.hazards.add(
                     new Hazard(
                             x,
@@ -176,7 +177,7 @@ final class ThreatRules {
      * @param enemy eben erzeugter Gegner
      */
     void fortify(Enemy enemy) {
-        if (run.room().threat() == Threat.ARMORED && !enemy.kind.boss()) enemy.plated = true;
+        if (run.view().room().threat() == Threat.ARMORED && !enemy.kind.boss()) enemy.plated = true;
     }
 
     /**
@@ -187,7 +188,7 @@ final class ThreatRules {
      * @param kind Gegnerart laut Wellenplan; entscheidet, ob der Gegner als Boss gilt
      */
     void enlargeColossus(Enemy enemy, EnemyKind kind) {
-        if (run.room().threat() == Threat.COLOSSUS && !kind.boss()) {
+        if (run.view().room().threat() == Threat.COLOSSUS && !kind.boss()) {
             enemy.maxHealth *= COLOSSUS_TOUGHNESS_FACTOR;
             enemy.health = enemy.maxHealth;
             enemy.eliteShield *= COLOSSUS_TOUGHNESS_FACTOR;
@@ -205,7 +206,7 @@ final class ThreatRules {
      * @param seconds Schrittweite in Sekunden
      */
     void regenerate(Enemy enemy, double seconds) {
-        if (run.room().threat() == Threat.REGEN
+        if (run.view().room().threat() == Threat.REGEN
                 && enemy.regenDelay <= REGEN_MAX_DELAY_REMAINING_SECONDS
                 && !enemy.statuses.active(Status.BURN)
                 && !enemy.statuses.active(Status.CHILL)
@@ -222,6 +223,6 @@ final class ThreatRules {
      * @return {@value #FLOOD_SWARM_HEALTH_FACTOR} unter Flutwelle, sonst 1
      */
     double swarmHealthFactor() {
-        return run.room().threat() == Threat.FLOOD ? FLOOD_SWARM_HEALTH_FACTOR : 1;
+        return run.view().room().threat() == Threat.FLOOD ? FLOOD_SWARM_HEALTH_FACTOR : 1;
     }
 }

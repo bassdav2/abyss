@@ -231,7 +231,7 @@ final class PlayerMotor {
     private void integrate(Player p, double dt) {
         boolean wasGrounded = p.grounded;
         double fallSpeed = p.vy;
-        p.move(run.layout(), dt);
+        p.move(run.view().layout(), dt);
         if (!wasGrounded && p.grounded) {
             if (p.slamming) run.arsenal.slamImpact();
             else if (fallSpeed > LANDING_EVENT_MIN_FALL_SPEED)

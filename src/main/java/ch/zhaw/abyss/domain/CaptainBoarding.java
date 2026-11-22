@@ -46,7 +46,10 @@ final class CaptainBoarding implements BossAttack {
         if (Brain.minions(enemy, run) < MINION_LIMIT) {
             run.spawner.summon(EnemyKind.ENFORCER, WALL_DISTANCE, GameRun.FLOOR, enemy);
             run.spawner.summon(
-                    EnemyKind.ENFORCER, run.layout().width() - WALL_DISTANCE, GameRun.FLOOR, enemy);
+                    EnemyKind.ENFORCER,
+                    run.view().layout().width() - WALL_DISTANCE,
+                    GameRun.FLOOR,
+                    enemy);
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "BOARDING"));
         }
     }

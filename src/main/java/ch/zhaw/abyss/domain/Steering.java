@@ -153,7 +153,7 @@ final class Steering {
      * @return {@code true}, wenn der Gegner an eine Raumwand stösst
      */
     static boolean atWall(Enemy enemy, GameRun run) {
-        double min = RoomLayout.WALL + enemy.width / 2, max = run.layout().width() - min;
+        double min = RoomLayout.WALL + enemy.width / 2, max = run.view().layout().width() - min;
         return enemy.x <= min + WALL_TOLERANCE && enemy.facing < 0
                 || enemy.x >= max - WALL_TOLERANCE && enemy.facing > 0;
     }

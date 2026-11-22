@@ -99,7 +99,7 @@ final class EnemySpawner {
      * @param wave Nummer der Welle im Raumplan ab 0
      */
     void spawnWave(int wave) {
-        var spawns = run.room().waves().get(wave);
+        var spawns = run.view().room().waves().get(wave);
         for (int i = 0; i < spawns.size(); i++) {
             var spawn = spawns.get(i);
             double x = spawn.x(), y = spawn.y();
@@ -136,12 +136,13 @@ final class EnemySpawner {
      */
     private double flankX(int index) {
         int side = index % 2 == 0 ? 1 : -1;
-        if (run.player.x + side * FLANK_PROBE_DISTANCE > run.layout().width() - FLANK_WALL_MARGIN
+        if (run.player.x + side * FLANK_PROBE_DISTANCE
+                        > run.view().layout().width() - FLANK_WALL_MARGIN
                 || run.player.x + side * FLANK_PROBE_DISTANCE < FLANK_WALL_MARGIN) side = -side;
         return WorldGeometry.clamp(
                 run.player.x + side * (FLANK_BASE_DISTANCE + FLANK_DISTANCE_PER_PAIR * (index / 2)),
                 FLANK_WALL_MARGIN,
-                run.layout().width() - FLANK_WALL_MARGIN);
+                run.view().layout().width() - FLANK_WALL_MARGIN);
     }
 
     /**
@@ -176,7 +177,7 @@ final class EnemySpawner {
      * @param count Anzahl der Gegner im Pulk
      */
     void spawnPack(EnemyKind kind, int count) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         double minX = RoomLayout.WALL + PACK_WALL_MARGIN,
                 maxX = width - RoomLayout.WALL - PACK_WALL_MARGIN;
         double x, y;
@@ -260,7 +261,9 @@ final class EnemySpawner {
                         kind,
                         Affix.NONE,
                         WorldGeometry.clamp(
-                                x, SUMMON_WALL_MARGIN, run.layout().width() - SUMMON_WALL_MARGIN),
+                                x,
+                                SUMMON_WALL_MARGIN,
+                                run.view().layout().width() - SUMMON_WALL_MARGIN),
                         y,
                         (kind.swarm() ? run.scaling.swarmHealth() : run.scaling.enemyHealth())
                                 * SUMMON_HEALTH_FACTOR,

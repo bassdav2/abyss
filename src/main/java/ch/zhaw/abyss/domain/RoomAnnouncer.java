@@ -67,7 +67,7 @@ final class RoomAnnouncer {
                             WorldGeometry.FLOOR,
                             THREAT_ENTRY_EVENT_AMOUNT,
                             next.threat().name()));
-        if (run.escalation() == FIRST_ESCALATION && next.hostile())
+        if (run.view().escalation() == FIRST_ESCALATION && next.hostile())
             run.emit(
                     new GameEvent(
                             GameEvent.Type.ESCALATION,

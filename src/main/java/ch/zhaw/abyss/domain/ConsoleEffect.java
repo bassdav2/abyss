@@ -120,7 +120,7 @@ abstract class ConsoleEffect {
                                     GameEvent.Type.MACHINE,
                                     m.x(),
                                     GameRun.FLOOR,
-                                    run.layout().width(),
+                                    run.view().layout().width(),
                                     "STEAM"));
                 }
             };

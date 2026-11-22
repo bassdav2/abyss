@@ -112,13 +112,13 @@ final class Loot {
      */
     void update(double seconds) {
         var player = run.player;
-        boolean cleared = run.phase() == GameRun.Phase.ROOM_CLEARED;
+        boolean cleared = run.view().phase() == GameRun.Phase.ROOM_CLEARED;
         if (cleared) run.clearTime += seconds;
         double magnet =
                 cleared && run.clearTime > CLEARED_MAGNET_DELAY_SECONDS
                         ? UNLIMITED_MAGNET_RADIUS
                         : player.stats.magnetRadius();
-        var layout = run.layout();
+        var layout = run.view().layout();
         for (var pickup : run.pickups) {
             pickup.age += seconds;
             double tx = player.x, ty = player.centerY();

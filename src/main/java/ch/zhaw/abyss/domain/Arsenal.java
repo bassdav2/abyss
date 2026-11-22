@@ -61,7 +61,7 @@ final class Arsenal {
         comboAttack.updateSwing(dt);
         if (input.attack() && comboAttack.canAttack()) comboAttack.startSwing();
         if (input.ability()
-                && run.phase() == GameRun.Phase.RUNNING
+                && run.view().phase() == GameRun.Phase.RUNNING
                 && p.abilityCooldown <= 0
                 && p.energy >= p.module.cost()) useAbility();
     }

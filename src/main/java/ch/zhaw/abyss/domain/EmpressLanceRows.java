@@ -88,7 +88,7 @@ final class EmpressLanceRows implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         int waves = enemy.phase >= BossBrain.MIDDLE_PHASE ? LATER_WAVE_COUNT : OPENING_WAVE_COUNT;
         int gap =
                 enemy.phase == BossBrain.OPENING_PHASE

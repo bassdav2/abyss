@@ -86,8 +86,8 @@ final class ReactorBrain extends BossBrain {
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
         double target =
-                run.layout().width() / 2
-                        + Math.sin(run.elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
+                run.view().layout().width() / 2
+                        + Math.sin(run.view().elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
         if (Math.abs(target - enemy.x) > SWAY_TOLERANCE)
             enemy.vx = Math.signum(target - enemy.x) * Steering.speed(enemy);
     }
@@ -107,7 +107,7 @@ final class ReactorBrain extends BossBrain {
     /** Wählt das Muster, das in der Rotation der laufenden Phase an der Reihe ist. */
     @Override
     void selectPattern(Enemy enemy, GameRun run) {
-        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.view().cycle());
     }
 
     /**

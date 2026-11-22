@@ -37,19 +37,20 @@ final class InteractionRules {
      * @return Interaktion, nie {@code null}
      */
     Interaction current() {
-        if (run.phase() != GameRun.Phase.ROOM_CLEARED && run.phase() != GameRun.Phase.RUNNING)
-            return Interaction.NONE;
+        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED
+                && run.view().phase() != GameRun.Phase.RUNNING) return Interaction.NONE;
         double x = run.player.x;
-        if (run.phase() == GameRun.Phase.RUNNING) {
+        if (run.view().phase() == GameRun.Phase.RUNNING) {
             var console = run.machinery.console();
             if (console != null && console.active()) return Interaction.CONSOLE;
         }
-        if (x > run.layout().exitX() - EXIT_REACH)
-            return run.phase() == GameRun.Phase.ROOM_CLEARED
+        if (x > run.view().layout().exitX() - EXIT_REACH)
+            return run.view().phase() == GameRun.Phase.ROOM_CLEARED
                     ? Interaction.EXIT
                     : Interaction.LOCKED;
-        if (run.phase() != GameRun.Phase.ROOM_CLEARED
-                || Math.abs(x - run.layout().rewardX()) > REWARD_REACH) return Interaction.NONE;
+        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED
+                || Math.abs(x - run.view().layout().rewardX()) > REWARD_REACH)
+            return Interaction.NONE;
         return rewardInteraction();
     }
 
@@ -61,7 +62,7 @@ final class InteractionRules {
      * @return Interaktion an der Belohnung, {@code NONE}, wenn sie verbraucht ist
      */
     private Interaction rewardInteraction() {
-        return switch (run.room().kind()) {
+        return switch (run.view().room().kind()) {
             case WORKSHOP -> Interaction.WORKSHOP;
             case MERCHANT -> Interaction.MERCHANT;
             case SHRINE -> run.rewards.dealTaken ? Interaction.NONE : Interaction.SHRINE;

@@ -82,7 +82,7 @@ final class CaptainBarrage implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         if (enemy.phase < BossBrain.FINAL_PHASE) {
             for (int k = -AIMED_IMPACTS_PER_SIDE; k <= AIMED_IMPACTS_PER_SIDE; k++) {
                 double x =

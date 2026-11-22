@@ -58,7 +58,7 @@ final class CaptainTeleport {
      * @param run laufender Tauchgang
      */
     static void blinkAway(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         double side = run.player.x < width / 2 ? 1 : -1;
         double x =
                 WorldGeometry.clamp(
@@ -85,7 +85,7 @@ final class CaptainTeleport {
      * @param run laufender Tauchgang
      */
     static void reappear(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         jumpTo(
                 enemy,
                 run,

@@ -76,7 +76,7 @@ final class HullBreach {
                         || alive == 0
                                 && elapsedSeconds - lastWaveAtSeconds
                                         > EMPTY_ROOM_WAVE_DELAY_SECONDS)
-                && run.hordeRemaining() < PENDING_SWARM_LIMIT) sendNextWave();
+                && run.view().hordeRemaining() < PENDING_SWARM_LIMIT) sendNextWave();
     }
 
     /**
@@ -128,8 +128,8 @@ final class HullBreach {
      * @return verbleibende Sekunden eines laufenden Hüllenbruchs, sonst 0
      */
     double remaining() {
-        return run.room().condition() == RoomCondition.BREACH
-                        && run.phase() == GameRun.Phase.RUNNING
+        return run.view().room().condition() == RoomCondition.BREACH
+                        && run.view().phase() == GameRun.Phase.RUNNING
                 ? Math.max(0, DURATION_SECONDS - elapsedSeconds)
                 : 0;
     }
@@ -142,8 +142,8 @@ final class HullBreach {
      * @return Wasserstand eines Hüllenbruchs 0 bis 1, in anderen Räumen 0
      */
     double level() {
-        if (run.room().condition() != RoomCondition.BREACH) return 0;
-        return run.phase() == GameRun.Phase.RUNNING
+        if (run.view().room().condition() != RoomCondition.BREACH) return 0;
+        return run.view().phase() == GameRun.Phase.RUNNING
                 ? Math.min(1, elapsedSeconds / DURATION_SECONDS)
                 : Math.max(0, 1 - run.clearTime / DRAIN_SECONDS);
     }

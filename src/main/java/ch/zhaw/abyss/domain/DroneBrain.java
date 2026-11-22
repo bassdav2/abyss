@@ -76,7 +76,9 @@ final class DroneBrain extends Brain {
                         ? run.player.y - HOVER_ABOVE_PLAYER
                         : GameRun.FLOOR - HOVER_ABOVE_FLOOR;
         double y =
-                base + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND + enemy.id) * BOB_AMPLITUDE;
+                base
+                        + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
+                                * BOB_AMPLITUDE;
         double distance = Math.abs(Steering.dx(enemy, run));
         double targetX =
                 distance > FAR_DISTANCE

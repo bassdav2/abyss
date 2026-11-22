@@ -60,7 +60,7 @@ final class EmpressLanceRain implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         double center = run.player.x;
         for (int volley = 0; volley < VOLLEY_COUNT; volley++)
             for (int k = -LANCES_PER_SIDE; k <= LANCES_PER_SIDE; k++) {

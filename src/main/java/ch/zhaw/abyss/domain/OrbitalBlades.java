@@ -172,7 +172,7 @@ final class OrbitalBlades {
         var p = run.player;
         int orbitals = orbitalCount(p);
         if (orbitals > 0) {
-            var blades = orbitals(run.elapsed());
+            var blades = orbitals(run.view().elapsed());
             double reach = BLADE_REACH * p.stats.area();
             for (int i = 0; i < blades.length; i += COORDINATES_PER_BLADE) {
                 double bx = blades[i], by = blades[i + 1];
@@ -181,8 +181,8 @@ final class OrbitalBlades {
                     if (Math.abs(e.x - bx) > reach + e.width / 2
                             || Math.abs(e.centerY() - by) > reach + e.height / 2) continue;
                     double last = orbitHits.getOrDefault(e.id, NEVER_HIT_AT_SECONDS);
-                    if (run.elapsed() - last < HIT_INTERVAL_SECONDS) continue;
-                    orbitHits.put(e.id, run.elapsed());
+                    if (run.view().elapsed() - last < HIT_INTERVAL_SECONDS) continue;
+                    orbitHits.put(e.id, run.view().elapsed());
                     run.combat.hitEnemy(
                             e,
                             storm(p) ? STORM_BLADE_DAMAGE : BLADE_DAMAGE,

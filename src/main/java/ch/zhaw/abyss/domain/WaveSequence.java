@@ -62,13 +62,13 @@ final class WaveSequence {
      * @param seconds Schrittweite in Sekunden
      */
     void update(double seconds) {
-        if (run.phase() != GameRun.Phase.RUNNING || !run.player.alive()) return;
-        if (run.room().condition() == RoomCondition.BREACH) {
+        if (run.view().phase() != GameRun.Phase.RUNNING || !run.player.alive()) return;
+        if (run.view().room().condition() == RoomCondition.BREACH) {
             run.hullBreach.update(seconds);
             return;
         }
-        if (run.hordeRemaining() > 0 || run.enemies.stream().anyMatch(Enemy::alive)) return;
-        if (wave + 1 < run.room().waveCount()) {
+        if (run.view().hordeRemaining() > 0 || run.enemies.stream().anyMatch(Enemy::alive)) return;
+        if (wave + 1 < run.view().room().waveCount()) {
             if (waveDelay < 0) {
                 waveDelay = REINFORCEMENT_DELAY_SECONDS;
                 run.emit(
@@ -95,7 +95,8 @@ final class WaveSequence {
      */
     void spawnCurrentWave() {
         run.spawner.spawnWave(wave);
-        if (wave < run.room().hordes().size()) run.hordes.queue(run.room().hordes().get(wave));
+        if (wave < run.view().room().hordes().size())
+            run.hordes.queue(run.view().room().hordes().get(wave));
     }
 
     /**
@@ -103,7 +104,7 @@ final class WaveSequence {
      * so lässt der Hüllenbruch die Wellen im Kreis nachströmen.
      */
     void advanceWrapping() {
-        wave = (wave + 1) % run.room().waveCount();
+        wave = (wave + 1) % run.view().room().waveCount();
     }
 
     /**

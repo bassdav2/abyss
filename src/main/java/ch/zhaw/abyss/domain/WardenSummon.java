@@ -44,11 +44,15 @@ final class WardenSummon implements BossAttack {
     @Override
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT_COUNT) {
-            var kind = run.cycle() > 0 ? EnemyKind.FUSE : EnemyKind.SCUTTLER;
+            var kind = run.view().cycle() > 0 ? EnemyKind.FUSE : EnemyKind.SCUTTLER;
             run.spawner.summon(kind, ARRIVAL_WALL_DISTANCE, GameRun.FLOOR, enemy);
             run.spawner.summon(
-                    kind, run.layout().width() - ARRIVAL_WALL_DISTANCE, GameRun.FLOOR, enemy);
-            if (run.cycle() > 0) run.spawner.summon(EnemyKind.CRAB, enemy.x, GameRun.FLOOR, enemy);
+                    kind,
+                    run.view().layout().width() - ARRIVAL_WALL_DISTANCE,
+                    GameRun.FLOOR,
+                    enemy);
+            if (run.view().cycle() > 0)
+                run.spawner.summon(EnemyKind.CRAB, enemy.x, GameRun.FLOOR, enemy);
         }
     }
 

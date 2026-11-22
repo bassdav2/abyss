@@ -47,7 +47,7 @@ final class CaptainCharge implements BossAttack {
     /** Bodenlinie vom Lotsen bis kurz vor die Wand, auf die er blickt. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         return Telegraph.floor(
                 enemy.x,
                 enemy.y,

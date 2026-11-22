@@ -32,7 +32,7 @@ final class GridCache {
 
     /** Baut das Raster unbedingt neu auf; läuft zu Beginn jedes Schritts vor der Figur. */
     void rebuild() {
-        grid.rebuild(run.enemies, run.layout().width());
+        grid.rebuild(run.enemies, run.view().layout().width());
         dirty = false;
     }
 
@@ -56,7 +56,7 @@ final class GridCache {
      */
     EnemyGrid current() {
         if (dirty || grid.built != run.enemies.size()) {
-            grid.rebuild(run.enemies, run.layout().width());
+            grid.rebuild(run.enemies, run.view().layout().width());
             dirty = false;
         }
         return grid;

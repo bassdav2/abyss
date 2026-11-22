@@ -38,7 +38,7 @@ final class CaptainWave implements BossAttack {
     /** Bodenzone über die ganze Raumbreite, mit Abstand zu beiden Wänden. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         return Telegraph.floor(
                 TELEGRAPH_WALL_MARGIN, GameRun.FLOOR, width - TELEGRAPH_WALL_MARGIN, 0);
     }

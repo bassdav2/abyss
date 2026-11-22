@@ -134,7 +134,7 @@ final class Rewards {
      * @return {@code true}, wenn angenommen und abgerechnet
      */
     boolean take(Offer offer) {
-        if (run.phase() != GameRun.Phase.ROOM_CLEARED
+        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED
                 || !available && !shop()
                 || !offers.contains(offer)) return false;
         var player = run.player;
@@ -178,7 +178,7 @@ final class Rewards {
      *     bleibt
      */
     private boolean shop() {
-        var kind = run.room().kind();
+        var kind = run.view().room().kind();
         return kind == RoomPlan.Kind.MERCHANT || kind == RoomPlan.Kind.WORKSHOP;
     }
 
@@ -190,8 +190,8 @@ final class Rewards {
      * @return {@code true}, wenn verbucht
      */
     boolean accept(ShrineDeal deal) {
-        if (run.phase() != GameRun.Phase.ROOM_CLEARED
-                || run.room().kind() != RoomPlan.Kind.SHRINE
+        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED
+                || run.view().room().kind() != RoomPlan.Kind.SHRINE
                 || dealTaken
                 || !deals.contains(deal)) return false;
         var player = run.player;
@@ -218,8 +218,8 @@ final class Rewards {
      * @return {@code true}, wenn repariert
      */
     boolean repair() {
-        if (run.room().kind() != RoomPlan.Kind.WORKSHOP
-                || run.phase() != GameRun.Phase.ROOM_CLEARED
+        if (run.view().room().kind() != RoomPlan.Kind.WORKSHOP
+                || run.view().phase() != GameRun.Phase.ROOM_CLEARED
                 || repaired) return false;
         run.player.heal(WORKSHOP_REPAIR_HEALTH);
         run.player.energy = run.player.maxEnergy();

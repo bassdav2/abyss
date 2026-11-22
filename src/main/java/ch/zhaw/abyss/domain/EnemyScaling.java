@@ -125,12 +125,12 @@ final class EnemyScaling {
      *     {@link #MAX_ALIVE}
      */
     int hordeCap() {
-        int escalation = run.escalation();
+        int escalation = run.view().escalation();
         return (int)
                 Math.min(
                         MAX_ALIVE,
                         HORDE_CAP_BASE
-                                + HORDE_CAP_PER_DEPTH * run.globalDepth()
+                                + HORDE_CAP_PER_DEPTH * run.view().globalDepth()
                                 + HORDE_CAP_PER_ESCALATION * escalation
                                 + HORDE_CAP_ESCALATION_CURVE * escalation * escalation
                                 + HORDE_CAP_PER_PRESSURE * run.setup.pressure());
@@ -144,7 +144,7 @@ final class EnemyScaling {
     int hiveBrood() {
         return Math.min(
                 HIVE_BROOD_MAX_COUNT,
-                HIVE_BROOD_BASE_COUNT + run.escalation() / ESCALATIONS_PER_EXTRA_BROOD);
+                HIVE_BROOD_BASE_COUNT + run.view().escalation() / ESCALATIONS_PER_EXTRA_BROOD);
     }
 
     /**
@@ -155,12 +155,12 @@ final class EnemyScaling {
      */
     double enemyHealth() {
         // Exponentiell mit der Raumposition, damit Gegner mit dem wachsenden Build Schritt halten.
-        return Math.pow(HEALTH_GROWTH_PER_DEPTH_FACTOR, run.room().depth())
+        return Math.pow(HEALTH_GROWTH_PER_DEPTH_FACTOR, run.view().room().depth())
                 * Math.min(
                         HEALTH_RUN_CYCLE_MAX_FACTOR,
                         1
-                                + run.cycle() * HEALTH_PER_RUN_CYCLE
-                                + run.cycle() * run.cycle() * HEALTH_RUN_CYCLE_CURVE)
+                                + run.view().cycle() * HEALTH_PER_RUN_CYCLE
+                                + run.view().cycle() * run.view().cycle() * HEALTH_RUN_CYCLE_CURVE)
                 * (1 + run.setup.pressure() * HEALTH_PER_PRESSURE_SHARE);
     }
 
@@ -171,7 +171,7 @@ final class EnemyScaling {
      *     Schwarms
      */
     double coreHealth() {
-        return enemyHealth() * (1 + PLACED_HEALTH_PER_ESCALATION_SHARE * run.escalation());
+        return enemyHealth() * (1 + PLACED_HEALTH_PER_ESCALATION_SHARE * run.view().escalation());
     }
 
     /**
@@ -182,7 +182,7 @@ final class EnemyScaling {
      */
     double swarmHealth() {
         return enemyHealth()
-                * (1 + SWARM_HEALTH_PER_ESCALATION_SHARE * run.escalation())
+                * (1 + SWARM_HEALTH_PER_ESCALATION_SHARE * run.view().escalation())
                 * run.threats.swarmHealthFactor();
     }
 
@@ -194,7 +194,7 @@ final class EnemyScaling {
      */
     double bossHealth() {
         // Bosse halten lange genug, damit jede Phase und Mechanik zu sehen ist.
-        int escalation = run.escalation();
+        int escalation = run.view().escalation();
         // Ganz tief wachsen perfekte Builds schneller als quadratisch: dort legen Bosse zu.
         double deepFactor =
                 1
@@ -217,13 +217,13 @@ final class EnemyScaling {
      *     Schwierigkeit, Gier und Entdeckermodus)
      */
     double enemyDamage() {
-        return Math.pow(DAMAGE_GROWTH_PER_DEPTH_FACTOR, run.room().depth())
+        return Math.pow(DAMAGE_GROWTH_PER_DEPTH_FACTOR, run.view().room().depth())
                 * Math.min(
                         DAMAGE_RUN_CYCLE_MAX_FACTOR,
                         1
-                                + run.cycle() * DAMAGE_PER_RUN_CYCLE
-                                + run.cycle() * run.cycle() * DAMAGE_RUN_CYCLE_CURVE)
-                * (1 + DAMAGE_PER_ESCALATION_SHARE * run.escalation())
+                                + run.view().cycle() * DAMAGE_PER_RUN_CYCLE
+                                + run.view().cycle() * run.view().cycle() * DAMAGE_RUN_CYCLE_CURVE)
+                * (1 + DAMAGE_PER_ESCALATION_SHARE * run.view().escalation())
                 * (1 + run.setup.pressure() * DAMAGE_PER_PRESSURE_SHARE)
                 * (run.player.stacks(Item.GREED) > 0 ? GREED_DAMAGE_FACTOR : 1)
                 * (run.player.explorer ? EXPLORER_DAMAGE_FACTOR : 1);

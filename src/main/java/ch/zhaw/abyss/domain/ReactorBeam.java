@@ -68,7 +68,7 @@ final class ReactorBeam implements BossAttack {
     /** Waagrechter Strahl über die ganze Raumbreite auf der gewählten Höhe. */
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
-        return Telegraph.beam(enemy.targetY, run.layout().width(), BEAM_THICKNESS);
+        return Telegraph.beam(enemy.targetY, run.view().layout().width(), BEAM_THICKNESS);
     }
 
     /** Angriffsdauer in Sekunden. */
@@ -97,7 +97,7 @@ final class ReactorBeam implements BossAttack {
                     new Bounds(
                             0,
                             enemy.targetY - BEAM_HALF_THICKNESS,
-                            run.layout().width(),
+                            run.view().layout().width(),
                             BEAM_THICKNESS);
             if (beam.intersects(run.player.bounds())
                     && run.combat.hurtPlayer(

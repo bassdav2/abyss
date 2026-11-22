@@ -133,7 +133,7 @@ final class EnemyUpkeep {
         double own = enemy.vx;
         if (enemy.state != Enemy.State.HIDDEN) {
             enemy.vx = own + enemy.knockVx + run.machinery.push(enemy);
-            enemy.move(run.layout(), seconds);
+            enemy.move(run.view().layout(), seconds);
             enemy.vx = own;
         }
         enemy.knockVx *= Math.exp(-KNOCKBACK_DECAY_PER_SECOND * seconds);

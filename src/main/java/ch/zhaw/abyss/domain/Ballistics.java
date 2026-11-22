@@ -112,18 +112,18 @@ final class Ballistics {
             if (q.armed()
                     && Math.hypot(run.player.x - q.x, run.player.centerY() - q.y)
                             < MINE_TRIGGER_DISTANCE
-                    && run.phase() == GameRun.Phase.RUNNING) detonate(q);
+                    && run.view().phase() == GameRun.Phase.RUNNING) detonate(q);
             return;
         }
         q.fall(q.gravity, Double.MAX_VALUE, dt);
         q.advance(dt);
         if (q.gravity > 0 && q.vy > 0) {
-            double surface = run.layout().surfaceBelow(q.x, q.y - q.radius - q.vy * dt);
+            double surface = run.view().layout().surfaceBelow(q.x, q.y - q.radius - q.vy * dt);
             if (q.y + q.radius >= surface) land(q, surface);
         }
         if (q.life <= 0) return;
         if (q.friendly) hits.collideFriendly(q);
-        else if (run.phase() == GameRun.Phase.RUNNING) hits.collideHostile(q);
+        else if (run.view().phase() == GameRun.Phase.RUNNING) hits.collideHostile(q);
     }
 
     /**
@@ -146,7 +146,7 @@ final class Ballistics {
                 q ->
                         q.life <= 0
                                 || q.x < -DESPAWN_MARGIN_X
-                                || q.x > run.layout().width() + DESPAWN_MARGIN_X
+                                || q.x > run.view().layout().width() + DESPAWN_MARGIN_X
                                 || q.y < -DESPAWN_MARGIN_TOP
                                 || q.y > GameRun.FLOOR + DESPAWN_MARGIN_BOTTOM);
     }

@@ -143,7 +143,8 @@ final class EmpressBrain extends BossBrain {
         Steering.flyTo(
                 enemy,
                 enemy.x,
-                HOVER_BOTTOM_Y + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
+                HOVER_BOTTOM_Y
+                        + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
                 IDLE_SPEED);
     }
 
@@ -155,12 +156,14 @@ final class EmpressBrain extends BossBrain {
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
-        double center = run.layout().width() / 2;
-        double swayX = center + Math.sin(run.elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
+        double center = run.view().layout().width() / 2;
+        double swayX =
+                center + Math.sin(run.view().elapsed() * SWAY_RADIANS_PER_SECOND) * SWAY_AMPLITUDE;
         Steering.flyTo(
                 enemy,
                 swayX,
-                HOVER_BOTTOM_Y + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
+                HOVER_BOTTOM_Y
+                        + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND) * BOB_AMPLITUDE,
                 Steering.speed(enemy));
         if (!enemy.furious && enemy.animationTime > FURY) {
             enemy.furious = true;
@@ -196,9 +199,9 @@ final class EmpressBrain extends BossBrain {
             enemy.veiled = true;
             return;
         }
-        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.cycle());
+        enemy.pattern = ROTATION.patternAt(enemy.phase, enemy.attacks, run.view().cycle());
         enemy.aux =
-                (enemy.attacks / ROTATION.lengthAt(enemy.phase, run.cycle())) % 2 == 0
+                (enemy.attacks / ROTATION.lengthAt(enemy.phase, run.view().cycle())) % 2 == 0
                         ? CLOCKWISE
                         : COUNTERCLOCKWISE;
     }

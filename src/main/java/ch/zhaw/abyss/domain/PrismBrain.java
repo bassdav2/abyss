@@ -97,7 +97,7 @@ final class PrismBrain extends Brain {
                 GameRun.FLOOR
                         - HOVER_ABOVE_FLOOR
                         - (enemy.id % HEIGHT_STAGGER_COUNT) * HEIGHT_STAGGER
-                        + Math.sin(run.elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
+                        + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
                                 * BOB_AMPLITUDE;
         Steering.flyTo(enemy, hoverX, hoverY, Steering.speed(enemy));
     }
@@ -139,7 +139,9 @@ final class PrismBrain extends Brain {
                             BOLT_DAMAGE * run.scaling.enemyDamage(),
                             BOLT_RADIUS,
                             BOLT_LIFE_SECONDS);
-            bolt.hue = (k / (double) RING_BOLT_COUNT + run.elapsed() * HUE_DRIFT_PER_SECOND) % 1;
+            bolt.hue =
+                    (k / (double) RING_BOLT_COUNT + run.view().elapsed() * HUE_DRIFT_PER_SECOND)
+                            % 1;
         }
         run.emit(GameEvent.at(GameEvent.Type.SHOT, enemy.x, enemy.centerY()));
     }

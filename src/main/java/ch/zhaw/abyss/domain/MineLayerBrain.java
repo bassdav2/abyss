@@ -82,7 +82,9 @@ final class MineLayerBrain extends Brain {
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         double surface =
-                run.layout().surfaceBelow(enemy.targetX, run.player.y - SURFACE_PROBE_HEIGHT);
+                run.view()
+                        .layout()
+                        .surfaceBelow(enemy.targetX, run.player.y - SURFACE_PROBE_HEIGHT);
         return Telegraph.circle(enemy.targetX, surface - TELEGRAPH_LIFT, TELEGRAPH_RADIUS);
     }
 

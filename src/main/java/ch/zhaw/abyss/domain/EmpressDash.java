@@ -73,7 +73,7 @@ final class EmpressDash implements BossAttack {
      */
     @Override
     public void chosen(Enemy enemy, GameRun run) {
-        double width = run.layout().width();
+        double width = run.view().layout().width();
         enemy.homeX = run.player.x < width / 2 ? width - START_WALL_DISTANCE : START_WALL_DISTANCE;
         enemy.targetY =
                 WorldGeometry.clamp(
@@ -92,7 +92,10 @@ final class EmpressDash implements BossAttack {
     @Override
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return Telegraph.aim(
-                enemy.homeX, enemy.targetY, run.layout().width() - enemy.homeX, enemy.targetY);
+                enemy.homeX,
+                enemy.targetY,
+                run.view().layout().width() - enemy.homeX,
+                enemy.targetY);
     }
 
     /** Fliegt zum Startplatz auf die Höhe der Sturzbahn. */
@@ -110,7 +113,7 @@ final class EmpressDash implements BossAttack {
     /** Richtet den Blick zur anderen Wand und stoppt die senkrechte Bewegung. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        enemy.facing = enemy.homeX < run.layout().width() / 2 ? 1 : -1;
+        enemy.facing = enemy.homeX < run.view().layout().width() / 2 ? 1 : -1;
         enemy.vy = 0;
     }
 

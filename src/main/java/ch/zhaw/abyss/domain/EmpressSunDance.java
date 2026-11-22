@@ -87,7 +87,7 @@ final class EmpressSunDance implements BossAttack {
     /** Fliegt über die Raummitte auf Tanzhöhe und zeigt die Strahlen als stehende Vorschau. */
     @Override
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
-        double center = run.layout().width() / 2;
+        double center = run.view().layout().width() / 2;
         Steering.flyTo(
                 enemy, center, GameRun.FLOOR - DANCE_HEIGHT + enemy.height / 2, APPROACH_SPEED);
         sunBeams(enemy, run, 0, false);
