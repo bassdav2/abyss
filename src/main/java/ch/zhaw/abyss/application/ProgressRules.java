@@ -70,7 +70,7 @@ final class ProgressRules {
      * Kernen.
      *
      * @param run beendeter Tauchgang; Schwierigkeit wird nur bei einem Sieg gelesen
-     * @param career Laufbahn vor der Verbuchung
+     * @param career Talente vor der Verbuchung
      * @param reached erreichte Räume
      * @param win {@code true} bei einem Sieg
      * @return zusätzliche Kerne
