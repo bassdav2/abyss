@@ -58,6 +58,63 @@ final class MachineFeedback {
     /** Länge des Präfixes «TRIAL:» vor dem Namen der bestandenen Prüfung. */
     private static final int TRIAL_PREFIX_LENGTH = 6;
 
+    /** Höhe der Lüftungsöffnung über dem Ereignisort in Pixeln; Ursprung von Dampf und Ring. */
+    private static final int VENT_MOUTH_HEIGHT_PX = 2;
+
+    /** Dampfwolken eines Lüftungsstosses. */
+    private static final int VENT_STEAM_COUNT = 14;
+
+    /** Grundtempo des Lüftungsdampfs in Pixeln je Sekunde. */
+    private static final int VENT_STEAM_SPEED_PX_PER_SECOND = 90;
+
+    /** Streuung des Lüftungsdampfs in Bogenmass. */
+    private static final double VENT_STEAM_SPREAD_RADIANS = .8;
+
+    /** Startradius des Lüftungsrings in Pixeln. */
+    private static final int VENT_RING_START_PX = 3;
+
+    /** Endradius des Lüftungsrings in Pixeln. */
+    private static final int VENT_RING_END_PX = 22;
+
+    /** Dauer des Lüftungsrings in Sekunden. */
+    private static final double VENT_RING_SECONDS = .35;
+
+    /** Funken eines Lasertreffers. */
+    private static final int LASER_SPARK_COUNT = 10;
+
+    /** Grundtempo der Laserfunken in Pixeln je Sekunde. */
+    private static final int LASER_SPARK_SPEED_PX_PER_SECOND = 120;
+
+    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
+    private static final double FULL_SPREAD_RADIANS = 6.3;
+
+    /** Radius des Laserlichts in Pixeln. */
+    private static final int LASER_FLASH_RADIUS_PX = 18;
+
+    /** Helligkeit des Laserlichts zu Beginn. */
+    private static final double LASER_FLASH_INTENSITY = .8;
+
+    /** Dauer des Laserlichts in Sekunden. */
+    private static final double LASER_FLASH_SECONDS = .12;
+
+    /** Höhe der Dampfwolken des Ventils über dem Ereignisort in Pixeln. */
+    private static final int STEAM_VALVE_HEIGHT_PX = 2;
+
+    /** Dampfteilchen je Dampfwolke des Ventils. */
+    private static final int STEAM_VALVE_CLOUD_COUNT = 3;
+
+    /** Grundtempo des Ventildampfs in Pixeln je Sekunde. */
+    private static final int STEAM_VALVE_SPEED_PX_PER_SECOND = 120;
+
+    /** Streuung des Ventildampfs in Bogenmass. */
+    private static final double STEAM_VALVE_SPREAD_RADIANS = .6;
+
+    /** Grundtempo des rieselnden Staubs bei Schlagseite in Pixeln je Sekunde. */
+    private static final int LIST_DUST_SPEED_PX_PER_SECOND = 40;
+
+    /** Streuung des rieselnden Staubs bei Schlagseite in Bogenmass. */
+    private static final double LIST_DUST_SPREAD_RADIANS = .6;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -110,15 +167,43 @@ final class MachineFeedback {
     private void vent(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.STEAM, x, y - 2, 14, 90, -Math.PI / 2, .8, VENT_STEAM_COLOR);
-        fx.ring(x, y - 2, 3, 22, .35, Pal.TEAL_6);
+        fx.burst(
+                Effects.Kind.STEAM,
+                x,
+                y - VENT_MOUTH_HEIGHT_PX,
+                VENT_STEAM_COUNT,
+                VENT_STEAM_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                VENT_STEAM_SPREAD_RADIANS,
+                VENT_STEAM_COLOR);
+        fx.ring(
+                x,
+                y - VENT_MOUTH_HEIGHT_PX,
+                VENT_RING_START_PX,
+                VENT_RING_END_PX,
+                VENT_RING_SECONDS,
+                Pal.TEAL_6);
         if (e.amount() > 0) camera.shake(VENT_SHAKE_TRAUMA * context.shake());
     }
 
     private void laser(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.burst(Effects.Kind.SPARK, x, y, 10, 120, 0, 6.3, LASER_SPARK_COLOR);
-        fx.flash(x, y, 18, LASER_FLASH_COLOR, .8, .12);
+        fx.burst(
+                Effects.Kind.SPARK,
+                x,
+                y,
+                LASER_SPARK_COUNT,
+                LASER_SPARK_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                LASER_SPARK_COLOR);
+        fx.flash(
+                x,
+                y,
+                LASER_FLASH_RADIUS_PX,
+                LASER_FLASH_COLOR,
+                LASER_FLASH_INTENSITY,
+                LASER_FLASH_SECONDS);
     }
 
     /** Dampf über die ganze Raumbreite; der Betrag ist die Breite in Welteinheiten. */
@@ -126,7 +211,15 @@ final class MachineFeedback {
         GameEvent e = context.event();
         double y = context.y();
         for (double sx = STEAM_VALVE_FIRST_X_PX; sx < e.amount() * PX; sx += STEAM_VALVE_SPACING_PX)
-            fx.burst(Effects.Kind.STEAM, sx, y - 2, 3, 120, -Math.PI / 2, .6, STEAM_WHITE);
+            fx.burst(
+                    Effects.Kind.STEAM,
+                    sx,
+                    y - STEAM_VALVE_HEIGHT_PX,
+                    STEAM_VALVE_CLOUD_COUNT,
+                    STEAM_VALVE_SPEED_PX_PER_SECOND,
+                    -Math.PI / 2,
+                    STEAM_VALVE_SPREAD_RADIANS,
+                    STEAM_WHITE);
         camera.shake(STEAM_VALVE_SHAKE_TRAUMA * context.shake());
         hud.toast("DAMPFVENTIL GEÖFFNET", STEAM_WHITE);
     }
@@ -149,9 +242,9 @@ final class MachineFeedback {
                     camera.left() + r.nextInt(Viewport.WIDTH_PX),
                     LIST_DUST_Y_PX,
                     1,
-                    40,
+                    LIST_DUST_SPEED_PX_PER_SECOND,
                     Math.PI / 2,
-                    .6,
+                    LIST_DUST_SPREAD_RADIANS,
                     Pal.STEEL_6);
     }
 
