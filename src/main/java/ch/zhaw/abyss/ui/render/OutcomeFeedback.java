@@ -25,6 +25,24 @@ final class OutcomeFeedback {
     /** Anzeigedauer des Banners der Notfallkapsel in Sekunden. */
     private static final int REVIVE_BANNER_SECONDS = 2;
 
+    /** Startradius des Rings der Notfallkapsel in Pixeln. */
+    private static final int REVIVE_RING_START_PX = 4;
+
+    /** Endradius des Rings der Notfallkapsel in Pixeln. */
+    private static final int REVIVE_RING_END_PX = 80;
+
+    /** Dauer des Rings der Notfallkapsel in Sekunden. */
+    private static final double REVIVE_RING_SECONDS = .8;
+
+    /** Sterne der Notfallkapsel. */
+    private static final int REVIVE_STAR_COUNT = 30;
+
+    /** Grundtempo der Sterne der Notfallkapsel in Pixeln je Sekunde. */
+    private static final int REVIVE_STAR_SPEED_PX_PER_SECOND = 120;
+
+    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
+    private static final double FULL_SPREAD_RADIANS = 6.3;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -70,8 +88,16 @@ final class OutcomeFeedback {
 
     private void revive(EventContext context) {
         double x = context.x(), y = context.y();
-        fx.ring(x, y, 4, 80, .8, Pal.RUST_6);
-        fx.burst(Effects.Kind.STAR, x, y, 30, 120, 0, 6.3, Pal.RUST_6);
+        fx.ring(x, y, REVIVE_RING_START_PX, REVIVE_RING_END_PX, REVIVE_RING_SECONDS, Pal.RUST_6);
+        fx.burst(
+                Effects.Kind.STAR,
+                x,
+                y,
+                REVIVE_STAR_COUNT,
+                REVIVE_STAR_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.RUST_6);
         feel.flash = REVIVE_FLASH_SHARE;
         feel.flashColor = Pal.RUST_7;
         hud.banner("NOTFALLKAPSEL", "Zweiter Atemzug", Pal.RUST_6, REVIVE_BANNER_SECONDS);
