@@ -19,6 +19,9 @@ Pfade sind relativ zu `src/main/java/ch/zhaw/abyss/`. Den Ausgangsstand hält de
 | [E-09](#e-09--controller-und-domänengrenze) | Controller und Domänengrenze | Controller (GRASP), Fassade |
 | [E-10](#e-10--benannte-konstanten-mit-einheit) | Benannte Konstanten mit Einheit | – |
 | [E-11](#e-11--nachweis-der-verhaltensgleichheit) | Nachweis der Verhaltensgleichheit | Golden Master, Bytecode-Vergleich |
+| [E-12](#e-12--kommandos-und-lesesicht-am-tauchgang) | Kommandos und Lesesicht am Tauchgang | Fassade, Komposition |
+| [E-13](#e-13--spieler-aus-teilobjekten) | Spieler aus Teilobjekten | Komposition, Information Expert |
+| [E-14](#e-14--state-muster-für-die-bildschirme) | State-Muster für die Bildschirme | State, Simple Factory |
 
 ## E-01 · Kampfzyklus der Gegner als Zustände
 
@@ -126,13 +129,13 @@ Schritt 2 zeigt die Grenze des Entwurfs: Die Angebotsart ist weiter ein Typcode,
 
 **Ausgangslage.** Ein Tauchgang muss sich unterbrechen und fortsetzen lassen, ohne dass Anwendung oder Speicher die Spielregeln kennen. Ein Spielstand darf ausserdem nicht manipulierbar sein.
 
-**Entscheid.** Memento-Muster. `RunCheckpoint` ist das unveränderliche Memento (ein Record) mit den Werten beim Betreten eines Raums. `GameRun` ist der Urheber: Er hält den Spielstand des aktuellen Raumeingangs und gibt ihn mit `checkpoint()` heraus; `GameRun.restore(…)` baut daraus einen neuen Tauchgang, erzeugt den Raum aus dem Seed neu und lässt jeden Wert von `CheckpointValidator` gestuft prüfen. Verwahrer sind `GameService` (hält den letzten Spielstand) und `GameRepository` (speichert ihn), ohne ihn zu deuten.
+**Entscheid.** Memento-Muster. `RunCheckpoint` ist das unveränderliche Memento (ein Record) mit den Werten beim Betreten eines Raums. `GameRun` ist der Urheber: Er hält den Spielstand des aktuellen Raumeingangs fest, herausgegeben wird er über die Lesesicht mit `RunView.checkpoint()` (siehe E-12); `GameRun.restore(…)` baut daraus einen neuen Tauchgang, erzeugt den Raum aus dem Seed neu und lässt jeden Wert von `CheckpointValidator` gestuft prüfen. Verwahrer sind `GameService` (hält den letzten Spielstand) und `GameRepository` (speichert ihn), ohne ihn zu deuten.
 
 **Begründung.** Nur der Urheber kennt die Bedeutung der Werte; die Anwendung reicht das Memento weiter. Weil der Raum aus dem Seed reproduzierbar ist, genügt der Zustand am Raumeingang: Gegner und Geschosse werden aus dem Raumplan rekonstruiert. Die Prüfung ist eine eigene Klasse mit je einer Methode und Meldung je Prüfung.
 
 **Verworfen.** Eine Momentaufnahme mitten im Kampf: Sie hätte jedes Geschoss und jeden Gegnerzustand ins Dateiformat gezogen. Das Memento in der Anwendung zu deuten, etwa um Werte zu korrigieren: Das hätte Spielregeln aus der Domäne gelöst.
 
-**Fundstelle.** `domain/RunCheckpoint.java`, `domain/GameRun.java` (`checkpoint`, `restore`), `domain/CheckpointValidator.java`, `application/GameService.java` (`saveRoom`, `resume`); Diagramm [10-resume-sequence](diagrams/10-resume-sequence.svg).
+**Fundstelle.** `domain/RunCheckpoint.java`, `domain/GameRun.java` (`snapshot`, `restore`), `domain/RunView.java` (`checkpoint`), `domain/CheckpointValidator.java`, `application/GameService.java` (`saveRoom`, `resume`); Diagramm [10-resume-sequence](diagrams/10-resume-sequence.svg).
 
 ## E-08 · Persistenz mit Port, Adapter und Data Mapper
 
@@ -150,13 +153,13 @@ Schritt 2 zeigt die Grenze des Entwurfs: Die Angebotsart ist weiter ein Typcode,
 
 **Ausgangslage.** Die Oberfläche soll keine Spielregeln enthalten und nicht entscheiden, wann gesichert oder ein Ergebnis verbucht wird. Zugleich soll die Domäne nichts von Profil, Speicher und Fenster wissen.
 
-**Entscheid.** `GameService` ist der Controller (GRASP): einziger Einstieg der Oberfläche für alle Systemoperationen (`start`, `resume`, `step`, `chooseNextRoom`, `take`, `chooseLevelUp`, `acceptDeal`, `repair`, `useConsole`, `nextCycle`, Käufe). Er koordiniert und rechnet nicht: Belohnungsregeln liegen in `ProgressRules`, das Verbuchen in `ProgressLedger`, die Startwerte in `RunStart`, die Profilübergänge in `ProfileTransitions`. `GameRun` ist die Grenze der Domäne und ihre Fassade; er kennt weder Profil noch Speicher. Die Oberfläche liest den Zustand des Tauchgangs, ruft aber keine ändernde Methode von `GameRun` direkt auf. Was die Interaktionstaste bewirkt, entscheidet `GameRun.interaction()` mit `InteractionRules`.
+**Entscheid.** `GameService` ist der Controller (GRASP): einziger Einstieg der Oberfläche für alle Systemoperationen (`start`, `resume`, `step`, `chooseNextRoom`, `take`, `chooseLevelUp`, `acceptDeal`, `repair`, `useConsole`, `nextCycle`, Käufe). Er koordiniert und rechnet nicht: Belohnungsregeln liegen in `ProgressRules`, das Verbuchen in `ProgressLedger`, die Startwerte in `RunStart`, die Profilübergänge in `ProfileTransitions`. `GameRun` ist die Grenze der Domäne und ihre Fassade; er kennt weder Profil noch Speicher. Die Oberfläche liest den Zustand des Tauchgangs über `GameRun.view()` (siehe E-12) und ruft von `GameRun` selbst nur `drainEvents()` auf, um die Ereignisse eines Bildes zu entnehmen; jedes andere Kommando geht über `GameService`. Was die Interaktionstaste bewirkt, entscheidet `RunView.interaction()` mit `InteractionRules`.
 
 **Begründung.** Systemoperationen haben genau einen Ort, und die Reihenfolge (Schritt, Ergebnis verbuchen; Raum betreten, sichern) steht im Controller. Weil der Controller selbst nicht rechnet, bleibt er schmal und testbar. Die Domäne ist ohne Fenster und Dateien testbar; `ArchitectureTest` prüft, dass `domain` nur `java.util` und sich selbst importiert.
 
 **Verworfen.** Zwei Controller (Tauchgang und Profil): Die Systemoperationen eines Tauchgangs verbuchen zugleich im Profil, zwei Controller hätten sich gegenseitig rufen müssen. Ein Beobachter oder Ereignisbus für Erfolge: Die Erfolge werden nach jeder Verbuchung geprüft, ein Bus hätte die Reihenfolge verschleiert.
 
-**Fundstelle.** `application/GameService.java` (Klassenkommentar «Rolle Controller»), `domain/GameRun.java`, `src/test/java/ch/zhaw/abyss/ArchitectureTest.java`; Diagramme [07-combat-sequence](diagrams/07-combat-sequence.svg) und [09-room-sequence](diagrams/09-room-sequence.svg).
+**Fundstelle.** `application/GameService.java` (Klassenkommentar «Rolle Controller»), `domain/GameRun.java`, `domain/RunView.java`, `src/test/java/ch/zhaw/abyss/ArchitectureTest.java`; Diagramme [07-combat-sequence](diagrams/07-combat-sequence.svg) und [09-room-sequence](diagrams/09-room-sequence.svg).
 
 ## E-10 · Benannte Konstanten mit Einheit
 
@@ -186,3 +189,43 @@ Jeder Schritt war ein eigener Commit mit einer Art (verschieben, zerlegen, Muste
 **Verworfen.** Sollwerte nach jedem Schritt neu aufzeichnen: Dann hätte der Golden Master nichts mehr geprüft. Nur die vorhandenen Unit-Tests: Sie hätten vertauschte Zufallszüge oder eine andere Klammerung nicht bemerkt.
 
 **Fundstelle.** `src/test/resources/golden/README.md`, `tools/pruefen.py`, [TESTSTRATEGIE.md](TESTSTRATEGIE.md).
+
+## E-12 · Kommandos und Lesesicht am Tauchgang
+
+**Ausgangslage.** `GameRun` nahm alle Kommandos eines Tauchgangs an und beantwortete zugleich alle Abfragen: Phase, Raum, Figur, Gegner, Geschosse, Angebote, Spielstand und mehr. Darstellung, Klang, Anwendung und Tests lasen damit an derselben Klasse, die den Zustand ändert, und sie war die grösste Klasse der Domäne. Daneben lagen kleinere Abläufe direkt in `GameRun`: der Schritt der Figur, der Ablauf der Gefahren, das Medkit, die Saat des Raumstroms und das Melden der Synergien.
+
+**Entscheid.** Trennung von Kommando und Abfrage durch Komposition. `GameRun` hält genau ein Exemplar der Lesesicht `RunView` (`domain/RunView.java`) und gibt es mit `view()` heraus. `RunView` beantwortet alle Abfragen, liest im Moment des Aufrufs und gibt Listen als unveränderliche Sicht oder Kopie heraus. `GameRun` behält die Kommandos (`update`, `chooseNextRoom`, `nextCycle`, `take`, `acceptDeal`, `repair`, `useRepairKit`, `useConsole`, `chooseLevelUp`, `restore`) und `drainEvents()`, das die Ereignisse entnimmt. Die kleineren Abläufe sind eigene Mitarbeiter im selben Paket: `PlayerStep`, `HazardUpkeep`, `MedkitUse` und `RoomSeed` sind zustandslos, `SynergyAnnouncer` merkt sich, welche Synergien schon gemeldet sind. Ausserhalb der Domäne wird der Tauchgang nur über `run.view()` gelesen; die Bedingungen der Erfolge bekommen nur die Lesesicht (`application/AchievementContext.java`).
+
+**Begründung.** Jede der beiden Klassen hat eine Verantwortung: `GameRun` nimmt Kommandos an und legt die Reihenfolge fest, `RunView` liest (hohe Kohäsion). Wer nur liest, hängt an einer Klasse ohne ändernde Methode (geringere Kopplung der Leser): Die Erfolge bekommen nur noch `RunView`; Darstellung und Klang halten den `GameRun` zwar noch, lesen aber nur über `view()`. Die fünf Mitarbeiter folgen dem Schnitt von `Combat` oder `Ballistics`: eine kleine Klasse je Ablauf, über den Tauchgang als Parameter oder Rückreferenz erreicht. Der Preis: `RunView` liest die Felder von `GameRun` direkt, dafür sind einige vorher private Felder paketintern geworden. Beide Klassen liegen im selben Paket, und nur die Lesesicht greift so zu.
+
+**Verworfen.** Ein abstrakter Obertyp mit allen Abfragen und `GameRun` als einziger Unterklasse: Er hätte nur die Datei geteilt. Die Klasse wäre gleich breit geblieben, jeder Leser hätte weiter ein Objekt mit Kommandos in der Hand gehabt, und Vererbung ohne Ist-ein-Beziehung ist kein tragfähiger Grund für einen Obertyp.
+
+**Fundstelle.** `domain/GameRun.java` (Klassenkommentar, `view()`, `update`), `domain/RunView.java`, `domain/PlayerStep.java`, `domain/SynergyAnnouncer.java`, `application/AchievementContext.java`; Diagramme [07-combat-sequence](diagrams/07-combat-sequence.svg), [08-reward-sequence](diagrams/08-reward-sequence.svg) und [09-room-sequence](diagrams/09-room-sequence.svg).
+
+## E-13 · Spieler aus Teilobjekten
+
+**Ausgangslage.** `Player` hielt jedes Feld der Figur selbst: Ausstattung und Kampfwerte, Vorräte, Schutz, die Zeitgeber der Fähigkeit, den laufenden Schlag und das Bewegungsgedächtnis, dazu ihre öffentlichen Abfragen. Wer etwa die Vorräte verstehen wollte, las eine Klasse, die auch Schlag und Sprung führte, und die Mitarbeiter, die diese Felder schreiben, waren aus der Klasse nicht abzulesen.
+
+**Entscheid.** Komposition. `Player` (`domain/Player.java`) hält sechs Teile, je Figur ein Exemplar: `Build` (Klasse, Fähigkeit, Waffe, Upgrades, Waffenstufe, Lebensopfer, `StatSheet`), `Supplies` (Energie, Schrott, Medkits, Kerne, Notfallkapsel, Tiefenrausch), `Protection` (Unverwundbarkeit, Schild, Barriere), `AbilityState` (Abklingzeit, laufende Wirkungen, Sperren, Blutrausch), `MeleeState` (Schlag und Kombination) und `MoveState` (Sprung, Ausweichen, Schub, Stampfer, Nachbrenner). Übergänge, die mehrere Teile betreffen, bleiben am `Player`: `recompute` kappt Leben, Energie, Schild und Medkits auf neue Höchstwerte, dazu `install`, `heal`, `enterRoom` und das Wiederherstellen. Oberfläche und Anwendung lesen über die öffentlichen Abfragen der Teile (`player().supplies().cores()`), die Mitarbeiter der Domäne schreiben deren paketinterne Felder. Leben, Lage und Zustände erbt `Player` weiter von `Actor`, wie `Enemy`.
+
+**Begründung.** Jedes Teil weiss genau eine Sache und hat einen Grund, sich zu ändern (hohe Kohäsion); sein Klassenkommentar nennt, wer seine Felder schreibt, etwa `PlayerHurt` und `PlayerMotor` bei `Protection`. Die Mitarbeiter erreichen die Teile weiter über die Figur (etwa `p.protection.shield` in `PlayerHurt`), hängen aber nur am Teil, dessen Felder sie lesen oder schreiben; Oberfläche und Anwendung sehen von jedem Teil nur die Abfragen (geringere Kopplung). Die Vererbung von `Actor` bleibt, weil die Figur ein Akteur ist; die Teile dagegen hat sie.
+
+**Verworfen.** Ein Obertyp mit den Feldern und `Player` als einziger Unterklasse: Die Datei wäre kürzer geworden, die Klasse gleich breit, und eine Ist-ein-Beziehung gibt es nicht. Die Felder in der einen Klasse zu lassen und nur die Methoden zu ordnen: Die Felder gehören zu sechs Themen mit verschiedenen Schreibern; jede Änderung an Schlag oder Sprung hätte weiter dieselbe Datei berührt wie Vorräte und Kampfwerte.
+
+**Fundstelle.** `domain/Player.java` (`recompute`, `enterRoom`), `domain/Supplies.java`, `domain/Protection.java`, `domain/MoveState.java`; Diagramm [04-design-classes](diagrams/04-design-classes.svg).
+
+## E-14 · State-Muster für die Bildschirme
+
+**Ausgangslage.** Der Bildschirm des Fensters war nur eine Kennung `ScreenId`. Der Bildschirmzustand und die Tastenverteilung verzweigten mit `switch` über diese Kennung: um zu zeichnen, die Musikdämpfung zu wählen, zu entscheiden, ob ein Bildschirm über dem angehaltenen Tauchgang liegt, und um Escape und die übrigen Tasten auszuführen. Gezeichnet wurde in zwei grossen Sammelklassen, eine für die Menüs und eine für die Bildschirme des Tauchgangs. Ein neuer Bildschirm hiess, jede dieser Verzweigungen zu ändern.
+
+**Entscheid.** State-Muster. Kontext ist `ScreenFlow` (`ui/ScreenFlow.java`): Er hält die Kennung des aktuellen Bildschirms und eine Tabelle `EnumMap<ScreenId, Screen>` und schlägt den Zustand mit `current()` bei jedem Aufruf nach, damit ein Wechsel sofort wirkt. Zustand ist die Schnittstelle `Screen` (`ui/Screen.java`) mit `draw`, `escape` und `key` sowie Abfragen wie `musicDamping`, `overPausedRun` und `showsPanel`; ihre `default`-Methoden gelten für die Menüs ausserhalb des Tauchgangs, und jeder Bildschirm überschreibt nur, worin er abweicht. Konkrete Zustände sind 16 Bildschirmklassen, darunter `PlayScreen` für das laufende Spiel ohne Bordsystem. Die einfache Fabrik `Screens` erzeugt jeden Bildschirm einmal je Fenster und ordnet ihn in `byId()` mit einem erschöpfenden `switch` seiner Kennung zu. `KeyRouter` gibt Escape und Tasten an den aktuellen Zustand weiter, mit `KeyContext` als Parameterobjekt. Die Bildschirme sehen das Fenster nur über zwei Rollen: `ScreenNavigation` für die Wechsel (umgesetzt von `ScreenFlow`) und `ScreenServices` für Dienst, Tauchgang, Grafikbank und Meldungen (umgesetzt von `GameWindow`).
+
+**Begründung.** Was ein Bildschirm zeichnet, wie er auf Escape reagiert und ob er die Musik dämpft, steht in seiner Klasse (hohe Kohäsion); `ScreenFlow` hält nur noch Wechsel und Nachschlagen. Die Bildschirme hängen an zwei schmalen Rollen statt am ganzen Fenster (geringe Kopplung). Um einen Bildschirm hinzuzufügen, ändert man heute:
+
+1. Eine neue Klasse, die `Screen` umsetzt und nur überschreibt, worin sie abweicht.
+2. Eine Konstante in `ScreenId` sowie ein Feld und einen `case` in `Screens`; fehlt der `case`, meldet der Compiler den unvollständigen `switch`.
+3. Einen Wechsel in `ScreenNavigation` und seine Umsetzung in `ScreenFlow`.
+
+**Verworfen.** Den `switch` über die Kennung zu behalten: Je Frage an den Bildschirm gäbe es weiter eine Verzweigung, und ein neuer Bildschirm berührte alle. Zustände, die ihren Folgezustand selbst zurückgeben: Wechsel kommen auch von aussen (Fokusverlust in `GameWindow`, Level-Up und Ergebnis aus `RunSession`, Startparameter), eine Rückgabe aus dem Zustand hätte diese Stellen nicht erfasst.
+
+**Fundstelle.** `ui/ScreenFlow.java` (`current`, `setScreen`), `ui/Screen.java`, `ui/Screens.java` (`byId`), `ui/PlayScreen.java`, `ui/KeyRouter.java`; Diagramm [12-navigation](diagrams/12-navigation.svg).
