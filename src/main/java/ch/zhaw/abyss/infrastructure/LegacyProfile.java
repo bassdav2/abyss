@@ -49,7 +49,7 @@ final class LegacyProfile {
      * wird auf die heutige Raumzahl umgerechnet, freigeschaltete Fähigkeiten werden zu
      * Freischaltungen, und die Kerne sind ein Dank für die begonnenen Tauchgänge.
      *
-     * @param p Einträge im Format 1 oder 2
+     * @param properties Einträge im Format 1 oder 2
      * @param version gelesener Formatstempel, {@code "1"} oder {@code "2"}
      * @return übertragenes Profil
      * @throws NumberFormatException wenn eine Zahl unlesbar ist, auch der danach verworfene Wert
@@ -59,16 +59,17 @@ final class LegacyProfile {
      * @throws NullPointerException wie {@link ProfileCodec#read(Properties, int, int,
      *     java.util.Set)}
      */
-    static Profile read(Properties p, String version) {
+    static Profile read(Properties properties, String version) {
         var unlocks = new HashSet<String>();
-        int bestRoom = integer(p, ProfileCodec.KEY_BEST_ROOM, 0);
-        int cores = integer(p, ProfileCodec.KEY_CORES, 0);
+        int bestRoom = integer(properties, ProfileCodec.KEY_BEST_ROOM, 0);
+        int cores = integer(properties, ProfileCodec.KEY_CORES, 0);
         int oldRooms =
                 SaveFiles.FORMAT_1.equals(version) ? FORMAT_1_ROOM_COUNT : FORMAT_2_ROOM_COUNT;
         if (bestRoom < 0 || bestRoom > oldRooms)
             throw new IllegalArgumentException("Ungültiger alter Fortschritt");
         bestRoom = (int) Math.round(bestRoom * (double) RoomGenerator.ROOM_COUNT / oldRooms);
-        for (String key : p.getProperty(KEY_UNLOCKED, DEFAULT_UNLOCKED).split(LIST_SEPARATOR)) {
+        for (String key :
+                properties.getProperty(KEY_UNLOCKED, DEFAULT_UNLOCKED).split(LIST_SEPARATOR)) {
             var module = ActiveModule.valueOf(key.trim());
             if (!module.startsUnlocked()) unlocks.add(Unlock.of(module));
         }
@@ -77,7 +78,7 @@ final class LegacyProfile {
         cores =
                 Math.min(
                         MAX_THANKS_CORES,
-                        integer(p, ProfileCodec.KEY_RUNS, 0) / RUNS_PER_THANKS_CORE);
-        return ProfileCodec.read(p, bestRoom, cores, unlocks);
+                        integer(properties, ProfileCodec.KEY_RUNS, 0) / RUNS_PER_THANKS_CORE);
+        return ProfileCodec.read(properties, bestRoom, cores, unlocks);
     }
 }
