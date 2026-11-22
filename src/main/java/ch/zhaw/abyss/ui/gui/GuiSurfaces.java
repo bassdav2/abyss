@@ -10,7 +10,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 3 Pixeln bleiben Literale; Farben, Masse,
  * Schleifengrenzen und Perioden sind benannt.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiText}.
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}; Kennung und Titel der Kopfzeile zeichnet
+ * {@link GuiText}.
  */
 final class GuiSurfaces {
     /** Fläche der Schottplatte, fast deckend (ARGB). */

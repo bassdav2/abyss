@@ -7,7 +7,7 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet Text der Oberfläche mit Schatten oder Kontur, ausgerichtet und umbrochen.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui}.
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}; zeichnet in deren aktuelles Zielbild.
  */
 final class GuiText {
     /** Halbdurchsichtiges Schwarz des Schlagschattens unter Fliesstext (ARGB). */

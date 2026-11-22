@@ -4,8 +4,6 @@ package ch.zhaw.abyss.ui.gui;
  * Sammelt die Ereignisse, die seit dem letzten Bild eingetroffen sind: Mausbewegung, Klick,
  * Bestätigung, Löschen, Richtungstaste und getippte Zeichen. {@link GuiInput} übernimmt sie einmal
  * pro Bild und leert den Puffer.
- *
- * <p>Muster: Pure Fabrication (aus {@link GuiInput} gelöst), Mitspieler {@link GuiInput}.
  */
 final class PendingInput {
     /** Gesammelte Ereignisse seit dem letzten Bild. */

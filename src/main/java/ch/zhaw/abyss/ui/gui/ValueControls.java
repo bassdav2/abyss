@@ -11,8 +11,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
  * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
  *
- * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls} für den
- * gemeinsamen Bildzustand.
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}; teilt den Bildzustand von {@link
+ * Controls}.
  */
 final class ValueControls {
     /**

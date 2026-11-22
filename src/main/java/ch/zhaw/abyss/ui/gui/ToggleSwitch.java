@@ -10,7 +10,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Zeichnungsdaten: Rahmen- und Knopfversätze von 1 bis 4 Pixeln und die Innenmasse der Schiene
  * bleiben Literale; Zeilenhöhe, Schienen- und Knopfmasse, Textlage und Deckkraft sind benannt.
  *
- * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls}.
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}, erreicht über {@link Controls}, über
+ * dessen Bildzustand er auslöst.
  */
 final class ToggleSwitch {
     /** Höhe der Zeile eines Kippschalters samt Fokusrahmen in Oberflächenpixeln: {@value}. */

@@ -8,7 +8,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Zeichnungsdaten: Raster 8 × 11, Ursprung oben links an der Zeigerspitze.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui}.
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}, die ihn am Bildende zeichnen lässt.
  */
 final class PixelCursor {
     /**

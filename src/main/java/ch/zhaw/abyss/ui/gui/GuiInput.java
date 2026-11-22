@@ -4,8 +4,8 @@ package ch.zhaw.abyss.ui.gui;
  * Sammelt Maus- und Tastatureingaben zwischen zwei Bildern und übernimmt sie einmal pro Bild
  * (doppelter Puffer). Die gesammelten Ereignisse hält {@link PendingInput}.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link Gui} und {@link
- * PendingInput}.
+ * <p>Muster: Pure Fabrication (trennt das Sammeln der Eingabe zwischen zwei Bildern von ihrer
+ * Auswertung im Bild), Mitspieler {@link PendingInput}.
  */
 final class GuiInput {
     /**

@@ -9,6 +9,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Zeichnungsdaten: Rahmenversätze und die Masse der Schreibmarke bleiben Literale; Höhe,
  * Textlage, Ziffernzahl und Blinkrate sind benannt.
+ *
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}, erreicht über {@link ValueControls};
+ * fokussiert sich beim Klick über {@link FocusMap}.
  */
 final class DigitField {
     /** Höhe eines Ziffernfelds in Oberflächenpixeln: {@value}. */

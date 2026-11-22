@@ -9,7 +9,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Zeichnungsdaten: Versätze und Längen innerhalb einer Form bleiben Literale; nur die Zeilenzahl
  * als Schleifengrenze ist benannt.
  *
- * <p>Muster: Pure Fabrication (aus {@link Controls} gelöst), Mitspieler {@link Controls}, {@link
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}; benutzt von {@link Controls}, {@link
  * ValueControls} und {@link HologramCard}.
  */
 final class ControlShapes {

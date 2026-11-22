@@ -12,8 +12,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * <p>Zeichnungsdaten: Fasen- und Rahmenversätze von 1 bis 4 Pixeln in Ziel- und Zeichenaufrufen
  * bleiben Literale; Farben, Masse, Raten und Schwellen sind benannt.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiInput}, {@link
- * FocusMap}, {@link ValueControls}, {@link HologramCard} und {@link ToggleSwitch}.
+ * <p>Teil des Teilsystems hinter der Fassade {@link Gui}. Liest die Eingabe aus {@link GuiInput}
+ * und setzt den Fokus über {@link FocusMap}; {@link ValueControls}, {@link HologramCard} und {@link
+ * ToggleSwitch} lösen über diesen Bildzustand aus.
  */
 final class Controls {
     /**

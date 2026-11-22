@@ -7,7 +7,8 @@ import java.util.List;
  * Führt die Flächen, die im aktuellen Bild Fokus erhalten können, und bewegt den Fokus räumlich mit
  * der Tastatur.
  *
- * <p>Muster: Pure Fabrication (aus {@link Gui} gelöst), Mitspieler {@link GuiInput}.
+ * <p>Muster: Pure Fabrication (trennt die räumliche Fokussuche vom Zeichnen und Auslösen der
+ * Bedienelemente), Mitspieler {@link GuiInput}.
  */
 final class FocusMap {
     /**
