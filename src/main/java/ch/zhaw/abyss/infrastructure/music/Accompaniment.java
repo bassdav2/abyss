@@ -48,7 +48,7 @@ final class Accompaniment {
             String token = tokens.get(i % tokens.size());
             double beat = i * step;
             if (token.equals("-")) {
-                // Bitgenau (V4): Längen wachsen durch wiederholte Addition, nie Anzahl mal Schritt.
+                // Bitgenau: Längen wachsen durch wiederholte Addition, nie Anzahl mal Schritt.
                 for (double[] o : open) o[StepPattern.OPEN_LENGTH] += step;
                 continue;
             }

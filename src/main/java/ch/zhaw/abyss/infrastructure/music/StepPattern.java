@@ -102,7 +102,7 @@ final class StepPattern {
         for (String token : tokens(text, res)) {
             double beat = index++ * step;
             if (token.equals("-")) {
-                // Bitgenau (V4): Längen wachsen durch wiederholte Addition, nie Anzahl mal Schritt.
+                // Bitgenau: Längen wachsen durch wiederholte Addition, nie Anzahl mal Schritt.
                 for (double[] o : open) o[OPEN_LENGTH] += step;
                 continue;
             }
