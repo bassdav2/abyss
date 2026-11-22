@@ -1,19 +1,22 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Die gesteuerte Figur mit Build, Ressourcen und Kampfzeitgebern. Abgeleitete Werte liegen in
- * {@link StatSheet} und werden bei jeder Änderung des Builds neu berechnet. Beim Raumeintritt setzt
- * die Figur ihre Raumwerte selbst zurück, beim Wiederherstellen übernimmt sie Build und Ressourcen
- * aus dem Spielstand.
+ * Die gesteuerte Figur als Verbund ihrer Zustandsteile: hält sie, gibt sie zum Lesen heraus und
+ * führt die Übergänge aus, die mehrere Teile zugleich betreffen (Erzeugen, Neuberechnen, Einbau,
+ * Heilen, Raumeintritt, Wiederherstellen).
+ *
+ * <p>Jedes Teil weiss genau eine Sache: die Ausstattung ({@link Build}), die Vorräte ({@link
+ * Supplies}), den Schutz ({@link Protection}), die Fähigkeit ({@link AbilityState}), den Nahkampf
+ * ({@link MeleeState}) und das Bewegungsgedächtnis ({@link MoveState}). Oberfläche, Anwendung und
+ * Tests lesen über die öffentlichen Abfragen der Teile; nur die Mitarbeiter der Domäne schreiben
+ * deren paketinterne Felder. Leben, Lage und Status erbt die Figur von {@link Actor}; Level, XP und
+ * offene Level-Ups hält sie selbst ({@link LevelUps} führt sie).
  *
  * <p>Nicht zuständig für Bewegung ({@link PlayerMotor}), Angriff ({@link Arsenal}) und Schaden
- * ({@link Combat}); diese Mitarbeiter lesen und schreiben die paketsichtbaren Felder direkt. Die
- * Felder bleiben deshalb hier. Zu ihrem einzigen Nutzer gezogen sind das Sprung- und
- * Ausweichgedächtnis ({@link MoveState}) und die Takte und Zähler einzelner Werkzeuge ({@link
- * MissileSwarm}, {@link AbsoluteZero}, {@link TeslaField}, {@link OrbitalBlades}, {@link
- * KillUpgrades}).
+ * ({@link Combat}).
  *
- * <p>Muster: Information Expert, Mitspieler {@link MoveState}, {@link StatSheet}.
+ * <p>Muster: Information Expert (Figur als Verbund), Mitspieler {@link Build}, {@link Supplies},
+ * {@link Protection}, {@link AbilityState}, {@link MeleeState}, {@link MoveState}.
  */
 public final class Player extends Actor {
     /** Standardhöhe der Trefferzone in Welteinheiten. */
@@ -23,8 +26,8 @@ public final class Player extends Actor {
     private static final int PLAYER_ID = 1;
 
     /**
-     * Horizontale Startposition beim Erzeugen in Welteinheiten; wertgleich mit {@link #ENTRANCE_X},
-     * das sie beim ersten Raumeintritt überschreibt.
+     * Horizontale Startposition beim Erzeugen in Welteinheiten. Bitgenau (V6): wertgleich mit
+     * {@link #ENTRANCE_X}, aber ein eigener Begriff; der erste Raumeintritt überschreibt sie.
      */
     private static final int START_X = 170;
 
@@ -40,7 +43,7 @@ public final class Player extends Actor {
     /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
     private static final int ENTRANCE_X = 170;
 
-    /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe und Talente; je Figur ein Exemplar. */
+    /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe, Upgrades und Kampfwerte; nie ersetzt. */
     final Build build;
 
     /** Vorräte der Figur im Tauchgang: Energie, Schrott, Medkits, Kerne, Kapsel, Tiefenrausch. */
@@ -49,27 +52,30 @@ public final class Player extends Actor {
     /** Schutz der Figur: Unverwundbarkeit, Energieschild mit Ladesperre, Barriere. */
     final Protection protection = new Protection();
 
-    /** Fähigkeit der Figur: Abklingzeit und laufende Wirkungen. */
+    /** Fähigkeit der Figur: Abklingzeit, laufende Wirkungen, Sperren und Blutrausch. */
     final AbilityState abilities = new AbilityState();
 
-    /** Nahkampf der Figur: laufender Schlag mit Merkern und Trefferlisten. */
+    /**
+     * Nahkampf der Figur: laufender Schlag mit Merkern und Trefferlisten, Stand der Kombination.
+     */
     final MeleeState melee = new MeleeState();
+
+    /** Bewegungsgedächtnis der Figur: Sprung, Ausweichen, Schub, Stampfer, Nachbrenner. */
+    final MoveState moves = new MoveState();
 
     /** Level im Tauchgang, ab 0. */
     int level;
 
-    /** Noch nicht gewählte Level-Ups. */
+    /** Noch nicht gewählte Level-Ups, ab 0. */
     int pendingLevelUps;
 
-    /** Gesammelte XP zum nächsten Level. */
+    /** Gesammelte XP zum nächsten Level, ab 0; auf dem höchsten Level sammeln sie sich nur an. */
     double xp;
-
-    /** Sprung- und Ausweichgedächtnis; nur {@link PlayerMotor} liest und schreibt es. */
-    final MoveState moves = new MoveState();
 
     /**
      * Erzeugt die Figur am Start des Tauchgangs mit vollem Leben, voller Energie, vollem Schild und
-     * den Medkits der Klasse.
+     * den Medkits der Klasse. Die Vorräte entstehen vor der ersten Berechnung der Kampfwerte, die
+     * sie kappt; ihre Startwerte folgen danach.
      *
      * @param build Ausstattung zum Start: Klasse, Startwaffe, Fähigkeit, Modus, Grundleben, Talente
      */
@@ -99,7 +105,8 @@ public final class Player extends Actor {
 
     /**
      * Baut eine weitere Stufe eines Upgrades ein. Die Sofortwirkung von Notfallreserve,
-     * Kondensator, Werkzeuggürtel und Schildzelle folgt erst nach {@link #recompute()}.
+     * Kondensator, Werkzeuggürtel und Schildzelle folgt erst nach {@link #recompute()}, weil sie
+     * gegen die neuen Höchstwerte kappt.
      *
      * @param item Upgrade
      * @throws IllegalStateException wenn das Upgrade schon auf Höchststufe ist
@@ -126,12 +133,15 @@ public final class Player extends Actor {
     }
 
     /**
-     * Stellt die Figur an den Raumeingang und setzt genau diese 24 Werte zurück. Gerufen von {@link
-     * GameRun} beim Raumeintritt nach dem Ersetzen des Zufallsstroms.
+     * Stellt die Figur an den Raumeingang und setzt genau 24 Werte zurück: sieben der Lage, drei
+     * des Nahkampfs, fünf der Bewegung, die Unverwundbarkeit, vier der Fähigkeit, Trefferreaktion,
+     * Animationszeit, Status und zuletzt die Ladungen der Barriere. Gerufen von {@link GameRun}
+     * beim Raumeintritt nach dem Ersetzen des Zufallsstroms.
      *
-     * <p>Bitgenau (V15): Alle übrigen Felder der Figur behalten ihren Stand aus dem vorigen Raum,
+     * <p>Bitgenau (V15): Alle übrigen Werte der Figur behalten ihren Stand aus dem vorigen Raum,
      * etwa Schild, Koyotezeit und der Fortschritt des laufenden Schlags; weitere Rücksetzungen
-     * wären eine Verhaltensänderung.
+     * wären eine Verhaltensänderung. Die Rücksetzungen lesen nichts, nur die Barriere liest die
+     * Upgrades.
      */
     void enterRoom() {
         x = ENTRANCE_X;
@@ -152,9 +162,8 @@ public final class Player extends Actor {
     }
 
     /**
-     * Ersetzt die Upgrades durch die gespeicherten, setzt Waffenstufe und Lebensopfer und rechnet
-     * die Werte neu. Lehnt eine ungültige Stufe ab, bevor das Upgrade eingesetzt wird; Stufe 0 wird
-     * nicht eingesetzt. Gerufen beim Wiederherstellen eines Tauchgangs.
+     * Stellt die Ausstattung aus dem Spielstand wieder her ({@link Build#restore(RunCheckpoint)})
+     * und rechnet die Werte neu. Gerufen beim Wiederherstellen eines Tauchgangs.
      *
      * @param saved Spielstand
      * @throws IllegalArgumentException bei einer ungültigen Stufe eines Upgrades
@@ -165,7 +174,7 @@ public final class Player extends Actor {
     }
 
     /**
-     * Überschreibt Ressourcen und Level mit dem Spielstand. Die XP sind auf den Bedarf des
+     * Überschreibt Leben, Vorräte und Level mit dem Spielstand. Die XP sind auf den Bedarf des
      * gespeicherten Levels gedeckelt. Gerufen beim Wiederherstellen eines Tauchgangs, nachdem die
      * Werte gegen die Höchstwerte geprüft sind.
      *
@@ -179,20 +188,12 @@ public final class Player extends Actor {
         pendingLevelUps = saved.pendingLevelUps();
     }
 
-    /**
-     * Liefert das Level im Tauchgang.
-     *
-     * @return Level, ab 0
-     */
+    /** Liefert das Level im Tauchgang, ab 0. */
     public int level() {
         return level;
     }
 
-    /**
-     * Liefert die gesammelten XP zum nächsten Level.
-     *
-     * @return XP
-     */
+    /** Liefert die gesammelten XP zum nächsten Level. */
     public double xp() {
         return xp;
     }
@@ -228,10 +229,8 @@ public final class Player extends Actor {
     }
 
     /**
-     * Liefert den Schaden des nächsten Kombinationsschlags ohne Kritik, mit Schadenswert und
-     * Entdeckerfaktor.
-     *
-     * @return Schaden
+     * Liefert den Schaden des nächsten Kombinationsschlags in Leben, ohne Kritik, mit Schadenswert
+     * und Entdeckerfaktor; verbindet Ausstattung und Stand der Kombination.
      */
     public double attackDamage() {
         return build.attackDamage(melee.comboStep);
