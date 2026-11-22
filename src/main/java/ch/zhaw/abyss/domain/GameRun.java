@@ -12,8 +12,10 @@ import java.util.Set;
  * arbeiten: Simulationsschritt, Raumeintritt, Raumabschluss und Wiederherstellung. Besitzt dafür
  * Raum, Phase, Durchlauf, Route, Zufallsstrom, Kennungszähler und Spielstand des Raumeingangs.
  *
- * <p>Nicht zuständig für Abfragen ({@link RunView}) und für die Regeln selbst; die liegen bei den
- * Mitarbeitern in den Feldern. Läuft ohne JavaFX, Audio oder Dateizugriff.
+ * <p>Nicht zuständig für Abfragen ({@link RunView}) und für die Regeln von Kampf, Raumtechnik und
+ * Belohnung; die liegen bei den Mitarbeitern in den Feldern. Die Phasenwechsel entscheidet die
+ * Klasse selbst (Raum gesichert, Sieg auf der Brücke, Niederlage, neuer Durchlauf), weil nur sie
+ * die Phase setzt. Läuft ohne JavaFX, Audio oder Dateizugriff.
  *
  * <p>Muster: Fassade (Kommandoseite des Tauchgangs), Mitspieler {@link RunView}, {@link Combat},
  * {@link Rewards}.
@@ -21,22 +23,29 @@ import java.util.Set;
  * <p>Muster: Creator (erzeugt Figur, Mitarbeiter und Rauminhalt), Mitspieler {@link Player}, {@link
  * Hazard}, {@link SupplyCrate}, {@link Fixture}.
  *
- * <p>Muster: Memento (Urheber), Mitspieler {@link RunCheckpoint}; Verwahrer ist die Anwendung.
+ * <p>Muster: Memento (Urheber), Mitspieler {@link RunCheckpoint}; Verwahrer {@code
+ * application.SaveKeeper}.
  */
 public final class GameRun {
-    /** Breite eines Bildschirms in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
+    /** Breite eines Bildschirms in Welteinheiten; Wert aus {@link WorldGeometry#VIEW_WIDTH}. */
     public static final double VIEW_WIDTH = WorldGeometry.VIEW_WIDTH;
 
-    /** Höhe eines Raums in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
+    /** Höhe eines Raums in Welteinheiten; Wert aus {@link WorldGeometry#HEIGHT}. */
     public static final double HEIGHT = WorldGeometry.HEIGHT;
 
-    /** Fusshöhe des Bodens in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
+    /**
+     * Fusshöhe des Bodens in Welteinheiten, für Darstellung und Tests; Wert aus {@link
+     * WorldGeometry#FLOOR}.
+     */
     public static final double FLOOR = WorldGeometry.FLOOR;
 
-    /** Dauer eines Hüllenbruchs in Sekunden. Leitet weiter an {@link HullBreach}. */
+    /** Dauer eines Hüllenbruchs in Sekunden; Wert aus {@link HullBreach#DURATION_SECONDS}. */
     public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
 
-    /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
+    /**
+     * Absolute Obergrenze gleichzeitig lebender Gegner; Wert aus {@link EnemyScaling#MAX_ALIVE}.
+     * Einstieg für die Tests ({@code TablesCatalogs}, {@code EndgameTest}).
+     */
     public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
 
     /** Grösste erlaubte Schrittweite eines Simulationsschritts in Sekunden (1/30 s). */
