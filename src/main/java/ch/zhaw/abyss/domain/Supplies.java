@@ -23,12 +23,6 @@ public final class Supplies {
     /** Sofortenergie beim Einbau einer Stufe Kondensator ({@link Item#CAPACITOR}): {@value}. */
     private static final int CAPACITOR_ENERGY = 20;
 
-    /** Medkits zum Start für die Klasse Mechaniker: {@value}. */
-    private static final int MECHANIC_START_REPAIR_KITS = 2;
-
-    /** Medkits zum Start für alle übrigen Klassen: {@value}. */
-    private static final int START_REPAIR_KITS = 1;
-
     /** Ausstattung derselben Figur; liefert die Höchstwerte im Moment der Verwendung. */
     private final Build build;
 
@@ -66,7 +60,7 @@ public final class Supplies {
      * @param diver Klasse der Figur
      */
     void equipStartKits(DiverClass diver) {
-        repairKits = diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
+        repairKits = diver.startRepairKits();
     }
 
     /**
