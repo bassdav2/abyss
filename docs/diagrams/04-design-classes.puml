@@ -17,13 +17,14 @@ skinparam packageBorderColor #6E8B91
 skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
-title Design-Klassendiagramm: Kern der Domänenschicht
+title Design-Klassendiagramm: Kern der Domänenschicht (Gegner, Kampf, Spielstand)
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 package "application" {
  class GameService <<Controller>> {
   - repository: GameRepository
   - run: GameRun
+  - saved: Optional<RunCheckpoint>
   + start(loadout, seed): GameRun
   + resume(): Optional<GameRun>
   + step(seconds, input)
@@ -36,27 +37,31 @@ package "application" {
  interface GameRepository <<Port>> {
   + loadProfile(): Profile
   + loadCheckpoint(): Optional<RunCheckpoint>
+  + saveProfile(profile)
   + saveCheckpoint(checkpoint)
   + clearCheckpoint()
  }
 }
 package "infrastructure" {
  class FileGameRepository <<Adapter>>
+ class CheckpointCodec <<Data Mapper>>
 }
 package "domain" {
- class GameRun <<Aggregat>> {
-  ~ phase: Phase
-  ~ room: RoomPlan
+ class GameRun <<Fassade>> {
   + update(seconds, input)
   + take(offer): boolean
   + chooseNextRoom(branch): boolean
   + checkpoint(): RunCheckpoint
+  + {static} restore(checkpoint, itemPool, weaponPool, meta): GameRun
   + drainEvents(): List<GameEvent>
  }
- class Combat {
+ class RunCheckpoint <<Memento, Record>>
+ class Combat <<Fassade>> {
   ~ hitEnemy(enemy, base, source, knockback, x): double
+  ~ hurtPlayer(amount, x, source, melee): boolean
   ~ applyStatus(enemy, status, seconds)
  }
+ class "EnemyHit, DamageFactors, HitReactions,\nEnemyDefeat, PlayerHurt, BlastQueue" as CombatParts
  abstract class Body {
   ~ x, y, vx, vy: double
   ~ fall(gravity, maxFall, dt)
@@ -74,7 +79,7 @@ package "domain" {
  class Enemy {
   ~ kind: EnemyKind
   ~ state: State
-  ~ {static} create(id, kind, affix, x, y, strength, delay): Enemy
+  ~ behavior: EnemyBehavior
   ~ stun(seconds): boolean
   ~ knockbackFactor(): double
   ~ limitDamage(damage): double
@@ -84,49 +89,87 @@ package "domain" {
  }
  class Boss {
   ~ phaseFloor(): double
-  ~ stun(seconds): boolean
-  ~ knockbackFactor(): double
   ~ limitDamage(damage): double
   ~ expose(state, seconds): boolean
   ~ onDefeated(run)
-  + armored(): boolean
+ }
+ class EnemyFactory <<Simple Factory>> {
+  ~ {static} create(id, kind, affix, x, y, strength, delay): Enemy
+ }
+ class EnemyBehaviors <<Simple Factory>> {
+  ~ {static} of(kind): EnemyBehavior
  }
  interface EnemyBehavior <<Strategie>> {
-  ~ update(enemy, run, dt)
+  + update(enemy, run, seconds)
  }
- abstract class Brain <<Schablonenmethode>> {
-  + update(enemy, run, dt) {final}
-  ~ windup(enemy, run, dt)
-  ~ strike(enemy, run, dt)
+ abstract class Brain <<Schablonenmethode, Kontext State>> {
+  + update(enemy, run, seconds) {final}
+  ~ beginWindup(enemy, run) {final}
+  ~ finishStrike(enemy, run) {final}
+  ~ approach(enemy, run, seconds) {abstract}
+  ~ ready(enemy, run): boolean {abstract}
+  ~ windup(enemy, run, seconds)
+  ~ strike(enemy, run, seconds)
  }
- class "WardenBrain, CaptainBrain, …\n28 Gegnerverhalten" as Brains
- enum EnemyKind {
-  ~ behavior(): EnemyBehavior
+ interface BrainState <<State>> {
+  + update(brain, enemy, run, seconds)
+ }
+ class "SpawningState, ApproachState, WindupState,\nStrikeState, RecoverState, StunnedState, HiddenState" as States
+ class "ScuttlerBrain … EggBrain\n23 Gegnerarten" as Brains
+ abstract class BossBrain <<Schablonenmethode, Kontext Strategie>> {
+  ~ attacks(): BossAttack[] {abstract}
+  ~ selectPattern(enemy, run) {abstract}
+ }
+ interface BossAttack <<Strategie>> {
+  + windupSeconds(enemy): double
+  + begin(enemy, run)
+  + strike(…)
+  + recoverSeconds(enemy): double
+ }
+ class "ReactorBrain, WardenBrain, BroodBrain,\nEmpressBrain, CaptainBrain" as BossBrains
+ class "46 Muster: ReactorSpiral, WardenSlam, …" as Attacks
+ class AttackRotation <<Datentabelle>>
+ enum EnemyKind <<Datentabelle>> {
   + boss(): boolean
  }
 }
 GameService --> GameRepository
 GameService --> "0..1" GameRun : steuert
+GameService ..> RunCheckpoint : verwahrt
 FileGameRepository ..|> GameRepository
+FileGameRepository ..> CheckpointCodec
+GameRun ..> RunCheckpoint : erzeugt / liest
 GameRun *-- "1" Player
 GameRun *-- "0..*" Enemy
 GameRun *-- "0..*" Projectile
 GameRun *-- "0..*" Pickup
 GameRun *-- "1" Combat
-Combat ..> Enemy
+Combat --> CombatParts
+CombatParts ..> Enemy
 Body <|-- Actor
 Body <|-- Projectile
 Body <|-- Pickup
 Actor <|-- Player
 Actor <|-- Enemy
 Enemy <|-- Boss
+EnemyFactory ..> Enemy : erzeugt
+EnemyFactory ..> Boss : erzeugt
 Enemy --> "1" EnemyKind
 Enemy --> "1" EnemyBehavior
-EnemyKind ..> EnemyBehavior : Simple Factory
+Enemy ..> EnemyBehaviors : holt Verhalten
+EnemyBehaviors ..> EnemyBehavior
 EnemyBehavior <|.. Brain
+Brain --> BrainState : STATES (EnumMap)
+BrainState <|.. States
 Brain <|-- Brains
+Brain <|-- BossBrain
+BossBrain <|-- BossBrains
+BossBrain --> BossAttack : attacks()[pattern]
+BossAttack <|.. Attacks
+BossBrains --> AttackRotation
 legend bottom
- + öffentlich   ~ paketintern   - privat. Paketinterne Felder auf private umstellen ist der nächste Schritt.
+ + öffentlich   ~ paketintern   - privat. Strategien und Zustände sind zustandslos;
+ je Art, Zustand und Muster gibt es ein geteiltes Exemplar, alles Veränderliche liegt am Enemy.
 endlegend
 
 @enduml

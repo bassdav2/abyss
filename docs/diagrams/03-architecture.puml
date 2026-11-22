@@ -20,45 +20,50 @@ hide empty members
 title Logische Architektur: Schichten und Abhängigkeiten (nach innen)
 skinparam componentStyle rectangle
 package "Präsentation (ui, JavaFX)" {
- [Bildschirme, Spielschleife, Eingabe\n(GameWindow, Screens, Gui)] as Screens
+ [Fenster, Bildschleife, Eingabe, Bildschirme\n(GameWindow, FrameLoop, RunSession, Gui)] as Screens
  [Darstellung\n(render, art, pixel)] as Render
 }
 package "Anwendung (application)" {
  [GameService\n«Controller»] as GS
- [Profile, Loadout, Unlock,\nCareer, SkillTree] as Meta
+ [ProgressLedger, ProgressRules,\nRunStart, ProfileTransitions] as Help
+ [Profile, Loadout, Unlock,\nCareer, SkillTree, Achievement] as Meta
  [GameRepository\n«Interface, Port»] as Port
 }
 package "Domäne (domain, reines Java)" {
- [GameRun\n«Aggregat»] as Run
- [Mitarbeiter: PlayerMotor, Combat, Arsenal,\nBallistics, Loot, Rewards, Machinery] as Coll
- [EnemyBehavior\n«Interface, Strategie»] as Beh
- [Brain «Schablonenmethode»\n5 Wächter, 23 Gegnerarten] as Brain
- [RoomGenerator] as Gen
- [Wertobjekte: RoomPlan, RunCheckpoint,\nStatSheet, Offer] as VO
- [GameEvent-Liste] as Ev
+ [GameRun\n«Fassade, Urheber»] as Run
+ [Mitarbeiter: Combat, Arsenal, Rewards «Fassaden»;\nPlayerMotor, Ballistics, Loot, Machinery] as Coll
+ [EnemyBehavior «Strategie»\nBrain «Schablonenmethode», BrainState «State»\n23 Gegnerarten, 5 Wächter] as Brain
+ [BossBrain + BossAttack «Strategie»\n46 Angriffsmuster] as Boss
+ [Reward «versiegelt»\nReward.Bundle «Kompositum»] as Rew
+ [RoomGenerator «Fassade»\nSchritte, SectorProfile «Datentabelle»] as Gen
+ [RunCheckpoint\n«Memento»] as Memento
+ [GameEvent-Liste\n(EventLog)] as Ev
 }
 package "Infrastruktur (infrastructure)" {
- [FileGameRepository\n«Adapter»] as File
- [AudioSystem, MusicEngine] as Audio
+ [FileGameRepository «Adapter»\nCodecs «Data Mapper»] as File
+ [AudioSystem, MusicEngine\n«Fassade»] as Audio
 }
 Screens -down-> GS : Systemoperationen
 Screens -right-> Render
 Render .down.> Run : liest Zustand
-GS -down-> Run
+GS -right-> Help
 GS -right-> Meta
 GS -down-> Port
+GS -down-> Run
+GS ..> Memento : verwahrt
 File .up.|> Port
 Audio .left.> Ev : liest
 Run *-down- Coll
-Run -down-> Beh
-Brain .right.|> Beh
+Run -down-> Brain
+Brain <|-down- Boss
+Coll -down-> Rew
 Run -down-> Gen
-Run -down-> VO
+Run -down-> Memento : erzeugt
 Run -right-> Ev
-Screens .right.> File
+Screens .right.> File : erzeugt beim Start
 legend bottom
  Abhängigkeiten zeigen nach innen: Präsentation → Anwendung → Domäne.
- Die Domäne importiert weder JavaFX noch Dateien noch andere Schichten; ArchitectureTest prüft das.
+ Die Domäne importiert nur java.util und sich selbst; ArchitectureTest prüft das und fünf weitere Regeln.
  Der Port liegt in der Anwendung, Infrastruktur implementiert ihn (Port/Adapter): keine Paketzyklen.
  Die Präsentation erzeugt die Adapter beim Start (bekannte Abweichung, im Test festgehalten).
 endlegend
