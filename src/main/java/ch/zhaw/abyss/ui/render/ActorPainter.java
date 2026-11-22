@@ -10,11 +10,14 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
  * Hält Animationszeit und Aussehen der Spielfigur eines Bildes und reicht das Zeichnen der Akteure
- * an die zuständigen Zeichner weiter.
+ * mit diesem Bildzustand an die zuständigen Zeichner weiter.
  *
- * <p>Übergang: reine Weiterleitung an {@link EnemyPainter}, {@link DiverAnimator}, {@link
- * PlayerPainter} und {@link SwingSmearPainter}, solange {@link WorldRenderer} und {@link
- * ProjectilePainter} diese Klasse benutzen.
+ * <p>Nicht zuständig für das Zeichnen selbst. {@link WorldRenderer} setzt den Bildzustand mit
+ * {@link #prepare} in seinem {@code update} und seinem {@code render}; {@link ProjectilePainter}
+ * und {@link ActorEmitters} lesen über {@link #playerSprite} dasselbe Einzelbild der Figur.
+ *
+ * <p>Muster: Fassade, Mitspieler {@link EnemyPainter}, {@link PlayerPainter}, {@link
+ * SwingSmearPainter}, {@link DiverAnimator}.
  */
 final class ActorPainter {
     private final EnemyPainter enemies;
