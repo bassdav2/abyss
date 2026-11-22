@@ -27,15 +27,17 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * JavaFX-Hülle des Spiels: baut Fenster und Szene, nimmt rohe Eingaben entgegen und führt den
- * aktuellen Bildschirm samt Wechsel. Enthält keine Spielregeln.
+ * JavaFX-Hülle des Spiels: baut Fenster und Szene, nimmt rohe Eingaben entgegen und bietet Start
+ * und Oberflächenprüfung einen Einstieg, der an die Mitarbeiter weiterleitet. Enthält keine
+ * Spielregeln.
  *
- * <p>Nicht zuständig für den Ablauf eines Bildes ({@link FrameLoop}), den Tauchgang im Fenster
- * ({@link RunSession}), die Verteilung der Tasten ({@link KeyRouter}) und die Startparameter
- * ({@link StartupAutomation}).
+ * <p>Nicht zuständig für den Bildschirmzustand ({@link ScreenFlow}), den Ablauf eines Bildes
+ * ({@link FrameLoop}), den Tauchgang im Fenster ({@link RunSession}), die Verteilung der Tasten
+ * ({@link KeyRouter}) und die Startparameter ({@link StartupAutomation}).
  *
  * <p>Muster: Fassade (öffentlicher Vertrag für Startpunkt und Oberflächenprüfung), Mitspieler
- * {@link FrameLoop}, {@link RunSession}, {@link KeyRouter}, {@link WindowControls}.
+ * {@link ScreenFlow}, {@link FrameLoop}, {@link RunSession}, {@link KeyRouter}, {@link
+ * WindowControls}.
  */
 public final class GameWindow implements AutoCloseable, Navigator {
     /** Startbreite des Fensters in Bildschirmpixeln. */

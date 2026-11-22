@@ -6,6 +6,12 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
 /**
  * Bildschirmzustand des Fensters: welcher Bildschirm gezeigt wird, die sofortigen Wechsel und das
  * Zeichnen des aktuellen Bildschirms.
+ *
+ * <p>Ein Wechsel wirkt sofort, auch mitten im Zeichnen eines Bildes. Nicht zuständig für den
+ * Tauchgang selbst ({@link RunSession}) und für die Verteilung der Tasten ({@link KeyRouter}).
+ *
+ * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link MenuScreens},
+ * {@link RunScreens}, {@link RunSession}.
  */
 final class ScreenFlow {
     /** Dämpfung der Musik unter Pause, Ausrüstung, Bootskarte und Menüs aus der Pause (0 bis 1). */
@@ -21,11 +27,23 @@ final class ScreenFlow {
     private final RunSession session;
     private final MenuScreens menus;
     private final RunScreens runScreens;
+
+    /** Angezeigter Bildschirm; zu Beginn der Titel. */
     private ScreenId screen = ScreenId.TITLE;
 
     /** Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden. */
     private boolean inGameModal;
 
+    /**
+     * Legt den Bildschirmzustand auf dem Titel an und übernimmt Zeichner, Eingabe und Oberfläche
+     * des Fensters.
+     *
+     * @param window Fenster, dessen Zeichner, Eingabe und Oberfläche ein Wechsel zurücksetzt
+     * @param session Tauchgang im Fenster
+     * @param menus Menüs ausserhalb des Tauchgangs
+     * @param runScreens Bildschirme des Tauchgangs
+     * @param controls JavaFX-Steuerung für Mauszeiger und Fokus
+     */
     ScreenFlow(
             GameWindow window,
             RunSession session,
@@ -118,6 +136,7 @@ final class ScreenFlow {
         controls.aimCursor(next == ScreenId.PLAY);
     }
 
+    /** Zeigt den Titel, verlässt einen Tauchgang und löscht die Effekte der Welt. */
     void title() {
         setScreen(ScreenId.TITLE);
         inGameModal = false;
@@ -125,33 +144,51 @@ final class ScreenFlow {
         renderer.clearEffects();
     }
 
+    /** Öffnet die Vorbereitung mit frischem Entwurf. */
     void loadout() {
         menus.openLoadout();
         setScreen(ScreenId.LOADOUT);
     }
 
+    /** Öffnet das Aussehen. */
     void wardrobe() {
         menus.openWardrobe();
         setScreen(ScreenId.WARDROBE);
     }
 
+    /**
+     * Öffnet Freischalten auf einem Reiter und verlässt einen Tauchgang.
+     *
+     * @param tab Reiter ab 0
+     */
     void archive(int tab) {
         menus.openArchive(tab);
         setScreen(ScreenId.ARCHIVE);
         session.clear();
     }
 
+    /**
+     * Öffnet die Optionen.
+     *
+     * @param inGame {@code true}, wenn die Optionen aus der Pause eines Tauchgangs kommen
+     */
     void settings(boolean inGame) {
         inGameModal = inGame;
         menus.openSettings();
         setScreen(ScreenId.SETTINGS);
     }
 
+    /**
+     * Öffnet die Steuerung.
+     *
+     * @param inGame {@code true}, wenn die Steuerung aus der Pause eines Tauchgangs kommt
+     */
     void help(boolean inGame) {
         inGameModal = inGame;
         setScreen(ScreenId.HELP);
     }
 
+    /** Kehrt ins Spiel zurück und holt den Fokus; ohne Tauchgang geschieht nichts. */
     void play() {
         if (session.run() == null) return;
         setScreen(ScreenId.PLAY);
@@ -159,23 +196,31 @@ final class ScreenFlow {
         controls.focusGame();
     }
 
+    /** Öffnet die Pause; ohne Tauchgang geschieht nichts. */
     void pause() {
         if (session.run() == null) return;
         setScreen(ScreenId.PAUSE);
     }
 
+    /** Öffnet die Wahl des nächsten Raums. */
     void route() {
         setScreen(ScreenId.ROUTE);
     }
 
+    /** Öffnet Beute, Werkstatt oder Schwarzmarkt des Raums. */
     void reward() {
         setScreen(ScreenId.REWARD);
     }
 
+    /** Öffnet den Schrein. */
     void shrine() {
         setScreen(ScreenId.SHRINE);
     }
 
+    /**
+     * Öffnet die Talente; aus dem Ergebnis eines Tauchgangs auf dem Baum der gespielten Klasse,
+     * sonst auf dem ersten Reiter.
+     */
     void career() {
         int tab = 0;
         if (session.run() != null && screen == ScreenId.OUTCOME)
@@ -209,10 +254,12 @@ final class ScreenFlow {
         runScreens.chooseLevel(index);
     }
 
+    /** Öffnet die Ausrüstung. */
     void inventory() {
         setScreen(ScreenId.INVENTORY);
     }
 
+    /** Öffnet die Bootskarte. */
     void map() {
         setScreen(ScreenId.MAP);
     }
