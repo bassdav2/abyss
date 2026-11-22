@@ -1,10 +1,11 @@
 package ch.zhaw.abyss.domain;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Dauerwerkzeug Kreiselmesser: Klingen kreisen um die Figur und treffen Gegner in festem Abstand;
  * mit dem Klingensturm dreht ein zweiter Ring gegenläufig und Klingen lösen sich im Takt.
- *
- * <p>Trefferliste und Sturmtakt sind Felder von {@link Player}.
  *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
  */
@@ -85,6 +86,12 @@ final class OrbitalBlades {
     static final double ORBIT_SPEED = 3.4;
 
     private final GameRun run;
+
+    /** Letzter Treffer der Kreiselmesser je Gegnerkennung, als Tauchzeit in Sekunden. */
+    private final Map<Long, Double> orbitHits = new HashMap<>();
+
+    /** Sekunden bis zum nächsten Klingenwurf des Klingensturms; beginnt bei 0. */
+    private double stormTime;
 
     /**
      * Merkt sich den Tauchgang; Figur und Raster werden bei jedem Schritt neu gelesen.
@@ -172,9 +179,9 @@ final class OrbitalBlades {
                     if (!e.alive() || e.untargetable()) continue;
                     if (Math.abs(e.x - bx) > reach + e.width / 2
                             || Math.abs(e.centerY() - by) > reach + e.height / 2) continue;
-                    double last = p.orbitHits.getOrDefault(e.id, NEVER_HIT_AT_SECONDS);
+                    double last = orbitHits.getOrDefault(e.id, NEVER_HIT_AT_SECONDS);
                     if (run.elapsed() - last < HIT_INTERVAL_SECONDS) continue;
-                    p.orbitHits.put(e.id, run.elapsed());
+                    orbitHits.put(e.id, run.elapsed());
                     run.combat.hitEnemy(
                             e,
                             storm(p) ? STORM_BLADE_DAMAGE : BLADE_DAMAGE,
@@ -183,11 +190,11 @@ final class OrbitalBlades {
                             p.x);
                 }
             }
-            if (p.orbitHits.size() > HIT_MEMORY_LIMIT_COUNT) p.orbitHits.clear();
+            if (orbitHits.size() > HIT_MEMORY_LIMIT_COUNT) orbitHits.clear();
             if (storm(p)) {
-                p.stormTime -= dt;
-                if (p.stormTime <= 0) {
-                    p.stormTime = STORM_FLING_INTERVAL_SECONDS;
+                stormTime -= dt;
+                if (stormTime <= 0) {
+                    stormTime = STORM_FLING_INTERVAL_SECONDS;
                     for (int i = 0; i < blades.length; i += FLING_STRIDE)
                         fling(blades[i], blades[i + 1]);
                 }

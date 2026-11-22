@@ -113,19 +113,16 @@ public final class Player extends Actor {
     double frenzyTime;
 
     /**
-     * Takt der Evolution Klingensturm in Sekunden bis zum nächsten Auslösen; dazu die Sperren von
-     * Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor} bis 0 ablaufen lässt.
+     * Sperren von Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor} bis 0 ablaufen
+     * lässt.
      */
-    double stormTime, deathEyeTime, bastionTime;
+    double deathEyeTime, bastionTime;
 
     /** Druckwellenkern: Abschüsse seit der letzten Druckwelle. */
     int novaKills;
 
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
-
-    /** Letzter Treffer der Kreiselmesser je Gegnerkennung, als Tauchzeit in Sekunden. */
-    final Map<Long, Double> orbitHits = new java.util.HashMap<>();
 
     /** Aktuelle Waffe; eine Waffe aus der Beute ersetzt sie mitten im Tauchgang. */
     Weapon weapon;
