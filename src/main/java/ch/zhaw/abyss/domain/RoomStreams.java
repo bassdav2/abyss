@@ -101,51 +101,37 @@ final class RoomStreams {
                         ^ pressure * PRESSURE_MIX_FACTOR);
     }
 
-    /**
-     * @return Hauptstrom des Raums, je Raum dasselbe Objekt
-     */
+    /** Hauptstrom des Raums, je Raum dasselbe Objekt. */
     Random main() {
         return main;
     }
 
-    /**
-     * @return Strom des Raumzustands, je Raum dasselbe Objekt
-     */
+    /** Strom des Raumzustands, je Raum dasselbe Objekt. */
     Random condition() {
         return condition;
     }
 
-    /**
-     * @return Strom der Bedrohung, je Raum dasselbe Objekt
-     */
+    /** Strom der Bedrohung, je Raum dasselbe Objekt. */
     Random threat() {
         return threat;
     }
 
-    /**
-     * @return Strom der Schmugglerdrohne, je Raum dasselbe Objekt
-     */
+    /** Strom der Schmugglerdrohne, je Raum dasselbe Objekt. */
     Random smuggler() {
         return smuggler;
     }
 
-    /**
-     * @return Strom der Raumtechnik, je Raum dasselbe Objekt
-     */
+    /** Strom der Raumtechnik, je Raum dasselbe Objekt. */
     Random fixtures() {
         return fixtures;
     }
 
-    /**
-     * @return Strom der Schwarmkontingente, je Raum dasselbe Objekt
-     */
+    /** Strom der Schwarmkontingente, je Raum dasselbe Objekt. */
     Random hordes() {
         return hordes;
     }
 
-    /**
-     * @return Strom des Oberdecks, je Raum dasselbe Objekt
-     */
+    /** Strom des Oberdecks, je Raum dasselbe Objekt. */
     Random skyDeck() {
         return skyDeck;
     }

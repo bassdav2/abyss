@@ -35,9 +35,7 @@ interface FixtureMechanism {
         return push;
     }
 
-    /**
-     * @return {@code true}, wenn die Anlage nach dem Sichern des Raums ruht (Presse, Wind, Laser)
-     */
+    /** Ob die Anlage nach dem Sichern des Raums ruht (Presse, Wind, Laser). */
     default boolean restsAfterClear() {
         return false;
     }

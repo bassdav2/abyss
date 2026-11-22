@@ -23,9 +23,7 @@ final class Press implements FixtureMechanism {
     /** Betäubung eines getroffenen Gegners in Sekunden. */
     private static final double STUN_SECONDS = .6;
 
-    /**
-     * @return immer {@code true}: die Anlage ruht nach dem Sichern
-     */
+    /** Immer {@code true}: die Anlage ruht nach dem Sichern. */
     @Override
     public boolean restsAfterClear() {
         return true;

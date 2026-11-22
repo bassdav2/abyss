@@ -44,23 +44,17 @@ public final class Hazard {
             this.rhythm = rhythm;
         }
 
-        /**
-         * @return Schaden pro Treffer vor Skalierung
-         */
+        /** Schaden pro Treffer vor Skalierung. */
         double damage() {
             return damage;
         }
 
-        /**
-         * @return Höhe der Trefferzone über dem Boden in Welteinheiten
-         */
+        /** Höhe der Trefferzone über dem Boden in Welteinheiten. */
         double height() {
             return height;
         }
 
-        /**
-         * @return Warn- und Wirkfenster der Art
-         */
+        /** Warn- und Wirkfenster der Art. */
         HazardRhythm rhythm() {
             return rhythm;
         }
@@ -160,23 +154,17 @@ public final class Hazard {
         life -= dt;
     }
 
-    /**
-     * @return horizontale Mitte in Welteinheiten
-     */
+    /** Horizontale Mitte in Welteinheiten. */
     public double x() {
         return x;
     }
 
-    /**
-     * @return Breite in Welteinheiten
-     */
+    /** Breite in Welteinheiten. */
     public double width() {
         return width;
     }
 
-    /**
-     * @return Art
-     */
+    /** Gefahrenart. */
     public Kind kind() {
         return kind;
     }
@@ -212,24 +200,20 @@ public final class Hazard {
         return kind.rhythm().phase(this);
     }
 
-    /**
-     * @return verstrichene Zeit seit dem Start in Sekunden, negativ während der Verzögerung
-     */
+    /** Verstrichene Zeit seit dem Start in Sekunden, negativ während der Verzögerung. */
     double time() {
         return time;
     }
 
     /**
-     * @return verbleibende Lebenszeit in Sekunden, genau {@link Double#POSITIVE_INFINITY} für
-     *     dauerhafte Gefahren (darauf prüft das Sichern des Raums)
+     * Verbleibende Lebenszeit in Sekunden, genau {@link Double#POSITIVE_INFINITY} für dauerhafte
+     * Gefahren (darauf prüft das Sichern des Raums).
      */
     public double life() {
         return life;
     }
 
-    /**
-     * @return Schaden pro Treffer vor Skalierung
-     */
+    /** Schaden pro Treffer vor Skalierung. */
     double damage() {
         return kind.damage();
     }

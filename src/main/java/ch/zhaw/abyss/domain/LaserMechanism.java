@@ -20,9 +20,7 @@ final class LaserMechanism implements FixtureMechanism {
     /** Zahlwert des Ereignisses {@code "LASER"}: keiner. */
     private static final int NO_EVENT_AMOUNT = 0;
 
-    /**
-     * @return immer {@code true}: die Anlage ruht nach dem Sichern
-     */
+    /** Immer {@code true}: die Anlage ruht nach dem Sichern. */
     @Override
     public boolean restsAfterClear() {
         return true;

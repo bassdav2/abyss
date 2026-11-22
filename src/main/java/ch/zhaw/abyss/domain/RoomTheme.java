@@ -62,16 +62,12 @@ public enum RoomTheme {
         this.sector = sector;
     }
 
-    /**
-     * @return angezeigter Raumname
-     */
+    /** Angezeigter Raumname. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Sektor, zu dem das Thema gehört, oder -1 für sektorübergreifende Räume
-     */
+    /** Sektor, zu dem das Thema gehört, oder -1 für sektorübergreifende Räume. */
     public int sector() {
         return sector;
     }

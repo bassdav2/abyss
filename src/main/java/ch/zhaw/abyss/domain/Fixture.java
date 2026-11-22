@@ -52,23 +52,17 @@ public final class Fixture {
             this.cycle = cycle;
         }
 
-        /**
-         * @return Anzeigename
-         */
+        /** Anzeigename. */
         public String title() {
             return title;
         }
 
-        /**
-         * @return Breite der Wirkzone in Welteinheiten
-         */
+        /** Breite der Wirkzone in Welteinheiten. */
         public double width() {
             return width;
         }
 
-        /**
-         * @return Takt der Anlage oder {@code null} für Anlagen ohne Takt
-         */
+        /** Takt der Anlage oder {@code null} für Anlagen ohne Takt. */
         FixtureCycle cycle() {
             return cycle;
         }
@@ -151,37 +145,27 @@ public final class Fixture {
         disabled = Math.max(0, disabled - dt);
     }
 
-    /**
-     * @return Art
-     */
+    /** Anlagenart. */
     public Kind kind() {
         return kind;
     }
 
-    /**
-     * @return horizontale Mitte in Welteinheiten
-     */
+    /** Horizontale Mitte in Welteinheiten. */
     public double x() {
         return x;
     }
 
-    /**
-     * @return Breite der Wirkzone in Welteinheiten
-     */
+    /** Breite der Wirkzone in Welteinheiten. */
     public double width() {
         return kind.width();
     }
 
-    /**
-     * @return Schubrichtung, -1 oder 1
-     */
+    /** Schubrichtung, -1 oder 1. */
     public int direction() {
         return direction;
     }
 
-    /**
-     * @return Sektion der Anlage
-     */
+    /** Sektion der Anlage. */
     public int sector() {
         return sector;
     }
@@ -242,9 +226,7 @@ public final class Fixture {
         return kind == Kind.CONSOLE ? 1 - cooldown / CONSOLE_COOLDOWN : 1;
     }
 
-    /**
-     * @return verbleibende Sekunden, in denen die Anlage abgeschaltet ist
-     */
+    /** Verbleibende Sekunden, in denen die Anlage abgeschaltet ist. */
     public double disabled() {
         return disabled;
     }

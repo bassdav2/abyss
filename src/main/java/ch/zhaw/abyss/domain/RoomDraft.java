@@ -45,16 +45,12 @@ final class RoomDraft {
         this.context = context;
     }
 
-    /**
-     * @return feste Eckdaten des Raums
-     */
+    /** Feste Eckdaten des Raums. */
     RoomContext context() {
         return context;
     }
 
-    /**
-     * @return Raumthema
-     */
+    /** Raumthema. */
     RoomTheme theme() {
         return theme;
     }
@@ -66,9 +62,7 @@ final class RoomDraft {
         this.theme = theme;
     }
 
-    /**
-     * @return begehbare Geometrie
-     */
+    /** Begehbare Geometrie. */
     RoomLayout layout() {
         return layout;
     }
@@ -80,9 +74,7 @@ final class RoomDraft {
         this.layout = layout;
     }
 
-    /**
-     * @return Raumzustand
-     */
+    /** Raumzustand. */
     RoomCondition condition() {
         return condition;
     }
@@ -94,9 +86,7 @@ final class RoomDraft {
         this.condition = condition;
     }
 
-    /**
-     * @return Bedrohung
-     */
+    /** Bedrohung. */
     Threat threat() {
         return threat;
     }
@@ -108,9 +98,7 @@ final class RoomDraft {
         this.threat = threat;
     }
 
-    /**
-     * @return Gegnerwellen, die aktuelle Liste
-     */
+    /** Gegnerwellen, die aktuelle Liste. */
     List<List<RoomPlan.Spawn>> waves() {
         return waves;
     }
@@ -122,16 +110,12 @@ final class RoomDraft {
         this.waves = waves;
     }
 
-    /**
-     * @return veränderliche Liste der Gefahren
-     */
+    /** Veränderliche Liste der Gefahren. */
     List<RoomPlan.HazardSlot> hazards() {
         return hazards;
     }
 
-    /**
-     * @return veränderliche Liste der Kisten
-     */
+    /** Veränderliche Liste der Kisten. */
     List<RoomPlan.CrateSlot> crates() {
         return crates;
     }
@@ -143,9 +127,7 @@ final class RoomDraft {
         this.crates = crates;
     }
 
-    /**
-     * @return Schrott beim Sichern
-     */
+    /** Schrott beim Sichern. */
     int salvage() {
         return salvage;
     }

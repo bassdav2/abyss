@@ -189,9 +189,7 @@ abstract class ConsoleEffect {
         };
     }
 
-    /**
-     * @return Anzeigename des Effekts in Grossbuchstaben
-     */
+    /** Anzeigename des Effekts in Grossbuchstaben. */
     String title() {
         return title;
     }

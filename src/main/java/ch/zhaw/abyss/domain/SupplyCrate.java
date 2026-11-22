@@ -58,23 +58,17 @@ public final class SupplyCrate {
         this.kind = kind;
     }
 
-    /**
-     * @return horizontale Mitte
-     */
+    /** Horizontale Mitte in Welteinheiten. */
     public double x() {
         return x;
     }
 
-    /**
-     * @return Standhöhe
-     */
+    /** Standhöhe in Welteinheiten. */
     public double y() {
         return y;
     }
 
-    /**
-     * @return Inhalt
-     */
+    /** Inhalt der Kiste. */
     public Kind kind() {
         return kind;
     }
@@ -86,9 +80,7 @@ public final class SupplyCrate {
         return health > 0;
     }
 
-    /**
-     * @return verbleibende Wackelzeit nach einem Treffer in Sekunden
-     */
+    /** Verbleibende Wackelzeit nach einem Treffer in Sekunden. */
     public double hitTime() {
         return hitTime;
     }

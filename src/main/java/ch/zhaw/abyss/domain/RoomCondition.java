@@ -38,16 +38,12 @@ public enum RoomCondition {
         this.description = description;
     }
 
-    /**
-     * @return Anzeigename, leer für {@link #NONE}
-     */
+    /** Anzeigename, leer für {@link #NONE}. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Regel und Belohnung in einem Satz
-     */
+    /** Regel und Belohnung in einem Satz. */
     public String description() {
         return description;
     }

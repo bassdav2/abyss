@@ -29,9 +29,7 @@ final class Fan implements FixtureMechanism {
         return push;
     }
 
-    /**
-     * @return immer {@code true}: der Wind ruht nach dem Sichern
-     */
+    /** Immer {@code true}: der Wind ruht nach dem Sichern. */
     @Override
     public boolean restsAfterClear() {
         return true;

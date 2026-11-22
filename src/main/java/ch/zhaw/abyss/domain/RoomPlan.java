@@ -131,16 +131,12 @@ public record RoomPlan(
         if (threat == null) threat = Threat.NONE;
     }
 
-    /**
-     * @return angezeigter Raumname
-     */
+    /** Angezeigter Raumname. */
     public String title() {
         return theme.title();
     }
 
-    /**
-     * @return Anzahl der Gegnerwellen
-     */
+    /** Anzahl der Gegnerwellen. */
     public int waveCount() {
         return waves.size();
     }
@@ -177,9 +173,7 @@ public record RoomPlan(
         return !waves.isEmpty();
     }
 
-    /**
-     * @return Sektorname in Grossbuchstaben
-     */
+    /** Sektorname in Grossbuchstaben. */
     public String sectorName() {
         return sectorName(sector);
     }
