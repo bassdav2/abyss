@@ -38,7 +38,7 @@ Die geschichtete Architektur mit nach innen gerichteten Abhängigkeiten ist in [
 
 ### 3.2 Design-Klassendiagramm und Interaktionsdiagramme
 
-Das DCD der Domänenschicht ([04-design-classes](../diagrams/04-design-classes.svg)) zeigt `GameRun` als Aggregat mit den paketinternen Mitarbeitern `PlayerMotor`, `Arsenal`, `Ballistics`, `Loot`, `Rewards` und `Machinery`. Fünf Systemoperationen sind mit Interaktionsdiagrammen belegt: `start`, `update`, `take`, `chooseNextRoom`, `resume` (siehe [TB I, Tabelle 4](../m2-loesungsarchitektur/TECHNISCHER_BERICHT_I.md#52-systemoperationen-und-interaktionsdiagramme)).
+Das DCD der Domänenschicht ([04-design-classes](../diagrams/04-design-classes.svg)) zeigt `GameRun` als Fassade eines Tauchgangs, `Combat` als Fassade vor den Schadensklassen, den Kampfzyklus der Gegner als State-Muster (`Brain`, `BrainState`), die Strategien je Gegnerart (`EnemyBehavior`) und je Angriffsmuster der Wächter (`BossAttack`) sowie den Spielstand als Memento (`RunCheckpoint`). Fünf Systemoperationen sind mit Interaktionsdiagrammen belegt: `start`, `update`, `take`, `chooseNextRoom`, `resume` (siehe [TB I, Tabelle 4](../m2-loesungsarchitektur/TECHNISCHER_BERICHT_I.md#52-systemoperationen-und-interaktionsdiagramme)).
 
 ![Darstellungs-Pipeline](../diagrams/13-render-pipeline.svg)
 
@@ -49,11 +49,26 @@ Das DCD der Domänenschicht ([04-design-classes](../diagrams/04-design-classes.s
 | Entscheid | Begründung | Folge |
 |---|---|---|
 | Menüs als Bordsysteme im Framebuffer (ADR-09) | JavaFX-Controls wirkten als Fremdkörper im Pixel-Look | eigenes Immediate-Mode-GUI `ui.gui.Gui`; keine Schriftdateien mehr |
-| Raumtechnik als Aggregat-Mitarbeiter (ADR-10) | interaktive Räume ohne Eingriff in Gegner- und Bosslogik | `Fixture` (Takt) und `Machinery` (Wirkung); Quelle `MACHINE` durchschlägt Bosspanzerung |
+| Raumtechnik als Aggregat-Mitarbeiter (ADR-10) | interaktive Räume ohne Eingriff in Gegner- und Bosslogik | `Fixture` (Takt), `Machinery` (Reihenfolge) und `FixtureMechanism` (Wirkung je Anlagenart); Quelle `MACHINE` durchschlägt Bosspanzerung |
 | Eigene Zufallsströme für Raumzustände und Technik | neue Inhalte sollen bestehende Seeds nicht verschieben | reproduzierbare Räume, stabile Tests |
-| Hüllenbruch als Zeitziel statt Wellenzahl | Abwechslung in der Raumaufgabe | eigene Wellenlogik in `GameRun.updateBreach` |
+| Hüllenbruch als Zeitziel statt Wellenzahl | Abwechslung in der Raumaufgabe | eigene Wellenlogik in `HullBreach` |
 
-Alle Architekturentscheidungen (ADR-01 bis ADR-10) und Muster: [ARCHITEKTUR.md](../ARCHITEKTUR.md).
+Alle Architekturentscheidungen (ADR-01 bis ADR-18) und Muster: [ARCHITEKTUR.md](../ARCHITEKTUR.md).
+
+### 3.4 Überarbeitung des Entwurfs
+
+**Ziele.** Für den dritten Meilenstein wurde der Code überarbeitet: kleine kohäsive Klassen mit je einer Verantwortung, kurze Methoden, benannte Konstanten mit Einheit statt Zahlen im Klartext, klar benannte Entwurfsmuster und vollständiges Javadoc. Das Spielverhalten sollte dabei bitgenau gleich bleiben.
+
+**Vorgehen.** Jeder Schritt war ein eigener Commit mit genau einer Art: Verhalten wortgleich in eine neue Klasse verschieben, lange Methoden zerlegen, eine Fallunterscheidung durch ein Muster oder eine Datentabelle ersetzen, Konstanten benennen, Javadoc ergänzen. Klassen, die von aussen benutzt werden, blieben als Fassade mit unverändertem Vertrag stehen. Die wichtigsten Ergebnisse:
+
+- Kampfzyklus der Gegner als State-Muster (`Brain` mit `BrainState` und sieben Zuständen), eine Strategie je Gegnerart (`EnemyBehavior`, Katalog `EnemyBehaviors`, Fabrik `EnemyFactory`).
+- Wächter mit Schablonenmethode `BossBrain` und 46 Angriffsmustern als Strategie `BossAttack`, Musterfolge als Datentabelle `AttackRotation`.
+- Belohnungen als versiegelte Schnittstelle `Reward` mit Kompositum `Reward.Bundle`; Raumdaten je Sektion als Datentabelle `SectorProfile`; Raumtechnik als Strategie `FixtureMechanism`.
+- Fassaden vor den Teilsystemen (`Combat`, `Arsenal`, `Rewards`, `RoomGenerator`, `WorldRenderer`, `Gui`, `MusicEngine`); `GameService` als Controller, der nur koordiniert; Persistenz mit Port `GameRepository`, Adapter `FileGameRepository` und den Data Mappern `ProfileCodec`, `CheckpointCodec`, `CareerCodec`, `SettingsCodec`.
+
+**Nachweis.** Vor der Überarbeitung wurde das Verhalten als Golden Master aufgezeichnet: ganze Tauchgänge, Raumpläne, Tabellen, Bilder, Ton und Spielstände als Hashes. Vor jedem Commit liefen Tests, Formatprüfung und Golden Master (`python3 tools/pruefen.py schnell`); Schritte, die nur Konstanten oder Javadoc betrafen, mussten zusätzlich im Bytecode-Vergleich gleich sein (`python3 tools/pruefen.py bytecode`). Die Sollwerte wurden dabei nie neu aufgezeichnet. Details: [TESTSTRATEGIE.md](../TESTSTRATEGIE.md).
+
+Die einzelnen Entscheide mit Ausgangslage, Begründung und verworfener Alternative stehen in [ENTWURFSENTSCHEIDE.md](../ENTWURFSENTSCHEIDE.md).
 
 ## 4 Implementation
 
