@@ -19,21 +19,25 @@ skinparam stateBorderColor #355863
 hide empty members
 title Sequenz: Tauchgang beginnen (UC-01, Schritte 1–2)
 actor "Spieler/in" as P
-participant ":MenuScreens" as M
-participant ":GameWindow" as W
+participant ":LoadoutScreen" as M
+participant ":RunSession" as W
 participant ":GameService" as S
-participant ":Profile" as Pr
+participant "RunStart" as Start
 participant ":GameRun" as R
 participant ":GameRepository" as Repo
 P -> M : TAUCHEN
 M -> W : startRun(loadout, seed)
 W -> S : start(loadout, seed)
-S -> Pr : owns(diver), owns(module), maxPressure
+S -> Start : setupFor(profile, loadout, seed)
+Start -> Start : owns(diver), owns(module), owns(weapon), maxPressure
+Start --> S : RunSetup
 S -> R ** : new GameRun(RunSetup)
 R -> R : enterRoom(room(0,0))
+R -> R : CareerStart.apply(…), checkpoint = snapshot()
+S -> S : ProfileTransitions.startedRun(profile, loadout)
 S -> Repo : saveProfile(profile)
 S -> Repo : saveCheckpoint(run.checkpoint())
 S --> W : run
-W -> W : play()
+W -> W : begin()
 
 @enduml
