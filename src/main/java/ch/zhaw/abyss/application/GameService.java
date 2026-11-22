@@ -263,16 +263,6 @@ public final class GameService {
     }
 
     /**
-     * Leitet weiter an {@link ProgressRules#killCredit}.
-     *
-     * @param kills Abschüsse im Tauchgang
-     * @return Erfahrung der Talente dafür
-     */
-    static long killCredit(int kills) {
-        return ProgressRules.killCredit(kills);
-    }
-
-    /**
      * Gibt neu erreichte Erfolge einmalig zur Anzeige heraus; leitet weiter an {@link
      * ProgressLedger#drainAchievements}.
      *

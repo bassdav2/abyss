@@ -169,14 +169,14 @@ class CareerTest {
 
     @Test
     void endgameKillCountsAreCreditedWithDiminishingReturns() {
-        assertEquals(300, GameService.killCredit(300));
-        assertEquals(500, GameService.killCredit(500));
-        long huge = GameService.killCredit(80_000);
+        assertEquals(300, ProgressRules.killCredit(300));
+        assertEquals(500, ProgressRules.killCredit(500));
+        long huge = ProgressRules.killCredit(80_000);
         assertTrue(huge > 4000 && huge < 8000, "zehntausende Abschüsse: viel, aber begrenzt");
         long previous = 0;
         for (int kills = 0; kills < 20_000; kills += 250) {
-            assertTrue(GameService.killCredit(kills) >= previous);
-            previous = GameService.killCredit(kills);
+            assertTrue(ProgressRules.killCredit(kills) >= previous);
+            previous = ProgressRules.killCredit(kills);
         }
     }
 
