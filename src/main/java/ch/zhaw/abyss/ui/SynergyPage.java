@@ -21,8 +21,6 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 
 /**
  * Zeichnet die Seite Synergien von Freischalten: Karten aller Synergien und Detailfeld mit Wirkung.
- *
- * <p>Muster: Pure Fabrication (aus {@link ArchiveScreen} gelöst).
  */
 final class SynergyPage {
     /** Zahl der Kartenspalten: {@value}. */

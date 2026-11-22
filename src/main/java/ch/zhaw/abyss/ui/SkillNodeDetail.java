@@ -15,8 +15,6 @@ import java.util.ArrayList;
 /**
  * Zeichnet das Detailfeld einer Seite der Talente: Punktestand, Sperrhinweis, gewählten Knoten mit
  * fehlenden Vorstufen und die Kauftaste.
- *
- * <p>Muster: Pure Fabrication (aus {@link SkillTreePage} gelöst).
  */
 final class SkillNodeDetail {
     /** Linke Kante der Texte im Detailfeld in Oberflächenpixeln: {@value}. */

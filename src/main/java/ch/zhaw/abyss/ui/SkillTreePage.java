@@ -21,8 +21,6 @@ import java.util.List;
 /**
  * Zeichnet eine Seite der Talente mit einem Skill-Baum: Verbindungen, Knotenkarten, Detailfeld und
  * Kauftaste; merkt sich den angeklickten Knoten.
- *
- * <p>Muster: Pure Fabrication (aus {@link CareerScreen} gelöst).
  */
 final class SkillTreePage {
     /** Höhe der Platte mit dem Baum in Oberflächenpixeln: {@value}. */

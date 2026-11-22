@@ -11,8 +11,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * verdoppelt, mit dunklen Zeilen und Flimmern, darüber Rauschen, Kamerakennung und das blinkende
  * Aufnahmelicht. Flimmern und Rauschen hängen nur von der Bildzeit und dem Index der Karte ab.
  *
- * <p>Muster: Pure Fabrication (aus {@link RouteScreen} gelöst), Mitspieler {@link RouteCard}.
- *
  * <p>Zustandslos.
  */
 final class RoomCamera {

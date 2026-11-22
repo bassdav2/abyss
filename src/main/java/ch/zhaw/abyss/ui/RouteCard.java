@@ -17,8 +17,6 @@ import java.util.function.IntConsumer;
  * Zeichnet die Karte eines nächsten Raums in der Routenwahl: Rahmen in der Akzentfarbe der Raumart,
  * Kamerabild mit Bannern, Kennzeile und Raumname, Bedrohung, Vorbereitung, Raumzustand oder
  * Beschreibung und die Gegnerzeile. Ein Klick löst die Wahl sofort aus.
- *
- * <p>Muster: Pure Fabrication (aus {@link RouteScreen} gelöst).
  */
 final class RouteCard {
     /** Abstand des Kamerabilds vom linken Kartenrand in Oberflächenpixeln: {@value}. */

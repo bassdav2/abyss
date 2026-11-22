@@ -27,8 +27,6 @@ import java.util.List;
 /**
  * Zeichnet eine Seite von Freischalten mit den Freischaltungen einer Kategorie: Kartenraster mit
  * Kauf, Blättern und Detailfeld; merkt sich die aufgeschlagene Seite.
- *
- * <p>Muster: Pure Fabrication (aus {@link ArchiveScreen} gelöst).
  */
 final class UnlockPage {
     /** Zahl der Karten auf einer Seite: {@value}. */
