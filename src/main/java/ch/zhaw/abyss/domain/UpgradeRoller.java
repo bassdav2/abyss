@@ -9,8 +9,8 @@ import java.util.List;
  * <p>Hält keinen eigenen Zustand; Figur, Vorrat, Raum und Zufallsstrom werden bei jedem Aufruf aus
  * {@link GameRun} gelesen.
  *
- * <p>Muster: Pure Fabrication (aus {@link Rewards} gelöst), Mitspieler {@link OfferGenerator},
- * {@link RandomUpgrades}. Zustandslos.
+ * <p>Muster: Pure Fabrication (trennt die gewichtete Ziehung der Upgrades vom Erzeugen der
+ * Angebote), Mitspieler {@link OfferGenerator}, {@link RandomUpgrades}. Zustandslos.
  */
 final class UpgradeRoller {
     /**

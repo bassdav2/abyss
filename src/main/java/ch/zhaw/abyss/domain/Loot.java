@@ -10,8 +10,8 @@ import java.util.List;
  * <p>Nicht zuständig für die Auslage nach dem Kampf ({@link Rewards}). Die Fundstücke liegen in der
  * Liste von {@link GameRun}; Figur und Zufallsstrom werden bei jedem Aufruf neu gelesen.
  *
- * <p>Muster: Pure Fabrication (Mitarbeiter von {@link GameRun}), Mitspieler {@link Pickup}, {@link
- * SupplyCrate}.
+ * <p>Muster: Pure Fabrication (trennt Bewegung und Gutschrift der Fundstücke vom Ablauf des
+ * Tauchgangs in {@link GameRun}), Mitspieler {@link Pickup}, {@link SupplyCrate}.
  */
 final class Loot {
     /** Zeit nach dem Sichern des Raums, ab der alle Beute angezogen wird, in Sekunden. */

@@ -11,8 +11,8 @@ import java.util.List;
  * <p>Nicht zuständig für Auslage und Abrechnung ({@link Rewards}). Hält keinen eigenen Zustand;
  * Figur, Raum und Zufallsstrom werden bei jedem Aufruf aus {@link GameRun} gelesen.
  *
- * <p>Muster: Simple Factory (Fabrik der Angebote, aus {@link Rewards} gelöst), Mitspieler {@link
- * UpgradeRoller}, {@link Offer}. Zustandslos.
+ * <p>Muster: Simple Factory (Fabrik der Angebote je Raumart), Produkt {@link Offer}, Mitspieler
+ * {@link UpgradeRoller}. Zustandslos.
  */
 final class OfferGenerator {
     /** Spannweite eines Prozentwurfs: {@code nextInt} liefert 0 bis {@value} - 1. */

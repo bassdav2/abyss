@@ -3,8 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Belohnung, die Leben auffüllt.
  *
- * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); Blatt von {@link
- * Reward.Bundle}.
+ * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); Kompositum (Blatt von {@link
+ * Reward.Bundle}).
  *
  * @param amount geheiltes Leben, wenn nicht {@code toFull}
  * @param toFull heilt um das maximale Leben zum Zeitpunkt der Anwendung
