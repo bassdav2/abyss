@@ -16,8 +16,8 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * <p>Nicht zuständig für den Bildschirm, den das Fenster zeigt; Wechsel laufen über {@link
  * GameWindow} und {@link ScreenFlow}.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link SceneTimer},
- * {@link SimulationClock}.
+ * <p>Muster: Pure Fabrication (trennt den Lebenslauf des Tauchgangs vom Fenster), Mitspieler {@link
+ * SceneTimer}, {@link SimulationClock}.
  */
 final class RunSession {
     /** Wartezeit nach einem Sieg bis zum Ergebnis, in Sekunden. */

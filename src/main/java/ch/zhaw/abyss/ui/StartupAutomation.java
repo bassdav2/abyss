@@ -8,8 +8,8 @@ import java.io.IOException;
  * Führt die Startparameter aus: Tauchgang starten oder fortsetzen, einen Bildschirm für die
  * Oberflächenprüfung öffnen, verzögert ein Bildschirmfoto ablegen und beenden.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link LaunchOptions},
- * {@link WindowControls}.
+ * <p>Muster: Pure Fabrication (trennt die Ausführung der Startparameter vom Aufbau des Fensters),
+ * Mitspieler {@link LaunchOptions}, {@link WindowControls}.
  */
 final class StartupAutomation {
     /** Fenster, über das Tauchgänge starten und Bildschirme öffnen. */

@@ -7,11 +7,7 @@ import java.nio.file.Path;
 
 import javax.imageio.ImageIO;
 
-/**
- * Legt Bildschirmfotos als PNG ab und meldet sie im Startprotokoll.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
- */
+/** Legt Bildschirmfotos als PNG ab und meldet sie im Startprotokoll. */
 final class ScreenshotWriter {
     /** Takt des Fensters, dessen Bildzahl und letzte Bildzeit die Meldung nennt. */
     private final SimulationClock clock;

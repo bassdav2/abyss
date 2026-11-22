@@ -12,7 +12,8 @@ import javafx.scene.input.MouseEvent;
  * Nimmt die rohen JavaFX-Eingaben der Szene entgegen: Tasten gehen an den {@link KeyRouter}, die
  * Maus zielt im Spiel oder bedient das Bordsystem.
  *
- * <p>Muster: Pure Fabrication, Mitspieler {@link KeyRouter}, {@link InputController}.
+ * <p>Muster: Pure Fabrication (trennt die Annahme der JavaFX-Ereignisse vom Aufbau des Fensters),
+ * Mitspieler {@link KeyRouter}, {@link InputController}.
  */
 final class WindowInput {
     private final PixelView view;

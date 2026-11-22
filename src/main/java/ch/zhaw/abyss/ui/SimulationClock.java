@@ -4,7 +4,7 @@ package ch.zhaw.abyss.ui;
  * Takt des Fensters: misst die Bildzeit und teilt sie in feste Simulationsschritte samt
  * Trefferpause.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
+ * <p>Muster: Pure Fabrication (trennt den festen Simulationstakt von der Bildwiederholung).
  */
 final class SimulationClock {
     /**

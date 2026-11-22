@@ -2,8 +2,6 @@ package ch.zhaw.abyss.ui;
 
 /**
  * Uhr einer Zwischenszene (Auftakt oder Siegesszene): zählt die Sekunden, solange die Szene läuft.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst).
  */
 final class SceneTimer {
     /** Sekundenwert, solange die Szene nicht läuft. */

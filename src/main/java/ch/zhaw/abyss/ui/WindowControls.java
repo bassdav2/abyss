@@ -17,8 +17,8 @@ import java.awt.image.BufferedImage;
  * Was nur JavaFX am Fenster kann: Szene aufbauen, Vollbild, Mauszeiger, Fokus, verzögerte Aufträge,
  * Bildschirmabzug und Beenden.
  *
- * <p>Muster: Indirection (aus {@link GameWindow} gelöst), Mitspieler {@link StartupAutomation},
- * {@link KeyRouter}.
+ * <p>Muster: Indirection (hält JavaFX von {@link ScreenFlow}, {@link KeyRouter} und {@link
+ * StartupAutomation} fern).
  */
 final class WindowControls {
     /** Kleinste Fensterbreite in Bildschirmpixeln. */
