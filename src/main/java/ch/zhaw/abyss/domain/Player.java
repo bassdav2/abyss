@@ -67,18 +67,6 @@ public final class Player extends Actor {
     /** Gesammelte XP zum nächsten Level. */
     double xp;
 
-    /** Blutrausch ({@link Item#BLOODRUSH}): Abschüsse in Folge, ab 0. */
-    int frenzy;
-
-    /** Blutrausch: Sekunden bis zum Abbau einer Stufe; läuft nur im laufenden Kampf ab. */
-    double frenzyTime;
-
-    /**
-     * Sperren von Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor} bis 0 ablaufen
-     * lässt.
-     */
-    double deathEyeTime, bastionTime;
-
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
 
@@ -284,7 +272,7 @@ public final class Player extends Actor {
      * @return Abschüsse in Folge, ab 0
      */
     public int frenzy() {
-        return frenzy;
+        return abilities.frenzy;
     }
 
     /**

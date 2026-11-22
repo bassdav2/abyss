@@ -48,10 +48,10 @@ final class Bloodrush {
      */
     static double frenzyBonus(Player p) {
         int stacks = p.build.stacks(Item.BLOODRUSH);
-        if (stacks == 0 || p.frenzy == 0) return 0;
+        if (stacks == 0 || p.abilities.frenzy == 0) return 0;
         return Math.min(
                 MAX_BONUS_BASE_SHARE + MAX_BONUS_PER_STACK_SHARE * stacks,
-                p.frenzy
+                p.abilities.frenzy
                         * (BONUS_PER_FRENZY_BASE_SHARE
                                 + BONUS_PER_FRENZY_PER_STACK_SHARE * stacks));
     }
@@ -64,11 +64,11 @@ final class Bloodrush {
      */
     void update(double dt) {
         var p = run.player;
-        if (p.frenzy > 0) {
-            p.frenzyTime -= dt;
-            if (p.frenzyTime <= 0) {
-                p.frenzy = Math.max(0, p.frenzy - DECAY_STEP_COUNT);
-                p.frenzyTime = DECAY_INTERVAL_SECONDS;
+        if (p.abilities.frenzy > 0) {
+            p.abilities.frenzyTime -= dt;
+            if (p.abilities.frenzyTime <= 0) {
+                p.abilities.frenzy = Math.max(0, p.abilities.frenzy - DECAY_STEP_COUNT);
+                p.abilities.frenzyTime = DECAY_INTERVAL_SECONDS;
             }
         }
     }

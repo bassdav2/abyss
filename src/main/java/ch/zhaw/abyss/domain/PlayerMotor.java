@@ -122,8 +122,8 @@ final class PlayerMotor {
         p.hurtTime = Math.max(0, p.hurtTime - dt);
         p.comboTimer = Math.max(0, p.comboTimer - dt);
         p.protection.shieldRegenDelay = Math.max(0, p.protection.shieldRegenDelay - dt);
-        p.deathEyeTime = Math.max(0, p.deathEyeTime - dt);
-        p.bastionTime = Math.max(0, p.bastionTime - dt);
+        p.abilities.deathEyeTime = Math.max(0, p.abilities.deathEyeTime - dt);
+        p.abilities.bastionTime = Math.max(0, p.abilities.bastionTime - dt);
     }
 
     /**

@@ -173,8 +173,8 @@ final class EnemyHit {
             p.heal(LEVIATHAN_HEAL);
             combat.chain(e, LEVIATHAN_CHAIN_DAMAGE, LEVIATHAN_CHAIN_RANGE);
         }
-        if (crit && p.build.stacks(Item.DEATH_EYE) > 0 && p.deathEyeTime <= 0) {
-            p.deathEyeTime = DEATH_EYE_COOLDOWN_SECONDS;
+        if (crit && p.build.stacks(Item.DEATH_EYE) > 0 && p.abilities.deathEyeTime <= 0) {
+            p.abilities.deathEyeTime = DEATH_EYE_COOLDOWN_SECONDS;
             // Ohne erneute Faktoren: der kritische Schaden ist schon eingerechnet, Panzer wirkt.
             combat.explode(
                     e.x,

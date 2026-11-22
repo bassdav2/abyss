@@ -121,8 +121,8 @@ final class KillUpgrades {
             p.supplies.rushStacks += p.build.stacks(Item.DEPTH_RUSH);
         }
         if (p.build.stacks(Item.BLOODRUSH) > 0) {
-            p.frenzy = Math.min(BLOODRUSH_MAX_FRENZY, p.frenzy + 1);
-            p.frenzyTime = BLOODRUSH_SECONDS;
+            p.abilities.frenzy = Math.min(BLOODRUSH_MAX_FRENZY, p.abilities.frenzy + 1);
+            p.abilities.frenzyTime = BLOODRUSH_SECONDS;
         }
     }
 

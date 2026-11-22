@@ -25,6 +25,18 @@ final class AbilityState {
     /** Sekunden bis zum nächsten Schuss der Begleitdrohne. */
     double droneCooldown;
 
+    /** Sperre des Todesblicks in Sekunden, die {@link PlayerMotor} bis 0 ablaufen lässt. */
+    double deathEyeTime;
+
+    /** Sperre des Bollwerks in Sekunden, die {@link PlayerMotor} bis 0 ablaufen lässt. */
+    double bastionTime;
+
+    /** Blutrausch ({@link Item#BLOODRUSH}): Abschüsse in Folge, ab 0. */
+    int frenzy;
+
+    /** Blutrausch: Sekunden bis zum Abbau einer Stufe; läuft nur im laufenden Kampf ab. */
+    double frenzyTime;
+
     /**
      * Beendet beim Raumeintritt Druckschild, Überlastung und Drohneneinsatz und macht die Fähigkeit
      * sofort wieder bereit.

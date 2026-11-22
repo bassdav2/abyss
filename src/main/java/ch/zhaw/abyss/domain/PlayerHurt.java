@@ -114,9 +114,9 @@ final class PlayerHurt {
             damage = absorbByShield(p, damage);
             if (p.protection.shield <= 0
                     && p.build.stacks(Item.BASTION) > 0
-                    && p.bastionTime <= 0) {
+                    && p.abilities.bastionTime <= 0) {
                 // Bollwerk: der brechende Schild schlägt zurück und schützt kurz.
-                p.bastionTime = BASTION_COOLDOWN_SECONDS;
+                p.abilities.bastionTime = BASTION_COOLDOWN_SECONDS;
                 damage = 0;
                 p.protection.invulnerableTime = BASTION_INVULNERABLE_SECONDS;
                 double radius = BASTION_RADIUS * p.build.stats.area();
