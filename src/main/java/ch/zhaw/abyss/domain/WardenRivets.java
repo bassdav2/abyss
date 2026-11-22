@@ -108,7 +108,7 @@ final class WardenRivets implements BossAttack {
             double angle = -Math.PI + i * Math.PI / (count - 1);
             if (Math.abs(Math.atan2(Math.sin(angle - toward), Math.cos(angle - toward)))
                     < GAP_HALF_ANGLE_RADIANS) continue;
-            run.shoot(
+            run.projectileSpawner.shoot(
                     Projectile.Kind.BOLT,
                     false,
                     enemy.x,
@@ -134,7 +134,7 @@ final class WardenRivets implements BossAttack {
         if (enemy.step == WardenBrain.UNMARKED && enemy.clock > UPPER_WAVE_AT_SECONDS) {
             enemy.step = WardenBrain.UPPER_WAVE_FIRED;
             for (int side : new int[] {-1, 1})
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.SHOCKWAVE,
                         false,
                         enemy.x + side * UPPER_WAVE_SIDE_OFFSET,

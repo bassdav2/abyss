@@ -38,7 +38,7 @@ final class ArcEffect implements AbilityEffect {
      */
     @Override
     public void apply(GameRun run, Player p) {
-        run.shoot(
+        run.projectileSpawner.shoot(
                 Projectile.Kind.ARC,
                 true,
                 p.x + p.facing * MUZZLE_OFFSET_X,

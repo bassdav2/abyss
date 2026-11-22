@@ -100,7 +100,7 @@ final class PlayerDash {
         // Phasensturm: eine Spur aus Nachbildern entlang der Ausweichstrecke.
         for (int i = 0; i < (storm ? STORM_AFTERIMAGE_COUNT : AFTERIMAGE_COUNT); i++) {
             var image =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.AFTERIMAGE,
                             true,
                             p.x + p.facing * i * AFTERIMAGE_SPACING,

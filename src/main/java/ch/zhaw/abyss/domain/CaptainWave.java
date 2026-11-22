@@ -55,7 +55,8 @@ final class CaptainWave implements BossAttack {
      */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.shockwaves(enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
+        run.projectileSpawner.shockwaves(
+                enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
         run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, enemy.y, SLAM_RING_RADIUS, ""));
     }
 

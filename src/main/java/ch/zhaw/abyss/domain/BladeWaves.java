@@ -75,7 +75,7 @@ final class BladeWaves {
                     (i - (count - 1) / 2.0)
                             * (tempest ? TEMPEST_FAN_STEP_RADIANS : FAN_STEP_RADIANS);
             var blade =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.BLADE,
                             true,
                             p.x + direction * LAUNCH_OFFSET_X,

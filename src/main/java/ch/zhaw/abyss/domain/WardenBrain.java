@@ -280,7 +280,7 @@ final class WardenBrain extends BossBrain {
      *     Treffers an der Figur hängt nicht davon ab
      */
     static void slam(Enemy enemy, GameRun run, double damage) {
-        run.shockwaves(
+        run.projectileSpawner.shockwaves(
                 enemy.x,
                 damage * run.enemyDamage(),
                 enemy.enraged ? ENRAGED_SHOCKWAVE_SPEED : SHOCKWAVE_SPEED);

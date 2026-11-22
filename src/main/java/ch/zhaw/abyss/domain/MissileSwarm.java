@@ -76,7 +76,7 @@ final class MissileSwarm {
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + (i - (count - 1) / 2.0) * FAN_STEP_RADIANS;
             var missile =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.MISSILE,
                             true,
                             p.x,

@@ -51,7 +51,8 @@ final class ReactorWave implements BossAttack {
     /** Schickt je eine Druckwelle nach links und rechts; verbraucht zwei Kennungen. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.shockwaves(enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
+        run.projectileSpawner.shockwaves(
+                enemy.x, SHOCKWAVE_DAMAGE * run.enemyDamage(), SHOCKWAVE_SPEED);
     }
 
     /** Erholungszeit in Sekunden. */

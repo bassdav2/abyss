@@ -84,7 +84,7 @@ final class EmpressRainbow implements BossAttack {
         for (int k = 0; k < arms; k++) {
             double angle = turn + k * Math.PI * 2 / arms;
             var bolt =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.PRISM,
                             false,
                             enemy.x + Math.cos(angle) * MUZZLE_OFFSET_X,

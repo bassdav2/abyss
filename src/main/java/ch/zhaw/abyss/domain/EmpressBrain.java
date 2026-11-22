@@ -256,7 +256,7 @@ final class EmpressBrain extends BossBrain {
                     && Math.abs(Math.atan2(Math.sin(angle - gapAngle), Math.cos(angle - gapAngle)))
                             < RING_GAP_HALF_ANGLE_RADIANS) continue;
             var bolt =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.PRISM,
                             false,
                             enemy.x,

@@ -117,7 +117,7 @@ final class EmpressBolts implements BossAttack {
                             + (i + SECTOR_CENTER_SHARE) * Math.PI / count
                             + (burst - 1) * VOLLEY_TWIST_RADIANS;
             var bolt =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.PRISM,
                             false,
                             enemy.x + Math.cos(angle) * MUZZLE_OFFSET_X,

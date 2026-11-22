@@ -246,7 +246,7 @@ final class BroodBrain extends BossBrain {
         for (int volley = 0; volley < volleys; volley++)
             for (int i = -1; i <= 1; i++) {
                 var acid =
-                        run.shoot(
+                        run.projectileSpawner.shoot(
                                 Projectile.Kind.ACID,
                                 false,
                                 enemy.x + enemy.facing * MOUTH_FORWARD_OFFSET,

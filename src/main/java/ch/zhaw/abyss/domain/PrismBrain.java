@@ -129,7 +129,7 @@ final class PrismBrain extends Brain {
         for (int k = 0; k < RING_BOLT_COUNT; k++) {
             double angle = ringOffset + k * Math.PI * 2 / RING_BOLT_COUNT;
             var bolt =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.PRISM,
                             false,
                             enemy.x,

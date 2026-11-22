@@ -214,7 +214,7 @@ final class OrbitalBlades {
         var p = run.player;
         double angle = Math.atan2(by - p.centerY(), bx - p.x);
         var blade =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.BLADE,
                         true,
                         bx,

@@ -105,7 +105,7 @@ final class BroodSpores implements BossAttack {
             if (k % GAP_SPACING_COUNT == FIRST_GAP_SLOT) continue;
             double angle = offset + k * Math.PI * 2 / count;
             var spore =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.PRISM,
                             false,
                             lureX,

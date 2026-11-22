@@ -57,7 +57,7 @@ final class PlasmaVolley {
         for (int i = 0; i < count; i++) {
             double angle = aim + (i - (count - 1) / 2.0) * FAN_STEP_RADIANS;
             var plasma =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.PLASMA,
                             true,
                             originX,

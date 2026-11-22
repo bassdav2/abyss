@@ -85,7 +85,7 @@ final class CaptainTorpedo implements BossAttack {
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + (i - (count - 1) / 2.0) * TORPEDO_SPACING_RADIANS;
             var torpedo =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.TORPEDO,
                             false,
                             enemy.x,

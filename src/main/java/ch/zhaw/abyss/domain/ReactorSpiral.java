@@ -107,7 +107,7 @@ final class ReactorSpiral implements BossAttack {
             double direction = prism && k % 2 == 1 ? -1 : 1;
             double angle = turn * direction + k * Math.PI * 2 / arms;
             var bolt =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             prism ? Projectile.Kind.PRISM : Projectile.Kind.BOLT,
                             false,
                             enemy.x + Math.cos(angle) * MUZZLE_DISTANCE,

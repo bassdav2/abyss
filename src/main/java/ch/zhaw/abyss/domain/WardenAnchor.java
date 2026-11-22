@@ -71,7 +71,7 @@ final class WardenAnchor implements BossAttack {
         double y = enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE;
         double angle = Math.atan2(enemy.targetY - y, enemy.targetX - enemy.x);
         var anchor =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.ENEMY_HARPOON,
                         false,
                         enemy.x + enemy.facing * MUZZLE_FORWARD_OFFSET,

@@ -89,7 +89,7 @@ final class MeleeStrike {
         p.swingFired = true;
         for (int side : new int[] {-1, 1}) {
             var wave =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.SHOCKWAVE,
                             true,
                             p.x + side * WAVE_OFFSET_X,

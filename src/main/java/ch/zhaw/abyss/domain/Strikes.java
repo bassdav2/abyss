@@ -88,7 +88,7 @@ final class Strikes {
             double y) {
         double originY = enemy.y - enemy.height * MUZZLE_HEIGHT_SHARE;
         double angle = Math.atan2(y - originY, x - enemy.x) + offset;
-        run.shoot(
+        run.projectileSpawner.shoot(
                 Projectile.Kind.BOLT,
                 false,
                 enemy.x + enemy.facing * MUZZLE_FORWARD_OFFSET,

@@ -977,47 +977,6 @@ public final class GameRun {
     }
 
     /**
-     * Erzeugt ein Geschoss und fügt es in den Raum ein; verbraucht immer eine Kennung, auch für ein
-     * verworfenes Geschoss. Leitet weiter an {@link ProjectileSpawner#shoot}.
-     *
-     * @param kind Art des Geschosses
-     * @param friendly {@code true} für ein Geschoss der Figur
-     * @param x Startposition, horizontal
-     * @param y Startposition, vertikal
-     * @param vx Geschwindigkeit in Welteinheiten je Sekunde, horizontal
-     * @param vy Geschwindigkeit in Welteinheiten je Sekunde, vertikal
-     * @param damage Schaden bei einem Treffer
-     * @param radius Trefferradius in Welteinheiten
-     * @param life Lebensdauer in Sekunden
-     * @return das neue Geschoss, eingefügt oder verworfen
-     */
-    Projectile shoot(
-            Projectile.Kind kind,
-            boolean friendly,
-            double x,
-            double y,
-            double vx,
-            double vy,
-            double damage,
-            double radius,
-            double life) {
-        return projectileSpawner.shoot(kind, friendly, x, y, vx, vy, damage, radius, life);
-    }
-
-    /**
-     * Schickt zwei feindliche Druckwellen am Boden los, eine nach links und eine nach rechts.
-     * Verbraucht zwei Kennungen, zuerst für die linke Welle. Leitet weiter an {@link
-     * ProjectileSpawner#shockwaves}.
-     *
-     * @param x Ursprung, horizontal
-     * @param damage Schaden je Welle
-     * @param speed Tempo in Welteinheiten je Sekunde
-     */
-    void shockwaves(double x, double damage, double speed) {
-        projectileSpawner.shockwaves(x, damage, speed);
-    }
-
-    /**
      * Setzt eine Lichtlanze mit Warnlinie. Leitet weiter an {@link LanceLauncher#queue(Lance)}.
      *
      * @param lance Lanze

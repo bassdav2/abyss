@@ -137,7 +137,7 @@ final class EmpressDash implements BossAttack {
      */
     private static void trail(Enemy enemy, GameRun run) {
         var spark =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.PRISM,
                         false,
                         enemy.x,

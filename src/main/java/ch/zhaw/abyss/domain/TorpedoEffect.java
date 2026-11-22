@@ -54,7 +54,7 @@ final class TorpedoEffect implements AbilityEffect {
         int count = 1 + p.stats.extraProjectiles();
         for (int i = 0; i < count; i++) {
             var torpedo =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.TORPEDO,
                             true,
                             p.x + p.facing * MUZZLE_OFFSET_X,

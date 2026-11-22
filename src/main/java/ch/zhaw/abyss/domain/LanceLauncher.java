@@ -44,8 +44,8 @@ final class LanceLauncher {
     /**
      * Lässt Warnlinien ablaufen und feuert fällige Lanzen ab.
      *
-     * <p>Jede fällige Lanze verbraucht über {@link GameRun#shoot} eine Kennung, auch wenn das
-     * Geschoss wegen der Obergrenze feindlicher Geschosse verworfen wird. Wurde mindestens eine
+     * <p>Jede fällige Lanze verbraucht über {@link ProjectileSpawner#shoot} eine Kennung, auch wenn
+     * das Geschoss wegen der Obergrenze feindlicher Geschosse verworfen wird. Wurde mindestens eine
      * Lanze abgefeuert, meldet {@link GameEvent.Type#SHOT} einmal am Ort der Figur.
      *
      * @param seconds Schrittweite in Sekunden
@@ -59,7 +59,7 @@ final class LanceLauncher {
             double vx = Math.cos(lance.angle) * lance.speed,
                     vy = Math.sin(lance.angle) * lance.speed;
             var shot =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.LANCE,
                             false,
                             lance.x,

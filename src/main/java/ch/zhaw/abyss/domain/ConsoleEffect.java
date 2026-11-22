@@ -78,7 +78,7 @@ abstract class ConsoleEffect {
                             direction = e.x >= m.x() ? 1 : -1;
                         }
                     var shot =
-                            run.shoot(
+                            run.projectileSpawner.shoot(
                                     Projectile.Kind.TORPEDO,
                                     true,
                                     m.x() + direction * TORPEDO_OFFSET,

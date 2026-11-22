@@ -80,7 +80,7 @@ final class CaptainHarpoon implements BossAttack {
         double angle = Math.atan2(enemy.targetY - y, enemy.targetX - enemy.x);
         int shots = OPENING_HARPOON_COUNT + EXTRA_HARPOON_COUNT_PER_PHASE * enemy.phase;
         for (int i = 0; i < shots; i++)
-            run.shoot(
+            run.projectileSpawner.shoot(
                     Projectile.Kind.ENEMY_HARPOON,
                     false,
                     enemy.x + enemy.facing * MUZZLE_FORWARD_OFFSET,

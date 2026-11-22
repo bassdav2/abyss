@@ -48,7 +48,7 @@ final class CryoEffect implements AbilityEffect {
     @Override
     public void apply(GameRun run, Player p) {
         var grenade =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.CRYO,
                         true,
                         p.x + p.facing * MUZZLE_OFFSET_X,

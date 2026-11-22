@@ -77,7 +77,7 @@ final class HarpoonVolley {
         for (int i = 0; i < count; i++) {
             double angle = aim + (i - (count - 1) / 2.0) * FAN_STEP_RADIANS;
             var harpoon =
-                    run.shoot(
+                    run.projectileSpawner.shoot(
                             Projectile.Kind.HARPOON,
                             true,
                             originX,

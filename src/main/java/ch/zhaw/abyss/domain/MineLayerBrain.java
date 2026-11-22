@@ -94,7 +94,7 @@ final class MineLayerBrain extends Brain {
     void strikeStart(Enemy enemy, GameRun run) {
         double flightSeconds = MINE_FLIGHT_SECONDS;
         var mine =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.MINE,
                         false,
                         enemy.x,

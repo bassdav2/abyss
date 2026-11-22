@@ -96,7 +96,7 @@ final class CaptainRings implements BossAttack {
                     continue;
                 double angle = (i + ring * RING_STAGGER) / count * Math.PI * 2;
                 double speed = RING_SPEED + ring * RING_SPEED_STEP;
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.BOLT,
                         false,
                         enemy.x,

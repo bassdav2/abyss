@@ -110,7 +110,7 @@ final class SpitterBrain extends Brain {
                                 - GLOB_GRAVITY * GLOB_FLIGHT_SECONDS * GLOB_FLIGHT_SECONDS / 2)
                         / GLOB_FLIGHT_SECONDS;
         var glob =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.GLOB,
                         false,
                         muzzleX,
