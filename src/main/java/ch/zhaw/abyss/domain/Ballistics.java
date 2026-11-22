@@ -81,7 +81,7 @@ final class Ballistics {
      */
     void update(double dt) {
         var projectiles = run.projectiles;
-        // Bitgenau (V4): Indexschleife, weil Treffer neue Geschosse an die Liste anhängen.
+        // Bitgenau: Indexschleife, weil Treffer neue Geschosse an die Liste anhängen.
         for (int i = 0; i < projectiles.size(); i++) fly(projectiles.get(i), dt);
         detonateExpired(projectiles);
         removeSpent(projectiles);

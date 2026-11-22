@@ -31,7 +31,7 @@ final class CheckpointValidator {
      *     ausserhalb seines Bereichs liegt
      */
     static void requirePlausibleValues(RunCheckpoint saved) {
-        // Bitgenau (V7): eine Bedingungskette; die Folge der Operanden bleibt.
+        // Bitgenau: eine Bedingungskette; die Folge der Operanden bleibt.
         if (saved == null
                 || saved.diver() == null
                 || saved.weapon() == null
@@ -133,8 +133,8 @@ final class CheckpointValidator {
      * Prüft jeden Eintrag der Route, indem der Generator den Raum erzeugt; die Räume selbst werden
      * verworfen.
      *
-     * <p>Bitgenau (V14): Die Schleife ist die einzige Prüfung der früheren Routeneinträge und
-     * bleibt, obwohl ihr Ergebnis verworfen wird.
+     * <p>Bitgenau: Die Schleife ist die einzige Prüfung der früheren Routeneinträge und bleibt,
+     * obwohl ihr Ergebnis verworfen wird.
      *
      * @param saved Spielstand
      * @param generator Raumgenerator für Seed, Durchlauf und Schwierigkeit des Spielstands

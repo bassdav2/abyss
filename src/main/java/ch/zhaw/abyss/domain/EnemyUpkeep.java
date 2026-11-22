@@ -49,7 +49,7 @@ final class EnemyUpkeep {
      * @param seconds Schrittweite in Sekunden
      */
     void update(double seconds) {
-        // Bitgenau (V4): Indexschleife, weil die Liste während des Durchlaufs wachsen kann.
+        // Bitgenau: Indexschleife, weil die Liste während des Durchlaufs wachsen kann.
         for (int i = 0; i < run.enemies.size(); i++) {
             var enemy = run.enemies.get(i);
             if (!enemy.alive()) continue;

@@ -61,8 +61,8 @@ public final class Build {
     double healthPenalty;
 
     /**
-     * Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. Bitgenau (V3): Jede Stelle
-     * liest das Feld im Moment der Verwendung; der Wert wird nie gemerkt oder gereicht.
+     * Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. Bitgenau: Jede Stelle liest
+     * das Feld im Moment der Verwendung; der Wert wird nie gemerkt oder gereicht.
      */
     StatSheet stats;
 
@@ -135,8 +135,8 @@ public final class Build {
     }
 
     /**
-     * Liefert die Höchststufe eines Upgrades bei einer gegebenen Zahl Grenzbrecher; {@link GameRun}
-     * prüft damit gespeicherte Stände.
+     * Liefert die Höchststufe eines Upgrades bei einer gegebenen Zahl Grenzbrecher; {@link
+     * CheckpointValidator} prüft damit gespeicherte Stände.
      *
      * @param item Upgrade
      * @param breaks eingebaute Grenzbrecher

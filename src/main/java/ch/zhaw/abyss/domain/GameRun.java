@@ -182,7 +182,7 @@ public final class GameRun {
 
     /**
      * Zufallsstrom des Raums; {@link #enterRoom} ersetzt ihn bei jedem Raumeintritt, wer zieht,
-     * liest das Feld im Moment des Zugs. Der Name ist Vertrag mit den Sonden der Prüfwerkzeuge.
+     * liest das Feld im Moment des Zugs.
      */
     Random rng = new Random(PLACEHOLDER_SEED);
 
@@ -216,7 +216,7 @@ public final class GameRun {
     /** Abgeschossene Schmugglerdrohnen seit Beginn oder Fortsetzen; nicht im Spielstand. */
     int smugglersCaught;
 
-    /** Nächste freie Kennung des Raums; der Name ist Vertrag mit den Sonden der Prüfwerkzeuge. */
+    /** Nächste freie Kennung des Raums. */
     private long nextId = FIRST_ROOM_ID;
 
     /** Tauchzeit in Sekunden über alle Räume; der Spielstand trägt den Wert. */
@@ -235,7 +235,7 @@ public final class GameRun {
      * Beginnt einen neuen Tauchgang im Heck: Figur erzeugen, Raum 0 betreten, Startvorteile der
      * Talente anwenden ({@link CareerStart}), dann den Spielstand des Raumeingangs festhalten.
      *
-     * <p>Bitgenau (V15): Raumeintritt, Startvorteile, Spielstand in dieser Folge. Raumeintritt und
+     * <p>Bitgenau: Raumeintritt, Startvorteile, Spielstand in dieser Folge. Raumeintritt und
      * Startvorteile können aus dem Zufallsstrom des ersten Raums ziehen und Kennungen verbrauchen.
      *
      * @param setup Startbedingungen
@@ -270,7 +270,7 @@ public final class GameRun {
     /**
      * Stellt einen Tauchgang am gespeicherten Raumeingang wieder her (Memento, Urheber).
      *
-     * <p>Bitgenau (V14): erst ein frischer Tauchgang, der Raum 0 betritt, dann überschreiben; kein
+     * <p>Bitgenau: erst ein frischer Tauchgang, der Raum 0 betritt, dann überschreiben; kein
      * zweiter Bauweg. Die Folge ist fest: rohe Werte prüfen, bauen, Upgrades einsetzen und Werte
      * neu rechnen, Ressourcen gegen die Höchstwerte prüfen, Durchlauf und Generator setzen, Raum
      * und Route prüfen, Ressourcen und Fortschritt überschreiben, Route setzen, Raum betreten,
@@ -347,14 +347,13 @@ public final class GameRun {
      * Führt einen Simulationsschritt aus. Ohne Wirkung bei nicht positiver oder nicht endlicher
      * Schrittweite und nach Niederlage oder Sieg.
      *
-     * <p>Bitgenau (V27): Die Schrittfolge ist Verhalten. Immer: Uhren, Zustände der Figur, Figur
-     * (samt unbedingtem Aufbau des Gegner-Rasters), Raumtechnik, Schlagseite, Tinte und Sog.
-     * Solange der Raum läuft: Lichtstrahlen leeren, Gefahren, Lanzen (sie verbrauchen Kennungen vor
-     * Bedrohung und Gegnern), Bedrohung, Gegner, Auseinanderschieben, Geschosse, wartende
-     * Explosionen, Besiegte entfernen, Schwärme, Wellen. Sonst: Lichtstrahlen und Lanzen leeren,
-     * Geschosse. Danach immer: Fundstücke, Kisten, Raster als veraltet markieren, Niederlage
-     * prüfen. Wellen und Hüllenbruch können den Raum mitten im Schritt sichern; die Phase wechselt
-     * dann sofort.
+     * <p>Bitgenau: Die Schrittfolge ist Verhalten. Immer: Uhren, Zustände der Figur, Figur (samt
+     * unbedingtem Aufbau des Gegner-Rasters), Raumtechnik, Schlagseite, Tinte und Sog. Solange der
+     * Raum läuft: Lichtstrahlen leeren, Gefahren, Lanzen (sie verbrauchen Kennungen vor Bedrohung
+     * und Gegnern), Bedrohung, Gegner, Auseinanderschieben, Geschosse, wartende Explosionen,
+     * Besiegte entfernen, Schwärme, Wellen. Sonst: Lichtstrahlen und Lanzen leeren, Geschosse.
+     * Danach immer: Fundstücke, Kisten, Raster als veraltet markieren, Niederlage prüfen. Wellen
+     * und Hüllenbruch können den Raum mitten im Schritt sichern; die Phase wechselt dann sofort.
      *
      * @param seconds Schrittweite in Sekunden, höchstens 1/30
      * @param input Eingaben dieses Schritts
@@ -380,7 +379,7 @@ public final class GameRun {
         endRunIfPlayerFell();
     }
 
-    /** Führt den Raumschritt aus; bitgenau (V27) in der Folge, die {@link #update} festlegt. */
+    /** Führt den Raumschritt aus; bitgenau in der Folge, die {@link #update} festlegt. */
     private void updateRoom(double seconds) {
         if (phase == Phase.RUNNING) {
             beams.clear();
@@ -421,7 +420,7 @@ public final class GameRun {
     /**
      * Betritt einen Raum.
      *
-     * <p>Bitgenau (V15): Die Folge ist Verhalten. Raum setzen, Kennungen neu beginnen, Raumzustand
+     * <p>Bitgenau: Die Folge ist Verhalten. Raum setzen, Kennungen neu beginnen, Raumzustand
      * zurücksetzen, Belohnungen zurücksetzen, Zufallsstrom durch einen aus Seed, Raumposition,
      * Abzweig und Durchlauf gesäten ersetzen, Figur an den Eingang stellen, Route ergänzen,
      * Rauminhalt bauen, Phase auf {@code RUNNING}, Spielstand festhalten, Ansagen melden, dann die

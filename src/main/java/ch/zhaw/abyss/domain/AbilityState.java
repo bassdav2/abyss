@@ -6,10 +6,10 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Oberfläche und Tests sehen nur die öffentlichen Abfragen. Die Felder sind paketintern: Die
  * Wirkungen der Fähigkeiten ({@link AbilityEffect}) und die Reaktionen der Upgrades setzen sie;
- * {@link PlayerMotor}, {@link DroneCompanion} und {@link Bloodrush} lassen sie ablaufen. Bitgenau
- * (V29): Jeder Zeitgeber läuft an seiner heutigen Stelle ab; das Teil schreibt sie nicht gemeinsam
- * fort. Der Raumeintritt setzt nur Abklingzeit, Druckschild, Überlastung und Drohneneinsatz zurück;
- * Sperren, Schusstakt der Drohne und Blutrausch behalten ihren Stand.
+ * {@link PlayerMotor}, {@link DroneCompanion} und {@link Bloodrush} lassen sie ablaufen. Bitgenau:
+ * Jeder Zeitgeber läuft bei dem Mitarbeiter ab, der ihn führt; das Teil schreibt sie nicht
+ * gemeinsam fort. Der Raumeintritt setzt nur Abklingzeit, Druckschild, Überlastung und
+ * Drohneneinsatz zurück; Sperren, Schusstakt der Drohne und Blutrausch behalten ihren Stand.
  *
  * <p>Muster: Information Expert (Fähigkeit der Figur), Mitspieler {@link Player}, {@link Arsenal}.
  */
