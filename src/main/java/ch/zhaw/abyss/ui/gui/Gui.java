@@ -18,7 +18,8 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  *
  * <p>Muster: Fassade, Mitspieler {@code GuiInput}, {@code FocusMap}, {@code GuiText}, {@code
  * GuiSurfaces}, {@code PixelCursor}, {@code Controls}, {@code ValueControls} und {@code
- * HologramCard}.
+ * HologramCard}. Anders als bei einer Fassade über ein eigenständiges Teilsystem kennen die Teile
+ * ihre Fassade: Der Zustand bleibt hier, die Teile lesen und schreiben ihn über einen Rückverweis.
  */
 public final class Gui {
     /**
