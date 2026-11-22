@@ -74,7 +74,7 @@ final class HitReactions {
      * für den Ballastgurt, auch ohne Ballastgurt.
      *
      * @param e getroffener Gegner
-     * @param knockback Rückstoss in Einheiten pro Sekunde, negativ für Sog
+     * @param knockback Rückstoss in Welteinheiten je Sekunde, negativ für Sog
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten
      * @param direct {@code true} für Nahkampf und Geschoss
      */

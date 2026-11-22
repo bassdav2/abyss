@@ -17,7 +17,7 @@ final class MeleeStrike {
      */
     private static final int WAVE_HEIGHT = 18;
 
-    /** Tempo einer Bodenwelle in Einheiten pro Sekunde ({@value}). */
+    /** Tempo einer Bodenwelle in Welteinheiten je Sekunde ({@value}). */
     private static final int WAVE_SPEED = 620;
 
     /** Anteil am Schlagschaden je Bodenwelle ({@value}). */
@@ -29,7 +29,7 @@ final class MeleeStrike {
     /** Lebensdauer einer Bodenwelle in Sekunden ({@value}). */
     private static final double WAVE_LIFE_SECONDS = .7;
 
-    /** Rückstoss einer Bodenwelle in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss einer Bodenwelle in Welteinheiten je Sekunde ({@value}). */
     private static final int WAVE_KNOCKBACK = 300;
 
     /** Abstand des Ereignisankers vor der Figur in Welteinheiten ({@value}). */

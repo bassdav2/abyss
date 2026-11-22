@@ -35,10 +35,10 @@ final class PlayerHurt {
     /** Sperrzeit der Schildregeneration nach einem Treffer in Sekunden ({@value}). */
     private static final int SHIELD_REGEN_DELAY_SECONDS = 4;
 
-    /** Rückstoss der Figur nach einem Treffer in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss der Figur nach einem Treffer in Welteinheiten je Sekunde ({@value}). */
     private static final int HIT_KNOCKBACK_SPEED = 420;
 
-    /** Senkrechtes Tempo des Hüpfers nach einem Treffer in Einheiten pro Sekunde ({@value}). */
+    /** Senkrechtes Tempo des Hüpfers nach einem Treffer in Welteinheiten je Sekunde ({@value}). */
     private static final int HIT_HOP_VELOCITY = -260;
 
     /** Höhe der Trefferanzeige über den Füssen der Figur in Welteinheiten ({@value}). */
@@ -47,7 +47,7 @@ final class PlayerHurt {
     /** Schaden des Dornenpanzers je Stufe ({@value}). */
     private static final int SPIKES_DAMAGE_PER_STACK = 14;
 
-    /** Abstoss eines Nahkämpfers durch den Druckschild in Einheiten pro Sekunde ({@value}). */
+    /** Abstoss eines Nahkämpfers durch den Druckschild in Welteinheiten je Sekunde ({@value}). */
     private static final int PRESSURE_SHIELD_REPEL_SPEED = 520;
 
     /** Radius der Ventil-Explosion in Welteinheiten ({@value}). */

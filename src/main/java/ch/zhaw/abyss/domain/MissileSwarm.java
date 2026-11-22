@@ -18,7 +18,7 @@ final class MissileSwarm {
     /** Höhe des Abschusspunkts über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int LAUNCH_HEIGHT = 90;
 
-    /** Tempo eines Minitorpedos in Einheiten pro Sekunde ({@value}). */
+    /** Tempo eines Minitorpedos in Welteinheiten je Sekunde ({@value}). */
     private static final int MISSILE_SPEED = 520;
 
     /** Schaden eines Minitorpedos ({@value}). */

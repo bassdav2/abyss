@@ -20,7 +20,7 @@ final class PulseEffect implements AbilityEffect {
     /** Schaden des Impulses an jedem Gegner ({@value}). */
     private static final int PULSE_DAMAGE = 34;
 
-    /** Rückstoss des Impulses in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss des Impulses in Welteinheiten je Sekunde ({@value}). */
     private static final int PULSE_KNOCKBACK = 380;
 
     /** Betäubung überlebender, nicht versteckter Gegner in Sekunden ({@value}). */

@@ -50,7 +50,7 @@ final class BlastQueue {
     /** Dauer anderer Zustände aus einer Explosion in Sekunden ({@value}). */
     private static final int STATUS_SECONDS = 3;
 
-    /** Rückstoss einer Explosion in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss einer Explosion in Welteinheiten je Sekunde ({@value}). */
     private static final int BLAST_KNOCKBACK = 260;
 
     /** Höhe der Kistenmitte über ihrem Fusspunkt in Welteinheiten ({@value}). */
@@ -94,7 +94,7 @@ final class BlastQueue {
      * @param radius Radius in Welteinheiten
      * @param damage Grundschaden
      * @param hurtsPlayer trifft die Figur
-     * @param hurtsEnemies trifft Gegner
+     * @param hurtsEnemies trifft Gegner und Kisten
      * @param status Zustand für getroffene Gegner oder {@code null}
      * @param source Herkunft der Treffer auf Gegner
      */

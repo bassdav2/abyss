@@ -9,7 +9,7 @@ final class PlasmaVolley {
     /** Winkel zwischen benachbarten Plasmakugeln in Radiant ({@value}). */
     private static final double FAN_STEP_RADIANS = .12;
 
-    /** Tempo einer Plasmakugel in Einheiten pro Sekunde ({@value}). */
+    /** Tempo einer Plasmakugel in Welteinheiten je Sekunde ({@value}). */
     private static final int PLASMA_SPEED = 880;
 
     /** Trefferradius der grossen Ladung in Welteinheiten ({@value}). */

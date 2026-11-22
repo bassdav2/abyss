@@ -49,7 +49,7 @@ final class TeslaField {
     /** Ursprung des Blitzes über der Figurmitte in Welteinheiten ({@value}). */
     private static final int BOLT_ORIGIN_HEIGHT = 20;
 
-    /** Rückstoss eines Blitzes in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss eines Blitzes in Welteinheiten je Sekunde ({@value}). */
     private static final int BOLT_KNOCKBACK = 40;
 
     /** Anteil des Blitzschadens, der mit dem Gewitterkern weiterspringt ({@value}). */

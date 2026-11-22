@@ -14,7 +14,7 @@ final class HarpoonVolley {
     /** Winkel zwischen benachbarten Harpunen in Radiant ({@value}). */
     private static final double FAN_STEP_RADIANS = .12;
 
-    /** Tempo einer Harpune in Einheiten pro Sekunde ({@value}). */
+    /** Tempo einer Harpune in Welteinheiten je Sekunde ({@value}). */
     private static final int HARPOON_SPEED = 1150;
 
     /** Schadenszuschlag je Stufe des Zielsuchers als Anteil ({@value}). */

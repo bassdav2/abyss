@@ -20,10 +20,10 @@ final class TorpedoEffect implements AbilityEffect {
      */
     private static final int STACK_SPACING = 26;
 
-    /** Waagrechtes Tempo eines Torpedos in Einheiten pro Sekunde ({@value}). */
+    /** Waagrechtes Tempo eines Torpedos in Welteinheiten je Sekunde ({@value}). */
     private static final int TORPEDO_SPEED = 540;
 
-    /** Senkrechtes Tempo je Fächerplatz in Einheiten pro Sekunde ({@value}). */
+    /** Senkrechtes Tempo je Fächerplatz in Welteinheiten je Sekunde ({@value}). */
     private static final int FAN_SPEED_STEP = 120;
 
     /** Schaden eines Torpedos ({@value}). */
