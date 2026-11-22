@@ -137,8 +137,10 @@ final class ReactorBrain extends BossBrain {
     }
 
     /**
-     * Kühlt eine laufende Kernschmelze über den Notschalter. Leitet weiter an {@link
-     * ReactorMeltdown#cool(GameRun)}; bleibt hier, weil Anlagen und Tests diese Methode rufen.
+     * Kühlt eine laufende Kernschmelze über den Notschalter.
+     *
+     * <p>Übergang: leitet weiter an {@link ReactorMeltdown#cool(GameRun)}; bleibt hier, weil die
+     * Raumtechnik ({@link Machinery}) und Tests diese Methode rufen.
      *
      * @param run laufender Tauchgang
      * @return {@code true}, wenn eine Kernschmelze gestoppt wurde
