@@ -25,6 +25,21 @@ Stand 04.10.2026, geprüft auf Apple Silicon macOS mit JDK 25 und JavaFX 26.0.2.
 8. **Balancebericht** (`./gradlew balance --args=30`): Siegquote, Tiefe und Bot-Spielzeit je Klasse über viele Seeds. Diente zum Finden von Hängern (Gegner auf hohen Stegen, Harpunen gegen Flieger) und zum Abgleich der Klassen.
 9. **Visuelle Prüfung**: `artSheet` (alle Figuren, Gegner, Bosse), `sceneShot` (echte Szenen ohne Fenster), `endgameShots` (Endgame-Schwärme, Bedrohungen, Bossmuster und Prismenkaiserin aus vorbereiteten Raumeingängen), UI-Bildschirmfotos. Gefundene Fehler wurden behoben: überblendete Bosse, zu dunkle Räume, abgeschnittene Texte, fehlende Pfeil-Glyphen, überlappende Banner.
 
+10. **Golden-Master-Netz** (seit der Überarbeitung des Entwurfs für den dritten Meilenstein): hält das Verhalten bitgenau fest, damit Umbauten es nachweislich nicht ändern. Die Sollwerte liegen in `src/test/resources/golden/` als Textdateien mit einer Zeile je Raum oder Einheit und 64-Bit-Hashes, ohne Klassennamen; Klassen dürfen also umbenannt und verschoben werden. `portable/` gilt auf jeder Plattform (Raumpläne, Tabellen, Partituren, Spielstände), das Verzeichnis mit dem Fingerabdruck der Mathematikbibliothek nur auf der Referenzplattform (Simulation, Bilder, Ton). Die Tests stehen in `src/test/java/ch/zhaw/abyss/golden/` (zum Beispiel `CampaignGoldenTest`, `EnemyGoldenTest`, `BossGoldenTest`, `WorldFrameGoldenTest`, `MusicGoldenTest`, `SaveGoldenTest`, `TablesGoldenTest`), der Harness in `src/qa/java/ch/zhaw/abyss/qa/golden/`: `Replay` spielt Tauchgänge, `StateDigest` liest ihren Zustand, `Hash64` und `GoldenFile` bilden und vergleichen die Zeilen. Der Ausgangsstand trägt den Tag `golden-base`. Ein roter Test nennt die Solldatei und die erste abweichende Zeile; Sollwerte werden nur auf unverändertem Produktionscode neu aufgezeichnet. Anleitung: `src/test/resources/golden/README.md`.
+
+## Prüfwerkzeug für den Umbau
+
+`tools/pruefen.py` bündelt die Prüfungen, die jeder Umbauschritt bestehen muss (nur Python-Standardbibliothek, Aufruf aus der Projektwurzel):
+
+| Befehl | Prüft | Ergebnis |
+|---|---|---|
+| `python3 tools/pruefen.py schnell` | `test`, `checkJavaFormat` und `goldenMaster` mit `-Pgolden.required`, ohne `clean`, ohne Javadoc und ohne den Zeittest des Synthesizers; Protokoll in `build/pruefen-schnell.log` | `ERGEBNIS: GRUEN` oder `ROT` |
+| `python3 tools/pruefen.py voll` | `clean test checkJavaFormat javadoc goldenMaster` mit `-Pgolden.required`; Protokoll in `build/pruefen-voll.log` | `ERGEBNIS: GRUEN` oder `ROT` |
+| `python3 tools/pruefen.py bytecode` | Übersetzt den letzten Commit und den Arbeitsbaum und vergleicht jede Methode Anweisung für Anweisung; neu dürfen nur Übersetzungszeit-Konstanten und reine Konstantenhalter sein. `--name` erlaubt umbenannte private Mitglieder, `--alle` nimmt `src/qa` und `src/test` dazu | `ERGEBNIS: GLEICH` oder `ABWEICHUNG` |
+| `python3 tools/pruefen.py masse [Pfad …]` | Dateien über 300 und Methoden über 40 Zeilen | Liste |
+
+Während der Überarbeitung lief vor jedem Commit `schnell` und musste `GRUEN` melden; Schritte, die nur Konstanten benannten oder Javadoc ergänzten, mussten zusätzlich im Bytecode-Vergleich `GLEICH` sein. Warum diese zwei Prüfungen zusammen die Verhaltensgleichheit belegen, steht in [ENTWURFSENTSCHEIDE.md](ENTWURFSENTSCHEIDE.md#e-11--nachweis-der-verhaltensgleichheit).
+
 ## Ergebnisse dieses Stands
 
 | Prüfung | Ergebnis |
@@ -50,7 +65,7 @@ Gemessen mit JaCoCo über die JUnit-Tests (`./gradlew test`, Bericht in `build/r
 | `domain` | 95,2 % | 85,7 % | Spielregeln ohne Fenster und Dateien |
 | `application` | 92,1 % | 74,9 % | `GameService` mit Speicher im Arbeitsspeicher |
 | `infrastructure` | 90,8 % | 73,8 % | Dateiformat 70,3 %, Musik 94,4 %, `AudioSystem` 0 % |
-| `ui` | 58,7 % | 56,8 % | Zeichnen 81,1 %, Pixelebene 92,6 %; `GameWindow`, `MenuScreens`, `RunScreens` und `Gui` 0 % |
+| `ui` | 58,7 % | 56,8 % | Zeichnen 81,1 %, Pixelebene 92,6 %; `GameWindow`, die Bildschirmklassen und `Gui` 0 % |
 | Gesamt | 76,4 % | 69,5 % | 12 954 von 16 952 Zeilen |
 
 Die Fenster-Klassen brauchen JavaFX und werden nur von `uiSmoke` ausgeführt; dieser Lauf zählt nicht zur gemessenen Abdeckung.
@@ -59,6 +74,8 @@ Die Fenster-Klassen brauchen JavaFX und werden nur von `uiSmoke` ausgeführt; di
 
 ```sh
 ./gradlew test checkJavaFormat javadoc
+./gradlew goldenMaster -Pgolden.required
+python3 tools/pruefen.py schnell
 ./gradlew uiSmoke --args="--capture=docs/qa/screens"
 ./gradlew endgameShots --args="docs/qa/endgame"
 ./gradlew musicRender --args="build/music 80"
