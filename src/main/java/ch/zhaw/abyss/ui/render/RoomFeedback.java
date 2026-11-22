@@ -47,6 +47,75 @@ final class RoomFeedback {
     /** Trauma (0 bis 1) der Eskalation vor dem Wackelfaktor der Einstellungen. */
     private static final double ESCALATION_SHAKE_TRAUMA = .6;
 
+    /** Höhe des Schleims eines schlüpfenden Eis über dem Ereignisort in Pixeln. */
+    private static final int HATCH_GOO_HEIGHT_PX = 4;
+
+    /** Schleimtropfen eines schlüpfenden Eis. */
+    private static final int HATCH_GOO_COUNT = 10;
+
+    /** Grundtempo des Schleims eines schlüpfenden Eis in Pixeln je Sekunde. */
+    private static final int HATCH_GOO_SPEED_PX_PER_SECOND = 70;
+
+    /** Streuung des Schleims eines schlüpfenden Eis in Bogenmass. */
+    private static final int HATCH_GOO_SPREAD_RADIANS = 2;
+
+    /** Höhe der Lüftungsöffnung über dem Ereignisort in Pixeln; Ursprung von Rauch und Trümmern. */
+    private static final int VENT_MOUTH_HEIGHT_PX = 4;
+
+    /** Rauchwolken einer Lüftung, die einen Schwarm ausspeit. */
+    private static final int VENT_SMOKE_COUNT = 8;
+
+    /** Grundtempo des Lüftungsrauchs in Pixeln je Sekunde. */
+    private static final int VENT_SMOKE_SPEED_PX_PER_SECOND = 60;
+
+    /** Streuung des Lüftungsrauchs in Bogenmass. */
+    private static final double VENT_SMOKE_SPREAD_RADIANS = 2.2;
+
+    /** Trümmer einer Lüftung, die einen Schwarm ausspeit. */
+    private static final int VENT_DEBRIS_COUNT = 5;
+
+    /** Grundtempo der Lüftungstrümmer in Pixeln je Sekunde. */
+    private static final int VENT_DEBRIS_SPEED_PX_PER_SECOND = 110;
+
+    /** Streuung der Lüftungstrümmer in Bogenmass. */
+    private static final int VENT_DEBRIS_SPREAD_RADIANS = 2;
+
+    /** Höhe des Warnrings einer Lüftung über dem Ereignisort in Pixeln. */
+    private static final int VENT_RING_HEIGHT_PX = 6;
+
+    /** Startradius des Warnrings einer Lüftung in Pixeln. */
+    private static final int VENT_RING_START_PX = 2;
+
+    /** Endradius des Warnrings einer Lüftung in Pixeln. */
+    private static final int VENT_RING_END_PX = 18;
+
+    /** Dauer des Warnrings einer Lüftung in Sekunden. */
+    private static final double VENT_RING_SECONDS = .3;
+
+    /** Höhe der Blasen eines auftauchenden Gegners über dem Ereignisort in Pixeln. */
+    private static final int SPAWN_BUBBLE_HEIGHT_PX = 6;
+
+    /** Blasen eines auftauchenden Gegners. */
+    private static final int SPAWN_BUBBLE_COUNT = 10;
+
+    /** Grundtempo der Blasen eines auftauchenden Gegners in Pixeln je Sekunde. */
+    private static final int SPAWN_BUBBLE_SPEED_PX_PER_SECOND = 40;
+
+    /** Streuung der Blasen eines auftauchenden Gegners in Bogenmass. */
+    private static final double SPAWN_BUBBLE_SPREAD_RADIANS = 2.4;
+
+    /** Höhe des Warnrings eines auftauchenden Gegners über dem Ereignisort in Pixeln. */
+    private static final int SPAWN_RING_HEIGHT_PX = 8;
+
+    /** Startradius des Warnrings eines auftauchenden Gegners in Pixeln. */
+    private static final int SPAWN_RING_START_PX = 2;
+
+    /** Endradius des Warnrings eines auftauchenden Gegners in Pixeln. */
+    private static final int SPAWN_RING_END_PX = 14;
+
+    /** Dauer des Warnrings eines auftauchenden Gegners in Sekunden. */
+    private static final double SPAWN_RING_SECONDS = .35;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -103,24 +172,65 @@ final class RoomFeedback {
 
     /** Lässt ein Ei schlüpfen: Schleim über dem Ereignisort. */
     private void hatch(double x, double y) {
-        fx.burst(Effects.Kind.GOO, x, y - 4, 10, 70, -Math.PI / 2, 2, Pal.TEAL_4);
+        fx.burst(
+                Effects.Kind.GOO,
+                x,
+                y - HATCH_GOO_HEIGHT_PX,
+                HATCH_GOO_COUNT,
+                HATCH_GOO_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                HATCH_GOO_SPREAD_RADIANS,
+                Pal.TEAL_4);
     }
 
     /** Lässt eine Lüftung einen Schwarm ausspeien: Rauch, Trümmer und Warnring. */
     private void ventSwarm(double x, double y) {
         // Lüftung speit einen Schwarm aus
-        fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, SMOKE_COLOR);
-        fx.burst(Effects.Kind.DEBRIS, x, y - 4, 5, 110, -Math.PI / 2, 2, Pal.STEEL_4);
-        fx.ring(x, y - 6, 2, 18, .3, Pal.RED_4);
+        fx.burst(
+                Effects.Kind.SMOKE,
+                x,
+                y - VENT_MOUTH_HEIGHT_PX,
+                VENT_SMOKE_COUNT,
+                VENT_SMOKE_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                VENT_SMOKE_SPREAD_RADIANS,
+                SMOKE_COLOR);
+        fx.burst(
+                Effects.Kind.DEBRIS,
+                x,
+                y - VENT_MOUTH_HEIGHT_PX,
+                VENT_DEBRIS_COUNT,
+                VENT_DEBRIS_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                VENT_DEBRIS_SPREAD_RADIANS,
+                Pal.STEEL_4);
+        fx.ring(
+                x,
+                y - VENT_RING_HEIGHT_PX,
+                VENT_RING_START_PX,
+                VENT_RING_END_PX,
+                VENT_RING_SECONDS,
+                Pal.RED_4);
     }
 
-    /**
-     * Lässt einen Gegner mit Blasen und Warnring auftauchen; die Schmugglerdrohne (Ordnungszahl im
-     * Betrag) meldet sich zusätzlich.
-     */
+    /** Lässt einen Gegner mit Blasen und Warnring auftauchen; die Schmugglerdrohne meldet sich. */
     private void emerge(GameEvent e, double x, double y) {
-        fx.burst(Effects.Kind.BUBBLE, x, y - 6, 10, 40, -Math.PI / 2, 2.4, Pal.TEAL_6);
-        fx.ring(x, y - 8, 2, 14, .35, Pal.RED_4);
+        fx.burst(
+                Effects.Kind.BUBBLE,
+                x,
+                y - SPAWN_BUBBLE_HEIGHT_PX,
+                SPAWN_BUBBLE_COUNT,
+                SPAWN_BUBBLE_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                SPAWN_BUBBLE_SPREAD_RADIANS,
+                Pal.TEAL_6);
+        fx.ring(
+                x,
+                y - SPAWN_RING_HEIGHT_PX,
+                SPAWN_RING_START_PX,
+                SPAWN_RING_END_PX,
+                SPAWN_RING_SECONDS,
+                Pal.RED_4);
         if ((int) e.amount() == EnemyKind.SMUGGLER.ordinal())
             hud.toast("SCHMUGGLERDROHNE MIT BEUTE · 15 SEKUNDEN", Pal.RUST_6);
     }
