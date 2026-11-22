@@ -4,8 +4,8 @@ package ch.zhaw.abyss.domain;
  * Führt die raumweiten Wirkungen der Wächter auf die Figur: Tintenwolke und Sog, die beide
  * abklingen und spätestens mit dem Raum enden.
  *
- * <p>Die Restdauer der Tintenwolke steht weiter im Feld {@link GameRun#ink}, weil die Brutmutter
- * sie dort setzt; diese Klasse lässt sie abklingen und leitet ihre Stärke ab.
+ * <p>Die Restdauer der Tintenwolke steht im Feld {@link #ink}; die Brutmutter setzt sie dort, diese
+ * Klasse lässt sie abklingen und leitet ihre Stärke ab.
  *
  * <p>Muster: Information Expert (aus {@link GameRun} gelöst), Mitspieler {@link Player}.
  */
@@ -18,6 +18,12 @@ final class RoomEffects {
 
     /** Tauchgang, dessen Tintenwolke diese Klasse abklingen lässt. */
     private final GameRun run;
+
+    /**
+     * Tintenwolke der Brutmutter: verbleibende Sekunden Dunkelheit, mindestens 0. Die Brutmutter
+     * setzt den Wert, {@link RoomEffects} lässt ihn abklingen.
+     */
+    double ink;
 
     /** Zielpunkt des Sogs: horizontale Position in Welteinheiten. */
     private double pullTargetX;
@@ -39,7 +45,7 @@ final class RoomEffects {
 
     /** Beendet Tintenwolke und Sog für den neu betretenen Raum. */
     void enterRoom() {
-        run.ink = 0;
+        ink = 0;
         pullRemainingSeconds = 0;
     }
 
@@ -50,7 +56,7 @@ final class RoomEffects {
      * @param seconds Schrittweite in Sekunden
      */
     void update(double seconds) {
-        run.ink = Math.max(0, run.ink - seconds);
+        ink = Math.max(0, ink - seconds);
         pullRemainingSeconds = Math.max(0, pullRemainingSeconds - seconds);
     }
 
@@ -88,6 +94,6 @@ final class RoomEffects {
      * @return Stärke der Tintenwolke 0 bis 1
      */
     double inkStrength() {
-        return Math.min(1, run.ink / INK_FADE_SECONDS);
+        return Math.min(1, ink / INK_FADE_SECONDS);
     }
 }

@@ -254,12 +254,6 @@ public final class GameRun {
     final List<Beam> beams = new ArrayList<>();
 
     /**
-     * Tintenwolke der Brutmutter: verbleibende Sekunden Dunkelheit, mindestens 0. Die Brutmutter
-     * setzt den Wert, {@link RoomEffects} lässt ihn abklingen.
-     */
-    double ink;
-
-    /**
      * Anzahl feindlicher Geschosse in {@link #projectiles}, 0 bis {@link
      * ProjectileSpawner#MAX_HOSTILE_SHOTS}; begrenzt das Sperrfeuer riesiger Schwärme. {@link
      * ProjectileSpawner} zählt hoch, {@link Ballistics} zählt in jedem Schritt neu.
