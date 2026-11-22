@@ -195,7 +195,7 @@ public final class Projectile extends Body {
     }
 
     /**
-     * Liefert die verbleibende Lebenszeit; gelesen vom Zustandsabdruck des Netzes.
+     * Liefert die verbleibende Lebenszeit. Einstieg für die Tests ({@code StateDigest}).
      *
      * @return Restlebenszeit in Sekunden
      */

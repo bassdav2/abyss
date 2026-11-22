@@ -24,8 +24,8 @@ public record Bounds(double x, double y, double width, double height) {
     }
 
     /**
-     * Prüft, ob ein Punkt im Rechteck liegt; die Kanten zählen dazu. Im Spiel ohne Aufrufer; die
-     * Tabellen des Netzes prüfen sie.
+     * Prüft, ob ein Punkt im Rechteck liegt; die Kanten zählen dazu. Im Spiel ohne Aufrufer;
+     * Einstieg für die Tests ({@code TablesLimits}).
      *
      * @param px horizontale Position in Welteinheiten
      * @param py vertikale Position in Welteinheiten

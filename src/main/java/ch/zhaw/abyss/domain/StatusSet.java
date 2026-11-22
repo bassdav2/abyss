@@ -64,7 +64,7 @@ public final class StatusSet {
     }
 
     /**
-     * Liefert die Restdauer eines Zustands; gelesen vom Zustandsabdruck des Netzes.
+     * Liefert die Restdauer eines Zustands. Einstieg für die Tests ({@code StateDigest}).
      *
      * @param status Zustand
      * @return Restdauer in Sekunden, 0 ohne Zustand

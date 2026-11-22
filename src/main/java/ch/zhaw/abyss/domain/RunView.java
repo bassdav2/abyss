@@ -137,8 +137,8 @@ public final class RunView {
     }
 
     /**
-     * Liefert die verbleibende Zeit bis zur nächsten Welle in Sekunden oder -1. In {@code src/main}
-     * ohne Aufrufer; bleibt wegen der Prüfwerkzeuge.
+     * Liefert die verbleibende Zeit bis zur nächsten Welle in Sekunden oder -1. Einstieg für die
+     * Tests ({@code StateDigest}).
      */
     public double waveDelay() {
         return run.waves.waveDelay();
