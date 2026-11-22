@@ -11,7 +11,7 @@ import java.util.EnumMap;
  * den Effekt eines Notschalters ({@link ConsoleEffect}).
  *
  * <p>Muster: Strategie (Kontext), Strategien {@link FixtureMechanism} über eine {@link EnumMap} je
- * {@link Fixture.Kind}, Mitspieler {@link ConsoleEffect}.
+ * {@link Fixture.Kind}, Mitspieler {@link ConsoleEffect}. Zustandslos.
  */
 final class Machinery {
     /** Waagrechte Reichweite in Welteinheiten, in der die Figur einen Notschalter bedienen kann. */
