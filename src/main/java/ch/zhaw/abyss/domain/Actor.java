@@ -105,8 +105,8 @@ public abstract class Actor extends Body {
         y += vy * dt;
         grounded = false;
         platform = null;
-        if (y >= GameRun.FLOOR) {
-            y = GameRun.FLOOR;
+        if (y >= WorldGeometry.FLOOR) {
+            y = WorldGeometry.FLOOR;
             vy = 0;
             grounded = true;
             return;
@@ -121,8 +121,8 @@ public abstract class Actor extends Body {
      * @param dt Sekunden
      */
     private void moveFlying(double dt) {
-        y = WorldGeometry.clamp(y + vy * dt, height + FLYER_CEILING_MARGIN, GameRun.FLOOR);
-        grounded = y >= GameRun.FLOOR;
+        y = WorldGeometry.clamp(y + vy * dt, height + FLYER_CEILING_MARGIN, WorldGeometry.FLOOR);
+        grounded = y >= WorldGeometry.FLOOR;
     }
 
     /**

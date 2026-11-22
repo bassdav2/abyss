@@ -146,7 +146,7 @@ final class Ballistics {
                                 || q.x < -DESPAWN_MARGIN_X
                                 || q.x > run.view().layout().width() + DESPAWN_MARGIN_X
                                 || q.y < -DESPAWN_MARGIN_TOP
-                                || q.y > GameRun.FLOOR + DESPAWN_MARGIN_BOTTOM);
+                                || q.y > WorldGeometry.FLOOR + DESPAWN_MARGIN_BOTTOM);
     }
 
     /**
