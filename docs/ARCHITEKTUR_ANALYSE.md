@@ -2,6 +2,8 @@
 
 Anlass ist das Feedback im Iterations-Review vom 13.10.2026. Bewertet wird vor allem der technische Teil: eine saubere Schichtenarchitektur, ein korrektes Domänenmodell und Code, der Abstraktion, Patterns, Vererbung, hohe Kohäsion und geringe Kopplung zeigt. Die Oberfläche ist gut, steht bei der Bewertung aber nicht im Vordergrund. Das alte Architekturdiagramm zeigte zu viel UI und wurde deshalb neu gezeichnet ([03-architecture](diagrams/03-architecture.svg)).
 
+Die Abschnitte 1 bis 5 halten den Stand vom 13. und 26.10.2026 fest. Was die Überarbeitung des Entwurfs für den dritten Meilenstein daran geändert hat, steht in Abschnitt 6; der heutige Aufbau steht in [ARCHITEKTUR.md](ARCHITEKTUR.md), die Begründungen in [ENTWURFSENTSCHEIDE.md](ENTWURFSENTSCHEIDE.md).
+
 Die Zahlen unten wurden am Code gemessen (`src/main/java`, Kommentare und Leerzeilen nicht mitgezählt). Die Grundsätze stammen aus SWEN1: GRASP (Information Expert, Creator, Controller, Low Coupling, High Cohesion, Polymorphism, Indirection, Protected Variations; GRASP-Übersicht, PDF-Seite 1) und die Schichtentrennung in Präsentation, Anwendung, Domäne und technische Dienste (V2 GUI-Architekturen, PDF-Seiten 5–8).
 
 ## 1 Was bereits gut ist
@@ -73,3 +75,17 @@ Grundlage: Feedback aus Iterations-Review 2 (13.10.) und LE06 (20.10.). Das Spie
 | `ArchitectureTest` prüft Schichtregeln und Zyklen über die Importe | Protected Variations | Regeln nur von Hand geprüft | 6 automatische Regeln |
 
 Damit sind S5 und S7 erledigt, S1, S2 und S4 teilweise. Offen für Iteration 4: Felder `private` (S3), Unterpakete in `domain`, eigener Startpunkt und Audio-Interface (S6), Zustand der Gegnerverhalten in eigene Objekte, `GameRun` weiter aufteilen.
+
+## 6 Stand nach der Überarbeitung des Entwurfs (M3)
+
+Stand 22.11.2026. Das Verhalten ist unverändert, nachgewiesen mit dem Golden-Master-Netz und dem Bytecode-Vergleich ([TESTSTRATEGIE.md](TESTSTRATEGIE.md)). Kennzahlen vorher und nachher werden nachgetragen.
+
+| Nr. | Stand im Code |
+|---|---|
+| S1 | Die Gegnerverhalten stehen je in einer eigenen Datei (`ScuttlerBrain` bis `EggBrain`); `Behaviors.java` hält nur noch zwei Verweise für Tests. `Combat`, `Arsenal`, `Rewards`, `RoomGenerator`, `WorldRenderer` und `Gui` sind Fassaden vor kleinen Mitarbeitern; `FileGameRepository` legt als Adapter nur noch die Reihenfolge fest. Statt `MenuScreens` und `RunScreens` gibt es eine Klasse je Bildschirm. `GameRun` und `Player` sind weiter die grössten Klassen der Domäne. |
+| S2 | Bewusst beibehalten: Mitarbeiter erreichen den Tauchgang weiter über eine Rückreferenz auf `GameRun`. |
+| S3 | Bewusst beibehalten: Die Felder von `Enemy` und `Player` sind weiter paketintern; der Klassenkommentar von `Enemy` nennt den Grund. |
+| S4 | Die Fallunterscheidung über den Gegnerzustand ist das State-Muster (`BrainState`), die über den Mustercode der Wächter eine Strategie (`BossAttack`), die über die Anlagenart eine Strategie (`FixtureMechanism`), die über die Angebotsart in der Wirkung eine versiegelte Schnittstelle (`Reward`), die Raumdaten je Sektion eine Datentabelle (`SectorProfile`). Offen: Vergleiche mit einzelnen Gegnerarten in `EnemyDefeat`, `HitReactions` und `DamageFactors` sowie die Verteiler über `Offer.Type` in `Offer` und `ui/OfferPresentation.java`. |
+| S5 | Erledigt seit 26.10.2026. |
+| S6 | Offen: `AbyssApplication` erzeugt den Dateispeicher, `GameWindow` den Ton; `ArchitectureTest` hält genau diese zwei Stellen fest. |
+| S7 | Erledigt: `ArchitectureTest` prüft sechs Regeln. |
