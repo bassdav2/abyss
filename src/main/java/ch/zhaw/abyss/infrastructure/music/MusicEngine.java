@@ -153,11 +153,7 @@ public final class MusicEngine implements AutoCloseable {
         effects.ambience(Math.max(0, Math.min(1, level)));
     }
 
-    /**
-     * Meldet, ob das Ausgabegerät offen ist.
-     *
-     * @return {@code true}, solange die Tonausgabe läuft
-     */
+    /** Sagt, ob das Ausgabegerät offen ist und die Tonausgabe läuft. */
     public boolean ready() {
         return output.ready();
     }

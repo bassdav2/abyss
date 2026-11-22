@@ -63,11 +63,7 @@ abstract class DrumSound {
         };
     }
 
-    /**
-     * Sagt, ob die Stimme klingt.
-     *
-     * @return {@code true} vom Anschlag bis zum Abschalten
-     */
+    /** Sagt, ob die Stimme klingt: vom Anschlag bis zum Abschalten. */
     final boolean active() {
         return active;
     }
@@ -117,11 +113,7 @@ abstract class DrumSound {
         return noise.next();
     }
 
-    /**
-     * Liefert die Notenlänge des letzten Anschlags.
-     *
-     * @return Notenlänge in Sekunden
-     */
+    /** Notenlänge des letzten Anschlags in Sekunden. */
     final double length() {
         return length;
     }

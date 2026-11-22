@@ -44,20 +44,12 @@ final class SoundQueue {
         return true;
     }
 
-    /**
-     * Zählt die wartenden Anforderungen.
-     *
-     * @return Anzahl wartender Anforderungen
-     */
+    /** Anzahl wartender Anforderungen. */
     int pending() {
         return (int) (tail.get() - head.get());
     }
 
-    /**
-     * Zählt die verworfenen Anforderungen seit dem Start.
-     *
-     * @return Anzahl verworfener Anforderungen
-     */
+    /** Anzahl verworfener Anforderungen seit dem Start. */
     long dropped() {
         return dropped;
     }

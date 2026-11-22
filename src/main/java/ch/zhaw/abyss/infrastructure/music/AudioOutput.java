@@ -56,11 +56,7 @@ final class AudioOutput {
         running = false;
     }
 
-    /**
-     * Meldet, ob das Ausgabegerät offen ist.
-     *
-     * @return {@code true}, solange die Tonausgabe läuft
-     */
+    /** Sagt, ob das Ausgabegerät offen ist und die Tonausgabe läuft. */
     boolean ready() {
         return ready;
     }

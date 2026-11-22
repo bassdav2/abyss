@@ -80,20 +80,12 @@ final class Song {
         this.bars = bars;
     }
 
-    /**
-     * Rechnet die Länge in Schlägen.
-     *
-     * @return Takte mal {@link #BAR}
-     */
+    /** Länge in Schlägen: Takte mal {@link #BAR}. */
     double beats() {
         return bars * BAR;
     }
 
-    /**
-     * Liefert die Akkordfolge.
-     *
-     * @return Akkordfolge, leer vor {@link #harmony(String)}
-     */
+    /** Akkordfolge; leer vor {@link #harmony(String)}. */
     List<Notation.Span> harmony() {
         return harmony;
     }

@@ -206,11 +206,7 @@ final class Part {
                 .toArray(Note[]::new);
     }
 
-    /**
-     * Zählt die eingetragenen Noten.
-     *
-     * @return Anzahl Noten
-     */
+    /** Anzahl der eingetragenen Noten. */
     int size() {
         return notes.size();
     }

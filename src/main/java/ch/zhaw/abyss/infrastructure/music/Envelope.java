@@ -113,11 +113,7 @@ final class Envelope {
         return value;
     }
 
-    /**
-     * Sagt, ob die Hüllkurve ruht.
-     *
-     * @return {@code true} im Abschnitt ruhend
-     */
+    /** Sagt, ob die Hüllkurve ruht. */
     boolean idle() {
         return stage == IDLE;
     }

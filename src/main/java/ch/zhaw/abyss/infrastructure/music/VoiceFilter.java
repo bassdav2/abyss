@@ -91,20 +91,12 @@ final class VoiceFilter {
         outputRight = yr;
     }
 
-    /**
-     * Liefert den gefilterten linken Abtastwert.
-     *
-     * @return Pegel links
-     */
+    /** Gefilterter linker Abtastwert. */
     double outputLeft() {
         return outputLeft;
     }
 
-    /**
-     * Liefert den gefilterten rechten Abtastwert.
-     *
-     * @return Pegel rechts
-     */
+    /** Gefilterter rechter Abtastwert. */
     double outputRight() {
         return outputRight;
     }

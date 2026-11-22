@@ -149,29 +149,17 @@ final class OscillatorBank {
         this.center = center;
     }
 
-    /**
-     * Liefert die Unisono-Summe links des letzten Abtastwerts.
-     *
-     * @return Pegel links
-     */
+    /** Unisono-Summe links des letzten Abtastwerts. */
     double left() {
         return left;
     }
 
-    /**
-     * Liefert die Unisono-Summe rechts des letzten Abtastwerts.
-     *
-     * @return Pegel rechts
-     */
+    /** Unisono-Summe rechts des letzten Abtastwerts. */
     double right() {
         return right;
     }
 
-    /**
-     * Liefert die Mitte des letzten Abtastwerts: zweiter Oszillator, Sub und Rauschen.
-     *
-     * @return Pegel der Mitte
-     */
+    /** Mitte des letzten Abtastwerts: zweiter Oszillator, Sub und Rauschen. */
     double center() {
         return center;
     }

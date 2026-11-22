@@ -108,11 +108,7 @@ final class SongPlayer {
         return gain <= 0 && gainTarget <= 0;
     }
 
-    /**
-     * Schlagposition innerhalb der Schleife (für Tests).
-     *
-     * @return Position in Schlägen ab Schleifenanfang
-     */
+    /** Position in Schlägen ab Schleifenanfang (für Tests). */
     double position() {
         return position;
     }
@@ -232,11 +228,7 @@ final class SongPlayer {
         track.voices.play(track, note, this);
     }
 
-    /**
-     * Fortlaufende Schläge seit dem Start, Stand am Anfang des laufenden Steuerblocks.
-     *
-     * @return Schläge
-     */
+    /** Fortlaufende Schläge seit dem Start, Stand am Anfang des laufenden Steuerblocks. */
     double clock() {
         return clock;
     }
