@@ -145,8 +145,8 @@ final class KeyRouter {
             return;
         }
         int digit = key.digit();
-        if (screens.screen() != ScreenId.PLAY
-                && !(screens.screen() == ScreenId.OUTCOME && session.endingPlaying()))
+        if (screens.current().showsPanel()
+                && !(screens.current().showsOutcome() && session.endingPlaying()))
             key.sendToMenu(gui);
         screenKey(key, digit);
     }

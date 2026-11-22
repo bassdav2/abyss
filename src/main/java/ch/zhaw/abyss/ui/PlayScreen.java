@@ -41,4 +41,24 @@ final class PlayScreen implements Screen {
         else key.holdInRun();
         key.consume();
     }
+
+    /**
+     * Ist das laufende Spiel ohne Bordsystem darüber.
+     *
+     * @return immer {@code true}
+     */
+    @Override
+    public boolean showsGame() {
+        return true;
+    }
+
+    /**
+     * Zeigt kein Bordsystem; Maus und Tasten gehen ins Spiel.
+     *
+     * @return immer {@code false}
+     */
+    @Override
+    public boolean showsPanel() {
+        return false;
+    }
 }

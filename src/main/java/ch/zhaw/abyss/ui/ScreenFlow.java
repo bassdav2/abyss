@@ -64,7 +64,7 @@ final class ScreenFlow {
     void drawScreen(double dt) {
         gui.begin(renderer.ui(), dt);
         current().draw(gui, inGameModal);
-        if (screen == ScreenId.TITLE) renderer.hud().drawMessagesOnly(renderer.ui());
+        if (current().showsTitle()) renderer.hud().drawMessagesOnly(renderer.ui());
         else renderer.hud().drawMessagesCompact(renderer.ui());
         gui.end();
     }
@@ -96,14 +96,14 @@ final class ScreenFlow {
      * @param next neuer Bildschirm
      */
     void setScreen(ScreenId next) {
-        boolean wasInRun = screen == ScreenId.PLAY || inGameScreen();
+        boolean wasInRun = current().showsGame() || inGameScreen();
         screen = next;
         // Meldungen aus dem Tauchgang gehören nicht in die Menüs und umgekehrt.
-        if (wasInRun != (screen == ScreenId.PLAY || inGameScreen())) renderer.hud().clearToasts();
+        if (wasInRun != (current().showsGame() || inGameScreen())) renderer.hud().clearToasts();
         input.clear();
         gui.reset();
-        gui.cursor(next != ScreenId.PLAY);
-        controls.aimCursor(next == ScreenId.PLAY);
+        gui.cursor(states.get(next).showsPanel());
+        controls.aimCursor(states.get(next).showsGame());
     }
 
     /** Zeigt den Titel, verlässt einen Tauchgang und löscht die Effekte der Welt. */
@@ -193,7 +193,7 @@ final class ScreenFlow {
      */
     void career() {
         int tab = 0;
-        if (session.run() != null && screen == ScreenId.OUTCOME)
+        if (session.run() != null && current().showsOutcome())
             for (var tree : ch.zhaw.abyss.application.SkillTree.values())
                 if (tree.diver() == session.run().player().diver()) tab = tree.ordinal();
         screens.career().open(tab);

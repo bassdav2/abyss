@@ -108,8 +108,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.frameLoop = new FrameLoop(this, clock, session, screens);
         controls.onFocusLost(
                 () -> {
-                    if (screens.screen() == ScreenId.PLAY && !options.keepsRunningUnfocused())
-                        pause();
+                    if (screens.current().showsGame() && !options.keepsRunningUnfocused()) pause();
                 });
         keys = new KeyRouter(this, session, controls);
         renderer.look(service.profile().cosmetics());
@@ -142,7 +141,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 MouseEvent.MOUSE_PRESSED,
                 event -> {
                     pointer(event);
-                    if (screens.screen() != ScreenId.PLAY) {
+                    if (screens.current().showsPanel()) {
                         if (event.getButton() == MouseButton.PRIMARY) gui.mouseButton(true);
                         return;
                     }

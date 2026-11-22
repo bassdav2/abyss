@@ -229,4 +229,14 @@ final class MapScreen implements Screen {
     public void key(KeyRouter.Press key, int digit, KeyContext context) {
         if (key.togglesMap()) context.screens().play();
     }
+
+    /**
+     * Ist die Bootskarte.
+     *
+     * @return immer {@code true}
+     */
+    @Override
+    public boolean showsMap() {
+        return true;
+    }
 }

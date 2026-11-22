@@ -217,4 +217,24 @@ final class TitleScreen implements Screen {
                         + profile.career().rank(),
                 Gui.MUTED);
     }
+
+    /**
+     * Ist der Titel.
+     *
+     * @return immer {@code true}
+     */
+    @Override
+    public boolean showsTitle() {
+        return true;
+    }
+
+    /**
+     * Zeigt die Titelszene unverdunkelt.
+     *
+     * @return immer {@code false}
+     */
+    @Override
+    public boolean dimsTitleScene() {
+        return false;
+    }
 }

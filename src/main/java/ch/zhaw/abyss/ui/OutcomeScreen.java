@@ -256,4 +256,14 @@ final class OutcomeScreen implements Screen {
                 && context.session().run().phase() == GameRun.Phase.DEFEAT)
             context.session().startRun(context.service().profile().loadout(), System.nanoTime());
     }
+
+    /**
+     * Ist das Ergebnis eines Tauchgangs.
+     *
+     * @return immer {@code true}
+     */
+    @Override
+    public boolean showsOutcome() {
+        return true;
+    }
 }
