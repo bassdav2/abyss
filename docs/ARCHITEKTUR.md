@@ -130,7 +130,7 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 | `Machinery` | Führt die Raumtechnik in Listenreihenfolge und bedient die Notschalter | Kontext der Strategie |
 | `FixtureMechanism` mit `Conveyor`, `Fan`, `Vent`, `Press`, `LaserMechanism` | Wirkung je Anlagenart, zugeordnet über eine `EnumMap` in `Machinery`; Notschalter mit Null-Objekt `NONE` | Strategie |
 | `ConsoleEffect` | Sektionseffekt eines Notschalters: abstrakte Klasse mit vier Konstanten mit eigenem Rumpf; welche gilt, steht als Spalte in `SectorProfile` | Strategie (konkrete Strategien als Konstanten), Kontext `Machinery` |
-| `Fixture` mit `FixtureCycle`, `Hazard` mit `HazardRhythm`, `SupplyCrate` | Anlagen mit Takt als Daten; Gefahren, deren Rhythmus je Art eine Konstante von `HazardRhythm` rechnet; Kisten | Datentabelle (`Fixture`, `FixtureCycle`); Strategie (`Hazard` als Kontext, `HazardRhythm` als konkrete Strategien) |
+| `Fixture` mit `FixtureCycle`, `Hazard` mit `HazardRhythm`, `SupplyCrate` | Anlagen mit Takt als Daten; Gefahren, deren Rhythmus je Art eine Konstante von `HazardRhythm` rechnet und die nur über `Hazard.periodic`, `impact` und `lingering` entstehen; Kisten | Datentabelle (`Fixture`, `FixtureCycle`); Strategie (`Hazard` als Kontext, `HazardRhythm` als konkrete Strategien) |
 
 ### Belohnungen (`domain/`)
 
@@ -152,6 +152,7 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 | `SaveKeeper` | Verwahrt Profil und Spielstand im Repository, hält den zuletzt gesicherten Spielstand und macht Ein- und Ausgabefehler zu Meldungen für die Oberfläche | Verwahrer des Memento |
 | `ProgressRules`, `ProgressLedger` | Belohnungsregeln als reine Funktionen (etwa `killCredit` für die Erfahrung aus Abschüssen); Verbuchen im Profil (Kerne, Erfahrung, Meisterschaft, Erfolge) | Pure Fabrication |
 | `RunStart`, `ProfileTransitions` | Startprüfung und Startwerte eines Tauchgangs, Seed des Tagestauchgangs; Übergänge des Profils über `ProfileBuilder` | Pure Fabrication |
+| `Profile`, `Unlock`, `Gear`, `CosmeticSlot` | Besitzregeln des Profils (`Profile.owns(…)` für Klasse, Fähigkeit, Waffe, Upgrade und Aussehen); Katalog und Kennungsschema der Freischaltungen mit Abfragen wie `Unlock.weapon()`, `module()` und `item()`; Ausrüstung; Kennungen des Aussehens | Information Expert |
 | `Achievement`, `AchievementCondition` | Erfolge mit je einer Bedingung als Lambda | Strategie |
 | `Career`, `SkillTree`, `TreeBlueprint`, `UnlockCatalog` | Talente, Bäume (Öffnungsbedingung je Baum als `TreeGate`) und Freischaltungen | Information Expert; Kontext der Strategie `TreeGate`; Erbauer; Creator |
 | `GameRepository` | Speichervertrag für Profil und Spielstand | Port |
