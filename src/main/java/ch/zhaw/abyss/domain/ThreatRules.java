@@ -166,11 +166,10 @@ final class ThreatRules {
                             BARRAGE_WALL_MARGIN,
                             run.view().layout().width() - BARRAGE_WALL_MARGIN);
             run.hazards.add(
-                    new Hazard(
+                    Hazard.impact(
                             x,
                             BARRAGE_IMPACT_WIDTH,
-                            Hazard.Kind.BARRAGE,
-                            -BARRAGE_WARNING_SECONDS - i * BARRAGE_STAGGER_SECONDS,
+                            BARRAGE_WARNING_SECONDS + i * BARRAGE_STAGGER_SECONDS,
                             BARRAGE_IMPACT_LIFE_SECONDS));
         }
     }
