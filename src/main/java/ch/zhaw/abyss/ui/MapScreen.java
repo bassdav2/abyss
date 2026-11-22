@@ -9,6 +9,7 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_TEXT_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 
+import ch.zhaw.abyss.domain.EnemyKind;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.ui.art.Pal;
@@ -16,6 +17,9 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Zeichnet die Bootskarte eines Tauchgangs: Sektoren mit ihren Wächtern und den aktuellen Raum.
@@ -91,6 +95,16 @@ final class MapScreen implements Screen {
     /** Oberkante der Zeile zu Durchlauf, Eskalation und Gegnern in Oberflächenpixeln: {@value}. */
     private static final int RUN_LINE_Y_UI_PX = 440;
 
+    /** Kurzname des Wächters je Art auf der Bootskarte. */
+    private static final Map<EnemyKind, String> BOSS_NAMES =
+            new EnumMap<>(
+                    Map.of(
+                            EnemyKind.WARDEN, "SCHOTTMEISTER",
+                            EnemyKind.REACTOR, "REAKTORKERN",
+                            EnemyKind.BROOD, "BRUTMUTTER",
+                            EnemyKind.CAPTAIN, "LOTSE",
+                            EnemyKind.EMPRESS, "PRISMENKAISERIN"));
+
     private final ScreenNavigation navigation;
     private final ScreenServices services;
 
@@ -159,7 +173,6 @@ final class MapScreen implements Screen {
      */
     private static void drawSectors(Gui g, Frame f, GameRun run) {
         String[] sectors = {"HECK", "MASCHINEN", "FORSCHUNG", "KOMMANDO"};
-        String[] bosses = {"SCHOTTMEISTER", "REAKTORKERN", "BRUTMUTTER", "LOTSE"};
         int roomW = (HULL_LENGTH_PX - HULL_WITHOUT_ROOMS_PX) / RoomGenerator.ROOM_COUNT;
         for (int i = 0; i < RoomGenerator.SECTORS; i++) {
             // Positionen der Pixelwelt-Karte, auf die feine Ebene übertragen
@@ -182,10 +195,7 @@ final class MapScreen implements Screen {
                     SECTOR_RULE_LENGTH_UI_PX,
                     SECTOR_RULE_THICKNESS_UI_PX,
                     here ? Pal.RUST_4 : SECTOR_RULE_IDLE);
-            String boss =
-                    i == RoomGenerator.SECTORS - 1 && run.view().cycle() > 0
-                            ? "PRISMENKAISERIN"
-                            : bosses[i];
+            String boss = BOSS_NAMES.get(RoomGenerator.boss(i, run.view().cycle()));
             g.center(cx, BOSS_NAME_Y_UI_PX + (i % 2) * BOSS_NAME_STAGGER_UI_PX, boss, Gui.DIM);
         }
     }
