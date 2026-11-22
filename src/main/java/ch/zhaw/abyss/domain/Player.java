@@ -63,9 +63,6 @@ public final class Player extends Actor {
     /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
     private static final int ENTRANCE_X = 170;
 
-    /** Blickrichtung nach rechts. */
-    private static final int FACING_RIGHT = 1;
-
     /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden. */
     private static final int ENTRY_INVULNERABLE_SECONDS = 1;
 

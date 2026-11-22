@@ -12,8 +12,8 @@ package ch.zhaw.abyss.domain;
  * {@link Platform}.
  */
 public abstract class Actor extends Body {
-    /** Blickrichtung einer neuen Figur: 1 heisst rechts. */
-    private static final int INITIAL_FACING = 1;
+    /** Blickrichtung nach rechts; so blickt jede neue Figur. */
+    static final int FACING_RIGHT = 1;
 
     /** Abstand einer schwebenden Figur zur Decke in Welteinheiten, über ihre Höhe hinaus. */
     private static final int FLYER_CEILING_MARGIN = 30;
@@ -34,7 +34,7 @@ public abstract class Actor extends Body {
     double health, maxHealth;
 
     /** Blickrichtung: 1 rechts, -1 links. */
-    int facing = INITIAL_FACING;
+    int facing = FACING_RIGHT;
 
     /** Restdauer der Trefferreaktion und fortlaufende Animationszeit, beide in Sekunden. */
     double hurtTime, animationTime;
