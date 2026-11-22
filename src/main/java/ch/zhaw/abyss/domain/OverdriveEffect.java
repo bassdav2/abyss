@@ -19,7 +19,7 @@ final class OverdriveEffect implements AbilityEffect {
      */
     @Override
     public void apply(GameRun run, Player p) {
-        p.overdriveTime = OVERDRIVE_SECONDS;
+        p.abilities.overdriveTime = OVERDRIVE_SECONDS;
         run.emit(GameEvent.at(GameEvent.Type.OVERDRIVE, p.x, p.centerY()));
     }
 }

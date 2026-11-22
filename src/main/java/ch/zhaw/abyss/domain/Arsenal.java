@@ -62,7 +62,7 @@ final class Arsenal {
         if (input.attack() && comboAttack.canAttack()) comboAttack.startSwing();
         if (input.ability()
                 && run.view().phase() == GameRun.Phase.RUNNING
-                && p.abilityCooldown <= 0
+                && p.abilities.abilityCooldown <= 0
                 && p.supplies.energy >= p.build.module.cost()) useAbility();
     }
 
@@ -91,7 +91,7 @@ final class Arsenal {
     private void useAbility() {
         var p = run.player;
         p.supplies.energy -= p.build.module.cost();
-        p.abilityCooldown = p.build.abilityCooldownTotal();
+        p.abilities.abilityCooldown = p.build.abilityCooldownTotal();
         AbilityEffects.of(p.build.module).apply(run, p);
     }
 

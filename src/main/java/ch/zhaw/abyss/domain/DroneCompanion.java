@@ -52,10 +52,10 @@ final class DroneCompanion {
      */
     void update(double dt) {
         var p = run.player;
-        if (p.droneTime <= 0) return;
-        p.droneTime = Math.max(0, p.droneTime - dt);
-        p.droneCooldown -= dt;
-        if (p.droneCooldown > 0 || run.view().phase() != GameRun.Phase.RUNNING) return;
+        if (p.abilities.droneTime <= 0) return;
+        p.abilities.droneTime = Math.max(0, p.abilities.droneTime - dt);
+        p.abilities.droneCooldown -= dt;
+        if (p.abilities.droneCooldown > 0 || run.view().phase() != GameRun.Phase.RUNNING) return;
         double originX = p.x - p.facing * DRONE_OFFSET_X, originY = p.y - DRONE_HEIGHT;
         var targets =
                 run.gridCache
@@ -77,7 +77,7 @@ final class DroneCompanion {
                     SHOT_DAMAGE,
                     SHOT_RADIUS,
                     SHOT_LIFE_SECONDS);
-            p.droneCooldown = FIRE_INTERVAL_SECONDS;
+            p.abilities.droneCooldown = FIRE_INTERVAL_SECONDS;
         }
     }
 }

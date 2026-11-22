@@ -55,6 +55,9 @@ public final class Player extends Actor {
     /** Schutz der Figur: Unverwundbarkeit, Energieschild mit Ladesperre, Barriere. */
     final Protection protection = new Protection();
 
+    /** Fähigkeit der Figur: Abklingzeit und laufende Wirkungen. */
+    final AbilityState abilities = new AbilityState();
+
     /** Level im Tauchgang, ab 0. */
     int level;
 
@@ -120,24 +123,6 @@ public final class Player extends Actor {
 
     /** Abklingzeit des Ausweichens in Sekunden. */
     double dashCooldown;
-
-    /** Abklingzeit der Fähigkeit in Sekunden. */
-    double abilityCooldown;
-
-    /**
-     * Restdauer des Druckschilds (Fähigkeit) in Sekunden; nicht der Energieschild {@link
-     * Protection#shield}.
-     */
-    double shieldTime;
-
-    /** Restdauer der Überlastung in Sekunden. */
-    double overdriveTime;
-
-    /** Restliche Einsatzzeit der Begleitdrohne in Sekunden. */
-    double droneTime;
-
-    /** Sekunden bis zum nächsten Schuss der Begleitdrohne. */
-    double droneCooldown;
 
     /** {@code true}, solange ein Stampfer fällt. */
     boolean slamming;
@@ -221,10 +206,7 @@ public final class Player extends Actor {
         dashTime = 0;
         dashCooldown = 0;
         protection.enterRoom();
-        shieldTime = 0;
-        overdriveTime = 0;
-        droneTime = 0;
-        abilityCooldown = 0;
+        abilities.enterRoom();
         hurtTime = 0;
         lungeVelocity = 0;
         comboStep = FIRST_COMBO_STEP;
@@ -356,7 +338,7 @@ public final class Player extends Actor {
      * @return Abklingzeit in Sekunden
      */
     public double abilityCooldown() {
-        return abilityCooldown;
+        return abilities.abilityCooldown;
     }
 
     /**
@@ -365,7 +347,7 @@ public final class Player extends Actor {
      * @return Restdauer in Sekunden
      */
     public double shieldTime() {
-        return shieldTime;
+        return abilities.shieldTime;
     }
 
     /**
@@ -374,7 +356,7 @@ public final class Player extends Actor {
      * @return Restdauer in Sekunden
      */
     public double overdriveTime() {
-        return overdriveTime;
+        return abilities.overdriveTime;
     }
 
     /**
@@ -383,7 +365,7 @@ public final class Player extends Actor {
      * @return Restdauer in Sekunden
      */
     public double droneTime() {
-        return droneTime;
+        return abilities.droneTime;
     }
 
     /**

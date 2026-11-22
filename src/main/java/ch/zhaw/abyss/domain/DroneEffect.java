@@ -25,8 +25,8 @@ final class DroneEffect implements AbilityEffect {
      */
     @Override
     public void apply(GameRun run, Player p) {
-        p.droneTime = DRONE_SECONDS;
-        p.droneCooldown = FIRST_SHOT_DELAY_SECONDS;
+        p.abilities.droneTime = DRONE_SECONDS;
+        p.abilities.droneCooldown = FIRST_SHOT_DELAY_SECONDS;
         run.emit(GameEvent.at(GameEvent.Type.DRONE, p.x, p.y - EVENT_HEIGHT));
     }
 }

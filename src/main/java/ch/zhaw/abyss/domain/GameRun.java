@@ -527,7 +527,7 @@ public final class GameRun {
         phase = Phase.VICTORY;
         player.swing = null;
         player.dashTime = 0;
-        player.shieldTime = 0;
+        player.abilities.shieldTime = 0;
         player.vx = 0;
         loot.collectAll();
         emit(GameEvent.at(GameEvent.Type.VICTORY, player.x, player.y));

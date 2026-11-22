@@ -168,7 +168,7 @@ final class EnemyHit {
         reactions.applyKnockback(e, hit.knockback(), hit.sourceX(), direct);
         if (direct) reactions.applyStatuses(e, hit.base());
         if (direct && s.lifesteal() > 0) p.heal(damage * s.lifesteal());
-        if (direct && p.overdriveTime > 0) p.supplies.addEnergy(OVERDRIVE_ENERGY_PER_HIT);
+        if (direct && p.abilities.overdriveTime > 0) p.supplies.addEnergy(OVERDRIVE_ENERGY_PER_HIT);
         if (crit && p.build.stacks(Item.LEVIATHAN_TOOTH) > 0) {
             p.heal(LEVIATHAN_HEAL);
             combat.chain(e, LEVIATHAN_CHAIN_DAMAGE, LEVIATHAN_CHAIN_RANGE);

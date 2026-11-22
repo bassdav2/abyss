@@ -19,7 +19,7 @@ final class AegisEffect implements AbilityEffect {
      */
     @Override
     public void apply(GameRun run, Player p) {
-        p.shieldTime = SHIELD_SECONDS;
+        p.abilities.shieldTime = SHIELD_SECONDS;
         run.emit(GameEvent.at(GameEvent.Type.SHIELD, p.x, p.centerY()));
     }
 }

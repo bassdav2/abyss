@@ -109,7 +109,7 @@ final class PlayerHurt {
         double damage =
                 amount
                         * p.build.stats.damageTaken()
-                        * (p.shieldTime > 0 ? PRESSURE_SHIELD_DAMAGE_FACTOR : 1);
+                        * (p.abilities.shieldTime > 0 ? PRESSURE_SHIELD_DAMAGE_FACTOR : 1);
         if (p.protection.shield > 0) {
             damage = absorbByShield(p, damage);
             if (p.protection.shield <= 0
@@ -213,7 +213,8 @@ final class PlayerHurt {
                         Combat.Source.BURN,
                         0,
                         p.x);
-            if (p.shieldTime > 0) source.knockVx = -direction * PRESSURE_SHIELD_REPEL_SPEED;
+            if (p.abilities.shieldTime > 0)
+                source.knockVx = -direction * PRESSURE_SHIELD_REPEL_SPEED;
         }
     }
 

@@ -92,7 +92,7 @@ final class ComboAttack {
     private double attackSpeed() {
         var p = run.player;
         return p.build.stats.attackSpeed()
-                * (p.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
+                * (p.abilities.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
                 * (1 + Bloodrush.frenzyBonus(p));
     }
 

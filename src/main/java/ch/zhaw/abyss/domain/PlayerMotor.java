@@ -116,9 +116,9 @@ final class PlayerMotor {
         p.dashTime = Math.max(0, p.dashTime - dt);
         p.dashCooldown = Math.max(0, p.dashCooldown - dt);
         p.protection.invulnerableTime = Math.max(0, p.protection.invulnerableTime - dt);
-        p.abilityCooldown = Math.max(0, p.abilityCooldown - dt);
-        p.shieldTime = Math.max(0, p.shieldTime - dt);
-        p.overdriveTime = Math.max(0, p.overdriveTime - dt);
+        p.abilities.abilityCooldown = Math.max(0, p.abilities.abilityCooldown - dt);
+        p.abilities.shieldTime = Math.max(0, p.abilities.shieldTime - dt);
+        p.abilities.overdriveTime = Math.max(0, p.abilities.overdriveTime - dt);
         p.hurtTime = Math.max(0, p.hurtTime - dt);
         p.comboTimer = Math.max(0, p.comboTimer - dt);
         p.protection.shieldRegenDelay = Math.max(0, p.protection.shieldRegenDelay - dt);
@@ -160,7 +160,7 @@ final class PlayerMotor {
      */
     private static double moveSpeed(Player p) {
         return p.build.stats.moveSpeed()
-                * (p.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
+                * (p.abilities.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
                 * p.statuses.slowFactor()
                 * (p.statuses.active(Status.SHOCK) ? SHOCK_SPEED_FACTOR : 1);
     }
