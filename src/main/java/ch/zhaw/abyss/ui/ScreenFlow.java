@@ -94,7 +94,7 @@ final class ScreenFlow implements ScreenNavigation {
      *
      * @param next neuer Bildschirm
      */
-    void setScreen(ScreenId next) {
+    private void setScreen(ScreenId next) {
         boolean wasInRun = current().showsGame() || inGameScreen();
         screen = next;
         // Meldungen aus dem Tauchgang gehören nicht in die Menüs und umgekehrt.
@@ -222,9 +222,17 @@ final class ScreenFlow implements ScreenNavigation {
         setScreen(ScreenId.CAREER);
     }
 
-    /** Öffnet die Auswahl eines offenen Level-Ups, etwa für die Oberflächenprüfung. */
+    /** Öffnet die Auswahl eines offenen Level-Ups. */
     void levelUp() {
         setScreen(ScreenId.LEVEL_UP);
+    }
+
+    /**
+     * Zeigt das Ergebnis eines Tauchgangs; ob zuerst die Siegesszene läuft, entscheidet {@link
+     * RunSession#outcome()}.
+     */
+    void showOutcome() {
+        setScreen(ScreenId.OUTCOME);
     }
 
     /**

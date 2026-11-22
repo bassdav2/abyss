@@ -101,7 +101,7 @@ final class RunSession {
         if (run.view().pendingLevelUps() > 0
                 && (run.view().phase() == GameRun.Phase.RUNNING
                         || run.view().phase() == GameRun.Phase.ROOM_CLEARED)) {
-            window.screenFlow().setScreen(ScreenId.LEVEL_UP);
+            window.screenFlow().levelUp();
             window.playSound("upgrade");
         }
         if (run.view().phase() == GameRun.Phase.DEFEAT
@@ -147,7 +147,7 @@ final class RunSession {
      * Öffnet das Ergebnis; nach dem ersten Sieg dieses Tauchgangs startet zuerst die Siegesszene.
      */
     void outcome() {
-        window.screenFlow().setScreen(ScreenId.OUTCOME);
+        window.screenFlow().showOutcome();
         if (run != null && run.view().phase() == GameRun.Phase.VICTORY && !endingSeen) {
             // Erst die Siegesszene zeigen, danach die Auswertung.
             endingSeen = true;
