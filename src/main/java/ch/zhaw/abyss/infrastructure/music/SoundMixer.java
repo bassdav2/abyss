@@ -88,9 +88,8 @@ final class SoundMixer {
     }
 
     /**
-     * Zählt die wartenden Anforderungen (für Tests).
-     *
-     * @return Anzahl wartender Anforderungen
+     * Anzahl wartender Anforderungen. Einstieg für die Tests ({@code MusicEngineTest}, {@code
+     * MusicVoiceLines}).
      */
     int pending() {
         return queue.pending();
@@ -121,7 +120,7 @@ final class SoundMixer {
 
     /**
      * Zählt die verworfenen Anforderungen seit dem Start; im Spiel-Thread gezählt, nicht
-     * synchronisiert (nur für Tests gelesen).
+     * synchronisiert. Einstieg für die Tests ({@code MusicEngineTest}, {@code MusicVoiceLines}).
      *
      * @return Anzahl verworfener Anforderungen
      */

@@ -26,9 +26,8 @@ import java.util.List;
  * NoteLists}.
  *
  * <p>Das Spiel ruft die Fachklassen direkt. Die fünf statischen Methoden ({@link #harmony}, {@link
- * #bassStep}, {@link #arpStep}, {@link #tile}, {@link #only}) leiten unter einem anderen Namen als
- * ihr Ziel weiter und haben im Spiel keinen Aufrufer; sie bleiben, weil die Sollzeilen der
- * Notenschrift ({@code MusicNotationLines}) sie unter diesem Namen rufen.
+ * #bassStep}, {@link #arpStep}, {@link #tile}, {@link #only}) haben im Spiel keinen Aufrufer; sie
+ * sind Einstiege für die Tests ({@code MusicNotationLines}).
  */
 final class Notation {
     /**
@@ -80,8 +79,8 @@ final class Notation {
     private Notation() {}
 
     /**
-     * Leitet weiter an {@link Harmony#parse(String, double)}. Ohne Aufrufer im Spiel; bleibt unter
-     * diesem Namen, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines}) ihn rufen.
+     * Liest eine Harmoniefolge in Harmonieabschnitte; siehe {@link Harmony#parse(String, double)}.
+     * Einstieg für die Tests ({@code MusicNotationLines}, {@code MusicEngineTest}).
      *
      * @param text Harmoniefolge, ein Akkordsymbol pro Takt
      * @param barBeats Taktlänge in Schlägen
@@ -111,9 +110,8 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link BassFigure}, je Aufruf ein neues Exemplar. Ohne Aufrufer im Spiel;
-     * bleibt, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines}) einen einzelnen
-     * Bassschritt unter diesem Namen rufen.
+     * Übersetzt einen einzelnen Schritt einer Bassfigur in den Basston, mit je Aufruf einem neuen
+     * Exemplar von {@link BassFigure}. Einstieg für die Tests ({@code MusicNotationLines}).
      *
      * @param token Schritt der Bassfigur
      * @param chord Akkord, der zum Schritt klingt
@@ -125,9 +123,8 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link Arpeggio}, je Aufruf ein neues Exemplar. Ohne Aufrufer im Spiel;
-     * bleibt, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines}) einen einzelnen
-     * Arpeggioschritt unter diesem Namen rufen.
+     * Übersetzt einen einzelnen Arpeggioschritt in einen Akkordton, mit je Aufruf einem neuen
+     * Exemplar von {@link Arpeggio}. Einstieg für die Tests ({@code MusicNotationLines}).
      *
      * @param token Ziffer des Akkordtons, ab 0
      * @param chord Akkord, der zum Schritt klingt
@@ -139,9 +136,8 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link NoteLists#repeat(List, double, double)}. Ohne Aufrufer im Spiel;
-     * bleibt unter diesem Namen, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines})
-     * ihn rufen.
+     * Wiederholt ein Notenmuster bis zur Stücklänge; siehe {@link NoteLists#repeat(List, double,
+     * double)}. Einstieg für die Tests ({@code MusicNotationLines}).
      *
      * @param pattern Noten eines Musters
      * @param patternBeats Musterlänge in Schlägen
@@ -153,9 +149,8 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link NoteLists#inBars(List, String, double)}. Ohne Aufrufer im Spiel;
-     * bleibt unter diesem Namen, weil die Sollzeilen der Notenschrift ({@code MusicNotationLines})
-     * ihn rufen.
+     * Behält nur die Noten in den genannten Takten; siehe {@link NoteLists#inBars(List, String,
+     * double)}. Einstieg für die Tests ({@code MusicNotationLines}).
      *
      * @param notes Noten
      * @param bars Taktbereiche wie {@code "9-16,25-32"}, ab 1
