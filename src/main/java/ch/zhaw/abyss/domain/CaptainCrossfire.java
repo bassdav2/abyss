@@ -15,6 +15,9 @@ final class CaptainCrossfire implements BossAttack {
     /** Höhe der zweiten Salve über dem Boden in Welteinheiten ({@value}). */
     private static final int SECOND_VOLLEY_HEIGHT = 210;
 
+    /** Wände, von denen die Lanzen starten, in dieser Folge: -1 die linke, 1 die rechte. */
+    private static final int[] WALL_SIDES = {-1, 1};
+
     /** Abstand der Lanzen zur Wand, von der sie starten, in Welteinheiten ({@value}). */
     private static final int WALL_MARGIN = 30;
 
@@ -49,7 +52,7 @@ final class CaptainCrossfire implements BossAttack {
         double width = run.layout().width();
         double low = Math.min(GameRun.FLOOR - FIRST_VOLLEY_MIN_HEIGHT, run.player.centerY());
         double high = GameRun.FLOOR - SECOND_VOLLEY_HEIGHT;
-        for (int side : new int[] {-1, 1}) {
+        for (int side : WALL_SIDES) {
             double x = side < 0 ? WALL_MARGIN : width - WALL_MARGIN;
             double angle = side < 0 ? CaptainBrain.LANCE_RIGHTWARD_RADIANS : Math.PI;
             run.lance(
