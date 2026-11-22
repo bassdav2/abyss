@@ -57,7 +57,7 @@ final class WardenBrain extends BossBrain {
 
     /**
      * Schrittmarke: Der Anker hat getroffen, der nächste Angriff ist ein Stampfer ({@value}). Sie
-     * wird ausserhalb gesetzt, in {@link Ballistics}, sobald der Anker die Figur erreicht.
+     * wird ausserhalb gesetzt, in {@link ProjectileHits}, sobald der Anker die Figur erreicht.
      */
     static final int HOOKED = 1;
 

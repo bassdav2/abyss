@@ -6,7 +6,7 @@ package ch.zhaw.abyss.domain;
  * folgt ein schneller Stampfer.
  *
  * <p>Nicht zuständig für den Treffer: Zug und Schrittmarke {@link WardenBrain#HOOKED} setzt {@link
- * Ballistics}, sobald der Anker die Figur erreicht.
+ * ProjectileHits}, sobald der Anker die Figur erreicht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *
