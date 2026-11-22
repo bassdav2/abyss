@@ -94,7 +94,7 @@ public final class Hazard {
      * @param x horizontale Mitte in Welteinheiten
      * @param width Breite in Welteinheiten
      * @param kind Art
-     * @param start Startzeit in Sekunden; negative Werte verzögern den ersten Zyklus
+     * @param start Startzeit in Sekunden; negative Werte verzögern den ersten Puls
      * @param life Lebenszeit in Sekunden, {@link Double#POSITIVE_INFINITY} für dauerhafte Gefahren
      */
     Hazard(double x, double width, Kind kind, double start, double life) {
@@ -206,7 +206,7 @@ public final class Hazard {
     /**
      * Ohne Aufrufer in der Produktion; bleibt als öffentliche Abfrage.
      *
-     * @return Zeit im aktuellen Zyklus in Sekunden, für nicht pulsierende Gefahren die verstrichene
+     * @return Zeit im aktuellen Puls in Sekunden, für nicht pulsierende Gefahren die verstrichene
      *     Zeit seit dem Start
      */
     public double phase() {
