@@ -4,10 +4,17 @@ package ch.zhaw.abyss.domain;
  * Fähigkeit der Figur: Abklingzeit, laufende Wirkungen von Druckschild, Überlastung und Drohne,
  * Sperren von Todesblick und Bollwerk, Blutrausch.
  *
+ * <p>Oberfläche und Tests sehen nur die öffentlichen Abfragen. Die Felder sind paketintern: Die
+ * Wirkungen der Fähigkeiten ({@link AbilityEffect}) und die Reaktionen der Upgrades setzen sie;
+ * {@link PlayerMotor}, {@link DroneCompanion} und {@link Bloodrush} lassen sie ablaufen. Bitgenau
+ * (V29): Jeder Zeitgeber läuft an seiner heutigen Stelle ab; das Teil schreibt sie nicht gemeinsam
+ * fort. Der Raumeintritt setzt nur Abklingzeit, Druckschild, Überlastung und Drohneneinsatz zurück;
+ * Sperren, Schusstakt der Drohne und Blutrausch behalten ihren Stand.
+ *
  * <p>Muster: Information Expert (Fähigkeit der Figur), Mitspieler {@link Player}, {@link Arsenal}.
  */
 public final class AbilityState {
-    /** Abklingzeit der Fähigkeit in Sekunden. */
+    /** Restliche Abklingzeit der Fähigkeit in Sekunden, ab 0; bei 0 ist sie bereit. */
     double abilityCooldown;
 
     /**
@@ -16,13 +23,13 @@ public final class AbilityState {
      */
     double shieldTime;
 
-    /** Restdauer der Überlastung in Sekunden. */
+    /** Restdauer der Überlastung in Sekunden, ab 0. */
     double overdriveTime;
 
-    /** Restliche Einsatzzeit der Begleitdrohne in Sekunden. */
+    /** Restliche Einsatzzeit der Begleitdrohne in Sekunden, ab 0. */
     double droneTime;
 
-    /** Sekunden bis zum nächsten Schuss der Begleitdrohne. */
+    /** Sekunden bis zum nächsten Schuss der Begleitdrohne; {@link DroneCompanion} zählt sie ab. */
     double droneCooldown;
 
     /** Sperre des Todesblicks in Sekunden, die {@link PlayerMotor} bis 0 ablaufen lässt. */

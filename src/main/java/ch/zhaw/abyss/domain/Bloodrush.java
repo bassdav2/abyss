@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  * Angriffstempo-Bonus.
  *
  * <p>Nicht zuständig für den Aufbau der Stufen bei Abschüssen ({@link KillUpgrades}). Stufen und
- * Takt liegen in {@link Player}, weil auch andere Klassen sie lesen und setzen.
+ * Takt liegen in {@link AbilityState}, weil auch andere Klassen sie lesen und setzen.
  *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Arsenal}.
  */

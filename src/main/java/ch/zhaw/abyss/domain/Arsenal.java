@@ -6,7 +6,8 @@ package ch.zhaw.abyss.domain;
  * weiter. Benutzt von {@link GameRun} und {@link PlayerMotor}.
  *
  * <p>Nicht zuständig für die Wirkung der Angriffe; sie liegt bei den Mitarbeitern. Zustand und
- * Zeitgeber der Angriffe sind Felder von {@link Player}.
+ * Zeitgeber der Angriffe liegen in den Zustandsteilen der Figur ({@link AbilityState}, {@link
+ * MeleeState}).
  *
  * <p>Muster: Fassade, Mitspieler {@link ComboAttack}, {@link SlamStrike}, {@link DroneCompanion},
  * {@link Bloodrush}, {@link OrbitalBlades}, {@link MissileSwarm}, {@link AbsoluteZero}, {@link
