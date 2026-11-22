@@ -9,10 +9,14 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Dauerhafte Freischaltung, bezahlt mit Kernen; hält den Katalog und bildet die Kennungen.
+ * Dauerhafte Freischaltung, bezahlt mit Kernen. Der Typ hält zugleich den Katalog aller
+ * Freischaltungen und bildet ihre Kennungen.
  *
  * <p>Nicht zuständig für den Aufbau des Katalogs ({@link UnlockCatalog}) und den Besitz ({@link
  * Profile}).
+ *
+ * <p>Muster: Information Expert (Katalog und Kennungsschema der Freischaltungen), Mitspieler {@link
+ * UnlockCatalog} (Creator).
  *
  * @param id stabile Kennung im Profil
  * @param category Kategorie für die Anzeige
