@@ -86,12 +86,6 @@ public final class GameRun {
     /** Faktor auf den Takt der Animationsuhr, solange die Figur steht (1 = unverändert). */
     private static final double IDLE_ANIMATION_FACTOR = .6;
 
-    /** Dauer des Brands in Sekunden, den ein Treffer einer Feuergefahr auslöst. */
-    private static final int FIRE_BURN_SECONDS = 2;
-
-    /** Schaden je Sekunde des Brands, den ein Treffer einer Feuergefahr auslöst. */
-    private static final int FIRE_BURN_DAMAGE_PER_SECOND = 3;
-
     /**
      * Leben, das die Figur beim Sichern eines Raums je Stufe von {@link Item#REGEN} erhält.
      * Dieselbe Zahl steht im Text des Upgrades («+8 Leben nach jedem Raum»).
@@ -513,7 +507,7 @@ public final class GameRun {
         roomEffects.update(seconds);
         if (phase == Phase.RUNNING) {
             beams.clear();
-            updateHazards(seconds);
+            HazardUpkeep.update(this, seconds);
             lanceLauncher.update(seconds);
             threats.update(seconds);
             upkeep.update(seconds);
@@ -566,28 +560,6 @@ public final class GameRun {
                         * (Math.abs(player.vx) > MOVING_SPEED_THRESHOLD
                                 ? 1
                                 : IDLE_ANIMATION_FACTOR);
-    }
-
-    /**
-     * Lässt die Gefahren des Raums ablaufen und verletzt die Figur, die in einer aktiven Gefahr
-     * steht; ein Treffer einer Feuergefahr setzt sie zusätzlich in Brand. Abgelaufene Gefahren
-     * verschwinden.
-     *
-     * <p>Bitgenau (V24): Keine Stelle erzeugt heute eine Feuergefahr; der Zweig bleibt trotzdem.
-     *
-     * @param seconds Schrittweite in Sekunden
-     */
-    private void updateHazards(double seconds) {
-        for (var hazard : hazards) {
-            hazard.update(seconds);
-            if (hazard.active() && hazard.bounds().intersects(player.bounds())) {
-                if (combat.hurtPlayer(
-                                hazard.damage() * scaling.enemyDamage(), hazard.x(), null, false)
-                        && hazard.kind() == Hazard.Kind.FIRE)
-                    player.statuses.ignite(FIRE_BURN_SECONDS, FIRE_BURN_DAMAGE_PER_SECOND);
-            }
-        }
-        hazards.removeIf(Hazard::expired);
     }
 
     /**
