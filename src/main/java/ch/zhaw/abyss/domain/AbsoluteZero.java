@@ -3,8 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Dauerwerkzeug Nullpunkt: löst im Takt eine einfrierende Explosion um die Figur aus.
  *
- * <p>Der Takt ist ein Feld von {@link Player}.
- *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
  */
 final class AbsoluteZero {
@@ -18,6 +16,9 @@ final class AbsoluteZero {
     private static final int FROST_DAMAGE = 40;
 
     private final GameRun run;
+
+    /** Sekunden bis zur nächsten Frostexplosion; beginnt bei 0, die erste fällt also sofort. */
+    private double frostTime;
 
     /**
      * Merkt sich den Tauchgang; die Figur wird bei jedem Schritt neu gelesen.
@@ -36,9 +37,9 @@ final class AbsoluteZero {
     void update(double dt) {
         var p = run.player;
         if (p.stacks(Item.ABSOLUTE_ZERO) > 0) {
-            p.frostTime -= dt;
-            if (p.frostTime <= 0) {
-                p.frostTime = INTERVAL_SECONDS;
+            frostTime -= dt;
+            if (frostTime <= 0) {
+                frostTime = INTERVAL_SECONDS;
                 double radius = FROST_RADIUS * p.stats.area();
                 run.combat.explode(
                         p.x,
