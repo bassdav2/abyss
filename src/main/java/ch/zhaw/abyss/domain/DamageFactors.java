@@ -6,7 +6,8 @@ import ch.zhaw.abyss.domain.Combat.Source;
  * Rechnet den Schaden eines Treffers auf einen Gegner Schritt für Schritt aus: Herkunft, Kritik,
  * Angriffsboni, Block und Panzer, Zustand des Ziels und Deckung.
  *
- * <p>Muster: Pure Fabrication (aus {@link EnemyHit} gelöst), Mitspieler {@link EnemyHit}.
+ * <p>Muster: Pure Fabrication (trennt die Schadensrechnung von der Trefferfolge), Mitspieler {@link
+ * EnemyHit}.
  */
 final class DamageFactors {
     /** Zuschlag je weiterer Überkritikstufe als Anteil des kritischen Schadens ({@value}). */

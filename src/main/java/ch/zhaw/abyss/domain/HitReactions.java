@@ -5,7 +5,8 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für den Schaden selbst ({@link EnemyHit}).
  *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link EnemyHit}.
+ * <p>Muster: Pure Fabrication (trennt die Trefferfolge von der Schadensrechnung), Mitspieler {@link
+ * EnemyHit}.
  */
 final class HitReactions {
     /** Restabstand eines gezogenen Gegners zur Figur in Welteinheiten ({@value}). */

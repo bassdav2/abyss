@@ -1,11 +1,14 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Wickelt die Folgen eines Abschusses ab: Zählung, Beute, Brut, Schmuggler, Upgrade-Wirkungen und
- * Todesexplosionen.
+ * Wickelt die Folgen eines Abschusses ab: Zählung, Beute, Folgen der Gegnerart, Upgrade-Wirkungen
+ * und Todesexplosionen.
  *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link EnemyHit}, {@link
- * KillUpgrades}, {@link Combat}.
+ * <p>Nicht zuständig für das, was nur eine Gegnerart beim Abschuss tut: Das entscheiden die Haken
+ * {@link EnemyBehavior#defeated} und {@link EnemyBehavior#detonate}.
+ *
+ * <p>Muster: Pure Fabrication (trennt die Folgen eines Abschusses von der Trefferrechnung),
+ * Mitspieler {@link EnemyHit}, {@link KillUpgrades}, {@link Combat}.
  */
 final class EnemyDefeat {
     /** Schrott eines beschworenen Gegners ({@value}). */
@@ -17,10 +20,10 @@ final class EnemyDefeat {
     /** Kerne von Elitegegnern und von Arten, die einen Kern tragen ({@value}). */
     private static final int CORE_DROP_COUNT = 1;
 
-    /** Radius der Explosion des Affixes Explosiv in Welteinheiten ({@value}). */
+    /** Radius der Explosion des Affixes «Instabil» in Welteinheiten ({@value}). */
     private static final int VOLATILE_BLAST_RADIUS = 125;
 
-    /** Grundschaden der Explosion des Affixes Explosiv vor Gegnerstärke ({@value}). */
+    /** Grundschaden der Explosion des Affixes «Instabil» vor Gegnerstärke ({@value}). */
     private static final int VOLATILE_BLAST_DAMAGE = 16;
 
     private final GameRun run;
@@ -85,8 +88,8 @@ final class EnemyDefeat {
     }
 
     /**
-     * Todesexplosionen: zuerst die der Gegnerart ({@link EnemyBehavior#detonate}), dann die der
-     * Elite-Eigenschaft «Instabil».
+     * Todesexplosionen: zuerst die der Gegnerart ({@link EnemyBehavior#detonate}), dann die des
+     * Affixes «Instabil».
      *
      * @param e besiegter Gegner
      * @param p Figur, einmal zu Beginn des Abschusses gelesen

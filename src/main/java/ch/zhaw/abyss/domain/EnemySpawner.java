@@ -9,8 +9,8 @@ package ch.zhaw.abyss.domain;
  * Zufallszügen und bleiben deshalb getrennt. Jeder Gegner verbraucht genau eine Kennung des
  * Tauchgangs.
  *
- * <p>Muster: Creator (aus {@link GameRun} gelöst), Mitspieler {@link Enemy} und {@link
- * ThreatRules}.
+ * <p>Muster: Creator (erzeugt die Gegner und reiht sie in den Raum ein), Mitspieler {@link
+ * EnemyFactory}, {@link Enemy} und {@link ThreatRules}.
  */
 final class EnemySpawner {
     /** Verzögerung bis zum ersten Angriff des ersten Gegners einer Welle, in Sekunden. */
