@@ -5,8 +5,6 @@ package ch.zhaw.abyss.infrastructure.music;
  * Antialiasing.
  *
  * <p>Nicht zuständig für den Zustand des Rauschens; den hält {@link Noise}.
- *
- * <p>Muster: Pure Fabrication.
  */
 final class Dsp {
     /** Abtastrate in Hertz; bleibt {@code int}, weil Aufrufer mit ihr in {@code float} teilen. */

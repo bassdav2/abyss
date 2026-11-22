@@ -8,8 +8,6 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Alle Rauschzüge laufen über genau eine {@link Noise}: zuerst die Startphasen beim Bau, dann je
  * Abtastwert die Unisono-Stimmen (bei Rauschwelle), der zweite Oszillator (bei Rauschwelle) und
  * zuletzt der Rauschanteil.
- *
- * <p>Muster: Pure Fabrication (aus {@link SynthVoice} gelöst), Mitspieler {@link Noise}.
  */
 final class OscillatorBank {
     /** Leistungsfaktor der Unisono-Summe: Quadratwurzel daraus durch die Wurzel der Stimmenzahl. */

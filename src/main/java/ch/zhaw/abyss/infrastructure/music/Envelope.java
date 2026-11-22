@@ -6,8 +6,6 @@ package ch.zhaw.abyss.infrastructure.music;
  *
  * <p>Die fünf Abschnitte sind {@code int}-Codes mit einem {@code switch}; ein Zustandsmuster wäre
  * für fünf Zweige je Abtastwert zu schwer.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link SynthVoice}.
  */
 final class Envelope {
     /**

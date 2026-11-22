@@ -3,9 +3,6 @@ package ch.zhaw.abyss.infrastructure.music;
 /**
  * Liefert das deterministische Rauschen einer Stimme: hält den Zustand des Xorshift-Generators aus
  * {@link Dsp} und liefert je Aufruf den nächsten Rauschwert.
- *
- * <p>Muster: Pure Fabrication (ersetzt das wiederholte Paar {@link Dsp#next(long)} und {@link
- * Dsp#noise(long)} in den Stimmen), Mitspieler {@link Dsp}.
  */
 final class Noise {
     /** Zustand des Generators, nie 0. */

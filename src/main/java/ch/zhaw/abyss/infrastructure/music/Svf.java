@@ -8,8 +8,7 @@ package ch.zhaw.abyss.infrastructure.music;
  * <p>Die kurzen Namen {@code ic1}, {@code ic2}, {@code a1} bis {@code a3}, {@code k} und {@code v0}
  * bis {@code v3} folgen der Herleitung von Andrew Simper (Cytomic, «SvfLinearTrapOptimised2»).
  *
- * <p>Muster: Pure Fabrication (Baustein für {@link VoiceFilter}, die Schlagzeugrezepte und {@link
- * MasterBus}).
+ * <p>Benutzt von {@link VoiceFilter}, den Schlagzeugrezepten und {@link MasterBus}.
  */
 final class Svf {
     /** Dämpfung vor dem ersten Einstellen (ungefähr 1 / 0,707, neutrale Güte). */

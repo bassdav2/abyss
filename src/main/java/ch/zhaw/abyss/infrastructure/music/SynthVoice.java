@@ -5,11 +5,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Oszillatoren, zweiter Oszillator, Suboszillator, Rauschen, Filter mit Hüllkurve und LFO,
  * Formantfilter für Chorklänge, Glide und Vibrato. Arbeitet ohne Speicherzuteilung.
  *
- * <p>Die Stimme hält Notenlebenslauf, Hüllkurven, Modulation und Verzerrung; die Klangquellen
- * liegen in {@link OscillatorBank}, das Filter in {@link VoiceFilter}.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link OscillatorBank}, {@link VoiceFilter}, {@link
- * Envelope}.
+ * <p>Die Stimme hält Notenlebenslauf, Hüllkurven ({@link Envelope}), Modulation und Verzerrung; die
+ * Klangquellen liegen in {@link OscillatorBank}, das Filter in {@link VoiceFilter}.
  */
 final class SynthVoice {
     /** Höchste Verstärkung vor der Verzerrung über 1 hinaus bei {@code drive = 1}. */

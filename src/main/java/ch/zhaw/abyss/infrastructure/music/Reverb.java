@@ -7,8 +7,6 @@ package ch.zhaw.abyss.infrastructure.music;
  *
  * <p>Die Leitungsnummern 0 bis 7 in {@link #process} sind die Indizes des Hadamard-Schmetterlings
  * (drei Stufen aus Summe und Differenz) und bleiben deshalb als Zahlen stehen.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link SongPlayer}.
  */
 final class Reverb {
     /** Länge je Verzögerungsleitung in Abtastwerten bei Raumgrösse 1 (44,1 kHz). */

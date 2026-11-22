@@ -3,8 +3,6 @@ package ch.zhaw.abyss.infrastructure.music;
 /**
  * Legt ein tempo-synchrones Stereo-Echo über die Musik, das zwischen links und rechts springt;
  * Filter in der Rückkopplung.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link SongPlayer}.
  */
 final class PingPong {
     /** Kürzeste Verzögerung in Abtastwerten. */
