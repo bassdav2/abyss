@@ -28,6 +28,9 @@ final class OceanCreatures {
     /** Auf- und Abbewegung des Leviathans in Pixeln. */
     private static final int LEVIATHAN_BOB_PX = 8;
 
+    /** Tempo der Auf- und Abbewegung des Leviathans in Bogenmass je Sekunde. */
+    private static final double LEVIATHAN_BOB_RADIANS_PER_SECOND = .5;
+
     /** Schwarz zum Abdunkeln des Leviathans. */
     private static final int BLACK = 0xFF000000;
 
@@ -158,7 +161,8 @@ final class OceanCreatures {
             int ly =
                     (int)
                             (height * LEVIATHAN_DEPTH_SHARE
-                                    + Math.sin(cycle * .5) * LEVIATHAN_BOB_PX);
+                                    + Math.sin(cycle * LEVIATHAN_BOB_RADIANS_PER_SECOND)
+                                            * LEVIATHAN_BOB_PX);
             int dark = Pal.mix(far, BLACK, LEVIATHAN_DARKEN_SHARE);
             for (int i = 0; i < LEVIATHAN_LENGTH_PX; i++) {
                 double r =

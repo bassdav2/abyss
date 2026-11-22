@@ -20,6 +20,11 @@ final class EnemyPainter {
     /** Geringste Deckkraft eines Gegners im Auftritt. */
     private static final double SPAWN_MIN_ALPHA = .15;
 
+    /**
+     * Grösste Deckkraft der Silhouette im Auftritt; sie schwindet, während der Gegner erscheint.
+     */
+    private static final double SPAWN_SILHOUETTE_MAX_ALPHA = .5;
+
     /** Auftrittsdauer in Sekunden; Grundwert aus Enemy, gilt hier für alle Gegner. */
     private static final double SPAWN_SECONDS = .55;
 
@@ -55,6 +60,9 @@ final class EnemyPainter {
 
     /** Mitte des auf 0 bis 1 abgebildeten Sinuspulses. */
     private static final double PULSE_CENTER = .5;
+
+    /** Ausschlag des Sinuspulses um {@link #PULSE_CENTER}, so dass er von 0 bis 1 reicht. */
+    private static final double PULSE_AMPLITUDE = .5;
 
     /** Pulsfrequenz des Boss-Kerns in Bogenmass je Sekunde. */
     private static final int BOSS_CORE_PULSE_RADIANS_PER_SECOND = 10;
@@ -175,7 +183,12 @@ final class EnemyPainter {
             double t = Math.max(0, e.stateTime());
             alpha = e.kind().boss() ? 1 : Math.max(SPAWN_MIN_ALPHA, 1 - t / SPAWN_SECONDS);
             if (!e.kind().boss())
-                frame.silhouette(sprite, x, y, flip, Argb.alpha(Pal.TEAL_5, .5 * (1 - alpha)));
+                frame.silhouette(
+                        sprite,
+                        x,
+                        y,
+                        flip,
+                        Argb.alpha(Pal.TEAL_5, SPAWN_SILHOUETTE_MAX_ALPHA * (1 - alpha)));
         }
         return alpha;
     }
@@ -229,7 +242,9 @@ final class EnemyPainter {
      */
     private void drawBossCore(Enemy e, int x, int y, double time) {
         if (e.kind().boss() && !e.armored() && e.state() != Enemy.State.SPAWNING) {
-            double pulse = PULSE_CENTER + .5 * Math.sin(time * BOSS_CORE_PULSE_RADIANS_PER_SECOND);
+            double pulse =
+                    PULSE_CENTER
+                            + PULSE_AMPLITUDE * Math.sin(time * BOSS_CORE_PULSE_RADIANS_PER_SECOND);
             emissive.glow(
                     x,
                     y - toPixels(e.height()) / 2,

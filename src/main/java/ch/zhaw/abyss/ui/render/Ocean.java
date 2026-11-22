@@ -72,6 +72,9 @@ public final class Ocean {
     /** Waagrechte Drift des Meeresschnees in Pixeln je Sekunde und Tempofaktor. */
     private static final int SNOW_DRIFT_PX_PER_SECOND = 14;
 
+    /** Anteil der Kamerabewegung, um den der Meeresschnee je Tempofaktor mitwandert. */
+    private static final double SNOW_PARALLAX_FACTOR = .5;
+
     /** Sinken des Meeresschnees in Pixeln je Sekunde und Tempofaktor. */
     private static final int SNOW_SINK_PX_PER_SECOND = 3;
 
@@ -216,7 +219,7 @@ public final class Ocean {
             double x =
                     ((snowX[i]
                                                     - t * SNOW_DRIFT_PX_PER_SECOND * snowSpeed[i]
-                                                    - camX * .5 * snowSpeed[i])
+                                                    - camX * SNOW_PARALLAX_FACTOR * snowSpeed[i])
                                             % width
                                     + width)
                             % width;

@@ -89,6 +89,9 @@ final class ExplosionEffect extends TimedEffect {
     /** Abstand zur Mitte als Anteil des Radius, ab dem Rauch erscheint. */
     private static final double SMOKE_RING_SHARE = .6;
 
+    /** Grösste Deckkraft der Rauchpixel; sie nimmt mit dem Fortschritt linear ab. */
+    private static final double SMOKE_MAX_ALPHA = .5;
+
     /** Farbe des Rauchs am kalten Rand. */
     private static final int SMOKE_COLOR = 0xFF2A2424;
 
@@ -247,7 +250,8 @@ final class ExplosionEffect extends TimedEffect {
                                 + (((x + y) & 1) == 0 ? DITHER_HEAT : -DITHER_HEAT);
                 if (heat <= 0) {
                     if (t > SMOKE_FROM_SHARE && d > SMOKE_RING_SHARE && ((x ^ y) & 1) == 0)
-                        frame.pixel(cx + x, cy + y, Argb.alpha(SMOKE_COLOR, .5 * (1 - t)));
+                        frame.pixel(
+                                cx + x, cy + y, Argb.alpha(SMOKE_COLOR, SMOKE_MAX_ALPHA * (1 - t)));
                     continue;
                 }
                 int c =

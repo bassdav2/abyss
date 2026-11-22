@@ -32,8 +32,14 @@ final class OceanGlowCreatures {
     /** Auf- und Abbewegung der Leuchtwesen in Pixeln. */
     private static final int GLOW_BOB_PX = 6;
 
+    /** Tempo der Auf- und Abbewegung der Leuchtwesen in Bogenmass je Sekunde. */
+    private static final double GLOW_BOB_RADIANS_PER_SECOND = .5;
+
     /** Mitte des auf 0 bis 1 abgebildeten Sinuspulses. */
     private static final double PULSE_CENTER = .5;
+
+    /** Ausschlag des Sinuspulses um {@link #PULSE_CENTER}, so dass er von 0 bis 1 reicht. */
+    private static final double PULSE_AMPLITUDE = .5;
 
     /** Pulstempo der Leuchtwesen in Bogenmass je Sekunde. */
     private static final double GLOW_PULSE_RADIANS_PER_SECOND = 1.5;
@@ -85,8 +91,10 @@ final class OceanGlowCreatures {
             double y =
                     GLOW_TOP_PX
                             + (k * GLOW_ROW_STEP_PX) % GLOW_ROW_RANGE_PX
-                            + Math.sin(t * .5 + k * 2) * GLOW_BOB_PX;
-            double pulse = PULSE_CENTER + .5 * Math.sin(t * GLOW_PULSE_RADIANS_PER_SECOND + k);
+                            + Math.sin(t * GLOW_BOB_RADIANS_PER_SECOND + k * 2) * GLOW_BOB_PX;
+            double pulse =
+                    PULSE_CENTER
+                            + PULSE_AMPLITUDE * Math.sin(t * GLOW_PULSE_RADIANS_PER_SECOND + k);
             int color = k % GLOW_VIOLET_EVERY == 0 ? Pal.VIOLET_4 : Pal.TEAL_5;
             emissive.add((int) x, (int) y, color, GLOW_INTENSITY * pulse);
             frame.pixel((int) x, (int) y, Pal.mix(far, color, GLOW_COLOR_SHARE));

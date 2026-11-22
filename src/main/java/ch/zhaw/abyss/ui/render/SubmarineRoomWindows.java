@@ -70,6 +70,9 @@ final class SubmarineRoomWindows {
     /** Mitte des auf 0 bis 1 abgebildeten Sinuspulses. */
     private static final double PULSE_CENTER = .5;
 
+    /** Ausschlag des Sinuspulses um {@link #PULSE_CENTER}, so dass er von 0 bis 1 reicht. */
+    private static final double PULSE_AMPLITUDE = .5;
+
     /** Pulsfrequenz der Positionsmarke in Bogenmass je Sekunde. */
     private static final int MARKER_PULSE_RADIANS_PER_SECOND = 6;
 
@@ -193,7 +196,8 @@ final class SubmarineRoomWindows {
      * @param time Zeit in Sekunden
      */
     private void drawPositionMarker(int rx, int ry, int roomW, double time) {
-        double pulse = PULSE_CENTER + .5 * Math.sin(time * MARKER_PULSE_RADIANS_PER_SECOND);
+        double pulse =
+                PULSE_CENTER + PULSE_AMPLITUDE * Math.sin(time * MARKER_PULSE_RADIANS_PER_SECOND);
         frame.rect(rx, ry - 1, roomW, 20, Pal.WHITE);
         emissive.glow(rx + roomW / 2, ry + 9, MARKER_GLOW_RADIUS_PX, Pal.WHITE, .5 * pulse);
         frame.fill(rx + roomW / 2 - 1, ry + 12, 3, 5, Pal.RUST_6);

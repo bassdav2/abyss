@@ -16,6 +16,9 @@ final class Ring extends TimedEffect {
     /** Fortschritt (0 bis 1), bis zu dem innen ein zweiter, schwächerer Kreis mitläuft. */
     private static final double INNER_RING_UNTIL_SHARE = .6;
 
+    /** Deckkraft des inneren Kreises zu Beginn; sie nimmt mit dem Fortschritt linear ab. */
+    private static final double INNER_RING_START_ALPHA = .5;
+
     /** Mindestzahl der Leuchtpunkte auf dem Saum. */
     private static final int MIN_GLOW_POINT_COUNT = 12;
 
@@ -74,7 +77,8 @@ final class Ring extends TimedEffect {
         int color = this.color;
         frame.circle(cx, cy, (int) radius, Argb.alpha(color, 1 - t));
         if (t < INNER_RING_UNTIL_SHARE)
-            frame.circle(cx, cy, (int) radius - 1, Argb.alpha(color, .5 * (1 - t)));
+            frame.circle(
+                    cx, cy, (int) radius - 1, Argb.alpha(color, INNER_RING_START_ALPHA * (1 - t)));
         ringGlow(emissive, cx, cy, (int) radius, 1 - t);
     }
 

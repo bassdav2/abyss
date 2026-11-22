@@ -69,6 +69,9 @@ final class SubmarineEndingBackdrop {
     /** Schwankweite der Lichtstrahlen in Pixeln. */
     private static final int SHAFT_SWAY_PX = 5;
 
+    /** Schwanktempo der Lichtstrahlen in Bogenmass je Sekunde. */
+    private static final double SHAFT_SWAY_RADIANS_PER_SECOND = .5;
+
     /** Lage des ersten Lichtstrahls in Pixeln. */
     private static final int SHAFT_LEFT_PX = 20;
 
@@ -200,7 +203,8 @@ final class SubmarineEndingBackdrop {
      */
     void drawRisingShafts(double t, boolean calm, int surface, double ease) {
         for (int k = 0; k < SHAFT_COUNT; k++) {
-            double sway = calm ? 0 : Math.sin(t * .5 + k) * SHAFT_SWAY_PX;
+            double sway =
+                    calm ? 0 : Math.sin(t * SHAFT_SWAY_RADIANS_PER_SECOND + k) * SHAFT_SWAY_PX;
             int sx = SHAFT_LEFT_PX + k * SHAFT_SPACING_PX + (int) sway;
             for (int y = Math.max(0, surface); y < frame.height(); y++)
                 frame.addRect(

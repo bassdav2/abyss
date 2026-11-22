@@ -24,6 +24,9 @@ final class VentPainter implements FixturePainter {
     /** Mitte des auf 0 bis 1 abgebildeten Sinuspulses. */
     private static final double PULSE_CENTER = .5;
 
+    /** Ausschlag des Sinuspulses um {@link #PULSE_CENTER}, so dass er von 0 bis 1 reicht. */
+    private static final double PULSE_AMPLITUDE = .5;
+
     /** Pulsfrequenz der Düsenschlitze in Bogenmass je Sekunde. */
     private static final int PULSE_RADIANS_PER_SECOND = 6;
 
@@ -93,7 +96,7 @@ final class VentPainter implements FixturePainter {
         frame.fill(left - 1, floor - 3, width + 2, 1, Pal.STEEL_6);
         boolean ready = m.active();
         if (ready) emissive.glow(x, floor - 3, half + 3, Pal.TEAL_4, READY_GLOW_INTENSITY);
-        double pulse = PULSE_CENTER + .5 * Math.sin(time * PULSE_RADIANS_PER_SECOND);
+        double pulse = PULSE_CENTER + PULSE_AMPLITUDE * Math.sin(time * PULSE_RADIANS_PER_SECOND);
         for (int k = left + SLOT_INSET_PX; k < left + width - SLOT_INSET_PX; k += SLOT_SPACING_PX) {
             frame.fill(k, floor - 2, 1, 2, ready ? Pal.TEAL_4 : SLOT_DARK);
             if (ready)
