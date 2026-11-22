@@ -22,13 +22,16 @@ import java.util.List;
  *
  * <p>Nicht zuständig für das Lesen und Erzeugen selbst: Das tun {@link PitchNames}, {@link
  * ChordSymbols}, {@link Harmony}, {@link StepPattern}, {@link VoiceLeading}, {@link Accompaniment}
- * mit den Begleitfiguren {@link BassFigure} und {@link Arpeggio} sowie {@link NoteLists}.
+ * mit den Begleitfiguren {@link BassFigure}, {@link Arpeggio} und {@link ChordStabs} sowie {@link
+ * NoteLists}.
  *
  * <p>Muster: Fassade (Fassade), Mitspieler {@link StepPattern}, {@link Accompaniment}, {@link
  * Harmony}.
  *
- * <p>Übergang: Die statischen Methoden sind einzeilige Weiterleitungen. Sie bleiben, solange {@link
- * Song}, {@link Part} und die Leseklassen des Netzes sie rufen.
+ * <p>Übergang: Die statischen Methoden sind einzeilige Weiterleitungen. {@link Song} und {@link
+ * Part} rufen die Fachklassen direkt; die Weiterleitungen bleiben, solange die Leseklassen und
+ * Tests des Netzes ({@code MusicNotationLines}, {@code MusicEngineTest}) sie rufen. Die Typen
+ * {@link Chord} und {@link Span} bleiben hier, weil das Netz sie unter diesem Namen nennt.
  */
 final class Notation {
     /**
@@ -160,7 +163,7 @@ final class Notation {
      * Übersetzt einen klingenden Schritt einer Begleitfigur in Töne zum aktuellen Akkord.
      *
      * <p>Schnittstelle der Begleitstrategien: {@link Accompaniment#follow} ist der Kontext, {@link
-     * BassFigure} und {@link Arpeggio} sind konkrete Strategien.
+     * BassFigure}, {@link Arpeggio} und {@link ChordStabs} sind konkrete Strategien.
      */
     @FunctionalInterface
     interface StepMapper {

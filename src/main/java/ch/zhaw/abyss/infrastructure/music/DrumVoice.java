@@ -1,14 +1,17 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Synthetisches Schlagzeug ohne Samples: Bassdrum, 808-Bass, Snare, Clap, metallische Hi-Hats nach
- * Art der TR-808, Becken, Toms, Rimshot, Shaker, Industrie-Schlag, Rauschanstieg und Einschlag.
+ * Führt die Arten ({@link Kind}) des synthetischen Schlagzeugs ohne Samples: Bassdrum, 808-Bass,
+ * Snare, Clap, metallische Hi-Hats nach Art der TR-808, Becken, Toms, Rimshot, Shaker,
+ * Industrie-Schlag, Rauschanstieg und Einschlag.
  *
- * <p>Die Stimme hält die Art fest und leitet an das Klangrezept weiter, das {@link
- * DrumSound#create} baut. Sie bleibt als eigene Klasse, weil die Spurstimmen und das Netz sie mit
- * {@code new DrumVoice(kind, tune, seed)} bauen.
+ * <p>Ein Exemplar hält die Art fest und leitet an das Klangrezept weiter, das {@link
+ * DrumSound#create} baut. Die Spurstimmen ({@link DrumTrackVoices}) bauen die Rezepte direkt.
  *
  * <p>Muster: Indirection (vor der Schablone), Mitspieler {@link DrumSound}.
+ *
+ * <p>Übergang: Konstruktor und die vier Weiterleitungen bleiben, solange die Leseklasse des Netzes
+ * ({@code MusicVoiceLines}) die Stimme mit {@code new DrumVoice(kind, tune, seed)} baut.
  */
 final class DrumVoice {
     /** Schlagzeugart; Reihenfolge nie ändern. */

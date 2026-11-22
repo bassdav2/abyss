@@ -4,8 +4,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Hält die Kennungen der elf Stücke, unter denen der Katalog {@link Scores} sie führt und die
  * Musikregie sie anfordert.
  *
- * <p>Die Kennungen sind Vertrag: {@link MusicDirector} nennt dieselben Namen, Tests und Werkzeuge
- * fordern Stücke wörtlich an. Werte nie ändern.
+ * <p>Die Kennungen sind Vertrag: {@link MusicDirector} fordert die Stücke über diese Konstanten an,
+ * Tests und Werkzeuge fordern sie wörtlich an. Werte nie ändern.
  */
 final class SongIds {
     /** Titelbildschirm: {@value}. */

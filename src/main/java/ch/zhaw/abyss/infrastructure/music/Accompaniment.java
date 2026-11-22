@@ -11,7 +11,7 @@ import java.util.List;
  * Akkordflächen und Grundtöne.
  *
  * <p>Muster: Strategie (Kontext), Mitspieler {@link StepMapper}, {@link BassFigure}, {@link
- * Arpeggio}.
+ * Arpeggio}, {@link ChordStabs}.
  *
  * <p>Zustandslos.
  */
