@@ -228,105 +228,6 @@ public final class Player extends Actor {
     }
 
     /**
-     * Liefert den Zähler des Blutrauschs.
-     *
-     * @return Abschüsse in Folge, ab 0
-     */
-    public int frenzy() {
-        return abilities.frenzy;
-    }
-
-    /**
-     * Liefert den laufenden Schlag.
-     *
-     * @return laufender Schlag oder {@code null}
-     */
-    public Swing swing() {
-        return melee.swing;
-    }
-
-    /**
-     * Liefert die verstrichene Zeit im laufenden Schlag.
-     *
-     * @return Zeit in Sekunden
-     */
-    public double swingTime() {
-        return melee.swingTime;
-    }
-
-    /**
-     * Liefert den Index des nächsten Kombinationsschlags.
-     *
-     * @return Index ab 0
-     */
-    public int comboStep() {
-        return melee.comboStep;
-    }
-
-    /**
-     * Liefert die Restdauer des Ausweichens.
-     *
-     * @return Restdauer in Sekunden
-     */
-    public double dashTime() {
-        return moves.dashTime;
-    }
-
-    /**
-     * Liefert die Abklingzeit des Ausweichens.
-     *
-     * @return Abklingzeit in Sekunden
-     */
-    public double dashCooldown() {
-        return moves.dashCooldown;
-    }
-
-    /**
-     * Liefert die restliche Abklingzeit der Fähigkeit.
-     *
-     * @return Abklingzeit in Sekunden
-     */
-    public double abilityCooldown() {
-        return abilities.abilityCooldown;
-    }
-
-    /**
-     * Liefert die Restdauer des Druckschilds.
-     *
-     * @return Restdauer in Sekunden
-     */
-    public double shieldTime() {
-        return abilities.shieldTime;
-    }
-
-    /**
-     * Liefert die Restdauer der Überlastung.
-     *
-     * @return Restdauer in Sekunden
-     */
-    public double overdriveTime() {
-        return abilities.overdriveTime;
-    }
-
-    /**
-     * Liefert die restliche Einsatzzeit der Begleitdrohne.
-     *
-     * @return Restdauer in Sekunden
-     */
-    public double droneTime() {
-        return abilities.droneTime;
-    }
-
-    /**
-     * Sagt, ob gerade ein Stampfer fällt.
-     *
-     * @return {@code true} während des Stampfers
-     */
-    public boolean slamming() {
-        return moves.slamming;
-    }
-
-    /**
      * Liefert den Schaden des nächsten Kombinationsschlags ohne Kritik, mit Schadenswert und
      * Entdeckerfaktor.
      *
@@ -334,14 +235,5 @@ public final class Player extends Actor {
      */
     public double attackDamage() {
         return build.attackDamage(melee.comboStep);
-    }
-
-    /**
-     * Sagt, ob ein Schlag läuft.
-     *
-     * @return {@code true}, solange ein Schlag läuft
-     */
-    public boolean attacking() {
-        return melee.swing != null;
     }
 }
