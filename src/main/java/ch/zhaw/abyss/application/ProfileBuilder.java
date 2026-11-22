@@ -66,25 +66,25 @@ final class ProfileBuilder {
     /**
      * Übernimmt jeden Wert des Profils; die Mengen werden veränderlich kopiert.
      *
-     * @param p Ausgangsprofil
+     * @param source Ausgangsprofil
      */
-    ProfileBuilder(Profile p) {
-        career = p.career();
-        runs = p.runs();
-        wins = p.wins();
-        bestRoom = p.bestRoom();
-        bestCycle = p.bestCycle();
-        totalKills = p.totalKills();
-        cores = p.cores();
-        maxPressure = p.maxPressure();
-        unlocks = new HashSet<>(p.unlocks());
+    ProfileBuilder(Profile source) {
+        career = source.career();
+        runs = source.runs();
+        wins = source.wins();
+        bestRoom = source.bestRoom();
+        bestCycle = source.bestCycle();
+        totalKills = source.totalKills();
+        cores = source.cores();
+        maxPressure = source.maxPressure();
+        unlocks = new HashSet<>(source.unlocks());
         discovered = EnumSet.noneOf(Item.class);
-        discovered.addAll(p.discovered());
+        discovered.addAll(source.discovered());
         achievements = EnumSet.noneOf(Achievement.class);
-        achievements.addAll(p.achievements());
-        cosmetics = p.cosmetics();
-        loadout = p.loadout();
-        settings = p.settings();
+        achievements.addAll(source.achievements());
+        cosmetics = source.cosmetics();
+        loadout = source.loadout();
+        settings = source.settings();
     }
 
     /**
