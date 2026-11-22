@@ -89,6 +89,42 @@ final class KillFeedback {
     /** Anzeigedauer des Siegesbanners in Sekunden. */
     private static final int BOSS_DOWN_BANNER_SECONDS = 3;
 
+    /** Trümmer eines Schwarmabschusses, solange das Bild wenige Schwarmabschüsse zählt. */
+    private static final int SWARM_DENSE_DEBRIS_COUNT = 6;
+
+    /** Trümmer eines Schwarmabschusses über dem Budget für volle Trümmerstösse. */
+    private static final int SWARM_SPARSE_DEBRIS_COUNT = 3;
+
+    /** Grundtempo der Trümmer eines Schwarmabschusses in Pixeln je Sekunde. */
+    private static final int SWARM_DEBRIS_SPEED_PX_PER_SECOND = 120;
+
+    /** Streuung der Trümmer eines Schwarmabschusses in Bogenmass. */
+    private static final double SWARM_DEBRIS_SPREAD_RADIANS = 2.6;
+
+    /** Startradius der schillernden Ringe beim Sieg über die Kaiserin in Pixeln. */
+    private static final int EMPRESS_RING_START_PX = 3;
+
+    /** Endradius des ersten Rings beim Sieg über die Kaiserin in Pixeln. */
+    private static final int EMPRESS_RING_END_PX = 40;
+
+    /** Zuwachs des Endradius von Ring zu Ring beim Sieg über die Kaiserin in Pixeln. */
+    private static final int EMPRESS_RING_END_STEP_PX = 18;
+
+    /** Dauer des ersten Rings beim Sieg über die Kaiserin in Sekunden. */
+    private static final double EMPRESS_RING_SECONDS = .6;
+
+    /** Zuwachs der Dauer von Ring zu Ring beim Sieg über die Kaiserin in Sekunden. */
+    private static final double EMPRESS_RING_STEP_SECONDS = .08;
+
+    /** Trümmer beim Sieg über einen Wächter. */
+    private static final int BOSS_DEBRIS_COUNT = 40;
+
+    /** Grundtempo der Wächtertrümmer in Pixeln je Sekunde. */
+    private static final int BOSS_DEBRIS_SPEED_PX_PER_SECOND = 220;
+
+    /** Streuung der Wächtertrümmer in Bogenmass. */
+    private static final int BOSS_DEBRIS_SPREAD_RADIANS = 3;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -170,10 +206,12 @@ final class KillFeedback {
                 Effects.Kind.DEBRIS,
                 x,
                 y,
-                budget.swarmDowns() <= SWARM_DENSE_DEBRIS_LIMIT_COUNT ? 6 : 3,
-                120,
+                budget.swarmDowns() <= SWARM_DENSE_DEBRIS_LIMIT_COUNT
+                        ? SWARM_DENSE_DEBRIS_COUNT
+                        : SWARM_SPARSE_DEBRIS_COUNT,
+                SWARM_DEBRIS_SPEED_PX_PER_SECOND,
                 -Math.PI / 2,
-                2.6,
+                SWARM_DEBRIS_SPREAD_RADIANS,
                 color);
         if (budget.swarmDowns() <= SWARM_EXPLOSION_LIMIT_COUNT)
             fx.explosion(x, y, SWARM_EXPLOSION_RADIUS_PX, false);
@@ -198,8 +236,22 @@ final class KillFeedback {
                     false);
         if ((int) e.amount() == EnemyKind.EMPRESS.ordinal())
             for (int i = 0; i < EMPRESS_RING_COUNT; i++)
-                fx.ring(x, y, 3, 40 + i * 18, .6 + i * .08, Pal.prism(i / EMPRESS_RING_COUNT_D));
-        fx.burst(Effects.Kind.DEBRIS, x, y, 40, 220, -Math.PI / 2, 3, Pal.STEEL_4);
+                fx.ring(
+                        x,
+                        y,
+                        EMPRESS_RING_START_PX,
+                        EMPRESS_RING_END_PX + i * EMPRESS_RING_END_STEP_PX,
+                        EMPRESS_RING_SECONDS + i * EMPRESS_RING_STEP_SECONDS,
+                        Pal.prism(i / EMPRESS_RING_COUNT_D));
+        fx.burst(
+                Effects.Kind.DEBRIS,
+                x,
+                y,
+                BOSS_DEBRIS_COUNT,
+                BOSS_DEBRIS_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                BOSS_DEBRIS_SPREAD_RADIANS,
+                Pal.STEEL_4);
         camera.shake(BOSS_DOWN_SHAKE_TRAUMA * context.shake());
         feel.slowMotion = BOSS_DOWN_SLOW_MOTION_SECONDS;
         feel.flash = BOSS_DOWN_FLASH_SHARE;
