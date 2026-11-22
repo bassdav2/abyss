@@ -96,20 +96,6 @@ public final class GameRun {
     private static final long ROOM_RUN_CYCLE_SALT = 1_000_003L;
 
     /**
-     * Horizontale Position der Tür, an der die Ansagen eines Raums erscheinen, in Welteinheiten.
-     */
-    private static final int DOOR_X = 90;
-
-    /**
-     * Betrag des Ereignisses {@link GameEvent.Type#THREAT} beim Raumeintritt: ohne Banner. Das
-     * Banner meldet {@link ThreatRules} später mit einem eigenen Betrag.
-     */
-    private static final int THREAT_ENTRY_EVENT_AMOUNT = 0;
-
-    /** Erste Eskalationsstufe; nur sie wird beim Raumeintritt angesagt. */
-    private static final int FIRST_ESCALATION = 1;
-
-    /**
      * Tempo in Welteinheiten je Sekunde, über dem die Animationsuhr der Figur im vollen Takt läuft.
      */
     private static final int MOVING_SPEED_THRESHOLD = 1;
@@ -264,6 +250,9 @@ public final class GameRun {
 
     /** Lässt die Warnlinien der Lichtlanzen ablaufen und feuert fällige Lanzen ab. */
     private final LanceLauncher lanceLauncher = new LanceLauncher(this);
+
+    /** Meldet die Ansagen an der Tür eines betretenen Raums. */
+    private final RoomAnnouncer announcer = new RoomAnnouncer(this);
 
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
     private final GridCache gridCache = new GridCache(this);
@@ -716,7 +705,7 @@ public final class GameRun {
         furnishRoom(next);
         phase = Phase.RUNNING;
         checkpoint = snapshot();
-        announceRoom(next);
+        announcer.announce(next);
         if (next.hostile()) waves.spawnCurrentWave();
         else clearRoom();
     }
@@ -758,41 +747,6 @@ public final class GameRun {
             fixtures.add(
                     new Fixture(
                             slot.kind(), slot.x(), slot.direction(), next.sector(), slot.start()));
-    }
-
-    /**
-     * Meldet an der Tür in dieser Reihenfolge: {@code DOOR} immer, {@code CONDITION} bei einem
-     * Raumzustand, {@code THREAT} bei einer Bedrohung (noch ohne Banner), {@code ESCALATION}, wenn
-     * der Raum die erste Eskalationsstufe trägt und ein Kampfraum ist.
-     *
-     * @param next Plan des betretenen Raums
-     */
-    private void announceRoom(RoomPlan next) {
-        emit(new GameEvent(GameEvent.Type.DOOR, DOOR_X, FLOOR, next.depth(), next.title()));
-        if (next.condition() != RoomCondition.NONE)
-            emit(
-                    new GameEvent(
-                            GameEvent.Type.CONDITION,
-                            DOOR_X,
-                            FLOOR,
-                            GameEvent.NO_AMOUNT,
-                            next.condition().name()));
-        if (next.threat() != Threat.NONE)
-            emit(
-                    new GameEvent(
-                            GameEvent.Type.THREAT,
-                            DOOR_X,
-                            FLOOR,
-                            THREAT_ENTRY_EVENT_AMOUNT,
-                            next.threat().name()));
-        if (escalation() == FIRST_ESCALATION && next.hostile())
-            emit(
-                    new GameEvent(
-                            GameEvent.Type.ESCALATION,
-                            DOOR_X,
-                            FLOOR,
-                            FIRST_ESCALATION,
-                            "Der Abgrund erwacht"));
     }
 
     /**
