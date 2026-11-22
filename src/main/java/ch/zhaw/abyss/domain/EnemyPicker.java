@@ -141,7 +141,8 @@ final class EnemyPicker {
 
     /**
      * Platziert einen Gegner: ein Zug für die Lage, Flieger einen für die Höhe, Bodengegner ausser
-     * Aal bei vorhandenen Stegen einen Zug für die Stegchance und bei Erfolg einen für den Steg.
+     * lauernden Arten ({@link EnemyKind#lurking}) bei vorhandenen Stegen einen Zug für die
+     * Stegchance und bei Erfolg einen für den Steg.
      *
      * @param kind Art des Gegners
      * @param affix Elite-Eigenschaft
@@ -167,7 +168,7 @@ final class EnemyPicker {
             case JELLY -> y = GameRun.FLOOR - JELLY_HEIGHT - random.nextInt(JELLY_HEIGHT_SPREAD);
             case TURRET -> y = TURRET_Y;
             default -> {
-                if (kind != EnemyKind.EEL
+                if (!kind.lurking()
                         && !layout.platforms().isEmpty()
                         && random.nextInt(PLATFORM_SPAWN_ODDS) == 0) {
                     var platform =
