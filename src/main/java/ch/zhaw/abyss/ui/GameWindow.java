@@ -32,7 +32,9 @@ import java.util.Map;
  *
  * <p>Muster: Fassade (öffentlicher Vertrag für Startpunkt und Oberflächenprüfung), Mitspieler
  * {@link ScreenFlow}, {@link FrameLoop}, {@link RunSession}, {@link KeyRouter}, {@link
- * WindowControls}.
+ * WindowControls}. Die Mitarbeiter {@link RunSession}, {@link FrameLoop} und {@link KeyRouter}
+ * halten das Fenster und rufen Meldungen, Ton und Bildschirmwechsel über es auf; {@link ScreenFlow}
+ * und {@link WindowInput} lesen nur im Konstruktor seine Teile.
  */
 public final class GameWindow implements AutoCloseable, ScreenServices {
     /** Startbreite des Fensters in Bildschirmpixeln. */
