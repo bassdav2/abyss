@@ -8,11 +8,11 @@ import java.util.List;
  *
  * <p>Nicht zuständig für den Sektionsnamen ({@link RoomPlan#sectorName(int)}).
  *
- * <p>Muster: Datentabelle (eine Zeile je Sektion, Rückfall auf die letzte), Mitspieler {@link
- * RoomGenerator}, {@link WeightedTable}. Zustandslos.
- *
- * <p>Datentabelle: eine Zeile je Sektion als Konstante. Eine Klasse statt einer Aufzählung, weil
- * der Golden Master der Tabellen jede neue Aufzählung der Produktion als fehlende Tabelle meldet.
+ * <p>Datentabelle: eine Zeile je Sektion als Konstante, gewichtete Spalten als {@link
+ * WeightedTable}. Die Zeilen sind feste Exemplare einer Klasse statt einer Aufzählung: Eine Sektion
+ * ist im ganzen Modell ein Index, und die Zeilen werden nie aufgezählt, verglichen oder
+ * gespeichert, sondern nur über {@link #of(int)} nachgeschlagen; jeder Index ausserhalb 0 bis 2
+ * fällt dort auf die letzte Zeile. Zustandslos.
  */
 final class SectorProfile {
     // Spaltenfolge: Bossthema, Bosstext, Wächter, Wächter ab dem zweiten Durchlauf,
