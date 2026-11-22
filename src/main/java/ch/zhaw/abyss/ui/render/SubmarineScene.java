@@ -7,9 +7,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.PostProcess;
 
 /**
- * Das Boot im Längsschnitt: für den Titelbildschirm langsam durch die Tiefe gleitend, für die
- * Bootskarte mit markierter Position. Vom Heck (links) bis zur Brücke (rechts) liegen 24
- * beleuchtete Räume in vier farbig gekennzeichneten Sektionen.
+ * Zeichnet die Szenen mit dem Boot im Längsschnitt: Titelbild, Auftakt und Siegesszene über je eine
+ * Szenenklasse, die Bootskarte mit markierter Position selbst. Vom Heck (links) bis zur Brücke
+ * (rechts) liegen 24 beleuchtete Räume in vier farbig gekennzeichneten Sektionen.
  *
  * <p>Muster: Fassade (Szenen des Boots), Mitspieler {@link SubmarineTitle}, {@link SubmarineIntro},
  * {@link SubmarineEnding} und {@link SubmarineHull}.
