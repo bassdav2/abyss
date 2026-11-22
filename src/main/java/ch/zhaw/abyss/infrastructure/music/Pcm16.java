@@ -3,7 +3,7 @@ package ch.zhaw.abyss.infrastructure.music;
 /**
  * Wandelt Stereo-Abtastwerte in 16-Bit-PCM (vorzeichenbehaftet, Little Endian, verschränkt).
  *
- * <p>Muster: Pure Fabrication (aus {@link AudioOutput} gelöst). Zustandslos.
+ * <p>Zustandslos.
  */
 final class Pcm16 {
     /** Grösster Betrag eines 16-Bit-Abtastwerts; Pegel 1 wird zu {@value}. */

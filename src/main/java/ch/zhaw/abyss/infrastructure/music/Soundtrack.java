@@ -6,15 +6,13 @@ import java.util.Map;
 
 /**
  * Führt die Musikspur des Bordaudios: wechselt das Stück mit Überblendung, glättet Intensität und
- * Tempo und rendert den aktuellen und die ausklingenden Abspieler.
+ * Tempo und rendert den aktuellen und die ausklingenden Abspieler ({@link SongPlayer}).
  *
  * <p>Zwei Einstiege, weil Wechsel und Glättung auch bei stummer Musik laufen ({@link
  * #update(double)}), das Rendern aber nur bei hörbarer ({@link #render(double[], double[], int)}).
  * Die Ziele schreibt der Spiel-Thread, alles andere lebt im Audio-Thread.
  *
  * <p>Nicht zuständig für Pegel, Filter und Begrenzer der Summe ({@link MasterBus}).
- *
- * <p>Muster: Pure Fabrication (aus {@link MusicEngine} gelöst), Mitspieler {@link SongPlayer}.
  */
 final class Soundtrack {
     /** Platz der Liste ausklingender Abspieler (einer mehr als {@link #MAX_FADING_COUNT}). */

@@ -7,8 +7,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Fallunterscheidung nach Spurart im {@link SongPlayer} durch Polymorphie. Nicht zustandslos: jede
  * Umsetzung hält die Stimmen ihrer Spur, je Spur ein Exemplar.
  *
- * <p>Muster: Strategie (Strategie-Schnittstelle), Umsetzungen {@link SynthTrackVoices} und {@link
- * DrumTrackVoices}.
+ * <p>Muster: Strategie (Strategie-Schnittstelle; Kontext {@link SongPlayer}), konkrete Strategien
+ * {@link SynthTrackVoices} und {@link DrumTrackVoices}.
  */
 interface TrackVoices {
     /**

@@ -10,7 +10,7 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 /**
  * Liest eine 16-Bit-WAV-Datei aus {@code /audio} und bringt sie auf 44,1 kHz Stereo.
  *
- * <p>Muster: Pure Fabrication (aus {@link SoundBank} gelöst). Zustandslos.
+ * <p>Zustandslos.
  */
 final class WavDecoder {
     /** Einzige unterstützte Bittiefe der Klangdateien. */

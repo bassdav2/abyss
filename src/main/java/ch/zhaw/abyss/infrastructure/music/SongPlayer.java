@@ -9,7 +9,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Aufbau teilt der Abspieler keinen Speicher mehr zu. Nicht zuständig für das Anschlagen und
  * Rendern der Stimmen einer Spur ({@link TrackVoices}).
  *
- * <p>Muster: Information Expert, Mitspieler {@link Track}, {@link TrackVoices}.
+ * <p>Muster: Strategie (Kontext; ruft die Spurstimmen {@link TrackVoices} jeder Spur ohne
+ * Fallunterscheidung nach Spurart), Mitspieler {@link Track}.
  */
 final class SongPlayer {
     /** Sekunden je Minute, für Tempoangaben in Schlägen je Minute. */

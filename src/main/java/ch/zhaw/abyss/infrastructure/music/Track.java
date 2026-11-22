@@ -4,7 +4,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Führt eine Spur des Abspielers: die Noten einer Stimme der Partitur mit Zeiger, Schichtpegel,
  * Panorama und den Stimmen, die sie spielen.
  *
- * <p>Muster: Information Expert (aus {@link SongPlayer} gelöst), Mitspieler {@link SongPlayer}.
+ * <p>Muster: Creator (legt die Spurstimmen {@link TrackVoices} nach der Spurart an), Mitspieler
+ * {@link SongPlayer}.
  */
 final class Track {
     /**

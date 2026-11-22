@@ -9,8 +9,6 @@ package ch.zhaw.abyss.infrastructure.music;
  * umgangen wird.
  *
  * <p>Nicht zuständig für Stückwechsel und Schichten ({@link Soundtrack}).
- *
- * <p>Muster: Pure Fabrication (aus {@link MusicEngine} gelöst).
  */
 final class MasterBus {
     /** Grenzfrequenz des Rumpelfilters (Hochpass) in Hertz. */

@@ -9,8 +9,6 @@ import java.util.List;
  * Daten geladen sind.
  *
  * <p>Nicht zuständig für das Lesen der Dateien ({@link WavDecoder}).
- *
- * <p>Muster: Information Expert, Mitspieler {@link WavDecoder}, {@link SoundMixer}.
  */
 final class SoundBank {
     /** Bekannte Klänge in fester Reihenfolge; die Position ist die Nummer. */

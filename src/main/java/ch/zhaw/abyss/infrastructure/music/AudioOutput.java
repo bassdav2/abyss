@@ -7,7 +7,8 @@ import javax.sound.sampled.SourceDataLine;
  * Gibt das Bordaudio auf dem Ausgabegerät aus: ein eigener Thread schreibt Block für Block und
  * öffnet das Gerät nach einem Ausfall erneut.
  *
- * <p>Muster: Pure Fabrication (aus {@link MusicEngine} gelöst).
+ * <p>Muster: Pure Fabrication (trennt Ausgabegerät und Ausgabethread vom Rechnen der Musik und der
+ * Klänge in {@link MusicEngine}).
  */
 final class AudioOutput {
     /** Bit je Abtastwert und Kanal auf dem Ausgabegerät. */

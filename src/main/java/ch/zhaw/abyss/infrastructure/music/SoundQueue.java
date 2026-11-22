@@ -5,8 +5,6 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Reicht Klanganforderungen vom Spiel-Thread (schreibt) an den Audio-Thread (entnimmt) weiter, als
  * begrenzter Ringpuffer ohne Sperren.
- *
- * <p>Muster: Pure Fabrication (aus {@link SoundMixer} gelöst), Mitspieler {@link SoundMixer}.
  */
 final class SoundQueue {
     /** Plätze der Warteschlange; mehr wartende Anforderungen werden verworfen. */

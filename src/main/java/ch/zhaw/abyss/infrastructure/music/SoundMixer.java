@@ -5,11 +5,9 @@ package ch.zhaw.abyss.infrastructure.music;
  * Endlosschleife.
  *
  * <p>Höchstens {@link #PER_SOUND} gleichzeitige Kopien desselben Klangs; Anforderungen kommen über
- * eine begrenzte Warteschlange aus dem Spiel-Thread. Wer mehr anfordert, als gespielt werden kann,
- * verdrängt die ältesten Stimmen oder wird verworfen. So bleiben Kosten und Lautstärke auch bei
- * tausenden Ereignissen pro Sekunde konstant.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link SoundQueue}, {@link SoundBank}.
+ * eine begrenzte Warteschlange ({@link SoundQueue}) aus dem Spiel-Thread. Wer mehr anfordert, als
+ * gespielt werden kann, verdrängt die ältesten Stimmen oder wird verworfen. So bleiben Kosten und
+ * Lautstärke auch bei tausenden Ereignissen pro Sekunde konstant.
  */
 final class SoundMixer {
     /**

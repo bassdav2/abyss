@@ -12,7 +12,8 @@ import ch.zhaw.abyss.domain.Threat;
  * <p>Rein lesend und ohne Ton, daher ohne Ausgabegerät testbar. Die Stückkennungen kommen aus
  * {@link SongIds}, unter denen auch der Katalog {@link Scores} die Stücke führt.
  *
- * <p>Muster: Pure Fabrication, Mitspieler {@link GameRun}. Zustandslos.
+ * <p>Muster: Pure Fabrication (trennt die Wahl der Musik aus dem Spielzustand von Spiel und
+ * Klangerzeugung), Mitspieler {@link GameRun}. Zustandslos.
  */
 public final class MusicDirector {
     /**
