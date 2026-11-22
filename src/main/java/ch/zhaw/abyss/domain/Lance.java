@@ -9,8 +9,8 @@ package ch.zhaw.abyss.domain;
  * Herunterzählen und das Abfeuern als Geschoss {@code Projectile.Kind.LANCE}; beides macht heute
  * {@link GameRun} direkt auf den paketinternen Feldern.
  *
- * <p>Muster: Information Expert (Fortschritt der Vorwarnung für Darstellung und Testspieler),
- * Mitspieler {@link GameRun}.
+ * <p>Muster: Information Expert (rechnet Restzeit und Fortschritt der Vorwarnung aus den eigenen
+ * Daten), Mitspieler {@link LanceLauncher}.
  */
 public final class Lance {
     /** Kürzeste Vorwarnzeit in Sekunden, auch wenn ein Muster weniger verlangt ({@value}). */

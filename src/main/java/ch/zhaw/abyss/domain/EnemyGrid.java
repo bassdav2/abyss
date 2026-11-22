@@ -15,7 +15,8 @@ import java.util.List;
  * {@link #separate} reicht dafür nur die Zellen weiter. Wann das Raster neu aufgebaut wird,
  * entscheidet {@link GameRun}.
  *
- * <p>Muster: Pure Fabrication, Mitspieler {@link GameRun} (Besitzer), {@link SwarmSeparation}.
+ * <p>Muster: Pure Fabrication (trennt die räumliche Vorauswahl der Gegner von den Treffer- und
+ * Suchregeln der Aufrufer), Mitspieler {@link GridCache} (Besitzer), {@link SwarmSeparation}.
  */
 final class EnemyGrid {
     /** Kantenlänge einer Zelle in Welteinheiten. */

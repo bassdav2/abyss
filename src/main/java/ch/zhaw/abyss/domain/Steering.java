@@ -7,7 +7,8 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für Angriffe ({@link Strikes}). Zustandslos: nur statische Bausteine, die den
  * übergebenen Gegner verändern. Abstände und Lagen sind Welteinheiten.
  *
- * <p>Muster: Pure Fabrication (aus {@link Brain} gelöst).
+ * <p>Muster: Pure Fabrication (trennt die gemeinsamen Bewegungsbausteine von den Verhalten der
+ * einzelnen Arten), Mitspieler {@link Brain}, {@link BossAttack}.
  */
 final class Steering {
     /** Tempofaktor eines Elitegegners «Flink» ({@value}; 1 = unverändert). */

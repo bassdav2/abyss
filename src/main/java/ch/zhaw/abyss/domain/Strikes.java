@@ -7,7 +7,8 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für Bewegung ({@link Steering}). Zustandslos: nur statische Bausteine. Jeder
  * Schaden wird mit dem Schadensfaktor des Tauchgangs skaliert.
  *
- * <p>Muster: Pure Fabrication (aus {@link Brain} gelöst).
+ * <p>Muster: Pure Fabrication (trennt die gemeinsamen Angriffsbausteine von den Verhalten der
+ * einzelnen Arten), Mitspieler {@link Brain}, {@link BossAttack}.
  */
 final class Strikes {
     /** Welteinheiten, um die die Nahkampfzone hinter die Gegnermitte reicht ({@value}). */

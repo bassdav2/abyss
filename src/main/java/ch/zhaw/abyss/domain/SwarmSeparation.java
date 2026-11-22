@@ -10,7 +10,8 @@ import java.util.List;
  * schieben lässt ({@link Enemy#separable()}). Zustandslos: nur statische Bausteine, die die Lage
  * der übergebenen Gegner direkt versetzen, ohne Rücksicht auf Wände.
  *
- * <p>Muster: Pure Fabrication (aus {@link EnemyGrid} gelöst), Mitspieler {@link Enemy}.
+ * <p>Muster: Pure Fabrication (trennt das Auseinanderschieben der Schwärme von den Abfragen des
+ * Rasters), Mitspieler {@link EnemyGrid}, {@link Enemy}.
  */
 final class SwarmSeparation {
     /** Kleinste Belegung einer Zelle, bei der es ein Paar zum Trennen gibt ({@value}). */

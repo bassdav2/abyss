@@ -6,7 +6,8 @@ package ch.zhaw.abyss.domain;
  * <p>Zustandslos. Die Exemplare entstehen einmal, in der Reihenfolge der Deklaration; diese
  * Reihenfolge bleibt.
  *
- * <p>Muster: Simple Factory (Fabrik), Mitspieler {@link EnemyBehavior}, {@link EnemyKind}.
+ * <p>Muster: Simple Factory (wählt je {@link EnemyKind} die konkrete Strategie), Produkt {@link
+ * EnemyBehavior}, Kunde {@link Enemy}.
  */
 final class EnemyBehaviors {
     // --- Reguläre Gegner ---

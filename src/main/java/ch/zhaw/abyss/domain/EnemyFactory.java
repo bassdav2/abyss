@@ -7,7 +7,8 @@ package ch.zhaw.abyss.domain;
  * für Verstärkungen nach der Erzeugung ({@link GameRun}). Das Verhalten der Art holt der
  * Konstruktor von {@link Enemy} aus {@link EnemyBehaviors}.
  *
- * <p>Muster: Simple Factory (Fabrik), Mitspieler {@link Enemy} und {@link Boss} (Produkte).
+ * <p>Muster: Simple Factory (wählt zwischen den Produkten {@link Enemy} und {@link Boss}), Kunde
+ * {@link EnemySpawner}.
  */
 final class EnemyFactory {
     private EnemyFactory() {}
