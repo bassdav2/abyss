@@ -35,6 +35,12 @@ final class BomberBrain extends Brain {
     /** Schaden der Sprengung vor dem Schadensfaktor des Tauchgangs ({@value}). */
     private static final int BLAST_DAMAGE = 22;
 
+    /** Radius der Explosion einer besiegten Bombe in Welteinheiten ({@value}). */
+    private static final int DEFEATED_BLAST_RADIUS = 130;
+
+    /** Schaden der Explosion einer besiegten Bombe ({@value}). */
+    private static final int DEFEATED_BLAST_DAMAGE = 30;
+
     /** Rollt an die Figur heran und lässt die Rollanimation schneller laufen. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
@@ -82,5 +88,21 @@ final class BomberBrain extends Brain {
                 false,
                 null);
         enemy.health = 0;
+    }
+
+    /**
+     * Eine besiegte Bombe explodiert an ihrem Ort: Die Explosion trifft nur Gegner und Kisten,
+     * nicht die Figur.
+     */
+    @Override
+    public void detonate(Enemy enemy, GameRun run, Player player) {
+        run.combat.explode(
+                enemy.x,
+                enemy.centerY(),
+                DEFEATED_BLAST_RADIUS,
+                DEFEATED_BLAST_DAMAGE,
+                false,
+                true,
+                null);
     }
 }

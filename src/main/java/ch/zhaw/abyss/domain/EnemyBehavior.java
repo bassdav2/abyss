@@ -29,4 +29,15 @@ interface EnemyBehavior {
      * @param run laufender Tauchgang
      */
     default void defeated(Enemy enemy, GameRun run) {}
+
+    /**
+     * Haken: Explosion, mit der ein besiegter Gegner dieser Art vergeht. Läuft einmal je Abschuss,
+     * nach den Upgrade-Wirkungen des Abschusses und vor der Explosion der Elite-Eigenschaft
+     * «Instabil». Vorgabe: keine.
+     *
+     * @param enemy besiegter Gegner
+     * @param run laufender Tauchgang
+     * @param player Figur, einmal zu Beginn des Abschusses gelesen
+     */
+    default void detonate(Enemy enemy, GameRun run, Player player) {}
 }

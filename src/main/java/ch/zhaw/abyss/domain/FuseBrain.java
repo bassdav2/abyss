@@ -30,6 +30,15 @@ final class FuseBrain extends Brain {
     /** Schaden der Sprengung vor dem Schadensfaktor des Tauchgangs ({@value}). */
     private static final int BLAST_DAMAGE = 13;
 
+    /**
+     * Grundradius der Explosion einer besiegten Zündmilbe in Welteinheiten, vor dem Flächenfaktor
+     * der Figur ({@value}).
+     */
+    private static final int DEFEATED_BLAST_RADIUS = 80;
+
+    /** Schaden der Explosion einer besiegten Zündmilbe ({@value}). */
+    private static final int DEFEATED_BLAST_DAMAGE = 12;
+
     /** Rennt an die Figur heran. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
@@ -72,5 +81,21 @@ final class FuseBrain extends Brain {
                 null);
         // Selbstzerstörung zählt nicht als Abschuss.
         enemy.health = 0;
+    }
+
+    /**
+     * Eine besiegte Zündmilbe zündet gegen ihre Nachbarn: Die Explosion trifft nur Gegner und
+     * Kisten, nicht die Figur. Ihr Radius wächst mit dem Flächenfaktor der Figur.
+     */
+    @Override
+    public void detonate(Enemy enemy, GameRun run, Player player) {
+        run.combat.explode(
+                enemy.x,
+                enemy.centerY(),
+                DEFEATED_BLAST_RADIUS * player.build.stats.area(),
+                DEFEATED_BLAST_DAMAGE,
+                false,
+                true,
+                null);
     }
 }
