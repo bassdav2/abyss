@@ -171,8 +171,8 @@ public record Career(
     }
 
     /**
-     * Verfügbare Punkte für einen Baum: Kontobäume teilen sich den Laufbahnrang, Klassenbäume
-     * nutzen den Rang ihrer Klasse.
+     * Verfügbare Punkte für einen Baum: Kontobäume teilen sich den Kontorang, Klassenbäume nutzen
+     * den Rang ihrer Klasse.
      *
      * @param tree Baum
      * @return freie Punkte
