@@ -4,23 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Würfelt die Angebote eines Levelaufstiegs: Upgrades, dazu Grenzbrecher, Werkstattstufe und
+ * Würfelt die Angebote eines Level-Ups: Upgrades, dazu Grenzbrecher, Werkstattstufe und
  * Ersatzangebote für einen ausgereizten Build.
  *
- * <p>Nicht zuständig für das Führen und Einlösen der Angebote ({@link LevelUps}) und für die
- * Bergung eines Raums ({@link Rewards}).
+ * <p>Nicht zuständig für das Führen und Einlösen der Angebote ({@link LevelUps}) und für die Beute
+ * eines Raums ({@link Rewards}).
  *
  * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Rewards}, {@link
  * Offer}.
  */
 final class LevelOfferRoller {
-    /** Angebote je Levelaufstieg ohne Zuschläge aus Laufbahn und Upgrades. */
+    /** Angebote je Level-Up ohne Zuschläge aus Talenten und Upgrades ({@value}). */
     private static final int BASE_OFFER_COUNT = 3;
 
-    /** Abstand der Stufen, deren Angebote mindestens selten sind. */
+    /** Abstand der Level, deren Angebote mindestens selten sind ({@value}). */
     private static final int RARE_LEVEL_INTERVAL = 5;
 
-    /** Preis der Angebote eines Levelaufstiegs: keiner. */
+    /** Preis der Angebote eines Level-Ups: keiner. */
     private static final int NO_PRICE = 0;
 
     /** Angebote, die mindestens gezogen sein müssen, damit der Grenzbrecher das letzte ersetzt. */
@@ -48,12 +48,11 @@ final class LevelOfferRoller {
     }
 
     /**
-     * Würfelt die Angebote für den nächsten offenen Levelaufstieg der Figur.
+     * Würfelt die Angebote für das nächste offene Level-Up der Figur.
      *
-     * <p>Die Anzahl ist {@value #BASE_OFFER_COUNT} plus die Zuschläge aus Laufbahn und Kompass; für
-     * jede {@value #RARE_LEVEL_INTERVAL}. Stufe sind die Upgrades mindestens selten. Zieht Zufall
-     * aus dem Strom des Raums in fester Folge: Entfesselung, Upgrades, Grenzbrecher,
-     * Werkstattstufe.
+     * <p>Die Anzahl ist {@value #BASE_OFFER_COUNT} plus die Zuschläge aus Talenten und Kompass; für
+     * jedes {@value #RARE_LEVEL_INTERVAL}. Level sind die Upgrades mindestens selten. Zieht Zufall
+     * aus dem Strom des Raums in fester Folge: Evolution, Upgrades, Grenzbrecher, Werkstattstufe.
      *
      * @return unveränderliche Liste mit mindestens einem Angebot, alle ohne Preis
      */
@@ -73,15 +72,15 @@ final class LevelOfferRoller {
     }
 
     /**
-     * Legt eine mögliche Entfesselung obenauf und füllt mit gewürfelten Upgrades bis zur Anzahl
-     * auf. Zieht Zufall für die Wahl der Entfesselung und je Upgrade.
+     * Legt eine mögliche Evolution obenauf und füllt mit gewürfelten Upgrades bis zur Anzahl auf.
+     * Zieht Zufall für die Wahl der Evolution und je Upgrade.
      *
      * @param offers Angebote im Aufbau; noch leer
      * @param count gewünschte Anzahl der Angebote
      * @param minimum Mindestseltenheit der Upgrades
      */
     private void addItems(ArrayList<Offer> offers, int count, Rarity minimum) {
-        // Eine mögliche Entfesselung liegt immer obenauf.
+        // Eine mögliche Evolution liegt immer obenauf.
         var evolution = run.rewards.evolution();
         if (evolution != null) offers.add(Offer.item(evolution, NO_PRICE));
         for (var item : run.rewards.rollItems(count - offers.size(), minimum))
