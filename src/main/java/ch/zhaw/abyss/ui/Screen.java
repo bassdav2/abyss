@@ -4,6 +4,12 @@ import ch.zhaw.abyss.ui.gui.Gui;
 
 /** Ein Bildschirm des Fensters als Zustand der Navigation. */
 interface Screen {
+    /** Dämpfung der Musik unter Pause, Ausrüstung, Bootskarte und Menüs aus der Pause (0 bis 1). */
+    double PAUSE_MUSIC_DAMPING_SHARE = .72;
+
+    /** Dämpfung der Musik unter den Auswahlbildschirmen des Tauchgangs (0 bis 1). */
+    double CHOICE_MUSIC_DAMPING_SHARE = .45;
+
     /**
      * Zeichnet das Bordsystem des Bildschirms in das laufende Bild. Wechselt der Bildschirm dabei,
      * zeichnet dieser Bildschirm sein Bild trotzdem zu Ende.
@@ -13,4 +19,28 @@ interface Screen {
      *     geöffnet wurden; nur diese beiden Bildschirme lesen den Wert
      */
     void draw(Gui gui, boolean inGameModal);
+
+    /**
+     * Wie stark die Musik unter diesem Bildschirm gedämpft klingt; ohne eigene Angabe gar nicht.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return Dämpfung von 0 (keine) bis 1
+     */
+    default double musicDamping(boolean inGameModal) {
+        return 0;
+    }
+
+    /**
+     * Ob dieser Bildschirm über der angehaltenen Welt eines Tauchgangs liegt; ohne eigene Angabe
+     * nicht. Das Spiel selbst zählt nicht dazu.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return {@code true} für die Bildschirme des Tauchgangs und für Optionen oder Steuerung aus
+     *     der Pause
+     */
+    default boolean overPausedRun(boolean inGameModal) {
+        return false;
+    }
 }

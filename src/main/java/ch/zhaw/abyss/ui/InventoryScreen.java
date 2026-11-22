@@ -213,4 +213,28 @@ final class InventoryScreen implements Screen {
                     "Noch keine Synergie aktiv.",
                     Gui.DIM);
     }
+
+    /**
+     * Dämpft die Musik wie unter der Pause.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return Dämpfung von 0 (keine) bis 1
+     */
+    @Override
+    public double musicDamping(boolean inGameModal) {
+        return PAUSE_MUSIC_DAMPING_SHARE;
+    }
+
+    /**
+     * Liegt immer über der angehaltenen Welt des Tauchgangs.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return {@code true}, wenn der Bildschirm über der angehaltenen Welt liegt
+     */
+    @Override
+    public boolean overPausedRun(boolean inGameModal) {
+        return true;
+    }
 }

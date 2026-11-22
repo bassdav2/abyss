@@ -154,4 +154,28 @@ final class HelpScreen implements Screen {
                 Pal.RED_4,
                 WARNING_TEXT_SCALE);
     }
+
+    /**
+     * Dämpft die Musik wie unter der Pause, wenn aus der Pause geöffnet, sonst gar nicht.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return Dämpfung von 0 (keine) bis 1
+     */
+    @Override
+    public double musicDamping(boolean inGameModal) {
+        return inGameModal ? PAUSE_MUSIC_DAMPING_SHARE : 0;
+    }
+
+    /**
+     * Liegt über der angehaltenen Welt, wenn aus der Pause geöffnet.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return {@code true}, wenn der Bildschirm über der angehaltenen Welt liegt
+     */
+    @Override
+    public boolean overPausedRun(boolean inGameModal) {
+        return inGameModal;
+    }
 }

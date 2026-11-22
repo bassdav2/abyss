@@ -16,12 +16,6 @@ import java.util.EnumMap;
  * {@link RunScreens}, {@link RunSession}.
  */
 final class ScreenFlow {
-    /** Dämpfung der Musik unter Pause, Ausrüstung, Bootskarte und Menüs aus der Pause (0 bis 1). */
-    private static final double PAUSE_MUSIC_DAMPING_SHARE = .72;
-
-    /** Dämpfung der Musik unter den Auswahlbildschirmen des Tauchgangs (0 bis 1). */
-    private static final double CHOICE_MUSIC_DAMPING_SHARE = .45;
-
     private final WorldRenderer renderer;
     private final InputController input;
     private final Gui gui;
@@ -81,12 +75,7 @@ final class ScreenFlow {
      * @return Dämpfung von 0 (keine) bis 1
      */
     double overlay() {
-        return switch (screen) {
-            case PAUSE, INVENTORY, MAP -> PAUSE_MUSIC_DAMPING_SHARE;
-            case SETTINGS, HELP -> inGameModal ? PAUSE_MUSIC_DAMPING_SHARE : 0;
-            case LEVEL_UP, REWARD, SHRINE, ROUTE -> CHOICE_MUSIC_DAMPING_SHARE;
-            default -> 0;
-        };
+        return current().musicDamping(inGameModal);
     }
 
     /**
@@ -97,11 +86,7 @@ final class ScreenFlow {
      *     der Pause
      */
     boolean inGameScreen() {
-        return switch (screen) {
-            case PAUSE, REWARD, LEVEL_UP, SHRINE, ROUTE, INVENTORY, MAP, OUTCOME -> true;
-            case SETTINGS, HELP -> inGameModal;
-            default -> false;
-        };
+        return current().overPausedRun(inGameModal);
     }
 
     /**

@@ -216,4 +216,16 @@ final class OutcomeScreen implements Screen {
             }
         }
     }
+
+    /**
+     * Liegt immer über der angehaltenen Welt des Tauchgangs.
+     *
+     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
+     *     geöffnet wurden
+     * @return {@code true}, wenn der Bildschirm über der angehaltenen Welt liegt
+     */
+    @Override
+    public boolean overPausedRun(boolean inGameModal) {
+        return true;
+    }
 }
