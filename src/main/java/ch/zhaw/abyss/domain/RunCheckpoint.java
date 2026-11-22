@@ -7,8 +7,12 @@ import java.util.Map;
  * Spielstand eines Raumeingangs, nicht eine beliebige Kampfmomentaufnahme. Alle Werte gelten
  * unmittelbar beim Betreten des Raums, vor dessen Belohnungen.
  *
- * <p>Muster: Memento (die Anwendungsschicht verwahrt und speichert es, ohne es zu deuten), Urheber
- * {@link GameRun}.
+ * <p>Muster: Memento, Urheber {@link GameRun}, Verwahrer {@code application.SaveKeeper}.
+ *
+ * <p>Die Anwendung liest daraus nur {@link #diver()}, um Waffenauswahl und Verstärkungen des
+ * Profils zu bestimmen; alle übrigen Werte deutet allein {@link GameRun} beim Wiederherstellen.
+ * Öffentliches Record, weil {@code infrastructure.CheckpointCodec} jede Komponente auf die Datei
+ * abbildet.
  *
  * @param seed Seed der Route
  * @param cycle Durchlauf, ab 0
