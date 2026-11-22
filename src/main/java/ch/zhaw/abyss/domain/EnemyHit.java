@@ -47,7 +47,7 @@ final class EnemyHit {
      * @param target getroffener Gegner
      * @param base Grundschaden vor Faktoren
      * @param source Herkunft
-     * @param knockback Rückstoss in Einheiten pro Sekunde
+     * @param knockback Rückstoss in Welteinheiten je Sekunde
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für Richtung und Frontalblock
      * @param player Figur, einmal zu Beginn des Treffers gelesen
      * @param stats Werte der Figur, einmal zu Beginn des Treffers gelesen
@@ -93,7 +93,7 @@ final class EnemyHit {
      * @param e Ziel
      * @param base Grundschaden vor Faktoren
      * @param source Herkunft
-     * @param knockback Rückstoss in Einheiten pro Sekunde
+     * @param knockback Rückstoss in Welteinheiten je Sekunde
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für Richtung und Frontalblock
      * @return tatsächlich zugefügter Schaden
      */

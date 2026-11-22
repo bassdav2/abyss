@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  * Combat}.
  */
 final class ChainLightning {
-    /** Rückstoss eines Kettentreffers in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss eines Kettentreffers in Welteinheiten je Sekunde ({@value}). */
     private static final int CHAIN_KNOCKBACK = 60;
 
     private final GameRun run;

@@ -17,7 +17,7 @@ final class DroneCompanion {
     /** Zielreichweite um die Figurmitte in Welteinheiten ({@value}). */
     private static final int TARGET_RANGE = 720;
 
-    /** Tempo eines Drohnenschusses in Einheiten pro Sekunde ({@value}). */
+    /** Tempo eines Drohnenschusses in Welteinheiten je Sekunde ({@value}). */
     private static final int SHOT_SPEED = 900;
 
     /** Schaden eines Drohnenschusses ({@value}). */

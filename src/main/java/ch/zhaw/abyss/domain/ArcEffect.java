@@ -14,7 +14,7 @@ final class ArcEffect implements AbilityEffect {
     /** Höhe des Abschusspunkts über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int MUZZLE_HEIGHT = 55;
 
-    /** Tempo des Lichtbogens in Einheiten pro Sekunde ({@value}). */
+    /** Tempo des Lichtbogens in Welteinheiten je Sekunde ({@value}). */
     private static final int ARC_SPEED = 960;
 
     /** Schaden des Lichtbogens ({@value}). */

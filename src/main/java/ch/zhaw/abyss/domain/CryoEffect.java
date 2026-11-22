@@ -14,10 +14,10 @@ final class CryoEffect implements AbilityEffect {
     /** Höhe des Abwurfpunkts über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int MUZZLE_HEIGHT = 90;
 
-    /** Waagrechtes Wurftempo in Einheiten pro Sekunde ({@value}). */
+    /** Waagrechtes Wurftempo in Welteinheiten je Sekunde ({@value}). */
     private static final int THROW_SPEED = 620;
 
-    /** Senkrechtes Wurftempo in Einheiten pro Sekunde, negativ nach oben ({@value}). */
+    /** Senkrechtes Wurftempo in Welteinheiten je Sekunde, negativ nach oben ({@value}). */
     private static final int THROW_LIFT_SPEED = -520;
 
     /** Schaden der Granate beim Aufprall ({@value}). */

@@ -17,7 +17,7 @@ final class BladeWaves {
     /** Höhe des Abwurfpunkts über dem Fusspunkt der Figur in Welteinheiten ({@value}). */
     private static final int LAUNCH_HEIGHT = 62;
 
-    /** Tempo einer Klinge in Einheiten pro Sekunde ({@value}). */
+    /** Tempo einer Klinge in Welteinheiten je Sekunde ({@value}). */
     private static final int BLADE_SPEED = 980;
 
     /** Anteil am Schlagschaden auf der ersten Upgrade-Stufe ({@value}). */

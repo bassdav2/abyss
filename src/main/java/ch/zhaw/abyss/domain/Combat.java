@@ -115,7 +115,7 @@ final class Combat {
      * @param e Ziel
      * @param base Grundschaden vor Faktoren
      * @param source Herkunft
-     * @param knockback Rückstoss in Einheiten pro Sekunde
+     * @param knockback Rückstoss in Welteinheiten je Sekunde
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für Richtung und Frontalblock
      * @return tatsächlich zugefügter Schaden
      */
@@ -156,7 +156,7 @@ final class Combat {
      * @param y Mittelpunkt in Welteinheiten
      * @param radius Radius in Welteinheiten
      * @param damage Grundschaden
-     * @param hurtsPlayer trifft die spielende Figur
+     * @param hurtsPlayer trifft die Figur
      * @param hurtsEnemies trifft Gegner und Kisten
      * @param status optionaler Zustand für getroffene Gegner
      */
@@ -181,7 +181,7 @@ final class Combat {
      * @param radius Radius in Welteinheiten
      * @param damage Grundschaden
      * @param hurtsPlayer trifft die Figur
-     * @param hurtsEnemies trifft Gegner
+     * @param hurtsEnemies trifft Gegner und Kisten
      * @param status Zustand für getroffene Gegner oder {@code null}
      * @param source Herkunft der Treffer auf Gegner
      */

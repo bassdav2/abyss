@@ -19,7 +19,7 @@ final class ComboAttack {
     static final int THIRD_SWING_INDEX = 2;
 
     /**
-     * Faktor vom Vorstoss eines Schlags auf das Vorstosstempo der Figur in Einheiten pro Sekunde
+     * Faktor vom Vorstoss eines Schlags auf das Vorstosstempo der Figur in Welteinheiten je Sekunde
      * ({@value}).
      */
     static final int LUNGE_SPEED_FACTOR = 11;
@@ -33,7 +33,7 @@ final class ComboAttack {
      */
     private static final double COMBO_GRACE_SECONDS = .4;
 
-    /** Fallgeschwindigkeit beim Start eines Stampfers in Einheiten pro Sekunde ({@value}). */
+    /** Fallgeschwindigkeit beim Start eines Stampfers in Welteinheiten je Sekunde ({@value}). */
     private static final int SLAM_DIVE_SPEED = 1650;
 
     /** Abstand des Ereignisankers vor der Figur in Welteinheiten ({@value}). */

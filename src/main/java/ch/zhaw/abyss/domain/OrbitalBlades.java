@@ -52,7 +52,7 @@ final class OrbitalBlades {
     /** Schaden einer Klinge ({@value}). */
     private static final int BLADE_DAMAGE = 12;
 
-    /** Rückstoss einer Klinge in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss einer Klinge in Welteinheiten je Sekunde ({@value}). */
     private static final int BLADE_KNOCKBACK = 140;
 
     /** Grösse der Trefferliste, ab der sie geleert wird ({@value}). */
@@ -64,7 +64,7 @@ final class OrbitalBlades {
     /** Schrittweite im Koordinatenfeld beim Klingenwurf: jede zweite Klinge fliegt ({@value}). */
     private static final int FLING_STRIDE = 4;
 
-    /** Tempo einer geworfenen Klinge in Einheiten pro Sekunde ({@value}). */
+    /** Tempo einer geworfenen Klinge in Welteinheiten je Sekunde ({@value}). */
     private static final int FLUNG_BLADE_SPEED = 760;
 
     /** Schaden einer geworfenen Klinge ({@value}). */
@@ -79,7 +79,7 @@ final class OrbitalBlades {
     /** Gegner, die eine geworfene Klinge durchschlägt ({@value}). */
     private static final int FLUNG_BLADE_PIERCE_COUNT = 4;
 
-    /** Rückstoss einer geworfenen Klinge in Einheiten pro Sekunde ({@value}). */
+    /** Rückstoss einer geworfenen Klinge in Welteinheiten je Sekunde ({@value}). */
     private static final int FLUNG_BLADE_KNOCKBACK = 120;
 
     /** Umlaufgeschwindigkeit der Kreiselmesser in Radiant pro Sekunde ({@value}). */
