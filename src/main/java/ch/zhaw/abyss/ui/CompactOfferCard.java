@@ -86,7 +86,7 @@ final class CompactOfferCard {
     /** Vergrösserung des Preises: {@value}. */
     private static final int COMPACT_PRICE_SCALE = 2;
 
-    private final Navigator nav;
+    private final ScreenServices nav;
     private final OfferPresentation presentation;
 
     /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
@@ -95,11 +95,11 @@ final class CompactOfferCard {
     /**
      * Erzeugt eine kompakte Karte mit fester Auswahlaktion.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param nav Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param presentation Darstellung der Angebote, mit der grossen Karte geteilt
      * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
      */
-    CompactOfferCard(Navigator nav, OfferPresentation presentation, IntConsumer select) {
+    CompactOfferCard(ScreenServices nav, OfferPresentation presentation, IntConsumer select) {
         this.nav = nav;
         this.presentation = presentation;
         this.select = select;

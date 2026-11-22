@@ -13,14 +13,14 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
 final class OfferPresentation {
-    private final Navigator nav;
+    private final ScreenServices nav;
 
     /**
      * Erzeugt die Darstellungsregeln für Angebote.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param nav Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    OfferPresentation(Navigator nav) {
+    OfferPresentation(ScreenServices nav) {
         this.nav = nav;
     }
 

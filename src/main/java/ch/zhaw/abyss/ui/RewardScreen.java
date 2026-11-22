@@ -49,17 +49,16 @@ final class RewardScreen implements Screen {
     private static final int CARDS_Y_UI_PX = 76;
 
     private final ScreenNavigation navigation;
-    private final Navigator services;
+    private final ScreenServices services;
     private final OfferCards cards;
 
     /**
      * Erzeugt den Bildschirm für Beute, Schwarzmarkt und Werkstatt.
      *
      * @param navigation Wechsel zwischen den Bildschirmen
-     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
-     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    RewardScreen(ScreenNavigation navigation, Navigator services) {
+    RewardScreen(ScreenNavigation navigation, ScreenServices services) {
         this.navigation = navigation;
         this.services = services;
         this.cards = new OfferCards(services, this::choose);

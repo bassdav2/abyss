@@ -31,10 +31,9 @@ final class Screens {
      * Vorbereitung und Aussehen teilen sich den Entwurf der Vorbereitung.
      *
      * @param navigation Wechsel zwischen den Bildschirmen
-     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
-     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    Screens(ScreenNavigation navigation, Navigator services) {
+    Screens(ScreenNavigation navigation, ScreenServices services) {
         var draft = new LoadoutDraft();
         this.titleScreen = new TitleScreen(navigation, services);
         this.helpScreen = new HelpScreen(navigation);

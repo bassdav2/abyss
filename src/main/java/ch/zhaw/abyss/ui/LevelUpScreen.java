@@ -37,17 +37,16 @@ final class LevelUpScreen implements Screen {
     private static final int STATUS_TEXT_TOP_UI_PX = 20;
 
     private final ScreenNavigation navigation;
-    private final Navigator services;
+    private final ScreenServices services;
     private final OfferCards cards;
 
     /**
      * Erzeugt den Bildschirm für das Level-Up.
      *
      * @param navigation Wechsel zwischen den Bildschirmen
-     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters; als {@link
-     *     Navigator}, weil die Angebotskarten diesen Typ nehmen
+     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      */
-    LevelUpScreen(ScreenNavigation navigation, Navigator services) {
+    LevelUpScreen(ScreenNavigation navigation, ScreenServices services) {
         this.navigation = navigation;
         this.services = services;
         this.cards = new OfferCards(services, this::chooseLevel);

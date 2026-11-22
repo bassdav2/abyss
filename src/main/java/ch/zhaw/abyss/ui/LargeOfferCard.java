@@ -124,7 +124,7 @@ final class LargeOfferCard {
     /** Wanderung der Farben des Prismenrahmens in Farbumläufen pro Sekunde: {@value}. */
     private static final double PRISM_HUE_PER_SECOND = .6;
 
-    private final Navigator nav;
+    private final ScreenServices nav;
     private final OfferPresentation presentation;
 
     /** Aktion einer ausgelösten Karte; erhält den Index des Angebots. */
@@ -133,11 +133,11 @@ final class LargeOfferCard {
     /**
      * Erzeugt eine grosse Karte mit fester Auswahlaktion.
      *
-     * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
+     * @param nav Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
      * @param presentation Darstellung der Angebote, mit der kompakten Karte geteilt
      * @param select Aktion einer ausgelösten Karte, erhält den Index des Angebots
      */
-    LargeOfferCard(Navigator nav, OfferPresentation presentation, IntConsumer select) {
+    LargeOfferCard(ScreenServices nav, OfferPresentation presentation, IntConsumer select) {
         this.nav = nav;
         this.presentation = presentation;
         this.select = select;

@@ -34,7 +34,7 @@ import java.util.Map;
  * {@link ScreenFlow}, {@link FrameLoop}, {@link RunSession}, {@link KeyRouter}, {@link
  * WindowControls}.
  */
-public final class GameWindow implements AutoCloseable, Navigator {
+public final class GameWindow implements AutoCloseable, ScreenServices {
     /** Startbreite des Fensters in Bildschirmpixeln. */
     static final int START_WIDTH_SCREEN_PX = 1280;
 
