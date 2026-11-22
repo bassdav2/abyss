@@ -90,7 +90,7 @@ public final class Hazard {
      * @param start Startzeit in Sekunden; negative Werte verzögern den ersten Puls
      * @param life Lebenszeit in Sekunden, {@link Double#POSITIVE_INFINITY} für dauerhafte Gefahren
      */
-    Hazard(double x, double width, Kind kind, double start, double life) {
+    private Hazard(double x, double width, Kind kind, double start, double life) {
         this.x = x;
         this.width = width;
         this.kind = kind;
@@ -114,9 +114,6 @@ public final class Hazard {
      * Erzeugt einen Sperrfeuer-Einschlag. Verzögerung und Lebenszeit bleiben getrennt: Ist die
      * Lebenszeit kürzer als Verzögerung plus Wirkdauer, wirkt der Einschlag kürzer oder gar nicht.
      *
-     * <p>Ohne Aufrufer; Angebot an die Besitzer der äusseren Konstruktoraufrufe mit {@link
-     * Kind#BARRAGE}.
-     *
      * @param x horizontale Mitte in Welteinheiten
      * @param width Breite in Welteinheiten
      * @param delay Verzögerung bis zum Einschlag in Sekunden, grösser als 0 (die Startzeit ist ihr
@@ -130,9 +127,6 @@ public final class Hazard {
 
     /**
      * Erzeugt eine liegende Gefahr ohne Verzögerung, die wirkt, solange sie lebt.
-     *
-     * <p>Ohne Aufrufer; Angebot an die Besitzer der äusseren Konstruktoraufrufe mit {@link
-     * Kind#ACID}.
      *
      * @param x horizontale Mitte in Welteinheiten
      * @param width Breite in Welteinheiten
