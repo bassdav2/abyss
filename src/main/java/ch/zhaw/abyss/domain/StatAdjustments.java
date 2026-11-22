@@ -10,8 +10,8 @@ import java.util.List;
  * kann (Parameterobjekt, V28). Jede Synergie ändert jeden Wert höchstens einmal und wirkt hinter
  * dem Grundausdruck; die Kappungen kommen zuletzt.
  *
- * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatCalculator},
- * {@link AttackStatCalculator}.
+ * <p>Muster: Pure Fabrication (trennt Synergien und Kappungen von der Rechnung der Grundwerte),
+ * Mitspieler {@link StatCalculator}, {@link AttackStatCalculator}.
  */
 final class StatAdjustments {
     /** Faktor des Feuersturms auf den Brandschaden ({@value}). */

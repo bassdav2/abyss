@@ -6,8 +6,7 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für die Regeln der Teilschritte: Bewegung ({@link PlayerMotor}), Angriffe und
  * Begleitdrohne ({@link Arsenal}), Medkit ({@link MedkitUse}).
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link PlayerMotor}, {@link
- * Arsenal}. Zustandslos.
+ * <p>Zustandslos.
  */
 final class PlayerStep {
     /**

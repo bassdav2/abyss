@@ -8,8 +8,6 @@ package ch.zhaw.abyss.domain;
  * ihre eigenen Klassen herunter. {@link GameRun} ruft je Schritt erst {@link #tick(double)}, dann
  * {@link #move(double, InputFrame)}. Der Motor hält nur {@code run} und liest die Figur bei jedem
  * Aufruf neu.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link Player}, {@link MoveState}, {@link PlayerDash}.
  */
 final class PlayerMotor {
     /** Sprunggeschwindigkeit der spielenden Figur in Welteinheiten je Sekunde. */

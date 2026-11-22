@@ -5,9 +5,6 @@ package ch.zhaw.abyss.domain;
  * Phasenkerns und Treffer des Klingenrumpfs.
  *
  * <p>Nicht zuständig für Ausweichtempo und Ablauf der Ausweichzeit; die setzt {@link PlayerMotor}.
- *
- * <p>Muster: Pure Fabrication (aus {@link PlayerMotor} gelöst), Mitspieler {@link Player}, {@link
- * MoveState}.
  */
 final class PlayerDash {
     /** Dauer des Ausweichens in Sekunden. */

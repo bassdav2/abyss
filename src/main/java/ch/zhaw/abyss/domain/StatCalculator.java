@@ -11,7 +11,8 @@ import java.util.Map;
  * StatSheet#compute(DiverClass, Weapon, int, java.util.Map, double, MetaBonus)}; jede Methode
  * rechnet genau einen Ausdruck in fester Folge der Operanden und zieht keinen Zufall.
  *
- * <p>Muster: Pure Fabrication (aus {@link StatSheet} gelöst), Mitspieler {@link StatAdjustments}.
+ * <p>Muster: Pure Fabrication (trennt die Rechnung der Grundwerte vom Wertobjekt {@link
+ * StatSheet}), Mitspieler {@link StatAdjustments}.
  */
 final class StatCalculator {
     /** Höchstleben je Stufe der Notfallreserve ({@value}). */

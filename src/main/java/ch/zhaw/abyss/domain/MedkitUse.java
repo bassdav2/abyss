@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für den Vorrat an Medkits; den führt {@link Supplies}.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Player}. Zustandslos.
+ * <p>Zustandslos.
  */
 final class MedkitUse {
     /**

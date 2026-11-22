@@ -10,8 +10,8 @@ import java.util.Map;
  * je Berechnung; jede Methode rechnet genau einen Ausdruck in fester Folge der Faktoren und zieht
  * keinen Zufall.
  *
- * <p>Muster: Pure Fabrication (aus {@link StatCalculator} gelöst), Mitspieler {@link
- * StatAdjustments}.
+ * <p>Muster: Pure Fabrication (trennt die Rechnung der Angriffswerte vom Wertobjekt {@link
+ * StatSheet}), Mitspieler {@link StatAdjustments}.
  */
 final class AttackStatCalculator {
     /** Schadensfaktor je Stufe des Servoverstärkers ({@value}). */

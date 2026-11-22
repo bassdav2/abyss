@@ -60,7 +60,7 @@ public record InputFrame(
      * Baukasten für Eingaben: jede Methode setzt eine Taste und gibt den Baukasten zurück, {@link
      * #build()} liefert die unveränderliche Eingabe.
      *
-     * <p>Muster: Erbauer (Erbauer), Mitspieler {@link InputFrame} als Produkt.
+     * <p>Muster: Erbauer, Mitspieler {@link InputFrame} als Produkt.
      */
     public static final class Builder {
         private boolean left, right, down, jump, jumpHeld, dash, attack, ability, heal;
