@@ -8,6 +8,7 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
+import ch.zhaw.abyss.ui.pixel.Viewport;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -77,7 +78,8 @@ final class FixturePainters {
         var pass = new FixturePainter.Pass(floor, time, camY);
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX, half = toPixels(m.width() / 2);
-            if (x + half < -DRAW_MARGIN_PX || x - half > WorldRenderer.W + DRAW_MARGIN_PX) continue;
+            if (x + half < -DRAW_MARGIN_PX || x - half > Viewport.WIDTH_PX + DRAW_MARGIN_PX)
+                continue;
             painters.get(m.kind()).drawBack(m, x, half, pass);
         }
     }
@@ -96,7 +98,8 @@ final class FixturePainters {
         var pass = new FixturePainter.Pass(floor, time, camY);
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX, half = toPixels(m.width() / 2);
-            if (x + half < -DRAW_MARGIN_PX || x - half > WorldRenderer.W + DRAW_MARGIN_PX) continue;
+            if (x + half < -DRAW_MARGIN_PX || x - half > Viewport.WIDTH_PX + DRAW_MARGIN_PX)
+                continue;
             painters.get(m.kind()).drawFront(m, x, half, pass);
         }
     }
@@ -111,7 +114,7 @@ final class FixturePainters {
     void light(GameRun run, LightMap lights, int camX) {
         for (var m : run.fixtures()) {
             int x = toPixels(m.x()) - camX;
-            if (x < -LIGHT_MARGIN_PX || x > WorldRenderer.W + LIGHT_MARGIN_PX) continue;
+            if (x < -LIGHT_MARGIN_PX || x > Viewport.WIDTH_PX + LIGHT_MARGIN_PX) continue;
             painters.get(m.kind()).addLights(m, x, lights);
         }
     }

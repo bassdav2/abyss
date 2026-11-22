@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Viewport;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -203,7 +204,7 @@ final class MachineFeedback {
         for (int k = 0; k < LIST_DUST_COUNT; k++)
             fx.burst(
                     Effects.Kind.DUST,
-                    camera.left() + r.nextInt(WorldRenderer.W),
+                    camera.left() + r.nextInt(Viewport.WIDTH_PX),
                     LIST_DUST_Y_PX,
                     1,
                     40,
