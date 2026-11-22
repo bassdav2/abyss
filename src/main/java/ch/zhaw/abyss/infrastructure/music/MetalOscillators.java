@@ -15,13 +15,13 @@ final class MetalOscillators {
     private static final double DUTY_SHARE = .5;
 
     /** Grundfrequenzen der sechs Oszillatoren in Hertz vor dem Stimmfaktor. */
-    private static final double[] METAL = {205.3, 304.4, 369.6, 522.7, 540.0, 800.0};
+    private static final double[] BASE_FREQUENCIES_HZ = {205.3, 304.4, 369.6, 522.7, 540.0, 800.0};
 
     /** Stimmfaktor der Frequenzen; 1 ist die Grundstimmung. */
     private final double tune;
 
     /** Phasen der sechs Oszillatoren in Umdrehungen von 0 bis 1. */
-    private final double[] metal = new double[METAL.length];
+    private final double[] phases = new double[BASE_FREQUENCIES_HZ.length];
 
     /**
      * Baut die Oszillatoren mit Phase 0.
@@ -39,11 +39,11 @@ final class MetalOscillators {
      */
     double next() {
         double sum = 0;
-        for (int i = 0; i < METAL.length; i++) {
-            metal[i] += METAL[i] * tune * PITCH_FACTOR * Dsp.DT;
-            if (metal[i] >= 1) metal[i] -= 1;
-            sum += metal[i] < DUTY_SHARE ? 1 : -1;
+        for (int i = 0; i < BASE_FREQUENCIES_HZ.length; i++) {
+            phases[i] += BASE_FREQUENCIES_HZ[i] * tune * PITCH_FACTOR * Dsp.DT;
+            if (phases[i] >= 1) phases[i] -= 1;
+            sum += phases[i] < DUTY_SHARE ? 1 : -1;
         }
-        return sum / METAL.length;
+        return sum / BASE_FREQUENCIES_HZ.length;
     }
 }
