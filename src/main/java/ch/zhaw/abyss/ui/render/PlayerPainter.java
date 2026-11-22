@@ -196,8 +196,8 @@ final class PlayerPainter {
     private void drawShieldBubble(Player p, int x, int y, double time) {
         if (p.shieldTime() > 0
                 || p.shield() > 0
-                        && p.shield() >= p.stats().maxShield() * FULL_SHIELD_SHARE
-                        && p.stats().maxShield() > 0
+                        && p.shield() >= p.build().stats().maxShield() * FULL_SHIELD_SHARE
+                        && p.build().stats().maxShield() > 0
                         && ((int) (time * SHIELD_PULSE_STEPS_PER_SECOND))
                                         % SHIELD_PULSE_PERIOD_STEPS
                                 == 0) {

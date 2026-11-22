@@ -139,9 +139,9 @@ final class InventoryDetail {
                 DETAIL_RARITY_Y_UI_PX,
                 shown.rarity().title().toUpperCase()
                         + "  ·  STUFE "
-                        + p.stacks(shown)
+                        + p.build().stacks(shown)
                         + "/"
-                        + p.maxStacks(shown),
+                        + p.build().maxStacks(shown),
                 IconStyle.rarityColor(shown.rarity()));
         int ty = DETAIL_BODY_Y_UI_PX;
         ty +=
@@ -189,13 +189,13 @@ final class InventoryDetail {
         }
         var target = evolution != null ? evolution : fromPartner;
         if (target == null) return;
-        if (p.stacks(target) > 0) {
+        if (p.build().stacks(target) > 0) {
             g.text(x, y, "EVOLUTION: " + target.title().toUpperCase(), Pal.MYTHIC);
             return;
         }
         var base = target.base();
-        boolean full = p.stacks(base) >= base.maxStacks();
-        boolean partner = p.stacks(target.partner()) > 0;
+        boolean full = p.build().stacks(base) >= base.maxStacks();
+        boolean partner = p.build().stacks(target.partner()) > 0;
         g.text(
                 x,
                 y,
@@ -204,7 +204,7 @@ final class InventoryDetail {
                         + ":  "
                         + base.title()
                         + " "
-                        + p.stacks(base)
+                        + p.build().stacks(base)
                         + "/"
                         + base.maxStacks()
                         + (full ? " ✓" : "")

@@ -169,11 +169,11 @@ final class EnemyHit {
         if (direct) reactions.applyStatuses(e, hit.base());
         if (direct && s.lifesteal() > 0) p.heal(damage * s.lifesteal());
         if (direct && p.overdriveTime > 0) p.addEnergy(OVERDRIVE_ENERGY_PER_HIT);
-        if (crit && p.stacks(Item.LEVIATHAN_TOOTH) > 0) {
+        if (crit && p.build.stacks(Item.LEVIATHAN_TOOTH) > 0) {
             p.heal(LEVIATHAN_HEAL);
             combat.chain(e, LEVIATHAN_CHAIN_DAMAGE, LEVIATHAN_CHAIN_RANGE);
         }
-        if (crit && p.stacks(Item.DEATH_EYE) > 0 && p.deathEyeTime <= 0) {
+        if (crit && p.build.stacks(Item.DEATH_EYE) > 0 && p.deathEyeTime <= 0) {
             p.deathEyeTime = DEATH_EYE_COOLDOWN_SECONDS;
             // Ohne erneute Faktoren: der kritische Schaden ist schon eingerechnet, Panzer wirkt.
             combat.explode(

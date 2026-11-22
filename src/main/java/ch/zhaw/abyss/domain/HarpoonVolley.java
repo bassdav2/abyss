@@ -85,16 +85,18 @@ final class HarpoonVolley {
                             p.facing * Math.cos(angle) * HARPOON_SPEED,
                             Math.sin(angle) * HARPOON_SPEED,
                             swing.damage()
-                                    * (1 + HOMING_DAMAGE_PER_STACK_SHARE * p.stacks(Item.HOMING)),
+                                    * (1
+                                            + HOMING_DAMAGE_PER_STACK_SHARE
+                                                    * p.build.stacks(Item.HOMING)),
                             HARPOON_RADIUS,
                             HARPOON_LIFE_SECONDS);
             harpoon.pierce =
                     (p.swingIndex == ComboAttack.THIRD_SWING_INDEX
                                     ? HEAVY_PIERCE_COUNT
                                     : BASE_PIERCE_COUNT)
-                            + p.stacks(Item.BLADE_WAVE);
+                            + p.build.stacks(Item.BLADE_WAVE);
             harpoon.knockback = swing.knockback();
-            harpoon.homing = p.stacks(Item.HOMING) > 0;
+            harpoon.homing = p.build.stacks(Item.HOMING) > 0;
         }
         p.lungeVelocity = p.facing * swing.lunge() * ComboAttack.LUNGE_SPEED_FACTOR;
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, originX, originY));

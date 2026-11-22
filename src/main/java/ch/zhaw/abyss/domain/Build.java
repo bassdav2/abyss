@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.domain;
 
 import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Ausstattung der Figur: Klasse, Fähigkeit, Waffe, Upgrades mit Stufen, Waffenstufe, Lebensopfer
@@ -9,7 +10,7 @@ import java.util.EnumMap;
  * <p>Muster: Information Expert (Ausstattung der Figur), Mitspieler {@link Player}, {@link
  * StatSheet}.
  */
-final class Build {
+public final class Build {
     /** Zusätzliches Grundleben im Entdeckermodus. */
     private static final int EXPLORER_BONUS_HEALTH = 50;
 
@@ -121,27 +122,6 @@ final class Build {
     }
 
     /**
-     * Liefert die eingebaute Stufe eines Upgrades.
-     *
-     * @param item Upgrade
-     * @return Stufe, 0 wenn nicht eingebaut
-     */
-    int stacks(Item item) {
-        return items.getOrDefault(item, 0);
-    }
-
-    /**
-     * Liefert die Höchststufe eines Upgrades in diesem Tauchgang; Grenzbrecher heben sie für die
-     * Seltenheiten Standard und Selten.
-     *
-     * @param item Upgrade
-     * @return erlaubte Höchststufe
-     */
-    int maxStacks(Item item) {
-        return maxStacks(item, stacks(Item.LIMIT_BREAK));
-    }
-
-    /**
      * Liefert die Höchststufe eines Upgrades bei einer gegebenen Zahl Grenzbrecher; {@link GameRun}
      * prüft damit gespeicherte Stände.
      *
@@ -152,15 +132,6 @@ final class Build {
     static int maxStacks(Item item, int breaks) {
         boolean breakable = item.rarity() == Rarity.COMMON || item.rarity() == Rarity.RARE;
         return item.maxStacks() + (breakable ? STACKS_PER_LIMIT_BREAK * breaks : 0);
-    }
-
-    /**
-     * Liefert die volle Abklingzeit der Fähigkeit nach den Upgrades.
-     *
-     * @return volle Abklingzeit in Sekunden
-     */
-    double abilityCooldownTotal() {
-        return module.cooldown() * stats.cooldown() * stats.moduleCooldown();
     }
 
     /**
@@ -175,12 +146,80 @@ final class Build {
         return next.damage() * stats.damage() * (explorer ? EXPLORER_DAMAGE_FACTOR : 1);
     }
 
+    /** Liefert die Klasse der Figur; fest für den Tauchgang. */
+    public DiverClass diver() {
+        return diver;
+    }
+
+    /** Liefert die aktuelle Waffe. */
+    public Weapon weapon() {
+        return weapon;
+    }
+
+    /** Liefert die Waffenstufe aus der Werkstatt, ab 0. */
+    public int weaponLevel() {
+        return weaponLevel;
+    }
+
+    /** Liefert die gewählte Fähigkeit; fest für den Tauchgang. */
+    public ActiveModule module() {
+        return module;
+    }
+
+    /** Sagt, ob der Tauchgang im Entdeckermodus läuft. */
+    public boolean explorer() {
+        return explorer;
+    }
+
+    /** Liefert die aktuellen Kampfwerte; jede Änderung der Ausstattung ersetzt das Objekt. */
+    public StatSheet stats() {
+        return stats;
+    }
+
+    /**
+     * Liefert eine unveränderliche Kopie der eingebauten Upgrades mit ihrer Stufe. Ihre Reihenfolge
+     * ist nicht festgelegt; die Domäne liest stattdessen das Feld {@link #items}.
+     */
+    public Map<Item, Integer> items() {
+        return Map.copyOf(items);
+    }
+
+    /**
+     * Liefert die eingebaute Stufe eines Upgrades.
+     *
+     * @param item Upgrade
+     * @return Stufe, 0 wenn nicht eingebaut
+     */
+    public int stacks(Item item) {
+        return items.getOrDefault(item, 0);
+    }
+
+    /**
+     * Liefert die Höchststufe eines Upgrades in diesem Tauchgang; Grenzbrecher heben sie für die
+     * Seltenheiten Standard und Selten.
+     *
+     * @param item Upgrade
+     * @return erlaubte Höchststufe
+     */
+    public int maxStacks(Item item) {
+        return maxStacks(item, stacks(Item.LIMIT_BREAK));
+    }
+
+    /**
+     * Liefert die volle Abklingzeit der Fähigkeit nach den Upgrades.
+     *
+     * @return volle Abklingzeit in Sekunden
+     */
+    public double abilityCooldownTotal() {
+        return module.cooldown() * stats.cooldown() * stats.moduleCooldown();
+    }
+
     /**
      * Liefert die Reichweite des ersten Kombinationsschlags mit dem Reichweitenwert.
      *
      * @return Reichweite in Welteinheiten
      */
-    double attackReach() {
+    public double attackReach() {
         return weapon.combo().getFirst().reach() * stats.reach();
     }
 }

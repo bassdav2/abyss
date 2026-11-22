@@ -17,7 +17,7 @@ record InstallUpgrade(Item item) implements Reward {
      */
     @Override
     public boolean refusedBy(Player player) {
-        if (player.stacks(item) >= player.maxStacks(item)) return true;
+        if (player.build.stacks(item) >= player.build.maxStacks(item)) return true;
         return item.evolution() && !OfferGenerator.evolvable(player, item);
     }
 

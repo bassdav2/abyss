@@ -119,8 +119,8 @@ final class InventoryGrid {
                     x + GRID_ICON_INSET_UI_PX,
                     y + GRID_ICON_INSET_UI_PX,
                     GRID_ICON_SCALE);
-            if (p.stacks(item) > SINGLE_STACK) {
-                String n = "" + p.stacks(item);
+            if (p.build().stacks(item) > SINGLE_STACK) {
+                String n = "" + p.build().stacks(item);
                 drawStackBadge(g, f, n, x, y);
             }
         }

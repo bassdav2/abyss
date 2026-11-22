@@ -99,7 +99,7 @@ final class OfferCardHints {
      */
     static void drawItemHints(Gui g, Frame f, Player p, Offer offer, int cx, CardBounds b) {
         int x = b.x(), y = b.y(), w = b.width(), h = b.height();
-        var completes = Synergy.completedBy(p.items(), offer.item());
+        var completes = Synergy.completedBy(p.build().items(), offer.item());
         if (!completes.isEmpty()) {
             f.fill(
                     x + HINT_INSET_UI_PX,
@@ -114,7 +114,7 @@ final class OfferCardHints {
                     Pal.VIOLET_4);
         }
         var next = Item.evolutionOf(offer.item());
-        if (next != null && p.stacks(next) == 0)
+        if (next != null && p.build().stacks(next) == 0)
             g.center(
                     cx,
                     y + h - EVOLUTION_TEXT_BOTTOM_UI_PX,

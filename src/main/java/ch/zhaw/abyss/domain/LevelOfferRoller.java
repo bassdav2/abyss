@@ -58,7 +58,8 @@ final class LevelOfferRoller {
      */
     List<Offer> roll() {
         var player = run.player;
-        int count = BASE_OFFER_COUNT + player.build.meta.choices() + player.stacks(Item.COMPASS);
+        int count =
+                BASE_OFFER_COUNT + player.build.meta.choices() + player.build.stacks(Item.COMPASS);
         var minimum =
                 (player.level - player.pendingLevelUps + 1) % RARE_LEVEL_INTERVAL == 0
                         ? Rarity.RARE
@@ -131,7 +132,7 @@ final class LevelOfferRoller {
         // Ist der Build ausgereizt, bleiben Grenzbrecher und der unbegrenzte Überladungskern.
         if (offers.size() < Math.min(FILL_UP_BELOW_COUNT, count)
                 && offers.stream().noneMatch(offer -> offer.item() == Item.LIMIT_BREAK)
-                && player.stacks(Item.LIMIT_BREAK) < Item.LIMIT_BREAK.maxStacks())
+                && player.build.stacks(Item.LIMIT_BREAK) < Item.LIMIT_BREAK.maxStacks())
             offers.add(Offer.item(Item.LIMIT_BREAK, NO_PRICE));
         if (offers.size() < Math.min(FILL_UP_BELOW_COUNT, count))
             offers.add(Offer.item(Item.OVERCHARGE, NO_PRICE));

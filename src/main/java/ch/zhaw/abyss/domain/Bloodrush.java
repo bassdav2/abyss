@@ -47,7 +47,7 @@ final class Bloodrush {
      * @return Bonus als Anteil, 0 ohne Upgrade oder ohne Rauschstufen
      */
     static double frenzyBonus(Player p) {
-        int stacks = p.stacks(Item.BLOODRUSH);
+        int stacks = p.build.stacks(Item.BLOODRUSH);
         if (stacks == 0 || p.frenzy == 0) return 0;
         return Math.min(
                 MAX_BONUS_BASE_SHARE + MAX_BONUS_PER_STACK_SHARE * stacks,

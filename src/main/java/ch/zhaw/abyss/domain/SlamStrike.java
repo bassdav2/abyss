@@ -71,7 +71,7 @@ final class SlamStrike {
         double radius = IMPACT_RADIUS * p.build.stats.area();
         run.emit(new GameEvent(GameEvent.Type.SLAM, p.x, p.y, radius, "player"));
         if (run.view().phase() != GameRun.Phase.RUNNING) return;
-        if (p.stacks(Item.BLADE_WAVE) > 0) {
+        if (p.build.stacks(Item.BLADE_WAVE) > 0) {
             bladeWaves.fire(swing, -1);
             bladeWaves.fire(swing, 1);
         }

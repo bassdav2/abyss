@@ -111,16 +111,16 @@ final class KillUpgrades {
      * @param p Figur, einmal zu Beginn des Abschusses gelesen
      */
     void trigger(Enemy e, Player p) {
-        p.addEnergy(KILL_ENERGY + SIPHON_ENERGY_PER_STACK * p.stacks(Item.SIPHON));
-        p.heal(RECOVERY_HEAL_PER_STACK * p.stacks(Item.RECOVERY));
-        if (p.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * BLOOD_PACT_HEAL_SHARE);
-        if (p.stacks(Item.PHASE_STORM) > 0 && p.dashTime > 0) p.dashCooldown = 0;
-        if (p.stacks(Item.INFERNO) > 0 && e.statuses.active(Status.BURN)) spread(e);
-        if (p.stacks(Item.DEPTH_RUSH) > 0 && ++killsTowardRush >= DEPTH_RUSH_KILLS) {
+        p.addEnergy(KILL_ENERGY + SIPHON_ENERGY_PER_STACK * p.build.stacks(Item.SIPHON));
+        p.heal(RECOVERY_HEAL_PER_STACK * p.build.stacks(Item.RECOVERY));
+        if (p.build.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * BLOOD_PACT_HEAL_SHARE);
+        if (p.build.stacks(Item.PHASE_STORM) > 0 && p.dashTime > 0) p.dashCooldown = 0;
+        if (p.build.stacks(Item.INFERNO) > 0 && e.statuses.active(Status.BURN)) spread(e);
+        if (p.build.stacks(Item.DEPTH_RUSH) > 0 && ++killsTowardRush >= DEPTH_RUSH_KILLS) {
             killsTowardRush = 0;
-            p.rushStacks += p.stacks(Item.DEPTH_RUSH);
+            p.rushStacks += p.build.stacks(Item.DEPTH_RUSH);
         }
-        if (p.stacks(Item.BLOODRUSH) > 0) {
+        if (p.build.stacks(Item.BLOODRUSH) > 0) {
             p.frenzy = Math.min(BLOODRUSH_MAX_FRENZY, p.frenzy + 1);
             p.frenzyTime = BLOODRUSH_SECONDS;
         }
@@ -136,11 +136,11 @@ final class KillUpgrades {
         int novaEvery =
                 supernova
                         ? SUPERNOVA_KILLS_PER_NOVA
-                        : NOVA_BASE_KILLS - NOVA_KILLS_SAVED_PER_STACK * p.stacks(Item.NOVA);
-        if (p.stacks(Item.NOVA) > 0 && ++novaKills >= novaEvery) {
+                        : NOVA_BASE_KILLS - NOVA_KILLS_SAVED_PER_STACK * p.build.stacks(Item.NOVA);
+        if (p.build.stacks(Item.NOVA) > 0 && ++novaKills >= novaEvery) {
             novaKills = 0;
             double radius =
-                    (NOVA_BASE_RADIUS + NOVA_RADIUS_PER_STACK * p.stacks(Item.NOVA))
+                    (NOVA_BASE_RADIUS + NOVA_RADIUS_PER_STACK * p.build.stacks(Item.NOVA))
                             * p.build.stats.area()
                             * (supernova ? SUPERNOVA_RADIUS_FACTOR : 1);
             run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, ""));
@@ -148,7 +148,7 @@ final class KillUpgrades {
                     p.x,
                     p.centerY(),
                     radius,
-                    (NOVA_BASE_DAMAGE + NOVA_DAMAGE_PER_STACK * p.stacks(Item.NOVA))
+                    (NOVA_BASE_DAMAGE + NOVA_DAMAGE_PER_STACK * p.build.stacks(Item.NOVA))
                             * (supernova ? SUPERNOVA_DAMAGE_FACTOR : 1),
                     false,
                     true,
@@ -164,17 +164,17 @@ final class KillUpgrades {
      * @param supernova {@code true}, wenn die Evolution Supernova aktiv ist
      */
     void triggerChainReaction(Enemy e, Player p, boolean supernova) {
-        if (p.stacks(Item.CHAIN_REACTION) > 0)
+        if (p.build.stacks(Item.CHAIN_REACTION) > 0)
             combat.explode(
                     e.x,
                     e.centerY(),
                     (CHAIN_REACTION_BASE_RADIUS
                                     + CHAIN_REACTION_RADIUS_PER_STACK
-                                            * p.stacks(Item.CHAIN_REACTION))
+                                            * p.build.stacks(Item.CHAIN_REACTION))
                             * p.build.stats.area()
                             * (supernova ? SUPERNOVA_CHAIN_RADIUS_FACTOR : 1),
                     CHAIN_REACTION_DAMAGE_PER_STACK
-                            * p.stacks(Item.CHAIN_REACTION)
+                            * p.build.stacks(Item.CHAIN_REACTION)
                             * (supernova ? SUPERNOVA_CHAIN_DAMAGE_FACTOR : 1),
                     false,
                     true,

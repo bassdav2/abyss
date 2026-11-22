@@ -111,7 +111,7 @@ final class PlayerHurt {
                         * (p.shieldTime > 0 ? PRESSURE_SHIELD_DAMAGE_FACTOR : 1);
         if (p.shield > 0) {
             damage = absorbByShield(p, damage);
-            if (p.shield <= 0 && p.stacks(Item.BASTION) > 0 && p.bastionTime <= 0) {
+            if (p.shield <= 0 && p.build.stacks(Item.BASTION) > 0 && p.bastionTime <= 0) {
                 // Bollwerk: der brechende Schild schlägt zurück und schützt kurz.
                 p.bastionTime = BASTION_COOLDOWN_SECONDS;
                 damage = 0;
@@ -202,10 +202,10 @@ final class PlayerHurt {
      */
     private void retaliate(Player p, Enemy source, boolean melee, double direction) {
         if (melee && source != null && source.alive()) {
-            if (p.stacks(Item.SPIKES) > 0)
+            if (p.build.stacks(Item.SPIKES) > 0)
                 combat.hitEnemy(
                         source,
-                        SPIKES_DAMAGE_PER_STACK * p.stacks(Item.SPIKES),
+                        SPIKES_DAMAGE_PER_STACK * p.build.stacks(Item.SPIKES),
                         Combat.Source.BURN,
                         0,
                         p.x);
@@ -219,12 +219,12 @@ final class PlayerHurt {
      * @param p getroffene Figur
      */
     private void ventValve(Player p) {
-        if (p.stacks(Item.VALVE) > 0)
+        if (p.build.stacks(Item.VALVE) > 0)
             combat.explode(
                     p.x,
                     p.centerY(),
                     VALVE_RADIUS,
-                    VALVE_DAMAGE_PER_STACK * p.stacks(Item.VALVE),
+                    VALVE_DAMAGE_PER_STACK * p.build.stacks(Item.VALVE),
                     false,
                     true,
                     null);
@@ -237,7 +237,7 @@ final class PlayerHurt {
      * @param p getroffene Figur
      */
     private void reviveWithSecondHeart(Player p) {
-        if (p.health <= 0 && p.stacks(Item.SECOND_HEART) > 0 && !p.reviveUsed) {
+        if (p.health <= 0 && p.build.stacks(Item.SECOND_HEART) > 0 && !p.reviveUsed) {
             p.reviveUsed = true;
             p.health = p.maxHealth * SECOND_HEART_HEALTH_SHARE;
             p.invulnerableTime = SECOND_HEART_INVULNERABLE_SECONDS;

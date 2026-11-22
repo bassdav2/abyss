@@ -147,7 +147,7 @@ final class RewardScreen implements Screen {
                 g,
                 p.salvage(),
                 p.repairKits(),
-                p.stats().maxRepairKits(),
+                p.build().stats().maxRepairKits(),
                 p.health(),
                 p.maxHealth());
         String leave = offers.isEmpty() || shop ? "FERTIG  →" : "SPÄTER";

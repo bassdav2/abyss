@@ -101,17 +101,17 @@ final class LoadoutPanel implements HudElement {
     public void draw(Frame f, GameRun run, double time) {
         var p = run.view().player();
         int y = H - EDGE_MARGIN_UI_PX - ROW_HEIGHT_UI_PX;
-        widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.weapon()), "J", 0, TEXT);
+        widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.build().weapon()), "J", 0, TEXT);
         drawWeaponPips(f, p, y);
         double cooldown =
                 p.abilityCooldown()
-                        / Math.max(MIN_COOLDOWN_TOTAL_SECONDS, p.abilityCooldownTotal());
-        boolean ready = cooldown <= 0 && p.energy() >= p.module().cost();
+                        / Math.max(MIN_COOLDOWN_TOTAL_SECONDS, p.build().abilityCooldownTotal());
+        boolean ready = cooldown <= 0 && p.energy() >= p.build().module().cost();
         widgets.slot(
                 f,
                 ABILITY_SLOT_X_UI_PX,
                 y,
-                IconArt.module(p.module()),
+                IconArt.module(p.build().module()),
                 "K",
                 cooldown,
                 ready ? Pal.TEAL_5 : MUTED);
@@ -140,13 +140,13 @@ final class LoadoutPanel implements HudElement {
                     y + PIP_OFFSET_Y_UI_PX,
                     PIP_SIZE_UI_PX,
                     PIP_SIZE_UI_PX,
-                    i < p.weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
+                    i < p.build().weaponLevel() ? Pal.RUST_6 : EMPTY_PIP);
     }
 
     private void drawTextColumn(Frame f, Player p, int y, boolean ready) {
         font.drawShadow(
                 f,
-                p.weapon().title(),
+                p.build().weapon().title(),
                 TEXT_X_UI_PX,
                 y + WEAPON_TEXT_OFFSET_Y_UI_PX,
                 TEXT,
@@ -154,7 +154,7 @@ final class LoadoutPanel implements HudElement {
                 1);
         font.drawShadow(
                 f,
-                "Stufe " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL,
+                "Stufe " + p.build().weaponLevel() + "/" + Weapon.MAX_LEVEL,
                 TEXT_X_UI_PX,
                 y + LEVEL_TEXT_OFFSET_Y_UI_PX,
                 Pal.RUST_6,
@@ -162,7 +162,7 @@ final class LoadoutPanel implements HudElement {
                 1);
         font.drawShadow(
                 f,
-                p.module().title() + " · " + p.module().cost() + " E",
+                p.build().module().title() + " · " + p.build().module().cost() + " E",
                 TEXT_X_UI_PX,
                 y + ABILITY_TEXT_OFFSET_Y_UI_PX,
                 ready ? Pal.TEAL_5 : MUTED,

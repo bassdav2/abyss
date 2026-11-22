@@ -69,7 +69,7 @@ final class EnemyDefeat {
         }
         e.onDefeated(run);
         upgrades.trigger(e, p);
-        boolean supernova = p.stacks(Item.SUPERNOVA) > 0;
+        boolean supernova = p.build.stacks(Item.SUPERNOVA) > 0;
         upgrades.triggerNova(p, supernova);
         upgrades.triggerChainReaction(e, p, supernova);
         detonateOnDeath(e, p);

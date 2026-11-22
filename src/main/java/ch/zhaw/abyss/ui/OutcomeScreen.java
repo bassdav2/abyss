@@ -208,7 +208,7 @@ final class OutcomeScreen implements Screen {
                             + report.rank()
                             + (report.rankUps() > 0 ? " (+" + report.rankUps() + ")" : "")
                             + "  ·  "
-                            + run.view().player().diver().title().toUpperCase()
+                            + run.view().player().build().diver().title().toUpperCase()
                             + " RANG "
                             + report.classRank()
                             + (report.classRankUps() > 0

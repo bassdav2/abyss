@@ -94,7 +94,7 @@ final class PlayerMotor {
         var s = p.build.stats;
         advanceTimers(p, dt);
         p.addEnergy(s.energyRegen() * dt);
-        boolean bastion = p.stacks(Item.BASTION) > 0;
+        boolean bastion = p.build.stacks(Item.BASTION) > 0;
         if ((p.shieldRegenDelay <= 0
                         || bastion && p.shieldRegenDelay <= BASTION_REGEN_DELAY_SECONDS)
                 && p.shield < s.maxShield())
@@ -149,7 +149,7 @@ final class PlayerMotor {
         applyVelocity(p, direction, speed, committed);
         decayLunge(p, dt);
         integrate(p, dt);
-        if (p.dashTime > 0 && p.stacks(Item.DASH_BLADE) > 0) dash.dashBlade(p);
+        if (p.dashTime > 0 && p.build.stacks(Item.DASH_BLADE) > 0) dash.dashBlade(p);
     }
 
     /**

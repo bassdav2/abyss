@@ -160,13 +160,14 @@ final class StrikeZone {
                 p.chainedThisSwing = true;
                 run.combat.chain(e, damage * WEAPON_CHAIN_DAMAGE_SHARE, WEAPON_CHAIN_RANGE);
             }
-            if (p.swingIndex == ComboAttack.THIRD_SWING_INDEX && p.stacks(Item.ARC_COIL) > 0) {
+            if (p.swingIndex == ComboAttack.THIRD_SWING_INDEX
+                    && p.build.stacks(Item.ARC_COIL) > 0) {
                 p.chainedThisSwing = true;
                 run.combat.chain(
                         e,
-                        ARC_COIL_DAMAGE_PER_STACK * p.stacks(Item.ARC_COIL),
+                        ARC_COIL_DAMAGE_PER_STACK * p.build.stacks(Item.ARC_COIL),
                         ARC_COIL_RANGE,
-                        p.stacks(Item.ARC_COIL));
+                        p.build.stacks(Item.ARC_COIL));
             }
         }
     }

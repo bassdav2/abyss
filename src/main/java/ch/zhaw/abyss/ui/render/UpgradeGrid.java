@@ -125,8 +125,8 @@ final class UpgradeGrid implements HudElement {
     }
 
     private void drawStackCount(Frame f, Player p, Item item, int x, int y) {
-        if (p.stacks(item) > SINGLE_STACK) {
-            String n = "" + p.stacks(item);
+        if (p.build().stacks(item) > SINGLE_STACK) {
+            String n = "" + p.build().stacks(item);
             font.drawOutlined(
                     f,
                     n,
@@ -144,11 +144,11 @@ final class UpgradeGrid implements HudElement {
      */
     private static ArrayList<Item> sortedUpgrades(Player p) {
         var items = new ArrayList<Item>();
-        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
+        for (var item : Item.values()) if (p.build().stacks(item) > 0) items.add(item);
         items.sort(
                 Comparator.comparing((Item item) -> !item.evolution())
                         .thenComparing(item -> -item.rarity().ordinal())
-                        .thenComparing(item -> -p.stacks(item)));
+                        .thenComparing(item -> -p.build().stacks(item)));
         return items;
     }
 

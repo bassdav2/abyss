@@ -20,7 +20,7 @@ record RandomUpgrades(Rarity minimum, int count) implements Reward {
     @Override
     public void applyTo(GameRun run, Player player) {
         for (var item : run.rewards.rollItems(count, minimum))
-            if (player.stacks(item) < player.maxStacks(item)) {
+            if (player.build.stacks(item) < player.build.maxStacks(item)) {
                 player.install(item);
                 run.emit(
                         new GameEvent(GameEvent.Type.UPGRADE, player.x, player.y, 0, item.title()));

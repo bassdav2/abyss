@@ -234,7 +234,10 @@ final class PauseScreen implements Screen {
                         (int) run.view().elapsed() / SECONDS_PER_MINUTE,
                         (int) run.view().elapsed() % SECONDS_PER_MINUTE)
             },
-            {"UPGRADES", "" + p.items().values().stream().mapToInt(Integer::intValue).sum()},
+            {
+                "UPGRADES",
+                "" + p.build().items().values().stream().mapToInt(Integer::intValue).sum()
+            },
             {"SCHROTT", "" + p.salvage()},
             {"KERNE", "" + p.cores()}
         };

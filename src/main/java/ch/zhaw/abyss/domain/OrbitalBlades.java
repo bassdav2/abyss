@@ -122,7 +122,7 @@ final class OrbitalBlades {
      * @return Kreiselmesser aus Upgrades und Talenten, 0 ohne Kreiselmesser
      */
     static int orbitalCount(Player p) {
-        return p.stacks(Item.ORBITAL)
+        return p.build.stacks(Item.ORBITAL)
                 + p.build.meta.orbitals()
                 + (storm(p) ? STORM_BLADE_COUNT : 0);
     }
@@ -134,7 +134,7 @@ final class OrbitalBlades {
      * @return {@code true} ab einer Stufe des Klingensturms
      */
     private static boolean storm(Player p) {
-        return p.stacks(Item.STORM_BLADES) > 0;
+        return p.build.stacks(Item.STORM_BLADES) > 0;
     }
 
     /**

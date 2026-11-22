@@ -50,6 +50,6 @@ record AchievementContext(RunView run, Profile profile, Set<Achievement> earned)
      * @return Upgrades des Tauchgangs; die Folge wechselt je Programmstart
      */
     Set<Item> items() {
-        return run.player().items().keySet();
+        return run.player().build().items().keySet();
     }
 }

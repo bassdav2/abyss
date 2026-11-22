@@ -122,16 +122,16 @@ final class InventoryScreen implements Screen {
     public void draw(Gui g, boolean inGameModal) {
         var run = services.run();
         var p = run.view().player();
-        var s = p.stats();
+        var s = p.build().stats();
         var f = g.frame();
-        g.header("AUSRÜSTUNG", p.diver().title().toUpperCase(), Tone.TEAL);
+        g.header("AUSRÜSTUNG", p.build().diver().title().toUpperCase(), Tone.TEAL);
         // Figur und Werte
         figure.drawFigure(g, f, p, s);
         // Waffe und Fähigkeit
         drawGear(g, p);
         // Upgrade-Raster
         var items = new ArrayList<Item>();
-        for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
+        for (var item : Item.values()) if (p.build().stacks(item) > 0) items.add(item);
         Item shown = InventoryGrid.drawGrid(g, f, p, items);
         InventoryDetail.drawDetail(g, p, shown);
         drawSynergies(g, p);
@@ -170,17 +170,21 @@ final class InventoryScreen implements Screen {
                 TOP_PANEL_Y_UI_PX,
                 GEAR_PANEL_WIDTH_UI_PX,
                 GEAR_PANEL_HEIGHT_UI_PX);
-        g.icon(IconArt.weapon(p.weapon()), WEAPON_ICON_X_UI_PX, GEAR_ICON_Y_UI_PX, GEAR_ICON_SCALE);
+        g.icon(
+                IconArt.weapon(p.build().weapon()),
+                WEAPON_ICON_X_UI_PX,
+                GEAR_ICON_Y_UI_PX,
+                GEAR_ICON_SCALE);
         g.big(
                 WEAPON_TEXT_X_UI_PX,
                 GEAR_TITLE_Y_UI_PX,
-                p.weapon().title().toUpperCase(),
+                p.build().weapon().title().toUpperCase(),
                 Gui.TEXT,
                 GEAR_TITLE_SCALE);
         g.text(
                 WEAPON_TEXT_X_UI_PX,
                 GEAR_LINE_Y_UI_PX,
-                "STUFE " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL,
+                "STUFE " + p.build().weaponLevel() + "/" + Weapon.MAX_LEVEL,
                 Pal.RUST_6);
     }
 
@@ -197,14 +201,22 @@ final class InventoryScreen implements Screen {
                 TOP_PANEL_Y_UI_PX,
                 GEAR_PANEL_WIDTH_UI_PX,
                 GEAR_PANEL_HEIGHT_UI_PX);
-        g.icon(IconArt.module(p.module()), MODULE_ICON_X_UI_PX, GEAR_ICON_Y_UI_PX, GEAR_ICON_SCALE);
+        g.icon(
+                IconArt.module(p.build().module()),
+                MODULE_ICON_X_UI_PX,
+                GEAR_ICON_Y_UI_PX,
+                GEAR_ICON_SCALE);
         g.big(
                 MODULE_TEXT_X_UI_PX,
                 GEAR_TITLE_Y_UI_PX,
-                p.module().title().toUpperCase(),
+                p.build().module().title().toUpperCase(),
                 Gui.TEXT,
                 GEAR_TITLE_SCALE);
-        g.text(MODULE_TEXT_X_UI_PX, GEAR_LINE_Y_UI_PX, p.module().cost() + " ENERGIE", Pal.TEAL_5);
+        g.text(
+                MODULE_TEXT_X_UI_PX,
+                GEAR_LINE_Y_UI_PX,
+                p.build().module().cost() + " ENERGIE",
+                Pal.TEAL_5);
     }
 
     /**
@@ -214,7 +226,7 @@ final class InventoryScreen implements Screen {
      * @param p Figur des Tauchgangs
      */
     private static void drawSynergies(Gui g, Player p) {
-        var resonances = Synergy.activeIn(p.items());
+        var resonances = Synergy.activeIn(p.build().items());
         var text = new StringBuilder();
         for (var synergy : resonances)
             text.append(text.isEmpty() ? "SYNERGIE: " : "  ·  ")

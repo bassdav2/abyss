@@ -123,7 +123,7 @@ final class ProgressLedger {
         if (finished) gained += ProgressRules.completionXp(reached, win);
         gained = Math.round(gained * multiplier);
         var weaponGains = takeWeaponGains(run);
-        var diver = run.view().player().diver();
+        var diver = run.view().player().build().diver();
         var updated = career.gain(gained, diver, weaponGains);
         int rankUps = reportCareer(diver, career, updated, gained, weaponGains);
         edit.career = updated;
@@ -132,7 +132,7 @@ final class ProgressLedger {
         edit.cores += newCores;
         edit.bestRoom = Math.max(edit.bestRoom, reached);
         edit.bestCycle = Math.max(edit.bestCycle, run.view().cycle());
-        edit.discovered.addAll(run.view().player().items().keySet());
+        edit.discovered.addAll(run.view().player().build().items().keySet());
         if (win) {
             edit.wins++;
             if (run.view().pressure() >= edit.maxPressure)

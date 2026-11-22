@@ -91,7 +91,7 @@ public enum Achievement {
             "Aktiviere drei Synergien in einem Tauchgang.",
             5,
             context ->
-                    Synergy.activeIn(context.run().player().items()).size()
+                    Synergy.activeIn(context.run().player().build().items()).size()
                             >= Goal.RESONANCE_SYNERGIES),
     // Raumzustände: Raum mit Zustand gesichert, dazu die Schmugglerdrohne.
     SEALED(
@@ -183,7 +183,7 @@ public enum Achievement {
             "Überkritisch",
             "Erreiche mehr als 200 % Krit-Chance.",
             6,
-            context -> context.run().player().stats().critChance() > Goal.OVERCRIT_CHANCE),
+            context -> context.run().player().build().stats().critChance() > Goal.OVERCRIT_CHANCE),
     DEEP(
             "Tausend Augen",
             "Sichere einen Raum ab Eskalation 30.",

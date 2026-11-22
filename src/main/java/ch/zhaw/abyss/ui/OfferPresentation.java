@@ -35,10 +35,10 @@ final class OfferPresentation {
     boolean possible(Offer offer) {
         var p = nav.run().view().player();
         return switch (offer.type()) {
-            case ITEM -> p.stacks(offer.item()) < p.maxStacks(offer.item());
-            case REPAIR_KIT -> p.repairKits() < p.stats().maxRepairKits();
+            case ITEM -> p.build().stacks(offer.item()) < p.build().maxStacks(offer.item());
+            case REPAIR_KIT -> p.repairKits() < p.build().stats().maxRepairKits();
             case HEAL -> p.health() < p.maxHealth();
-            case WEAPON_UPGRADE -> p.weaponLevel() < Weapon.MAX_LEVEL;
+            case WEAPON_UPGRADE -> p.build().weaponLevel() < Weapon.MAX_LEVEL;
             default -> true;
         };
     }
@@ -71,11 +71,12 @@ final class OfferPresentation {
                             ? "EVOLUTION"
                             : offer.item().rarity().title().toUpperCase()
                                     + " "
-                                    + (p.stacks(offer.item()) + 1)
+                                    + (p.build().stacks(offer.item()) + 1)
                                     + "/"
-                                    + p.maxStacks(offer.item());
+                                    + p.build().maxStacks(offer.item());
             case WEAPON -> "WAFFE";
-            case WEAPON_UPGRADE -> "STUFE " + (p.weaponLevel() + 1) + "/" + Weapon.MAX_LEVEL;
+            case WEAPON_UPGRADE ->
+                    "STUFE " + (p.build().weaponLevel() + 1) + "/" + Weapon.MAX_LEVEL;
             default -> "VORRAT";
         };
     }
@@ -93,7 +94,7 @@ final class OfferPresentation {
             case WEAPON -> IconArt.weapon(offer.weapon());
             case REPAIR_KIT -> IconArt.misc("kit");
             case HEAL -> IconArt.misc("heart");
-            case WEAPON_UPGRADE -> IconArt.weapon(p.weapon());
+            case WEAPON_UPGRADE -> IconArt.weapon(p.build().weapon());
             case SUPPLIES -> IconArt.misc("cache");
         };
     }

@@ -65,8 +65,8 @@ final class BladeWaves {
      */
     void fire(Swing swing, int direction) {
         var p = run.player;
-        int stacks = p.stacks(Item.BLADE_WAVE);
-        boolean tempest = p.stacks(Item.TEMPEST) > 0;
+        int stacks = p.build.stacks(Item.BLADE_WAVE);
+        boolean tempest = p.build.stacks(Item.TEMPEST) > 0;
         // Klingenorkan: ein breiter Fächer aus durchschlagenden Klingen.
         int count =
                 1 + p.build.stats.extraProjectiles() + (tempest ? TEMPEST_EXTRA_BLADE_COUNT : 0);

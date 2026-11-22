@@ -91,7 +91,7 @@ final class HitReactions {
         else if (direct
                 && e.state == Enemy.State.WINDUP
                 && run.rng.nextDouble()
-                        < BALLAST_STUN_CHANCE_PER_STACK * run.player.stacks(Item.BALLAST))
+                        < BALLAST_STUN_CHANCE_PER_STACK * run.player.build.stacks(Item.BALLAST))
             e.stun(BALLAST_STUN_SECONDS);
     }
 

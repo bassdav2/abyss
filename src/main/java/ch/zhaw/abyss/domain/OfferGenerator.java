@@ -83,9 +83,9 @@ final class OfferGenerator {
      */
     static boolean evolvable(Player player, Item evolution) {
         return evolution.evolution()
-                && player.stacks(evolution) == 0
-                && player.stacks(evolution.base()) >= evolution.base().maxStacks()
-                && player.stacks(evolution.partner()) > 0;
+                && player.build.stacks(evolution) == 0
+                && player.build.stacks(evolution.base()) >= evolution.base().maxStacks()
+                && player.build.stacks(evolution.partner()) > 0;
     }
 
     /**
@@ -110,13 +110,13 @@ final class OfferGenerator {
      */
     boolean limitBreakDue() {
         var player = run.player;
-        if (player.stacks(Item.LIMIT_BREAK) >= Item.LIMIT_BREAK.maxStacks()) return false;
+        if (player.build.stacks(Item.LIMIT_BREAK) >= Item.LIMIT_BREAK.maxStacks()) return false;
         int capped = 0;
         for (var entry : player.build.items.entrySet())
             if (!entry.getKey().evolution()
                     && entry.getKey().rarity() != Rarity.LEGENDARY
                     && entry.getKey().rarity() != Rarity.CURSED
-                    && entry.getValue() >= player.maxStacks(entry.getKey())) capped++;
+                    && entry.getValue() >= player.build.maxStacks(entry.getKey())) capped++;
         return capped >= LIMIT_BREAK_MIN_CAPPED_COUNT
                 && run.rng.nextInt(PERCENT) < LIMIT_BREAK_CHANCE_PERCENT;
     }
@@ -130,7 +130,7 @@ final class OfferGenerator {
      */
     List<Offer> rewardOffers(Rarity minimum) {
         var player = run.player;
-        int count = BASE_REWARD_CHOICES_COUNT + player.stacks(Item.COMPASS);
+        int count = BASE_REWARD_CHOICES_COUNT + player.build.stacks(Item.COMPASS);
         var result = new ArrayList<Offer>();
         var evolution = minimum != Rarity.COMMON ? evolution() : null;
         if (evolution != null) result.add(Offer.item(evolution, REWARD_PRICE));
@@ -219,7 +219,7 @@ final class OfferGenerator {
         var pool = new ArrayList<ShrineDeal>();
         for (var deal : ShrineDeal.values()) {
             Item cursed = deal.cursedUpgrade();
-            boolean owned = cursed != null && player.stacks(cursed) > 0;
+            boolean owned = cursed != null && player.build.stacks(cursed) > 0;
             if (!owned) pool.add(deal);
         }
         Collections.shuffle(pool, run.rng);

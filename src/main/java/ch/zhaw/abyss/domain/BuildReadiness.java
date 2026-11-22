@@ -66,7 +66,7 @@ final class BuildReadiness {
      * @return {@code true}, wenn der Build die passende Stärke mitbringt
      */
     static boolean prepared(Threat threat, Player player) {
-        var stats = player.stats();
+        var stats = player.build.stats();
         return switch (threat) {
             case NONE -> true;
             case ARMORED -> armored(player, stats);
@@ -86,8 +86,8 @@ final class BuildReadiness {
     private static boolean armored(Player player, StatSheet stats) {
         return stats.critChance() >= ARMORED_CRIT_CHANCE
                 || stats.burnChance() >= ARMORED_BURN_CHANCE
-                || player.stacks(Item.CHAIN_REACTION) >= ARMORED_CHAIN_REACTION_COUNT
-                || player.stacks(Item.ARC_COIL) >= ARMORED_ARC_COIL_COUNT;
+                || player.build.stacks(Item.CHAIN_REACTION) >= ARMORED_CHAIN_REACTION_COUNT
+                || player.build.stacks(Item.ARC_COIL) >= ARMORED_ARC_COIL_COUNT;
     }
 
     /**
@@ -96,12 +96,12 @@ final class BuildReadiness {
      * mehrfach.
      */
     private static boolean flood(Player player) {
-        return player.stacks(Item.ORBITAL)
-                        + player.stacks(Item.TESLA_FIELD)
-                        + player.stacks(Item.CHAIN_REACTION)
-                        + player.stacks(Item.NOVA)
-                        + player.stacks(Item.BLADE_WAVE)
-                        + player.stacks(Item.AREA)
+        return player.build.stacks(Item.ORBITAL)
+                        + player.build.stacks(Item.TESLA_FIELD)
+                        + player.build.stacks(Item.CHAIN_REACTION)
+                        + player.build.stacks(Item.NOVA)
+                        + player.build.stacks(Item.BLADE_WAVE)
+                        + player.build.stacks(Item.AREA)
                         + FLOOD_EVOLUTION_WEIGHT * evolved(player)
                 >= FLOOD_AREA_COUNT;
     }
@@ -120,19 +120,20 @@ final class BuildReadiness {
      * Upgrades Mehrfachlader, Zielsucher, Teslafeld, Kreiselmesser und Druckluftdüse hat.
      */
     private static boolean sky(Player player) {
-        return player.weapon() == Weapon.HARPOON
-                || player.weapon() == Weapon.PLASMA
-                || player.stacks(Item.MULTISHOT)
-                                + player.stacks(Item.HOMING)
-                                + player.stacks(Item.TESLA_FIELD)
-                                + player.stacks(Item.ORBITAL)
-                                + player.stacks(Item.JETPACK)
+        return player.build.weapon() == Weapon.HARPOON
+                || player.build.weapon() == Weapon.PLASMA
+                || player.build.stacks(Item.MULTISHOT)
+                                + player.build.stacks(Item.HOMING)
+                                + player.build.stacks(Item.TESLA_FIELD)
+                                + player.build.stacks(Item.ORBITAL)
+                                + player.build.stacks(Item.JETPACK)
                         >= SKY_REACH_COUNT;
     }
 
     /** Brutnester: vorbereitet ist, wer hohen Schaden oder eine weit ausgebaute Waffe hat. */
     private static boolean nests(Player player, StatSheet stats) {
-        return stats.damage() >= NESTS_DAMAGE_FACTOR || player.weaponLevel() >= NESTS_WEAPON_LEVEL;
+        return stats.damage() >= NESTS_DAMAGE_FACTOR
+                || player.build.weaponLevel() >= NESTS_WEAPON_LEVEL;
     }
 
     /**
@@ -141,14 +142,14 @@ final class BuildReadiness {
      * Druckschild trägt.
      */
     private static boolean barrage(Player player) {
-        return player.stacks(Item.SHIELD_CELL)
-                                + player.stacks(Item.BARRIER)
-                                + player.stacks(Item.PLATING)
-                                + player.stacks(Item.THRUSTER)
-                                + player.stacks(Item.COOLANT)
+        return player.build.stacks(Item.SHIELD_CELL)
+                                + player.build.stacks(Item.BARRIER)
+                                + player.build.stacks(Item.PLATING)
+                                + player.build.stacks(Item.THRUSTER)
+                                + player.build.stacks(Item.COOLANT)
                         >= BARRAGE_DEFENSE_COUNT
-                || player.module() == ActiveModule.PULSE
-                || player.module() == ActiveModule.AEGIS;
+                || player.build.module() == ActiveModule.PULSE
+                || player.build.module() == ActiveModule.AEGIS;
     }
 
     /** Regeneration: vorbereitet ist, wer oft entzündet oder oft Kälte auslöst. */
@@ -164,7 +165,8 @@ final class BuildReadiness {
      */
     private static int evolved(Player player) {
         int count = 0;
-        for (var item : Item.values()) if (item.evolution() && player.stacks(item) > 0) count++;
+        for (var item : Item.values())
+            if (item.evolution() && player.build.stacks(item) > 0) count++;
         return count;
     }
 }

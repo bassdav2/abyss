@@ -82,9 +82,9 @@ final class TeslaField {
      */
     void update(double dt) {
         var p = run.player;
-        int tesla = p.stacks(Item.TESLA_FIELD);
+        int tesla = p.build.stacks(Item.TESLA_FIELD);
         if (tesla > 0) {
-            boolean thunder = p.stacks(Item.THUNDERHEAD) > 0;
+            boolean thunder = p.build.stacks(Item.THUNDERHEAD) > 0;
             teslaTime -= dt;
             if (teslaTime <= 0) {
                 teslaTime =

@@ -163,7 +163,7 @@ final class CompactOfferCard {
     private static void drawCompactSynergy(Gui g, Player p, Offer offer, CardBounds b) {
         int x = b.x(), y = b.y(), h = b.height();
         if (offer.type() == Offer.Type.ITEM) {
-            var completes = Synergy.completedBy(p.items(), offer.item());
+            var completes = Synergy.completedBy(p.build().items(), offer.item());
             if (!completes.isEmpty())
                 g.text(
                         x + COMPACT_TEXT_X_UI_PX,

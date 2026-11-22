@@ -61,7 +61,7 @@ final class MissileSwarm {
      */
     void update(double dt) {
         var p = run.player;
-        if (p.stacks(Item.MISSILE_SWARM) > 0) {
+        if (p.build.stacks(Item.MISSILE_SWARM) > 0) {
             missileTime -= dt;
             if (missileTime <= 0) {
                 missileTime = LAUNCH_INTERVAL_SECONDS;

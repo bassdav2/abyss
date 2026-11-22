@@ -86,7 +86,7 @@ final class LevelUpScreen implements Screen {
                 STATUS_TEXT_X_UI_PX,
                 FOOT + STATUS_TEXT_TOP_UI_PX,
                 "UPGRADES "
-                        + p.items().values().stream().mapToInt(Integer::intValue).sum()
+                        + p.build().items().values().stream().mapToInt(Integer::intValue).sum()
                         + "   ·   LEBEN "
                         + Math.round(p.health())
                         + "/"

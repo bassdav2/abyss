@@ -114,7 +114,7 @@ final class DamageFactors {
         if (crit) {
             // Überkritik: jede weitere Stufe legt 60 % des kritischen Schadens drauf.
             damage *= s.critDamage() * (1 + OVERCRIT_SHARE_PER_TIER * (tier - 1));
-            if (tier > 1 && p.stacks(Item.DEATH_EYE) > 0) damage *= DEATH_EYE_OVERCRIT_FACTOR;
+            if (tier > 1 && p.build.stacks(Item.DEATH_EYE) > 0) damage *= DEATH_EYE_OVERCRIT_FACTOR;
         }
         return damage;
     }
@@ -183,7 +183,7 @@ final class DamageFactors {
     static double scaleByTargetState(EnemyHit.Hit hit, double damage) {
         var e = hit.target();
         var p = hit.player();
-        if (p.stacks(Item.ABSOLUTE_ZERO) > 0 && e.statuses.active(Status.FREEZE))
+        if (p.build.stacks(Item.ABSOLUTE_ZERO) > 0 && e.statuses.active(Status.FREEZE))
             damage *= ABSOLUTE_ZERO_DAMAGE_FACTOR;
         if (e.affix == Affix.ARMORED) damage *= ARMORED_AFFIX_DAMAGE_FACTOR;
         if (e.eliteShield > 0) {
@@ -225,14 +225,14 @@ final class DamageFactors {
         var p = run.player;
         double factor = 1 + DEPTH_RUSH_SHARE_PER_STACK * p.rushStacks;
         if (p.health < p.maxHealth * ADRENALINE_HEALTH_SHARE)
-            factor *= 1 + ADRENALINE_SHARE_PER_STACK * p.stacks(Item.ADRENALINE);
+            factor *= 1 + ADRENALINE_SHARE_PER_STACK * p.build.stacks(Item.ADRENALINE);
         boolean behind = e.facing == (int) Math.signum(e.x - p.x);
-        if (behind) factor *= 1 + AMBUSH_SHARE_PER_STACK * p.stacks(Item.AMBUSH);
+        if (behind) factor *= 1 + AMBUSH_SHARE_PER_STACK * p.build.stacks(Item.AMBUSH);
         boolean lit =
                 (e.x - p.x) * p.facing > 0
                         && Math.abs(e.x - p.x) < LANTERN_REACH
                         && Math.abs(e.centerY() - (p.y - LANTERN_HEIGHT)) < LANTERN_HALF_HEIGHT;
-        if (lit) factor *= 1 + LANTERN_SHARE_PER_STACK * p.stacks(Item.LANTERN);
+        if (lit) factor *= 1 + LANTERN_SHARE_PER_STACK * p.build.stacks(Item.LANTERN);
         return factor;
     }
 

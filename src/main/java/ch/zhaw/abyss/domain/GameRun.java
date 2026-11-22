@@ -493,7 +493,7 @@ public final class GameRun {
      */
     void clearRoom() {
         removeHostileRemains();
-        player.heal(REGEN_HEAL_PER_STACK * player.stacks(Item.REGEN));
+        player.heal(REGEN_HEAL_PER_STACK * player.build.stacks(Item.REGEN));
         if (room.kind() == RoomPlan.Kind.BRIDGE) {
             winRun();
             return;

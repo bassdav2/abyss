@@ -67,7 +67,7 @@ final class MeleeStrike {
     void update(Swing swing) {
         var p = run.player;
         if (p.swingTime >= swing.windup() && p.swingTime <= swing.windup() + swing.active()) {
-            if (!p.waveFired && p.stacks(Item.BLADE_WAVE) > 0) {
+            if (!p.waveFired && p.build.stacks(Item.BLADE_WAVE) > 0) {
                 p.waveFired = true;
                 bladeWaves.fire(swing, p.facing);
             }

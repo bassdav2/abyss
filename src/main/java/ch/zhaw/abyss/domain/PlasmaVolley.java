@@ -69,7 +69,7 @@ final class PlasmaVolley {
                             PLASMA_LIFE_SECONDS);
             plasma.explosionRadius =
                     (heavy ? HEAVY_EXPLOSION_RADIUS : EXPLOSION_RADIUS) * p.build.stats.area();
-            plasma.homing = p.stacks(Item.HOMING) > 0;
+            plasma.homing = p.build.stacks(Item.HOMING) > 0;
         }
         p.lungeVelocity = p.facing * swing.lunge() * ComboAttack.LUNGE_SPEED_FACTOR;
         run.emit(GameEvent.at(GameEvent.Type.SHOT, originX, originY));

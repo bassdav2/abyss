@@ -135,10 +135,10 @@ final class SwingSmearPainter {
                         1,
                         (t - swing.windup() * SMEAR_START_WINDUP_SHARE)
                                 / (swing.active() + swing.windup() * SMEAR_RAMP_WINDUP_SHARE));
-        int color = smearColor(p.weapon());
+        int color = smearColor(p.build().weapon());
         int cx = toPixels(p.x()) - camX, cy = toPixels(p.y()) - 20 + camY;
         int dir = p.facing();
-        double reach = swing.reach() * p.stats().reach() * PIXELS_PER_UNIT;
+        double reach = swing.reach() * p.build().stats().reach() * PIXELS_PER_UNIT;
         drawStyle(p, swing.style(), new Stroke(cx, cy, dir, reach, progress, color));
     }
 

@@ -297,7 +297,7 @@ public final class Player extends Actor {
         animationTime = 0;
         afterburner = false;
         statuses.clear();
-        barrierCharges = stacks(Item.BARRIER);
+        barrierCharges = build.stacks(Item.BARRIER);
     }
 
     /**
@@ -349,6 +349,11 @@ public final class Player extends Actor {
      */
     public double xp() {
         return xp;
+    }
+
+    /** Liefert die Ausstattung: Klasse, Fähigkeit, Waffe, Upgrades und Kampfwerte. */
+    public Build build() {
+        return build;
     }
 
     /**

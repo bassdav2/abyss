@@ -112,7 +112,10 @@ final class InventoryFigure {
                 FIGURE_SCREEN_HEIGHT_UI_PX,
                 Tone.TEAL);
         var look = services.service().profile().cosmetics();
-        var idle = services.bank().diver(look, p.weapon(), p.diver()).get(DiverArt.Anim.IDLE);
+        var idle =
+                services.bank()
+                        .diver(look, p.build().weapon(), p.build().diver())
+                        .get(DiverArt.Anim.IDLE);
         f.addRect(
                 FIGURE_GLOW_X_UI_PX,
                 FIGURE_GLOW_Y_UI_PX,

@@ -200,7 +200,7 @@ final class VitalsPanel implements HudElement {
                 shownHealth / p.maxHealth(),
                 p.health() < p.maxHealth() * LOW_HEALTH_SHARE ? Pal.RED_4 : Pal.RED_3,
                 HEALTH_PER_TICK / p.maxHealth());
-        if (p.stats().maxShield() > 0) {
+        if (p.build().stats().maxShield() > 0) {
             int w =
                     (int)
                             Math.round(
@@ -243,7 +243,7 @@ final class VitalsPanel implements HudElement {
 
     private void drawRepairKits(Frame f, Player p) {
         // Medkits als kleine Kreuze, daneben die Taste
-        int kits = p.stats().maxRepairKits();
+        int kits = p.build().stats().maxRepairKits();
         for (int i = 0; i < kits; i++) {
             int x = KITS_X_UI_PX + (i % KITS_PER_ROW) * KIT_STEP_X_UI_PX,
                     y = KITS_Y_UI_PX + (i / KITS_PER_ROW) * KIT_STEP_Y_UI_PX;

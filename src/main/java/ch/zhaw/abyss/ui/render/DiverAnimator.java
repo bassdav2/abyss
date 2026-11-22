@@ -55,7 +55,7 @@ final class DiverAnimator {
      */
     Sprite sprite(GameRun run, Cosmetics look, double time) {
         var p = run.view().player();
-        var anims = bank.diver(look, p.weapon(), p.diver());
+        var anims = bank.diver(look, p.build().weapon(), p.build().diver());
         DiverArt.Anim anim;
         int index = 0;
         if (run.view().phase() == GameRun.Phase.DEFEAT) anim = DiverArt.Anim.DOWN;

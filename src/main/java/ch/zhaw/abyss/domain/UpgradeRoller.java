@@ -52,7 +52,8 @@ final class UpgradeRoller {
         var player = run.player;
         var candidates = new ArrayList<Item>();
         for (var item : Item.lootable())
-            if (run.setup.itemPool().contains(item) && player.stacks(item) < player.maxStacks(item))
+            if (run.setup.itemPool().contains(item)
+                    && player.build.stacks(item) < player.build.maxStacks(item))
                 candidates.add(item);
         var result = new ArrayList<Item>();
         for (int i = 0; i < count && !candidates.isEmpty(); i++) {

@@ -78,13 +78,13 @@ final class PlayerDash {
         p.dashCooldown =
                 DASH_COOLDOWN_SECONDS
                         * p.build.stats.cooldown()
-                        * (p.stacks(Item.PHASE_STORM) > 0 ? PHASE_STORM_COOLDOWN_FACTOR : 1);
+                        * (p.build.stacks(Item.PHASE_STORM) > 0 ? PHASE_STORM_COOLDOWN_FACTOR : 1);
         p.invulnerableTime = Math.max(DASH_INVULNERABLE_SECONDS, p.invulnerableTime);
         if (!p.grounded) p.moves.useAirDash();
         p.swing = null;
         p.moves.clearDashHits();
-        if (p.stacks(Item.AFTERBURNER) > 0) p.afterburner = true;
-        if (p.stacks(Item.PHASE_CORE) > 0 && run.view().phase() == GameRun.Phase.RUNNING)
+        if (p.build.stacks(Item.AFTERBURNER) > 0) p.afterburner = true;
+        if (p.build.stacks(Item.PHASE_CORE) > 0 && run.view().phase() == GameRun.Phase.RUNNING)
             spawnAfterimages(p);
         run.emit(GameEvent.at(GameEvent.Type.DASH, p.x, p.y));
     }
@@ -96,7 +96,7 @@ final class PlayerDash {
      * @param p Figur
      */
     private void spawnAfterimages(Player p) {
-        boolean storm = p.stacks(Item.PHASE_STORM) > 0;
+        boolean storm = p.build.stacks(Item.PHASE_STORM) > 0;
         // Phasensturm: eine Spur aus Nachbildern entlang der Ausweichstrecke.
         for (int i = 0; i < (storm ? STORM_AFTERIMAGE_COUNT : AFTERIMAGE_COUNT); i++) {
             var image =
@@ -129,7 +129,7 @@ final class PlayerDash {
                 p.moves.rememberDashHit(e.id);
                 run.combat.hitEnemy(
                         e,
-                        DASH_BLADE_DAMAGE_PER_STACK * p.stacks(Item.DASH_BLADE),
+                        DASH_BLADE_DAMAGE_PER_STACK * p.build.stacks(Item.DASH_BLADE),
                         Combat.Source.DASH,
                         DASH_BLADE_KNOCKBACK,
                         p.x);

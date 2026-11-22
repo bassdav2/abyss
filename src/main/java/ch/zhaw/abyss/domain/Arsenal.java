@@ -91,7 +91,7 @@ final class Arsenal {
     private void useAbility() {
         var p = run.player;
         p.energy -= p.build.module.cost();
-        p.abilityCooldown = p.abilityCooldownTotal();
+        p.abilityCooldown = p.build.abilityCooldownTotal();
         AbilityEffects.of(p.build.module).apply(run, p);
     }
 

@@ -37,7 +37,7 @@ final class AbsoluteZero {
      */
     void update(double dt) {
         var p = run.player;
-        if (p.stacks(Item.ABSOLUTE_ZERO) > 0) {
+        if (p.build.stacks(Item.ABSOLUTE_ZERO) > 0) {
             frostTime -= dt;
             if (frostTime <= 0) {
                 frostTime = INTERVAL_SECONDS;

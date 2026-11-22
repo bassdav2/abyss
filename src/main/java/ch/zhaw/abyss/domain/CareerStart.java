@@ -34,7 +34,7 @@ final class CareerStart {
             player.recompute();
         }
         for (var item : run.rewards.rollItems(meta.startRare(), Rarity.RARE))
-            if (player.stacks(item) < player.maxStacks(item)) player.install(item);
+            if (player.build.stacks(item) < player.build.maxStacks(item)) player.install(item);
         player.repairKits =
                 Math.min(player.build.stats.maxRepairKits(), player.repairKits + meta.kits());
         if (meta.startLevel() > 0) {
