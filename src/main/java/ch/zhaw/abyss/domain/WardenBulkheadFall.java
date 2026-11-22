@@ -68,7 +68,7 @@ final class WardenBulkheadFall implements BossAttack {
             if (i == gap) continue;
             int slot = fromLeft ? i : columns - 1 - i;
             double x = WALL_MARGIN + span * (slot + COLUMN_CENTER_SHARE);
-            run.addHazard(
+            run.hazards.add(
                     new Hazard(
                             x,
                             span * BULKHEAD_WIDTH_SHARE,

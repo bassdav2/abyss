@@ -90,7 +90,7 @@ final class CaptainBarrage implements BossAttack {
                                 run.player.x + k * AIMED_SPACING,
                                 AIMED_WALL_MARGIN,
                                 width - AIMED_WALL_MARGIN);
-                run.addHazard(
+                run.hazards.add(
                         new Hazard(
                                 x,
                                 AIMED_IMPACT_WIDTH,
@@ -106,7 +106,7 @@ final class CaptainBarrage implements BossAttack {
             for (double x = GRID_START_X + offset + round * GRID_ROW_SHIFT;
                     x < width - GRID_END_MARGIN;
                     x += GRID_SPACING)
-                run.addHazard(
+                run.hazards.add(
                         new Hazard(
                                 x,
                                 GRID_IMPACT_WIDTH,

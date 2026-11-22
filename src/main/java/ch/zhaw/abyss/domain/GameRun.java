@@ -981,15 +981,6 @@ public final class GameRun {
         return nextId++;
     }
 
-    /**
-     * Fügt dem Raum eine Gefahr hinzu, etwa den Einschlag eines Bossangriffs.
-     *
-     * @param hazard Gefahr
-     */
-    void addHazard(Hazard hazard) {
-        hazards.add(hazard);
-    }
-
     /** Zählt einen Abschuss; gerufen von {@link Combat}. */
     void countKill() {
         kills++;
