@@ -29,19 +29,19 @@ Vier Schichten, Abhängigkeiten zeigen nach innen: `ui` → `application` → `d
 | `infrastructure` kennt weder `ui` noch JavaFX | `infrastructureKnowsNeitherUiNorJavaFx` |
 | `ui.pixel`, `ui.art`, `ui.render` und `ui.gui` laufen ohne JavaFX | `renderingWorksWithoutJavaFx` |
 | Aus `ui` importieren nur `AbyssApplication` und `GameWindow` etwas aus `infrastructure` (bekannte Abweichung: die Präsentation erzeugt die Adapter beim Start) | `onlyTheStartupWiresInfrastructure` |
-| Keine Zyklen zwischen den Paketen | `packagesHaveNoCycles` |
+| Keine Zyklen zwischen den vier Paketen der obersten Ebene (Unterpakete zählen zu ihrem obersten Paket) | `packagesHaveNoCycles` |
 
 - **domain** – reine Spielregeln in einem Paket. Ein Tauchgang hat zwei Seiten: `GameRun` nimmt die Kommandos an (Schritt, Raumwahl, Angebote, Schrein, Werkstatt, Medkit, Notschalter, Level-Up, nächster Durchlauf, Wiederherstellen) und gibt die Ereignisse heraus; die Lesesicht `RunView` (`GameRun.view()`) beantwortet alle Abfragen. Ausserhalb der Domäne wird der Tauchgang nur über `run.view()` gelesen. `GameRun` erzeugt die Figur, alle Mitarbeiter und den Rauminhalt und besitzt, was die Reihenfolge bestimmt (Raum, Phase, Durchlauf, Route, Zufallsstrom des Raums, Kennungszähler, Spielstand des Raumeingangs). Die Regeln selbst liegen bei den Mitarbeitern, siehe «Aufbau je Bereich».
 - **application** – `GameService` ist der Controller. Er koordiniert und rechnet nicht; Belohnungsregeln (`ProgressRules`), Verbuchen (`ProgressLedger`), Startwerte (`RunStart`), Profilübergänge (`ProfileTransitions`) und das Verwahren von Profil und Spielstand (`SaveKeeper`) liegen in eigenen Klassen. Unveränderliche Werte: `Profile` (gebaut über `ProfileBuilder`), `Loadout`, `Cosmetics`, `Settings`, `Unlock`, `Career`, `SkillTree`, `Achievement` mit `AchievementCondition`. Dazu der Port `GameRepository`.
 - **infrastructure** – `FileGameRepository` setzt den Port um, dahinter `SaveFiles`, `PropertyReader`, die Codecs und die Altformate. `AudioSystem` übersetzt Ereignisse in Klänge (`EventSounds`) und gibt der Musikregie den Spielzustand; `infrastructure.music` enthält den Bordsynthesizer (`MusicEngine`), die Partituren (`Scores`) und die Musikregie (`MusicDirector`).
-- **ui.pixel** – JavaFX-freie Pixelgrundlagen: `Frame` (Framebuffer mit Alpha, Clipping, Sprites, Linien), `Sprite` (mit Leuchtebene), `LightMap` (gestuftes Licht mit Bayer-Raster), `PostProcess` (Fassade vor `Bloom`, `ColorGrade`, `Vignette`), `PixelFont`, `Viewport` (Bildmasse).
+- **ui.pixel** – JavaFX-freie Pixelgrundlagen: `Frame` (Framebuffer mit Alpha, Clipping, Sprites, Linien), `Sprite` (mit Leuchtebene), `LightMap` (gestuftes Licht mit Bayer-Raster), `Bayer` (die Rastermatrix, die auch Meer und Bootsrumpf lesen), `PostProcess` (Fassade vor `Bloom`, `ColorGrade`, `Vignette`), `PixelFont`, `Viewport` (Bildmasse).
 - **ui.art** – prozedurale Pixel-Art: `Painter` (Formen, Kugelschattierung, Kontur), `Pal` (Palette), Fassaden `DiverArt`, `EnemyArt`, `RoomArt`, `PropArt`, `IconArt` vor Familienklassen je Gegnergruppe und je Wächter (`WardenArt`, `ReactorArt`, `BroodMotherArt`, `CaptainArt`, `EmpressArt`).
-- **ui.render** – `WorldRenderer` zeichnet einen Tauchgang, den er über `GameRun.view()` liest, und hält nur die Reihenfolge der Schritte; die Ebenen zeichnen eigene Klassen (`RoomPropPainter`, `HazardPainter`, `ProjectilePainter` …), Licht `SceneLighting` und `ActorLights`, Nachbearbeitung `ScreenFinish`. `ActorPainter` (Figuren), `EventEffects` (Ereignis → Effekt), `ScreenFeel` (Blitz, Trefferpause, Zeitlupe), `FixturePainters` (Raumtechnik), `HudRenderer`, `Effects`, `Camera`, `Ocean`, `SubmarineScene` (Titel, Bootskarte, Auftakt, Siegesszene), `SpriteBank` (Zwischenspeicher). Raumzustände wirken im Renderer nur auf Licht und Partikel (Stromausfall, Alarmlichter, Lecks); ihre Regeln liegen in der Domäne.
+- **ui.render** – `WorldRenderer` zeichnet einen Tauchgang, den er über `GameRun.view()` liest, und hält nur die Reihenfolge der Schritte; die Ebenen zeichnen eigene Klassen (`RoomPropPainter`, `HazardPainter`, `ProjectilePainter` …), Licht `SceneLighting` und `ActorLights`, Nachbearbeitung `ScreenFinish`. `ActorPainter` (Figuren), `EventEffects` (Ereignis → Effekt), `ScreenFeel` (Blitz, Trefferpause, Zeitlupe), `FixturePainters` (Raumtechnik), `ConsoleLook` (Farbe und Meldung der Notschalter je Sektion), `HudRenderer`, `Effects`, `Camera`, `Ocean`, `SubmarineScene` (Titel, Bootskarte, Auftakt, Siegesszene), `SpriteBank` (Zwischenspeicher). Raumzustände wirken im Renderer nur auf Licht und Partikel (Stromausfall, Alarmlichter, Lecks); ihre Regeln liegen in der Domäne.
 - **ui.gui** – `Gui`: Bordsystem-Oberfläche im Framebuffer (Immediate-Mode), Fassade vor `GuiInput`, `FocusMap`, `GuiText`, `GuiSurfaces`, `PixelCursor`, `Controls`, `ValueControls` und `HologramCard`. Gemeinsame Masse und Farben der Oberfläche halten die Konstantenträger `GuiMetrics` und `GuiColors`.
-- **ui** – `GameWindow` ist die JavaFX-Hülle und verteilt die Arbeit: `FrameLoop` (ein Bild), `SimulationClock` (fester Takt), `RunSession` (einziger Besitzer des laufenden `GameRun`), `ScreenFlow` (aktueller Bildschirm), `KeyRouter` (Tasten), `WindowInput` (rohe Eingaben der Szene), `WindowControls`, `StartupAutomation`; dazu `PixelView` (pixelgenaue Ausgabe), `InputController` und die 16 Bildschirmklassen, die als Zustände eines State-Musters die Schnittstelle `Screen` umsetzen (siehe «Oberfläche»).
+- **ui** – `GameWindow` ist die JavaFX-Hülle und verteilt die Arbeit: `FrameLoop` (ein Bild), `SimulationClock` (fester Takt), `RunSession` (hält den laufenden `GameRun` für die Oberfläche; der Anwendungsdienst hält denselben), `ScreenFlow` (aktueller Bildschirm), `KeyRouter` (Tasten), `WindowInput` (rohe Eingaben der Szene), `WindowControls`, `StartupAutomation`; dazu `PixelView` (pixelgenaue Ausgabe), `InputController` und die 16 Bildschirmklassen, die als Zustände eines State-Musters die Schnittstelle `Screen` umsetzen (siehe «Oberfläche»).
 - **Composition Root** – `AbyssApplication` verbindet Dateispeicher, Dienst und Fenster; `Launcher` startet.
 
-Darstellung, Klang und Anwendung lesen den Tauchgang über `GameRun.view()`; von `GameRun` selbst ruft die Darstellung nur `drainEvents()` auf, um die Ereignisse eines Bildes zu entnehmen. Alle Systemoperationen eines Tauchgangs laufen über `GameService` (`step`, `chooseNextRoom`, `take`, `chooseLevelUp`, `acceptDeal`, `repair`, `useConsole`, `nextCycle`), der sie als Kommandos an `GameRun` weitergibt; wann gesichert und verbucht wird, entscheidet allein der Controller. Was die Interaktionstaste auslöst, entscheidet die Domäne (`RunView.interaction()`, Regeln in `InteractionRules`), nicht die Oberfläche.
+Darstellung, Klang und Anwendung lesen den Tauchgang über `GameRun.view()`; an `GameRun` selbst ruft die Oberfläche nichts anderes auf. Alle Systemoperationen eines Tauchgangs laufen über `GameService` (`step`, `chooseNextRoom`, `take`, `chooseLevelUp`, `acceptDeal`, `repair`, `useConsole`, `nextCycle`), der sie als Kommandos an `GameRun` weitergibt; auch die Ereignisse eines Bildes entnimmt die Bildschleife über den Dienst (`GameService.drainEvents()`); wann gesichert und verbucht wird, entscheidet allein der Controller. Was die Interaktionstaste auslöst, entscheidet die Domäne (`RunView.interaction()`, Regeln in `InteractionRules`), nicht die Oberfläche.
 
 ## Aufbau je Bereich
 
@@ -79,7 +79,7 @@ Ablauf eines Kommandos am Beispiel des Schritts: `GameService.step` ruft `GameRu
 
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
-| `Player` | Hält die sechs Teile, gibt sie mit `build()`, `supplies()`, `protection()`, `abilities()`, `melee()` und `moves()` zum Lesen heraus und führt die Übergänge aus, die mehrere Teile betreffen: Erzeugen, `recompute`, `install`, `heal`, `enterRoom`, Wiederherstellen | Information Expert (Verbund) |
+| `Player` | Hält die sechs Teile, gibt sie mit `build()`, `supplies()`, `protection()`, `abilities()`, `melee()` und `moves()` zum Lesen heraus und führt die Übergänge aus, die mehrere Teile betreffen: Erzeugen, Startzugaben (`grantStart`), `recompute`, `install`, `heal`, `enterRoom`, Anhalten nach dem Sieg (`haltForVictory`), Wiederherstellen | Information Expert (Verbund) |
 | `Build` | Klasse, Fähigkeit, Waffe, Upgrades mit Stufen, Waffenstufe, Lebensopfer und die daraus berechneten Kampfwerte (`StatSheet`) | Information Expert |
 | `Supplies` | Energie, Schrott, Medkits, Kerne, Notfallkapsel, Tiefenrausch | Information Expert |
 | `Protection` | Unverwundbarkeit, Energieschild mit Ladesperre, Barriere | Information Expert |
@@ -93,17 +93,17 @@ Lesen und Schreiben trennt die Sichtbarkeit: Oberfläche und Anwendung lesen üb
 
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
-| `EnemyBehavior` | Schnittstelle `update(Enemy, GameRun, double)`: Verhalten einer Gegnerart je Schritt. Dazu Haken und Abfragen mit leerer Vorgabe, über die eine Art sagt, was sie sonst von den anderen unterscheidet: die Folgen eines Abschusses (`defeated`, `detonate`) und feste Eigenschaften (`carriesCore`, `immovable`, `bearsShield`, `bearsShell`) | Strategie |
+| `EnemyBehavior` | Schnittstelle `update(Enemy, GameRun, double)`: Verhalten einer Gegnerart je Schritt. Dazu Haken und Abfragen mit leerer Vorgabe, über die eine Art sagt, was sie sonst von den anderen unterscheidet: die Folgen eines Abschusses (`defeated`, `detonate`), eines Ankertreffers (`anchorLanded`) und feste Eigenschaften (`carriesCore`, `immovable`, `bearsShield`, `bearsShell`) | Strategie |
 | `Brain` | Gerüst des Kampfzyklus: Vorlauf (Abklingzeit, Tick, Phasenprüfung) in der `final`-Methode `update`, danach ein Schritt des aktuellen Zustands; benannte Haken für die Arten; Zustandstabelle `EnumMap<State, BrainState>`, deren Vollständigkeit der statische Initialisierer prüft | Schablonenmethode; Kontext des State |
 | `BrainState` mit `SpawningState`, `ApproachState`, `WindupState`, `StrikeState`, `RecoverState`, `StunnedState`, `HiddenState` | Ein Schritt im jeweiligen Zustand; zustandslos, je Zustand ein geteiltes Exemplar | State |
 | 23 Klassen `<Art>Brain` von `ScuttlerBrain` bis `EggBrain` | Verhalten einer Gegnerart, zustandslos, ein geteiltes Exemplar je Art | konkrete Strategie |
 | `EnemyBehaviors` | Katalog der 28 geteilten Verhaltensexemplare; `of(EnemyKind)` als erschöpfender `switch`-Ausdruck | Simple Factory |
-| `EnemyFactory` | Einziger Ort, der `Enemy` oder `Boss` erzeugt | Simple Factory |
-| `Enemy`, `Boss` | Zustand eines Gegners und seine Reaktionen auf Treffer, Rückstoss, Betäubung und Raumtechnik; `Boss` überschreibt sie (Phasengrenze, Standfestigkeit, Panzerung) | Information Expert; Kontext der Strategie |
+| `EnemyFactory` | Einziger Ort, der `Enemy` oder `Boss` erzeugt; holt das Verhalten aus `EnemyBehaviors` und übergibt es dem Konstruktor | Simple Factory |
+| `Enemy`, `Boss` | Zustand eines Gegners und seine Reaktionen auf Treffer, Rückstoss, Betäubung und Raumtechnik; `Boss` überschreibt sie (Phasengrenze, Standfestigkeit, Panzerung) und nennt mit `phaseAt` die Phase zu einem Lebensanteil, die `Brain` im Vorlauf abfragt | Information Expert; Kontext der Strategie |
 | `EnemyKind`, `Affix` | Grundwerte und Einordnung je Art (etwa `flying()`, `lurking()`, `guarded()`); Elite-Eigenschaften mit Faktorspalte | Datentabelle |
 | `Steering`, `Strikes`, `Telegraph` | Bewegung relativ zur Figur; Angriffsbausteine (Nahkampf, Kontakt, Schuss); Vorwarnung als Wertobjekt | Pure Fabrication; Wertobjekt |
 
-Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verhalten: `EnemyDefeat` ruft die Haken `defeated` und `detonate` und fragt `carriesCore`, `HitReactions` fragt `immovable`, `DamageFactors` fragt `bearsShield` und `bearsShell`. Überschrieben sind Haken und Abfragen nur in den Gehirnen der betroffenen Arten: `HiveBrain` und `SmugglerBrain` (`defeated`, die Schmugglerdrohne zudem `carriesCore`), `FuseBrain` und `BomberBrain` (`detonate`), `TurretBrain` (`immovable`), `ShieldBearerBrain` (`bearsShield`) und `CrabBrain` (`bearsShell`). Ob eine Art lauert, ist dagegen eine Einordnung in der Datentabelle: `EnemyKind.lurking()` lesen `EnemySpawner`, `EnemyPicker` und `Enemy.separable()`.
+Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verhalten: `EnemyDefeat` ruft die Haken `defeated` und `detonate` und fragt `carriesCore`, `HitReactions` fragt `immovable`, `DamageFactors` fragt `bearsShield` und `bearsShell`, `ProjectileHits` ruft bei einem Ankertreffer `anchorLanded`. Überschrieben sind Haken und Abfragen nur in den Gehirnen der betroffenen Arten: `HiveBrain` und `SmugglerBrain` (`defeated`, die Schmugglerdrohne zudem `carriesCore`), `FuseBrain` und `BomberBrain` (`detonate`), `TurretBrain` (`immovable`), `ShieldBearerBrain` (`bearsShield`), `CrabBrain` (`bearsShell`) und `WardenBrain` (`anchorLanded`: merkt den Treffer, solange der Ankerwurf läuft). Ebenso fragen die Mitarbeiter die Herkunft eines Treffers nicht einzeln ab: `Combat.Source` beantwortet `direct`, `rollsCrit`, `plain`, `blockable` und `piercesArmor`, gelesen von `EnemyHit` und `DamageFactors`. Ob eine Art lauert, ist dagegen eine Einordnung in der Datentabelle: `EnemyKind.lurking()` lesen `EnemySpawner`, `EnemyPicker` und `Enemy.separable()`.
 
 ### Wächter (`domain/`)
 
@@ -123,13 +123,13 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 |---|---|---|
 | `RoomGenerator` | Ruft die Schritte der Raumerzeugung in fester Folge auf und baut den `RoomPlan` | Fassade |
 | `RoomStreams` | Hauptstrom und sechs Nebenströme eines Raums, je Aufruf genau einmal abgeleitet | Pure Fabrication |
-| `RouteMap`, `Escalation` | Aufbau der Route und Raumart jeder Position; Formeln der Eskalation | Pure Fabrication |
+| `RouteMap`, `Escalation` | Aufbau der Route und Raumart jeder Position (die Raumart `RoomPlan.Kind` beantwortet selbst `fight`, `guardian` und `shop`); Formeln der Eskalation | Pure Fabrication |
 | `RoomContext`, `RoomDraft`, `RoomPlan` | Eckdaten als Parameterobjekt; Sammeln der Teile; unveränderliches Ergebnis | Erbauer |
 | `LayoutGenerator`, `WaveGenerator`, `EnemyPicker`, `HordeGenerator`, `FixturePlacer`, `ObstaclePlacer`, `ThreatPicker`, `ConditionRules`, `SalvagePlanner` | Je ein Schritt der Raumerzeugung; der Zufallsstrom ist immer Parameter | Pure Fabrication |
-| `SectorProfile`, `WeightedTable`, `HordeMix`, `PlatformTemplate` | Raumdaten je Sektion mit Rückfall auf die letzte; gewichtete Ziehung; Schwarmmischung; Stegvorlagen | Datentabelle |
+| `SectorProfile`, `WeightedTable`, `HordeMix`, `PlatformTemplate` | Daten je Sektion mit Rückfall auf die letzte (Name, Kampfthemen, Notschaltereffekt, Wächter, Gegner-, Schwarm- und Technikauswahl); gewichtete Ziehung; Schwarmmischung; Stegvorlagen | Datentabelle |
 | `Machinery` | Führt die Raumtechnik in Listenreihenfolge und bedient die Notschalter | Kontext der Strategie |
 | `FixtureMechanism` mit `Conveyor`, `Fan`, `Vent`, `Press`, `LaserMechanism` | Wirkung je Anlagenart, zugeordnet über eine `EnumMap` in `Machinery`; Notschalter mit Null-Objekt `NONE` | Strategie |
-| `ConsoleEffect` | Sektionseffekt eines Notschalters, vier Konstanten mit eigenem Rumpf | Enum mit Verhalten |
+| `ConsoleEffect` | Sektionseffekt eines Notschalters: abstrakte Klasse mit vier Konstanten mit eigenem Rumpf; welche gilt, steht als Spalte in `SectorProfile` | Enum mit Verhalten |
 | `Fixture` mit `FixtureCycle`, `Hazard` mit `HazardRhythm`, `SupplyCrate` | Anlagen, Gefahren und Kisten mit Takt als Daten | Datentabelle |
 
 ### Belohnungen (`domain/`)
@@ -138,17 +138,17 @@ Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verha
 |---|---|---|
 | `Rewards` | Auslage eines gesicherten Raums: öffnen, jede Wahl genau einmal abrechnen, schliessen | Fassade des Teilsystems |
 | `OfferGenerator`, `UpgradeRoller` | Erzeugt und bepreist die Angebote; zieht Upgrades nach Seltenheitsgewicht | Simple Factory; Pure Fabrication |
-| `Offer` | Angebot als Wertobjekt; `possibleFor(Player)` beantwortet, ob die Figur es noch nehmen kann (der Preis zählt dabei nicht); `reward()` ist der einzige Verteiler von der Angebotsart zur Belohnung; die Dienstangebote tragen Titel und Wirkung als Spalten von `Offer.Type` | Simple Factory |
+| `Offer` | Angebot als Wertobjekt; `possibleFor(Player)` beantwortet, ob die Figur es noch nehmen kann (der Preis zählt dabei nicht), `affordableFor(Player)`, ob ihr Schrott reicht; `reward()` ist der einzige Verteiler von der Angebotsart zur Belohnung; die Dienstangebote tragen Titel und Wirkung als Spalten von `Offer.Type` | Simple Factory |
 | `Reward` (versiegelt) mit `InstallUpgrade`, `EquipWeapon`, `RaiseWeaponLevel`, `GrantMedkit`, `Heal`, `GrantEnergy`, `GrantScrap`, `RandomUpgrades` | Wirkung einer Belohnung; `grant` = `refusedBy`, `applyTo`, `announce` | Schablonenmethode; Polymorphie |
 | `Reward.Bundle` | Mehrere Belohnungen als eine (Vorräte, zwei Schreingewinne); meldet selbst | Kompositum |
-| `ShrineDeal`, `Sacrifice` | Schreinhandel; Opfer mit Null-Objekt `NONE` | Datentabelle; Null-Objekt |
+| `ShrineDeal`, `Sacrifice` | Schreinhandel als Zeile mit Opfer und verfluchtem Upgrade als Spalten; Opfer mit Null-Objekt `NONE` | Datentabelle; Null-Objekt |
 | `Item`, `Rarity`, `EvolutionRecipe`, `Weapon`, `Synergy`, `DiverClass`, `MetaBonus` mit `MetaBonusBuilder` | Kataloge mit Spalten; dauerhafte Verstärkungen | Datentabelle; Erbauer |
 
 ### Anwendung (`application/`)
 
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
-| `GameService` | Einziger Einstieg der Oberfläche: Tauchgang beginnen, fortsetzen, Schritt, Raumwahl, Angebote, sichern, Ergebnis verbuchen, freischalten; entscheidet, wann gesichert und verbucht wird | Controller (GRASP) |
+| `GameService` | Einziger Einstieg der Oberfläche: Tauchgang beginnen, fortsetzen, Schritt, Raumwahl, Angebote, Ereignisse eines Bildes entnehmen, sichern, Ergebnis verbuchen, freischalten; entscheidet, wann gesichert und verbucht wird | Controller (GRASP) |
 | `SaveKeeper` | Verwahrt Profil und Spielstand im Repository, hält den zuletzt gesicherten Spielstand und macht Ein- und Ausgabefehler zu Meldungen für die Oberfläche | Verwahrer des Memento |
 | `ProgressRules`, `ProgressLedger` | Belohnungsregeln als reine Funktionen (etwa `killCredit` für die Erfahrung aus Abschüssen); Verbuchen im Profil (Kerne, Erfahrung, Meisterschaft, Erfolge) | Pure Fabrication |
 | `RunStart`, `ProfileTransitions` | Startprüfung und Startwerte eines Tauchgangs, Seed des Tagestauchgangs; Übergänge des Profils über `ProfileBuilder` | Pure Fabrication |
@@ -205,16 +205,16 @@ Die Bildschirme sind ein State-Muster: `ScreenFlow` ist der Kontext, `Screen` de
 | `Screens` | Erzeugt jeden Bildschirm einmal je Fenster und ordnet jeder `ScreenId` ihren Bildschirm zu (erschöpfender `switch`) | Simple Factory |
 | `ScreenNavigation`, `ScreenServices` | Die zwei Rollen, über die ein Bildschirm den Bildschirm wechselt bzw. Dienst, Tauchgang, Grafikbank und Meldungen erreicht; umgesetzt von `ScreenFlow` bzw. `GameWindow`. Auch die Hilfsklassen der Bildschirme nehmen nur diese Rollen, etwa die Angebotskarten (`OfferCards`) | Indirection |
 | `WindowInput`, `KeyRouter`, `KeyContext` | Rohe JavaFX-Eingaben der Szene annehmen; eine Taste verteilen (Fensterkürzel, Escape, Bordsystem, Taste des Bildschirms); Empfänger von `escape` und `key` (Bildschirmwechsel, Tauchgang, Dienst) | Pure Fabrication; Parameterobjekt |
-| `RunSession`, `FrameLoop` | Einziger Besitzer des laufenden `GameRun`; Ablauf eines Bildes | Pure Fabrication |
+| `RunSession`, `FrameLoop` | Hält den laufenden `GameRun` für die Oberfläche (Start, Fortsetzen, nächster Durchlauf, Weg zum Ergebnis); Ablauf eines Bildes | Pure Fabrication |
 
-Ablauf eines Bildschirmwechsels: `WindowInput` gibt eine gedrückte Taste an `KeyRouter`. Dieser behandelt Fensterkürzel selbst und überlässt Escape und die übrigen Tasten dem aktuellen Bildschirm (`ScreenFlow.current().escape(…)` bzw. `key(…)`). Der Bildschirm ruft einen Wechsel aus `ScreenNavigation` auf, etwa `pause()`. `ScreenFlow` bereitet den Zielbildschirm wo nötig vor (frischer Entwurf, Reiter), setzt die neue `ScreenId`, vergisst Tasten und Fokus und stellt den Mauszeiger um. Der Wechsel wirkt sofort, auch mitten im Zeichnen; `FrameLoop` zeichnet ab dem nächsten Bild den neuen Bildschirm. Knöpfe im Bordsystem lösen denselben Wechsel aus dem Zeichnen heraus aus (`navigation.play()`), `RunSession` öffnet Level-Up und Ergebnis. Diagramm [12-navigation](diagrams/12-navigation.svg).
+Ablauf eines Bildschirmwechsels: `WindowInput` gibt eine gedrückte Taste an `KeyRouter`. Dieser behandelt Fensterkürzel selbst und überlässt Escape und die übrigen Tasten dem aktuellen Bildschirm (`ScreenFlow.current().escape(…)` bzw. `key(…)`). Der Bildschirm ruft einen Wechsel aus `ScreenNavigation` auf, etwa `pause()`. `ScreenFlow` bereitet den Zielbildschirm wo nötig vor (frischer Entwurf, Reiter), setzt in der privaten Methode `setScreen` die neue `ScreenId`, vergisst Tasten und Fokus und stellt den Mauszeiger um. Der Wechsel wirkt sofort, auch mitten im Zeichnen; `FrameLoop` zeichnet ab dem nächsten Bild den neuen Bildschirm. Knöpfe im Bordsystem lösen denselben Wechsel aus dem Zeichnen heraus aus (`navigation.play()`), `RunSession` öffnet Level-Up und Ergebnis über die benannten Wechsel `ScreenFlow.levelUp()` und `ScreenFlow.showOutcome()`. Diagramm [12-navigation](diagrams/12-navigation.svg).
 
 ## Entwurfsmuster
 
 | Muster | Umsetzung | Nutzen |
 |---|---|---|
-| State | `Brain` als Kontext, `BrainState` mit sieben Zuständen (`SpawningState` … `HiddenState`); `ScreenFlow` als Kontext, `Screen` mit 16 Bildschirmklassen (`TitleScreen` … `PlayScreen`) | Kampfzyklus und Bildschirme ohne Fallunterscheidung über den Zustand |
-| Strategie | `EnemyBehavior` (28: 23 Gegnerarten, 5 Wächter; mit Haken und Abfragen je Art); `BossAttack` (46 Muster); `AbilityEffect` (8); `FixtureMechanism` (5); `FixturePainter` (6); `EventReaction`; `AchievementCondition`; `Weapon` als Daten-Strategie der Angriffe | Neue Gegner, Muster und Fähigkeiten ohne Änderung an `GameRun` |
+| State | `Brain` als Kontext, `BrainState` mit sieben Zuständen (`SpawningState` … `HiddenState`); `ScreenFlow` als Kontext, `Screen` mit 16 Bildschirmklassen (`TitleScreen` … `PlayScreen`) | Kampfzyklus und Bildschirme ohne `switch` über die Zustandskennung (Hintergrund je Bildschirm: siehe «Bekannte Grenzen») |
+| Strategie | `EnemyBehavior` (28: 23 Gegnerarten, 5 Wächter; mit Haken und Abfragen je Art); `BossAttack` (46 Muster); `AbilityEffect` (8); `FixtureMechanism` (5); `FixturePainter` (6); `EventReaction`; `EnemyDrawing` (28 Gegnerzeichnungen als Methodenverweise); `Drawing` (Symbole und kleine Grafiken); `FurniturePicker` (Möbelwahl je Raumthema); `HelmetStyle` (4 Helmformen); `AchievementCondition`; `Weapon` als Daten-Strategie der Angriffe | Neue Gegner, Muster und Fähigkeiten ohne Änderung an `GameRun` |
 | Schablonenmethode | `Brain.update` (final) mit Haken; `BossBrain` mit fester Hakenfolge; `Reward.grant`; `DrumSound` | Fester Ablauf, Unterschiede an benannten Stellen |
 | Simple Factory | `EnemyBehaviors.of`, `EnemyFactory`, `AbilityEffects`, `OfferGenerator`, `Offer.reward()`, `FixturePainters`, `DrumSound.create`, `Screens` | Erzeugungswissen an einer Stelle; erschöpfender `switch` vom Compiler geprüft |
 | Fassade | `GameRun` (Kommandos) und `RunView` (Abfragen); `Combat`, `Arsenal`, `Rewards`; `RoomGenerator`; `WorldRenderer`, `ActorPainter`, `Effects`, `HudRenderer`, `Gui`, `Frame`, `PostProcess`; `MusicEngine`, `AudioSystem`; `EnemyArt`, `DiverArt`, `RoomArt` | Öffentlicher Vertrag bleibt, Teilsystem dahinter ist geteilt |
@@ -226,9 +226,9 @@ Ablauf eines Bildschirmwechsels: `WindowInput` gibt eine gedrückte Taste an `Ke
 | Null-Objekt | `Sacrifice.NONE`, `MetaBonus.NONE`, `FixtureMechanism.NONE`, `EventReaction.NONE`, `GameService.CareerReport.NONE` | Sonderfälle ohne `null` |
 | Erbauer | `RoomDraft`, `MetaBonusBuilder`, `ProfileBuilder`, `TreeBlueprint`, `RoomArtBuilder`, `InputFrame.Builder` | Viele Komponenten, unveränderliches Ergebnis |
 | Datentabelle statt Verzweigung | `EnemyKind`, `Affix`, `Rarity`, `Item`, `Weapon`, `SectorProfile`, `AttackRotation`, `HordeMix`, `PlatformTemplate` | Varianten unterscheiden sich nur in Daten |
-| Beobachter (Pull) | `GameEvent`-Liste in `EventLog`, von UI und Audio pro Bild über `GameRun.drainEvents()` entnommen | Effekte/Audio ohne Rückwirkung auf Regeln |
+| Ereignisliste mit Abholung (kein Beobachter) | `EventLog` sammelt die `GameEvent` des Tauchgangs; `FrameLoop` entnimmt sie je Bild über `GameService.drainEvents()` und gibt jedes an `WorldRenderer` (Verteiltabelle in `EventEffects`) und an den Ton weiter | Die Regeln kennen ihre Leser nicht, niemand meldet sich an; Effekte und Ton wirken nicht auf die Regeln zurück |
 | Wertobjekte | Records: `RoomPlan`, `RunSetup`, `RunCheckpoint`, `StatSheet`, `Offer`, `Profile` | Unveränderlichkeit, einfache Tests |
-| Zwischenspeicher | `SpriteBank`, `PropArt`, `IconArt` | Grafik nur einmal malen |
+| Zwischenspeicher | `SpriteBank`; `SpriteCache` hinter `PropArt` und `IconArt` | Grafik nur einmal malen |
 
 ## Architekturentscheidungen
 
@@ -245,7 +245,7 @@ Gespeichert werden Seed, Zyklus, Druckstufe, Route, Klasse, Waffe mit Stufe, Mod
 Zwei Properties-Dateien, atomar geschrieben. Format 1/2 wird gelesen: Profilfortschritt skaliert, alte Freischaltungen übernommen, Raum-Sicherungen bestmöglich in dieselbe Sektion übertragen; das Original bleibt als `.bak`. Profil und Checkpoint sind keine gemeinsame Transaktion.
 
 ### ADR-05 · Ereignisse für Rückmeldung (erweitert)
-50 Ereignisarten (Treffer, Krit, Block, Explosion, Boss-Auftritt, Phasenwechsel, Raumtechnik …). Pro Bild entnimmt die UI alle Ereignisse; Renderer und Audio werten sie getrennt aus.
+55 Ereignisarten (Treffer, Krit, Block, Explosion, Boss-Auftritt, Phasenwechsel, Raumtechnik …). Pro Bild entnimmt die UI alle Ereignisse über `GameService.drainEvents()`; Renderer und Audio werten sie getrennt aus.
 
 ### ADR-06 · Generator mit festen Wächtern und variabler Geometrie
 Vier Sektionen à sechs Positionen; Wächter an 5, 11, 17 und die Brücke an 24, Werkstätten danach. Sonderräume (Elite, Schwarzmarkt, Kapelle, Versorgung) werden pro Sektion gemischt. Seed und Abzweig bestimmen Thema, Breite (1–1,75 Bildschirme), Laufstege aus Vorlagen, Wellen nach Bedrohungsbudget, Gefahren und Kisten.
