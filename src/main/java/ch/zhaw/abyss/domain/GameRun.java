@@ -782,7 +782,11 @@ public final class GameRun {
      */
     private void rewardTrial() {
         clearedThreats.add(room.threat());
-        drop(Pickup.Kind.CORE, TRIAL_REWARD_CORES, layout().rewardX(), FLOOR - TRIAL_REWARD_HEIGHT);
+        loot.drop(
+                Pickup.Kind.CORE,
+                TRIAL_REWARD_CORES,
+                layout().rewardX(),
+                FLOOR - TRIAL_REWARD_HEIGHT);
         emit(
                 new GameEvent(
                         GameEvent.Type.MACHINE,
@@ -988,28 +992,6 @@ public final class GameRun {
     /** Zählt einen Abschuss; gerufen von {@link Combat}. */
     void countKill() {
         kills++;
-    }
-
-    /**
-     * Lässt ein Fundstück fallen. Leitet weiter an {@link Loot}; kann Kennungen verbrauchen und aus
-     * dem Zufallsstrom des Raums ziehen.
-     *
-     * @param kind Art des Fundstücks
-     * @param value Wert
-     * @param x Position, horizontal
-     * @param y Position, vertikal
-     */
-    void drop(Pickup.Kind kind, double value, double x, double y) {
-        loot.drop(kind, value, x, y);
-    }
-
-    /**
-     * Zerbricht eine Vorratskiste. Leitet weiter an {@link Loot}.
-     *
-     * @param crate Kiste
-     */
-    void breakCrate(SupplyCrate crate) {
-        loot.breakCrate(crate);
     }
 
     /**

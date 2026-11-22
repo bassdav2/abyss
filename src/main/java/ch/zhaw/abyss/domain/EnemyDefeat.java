@@ -94,9 +94,9 @@ final class EnemyDefeat {
                         ? SUMMONED_SALVAGE
                         : e.kind.salvage() + (e.affix.elite() ? ELITE_BONUS_SALVAGE : 0);
         if (salvage > 0) run.loot.dropScrap(e.x, e.centerY(), salvage);
-        run.drop(Pickup.Kind.SHARD, e.shardReward(), e.x, e.centerY());
+        run.loot.drop(Pickup.Kind.SHARD, e.shardReward(), e.x, e.centerY());
         if (e.affix.elite() || e.kind == EnemyKind.SMUGGLER)
-            run.drop(Pickup.Kind.CORE, CORE_DROP_COUNT, e.x, e.centerY());
+            run.loot.drop(Pickup.Kind.CORE, CORE_DROP_COUNT, e.x, e.centerY());
     }
 
     /**

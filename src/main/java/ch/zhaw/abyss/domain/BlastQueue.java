@@ -157,7 +157,7 @@ final class BlastQueue {
                 if (crate.intact()
                         && Math.hypot(crate.x() - x, crate.y() - CRATE_CENTER_HEIGHT - y)
                                 < radius + CRATE_HIT_RADIUS
-                        && crate.hit(CRATE_BREAK_DAMAGE)) run.breakCrate(crate);
+                        && crate.hit(CRATE_BREAK_DAMAGE)) run.loot.breakCrate(crate);
         }
         if (hurtsPlayer
                 && Math.hypot(run.player.x - x, run.player.centerY() - y)
