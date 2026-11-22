@@ -8,10 +8,10 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 import java.util.Random;
 
 /**
- * Rein visuelle Effekte in Welt-Pixelkoordinaten: Partikel, Ringe, Blitze, Explosionen, Nachbilder,
- * Brandflecken, Blitzlichter und schwebende Zahlen. Nichts davon wirkt auf die Spielregeln zurück.
- * Hält den einen gemeinsamen Zufallsstrom der Darstellung ({@link #random()}); Erzeugen und auch
- * Zeichnen ziehen daraus, die Reihenfolge der Aufrufe ist deshalb Verhalten.
+ * Führt die rein visuellen Effekte in Welt-Pixelkoordinaten: Partikel, Ringe, Blitze, Explosionen,
+ * Nachbilder, Brandflecken, Blitzlichter und schwebende Zahlen. Nichts davon wirkt auf die
+ * Spielregeln zurück. Hält den einen gemeinsamen Zufallsstrom der Darstellung ({@link #random()});
+ * Erzeugen und auch Zeichnen ziehen daraus, die Reihenfolge der Aufrufe ist deshalb Verhalten.
  *
  * <p>Muster: Fassade, Mitspieler {@link ParticleSystem}, {@link TimedEffects}.
  */
