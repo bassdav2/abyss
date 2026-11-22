@@ -260,29 +260,17 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         return session.run();
     }
 
-    /**
-     * Liefert den Zeichner der Welt für die Mitarbeiter des Fensters.
-     *
-     * @return Zeichner des Fensters
-     */
+    /** Zeichner der Welt, für die Mitarbeiter des Fensters. */
     WorldRenderer renderer() {
         return renderer;
     }
 
-    /**
-     * Liefert die Eingabe des Spiels für die Mitarbeiter des Fensters.
-     *
-     * @return Eingabe des Fensters
-     */
+    /** Eingabe des Spiels, für die Mitarbeiter des Fensters. */
     InputController input() {
         return input;
     }
 
-    /**
-     * Liefert die Bedienoberfläche für die Mitarbeiter des Fensters.
-     *
-     * @return Bedienoberfläche des Fensters
-     */
+    /** Bedienoberfläche, für die Mitarbeiter des Fensters. */
     Gui gui() {
         return gui;
     }
@@ -296,20 +284,12 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         audio.play(name);
     }
 
-    /**
-     * Liefert die Ausgabe auf die Zeichenfläche für die Bildschleife.
-     *
-     * @return Ausgabe des Fensters
-     */
+    /** Ausgabe auf die Zeichenfläche, für Bildschleife und Mauseingabe. */
     PixelView view() {
         return view;
     }
 
-    /**
-     * Liefert den Bildschirmzustand für die Mitarbeiter des Fensters.
-     *
-     * @return Bildschirmzustand des Fensters
-     */
+    /** Bildschirmzustand, für die Mitarbeiter des Fensters. */
     ScreenFlow screenFlow() {
         return screens;
     }
@@ -356,11 +336,7 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         audio.close();
     }
 
-    /**
-     * Name des angezeigten Bildschirms für die Oberflächenprüfung.
-     *
-     * @return aktuell angezeigter Bildschirm, für Komponententests
-     */
+    /** Name des angezeigten Bildschirms ({@link ScreenId}), für die Oberflächenprüfung. */
     public String screenName() {
         return screens.screen().name();
     }
