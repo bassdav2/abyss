@@ -3,9 +3,9 @@ package ch.zhaw.abyss.domain;
 import java.util.Random;
 
 /**
- * Leitet den Hauptstrom und die sechs Nebenströme eines Raums aus Routen-Seed, Zyklus, Druckstufe,
- * Raumposition und Abzweig ab; alle Ströme entstehen genau einmal je Aufruf von {@link
- * RoomGenerator#room(int, int)}.
+ * Leitet den Hauptstrom und die sechs Nebenströme eines Raums aus Routen-Seed, Durchlauf,
+ * Schwierigkeit, Raumposition und Abzweig ab; alle Ströme entstehen genau einmal je Aufruf von
+ * {@link RoomGenerator#room(int, int)}.
  *
  * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link RoomGenerator}.
  */
@@ -40,10 +40,10 @@ final class RoomStreams {
     /** Mischfaktor des Abzweigs im Raum-Seed; Wert nie ändern. */
     private static final long BRANCH_MIX_FACTOR = 8191L;
 
-    /** Mischfaktor des Zyklus im Raum-Seed; Wert nie ändern. */
+    /** Mischfaktor des Durchlaufs im Raum-Seed; Wert nie ändern. */
     private static final long CYCLE_MIX_FACTOR = 31337L;
 
-    /** Mischfaktor der Druckstufe im Raum-Seed; Wert nie ändern. */
+    /** Mischfaktor der Schwierigkeit im Raum-Seed; Wert nie ändern. */
     private static final long PRESSURE_MIX_FACTOR = 7_777_777L;
 
     /** Hauptstrom: Thema, Breite, Stegvorlagen, Wellen, Gefahren, Kisten, Variante. */
@@ -72,8 +72,8 @@ final class RoomStreams {
      * einer frischen Instanz des Hauptstroms, nie aus dem Hauptstrom selbst.
      *
      * @param seed Routen-Seed
-     * @param cycle Zyklus ab 0
-     * @param pressure Druckstufe ab 0
+     * @param cycle Durchlauf ab 0
+     * @param pressure Schwierigkeit ab 0
      * @param depth Raumposition ab 0
      * @param branch Abzweig 0 oder 1
      */
