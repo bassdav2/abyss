@@ -2,7 +2,14 @@ package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.ui.gui.Gui;
 
-/** Das Spiel ohne Bildschirm darüber. */
+/**
+ * Das laufende Spiel ohne Bildschirm darüber: zeichnet kein Bordsystem und gibt Tasten und Maus an
+ * den Tauchgang.
+ *
+ * <p>Zustandslos.
+ *
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
+ */
 final class PlayScreen implements Screen {
     /**
      * Zeichnet nichts: Über dem laufenden Spiel liegt kein Bordsystem.

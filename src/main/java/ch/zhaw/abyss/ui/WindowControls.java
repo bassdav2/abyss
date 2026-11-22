@@ -14,8 +14,8 @@ import javafx.util.Duration;
 import java.awt.image.BufferedImage;
 
 /**
- * Was nur JavaFX am Fenster kann: Vollbild, Mauszeiger, Fokus, verzögerte Aufträge, Bildschirmabzug
- * und Beenden.
+ * Was nur JavaFX am Fenster kann: Szene aufbauen, Vollbild, Mauszeiger, Fokus, verzögerte Aufträge,
+ * Bildschirmabzug und Beenden.
  *
  * <p>Muster: Indirection (aus {@link GameWindow} gelöst), Mitspieler {@link StartupAutomation},
  * {@link KeyRouter}.

@@ -20,7 +20,7 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
 /**
  * Zeichnet die Bootskarte eines Tauchgangs: Sektoren mit ihren Wächtern und den aktuellen Raum.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class MapScreen implements Screen {
     /**

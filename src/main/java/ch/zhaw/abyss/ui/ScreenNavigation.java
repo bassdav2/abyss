@@ -5,6 +5,9 @@ package ch.zhaw.abyss.ui;
  *
  * <p>Jeder Wechsel wirkt sofort, auch mitten im Zeichnen eines Bildschirms: Eingaben und Fokus
  * werden zurückgesetzt, und der alte Bildschirm zeichnet sein Bild danach zu Ende.
+ *
+ * <p>Muster: Indirection (Rolle zwischen Bildschirmen und Bildschirmzustand), umgesetzt von {@link
+ * ScreenFlow}.
  */
 interface ScreenNavigation {
     /** Wechselt zum Titel und gibt einen laufenden Tauchgang frei. */

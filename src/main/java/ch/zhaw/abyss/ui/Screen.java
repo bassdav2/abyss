@@ -2,7 +2,17 @@ package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.ui.gui.Gui;
 
-/** Ein Bildschirm des Fensters als Zustand der Navigation. */
+/**
+ * Ein Bildschirm des Fensters als Zustand der Navigation: zeichnet sein Bordsystem, sagt, wie er
+ * Musik, Hintergrund und Eingabe beeinflusst, und führt Escape und seine Tasten aus.
+ *
+ * <p>Die Vorgaben der {@code default}-Methoden gelten für die Menüs ausserhalb des Tauchgangs;
+ * jeder Bildschirm überschreibt nur, worin er abweicht. Die Abfragen ohne Parameter kapseln je
+ * einen früheren Vergleich mit einer {@link ScreenId}.
+ *
+ * <p>Muster: State (Zustand), Kontext {@link ScreenFlow}, konkrete Zustände sind die 16
+ * Bildschirmklassen, die {@link Screens} erzeugt.
+ */
 interface Screen {
     /** Dämpfung der Musik unter Pause, Ausrüstung, Bootskarte und Menüs aus der Pause (0 bis 1). */
     double PAUSE_MUSIC_DAMPING_SHARE = .72;

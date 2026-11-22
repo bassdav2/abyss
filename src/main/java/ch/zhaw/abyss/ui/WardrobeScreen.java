@@ -24,7 +24,8 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
  * Entwurf des Aussehens bis zum Übernehmen.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst), Mitspieler {@link LoadoutDraft}.
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link
+ * LoadoutDraft}.
  */
 final class WardrobeScreen implements Screen {
     /** Oberkante der ersten Kategorie unter der Kopfzeile in Oberflächenpixeln: {@value}. */

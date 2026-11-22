@@ -19,7 +19,8 @@ import java.time.LocalDate;
  * Zeichnet den Bildschirm Vorbereitung: Klassenwahl in Spinden, Personalakte, Wahl von Waffe,
  * Fähigkeit und Schwierigkeit, Startoptionen und Tauchhebel; merkt sich den Seed über Besuche.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst), Mitspieler {@link LoadoutDraft}.
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link
+ * LoadoutDraft}.
  */
 final class LoadoutScreen implements Screen {
     /** Oberkante der Platten für Startoptionen und Tauchhebel in Oberflächenpixeln: {@value}. */

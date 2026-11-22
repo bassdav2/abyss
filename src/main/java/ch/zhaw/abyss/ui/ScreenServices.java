@@ -10,6 +10,9 @@ import ch.zhaw.abyss.ui.render.SpriteBank;
  * Dienste des Fensters für die Bildschirmklassen: Anwendungsdienst, Tauchgang, Grafikbank,
  * Einstellungen, Meldungen und Beenden. Die Bildschirme enthalten keine Spielregeln, sie rufen nur
  * Anwendungsfälle auf.
+ *
+ * <p>Muster: Indirection (Rolle zwischen Bildschirmen und Fenster), umgesetzt von {@link
+ * GameWindow}.
  */
 interface ScreenServices {
     /**

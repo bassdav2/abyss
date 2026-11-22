@@ -5,6 +5,8 @@ import java.util.EnumMap;
 /**
  * Erzeugt alle Bildschirme des Fensters einmal und ordnet jeder Kennung ihren Bildschirm zu; die
  * Bildschirme leben so lange wie das Fenster.
+ *
+ * <p>Muster: Simple Factory (Fabrik der konkreten Zustände), Mitspieler {@link ScreenFlow}.
  */
 final class Screens {
     private final TitleScreen titleScreen;

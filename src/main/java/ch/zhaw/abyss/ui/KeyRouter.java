@@ -103,8 +103,7 @@ final class KeyRouter {
     private final KeyContext context;
 
     /**
-     * Legt den Verteiler an und übernimmt Dienst, Oberfläche und Bildschirme des Tauchgangs vom
-     * Fenster.
+     * Legt den Verteiler an und übernimmt Dienst, Oberfläche und Bildschirmzustand vom Fenster.
      *
      * @param window Fenster mit Bildschirmzustand ({@link GameWindow#screenFlow()}) und
      *     Bildschirmwechseln
@@ -161,18 +160,14 @@ final class KeyRouter {
         }
     }
 
-    /**
-     * Führt Escape je Bildschirm aus: im Spiel Auftakt überspringen oder Pause, aus Bildschirmen
-     * des Tauchgangs zurück ins Spiel, aus Optionen und Steuerung zurück zur Pause oder zum Titel,
-     * im Ergebnis die Siegesszene beenden, sonst zum Titel.
-     */
+    /** Überlässt Escape dem aktuellen Bildschirm ({@link Screen#escape(KeyContext)}). */
     private void escape() {
         screens.current().escape(context);
     }
 
     /**
-     * Führt die Taste auf dem aktuellen Bildschirm aus, nachdem das Bordsystem sie schon erhalten
-     * hat.
+     * Überlässt die Taste dem aktuellen Bildschirm ({@link Screen#key(Press, int, KeyContext)}),
+     * nachdem das Bordsystem sie schon erhalten hat.
      *
      * @param key gedrückte Taste
      * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer

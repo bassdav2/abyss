@@ -12,8 +12,10 @@ import java.util.EnumMap;
  * <p>Ein Wechsel wirkt sofort, auch mitten im Zeichnen eines Bildes. Nicht zuständig für den
  * Tauchgang selbst ({@link RunSession}) und für die Verteilung der Tasten ({@link KeyRouter}).
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link MenuScreens},
- * {@link RunScreens}, {@link RunSession}.
+ * <p>Erfüllt die Wechsel der Bildschirmklassen ({@link ScreenNavigation}).
+ *
+ * <p>Muster: State (Kontext), Zustand {@link Screen}, konkrete Zustände aus {@link Screens},
+ * Mitspieler {@link RunSession}.
  */
 final class ScreenFlow implements ScreenNavigation {
     private final WorldRenderer renderer;

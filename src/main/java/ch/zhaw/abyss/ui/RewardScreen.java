@@ -21,7 +21,7 @@ import java.util.List;
  * Zeichnet die Beute, den Schwarzmarkt und die Werkstatt eines Raums als Angebotskarten und nimmt
  * ein Angebot.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link OfferCards}.
  */
 final class RewardScreen implements Screen {
     /** Höchstzahl der Angebote, die als grosse Karten nebeneinander stehen: {@value}. */

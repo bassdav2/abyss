@@ -13,7 +13,7 @@ import ch.zhaw.abyss.ui.gui.GuiColors;
 /**
  * Zeichnet den Titelbildschirm mit Hauptmenü, Statistikzeile und Versionsangabe.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class TitleScreen implements Screen {
     /** Zahl der Tasten in der Hauptreihe mit gespeichertem Tauchgang: {@value}. */

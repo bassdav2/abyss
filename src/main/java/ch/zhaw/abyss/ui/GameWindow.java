@@ -21,13 +21,14 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * JavaFX-Hülle des Spiels: baut Fenster und Szene, nimmt rohe Eingaben entgegen und bietet Start
- * und Oberflächenprüfung einen Einstieg, der an die Mitarbeiter weiterleitet. Enthält keine
- * Spielregeln.
+ * JavaFX-Hülle des Spiels: baut Fenster und Mitarbeiter, bietet den Bildschirmen seine Dienste
+ * ({@link ScreenServices}) und Start und Oberflächenprüfung einen Einstieg, der an die Mitarbeiter
+ * weiterleitet. Enthält keine Spielregeln.
  *
  * <p>Nicht zuständig für den Bildschirmzustand ({@link ScreenFlow}), den Ablauf eines Bildes
  * ({@link FrameLoop}), den Tauchgang im Fenster ({@link RunSession}), die Verteilung der Tasten
- * ({@link KeyRouter}) und die Startparameter ({@link StartupAutomation}).
+ * ({@link KeyRouter}), die rohen Eingaben ({@link WindowInput}) und die Startparameter ({@link
+ * StartupAutomation}).
  *
  * <p>Muster: Fassade (öffentlicher Vertrag für Startpunkt und Oberflächenprüfung), Mitspieler
  * {@link ScreenFlow}, {@link FrameLoop}, {@link RunSession}, {@link KeyRouter}, {@link

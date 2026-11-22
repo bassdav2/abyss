@@ -9,7 +9,7 @@ import ch.zhaw.abyss.domain.DiverClass;
  * und Rückweg liest. Der Entwurf entsteht beim ersten Öffnen der Vorbereitung und ist danach nie
  * mehr {@code null}.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
+ * <p>Muster: Pure Fabrication.
  */
 final class LoadoutDraft {
     private Loadout loadout;

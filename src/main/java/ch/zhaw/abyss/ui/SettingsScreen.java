@@ -16,7 +16,7 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
 /**
  * Zeichnet den Bildschirm Optionen und hält den Entwurf der Einstellungen bis zum Übernehmen.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class SettingsScreen implements Screen {
     /** Linke Kante der Schottplatte in Oberflächenpixeln: {@value}. */

@@ -8,7 +8,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * Färbt Symbole der Bildschirme: Rahmenfarbe je Seltenheit und dunkle Silhouette für Gesperrtes
  * oder noch nicht Gefundenes.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
+ * <p>Muster: Pure Fabrication.
  */
 final class IconStyle {
     /** Bitversatz des Alphakanals in einem ARGB-Wert. */

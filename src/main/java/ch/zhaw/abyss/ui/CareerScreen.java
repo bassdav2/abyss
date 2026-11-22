@@ -20,7 +20,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet den Bildschirm Talente mit Reitern, Rangleiste und der gewählten Seite: einem Skill-Baum
  * oder der Waffenmeisterschaft.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class CareerScreen implements Screen {
     /**

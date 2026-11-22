@@ -13,7 +13,7 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
  * Zeichnet den Bildschirm Freischalten mit neun Reitern und der Seite des gewählten Reiters:
  * Freischaltungen je Kategorie, Sammlung, Erfolge oder Synergien.
  *
- * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
+ * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class ArchiveScreen implements Screen {
     /** Reiter der Seite Sammlung: {@value}. */
