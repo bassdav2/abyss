@@ -162,7 +162,7 @@ final class PlayerPainter {
         boolean flip = p.facing() < 0;
         boolean blink =
                 p.protection().invulnerableTime() > INVULNERABLE_BLINK_MIN_SECONDS
-                        && p.dashTime() <= 0
+                        && p.moves().dashTime() <= 0
                         && ((int) (time * INVULNERABLE_BLINK_STEPS_PER_SECOND)) % 2 == 0
                         && run.view().phase() == GameRun.Phase.RUNNING;
         // Kurzer weisser Blitz, danach rötlich nachglühend: die Figur bleibt lesbar.
@@ -171,13 +171,13 @@ final class PlayerPainter {
                         ? Pal.WHITE
                         : p.hurtTime() > HURT_GLOW_MIN_SECONDS
                                 ? Pal.RED_4
-                                : p.overdriveTime() > 0 ? Pal.RUST_6 : 0;
+                                : p.abilities().overdriveTime() > 0 ? Pal.RUST_6 : 0;
         double amount =
                 p.hurtTime() > HURT_FLASH_MIN_SECONDS
                         ? HURT_FLASH_TINT_AMOUNT
                         : p.hurtTime() > HURT_GLOW_MIN_SECONDS
                                 ? HURT_GLOW_TINT_AMOUNT
-                                : p.overdriveTime() > 0 ? OVERDRIVE_TINT_AMOUNT : 0;
+                                : p.abilities().overdriveTime() > 0 ? OVERDRIVE_TINT_AMOUNT : 0;
         frame.draw(sprite, x, y, flip, tint, amount, blink ? BLINK_ALPHA : 1);
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, flip, 1);
         drawShieldBubble(p, x, y, time);
@@ -194,7 +194,7 @@ final class PlayerPainter {
      * @param time Animationszeit in Sekunden
      */
     private void drawShieldBubble(Player p, int x, int y, double time) {
-        if (p.shieldTime() > 0
+        if (p.abilities().shieldTime() > 0
                 || p.protection().shield() > 0
                         && p.protection().shield()
                                 >= p.build().stats().maxShield() * FULL_SHIELD_SHARE
@@ -203,7 +203,9 @@ final class PlayerPainter {
                                         % SHIELD_PULSE_PERIOD_STEPS
                                 == 0) {
             double strength =
-                    p.shieldTime() > 0 ? SHIELD_ACTIVE_GLOW_INTENSITY : SHIELD_FULL_GLOW_INTENSITY;
+                    p.abilities().shieldTime() > 0
+                            ? SHIELD_ACTIVE_GLOW_INTENSITY
+                            : SHIELD_FULL_GLOW_INTENSITY;
             int cx = x, cy = y - SHIELD_CENTER_LIFT_PX;
             for (int i = 0; i < SHIELD_DOT_COUNT; i++) {
                 double a =
@@ -228,7 +230,7 @@ final class PlayerPainter {
      * @param time Animationszeit in Sekunden
      */
     private void drawDrone(Player p, int x, int y, boolean flip, double time) {
-        if (p.droneTime() > 0) {
+        if (p.abilities().droneTime() > 0) {
             int dx = x - p.facing() * DRONE_OFFSET_X_PX,
                     dy =
                             y

@@ -14,7 +14,7 @@ import java.util.Set;
  * <p>Muster: Information Expert (Zustandsobjekt der Figur), Mitspieler {@link Player}, {@link
  * PlayerMotor}.
  */
-final class MoveState {
+public final class MoveState {
     /** Koyotezeit nach dem Verlassen des Bodens in Sekunden, in der ein Bodensprung noch gilt. */
     private static final double COYOTE_SECONDS = .1;
 
@@ -171,5 +171,20 @@ final class MoveState {
         dashCooldown = 0;
         lungeVelocity = 0;
         afterburner = false;
+    }
+
+    /** Liefert die Restdauer des Ausweichens in Sekunden. */
+    public double dashTime() {
+        return dashTime;
+    }
+
+    /** Liefert die Abklingzeit des Ausweichens in Sekunden. */
+    public double dashCooldown() {
+        return dashCooldown;
+    }
+
+    /** Sagt, ob gerade ein Stampfer fällt. */
+    public boolean slamming() {
+        return slamming;
     }
 }

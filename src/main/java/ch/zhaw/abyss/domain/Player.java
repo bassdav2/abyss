@@ -212,6 +212,21 @@ public final class Player extends Actor {
         return protection;
     }
 
+    /** Liefert den Stand der Fähigkeit, ihrer laufenden Wirkungen und des Blutrauschs. */
+    public AbilityState abilities() {
+        return abilities;
+    }
+
+    /** Liefert den laufenden Schlag und den Stand der Kombination. */
+    public MeleeState melee() {
+        return melee;
+    }
+
+    /** Liefert das Bewegungsgedächtnis: Ausweichen, Sprung, Schub und Stampfer. */
+    public MoveState moves() {
+        return moves;
+    }
+
     /**
      * Liefert den Zähler des Blutrauschs.
      *

@@ -92,7 +92,7 @@ final class SwingStrikePainter {
      */
     void drawSlam(Player p, Stroke stroke) {
         int cx = stroke.cx(), cy = stroke.cy(), color = stroke.color();
-        if (p.slamming()) {
+        if (p.moves().slamming()) {
             for (int k = 0; k < SLAM_STREAK_DOT_COUNT; k++) {
                 int yy = cy - 20 - k * 4;
                 frame.pixel(cx - 5, yy, color);

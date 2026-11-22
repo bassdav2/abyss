@@ -131,7 +131,7 @@ final class ActorEmitters {
      */
     void emitDashGhost(GameRun run, double dt) {
         var p = run.view().player();
-        if (p.dashTime() > 0) {
+        if (p.moves().dashTime() > 0) {
             feel.dashGhost -= dt;
             if (feel.dashGhost <= 0) {
                 feel.dashGhost = GHOST_INTERVAL_SECONDS;
@@ -166,7 +166,7 @@ final class ActorEmitters {
                     -Math.PI / 2,
                     BURN_FLAME_SPREAD,
                     Pal.RUST_6);
-        if (p.overdriveTime() > 0 && r.nextDouble() < dt * OVERDRIVE_SPARKS_PER_SECOND)
+        if (p.abilities().overdriveTime() > 0 && r.nextDouble() < dt * OVERDRIVE_SPARKS_PER_SECOND)
             fx.burst(
                     Effects.Kind.SPARK,
                     p.x() * PIXELS_PER_UNIT,

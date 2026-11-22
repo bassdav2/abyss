@@ -9,7 +9,7 @@ import java.util.Set;
  * <p>Muster: Information Expert (Nahkampf der Figur), Mitspieler {@link Player}, {@link
  * ComboAttack}.
  */
-final class MeleeState {
+public final class MeleeState {
     /**
      * Erster Schritt der Schlagkombination ({@value}); mit ihm beginnen der Raumeintritt, eine
      * abgelaufene Kombination ({@link ComboAttack}) und eine neu ausgerüstete Waffe ({@link
@@ -55,5 +55,25 @@ final class MeleeState {
         swing = null;
         comboStep = FIRST_COMBO_STEP;
         comboTimer = 0;
+    }
+
+    /** Liefert den laufenden Schlag oder {@code null}. */
+    public Swing swing() {
+        return swing;
+    }
+
+    /** Liefert die verstrichene Zeit im laufenden Schlag in Sekunden. */
+    public double swingTime() {
+        return swingTime;
+    }
+
+    /** Liefert den Index des nächsten Kombinationsschlags, ab 0. */
+    public int comboStep() {
+        return comboStep;
+    }
+
+    /** Sagt, ob ein Schlag läuft. */
+    public boolean attacking() {
+        return swing != null;
     }
 }

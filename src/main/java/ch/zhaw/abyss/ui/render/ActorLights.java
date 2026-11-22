@@ -178,7 +178,7 @@ final class ActorLights {
                 HEADLAMP_RANGE,
                 HEADLAMP_COLOR,
                 HEADLAMP_INTENSITY);
-        if (p.shieldTime() > 0)
+        if (p.abilities().shieldTime() > 0)
             lights.point(
                     px,
                     py - SHIELD_LIGHT_HEIGHT_PX,

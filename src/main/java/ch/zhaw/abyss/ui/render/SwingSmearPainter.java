@@ -125,9 +125,9 @@ final class SwingSmearPainter {
      * @param camY senkrechter Wackelversatz in Pixeln
      */
     void draw(Player p, int camX, int camY) {
-        var swing = p.swing();
+        var swing = p.melee().swing();
         if (swing == null || swing.ranged()) return;
-        double t = p.swingTime();
+        double t = p.melee().swingTime();
         if (t < swing.windup() * SMEAR_START_WINDUP_SHARE
                 || t > swing.windup() + swing.active() + SMEAR_TAIL_SECONDS) return;
         double progress =

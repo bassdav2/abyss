@@ -104,7 +104,7 @@ final class LoadoutPanel implements HudElement {
         widgets.slot(f, EDGE_MARGIN_UI_PX, y, IconArt.weapon(p.build().weapon()), "J", 0, TEXT);
         drawWeaponPips(f, p, y);
         double cooldown =
-                p.abilityCooldown()
+                p.abilities().abilityCooldown()
                         / Math.max(MIN_COOLDOWN_TOTAL_SECONDS, p.build().abilityCooldownTotal());
         boolean ready = cooldown <= 0 && p.supplies().energy() >= p.build().module().cost();
         widgets.slot(
@@ -128,7 +128,7 @@ final class LoadoutPanel implements HudElement {
                 y,
                 IconArt.misc("dash"),
                 "SH",
-                p.dashCooldown() / DASH_COOLDOWN_SECONDS,
+                p.moves().dashCooldown() / DASH_COOLDOWN_SECONDS,
                 TEXT);
         drawTextColumn(f, p, y, ready);
     }

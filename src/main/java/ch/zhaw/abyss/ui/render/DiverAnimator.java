@@ -62,13 +62,13 @@ final class DiverAnimator {
         else if (p.hurtTime() > HURT_ANIMATION_MIN_SECONDS) {
             anim = DiverArt.Anim.HURT;
             index = p.hurtTime() > HURT_FIRST_FRAME_MIN_SECONDS ? 0 : 1;
-        } else if (p.dashTime() > 0) {
+        } else if (p.moves().dashTime() > 0) {
             anim = DiverArt.Anim.DASH;
             index = ((int) (time * DASH_FRAMES_PER_SECOND)) % 2;
-        } else if (p.swing() != null) {
-            var swing = p.swing();
+        } else if (p.melee().swing() != null) {
+            var swing = p.melee().swing();
             anim = DiverArt.of(swing.style());
-            double t = p.swingTime();
+            double t = p.melee().swingTime();
             int count = anims.get(anim).size();
             index =
                     t < swing.windup()

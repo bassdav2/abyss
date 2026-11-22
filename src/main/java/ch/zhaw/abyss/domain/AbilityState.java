@@ -6,7 +6,7 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Muster: Information Expert (Fähigkeit der Figur), Mitspieler {@link Player}, {@link Arsenal}.
  */
-final class AbilityState {
+public final class AbilityState {
     /** Abklingzeit der Fähigkeit in Sekunden. */
     double abilityCooldown;
 
@@ -46,5 +46,30 @@ final class AbilityState {
         overdriveTime = 0;
         droneTime = 0;
         abilityCooldown = 0;
+    }
+
+    /** Liefert den Zähler des Blutrauschs: Abschüsse in Folge, ab 0. */
+    public int frenzy() {
+        return frenzy;
+    }
+
+    /** Liefert die restliche Abklingzeit der Fähigkeit in Sekunden. */
+    public double abilityCooldown() {
+        return abilityCooldown;
+    }
+
+    /** Liefert die Restdauer des Druckschilds in Sekunden. */
+    public double shieldTime() {
+        return shieldTime;
+    }
+
+    /** Liefert die Restdauer der Überlastung in Sekunden. */
+    public double overdriveTime() {
+        return overdriveTime;
+    }
+
+    /** Liefert die restliche Einsatzzeit der Begleitdrohne in Sekunden. */
+    public double droneTime() {
+        return droneTime;
     }
 }
