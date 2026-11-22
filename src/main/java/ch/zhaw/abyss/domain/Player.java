@@ -306,69 +306,6 @@ public final class Player extends Actor {
     }
 
     /**
-     * Liefert die aktuelle Energie.
-     *
-     * @return Energie, 0 bis {@link #maxEnergy()}
-     */
-    public double energy() {
-        return supplies.energy;
-    }
-
-    /**
-     * Liefert die höchste Energie aus den Kampfwerten.
-     *
-     * @return höchste Energie
-     */
-    public double maxEnergy() {
-        return build.stats.maxEnergy();
-    }
-
-    /**
-     * Liefert den aktuellen Energieschild.
-     *
-     * @return Schild, 0 bis zum Höchstwert
-     */
-    public double shield() {
-        return protection.shield;
-    }
-
-    /**
-     * Liefert den Schrott des Tauchgangs.
-     *
-     * @return Schrott, 0 bis zur Schrottgrenze 9999
-     */
-    public int salvage() {
-        return supplies.salvage;
-    }
-
-    /**
-     * Liefert die mitgeführten Medkits.
-     *
-     * @return Anzahl Medkits
-     */
-    public int repairKits() {
-        return supplies.repairKits;
-    }
-
-    /**
-     * Liefert die in diesem Tauchgang gesammelten Kerne.
-     *
-     * @return Anzahl Kerne
-     */
-    public int cores() {
-        return supplies.cores;
-    }
-
-    /**
-     * Sagt, ob die Notfallkapsel bereits ausgelöst hat.
-     *
-     * @return {@code true} nach dem Auslösen
-     */
-    public boolean reviveUsed() {
-        return supplies.reviveUsed;
-    }
-
-    /**
      * Liefert den laufenden Schlag.
      *
      * @return laufender Schlag oder {@code null}
@@ -414,15 +351,6 @@ public final class Player extends Actor {
     }
 
     /**
-     * Liefert die restliche Unverwundbarkeit nach Treffer oder Ausweichen.
-     *
-     * @return Restdauer in Sekunden
-     */
-    public double invulnerableTime() {
-        return protection.invulnerableTime;
-    }
-
-    /**
      * Liefert die restliche Abklingzeit der Fähigkeit.
      *
      * @return Abklingzeit in Sekunden
@@ -465,15 +393,6 @@ public final class Player extends Actor {
      */
     public boolean slamming() {
         return slamming;
-    }
-
-    /**
-     * Liefert die Stufen des Tiefenrauschs.
-     *
-     * @return Stufen, ab 0
-     */
-    public int rushStacks() {
-        return supplies.rushStacks;
     }
 
     /**
