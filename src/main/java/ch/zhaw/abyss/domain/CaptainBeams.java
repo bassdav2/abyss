@@ -81,7 +81,7 @@ final class CaptainBeams implements BossAttack {
                             width - WALL_MARGIN);
             double originY = ORIGIN_Y + (i % 2) * ORIGIN_STAGGER;
             double angle = Math.atan2(targetY - originY, targetX - originX);
-            run.lance(
+            run.lanceLauncher.queue(
                     CaptainBrain.steelLance(
                             run,
                             originX,

@@ -111,7 +111,7 @@ final class CaptainAnchors implements BossAttack {
                     fromLeft
                             ? FIRST_WAVE_WALL_MARGIN + k * COLUMN_SPACING
                             : width - FIRST_WAVE_WALL_MARGIN - k * COLUMN_SPACING;
-            run.lance(
+            run.lanceLauncher.queue(
                     CaptainBrain.steelLance(
                             run,
                             x,
@@ -127,7 +127,7 @@ final class CaptainAnchors implements BossAttack {
                         fromLeft
                                 ? width - SECOND_WAVE_WALL_MARGIN - k * COLUMN_SPACING
                                 : SECOND_WAVE_WALL_MARGIN + k * COLUMN_SPACING;
-                run.lance(
+                run.lanceLauncher.queue(
                         CaptainBrain.steelLance(
                                 run,
                                 x,

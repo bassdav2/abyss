@@ -55,7 +55,7 @@ final class CaptainCrossfire implements BossAttack {
         for (int side : WALL_SIDES) {
             double x = side < 0 ? WALL_MARGIN : width - WALL_MARGIN;
             double angle = side < 0 ? CaptainBrain.LANCE_RIGHTWARD_RADIANS : Math.PI;
-            run.lance(
+            run.lanceLauncher.queue(
                     CaptainBrain.steelLance(
                             run,
                             x,
@@ -64,7 +64,7 @@ final class CaptainCrossfire implements BossAttack {
                             LANCE_SPEED,
                             LANCE_DAMAGE,
                             FIRST_VOLLEY_WARNING_SECONDS));
-            run.lance(
+            run.lanceLauncher.queue(
                     CaptainBrain.steelLance(
                             run,
                             x,

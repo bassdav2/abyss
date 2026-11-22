@@ -66,7 +66,7 @@ final class EmpressLanceRain implements BossAttack {
             for (int k = -LANCES_PER_SIDE; k <= LANCES_PER_SIDE; k++) {
                 double x = center + k * LANCE_SPACING + (volley % 2) * ALTERNATE_VOLLEY_SHIFT;
                 if (x < WALL_MARGIN || x > width - WALL_MARGIN) continue;
-                run.lance(
+                run.lanceLauncher.queue(
                         new Lance(
                                 x,
                                 LANCE_START_Y,

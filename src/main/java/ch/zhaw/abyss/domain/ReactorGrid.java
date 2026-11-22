@@ -70,7 +70,7 @@ final class ReactorGrid implements BossAttack {
             for (double x = FIRST_LANCE_X + offset + round * ROW_SHIFT;
                     x < width - RIGHT_MARGIN;
                     x += LANCE_SPACING)
-                run.lance(
+                run.lanceLauncher.queue(
                         new Lance(
                                 x,
                                 LANCE_START_Y,

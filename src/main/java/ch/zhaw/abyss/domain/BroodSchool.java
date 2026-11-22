@@ -80,7 +80,7 @@ final class BroodSchool implements BossAttack {
             for (int row = 0; row < ROW_COUNT; row++) {
                 if (row == gap) continue;
                 for (int k = 0; k < FISH_PER_ROW_COUNT; k++)
-                    run.lance(
+                    run.lanceLauncher.queue(
                             new Lance(
                                     fromLeft
                                             ? -START_MARGIN - k * FISH_SPACING

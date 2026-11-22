@@ -99,7 +99,7 @@ final class EmpressLanceRows implements BossAttack {
             for (int row = 0; row < ROW_COUNT; row++) {
                 if (row >= gap && row < gap + GAP_ROW_COUNT) continue;
                 double y = GameRun.FLOOR - LOWEST_ROW_HEIGHT - row * ROW_SPACING;
-                run.lance(
+                run.lanceLauncher.queue(
                         new Lance(
                                 fromLeft ? -START_OUTSIDE_ROOM : width + START_OUTSIDE_ROOM,
                                 y,

@@ -239,7 +239,7 @@ public final class GameRun {
     final RoomEffects roomEffects = new RoomEffects(this);
 
     /** Lässt die Warnlinien der Lichtlanzen ablaufen und feuert fällige Lanzen ab. */
-    private final LanceLauncher lanceLauncher = new LanceLauncher(this);
+    final LanceLauncher lanceLauncher = new LanceLauncher(this);
 
     /** Meldet die Ansagen an der Tür eines betretenen Raums. */
     private final RoomAnnouncer announcer = new RoomAnnouncer(this);
@@ -974,15 +974,6 @@ public final class GameRun {
      */
     long nextId() {
         return nextId++;
-    }
-
-    /**
-     * Setzt eine Lichtlanze mit Warnlinie. Leitet weiter an {@link LanceLauncher#queue(Lance)}.
-     *
-     * @param lance Lanze
-     */
-    void lance(Lance lance) {
-        lanceLauncher.queue(lance);
     }
 
     /**

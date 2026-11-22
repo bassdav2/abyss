@@ -91,7 +91,7 @@ final class CaptainRhythm implements BossAttack {
         for (int i = 0; i < beats.length(); i++) {
             boolean left = i % 2 == 0;
             double y = beats.charAt(i) == LOW_BEAT ? CaptainBrain.LOW : CaptainBrain.HIGH;
-            run.lance(
+            run.lanceLauncher.queue(
                     CaptainBrain.steelLance(
                             run,
                             left ? WALL_MARGIN : width - WALL_MARGIN,
