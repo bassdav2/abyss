@@ -107,8 +107,7 @@ final class HordeSpawner {
 
     /**
      * Entfernt ausstehende Schwärme ohne Abschuss und ohne Ereignis; der Schubtakt bleibt, wie er
-     * ist. In {@code src/main} ohne Aufrufer; bleibt wegen der Tests ({@link
-     * GameRun#clearHordes()}).
+     * ist. In {@code src/main} ohne Aufrufer; bleibt wegen der Tests.
      */
     void clear() {
         pendingByKind.clear();

@@ -995,22 +995,6 @@ public final class GameRun {
     }
 
     /**
-     * Beendet nachströmende Schwärme, etwa wenn ein Boss fällt. Leitet weiter an {@link
-     * HordeSpawner#cancel()}.
-     */
-    void cancelHordes() {
-        hordes.cancel();
-    }
-
-    /**
-     * Entfernt ausstehende Schwärme ohne Abschuss. Leitet weiter an {@link HordeSpawner#clear()}.
-     * In {@code src/main} ohne Aufrufer; bleibt wegen der Tests.
-     */
-    void clearHordes() {
-        hordes.clear();
-    }
-
-    /**
      * Leitet weiter an {@link EnemyScaling#hiveBrood()}.
      *
      * @return Höchstzahl lebender Milben je Brutnest

@@ -235,7 +235,7 @@ final class Boss extends Enemy {
      */
     @Override
     void onDefeated(GameRun run) {
-        run.cancelHordes();
+        run.hordes.cancel();
         run.loot.drop(
                 Pickup.Kind.CORE,
                 kind == EnemyKind.CAPTAIN ? CAPTAIN_CORE_VALUE : CORE_VALUE,
