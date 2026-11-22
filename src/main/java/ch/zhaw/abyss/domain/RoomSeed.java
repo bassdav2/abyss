@@ -27,7 +27,7 @@ final class RoomSeed {
     /**
      * Liefert die Saat des Raumstroms aus Seed, Raumposition, Abzweig und Durchlauf, je mit ihrem
      * Salz gewichtet. Derselbe Raum desselben Tauchgangs ergibt immer dieselbe Saat; Formel und
-     * Salze sind Verhalten (V3).
+     * Salze sind Verhalten.
      *
      * @param seed Seed des Tauchgangs
      * @param next Plan des betretenen Raums

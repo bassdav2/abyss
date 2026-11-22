@@ -29,7 +29,7 @@ public final class Protection {
     int barrierCharges;
 
     /**
-     * Setzt die Unverwundbarkeit nach dem Betreten eines Raums. Bitgenau (V30): setzt den Wert,
+     * Setzt die Unverwundbarkeit nach dem Betreten eines Raums. Bitgenau: setzt den Wert,
      * verlängert ihn nicht.
      */
     void enterRoom() {

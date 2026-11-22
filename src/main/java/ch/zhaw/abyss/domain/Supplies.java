@@ -6,7 +6,7 @@ package ch.zhaw.abyss.domain;
  * <p>Lesen und Schreiben sind durch die Sichtbarkeit getrennt: Oberfläche, Anwendung und Tests
  * sehen nur die öffentlichen Abfragen. Felder und Übergänge sind paketintern; die Mitarbeiter der
  * Domäne lesen und schreiben sie direkt. Die Höchstwerte von Energie und Medkits liest das Teil im
- * Moment der Verwendung aus den Kampfwerten von {@link Build} (V3).
+ * Moment der Verwendung aus den Kampfwerten von {@link Build}.
  *
  * <p>Nicht zuständig für das Kappen nach einer Änderung der Ausstattung und für die Startwerte; das
  * führt {@link Player} aus, weil es mehrere Zustandsteile betrifft.
@@ -78,7 +78,7 @@ public final class Supplies {
     }
 
     /**
-     * Lädt die Sofortenergie einer Stufe Kondensator, höchstens bis zum Höchstwert. Bitgenau (V6):
+     * Lädt die Sofortenergie einer Stufe Kondensator, höchstens bis zum Höchstwert. Bitgenau:
      * eigener Ausdruck ohne Untergrenze, nicht {@link #addEnergy(double)}.
      */
     void chargeCapacitor() {

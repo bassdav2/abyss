@@ -34,9 +34,9 @@ final class PlayerStep {
     }
 
     /**
-     * Schritt der Figur. Bitgenau (V27), in dieser Folge: Gegner-Raster unbedingt neu aufbauen,
-     * Medkit auf Tastendruck, Zeitgeber, Begleitdrohne, Bewegung, Angriffe, dauerhafte Werkzeuge
-     * gegen Schwärme (nur solange der Raum läuft), Animationsuhr.
+     * Schritt der Figur. Bitgenau, in dieser Folge: Gegner-Raster unbedingt neu aufbauen, Medkit
+     * auf Tastendruck, Zeitgeber, Begleitdrohne, Bewegung, Angriffe, dauerhafte Werkzeuge gegen
+     * Schwärme (nur solange der Raum läuft), Animationsuhr.
      *
      * @param run laufender Tauchgang
      * @param seconds Schrittweite in Sekunden

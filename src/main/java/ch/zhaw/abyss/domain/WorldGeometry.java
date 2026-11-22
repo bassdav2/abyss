@@ -21,8 +21,8 @@ public final class WorldGeometry {
     /**
      * Klemmt einen Wert in einen Bereich.
      *
-     * <p>Bitgenau (V6): nicht durch {@link Math#clamp(double, double, double)} ersetzen. Liegt
-     * {@code min} über {@code max}, liefert diese Methode {@code min} und wirft nicht.
+     * <p>Bitgenau: nicht durch {@link Math#clamp(double, double, double)} ersetzen. Liegt {@code
+     * min} über {@code max}, liefert diese Methode {@code min} und wirft nicht.
      *
      * @param value Wert
      * @param min untere Grenze

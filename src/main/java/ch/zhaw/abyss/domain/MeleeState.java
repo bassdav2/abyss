@@ -8,8 +8,8 @@ import java.util.Set;
  *
  * <p>Oberfläche und Tests sehen nur die öffentlichen Abfragen. Die Felder sind paketintern: {@link
  * ComboAttack} beginnt und beendet den Schlag und führt die Kombination, {@link StrikeZone} und
- * {@link MeleeStrike} führen Merker und Trefferlisten. Bitgenau (V5): Die beiden Trefferlisten sind
- * je Figur dieselben Exemplare und werden nie durchlaufen, nur befragt, ergänzt und geleert.
+ * {@link MeleeStrike} führen Merker und Trefferlisten. Bitgenau: Die beiden Trefferlisten sind je
+ * Figur dieselben Exemplare und werden nie durchlaufen, nur befragt, ergänzt und geleert.
  *
  * <p>Muster: Information Expert (Nahkampf der Figur), Mitspieler {@link Player}, {@link
  * ComboAttack}.

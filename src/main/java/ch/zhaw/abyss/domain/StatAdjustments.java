@@ -7,8 +7,8 @@ import java.util.List;
  * StatSheet}.
  *
  * <p>Ein Exemplar entsteht je Berechnung und hält nur die zwölf Werte, die eine Synergie ändern
- * kann (Parameterobjekt, V28). Jede Synergie ändert jeden Wert höchstens einmal und wirkt hinter
- * dem Grundausdruck; die Kappungen kommen zuletzt.
+ * kann (Parameterobjekt). Jede Synergie ändert jeden Wert höchstens einmal und wirkt hinter dem
+ * Grundausdruck; die Kappungen kommen zuletzt.
  *
  * <p>Muster: Pure Fabrication (trennt Synergien und Kappungen von der Rechnung der Grundwerte),
  * Mitspieler {@link StatCalculator}, {@link AttackStatCalculator}.

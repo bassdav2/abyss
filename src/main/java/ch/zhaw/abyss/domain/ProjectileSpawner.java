@@ -56,9 +56,9 @@ final class ProjectileSpawner {
     /**
      * Erzeugt ein Geschoss und fügt es in den Raum ein.
      *
-     * <p>Bitgenau (V2): Die Kennung wird immer verbraucht, auch wenn das Geschoss wegen einer
-     * Obergrenze verworfen wird. Der Aufrufer erhält dann ein Geschoss, das in keiner Liste steht;
-     * er darf es weiter ausstatten, es fliegt aber nie.
+     * <p>Bitgenau: Die Kennung wird immer verbraucht, auch wenn das Geschoss wegen einer Obergrenze
+     * verworfen wird. Der Aufrufer erhält dann ein Geschoss, das in keiner Liste steht; er darf es
+     * weiter ausstatten, es fliegt aber nie.
      *
      * @param kind Art des Geschosses
      * @param friendly {@code true} für ein Geschoss der Figur

@@ -48,7 +48,7 @@ final class LanceLauncher {
      * @param seconds Schrittweite in Sekunden
      */
     void update(double seconds) {
-        // Bitgenau (V4): Indexschleife in Listenreihenfolge; sie bestimmt die Folge der Kennungen.
+        // Bitgenau: Indexschleife in Listenreihenfolge; sie bestimmt die Folge der Kennungen.
         for (int i = 0; i < run.lances.size(); i++) {
             var lance = run.lances.get(i);
             lance.delay -= seconds;

@@ -43,7 +43,7 @@ final class SwarmSeparation {
         for (var cell : cells) {
             int count = cell.size();
             if (count < PAIR_SIZE) continue;
-            // Bitgenau (V4): Indexschleifen halten die Reihenfolge der Paare fest.
+            // Bitgenau: Indexschleifen halten die Reihenfolge der Paare fest.
             for (int i = 0; i < count; i++) {
                 var first = cell.get(i);
                 if (!first.separable()) continue;

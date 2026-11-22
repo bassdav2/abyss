@@ -26,8 +26,8 @@ public final class Player extends Actor {
     private static final int PLAYER_ID = 1;
 
     /**
-     * Horizontale Startposition beim Erzeugen in Welteinheiten. Bitgenau (V6): wertgleich mit
-     * {@link #ENTRANCE_X}, aber ein eigener Begriff; der erste Raumeintritt überschreibt sie.
+     * Horizontale Startposition beim Erzeugen in Welteinheiten; wertgleich mit {@link #ENTRANCE_X},
+     * aber ein eigener Begriff; der erste Raumeintritt überschreibt sie.
      */
     private static final int START_X = 170;
 
@@ -151,10 +151,9 @@ public final class Player extends Actor {
      * Animationszeit, Status und zuletzt die Ladungen der Barriere. Gerufen von {@link GameRun}
      * beim Raumeintritt nach dem Ersetzen des Zufallsstroms.
      *
-     * <p>Bitgenau (V15): Alle übrigen Werte der Figur behalten ihren Stand aus dem vorigen Raum,
-     * etwa Schild, Koyotezeit und der Fortschritt des laufenden Schlags; weitere Rücksetzungen
-     * wären eine Verhaltensänderung. Die Rücksetzungen lesen nichts, nur die Barriere liest die
-     * Upgrades.
+     * <p>Bitgenau: Alle übrigen Werte der Figur behalten ihren Stand aus dem vorigen Raum, etwa
+     * Schild, Koyotezeit und der Fortschritt des laufenden Schlags; weitere Rücksetzungen wären
+     * eine Verhaltensänderung. Die Rücksetzungen lesen nichts, nur die Barriere liest die Upgrades.
      */
     void enterRoom() {
         x = ENTRANCE_X;

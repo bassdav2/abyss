@@ -24,7 +24,7 @@ final class HazardUpkeep {
      * steht; ein Treffer einer Feuergefahr setzt sie zusätzlich in Brand. Abgelaufene Gefahren
      * verschwinden. Gerufen von {@link GameRun#update}, nur solange der Raum läuft.
      *
-     * <p>Bitgenau (V24): Keine Stelle erzeugt heute eine Feuergefahr; der Zweig bleibt trotzdem.
+     * <p>Bitgenau: Keine Stelle erzeugt eine Feuergefahr; der Zweig bleibt trotzdem.
      *
      * @param run laufender Tauchgang mit Gefahren, Figur und Skalierung des Schadens
      * @param seconds Schrittweite in Sekunden
