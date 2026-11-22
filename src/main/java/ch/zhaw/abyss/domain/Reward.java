@@ -8,11 +8,9 @@ import java.util.List;
  * <p>Nicht zuständig für Auslage und Preis ({@link Rewards}) und für das Opfer eines Handels
  * ({@link Sacrifice}).
  *
- * <p>Zustandslos.
- *
  * <p>Muster: Schablonenmethode ({@link #grant} ist das Gerüst, Haken {@link #refusedBy}, {@link
  * #applyTo}, {@link #announce}) und Polymorphie statt Verzweigung über die Angebotsart, Mitspieler
- * {@link Offer}, {@link Rewards}, {@link ShrineDeal}.
+ * {@link Offer}, {@link Rewards}, {@link ShrineDeal}. Zustandslos.
  */
 sealed interface Reward
         permits InstallUpgrade,
