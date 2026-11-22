@@ -2,7 +2,6 @@ package ch.zhaw.abyss.ui.pixel;
 
 import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MASK;
 import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX;
-import static ch.zhaw.abyss.ui.pixel.Argb.GREEN_SHIFT;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
 
@@ -15,15 +14,6 @@ import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
  * und den Zwischenspeicher der Farbstimmung.
  */
 public final class PostProcess {
-    /** Gewicht der waagrechten Achse im Abstandsmass der Vignette (Bild ist breiter als hoch). */
-    private static final double VIGNETTE_HORIZONTAL_WEIGHT = .8;
-
-    /** Normierter Abstand zur Bildmitte, ab dem die Vignette einsetzt. */
-    private static final double VIGNETTE_INNER_RADIUS = .55;
-
-    /** Normierte Strecke, über die die Vignette von 0 auf volle Stärke ansteigt. */
-    private static final double VIGNETTE_FALLOFF = .75;
-
     /** Maske des Grünkanals in einer gepackten Farbe. */
     private static final int GREEN_CHANNEL_BITS = 0xFF00;
 
@@ -45,8 +35,8 @@ public final class PostProcess {
     /** Farbstimmung mit dem Zwischenspeicher ihrer Farbtabellen. */
     private final ColorGrade grade;
 
-    /** Vignettenstärke je Bildpixel, 0 (unberührt) bis 1 (voll abgedunkelt). */
-    private final float[] vignette;
+    /** Vignette mit der vorberechneten Maske für diese Bildgrösse. */
+    private final Vignette vignette;
 
     /**
      * Legt die Arbeitspuffer an und berechnet die Vignettenmaske für eine Bildgrösse.
@@ -59,19 +49,7 @@ public final class PostProcess {
         this.height = height;
         bloom = new Bloom(width, height);
         grade = new ColorGrade(width);
-        vignette = new float[width * height];
-        for (int y = 0; y < height; y++)
-            for (int x = 0; x < width; x++) {
-                double dx = (x - width / 2.0) / (width / 2.0),
-                        dy = (y - height / 2.0) / (height / 2.0);
-                double d = Math.sqrt(dx * dx * VIGNETTE_HORIZONTAL_WEIGHT + dy * dy);
-                vignette[y * width + x] =
-                        (float)
-                                Math.max(
-                                        0,
-                                        Math.min(
-                                                1, (d - VIGNETTE_INNER_RADIUS) / VIGNETTE_FALLOFF));
-            }
+        vignette = new Vignette(width, height);
     }
 
     /**
@@ -108,24 +86,14 @@ public final class PostProcess {
     /**
      * Dunkelt die Bildränder ab oder färbt sie ein, etwa Rot bei niedrigem Leben.
      *
+     * <p>Leitet weiter an {@code Vignette.apply}.
+     *
      * @param frame Ziel in der Grösse dieses Exemplars
      * @param strength Faktor auf die Vignettenmaske, üblich 0 bis 1
      * @param rgb Farbe am Rand
      */
     public void vignette(Frame frame, double strength, int rgb) {
-        int[] px = frame.pixels;
-        int vr = rgb >> RED_SHIFT & CHANNEL_MASK,
-                vg = rgb >> GREEN_SHIFT & CHANNEL_MASK,
-                vb = rgb & CHANNEL_MASK;
-        for (int i = 0; i < px.length; i++) {
-            double v = vignette[i] * strength;
-            if (v <= 0) continue;
-            int c = px[i];
-            int r = (int) ((c >> RED_SHIFT & CHANNEL_MASK) * (1 - v) + vr * v);
-            int g = (int) ((c >> GREEN_SHIFT & CHANNEL_MASK) * (1 - v) + vg * v);
-            int b = (int) ((c & CHANNEL_MASK) * (1 - v) + vb * v);
-            px[i] = OPAQUE_ALPHA | r << RED_SHIFT | g << GREEN_SHIFT | b;
-        }
+        vignette.apply(frame, strength, rgb);
     }
 
     /**
