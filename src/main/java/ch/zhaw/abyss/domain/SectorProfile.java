@@ -15,9 +15,9 @@ import java.util.List;
  * der Golden Master der Tabellen jede neue Aufzählung der Produktion als fehlende Tabelle meldet.
  */
 final class SectorProfile {
-    // Spaltenfolge: Bossthema, Bosstext, Wächter, Wächter ab dem zweiten Zyklus, Gegnerauswahl,
-    // Gegnerauswahl vor Tiefe 2, Schwarmarten und -anteile, dieselben vor Tiefe 3, Technikauswahl,
-    // Anlagen der Bossarena.
+    // Spaltenfolge: Bossthema, Bosstext, Wächter, Wächter ab dem zweiten Durchlauf,
+    // Gegnerauswahl, Gegnerauswahl vor Tiefe 2, Schwarmarten und -anteile, dieselben vor Tiefe 3,
+    // Technikauswahl, Anlagen der Bossarena.
 
     /** Hecksektion (Sektorindex 0). */
     static final SectorProfile STERN =
@@ -206,10 +206,10 @@ final class SectorProfile {
     /** Kurzbeschreibung des Wächterraums. */
     private final String bossDescription;
 
-    /** Wächter im ersten Zyklus. */
+    /** Wächter im ersten Durchlauf. */
     private final EnemyKind boss;
 
-    /** Wächter ab dem zweiten Zyklus. */
+    /** Wächter ab dem zweiten Durchlauf. */
     private final EnemyKind laterBoss;
 
     /** Gegnerauswahl ab {@link #FULL_CREW_DEPTH}. */
@@ -241,8 +241,8 @@ final class SectorProfile {
      *
      * @param bossTheme Thema des Wächterraums
      * @param bossDescription Kurzbeschreibung des Wächterraums
-     * @param boss Wächter im ersten Zyklus
-     * @param laterBoss Wächter ab dem zweiten Zyklus
+     * @param boss Wächter im ersten Durchlauf
+     * @param laterBoss Wächter ab dem zweiten Durchlauf
      * @param crew volle Gegnerauswahl
      * @param shallowCrew flache Gegnerauswahl oder {@code null}
      * @param swarmKinds volle Schwarmarten
@@ -310,8 +310,8 @@ final class SectorProfile {
     }
 
     /**
-     * @param cycle Zyklus ab 0
-     * @return Wächter; auf dem Kommandodeck ab dem zweiten Zyklus die Prismenkaiserin
+     * @param cycle Durchlauf ab 0
+     * @return Wächter; auf dem Kommandodeck ab dem zweiten Durchlauf die Prismenkaiserin
      */
     EnemyKind boss(int cycle) {
         return cycle > 0 ? laterBoss : boss;
