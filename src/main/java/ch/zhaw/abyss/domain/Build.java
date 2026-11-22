@@ -7,23 +7,30 @@ import java.util.Map;
  * Ausstattung der Figur: Klasse, Fähigkeit, Waffe, Upgrades mit Stufen, Waffenstufe, Lebensopfer
  * und die daraus berechneten Kampfwerte.
  *
+ * <p>Lesen und Schreiben sind durch die Sichtbarkeit getrennt: Oberfläche, Anwendung und Tests
+ * sehen nur die öffentlichen Abfragen. Felder und Übergänge sind paketintern; die Mitarbeiter der
+ * Domäne lesen und schreiben sie direkt. Je Figur ein Exemplar, das nie ersetzt wird.
+ *
+ * <p>Nicht zuständig für das Kappen von Leben, Energie, Schild und Medkits nach einer Änderung der
+ * Ausstattung; das führt {@link Player#recompute()} aus, weil es mehrere Zustandsteile betrifft.
+ *
  * <p>Muster: Information Expert (Ausstattung der Figur), Mitspieler {@link Player}, {@link
  * StatSheet}.
  */
 public final class Build {
-    /** Zusätzliches Grundleben im Entdeckermodus. */
+    /** Zusätzliches Grundleben im Entdeckermodus, in Leben. */
     private static final int EXPLORER_BONUS_HEALTH = 50;
 
     /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
     private static final int STACKS_PER_LIMIT_BREAK = 2;
 
     /**
-     * Schadensfaktor im Entdeckermodus ({@value}); gilt für die Anzeige in {@link
-     * #attackDamage(int)} und für jeden Treffer in {@link DamageFactors}.
+     * Schadensfaktor im Entdeckermodus ({@value}); gilt für die Anzeige über {@link
+     * Player#attackDamage()} und für jeden Treffer in {@link DamageFactors}.
      */
     static final double EXPLORER_DAMAGE_FACTOR = 1.2;
 
-    /** Dauerhafte Boni aus den Talenten. */
+    /** Dauerhafte Boni aus den Talenten; fest für den Tauchgang. */
     final MetaBonus meta;
 
     /** Klasse der Figur; fest für den Tauchgang. */
@@ -38,7 +45,7 @@ public final class Build {
     /** {@code true} im Entdeckermodus mit mehr Leben und mehr Schaden. */
     final boolean explorer;
 
-    /** Zusätzliches Grundleben aus Vorbereitung und Entdeckermodus. */
+    /** Zusätzliches Grundleben aus Vorbereitung und Entdeckermodus, in Leben. */
     final double bonusHealth;
 
     /**
@@ -53,7 +60,10 @@ public final class Build {
     /** Abzug vom Grundleben durch Opfer am Schrein, in Leben. */
     double healthPenalty;
 
-    /** Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. */
+    /**
+     * Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. Bitgenau (V3): Jede Stelle
+     * liest das Feld im Moment der Verwendung; der Wert wird nie gemerkt oder gereicht.
+     */
     StatSheet stats;
 
     /**
@@ -81,7 +91,10 @@ public final class Build {
         this.bonusHealth = bonus + (explorer ? EXPLORER_BONUS_HEALTH : 0);
     }
 
-    /** Berechnet die Kampfwerte aus der Ausstattung neu und ersetzt {@link #stats}. */
+    /**
+     * Berechnet die Kampfwerte aus der Ausstattung neu und ersetzt {@link #stats} durch ein neues
+     * Objekt. Gerufen nur von {@link Player#recompute()}, das danach die Vorräte kappt.
+     */
     void recompute() {
         stats =
                 StatSheet.compute(
@@ -139,7 +152,7 @@ public final class Build {
      * Entdeckerfaktor.
      *
      * @param comboStep Index des Kombinationsschlags, ab 0; läuft über die Länge der Kombination um
-     * @return Schaden
+     * @return Schaden in Leben
      */
     double attackDamage(int comboStep) {
         var next = weapon.combo().get(comboStep % weapon.combo().size());
