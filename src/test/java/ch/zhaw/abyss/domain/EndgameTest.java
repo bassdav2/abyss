@@ -33,9 +33,9 @@ class EndgameTest {
     /** Räumt Räume, bis die gewünschte Raumtiefe im gewünschten Zyklus erreicht ist. */
     private static void travel(GameRun run, int cycle, int depth) {
         for (int guard = 0; guard < 200; guard++) {
-            if (run.cycle() == cycle && run.room().depth() == depth) return;
+            if (run.view().cycle() == cycle && run.view().room().depth() == depth) return;
             TestRuns.clear(run);
-            if (run.phase() == GameRun.Phase.VICTORY) run.nextCycle();
+            if (run.view().phase() == GameRun.Phase.VICTORY) run.nextCycle();
             else run.chooseNextRoom(0);
         }
         fail("Raum nicht erreicht");
@@ -75,10 +75,10 @@ class EndgameTest {
     @Test
     void theAliveCapReachesAThousandAtTheEndOfTheSecondCycle() {
         var run = run(17);
-        assertTrue(run.hordeCap() < 60);
+        assertTrue(run.view().hordeCap() < 60);
         travel(run, 1, 23);
-        assertTrue(run.hordeCap() >= 900, "Kapazität " + run.hordeCap());
-        assertTrue(run.hordeCap() <= GameRun.MAX_ALIVE);
+        assertTrue(run.view().hordeCap() >= 900, "Kapazität " + run.view().hordeCap());
+        assertTrue(run.view().hordeCap() <= GameRun.MAX_ALIVE);
     }
 
     @Test
@@ -223,7 +223,7 @@ class EndgameTest {
         TestRuns.seconds(run, InputFrame.NONE, 3);
         assertTrue(run.player.health < before, "Zündmilbe sprengt sich");
         assertFalse(fuse.alive());
-        assertEquals(0, run.kills(), "Selbstzerstörung ist kein Abschuss");
+        assertEquals(0, run.view().kills(), "Selbstzerstörung ist kein Abschuss");
 
         TestRuns.empty(run);
         var caught = TestRuns.place(run, EnemyKind.FUSE, 1600);
@@ -284,7 +284,7 @@ class EndgameTest {
             run.loot.collectAll();
             assertTrue(run.player.cores > cores, "Datenkern für die bestandene Prüfung");
             assertTrue(
-                    run.offers().stream()
+                    run.view().offers().stream()
                             .allMatch(o -> o.item() == null || o.item().rarity() != Rarity.COMMON),
                     "seltene Bergung");
             return;

@@ -25,7 +25,7 @@ class MachineryTest {
         run.fixtures.add(new Fixture(Fixture.Kind.CONVEYOR, run.player.x, 1, 0, 0));
         double start = run.player.x, enemyStart = enemy.x;
         TestRuns.seconds(run, InputFrame.NONE, .5);
-        assertEquals(GameRun.Phase.RUNNING, run.phase());
+        assertEquals(GameRun.Phase.RUNNING, run.view().phase());
         assertEquals(
                 start + 115 * .5, run.player.x, 3, "Band schiebt mit 115 Einheiten pro Sekunde");
         assertTrue(enemy.x > enemyStart + 40, "auch Gegner am Boden werden mitgenommen");
@@ -96,10 +96,10 @@ class MachineryTest {
             var laser = new Fixture(Fixture.Kind.LASER, 1500, 1, sector, 2.6);
             run.fixtures.add(laser);
             var enemy = TestRuns.place(run, EnemyKind.SENTINEL, run.player.x + 400);
-            assertEquals(Interaction.CONSOLE, run.interaction());
+            assertEquals(Interaction.CONSOLE, run.view().interaction());
             assertTrue(run.useConsole(), "Sektor " + sector);
             assertFalse(run.useConsole(), "Abklingzeit verhindert sofortige Wiederholung");
-            assertNotEquals(Interaction.CONSOLE, run.interaction());
+            assertNotEquals(Interaction.CONSOLE, run.view().interaction());
             switch (sector) {
                 case 0 ->
                         assertTrue(
@@ -148,23 +148,26 @@ class MachineryTest {
         run.player.invulnerableTime = 1e9;
         int hazards = run.hazards.size();
         boolean pushed = false;
-        for (int i = 0; i < 120 * 11 && run.phase() == GameRun.Phase.RUNNING; i++) {
+        for (int i = 0; i < 120 * 11 && run.view().phase() == GameRun.Phase.RUNNING; i++) {
             double x = run.player.x;
             run.update(TestRuns.STEP, InputFrame.NONE);
-            if (Math.abs(run.listTilt()) > .5 && Math.abs(run.player.x - x) > 1) pushed = true;
+            if (Math.abs(run.view().listTilt()) > .5 && Math.abs(run.player.x - x) > 1)
+                pushed = true;
             if (run.hazards.size() > hazards + 2) hazards = -100;
         }
-        assertTrue(pushed || run.phase() != GameRun.Phase.RUNNING, "Krängung schiebt die Figur");
-        assertTrue(hazards < 0 || run.phase() != GameRun.Phase.RUNNING, "Trümmer fallen");
+        assertTrue(
+                pushed || run.view().phase() != GameRun.Phase.RUNNING,
+                "Krängung schiebt die Figur");
+        assertTrue(hazards < 0 || run.view().phase() != GameRun.Phase.RUNNING, "Trümmer fallen");
     }
 
     private static GameRun reach(java.util.function.Predicate<RoomPlan> target) {
         for (long seed = 1; seed < 800; seed++) {
             var run = new GameRun(RunSetup.standard(seed, DiverClass.MECHANIC).withSeed(seed));
             for (int guard = 0; guard < RoomGenerator.ROOM_COUNT - 1; guard++) {
-                if (target.test(run.room())) return run;
+                if (target.test(run.view().room())) return run;
                 TestRuns.clear(run);
-                var choices = run.nextRooms();
+                var choices = run.view().nextRooms();
                 int branch = 0;
                 for (int i = 0; i < choices.size(); i++)
                     if (target.test(choices.get(i))) branch = i;
@@ -178,7 +181,7 @@ class MachineryTest {
     void dangerousMachinesRestOnceTheRoomIsSecured() {
         var run = TestRuns.standard();
         TestRuns.clear(run);
-        assertEquals(GameRun.Phase.ROOM_CLEARED, run.phase());
+        assertEquals(GameRun.Phase.ROOM_CLEARED, run.view().phase());
         run.fixtures.clear();
         var press = new Fixture(Fixture.Kind.PRESS, run.player.x, 1, 1, 3.2);
         run.fixtures.add(press);

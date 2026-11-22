@@ -235,7 +235,7 @@ final class ScreenStage implements Navigator, ScreenNavigation {
         run = value;
         renderer.look(service.profile().cosmetics());
         renderer.clearEffects();
-        renderer.hud().roomCard(run.room());
+        renderer.hud().roomCard(run.view().room());
         setView(View.PLAY);
         inGameModal = false;
     }
@@ -495,7 +495,7 @@ final class ScreenStage implements Navigator, ScreenNavigation {
         int tab = 0;
         if (run != null && view == View.OUTCOME)
             for (var tree : SkillTree.values())
-                if (tree.diver() == run.player().diver()) tab = tree.ordinal();
+                if (tree.diver() == run.view().player().diver()) tab = tree.ordinal();
         openCareer(tab);
     }
 

@@ -24,11 +24,11 @@ public final class BalanceReport {
     public static GameRun play(RunSetup setup, double maxSeconds) {
         var run = new GameRun(setup);
         int ticks = 0, limit = (int) (maxSeconds * 120);
-        while (run.phase() != GameRun.Phase.DEFEAT
-                && run.phase() != GameRun.Phase.VICTORY
+        while (run.view().phase() != GameRun.Phase.DEFEAT
+                && run.view().phase() != GameRun.Phase.VICTORY
                 && ticks++ < limit) {
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED)
-                CampaignPilot.advance(run, (run.room().depth() / 2) % 2);
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
+                CampaignPilot.advance(run, (run.view().room().depth() / 2) % 2);
             else run.update(1.0 / 120, CampaignPilot.input(run));
             run.drainEvents();
         }
@@ -46,15 +46,16 @@ public final class BalanceReport {
             Map<String, Integer> deaths = new TreeMap<>();
             for (int seed = 1; seed <= seeds; seed++) {
                 var run = play(RunSetup.standard(seed * 104_729L, diver), 3600);
-                if (run.phase() == GameRun.Phase.VICTORY) wins++;
-                else if (run.phase() == GameRun.Phase.DEFEAT)
+                if (run.view().phase() == GameRun.Phase.VICTORY) wins++;
+                else if (run.view().phase() == GameRun.Phase.DEFEAT)
                     deaths.merge(
-                            String.format("%02d %s", run.room().depth(), run.room().kind()),
+                            String.format(
+                                    "%02d %s", run.view().room().depth(), run.view().room().kind()),
                             1,
                             Integer::sum);
                 else stalls++;
-                depth += run.room().depth() + 1;
-                time += run.elapsed();
+                depth += run.view().room().depth() + 1;
+                time += run.view().elapsed();
             }
             System.out.printf(
                     "%-10s wins %2d/%d  stalls %d  depth %.1f  time %.0fs  deaths %s%n",

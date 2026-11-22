@@ -70,7 +70,7 @@ final class TestRuns {
 
     /** Besiegt alle Wellen des aktuellen Raums ohne Eingaben. */
     static void clear(GameRun run) {
-        for (int tick = 0; tick < 120 * 30 && run.phase() == GameRun.Phase.RUNNING; tick++) {
+        for (int tick = 0; tick < 120 * 30 && run.view().phase() == GameRun.Phase.RUNNING; tick++) {
             run.hordes.clear();
             for (var enemy : run.enemies) enemy.health = 0;
             run.update(STEP, InputFrame.NONE);

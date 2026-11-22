@@ -13,36 +13,36 @@ class GameRunTest {
     @Test
     void newRunStartsInTheSternWithTwoScuttlersAndACheckpoint() {
         var run = TestRuns.standard();
-        assertEquals(0, run.room().depth());
-        assertEquals(GameRun.Phase.RUNNING, run.phase());
-        assertEquals(2, run.enemies().size());
-        assertTrue(run.enemies().stream().allMatch(e -> e.kind() == EnemyKind.SCUTTLER));
-        assertEquals(List.of(0), run.checkpoint().route());
-        assertEquals(DiverClass.MECHANIC, run.checkpoint().diver());
+        assertEquals(0, run.view().room().depth());
+        assertEquals(GameRun.Phase.RUNNING, run.view().phase());
+        assertEquals(2, run.view().enemies().size());
+        assertTrue(run.view().enemies().stream().allMatch(e -> e.kind() == EnemyKind.SCUTTLER));
+        assertEquals(List.of(0), run.view().checkpoint().route());
+        assertEquals(DiverClass.MECHANIC, run.view().checkpoint().diver());
     }
 
     @Test
     void unclearedRoomCannotBeLeftAndExitIsLocked() {
         var run = TestRuns.standard();
         assertFalse(run.chooseNextRoom(0));
-        run.player.x = run.layout().exitX();
-        assertEquals(Interaction.LOCKED, run.interaction());
-        assertEquals(0, run.room().depth());
+        run.player.x = run.view().layout().exitX();
+        assertEquals(Interaction.LOCKED, run.view().interaction());
+        assertEquals(0, run.view().room().depth());
     }
 
     @Test
     void clearingTheLastWaveOpensRewardAndExit() {
         var run = TestRuns.standard();
         TestRuns.clear(run);
-        assertEquals(GameRun.Phase.ROOM_CLEARED, run.phase());
-        assertTrue(run.rewardAvailable());
-        assertFalse(run.offers().isEmpty());
-        run.player.x = run.layout().rewardX();
-        assertEquals(Interaction.REWARD, run.interaction());
-        run.player.x = run.layout().exitX();
-        assertEquals(Interaction.EXIT, run.interaction());
+        assertEquals(GameRun.Phase.ROOM_CLEARED, run.view().phase());
+        assertTrue(run.view().rewardAvailable());
+        assertFalse(run.view().offers().isEmpty());
+        run.player.x = run.view().layout().rewardX();
+        assertEquals(Interaction.REWARD, run.view().interaction());
+        run.player.x = run.view().layout().exitX();
+        assertEquals(Interaction.EXIT, run.view().interaction());
         assertTrue(run.chooseNextRoom(0));
-        assertEquals(1, run.room().depth());
+        assertEquals(1, run.view().room().depth());
     }
 
     @Test
@@ -52,9 +52,9 @@ class GameRunTest {
             TestRuns.clear(run);
             run.chooseNextRoom(0);
         }
-        assertTrue(run.room().waveCount() >= 2, "Sektor 2 hat mehrere Wellen");
+        assertTrue(run.view().room().waveCount() >= 2, "Sektor 2 hat mehrere Wellen");
         run.drainEvents();
-        assertTrue(run.hordeRemaining() > 0, "Schwärme strömen nach");
+        assertTrue(run.view().hordeRemaining() > 0, "Schwärme strömen nach");
         for (var enemy : run.enemies) enemy.health = 0;
         run.update(TestRuns.STEP, InputFrame.NONE);
         assertTrue(
@@ -67,29 +67,29 @@ class GameRunTest {
         assertTrue(
                 run.drainEvents().stream()
                         .anyMatch(e -> e.type() == GameEvent.Type.REINFORCEMENTS));
-        assertEquals(0, run.wave());
+        assertEquals(0, run.view().wave());
         TestRuns.seconds(run, InputFrame.NONE, 2);
-        assertEquals(1, run.wave());
-        assertFalse(run.enemies().isEmpty());
+        assertEquals(1, run.view().wave());
+        assertFalse(run.view().enemies().isEmpty());
     }
 
     @Test
     void checkpointRestoresTheRoomEntranceIncludingBuild() {
         var run = TestRuns.standard();
         TestRuns.clear(run);
-        run.take(run.offers().getFirst());
+        run.take(run.view().offers().getFirst());
         run.chooseNextRoom(0);
-        var saved = run.checkpoint();
-        var restored = GameRun.restore(saved, run.itemPool(), RunSetup.defaultWeapons());
-        assertEquals(saved, restored.checkpoint());
-        assertEquals(run.player().items(), restored.player().items());
-        assertEquals(run.room().depth(), restored.room().depth());
-        assertEquals(run.room().title(), restored.room().title());
+        var saved = run.view().checkpoint();
+        var restored = GameRun.restore(saved, run.view().itemPool(), RunSetup.defaultWeapons());
+        assertEquals(saved, restored.view().checkpoint());
+        assertEquals(run.view().player().items(), restored.view().player().items());
+        assertEquals(run.view().room().depth(), restored.view().room().depth());
+        assertEquals(run.view().room().title(), restored.view().room().title());
     }
 
     @Test
     void manipulatedCheckpointsAreRejected() {
-        var saved = TestRuns.standard().checkpoint();
+        var saved = TestRuns.standard().view().checkpoint();
         var badHealth = copy(saved, 99999, saved.items(), saved.route());
         assertThrows(
                 IllegalArgumentException.class,
@@ -149,10 +149,10 @@ class GameRunTest {
         var run = TestRuns.standard();
         run.player.health = 0;
         run.update(TestRuns.STEP, InputFrame.NONE);
-        assertEquals(GameRun.Phase.DEFEAT, run.phase());
-        double elapsed = run.elapsed();
+        assertEquals(GameRun.Phase.DEFEAT, run.view().phase());
+        double elapsed = run.view().elapsed();
         run.update(TestRuns.STEP, InputFrame.builder().attack().build());
-        assertEquals(elapsed, run.elapsed());
+        assertEquals(elapsed, run.view().elapsed());
         assertFalse(run.chooseNextRoom(0));
     }
 
@@ -162,25 +162,25 @@ class GameRunTest {
         assertThrows(IllegalArgumentException.class, () -> run.update(.1, InputFrame.NONE));
         run.update(-1, InputFrame.NONE);
         run.update(Double.NaN, InputFrame.NONE);
-        assertEquals(0, run.elapsed());
+        assertEquals(0, run.view().elapsed());
     }
 
     @Test
     void bridgeVictoryAllowsAHarderCycleWithTheSameBuild() {
         var run = TestRuns.standard();
-        while (run.room().kind() != RoomPlan.Kind.BRIDGE) {
+        while (run.view().room().kind() != RoomPlan.Kind.BRIDGE) {
             TestRuns.clear(run);
             run.chooseNextRoom(0);
         }
         run.player.install(Item.SERVO);
         TestRuns.clear(run);
-        assertEquals(GameRun.Phase.VICTORY, run.phase());
-        var build = run.player().items();
+        assertEquals(GameRun.Phase.VICTORY, run.view().phase());
+        var build = run.view().player().items();
         double firstStrength = run.scaling.enemyHealth();
         assertTrue(run.nextCycle());
-        assertEquals(1, run.cycle());
-        assertEquals(0, run.room().depth());
-        assertEquals(build, run.player().items());
+        assertEquals(1, run.view().cycle());
+        assertEquals(0, run.view().room().depth());
+        assertEquals(build, run.view().player().items());
         assertTrue(run.scaling.enemyHealth() > firstStrength * .6);
         assertFalse(run.nextCycle());
     }
@@ -199,10 +199,10 @@ class GameRunTest {
         var run = TestRuns.standard();
         var enemy = run.enemies.getFirst();
         run.combat.hitEnemy(enemy, 10_000, Combat.Source.ABILITY, 0, run.player.x);
-        assertEquals(1, run.kills());
-        assertFalse(run.pickups().isEmpty());
+        assertEquals(1, run.view().kills());
+        assertFalse(run.view().pickups().isEmpty());
         int before = run.player.salvage;
-        run.player.x = run.pickups().getFirst().x();
+        run.player.x = run.view().pickups().getFirst().x();
         TestRuns.seconds(run, InputFrame.NONE, 1.5);
         assertTrue(run.player.salvage > before);
     }

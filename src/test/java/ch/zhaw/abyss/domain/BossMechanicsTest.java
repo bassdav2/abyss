@@ -107,7 +107,7 @@ class BossMechanicsTest {
         var brood = boss(run, EnemyKind.BROOD, 0);
         brood.phase = 1;
         until(run, brood, BroodBrain.INK, Enemy.State.WINDUP);
-        assertTrue(run.ink() > .9, "Tintenwolke");
+        assertTrue(run.view().ink() > .9, "Tintenwolke");
         // Nach dem Tintenstoss zählt der Zyklus weiter; drei plus eins ergibt den Sog.
         brood.attacks = 3;
         until(run, brood, BroodBrain.WHIRL, Enemy.State.STRIKE);
@@ -148,7 +148,7 @@ class BossMechanicsTest {
         assertEquals(4, run.lances.size());
         assertEquals(2, run.lances.stream().mapToDouble(l -> l.y).distinct().count());
         assertTrue(run.lances.stream().anyMatch(l -> l.x < 100));
-        assertTrue(run.lances.stream().anyMatch(l -> l.x > run.layout().width() - 100));
+        assertTrue(run.lances.stream().anyMatch(l -> l.x > run.view().layout().width() - 100));
     }
 
     @Test
@@ -181,17 +181,17 @@ class BossMechanicsTest {
         var empress = boss(run, EnemyKind.EMPRESS, 5);
         until(run, empress, EmpressBrain.SUN_DANCE, Enemy.State.STRIKE);
         TestRuns.seconds(run, InputFrame.NONE, .6);
-        assertEquals(6, run.beams().size());
-        assertTrue(run.beams().stream().allMatch(Beam::live));
+        assertEquals(6, run.view().beams().size());
+        assertTrue(run.view().beams().stream().allMatch(Beam::live));
         double angle =
                 Math.atan2(
-                        run.beams().getFirst().y2() - run.beams().getFirst().y1(),
-                        run.beams().getFirst().x2() - run.beams().getFirst().x1());
+                        run.view().beams().getFirst().y2() - run.view().beams().getFirst().y1(),
+                        run.view().beams().getFirst().x2() - run.view().beams().getFirst().x1());
         TestRuns.seconds(run, InputFrame.NONE, .5);
         double later =
                 Math.atan2(
-                        run.beams().getFirst().y2() - run.beams().getFirst().y1(),
-                        run.beams().getFirst().x2() - run.beams().getFirst().x1());
+                        run.view().beams().getFirst().y2() - run.view().beams().getFirst().y1(),
+                        run.view().beams().getFirst().x2() - run.view().beams().getFirst().x1());
         assertNotEquals(angle, later, 1e-3, "die Strahlen drehen sich");
     }
 
@@ -242,13 +242,15 @@ class BossMechanicsTest {
         var base = RunSetup.standard(7, DiverClass.MECHANIC);
         var run = new GameRun(base);
         for (int cycle = 0; cycle < 1; cycle++) {
-            for (int guard = 0; guard < 60 && run.phase() != GameRun.Phase.VICTORY; guard++) {
+            for (int guard = 0;
+                    guard < 60 && run.view().phase() != GameRun.Phase.VICTORY;
+                    guard++) {
                 TestRuns.clear(run);
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED) run.chooseNextRoom(0);
+                if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) run.chooseNextRoom(0);
             }
             run.nextCycle();
         }
-        assertEquals(1, run.cycle());
+        assertEquals(1, run.view().cycle());
         TestRuns.empty(run);
         run.player.health = run.player.maxHealth = 1e6;
         var warden = boss(run, EnemyKind.WARDEN, 1);

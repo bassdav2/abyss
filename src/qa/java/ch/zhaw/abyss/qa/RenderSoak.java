@@ -48,11 +48,11 @@ public final class RenderSoak {
         while (System.nanoTime() < end) {
             try {
                 for (int step = 0; step < 2; step++) {
-                    if (run.phase() == GameRun.Phase.ROOM_CLEARED)
+                    if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
                         CampaignPilot.advance(run, runs % 2);
-                    else if (run.phase() == GameRun.Phase.VICTORY
-                            || run.phase() == GameRun.Phase.DEFEAT) {
-                        if (run.phase() == GameRun.Phase.VICTORY) wins++;
+                    else if (run.view().phase() == GameRun.Phase.VICTORY
+                            || run.view().phase() == GameRun.Phase.DEFEAT) {
+                        if (run.view().phase() == GameRun.Phase.VICTORY) wins++;
                         else losses++;
                         runs++;
                         var diver = DiverClass.values()[runs % DiverClass.values().length];
@@ -65,7 +65,7 @@ public final class RenderSoak {
                     events.add(event.type());
                     renderer.event(event, run, settings);
                 }
-                rooms.add(run.room().theme() + ":" + run.room().kind());
+                rooms.add(run.view().room().theme() + ":" + run.view().room().kind());
                 long started = System.nanoTime();
                 renderer.update(1.0 / 60, run, settings);
                 renderer.render(run, settings, true);

@@ -86,7 +86,7 @@ public final class RenderDemo {
                 renderer.clearEffects();
                 for (int frame = 0; frame < FPS * segments[s][1]; frame++) {
                     for (int step = 0; step < 120 / FPS; step++) {
-                        if (run.phase() == GameRun.Phase.ROOM_CLEARED)
+                        if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
                             CampaignPilot.advance(run, 0);
                         else run.update(1.0 / 120, CampaignPilot.input(run));
                     }
@@ -194,9 +194,10 @@ public final class RenderDemo {
     }
 
     private static void fastForward(GameRun run, int depth) {
-        for (int guard = 0; guard < 120 * 60 * 30 && run.room().depth() < depth; guard++) {
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, guard % 2);
-            else if (run.phase() == GameRun.Phase.DEFEAT) return;
+        for (int guard = 0; guard < 120 * 60 * 30 && run.view().room().depth() < depth; guard++) {
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
+                CampaignPilot.advance(run, guard % 2);
+            else if (run.view().phase() == GameRun.Phase.DEFEAT) return;
             else run.update(1.0 / 120, CampaignPilot.input(run));
             run.drainEvents();
         }

@@ -47,9 +47,9 @@ public final class SwarmBench {
         int lastRoom = -1;
         double roomStart = 0;
         for (int frame = 0; frame < 60 * 60 * 90; frame++) {
-            if (run.phase() == GameRun.Phase.DEFEAT) break;
-            if (run.phase() == GameRun.Phase.VICTORY) {
-                if (run.cycle() + 1 >= cycles) break;
+            if (run.view().phase() == GameRun.Phase.DEFEAT) break;
+            if (run.view().phase() == GameRun.Phase.VICTORY) {
+                if (run.view().cycle() + 1 >= cycles) break;
                 run.nextCycle();
             }
             long t0 = System.nanoTime();
@@ -59,27 +59,27 @@ public final class SwarmBench {
             renderer.update(1.0 / 60, run, settings);
             renderer.render(run, settings, true);
             long t2 = System.nanoTime();
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
-                int room = run.globalDepth();
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) {
+                int room = run.view().globalDepth();
                 if (room != lastRoom) {
                     lastRoom = room;
                     System.out.printf(
                             "room %3d esc %2d %-8s %-12s %5.0fs kills %6d level %3d hp"
                                     + " %4.0f/%4.0f%n",
                             room,
-                            run.escalation(),
-                            run.room().kind(),
-                            run.room().threat(),
-                            run.elapsed() - roomStart,
-                            run.kills(),
-                            run.player().level(),
-                            run.player().health(),
-                            run.player().maxHealth());
-                    roomStart = run.elapsed();
+                            run.view().escalation(),
+                            run.view().room().kind(),
+                            run.view().room().threat(),
+                            run.view().elapsed() - roomStart,
+                            run.view().kills(),
+                            run.view().player().level(),
+                            run.view().player().health(),
+                            run.view().player().maxHealth());
+                    roomStart = run.view().elapsed();
                 }
                 CampaignPilot.advance(run, 1);
             }
-            int alive = (int) run.enemies().stream().filter(e -> e.alive()).count();
+            int alive = (int) run.view().enemies().stream().filter(e -> e.alive()).count();
             peak = Math.max(peak, alive);
             int bucket = 0;
             while (alive >= limits[bucket]) bucket++;
@@ -100,12 +100,12 @@ public final class SwarmBench {
                         names[i], frames[i], sum[i] / frames[i], worst[i], sim[i] / frames[i]);
         System.out.printf(
                 "RESULT %s cycle %d depth %d level %d peak %d kills %d items %s%n",
-                run.phase(),
-                run.cycle(),
-                run.room().depth(),
-                run.player().level(),
+                run.view().phase(),
+                run.view().cycle(),
+                run.view().room().depth(),
+                run.view().player().level(),
                 peak,
-                run.kills(),
-                run.player().items());
+                run.view().kills(),
+                run.view().player().items());
     }
 }

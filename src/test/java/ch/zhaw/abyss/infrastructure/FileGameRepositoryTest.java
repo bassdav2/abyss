@@ -56,10 +56,10 @@ class FileGameRepositoryTest {
                                 Set.of("d.dmg1", "t.1")));
         var run = new GameRun(RunSetup.standard(123456, DiverClass.TITAN));
         repository.saveProfile(profile);
-        repository.saveCheckpoint(run.checkpoint());
+        repository.saveCheckpoint(run.view().checkpoint());
         var reopened = new FileGameRepository(directory);
         assertEquals(profile, reopened.loadProfile());
-        assertEquals(run.checkpoint(), reopened.loadCheckpoint().orElseThrow());
+        assertEquals(run.view().checkpoint(), reopened.loadCheckpoint().orElseThrow());
         try (var files = Files.list(directory)) {
             assertEquals(2, files.count());
         }
@@ -92,7 +92,7 @@ class FileGameRepositoryTest {
         service.start(Loadout.DEFAULT, 88);
         var reopened = new GameService(new FileGameRepository(directory));
         assertEquals(1, reopened.profile().runs());
-        assertEquals(88, reopened.resume().orElseThrow().seed());
+        assertEquals(88, reopened.resume().orElseThrow().view().seed());
     }
 
     @Test
@@ -112,7 +112,11 @@ class FileGameRepositoryTest {
         }
         assertEquals(
                 42,
-                new GameService(new FileGameRepository(directory)).resume().orElseThrow().seed());
+                new GameService(new FileGameRepository(directory))
+                        .resume()
+                        .orElseThrow()
+                        .view()
+                        .seed());
     }
 
     @Test
@@ -156,8 +160,8 @@ class FileGameRepositoryTest {
                                         checkpoint,
                                         RunSetup.defaultItems(),
                                         RunSetup.defaultWeapons()));
-        assertEquals(8, run.room().depth());
-        repository.saveCheckpoint(run.checkpoint());
+        assertEquals(8, run.view().room().depth());
+        repository.saveCheckpoint(run.view().checkpoint());
         try (var files = Files.list(directory)) {
             assertTrue(
                     files.anyMatch(
@@ -177,7 +181,7 @@ class FileGameRepositoryTest {
         var repository = new FileGameRepository(directory);
         repository.saveProfile(Profile.fresh());
         repository.saveCheckpoint(
-                new GameRun(RunSetup.standard(1, DiverClass.MECHANIC)).checkpoint());
+                new GameRun(RunSetup.standard(1, DiverClass.MECHANIC)).view().checkpoint());
         repository.clearCheckpoint();
         assertTrue(repository.loadCheckpoint().isEmpty());
         assertEquals(Profile.fresh(), repository.loadProfile());

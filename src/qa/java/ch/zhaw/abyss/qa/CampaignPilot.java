@@ -37,14 +37,14 @@ public final class CampaignPilot {
      */
     public static InputFrame input(GameRun run) {
         if (autoLevel) levelUp(run);
-        var p = run.player();
+        var p = run.view().player();
         var b = InputFrame.builder();
         int lance = lanceDanger(run);
         boolean stayLow = lance < 0;
         if (p.vy() < 0 && !stayLow) b.holdJump();
         if (p.health() < p.maxHealth() * .4) b.heal();
         Enemy target =
-                run.enemies().stream()
+                run.view().enemies().stream()
                         .filter(e -> e.alive() && !e.untargetable())
                         .min(
                                 Comparator.comparingDouble(
@@ -53,9 +53,9 @@ public final class CampaignPilot {
                                                         + Math.abs(e.y() - p.y()) * .6))
                         .orElse(null);
         if (target == null) {
-            if (run.phase() == GameRun.Phase.RUNNING
-                    && run.enemies().stream().anyMatch(Enemy::alive))
-                b.move(p.x() < run.layout().width() / 2 ? 1 : -1);
+            if (run.view().phase() == GameRun.Phase.RUNNING
+                    && run.view().enemies().stream().anyMatch(Enemy::alive))
+                b.move(p.x() < run.view().layout().width() / 2 ? 1 : -1);
             return b.build();
         }
         boolean ranged = p.weapon() == Weapon.HARPOON;
@@ -100,14 +100,15 @@ public final class CampaignPilot {
             b.move(dodge);
             if (p.dashCooldown() <= 0) b.dash();
         }
-        if (run.interaction() == Interaction.CONSOLE && run.enemies().size() >= 2) run.useConsole();
+        if (run.view().interaction() == Interaction.CONSOLE && run.view().enemies().size() >= 2)
+            run.useConsole();
         return b.build();
     }
 
     /** Weicht Pressen und Lasern aus, die gleich auslösen oder gerade wirken. */
     private static int machineDanger(GameRun run) {
-        var p = run.player();
-        for (var m : run.fixtures()) {
+        var p = run.view().player();
+        for (var m : run.view().fixtures()) {
             if (!m.warning() && !m.active()) continue;
             double reach =
                     switch (m.kind()) {
@@ -121,8 +122,8 @@ public final class CampaignPilot {
     }
 
     private static boolean threatened(GameRun run) {
-        var p = run.player();
-        for (var e : run.enemies()) {
+        var p = run.view().player();
+        for (var e : run.view().enemies()) {
             if (!e.alive() || e.state() != Enemy.State.WINDUP || e.stateTime() > .2) continue;
             var t = e.telegraph();
             if (t == null) continue;
@@ -135,7 +136,7 @@ public final class CampaignPilot {
                     && Math.abs(e.x() - p.x()) < 700) return true;
             if (t.shape() == Telegraph.Shape.AIM && Math.abs(e.x() - p.x()) < 260) return true;
         }
-        for (var q : run.projectiles())
+        for (var q : run.view().projectiles())
             if (!q.friendly()
                     && q.kind() != Projectile.Kind.SHOCKWAVE
                     && q.kind() != Projectile.Kind.MINE
@@ -150,9 +151,9 @@ public final class CampaignPilot {
      * gezielt (ausweichen), 0 keine Gefahr.
      */
     private static int lanceDanger(GameRun run) {
-        var p = run.player();
+        var p = run.view().player();
         int verdict = 0;
-        for (var l : run.lances()) {
+        for (var l : run.view().lances()) {
             double c = Math.cos(l.angle()), s = Math.sin(l.angle());
             if (Math.abs(s) < .2) {
                 double eta = l.remaining() + Math.abs(p.x() - l.x()) / 1350;
@@ -173,17 +174,17 @@ public final class CampaignPilot {
     }
 
     private static boolean lowDanger(GameRun run) {
-        var p = run.player();
-        for (var q : run.projectiles())
+        var p = run.view().player();
+        for (var q : run.view().projectiles())
             if (!q.friendly()
                     && q.kind() == Projectile.Kind.SHOCKWAVE
                     && Math.abs(q.x() - p.x()) < 150
                     && Math.signum(p.x() - q.x()) == Math.signum(q.vx())) return true;
-        for (var h : run.hazards())
+        for (var h : run.view().hazards())
             if ((h.warning() || h.active())
                     && (h.kind() == Hazard.Kind.ELECTRIC || h.kind() == Hazard.Kind.ACID)
                     && Math.abs(h.x() - p.x()) < h.width() / 2 + 40) return true;
-        for (var e : run.enemies()) {
+        for (var e : run.view().enemies()) {
             var t = e.telegraph();
             if (t != null
                     && t.shape() == Telegraph.Shape.BEAM
@@ -199,7 +200,7 @@ public final class CampaignPilot {
     }
 
     private static boolean highBeam(GameRun run) {
-        for (var e : run.enemies()) {
+        for (var e : run.view().enemies()) {
             var t = e.telegraph();
             if (t != null && t.shape() == Telegraph.Shape.BEAM && t.y1() < FLOOR - 100) return true;
         }
@@ -214,21 +215,21 @@ public final class CampaignPilot {
      * @return {@code true}, wenn der Raum gewechselt wurde
      */
     public static boolean advance(GameRun run, int preferredBranch) {
-        if (run.phase() != GameRun.Phase.ROOM_CLEARED) return false;
-        var p = run.player();
+        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED) return false;
+        var p = run.view().player();
         run.repair();
-        switch (run.room().kind()) {
+        switch (run.view().room().kind()) {
             case SHRINE -> {
-                if (run.deals().contains(ShrineDeal.SCRAP_FOR_HEALTH) && p.salvage() >= 40)
+                if (run.view().deals().contains(ShrineDeal.SCRAP_FOR_HEALTH) && p.salvage() >= 40)
                     run.acceptDeal(ShrineDeal.SCRAP_FOR_HEALTH);
-                else if (run.deals().contains(ShrineDeal.BLOOD_FOR_POWER)
+                else if (run.view().deals().contains(ShrineDeal.BLOOD_FOR_POWER)
                         && p.health() > p.maxHealth() * .8)
                     run.acceptDeal(ShrineDeal.BLOOD_FOR_POWER);
             }
             case MERCHANT, WORKSHOP -> {
                 for (int round = 0; round < 6; round++) {
                     var best =
-                            run.offers().stream()
+                            run.view().offers().stream()
                                     .filter(o -> o.price() <= p.salvage())
                                     .filter(o -> useful(run, o))
                                     .max(Comparator.comparingInt(o -> score(run, o)))
@@ -237,13 +238,13 @@ public final class CampaignPilot {
                 }
             }
             default -> {
-                if (run.rewardAvailable() && !run.offers().isEmpty())
-                    run.offers().stream()
+                if (run.view().rewardAvailable() && !run.view().offers().isEmpty())
+                    run.view().offers().stream()
                             .max(Comparator.comparingInt(o -> score(run, o)))
                             .ifPresent(run::take);
             }
         }
-        var choices = run.nextRooms();
+        var choices = run.view().nextRooms();
         int branch = Math.min(preferredBranch, choices.size() - 1);
         if (choices.size() > 1 && p.health() < p.maxHealth() * .45) {
             for (int i = 0; i < choices.size(); i++)
@@ -260,9 +261,9 @@ public final class CampaignPilot {
      * @param run Tauchgang
      */
     public static void levelUp(GameRun run) {
-        for (int guard = 0; guard < 50 && run.pendingLevelUps() > 0; guard++) {
+        for (int guard = 0; guard < 50 && run.view().pendingLevelUps() > 0; guard++) {
             var best =
-                    run.levelOffers().stream()
+                    run.view().levelOffers().stream()
                             .max(Comparator.comparingInt(o -> score(run, o)))
                             .orElse(null);
             if (best == null || !run.chooseLevelUp(best)) break;
@@ -270,7 +271,7 @@ public final class CampaignPilot {
     }
 
     private static boolean useful(GameRun run, Offer offer) {
-        var p = run.player();
+        var p = run.view().player();
         return switch (offer.type()) {
             case REPAIR_KIT -> p.repairKits() < p.stats().maxRepairKits();
             case HEAL -> p.health() < p.maxHealth() * .7;
@@ -279,7 +280,7 @@ public final class CampaignPilot {
     }
 
     private static int score(GameRun run, Offer offer) {
-        var p = run.player();
+        var p = run.view().player();
         return switch (offer.type()) {
             case ITEM -> priority(offer.item()) + offer.item().rarity().ordinal() * 15;
             case WEAPON ->

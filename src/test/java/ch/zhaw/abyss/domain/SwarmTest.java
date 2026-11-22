@@ -39,21 +39,26 @@ class SwarmTest {
             TestRuns.clear(run);
             run.chooseNextRoom(0);
         }
-        while (run.room().hordeTotal() < 40) {
+        while (run.view().room().hordeTotal() < 40) {
             TestRuns.clear(run);
-            run.chooseNextRoom(1 % run.nextRooms().size());
+            run.chooseNextRoom(1 % run.view().nextRooms().size());
         }
         run.player.invulnerableTime = 1e9;
         int peak = 0;
         for (int i = 0; i < 120 * 6; i++) {
             run.update(TestRuns.STEP, InputFrame.NONE);
             peak = Math.max(peak, (int) run.enemies.stream().filter(Enemy::alive).count());
-            assertTrue(run.enemies.stream().filter(Enemy::alive).count() <= run.hordeCap() + 12);
+            assertTrue(
+                    run.enemies.stream().filter(Enemy::alive).count()
+                            <= run.view().hordeCap() + 12);
         }
         assertTrue(
-                peak > run.room().waves().getFirst().size() + 10, "Schwarm strömt nach: " + peak);
+                peak > run.view().room().waves().getFirst().size() + 10,
+                "Schwarm strömt nach: " + peak);
         assertEquals(
-                GameRun.Phase.RUNNING, run.phase(), "Welle bleibt offen, solange Gegner leben");
+                GameRun.Phase.RUNNING,
+                run.view().phase(),
+                "Welle bleibt offen, solange Gegner leben");
     }
 
     @Test
@@ -65,10 +70,11 @@ class SwarmTest {
             swarm(
                     run,
                     random.nextBoolean() ? EnemyKind.MITE : EnemyKind.GLOWFISH,
-                    100 + random.nextDouble() * (run.layout().width() - 200),
+                    100 + random.nextDouble() * (run.view().layout().width() - 200),
                     GameRun.FLOOR - random.nextDouble() * 400);
         for (int probe = 0; probe < 50; probe++) {
-            double x = random.nextDouble() * run.layout().width(), y = random.nextDouble() * 700;
+            double x = random.nextDouble() * run.view().layout().width(),
+                    y = random.nextDouble() * 700;
             double radius = 40 + random.nextDouble() * 300;
             var found = new HashSet<>(run.gridCache.current().around(x, y, radius));
             for (var e : run.enemies)
@@ -101,7 +107,7 @@ class SwarmTest {
             run.update(TestRuns.STEP, InputFrame.NONE);
         long alive = run.enemies.stream().filter(Enemy::alive).count();
         assertEquals(0, alive, "die Kettenreaktion räumt den dichten Schwarm");
-        assertTrue(run.kills() >= 400);
+        assertTrue(run.view().kills() >= 400);
     }
 
     @Test
@@ -114,20 +120,22 @@ class SwarmTest {
         }
         assertTrue(run.pickups.stream().anyMatch(p -> p.kind() == Pickup.Kind.SHARD));
         TestRuns.seconds(run, InputFrame.NONE, 2);
-        assertTrue(run.player().level() >= 1, "Splitter heben die Überladungsstufe");
-        assertTrue(run.pendingLevelUps() > 0);
-        assertFalse(run.levelOffers().isEmpty());
-        int items = run.player().items().values().stream().mapToInt(Integer::intValue).sum();
-        int pending = run.pendingLevelUps();
-        var offer = run.levelOffers().getFirst();
+        assertTrue(run.view().player().level() >= 1, "Splitter heben die Überladungsstufe");
+        assertTrue(run.view().pendingLevelUps() > 0);
+        assertFalse(run.view().levelOffers().isEmpty());
+        int items = run.view().player().items().values().stream().mapToInt(Integer::intValue).sum();
+        int pending = run.view().pendingLevelUps();
+        var offer = run.view().levelOffers().getFirst();
         run.player.invulnerableTime = 0;
         assertTrue(run.chooseLevelUp(offer));
-        assertEquals(pending - 1, run.pendingLevelUps());
+        assertEquals(pending - 1, run.view().pendingLevelUps());
         assertTrue(run.player.invulnerableTime >= 1, "Schutz nach der Auswahl");
         if (offer.type() == Offer.Type.ITEM)
             assertEquals(
                     items + 1,
-                    run.player().items().values().stream().mapToInt(Integer::intValue).sum());
+                    run.view().player().items().values().stream()
+                            .mapToInt(Integer::intValue)
+                            .sum());
         assertFalse(run.chooseLevelUp(Offer.item(Item.SERVO, 5)), "nur angebotene Karten");
     }
 
@@ -138,12 +146,12 @@ class SwarmTest {
         run.player.xp = 12.5;
         TestRuns.clear(run);
         run.chooseNextRoom(0);
-        var saved = run.checkpoint();
+        var saved = run.view().checkpoint();
         assertEquals(7, saved.level());
-        var restored = GameRun.restore(saved, run.itemPool(), RunSetup.defaultWeapons());
-        assertEquals(7, restored.player().level());
-        assertEquals(12.5, restored.player().xp(), 1e-9);
-        assertEquals(saved, restored.checkpoint());
+        var restored = GameRun.restore(saved, run.view().itemPool(), RunSetup.defaultWeapons());
+        assertEquals(7, restored.view().player().level());
+        assertEquals(12.5, restored.view().player().xp(), 1e-9);
+        assertEquals(saved, restored.view().checkpoint());
     }
 
     @Test
@@ -157,7 +165,7 @@ class SwarmTest {
         near.state = Enemy.State.STUNNED;
         TestRuns.seconds(run, InputFrame.NONE, 1.5);
         assertTrue(near.health() < near.maxHealth(), "Kreiselmesser treffen");
-        assertEquals(6, run.orbitals().length);
+        assertEquals(6, run.view().orbitals().length);
 
         var tesla = TestRuns.standard();
         TestRuns.empty(tesla);
@@ -200,7 +208,7 @@ class SwarmTest {
         assertTrue(
                 run.drainEvents().stream().anyMatch(e -> e.type() == GameEvent.Type.NOVA),
                 "Druckwellenkern entlädt sich");
-        assertTrue(run.player().frenzy() > 0);
+        assertTrue(run.view().player().frenzy() > 0);
         assertTrue(Arsenal.frenzyBonus(run.player) > 0);
     }
 
@@ -212,8 +220,8 @@ class SwarmTest {
             while (run.player.stacks(item) < item.maxStacks()) run.player.install(item);
         run.player.weaponLevel = Weapon.MAX_LEVEL;
         run.levelUps.gainXp(1000);
-        assertTrue(run.pendingLevelUps() > 0);
-        assertTrue(run.levelOffers().contains(Offer.item(Item.OVERCHARGE, 0)));
+        assertTrue(run.view().pendingLevelUps() > 0);
+        assertTrue(run.view().levelOffers().contains(Offer.item(Item.OVERCHARGE, 0)));
         double before = run.player.stats.damage();
         assertTrue(run.chooseLevelUp(Offer.item(Item.OVERCHARGE, 0)));
         assertTrue(run.player.stats.damage() > before);

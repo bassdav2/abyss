@@ -155,14 +155,16 @@ class CareerTest {
                 new MetaBonus(
                         1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 2, 2, 1, 1, Map.of());
         var run = new GameRun(RunSetup.standard(9, DiverClass.MECHANIC).withMeta(meta));
-        assertEquals(2, run.player().weaponLevel());
-        assertEquals(2, run.pendingLevelUps());
-        assertFalse(run.levelOffers().isEmpty());
+        assertEquals(2, run.view().player().weaponLevel());
+        assertEquals(2, run.view().pendingLevelUps());
+        assertFalse(run.view().levelOffers().isEmpty());
         assertTrue(
-                run.player().items().keySet().stream().anyMatch(i -> i.rarity() == Rarity.RARE),
+                run.view().player().items().keySet().stream()
+                        .anyMatch(i -> i.rarity() == Rarity.RARE),
                 "seltenes Startmodul");
-        assertEquals(2, run.checkpoint().weaponLevel(), "Sicherung enthält die Startvorteile");
-        assertEquals(1, run.orbitals().length / 2, "Kreiselmesser aus der Laufbahn");
+        assertEquals(
+                2, run.view().checkpoint().weaponLevel(), "Sicherung enthält die Startvorteile");
+        assertEquals(1, run.view().orbitals().length / 2, "Kreiselmesser aus der Laufbahn");
     }
 
     @Test
@@ -183,10 +185,12 @@ class CareerTest {
         var repository = new GameServiceTest.MemoryRepository();
         var service = new GameService(repository);
         var run = service.start(Loadout.DEFAULT, 77);
-        for (int tick = 0; tick < 120 * 600 && run.phase() == GameRun.Phase.RUNNING; tick++) {
+        for (int tick = 0;
+                tick < 120 * 600 && run.view().phase() == GameRun.Phase.RUNNING;
+                tick++) {
             run.update(1.0 / 120, ch.zhaw.abyss.domain.InputFrame.NONE);
         }
-        assertEquals(GameRun.Phase.DEFEAT, run.phase(), "ohne Eingaben endet der Tauchgang");
+        assertEquals(GameRun.Phase.DEFEAT, run.view().phase(), "ohne Eingaben endet der Tauchgang");
         service.recordOutcome();
         var career = service.profile().career();
         assertTrue(career.xp() > 0, "Tiefe zählt auch bei einer Niederlage");

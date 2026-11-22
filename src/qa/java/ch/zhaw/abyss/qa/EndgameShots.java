@@ -61,7 +61,7 @@ public final class EndgameShots {
                         depth,
                         build(2),
                         14,
-                        run -> run.roomTime() > 7);
+                        run -> run.view().roomTime() > 7);
         }
         shoot(
                 "boss-reactor-meltdown",
@@ -77,14 +77,20 @@ public final class EndgameShots {
                 build(2),
                 90,
                 run -> pattern(run, 4, Enemy.State.STRIKE, 1.2));
-        shoot("boss-brood-ink", 0, 16, starter(), 120, run -> run.ink() > .9 && run.roomTime() > 3);
+        shoot(
+                "boss-brood-ink",
+                0,
+                16,
+                starter(),
+                120,
+                run -> run.view().ink() > .9 && run.view().roomTime() > 3);
         shoot(
                 "boss-brood-school",
                 1,
                 16,
                 build(2),
                 120,
-                run -> !run.lances().isEmpty() && run.roomTime() > 3);
+                run -> !run.view().lances().isEmpty() && run.view().roomTime() > 3);
         shoot(
                 "boss-captain-crossfire",
                 0,
@@ -128,7 +134,7 @@ public final class EndgameShots {
                 build(2),
                 180,
                 run -> pattern(run, 12, Enemy.State.STRIKE, .6));
-        shoot("empress-lances", 1, 23, build(2), 90, run -> run.lances().size() > 10);
+        shoot("empress-lances", 1, 23, build(2), 90, run -> run.view().lances().size() > 10);
         shoot(
                 "empress-sundance",
                 1,
@@ -136,7 +142,7 @@ public final class EndgameShots {
                 build(2),
                 120,
                 run ->
-                        run.beams().stream().anyMatch(b -> b.live())
+                        run.view().beams().stream().anyMatch(b -> b.live())
                                 && pattern(run, 2, Enemy.State.STRIKE, 1.2));
         shoot(
                 "empress-rainbow",
@@ -155,12 +161,12 @@ public final class EndgameShots {
     }
 
     private static long alive(GameRun run) {
-        return run.enemies().stream().filter(Enemy::alive).count();
+        return run.view().enemies().stream().filter(Enemy::alive).count();
     }
 
     /** Boss im gewünschten Muster und Zustand, seit mindestens {@code after} Sekunden darin. */
     private static boolean pattern(GameRun run, int pattern, Enemy.State state, double after) {
-        var boss = run.boss();
+        var boss = run.view().boss();
         if (boss == null || boss.pattern() != pattern || boss.state() != state) {
             WAIT[0] = 0;
             return false;
@@ -268,7 +274,7 @@ public final class EndgameShots {
         WAIT[0] = 0;
         boolean hit = false;
         for (int frame = 0; frame < seconds * 60 && !hit; frame++) {
-            if (run.phase() != GameRun.Phase.RUNNING) break;
+            if (run.view().phase() != GameRun.Phase.RUNNING) break;
             for (int s = 0; s < 2; s++) run.update(1.0 / 120, CampaignPilot.input(run));
             for (var event : run.drainEvents()) renderer.event(event, run, SETTINGS);
             renderer.update(1.0 / 60, run, SETTINGS);
@@ -276,17 +282,18 @@ public final class EndgameShots {
         }
         renderer.render(run, SETTINGS, true);
         SceneShot.save(renderer, out.resolve(name + ".png"));
-        var boss = run.boss();
+        var boss = run.view().boss();
         System.out.printf(
                 "SHOT %-24s %s alive %4d time %5.1fs %s%n",
                 name,
                 hit ? "OK  " : "TIME",
                 alive(run),
-                run.roomTime(),
+                run.view().roomTime(),
                 boss == null
                         ? ""
                         : boss.kind() + " pattern " + boss.pattern() + " " + boss.state());
-        if (run.enemies().stream().anyMatch(e -> e.kind() == EnemyKind.EMPRESS && !e.alive()))
+        if (run.view().enemies().stream()
+                .anyMatch(e -> e.kind() == EnemyKind.EMPRESS && !e.alive()))
             System.out.println("  Kaiserin besiegt");
     }
 }

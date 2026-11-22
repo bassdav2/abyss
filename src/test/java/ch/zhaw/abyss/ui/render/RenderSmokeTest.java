@@ -31,17 +31,17 @@ class RenderSmokeTest {
         int frames = 0;
         for (int tick = 0;
                 tick < 120 * 400
-                        && run.phase() != GameRun.Phase.VICTORY
-                        && run.phase() != GameRun.Phase.DEFEAT;
+                        && run.view().phase() != GameRun.Phase.VICTORY
+                        && run.view().phase() != GameRun.Phase.DEFEAT;
                 tick++) {
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 1);
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 1);
             else run.update(1.0 / 120, CampaignPilot.input(run));
             for (var event : run.drainEvents()) renderer.event(event, run, settings);
             if (tick % 8 == 0) {
                 renderer.update(1.0 / 15, run, settings);
                 renderer.render(run, settings, true);
                 frames++;
-                sectors.add(run.room().sector());
+                sectors.add(run.view().room().sector());
             }
         }
         assertTrue(frames > 100);

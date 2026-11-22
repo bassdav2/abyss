@@ -245,7 +245,7 @@ class CombatTest {
         var drone = TestRuns.place(run, EnemyKind.DRONE, run.player.x + 400);
         drone.actionCooldown = 99;
         TestRuns.tick(run, ATTACK, 20);
-        var harpoon = run.projectiles().stream().filter(Projectile::friendly).findFirst();
+        var harpoon = run.view().projectiles().stream().filter(Projectile::friendly).findFirst();
         assertTrue(harpoon.isPresent() || drone.health() < drone.maxHealth());
         TestRuns.seconds(run, InputFrame.NONE, 1);
         assertTrue(drone.health() < drone.maxHealth());
@@ -302,7 +302,9 @@ class CombatTest {
             run.player.maxHealth = 1e6;
             assertDoesNotThrow(
                     () -> {
-                        for (int i = 0; i < 120 * 60 && run.phase() == GameRun.Phase.RUNNING; i++) {
+                        for (int i = 0;
+                                i < 120 * 60 && run.view().phase() == GameRun.Phase.RUNNING;
+                                i++) {
                             run.player.invulnerableTime = 0;
                             run.update(TestRuns.STEP, InputFrame.NONE);
                         }

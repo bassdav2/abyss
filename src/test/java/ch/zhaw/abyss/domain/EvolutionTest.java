@@ -38,10 +38,10 @@ class EvolutionTest {
         assertNull(run.rewards.evolution(), "Partner fehlt noch");
         p.install(Item.AREA);
         assertEquals(Item.STORM_BLADES, run.rewards.evolution());
-        run.levelUps.gainXp(GameRun.xpToNext(p.level) + 1);
-        assertEquals(Item.STORM_BLADES, run.levelOffers().getFirst().item());
+        run.levelUps.gainXp(RunView.xpToNext(p.level) + 1);
+        assertEquals(Item.STORM_BLADES, run.view().levelOffers().getFirst().item());
         int before = Arsenal.orbitalCount(p);
-        assertTrue(run.chooseLevelUp(run.levelOffers().getFirst()));
+        assertTrue(run.chooseLevelUp(run.view().levelOffers().getFirst()));
         assertEquals(1, p.stacks(Item.STORM_BLADES));
         assertEquals(before + 6, Arsenal.orbitalCount(p), "zweiter Rotorring");
         assertNull(run.rewards.evolution(), "nur einmal");
@@ -101,8 +101,11 @@ class EvolutionTest {
         TestRuns.clear(run);
         run.chooseNextRoom(0);
         var restored =
-                GameRun.restore(run.checkpoint(), run.setup().itemPool(), run.setup().weaponPool());
-        assertEquals(10, restored.player().stacks(Item.SERVO));
+                GameRun.restore(
+                        run.view().checkpoint(),
+                        run.view().setup().itemPool(),
+                        run.view().setup().weaponPool());
+        assertEquals(10, restored.view().player().stacks(Item.SERVO));
     }
 
     @Test
@@ -113,9 +116,9 @@ class EvolutionTest {
             max(p, item);
         boolean offered = false;
         for (int i = 0; i < 40 && !offered; i++) {
-            run.levelUps.gainXp(GameRun.xpToNext(p.level) + 1);
-            offered = run.levelOffers().stream().anyMatch(o -> o.item() == Item.LIMIT_BREAK);
-            while (p.pendingLevelUps > 0) run.chooseLevelUp(run.levelOffers().getLast());
+            run.levelUps.gainXp(RunView.xpToNext(p.level) + 1);
+            offered = run.view().levelOffers().stream().anyMatch(o -> o.item() == Item.LIMIT_BREAK);
+            while (p.pendingLevelUps > 0) run.chooseLevelUp(run.view().levelOffers().getLast());
         }
         assertTrue(offered);
     }

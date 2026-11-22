@@ -146,7 +146,7 @@ final class ScreenCatalog {
                 "bergung-genommen",
                 firstRoom(true),
                 stage -> {
-                    stage.service().take(stage.run().offers().getFirst());
+                    stage.service().take(stage.run().view().offers().getFirst());
                     stage.open(View.REWARD);
                 });
         show(
@@ -188,7 +188,7 @@ final class ScreenCatalog {
                 "kapelle-nach-handel",
                 in(RoomPlan.Kind.SHRINE),
                 stage -> {
-                    stage.service().acceptDeal(stage.run().deals().getFirst());
+                    stage.service().acceptDeal(stage.run().view().deals().getFirst());
                     stage.open(View.SHRINE);
                 });
         var secondMarket =

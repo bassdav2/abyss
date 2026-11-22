@@ -99,14 +99,14 @@ public final class UiSmoke extends Application {
                 "REWARD",
                 () -> {
                     clearRoom();
-                    expect("Raum gesichert", run().phase() == GameRun.Phase.ROOM_CLEARED);
+                    expect("Raum gesichert", run().view().phase() == GameRun.Phase.ROOM_CLEARED);
                     window.reward();
                 });
         add(
                 "inventory",
                 "INVENTORY",
                 () -> {
-                    run().take(run().offers().getFirst());
+                    run().take(run().view().offers().getFirst());
                     window.inventory();
                 });
         add("map", "MAP", () -> window.map());
@@ -117,7 +117,7 @@ public final class UiSmoke extends Application {
                 "REWARD",
                 () -> {
                     travelTo(RoomPlan.Kind.MERCHANT);
-                    run().player().statuses();
+                    run().view().player().statuses();
                     window.reward();
                 });
         add(
@@ -150,15 +150,15 @@ public final class UiSmoke extends Application {
                 () -> {
                     var run = run();
                     CampaignPilot.autoLevel = false;
-                    for (int guard = 0; guard < 30 && run.pendingLevelUps() == 0; guard++) {
-                        if (run.phase() == GameRun.Phase.RUNNING) clearRoom();
-                        if (run.pendingLevelUps() > 0 || run.phase() != GameRun.Phase.ROOM_CLEARED)
-                            break;
+                    for (int guard = 0; guard < 30 && run.view().pendingLevelUps() == 0; guard++) {
+                        if (run.view().phase() == GameRun.Phase.RUNNING) clearRoom();
+                        if (run.view().pendingLevelUps() > 0
+                                || run.view().phase() != GameRun.Phase.ROOM_CLEARED) break;
                         CampaignPilot.advance(run, 0);
                     }
                     CampaignPilot.autoLevel = true;
-                    expect("Level-Up offen", run.pendingLevelUps() > 0);
-                    expect("Auswahl angeboten", !run.levelOffers().isEmpty());
+                    expect("Level-Up offen", run.view().pendingLevelUps() > 0);
+                    expect("Auswahl angeboten", !run.view().levelOffers().isEmpty());
                     window.levelUp();
                 });
         add(
@@ -166,9 +166,9 @@ public final class UiSmoke extends Application {
                 "PLAY",
                 () -> {
                     var run = run();
-                    for (int guard = 0; guard < 20 && run.pendingLevelUps() > 0; guard++)
+                    for (int guard = 0; guard < 20 && run.view().pendingLevelUps() > 0; guard++)
                         window.chooseLevel(0);
-                    expect("alle Level-Ups gewählt", run.pendingLevelUps() == 0);
+                    expect("alle Level-Ups gewählt", run.view().pendingLevelUps() == 0);
                     window.play();
                 });
         add(
@@ -177,8 +177,9 @@ public final class UiSmoke extends Application {
                 () -> {
                     var run = run();
                     for (int guard = 0; guard < 30 && !conditionAhead(); guard++) {
-                        if (run.phase() == GameRun.Phase.RUNNING) clearRoom();
-                        if (run.phase() != GameRun.Phase.ROOM_CLEARED || conditionAhead()) break;
+                        if (run.view().phase() == GameRun.Phase.RUNNING) clearRoom();
+                        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED || conditionAhead())
+                            break;
                         CampaignPilot.advance(run, 0);
                         service.saveRoom();
                     }
@@ -207,7 +208,7 @@ public final class UiSmoke extends Application {
                 () -> {
                     travelTo(RoomPlan.Kind.BRIDGE);
                     clearRoom();
-                    expect("Brücke erobert", run().phase() == GameRun.Phase.VICTORY);
+                    expect("Brücke erobert", run().view().phase() == GameRun.Phase.VICTORY);
                     service.recordOutcome();
                     window.outcome();
                     expect("Siegesszene läuft", window.endingPlaying());
@@ -260,11 +261,11 @@ public final class UiSmoke extends Application {
                                     Item.MEDICAL,
                                     6),
                             0);
-                    expect("Eskalation im zweiten Durchlauf", run().escalation() > 10);
+                    expect("Eskalation im zweiten Durchlauf", run().view().escalation() > 10);
                     simulate(7);
                     expect(
                             "Schwarm mit über hundert Gegnern",
-                            run().enemies().stream().filter(e -> e.alive()).count() >= 100);
+                            run().view().enemies().stream().filter(e -> e.alive()).count() >= 100);
                 });
         add(
                 "route-threat",
@@ -282,7 +283,8 @@ public final class UiSmoke extends Application {
                     endgame(1, workshop, Map.of(Item.SERVO, 4, Item.LENS, 6, Item.MEDICAL, 4), 0);
                     expect(
                             "Bedrohung in der Routenwahl",
-                            run().nextRooms().stream().anyMatch(r -> r.threat() != Threat.NONE));
+                            run().view().nextRooms().stream()
+                                    .anyMatch(r -> r.threat() != Threat.NONE));
                     window.route();
                 });
         add(
@@ -296,8 +298,9 @@ public final class UiSmoke extends Application {
                             1);
                     expect(
                             "Evolution obenauf",
-                            !run().levelOffers().isEmpty()
-                                    && run().levelOffers().getFirst().item() == Item.STORM_BLADES);
+                            !run().view().levelOffers().isEmpty()
+                                    && run().view().levelOffers().getFirst().item()
+                                            == Item.STORM_BLADES);
                     window.levelUp();
                 });
         add(
@@ -307,7 +310,7 @@ public final class UiSmoke extends Application {
                     window.chooseLevel(0);
                     expect(
                             "Klingensturm installiert",
-                            run().player().stacks(Item.STORM_BLADES) == 1);
+                            run().view().player().stacks(Item.STORM_BLADES) == 1);
                     simulate(2);
                 });
         add(
@@ -333,7 +336,8 @@ public final class UiSmoke extends Application {
                             0);
                     expect(
                             "Prismenkaiserin auf der Brücke",
-                            run().boss() != null && run().boss().kind() == EnemyKind.EMPRESS);
+                            run().view().boss() != null
+                                    && run().view().boss().kind() == EnemyKind.EMPRESS);
                     simulate(9);
                 },
                 1.2);
@@ -408,22 +412,22 @@ public final class UiSmoke extends Application {
 
     private void simulate(double seconds) {
         var run = run();
-        for (int i = 0; i < seconds * 120 && run.phase() == GameRun.Phase.RUNNING; i++)
+        for (int i = 0; i < seconds * 120 && run.view().phase() == GameRun.Phase.RUNNING; i++)
             run.update(1.0 / 120, CampaignPilot.input(run));
     }
 
     private void clearRoom() {
         var run = run();
-        for (int i = 0; i < 120 * 90 && run.phase() == GameRun.Phase.RUNNING; i++)
+        for (int i = 0; i < 120 * 90 && run.view().phase() == GameRun.Phase.RUNNING; i++)
             run.update(1.0 / 120, CampaignPilot.input(run));
     }
 
     private void travelTo(RoomPlan.Kind kind) {
         var run = run();
         for (int guard = 0; guard < 40; guard++) {
-            if (run.phase() == GameRun.Phase.RUNNING) clearRoom();
-            if (run.phase() != GameRun.Phase.ROOM_CLEARED) return;
-            var choices = run.nextRooms();
+            if (run.view().phase() == GameRun.Phase.RUNNING) clearRoom();
+            if (run.view().phase() != GameRun.Phase.ROOM_CLEARED) return;
+            var choices = run.view().nextRooms();
             int branch = 0;
             for (int i = 0; i < choices.size(); i++) if (choices.get(i).kind() == kind) branch = i;
             boolean found = choices.get(branch).kind() == kind;
@@ -435,14 +439,14 @@ public final class UiSmoke extends Application {
 
     private boolean conditionAhead() {
         var run = run();
-        return run.phase() == GameRun.Phase.ROOM_CLEARED
-                && run.nextRooms().stream()
+        return run.view().phase() == GameRun.Phase.ROOM_CLEARED
+                && run.view().nextRooms().stream()
                         .anyMatch(room -> room.condition() != RoomCondition.NONE);
     }
 
     private void killPlayer() {
         var run = run();
-        for (int i = 0; i < 120 * 600 && run.phase() == GameRun.Phase.RUNNING; i++)
+        for (int i = 0; i < 120 * 600 && run.view().phase() == GameRun.Phase.RUNNING; i++)
             run.update(1.0 / 120, ch.zhaw.abyss.domain.InputFrame.NONE);
         service.recordOutcome();
     }

@@ -18,7 +18,9 @@ class MovementTest {
         assertEquals(RoomLayout.WALL + run.player.width / 2, run.player.x, 1e-6);
         TestRuns.seconds(run, RIGHT, 12);
         assertEquals(
-                run.layout().width() - RoomLayout.WALL - run.player.width / 2, run.player.x, 1e-6);
+                run.view().layout().width() - RoomLayout.WALL - run.player.width / 2,
+                run.player.x,
+                1e-6);
     }
 
     @Test
@@ -48,7 +50,10 @@ class MovementTest {
         TestRuns.empty(run);
         var platform = new Platform(100, 470, 400);
         var layout =
-                new RoomLayout(run.layout().width(), List.of(platform), run.layout().rewardX());
+                new RoomLayout(
+                        run.view().layout().width(),
+                        List.of(platform),
+                        run.view().layout().rewardX());
         run.player.x = 300;
         run.player.y = 400;
         run.player.vy = 0;

@@ -49,10 +49,10 @@ class GameServiceTest {
     private static GameRun playOut(GameService service, GameRun run) {
         for (int tick = 0;
                 tick < 120 * 1200
-                        && run.phase() != GameRun.Phase.VICTORY
-                        && run.phase() != GameRun.Phase.DEFEAT;
+                        && run.view().phase() != GameRun.Phase.VICTORY
+                        && run.view().phase() != GameRun.Phase.DEFEAT;
                 tick++) {
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) {
                 assertTrue(CampaignPilot.advance(run, 0));
                 service.saveRoom();
             } else run.update(1.0 / 120, CampaignPilot.input(run));
@@ -74,21 +74,21 @@ class GameServiceTest {
         var repository = new MemoryRepository();
         var service = new GameService(repository);
         var run = playOut(service, service.start(Loadout.DEFAULT, 5));
-        assertEquals(GameRun.Phase.VICTORY, run.phase());
+        assertEquals(GameRun.Phase.VICTORY, run.view().phase());
         for (int i = 0; i < 50; i++) service.recordOutcome();
         var profile = service.profile();
         assertEquals(1, profile.wins());
-        assertEquals(run.kills(), profile.totalKills());
+        assertEquals(run.view().kills(), profile.totalKills());
         assertEquals(1, profile.maxPressure(), "Sieg schaltet Druckstufe 1 frei");
-        assertTrue(profile.cores() >= run.player().cores() + 6);
-        assertTrue(profile.discovered().containsAll(run.player().items().keySet()));
+        assertTrue(profile.cores() >= run.view().player().cores() + 6);
+        assertTrue(profile.discovered().containsAll(run.view().player().items().keySet()));
         assertTrue(repository.saved.isEmpty());
-        var build = run.player().items();
+        var build = run.view().player().items();
         assertTrue(service.nextCycle());
         var reopened = new GameService(repository);
         var resumed = reopened.resume().orElseThrow();
-        assertEquals(1, resumed.cycle());
-        assertEquals(build, resumed.player().items());
+        assertEquals(1, resumed.view().cycle());
+        assertEquals(build, resumed.view().player().items());
         assertEquals(service.profile(), reopened.profile());
     }
 
@@ -117,7 +117,7 @@ class GameServiceTest {
         assertTrue(profile.cores() >= rewards);
         service.recordOutcome();
         assertEquals(profile, service.profile(), "Sieg und Einträge nicht doppelt verbucht");
-        assertEquals(GameRun.Phase.VICTORY, run.phase());
+        assertEquals(GameRun.Phase.VICTORY, run.view().phase());
     }
 
     @Test
@@ -154,8 +154,8 @@ class GameServiceTest {
         assertTrue(service.purchase(second));
         assertTrue(service.purchase(Unlock.find("perk:scrap").orElseThrow()));
         var run = service.start(Loadout.DEFAULT, 3);
-        assertEquals(120, run.player().maxHealth(), 1e-6);
-        assertEquals(25, run.player().salvage());
+        assertEquals(120, run.view().player().maxHealth(), 1e-6);
+        assertEquals(25, run.view().player().salvage());
     }
 
     @Test
@@ -174,14 +174,15 @@ class GameServiceTest {
         var repository = new MemoryRepository();
         var service = new GameService(repository);
         var run = service.start(Loadout.DEFAULT, 9);
-        run.player().statuses();
-        for (int i = 0; i < 5 && run.phase() == GameRun.Phase.RUNNING; i++)
+        run.view().player().statuses();
+        for (int i = 0; i < 5 && run.view().phase() == GameRun.Phase.RUNNING; i++)
             run.update(1.0 / 120, InputFrame.NONE);
-        while (run.phase() == GameRun.Phase.RUNNING) {
+        while (run.view().phase() == GameRun.Phase.RUNNING) {
             run.update(1.0 / 120, InputFrame.NONE);
-            if (run.elapsed() > 600) break;
+            if (run.view().elapsed() > 600) break;
         }
-        assertEquals(GameRun.Phase.DEFEAT, run.phase(), "ohne Eingaben unterliegt die Figur");
+        assertEquals(
+                GameRun.Phase.DEFEAT, run.view().phase(), "ohne Eingaben unterliegt die Figur");
         service.recordOutcome();
         assertEquals(0, service.profile().wins());
         assertTrue(service.saved().isEmpty());
@@ -194,7 +195,7 @@ class GameServiceTest {
         repository.failWrites = true;
         var service = new GameService(repository);
         var run = assertDoesNotThrow(() -> service.start(Loadout.DEFAULT, 3));
-        assertEquals(GameRun.Phase.RUNNING, run.phase());
+        assertEquals(GameRun.Phase.RUNNING, run.view().phase());
         assertFalse(service.takeStorageMessage().isBlank());
         assertTrue(service.takeStorageMessage().isBlank());
         assertTrue(repository.saved.isEmpty());

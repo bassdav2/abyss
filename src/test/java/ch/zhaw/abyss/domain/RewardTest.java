@@ -15,9 +15,9 @@ class RewardTest {
         for (long seed = 1; seed < 400; seed++) {
             var run = new GameRun(RunSetup.standard(seed, DiverClass.MECHANIC).withSeed(seed));
             for (int guard = 0; guard < RoomGenerator.ROOM_COUNT - 1; guard++) {
-                if (target.test(run.room())) return run;
+                if (target.test(run.view().room())) return run;
                 TestRuns.clear(run);
-                var choices = run.nextRooms();
+                var choices = run.view().nextRooms();
                 int branch = 0;
                 for (int i = 0; i < choices.size(); i++)
                     if (target.test(choices.get(i))) branch = i;
@@ -31,13 +31,13 @@ class RewardTest {
     void combatRewardOffersDistinctItemsAndClosesAfterOnePick() {
         var run = TestRuns.standard();
         TestRuns.clear(run);
-        var offers = run.offers();
+        var offers = run.view().offers();
         assertEquals(3, offers.size());
         assertEquals(offers.size(), offers.stream().distinct().count());
         assertTrue(offers.stream().allMatch(o -> o.price() == 0));
         assertTrue(run.take(offers.getFirst()));
-        assertFalse(run.rewardAvailable());
-        assertTrue(run.offers().isEmpty());
+        assertFalse(run.view().rewardAvailable());
+        assertTrue(run.view().offers().isEmpty());
         assertFalse(run.take(offers.get(1)), "zweite Wahl ist nicht möglich");
     }
 
@@ -45,9 +45,9 @@ class RewardTest {
     void alarmRoomsOfferAtLeastRareModules() {
         var run = reach(room -> room.condition() == RoomCondition.ALARM);
         TestRuns.clear(run);
-        assertTrue(run.rewardAvailable());
-        assertFalse(run.offers().isEmpty());
-        for (var offer : run.offers())
+        assertTrue(run.view().rewardAvailable());
+        assertFalse(run.view().offers().isEmpty());
+        for (var offer : run.view().offers())
             if (offer.type() == Offer.Type.ITEM)
                 assertTrue(offer.item().rarity().ordinal() >= Rarity.RARE.ordinal());
     }
@@ -56,12 +56,12 @@ class RewardTest {
     void completingAResonanceBoostsStatsAndIsAnnouncedOnce() {
         var run = TestRuns.allItems();
         TestRuns.clear(run);
-        double crit = run.player().stats().critChance();
+        double crit = run.view().player().stats().critChance();
         run.player.install(Item.LENS);
         var offer = Offer.item(Item.CRIT_DAMAGE, 0);
         assertEquals(
                 List.of(Synergy.MARKSMAN),
-                Synergy.completedBy(run.player().items(), Item.CRIT_DAMAGE));
+                Synergy.completedBy(run.view().player().items(), Item.CRIT_DAMAGE));
         run.rewards.available = true;
         run.rewards.offers = List.of(offer);
         run.drainEvents();
@@ -70,10 +70,13 @@ class RewardTest {
                 run.drainEvents().stream().filter(e -> e.type() == GameEvent.Type.SYNERGY).toList();
         assertEquals(1, announced.size());
         assertEquals("Scharfschütze", announced.getFirst().text());
-        assertEquals(crit + .07 + .08, run.player().stats().critChance(), 1e-9);
+        assertEquals(crit + .07 + .08, run.view().player().stats().critChance(), 1e-9);
         assertTrue(run.chooseNextRoom(0), "neue Raum-Sicherung mit beiden Modulen");
         var restored =
-                GameRun.restore(run.checkpoint(), run.setup().itemPool(), run.setup().weaponPool());
+                GameRun.restore(
+                        run.view().checkpoint(),
+                        run.view().setup().itemPool(),
+                        run.view().setup().weaponPool());
         TestRuns.clear(restored);
         var unrelated = Offer.item(Item.SERVO, 0);
         restored.rewards.available = true;
@@ -83,7 +86,7 @@ class RewardTest {
         assertTrue(
                 restored.drainEvents().stream().noneMatch(e -> e.type() == GameEvent.Type.SYNERGY),
                 "bekannte Resonanz nach dem Fortsetzen nicht erneut melden");
-        assertEquals(List.of(Synergy.MARKSMAN), Synergy.activeIn(restored.player().items()));
+        assertEquals(List.of(Synergy.MARKSMAN), Synergy.activeIn(restored.view().player().items()));
     }
 
     @Test
@@ -121,28 +124,28 @@ class RewardTest {
         var run = TestRuns.allItems();
         run.player.install(Item.COMPASS);
         TestRuns.clear(run);
-        assertEquals(4, run.offers().size());
+        assertEquals(4, run.view().offers().size());
     }
 
     @Test
     void bossRewardsContainALegendaryWhenUnlocked() {
         var run = TestRuns.allItems();
-        while (run.room().kind() != RoomPlan.Kind.BOSS) {
+        while (run.view().room().kind() != RoomPlan.Kind.BOSS) {
             TestRuns.clear(run);
             run.chooseNextRoom(0);
         }
         TestRuns.clear(run);
-        assertEquals(Rarity.LEGENDARY, run.offers().getFirst().item().rarity());
+        assertEquals(Rarity.LEGENDARY, run.view().offers().getFirst().item().rarity());
     }
 
     @Test
     void merchantSellsForScrapAndRemovesSoldItems() {
         var run = reach(room -> room.kind() == RoomPlan.Kind.MERCHANT);
-        assertEquals(GameRun.Phase.ROOM_CLEARED, run.phase());
-        run.player.x = run.layout().rewardX();
-        assertEquals(Interaction.MERCHANT, run.interaction());
+        assertEquals(GameRun.Phase.ROOM_CLEARED, run.view().phase());
+        run.player.x = run.view().layout().rewardX();
+        assertEquals(Interaction.MERCHANT, run.view().interaction());
         var item =
-                run.offers().stream()
+                run.view().offers().stream()
                         .filter(o -> o.type() == Offer.Type.ITEM)
                         .findFirst()
                         .orElseThrow();
@@ -151,8 +154,8 @@ class RewardTest {
         run.player.salvage = item.price() + 5;
         assertTrue(run.take(item));
         assertEquals(5, run.player.salvage());
-        assertFalse(run.offers().contains(item));
-        assertTrue(run.rewardAvailable(), "Händlerin bleibt offen");
+        assertFalse(run.view().offers().contains(item));
+        assertTrue(run.view().rewardAvailable(), "Händlerin bleibt offen");
     }
 
     @Test
@@ -163,7 +166,7 @@ class RewardTest {
         assertFalse(run.repair());
         assertEquals(60, run.player.health, 1e-6);
         var upgrade =
-                run.offers().stream()
+                run.view().offers().stream()
                         .filter(o -> o.type() == Offer.Type.WEAPON_UPGRADE)
                         .findFirst()
                         .orElseThrow();
@@ -173,7 +176,7 @@ class RewardTest {
         assertEquals(1, run.player.weaponLevel());
         assertTrue(run.player.stats().damage() > before);
         assertTrue(
-                run.offers().stream()
+                run.view().offers().stream()
                         .anyMatch(
                                 o ->
                                         o.type() == Offer.Type.WEAPON_UPGRADE
@@ -186,7 +189,7 @@ class RewardTest {
         TestRuns.clear(run);
         run.player.health = 10;
         run.player.repairKits = 0;
-        var supplies = run.offers().getFirst();
+        var supplies = run.view().offers().getFirst();
         assertEquals(Offer.Type.SUPPLIES, supplies.type());
         assertTrue(run.take(supplies));
         assertEquals(35, run.player.health, 1e-6);
@@ -197,14 +200,14 @@ class RewardTest {
     void shrineAllowsExactlyOneDeal() {
         var run = reach(room -> room.kind() == RoomPlan.Kind.SHRINE);
         run.player.salvage = 100;
-        run.player.x = run.layout().rewardX();
-        assertEquals(Interaction.SHRINE, run.interaction());
-        var deals = run.deals();
+        run.player.x = run.view().layout().rewardX();
+        assertEquals(Interaction.SHRINE, run.view().interaction());
+        var deals = run.view().deals();
         assertFalse(deals.isEmpty());
         assertTrue(run.acceptDeal(deals.getFirst()));
-        assertTrue(run.dealTaken());
+        assertTrue(run.view().dealTaken());
         assertFalse(run.acceptDeal(deals.getLast()));
-        assertEquals(Interaction.NONE, run.interaction());
+        assertEquals(Interaction.NONE, run.view().interaction());
     }
 
     @Test

@@ -22,16 +22,16 @@ class CampaignSimulationTest {
             var run = BalanceReport.play(RunSetup.standard(seed * 7_919L, diver), 3600);
             assertNotEquals(
                     GameRun.Phase.RUNNING,
-                    run.phase(),
-                    diver + " hängt in Raum " + run.room().depth());
+                    run.view().phase(),
+                    diver + " hängt in Raum " + run.view().room().depth());
             assertNotEquals(
                     GameRun.Phase.ROOM_CLEARED,
-                    run.phase(),
-                    diver + " hängt nach Raum " + run.room().depth());
-            if (run.phase() == GameRun.Phase.VICTORY) {
+                    run.view().phase(),
+                    diver + " hängt nach Raum " + run.view().room().depth());
+            if (run.view().phase() == GameRun.Phase.VICTORY) {
                 wins++;
-                assertEquals(RoomGenerator.ROOM_COUNT - 1, run.room().depth());
-                assertTrue(run.kills() > 20);
+                assertEquals(RoomGenerator.ROOM_COUNT - 1, run.view().room().depth());
+                assertTrue(run.view().kills() > 20);
             }
         }
         assertTrue(wins >= 3, diver + " gewinnt zu selten: " + wins + "/8");
@@ -55,6 +55,8 @@ class CampaignSimulationTest {
                         0,
                         0);
         var run = BalanceReport.play(hard, 3600);
-        assertTrue(run.phase() == GameRun.Phase.VICTORY || run.phase() == GameRun.Phase.DEFEAT);
+        assertTrue(
+                run.view().phase() == GameRun.Phase.VICTORY
+                        || run.view().phase() == GameRun.Phase.DEFEAT);
     }
 }

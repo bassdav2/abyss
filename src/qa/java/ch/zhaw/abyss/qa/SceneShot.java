@@ -56,11 +56,13 @@ public final class SceneShot {
             var run = new GameRun(RunSetup.standard(seed, DiverClass.values()[0]));
             int target = conditionDepth(seed, condition);
             var renderer = new WorldRenderer(font, bank);
-            for (int guard = 0; run.room().depth() < target && guard < 120 * 60 * 20; guard++) {
+            for (int guard = 0;
+                    run.view().room().depth() < target && guard < 120 * 60 * 20;
+                    guard++) {
                 run.update(1.0 / 120, CampaignPilot.input(run));
                 run.drainEvents();
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 0);
-                if (run.phase() == GameRun.Phase.DEFEAT) break;
+                if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 0);
+                if (run.view().phase() == GameRun.Phase.DEFEAT) break;
             }
             for (int frame = 0; frame < seconds * 60; frame++) {
                 for (int s = 0; s < 2; s++) run.update(1.0 / 120, CampaignPilot.input(run));
@@ -81,14 +83,16 @@ public final class SceneShot {
             }
             var run = new GameRun(RunSetup.standard(seed - 1, DiverClass.values()[0]));
             var renderer = new WorldRenderer(font, bank);
-            for (int guard = 0; run.room().depth() < target && guard < 120 * 60 * 20; guard++) {
+            for (int guard = 0;
+                    run.view().room().depth() < target && guard < 120 * 60 * 20;
+                    guard++) {
                 run.update(1.0 / 120, CampaignPilot.input(run));
                 run.drainEvents();
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 0);
-                if (run.phase() == GameRun.Phase.DEFEAT) break;
+                if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 0);
+                if (run.view().phase() == GameRun.Phase.DEFEAT) break;
             }
             double focus =
-                    run.fixtures().stream()
+                    run.view().fixtures().stream()
                             .filter(f -> f.kind() == machine)
                             .mapToDouble(Fixture::x)
                             .findFirst()
@@ -98,9 +102,9 @@ public final class SceneShot {
                 for (int s = 0; s < 2; s++) run.update(1.0 / 120, CampaignPilot.input(run));
                 for (var event : run.drainEvents()) renderer.event(event, run, settings);
                 renderer.update(1.0 / 60, run, settings);
-                boolean visible = Math.abs(run.player().x() - focus) < 220;
+                boolean visible = Math.abs(run.view().player().x() - focus) < 220;
                 boolean lively =
-                        run.fixtures().stream()
+                        run.view().fixtures().stream()
                                 .anyMatch(f -> f.kind() == machine && (f.active() || f.warning()));
                 if (frame > 60 && visible && (lively || frame > 900)) shot = true;
             }
@@ -114,12 +118,12 @@ public final class SceneShot {
             var renderer = new WorldRenderer(font, bank);
             // Bis zur Zieltiefe vorspulen, ohne zu zeichnen.
             int guard = 0;
-            while (run.room().depth() < target && guard++ < 120 * 60 * 20) {
+            while (run.view().room().depth() < target && guard++ < 120 * 60 * 20) {
                 run.update(1.0 / 120, CampaignPilot.input(run));
                 run.drainEvents();
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED)
-                    CampaignPilot.advance(run, run.room().depth() % 2);
-                if (run.phase() == GameRun.Phase.DEFEAT) break;
+                if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
+                    CampaignPilot.advance(run, run.view().room().depth() % 2);
+                if (run.view().phase() == GameRun.Phase.DEFEAT) break;
             }
             for (int frame = 0; frame < seconds * 60; frame++) {
                 for (int s = 0; s < 2; s++) run.update(1.0 / 120, CampaignPilot.input(run));
@@ -152,13 +156,14 @@ public final class SceneShot {
         var renderer = new WorldRenderer(font, bank);
         int shots = 0, peak = 0;
         for (int guard = 0; guard < 120 * 60 * 30 && shots < 3; guard++) {
-            if (run.phase() == GameRun.Phase.DEFEAT || run.phase() == GameRun.Phase.VICTORY) break;
+            if (run.view().phase() == GameRun.Phase.DEFEAT
+                    || run.view().phase() == GameRun.Phase.VICTORY) break;
             run.update(1.0 / 120, CampaignPilot.input(run));
             boolean draw = guard % 2 == 0;
             for (var event : run.drainEvents()) if (draw) renderer.event(event, run, settings);
             if (draw) renderer.update(1.0 / 60, run, settings);
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 1);
-            long alive = run.enemies().stream().filter(e -> e.alive()).count();
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) CampaignPilot.advance(run, 1);
+            long alive = run.view().enemies().stream().filter(e -> e.alive()).count();
             peak = (int) Math.max(peak, alive);
             int threshold = shots == 0 ? 40 : shots == 1 ? 90 : 140;
             if (draw && alive >= threshold) {
@@ -166,7 +171,7 @@ public final class SceneShot {
                 save(renderer, out.resolve("swarm-" + shots + ".png"));
                 System.out.printf(
                         "SWARM shot %d depth %d alive %d level %d%n",
-                        shots, run.room().depth(), alive, run.player().level());
+                        shots, run.view().room().depth(), alive, run.view().player().level());
                 shots++;
             }
         }

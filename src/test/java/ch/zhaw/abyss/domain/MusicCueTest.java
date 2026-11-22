@@ -36,7 +36,7 @@ class MusicCueTest {
     void aClearedRoomFallsBackToTheQuietLayer() {
         var run = TestRuns.standard();
         TestRuns.clear(run);
-        assertEquals(GameRun.Phase.ROOM_CLEARED, run.phase());
+        assertEquals(GameRun.Phase.ROOM_CLEARED, run.view().phase());
         assertEquals(.3, MusicDirector.cue(run, false, 0).intensity(), 1e-9);
     }
 
@@ -76,7 +76,7 @@ class MusicCueTest {
 
     @Test
     void escalatedRoomsSwitchToTheAbyss() {
-        var base = TestRuns.standard().checkpoint();
+        var base = TestRuns.standard().view().checkpoint();
         var deep =
                 new RunCheckpoint(
                         base.seed(),
@@ -108,7 +108,7 @@ class MusicCueTest {
         var pool = EnumSet.noneOf(Item.class);
         pool.addAll(Item.lootable());
         var run = GameRun.restore(deep, pool, EnumSet.allOf(Weapon.class));
-        assertTrue(run.escalation() > 0);
+        assertTrue(run.view().escalation() > 0);
         TestRuns.empty(run);
         assertEquals("abyss", MusicDirector.cue(run, false, 0).song());
     }
@@ -129,7 +129,7 @@ class MusicCueTest {
         TestRuns.empty(run);
         run.player.health = 0;
         run.update(TestRuns.STEP, InputFrame.NONE);
-        assertEquals(GameRun.Phase.DEFEAT, run.phase());
+        assertEquals(GameRun.Phase.DEFEAT, run.view().phase());
         var cue = MusicDirector.cue(run, false, 0);
         assertEquals(0, cue.intensity(), 1e-9);
         assertTrue(cue.muffle() > .8);
