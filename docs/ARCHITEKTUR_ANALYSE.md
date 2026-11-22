@@ -78,14 +78,76 @@ Damit sind S5 und S7 erledigt, S1, S2 und S4 teilweise. Offen für Iteration 4: 
 
 ## 6 Stand nach der Überarbeitung des Entwurfs (M3)
 
-Stand 22.11.2026. Das Verhalten ist unverändert, nachgewiesen mit dem Golden-Master-Netz und dem Bytecode-Vergleich ([TESTSTRATEGIE.md](TESTSTRATEGIE.md)). Kennzahlen vorher und nachher werden nachgetragen.
+Stand 22.11.2026. Das Verhalten ist unverändert, nachgewiesen mit dem Golden-Master-Netz und dem Bytecode-Vergleich ([TESTSTRATEGIE.md](TESTSTRATEGIE.md)). Die Tabelle nennt den Stand je Schwachstelle aus Abschnitt 2; die Kennzahlen vorher und nachher folgen darunter.
 
 | Nr. | Stand im Code |
 |---|---|
 | S1 | Die Gegnerverhalten stehen je in einer eigenen Datei (`ScuttlerBrain` bis `EggBrain`); `Behaviors.java` ist entfallen, den Katalog der Verhalten führt `EnemyBehaviors`. `Combat`, `Arsenal`, `Rewards`, `RoomGenerator`, `WorldRenderer` und `Gui` sind Fassaden vor kleinen Mitarbeitern; `FileGameRepository` legt als Adapter nur noch die Reihenfolge fest. Statt `MenuScreens` und `RunScreens` gibt es eine Klasse je Bildschirm, als Zustand des State-Musters mit `ScreenFlow` als Kontext und `Screen` als Zustand. Der Tauchgang trennt Kommandos (`GameRun`) und Abfragen (`RunView`); `Player` gliedert seinen Zustand in sechs Teile (`Build`, `Supplies`, `Protection`, `AbilityState`, `MeleeState`, `MoveState`). `GameRun` ist weiter die grösste Klasse der Domäne. |
 | S2 | Bewusst beibehalten: Mitarbeiter erreichen den Tauchgang weiter über eine Rückreferenz auf `GameRun`. |
 | S3 | Bewusst beibehalten: Die Felder von `Enemy` und die Felder der Teile von `Player` sind weiter paketintern; der Klassenkommentar von `Enemy` nennt den Grund. Oberfläche und Anwendung lesen die Figur über die öffentlichen Abfragen der Teile. |
-| S4 | Die Fallunterscheidung über den Gegnerzustand ist das State-Muster (`BrainState`), die über den Mustercode der Wächter eine Strategie (`BossAttack`), die über die Anlagenart eine Strategie (`FixtureMechanism`), die über die Angebotsart in der Wirkung eine versiegelte Schnittstelle (`Reward`), die Raumdaten je Sektion eine Datentabelle (`SectorProfile`). Die Vergleiche mit einzelnen Gegnerarten in `EnemyDefeat`, `HitReactions` und `DamageFactors` sind Haken und Abfragen an `EnemyBehavior` geworden. Offen: Vergleiche mit einzelnen Gegnerarten in der Darstellung (etwa `EnemyRemains`, `EnemyLights`) sowie die Verteiler über `Offer.Type` in `Offer` und `ui/OfferPresentation.java`. |
+| S4 | Die Fallunterscheidung über den Gegnerzustand ist das State-Muster (`BrainState`), die über den Mustercode der Wächter eine Strategie (`BossAttack`), die über die Anlagenart eine Strategie (`FixtureMechanism`), die über die Angebotsart in der Wirkung eine versiegelte Schnittstelle (`Reward`), die Raumdaten je Sektion eine Datentabelle (`SectorProfile`). Die Vergleiche mit einzelnen Gegnerarten in `EnemyDefeat`, `HitReactions` und `DamageFactors` sind Haken und Abfragen an `EnemyBehavior` geworden. Offen: Vergleiche mit einzelnen Gegnerarten in der Darstellung (etwa `EnemyRemains`, `EnemyLights`) sowie die Verteiler über `Offer.Type` in `Offer` und `ui/OfferPresentation.java` und über die Raumart `RoomPlan.Kind` in den Schritten der Raumerzeugung. |
 | S5 | Erledigt seit 26.10.2026. |
 | S6 | Offen: `AbyssApplication` erzeugt den Dateispeicher, `GameWindow` den Ton; `ArchitectureTest` hält genau diese zwei Stellen fest. |
 | S7 | Erledigt: `ArchitectureTest` prüft sechs Regeln. |
+
+Die Ereignisliste, die Abschnitt 1 «Beobachter (Pull)» nennt, ist kein Beobachter-Muster: Niemand meldet sich an, die Bildschleife holt die Ereignisse je Bild ab. [ARCHITEKTUR.md](ARCHITEKTUR.md) führt sie deshalb als «Ereignisliste mit Abholung».
+
+### Kennzahlen vorher und nachher
+
+Gemessen mit `tools/kennzahlen.py` über `src/main/java`. Das Werkzeug liest den Quelltext ohne Java-Parser und zählt nach den Regeln im Kopf des Skripts; die Zahlen taugen für den Vergleich zweier Stände mit demselben Werkzeug. Anders als in Abschnitt 2 zählen Kommentare und Leerzeilen bei den Zeilen mit.
+
+- **vorher:** Commit `adba327`, der Code unmittelbar vor der Überarbeitung (er enthält schon das Golden-Master-Netz, aber noch keinen Umbau): `git worktree add build/vorher adba327`, dann `python3 tools/kennzahlen.py build/vorher`, danach `git worktree remove build/vorher`.
+- **nachher:** Stand des Repositorys vom 22.11.2026: `python3 tools/kennzahlen.py`.
+
+| Kennzahl | vorher | nachher |
+|---|---:|---:|
+| Produktionsdateien | 123 | 661 |
+| Zeilen | 34 920 | 94 934 |
+| Dateien über 300 Zeilen | 36 | 11 |
+| Dateien über 500 Zeilen | 21 | 3 |
+| Methoden und Konstruktoren | 1 807 | 4 086 |
+| Methoden über 40 Zeilen | 114 | 0 |
+| Methoden über 80 Zeilen | 35 | 0 |
+| Längste Methode (Zeilen) | 542 | 40 |
+| Zahlen im Klartext, gesamt | 12 053 | 5 532 |
+| Benannte Konstanten | 269 | 6 537 |
+
+Die Zahl der Dateien und der Zeilen ist gestiegen, aus zwei Gründen. Erstens sind aus wenigen grossen Klassen viele kleine mit je einer Aufgabe geworden (im Mittel 284 Zeilen je Datei vorher, 144 nachher); jede neue Datei bringt Paketzeile, Importe und Klassenkopf mit, jede herausgelöste Methode ihren Kopf, jede benannte Konstante eine Deklaration. Zweitens ist der Code jetzt kommentiert: Von den 60 014 zusätzlichen Zeilen sind 28 313 Kommentarzeilen (5 542 vorher, 33 855 nachher) und 10 652 Leerzeilen (2 544 vorher, 13 196 nachher). Der Code ist also nicht kürzer geworden, sondern feiner geteilt und beschrieben.
+
+Kommentarzeilen: `git grep -E '^[[:space:]]*(/\*|\*|//)' adba327 -- src/main/java | wc -l` (nachher mit `HEAD` statt `adba327`); Leerzeilen ebenso mit dem Muster `'^[[:space:]]*$'`.
+
+**Dateien über 300 Zeilen (nachher 11).** Die Richtgrösse von 300 Zeilen ist nicht überall erreicht. Jede verbleibende Datei hat einen der folgenden Gründe (ausführlicher in [ARCHITEKTUR.md](ARCHITEKTUR.md), «Bekannte Grenzen»):
+
+| Datei | Zeilen | Grund |
+|---|---:|---|
+| `domain/GameRun.java` | 641 | Fassade der Kommandoseite: hält die Mitarbeiter und legt die Reihenfolge von Schritt, Raumeintritt, Raumabschluss und Wiederherstellung an einer Stelle fest; vorher 1 552 Zeilen |
+| `domain/Item.java` | 573 | Datentabelle: eine Zeile je Upgrade mit Titel, Text und Werten |
+| `ui/gui/Gui.java` | 567 | Fassade des Bordsystems: fast nur einzeilige Weiterleitungen, mehr als die Hälfte der Zeilen ist Javadoc |
+| `domain/Enemy.java` | 459 | Kern-Entität: Zustand eines Gegners und seine Reaktionen; gut 40 % der Zeilen sind Javadoc, darunter die Tabelle der Arbeitsfelder je Gehirn |
+| `domain/SectorProfile.java` | 434 | Datentabelle: eine Zeile je Sektion mit allen Spalten |
+| `ui/render/WorldRenderer.java` | 417 | Fassade der Darstellung: Reihenfolge der Zeichenschritte, öffentlicher Vertrag für Fenster, Tests und Golden Master; vorher 1 499 Zeilen |
+| `ui/pixel/Frame.java` | 412 | Fassade des Framebuffers: Weiterleitungen an Formen, Sprites und Übertragungen, mehr als die Hälfte der Zeilen ist Javadoc |
+| `application/GameService.java` | 345 | Controller: je Systemoperation eine kurze Methode mit Javadoc |
+| `ui/GameWindow.java` | 339 | Fassade des Fensters: baut Fenster und Mitarbeiter und leitet weiter; vorher 800 Zeilen |
+| `domain/Weapon.java` | 317 | Datentabelle: eine Zeile je Waffe mit ihren Schlägen |
+| `ui/render/EnemyPainter.java` | 304 | Zeichnet einen Gegner in einer festen Folge kurzer Schritte; gut ein Viertel der Datei sind benannte Konstanten mit Javadoc. Lebensbalken und Animation sind schon ausgelagert (`EnemyGaugePainter`, `EnemyAnimator`); die vier Zeilen über der Richtgrösse sind kein Grund für eine weitere Teilung |
+
+Den Anteil der Kommentarzeilen einer Datei zeigt `grep -cE '^[[:space:]]*(/\*|\*|//)' <Datei>` gegen `wc -l <Datei>`.
+
+**Methoden über 40 Zeilen (nachher 0).** Keine Methode liegt über der Grenze. Sechs Methoden sind genau 40 Zeilen lang: `EventSounds.soundFor`, `SongPlayer.render`, `ColorMath.prism`, `WallPainter.wall`, `Bloom.compositeRow` und `BlastFeedback.slam`. Das Werkzeug zählt von der Zeile der öffnenden bis zur Zeile der schliessenden Klammer; `python3 tools/pruefen.py masse` zählt Annotationen und einen umbrochenen Kopf mit und meldet am selben Stand ebenfalls keine Methode über 40 Zeilen. Köpfe von Records, Aufzählungen und Klassen sowie kompakte Konstruktoren von Records (17, der längste 29 Zeilen) sind keine Methoden.
+
+**Zahlen im Klartext (nachher 5 532).** Das Werkzeug zählt jedes Zahlliteral ausserhalb einer `static final`-Deklaration, dessen Wert nicht 0, 1, 2, 0.5 oder 100 ist. Es unterscheidet nicht zwischen Logik und Daten. Was bleibt, sind fast nur Daten:
+
+| Paket | vorher | nachher | Was die verbleibenden Zahlen sind |
+|---|---:|---:|---|
+| `ui/art` | 4 689 | 3 818 | Zeichnungsdaten: Koordinaten, Radien und Farbstufen der prozeduralen Pixel-Art (`DiverPoses`, die Symboltabellen, die Zeichnungen der Gegner und Stationen) |
+| `infrastructure/music` | 1 208 | 812 | Klangparameter der Instrumente (`Instruments`, 304) und Partiturdaten der elf Stücke |
+| `domain` | 2 405 | 533 | Zeilen der Datentabellen als Argumente von Enum-Konstanten: `Weapon` (315), `EnemyKind` (136), `ActiveModule`, `Item`, `DiverClass`, `Rarity` |
+| `ui/render` | 2 194 | 297 | Zeichnungsdaten von Bootsrumpf und Raumtechnik (`SubmarineHullFittings`, `ConsolePainter`, `PressPainter`, `LaserPainter`) und die Tabelle der Partikelarten in `Effects` |
+| `ui/gui` | 157 | 36 | einzelne Pixelversätze beim Zeichnen der Bedienelemente (`ValueControls`, `ToggleSwitch`, `ControlShapes`); hier stehen noch Zahlen in der Zeichenlogik |
+| `application` | 125 | 31 | Belohnung je Erfolg als Spalte von `Achievement` |
+| `ui` | 1 008 | 5 | Zuordnung der Zifferntasten in `KeyBindings`; zwei Konstanten der Schnittstelle `Screen` |
+| `ui/pixel` | 246 | 0 | – |
+| `infrastructure` | 21 | 0 | – |
+
+Fünf der gezählten Zahlen sind in Wahrheit benannte Konstanten: Konstanten einer Schnittstelle tragen die Wörter `static final` nicht, das Werkzeug erkennt sie deshalb nicht (`Screen`, `Sacrifice`, `FixtureMechanism`). Zeichnungs- und Partiturdaten sind bewusst nicht benannt: Ein Name je Koordinate oder Note hätte nichts erklärt (siehe E-10 in [ENTWURFSENTSCHEIDE.md](ENTWURFSENTSCHEIDE.md)).
