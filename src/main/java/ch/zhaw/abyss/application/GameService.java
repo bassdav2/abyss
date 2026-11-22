@@ -287,10 +287,7 @@ public final class GameService {
      * @return {@code true}, wenn übernommen
      */
     public boolean cosmetics(Cosmetics cosmetics) {
-        if (!profile.owns(Cosmetics.unlockId("suit", cosmetics.suit()))
-                || !profile.owns(Cosmetics.unlockId("helmet", cosmetics.helmet()))
-                || !profile.owns(Cosmetics.unlockId("visor", cosmetics.visor()))
-                || !profile.owns(Cosmetics.unlockId("trim", cosmetics.trim()))) return false;
+        if (!profile.owns(cosmetics)) return false;
         profile = ProfileTransitions.withCosmetics(profile, cosmetics);
         saves.saveProfile(profile);
         return true;

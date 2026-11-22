@@ -161,6 +161,20 @@ public record Profile(
     }
 
     /**
+     * Prüft, ob alle vier Optionen eines Aussehens verfügbar sind.
+     *
+     * @param cosmetics Aussehen
+     * @return {@code true}, wenn Anzugfarbe, Helmform, Visierfarbe und Metallton von Beginn an frei
+     *     oder gekauft sind
+     */
+    public boolean owns(Cosmetics cosmetics) {
+        return owns(CosmeticSlot.SUIT.unlockId(cosmetics.suit()))
+                && owns(CosmeticSlot.HELMET.unlockId(cosmetics.helmet()))
+                && owns(CosmeticSlot.VISOR.unlockId(cosmetics.visor()))
+                && owns(CosmeticSlot.TRIM.unlockId(cosmetics.trim()));
+    }
+
+    /**
      * Prüft, ob eine Freischaltung jetzt gekauft werden kann.
      *
      * @param unlock Freischaltung aus {@link Unlock#catalog()}
