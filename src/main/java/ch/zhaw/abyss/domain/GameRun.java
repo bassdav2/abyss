@@ -897,7 +897,7 @@ public final class GameRun {
         clearedConditions.add(room.condition());
         if (room.threat() != Threat.NONE) rewardTrial();
         if (room.salvageReward() > 0)
-            dropScrap(layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
+            loot.dropScrap(layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
         rewards.open(room);
         if (room.hostile())
             emit(
@@ -1297,18 +1297,6 @@ public final class GameRun {
      */
     void gainXp(double amount) {
         levelUps.gainXp(amount);
-    }
-
-    /**
-     * Lässt Schrott fallen. Leitet weiter an {@link Loot}; kann Kennungen verbrauchen und aus dem
-     * Zufallsstrom des Raums ziehen.
-     *
-     * @param x Position, horizontal
-     * @param y Position, vertikal
-     * @param value Schrottwert
-     */
-    void dropScrap(double x, double y, int value) {
-        loot.dropScrap(x, y, value);
     }
 
     /**
