@@ -3,10 +3,8 @@ package ch.zhaw.abyss.domain;
 import java.util.List;
 
 /**
- * Hält die Raumdaten, die nur von der Sektion abhängen: Wächter, Bossraum, Gegnerauswahl,
- * Schwarmmischung, Technikauswahl und Bossarena.
- *
- * <p>Nicht zuständig für den Sektionsnamen ({@link RoomPlan#sectorName(int)}).
+ * Hält die Daten, die nur von der Sektion abhängen: Name, Kampfthemen, Notschaltereffekt, Wächter,
+ * Bossraum, Gegnerauswahl, Schwarmmischung, Technikauswahl und Bossarena.
  *
  * <p>Datentabelle: eine Zeile je Sektion als Konstante, gewichtete Spalten als {@link
  * WeightedTable}. Die Zeilen sind feste Exemplare einer Klasse statt einer Aufzählung: Eine Sektion
@@ -15,13 +13,24 @@ import java.util.List;
  * fällt dort auf die letzte Zeile. Zustandslos.
  */
 final class SectorProfile {
-    // Spaltenfolge: Bossthema, Bosstext, Wächter, Wächter ab dem zweiten Durchlauf,
-    // Gegnerauswahl, Gegnerauswahl vor Tiefe 2, Schwarmarten und -anteile, dieselben vor Tiefe 3,
-    // Technikauswahl, Anlagen der Bossarena.
+    // Spaltenfolge: Name, Kampfthemen, Notschaltereffekt, Bossthema, Bosstext, Wächter, Wächter
+    // ab dem zweiten Durchlauf, Gegnerauswahl, Gegnerauswahl vor Tiefe 2, Schwarmarten und
+    // -anteile, dieselben vor Tiefe 3, Technikauswahl, Anlagen der Bossarena.
 
     /** Hecksektion (Sektorindex 0). */
     static final SectorProfile STERN =
             new SectorProfile(
+                    "HECKSEKTION",
+                    new RoomTheme[] {
+                        RoomTheme.QUARTERS,
+                        RoomTheme.CARGO,
+                        RoomTheme.MESS,
+                        RoomTheme.TORPEDO,
+                        RoomTheme.BRIG,
+                        RoomTheme.GALLEY,
+                        RoomTheme.LAUNDRY
+                    },
+                    ConsoleEffect.TORPEDO_TUBE,
                     RoomTheme.BULKHEAD,
                     "Der Schottmeister: Weiche seinem Ansturm aus, dann nutze die Pause.",
                     EnemyKind.WARDEN,
@@ -58,6 +67,16 @@ final class SectorProfile {
     /** Maschinendeck (Sektorindex 1). */
     static final SectorProfile ENGINE_DECK =
             new SectorProfile(
+                    "MASCHINENDECK",
+                    new RoomTheme[] {
+                        RoomTheme.ENGINE,
+                        RoomTheme.COOLING,
+                        RoomTheme.BALLAST,
+                        RoomTheme.PUMPS,
+                        RoomTheme.BOILER,
+                        RoomTheme.GENERATOR
+                    },
+                    ConsoleEffect.STEAM_VALVE,
                     RoomTheme.REACTOR,
                     "Der Reaktorkern: Springe über Wellen, lies seine Strahlen.",
                     EnemyKind.REACTOR,
@@ -96,6 +115,16 @@ final class SectorProfile {
     /** Forschungsdeck (Sektorindex 2). */
     static final SectorProfile RESEARCH_DECK =
             new SectorProfile(
+                    "FORSCHUNGSDECK",
+                    new RoomTheme[] {
+                        RoomTheme.LAB,
+                        RoomTheme.GARDEN,
+                        RoomTheme.MEDBAY,
+                        RoomTheme.AQUARIUM,
+                        RoomTheme.ARCHIVE,
+                        RoomTheme.CRYO
+                    },
+                    ConsoleEffect.COLD_CHAMBER,
                     RoomTheme.HATCHERY,
                     "Die Brutmutter: Etwas Grosses schwimmt hinter dem Glas.",
                     EnemyKind.BROOD,
@@ -141,6 +170,16 @@ final class SectorProfile {
     /** Kommandodeck (Sektorindex 3 und jeder Index ausserhalb 0 bis 2). */
     static final SectorProfile COMMAND_DECK =
             new SectorProfile(
+                    "KOMMANDODECK",
+                    new RoomTheme[] {
+                        RoomTheme.SECURITY,
+                        RoomTheme.OBSERVATORY,
+                        RoomTheme.COMMAND_HALL,
+                        RoomTheme.SIGNAL,
+                        RoomTheme.ARMORY,
+                        RoomTheme.MAPROOM
+                    },
+                    ConsoleEffect.OVERLOAD,
                     RoomTheme.HATCHERY,
                     "Die Brutmutter: Etwas Grosses schwimmt hinter dem Glas.",
                     EnemyKind.CAPTAIN,
@@ -200,6 +239,15 @@ final class SectorProfile {
     /** Raumposition, ab der die volle Schwarmmischung gilt; davor die flache Mischung. */
     private static final int FULL_SWARM_DEPTH = 3;
 
+    /** Sektionsname in Grossbuchstaben. */
+    private final String name;
+
+    /** Reguläre Kampfthemen in Ziehreihenfolge ohne Boss- und Sonderräume; nie beschrieben. */
+    private final RoomTheme[] combatThemes;
+
+    /** Effekt der Notschalter dieser Sektion. */
+    private final ConsoleEffect consoleEffect;
+
     /** Thema des Wächterraums. */
     private final RoomTheme bossTheme;
 
@@ -239,6 +287,9 @@ final class SectorProfile {
     /**
      * Fehlende Spalten für die flachen Räume ({@code null}) übernehmen die Werte der tiefen Räume.
      *
+     * @param name Sektionsname in Grossbuchstaben
+     * @param combatThemes reguläre Kampfthemen in Ziehreihenfolge
+     * @param consoleEffect Effekt der Notschalter
      * @param bossTheme Thema des Wächterraums
      * @param bossDescription Kurzbeschreibung des Wächterraums
      * @param boss Wächter im ersten Durchlauf
@@ -253,6 +304,9 @@ final class SectorProfile {
      * @param arena Anlagen der Bossarena
      */
     private SectorProfile(
+            String name,
+            RoomTheme[] combatThemes,
+            ConsoleEffect consoleEffect,
             RoomTheme bossTheme,
             String bossDescription,
             EnemyKind boss,
@@ -265,6 +319,9 @@ final class SectorProfile {
             double[] shallowSwarmShares,
             WeightedTable<Fixture.Kind> fixtures,
             List<ArenaFixture> arena) {
+        this.name = name;
+        this.combatThemes = combatThemes;
+        this.consoleEffect = consoleEffect;
         this.bossTheme = bossTheme;
         this.bossDescription = bossDescription;
         this.boss = boss;
@@ -281,7 +338,7 @@ final class SectorProfile {
 
     /**
      * Schlägt die Zeile einer Sektion nach; jeder Index ausserhalb 0 bis 2 fällt auf das
-     * Kommandodeck, wie beim Sektionsnamen ({@link RoomPlan#sectorName(int)}).
+     * Kommandodeck.
      *
      * @param sector Sektorindex
      * @return Zeile der Sektion
@@ -293,6 +350,26 @@ final class SectorProfile {
             case 2 -> RESEARCH_DECK;
             default -> COMMAND_DECK;
         };
+    }
+
+    /** Sektionsname in Grossbuchstaben. */
+    String name() {
+        return name;
+    }
+
+    /**
+     * Liefert je Aufruf ein neues Array in Ziehreihenfolge; der Generator zieht daraus mit einem
+     * Index.
+     *
+     * @return reguläre Kampfthemen der Sektion ohne Boss- und Sonderräume
+     */
+    RoomTheme[] combatThemes() {
+        return combatThemes.clone();
+    }
+
+    /** Effekt der Notschalter dieser Sektion. */
+    ConsoleEffect consoleEffect() {
+        return consoleEffect;
     }
 
     /** Thema des Wächterraums. */

@@ -80,12 +80,6 @@ public enum RoomTheme {
      * @return reguläre Kampfthemen des Sektors ohne Boss- und Sonderräume
      */
     public static RoomTheme[] combatThemes(int sector) {
-        return switch (sector) {
-            case 0 -> new RoomTheme[] {QUARTERS, CARGO, MESS, TORPEDO, BRIG, GALLEY, LAUNDRY};
-            case 1 -> new RoomTheme[] {ENGINE, COOLING, BALLAST, PUMPS, BOILER, GENERATOR};
-            case 2 -> new RoomTheme[] {LAB, GARDEN, MEDBAY, AQUARIUM, ARCHIVE, CRYO};
-            default ->
-                    new RoomTheme[] {SECURITY, OBSERVATORY, COMMAND_HALL, SIGNAL, ARMORY, MAPROOM};
-        };
+        return SectorProfile.of(sector).combatThemes();
     }
 }

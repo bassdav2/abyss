@@ -181,12 +181,7 @@ abstract class ConsoleEffect {
      * @return Effekt der Sektion
      */
     static ConsoleEffect of(int sector) {
-        return switch (sector) {
-            case 0 -> TORPEDO_TUBE;
-            case 1 -> STEAM_VALVE;
-            case 2 -> COLD_CHAMBER;
-            default -> OVERLOAD;
-        };
+        return SectorProfile.of(sector).consoleEffect();
     }
 
     /** Anzeigename des Effekts in Grossbuchstaben. */

@@ -201,12 +201,7 @@ public record RoomPlan(
      * @return Sektorname in Grossbuchstaben
      */
     public static String sectorName(int sector) {
-        return switch (sector) {
-            case 0 -> "HECKSEKTION";
-            case 1 -> "MASCHINENDECK";
-            case 2 -> "FORSCHUNGSDECK";
-            default -> "KOMMANDODECK";
-        };
+        return SectorProfile.of(sector).name();
     }
 
     /**
