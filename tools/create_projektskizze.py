@@ -8,7 +8,8 @@ Ausgaben in docs/m1-projektskizze (überarbeitete Fassung nach dem Feedback vom 
   abbildungen/*.png                          Abbildungen aus echten Spielszenen und Diagrammen
 Die am 29.09.2026 abgegebene Fassung (ABYSS_Projektskizze_M1.pdf/.docx) bleibt unverändert liegen.
 
-Use-Case-Diagramm, Arbeitspakete und Risikomatrix stammen aus docs/diagrams (tools/write_diagrams.py).
+Use-Case-Diagramm, Arbeitspakete und Risikomatrix stammen aus docs/diagrams (.puml-Quellen dort, gerendert
+mit tools/render_diagrams.py; die Risikomatrix zeichnet tools/risikomatrix.py).
 
 Voraussetzungen: Pillow, python-docx, Google Chrome, pdftotext (poppler), rsvg-convert, Spielszenen aus
   ./gradlew sceneShot --args="build/scenes 0,4,9,14,19 4"
@@ -444,10 +445,11 @@ def figure_flow(target: Path):
 
 
 def figure_from_diagram(name: str, target: Path, zoom: float = 2.5):
-    """Rendert ein Diagramm aus docs/diagrams (Quelle: tools/write_diagrams.py) druckscharf als PNG."""
+    """Rendert ein Diagramm aus docs/diagrams (erzeugt mit tools/render_diagrams.py) druckscharf als PNG."""
     src = DIAGRAMS / f'{name}.svg'
     if not src.exists():
-        raise SystemExit(f'{src} fehlt – zuerst python3 tools/write_diagrams.py ausführen')
+        raise SystemExit(f'{src} fehlt – zuerst python3 tools/render_diagrams.py ausführen '
+                         '(Risikomatrix: python3 tools/risikomatrix.py)')
     subprocess.run(['rsvg-convert', '-z', str(zoom), '-b', 'white', '-o', str(target), str(src)], check=True)
 
 
