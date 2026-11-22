@@ -14,9 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * <p>Zeichnungsdaten: Raster 48 x 48 Pixel, Ursprung oben links.
  *
  * <p>Zustandslos.
- *
- * <p>Muster: Pure Fabrication (aus {@link DiverArt} gelöst), Mitspieler {@link DiverPoses}, {@link
- * HelmetStyle}, {@link WeaponStamps}.
  */
 final class DiverFigure {
     /** Stufe der Anzugrampe für die Lichtkante. */

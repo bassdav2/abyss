@@ -7,8 +7,6 @@ package ch.zhaw.abyss.ui.art;
  * <p>Zeichnungsdaten: Raster 48 x 48 Pixel, Ursprung oben links.
  *
  * <p>Zustandslos.
- *
- * <p>Muster: Pure Fabrication (aus {@link DiverFigure} gelöst), Mitspieler {@link Kinematics}.
  */
 final class DiverLimbs {
     /** Länge von Ober- und Unterschenkel in Pixeln. */

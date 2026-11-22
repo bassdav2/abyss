@@ -7,8 +7,6 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Hier stehen nur die zeichengleich wiederholten Formeln; abweichende Wippformeln bleiben bei
  * ihrer Zeichnung.
- *
- * <p>Muster: Pure Fabrication (aus {@link EnemyArt} gelöst), Mitspieler {@link EnemyDrawing}.
  */
 final class Gait {
     /** Erstes Bild der Ruhe, ab dem der Körper um ein Pixel absinkt. */

@@ -6,8 +6,6 @@ import ch.zhaw.abyss.application.Cosmetics;
  * Farben eines Aussehens der Taucherfigur: löst die gespeicherten Indizes von Anzug, Metallton und
  * Visier in Farbrampen und Farbe auf.
  *
- * <p>Muster: Information Expert (Farben des Aussehens), Mitspieler {@link DiverArt}.
- *
  * @param suit Rampe der Anzugfarbe, vier Stufen von dunkel bis hell ({@link Pal#ramp})
  * @param trim Rampe des Metalltons, vier Stufen von dunkel bis Glanz; geteilt, nie beschrieben
  * @param visor Visierfarbe (ARGB)

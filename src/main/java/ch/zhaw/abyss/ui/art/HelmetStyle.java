@@ -7,7 +7,7 @@ package ch.zhaw.abyss.ui.art;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Strategie (je Helmform ein geteiltes Exemplar), Mitspieler {@link DiverArt}.
+ * <p>Muster: Strategie (je Helmform ein geteiltes Exemplar), Kontext {@link DiverFigure}.
  */
 final class HelmetStyle {
     /** Stufe der Metallrampe für die helle Fläche. */

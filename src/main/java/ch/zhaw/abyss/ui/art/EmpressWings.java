@@ -6,8 +6,6 @@ package ch.zhaw.abyss.ui.art;
  * <p>Zeichnungsdaten: Raster 96 x 100 Pixel wie {@link EmpressArt}, Ursprung oben links.
  *
  * <p>Zustandslos. Alle Felder sind final; je Bild entsteht ein eigenes Exemplar (Methodenobjekt).
- *
- * <p>Muster: Pure Fabrication (aus {@link EmpressArt} gelöst), Mitspieler {@link EmpressArt}.
  */
 final class EmpressWings {
     /** Schritt von der linken Seite (-1) zur rechten (+1). */

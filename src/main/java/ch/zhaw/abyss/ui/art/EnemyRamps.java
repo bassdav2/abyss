@@ -4,8 +4,6 @@ package ch.zhaw.abyss.ui.art;
  * Vierstufige Farbrampen, die mehrere Gegnerfamilien teilen.
  *
  * <p>Die Arrays werden geteilt und von keiner Zeichnung beschrieben.
- *
- * <p>Muster: Pure Fabrication (Farbtafel der Gegnerzeichnungen), Mitspieler {@link Painter}.
  */
 final class EnemyRamps {
     /** Rostrampe von dunkel nach hell: Stufen 1, 3, 4 und 6 von {@code Pal.RUST}. */

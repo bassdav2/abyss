@@ -9,8 +9,6 @@ import java.util.List;
  * Posentabelle der Taucherfigur: liefert je Animation die Posen ihrer Einzelbilder in Bildfolge.
  *
  * <p>Zeichnungsdaten: Koordinaten im Raster 48 x 48 Pixel, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link DiverArt} gelöst), Mitspieler {@link Pose}.
  */
 final class DiverPoses {
     /** Bildzahl der Ruhe. */

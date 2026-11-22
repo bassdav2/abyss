@@ -5,8 +5,6 @@ package ch.zhaw.abyss.ui.art;
  * (Knie oder Ellbogen).
  *
  * <p>Zustandslos.
- *
- * <p>Muster: Pure Fabrication (aus {@link DiverArt} gelöst).
  */
 final class Kinematics {
     /** Abstand der Endpunkte, unter dem sie als zusammenfallend gelten, in Pixeln. */

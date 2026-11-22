@@ -6,8 +6,6 @@ import ch.zhaw.abyss.domain.Weapon;
  * Waffenstempel der Taucherfigur: stempelt die Waffe gedreht in die vordere Hand.
  *
  * <p>Zeichnungsdaten: Bitmaps mit einem Zeichen je Pixel, Drehpunkt in Pixeln der Bitmap.
- *
- * <p>Muster: Pure Fabrication (aus {@link DiverArt} gelöst), Mitspieler {@link Stamp}.
  */
 final class WeaponStamps {
     /**
