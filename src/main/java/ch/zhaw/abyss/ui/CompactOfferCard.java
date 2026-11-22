@@ -16,8 +16,6 @@ import java.util.function.IntConsumer;
  * Zeichnet eine kompakte Angebotskarte mit Preis für Händler und Werkstatt: Kennzeile, Symbol,
  * Name, Wirkung, Synergiehinweis, Zifferntaste und Preis. Ob das Angebot möglich und bezahlbar ist,
  * wird vor dem Auslösen bestimmt.
- *
- * <p>Muster: Pure Fabrication (aus {@link OfferCards} gelöst).
  */
 final class CompactOfferCard {
     /**

@@ -12,8 +12,8 @@ import java.util.function.IntConsumer;
  * Zeichnet Angebote als Hologramm-Karten: grosse Karten nebeneinander für Beute und Level-Up,
  * kompakte Karten im Raster für Händler und Werkstatt.
  *
- * <p>Muster: Pure Fabrication, Mitspieler {@link OfferPresentation}, {@link LargeOfferCard} und
- * {@link CompactOfferCard}.
+ * <p>Die einzelne Karte zeichnen {@link LargeOfferCard} und {@link CompactOfferCard}; was sie
+ * zeigt, leitet {@link OfferPresentation} ab.
  */
 final class OfferCards {
     /** Kartenzahl, mit der die Reihe mindestens gesetzt wird: {@value}. */

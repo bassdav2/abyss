@@ -8,9 +8,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
  * Leitet aus einem Angebot ab, wie seine Karte es darstellt: Akzentfarbe, Kennzeile und Symbol.
- * Rechnet bei jedem Aufruf neu, damit jede Karte an derselben Stelle wie bisher auswertet.
- *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
+ * Rechnet bei jedem Aufruf neu und liest die Figur erst dann aus dem laufenden Tauchgang.
  */
 final class OfferPresentation {
     private final ScreenServices services;

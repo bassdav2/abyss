@@ -16,8 +16,6 @@ import java.util.function.IntConsumer;
  * Zeichnet eine grosse Angebotskarte für Beute und Level-Up: Kennzeile, Symbolschacht mit
  * Fokusleuchten, Name, Wirkung so gross wie möglich, Herkunft, Hinweise und Aktionszeile; bei einer
  * Evolution dazu den schillernden Prismenrahmen.
- *
- * <p>Muster: Pure Fabrication (aus {@link OfferCards} gelöst).
  */
 final class LargeOfferCard {
     /** Abstand der Kennzeile vom linken Rand einer grossen Karte in Oberflächenpixeln: {@value}. */
