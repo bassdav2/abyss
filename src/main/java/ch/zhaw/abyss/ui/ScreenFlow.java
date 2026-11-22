@@ -240,7 +240,10 @@ final class ScreenFlow implements ScreenNavigation {
         screens.levelUp().chooseLevel(index);
     }
 
-    /** Öffnet das Ergebnis; leitet weiter an {@link RunSession#outcome()}. */
+    /**
+     * Öffnet das Ergebnis; nach dem ersten Sieg läuft zuerst die Siegesszene. Siehe {@link
+     * RunSession#outcome()}.
+     */
     @Override
     public void outcome() {
         session.outcome();
