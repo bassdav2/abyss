@@ -74,7 +74,7 @@ final class EnemyPicker {
     private static final int CHAMPION_CHANCE_MAX_PERCENT = 45;
 
     /** Chance auf einen Champion je Eskalationsstufe in Prozentpunkten. */
-    private static final int CHAMPION_CHANCE_PER_LEVEL = 2;
+    private static final int CHAMPION_CHANCE_PERCENT_PER_LEVEL = 2;
 
     /**
      * Wählt eine Gegnerart. Bei Bedrohung Himmel aus den Fliegern; im Endgame mit wachsender Chance
@@ -223,7 +223,8 @@ final class EnemyPicker {
                 && random.nextInt(RoomStreams.PERCENT)
                         < Math.min(
                                 CHAMPION_CHANCE_MAX_PERCENT,
-                                context.escalation() * CHAMPION_CHANCE_PER_LEVEL)) champion = true;
+                                context.escalation() * CHAMPION_CHANCE_PERCENT_PER_LEVEL))
+            champion = true;
         return champion;
     }
 

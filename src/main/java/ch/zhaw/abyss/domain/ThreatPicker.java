@@ -15,16 +15,16 @@ final class ThreatPicker {
     private static final int ENDGAME_THREAT_CHANCE_PERCENT = 55;
 
     /** Zusätzliche Chance einer Bedrohung je Eskalationsstufe in Prozentpunkten. */
-    private static final int ENDGAME_THREAT_CHANCE_PER_LEVEL = 2;
+    private static final int ENDGAME_THREAT_CHANCE_PERCENT_PER_LEVEL = 2;
 
     /** Grundchance einer Bedrohung vor dem Endgame in Prozent. */
     private static final int THREAT_CHANCE_PERCENT = 12;
 
     /** Zusätzliche Chance einer Bedrohung je Sektion in Prozentpunkten. */
-    private static final int THREAT_CHANCE_PER_SECTOR = 9;
+    private static final int THREAT_CHANCE_PERCENT_PER_SECTOR = 9;
 
     /** Zusätzliche Chance einer Bedrohung je Schwierigkeitsstufe in Prozentpunkten. */
-    private static final int THREAT_CHANCE_PER_PRESSURE = 3;
+    private static final int THREAT_CHANCE_PERCENT_PER_PRESSURE = 3;
 
     /** Durchlauf ab 0. */
     private final int cycle;
@@ -62,10 +62,11 @@ final class ThreatPicker {
                         ? Math.min(
                                 THREAT_CHANCE_MAX_PERCENT,
                                 ENDGAME_THREAT_CHANCE_PERCENT
-                                        + ENDGAME_THREAT_CHANCE_PER_LEVEL * context.escalation())
+                                        + ENDGAME_THREAT_CHANCE_PERCENT_PER_LEVEL
+                                                * context.escalation())
                         : THREAT_CHANCE_PERCENT
-                                + THREAT_CHANCE_PER_SECTOR * context.sector()
-                                + THREAT_CHANCE_PER_PRESSURE * pressure;
+                                + THREAT_CHANCE_PERCENT_PER_SECTOR * context.sector()
+                                + THREAT_CHANCE_PERCENT_PER_PRESSURE * pressure;
         if (random.nextInt(RoomStreams.PERCENT) >= chance) return Threat.NONE;
         var options = Threat.values();
         return options[1 + random.nextInt(options.length - 1)];
