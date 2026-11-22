@@ -5,7 +5,6 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomCondition;
-import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
 import ch.zhaw.abyss.ui.pixel.Frame;
@@ -133,9 +132,7 @@ final class SceneLighting {
                         + (run.view().phase() == GameRun.Phase.ROOM_CLEARED
                                 ? CLEARED_AMBIENT_BONUS
                                 : 0);
-        if (run.view().room().kind() == RoomPlan.Kind.BOSS
-                || run.view().room().kind() == RoomPlan.Kind.BRIDGE)
-            ambient -= BOSS_AMBIENT_PENALTY;
+        if (run.view().room().kind().guardian()) ambient -= BOSS_AMBIENT_PENALTY;
         double t = calm ? 0 : time;
         boolean alarm =
                 run.view().room().condition() == RoomCondition.ALARM

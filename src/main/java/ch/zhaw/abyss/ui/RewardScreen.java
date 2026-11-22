@@ -11,7 +11,6 @@ import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
 
 import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.domain.Player;
-import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 
@@ -98,7 +97,7 @@ final class RewardScreen implements Screen {
                 title = "WÄHLE EIN UPGRADE.";
             }
         }
-        boolean shop = kind == RoomPlan.Kind.MERCHANT || kind == RoomPlan.Kind.WORKSHOP;
+        boolean shop = kind.shop();
         g.header(kicker, title, shop ? Tone.AMBER : Tone.TEAL);
         var offers = run.view().offers();
         drawOffers(g, offers, shop);
@@ -169,9 +168,7 @@ final class RewardScreen implements Screen {
     void choose(int index) {
         var run = services.run();
         if (index < 0 || index >= run.view().offers().size()) return;
-        boolean shop =
-                run.view().room().kind() == RoomPlan.Kind.MERCHANT
-                        || run.view().room().kind() == RoomPlan.Kind.WORKSHOP;
+        boolean shop = run.view().room().kind().shop();
         if (services.service().take(run.view().offers().get(index))) {
             if (!shop) navigation.play();
         } else services.toast("Nicht möglich");
