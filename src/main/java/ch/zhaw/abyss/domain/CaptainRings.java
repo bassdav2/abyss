@@ -88,7 +88,7 @@ final class CaptainRings implements BossAttack {
         int rings = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_RING_COUNT : RING_COUNT;
         double y = enemy.y - enemy.height * RING_HEIGHT_SHARE;
         for (int ring = 0; ring < rings; ring++) {
-            // Bitgenau (V1): ein Zug je Ring, vor dessen Geschossen.
+            // Bitgenau: ein Zug je Ring, vor dessen Geschossen.
             int gap = run.rng.nextInt(count);
             for (int i = 0; i < count; i++) {
                 int distance = Math.floorMod(i - gap, count);

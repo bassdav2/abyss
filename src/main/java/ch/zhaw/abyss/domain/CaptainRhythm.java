@@ -57,7 +57,7 @@ final class CaptainRhythm implements BossAttack {
      */
     @Override
     public double strikeSeconds(Enemy enemy) {
-        // Bitgenau (V32): kappt mit der letzten Phase, fire mit der Länge der Tabelle;
+        // Bitgenau: kappt mit der letzten Phase, fire mit der Länge der Tabelle;
         // nicht vereinen.
         return FIRST_BEAT_WARNING_SECONDS
                 + BEATS_BY_PHASE[Math.min(enemy.phase, BossBrain.FINAL_PHASE)].length()

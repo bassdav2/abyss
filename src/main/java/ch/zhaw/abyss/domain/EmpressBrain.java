@@ -25,7 +25,10 @@ package ch.zhaw.abyss.domain;
  * {@link BossAttack}, {@link AttackRotation}.
  */
 final class EmpressBrain extends BossBrain {
-    /** Mustercode der Prismenbolzen ({@value}); die Zahlenwerte lesen auch Tests und QA. */
+    /**
+     * Mustercode der Prismenbolzen ({@value}); Wert nie ändern, die Tests ({@code BossGolden},
+     * {@code BossMechanicsTest}) vergleichen die Zahlenwerte.
+     */
     static final int BOLTS = 0;
 
     /** Mustercode der Lichtlanzen ({@value}). */

@@ -111,7 +111,7 @@ final class EmpressLanceRows implements BossAttack {
                                 row / ROW_COUNT_D));
             }
             fromLeft = !fromLeft;
-            // Bitgenau (V1): Der Zug für die Verschiebung fällt auch nach der letzten Welle.
+            // Bitgenau: Der Zug für die Verschiebung fällt auch nach der letzten Welle.
             gap =
                     enemy.phase == BossBrain.OPENING_PHASE
                             ? (gap == FLOOR_GAP_ROW ? RAISED_GAP_ROW : FLOOR_GAP_ROW)

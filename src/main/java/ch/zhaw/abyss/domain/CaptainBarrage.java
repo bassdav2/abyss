@@ -99,7 +99,7 @@ final class CaptainBarrage implements BossAttack {
             }
             return;
         }
-        // Bitgenau (V1): Der Zug fällt nur in der letzten Phase.
+        // Bitgenau: Der Zug fällt nur in der letzten Phase.
         double offset = run.rng.nextInt(GRID_SHIFT_CHOICE_COUNT) * GRID_ROW_SHIFT;
         for (int round = 0; round < GRID_ROW_COUNT; round++)
             for (double x = GRID_START_X + offset + round * GRID_ROW_SHIFT;

@@ -26,7 +26,10 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * {@link BossAttack}, {@link AttackRotation}.
  */
 final class CaptainBrain extends BossBrain {
-    /** Mustercode der Harpune ({@value}). Die Zahlenwerte der Codes lesen auch Tests und QA. */
+    /**
+     * Mustercode der Harpune ({@value}); Wert nie ändern, die Tests ({@code BossGolden}, {@code
+     * BossMechanicsTest}) vergleichen die Zahlenwerte.
+     */
     static final int HARPOON = 0;
 
     /** Mustercode des Ansturms ({@value}). */

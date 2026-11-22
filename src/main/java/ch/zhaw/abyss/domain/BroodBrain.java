@@ -21,7 +21,10 @@ package ch.zhaw.abyss.domain;
  * {@link BossAttack}, {@link AttackRotation}.
  */
 final class BroodBrain extends BossBrain {
-    /** Mustercode des Stosses ({@value}). Die Zahlenwerte der Codes lesen auch Tests. */
+    /**
+     * Mustercode des Stosses ({@value}); Wert nie ändern, die Tests ({@code BossGolden}, {@code
+     * BossMechanicsTest}) vergleichen die Zahlenwerte.
+     */
     static final int LUNGE = 0;
 
     /** Mustercode der Säurefontäne ({@value}). */
