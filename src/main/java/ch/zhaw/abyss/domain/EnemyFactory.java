@@ -4,8 +4,8 @@ package ch.zhaw.abyss.domain;
  * Erzeugt die Gegner eines Tauchgangs und entscheidet dabei, ob eine Art als Boss entsteht.
  *
  * <p>Nicht zuständig für die Kennung (sie kommt vom Aufrufer), für das Einreihen in den Raum und
- * für Verstärkungen nach der Erzeugung ({@link GameRun}). Das Verhalten der Art holt der
- * Konstruktor von {@link Enemy} aus {@link EnemyBehaviors}.
+ * für Verstärkungen nach der Erzeugung ({@link EnemySpawner}, {@link ThreatRules}). Das Verhalten
+ * der Art holt der Konstruktor von {@link Enemy} aus {@link EnemyBehaviors}.
  *
  * <p>Muster: Simple Factory (wählt zwischen den Produkten {@link Enemy} und {@link Boss}), Kunde
  * {@link EnemySpawner}.

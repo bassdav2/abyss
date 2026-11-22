@@ -13,7 +13,7 @@ import java.util.List;
  *
  * <p>Nicht zuständig für das Auseinanderschieben eng stehender Gegner ({@link SwarmSeparation});
  * {@link #separate} reicht dafür nur die Zellen weiter. Wann das Raster neu aufgebaut wird,
- * entscheidet {@link GameRun}.
+ * entscheidet {@link GridCache}.
  *
  * <p>Muster: Pure Fabrication (trennt die räumliche Vorauswahl der Gegner von den Treffer- und
  * Suchregeln der Aufrufer), Mitspieler {@link GridCache} (Besitzer), {@link SwarmSeparation}.
@@ -44,7 +44,7 @@ final class EnemyGrid {
 
     /**
      * Anzahl Gegner in der Liste beim letzten Aufbau, {@value #NEVER_BUILT} vor dem ersten. {@link
-     * GameRun} erkennt an einer anderen Anzahl, dass das Raster veraltet ist.
+     * GridCache} erkennt an einer anderen Anzahl, dass das Raster veraltet ist.
      */
     int built = NEVER_BUILT;
 

@@ -6,8 +6,8 @@ package ch.zhaw.abyss.domain;
  * Bossmuster bauen daraus Reihen, Gitter und Kreuzfeuer mit Lücken, die sich lernen lassen.
  *
  * <p>Kein Wertobjekt: die Restzeit {@link #delay} ist veränderlich. Nicht zuständig für das
- * Herunterzählen und das Abfeuern als Geschoss {@code Projectile.Kind.LANCE}; beides macht heute
- * {@link GameRun} direkt auf den paketinternen Feldern.
+ * Herunterzählen und das Abfeuern als Geschoss {@code Projectile.Kind.LANCE}; beides macht {@link
+ * LanceLauncher} direkt auf den paketinternen Feldern.
  *
  * <p>Muster: Information Expert (rechnet Restzeit und Fortschritt der Vorwarnung aus den eigenen
  * Daten), Mitspieler {@link LanceLauncher}.
@@ -53,9 +53,9 @@ public final class Lance {
     final double hue;
 
     /**
-     * Restzeit der Vorwarnung in Sekunden; startet bei {@link #warning}. {@link GameRun} zieht je
-     * Schritt die Schrittweite ab und feuert, sobald der Wert nicht mehr über 0 liegt; danach kann
-     * er negativ sein.
+     * Restzeit der Vorwarnung in Sekunden; startet bei {@link #warning}. {@link LanceLauncher}
+     * zieht je Schritt die Schrittweite ab und feuert, sobald der Wert nicht mehr über 0 liegt;
+     * danach kann er negativ sein.
      */
     double delay;
 
