@@ -81,11 +81,6 @@ public final class Player extends Actor {
      */
     static final double EXPLORER_DAMAGE_FACTOR = 1.2;
 
-    /**
-     * Startwert der Zeit seit dem letzten Treffer in Sekunden: so gross wie «noch nie getroffen».
-     */
-    private static final int NO_HIT_YET_SECONDS = 99;
-
     /** Klasse der Figur; fest für den Tauchgang. */
     final DiverClass diver;
 
@@ -234,9 +229,6 @@ public final class Player extends Actor {
 
     /** {@code true}, solange ein Stampfer fällt. */
     boolean slamming;
-
-    /** Sekunden seit dem letzten Treffer an der Figur; wird geschrieben, aber nirgends gelesen. */
-    double lastHitTime = NO_HIT_YET_SECONDS;
 
     /**
      * Erzeugt die Figur am Start des Tauchgangs mit vollem Leben, voller Energie, vollem Schild und

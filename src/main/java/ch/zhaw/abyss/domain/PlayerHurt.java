@@ -171,7 +171,6 @@ final class PlayerHurt {
         p.health = Math.max(0, p.health - damage);
         p.hurtTime = HURT_FLASH_SECONDS;
         p.invulnerableTime = swarm ? SWARM_INVULNERABLE_SECONDS : HIT_INVULNERABLE_SECONDS;
-        p.lastHitTime = 0;
         p.shieldRegenDelay = SHIELD_REGEN_DELAY_SECONDS;
     }
 

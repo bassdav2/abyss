@@ -107,8 +107,7 @@ final class PlayerMotor {
     }
 
     /**
-     * Lässt die Zeitgeber der Figur bis 0 ablaufen und zählt die Zeit seit dem letzten Treffer
-     * hoch.
+     * Lässt die Zeitgeber der Figur bis 0 ablaufen.
      *
      * @param p Figur
      * @param dt Sekunden
@@ -125,7 +124,6 @@ final class PlayerMotor {
         p.shieldRegenDelay = Math.max(0, p.shieldRegenDelay - dt);
         p.deathEyeTime = Math.max(0, p.deathEyeTime - dt);
         p.bastionTime = Math.max(0, p.bastionTime - dt);
-        p.lastHitTime += dt;
     }
 
     /**
