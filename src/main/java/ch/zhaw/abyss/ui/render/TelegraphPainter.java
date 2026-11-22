@@ -71,7 +71,10 @@ final class TelegraphPainter {
     /** Leuchtstärke eines Punkts der Kreiswarnung. */
     private static final double CIRCLE_GLOW_INTENSITY = .6;
 
-    /** Aufladezeit des Reaktorstrahls in Sekunden; Kopie des Werts für BEAM in ReactorBrain. */
+    /**
+     * Aufladezeit des Reaktorstrahls in Sekunden; Kopie von {@code ReactorBeam.WINDUP_SECONDS}
+     * (paketintern in domain): {@value}.
+     */
     private static final double BEAM_WINDUP_SECONDS = 1.1;
 
     /** Lauftempo der Striche einer Strahlwarnung in Pixeln je Sekunde. */

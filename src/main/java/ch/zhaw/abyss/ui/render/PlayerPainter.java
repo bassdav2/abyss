@@ -97,7 +97,10 @@ final class PlayerPainter {
     /** Bildwechsel der Drohne in Bildern je Sekunde. */
     private static final int DRONE_FRAMES_PER_SECOND = 20;
 
-    /** Einträge je Kreiselmesser in der Lagenliste (x und y in Welteinheiten). */
+    /**
+     * Einträge je Kreiselmesser in der Lagenliste (x und y in Welteinheiten); Kopie von {@code
+     * OrbitalBlades.COORDINATES_PER_BLADE}: {@value}.
+     */
     private static final int COORDINATES_PER_BLADE = 2;
 
     /** Drehtempo der Kreiselmesser in Bogenmass je Sekunde. */

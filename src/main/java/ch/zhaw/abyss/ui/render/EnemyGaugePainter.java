@@ -30,7 +30,10 @@ final class EnemyGaugePainter {
     /** Abstand des Eliteschild-Balkens über dem Lebensbalken in Pixeln. */
     private static final int ELITE_SHIELD_BAR_LIFT_PX = 2;
 
-    /** Eliteschild als Anteil des Höchstlebens; Kopie des Werts in Enemy. */
+    /**
+     * Eliteschild als Anteil des Höchstlebens; Kopie von {@code Enemy.SHIELD_HEALTH_SHARE}, das
+     * dort privat ist: {@value}.
+     */
     private static final double ELITE_SHIELD_SHARE = .35;
 
     /** Abstand des Ausrufezeichens über dem Kopf in Pixeln. */

@@ -23,7 +23,10 @@ import java.util.Map;
  * DiverArt}, {@link EnemyArt} und {@link RoomArt}).
  */
 public final class SpriteBank {
-    /** Vergrösserung der Gegnergrafik in Kolossgrösse; entspricht der Kolossgrösse in GameRun. */
+    /**
+     * Vergrösserung der Gegnergrafik in Kolossgrösse; Kopie von {@code
+     * ThreatRules.COLOSSUS_SIZE_FACTOR} (paketintern in domain): {@value}.
+     */
     private static final double GIANT_SCALE_FACTOR = 1.45;
 
     private final Map<String, Map<DiverArt.Anim, List<Sprite>>> divers = new HashMap<>();

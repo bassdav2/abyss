@@ -25,7 +25,10 @@ final class EnemyPainter {
      */
     private static final double SPAWN_SILHOUETTE_MAX_ALPHA = .5;
 
-    /** Auftrittsdauer in Sekunden; Grundwert aus Enemy, gilt hier für alle Gegner. */
+    /**
+     * Auftrittsdauer in Sekunden, hier für alle Gegner; Kopie von {@code EnemyKind.SPAWN_SECONDS},
+     * dem Wert der übrigen Arten: {@value}.
+     */
     private static final double SPAWN_SECONDS = .55;
 
     /** Deckkraft des stählernen Rands um einen Panzerschwarm. */
