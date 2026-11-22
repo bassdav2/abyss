@@ -9,8 +9,6 @@ import ch.zhaw.abyss.ui.render.SubmarineHull.Placement;
  * Zeichnet die Anbauten des Rumpfs: Propeller, Turm, Bugruder mit Kennung und die Blasen am Heck.
  *
  * <p>Zeichnungsdaten: Ursprung ist die linke Kante des Rumpfs auf seiner vertikalen Mitte.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineHull} gelöst).
  */
 final class SubmarineHullFittings {
     /** Drehtempo des Propellers in Bogenmass je Sekunde. */

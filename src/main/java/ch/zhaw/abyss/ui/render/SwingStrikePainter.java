@@ -9,8 +9,6 @@ import ch.zhaw.abyss.ui.render.SwingSmearPainter.Stroke;
  * Zeichnet die geraden Hiebspuren der Nahkampfwaffe: Stoss, Faustschlag und Bodenschlag.
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Spielfigur.
- *
- * <p>Muster: Pure Fabrication (aus {@link SwingSmearPainter} gelöst).
  */
 final class SwingStrikePainter {
     /** Länge der beiden äusseren Stosslinien als Anteil der Reichweite. */

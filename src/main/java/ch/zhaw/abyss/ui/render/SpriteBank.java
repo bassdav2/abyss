@@ -19,8 +19,8 @@ import java.util.Map;
  * Zwischenspeicher für prozedural gemalte Grafiken. Figuren werden pro Aussehen und Waffe einmal
  * gemalt, Räume pro Raumplan.
  *
- * <p>Muster: Pure Fabrication (Zwischenspeicher vor {@link DiverArt}, {@link EnemyArt} und {@link
- * RoomArt}).
+ * <p>Muster: Pure Fabrication (trennt das Zwischenspeichern der Grafiken vom Malen in {@link
+ * DiverArt}, {@link EnemyArt} und {@link RoomArt}).
  */
 public final class SpriteBank {
     /** Vergrösserung der Gegnergrafik in Kolossgrösse; entspricht der Kolossgrösse in GameRun. */

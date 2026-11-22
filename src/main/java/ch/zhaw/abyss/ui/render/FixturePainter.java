@@ -11,7 +11,7 @@ import java.util.Random;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Strategie (Strategie), Kontext {@link FixturePainters}.
+ * <p>Muster: Strategie (Strategie je Anlagenart), Kontext {@link FixturePainters}.
  */
 interface FixturePainter {
     /** Oberkante der Deckenaufhängung von Presse und Lasergitter in Pixeln ohne Kameraversatz. */

@@ -7,11 +7,7 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.PostProcess;
 
-/**
- * Zeichnet die Siegesszene: Das Boot steigt aus der Tiefe zur Oberfläche auf.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst).
- */
+/** Zeichnet die Siegesszene: Das Boot steigt aus der Tiefe zur Oberfläche auf. */
 final class SubmarineEnding {
     /** Dauer des Aufstiegs in Sekunden. */
     private static final double RISE_SECONDS = 8.0;

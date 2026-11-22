@@ -6,8 +6,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet den Hintergrund der Siegesszene: Himmel und Meer mit Raster, Sonne, Lichtstrahlen unter
  * Wasser, die Wellenlinie und die Gischt am Bug.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineEnding} gelöst).
  */
 final class SubmarineEndingBackdrop {
     /** Farbe des Himmels am oberen Bildrand. */

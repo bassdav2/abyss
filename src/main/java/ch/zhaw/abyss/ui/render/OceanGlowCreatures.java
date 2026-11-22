@@ -3,11 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
-/**
- * Zeichnet die fernen Leuchtwesen der Tiefsee, die mit eigener Parallaxe treiben und pulsieren.
- *
- * <p>Muster: Pure Fabrication (aus {@link OceanCreatures} gelöst).
- */
+/** Zeichnet die fernen Leuchtwesen der Tiefsee, die mit eigener Parallaxe treiben und pulsieren. */
 final class OceanGlowCreatures {
     /** Anzahl der fernen Leuchtwesen. */
     private static final int GLOW_CREATURE_COUNT = 8;

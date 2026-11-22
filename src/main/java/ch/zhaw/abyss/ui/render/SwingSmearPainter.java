@@ -14,9 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Faustschlag und Bodenschlag über {@link SwingStrikePainter}.
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition der Spielfigur, Winkel in Grad.
- *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link
- * SwingStrikePainter}.
  */
 final class SwingSmearPainter {
     /** Anteil der Ausholzeit, ab dem die Spur erscheint. */

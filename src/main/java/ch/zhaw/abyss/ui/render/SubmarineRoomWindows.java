@@ -11,8 +11,6 @@ import ch.zhaw.abyss.ui.render.SubmarineHull.Placement;
  * Zeichnet die Reihe der 24 beleuchteten Raumfenster im Rumpf samt Bossmarken und Positionsmarke.
  *
  * <p>Zeichnungsdaten: Ursprung ist die linke Kante des Rumpfs auf seiner vertikalen Mitte.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineHull} gelöst).
  */
 final class SubmarineRoomWindows {
     /** Grundhelligkeit eines flackernden Raumfensters als Faktor. */

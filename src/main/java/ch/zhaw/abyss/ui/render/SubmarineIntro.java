@@ -10,8 +10,6 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
 /**
  * Zeichnet den Auftakt vor dem ersten Tauchgang: das treibende Boot, drei Erzählzeilen und den
  * Schriftzug.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst).
  */
 final class SubmarineIntro {
     /** Tempo, mit dem das Meer am Boot vorbeizieht, in Pixeln je Sekunde. */

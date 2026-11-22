@@ -3,11 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
-/**
- * Zeichnet die ortsfesten Schichten der Tiefsee: Lichtschächte von oben und Tang am Grund.
- *
- * <p>Muster: Pure Fabrication (aus {@link Ocean} gelöst).
- */
+/** Zeichnet die ortsfesten Schichten der Tiefsee: Lichtschächte von oben und Tang am Grund. */
 final class OceanScenery {
     /** Anzahl der Lichtschächte. */
     private static final int SHAFT_COUNT = 4;

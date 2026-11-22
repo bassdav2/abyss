@@ -8,8 +8,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Fischschwärme.
  *
  * <p>Nicht zuständig für die fernen Leuchtwesen ({@link OceanGlowCreatures}).
- *
- * <p>Muster: Pure Fabrication (aus {@link Ocean} gelöst).
  */
 final class OceanCreatures {
     /** Abstand zweier Durchzüge des Leviathans in Sekunden. */

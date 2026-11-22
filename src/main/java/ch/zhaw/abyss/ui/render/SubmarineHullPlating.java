@@ -9,8 +9,6 @@ import ch.zhaw.abyss.ui.render.SubmarineHull.Placement;
  * Rostspuren.
  *
  * <p>Zeichnungsdaten: Ursprung ist die linke Kante des Rumpfs auf seiner vertikalen Mitte.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineHull} gelöst).
  */
 final class SubmarineHullPlating {
     /** Abstand der Plattennähte in Pixeln. */

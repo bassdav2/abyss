@@ -13,7 +13,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 /**
  * Zeichnet die Spielfigur: Grafik mit Treffertönung und Blinken, Schildblase und Begleitdrohne.
  *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link DiverAnimator}.
+ * <p>Animation und Einzelbild wählt {@link DiverAnimator}.
  */
 final class PlayerPainter {
     /** Unverwundbarkeit, ab der die Figur blinkt, in Sekunden. */

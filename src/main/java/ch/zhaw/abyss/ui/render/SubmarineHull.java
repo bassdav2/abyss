@@ -11,8 +11,8 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  *
  * <p>Zeichnungsdaten: Ursprung ist die linke Kante des Rumpfs auf seiner vertikalen Mitte.
  *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst), Mitspieler {@link
- * SubmarineHullFittings}, {@link SubmarineHullPlating} und {@link SubmarineRoomWindows}.
+ * <p>Anbauten, Beplankung und Raumfenster zeichnen {@link SubmarineHullFittings}, {@link
+ * SubmarineHullPlating} und {@link SubmarineRoomWindows}.
  */
 final class SubmarineHull {
     /** Raumtiefe für {@code current}, die keinen Raum als Position markiert. */

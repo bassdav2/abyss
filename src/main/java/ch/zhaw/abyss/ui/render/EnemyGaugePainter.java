@@ -10,8 +10,6 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet die Anzeigen über einem Gegner: Lebensbalken, Eliteschild-Balken und das Ausrufezeichen
  * beim Ausholen.
- *
- * <p>Muster: Pure Fabrication (aus {@link EnemyPainter} gelöst).
  */
 final class EnemyGaugePainter {
     /** Geringste Breite des Lebensbalkens in Pixeln. */

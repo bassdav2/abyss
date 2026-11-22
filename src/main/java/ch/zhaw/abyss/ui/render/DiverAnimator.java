@@ -8,8 +8,6 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
 /**
  * Wählt Animation und Einzelbild der Spielfigur aus ihrem Zustand: Niederlage, Treffer, Ausweichen,
  * Hieb, Sprung, Lauf oder Stand.
- *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst).
  */
 final class DiverAnimator {
     /** Treffernachwirkung, ab der die Figur die Trefferanimation zeigt, in Sekunden. */

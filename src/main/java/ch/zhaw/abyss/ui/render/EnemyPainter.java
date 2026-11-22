@@ -14,8 +14,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * Zeichnet einen Gegner: Auftritt, Panzer- und Elite-Umriss, Tönung, Grafik, Boss-Kern, Markierung
  * und Schildring. Lebensbalken und Ausrufezeichen beim Ausholen zeichnet {@link EnemyGaugePainter}.
  *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst), Mitspieler {@link EnemyAnimator}
- * und {@link EnemyGaugePainter}.
+ * <p>Animation und Einzelbild wählt {@link EnemyAnimator}.
  */
 final class EnemyPainter {
     /** Geringste Deckkraft eines Gegners im Auftritt. */

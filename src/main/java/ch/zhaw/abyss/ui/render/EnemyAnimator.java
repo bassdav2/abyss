@@ -4,11 +4,7 @@ import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.ui.art.EnemyArt;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
-/**
- * Wählt Animation und Einzelbild eines Gegners aus Zustand, Tempo, Treffer und Grösse.
- *
- * <p>Muster: Pure Fabrication (aus {@link ActorPainter} gelöst).
- */
+/** Wählt Animation und Einzelbild eines Gegners aus Zustand, Tempo, Treffer und Grösse. */
 final class EnemyAnimator {
     /**
      * Grösse, ab der ein Gegner die Grafik in Kolossgrösse bekommt; trennt die Kolossgrösse 1.45 in

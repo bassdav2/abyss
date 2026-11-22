@@ -6,11 +6,7 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.PostProcess;
 
-/**
- * Zeichnet das Titelbild: Meer mit Lichtschächten, das gleitende Boot und den Schriftzug.
- *
- * <p>Muster: Pure Fabrication (aus {@link SubmarineScene} gelöst).
- */
+/** Zeichnet das Titelbild: Meer mit Lichtschächten, das gleitende Boot und den Schriftzug. */
 final class SubmarineTitle {
     /** Tempo, mit dem das Meer am Boot vorbeizieht, in Pixeln je Sekunde. */
     private static final int DRIFT_PX_PER_SECOND = 6;
