@@ -295,16 +295,12 @@ final class SectorProfile {
         };
     }
 
-    /**
-     * @return Thema des Wächterraums
-     */
+    /** Thema des Wächterraums. */
     RoomTheme bossTheme() {
         return bossTheme;
     }
 
-    /**
-     * @return Kurzbeschreibung des Wächterraums
-     */
+    /** Kurzbeschreibung des Wächterraums. */
     String bossDescription() {
         return bossDescription;
     }
@@ -341,16 +337,12 @@ final class SectorProfile {
         return depth >= FULL_SWARM_DEPTH ? swarmShares : shallowSwarmShares;
     }
 
-    /**
-     * @return Auswahl der Raumtechnik in Kampfräumen
-     */
+    /** Auswahl der Raumtechnik in Kampfräumen. */
     WeightedTable<Fixture.Kind> fixtures() {
         return fixtures;
     }
 
-    /**
-     * @return feste Anlagen der Bossarena in Reihenfolge
-     */
+    /** Feste Anlagen der Bossarena in Reihenfolge. */
     List<ArenaFixture> arena() {
         return arena;
     }
