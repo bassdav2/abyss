@@ -98,6 +98,21 @@ abstract class Brain implements EnemyBehavior {
     }
 
     /**
+     * Startet den Angriff, in dieser Folge: Zustandswechsel, {@link #strikeTime}, Treffermerker und
+     * Salvenzähler leeren, {@link #strikeStart}.
+     *
+     * @param enemy gesteuerter Gegner
+     * @param run laufender Tauchgang
+     */
+    final void beginStrike(Enemy enemy, GameRun run) {
+        enemy.state = State.STRIKE;
+        enemy.stateTime = strikeTime(enemy);
+        enemy.strikeHit = false;
+        enemy.burst = 0;
+        strikeStart(enemy, run);
+    }
+
+    /**
      * Schliesst einen Angriff ab, in dieser Folge: Wechsel in die Erholung, {@link #recoverTime},
      * {@link #cooldown}, Angriffszähler erhöhen, Vorwarnung löschen, {@link #strikeEnd}. Läuft
      * nicht, wenn der Angriff von aussen unterbrochen wurde.
