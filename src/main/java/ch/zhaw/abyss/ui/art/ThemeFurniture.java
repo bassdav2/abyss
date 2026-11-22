@@ -31,6 +31,7 @@ final class ThemeFurniture {
         lab = new LabFurniture(canvas);
         work = new WorkFurniture(canvas);
         addCrewThemes();
+        addServiceThemes();
         addCargoThemes();
         addMachineThemes();
         addScienceThemes();
@@ -51,7 +52,7 @@ final class ThemeFurniture {
         return pickers.get(theme).paint(p, r, x, choice);
     }
 
-    /** Trägt die Möbelwahl der Wohn- und Versorgungsräume in die Tabelle ein. */
+    /** Trägt die Möbelwahl der Wohn-, Speise- und Krankenräume in die Tabelle ein. */
     private void addCrewThemes() {
         put(
                 RoomTheme.QUARTERS,
@@ -71,6 +72,10 @@ final class ThemeFurniture {
                                 : choice == 2
                                         ? living.locker(p, x, r)
                                         : computers.console(p, x, Pal.TEAL_5));
+    }
+
+    /** Trägt die Möbelwahl der Versorgungs- und Andachtsräume in die Tabelle ein. */
+    private void addServiceThemes() {
         put(
                 RoomTheme.MARKET,
                 (p, r, x, choice) -> choice < 2 ? cargo.crates(p, x, r) : glowing.lantern(p, x));
