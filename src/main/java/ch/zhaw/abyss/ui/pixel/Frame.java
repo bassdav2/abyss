@@ -20,15 +20,6 @@ import java.util.Arrays;
  * Pakete sie über {@code Frame} rufen.
  */
 public final class Frame {
-    /** Höchstzahl gesetzter Pixel einer Linie; schützt vor endlosen Schleifen bei Ausreissern. */
-    private static final int MAX_LINE_PIXELS = 4096;
-
-    /** Zuschlag zum Radius unter der Wurzel, der die Kreisscheibe an den Rändern rundet. */
-    private static final double DISC_EDGE_BIAS = .8;
-
-    /** Zahl der Zeilen, die Ober- und Unterkante eines Rahmens belegen. */
-    private static final int TOP_AND_BOTTOM_ROWS = 2;
-
     /** Farbe der Spalten ausserhalb der Quelle in {@link #copyStrip}: deckendes Schwarz. */
     private static final int OUTSIDE_SOURCE_COLOR = 0xFF000000;
 
@@ -50,6 +41,8 @@ public final class Frame {
      * ausschliesslich; liegt immer innerhalb des Bildes.
      */
     private int clipX0, clipY0, clipX1, clipY1;
+
+    private final FrameShapes shapes = new FrameShapes(this);
 
     /**
      * Legt ein Bild an, dessen Pixel alle 0 (transparentes Schwarz) sind, ohne Clipping.
@@ -201,6 +194,8 @@ public final class Frame {
     /**
      * Zeichnet einen ein Pixel breiten Rahmen entlang der Kanten eines Rechtecks.
      *
+     * <p>Leitet weiter an {@code FrameShapes.rect}.
+     *
      * @param x linke Kante in Pixeln
      * @param y obere Kante in Pixeln
      * @param w Breite in Pixeln
@@ -208,15 +203,14 @@ public final class Frame {
      * @param argb Farbe mit Alpha
      */
     public void rect(int x, int y, int w, int h, int argb) {
-        fill(x, y, w, 1, argb);
-        fill(x, y + h - 1, w, 1, argb);
-        fill(x, y + 1, 1, h - TOP_AND_BOTTOM_ROWS, argb);
-        fill(x + w - 1, y + 1, 1, h - TOP_AND_BOTTOM_ROWS, argb);
+        shapes.rect(x, y, w, h, argb);
     }
 
     /**
      * Zeichnet eine Linie nach Bresenham, beide Endpunkte eingeschlossen; bricht nach einer festen
      * Höchstzahl von Pixeln ab.
+     *
+     * <p>Leitet weiter an {@code FrameShapes.line}.
      *
      * @param x0 Startspalte in Pixeln
      * @param y0 Startzeile in Pixeln
@@ -225,26 +219,14 @@ public final class Frame {
      * @param argb Farbe mit Alpha
      */
     public void line(int x0, int y0, int x1, int y1, int argb) {
-        int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
-        int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
-        for (int guard = 0; guard < MAX_LINE_PIXELS; guard++) {
-            pixel(x0, y0, argb);
-            if (x0 == x1 && y0 == y1) return;
-            int e2 = 2 * err;
-            if (e2 >= dy) {
-                err += dy;
-                x0 += sx;
-            }
-            if (e2 <= dx) {
-                err += dx;
-                y0 += sy;
-            }
-        }
+        shapes.line(x0, y0, x1, y1, argb);
     }
 
     /**
      * Zeichnet eine additive Linie nach Bresenham, etwa für Blitze; bricht nach einer festen
      * Höchstzahl von Pixeln ab.
+     *
+     * <p>Leitet weiter an {@code FrameShapes.lineAdd}.
      *
      * @param x0 Startspalte in Pixeln
      * @param y0 Startzeile in Pixeln
@@ -254,26 +236,14 @@ public final class Frame {
      * @param intensity Faktor auf die Farbe, üblich 0 bis 1
      */
     public void lineAdd(int x0, int y0, int x1, int y1, int rgb, double intensity) {
-        int dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
-        int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
-        for (int guard = 0; guard < MAX_LINE_PIXELS; guard++) {
-            add(x0, y0, rgb, intensity);
-            if (x0 == x1 && y0 == y1) return;
-            int e2 = 2 * err;
-            if (e2 >= dy) {
-                err += dy;
-                x0 += sx;
-            }
-            if (e2 <= dx) {
-                err += dx;
-                y0 += sy;
-            }
-        }
+        shapes.lineAdd(x0, y0, x1, y1, rgb, intensity);
     }
 
     /**
      * Füllt eine Kreisscheibe zeilenweise; der Rand ist mit einem Zuschlag zum Radius leicht nach
      * aussen gerundet.
+     *
+     * <p>Leitet weiter an {@code FrameShapes.disc}.
      *
      * @param cx Mittelpunkt, Spalte in Pixeln
      * @param cy Mittelpunkt, Zeile in Pixeln
@@ -281,14 +251,13 @@ public final class Frame {
      * @param argb Farbe mit Alpha
      */
     public void disc(int cx, int cy, int r, int argb) {
-        for (int y = -r; y <= r; y++) {
-            int span = (int) Math.sqrt(r * r - y * y + r * DISC_EDGE_BIAS);
-            fill(cx - span, cy + y, span * 2 + 1, 1, argb);
-        }
+        shapes.disc(cx, cy, r, argb);
     }
 
     /**
      * Addiert einen weich auslaufenden Lichtkreis; die Intensität fällt quadratisch zum Rand ab.
+     *
+     * <p>Leitet weiter an {@code FrameShapes.glow}.
      *
      * @param cx Mittelpunkt, Spalte in Pixeln
      * @param cy Mittelpunkt, Zeile in Pixeln
@@ -297,19 +266,13 @@ public final class Frame {
      * @param intensity Faktor in der Mitte, üblich 0 bis 1
      */
     public void glow(int cx, int cy, int r, int rgb, double intensity) {
-        if (r <= 0 || intensity <= 0) return;
-        int r2 = r * r;
-        for (int y = -r; y <= r; y++)
-            for (int x = -r; x <= r; x++) {
-                int d = x * x + y * y;
-                if (d >= r2) continue;
-                double f = 1 - (double) d / r2;
-                add(cx + x, cy + y, rgb, intensity * f * f);
-            }
+        shapes.glow(cx, cy, r, rgb, intensity);
     }
 
     /**
      * Zeichnet eine Kreislinie nach dem Mittelpunktverfahren, acht Pixel je Schritt.
+     *
+     * <p>Leitet weiter an {@code FrameShapes.circle}.
      *
      * @param cx Mittelpunkt, Spalte in Pixeln
      * @param cy Mittelpunkt, Zeile in Pixeln
@@ -317,23 +280,7 @@ public final class Frame {
      * @param argb Farbe mit Alpha
      */
     public void circle(int cx, int cy, int r, int argb) {
-        int x = r, y = 0, err = 1 - r;
-        while (x >= y) {
-            pixel(cx + x, cy + y, argb);
-            pixel(cx + y, cy + x, argb);
-            pixel(cx - y, cy + x, argb);
-            pixel(cx - x, cy + y, argb);
-            pixel(cx - x, cy - y, argb);
-            pixel(cx - y, cy - x, argb);
-            pixel(cx + y, cy - x, argb);
-            pixel(cx + x, cy - y, argb);
-            y++;
-            if (err < 0) err += 2 * y + 1;
-            else {
-                x--;
-                err += 2 * (y - x) + 1;
-            }
-        }
+        shapes.circle(cx, cy, r, argb);
     }
 
     /**
