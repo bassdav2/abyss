@@ -101,20 +101,18 @@ final class EnemyHit {
         if (!e.alive() || e.untargetable() || base <= 0) return 0;
         var p = run.player;
         var s = p.build.stats;
-        boolean direct = source == Source.MELEE || source == Source.PROJECTILE;
+        boolean direct = source.direct();
         var hit = new Hit(e, base, source, knockback, sourceX, p, s, direct);
         double damage = base;
         damage = DamageFactors.scaleBySource(hit, damage);
         int tier =
-                direct || source == Source.DRONE
-                        ? StatSheet.critTier(s.critChance(), run.rng.nextDouble())
-                        : 0;
+                source.rollsCrit() ? StatSheet.critTier(s.critChance(), run.rng.nextDouble()) : 0;
         boolean crit = tier > 0;
         damage = DamageFactors.scaleByCrit(hit, damage, tier, crit);
         damage = factors.scaleByAttackBonuses(hit, damage);
         damage = factors.reduceByBlockAndArmor(hit, damage, crit);
         damage = DamageFactors.scaleByTargetState(hit, damage);
-        if (e.kind.guarded() && source != Source.MACHINE) {
+        if (e.kind.guarded() && !source.piercesArmor()) {
             damage = factors.throughGuard(hit, damage);
             if (damage <= 0) return 0;
         }

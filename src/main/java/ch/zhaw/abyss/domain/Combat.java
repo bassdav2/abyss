@@ -1,5 +1,8 @@
 package ch.zhaw.abyss.domain;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 /**
  * Einziger Einstieg für Schaden im Tauchgang: Treffer auf Gegner und auf die Figur, Zustände,
  * Explosionen und Kettenblitze. Benutzt von {@link GameRun}, {@link Arsenal}, {@link Ballistics},
@@ -43,7 +46,41 @@ final class Combat {
         /** Raumtechnik: ohne Werte der Figur, durchschlägt Panzerung. */
         MACHINE,
         /** Kreiselmesser: Werkzeugschaden, aber ohne Kritik und Lebensraub. */
-        ORBIT
+        ORBIT;
+
+        /** Direkte Treffer: Nahkampf und Geschoss der Figur. */
+        private static final Set<Source> DIRECT = EnumSet.of(MELEE, PROJECTILE);
+
+        /** Gewöhnliche Treffer, die Panzerschwarm und Krabbenschale ohne Kritik dämpfen. */
+        private static final Set<Source> PLAIN = EnumSet.of(MELEE, PROJECTILE, ORBIT, DASH, DRONE);
+
+        /** Ob der Treffer direkt ist: Nahkampf oder Geschoss der Figur. */
+        boolean direct() {
+            return DIRECT.contains(this);
+        }
+
+        /** Ob der Treffer einen Kritikwurf zieht: direkte Treffer und die Drohne. */
+        boolean rollsCrit() {
+            return direct() || this == DRONE;
+        }
+
+        /**
+         * Ob der Treffer ohne Kritik als gewöhnlich gilt und an Panzerschwarm und Krabbenschale
+         * gedämpft wird.
+         */
+        boolean plain() {
+            return PLAIN.contains(this);
+        }
+
+        /** Ob ein Frontalblock den Treffer dämpft: alle ausser Brand und Raumtechnik. */
+        boolean blockable() {
+            return this != BURN && this != MACHINE;
+        }
+
+        /** Ob der Treffer Bosspanzer und Deckung durchschlägt: nur Raumtechnik. */
+        boolean piercesArmor() {
+            return this == MACHINE;
+        }
     }
 
     /** Laufender Tauchgang. Ohne Leser (totes Feld). */

@@ -152,18 +152,12 @@ final class DamageFactors {
     double reduceByBlockAndArmor(EnemyHit.Hit hit, double damage, boolean crit) {
         var e = hit.target();
         var source = hit.source();
-        if (source != Source.BURN && source != Source.MACHINE && blocksFront(e, hit.sourceX())) {
+        if (source.blockable() && blocksFront(e, hit.sourceX())) {
             damage *= FRONT_BLOCK_DAMAGE_FACTOR;
             run.emit(GameEvent.at(GameEvent.Type.BLOCK, e.x, e.centerY()));
         }
-        if (e.armored() && source != Source.MACHINE) damage *= e.kind.armor();
-        boolean plain =
-                !crit
-                        && (source == Source.MELEE
-                                || source == Source.PROJECTILE
-                                || source == Source.ORBIT
-                                || source == Source.DASH
-                                || source == Source.DRONE);
+        if (e.armored() && !source.piercesArmor()) damage *= e.kind.armor();
+        boolean plain = !crit && source.plain();
         if (e.plated && plain) damage *= PLATED_DAMAGE_FACTOR;
         // Im Panzerschwarm ersetzt der Panzer die Schale, sonst wären Krabben fast unverwundbar.
         if (e.behavior.bearsShell() && plain && !e.plated && shellFront(e, hit.sourceX())) {
