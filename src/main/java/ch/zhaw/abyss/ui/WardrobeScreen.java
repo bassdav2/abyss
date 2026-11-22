@@ -150,12 +150,9 @@ final class WardrobeScreen implements Screen {
     private Cosmetics look;
 
     /**
-     * Erzeugt den Bildschirm Aussehen.
-     *
-     * @param navigation Wechsel zwischen den Bildschirmen
-     * @param services Dienst, Tauchgang, Grafikbank und Meldungen des Fensters
-     * @param draft Entwurf der Vorbereitung; liefert Klasse und Waffe der Figur und bestimmt den
-     *     Rückweg
+     * Erzeugt den Bildschirm Aussehen mit dem Wechsel zwischen den Bildschirmen, mit Dienst,
+     * Tauchgang, Grafikbank und Meldungen des Fensters und mit dem Entwurf der Vorbereitung, der
+     * Klasse und Waffe der Figur liefert und den Rückweg bestimmt.
      */
     WardrobeScreen(ScreenNavigation navigation, ScreenServices services, LoadoutDraft draft) {
         this.navigation = navigation;
