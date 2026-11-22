@@ -10,6 +10,9 @@ import java.util.Set;
  * ComboAttack}.
  */
 final class MeleeState {
+    /** Erster Schritt der Schlagkombination. */
+    static final int FIRST_COMBO_STEP = 0;
+
     /** Laufender Schlag oder {@code null}. */
     Swing swing;
 
@@ -33,4 +36,20 @@ final class MeleeState {
 
     /** Kisten, die der laufende Schlag schon getroffen hat. */
     final Set<SupplyCrate> swingCrates = new HashSet<>();
+
+    /** Index des nächsten Kombinationsschlags. */
+    int comboStep;
+
+    /** Sekunden, in denen der nächste Schlag die Kombination fortsetzt. */
+    double comboTimer;
+
+    /**
+     * Bricht beim Raumeintritt den laufenden Schlag ab und beginnt die Kombination von vorn. Die
+     * Merker und Trefferlisten des Schlags bleiben stehen; der nächste Schlag setzt sie selbst.
+     */
+    void enterRoom() {
+        swing = null;
+        comboStep = FIRST_COMBO_STEP;
+        comboTimer = 0;
+    }
 }

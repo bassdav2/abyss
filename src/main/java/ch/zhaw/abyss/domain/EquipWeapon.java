@@ -20,7 +20,7 @@ record EquipWeapon(Weapon weapon) implements Reward {
     @Override
     public void applyTo(GameRun run, Player player) {
         player.build.weapon = weapon;
-        player.comboStep = FIRST_COMBO_STEP;
+        player.melee.comboStep = FIRST_COMBO_STEP;
         player.recompute();
     }
 

@@ -40,9 +40,6 @@ public final class Player extends Actor {
     /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
     private static final int ENTRANCE_X = 170;
 
-    /** Erster Schritt der Schlagkombination. */
-    private static final int FIRST_COMBO_STEP = 0;
-
     /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe und Talente; je Figur ein Exemplar. */
     final Build build;
 
@@ -67,14 +64,8 @@ public final class Player extends Actor {
     /** Gesammelte XP zum nächsten Level. */
     double xp;
 
-    /** Sekunden, in denen der nächste Schlag die Kombination fortsetzt. */
-    double comboTimer;
-
     /** Vorwärtsschub in Welteinheiten je Sekunde; klingt in {@link PlayerMotor} ab. */
     double lungeVelocity;
-
-    /** Index des nächsten Kombinationsschlags. */
-    int comboStep;
 
     /** Nachbrenner geladen: Der nächste direkte Treffer nach dem Ausweichen wird verstärkt. */
     boolean afterburner;
@@ -165,7 +156,7 @@ public final class Player extends Actor {
         facing = FACING_RIGHT;
         grounded = true;
         platform = null;
-        melee.swing = null;
+        melee.enterRoom();
         slamming = false;
         dashTime = 0;
         dashCooldown = 0;
@@ -173,8 +164,6 @@ public final class Player extends Actor {
         abilities.enterRoom();
         hurtTime = 0;
         lungeVelocity = 0;
-        comboStep = FIRST_COMBO_STEP;
-        comboTimer = 0;
         animationTime = 0;
         afterburner = false;
         statuses.clear();
@@ -275,7 +264,7 @@ public final class Player extends Actor {
      * @return Index ab 0
      */
     public int comboStep() {
-        return comboStep;
+        return melee.comboStep;
     }
 
     /**
@@ -348,7 +337,7 @@ public final class Player extends Actor {
      * @return Schaden
      */
     public double attackDamage() {
-        return build.attackDamage(comboStep);
+        return build.attackDamage(melee.comboStep);
     }
 
     /**

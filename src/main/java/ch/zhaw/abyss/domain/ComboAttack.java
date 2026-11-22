@@ -106,10 +106,10 @@ final class ComboAttack {
             swing = p.build.weapon.air();
             p.melee.swingIndex = AIR_SWING_INDEX;
         } else {
-            if (p.comboTimer <= 0) p.comboStep = FIRST_COMBO_STEP;
-            p.melee.swingIndex = p.comboStep % combo.size();
+            if (p.melee.comboTimer <= 0) p.melee.comboStep = FIRST_COMBO_STEP;
+            p.melee.swingIndex = p.melee.comboStep % combo.size();
             swing = combo.get(p.melee.swingIndex);
-            p.comboStep = (p.melee.swingIndex + 1) % combo.size();
+            p.melee.comboStep = (p.melee.swingIndex + 1) % combo.size();
         }
         p.melee.swing = swing;
         p.melee.swingTime = 0;
@@ -118,7 +118,7 @@ final class ComboAttack {
         p.melee.swingFired = false;
         p.melee.waveFired = false;
         p.melee.chainedThisSwing = false;
-        p.comboTimer = swing.duration() / attackSpeed() + COMBO_GRACE_SECONDS;
+        p.melee.comboTimer = swing.duration() / attackSpeed() + COMBO_GRACE_SECONDS;
         if (!air && !swing.ranged())
             p.lungeVelocity = p.facing * swing.lunge() * LUNGE_SPEED_FACTOR;
         if (swing.style() == Swing.Style.SLAM) {
