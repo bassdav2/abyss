@@ -203,7 +203,7 @@ public final class GameRun {
     final Ballistics ballistics = new Ballistics(this);
 
     /** Erzeugt Geschosse unter den Obergrenzen des Raums. */
-    private final ProjectileSpawner projectileSpawner = new ProjectileSpawner(this);
+    final ProjectileSpawner projectileSpawner = new ProjectileSpawner(this);
 
     /** Fundstücke und Kisten: fallen lassen, anziehen, gutschreiben. */
     final Loot loot = new Loot(this);
@@ -242,7 +242,7 @@ public final class GameRun {
     private final EnemyUpkeep upkeep = new EnemyUpkeep(this);
 
     /** Raumweite Wirkungen der Bosse auf die Figur: Tinte und Sog. */
-    private final RoomEffects roomEffects = new RoomEffects(this);
+    final RoomEffects roomEffects = new RoomEffects(this);
 
     /** Lässt die Warnlinien der Lichtlanzen ablaufen und feuert fällige Lanzen ab. */
     private final LanceLauncher lanceLauncher = new LanceLauncher(this);
@@ -254,7 +254,7 @@ public final class GameRun {
     private final InteractionRules interactionRules = new InteractionRules(this);
 
     /** Gegner-Raster samt Merker für den trägen Neuaufbau. */
-    private final GridCache gridCache = new GridCache(this);
+    final GridCache gridCache = new GridCache(this);
 
     /** Verbucht XP und führt die Angebote des nächsten offenen Level-Ups. */
     final LevelUps levelUps = new LevelUps(this);
