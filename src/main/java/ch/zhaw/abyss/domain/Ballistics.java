@@ -224,7 +224,8 @@ final class Ballistics {
             }
             case ACID -> {
                 run.hazards.add(
-                        new Hazard(q.x, ACID_POOL_WIDTH, Hazard.Kind.ACID, 0, ACID_POOL_SECONDS));
+                        Hazard.lingering(
+                                q.x, ACID_POOL_WIDTH, Hazard.Kind.ACID, ACID_POOL_SECONDS));
                 run.emit(
                         new GameEvent(
                                 GameEvent.Type.EXPLOSION,

@@ -99,11 +99,10 @@ final class ShipListing {
                                 + run.rng.nextDouble()
                                         * (run.view().layout().width() - DEBRIS_EXCLUDED_WIDTH);
                 run.hazards.add(
-                        new Hazard(
+                        Hazard.impact(
                                 x,
                                 DEBRIS_IMPACT_WIDTH,
-                                Hazard.Kind.BARRAGE,
-                                -DEBRIS_WARNING_SECONDS,
+                                DEBRIS_WARNING_SECONDS,
                                 DEBRIS_IMPACT_LIFE_SECONDS));
             }
         }
