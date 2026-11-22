@@ -242,20 +242,6 @@ public final class Player extends Actor {
     double lastHitTime = NO_HIT_YET_SECONDS;
 
     /**
-     * Erzeugt eine Figur ohne Talente. Ohne Aufrufer; bleibt, bis ein eigener Aufräumschritt ihn
-     * entfernt.
-     *
-     * @param diver Klasse
-     * @param weapon Startwaffe
-     * @param module Fähigkeit
-     * @param explorer {@code true} im Entdeckermodus
-     * @param bonus zusätzliches Grundleben
-     */
-    Player(DiverClass diver, Weapon weapon, ActiveModule module, boolean explorer, double bonus) {
-        this(diver, weapon, module, explorer, bonus, MetaBonus.NONE);
-    }
-
-    /**
      * Erzeugt die Figur am Start des Tauchgangs mit vollem Leben, voller Energie, vollem Schild und
      * den Medkits der Klasse.
      *
