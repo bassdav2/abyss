@@ -16,7 +16,7 @@ abstract class DrumSound {
     private final Noise noise;
 
     /** Sekunden seit dem Anschlag, als fortlaufende Summe der Abtastschritte. */
-    private double t;
+    private double elapsedSeconds;
 
     /** Anschlagstärke 0 bis 1, mit der jeder Abtastwert multipliziert wird. */
     private double velocity;
@@ -85,7 +85,7 @@ abstract class DrumSound {
      * @param seconds Notenlänge in Sekunden (nur für den Rauschanstieg von Bedeutung)
      */
     final void trigger(double vel, double seconds) {
-        t = 0;
+        elapsedSeconds = 0;
         velocity = vel;
         length = Math.max(MIN_LENGTH_SECONDS, seconds);
         active = true;
@@ -103,8 +103,8 @@ abstract class DrumSound {
      */
     final void render(double[] out, int offset, int n) {
         for (int s = 0; s < n && active; s++) {
-            out[offset + s] += sample(t) * velocity;
-            t += Dsp.DT;
+            out[offset + s] += sample(elapsedSeconds) * velocity;
+            elapsedSeconds += Dsp.DT;
         }
     }
 
@@ -133,7 +133,7 @@ abstract class DrumSound {
      * @param limit Ausklingzeit in Sekunden
      */
     final void expireAfter(double limit) {
-        if (t > limit) active = false;
+        if (elapsedSeconds > limit) active = false;
     }
 
     /**
