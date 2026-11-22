@@ -14,7 +14,7 @@ final class EnemyDefeat {
     /** Zusätzlicher Schrott eines Elitegegners ({@value}). */
     private static final int ELITE_BONUS_SALVAGE = 8;
 
-    /** Kerne von Elitegegnern und Schmugglern ({@value}). */
+    /** Kerne von Elitegegnern und von Arten, die einen Kern tragen ({@value}). */
     private static final int CORE_DROP_COUNT = 1;
 
     /** Radius der Explosion des Affixes Explosiv in Welteinheiten ({@value}). */
@@ -63,8 +63,9 @@ final class EnemyDefeat {
     }
 
     /**
-     * Zählt den Abschuss und lässt Schrott, Splitter und bei Elite oder Schmuggler einen Kern
-     * fallen. Jedes Beutestück zieht Zufallswerte und verbraucht eine Kennung.
+     * Zählt den Abschuss und lässt Schrott, Splitter und bei Elitegegnern und Arten, die einen Kern
+     * tragen ({@link EnemyBehavior#carriesCore}), einen Kern fallen. Jedes Beutestück zieht
+     * Zufallswerte und verbraucht eine Kennung.
      *
      * @param e besiegter Gegner
      * @param p Figur, einmal zu Beginn des Abschusses gelesen
@@ -79,7 +80,7 @@ final class EnemyDefeat {
                         : e.kind.salvage() + (e.affix.elite() ? ELITE_BONUS_SALVAGE : 0);
         if (salvage > 0) run.loot.dropScrap(e.x, e.centerY(), salvage);
         run.loot.drop(Pickup.Kind.SHARD, e.shardReward(), e.x, e.centerY());
-        if (e.affix.elite() || e.kind == EnemyKind.SMUGGLER)
+        if (e.affix.elite() || e.behavior.carriesCore())
             run.loot.drop(Pickup.Kind.CORE, CORE_DROP_COUNT, e.x, e.centerY());
     }
 
