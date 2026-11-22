@@ -10,7 +10,7 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * ausgeben und Meldungen des Dienstes zeigen.
  *
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link RunSession},
- * {@link SimulationClock}.
+ * {@link ScreenFlow}, {@link SimulationClock}.
  */
 final class FrameLoop {
     /** Länge des Auftakts in Sekunden, nach der er von selbst endet. */
@@ -31,7 +31,10 @@ final class FrameLoop {
     private final GameWindow window;
     private final SimulationClock clock;
     private final RunSession session;
+
+    /** Bildschirmzustand des Fensters; der Bildschirm kann mitten im Bild wechseln. */
     private final ScreenFlow screens;
+
     private final GameService service;
     private final WorldRenderer renderer;
     private final InputController input;
@@ -41,7 +44,7 @@ final class FrameLoop {
      * Legt die Bildschleife an und übernimmt Dienst, Zeichner, Eingabe und Bildausgabe des
      * Fensters.
      *
-     * @param window Fenster mit Bildschirmzustand, Ton und Meldungen
+     * @param window Fenster mit Ton und Meldungen
      * @param clock Takt des Fensters
      * @param session Tauchgang im Fenster
      * @param screens Bildschirmzustand des Fensters

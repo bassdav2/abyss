@@ -15,7 +15,7 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * nächstem Durchlauf, Auftakt, Siegesszene und dem Weg zum Ergebnis.
  *
  * <p>Nicht zuständig für den Bildschirm, den das Fenster zeigt; Wechsel laufen über {@link
- * GameWindow}.
+ * GameWindow} und {@link ScreenFlow}.
  *
  * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link SceneTimer},
  * {@link SimulationClock}.

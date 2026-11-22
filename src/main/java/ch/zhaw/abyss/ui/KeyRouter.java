@@ -10,7 +10,8 @@ import java.io.IOException;
  * Verteilt eine gedrückte Taste: Fensterkürzel, dann Escape, dann Menütaste, dann die Taste des
  * aktuellen Bildschirms.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link KeyBindings}.
+ * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link KeyBindings},
+ * {@link ScreenFlow}.
  */
 final class KeyRouter {
     /** Eine gedrückte Taste in der Sprache des Spiels, ohne JavaFX. */
@@ -97,14 +98,18 @@ final class KeyRouter {
     private final WindowControls controls;
     private final GameService service;
     private final Gui gui;
+
+    /** Bildschirmzustand des Fensters, aus dem die Taste den aktuellen Bildschirm liest. */
     private final ScreenFlow screens;
+
     private final RunScreens runScreens;
 
     /**
      * Legt den Verteiler an und übernimmt Dienst, Oberfläche und Bildschirme des Tauchgangs vom
      * Fenster.
      *
-     * @param window Fenster mit Bildschirmzustand und Bildschirmwechseln
+     * @param window Fenster mit Bildschirmzustand ({@link GameWindow#screenFlow()}) und
+     *     Bildschirmwechseln
      * @param session Tauchgang im Fenster
      * @param controls JavaFX-Steuerung für das Vollbild
      */
