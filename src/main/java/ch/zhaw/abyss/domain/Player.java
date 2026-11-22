@@ -71,8 +71,11 @@ public final class Player extends Actor {
     /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
     private static final int STACKS_PER_LIMIT_BREAK = 2;
 
-    /** Schadensfaktor im Entdeckermodus; wertgleich mit {@link DamageFactors}. */
-    private static final double EXPLORER_DAMAGE_FACTOR = 1.2;
+    /**
+     * Schadensfaktor im Entdeckermodus ({@value}); gilt für die Anzeige in {@link #attackDamage()}
+     * und für jeden Treffer in {@link DamageFactors}.
+     */
+    static final double EXPLORER_DAMAGE_FACTOR = 1.2;
 
     /**
      * Startwert der Zeit seit dem letzten Treffer in Sekunden: so gross wie «noch nie getroffen».

@@ -9,9 +9,6 @@ import ch.zhaw.abyss.domain.Combat.Source;
  * <p>Muster: Pure Fabrication (aus {@link EnemyHit} gelöst), Mitspieler {@link EnemyHit}.
  */
 final class DamageFactors {
-    /** Schadensfaktor des Entdeckers auf Waffenschaden ({@value}). */
-    private static final double EXPLORER_DAMAGE_FACTOR = 1.2;
-
     /** Zuschlag je weiterer Überkritikstufe als Anteil des kritischen Schadens ({@value}). */
     private static final double OVERCRIT_SHARE_PER_TIER = .6;
 
@@ -95,7 +92,7 @@ final class DamageFactors {
         var s = hit.stats();
         switch (hit.source()) {
             case MELEE, PROJECTILE, CHAIN, DASH, ORBIT ->
-                    damage *= s.damage() * (p.explorer ? EXPLORER_DAMAGE_FACTOR : 1);
+                    damage *= s.damage() * (p.explorer ? Player.EXPLORER_DAMAGE_FACTOR : 1);
             case ABILITY, EXPLOSION, DRONE -> damage *= s.abilityDamage();
             case BURN, MACHINE -> {}
         }
