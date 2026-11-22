@@ -1,12 +1,12 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BAR;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.H;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -73,8 +73,8 @@ final class LevelUpScreen implements Screen {
         cards.cards(g, run.view().levelOffers(), CARDS_Y_UI_PX);
         g.prefer("offer.0");
         var f = g.frame();
-        f.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
-        f.fill(0, FOOT, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        f.fill(0, FOOT, WIDTH_UI_PX, HEIGHT_UI_PX - FOOT, FOOT_BAR);
+        f.fill(0, FOOT, WIDTH_UI_PX, FOOT_EDGE_UI_PX, FOOT_EDGE);
         g.big(
                 MARGIN_UI_PX,
                 FOOT + LEVEL_TEXT_TOP_UI_PX,

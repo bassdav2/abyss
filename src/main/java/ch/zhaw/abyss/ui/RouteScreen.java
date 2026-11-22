@@ -1,10 +1,10 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_TEXT_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.CX;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.RoomGenerator;
@@ -155,7 +155,11 @@ final class RouteScreen implements Screen {
                 "← NOCH IM RAUM BLEIBEN",
                 Tone.QUIET,
                 true)) navigation.play();
-        g.right(W - MARGIN_UI_PX, FOOT + FOOT_TEXT_TOP_UI_PX, "[1] / [2] ODER ENTER", Gui.DIM);
+        g.right(
+                WIDTH_UI_PX - MARGIN_UI_PX,
+                FOOT + FOOT_TEXT_TOP_UI_PX,
+                "[1] / [2] ODER ENTER",
+                Gui.DIM);
     }
 
     /**
@@ -169,7 +173,7 @@ final class RouteScreen implements Screen {
     private static void drawRouteBar(Gui g, Frame f, GameRun run) {
         // Routenleiste
         int count = RoomGenerator.ROOM_COUNT;
-        int step = (W - BAR_INSETS_UI_PX) / (count - 1);
+        int step = (WIDTH_UI_PX - BAR_INSETS_UI_PX) / (count - 1);
         for (int i = 0; i < count; i++) {
             int x = BAR_LEFT_UI_PX + i * step;
             boolean passed = i <= run.view().room().depth();

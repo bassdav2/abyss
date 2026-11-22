@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.ui;
 
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
-import static ch.zhaw.abyss.ui.ScreenChrome.H;
-import static ch.zhaw.abyss.ui.ScreenChrome.W;
+import static ch.zhaw.abyss.ui.pixel.Viewport.HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.domain.RoomGenerator;
@@ -123,8 +123,8 @@ final class TitleScreen implements Screen {
         secondRow(g, profile);
         statsLine(g, profile);
         g.right(
-                W - VERSION_RIGHT_MARGIN_UI_PX,
-                H - VERSION_BOTTOM_MARGIN_UI_PX,
+                WIDTH_UI_PX - VERSION_RIGHT_MARGIN_UI_PX,
+                HEIGHT_UI_PX - VERSION_BOTTOM_MARGIN_UI_PX,
                 "V1.7",
                 GuiColors.PLATE_EDGE_LIGHT);
     }

@@ -4,9 +4,9 @@ import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_HEIGHT_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_OFFSET_Y_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_WIDTH_UI_PX;
-import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.application.Settings;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -155,7 +155,7 @@ final class SettingsScreen implements Screen {
         if (backButton(g)) ScreenChrome.back(navigation, inGame);
         if (g.button(
                 "apply",
-                W - GuiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                WIDTH_UI_PX - GuiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
                 FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
                 PRIMARY_BUTTON_WIDTH_UI_PX,
                 PRIMARY_BUTTON_HEIGHT_UI_PX,

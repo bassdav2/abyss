@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.SECONDS_PER_MINUTE;
+import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Player;

@@ -1,15 +1,15 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BAR;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_HEIGHT_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_WIDTH_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.H;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Player;
@@ -138,7 +138,7 @@ final class InventoryScreen implements Screen {
         g.prefer(items.isEmpty() ? "resume" : "item." + items.getFirst().name());
         if (g.button(
                 "resume",
-                W - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
+                WIDTH_UI_PX - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
                 FOOT + FOOT_BUTTON_TOP_UI_PX,
                 FOOT_BUTTON_WIDTH_UI_PX,
                 FOOT_BUTTON_HEIGHT_UI_PX,
@@ -232,8 +232,8 @@ final class InventoryScreen implements Screen {
             text.append(text.isEmpty() ? "SYNERGIE: " : "  ·  ")
                     .append(synergy.title().toUpperCase());
         var fb = g.frame();
-        fb.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
-        fb.fill(0, FOOT, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        fb.fill(0, FOOT, WIDTH_UI_PX, HEIGHT_UI_PX - FOOT, FOOT_BAR);
+        fb.fill(0, FOOT, WIDTH_UI_PX, FOOT_EDGE_UI_PX, FOOT_EDGE);
         if (!text.isEmpty())
             g.wrap(
                     MARGIN_UI_PX,

@@ -3,9 +3,9 @@ package ch.zhaw.abyss.ui;
 import static ch.zhaw.abyss.ui.ScreenChrome.BIG_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.ScreenChrome.CX;
 import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
-import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.application.Career;
 import ch.zhaw.abyss.application.Profile;
@@ -204,7 +204,7 @@ final class CareerScreen implements Screen {
                 RANK_FILL_HEIGHT_UI_PX,
                 Pal.VIOLET_4);
         g.right(
-                W - GuiMetrics.SCREEN_MARGIN_UI_PX,
+                WIDTH_UI_PX - GuiMetrics.SCREEN_MARGIN_UI_PX,
                 FOOT + XP_OFFSET_Y_UI_PX,
                 career.xp() + " EP",
                 Pal.VIOLET_5);

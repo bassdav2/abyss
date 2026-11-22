@@ -1,12 +1,12 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BAR;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_EDGE_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.H;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -77,13 +77,18 @@ final class OutcomeFooter {
      */
     void drawFooter(Gui g, GameService service, boolean won) {
         var fb = g.frame();
-        fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, H - FOOT + FOOT_RAISE_UI_PX, FOOT_BAR);
-        fb.fill(0, FOOT - FOOT_RAISE_UI_PX, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        fb.fill(
+                0,
+                FOOT - FOOT_RAISE_UI_PX,
+                WIDTH_UI_PX,
+                HEIGHT_UI_PX - FOOT + FOOT_RAISE_UI_PX,
+                FOOT_BAR);
+        fb.fill(0, FOOT - FOOT_RAISE_UI_PX, WIDTH_UI_PX, FOOT_EDGE_UI_PX, FOOT_EDGE);
         drawMenuButtons(g);
         if (won) {
             if (g.button(
                     "primary",
-                    W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                    WIDTH_UI_PX - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
                     FOOT,
                     PRIMARY_BUTTON_WIDTH_UI_PX,
                     PRIMARY_BUTTON_HEIGHT_UI_PX,
@@ -92,7 +97,7 @@ final class OutcomeFooter {
                     true)) services.nextCycle();
         } else if (g.button(
                 "primary",
-                W - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                WIDTH_UI_PX - MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
                 FOOT,
                 PRIMARY_BUTTON_WIDTH_UI_PX,
                 PRIMARY_BUTTON_HEIGHT_UI_PX,

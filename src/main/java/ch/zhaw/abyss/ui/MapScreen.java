@@ -1,13 +1,13 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_HEIGHT_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_WIDTH_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_TEXT_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.W;
+import static ch.zhaw.abyss.ui.ScreenChrome.CX;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.domain.EnemyKind;
 import ch.zhaw.abyss.domain.GameRun;
@@ -131,7 +131,7 @@ final class MapScreen implements Screen {
         g.prefer("resume");
         if (g.button(
                 "resume",
-                W - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
+                WIDTH_UI_PX - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
                 FOOT + FOOT_BUTTON_TOP_UI_PX,
                 FOOT_BUTTON_WIDTH_UI_PX,
                 FOOT_BUTTON_HEIGHT_UI_PX,

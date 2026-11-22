@@ -5,10 +5,10 @@ import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
 import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_HEIGHT_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_OFFSET_Y_UI_PX;
 import static ch.zhaw.abyss.ui.ScreenChrome.PRIMARY_BUTTON_WIDTH_UI_PX;
-import static ch.zhaw.abyss.ui.ScreenChrome.W;
 import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.application.CosmeticSlot;
 import ch.zhaw.abyss.application.Cosmetics;
@@ -272,7 +272,7 @@ final class WardrobeScreen implements Screen {
         if (backButton(g)) leaveWardrobe();
         if (g.button(
                 "apply",
-                W - GuiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
+                WIDTH_UI_PX - GuiMetrics.SCREEN_MARGIN_UI_PX - PRIMARY_BUTTON_WIDTH_UI_PX,
                 FOOT + PRIMARY_BUTTON_OFFSET_Y_UI_PX,
                 PRIMARY_BUTTON_WIDTH_UI_PX,
                 PRIMARY_BUTTON_HEIGHT_UI_PX,
@@ -286,7 +286,7 @@ final class WardrobeScreen implements Screen {
         }
         if (!allOwned)
             g.right(
-                    W - LOCK_HINT_RIGHT_MARGIN_UI_PX,
+                    WIDTH_UI_PX - LOCK_HINT_RIGHT_MARGIN_UI_PX,
                     FOOT + LOCK_HINT_OFFSET_Y_UI_PX,
                     "ERST FREISCHALTEN",
                     Pal.RED_4);

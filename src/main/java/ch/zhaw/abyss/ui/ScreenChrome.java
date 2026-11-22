@@ -1,28 +1,24 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.pixel.Viewport.HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
+
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.gui.GuiColors;
 import ch.zhaw.abyss.ui.gui.GuiMetrics;
-import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
  * Zeichnet den gemeinsamen Rahmen der Menü-Bildschirme: Bildmasse, Fusszeile, Kernanzeige und den
  * Rückweg der Zurück-Taste.
  */
 final class ScreenChrome {
-    /** Breite der Oberflächenebene in Oberflächenpixeln: {@value}. */
-    static final int W = WorldRenderer.UW;
-
-    /** Höhe der Oberflächenebene in Oberflächenpixeln: {@value}. */
-    static final int H = WorldRenderer.UH;
-
     /** Waagrechte Bildmitte der Oberflächenebene in Oberflächenpixeln: {@value}. */
-    static final int CX = W / 2;
+    static final int CX = WIDTH_UI_PX / 2;
 
-    /** Oberkante der Fusszeile mit Zurück- und Haupttaste. */
-    static final int FOOT = H - GuiMetrics.FOOTER_HEIGHT_UI_PX;
+    /** Oberkante der Fusszeile aller Bildschirme in Oberflächenpixeln: {@value}. */
+    static final int FOOT = HEIGHT_UI_PX - GuiMetrics.FOOTER_HEIGHT_UI_PX;
 
     /** Wie weit der Balken der Fusszeile über ihre Oberkante hinausragt, in Oberflächenpixeln. */
     private static final int FOOTER_OVERHANG_UI_PX = 4;
@@ -84,13 +80,13 @@ final class ScreenChrome {
         f.fill(
                 0,
                 FOOT - FOOTER_OVERHANG_UI_PX,
-                W,
-                H - FOOT + FOOTER_OVERHANG_UI_PX,
+                WIDTH_UI_PX,
+                HEIGHT_UI_PX - FOOT + FOOTER_OVERHANG_UI_PX,
                 FOOTER_BACKGROUND);
         f.fill(
                 0,
                 FOOT - FOOTER_OVERHANG_UI_PX,
-                W,
+                WIDTH_UI_PX,
                 FOOTER_DIVIDER_THICKNESS_UI_PX,
                 GuiColors.DIVIDER);
     }
@@ -104,7 +100,9 @@ final class ScreenChrome {
     static void cores(Gui g, int cores) {
         String label = "♦ " + cores + " KERNE";
         g.big(
-                W - GuiMetrics.SCREEN_MARGIN_UI_PX - g.font().width(label, CORES_TEXT_SCALE),
+                WIDTH_UI_PX
+                        - GuiMetrics.SCREEN_MARGIN_UI_PX
+                        - g.font().width(label, CORES_TEXT_SCALE),
                 CORES_Y_UI_PX,
                 label,
                 Pal.TEAL_5,

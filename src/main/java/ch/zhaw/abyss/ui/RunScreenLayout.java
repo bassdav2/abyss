@@ -1,28 +1,19 @@
 package ch.zhaw.abyss.ui;
 
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.HEIGHT_UI_PX;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
+
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.GuiMetrics;
-import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
  * Gemeinsame Masse und die Ressourcen-Fusszeile der Bildschirme eines Tauchgangs auf der
  * Oberflächenebene in 960 × 540.
  */
 final class RunScreenLayout {
-    /** Breite der Oberflächenebene in Oberflächenpixeln: {@value}. */
-    static final int W = WorldRenderer.UW;
-
-    /** Höhe der Oberflächenebene in Oberflächenpixeln: {@value}. */
-    static final int H = WorldRenderer.UH;
-
-    /** Waagrechte Bildmitte in Oberflächenpixeln: {@value}. */
-    static final int CX = W / 2;
-
-    /** Oberkante der Fusszeile mit Ressourcen und Haupttaste. */
-    static final int FOOT = H - GuiMetrics.FOOTER_HEIGHT_UI_PX;
-
     /** Abstand der Inhalte vom linken und rechten Bildrand in Oberflächenpixeln: {@value}. */
     static final int MARGIN_UI_PX = GuiMetrics.SCREEN_MARGIN_UI_PX;
 
@@ -86,8 +77,8 @@ final class RunScreenLayout {
      */
     static void footer(Gui g, int salvage, int kits, int maxKits, double health, double max) {
         var f = g.frame();
-        f.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
-        f.fill(0, FOOT, W, FOOT_EDGE_UI_PX, FOOT_EDGE);
+        f.fill(0, FOOT, WIDTH_UI_PX, HEIGHT_UI_PX - FOOT, FOOT_BAR);
+        f.fill(0, FOOT, WIDTH_UI_PX, FOOT_EDGE_UI_PX, FOOT_EDGE);
         g.icon(IconArt.misc("scrap"), MARGIN_UI_PX, FOOT + SCRAP_ICON_TOP_UI_PX, SCRAP_SCALE);
         g.big(
                 SCRAP_TEXT_X_UI_PX,

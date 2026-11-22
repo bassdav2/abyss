@@ -1,13 +1,13 @@
 package ch.zhaw.abyss.ui;
 
-import static ch.zhaw.abyss.ui.RunScreenLayout.CX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_HEIGHT_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_TOP_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.FOOT_BUTTON_WIDTH_UI_PX;
 import static ch.zhaw.abyss.ui.RunScreenLayout.MARGIN_UI_PX;
-import static ch.zhaw.abyss.ui.RunScreenLayout.W;
 import static ch.zhaw.abyss.ui.RunScreenLayout.footer;
+import static ch.zhaw.abyss.ui.ScreenChrome.CX;
+import static ch.zhaw.abyss.ui.ScreenChrome.FOOT;
+import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_UI_PX;
 
 import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.domain.Player;
@@ -151,7 +151,7 @@ final class RewardScreen implements Screen {
         String leave = offers.isEmpty() || shop ? "FERTIG  →" : "SPÄTER";
         if (g.button(
                 "leave",
-                W - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
+                WIDTH_UI_PX - MARGIN_UI_PX - FOOT_BUTTON_WIDTH_UI_PX,
                 FOOT + FOOT_BUTTON_TOP_UI_PX,
                 FOOT_BUTTON_WIDTH_UI_PX,
                 FOOT_BUTTON_HEIGHT_UI_PX,
