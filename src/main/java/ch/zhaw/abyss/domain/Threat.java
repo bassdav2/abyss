@@ -86,8 +86,8 @@ public enum Threat {
     }
 
     /**
-     * Prüft, ob ein Build auf die Bedrohung vorbereitet ist. Leitet weiter an {@link
-     * BuildReadiness#prepared}, wo die Regel je Bedrohung steht.
+     * Prüft, ob ein Build auf die Bedrohung vorbereitet ist. Die Regel je Bedrohung steht in {@link
+     * BuildReadiness#prepared}.
      *
      * @param player Figur mit aktuellem Build
      * @return {@code true}, wenn der Build die passende Stärke mitbringt
