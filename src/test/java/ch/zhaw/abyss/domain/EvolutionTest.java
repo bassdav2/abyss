@@ -68,7 +68,7 @@ class EvolutionTest {
         max(p, Item.TESLA_FIELD);
         p.install(Item.ARC_COIL);
         if (evolved) p.install(Item.THUNDERHEAD);
-        p.invulnerableTime = 1e9;
+        p.protection.invulnerableTime = 1e9;
         for (int i = 0; i < 20; i++) {
             var e = TestRuns.place(run, EnemyKind.SENTINEL, p.x + 60 + i * 12);
             e.maxHealth = e.health = 1e9;
@@ -165,12 +165,12 @@ class EvolutionTest {
         p.install(Item.PLATING);
         p.install(Item.BASTION);
         assertTrue(p.build.stats.maxShield() >= 200);
-        p.shield = 5;
+        p.protection.shield = 5;
         var e = TestRuns.place(run, EnemyKind.SENTINEL, p.x + 120);
         double health = p.health;
         run.combat.hurtPlayer(50, p.x + 50, null, false);
         assertEquals(health, p.health, 1e-9, "der brechende Schild schluckt den Treffer");
         assertTrue(e.health() < e.maxHealth(), "Druckwelle trifft Gegner");
-        assertTrue(p.invulnerableTime > 1);
+        assertTrue(p.protection.invulnerableTime > 1);
     }
 }

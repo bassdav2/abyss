@@ -42,7 +42,7 @@ final class TestRuns {
         run.projectiles.clear();
         run.hazards.clear();
         run.crates.clear();
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
     }
 
     static Enemy place(GameRun run, EnemyKind kind, double x) {

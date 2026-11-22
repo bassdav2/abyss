@@ -43,9 +43,6 @@ public final class Player extends Actor {
     /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
     private static final int ENTRANCE_X = 170;
 
-    /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden. */
-    private static final int ENTRY_INVULNERABLE_SECONDS = 1;
-
     /** Erster Schritt der Schlagkombination. */
     private static final int FIRST_COMBO_STEP = 0;
 
@@ -54,6 +51,9 @@ public final class Player extends Actor {
 
     /** Vorräte der Figur im Tauchgang: Energie, Schrott, Medkits, Kerne, Kapsel, Tiefenrausch. */
     final Supplies supplies;
+
+    /** Schutz der Figur: Unverwundbarkeit, Energieschild mit Ladesperre, Barriere. */
+    final Protection protection = new Protection();
 
     /** Level im Tauchgang, ab 0. */
     int level;
@@ -78,12 +78,6 @@ public final class Player extends Actor {
 
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
-
-    /** Energieschild aus Schildzellen, 0 bis {@code stats.maxShield()}. */
-    double shield;
-
-    /** Verbleibende Ladungen des Barrierenfelds im Raum. */
-    int barrierCharges;
 
     /** Laufender Schlag oder {@code null}. */
     Swing swing;
@@ -127,14 +121,12 @@ public final class Player extends Actor {
     /** Abklingzeit des Ausweichens in Sekunden. */
     double dashCooldown;
 
-    /** Restliche Unverwundbarkeit in Sekunden. */
-    double invulnerableTime;
-
     /** Abklingzeit der Fähigkeit in Sekunden. */
     double abilityCooldown;
 
     /**
-     * Restdauer des Druckschilds (Fähigkeit) in Sekunden; nicht der Energieschild {@link #shield}.
+     * Restdauer des Druckschilds (Fähigkeit) in Sekunden; nicht der Energieschild {@link
+     * Protection#shield}.
      */
     double shieldTime;
 
@@ -146,9 +138,6 @@ public final class Player extends Actor {
 
     /** Sekunden bis zum nächsten Schuss der Begleitdrohne. */
     double droneCooldown;
-
-    /** Sperre der Schildladung nach einem Treffer in Sekunden. */
-    double shieldRegenDelay;
 
     /** {@code true}, solange ein Stampfer fällt. */
     boolean slamming;
@@ -166,7 +155,7 @@ public final class Player extends Actor {
         recompute();
         health = maxHealth;
         supplies.energy = build.stats.maxEnergy();
-        shield = build.stats.maxShield();
+        protection.shield = build.stats.maxShield();
         supplies.equipStartKits(build.diver);
     }
 
@@ -179,7 +168,7 @@ public final class Player extends Actor {
         maxHealth = build.stats.maxHealth();
         health = Math.min(health, maxHealth);
         supplies.energy = Math.min(supplies.energy, build.stats.maxEnergy());
-        shield = Math.min(shield, build.stats.maxShield());
+        protection.shield = Math.min(protection.shield, build.stats.maxShield());
         supplies.repairKits = Math.min(supplies.repairKits, build.stats.maxRepairKits());
     }
 
@@ -196,7 +185,7 @@ public final class Player extends Actor {
         if (item == Item.MEDICAL) heal(MEDICAL_HEAL);
         if (item == Item.CAPACITOR) supplies.chargeCapacitor();
         if (item == Item.TOOLBELT) supplies.addToolbeltKit();
-        if (item == Item.SHIELD_CELL) shield = build.stats.maxShield();
+        if (item == Item.SHIELD_CELL) protection.shield = build.stats.maxShield();
     }
 
     /**
@@ -231,7 +220,7 @@ public final class Player extends Actor {
         slamming = false;
         dashTime = 0;
         dashCooldown = 0;
-        invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
+        protection.enterRoom();
         shieldTime = 0;
         overdriveTime = 0;
         droneTime = 0;
@@ -243,7 +232,7 @@ public final class Player extends Actor {
         animationTime = 0;
         afterburner = false;
         statuses.clear();
-        barrierCharges = build.stacks(Item.BARRIER);
+        protection.barrierCharges = build.stacks(Item.BARRIER);
     }
 
     /**
@@ -330,7 +319,7 @@ public final class Player extends Actor {
      * @return Schild, 0 bis zum Höchstwert
      */
     public double shield() {
-        return shield;
+        return protection.shield;
     }
 
     /**
@@ -420,7 +409,7 @@ public final class Player extends Actor {
      * @return Restdauer in Sekunden
      */
     public double invulnerableTime() {
-        return invulnerableTime;
+        return protection.invulnerableTime;
     }
 
     /**

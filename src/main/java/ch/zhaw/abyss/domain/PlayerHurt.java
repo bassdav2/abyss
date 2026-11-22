@@ -99,9 +99,10 @@ final class PlayerHurt {
     boolean apply(double amount, double sourceX, Enemy source, boolean melee) {
         var p = run.player;
         boolean swarm = source != null && source.kind.swarm();
-        if (!p.alive() || p.invulnerableTime > 0 || run.view().phase() != GameRun.Phase.RUNNING)
-            return false;
-        if (p.barrierCharges > 0) {
+        if (!p.alive()
+                || p.protection.invulnerableTime > 0
+                || run.view().phase() != GameRun.Phase.RUNNING) return false;
+        if (p.protection.barrierCharges > 0) {
             useBarrier(p);
             return false;
         }
@@ -109,13 +110,15 @@ final class PlayerHurt {
                 amount
                         * p.build.stats.damageTaken()
                         * (p.shieldTime > 0 ? PRESSURE_SHIELD_DAMAGE_FACTOR : 1);
-        if (p.shield > 0) {
+        if (p.protection.shield > 0) {
             damage = absorbByShield(p, damage);
-            if (p.shield <= 0 && p.build.stacks(Item.BASTION) > 0 && p.bastionTime <= 0) {
+            if (p.protection.shield <= 0
+                    && p.build.stacks(Item.BASTION) > 0
+                    && p.bastionTime <= 0) {
                 // Bollwerk: der brechende Schild schlägt zurück und schützt kurz.
                 p.bastionTime = BASTION_COOLDOWN_SECONDS;
                 damage = 0;
-                p.invulnerableTime = BASTION_INVULNERABLE_SECONDS;
+                p.protection.invulnerableTime = BASTION_INVULNERABLE_SECONDS;
                 double radius = BASTION_RADIUS * p.build.stats.area();
                 run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, "bastion"));
                 combat.explode(p.x, p.centerY(), radius, BASTION_DAMAGE, false, true, null);
@@ -138,8 +141,8 @@ final class PlayerHurt {
      * @param p getroffene Figur mit mindestens einer Barrierenladung
      */
     private void useBarrier(Player p) {
-        p.barrierCharges--;
-        p.invulnerableTime = BARRIER_INVULNERABLE_SECONDS;
+        p.protection.barrierCharges--;
+        p.protection.invulnerableTime = BARRIER_INVULNERABLE_SECONDS;
         run.emit(GameEvent.at(GameEvent.Type.BLOCK, p.x, p.centerY()));
     }
 
@@ -152,8 +155,8 @@ final class PlayerHurt {
      * @return Schaden, der durch den Schild geht
      */
     private double absorbByShield(Player p, double damage) {
-        double absorbed = Math.min(p.shield, damage);
-        p.shield -= absorbed;
+        double absorbed = Math.min(p.protection.shield, damage);
+        p.protection.shield -= absorbed;
         damage -= absorbed;
         run.emit(new GameEvent(GameEvent.Type.SHIELD_HIT, p.x, p.centerY(), absorbed, ""));
         return damage;
@@ -170,8 +173,9 @@ final class PlayerHurt {
     private static void book(Player p, double damage, boolean swarm) {
         p.health = Math.max(0, p.health - damage);
         p.hurtTime = HURT_FLASH_SECONDS;
-        p.invulnerableTime = swarm ? SWARM_INVULNERABLE_SECONDS : HIT_INVULNERABLE_SECONDS;
-        p.shieldRegenDelay = SHIELD_REGEN_DELAY_SECONDS;
+        p.protection.invulnerableTime =
+                swarm ? SWARM_INVULNERABLE_SECONDS : HIT_INVULNERABLE_SECONDS;
+        p.protection.shieldRegenDelay = SHIELD_REGEN_DELAY_SECONDS;
     }
 
     /**
@@ -240,7 +244,7 @@ final class PlayerHurt {
         if (p.health <= 0 && p.build.stacks(Item.SECOND_HEART) > 0 && !p.supplies.reviveUsed) {
             p.supplies.reviveUsed = true;
             p.health = p.maxHealth * SECOND_HEART_HEALTH_SHARE;
-            p.invulnerableTime = SECOND_HEART_INVULNERABLE_SECONDS;
+            p.protection.invulnerableTime = SECOND_HEART_INVULNERABLE_SECONDS;
             run.emit(GameEvent.at(GameEvent.Type.REVIVE, p.x, p.centerY()));
             combat.explode(
                     p.x, p.centerY(), SECOND_HEART_RADIUS, SECOND_HEART_DAMAGE, false, true, null);

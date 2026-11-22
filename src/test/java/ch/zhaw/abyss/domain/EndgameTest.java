@@ -200,7 +200,7 @@ class EndgameTest {
     void aFallenNestTakesItsBroodWithIt() {
         var run = TestRuns.standard();
         TestRuns.empty(run);
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var hive = TestRuns.place(run, EnemyKind.HIVE, 1200);
         hive.actionCooldown = 0;
         TestRuns.seconds(run, InputFrame.NONE, 8);
@@ -236,7 +236,7 @@ class EndgameTest {
     void lancersAimVisiblyAndPrismsFireRings() {
         var run = TestRuns.standard();
         TestRuns.empty(run);
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var lancer = TestRuns.place(run, EnemyKind.LANCER, 900);
         lancer.actionCooldown = 0;
         boolean aimed = false;

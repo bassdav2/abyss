@@ -43,7 +43,7 @@ class SwarmTest {
             TestRuns.clear(run);
             run.chooseNextRoom(1 % run.view().nextRooms().size());
         }
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         int peak = 0;
         for (int i = 0; i < 120 * 6; i++) {
             run.update(TestRuns.STEP, InputFrame.NONE);
@@ -100,7 +100,7 @@ class SwarmTest {
         for (int i = 0; i < 400; i++)
             swarm(run, EnemyKind.MITE, 700 + (i % 40) * 22, GameRun.FLOOR - (i / 40) * 5);
         run.player.x = 150;
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var first = run.enemies.get(0);
         assertDoesNotThrow(() -> run.combat.hitEnemy(first, 1e6, Combat.Source.MELEE, 0, 150));
         for (int i = 0; i < 120 && run.enemies.stream().anyMatch(Enemy::alive); i++)
@@ -129,10 +129,10 @@ class SwarmTest {
                         .sum();
         int pending = run.view().pendingLevelUps();
         var offer = run.view().levelOffers().getFirst();
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         assertTrue(run.chooseLevelUp(offer));
         assertEquals(pending - 1, run.view().pendingLevelUps());
-        assertTrue(run.player.invulnerableTime >= 1, "Schutz nach der Auswahl");
+        assertTrue(run.player.protection.invulnerableTime >= 1, "Schutz nach der Auswahl");
         if (offer.type() == Offer.Type.ITEM)
             assertEquals(
                     items + 1,
@@ -161,7 +161,7 @@ class SwarmTest {
     void hordeToolsHitSwarmsAroundTheDiver() {
         var run = TestRuns.standard();
         TestRuns.empty(run);
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         for (int i = 0; i < 3; i++) run.player.install(Item.ORBITAL);
         var near = swarm(run, EnemyKind.MITE, run.player.x + 100, GameRun.FLOOR);
         near.stateTime = 99;
@@ -172,7 +172,7 @@ class SwarmTest {
 
         var tesla = TestRuns.standard();
         TestRuns.empty(tesla);
-        tesla.player.invulnerableTime = 1e9;
+        tesla.player.protection.invulnerableTime = 1e9;
         tesla.player.install(Item.TESLA_FIELD);
         var target = swarm(tesla, EnemyKind.GLOWFISH, tesla.player.x + 200, GameRun.FLOOR - 100);
         target.state = Enemy.State.STUNNED;
@@ -253,6 +253,6 @@ class SwarmTest {
         run.player.swing = run.player.build.weapon.combo().getFirst();
         assertTrue(run.combat.hurtPlayer(5, mite.x, mite, true));
         assertNotNull(run.player.swing, "Angriff läuft weiter");
-        assertTrue(run.player.invulnerableTime <= .5 + 1e-9);
+        assertTrue(run.player.protection.invulnerableTime <= .5 + 1e-9);
     }
 }

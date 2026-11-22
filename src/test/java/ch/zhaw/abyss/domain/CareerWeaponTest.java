@@ -24,7 +24,7 @@ class CareerWeaponTest {
                                 0,
                                 0));
         TestRuns.empty(run);
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         return run;
     }
 

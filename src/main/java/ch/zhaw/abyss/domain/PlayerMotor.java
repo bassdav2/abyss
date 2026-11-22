@@ -95,13 +95,13 @@ final class PlayerMotor {
         advanceTimers(p, dt);
         p.supplies.addEnergy(s.energyRegen() * dt);
         boolean bastion = p.build.stacks(Item.BASTION) > 0;
-        if ((p.shieldRegenDelay <= 0
-                        || bastion && p.shieldRegenDelay <= BASTION_REGEN_DELAY_SECONDS)
-                && p.shield < s.maxShield())
-            p.shield =
+        if ((p.protection.shieldRegenDelay <= 0
+                        || bastion && p.protection.shieldRegenDelay <= BASTION_REGEN_DELAY_SECONDS)
+                && p.protection.shield < s.maxShield())
+            p.protection.shield =
                     Math.min(
                             s.maxShield(),
-                            p.shield
+                            p.protection.shield
                                     + (bastion ? BASTION_SHIELD_PER_SECOND : SHIELD_PER_SECOND)
                                             * dt);
     }
@@ -115,13 +115,13 @@ final class PlayerMotor {
     private static void advanceTimers(Player p, double dt) {
         p.dashTime = Math.max(0, p.dashTime - dt);
         p.dashCooldown = Math.max(0, p.dashCooldown - dt);
-        p.invulnerableTime = Math.max(0, p.invulnerableTime - dt);
+        p.protection.invulnerableTime = Math.max(0, p.protection.invulnerableTime - dt);
         p.abilityCooldown = Math.max(0, p.abilityCooldown - dt);
         p.shieldTime = Math.max(0, p.shieldTime - dt);
         p.overdriveTime = Math.max(0, p.overdriveTime - dt);
         p.hurtTime = Math.max(0, p.hurtTime - dt);
         p.comboTimer = Math.max(0, p.comboTimer - dt);
-        p.shieldRegenDelay = Math.max(0, p.shieldRegenDelay - dt);
+        p.protection.shieldRegenDelay = Math.max(0, p.protection.shieldRegenDelay - dt);
         p.deathEyeTime = Math.max(0, p.deathEyeTime - dt);
         p.bastionTime = Math.max(0, p.bastionTime - dt);
     }

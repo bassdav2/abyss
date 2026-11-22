@@ -144,7 +144,8 @@ final class LevelUps {
         if (!run.rewards.grant(offer) && offer.type() != Offer.Type.HEAL) return false;
         player.pendingLevelUps--;
         // Bitgenau (V30): verlängern, nicht setzen.
-        player.invulnerableTime = Math.max(player.invulnerableTime, CHOICE_INVULNERABLE_SECONDS);
+        player.protection.invulnerableTime =
+                Math.max(player.protection.invulnerableTime, CHOICE_INVULNERABLE_SECONDS);
         offers = player.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
         run.synergies.announceNew();
         return true;

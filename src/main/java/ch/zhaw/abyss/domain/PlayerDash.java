@@ -79,7 +79,8 @@ final class PlayerDash {
                 DASH_COOLDOWN_SECONDS
                         * p.build.stats.cooldown()
                         * (p.build.stacks(Item.PHASE_STORM) > 0 ? PHASE_STORM_COOLDOWN_FACTOR : 1);
-        p.invulnerableTime = Math.max(DASH_INVULNERABLE_SECONDS, p.invulnerableTime);
+        p.protection.invulnerableTime =
+                Math.max(DASH_INVULNERABLE_SECONDS, p.protection.invulnerableTime);
         if (!p.grounded) p.moves.useAirDash();
         p.swing = null;
         p.moves.clearDashHits();

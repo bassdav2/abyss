@@ -88,7 +88,7 @@ class BossMechanicsTest {
     @Test
     void broodEggsHatchIntoMitesUnlessSmashed() {
         var run = arena();
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var brood = boss(run, EnemyKind.BROOD, 2);
         until(run, brood, BroodBrain.EGGS, Enemy.State.RECOVER);
         var eggs = run.enemies.stream().filter(e -> e.kind == EnemyKind.EGG).toList();
@@ -198,7 +198,7 @@ class BossMechanicsTest {
     @Test
     void theEmpressVanishesBrieflyAtEachPhaseChange() {
         var run = arena();
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var empress = boss(run, EnemyKind.EMPRESS, 0);
         empress.health = empress.maxHealth * .6;
         boolean veiled = false;
@@ -213,7 +213,7 @@ class BossMechanicsTest {
     @Test
     void prismBoltsHangInTheAirAndThenSurgeAtThePlayer() {
         var run = arena();
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var empress = boss(run, EnemyKind.EMPRESS, 0);
         until(run, empress, EmpressBrain.BOLTS, Enemy.State.STRIKE);
         TestRuns.seconds(run, InputFrame.NONE, .5);
@@ -230,7 +230,7 @@ class BossMechanicsTest {
     @Test
     void theEmpressGrowsFuriousIfTheFightDragsOn() {
         var run = arena();
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         var empress = boss(run, EnemyKind.EMPRESS, 0);
         empress.animationTime = EmpressBrain.FURY + 1;
         TestRuns.seconds(run, InputFrame.NONE, 4);

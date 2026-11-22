@@ -75,11 +75,11 @@ class MachineryTest {
         var run = emptyRun();
         var laser = new Fixture(Fixture.Kind.LASER, run.player.x, 1, 3, 2.6);
         run.fixtures.add(laser);
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         run.update(TestRuns.STEP, InputFrame.NONE);
         double hurt = run.player.health;
         assertTrue(hurt < run.player.maxHealth, "aktiver Laser trifft");
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         TestRuns.seconds(run, InputFrame.NONE, .5);
         assertEquals(hurt, run.player.health, 1e-9, "nur einmal pro Aktivierung");
         laser.disabled = 5;
@@ -145,7 +145,7 @@ class MachineryTest {
                         room ->
                                 room.condition() == RoomCondition.LIST
                                         && room.kind() == RoomPlan.Kind.COMBAT);
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         int hazards = run.hazards.size();
         boolean pushed = false;
         for (int i = 0; i < 120 * 11 && run.view().phase() == GameRun.Phase.RUNNING; i++) {
@@ -185,7 +185,7 @@ class MachineryTest {
         run.fixtures.clear();
         var press = new Fixture(Fixture.Kind.PRESS, run.player.x, 1, 1, 3.2);
         run.fixtures.add(press);
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         double health = run.player.health;
         TestRuns.seconds(run, InputFrame.NONE, 1);
         assertEquals(health, run.player.health, 1e-9);

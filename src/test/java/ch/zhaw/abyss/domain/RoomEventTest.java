@@ -29,7 +29,7 @@ class RoomEventTest {
     void breachRoomsSendReinforcementsAndSealAfterTheCountdown() {
         var run = reach(room -> room.condition() == RoomCondition.BREACH);
         assertEquals(GameRun.BREACH_TIME, run.view().breachRemaining(), 1e-9);
-        run.player.invulnerableTime = 1e9;
+        run.player.protection.invulnerableTime = 1e9;
         int reinforcements = 0;
         for (int i = 0; i < 120 * 39 && run.view().phase() == GameRun.Phase.RUNNING; i++) {
             run.update(TestRuns.STEP, InputFrame.NONE);

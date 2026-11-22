@@ -81,8 +81,8 @@ class CombatTest {
         assertEquals(dealtPlain * 1.15 * 1.15, dealtBoosted, 1e-6, "Servos stapeln multiplikativ");
         var armored = TestRuns.standard();
         armored.player.install(Item.PLATING);
-        armored.player.invulnerableTime = 0;
-        plain.player.invulnerableTime = 0;
+        armored.player.protection.invulnerableTime = 0;
+        plain.player.protection.invulnerableTime = 0;
         plain.combat.hurtPlayer(20, 0, null, false);
         armored.combat.hurtPlayer(20, 0, null, false);
         assertEquals(20, plain.player.maxHealth - plain.player.health, 1e-6);
@@ -135,12 +135,12 @@ class CombatTest {
     void emergencyCapsuleRevivesOnce() {
         var run = TestRuns.standard();
         run.player.install(Item.SECOND_HEART);
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         run.combat.hurtPlayer(10_000, 0, null, false);
         assertTrue(run.player.alive());
         assertEquals(run.player.maxHealth * .5, run.player.health, 1e-6);
         assertTrue(run.player.reviveUsed());
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         run.combat.hurtPlayer(10_000, 0, null, false);
         assertFalse(run.player.alive());
     }
@@ -149,11 +149,11 @@ class CombatTest {
     void barrierBlocksTheFirstHitOfEachRoom() {
         var run = TestRuns.standard();
         run.player.install(Item.BARRIER);
-        run.player.barrierCharges = 1;
-        run.player.invulnerableTime = 0;
+        run.player.protection.barrierCharges = 1;
+        run.player.protection.invulnerableTime = 0;
         assertFalse(run.combat.hurtPlayer(30, 0, null, false));
         assertEquals(run.player.maxHealth, run.player.health);
-        run.player.invulnerableTime = 0;
+        run.player.protection.invulnerableTime = 0;
         assertTrue(run.combat.hurtPlayer(30, 0, null, false));
     }
 
@@ -189,7 +189,7 @@ class CombatTest {
         TestRuns.empty(run);
         var scuttler = TestRuns.place(run, EnemyKind.SCUTTLER, run.player.x + 180);
         scuttler.actionCooldown = 0;
-        run.player.invulnerableTime = 10;
+        run.player.protection.invulnerableTime = 10;
         boolean sawWindup = false, sawStrikeAfterWindup = false;
         for (int i = 0; i < 240; i++) {
             run.update(TestRuns.STEP, InputFrame.NONE);
@@ -305,7 +305,7 @@ class CombatTest {
                         for (int i = 0;
                                 i < 120 * 60 && run.view().phase() == GameRun.Phase.RUNNING;
                                 i++) {
-                            run.player.invulnerableTime = 0;
+                            run.player.protection.invulnerableTime = 0;
                             run.update(TestRuns.STEP, InputFrame.NONE);
                         }
                     },

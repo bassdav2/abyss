@@ -129,7 +129,7 @@ class CaptainTest {
         run.player.x = 300;
         double seconds = 0;
         for (int i = 0; i < 120 * 300 && captain.alive(); i++) {
-            run.player.invulnerableTime = 1;
+            run.player.protection.invulnerableTime = 1;
             if (!captain.untargetable()) hit(run, captain, 1e9);
             run.update(TestRuns.STEP, InputFrame.NONE);
             seconds += TestRuns.STEP;
