@@ -90,7 +90,7 @@ final class HordeSpawner {
     /**
      * Reiht die Schwärme einer Welle zu den ausstehenden Kontingenten.
      *
-     * <p>Jede Stückzahl wird mit dem Schwarmfaktor der Laufbahn multipliziert und gerundet;
+     * <p>Jede Stückzahl wird mit dem Schwarmfaktor der Talente multipliziert und gerundet;
      * Einträge, die dabei 0 ergeben, entfallen. Ist die Liste nicht leer, vergehen bis zum nächsten
      * Schub mindestens {@value #MIN_DELAY_AFTER_QUEUE_SECONDS} Sekunden.
      *
