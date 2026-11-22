@@ -47,6 +47,9 @@ final class ConditionRules {
     /** Frühester Platz eines Lecks als Anteil seines Abschnitts. */
     private static final double LEAK_OFFSET_SHARE = .25;
 
+    /** Streubreite eines Lecks als Anteil seines Abschnitts, nach {@link #LEAK_OFFSET_SHARE}. */
+    private static final double LEAK_JITTER_SHARE = .5;
+
     /** Linker Rand des Bereichs der Notkisten in Welteinheiten. */
     private static final int LEAK_CRATE_LEFT_MARGIN = 300;
 
@@ -169,8 +172,9 @@ final class ConditionRules {
                                             + (draft.layout().width() - LEAK_MARGINS)
                                                     * (i
                                                             + LEAK_OFFSET_SHARE
-                                                            + special.nextDouble() * .5)
-                                                    / 2,
+                                                            + special.nextDouble()
+                                                                    * LEAK_JITTER_SHARE)
+                                                    / LEAK_COUNT,
                                     Hazard.Kind.STEAM));
             draft.crates()
                     .add(
@@ -178,7 +182,7 @@ final class ConditionRules {
                                     LEAK_CRATE_LEFT_MARGIN
                                             + (draft.layout().width() - LEAK_CRATE_MARGINS)
                                                     * (i + LEAK_CRATE_OFFSET_SHARE)
-                                                    / 2,
+                                                    / LEAK_COUNT,
                                     WorldGeometry.FLOOR,
                                     i == 0 ? SupplyCrate.Kind.REPAIR : SupplyCrate.Kind.ENERGY));
         }

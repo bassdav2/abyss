@@ -30,6 +30,11 @@ final class Escalation {
     /** Eskalationsstufen ohne Zuschlag auf die Höchstzahl fest platzierter Gegner. */
     private static final int MAX_CORE_GRACE_LEVELS = 2;
 
+    /**
+     * Eskalationsstufen je weiterem fest platziertem Gegner über dem Grundwert (Ganzzahldivision).
+     */
+    private static final int ESCALATIONS_PER_EXTRA_FIXED_ENEMY = 2;
+
     /** Keine Exemplare; nur statische Formeln. */
     private Escalation() {}
 
@@ -59,6 +64,9 @@ final class Escalation {
      */
     static int maxCore(int escalation) {
         return Math.min(
-                MAX_CORE_LIMIT, MAX_CORE + Math.max(0, escalation - MAX_CORE_GRACE_LEVELS) / 2);
+                MAX_CORE_LIMIT,
+                MAX_CORE
+                        + Math.max(0, escalation - MAX_CORE_GRACE_LEVELS)
+                                / ESCALATIONS_PER_EXTRA_FIXED_ENEMY);
     }
 }
