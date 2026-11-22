@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.gui;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -79,7 +80,7 @@ final class DigitField {
             if (input.backspaced() && !next.isEmpty()) next = next.substring(0, next.length() - 1);
         }
         gui.screen(x, y, w, FIELD_HEIGHT_UI_PX, Gui.Tone.TEAL);
-        if (focused) f().rect(x - 1, y - 1, w + 2, 22, Frame.alpha(Pal.RUST_6, FIELD_FOCUS_ALPHA));
+        if (focused) f().rect(x - 1, y - 1, w + 2, 22, Argb.alpha(Pal.RUST_6, FIELD_FOCUS_ALPHA));
         if (next.isEmpty())
             gui.text(x + FIELD_TEXT_X_UI_PX, y + FIELD_TEXT_Y_UI_PX, placeholder, Gui.DIM);
         else gui.text(x + FIELD_TEXT_X_UI_PX, y + FIELD_TEXT_Y_UI_PX, next, Pal.TEAL_6);

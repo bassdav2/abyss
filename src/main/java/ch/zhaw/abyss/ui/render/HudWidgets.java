@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.MUTED;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
@@ -190,7 +191,7 @@ final class HudWidgets {
                         y + BAR_TICK_INSET_UI_PX,
                         1,
                         h - BAR_TICK_INSET_UI_PX,
-                        Frame.alpha(Pal.OUTLINE, BAR_TICK_OPACITY_SHARE));
+                        Argb.alpha(Pal.OUTLINE, BAR_TICK_OPACITY_SHARE));
     }
 
     /**
@@ -211,7 +212,7 @@ final class HudWidgets {
                 y,
                 SLOT_SIZE_UI_PX,
                 SLOT_SIZE_UI_PX,
-                Frame.alpha(border, SLOT_BORDER_OPACITY_SHARE));
+                Argb.alpha(border, SLOT_BORDER_OPACITY_SHARE));
         f.drawScaled(
                 icon, x + SLOT_ICON_INSET_UI_PX, y + SLOT_ICON_INSET_UI_PX, SLOT_ICON_SCALE, 1);
         if (cooldown > 0) {

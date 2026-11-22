@@ -7,6 +7,7 @@ import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.ui.OfferCards.CardBounds;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.function.IntConsumer;
@@ -179,7 +180,7 @@ final class LargeOfferCard {
                 y + SHAFT_Y_UI_PX,
                 SHAFT_UI_PX,
                 SHAFT_UI_PX,
-                Frame.alpha(accent, SHAFT_EDGE_ALPHA));
+                Argb.alpha(accent, SHAFT_EDGE_ALPHA));
         if (focused) drawFocusGlow(g, f, accent, cx, y);
         g.icon(presentation.icon(offer), cx - ICON_HALF_UI_PX, y + ICON_Y_UI_PX, ICON_SCALE);
         int ty = y + TITLE_Y_UI_PX;

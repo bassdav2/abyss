@@ -9,7 +9,7 @@ import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
-import ch.zhaw.abyss.ui.pixel.Frame;
+import ch.zhaw.abyss.ui.pixel.Argb;
 
 /**
  * Zeichnet den Detailmonitor der Ausrüstung: zum gezeigten Upgrade Symbol, Name, Seltenheit und
@@ -211,6 +211,6 @@ final class InventoryDetail {
                         + "  ·  "
                         + target.partner().title()
                         + (partner ? " ✓" : " fehlt"),
-                full && partner ? Pal.MYTHIC : Frame.alpha(Pal.MYTHIC, HINT_INCOMPLETE_ALPHA));
+                full && partner ? Pal.MYTHIC : Argb.alpha(Pal.MYTHIC, HINT_INCOMPLETE_ALPHA));
     }
 }

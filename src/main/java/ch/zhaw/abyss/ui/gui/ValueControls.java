@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.gui;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -183,7 +184,7 @@ final class ValueControls {
                             y - 3,
                             w + 5,
                             SLIDER_FOCUS_HEIGHT_UI_PX,
-                            Frame.alpha(Pal.RUST_6, SLIDER_FOCUS_ALPHA));
+                            Argb.alpha(Pal.RUST_6, SLIDER_FOCUS_ALPHA));
         gui.right(
                 x + w + SLIDER_VALUE_RIGHT_UI_PX,
                 y + 1,
@@ -206,7 +207,7 @@ final class ValueControls {
                         y,
                         w,
                         h,
-                        Frame.alpha(
+                        Argb.alpha(
                                 Pal.RUST_6,
                                 STEPPER_PULSE_BASE_ALPHA
                                         + STEPPER_PULSE_SWING_ALPHA

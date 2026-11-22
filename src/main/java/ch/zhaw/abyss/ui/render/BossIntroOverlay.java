@@ -8,6 +8,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -139,22 +140,22 @@ final class BossIntroOverlay {
                 name,
                 x,
                 INTRO_NAME_Y_UI_PX,
-                Frame.alpha(Pal.RUST_6, a),
-                Frame.alpha(SHADOW, a),
+                Argb.alpha(Pal.RUST_6, a),
+                Argb.alpha(SHADOW, a),
                 scale);
         font.drawCentered(
                 f,
                 messages.bossSubtitle(),
                 W / 2,
                 INTRO_SUBTITLE_Y_UI_PX,
-                Frame.alpha(TEXT, a),
-                Frame.alpha(SHADOW, a),
+                Argb.alpha(TEXT, a),
+                Argb.alpha(SHADOW, a),
                 LARGE_TEXT_SCALE);
         f.fill(
                 W / 2 - w / 2,
                 INTRO_RULE_Y_UI_PX,
                 w,
                 INTRO_RULE_HEIGHT_UI_PX,
-                Frame.alpha(Pal.RED_3, a));
+                Argb.alpha(Pal.RED_3, a));
     }
 }

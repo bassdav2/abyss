@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.gui;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -111,24 +112,24 @@ final class HologramCard {
         boolean focused = gui.focused(id);
         f().fill(x, y, w, h, CARD_BACKGROUND);
         for (int yy = y + 1; yy < y + h - 1; yy += CARD_SCANLINE_SPACING_UI_PX)
-            f().fill(x + 1, yy, w - 2, 1, Frame.alpha(accent, CARD_SCANLINE_ALPHA));
+            f().fill(x + 1, yy, w - 2, 1, Argb.alpha(accent, CARD_SCANLINE_ALPHA));
         f().rect(
                         x,
                         y,
                         w,
                         h,
-                        Frame.alpha(accent, focused ? CARD_FRAME_FOCUSED_ALPHA : CARD_FRAME_ALPHA));
+                        Argb.alpha(accent, focused ? CARD_FRAME_FOCUSED_ALPHA : CARD_FRAME_ALPHA));
         f().fill(
                         x + 1,
                         y + 1,
                         w - 2,
                         CARD_BAND_HEIGHT_UI_PX,
-                        Frame.alpha(accent, focused ? CARD_BAND_FOCUSED_ALPHA : CARD_BAND_ALPHA));
+                        Argb.alpha(accent, focused ? CARD_BAND_FOCUSED_ALPHA : CARD_BAND_ALPHA));
         int arm = bracketArm(focused);
         int bracket =
                 focused
                         ? Pal.mix(accent, Pal.WHITE, CARD_BRACKET_WHITE_SHARE)
-                        : Frame.alpha(accent, CARD_BRACKET_ALPHA);
+                        : Argb.alpha(accent, CARD_BRACKET_ALPHA);
         int o = focused ? CARD_BRACKET_FOCUS_OFFSET_UI_PX : 0;
         shapes.corner(x + o, y + o, arm, bracket, ControlShapes.TOP_LEFT);
         shapes.corner(x + w - 1 - o, y + o, arm, bracket, ControlShapes.TOP_RIGHT);

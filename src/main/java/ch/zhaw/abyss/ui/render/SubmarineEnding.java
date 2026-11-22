@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
@@ -157,8 +158,8 @@ final class SubmarineEnding {
                     text,
                     CENTER_X_PX - font.width(text, TITLE_SCALE) / 2,
                     TITLE_Y_PX,
-                    Frame.alpha(Pal.BONE, title),
-                    Frame.alpha(Pal.OUTLINE, title),
+                    Argb.alpha(Pal.BONE, title),
+                    Argb.alpha(Pal.OUTLINE, title),
                     TITLE_SCALE);
         }
         double sub = Math.max(0, Math.min(1, (t - SUBTITLE_AT_SECONDS) * FADE_IN_PER_SECOND));
@@ -168,8 +169,8 @@ final class SubmarineEnding {
                     "DAS BOOT STEIGT AUF. DU BESTIMMST DEN KURS.",
                     CENTER_X_PX,
                     SUBTITLE_Y_PX,
-                    Frame.alpha(Pal.RUST_7, sub),
-                    Frame.alpha(Pal.OUTLINE, sub),
+                    Argb.alpha(Pal.RUST_7, sub),
+                    Argb.alpha(Pal.OUTLINE, sub),
                     1);
         if (t > HINT_AT_SECONDS && ((int) (t * 2)) % 2 == 0)
             font.drawCentered(

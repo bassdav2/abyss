@@ -9,6 +9,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.TEXT_PLATE_FILL;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Threat;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -177,7 +178,7 @@ final class StatusLine implements HudElement {
                     y - THREAT_PLATE_RAISE_UI_PX,
                     w,
                     THREAT_PLATE_HEIGHT_UI_PX,
-                    Frame.alpha(color, THREAT_BORDER_OPACITY_SHARE));
+                    Argb.alpha(color, THREAT_BORDER_OPACITY_SHARE));
             font.drawCentered(f, text, cx, y, color, SHADOW, 1);
         }
     }

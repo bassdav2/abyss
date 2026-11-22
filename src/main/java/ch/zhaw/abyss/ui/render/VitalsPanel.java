@@ -13,6 +13,7 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -293,7 +294,7 @@ final class VitalsPanel implements HudElement {
                 "XP",
                 XP_LABEL_X_UI_PX,
                 XP_LABEL_Y_UI_PX,
-                Frame.alpha(Pal.VIOLET_4, XP_LABEL_OPACITY_SHARE),
+                Argb.alpha(Pal.VIOLET_4, XP_LABEL_OPACITY_SHARE),
                 SHADOW,
                 1);
     }

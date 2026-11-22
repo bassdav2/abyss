@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.render.SubmarineHull.Placement;
@@ -217,7 +218,7 @@ final class SubmarineRoomWindows {
                     ry + 19 + k,
                     roomW - 4,
                     1,
-                    Frame.alpha(
+                    Argb.alpha(
                             fill, REFLECTION_ALPHA * flicker * (1 - k / REFLECTION_ROW_COUNT_D)));
     }
 }

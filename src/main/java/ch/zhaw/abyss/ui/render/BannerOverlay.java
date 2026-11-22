@@ -5,6 +5,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.LARGE_TEXT_SCALE;
 import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -115,8 +116,8 @@ final class BannerOverlay {
                 messages.banner().text(),
                 W / 2 - w / 2,
                 top + BANNER_TEXT_CENTER_UI_PX - GLYPH_HEIGHT_PX * scale / 2 - 1,
-                Frame.alpha(messages.banner().color(), a),
-                Frame.alpha(SHADOW, a),
+                Argb.alpha(messages.banner().color(), a),
+                Argb.alpha(SHADOW, a),
                 scale);
         drawSubtitle(f, a, top);
     }
@@ -135,19 +136,19 @@ final class BannerOverlay {
                 top,
                 grow * 2,
                 BANNER_HEIGHT_UI_PX,
-                Frame.alpha(BANNER_PLATE_COLOR, BANNER_PLATE_OPACITY_SHARE * a));
+                Argb.alpha(BANNER_PLATE_COLOR, BANNER_PLATE_OPACITY_SHARE * a));
         f.fill(
                 W / 2 - grow,
                 top,
                 grow * 2,
                 BANNER_EDGE_HEIGHT_UI_PX,
-                Frame.alpha(messages.banner().color(), a));
+                Argb.alpha(messages.banner().color(), a));
         f.fill(
                 W / 2 - grow,
                 top + BANNER_LOWER_EDGE_UI_PX,
                 grow * 2,
                 BANNER_EDGE_HEIGHT_UI_PX,
-                Frame.alpha(messages.banner().color(), a));
+                Argb.alpha(messages.banner().color(), a));
     }
 
     /**
@@ -170,8 +171,8 @@ final class BannerOverlay {
                     messages.banner().sub(),
                     W / 2,
                     top + BANNER_SUBTITLE_OFFSET_UI_PX,
-                    Frame.alpha(TEXT, a),
-                    Frame.alpha(SHADOW, a),
+                    Argb.alpha(TEXT, a),
+                    Argb.alpha(SHADOW, a),
                     sub);
         }
     }

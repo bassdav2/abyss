@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.ui.render;
 
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -94,12 +95,12 @@ final class Decal extends TimedEffect {
             frame.pixel(
                     (int) x + i - camX,
                     (int) y + camY,
-                    Frame.alpha(color, CORE_OPACITY * fade * edge + BASE_OPACITY * fade));
+                    Argb.alpha(color, CORE_OPACITY * fade * edge + BASE_OPACITY * fade));
             if (edge > LOWER_ROW_EDGE_SHARE)
                 frame.pixel(
                         (int) x + i - camX,
                         (int) y + 1 + camY,
-                        Frame.alpha(color, LOWER_ROW_OPACITY * fade));
+                        Argb.alpha(color, LOWER_ROW_OPACITY * fade));
         }
     }
 }

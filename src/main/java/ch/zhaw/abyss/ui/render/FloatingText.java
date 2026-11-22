@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -87,7 +88,7 @@ final class FloatingText extends TimedEffect {
         int x = (int) Math.round((this.x - camX) * scale) - font.width(text, this.scale) / 2;
         int color =
                 k > FADE_FROM_SHARE
-                        ? Frame.alpha(this.color, 1 - (k - FADE_FROM_SHARE) / FADE_SHARE)
+                        ? Argb.alpha(this.color, 1 - (k - FADE_FROM_SHARE) / FADE_SHARE)
                         : this.color;
         font.drawOutlined(
                 frame,
@@ -95,7 +96,7 @@ final class FloatingText extends TimedEffect {
                 x,
                 y,
                 color,
-                Frame.alpha(
+                Argb.alpha(
                         Pal.OUTLINE,
                         k > FADE_FROM_SHARE ? 1 - (k - FADE_FROM_SHARE) / FADE_SHARE : 1),
                 this.scale);

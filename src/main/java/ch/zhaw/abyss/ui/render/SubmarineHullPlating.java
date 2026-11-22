@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.ui.render;
 
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.render.SubmarineHull.Placement;
 
@@ -126,7 +127,7 @@ final class SubmarineHullPlating {
             int sy = cy + 11 + (k % RUST_ROW_COUNT) * 3;
             for (int j = 0; j < len; j++)
                 frame.pixel(
-                        rx, sy + j, Frame.alpha(RUST_COLOR, RUST_ALPHA * (1 - j / (double) len)));
+                        rx, sy + j, Argb.alpha(RUST_COLOR, RUST_ALPHA * (1 - j / (double) len)));
         }
     }
 }

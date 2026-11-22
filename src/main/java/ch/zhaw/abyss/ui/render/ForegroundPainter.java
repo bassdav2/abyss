@@ -5,6 +5,7 @@ import static ch.zhaw.abyss.ui.pixel.Viewport.WIDTH_PX;
 
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -156,7 +157,7 @@ final class ForegroundPainter {
     }
 
     private void drawPillar(int x, int camY, int dark, int rim) {
-        frame.fill(x, 0, PILLAR_WIDTH_PX, HEIGHT_PX, Frame.alpha(dark, PILLAR_ALPHA));
+        frame.fill(x, 0, PILLAR_WIDTH_PX, HEIGHT_PX, Argb.alpha(dark, PILLAR_ALPHA));
         frame.fill(x + 1, 0, 1, HEIGHT_PX, rim);
         for (int y = PILLAR_BAND_TOP_PX; y < HEIGHT_PX; y += PILLAR_BAND_SPACING_PX)
             frame.fill(

@@ -5,6 +5,7 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.PIXELS_PER_UNIT;
 import ch.zhaw.abyss.domain.Projectile;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.PropArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -136,7 +137,7 @@ final class ProjectileLook {
         int color = Pal.prism(q.hue() + view.time() * PRISM_HUE_PER_SECOND);
         int tx = x - (int) Math.round(q.vx() * SHORT_TRAIL_SECONDS),
                 ty = y - (int) Math.round(q.vy() * SHORT_TRAIL_SECONDS);
-        frame.line(tx, ty, x, y, Frame.alpha(color, TRAIL_ALPHA));
+        frame.line(tx, ty, x, y, Argb.alpha(color, TRAIL_ALPHA));
         frame.disc(x, y, q.radius() > PRISM_LARGE_RADIUS ? 3 : 2, color);
         frame.pixel(x, y, Pal.WHITE);
         emissive.glow(x, y, 5, color, BRIGHT_GLOW_INTENSITY);
@@ -156,7 +157,7 @@ final class ProjectileLook {
         int tx = x - (int) Math.round(q.vx() / speed * len),
                 ty = y - (int) Math.round(q.vy() / speed * len);
         frame.line(tx, ty, x, y, color);
-        frame.line(tx, ty + 1, x, y + 1, Frame.alpha(color, TRAIL_ALPHA));
+        frame.line(tx, ty + 1, x, y + 1, Argb.alpha(color, TRAIL_ALPHA));
         frame.pixel(x, y, Pal.WHITE);
         emissive.lineAdd(tx, ty, x, y, color, 1);
         emissive.glow(x, y, 6, color, LANCE_GLOW_INTENSITY);
@@ -230,8 +231,8 @@ final class ProjectileLook {
         for (int k = -h; k <= h; k++) {
             int bend = (int) Math.round((1 - (k * k) / (double) (h * h)) * 3) * dir;
             int color = Math.abs(k) < h / 2 ? Pal.TEAL_6 : Pal.TEAL_4;
-            frame.pixel(x + bend, y + k, Frame.alpha(color, fade));
-            frame.pixel(x + bend - dir, y + k, Frame.alpha(Pal.TEAL_3, fade * BLADE_SHADOW_FACTOR));
+            frame.pixel(x + bend, y + k, Argb.alpha(color, fade));
+            frame.pixel(x + bend - dir, y + k, Argb.alpha(Pal.TEAL_3, fade * BLADE_SHADOW_FACTOR));
             emissive.add(x + bend, y + k, Pal.TEAL_5, BLADE_GLOW_INTENSITY * fade);
         }
     }
@@ -249,7 +250,7 @@ final class ProjectileLook {
         frame.draw(sprite, x, y, !right);
         if (sprite.glow() != null) emissive.drawAdd(sprite.glow(), x, y, !right, 1);
         for (int k = HARPOON_ROPE_START_PX; k < HARPOON_ROPE_END_PX; k += HARPOON_ROPE_STEP_PX)
-            frame.pixel(x - (right ? k : -k), y, Frame.alpha(Pal.STEEL_6, HARPOON_ROPE_ALPHA));
+            frame.pixel(x - (right ? k : -k), y, Argb.alpha(Pal.STEEL_6, HARPOON_ROPE_ALPHA));
     }
 
     /**

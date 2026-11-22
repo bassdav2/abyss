@@ -13,6 +13,7 @@ import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.Player;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -116,7 +117,7 @@ final class UpgradeGrid implements HudElement {
                     y,
                     cell - TILE_GAP_UI_PX,
                     cell - TILE_GAP_UI_PX,
-                    Frame.alpha(border, TILE_BORDER_OPACITY_SHARE));
+                    Argb.alpha(border, TILE_BORDER_OPACITY_SHARE));
             f.draw(IconArt.item(item), x + TILE_CENTER_UI_PX, y + TILE_CENTER_UI_PX, false);
             drawStackCount(f, p, item, x, y);
         }
@@ -160,7 +161,7 @@ final class UpgradeGrid implements HudElement {
                 y,
                 cell - TILE_GAP_UI_PX,
                 cell - TILE_GAP_UI_PX,
-                Frame.alpha(MUTED, OVERFLOW_BORDER_OPACITY_SHARE));
+                Argb.alpha(MUTED, OVERFLOW_BORDER_OPACITY_SHARE));
         font.drawCentered(
                 f, more, x + TILE_CENTER_UI_PX, y + OVERFLOW_TEXT_OFFSET_Y_UI_PX, MUTED, SHADOW, 1);
         font.drawShadow(

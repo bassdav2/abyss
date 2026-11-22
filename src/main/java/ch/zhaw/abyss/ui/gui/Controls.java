@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.gui;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -194,7 +195,7 @@ final class Controls {
                                 y + h - 2,
                                 lw,
                                 1,
-                                Frame.alpha(Pal.RUST_6, QUIET_UNDERLINE_ALPHA));
+                                Argb.alpha(Pal.RUST_6, QUIET_UNDERLINE_ALPHA));
             }
             return hit;
         }
@@ -232,7 +233,7 @@ final class Controls {
                 BUTTON_PULSE_BASE_ALPHA
                         + BUTTON_PULSE_SWING_ALPHA
                                 * Math.sin(gui.time() * GuiMetrics.FOCUS_PULSE_RADIANS_PER_SECOND);
-        f().rect(x - 1, top - 2, w + 2, h + 2, Frame.alpha(t.glow, pulse));
+        f().rect(x - 1, top - 2, w + 2, h + 2, Argb.alpha(t.glow, pulse));
         f().fill(x + 1, top, w - 2, 1, Pal.mix(t.light, Pal.WHITE, BUTTON_SHINE_WHITE_SHARE));
         shapes.chevron(x - 5, top + h / 2 - 3, t.glow, false);
         shapes.chevron(x + w + 2, top + h / 2 - 3, t.glow, true);

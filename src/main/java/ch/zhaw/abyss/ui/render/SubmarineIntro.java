@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
@@ -216,8 +217,8 @@ final class SubmarineIntro {
                         lines[i],
                         CENTER_X_PX,
                         STORY_TOP_PX + i * STORY_LINE_PX,
-                        Frame.alpha(Pal.BONE, a),
-                        Frame.alpha(Pal.OUTLINE, a),
+                        Argb.alpha(Pal.BONE, a),
+                        Argb.alpha(Pal.OUTLINE, a),
                         1);
         }
     }
@@ -237,8 +238,8 @@ final class SubmarineIntro {
                     text,
                     CENTER_X_PX - font.width(text, TITLE_SCALE) / 2,
                     TITLE_Y_PX,
-                    Frame.alpha(Pal.RUST_6, title),
-                    Frame.alpha(Pal.OUTLINE, title),
+                    Argb.alpha(Pal.RUST_6, title),
+                    Argb.alpha(Pal.OUTLINE, title),
                     TITLE_SCALE);
         }
     }

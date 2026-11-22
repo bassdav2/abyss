@@ -1,5 +1,6 @@
 package ch.zhaw.abyss.ui.render;
 
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -70,9 +71,9 @@ final class Ring extends TimedEffect {
         double radius = r0 + (r1 - r0) * (1 - (1 - t) * (1 - t));
         int cx = (int) Math.round(x) - camX, cy = (int) Math.round(y) + camY;
         int color = this.color;
-        frame.circle(cx, cy, (int) radius, Frame.alpha(color, 1 - t));
+        frame.circle(cx, cy, (int) radius, Argb.alpha(color, 1 - t));
         if (t < INNER_RING_UNTIL_SHARE)
-            frame.circle(cx, cy, (int) radius - 1, Frame.alpha(color, .5 * (1 - t)));
+            frame.circle(cx, cy, (int) radius - 1, Argb.alpha(color, .5 * (1 - t)));
         ringGlow(emissive, cx, cy, (int) radius, 1 - t);
     }
 

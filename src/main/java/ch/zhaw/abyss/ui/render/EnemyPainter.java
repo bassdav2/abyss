@@ -5,6 +5,7 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.domain.Status;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 import ch.zhaw.abyss.ui.pixel.Sprite;
@@ -175,7 +176,7 @@ final class EnemyPainter {
             double t = Math.max(0, e.stateTime());
             alpha = e.kind().boss() ? 1 : Math.max(SPAWN_MIN_ALPHA, 1 - t / SPAWN_SECONDS);
             if (!e.kind().boss())
-                frame.silhouette(sprite, x, y, flip, Frame.alpha(Pal.TEAL_5, .5 * (1 - alpha)));
+                frame.silhouette(sprite, x, y, flip, Argb.alpha(Pal.TEAL_5, .5 * (1 - alpha)));
         }
         return alpha;
     }
@@ -192,7 +193,7 @@ final class EnemyPainter {
     private void drawPlating(Enemy e, Sprite sprite, int x, int y, boolean flip) {
         if (e.plated()) {
             // Panzerschwarm: stählerner Rand um den Gegner
-            int c = Frame.alpha(Pal.STEEL_6, PLATING_ALPHA);
+            int c = Argb.alpha(Pal.STEEL_6, PLATING_ALPHA);
             frame.silhouette(sprite, x - 1, y, flip, c);
             frame.silhouette(sprite, x + 1, y, flip, c);
             frame.silhouette(sprite, x, y - 1, flip, c);

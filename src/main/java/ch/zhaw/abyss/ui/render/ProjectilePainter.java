@@ -7,6 +7,7 @@ import ch.zhaw.abyss.domain.Projectile;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.PropArt;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -251,7 +252,7 @@ final class ProjectilePainter {
                 x,
                 y + AFTERIMAGE_FOOT_OFFSET_PX,
                 run.player().facing() < 0,
-                Frame.alpha(Pal.VIOLET_4, AFTERIMAGE_ALPHA * a));
+                Argb.alpha(Pal.VIOLET_4, AFTERIMAGE_ALPHA * a));
         emissive.glow(x, y, AFTERIMAGE_GLOW_RADIUS_PX, Pal.VIOLET_4, AFTERIMAGE_GLOW_INTENSITY * a);
     }
 }

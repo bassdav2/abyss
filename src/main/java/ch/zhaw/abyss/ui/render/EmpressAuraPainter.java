@@ -4,6 +4,7 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 
 import ch.zhaw.abyss.domain.Enemy;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -172,7 +173,7 @@ final class EmpressAuraPainter {
                     int x = (int) Math.round(cx + Math.cos(dir) * i);
                     int y = (int) Math.round(cy + Math.sin(dir) * i * RAY_VERTICAL_FACTOR);
                     double fade = (1 - i / (double) len) * alpha;
-                    if (i % 2 == 0) frame.pixel(x, y, Frame.alpha(color, RAY_ALPHA * fade));
+                    if (i % 2 == 0) frame.pixel(x, y, Argb.alpha(color, RAY_ALPHA * fade));
                     emissive.add(x, y, color, RAY_GLOW_INTENSITY * fade);
                 }
             }

@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.gui;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -84,7 +85,7 @@ final class ToggleSwitch {
                             y - 4,
                             w,
                             TOGGLE_ROW_HEIGHT_UI_PX,
-                            Frame.alpha(Pal.RUST_6, TOGGLE_FOCUS_ALPHA));
+                            Argb.alpha(Pal.RUST_6, TOGGLE_FOCUS_ALPHA));
         return next;
     }
 }

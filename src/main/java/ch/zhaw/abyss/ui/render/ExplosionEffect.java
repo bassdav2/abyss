@@ -2,6 +2,7 @@ package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.render.Effects.Kind;
@@ -245,7 +246,7 @@ final class ExplosionEffect extends TimedEffect {
                                 + (((x + y) & 1) == 0 ? DITHER_HEAT : -DITHER_HEAT);
                 if (heat <= 0) {
                     if (t > SMOKE_FROM_SHARE && d > SMOKE_RING_SHARE && ((x ^ y) & 1) == 0)
-                        frame.pixel(cx + x, cy + y, Frame.alpha(SMOKE_COLOR, .5 * (1 - t)));
+                        frame.pixel(cx + x, cy + y, Argb.alpha(SMOKE_COLOR, .5 * (1 - t)));
                     continue;
                 }
                 int c =

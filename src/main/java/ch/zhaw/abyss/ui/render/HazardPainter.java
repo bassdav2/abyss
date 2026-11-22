@@ -6,6 +6,7 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 import ch.zhaw.abyss.domain.Hazard;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -214,8 +215,8 @@ final class HazardPainter {
         if (h.warning()) {
             boolean blink = ((int) (view.time() * BARRAGE_BLINK_STEPS_PER_SECOND)) % 2 == 0;
             for (int yy = BARRAGE_COLUMN_TOP_PX; yy < floor; yy += BARRAGE_COLUMN_DOT_SPACING_PX) {
-                frame.pixel(left, yy, Frame.alpha(Pal.RED_4, BARRAGE_COLUMN_ALPHA));
-                frame.pixel(left + w - 1, yy, Frame.alpha(Pal.RED_4, BARRAGE_COLUMN_ALPHA));
+                frame.pixel(left, yy, Argb.alpha(Pal.RED_4, BARRAGE_COLUMN_ALPHA));
+                frame.pixel(left + w - 1, yy, Argb.alpha(Pal.RED_4, BARRAGE_COLUMN_ALPHA));
             }
             for (int i = left; i < left + w; i++) {
                 frame.pixel(i, floor - 1, blink ? Pal.RED_4 : Pal.RED_2);

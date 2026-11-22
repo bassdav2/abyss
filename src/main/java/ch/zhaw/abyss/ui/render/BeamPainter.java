@@ -8,6 +8,7 @@ import static ch.zhaw.abyss.ui.render.WorldUnits.toPixels;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Lance;
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -178,7 +179,7 @@ final class BeamPainter {
                     if ((sin > 0 && y >= HEIGHT_PX) || (sin < 0 && y < 0)) break;
                     continue;
                 }
-                frame.pixel(x, y, Frame.alpha(color, alpha));
+                frame.pixel(x, y, Argb.alpha(color, alpha));
                 emissive.add(x, y, color, LANCE_GLOW_BASE + LANCE_GLOW_PER_PROGRESS * progress);
             }
             // Mündung der Lanze: ein pulsierender Lichtpunkt am Rand
@@ -261,7 +262,7 @@ final class BeamPainter {
         frame.pixel(
                 (int) cx,
                 (int) cy,
-                Frame.alpha(
+                Argb.alpha(
                         color,
                         BEAM_WARNING_BASE_ALPHA
                                 + BEAM_WARNING_PULSE_ALPHA
@@ -285,7 +286,7 @@ final class BeamPainter {
                 Math.abs(k) <= half / BEAM_CORE_DIVISOR
                         ? Pal.WHITE
                         : Pal.mix(color, Pal.WHITE, BEAM_BODY_WHITE_SHARE);
-        frame.pixel(x, y, Math.abs(k) == half ? Frame.alpha(color, BEAM_RIM_ALPHA) : c);
+        frame.pixel(x, y, Math.abs(k) == half ? Argb.alpha(color, BEAM_RIM_ALPHA) : c);
         emissive.add(
                 x,
                 y,

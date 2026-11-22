@@ -9,6 +9,7 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Telegraph;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -144,13 +145,13 @@ final class TelegraphPainter {
                                                     / FLOOR_STRIPE_WIDTH_PX)
                                             % 2
                                     == 0;
-                    frame.pixel(x, y - 1, stripe ? color : Frame.alpha(Pal.RED_2, FLOOR_GAP_ALPHA));
+                    frame.pixel(x, y - 1, stripe ? color : Argb.alpha(Pal.RED_2, FLOOR_GAP_ALPHA));
                     if (stripe) emissive.add(x, y - 1, Pal.RED_4, FLOOR_STRIPE_GLOW_INTENSITY);
                     if (stripe && blink)
                         frame.pixel(
                                 x,
                                 y - FLOOR_SPARK_LIFT_PX,
-                                Frame.alpha(Pal.RED_4, FLOOR_SPARK_ALPHA));
+                                Argb.alpha(Pal.RED_4, FLOOR_SPARK_ALPHA));
                 }
             }
             case CIRCLE -> drawCircle(t, camX, camY, color, view);
@@ -169,7 +170,7 @@ final class TelegraphPainter {
             if ((i / AIM_DASH_LENGTH_PX) % 2 == 1) continue;
             int x = (int) Math.round(x1 + (x2 - x1) * i / len),
                     y = (int) Math.round(y1 + (y2 - y1) * i / len);
-            frame.pixel(x, y, Frame.alpha(color, AIM_DOT_ALPHA));
+            frame.pixel(x, y, Argb.alpha(color, AIM_DOT_ALPHA));
             emissive.add(x, y, Pal.RED_4, AIM_DOT_GLOW_INTENSITY);
         }
         frame.circle(x2, y2, AIM_TARGET_RADIUS_PX, color);
@@ -232,8 +233,8 @@ final class TelegraphPainter {
     private void drawColumn(Telegraph t, int camX, int camY, int color) {
         int x = toPixels(t.x1()) - camX, r = (int) Math.round(t.x2() * PIXELS_PER_UNIT);
         for (int yy = COLUMN_TOP_PX; yy < RoomArt.FLOOR; yy += COLUMN_DOT_SPACING_PX) {
-            frame.pixel(x - r, yy + camY, Frame.alpha(Pal.RED_4, COLUMN_EDGE_ALPHA));
-            frame.pixel(x + r, yy + camY, Frame.alpha(Pal.RED_4, COLUMN_EDGE_ALPHA));
+            frame.pixel(x - r, yy + camY, Argb.alpha(Pal.RED_4, COLUMN_EDGE_ALPHA));
+            frame.pixel(x + r, yy + camY, Argb.alpha(Pal.RED_4, COLUMN_EDGE_ALPHA));
         }
         for (int xx = x - r; xx <= x + r; xx++) {
             frame.pixel(xx, RoomArt.FLOOR - 1 + camY, color);

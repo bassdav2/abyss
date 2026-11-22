@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.gui;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -149,7 +150,7 @@ final class GuiSurfaces {
         f().fill(x, y + h - 1, w, 1, MONITOR_EDGE_LIGHT);
         f().fill(x + w - 1, y, 1, h, MONITOR_EDGE_LIGHT);
         for (int yy = y + 2; yy < y + h - 1; yy += SCANLINE_SPACING_UI_PX)
-            f().fill(x + 1, yy, w - 2, 1, Frame.alpha(tone.glow, MONITOR_SCANLINE_ALPHA));
+            f().fill(x + 1, yy, w - 2, 1, Argb.alpha(tone.glow, MONITOR_SCANLINE_ALPHA));
     }
 
     /**
@@ -173,7 +174,7 @@ final class GuiSurfaces {
                         KICKER_RULE_Y_UI_PX,
                         KICKER_RULE_LENGTH_UI_PX,
                         1,
-                        Frame.alpha(tone.glow, KICKER_RULE_ALPHA));
+                        Argb.alpha(tone.glow, KICKER_RULE_ALPHA));
         guiText.big(HEADER_TEXT_X_UI_PX, TITLE_Y_UI_PX, title, Gui.TEXT, TITLE_SCALE);
     }
 }

@@ -3,6 +3,7 @@ package ch.zhaw.abyss.ui.render;
 import ch.zhaw.abyss.domain.Fixture;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 
@@ -97,7 +98,7 @@ final class ConsolePainter implements FixturePainter {
                     top + 4,
                     12,
                     7,
-                    Frame.alpha(color, blink ? SCREEN_BRIGHT_ALPHA : SCREEN_DIM_ALPHA));
+                    Argb.alpha(color, blink ? SCREEN_BRIGHT_ALPHA : SCREEN_DIM_ALPHA));
             emissive.addRect(x - 6, top + 4, 12, 7, color, SCREEN_GLOW_INTENSITY);
             emissive.glow(x, top + 7, 12, color, SCREEN_HALO_INTENSITY);
         } else {

@@ -7,6 +7,7 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Hazard;
 import ch.zhaw.abyss.domain.RoomCondition;
 import ch.zhaw.abyss.ui.art.RoomArt;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -192,7 +193,7 @@ final class WaterPainter {
                 frame.pixel(
                         x + dx,
                         floor,
-                        Frame.alpha(
+                        Argb.alpha(
                                 LEAK_PUDDLE,
                                 LEAK_PUDDLE_ALPHA * (1 - Math.abs(dx) / LEAK_PUDDLE_FADE_PX)));
         }

@@ -8,6 +8,7 @@ import static ch.zhaw.abyss.ui.render.HudStyle.SHADOW;
 import static ch.zhaw.abyss.ui.render.HudStyle.TEXT;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
@@ -166,19 +167,19 @@ final class MessageOverlay {
                     y - COMPACT_PLATE_RAISE_UI_PX,
                     w,
                     COMPACT_PLATE_HEIGHT_UI_PX,
-                    Frame.alpha(TOAST_PLATE_COLOR, COMPACT_PLATE_OPACITY_SHARE * a));
+                    Argb.alpha(TOAST_PLATE_COLOR, COMPACT_PLATE_OPACITY_SHARE * a));
             f.fill(
                     W - EDGE_MARGIN_UI_PX - w,
                     y - COMPACT_PLATE_RAISE_UI_PX,
                     ACCENT_STRIPE_WIDTH_UI_PX,
                     COMPACT_PLATE_HEIGHT_UI_PX,
-                    Frame.alpha(t.color(), a));
+                    Argb.alpha(t.color(), a));
             font.draw(
                     f,
                     text,
                     W - COMPACT_TEXT_RIGHT_UI_PX - font.width(text),
                     y,
-                    Frame.alpha(t.color(), a),
+                    Argb.alpha(t.color(), a),
                     1);
         }
     }
@@ -214,16 +215,16 @@ final class MessageOverlay {
                 messages.card().sub(),
                 W / 2,
                 CARD_SUBTITLE_Y_UI_PX - slide,
-                Frame.alpha(MUTED, a),
-                Frame.alpha(SHADOW, a),
+                Argb.alpha(MUTED, a),
+                Argb.alpha(SHADOW, a),
                 1);
         font.drawOutlined(
                 f,
                 messages.card().text().toUpperCase(),
                 W / 2 - font.width(messages.card().text().toUpperCase(), CARD_TITLE_SCALE) / 2,
                 CARD_TITLE_Y_UI_PX - slide,
-                Frame.alpha(TEXT, a),
-                Frame.alpha(SHADOW, a),
+                Argb.alpha(TEXT, a),
+                Argb.alpha(SHADOW, a),
                 CARD_TITLE_SCALE);
         int lw = (int) (Math.min(1, messages.card().age() * 2) * CARD_LINE_HALF_WIDTH_UI_PX);
         f.fill(
@@ -231,7 +232,7 @@ final class MessageOverlay {
                 CARD_LINE_Y_UI_PX - slide,
                 lw * 2,
                 1,
-                Frame.alpha(Pal.RUST_5, a * CARD_LINE_OPACITY_SHARE));
+                Argb.alpha(Pal.RUST_5, a * CARD_LINE_OPACITY_SHARE));
     }
 
     /**
@@ -253,21 +254,21 @@ final class MessageOverlay {
                     y - TOAST_PLATE_RAISE_UI_PX,
                     w,
                     TOAST_PLATE_HEIGHT_UI_PX,
-                    Frame.alpha(TOAST_PLATE_COLOR, TOAST_PLATE_OPACITY_SHARE * a));
+                    Argb.alpha(TOAST_PLATE_COLOR, TOAST_PLATE_OPACITY_SHARE * a));
             f.fill(
                     W / 2 - w / 2,
                     y - TOAST_PLATE_RAISE_UI_PX,
                     ACCENT_STRIPE_WIDTH_UI_PX,
                     TOAST_PLATE_HEIGHT_UI_PX,
-                    Frame.alpha(t.color(), a));
+                    Argb.alpha(t.color(), a));
             f.fill(
                     W / 2 + w / 2 - ACCENT_STRIPE_WIDTH_UI_PX,
                     y - TOAST_PLATE_RAISE_UI_PX,
                     ACCENT_STRIPE_WIDTH_UI_PX,
                     TOAST_PLATE_HEIGHT_UI_PX,
-                    Frame.alpha(t.color(), a));
+                    Argb.alpha(t.color(), a));
             font.drawCentered(
-                    f, t.text(), W / 2, y, Frame.alpha(t.color(), a), Frame.alpha(SHADOW, a), 1);
+                    f, t.text(), W / 2, y, Argb.alpha(t.color(), a), Argb.alpha(SHADOW, a), 1);
             y += TOAST_LINE_HEIGHT_UI_PX;
         }
     }

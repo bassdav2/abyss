@@ -10,6 +10,7 @@ import ch.zhaw.abyss.domain.Synergy;
 import ch.zhaw.abyss.ui.OfferCards.CardBounds;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -118,7 +119,7 @@ final class OfferCardHints {
                     cx,
                     y + h - EVOLUTION_TEXT_BOTTOM_UI_PX,
                     "→ " + next.title().toUpperCase() + " mit " + next.partner().title(),
-                    Frame.alpha(Pal.MYTHIC, EVOLUTION_HINT_ALPHA));
+                    Argb.alpha(Pal.MYTHIC, EVOLUTION_HINT_ALPHA));
     }
 
     /**

@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.render.Effects.Kind;
 
@@ -113,7 +114,7 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
      * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
      */
     private void ember(Particle p, int x, int y, double t) {
-        int c = p.kind == Kind.FLAME ? Frame.mix(Pal.RED_3, Pal.RUST_7, t) : p.color;
+        int c = p.kind == Kind.FLAME ? Argb.mix(Pal.RED_3, Pal.RUST_7, t) : p.color;
         frame.fill(x, y, (int) p.size, (int) p.size, c);
         emissive.addRect(
                 x, y, (int) p.size, (int) p.size, c, EMBER_FADING_GLOW * t + EMBER_LASTING_GLOW);
@@ -129,7 +130,7 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
      */
     private void puff(Particle p, int x, int y, double t) {
         int r = (int) Math.round(p.size + (1 - t) * PUFF_GROWTH_PX);
-        int c = Frame.alpha(p.color, (p.kind == Kind.STEAM ? STEAM_OPACITY : SMOKE_OPACITY) * t);
+        int c = Argb.alpha(p.color, (p.kind == Kind.STEAM ? STEAM_OPACITY : SMOKE_OPACITY) * t);
         for (int yy = -r; yy <= r; yy++)
             for (int xx = -r; xx <= r; xx++)
                 if (xx * xx + yy * yy <= r * r && ((xx + yy + x + y) & 1) == 0)
@@ -145,7 +146,7 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
      * @param t Restlebenszeit als Anteil (1 frisch, 0 abgelaufen)
      */
     private void dust(Particle p, int x, int y, double t) {
-        frame.fill(x, y, (int) p.size, 1, Frame.alpha(p.color, DUST_OPACITY * t));
+        frame.fill(x, y, (int) p.size, 1, Argb.alpha(p.color, DUST_OPACITY * t));
     }
 
     /**
@@ -157,11 +158,11 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
      */
     private void bubble(Particle p, int x, int y) {
         if (p.size > 1) {
-            frame.pixel(x, y - 1, Frame.alpha(p.color, BUBBLE_TOP_OPACITY));
-            frame.pixel(x - 1, y, Frame.alpha(p.color, BUBBLE_SIDE_OPACITY));
-            frame.pixel(x + 1, y, Frame.alpha(p.color, BUBBLE_SIDE_OPACITY));
-            frame.pixel(x, y + 1, Frame.alpha(p.color, BUBBLE_BOTTOM_OPACITY));
-        } else frame.pixel(x, y, Frame.alpha(p.color, SMALL_BUBBLE_OPACITY));
+            frame.pixel(x, y - 1, Argb.alpha(p.color, BUBBLE_TOP_OPACITY));
+            frame.pixel(x - 1, y, Argb.alpha(p.color, BUBBLE_SIDE_OPACITY));
+            frame.pixel(x + 1, y, Argb.alpha(p.color, BUBBLE_SIDE_OPACITY));
+            frame.pixel(x, y + 1, Argb.alpha(p.color, BUBBLE_BOTTOM_OPACITY));
+        } else frame.pixel(x, y, Argb.alpha(p.color, SMALL_BUBBLE_OPACITY));
         emissive.add(x, y, p.color, BUBBLE_GLOW);
     }
 
@@ -175,8 +176,8 @@ record ParticlePainters(Frame frame, Frame emissive, int camX, int camY) {
      */
     private void debris(Particle p, int x, int y, double t) {
         double a = Math.min(1, t * DEBRIS_FADE_FACTOR);
-        frame.fill(x, y, (int) p.size + 1, (int) p.size, Frame.alpha(p.color, a));
-        frame.pixel(x, y, Frame.alpha(Pal.shade(p.color, DEBRIS_HIGHLIGHT_FACTOR), a));
+        frame.fill(x, y, (int) p.size + 1, (int) p.size, Argb.alpha(p.color, a));
+        frame.pixel(x, y, Argb.alpha(Pal.shade(p.color, DEBRIS_HIGHLIGHT_FACTOR), a));
     }
 
     /**

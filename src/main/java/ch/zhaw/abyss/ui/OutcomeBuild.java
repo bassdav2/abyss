@@ -7,6 +7,7 @@ import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
+import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -84,7 +85,7 @@ final class OutcomeBuild {
                         y,
                         BUILD_SLOT_UI_PX,
                         BUILD_SLOT_UI_PX,
-                        Frame.alpha(IconStyle.rarityColor(item.rarity()), BUILD_SLOT_EDGE_ALPHA));
+                        Argb.alpha(IconStyle.rarityColor(item.rarity()), BUILD_SLOT_EDGE_ALPHA));
                 g.icon(IconArt.item(item), x + 1, y + 1, BUILD_ICON_SCALE);
                 i++;
             }
