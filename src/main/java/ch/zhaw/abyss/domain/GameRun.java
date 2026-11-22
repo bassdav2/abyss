@@ -991,16 +991,6 @@ public final class GameRun {
     }
 
     /**
-     * Verbucht XP aus Energiesplittern und löst Level-Ups aus. Leitet weiter an {@link
-     * LevelUps#gainXp(double)}.
-     *
-     * @param amount Rohwert der Splitter
-     */
-    void gainXp(double amount) {
-        levelUps.gainXp(amount);
-    }
-
-    /**
      * Lässt ein Fundstück fallen. Leitet weiter an {@link Loot}; kann Kennungen verbrauchen und aus
      * dem Zufallsstrom des Raums ziehen.
      *

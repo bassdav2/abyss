@@ -182,7 +182,7 @@ final class Loot {
             case HEALTH -> player.heal(pickup.value);
             case ENERGY -> player.addEnergy(pickup.value);
             case CORE -> player.cores += (int) pickup.value;
-            case SHARD -> run.gainXp(pickup.value);
+            case SHARD -> run.levelUps.gainXp(pickup.value);
         }
         run.emit(
                 new GameEvent(
