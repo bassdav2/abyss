@@ -6,8 +6,7 @@ import java.util.Map;
 /**
  * Benannte Startparameter des Fensters; jeder Wert wird erst gelesen, wenn er gebraucht wird.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link
- * StartupAutomation}.
+ * <p>Gelesen von {@link GameWindow} und {@link StartupAutomation}.
  */
 final class LaunchOptions {
     /** Startwert des Zufalls für {@code --start} ohne {@code --seed}. */

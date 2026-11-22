@@ -4,8 +4,6 @@ package ch.zhaw.abyss.ui;
  * Massstab und Rand, mit denen das Pixelbild seitenrichtig in die Zeichenfläche passt, und die
  * Rückrechnung einer Szenenposition in Bildpixel.
  *
- * <p>Muster: Pure Fabrication (aus {@link PixelView} gelöst).
- *
  * @param scale Vergrösserung des Pixelbilds (Bildschirmpunkte je Bildpixel)
  * @param offsetX linker Rand des Bilds in der Zeichenfläche, in Bildschirmpunkten
  * @param offsetY oberer Rand des Bilds in der Zeichenfläche, in Bildschirmpunkten

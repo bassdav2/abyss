@@ -6,7 +6,7 @@ import ch.zhaw.abyss.application.GameService;
  * Empfänger, auf die Escape und die Taste eines Bildschirms wirken: Bildschirmwechsel, Tauchgang im
  * Fenster und Anwendungsdienst.
  *
- * <p>Muster: Parameterobjekt der Zustände {@link Screen#escape(KeyContext)} und {@link
+ * <p>Parameterobjekt der Zustände {@link Screen#escape(KeyContext)} und {@link
  * Screen#key(KeyRouter.Press, int, KeyContext)}, gebaut von {@link KeyRouter}.
  *
  * @param screens Bildschirmzustand des Fensters mit den Wechseln

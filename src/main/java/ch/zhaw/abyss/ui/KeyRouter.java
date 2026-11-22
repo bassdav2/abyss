@@ -8,8 +8,8 @@ import java.io.IOException;
  * Verteilt eine gedrückte Taste: Fensterkürzel, dann Escape, dann Menütaste, dann die Taste des
  * aktuellen Bildschirms.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link KeyBindings},
- * {@link ScreenFlow}.
+ * <p>Muster: Pure Fabrication (trennt die Verteilung der Tasten von ihrer JavaFX-Belegung in {@link
+ * KeyBindings}), Mitspieler {@link ScreenFlow}.
  */
 final class KeyRouter {
     /** Eine gedrückte Taste in der Sprache des Spiels, ohne JavaFX. */

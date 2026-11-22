@@ -9,8 +9,8 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  * Ein Bild des Fensters: Bildzeit messen, simulieren, Hintergrund und Bildschirm zeichnen, das Bild
  * ausgeben und Meldungen des Dienstes zeigen.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameWindow} gelöst), Mitspieler {@link RunSession},
- * {@link ScreenFlow}, {@link SimulationClock}.
+ * <p>Muster: Pure Fabrication (trennt den Ablauf eines Bildes von der JavaFX-Hülle {@link
+ * GameWindow}), Mitspieler {@link RunSession}, {@link ScreenFlow}, {@link SimulationClock}.
  */
 final class FrameLoop {
     /** Länge des Auftakts in Sekunden, nach der er von selbst endet. */

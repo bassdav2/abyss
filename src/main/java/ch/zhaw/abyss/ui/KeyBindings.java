@@ -9,7 +9,8 @@ import javafx.scene.input.KeyEvent;
  * Tastenbelegung einer gedrückten Taste: welche JavaFX-Taste was im Spiel und im Bordsystem
  * bedeutet.
  *
- * <p>Muster: Adapter (aus {@link GameWindow} gelöst), Mitspieler {@link KeyRouter}.
+ * <p>Muster: Adapter (passt ein JavaFX-{@link KeyEvent} an {@link KeyRouter.Press} an), Mitspieler
+ * {@link KeyRouter}.
  */
 final class KeyBindings implements KeyRouter.Press {
     /** Ergebnis von {@link #digit()} für eine Taste ohne Ziffer. */
