@@ -118,10 +118,7 @@ final class WaveGenerator {
     /** Schwierigkeit ab 0. */
     private final int pressure;
 
-    /**
-     * @param cycle Durchlauf ab 0
-     * @param pressure Schwierigkeit ab 0
-     */
+    /** Merkt sich Durchlauf und Schwierigkeit, beide ab 0. */
     WaveGenerator(int cycle, int pressure) {
         this.cycle = cycle;
         this.pressure = pressure;
@@ -174,12 +171,7 @@ final class WaveGenerator {
         return waves;
     }
 
-    /**
-     * Zählt die Wellen eines Kampfraums; zieht nicht.
-     *
-     * @param context Eckdaten des Raums
-     * @return Anzahl Wellen, ab 1
-     */
+    /** Zählt die Wellen eines Kampfraums aus seinen Eckdaten, ab 1; zieht nicht. */
     private int waveCount(RoomContext context) {
         return context.kind() == RoomPlan.Kind.ELITE
                 ? ELITE_WAVES + (context.escalation() >= ELITE_EXTRA_WAVE_ESCALATION ? 1 : 0)
@@ -253,8 +245,7 @@ final class WaveGenerator {
      *
      * @param context Eckdaten des Raums
      * @param wave Index der Welle ab 0
-     * @return Budget einer Welle in Bedrohungspunkten; die Summanden werden von links nach rechts
-     *     addiert
+     * @return Budget in Bedrohungspunkten; die Summanden werden von links nach rechts addiert
      */
     private double waveBudget(RoomContext context, int wave) {
         return BUDGET_BASE
@@ -267,11 +258,10 @@ final class WaveGenerator {
     }
 
     /**
-     * Rechnet die Obergrenze fest platzierter Gegner einer Welle.
+     * Rechnet die Obergrenze fest platzierter Gegner einer Welle, bei Kolossen und Flut gesenkt.
      *
      * @param escalation Eskalationsstufe ab 0
      * @param threat Bedrohung des Raums
-     * @return Obergrenze fest platzierter Gegner einer Welle, bei Kolossen und Flut gesenkt
      */
     private static int coreCap(int escalation, Threat threat) {
         int cap = Escalation.maxFixedEnemies(escalation);
