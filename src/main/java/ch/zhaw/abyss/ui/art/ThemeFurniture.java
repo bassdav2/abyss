@@ -11,6 +11,15 @@ final class ThemeFurniture {
     /** Anzahl der Möbelplätze je Thema, aus denen ein Zug wählt. */
     private static final int FURNITURE_SLOTS = 4;
 
+    /** Zahl der Plätze, die das erste Möbel eines Themas belegt, wenn es zwei von vier hat. */
+    private static final int TWO_SLOTS = 2;
+
+    /** Zahl der Plätze, die das erste Möbel eines Themas belegt, wenn es drei von vier hat. */
+    private static final int THREE_SLOTS = 3;
+
+    /** Index des dritten Platzes, der bei drei Möbeln eines Themas das zweite Möbel trägt. */
+    private static final int THIRD_SLOT = 2;
+
     private final LivingFurniture living;
     private final GlowingFurniture glowing;
     private final CargoFurniture cargo;
@@ -58,18 +67,21 @@ final class ThemeFurniture {
                 RoomTheme.QUARTERS,
                 RoomTheme.BRIG,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? living.bunk(p, x)
-                                : choice == 2 ? living.locker(p, x, r) : living.table(p, x));
+                                : choice == THIRD_SLOT
+                                        ? living.locker(p, x, r)
+                                        : living.table(p, x));
         put(
                 RoomTheme.MESS,
-                (p, r, x, choice) -> choice < 3 ? living.table(p, x) : living.shelf(p, x, r));
+                (p, r, x, choice) ->
+                        choice < THREE_SLOTS ? living.table(p, x) : living.shelf(p, x, r));
         put(
                 RoomTheme.MEDBAY,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? living.medBed(p, x)
-                                : choice == 2
+                                : choice == THIRD_SLOT
                                         ? living.locker(p, x, r)
                                         : computers.console(p, x, Pal.TEAL_5));
     }
@@ -78,19 +90,24 @@ final class ThemeFurniture {
     private void addServiceThemes() {
         put(
                 RoomTheme.MARKET,
-                (p, r, x, choice) -> choice < 2 ? cargo.crates(p, x, r) : glowing.lantern(p, x));
+                (p, r, x, choice) ->
+                        choice < TWO_SLOTS ? cargo.crates(p, x, r) : glowing.lantern(p, x));
         put(
                 RoomTheme.SHRINE,
-                (p, r, x, choice) -> choice < 2 ? glowing.candles(p, x, r) : living.pew(p, x));
+                (p, r, x, choice) ->
+                        choice < TWO_SLOTS ? glowing.candles(p, x, r) : living.pew(p, x));
         put(
                 RoomTheme.GALLEY,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? glowing.stove(p, x)
-                                : choice == 2 ? living.table(p, x) : living.shelf(p, x, r));
+                                : choice == THIRD_SLOT
+                                        ? living.table(p, x)
+                                        : living.shelf(p, x, r));
         put(
                 RoomTheme.LAUNDRY,
-                (p, r, x, choice) -> choice < 3 ? glowing.washer(p, x) : cargo.barrels(p, x, r));
+                (p, r, x, choice) ->
+                        choice < THREE_SLOTS ? glowing.washer(p, x) : cargo.barrels(p, x, r));
     }
 
     /** Trägt die Möbelwahl der Lager-, Waffen- und Werkräume in die Tabelle ein. */
@@ -99,23 +116,28 @@ final class ThemeFurniture {
                 RoomTheme.CARGO,
                 RoomTheme.STORAGE,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? cargo.crates(p, x, r)
-                                : choice == 2 ? cargo.barrels(p, x, r) : living.shelf(p, x, r));
+                                : choice == THIRD_SLOT
+                                        ? cargo.barrels(p, x, r)
+                                        : living.shelf(p, x, r));
         put(
                 RoomTheme.TORPEDO,
                 RoomTheme.BULKHEAD,
-                (p, r, x, choice) -> choice < 2 ? cargo.torpedoRack(p, x) : cargo.crates(p, x, r));
+                (p, r, x, choice) ->
+                        choice < TWO_SLOTS ? cargo.torpedoRack(p, x) : cargo.crates(p, x, r));
         put(
                 RoomTheme.WORKSHOP,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? work.workbench(p, x)
-                                : choice == 2 ? cargo.crates(p, x, r) : living.shelf(p, x, r));
+                                : choice == THIRD_SLOT
+                                        ? cargo.crates(p, x, r)
+                                        : living.shelf(p, x, r));
         put(
                 RoomTheme.ARMORY,
                 (p, r, x, choice) ->
-                        choice < 2 ? cargo.weaponRack(p, x, r) : living.locker(p, x, r));
+                        choice < TWO_SLOTS ? cargo.weaponRack(p, x, r) : living.locker(p, x, r));
     }
 
     /** Trägt die Möbelwahl der Maschinenräume in die Tabelle ein. */
@@ -124,25 +146,32 @@ final class ThemeFurniture {
                 RoomTheme.ENGINE,
                 RoomTheme.PUMPS,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? machines.turbine(p, x, r)
-                                : choice == 2 ? machines.pump(p, x) : cargo.barrels(p, x, r));
+                                : choice == THIRD_SLOT
+                                        ? machines.pump(p, x)
+                                        : cargo.barrels(p, x, r));
         put(
                 RoomTheme.COOLING,
                 RoomTheme.BALLAST,
                 (p, r, x, choice) ->
-                        choice < 2 ? lab.tank(p, x, Pal.TEAL_4, false) : machines.pump(p, x));
+                        choice < TWO_SLOTS
+                                ? lab.tank(p, x, Pal.TEAL_4, false)
+                                : machines.pump(p, x));
         put(
                 RoomTheme.REACTOR,
                 (p, r, x, choice) ->
-                        choice < 2 ? machines.pump(p, x) : computers.console(p, x, Pal.GREEN_4));
+                        choice < TWO_SLOTS
+                                ? machines.pump(p, x)
+                                : computers.console(p, x, Pal.GREEN_4));
         put(
                 RoomTheme.BOILER,
-                (p, r, x, choice) -> choice < 2 ? machines.boiler(p, x) : machines.pump(p, x));
+                (p, r, x, choice) ->
+                        choice < TWO_SLOTS ? machines.boiler(p, x) : machines.pump(p, x));
         put(
                 RoomTheme.GENERATOR,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? machines.generator(p, x)
                                 : computers.console(p, x, Pal.RUST_6));
     }
@@ -152,23 +181,28 @@ final class ThemeFurniture {
         put(
                 RoomTheme.LAB,
                 (p, r, x, choice) ->
-                        choice < 2
+                        choice < TWO_SLOTS
                                 ? lab.labBench(p, x, r)
-                                : choice == 2
+                                : choice == THIRD_SLOT
                                         ? computers.console(p, x, Pal.VIOLET_4)
                                         : lab.tank(p, x, Pal.VIOLET_4, true));
         put(
                 RoomTheme.GARDEN,
                 (p, r, x, choice) ->
-                        choice < 3 ? lab.planter(p, x, r) : lab.tank(p, x, Pal.GREEN_4, true));
+                        choice < THREE_SLOTS
+                                ? lab.planter(p, x, r)
+                                : lab.tank(p, x, Pal.GREEN_4, true));
         put(
                 RoomTheme.AQUARIUM,
                 RoomTheme.HATCHERY,
                 (p, r, x, choice) ->
-                        choice < 3 ? lab.tank(p, x, Pal.TEAL_5, true) : lab.labBench(p, x, r));
+                        choice < THREE_SLOTS
+                                ? lab.tank(p, x, Pal.TEAL_5, true)
+                                : lab.labBench(p, x, r));
         put(
                 RoomTheme.CRYO,
-                (p, r, x, choice) -> choice < 3 ? lab.cryoPod(p, x, r) : lab.labBench(p, x, r));
+                (p, r, x, choice) ->
+                        choice < THREE_SLOTS ? lab.cryoPod(p, x, r) : lab.labBench(p, x, r));
     }
 
     /** Trägt die Möbelwahl der Leit-, Wach- und Datenräume in die Tabelle ein. */
@@ -176,27 +210,35 @@ final class ThemeFurniture {
         put(
                 RoomTheme.SECURITY,
                 (p, r, x, choice) ->
-                        choice < 2 ? living.locker(p, x, r) : computers.console(p, x, Pal.RED_4));
+                        choice < TWO_SLOTS
+                                ? living.locker(p, x, r)
+                                : computers.console(p, x, Pal.RED_4));
         put(
                 RoomTheme.OBSERVATORY,
                 RoomTheme.SIGNAL,
                 (p, r, x, choice) ->
-                        choice < 3 ? computers.console(p, x, Pal.TEAL_5) : cargo.crates(p, x, r));
+                        choice < THREE_SLOTS
+                                ? computers.console(p, x, Pal.TEAL_5)
+                                : cargo.crates(p, x, r));
         put(
                 RoomTheme.COMMAND_HALL,
                 RoomTheme.BRIDGE,
                 (p, r, x, choice) ->
-                        choice < 2 ? computers.console(p, x, Pal.TEAL_5) : work.mapTable(p, x));
+                        choice < TWO_SLOTS
+                                ? computers.console(p, x, Pal.TEAL_5)
+                                : work.mapTable(p, x));
         put(
                 RoomTheme.ARCHIVE,
                 (p, r, x, choice) ->
-                        choice < 3
+                        choice < THREE_SLOTS
                                 ? computers.serverRack(p, x, r)
                                 : computers.console(p, x, Pal.TEAL_5));
         put(
                 RoomTheme.MAPROOM,
                 (p, r, x, choice) ->
-                        choice < 2 ? work.mapTable(p, x) : computers.console(p, x, Pal.GREEN_4));
+                        choice < TWO_SLOTS
+                                ? work.mapTable(p, x)
+                                : computers.console(p, x, Pal.GREEN_4));
     }
 
     /**
