@@ -14,7 +14,8 @@ import java.util.Properties;
  * <p>Zustandslos.
  *
  * <p>Muster: Pure Fabrication (trennt die Lesearten der Werte von den Schlüsseln der Codecs),
- * Mitspieler {@link CheckpointCodec}, {@link ProfileCodec}.
+ * Mitspieler {@link CheckpointCodec}, {@link ProfileCodec}, {@link CareerCodec}, {@link
+ * SettingsCodec}, {@link LegacyCheckpoint}, {@link LegacyProfile}.
  */
 final class PropertyReader {
     /** Trennzeichen der Einträge einer Liste in einem Wert. */
