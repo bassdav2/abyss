@@ -91,16 +91,34 @@ final class RoomFeedback {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
         if ("hatch".equals(e.text())) {
-            fx.burst(Effects.Kind.GOO, x, y - 4, 10, 70, -Math.PI / 2, 2, Pal.TEAL_4);
+            hatch(x, y);
             return;
         }
         if ("vent".equals(e.text())) {
-            // Lüftung speit einen Schwarm aus
-            fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, SMOKE_COLOR);
-            fx.burst(Effects.Kind.DEBRIS, x, y - 4, 5, 110, -Math.PI / 2, 2, Pal.STEEL_4);
-            fx.ring(x, y - 6, 2, 18, .3, Pal.RED_4);
+            ventSwarm(x, y);
             return;
         }
+        emerge(e, x, y);
+    }
+
+    /** Lässt ein Ei schlüpfen: Schleim über dem Ereignisort. */
+    private void hatch(double x, double y) {
+        fx.burst(Effects.Kind.GOO, x, y - 4, 10, 70, -Math.PI / 2, 2, Pal.TEAL_4);
+    }
+
+    /** Lässt eine Lüftung einen Schwarm ausspeien: Rauch, Trümmer und Warnring. */
+    private void ventSwarm(double x, double y) {
+        // Lüftung speit einen Schwarm aus
+        fx.burst(Effects.Kind.SMOKE, x, y - 4, 8, 60, -Math.PI / 2, 2.2, SMOKE_COLOR);
+        fx.burst(Effects.Kind.DEBRIS, x, y - 4, 5, 110, -Math.PI / 2, 2, Pal.STEEL_4);
+        fx.ring(x, y - 6, 2, 18, .3, Pal.RED_4);
+    }
+
+    /**
+     * Lässt einen Gegner mit Blasen und Warnring auftauchen; die Schmugglerdrohne (Ordnungszahl im
+     * Betrag) meldet sich zusätzlich.
+     */
+    private void emerge(GameEvent e, double x, double y) {
         fx.burst(Effects.Kind.BUBBLE, x, y - 6, 10, 40, -Math.PI / 2, 2.4, Pal.TEAL_6);
         fx.ring(x, y - 8, 2, 14, .35, Pal.RED_4);
         if ((int) e.amount() == EnemyKind.SMUGGLER.ordinal())
