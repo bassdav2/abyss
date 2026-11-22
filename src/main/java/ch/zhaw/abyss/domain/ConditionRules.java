@@ -21,13 +21,13 @@ final class ConditionRules {
     /** Zusätzliche Chance eines Raumzustands je Sektion in Prozentpunkten. */
     private static final int CONDITION_CHANCE_PER_SECTOR = 6;
 
-    /** Zusätzliche Chance eines Raumzustands je Druckstufe in Prozentpunkten. */
+    /** Zusätzliche Chance eines Raumzustands je Schwierigkeitsstufe in Prozentpunkten. */
     private static final int CONDITION_CHANCE_PER_PRESSURE = 3;
 
-    /** Höchster Zuschlag der Zyklen auf die Chance eines Raumzustands in Prozentpunkten. */
+    /** Höchster Zuschlag der Durchläufe auf die Chance eines Raumzustands in Prozentpunkten. */
     private static final int CONDITION_CYCLE_CHANCE_MAX = 9;
 
-    /** Zusätzliche Chance eines Raumzustands je Zyklus in Prozentpunkten. */
+    /** Zusätzliche Chance eines Raumzustands je Durchlauf in Prozentpunkten. */
     private static final int CONDITION_CHANCE_PER_CYCLE = 3;
 
     /** Schrottfaktor bei Stromausfall. */
@@ -57,15 +57,15 @@ final class ConditionRules {
     /** Platz einer Notkiste als Anteil ihres Abschnitts. */
     private static final double LEAK_CRATE_OFFSET_SHARE = .5;
 
-    /** Zyklus ab 0. */
+    /** Durchlauf ab 0. */
     private final int cycle;
 
-    /** Druckstufe ab 0. */
+    /** Schwierigkeit ab 0. */
     private final int pressure;
 
     /**
-     * @param cycle Zyklus ab 0
-     * @param pressure Druckstufe ab 0
+     * @param cycle Durchlauf ab 0
+     * @param pressure Schwierigkeit ab 0
      */
     ConditionRules(int cycle, int pressure) {
         this.cycle = cycle;
