@@ -32,18 +32,6 @@ final class EnemyMachineFeedback {
     /** Stärke des weissen Bildblitzes, wenn die Kaiserin rast (0 bis 1). */
     private static final double FURY_FLASH_SHARE = .6;
 
-    /** Sektion im Betrag eines Notschalters, der einen Torpedo abfeuert. */
-    private static final int TORPEDO_SECTOR = 0;
-
-    /** Sektion eines Notschalters, der Dampf ablässt (auch am Reaktor); ohne Meldung. */
-    private static final int STEAM_SECTOR = 1;
-
-    /** Sektion im Betrag eines Notschalters, der die Kältekammer flutet. */
-    private static final int CRYO_SECTOR = 2;
-
-    /** Sektion im Betrag eines Notschalters, der das Sicherheitsnetz überlastet. */
-    private static final int OVERLOAD_SECTOR = 3;
-
     /** Mindeststärke des Bildblitzes beim Notschalter (0 bis 1). */
     private static final double CONSOLE_FLASH_SHARE = .15;
 
@@ -246,13 +234,8 @@ final class EnemyMachineFeedback {
     private void console(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        int color =
-                switch ((int) e.amount()) {
-                    case TORPEDO_SECTOR -> Pal.RUST_6;
-                    case STEAM_SECTOR -> MachineFeedback.STEAM_WHITE;
-                    case CRYO_SECTOR -> Pal.TEAL_5;
-                    default -> Pal.RED_4;
-                };
+        var look = ConsoleLook.of((int) e.amount());
+        int color = look.color();
         fx.ring(
                 x,
                 y - CONSOLE_RING_HEIGHT_PX,
@@ -262,11 +245,6 @@ final class EnemyMachineFeedback {
                 color);
         feel.flash = Math.max(feel.flash, CONSOLE_FLASH_SHARE);
         feel.flashColor = color;
-        switch ((int) e.amount()) {
-            case TORPEDO_SECTOR -> hud.toast("TORPEDO ABGEFEUERT", color);
-            case CRYO_SECTOR -> hud.toast("KÄLTEKAMMER GEFLUTET", color);
-            case OVERLOAD_SECTOR -> hud.toast("SICHERHEITSNETZ ÜBERLASTET", color);
-            default -> {}
-        }
+        if (look.toast() != null) hud.toast(look.toast(), color);
     }
 }

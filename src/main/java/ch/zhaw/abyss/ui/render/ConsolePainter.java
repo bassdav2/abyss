@@ -63,9 +63,6 @@ final class ConsolePainter implements FixturePainter {
     /** Stärke des Schalterlichts im Ruhezustand. */
     private static final double LIGHT_IDLE_INTENSITY = .2;
 
-    /** Farbe der Sektion 1; dieselbe Tabelle steht in EventEffects. */
-    private static final int SECTOR_ONE_COLOR = 0xFFE8F4F8;
-
     private final Frame frame;
     private final Frame emissive;
 
@@ -85,7 +82,7 @@ final class ConsolePainter implements FixturePainter {
         int floor = pass.floor();
         double time = pass.time();
         int top = floor - 28;
-        int color = consoleColor(m);
+        int color = ConsoleLook.of(m.sector()).color();
         frame.fill(x - 10, top, 20, 28, Pal.OUTLINE);
         frame.fill(x - 9, top + 1, 18, 27, Pal.STEEL_4);
         frame.fill(x - 9, top + 1, 18, 1, Pal.STEEL_6);
@@ -123,22 +120,7 @@ final class ConsolePainter implements FixturePainter {
                 x,
                 RoomArt.FLOOR - LIGHT_LIFT_PX,
                 LIGHT_RADIUS_PX,
-                consoleColor(m),
+                ConsoleLook.of(m.sector()).color(),
                 m.active() ? LIGHT_ACTIVE_INTENSITY : LIGHT_IDLE_INTENSITY);
-    }
-
-    /**
-     * Farbe von Lampe und Licht je Sektion des Notschalters; ab Sektion 3 rot.
-     *
-     * @param m Notschalter
-     * @return Farbe als ARGB
-     */
-    private static int consoleColor(Fixture m) {
-        return switch (m.sector()) {
-            case 0 -> Pal.RUST_6;
-            case 1 -> SECTOR_ONE_COLOR;
-            case 2 -> Pal.TEAL_5;
-            default -> Pal.RED_4;
-        };
     }
 }
