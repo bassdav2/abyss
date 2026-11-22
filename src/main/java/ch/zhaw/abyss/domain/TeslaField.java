@@ -107,7 +107,8 @@ final class TeslaField {
     private void strike(Player p, int tesla, boolean thunder) {
         double range = RANGE * p.stats.area() * (thunder ? THUNDER_RANGE_FACTOR : 1);
         var targets =
-                run.grid()
+                run.gridCache
+                        .current()
                         .nearest(
                                 p.x,
                                 p.centerY(),

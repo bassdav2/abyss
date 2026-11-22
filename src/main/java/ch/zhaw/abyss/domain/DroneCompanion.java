@@ -58,7 +58,9 @@ final class DroneCompanion {
         if (p.droneCooldown > 0 || run.phase() != GameRun.Phase.RUNNING) return;
         double originX = p.x - p.facing * DRONE_OFFSET_X, originY = p.y - DRONE_HEIGHT;
         var targets =
-                run.grid().nearest(p.x, p.centerY(), TARGET_RANGE, 1 + p.stats.extraProjectiles());
+                run.gridCache
+                        .current()
+                        .nearest(p.x, p.centerY(), TARGET_RANGE, 1 + p.stats.extraProjectiles());
         for (var e : targets) {
             double angle = Math.atan2(e.centerY() - originY, e.x - originX);
             run.projectileSpawner.shoot(

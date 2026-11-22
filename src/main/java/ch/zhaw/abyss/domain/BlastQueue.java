@@ -145,7 +145,7 @@ final class BlastQueue {
                         radius,
                         hurtsPlayer ? "hostile" : "friendly"));
         if (hurtsEnemies) {
-            for (var e : run.grid().around(x, y, radius + GRID_SEARCH_MARGIN)) {
+            for (var e : run.gridCache.current().around(x, y, radius + GRID_SEARCH_MARGIN)) {
                 if (!e.alive() || e.untargetable()) continue;
                 if (Math.hypot(e.x - x, e.centerY() - y) > radius + e.width / 2) continue;
                 if (status != null)

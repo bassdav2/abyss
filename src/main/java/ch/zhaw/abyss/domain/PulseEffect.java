@@ -47,7 +47,8 @@ final class PulseEffect implements AbilityEffect {
         run.emit(
                 new GameEvent(
                         GameEvent.Type.PULSE, p.x, p.centerY(), radius - EVENT_RADIUS_INSET, ""));
-        for (var e : run.grid().around(p.x, p.centerY(), radius + GRID_SEARCH_MARGIN)) {
+        for (var e :
+                run.gridCache.current().around(p.x, p.centerY(), radius + GRID_SEARCH_MARGIN)) {
             if (!e.alive() || Math.hypot(e.x - p.x, e.centerY() - p.centerY()) > radius) continue;
             run.combat.hitEnemy(e, PULSE_DAMAGE, Combat.Source.ABILITY, PULSE_KNOCKBACK, p.x);
             if (e.alive() && e.state != Enemy.State.HIDDEN) e.stun(STUN_SECONDS);

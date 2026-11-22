@@ -176,7 +176,7 @@ final class OrbitalBlades {
             double reach = BLADE_REACH * p.stats.area();
             for (int i = 0; i < blades.length; i += COORDINATES_PER_BLADE) {
                 double bx = blades[i], by = blades[i + 1];
-                for (var e : run.grid().around(bx, by, reach + GRID_SEARCH_MARGIN)) {
+                for (var e : run.gridCache.current().around(bx, by, reach + GRID_SEARCH_MARGIN)) {
                     if (!e.alive() || e.untargetable()) continue;
                     if (Math.abs(e.x - bx) > reach + e.width / 2
                             || Math.abs(e.centerY() - by) > reach + e.height / 2) continue;

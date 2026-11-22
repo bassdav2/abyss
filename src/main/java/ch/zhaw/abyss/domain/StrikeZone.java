@@ -143,7 +143,8 @@ final class StrikeZone {
     private void hitEnemies(Swing swing, Bounds zone, double damage) {
         var p = run.player;
         var candidates =
-                run.grid()
+                run.gridCache
+                        .current()
                         .query(
                                 zone.x(),
                                 zone.y(),

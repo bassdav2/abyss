@@ -53,7 +53,8 @@ final class ProjectileHits {
     void collideFriendly(Projectile q) {
         var zone = q.bounds();
         var candidates =
-                run.grid()
+                run.gridCache
+                        .current()
                         .query(
                                 zone.x(),
                                 zone.y(),
@@ -117,7 +118,7 @@ final class ProjectileHits {
      * @return {@code true}, wenn er einen Gegner getroffen hat und damit endet
      */
     private boolean wreck(Projectile q) {
-        for (var e : run.grid().around(q.x, q.y, q.radius + WRECK_SEARCH_MARGIN)) {
+        for (var e : run.gridCache.current().around(q.x, q.y, q.radius + WRECK_SEARCH_MARGIN)) {
             if (!e.alive() || e.untargetable() || e.kind.swarm()) continue;
             if (!q.bounds().intersects(e.bounds())) continue;
             q.life = 0;

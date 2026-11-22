@@ -76,7 +76,9 @@ final class SlamStrike {
             bladeWaves.fire(swing, 1);
         }
         for (var e :
-                run.grid().around(p.x, p.y - SEARCH_CENTER_HEIGHT, radius + GRID_SEARCH_MARGIN)) {
+                run.gridCache
+                        .current()
+                        .around(p.x, p.y - SEARCH_CENTER_HEIGHT, radius + GRID_SEARCH_MARGIN)) {
             if (e.alive()
                     && !e.untargetable()
                     && Math.abs(e.x - p.x) < radius + e.width / 2

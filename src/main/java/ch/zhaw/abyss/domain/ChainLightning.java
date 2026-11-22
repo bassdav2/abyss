@@ -41,7 +41,7 @@ final class ChainLightning {
         for (int jump = 0; jump < jumps; jump++) {
             Enemy target = null;
             double best = range;
-            for (var e : run.grid().around(from.x, from.centerY(), range)) {
+            for (var e : run.gridCache.current().around(from.x, from.centerY(), range)) {
                 if (visited.contains(e.id) || !e.alive() || e.untargetable()) continue;
                 double d = Math.hypot(e.x - from.x, e.centerY() - from.centerY());
                 if (d < best) {

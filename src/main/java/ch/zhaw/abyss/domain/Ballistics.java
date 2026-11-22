@@ -188,7 +188,7 @@ final class Ballistics {
         if (speed < MIN_STEER_SPEED) return;
         Actor target =
                 q.friendly
-                        ? run.grid().around(q.x, q.y, STEER_SEARCH_RADIUS).stream()
+                        ? run.gridCache.current().around(q.x, q.y, STEER_SEARCH_RADIUS).stream()
                                 .filter(e -> e.alive() && !e.untargetable())
                                 .filter(
                                         e ->

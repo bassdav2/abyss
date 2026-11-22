@@ -190,7 +190,7 @@ final class KillUpgrades {
     private void spread(Enemy e) {
         var s = run.player.stats;
         int lit = 0;
-        for (var other : run.grid().around(e.x, e.centerY(), INFERNO_RADIUS)) {
+        for (var other : run.gridCache.current().around(e.x, e.centerY(), INFERNO_RADIUS)) {
             if (other == e || !other.alive() || lit >= INFERNO_MAX_TARGETS) continue;
             if (Math.hypot(other.x - e.x, other.centerY() - e.centerY()) > INFERNO_RADIUS) continue;
             other.statuses.ignite(

@@ -546,7 +546,7 @@ public final class GameRun {
             lanceLauncher.update(seconds);
             threats.update(seconds);
             upkeep.update(seconds);
-            grid().separate(seconds);
+            gridCache.current().separate(seconds);
             ballistics.update(seconds);
             combat.flush();
             enemies.removeIf(enemy -> !enemy.alive());
@@ -983,17 +983,6 @@ public final class GameRun {
      */
     void addHazard(Hazard hazard) {
         hazards.add(hazard);
-    }
-
-    /**
-     * Räumliches Raster der Gegner. Innerhalb eines Schritts gilt der Stand vom Schrittbeginn;
-     * ändert sich die Gegnerliste oder wird ausserhalb eines Schritts abgefragt, wird neu gebaut.
-     * Leitet weiter an {@link GridCache#current()}.
-     *
-     * @return aktuelles Raster
-     */
-    EnemyGrid grid() {
-        return gridCache.current();
     }
 
     /** Zählt einen Abschuss; gerufen von {@link Combat}. */
