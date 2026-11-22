@@ -6,7 +6,14 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Random;
 
-/** Wählt je Raumthema eines von vier Möbeln und malt es. */
+/**
+ * Wählt zu einem Raumthema mit einem Zug einen von vier Möbelplätzen und malt nur das Möbel dieses
+ * Platzes; hält dafür die Möbelgruppen eines Raumbilds und die Tabelle Thema zu Möbelwahl.
+ *
+ * <p>Nicht zuständig für die Lage der Möbel an der Wand; die plant {@link RoomDecor}.
+ *
+ * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst), Mitspieler {@link FurniturePicker}.
+ */
 final class ThemeFurniture {
     /** Anzahl der Möbelplätze je Thema, aus denen ein Zug wählt. */
     private static final int FURNITURE_SLOTS = 4;
@@ -20,17 +27,35 @@ final class ThemeFurniture {
     /** Index des dritten Platzes, der bei drei Möbeln eines Themas das zweite Möbel trägt. */
     private static final int THIRD_SLOT = 2;
 
+    /** Wohnmöbel ohne eigenes Licht. */
     private final LivingFurniture living;
+
+    /** Möbel mit eigenem Licht: Laterne, Kerzen, Herd, Waschmaschine. */
     private final GlowingFurniture glowing;
+
+    /** Lagermöbel: Kisten, Fässer, Gestelle. */
     private final CargoFurniture cargo;
+
+    /** Maschinen: Turbine, Pumpe, Kessel, Generator. */
     private final MachineFurniture machines;
+
+    /** Rechner: Konsolen und Serverschränke. */
     private final ComputerFurniture computers;
+
+    /** Labormöbel: Becken, Labortisch, Pflanzkasten, Kälteschlafkapsel. */
     private final LabFurniture lab;
+
+    /** Arbeitsmöbel: Kartentisch und Werkbank. */
     private final WorkFurniture work;
 
     /** Möbelwahl je Raumthema; jedes Thema hat genau einen Eintrag. */
     private final Map<RoomTheme, FurniturePicker> pickers = new EnumMap<>(RoomTheme.class);
 
+    /**
+     * Legt die Möbelgruppen für ein Raumbild an und füllt die Tabelle Thema zu Möbelwahl.
+     *
+     * @param canvas Malkontext des Raumbilds
+     */
     ThemeFurniture(RoomCanvas canvas) {
         living = new LivingFurniture();
         glowing = new GlowingFurniture(canvas);

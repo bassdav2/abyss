@@ -13,7 +13,8 @@ import java.util.Random;
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas}.
+ * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas},
+ * {@link ThemeFurniture}.
  */
 final class RoomDecor {
     /** Spielraum für die Lage des ersten Möbels in Pixeln. */
@@ -37,7 +38,10 @@ final class RoomDecor {
     /** Breite des Streifens in Pixeln. */
     private final int width;
 
+    /** Wählt und malt das Möbel je Platz nach dem Thema. */
     private final ThemeFurniture furniture;
+
+    /** Schaustücke der Themen Reaktor, Brutkammer, Schott und Brücke. */
     private final Centerpieces centerpieces;
 
     /**
