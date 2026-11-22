@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Skill-Bäume der Laufbahn. Der Tiefenbaum steht allen offen; weitere Bäume öffnen sich durch
- * Fortschritt. Kontobäume werden mit Punkten aus dem Laufbahnrang bezahlt, Klassenbäume mit Punkten
+ * Skill-Bäume der Talente. Der Tiefenbaum steht allen offen; weitere Bäume öffnen sich durch
+ * Fortschritt. Kontobäume werden mit Punkten aus dem Kontorang bezahlt, Klassenbäume mit Punkten
  * aus dem Rang der jeweiligen Klasse und wirken nur, wenn diese Klasse taucht.
  *
  * <p>Nicht zuständig für die Knoten selbst; sie stehen in fester Reihenfolge im Katalog ({@code
@@ -18,9 +18,9 @@ import java.util.Optional;
  * <p>Muster: Strategie (Kontext), Mitspieler {@code TreeGate} mit der Öffnungsbedingung je Baum.
  */
 public enum SkillTree {
-    /** Grundlagen für jede Taucherin: Kraft, Überladung, Rumpf. */
+    /** Grundlagen für jede Taucherin: Kraft, XP, Rumpf. */
     DEPTH("TIEFE", "Tiefenbaum", null, TreeGate.ALWAYS),
-    /** Waffen und Geschosse, öffnet sich nach fünf Knoten im Tiefenbaum. */
+    /** Waffen und Geschosse, öffnet sich nach {@link #ARSENAL_GATE} Knoten im Tiefenbaum. */
     ARSENAL("ARSENAL", "Arsenal", null, TreeGate.DEPTH_NODES),
     /** Endgame-Verstärkungen, öffnet sich nach dem ersten Sieg. */
     ABYSS("ABGRUND", "Abgrund", null, TreeGate.FIRST_VICTORY),
@@ -127,25 +127,25 @@ public enum SkillTree {
     }
 
     /**
-     * Wirkung eines Knotens. Die Laufbahn summiert die Stärken je Wirkung; die Namen der Konstanten
+     * Wirkung eines Knotens. Die Talente summieren die Stärken je Wirkung; die Namen der Konstanten
      * werden nicht gespeichert.
      */
     public enum Perk {
-        /** Werkzeugschaden. */
+        /** Waffenschaden. */
         DAMAGE,
         /** Angriffstempo. */
         ATTACK_SPEED,
         /** Wirkungsbereich. */
         AREA,
-        /** Überladung aus Splittern. */
+        /** XP aus Energiesplittern. */
         XP,
         /** Sammelradius. */
         PICKUP,
         /** Kritische Trefferchance. */
         CRIT,
-        /** Zusätzliche Karte bei Levelaufstiegen. */
+        /** Zusätzliche Karte bei jedem Level-Up. */
         CHOICE,
-        /** Maximale Integrität. */
+        /** Maximales Leben. */
         HEALTH,
         /** Weniger erlittener Schaden. */
         ARMOR,
@@ -155,7 +155,7 @@ public enum SkillTree {
         ENERGY,
         /** Kürzere Abklingzeiten. */
         COOLDOWN,
-        /** Modul- und Explosionsschaden. */
+        /** Schaden von Fähigkeiten und Explosionen. */
         ABILITY,
         /** Kritischer Schaden. */
         CRIT_DAMAGE,
@@ -165,17 +165,17 @@ public enum SkillTree {
         PROJECTILE,
         /** Zusätzliche Kreiselmesser. */
         ORBITAL,
-        /** Zusätzliche Reparatursets. */
+        /** Zusätzliche Medkits. */
         KITS,
-        /** Levelaufstiege zu Beginn. */
+        /** Level-Ups zu Beginn. */
         START_LEVEL,
-        /** Werkstattstufe zu Beginn. */
+        /** Waffenstufe zu Beginn. */
         START_WEAPON,
-        /** Seltene Module zu Beginn. */
+        /** Seltene Upgrades zu Beginn. */
         START_RARE,
         /** Grössere Schwärme. */
         HORDES,
-        /** Mehr Datenkerne nach jedem Tauchgang. */
+        /** Mehr Kerne nach jedem Tauchgang. */
         CORES,
         /** Mehr Waffenmeisterschaft. */
         MASTERY_XP,
