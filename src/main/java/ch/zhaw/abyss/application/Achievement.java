@@ -282,6 +282,6 @@ public enum Achievement {
      * @return {@code true}, wenn die Bedingung erfüllt ist
      */
     boolean met(GameRun run, Profile profile, Set<Achievement> earned) {
-        return condition.met(new AchievementContext(run, profile, earned));
+        return condition.met(new AchievementContext(run.view(), profile, earned));
     }
 }

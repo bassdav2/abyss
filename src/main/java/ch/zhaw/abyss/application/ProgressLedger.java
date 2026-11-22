@@ -61,8 +61,8 @@ final class ProgressLedger {
      * @param run hergestellter Tauchgang
      */
     void resumeFrom(GameRun run) {
-        accountedKills = run.kills();
-        accountedCores = run.player().cores();
+        accountedKills = run.view().kills();
+        accountedCores = run.view().player().cores();
         accountedWeaponKills.clear();
         lastCareer = CareerReport.NONE;
     }
@@ -103,28 +103,30 @@ final class ProgressLedger {
      */
     private Profile book(GameRun run, Profile profile, boolean win, boolean finished) {
         int reached =
-                run.phase() == GameRun.Phase.DEFEAT ? run.room().depth() : run.room().depth() + 1;
+                run.view().phase() == GameRun.Phase.DEFEAT
+                        ? run.view().room().depth()
+                        : run.view().room().depth() + 1;
         var edit = profile.edit();
-        int newKills = Math.max(0, run.kills() - accountedKills);
-        accountedKills = run.kills();
-        int newCores = Math.max(0, run.player().cores() - accountedCores);
-        accountedCores = run.player().cores();
+        int newKills = Math.max(0, run.view().kills() - accountedKills);
+        accountedKills = run.view().kills();
+        int newCores = Math.max(0, run.view().player().cores() - accountedCores);
+        accountedCores = run.view().player().cores();
         lastCoreReward = 0;
         var career = profile.career();
         if (finished) {
             int bonus = ProgressRules.completionCores(run, career, reached, win);
             newCores += bonus;
-            lastCoreReward = run.player().cores() + bonus;
+            lastCoreReward = run.view().player().cores() + bonus;
         }
         // Talente: Abschüsse zählen sofort, Tiefe, Bosse und Sieg beim Abschluss.
         double multiplier = ProgressRules.xpMultiplier(run);
         long gained =
-                ProgressRules.killCredit(run.kills())
-                        - ProgressRules.killCredit(run.kills() - newKills);
+                ProgressRules.killCredit(run.view().kills())
+                        - ProgressRules.killCredit(run.view().kills() - newKills);
         if (finished) gained += ProgressRules.completionXp(reached, win);
         gained = Math.round(gained * multiplier);
         var weaponGains = takeWeaponGains(run);
-        var diver = run.player().diver();
+        var diver = run.view().player().diver();
         var updated = career.gain(gained, diver, weaponGains);
         int rankUps = reportCareer(diver, career, updated, gained, weaponGains);
         edit.career = updated;
@@ -132,11 +134,12 @@ final class ProgressLedger {
         edit.totalKills += newKills;
         edit.cores += newCores;
         edit.bestRoom = Math.max(edit.bestRoom, reached);
-        edit.bestCycle = Math.max(edit.bestCycle, run.cycle());
-        edit.discovered.addAll(run.player().items().keySet());
+        edit.bestCycle = Math.max(edit.bestCycle, run.view().cycle());
+        edit.discovered.addAll(run.view().player().items().keySet());
         if (win) {
             edit.wins++;
-            if (run.pressure() >= edit.maxPressure) edit.maxPressure = run.pressure() + 1;
+            if (run.view().pressure() >= edit.maxPressure)
+                edit.maxPressure = run.view().pressure() + 1;
         }
         // Erfolge erst nach der Verbuchung prüfen, damit Summen wie Abschüsse aktuell sind.
         return awardAchievements(run, edit.build());
@@ -151,7 +154,8 @@ final class ProgressLedger {
     private EnumMap<Weapon, Integer> takeWeaponGains(GameRun run) {
         var weaponGains = new java.util.EnumMap<Weapon, Integer>(Weapon.class);
         // Bitgenau (V5): läuft über Map.copyOf in zufälliger Folge; schreibt je Waffe unabhängig.
-        run.weaponKills()
+        run.view()
+                .weaponKills()
                 .forEach(
                         (weapon, kills) -> {
                             int fresh =

@@ -3,6 +3,7 @@ package ch.zhaw.abyss.application;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomGenerator;
+import ch.zhaw.abyss.domain.RunView;
 
 import java.util.Set;
 
@@ -15,11 +16,11 @@ import java.util.Set;
  * nicht kopiert: {@link Achievement#ALL_CLASSES} sieht so die Siege, die im selben Durchgang
  * dazukommen.
  *
- * @param run laufender oder beendeter Tauchgang
+ * @param run Leseseite des laufenden oder beendeten Tauchgangs
  * @param profile Profil nach Verbuchung des Fortschritts
  * @param earned bisher und in diesem Durchgang erreichte Erfolge; nicht kopiert
  */
-record AchievementContext(GameRun run, Profile profile, Set<Achievement> earned) {
+record AchievementContext(RunView run, Profile profile, Set<Achievement> earned) {
     /**
      * Prüft, ob der Tauchgang gewonnen ist.
      *

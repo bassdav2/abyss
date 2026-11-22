@@ -77,9 +77,12 @@ final class ProgressRules {
      */
     static int completionCores(GameRun run, Career career, int reached, boolean win) {
         int bonus =
-                reached / ROOMS_PER_COMPLETION_CORE + (win ? VICTORY_CORES + run.pressure() : 0);
+                reached / ROOMS_PER_COMPLETION_CORE
+                        + (win ? VICTORY_CORES + run.view().pressure() : 0);
         double factor = 1 + career.sum(SkillTree.Perk.CORES, null);
-        bonus = (int) Math.round((bonus + run.player().cores()) * factor) - run.player().cores();
+        bonus =
+                (int) Math.round((bonus + run.view().player().cores()) * factor)
+                        - run.view().player().cores();
         return bonus;
     }
 
@@ -90,7 +93,9 @@ final class ProgressRules {
      * @return Faktor auf die Erfahrung nach Durchlauf und Schwierigkeit (1 = unverändert)
      */
     static double xpMultiplier(GameRun run) {
-        return 1 + XP_SHARE_PER_CYCLE * run.cycle() + XP_SHARE_PER_PRESSURE * run.pressure();
+        return 1
+                + XP_SHARE_PER_CYCLE * run.view().cycle()
+                + XP_SHARE_PER_PRESSURE * run.view().pressure();
     }
 
     /**

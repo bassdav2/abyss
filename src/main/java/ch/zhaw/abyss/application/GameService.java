@@ -151,9 +151,9 @@ public final class GameService {
         if (run == null) return;
         profile = ledger.bank(run, profile);
         persistProfile();
-        saved = Optional.of(run.checkpoint());
+        saved = Optional.of(run.view().checkpoint());
         try {
-            repository.saveCheckpoint(run.checkpoint());
+            repository.saveCheckpoint(run.view().checkpoint());
         } catch (IOException e) {
             storageMessage = "Spielstand konnte nicht gespeichert werden: " + e.getMessage();
         }
@@ -163,10 +163,10 @@ public final class GameService {
     public void recordOutcome() {
         if (run == null
                 || outcomeRecorded
-                || run.phase() != GameRun.Phase.DEFEAT && run.phase() != GameRun.Phase.VICTORY)
-            return;
+                || run.view().phase() != GameRun.Phase.DEFEAT
+                        && run.view().phase() != GameRun.Phase.VICTORY) return;
         outcomeRecorded = true;
-        boolean win = run.phase() == GameRun.Phase.VICTORY;
+        boolean win = run.view().phase() == GameRun.Phase.VICTORY;
         profile = ledger.settle(run, profile, win);
         persistProfile();
         saved = Optional.empty();
