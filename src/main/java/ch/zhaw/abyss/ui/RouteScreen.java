@@ -139,7 +139,7 @@ final class RouteScreen implements Screen {
         var f = g.frame();
         g.header("NAVIGATION", "DEIN WEG NACH VORN.", Tone.TEAL);
         drawRouteBar(g, f, run);
-        var choices = run.nextRooms();
+        var choices = run.view().nextRooms();
         int w = CARD_WIDTH_UI_PX, gap = CARD_GAP_UI_PX;
         int left = CX - (choices.size() * w + (choices.size() - 1) * gap) / 2;
         for (int i = 0; i < choices.size(); i++)
@@ -172,8 +172,8 @@ final class RouteScreen implements Screen {
         int step = (W - BAR_INSETS_UI_PX) / (count - 1);
         for (int i = 0; i < count; i++) {
             int x = BAR_LEFT_UI_PX + i * step;
-            boolean passed = i <= run.room().depth();
-            boolean next = i == run.room().depth() + 1;
+            boolean passed = i <= run.view().room().depth();
+            boolean next = i == run.view().room().depth() + 1;
             boolean boss = RoomGenerator.bossDepth(i);
             if (i < count - 1)
                 f.fill(
@@ -181,7 +181,7 @@ final class RouteScreen implements Screen {
                         LINK_Y_UI_PX,
                         step - LINK_GAP_UI_PX,
                         LINK_THICKNESS_UI_PX,
-                        i < run.room().depth() ? Pal.RUST_3 : LINK_AHEAD);
+                        i < run.view().room().depth() ? Pal.RUST_3 : LINK_AHEAD);
             int color = next ? Pal.TEAL_5 : passed ? Pal.RUST_6 : boss ? Pal.RED_2 : DOT_AHEAD;
             drawRoomMark(f, x, boss, color);
             if (next && ((int) (g.time() * BLINK_PER_SECOND)) % 2 == 0)
@@ -196,7 +196,7 @@ final class RouteScreen implements Screen {
                         x,
                         SECTOR_LABEL_Y_UI_PX,
                         RoomPlan.sectorName(i / SECTOR).substring(0, SECTOR_LABEL_CHARS),
-                        i / SECTOR == run.room().sector() ? Pal.RUST_6 : Gui.DIM);
+                        i / SECTOR == run.view().room().sector() ? Pal.RUST_6 : Gui.DIM);
         }
     }
 

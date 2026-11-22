@@ -210,7 +210,7 @@ final class ScreenFlow implements ScreenNavigation {
         int tab = 0;
         if (session.run() != null && current().showsOutcome())
             for (var tree : ch.zhaw.abyss.application.SkillTree.values())
-                if (tree.diver() == session.run().player().diver()) tab = tree.ordinal();
+                if (tree.diver() == session.run().view().player().diver()) tab = tree.ordinal();
         screens.career().open(tab);
         setScreen(ScreenId.CAREER);
     }

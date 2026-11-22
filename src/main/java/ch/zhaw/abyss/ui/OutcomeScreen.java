@@ -112,7 +112,7 @@ final class OutcomeScreen implements Screen {
         var run = services.run();
         var service = services.service();
         var f = g.frame();
-        boolean won = run.phase() == GameRun.Phase.VICTORY;
+        boolean won = run.view().phase() == GameRun.Phase.VICTORY;
         g.header(
                 won ? "BRÜCKE EROBERT" : "SIGNAL VERLOREN",
                 won ? "DU BESTIMMST DEN KURS." : "DAS BOOT FÄHRT WEITER. DU AUCH.",
@@ -145,12 +145,12 @@ final class OutcomeScreen implements Screen {
                 STATS_PANEL_WIDTH_UI_PX,
                 STATS_PANEL_HEIGHT_UI_PX);
         String[] values = {
-            String.format("%02d/%d", run.room().depth() + 1, RoomGenerator.ROOM_COUNT),
-            "" + run.kills(),
+            String.format("%02d/%d", run.view().room().depth() + 1, RoomGenerator.ROOM_COUNT),
+            "" + run.view().kills(),
             String.format(
                     "%02d:%02d",
-                    (int) run.elapsed() / SECONDS_PER_MINUTE,
-                    (int) run.elapsed() % SECONDS_PER_MINUTE),
+                    (int) run.view().elapsed() / SECONDS_PER_MINUTE,
+                    (int) run.view().elapsed() % SECONDS_PER_MINUTE),
             "+" + service.lastCoreReward()
         };
         String[] names = {"ERREICHTER RAUM", "GEGNER BESIEGT", "TAUCHZEIT", "KERNE"};
@@ -170,12 +170,14 @@ final class OutcomeScreen implements Screen {
                 STAT_X_UI_PX,
                 SUMMARY_Y_UI_PX,
                 "DURCHLAUF "
-                        + (run.cycle() + 1)
+                        + (run.view().cycle() + 1)
                         + "  ·  SCHWIERIGKEIT "
-                        + run.pressure()
-                        + (run.escalation() > 0 ? "  ·  ESKALATION " + run.escalation() : "")
+                        + run.view().pressure()
+                        + (run.view().escalation() > 0
+                                ? "  ·  ESKALATION " + run.view().escalation()
+                                : "")
                         + "  ·  LEVEL "
-                        + run.player().level(),
+                        + run.view().player().level(),
                 Gui.MUTED);
     }
 
@@ -196,7 +198,7 @@ final class OutcomeScreen implements Screen {
                             + report.rank()
                             + (report.rankUps() > 0 ? " (+" + report.rankUps() + ")" : "")
                             + "  ·  "
-                            + run.player().diver().title().toUpperCase()
+                            + run.view().player().diver().title().toUpperCase()
                             + " RANG "
                             + report.classRank()
                             + (report.classRankUps() > 0
@@ -256,7 +258,7 @@ final class OutcomeScreen implements Screen {
             context.session().finishEnding();
         else if (key.restarts()
                 && context.session().run() != null
-                && context.session().run().phase() == GameRun.Phase.DEFEAT)
+                && context.session().run().view().phase() == GameRun.Phase.DEFEAT)
             context.session().startRun(context.service().profile().loadout(), System.nanoTime());
     }
 

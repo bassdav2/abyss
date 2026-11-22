@@ -63,15 +63,15 @@ final class LevelUpScreen implements Screen {
     @Override
     public void draw(Gui g, boolean inGameModal) {
         var run = services.run();
-        var p = run.player();
-        int shown = p.level() - run.pendingLevelUps() + 1;
+        var p = run.view().player();
+        int shown = p.level() - run.view().pendingLevelUps() + 1;
         g.header(
                 "LEVEL " + shown,
-                run.pendingLevelUps() > SINGLE_PENDING_CHOICE
-                        ? "WÄHLE · NOCH " + (run.pendingLevelUps() - 1) + " WEITERE"
+                run.view().pendingLevelUps() > SINGLE_PENDING_CHOICE
+                        ? "WÄHLE · NOCH " + (run.view().pendingLevelUps() - 1) + " WEITERE"
                         : "WÄHLE EIN UPGRADE",
                 Tone.VIOLET);
-        cards.cards(g, run.levelOffers(), CARDS_Y_UI_PX);
+        cards.cards(g, run.view().levelOffers(), CARDS_Y_UI_PX);
         g.prefer("offer.0");
         var f = g.frame();
         f.fill(0, FOOT, W, H - FOOT, FOOT_BAR);
@@ -103,10 +103,10 @@ final class LevelUpScreen implements Screen {
      */
     void chooseLevel(int index) {
         var run = services.run();
-        var offers = run.levelOffers();
+        var offers = run.view().levelOffers();
         if (index < 0 || index >= offers.size()) return;
         if (services.service().chooseLevelUp(offers.get(index))) {
-            if (run.pendingLevelUps() == 0) navigation.play();
+            if (run.view().pendingLevelUps() == 0) navigation.play();
         } else services.toast("Nicht möglich");
     }
 

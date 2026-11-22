@@ -114,7 +114,7 @@ final class MapScreen implements Screen {
         var f = g.frame();
         g.header("BOOTSKARTE", "VIERUNDZWANZIG RÄUME.", Tone.TEAL);
         drawSectors(g, f, run);
-        var room = run.room();
+        var room = run.view().room();
         g.panel(MARGIN_UI_PX, INFO_PANEL_Y_UI_PX, INFO_PANEL_WIDTH_UI_PX, INFO_PANEL_HEIGHT_UI_PX);
         g.center(
                 CX,
@@ -131,7 +131,7 @@ final class MapScreen implements Screen {
                 RUN_LINE_Y_UI_PX,
                 String.format(
                         "DURCHLAUF %d  ·  ESKALATION %d  ·  %d GEGNER BESIEGT",
-                        run.cycle() + 1, run.escalation(), run.kills()),
+                        run.view().cycle() + 1, run.view().escalation(), run.view().kills()),
                 Gui.MUTED);
         g.prefer("resume");
         if (g.button(
@@ -166,7 +166,7 @@ final class MapScreen implements Screen {
                                     + i * RoomGenerator.SECTOR_ROOMS * roomW
                                     + SECTOR_CENTER_ROOMS * roomW)
                             * WorldRenderer.UI;
-            boolean here = i == run.room().sector();
+            boolean here = i == run.view().room().sector();
             g.bigCenter(
                     cx,
                     SECTOR_NAME_Y_UI_PX,
@@ -180,7 +180,7 @@ final class MapScreen implements Screen {
                     SECTOR_RULE_THICKNESS_UI_PX,
                     here ? Pal.RUST_4 : SECTOR_RULE_IDLE);
             String boss =
-                    i == RoomGenerator.SECTORS - 1 && run.cycle() > 0
+                    i == RoomGenerator.SECTORS - 1 && run.view().cycle() > 0
                             ? "PRISMENKAISERIN"
                             : bosses[i];
             g.center(cx, BOSS_NAME_Y_UI_PX + (i % 2) * BOSS_NAME_STAGGER_UI_PX, boss, Gui.DIM);

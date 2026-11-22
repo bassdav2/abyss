@@ -121,7 +121,7 @@ final class InventoryScreen implements Screen {
     @Override
     public void draw(Gui g, boolean inGameModal) {
         var run = services.run();
-        var p = run.player();
+        var p = run.view().player();
         var s = p.stats();
         var f = g.frame();
         g.header("AUSRÜSTUNG", p.diver().title().toUpperCase(), Tone.TEAL);

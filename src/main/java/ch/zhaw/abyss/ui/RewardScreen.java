@@ -74,8 +74,8 @@ final class RewardScreen implements Screen {
     @Override
     public void draw(Gui g, boolean inGameModal) {
         var run = services.run();
-        var p = run.player();
-        var kind = run.room().kind();
+        var p = run.view().player();
+        var kind = run.view().room().kind();
         String kicker, title;
         switch (kind) {
             case MERCHANT -> {
@@ -84,7 +84,7 @@ final class RewardScreen implements Screen {
             }
             case WORKSHOP -> {
                 kicker = "WERKSTATT";
-                title = run.repaired() ? "REPARIERT. VOLLE ENERGIE." : "DURCHATMEN.";
+                title = run.view().repaired() ? "REPARIERT. VOLLE ENERGIE." : "DURCHATMEN.";
             }
             case ELITE -> {
                 kicker = "SELTENE BEUTE";
@@ -101,7 +101,7 @@ final class RewardScreen implements Screen {
         }
         boolean shop = kind == RoomPlan.Kind.MERCHANT || kind == RoomPlan.Kind.WORKSHOP;
         g.header(kicker, title, shop ? Tone.AMBER : Tone.TEAL);
-        var offers = run.offers();
+        var offers = run.view().offers();
         drawOffers(g, offers, shop);
         g.prefer("offer.0");
         drawFooter(g, p, offers, shop);
@@ -169,11 +169,11 @@ final class RewardScreen implements Screen {
      */
     void choose(int index) {
         var run = services.run();
-        if (index < 0 || index >= run.offers().size()) return;
+        if (index < 0 || index >= run.view().offers().size()) return;
         boolean shop =
-                run.room().kind() == RoomPlan.Kind.MERCHANT
-                        || run.room().kind() == RoomPlan.Kind.WORKSHOP;
-        if (services.service().take(run.offers().get(index))) {
+                run.view().room().kind() == RoomPlan.Kind.MERCHANT
+                        || run.view().room().kind() == RoomPlan.Kind.WORKSHOP;
+        if (services.service().take(run.view().offers().get(index))) {
             if (!shop) navigation.play();
         } else services.toast("Nicht möglich");
     }

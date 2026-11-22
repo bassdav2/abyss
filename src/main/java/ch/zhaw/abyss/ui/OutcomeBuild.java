@@ -74,7 +74,7 @@ final class OutcomeBuild {
         g.text(MARGIN_UI_PX, BUILD_LABEL_Y_UI_PX, "BUILD", Pal.TEAL_5);
         int i = 0;
         for (var item : Item.values())
-            if (run.player().stacks(item) > 0 && i < BUILD_MAX_ICONS) {
+            if (run.view().player().stacks(item) > 0 && i < BUILD_MAX_ICONS) {
                 int x = MARGIN_UI_PX + (i % BUILD_ICONS_PER_ROW) * BUILD_ICON_SPACING_UI_PX,
                         y =
                                 BUILD_GRID_Y_UI_PX
@@ -91,14 +91,16 @@ final class OutcomeBuild {
             }
         if (i == 0) g.text(MARGIN_UI_PX, BUILD_EMPTY_Y_UI_PX, "Keine Upgrades.", Gui.MUTED);
         g.icon(
-                IconArt.weapon(run.player().weapon()),
+                IconArt.weapon(run.view().player().weapon()),
                 MARGIN_UI_PX,
                 WEAPON_ICON_Y_UI_PX,
                 WEAPON_ICON_SCALE);
         g.text(
                 WEAPON_TEXT_X_UI_PX,
                 WEAPON_TEXT_Y_UI_PX,
-                run.player().weapon().title() + " · Stufe " + run.player().weaponLevel(),
+                run.view().player().weapon().title()
+                        + " · Stufe "
+                        + run.view().player().weaponLevel(),
                 Gui.MUTED);
     }
 }

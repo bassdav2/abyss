@@ -78,7 +78,7 @@ final class ShrineScreen implements Screen {
         var run = services.run();
         var f = g.frame();
         g.header("SCHREIN", "EIN OPFER, EIN HANDEL.", Tone.VIOLET);
-        var deals = run.deals();
+        var deals = run.view().deals();
         int w = CARD_WIDTH_UI_PX, gap = CARD_GAP_UI_PX;
         int left = CX - (deals.size() * w + (deals.size() - 1) * gap) / 2;
         for (int i = 0; i < deals.size(); i++) {
@@ -90,8 +90,14 @@ final class ShrineScreen implements Screen {
                                             Math.round(
                                                     Math.sin(g.time() * BOB_RADIANS_PER_SECOND + i)
                                                             * BOB_AMPLITUDE_UI_PX);
-            if (g.card("offer." + i, x, y, w, CARD_HEIGHT_UI_PX, Pal.VIOLET_4, !run.dealTaken()))
-                acceptDeal(i);
+            if (g.card(
+                    "offer." + i,
+                    x,
+                    y,
+                    w,
+                    CARD_HEIGHT_UI_PX,
+                    Pal.VIOLET_4,
+                    !run.view().dealTaken())) acceptDeal(i);
             g.text(x + LABEL_X_UI_PX, y + LABEL_Y_UI_PX, "HANDEL " + (i + 1), Pal.VIOLET_5);
             ShrineDealCard.drawDealIcon(g, f, x, y, w);
             ShrineDealCard.drawDealTexts(g, deal, x, y, w);
@@ -113,7 +119,7 @@ final class ShrineScreen implements Screen {
      * @param run Tauchgang, am Anfang des Bildes gelesen
      */
     private void drawFooter(Gui g, GameRun run) {
-        var p = run.player();
+        var p = run.view().player();
         footer(
                 g,
                 p.salvage(),
@@ -139,8 +145,8 @@ final class ShrineScreen implements Screen {
      */
     void acceptDeal(int index) {
         var run = services.run();
-        if (index < 0 || index >= run.deals().size()) return;
-        if (services.service().acceptDeal(run.deals().get(index))) navigation.play();
+        if (index < 0 || index >= run.view().deals().size()) return;
+        if (services.service().acceptDeal(run.view().deals().get(index))) navigation.play();
         else services.toast("Dafür fehlt dir etwas");
     }
 

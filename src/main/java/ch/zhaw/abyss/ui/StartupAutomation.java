@@ -72,11 +72,13 @@ final class StartupAutomation {
                 if (window.run() != null) window.pause();
             }
             case "route" -> {
-                if (window.run() != null && window.run().phase() == GameRun.Phase.ROOM_CLEARED)
+                if (window.run() != null
+                        && window.run().view().phase() == GameRun.Phase.ROOM_CLEARED)
                     window.route();
             }
             case "reward" -> {
-                if (window.run() != null && window.run().phase() == GameRun.Phase.ROOM_CLEARED)
+                if (window.run() != null
+                        && window.run().view().phase() == GameRun.Phase.ROOM_CLEARED)
                     window.reward();
             }
             default -> {}

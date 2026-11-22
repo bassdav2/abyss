@@ -156,7 +156,7 @@ final class LargeOfferCard {
      * @param h Höhe in Oberflächenpixeln
      */
     void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
-        var p = nav.run().player();
+        var p = nav.run().view().player();
         boolean enabled = presentation.possible(offer);
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;

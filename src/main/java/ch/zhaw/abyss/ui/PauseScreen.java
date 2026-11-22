@@ -132,14 +132,14 @@ final class PauseScreen implements Screen {
     @Override
     public void draw(Gui g, boolean inGameModal) {
         var run = services.run();
-        var p = run.player();
+        var p = run.view().player();
         drawMenu(g);
         // Überblick über den laufenden Tauchgang
         int x = CX + OVERVIEW_OFFSET_UI_PX;
         g.panel(x, PANEL_Y_UI_PX, OVERVIEW_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
         g.text(x + OVERVIEW_INSET_UI_PX, OVERVIEW_TITLE_Y_UI_PX, "TAUCHGANG", Pal.TEAL_5);
         drawFacts(g, run, p, x);
-        var threat = run.room().threat();
+        var threat = run.view().room().threat();
         if (threat != Threat.NONE)
             g.wrap(
                     x + OVERVIEW_INSET_UI_PX,
@@ -153,7 +153,7 @@ final class PauseScreen implements Screen {
                 ROOM_LINE_Y_UI_PX,
                 String.format(
                         "RAUM %02d/%d  ·  SEED %d",
-                        run.room().depth() + 1, RoomGenerator.ROOM_COUNT, run.seed()),
+                        run.view().room().depth() + 1, RoomGenerator.ROOM_COUNT, run.view().seed()),
                 Gui.DIM);
         g.center(
                 CX,
@@ -218,18 +218,21 @@ final class PauseScreen implements Screen {
      */
     private static void drawFacts(Gui g, GameRun run, Player p, int x) {
         String[][] facts = {
-            {"RAUM", String.format("%02d/%d", run.room().depth() + 1, RoomGenerator.ROOM_COUNT)},
-            {"DURCHLAUF", "" + (run.cycle() + 1)},
-            {"SCHWIERIGKEIT", "" + run.pressure()},
-            {"ESKALATION", run.escalation() > 0 ? "" + run.escalation() : "–"},
+            {
+                "RAUM",
+                String.format("%02d/%d", run.view().room().depth() + 1, RoomGenerator.ROOM_COUNT)
+            },
+            {"DURCHLAUF", "" + (run.view().cycle() + 1)},
+            {"SCHWIERIGKEIT", "" + run.view().pressure()},
+            {"ESKALATION", run.view().escalation() > 0 ? "" + run.view().escalation() : "–"},
             {"LEVEL", "" + p.level()},
-            {"GEGNER BESIEGT", "" + run.kills()},
+            {"GEGNER BESIEGT", "" + run.view().kills()},
             {
                 "TAUCHZEIT",
                 String.format(
                         "%02d:%02d",
-                        (int) run.elapsed() / SECONDS_PER_MINUTE,
-                        (int) run.elapsed() % SECONDS_PER_MINUTE)
+                        (int) run.view().elapsed() / SECONDS_PER_MINUTE,
+                        (int) run.view().elapsed() % SECONDS_PER_MINUTE)
             },
             {"UPGRADES", "" + p.items().values().stream().mapToInt(Integer::intValue).sum()},
             {"SCHROTT", "" + p.salvage()},

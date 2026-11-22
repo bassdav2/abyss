@@ -33,7 +33,7 @@ final class OfferPresentation {
      * @return ob das Angebot möglich ist
      */
     boolean possible(Offer offer) {
-        var p = nav.run().player();
+        var p = nav.run().view().player();
         return switch (offer.type()) {
             case ITEM -> p.stacks(offer.item()) < p.maxStacks(offer.item());
             case REPAIR_KIT -> p.repairKits() < p.stats().maxRepairKits();
@@ -64,7 +64,7 @@ final class OfferPresentation {
      * @return Kennzeile
      */
     String tag(Offer offer) {
-        var p = nav.run().player();
+        var p = nav.run().view().player();
         return switch (offer.type()) {
             case ITEM ->
                     offer.item().evolution()
@@ -87,7 +87,7 @@ final class OfferPresentation {
      * @return Symbol
      */
     Sprite icon(Offer offer) {
-        var p = nav.run().player();
+        var p = nav.run().view().player();
         return switch (offer.type()) {
             case ITEM -> IconArt.item(offer.item());
             case WEAPON -> IconArt.weapon(offer.weapon());

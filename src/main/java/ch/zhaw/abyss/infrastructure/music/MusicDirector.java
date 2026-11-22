@@ -98,15 +98,15 @@ public final class MusicDirector {
      */
     public static Cue cue(GameRun run, boolean title, double overlay) {
         if (title || run == null) return new Cue(SongIds.TITLE, 1, 0, 1);
-        var phase = run.phase();
+        var phase = run.view().phase();
         if (phase == GameRun.Phase.VICTORY) return new Cue(SongIds.ENDING, 1, 0, 1);
-        var room = run.room();
+        var room = run.view().room();
         String sector = sector(room);
         if (phase == GameRun.Phase.DEFEAT)
             return new Cue(song(run, sector), 0, DEFEAT_MUFFLE, DEFEAT_TEMPO_FACTOR);
         double muffle = muffle(run, overlay);
         String song = song(run, sector);
-        var boss = run.boss();
+        var boss = run.view().boss();
         if (boss != null && phase == GameRun.Phase.RUNNING)
             return new Cue(song, bossIntensity(boss), muffle, bossTempo(boss));
         return new Cue(song, roomIntensity(run, room, phase), muffle, 1);
@@ -132,7 +132,7 @@ public final class MusicDirector {
      */
     private static double muffle(GameRun run, double overlay) {
         double muffle = Math.max(0, Math.min(1, overlay));
-        var player = run.player();
+        var player = run.view().player();
         double health = player.maxHealth() > 0 ? player.health() / player.maxHealth() : 1;
         if (health < LOW_HEALTH_SHARE)
             muffle =
@@ -185,12 +185,13 @@ public final class MusicDirector {
      * @return Stückkennung
      */
     private static String song(GameRun run, String sector) {
-        var room = run.room();
-        var boss = run.boss();
-        if (boss != null && run.phase() == GameRun.Phase.RUNNING) return bossSong(boss.kind());
+        var room = run.view().room();
+        var boss = run.view().boss();
+        if (boss != null && run.view().phase() == GameRun.Phase.RUNNING)
+            return bossSong(boss.kind());
         return switch (room.kind()) {
             case CACHE, MERCHANT, SHRINE, WORKSHOP -> SongIds.HAVEN;
-            case COMBAT, ELITE -> run.escalation() > 0 ? SongIds.ABYSS : sector;
+            case COMBAT, ELITE -> run.view().escalation() > 0 ? SongIds.ABYSS : sector;
             default -> sector;
         };
     }
@@ -220,15 +221,15 @@ public final class MusicDirector {
     private static double combat(GameRun run, GameRun.Phase phase) {
         if (phase != GameRun.Phase.RUNNING) return CLEARED_INTENSITY;
         int alive = 0;
-        for (Enemy enemy : run.enemies()) if (enemy.alive() && !enemy.kind().boss()) alive++;
+        for (Enemy enemy : run.view().enemies()) if (enemy.alive() && !enemy.kind().boss()) alive++;
         if (alive == 0) return EMPTY_ROOM_INTENSITY;
-        double full = run.escalation() > 0 ? FULL_SWARM_ESCALATED_COUNT : FULL_SWARM_COUNT;
+        double full = run.view().escalation() > 0 ? FULL_SWARM_ESCALATED_COUNT : FULL_SWARM_COUNT;
         double value =
                 COMBAT_BASE_INTENSITY
                         + COMBAT_RANGE_INTENSITY
                                 * Math.min(1, Math.log1p(alive) / Math.log1p(full));
-        if (run.room().threat() != Threat.NONE || run.room().kind() == RoomPlan.Kind.ELITE)
-            value += THREAT_BONUS_INTENSITY;
+        if (run.view().room().threat() != Threat.NONE
+                || run.view().room().kind() == RoomPlan.Kind.ELITE) value += THREAT_BONUS_INTENSITY;
         return Math.min(1, value);
     }
 }

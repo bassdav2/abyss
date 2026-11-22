@@ -108,7 +108,7 @@ final class FrameLoop {
         while (clock.stepDue()) {
             service.step(
                     SimulationClock.STEP_SECONDS,
-                    input.frame(renderer.screenX(session.run().player().x())));
+                    input.frame(renderer.screenX(session.run().view().player().x())));
             clock.consumeStep();
         }
         for (var event : session.run().drainEvents()) {

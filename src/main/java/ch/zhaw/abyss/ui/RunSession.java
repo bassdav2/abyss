@@ -109,16 +109,17 @@ final class RunSession {
      * @param dt Bildzeit in Sekunden
      */
     void update(double dt) {
-        if (run.pendingLevelUps() > 0
-                && (run.phase() == GameRun.Phase.RUNNING
-                        || run.phase() == GameRun.Phase.ROOM_CLEARED)) {
+        if (run.view().pendingLevelUps() > 0
+                && (run.view().phase() == GameRun.Phase.RUNNING
+                        || run.view().phase() == GameRun.Phase.ROOM_CLEARED)) {
             window.screenFlow().setScreen(ScreenId.LEVEL_UP);
             window.playSound("upgrade");
         }
-        if (run.phase() == GameRun.Phase.DEFEAT || run.phase() == GameRun.Phase.VICTORY) {
+        if (run.view().phase() == GameRun.Phase.DEFEAT
+                || run.view().phase() == GameRun.Phase.VICTORY) {
             outcomeDelay += dt;
             if (outcomeDelay
-                    > (run.phase() == GameRun.Phase.VICTORY
+                    > (run.view().phase() == GameRun.Phase.VICTORY
                             ? VICTORY_OUTCOME_DELAY_SECONDS
                             : DEFEAT_OUTCOME_DELAY_SECONDS)) outcome();
         }
@@ -129,10 +130,10 @@ final class RunSession {
      * öffnet sonst den passenden Bildschirm oder meldet, warum nichts geschieht.
      */
     void interact() {
-        var interaction = run.interaction();
+        var interaction = run.view().interaction();
         switch (interaction) {
             case REWARD -> {
-                var offers = run.offers();
+                var offers = run.view().offers();
                 if (offers.size() == 1 && offers.getFirst().type() == Offer.Type.SUPPLIES)
                     service.take(offers.getFirst());
                 else window.reward();
@@ -147,7 +148,7 @@ final class RunSession {
             case EXIT -> window.route();
             case LOCKED -> window.toast("Verriegelt · Sichere zuerst den Raum");
             case NONE -> {
-                if (run.phase() == GameRun.Phase.ROOM_CLEARED)
+                if (run.view().phase() == GameRun.Phase.ROOM_CLEARED)
                     window.toast("E an der Beute oder an der Tür rechts");
             }
         }
@@ -158,7 +159,7 @@ final class RunSession {
      */
     void outcome() {
         window.screenFlow().setScreen(ScreenId.OUTCOME);
-        if (run != null && run.phase() == GameRun.Phase.VICTORY && !endingSeen) {
+        if (run != null && run.view().phase() == GameRun.Phase.VICTORY && !endingSeen) {
             // Erst die Siegesszene zeigen, danach die Auswertung.
             endingSeen = true;
             ending.start();
@@ -224,7 +225,7 @@ final class RunSession {
         if (intro.stopped()) return;
         intro.stop();
         input.clear();
-        renderer.hud().roomCard(run.room());
+        renderer.hud().roomCard(run.view().room());
     }
 
     /** Setzt den gespeicherten Tauchgang fort oder meldet, dass keiner vorliegt. */
@@ -251,7 +252,7 @@ final class RunSession {
         clock.clearHitStop();
         renderer.look(service.profile().cosmetics());
         renderer.clearEffects();
-        renderer.hud().roomCard(run.room());
+        renderer.hud().roomCard(run.view().room());
         window.play();
     }
 
@@ -267,7 +268,7 @@ final class RunSession {
             renderer.clearEffects();
             renderer.hud()
                     .banner(
-                            "DURCHLAUF " + (run.cycle() + 1),
+                            "DURCHLAUF " + (run.view().cycle() + 1),
                             "Das Boot taucht tiefer",
                             Pal.RUST_6,
                             CYCLE_BANNER_SECONDS);

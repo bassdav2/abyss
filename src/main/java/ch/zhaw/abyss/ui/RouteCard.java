@@ -126,7 +126,7 @@ final class RouteCard {
                 mw = w - MONITOR_INSETS_UI_PX,
                 mh = MONITOR_HEIGHT_UI_PX;
         g.screen(mx, my, mw, mh, Tone.TEAL);
-        var art = services.bank().room(room, run.seed());
+        var art = services.bank().room(room, run.view().seed());
         RoomCamera.drawCameraPicture(g, f, art, index, new Monitor(mx, my, mw, mh));
         RoomCamera.drawCameraOverlay(g, f, room, index, new Monitor(mx, my, mw, mh));
         var threat = room.threat();
@@ -224,7 +224,7 @@ final class RouteCard {
                                 Pal.RED_4,
                                 DETAIL_MAX_LINES)
                         + DETAIL_GAP_UI_PX;
-        boolean ready = threat.prepared(run.player());
+        boolean ready = threat.prepared(run.view().player());
         dy +=
                 g.wrap(
                                 x + TEXT_INSET_UI_PX,
