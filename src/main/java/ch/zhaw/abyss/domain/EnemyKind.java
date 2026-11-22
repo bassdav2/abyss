@@ -184,16 +184,12 @@ public enum EnemyKind {
         this.armor = armor;
     }
 
-    /**
-     * @return {@code true} für die Bosse der vier Sektionen und die Prismenkaiserin
-     */
+    /** Ob die Art ein Boss ist: die Bosse der vier Sektionen und die Prismenkaiserin. */
     public boolean boss() {
         return BOSSES.contains(this);
     }
 
-    /**
-     * @return {@code true} für Schwarmgegner, die in Horden nachströmen
-     */
+    /** Ob die Art ein Schwarmgegner ist, der in Horden nachströmt. */
     public boolean swarm() {
         return SWARM.contains(this);
     }
@@ -206,9 +202,7 @@ public enum EnemyKind {
         return STATIONARY.contains(this);
     }
 
-    /**
-     * @return {@code true}, wenn die Art keine Schwerkraft hat
-     */
+    /** Ob die Art keine Schwerkraft hat. */
     public boolean flying() {
         return FLYING.contains(this);
     }
@@ -230,9 +224,7 @@ public enum EnemyKind {
         return swarm() ? SWARM_SPAWN_SECONDS : this == EGG ? EGG_SPAWN_SECONDS : SPAWN_SECONDS;
     }
 
-    /**
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
@@ -245,37 +237,27 @@ public enum EnemyKind {
         return threat;
     }
 
-    /**
-     * @return früheste Sektion ab 0, in der die Art auftaucht
-     */
+    /** Früheste Sektion ab 0, in der die Art auftaucht. */
     public int minSector() {
         return minSector;
     }
 
-    /**
-     * @return Schrott beim Abschuss
-     */
+    /** Schrott beim Abschuss. */
     public int salvage() {
         return salvage;
     }
 
-    /**
-     * @return Grundleben vor jeder Skalierung
-     */
+    /** Grundleben vor jeder Skalierung. */
     public double baseHealth() {
         return health;
     }
 
-    /**
-     * @return Breite der Trefferzone in Welteinheiten
-     */
+    /** Breite der Trefferzone in Welteinheiten. */
     public double baseWidth() {
         return width;
     }
 
-    /**
-     * @return Höhe der Trefferzone in Welteinheiten
-     */
+    /** Höhe der Trefferzone in Welteinheiten. */
     public double baseHeight() {
         return height;
     }
@@ -288,10 +270,7 @@ public enum EnemyKind {
         return this == CAPTAIN;
     }
 
-    /**
-     * @return Faktor auf den Schaden, solange die Panzerung eines Bosses wirkt; 1 bedeutet
-     *     ungepanzert
-     */
+    /** Faktor auf den Schaden, solange die Panzerung eines Bosses wirkt; 1 bedeutet ungepanzert. */
     public double armor() {
         return armor;
     }
