@@ -6,8 +6,8 @@ import java.util.Random;
 
 /**
  * Erzeugt reproduzierbar den Raumplan jeder Position einer Route durch vier Sektionen mit je einem
- * Wächter. Seed, Zyklus und Druckstufe bestimmen Raumarten, Geometrie, Gegnerwellen und Kisten; der
- * Weg nach vorn existiert immer.
+ * Wächter. Seed, Durchlauf und Schwierigkeit bestimmen Raumarten, Geometrie, Gegnerwellen und
+ * Kisten; der Weg nach vorn existiert immer.
  *
  * <p>Nicht zuständig für die einzelnen Schritte: Route ({@link RouteMap}), Zufallsströme ({@link
  * RoomStreams}), Eskalation ({@link Escalation}), Geometrie ({@link LayoutGenerator}), Raumzustand
@@ -29,7 +29,7 @@ public final class RoomGenerator {
     public static final int ROOM_COUNT = RouteMap.ROOM_COUNT;
 
     /**
-     * Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Zyklus. Ohne Aufrufer
+     * Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Durchlaufs. Ohne Aufrufer
      * ausserhalb; bleibt wegen der öffentlichen Schnittstelle.
      */
     public static final int ESCALATION_START = Escalation.START_DEPTH;
@@ -49,13 +49,13 @@ public final class RoomGenerator {
     /** Routen-Seed. */
     private final long seed;
 
-    /** Zyklus ab 0. */
+    /** Durchlauf ab 0. */
     private final int cycle;
 
-    /** Druckstufe ab 0. */
+    /** Schwierigkeit ab 0. */
     private final int pressure;
 
-    /** Aufbau der Route für Seed und Zyklus. */
+    /** Aufbau der Route für Seed und Durchlauf. */
     private final RouteMap route;
 
     /** Schritt des Raumzustands. */
@@ -71,11 +71,11 @@ public final class RoomGenerator {
     private final WaveGenerator waveGenerator;
 
     /**
-     * Generator für eine Route; legt die Schritte mit Zyklus und Druckstufe an. Zieht nicht.
+     * Generator für eine Route; legt die Schritte mit Durchlauf und Schwierigkeit an. Zieht nicht.
      *
      * @param seed Routen-Seed
-     * @param cycle Zyklus ab 0
-     * @param pressure Druckstufe ab 0
+     * @param cycle Durchlauf ab 0
+     * @param pressure Schwierigkeit ab 0
      */
     public RoomGenerator(long seed, int cycle, int pressure) {
         this.seed = seed;
@@ -89,10 +89,10 @@ public final class RoomGenerator {
     }
 
     /**
-     * Generator ohne Druckstufe.
+     * Generator mit Schwierigkeit 0.
      *
      * @param seed Routen-Seed
-     * @param cycle Zyklus ab 0
+     * @param cycle Durchlauf ab 0
      */
     public RoomGenerator(long seed, int cycle) {
         this(seed, cycle, 0);
@@ -101,10 +101,10 @@ public final class RoomGenerator {
     /**
      * Übergang: Leitet weiter an {@link Escalation#level(int, int)}.
      *
-     * <p>Eskalationsstufe eines Raums: 0 bis Raum 19 des ersten Zyklus, danach +1 je Raum über alle
-     * Zyklen. Sie treibt Schwarmgrösse, Raumbreite, Wellen und Gegnermischung im Endgame.
+     * <p>Eskalationsstufe eines Raums: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum über
+     * alle Durchläufe. Sie treibt Schwarmgrösse, Raumbreite, Wellen und Gegnermischung im Endgame.
      *
-     * @param cycle Zyklus ab 0
+     * @param cycle Durchlauf ab 0
      * @param depth Raumposition
      * @return Eskalationsstufe ab 0
      */
@@ -148,7 +148,7 @@ public final class RoomGenerator {
      * Übergang: Leitet weiter an {@link RouteMap#bossDepth(int)}.
      *
      * @param depth Raumposition
-     * @return {@code true} für Sektorwächter und Brücke
+     * @return {@code true} für Wächterräume und Brücke
      */
     public static boolean bossDepth(int depth) {
         return RouteMap.bossDepth(depth);
@@ -255,7 +255,7 @@ public final class RoomGenerator {
      * Ohne Aufrufer; bleibt wegen der öffentlichen Schnittstelle.
      *
      * @param sector Sektorindex
-     * @return Wächter des Sektors im ersten Zyklus
+     * @return Wächter des Sektors im ersten Durchlauf
      */
     public static EnemyKind boss(int sector) {
         return boss(sector, 0);
@@ -265,8 +265,8 @@ public final class RoomGenerator {
      * Übergang: Leitet weiter an {@link SectorProfile#boss(int)}.
      *
      * @param sector Sektorindex
-     * @param cycle Zyklus ab 0
-     * @return Wächter des Sektors; auf der Brücke ab dem zweiten Zyklus die Prismenkaiserin
+     * @param cycle Durchlauf ab 0
+     * @return Wächter des Sektors; auf der Brücke ab dem zweiten Durchlauf die Prismenkaiserin
      */
     public static EnemyKind boss(int sector, int cycle) {
         return SectorProfile.of(sector).boss(cycle);
@@ -276,7 +276,7 @@ public final class RoomGenerator {
      * Kurzbeschreibung für die Routenwahl; zieht nicht.
      *
      * @param context Eckdaten des Raums
-     * @return Spieltext der Raumart, für Arena und Brücke nach Sektion und Zyklus
+     * @return Spieltext der Raumart, für Arena und Brücke nach Sektion und Durchlauf
      */
     private static String description(RoomContext context) {
         return switch (context.kind()) {
