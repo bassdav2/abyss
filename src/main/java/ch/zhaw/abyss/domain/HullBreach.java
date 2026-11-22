@@ -10,9 +10,6 @@ final class HullBreach {
     /** Dauer eines Hüllenbruchs in Sekunden. */
     static final double DURATION_SECONDS = 40;
 
-    /** Betrag der Ereignisse, die keinen Zahlenwert tragen. */
-    private static final int NO_EVENT_AMOUNT = 0;
-
     /** Abstand in Sekunden, in dem während des Hüllenbruchs eine weitere Welle eindringt. */
     private static final int WAVE_INTERVAL_SECONDS = 9;
 
@@ -92,14 +89,18 @@ final class HullBreach {
                 enemy.escaped = true;
                 run.emit(
                         new GameEvent(
-                                GameEvent.Type.MACHINE, enemy.x, enemy.y, NO_EVENT_AMOUNT, "FLEE"));
+                                GameEvent.Type.MACHINE,
+                                enemy.x,
+                                enemy.y,
+                                GameEvent.NO_AMOUNT,
+                                "FLEE"));
             }
         run.emit(
                 new GameEvent(
                         GameEvent.Type.MACHINE,
                         run.player.x,
                         WorldGeometry.FLOOR,
-                        NO_EVENT_AMOUNT,
+                        GameEvent.NO_AMOUNT,
                         "SEALED"));
         run.clearRoom();
     }
