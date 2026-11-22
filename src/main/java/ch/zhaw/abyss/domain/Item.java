@@ -10,6 +10,9 @@ import java.util.Map;
  * und Evolutionsrezept. Werte-Upgrades wirken über {@link StatSheet}; Auslöser-Upgrades werden an
  * benannten Stellen im Kampf ({@link Combat}) abgefragt.
  *
+ * <p>Muster: Datentabelle (eine Zeile je Upgrade), Mitspieler {@link Rarity}, {@link
+ * EvolutionRecipe}.
+ *
  * <p>Datentabelle: Spalten Titel, Wirkung je Stufe (zeilenweise), Stimmungstext, Seltenheit,
  * Höchststufe in Stufen (ohne Angabe die Vorgabe der Seltenheit), anfangs freigeschaltet (ohne
  * Angabe ja). Namen und Reihenfolge sind Speicher- und Zugvertrag (Spielstände, Kandidatenfolge der
