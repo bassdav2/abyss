@@ -50,8 +50,8 @@ public record Unlock(
         }
 
         /**
-         * Liefert den angezeigten Namen. Ohne Aufrufer; bleibt wegen des öffentlichen Vertrags
-         * ({@code MenuScreens} führt eigene Reiter).
+         * Liefert den angezeigten Namen; das Archiv beschriftet damit den Reiter der Kategorie
+         * ({@code ArchiveScreen}).
          *
          * @return angezeigter Name
          */

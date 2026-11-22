@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * Baut den Katalog der Freischaltungen in fester Reihenfolge aus sechs Quellen. Die Reihenfolge ist
- * die Anzeige: {@code MenuScreens} filtert je Kategorie und zeigt 20 Einträge je Seite in
+ * die Anzeige: {@code UnlockPage} filtert je Kategorie und zeigt 20 Einträge je Seite in
  * Katalogfolge.
  *
  * <p>Nicht zuständig für das Halten des Katalogs und die Suche ({@link Unlock}).
