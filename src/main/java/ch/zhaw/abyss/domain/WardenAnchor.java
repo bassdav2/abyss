@@ -5,8 +5,8 @@ package ch.zhaw.abyss.domain;
  * Figur beim Ausholen stand. Trifft der Anker, zieht er die Figur heran, und als nächster Angriff
  * folgt ein schneller Stampfer.
  *
- * <p>Nicht zuständig für den Treffer: Zug und Schrittmarke {@link WardenBrain#HOOKED} setzt {@link
- * ProjectileHits}, sobald der Anker die Figur erreicht.
+ * <p>Nicht zuständig für den Treffer: Den Zug der Figur führt {@link ProjectileHits} aus, die
+ * Schrittmarke {@link WardenBrain#HOOKED} setzt {@link WardenBrain#anchorLanded}.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link WardenBrain}.
  *

@@ -57,7 +57,7 @@ final class WardenBrain extends BossBrain {
 
     /**
      * Schrittmarke: Der Anker hat getroffen, der nächste Angriff ist ein Stampfer ({@value}). Sie
-     * wird ausserhalb gesetzt, in {@link ProjectileHits}, sobald der Anker die Figur erreicht.
+     * wird in {@link #anchorLanded} gesetzt, sobald der Anker die Figur erreicht.
      */
     static final int HOOKED = 1;
 
@@ -216,6 +216,14 @@ final class WardenBrain extends BossBrain {
     @Override
     void beforeEnd(Enemy enemy, GameRun run) {
         if (enemy.step != HOOKED) enemy.step = UNMARKED;
+    }
+
+    /** Merkt den Ankertreffer mit {@link #HOOKED}, solange der Ankerwurf läuft. */
+    @Override
+    public boolean anchorLanded(Enemy enemy) {
+        if (enemy.pattern != ANCHOR) return false;
+        enemy.step = HOOKED;
+        return true;
     }
 
     /** Abklingzeit in Sekunden, für alle Muster gleich. */

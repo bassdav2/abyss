@@ -5,9 +5,9 @@ package ch.zhaw.abyss.domain;
  * Angriffe eines Gegners.
  *
  * <p>Was eine Art sonst von den anderen unterscheidet, sagen Haken und Abfragen mit leerer Vorgabe:
- * die Folgen eines Abschusses ({@link #defeated}, {@link #detonate}) und feste Eigenschaften
- * ({@link #carriesCore}, {@link #immovable}, {@link #bearsShield}, {@link #bearsShell}). So muss
- * kein Aufrufer die Gegnerart abfragen.
+ * die Folgen eines Abschusses ({@link #defeated}, {@link #detonate}), eines Ankertreffers ({@link
+ * #anchorLanded}) und feste Eigenschaften ({@link #carriesCore}, {@link #immovable}, {@link
+ * #bearsShield}, {@link #bearsShell}). So muss kein Aufrufer die Gegnerart abfragen.
  *
  * <p>Zustandslos: Ein Exemplar wird von allen Gegnern derselben Art geteilt, alles Veränderliche
  * liegt am {@link Enemy}.
@@ -83,6 +83,17 @@ interface EnemyBehavior {
      * @return {@code true}, wenn die Art eine Schale trägt
      */
     default boolean bearsShell() {
+        return false;
+    }
+
+    /**
+     * Haken: Ein Anker dieses Gegners hat die Figur getroffen. Eine Art, die gerade einen Anker
+     * wirft, merkt sich den Treffer. Vorgabe: kein Ankerwurf.
+     *
+     * @param enemy Gegner, dem der Anker gehört
+     * @return {@code true}, wenn der Treffer zählt und der Anker die Figur heranzieht
+     */
+    default boolean anchorLanded(Enemy enemy) {
         return false;
     }
 }

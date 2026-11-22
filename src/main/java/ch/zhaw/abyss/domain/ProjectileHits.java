@@ -138,7 +138,7 @@ final class ProjectileHits {
     private void hook(Projectile q) {
         var p = run.player;
         for (var e : run.enemies)
-            if (e.id == q.owner && e.alive() && e.pattern == WardenBrain.ANCHOR) {
+            if (e.id == q.owner && e.alive() && e.behavior.anchorLanded(e)) {
                 double gap = Math.abs(e.x - p.x) - HOOK_STOP_GAP;
                 if (gap > 0)
                     p.moves.lungeVelocity =
@@ -146,7 +146,6 @@ final class ProjectileHits {
                                     * Math.min(
                                             HOOK_MAX_PULL_SPEED,
                                             gap * ComboAttack.LUNGE_SPEED_FACTOR);
-                e.step = WardenBrain.HOOKED;
                 run.emit(GameEvent.at(GameEvent.Type.HARPOON, p.x, p.centerY()));
             }
     }
