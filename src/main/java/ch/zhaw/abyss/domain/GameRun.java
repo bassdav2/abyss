@@ -18,8 +18,10 @@ import java.util.Set;
  * Angriffe und Fähigkeiten ({@link Arsenal}), Geschossflug ({@link Ballistics}), Fundstücke ({@link
  * Loot}), Belohnungen ({@link Rewards}), Raumtechnik ({@link Machinery}), Bedrohungen ({@link
  * ThreatRules}), Erzeugen und Pflege der Gegner ({@link EnemySpawner}, {@link EnemyUpkeep}), Wellen
- * und Schwärme ({@link WaveSequence}, {@link HordeSpawner}), Level-Ups ({@link LevelUps}) und die
- * Prüfung eines Spielstands ({@link CheckpointValidator}).
+ * und Schwärme ({@link WaveSequence}, {@link HordeSpawner}), Level-Ups ({@link LevelUps}), Erzeugen
+ * der Geschosse ({@link ProjectileSpawner}), Ansagen an der Tür ({@link RoomAnnouncer}), Wahl der
+ * Interaktion ({@link InteractionRules}) und die Prüfung eines Spielstands ({@link
+ * CheckpointValidator}).
  *
  * <p>Selbst besitzt die Klasse, was die Reihenfolge bestimmt: den aktuellen Raum, die Phase, den
  * Durchlauf, die Route, den Zufallsstrom des Raums, den Kennungszähler und den Spielstand des
@@ -283,8 +285,8 @@ public final class GameRun {
 
     /**
      * Anzahl feindlicher Geschosse in {@link #projectiles}, 0 bis {@link #MAX_HOSTILE_SHOTS};
-     * begrenzt das Sperrfeuer riesiger Schwärme. {@link #shoot} zählt hoch, {@link Ballistics}
-     * zählt in jedem Schritt neu.
+     * begrenzt das Sperrfeuer riesiger Schwärme. {@link ProjectileSpawner} zählt hoch, {@link
+     * Ballistics} zählt in jedem Schritt neu.
      */
     int hostileShots;
 
