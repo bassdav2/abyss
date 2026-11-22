@@ -72,20 +72,20 @@ final class CaptainBeams implements BossAttack {
     public void begin(Enemy enemy, GameRun run) {
         double width = run.layout().width();
         int count = enemy.phase >= BossBrain.FINAL_PHASE ? FINAL_PHASE_LANCE_COUNT : LANCE_COUNT;
-        double tx = run.player.x, ty = run.player.centerY();
+        double targetX = run.player.x, targetY = run.player.centerY();
         for (int i = 0; i < count; i++) {
-            double ox =
+            double originX =
                     GameRun.clamp(
-                            tx + (i - (count - 1) / 2.0) * ORIGIN_SPACING,
+                            targetX + (i - (count - 1) / 2.0) * ORIGIN_SPACING,
                             WALL_MARGIN,
                             width - WALL_MARGIN);
-            double oy = ORIGIN_Y + (i % 2) * ORIGIN_STAGGER;
-            double angle = Math.atan2(ty - oy, tx - ox);
+            double originY = ORIGIN_Y + (i % 2) * ORIGIN_STAGGER;
+            double angle = Math.atan2(targetY - originY, targetX - originX);
             run.lance(
                     CaptainBrain.steelLance(
                             run,
-                            ox,
-                            oy,
+                            originX,
+                            originY,
                             angle,
                             LANCE_SPEED,
                             LANCE_DAMAGE,
