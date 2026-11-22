@@ -12,13 +12,13 @@ Grundpalette: `ui/art/Pal.java` (Tinte/Meer, Stahl, Rost/Messing, Türkis, Gefah
 |---|---|---|
 | Spielfigur | `DiverArt` | Skelett-Posen (Hüfte, Hände, Füsse), Knie/Ellbogen per Zweigelenk-Kinematik, Kugelschattierung, Kontur; 15 Animationen; Garderobe als Farb-/Formparameter; Klassen-Accessoires |
 | Waffen | `DiverArt.weapon` | kleine Bitmaps, per inverser Abbildung lückenlos gedreht |
-| Gegner und Bosse | `EnemyArt`, `BossArt` | Grundformen mit Schattierung, Animation über Gliedmassenpositionen; 6 Animationen je Art |
+| Gegner und Bosse | `EnemyArt` mit Familienklassen (`CrawlerArt`, `DroneArt` …) und je einer Klasse pro Boss (`WardenArt`, `ReactorArt`, `BroodMotherArt`, `CaptainArt`, `EmpressArt`) | Grundformen mit Schattierung, Animation über Gliedmassenpositionen; 6 Animationen je Art |
 | Räume (33 Abteilungen) | `RoomArt` | Wandplatten mit Raster, Rumpfrippen, Deckenrohre, Bullaugen/Panoramafenster (transparent zum Meer), themenspezifische Requisiten, Laufstege, Bodengitter, Schablonenschrift, Rost/Algen; liefert Lichter, animierte Elemente und Vordergrund |
 | Meer | `Ocean` | Farbverlauf mit Bayer-Raster, Lichtschächte, Felsnadeln, Tang, Fischschwärme, Leuchtwesen, Leviathan, Meeresschnee – alles mit Parallaxe |
 | Objekte | `PropArt` | Kisten, Bergungskapsel, Händlerin, Kapelle, Werkbank, Schott, Beute, Geschosse |
 | Symbole | `IconArt` | 16 × 16 für 41 Module, 7 Waffen, 8 Fähigkeiten, Ressourcen, Raumarten |
 | Titel und Karte | `SubmarineScene` | Boot im Längsschnitt mit 24 beleuchteten Räumen; Auftakt und Siegesszene |
-| Raumtechnik | `MachinePainter` | Förderband mit laufenden Pfeilen, Dampfdüse mit Glühring, Turbinenrad, Presse mit Stempel und Warnzone, Laser-Emitter mit Leuchtstrahl, Konsole mit Bildschirm und Ladebalken |
+| Raumtechnik | `FixturePainters` mit je einem `FixturePainter` pro Anlagenart (`ConveyorPainter`, `VentPainter`, `FanPainter`, `PressPainter`, `LaserPainter`, `ConsolePainter`) | Förderband mit laufenden Pfeilen, Dampfdüse mit Glühring, Turbinenrad, Presse mit Stempel und Warnzone, Laser-Emitter mit Leuchtstrahl, Konsole mit Bildschirm und Ladebalken |
 | Menüs | `ui.gui.Gui` | Schottplatten mit Nieten, Terminals mit Zeilenraster, Tasten mit Druckeffekt, Hologramm-Karten mit Zielrahmen, Pegelregler, Kippschalter, Pixel-Mauszeiger |
 | Effekte | `Effects` | Partikel (Funken, Glut, Rauch, Staub, Blasen, Trümmer, Schleim, Eis, Sterne, Dampf, Flammen), Ringe, Blitze, Explosionen, Nachbilder, Bodenflecken |
 | Schrift | `pixel/font.txt` | eigene Bitmap-Schrift inkl. Umlauten |
