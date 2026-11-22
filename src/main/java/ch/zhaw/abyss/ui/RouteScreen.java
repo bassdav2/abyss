@@ -171,7 +171,6 @@ final class RouteScreen implements Screen {
      * @param run Tauchgang, am Anfang des Bildes gelesen
      */
     private static void drawRouteBar(Gui g, Frame f, GameRun run) {
-        // Routenleiste
         int count = RoomGenerator.ROOM_COUNT;
         int step = (WIDTH_UI_PX - BAR_INSETS_UI_PX) / (count - 1);
         for (int i = 0; i < count; i++) {

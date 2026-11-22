@@ -185,8 +185,8 @@ final class CareerScreen implements Screen {
         g.text(left + ACCOUNT_TREE_COUNT * (tabW + gap), GROUP_LABEL_Y_UI_PX, "KLASSEN", Gui.DIM);
     }
 
+    /** Zeichnet die Rangleiste in der Fusszeile. */
     private static void rankBar(Gui g, Career career, Frame f) {
-        // Rangleiste in der Fusszeile
         int barX = RANK_BAR_X_UI_PX, barW = RANK_BAR_WIDTH_UI_PX;
         g.big(
                 barX - RANK_LABEL_LEFT_OF_BAR_UI_PX,

@@ -194,8 +194,11 @@ final class WardrobeScreen implements Screen {
         g.prefer("look.0");
     }
 
+    /**
+     * Zeichnet die Wahlschalter für Anzug, Helm, Visier und Metallton; true, wenn alles Gewählte
+     * freigeschaltet ist.
+     */
     private boolean selectors(Gui g, GameService service, Profile profile) {
-        // Wahlschalter
         boolean allOwned = true;
         for (int c = 0; c < SELECTORS.size(); c++) {
             var s = SELECTORS.get(c);

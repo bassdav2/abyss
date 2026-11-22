@@ -178,7 +178,6 @@ final class LoadoutScreen implements Screen {
     }
 
     private void startOptions(Gui g) {
-        // Startoptionen
         g.panel(
                 GuiMetrics.SCREEN_MARGIN_UI_PX,
                 LOWER_ROW_Y_UI_PX,
@@ -233,8 +232,8 @@ final class LoadoutScreen implements Screen {
         }
     }
 
+    /** Zeichnet den Tauchhebel. */
     private void diveLever(Gui g, Frame f) {
-        // Tauchhebel
         g.panel(
                 LEVER_PANEL_X_UI_PX,
                 LOWER_ROW_Y_UI_PX,
