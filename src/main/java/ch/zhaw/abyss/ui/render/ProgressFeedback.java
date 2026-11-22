@@ -7,15 +7,15 @@ import ch.zhaw.abyss.ui.art.Pal;
 import java.util.Map;
 
 /**
- * Rückmeldung auf Fortschritt, Beute und Ausgang des Tauchgangs: Levelaufstieg, Ausrüstung,
- * Synergie, Heilung, Kauf, Fluch, Vorräte, Kistenbruch, Beute, Kerne, Evolution, Niederlage, Sieg
- * und Notfallkapsel.
+ * Rückmeldung auf Fortschritt, Beute und Ausgang des Tauchgangs: Level-Up, Ausrüstung, Synergie,
+ * Heilung, Kauf, Fluch, Vorräte, Kistenbruch, Beute, Kerne, Evolution, Niederlage, Sieg und
+ * Notfallkapsel.
  *
  * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
  * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class ProgressFeedback {
-    /** Mindeststärke des violetten Bildblitzes beim Levelaufstieg (0 bis 1). */
+    /** Mindeststärke des violetten Bildblitzes beim Level-Up (0 bis 1). */
     private static final double LEVEL_UP_FLASH_SHARE = .2;
 
     /** Anzeigedauer des Levelbanners in Sekunden. */
