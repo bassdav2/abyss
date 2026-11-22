@@ -82,7 +82,7 @@ abstract class ConsoleEffect {
                                     Projectile.Kind.TORPEDO,
                                     true,
                                     m.x() + direction * TORPEDO_OFFSET,
-                                    GameRun.FLOOR - TORPEDO_HEIGHT,
+                                    WorldGeometry.FLOOR - TORPEDO_HEIGHT,
                                     direction * TORPEDO_SPEED,
                                     TORPEDO_VERTICAL_SPEED,
                                     TORPEDO_DAMAGE,
@@ -92,7 +92,9 @@ abstract class ConsoleEffect {
                     shot.explosionRadius = TORPEDO_EXPLOSION_RADIUS;
                     run.emit(
                             GameEvent.at(
-                                    GameEvent.Type.TORPEDO, m.x(), GameRun.FLOOR - TORPEDO_HEIGHT));
+                                    GameEvent.Type.TORPEDO,
+                                    m.x(),
+                                    WorldGeometry.FLOOR - TORPEDO_HEIGHT));
                 }
             };
 
@@ -119,7 +121,7 @@ abstract class ConsoleEffect {
                             new GameEvent(
                                     GameEvent.Type.MACHINE,
                                     m.x(),
-                                    GameRun.FLOOR,
+                                    WorldGeometry.FLOOR,
                                     run.view().layout().width(),
                                     "STEAM"));
                 }

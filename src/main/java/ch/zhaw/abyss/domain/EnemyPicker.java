@@ -161,11 +161,14 @@ final class EnemyPicker {
                                 * ((index * SPAWN_STRIDE_SHARE
                                                 + random.nextDouble() * SPAWN_SPREAD_SHARE)
                                         % 1);
-        double y = GameRun.FLOOR;
+        double y = WorldGeometry.FLOOR;
         switch (kind) {
-            case DRONE -> y = GameRun.FLOOR - DRONE_HEIGHT - random.nextInt(DRONE_HEIGHT_SPREAD);
-            case SEEKER -> y = GameRun.FLOOR - SEEKER_HEIGHT - random.nextInt(SEEKER_HEIGHT_SPREAD);
-            case JELLY -> y = GameRun.FLOOR - JELLY_HEIGHT - random.nextInt(JELLY_HEIGHT_SPREAD);
+            case DRONE ->
+                    y = WorldGeometry.FLOOR - DRONE_HEIGHT - random.nextInt(DRONE_HEIGHT_SPREAD);
+            case SEEKER ->
+                    y = WorldGeometry.FLOOR - SEEKER_HEIGHT - random.nextInt(SEEKER_HEIGHT_SPREAD);
+            case JELLY ->
+                    y = WorldGeometry.FLOOR - JELLY_HEIGHT - random.nextInt(JELLY_HEIGHT_SPREAD);
             case TURRET -> y = TURRET_Y;
             default -> {
                 if (!kind.lurking()

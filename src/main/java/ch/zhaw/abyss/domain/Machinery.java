@@ -119,14 +119,15 @@ final class Machinery {
                     new GameEvent(
                             GameEvent.Type.MACHINE,
                             m.x(),
-                            GameRun.FLOOR,
+                            WorldGeometry.FLOOR,
                             REACTOR_VENT_EVENT_AMOUNT,
                             "CONSOLE"));
             return true;
         }
         ConsoleEffect.of(m.sector()).trigger(m, run);
         run.emit(
-                new GameEvent(GameEvent.Type.MACHINE, m.x(), GameRun.FLOOR, m.sector(), "CONSOLE"));
+                new GameEvent(
+                        GameEvent.Type.MACHINE, m.x(), WorldGeometry.FLOOR, m.sector(), "CONSOLE"));
         return true;
     }
 }
