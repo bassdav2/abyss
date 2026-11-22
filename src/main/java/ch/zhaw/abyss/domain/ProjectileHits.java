@@ -6,8 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für Flug, Landung und Zünden abgelaufener Sprenggeschosse ({@link
  * Ballistics}). Hält nur {@code run} und liest Raster, Figur und Kisten bei jedem Aufruf neu.
- *
- * <p>Muster: Pure Fabrication (aus {@link Ballistics} gelöst), Mitspieler {@link Combat}.
  */
 final class ProjectileHits {
     /** Versatz des Trefferpunkts gegen die Flugrichtung in Welteinheiten ({@value}). */

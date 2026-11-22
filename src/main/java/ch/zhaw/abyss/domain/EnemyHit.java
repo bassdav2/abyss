@@ -8,9 +8,6 @@ import ch.zhaw.abyss.domain.Combat.Source;
  *
  * <p>Nicht zuständig für die einzelnen Faktoren ({@link DamageFactors}) und die Rückstossregeln
  * ({@link HitReactions}).
- *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}, {@link
- * DamageFactors}, {@link HitReactions}, {@link EnemyDefeat}.
  */
 final class EnemyHit {
     /** Regenerationssperre des Gegners nach einem Treffer in Sekunden ({@value}). */

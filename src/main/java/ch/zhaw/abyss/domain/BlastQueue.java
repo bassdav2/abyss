@@ -9,7 +9,8 @@ import java.util.ArrayDeque;
  * <p>Nicht zuständig für Druckwellen der Geschosse ({@link Ballistics}) und Sprengkisten ({@link
  * Loot}).
  *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
+ * <p>Muster: Pure Fabrication (trennt die schrittweise Abarbeitung von Kettenexplosionen von den
+ * Trefferregeln), Mitspieler {@link Combat}.
  */
 final class BlastQueue {
     /**

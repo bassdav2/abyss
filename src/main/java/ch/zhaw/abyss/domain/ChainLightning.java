@@ -3,8 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Lässt einen Kettenblitz von Gegner zu Gegner überspringen und trifft jedes Ziel über {@link
  * Combat}.
- *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
  */
 final class ChainLightning {
     /** Rückstoss eines Kettentreffers in Einheiten pro Sekunde ({@value}). */

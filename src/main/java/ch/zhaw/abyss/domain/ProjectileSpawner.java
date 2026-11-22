@@ -8,7 +8,8 @@ package ch.zhaw.abyss.domain;
  * Kennungszähler und Geschossliste bei jedem Aufruf aus dem Tauchgang und führt selbst den Zähler
  * der feindlichen Geschosse.
  *
- * <p>Muster: Creator (aus {@link GameRun} gelöst), Mitspieler {@link Projectile}.
+ * <p>Muster: Creator (erzeugt Geschosse und trägt sie in die Geschossliste des Raums ein),
+ * Mitspieler {@link Projectile}.
  */
 final class ProjectileSpawner {
     /** Höchstzahl feindlicher Geschosse gleichzeitig; weitere verwirft {@link #shoot}. */

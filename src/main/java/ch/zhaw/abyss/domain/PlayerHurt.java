@@ -3,8 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Wertet einen Treffer auf die spielende Figur aus: Barriere, Schild, Bollwerk, Unterbrechung,
  * Dornenpanzer, Ventil und Notfallkapsel.
- *
- * <p>Muster: Pure Fabrication (aus {@link Combat} gelöst), Mitspieler {@link Combat}.
  */
 final class PlayerHurt {
     /** Unverwundbarkeit nach einer verbrauchten Barriere in Sekunden ({@value}). */

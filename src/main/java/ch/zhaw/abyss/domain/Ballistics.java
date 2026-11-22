@@ -9,8 +9,6 @@ import java.util.List;
  *
  * <p>Nicht zuständig für Treffer an Gegnern, Kisten und Figur ({@link ProjectileHits}). Hält nur
  * {@code run} und liest Liste, Figur und Raster bei jedem Aufruf neu.
- *
- * <p>Muster: Pure Fabrication, Mitspieler {@link ProjectileHits}, {@link Combat}.
  */
 final class Ballistics {
     /** Abstand der Figur in Welteinheiten, ab dem eine scharfe Mine zündet ({@value}). */

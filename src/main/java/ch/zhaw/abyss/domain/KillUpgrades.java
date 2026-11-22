@@ -4,8 +4,8 @@ package ch.zhaw.abyss.domain;
  * Löst die Upgrades aus, die bei einem Abschuss wirken: Energie, Heilung, Rausch, Höllenglut, Nova
  * und Kettenreaktion.
  *
- * <p>Muster: Information Expert (Abschusszähler von Tiefenrausch und Nova; aus {@link EnemyDefeat}
- * gelöst), Mitspieler {@link EnemyDefeat}, {@link Combat}.
+ * <p>Muster: Information Expert (Abschusszähler von Tiefenrausch und Nova), Mitspieler {@link
+ * EnemyDefeat}, {@link Combat}.
  */
 final class KillUpgrades {
     /** Energie je Abschuss ({@value}). */
