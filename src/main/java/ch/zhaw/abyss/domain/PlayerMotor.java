@@ -91,7 +91,7 @@ final class PlayerMotor {
      */
     void tick(double dt) {
         var p = run.player;
-        var s = p.stats;
+        var s = p.build.stats;
         advanceTimers(p, dt);
         p.addEnergy(s.energyRegen() * dt);
         boolean bastion = p.stacks(Item.BASTION) > 0;
@@ -159,7 +159,7 @@ final class PlayerMotor {
      * @return Tempofaktor auf die Laufgeschwindigkeit
      */
     private static double moveSpeed(Player p) {
-        return p.stats.moveSpeed()
+        return p.build.stats.moveSpeed()
                 * (p.overdriveTime > 0 ? OVERDRIVE_SPEED_FACTOR : 1)
                 * p.statuses.slowFactor()
                 * (p.statuses.active(Status.SHOCK) ? SHOCK_SPEED_FACTOR : 1);
@@ -277,7 +277,7 @@ final class PlayerMotor {
             p.moves.consumeGroundJump();
             p.grounded = false;
             run.emit(GameEvent.at(GameEvent.Type.JUMP, p.x, p.y));
-        } else if (p.moves.airJumpLeft(p.stats.extraJumps())) {
+        } else if (p.moves.airJumpLeft(p.build.stats.extraJumps())) {
             p.vy = -JUMP * AIR_JUMP_FACTOR;
             p.moves.consumeAirJump();
             run.emit(GameEvent.at(GameEvent.Type.AIR_JUMP, p.x, p.y));

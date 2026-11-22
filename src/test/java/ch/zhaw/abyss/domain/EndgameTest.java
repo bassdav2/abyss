@@ -171,7 +171,7 @@ class EndgameTest {
         double normal = run.combat.hitEnemy(plain, 10, Combat.Source.CHAIN, 0, 1000);
         double armored = run.combat.hitEnemy(plated, 10, Combat.Source.CHAIN, 0, 1000);
         assertEquals(normal, armored, 1e-9, "Blitze wirken voll");
-        run.player.stats =
+        run.player.build.stats =
                 new StatSheet(
                         100, 100, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 3, 180,
                         1, 1, 0);
@@ -184,7 +184,7 @@ class EndgameTest {
     void theCrabShellBlocksFromTheFrontButNotFromBehind() {
         var run = TestRuns.standard();
         TestRuns.empty(run);
-        run.player.stats =
+        run.player.build.stats =
                 new StatSheet(
                         100, 100, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 3, 180,
                         1, 1, 0);

@@ -81,8 +81,8 @@ final class StrikeZone {
      */
     private Bounds zone(Swing swing, boolean slam) {
         var p = run.player;
-        double area = p.stats.area();
-        double reach = swing.reach() * p.stats.reach() * area;
+        double area = p.build.stats.area();
+        double reach = swing.reach() * p.build.stats.reach() * area;
         double height = swing.height() * Math.sqrt(area);
         Bounds zone;
         if (slam)
@@ -128,7 +128,7 @@ final class StrikeZone {
                     && !p.swingCrates.contains(crate)
                     && zone.intersects(crate.bounds())) {
                 p.swingCrates.add(crate);
-                if (crate.hit(damage * p.stats.damage())) run.loot.breakCrate(crate);
+                if (crate.hit(damage * p.build.stats.damage())) run.loot.breakCrate(crate);
             }
     }
 

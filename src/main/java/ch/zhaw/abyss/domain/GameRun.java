@@ -251,7 +251,7 @@ public final class GameRun {
                         setup.bonusHealth(),
                         setup.meta());
         player.repairKits =
-                Math.min(player.stats.maxRepairKits(), player.repairKits + setup.bonusKits());
+                Math.min(player.build.stats.maxRepairKits(), player.repairKits + setup.bonusKits());
         player.salvage = setup.startSalvage();
         generator = new RoomGenerator(setup.seed(), 0, setup.pressure());
         enterRoom(generator.room(0, 0));

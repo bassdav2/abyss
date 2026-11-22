@@ -60,7 +60,11 @@ final class DroneCompanion {
         var targets =
                 run.gridCache
                         .current()
-                        .nearest(p.x, p.centerY(), TARGET_RANGE, 1 + p.stats.extraProjectiles());
+                        .nearest(
+                                p.x,
+                                p.centerY(),
+                                TARGET_RANGE,
+                                1 + p.build.stats.extraProjectiles());
         for (var e : targets) {
             double angle = Math.atan2(e.centerY() - originY, e.x - originX);
             run.projectileSpawner.shoot(

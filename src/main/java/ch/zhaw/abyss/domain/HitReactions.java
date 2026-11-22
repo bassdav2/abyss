@@ -83,7 +83,8 @@ final class HitReactions {
         }
         if (knockback <= 0 || e.kind == EnemyKind.TURRET || e.state == Enemy.State.HIDDEN) return;
         double direction = e.x == sourceX ? run.player.facing : Math.signum(e.x - sourceX);
-        e.knockVx = direction * knockback * run.player.stats.knockback() * e.knockbackFactor();
+        e.knockVx =
+                direction * knockback * run.player.build.stats.knockback() * e.knockbackFactor();
         if (!e.staggerable()) return;
         if (e.state == Enemy.State.APPROACH || e.state == Enemy.State.RECOVER)
             e.stun(STAGGER_STUN_SECONDS);
@@ -102,7 +103,7 @@ final class HitReactions {
      * @param base Grundschaden des Treffers vor Faktoren
      */
     void applyStatuses(Enemy e, double base) {
-        var s = run.player.stats;
+        var s = run.player.build.stats;
         if (s.burnChance() > 0 && run.rng.nextDouble() < s.burnChance())
             e.statuses.ignite(
                     BURN_SECONDS,

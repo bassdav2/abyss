@@ -191,7 +191,7 @@ class SwarmTest {
                 run.projectiles.stream().filter(q -> q.kind == Projectile.Kind.BLADE).count()
                         + run.drainEvents().size() * 0;
         assertTrue(blades >= 1, "Klingenwelle fliegt");
-        assertEquals(3, run.player.stats.extraProjectiles() + 1);
+        assertEquals(3, run.player.build.stats.extraProjectiles() + 1);
     }
 
     @Test
@@ -222,9 +222,9 @@ class SwarmTest {
         run.levelUps.gainXp(1000);
         assertTrue(run.view().pendingLevelUps() > 0);
         assertTrue(run.view().levelOffers().contains(Offer.item(Item.OVERCHARGE, 0)));
-        double before = run.player.stats.damage();
+        double before = run.player.build.stats.damage();
         assertTrue(run.chooseLevelUp(Offer.item(Item.OVERCHARGE, 0)));
-        assertTrue(run.player.stats.damage() > before);
+        assertTrue(run.player.build.stats.damage() > before);
     }
 
     @Test

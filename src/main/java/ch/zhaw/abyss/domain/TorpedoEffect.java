@@ -51,7 +51,7 @@ final class TorpedoEffect implements AbilityEffect {
      */
     @Override
     public void apply(GameRun run, Player p) {
-        int count = 1 + p.stats.extraProjectiles();
+        int count = 1 + p.build.stats.extraProjectiles();
         for (int i = 0; i < count; i++) {
             var torpedo =
                     run.projectileSpawner.shoot(
@@ -65,7 +65,7 @@ final class TorpedoEffect implements AbilityEffect {
                             TORPEDO_RADIUS,
                             TORPEDO_LIFE_SECONDS);
             torpedo.homing = true;
-            torpedo.explosionRadius = EXPLOSION_RADIUS * p.stats.area();
+            torpedo.explosionRadius = EXPLOSION_RADIUS * p.build.stats.area();
         }
         run.emit(GameEvent.at(GameEvent.Type.TORPEDO, p.x, p.y - EVENT_HEIGHT));
     }

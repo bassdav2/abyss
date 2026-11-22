@@ -41,7 +41,7 @@ final class AbsoluteZero {
             frostTime -= dt;
             if (frostTime <= 0) {
                 frostTime = INTERVAL_SECONDS;
-                double radius = FROST_RADIUS * p.stats.area();
+                double radius = FROST_RADIUS * p.build.stats.area();
                 run.combat.explode(
                         p.x,
                         p.centerY(),

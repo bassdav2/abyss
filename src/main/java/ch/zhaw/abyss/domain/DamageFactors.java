@@ -92,7 +92,7 @@ final class DamageFactors {
         var s = hit.stats();
         switch (hit.source()) {
             case MELEE, PROJECTILE, CHAIN, DASH, ORBIT ->
-                    damage *= s.damage() * (p.build.explorer ? Player.EXPLORER_DAMAGE_FACTOR : 1);
+                    damage *= s.damage() * (p.build.explorer ? Build.EXPLORER_DAMAGE_FACTOR : 1);
             case ABILITY, EXPLOSION, DRONE -> damage *= s.abilityDamage();
             case BURN, MACHINE -> {}
         }

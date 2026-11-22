@@ -68,7 +68,7 @@ final class SlamStrike {
         p.slamming = false;
         if (swing == null) return;
         p.swingTime = swing.windup() + swing.active();
-        double radius = IMPACT_RADIUS * p.stats.area();
+        double radius = IMPACT_RADIUS * p.build.stats.area();
         run.emit(new GameEvent(GameEvent.Type.SLAM, p.x, p.y, radius, "player"));
         if (run.view().phase() != GameRun.Phase.RUNNING) return;
         if (p.stacks(Item.BLADE_WAVE) > 0) {

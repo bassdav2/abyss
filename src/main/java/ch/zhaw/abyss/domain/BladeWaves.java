@@ -68,8 +68,9 @@ final class BladeWaves {
         int stacks = p.stacks(Item.BLADE_WAVE);
         boolean tempest = p.stacks(Item.TEMPEST) > 0;
         // Klingenorkan: ein breiter Fächer aus durchschlagenden Klingen.
-        int count = 1 + p.stats.extraProjectiles() + (tempest ? TEMPEST_EXTRA_BLADE_COUNT : 0);
-        double area = p.stats.area();
+        int count =
+                1 + p.build.stats.extraProjectiles() + (tempest ? TEMPEST_EXTRA_BLADE_COUNT : 0);
+        double area = p.build.stats.area();
         for (int i = 0; i < count; i++) {
             double spread =
                     (i - (count - 1) / 2.0)

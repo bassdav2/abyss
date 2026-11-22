@@ -77,7 +77,7 @@ final class PlayerDash {
         p.dashTime = DASH_SECONDS;
         p.dashCooldown =
                 DASH_COOLDOWN_SECONDS
-                        * p.stats.cooldown()
+                        * p.build.stats.cooldown()
                         * (p.stacks(Item.PHASE_STORM) > 0 ? PHASE_STORM_COOLDOWN_FACTOR : 1);
         p.invulnerableTime = Math.max(DASH_INVULNERABLE_SECONDS, p.invulnerableTime);
         if (!p.grounded) p.moves.useAirDash();
@@ -110,7 +110,7 @@ final class PlayerDash {
                             storm ? STORM_AFTERIMAGE_DAMAGE : AFTERIMAGE_DAMAGE,
                             AFTERIMAGE_RADIUS,
                             AFTERIMAGE_LIFE_SECONDS + i * AFTERIMAGE_LIFE_STEP_SECONDS);
-            image.explosionRadius = AFTERIMAGE_BLAST_RADIUS * (storm ? p.stats.area() : 1);
+            image.explosionRadius = AFTERIMAGE_BLAST_RADIUS * (storm ? p.build.stats.area() : 1);
         }
     }
 

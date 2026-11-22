@@ -141,7 +141,7 @@ final class KillUpgrades {
             novaKills = 0;
             double radius =
                     (NOVA_BASE_RADIUS + NOVA_RADIUS_PER_STACK * p.stacks(Item.NOVA))
-                            * p.stats.area()
+                            * p.build.stats.area()
                             * (supernova ? SUPERNOVA_RADIUS_FACTOR : 1);
             run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, ""));
             combat.explode(
@@ -171,7 +171,7 @@ final class KillUpgrades {
                     (CHAIN_REACTION_BASE_RADIUS
                                     + CHAIN_REACTION_RADIUS_PER_STACK
                                             * p.stacks(Item.CHAIN_REACTION))
-                            * p.stats.area()
+                            * p.build.stats.area()
                             * (supernova ? SUPERNOVA_CHAIN_RADIUS_FACTOR : 1),
                     CHAIN_REACTION_DAMAGE_PER_STACK
                             * p.stacks(Item.CHAIN_REACTION)
@@ -188,7 +188,7 @@ final class KillUpgrades {
      * @param e besiegter, brennender Gegner
      */
     private void spread(Enemy e) {
-        var s = run.player.stats;
+        var s = run.player.build.stats;
         int lit = 0;
         for (var other : run.gridCache.current().around(e.x, e.centerY(), INFERNO_RADIUS)) {
             if (other == e || !other.alive() || lit >= INFERNO_MAX_TARGETS) continue;

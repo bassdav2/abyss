@@ -35,7 +35,8 @@ final class CareerStart {
         }
         for (var item : run.rewards.rollItems(meta.startRare(), Rarity.RARE))
             if (player.stacks(item) < player.maxStacks(item)) player.install(item);
-        player.repairKits = Math.min(player.stats.maxRepairKits(), player.repairKits + meta.kits());
+        player.repairKits =
+                Math.min(player.build.stats.maxRepairKits(), player.repairKits + meta.kits());
         if (meta.startLevel() > 0) {
             player.level += meta.startLevel();
             player.pendingLevelUps += meta.startLevel();

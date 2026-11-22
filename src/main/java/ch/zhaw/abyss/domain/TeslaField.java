@@ -105,7 +105,7 @@ final class TeslaField {
      * @param thunder {@code true} mit dem Gewitterkern
      */
     private void strike(Player p, int tesla, boolean thunder) {
-        double range = RANGE * p.stats.area() * (thunder ? THUNDER_RANGE_FACTOR : 1);
+        double range = RANGE * p.build.stats.area() * (thunder ? THUNDER_RANGE_FACTOR : 1);
         var targets =
                 run.gridCache
                         .current()

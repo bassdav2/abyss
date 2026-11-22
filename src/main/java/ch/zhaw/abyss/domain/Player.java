@@ -65,12 +65,6 @@ public final class Player extends Actor {
     /** Erster Schritt der Schlagkombination. */
     private static final int FIRST_COMBO_STEP = 0;
 
-    /**
-     * Schadensfaktor im Entdeckermodus ({@value}); gilt für die Anzeige in {@link #attackDamage()}
-     * und für jeden Treffer in {@link DamageFactors}.
-     */
-    static final double EXPLORER_DAMAGE_FACTOR = 1.2;
-
     /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe und Talente; je Figur ein Exemplar. */
     final Build build;
 
@@ -97,9 +91,6 @@ public final class Player extends Actor {
 
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
-
-    /** Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. */
-    StatSheet stats;
 
     /** Energie für die Fähigkeit, 0 bis {@code stats.maxEnergy()}. */
     double energy;
@@ -215,29 +206,22 @@ public final class Player extends Actor {
         build = new Build(diver, weapon, module, explorer, bonus, meta);
         recompute();
         health = maxHealth;
-        energy = stats.maxEnergy();
-        shield = stats.maxShield();
+        energy = build.stats.maxEnergy();
+        shield = build.stats.maxShield();
         repairKits = diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
     }
 
     /**
      * Berechnet die abgeleiteten Werte neu und kappt Leben, Energie, Schild und Medkits auf die
-     * neuen Höchstwerte. Ersetzt {@link #stats} durch ein neues Objekt.
+     * neuen Höchstwerte. Ersetzt {@link Build#stats} durch ein neues Objekt.
      */
     void recompute() {
-        stats =
-                StatSheet.compute(
-                        build.diver,
-                        build.weapon,
-                        build.weaponLevel,
-                        build.items,
-                        build.bonusHealth - build.healthPenalty,
-                        build.meta);
-        maxHealth = stats.maxHealth();
+        build.recompute();
+        maxHealth = build.stats.maxHealth();
         health = Math.min(health, maxHealth);
-        energy = Math.min(energy, stats.maxEnergy());
-        shield = Math.min(shield, stats.maxShield());
-        repairKits = Math.min(repairKits, stats.maxRepairKits());
+        energy = Math.min(energy, build.stats.maxEnergy());
+        shield = Math.min(shield, build.stats.maxShield());
+        repairKits = Math.min(repairKits, build.stats.maxRepairKits());
     }
 
     /**
@@ -251,9 +235,11 @@ public final class Player extends Actor {
         build.addStack(item);
         recompute();
         if (item == Item.MEDICAL) heal(MEDICAL_HEAL);
-        if (item == Item.CAPACITOR) energy = Math.min(stats.maxEnergy(), energy + CAPACITOR_ENERGY);
-        if (item == Item.TOOLBELT) repairKits = Math.min(stats.maxRepairKits(), repairKits + 1);
-        if (item == Item.SHIELD_CELL) shield = stats.maxShield();
+        if (item == Item.CAPACITOR)
+            energy = Math.min(build.stats.maxEnergy(), energy + CAPACITOR_ENERGY);
+        if (item == Item.TOOLBELT)
+            repairKits = Math.min(build.stats.maxRepairKits(), repairKits + 1);
+        if (item == Item.SHIELD_CELL) shield = build.stats.maxShield();
     }
 
     /**
@@ -274,7 +260,7 @@ public final class Player extends Actor {
      * @param amount Energie; negativ zieht ab
      */
     void addEnergy(double amount) {
-        energy = Math.max(0, Math.min(stats.maxEnergy(), energy + amount));
+        energy = Math.max(0, Math.min(build.stats.maxEnergy(), energy + amount));
     }
 
     /**
@@ -284,7 +270,7 @@ public final class Player extends Actor {
      * @return gutgeschriebener Schrott vor der Kappung
      */
     int addSalvage(double amount) {
-        int gained = (int) Math.round(amount * stats.scrapGain());
+        int gained = (int) Math.round(amount * build.stats.scrapGain());
         salvage = Math.min(MAX_SALVAGE, salvage + gained);
         return gained;
     }
@@ -435,7 +421,7 @@ public final class Player extends Actor {
      * @return aktuelle Kampfwerte
      */
     public StatSheet stats() {
-        return stats;
+        return build.stats;
     }
 
     /**
@@ -453,7 +439,7 @@ public final class Player extends Actor {
      * @return höchste Energie
      */
     public double maxEnergy() {
-        return stats.maxEnergy();
+        return build.stats.maxEnergy();
     }
 
     /**
@@ -601,7 +587,7 @@ public final class Player extends Actor {
      * @return volle Abklingzeit in Sekunden
      */
     public double abilityCooldownTotal() {
-        return build.module.cooldown() * stats.cooldown() * stats.moduleCooldown();
+        return build.abilityCooldownTotal();
     }
 
     /**
@@ -656,8 +642,7 @@ public final class Player extends Actor {
      * @return Schaden
      */
     public double attackDamage() {
-        var next = build.weapon.combo().get(comboStep % build.weapon.combo().size());
-        return next.damage() * stats.damage() * (build.explorer ? EXPLORER_DAMAGE_FACTOR : 1);
+        return build.attackDamage(comboStep);
     }
 
     /**
@@ -666,7 +651,7 @@ public final class Player extends Actor {
      * @return Reichweite in Welteinheiten
      */
     public double attackReach() {
-        return build.weapon.combo().getFirst().reach() * stats.reach();
+        return build.attackReach();
     }
 
     /**

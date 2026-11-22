@@ -59,7 +59,7 @@ final class CryoEffect implements AbilityEffect {
                         GRENADE_RADIUS,
                         GRENADE_LIFE_SECONDS);
         grenade.gravity = GRENADE_GRAVITY;
-        grenade.explosionRadius = EXPLOSION_RADIUS * p.stats.area();
+        grenade.explosionRadius = EXPLOSION_RADIUS * p.build.stats.area();
         grenade.status = Status.FREEZE;
         run.emit(GameEvent.at(GameEvent.Type.SHOT, p.x, p.y - EVENT_HEIGHT));
     }

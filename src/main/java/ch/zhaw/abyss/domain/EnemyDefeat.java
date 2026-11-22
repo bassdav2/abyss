@@ -131,7 +131,7 @@ final class EnemyDefeat {
             combat.explode(
                     e.x,
                     e.centerY(),
-                    FUSE_BLAST_RADIUS * p.stats.area(),
+                    FUSE_BLAST_RADIUS * p.build.stats.area(),
                     FUSE_BLAST_DAMAGE,
                     false,
                     true,

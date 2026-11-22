@@ -103,7 +103,7 @@ final class EnemyHit {
     double apply(Enemy e, double base, Source source, double knockback, double sourceX) {
         if (!e.alive() || e.untargetable() || base <= 0) return 0;
         var p = run.player;
-        var s = p.stats;
+        var s = p.build.stats;
         boolean direct = source == Source.MELEE || source == Source.PROJECTILE;
         var hit = new Hit(e, base, source, knockback, sourceX, p, s, direct);
         double damage = base;

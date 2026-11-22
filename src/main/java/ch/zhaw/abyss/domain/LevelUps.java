@@ -81,7 +81,7 @@ final class LevelUps {
      */
     void gainXp(double amount) {
         var player = run.player;
-        player.xp += amount * player.stats.xpGain();
+        player.xp += amount * player.build.stats.xpGain();
         boolean leveled = false;
         while (player.xp >= xpToNext(player.level) && player.level < MAX_LEVEL) {
             player.xp -= xpToNext(player.level);

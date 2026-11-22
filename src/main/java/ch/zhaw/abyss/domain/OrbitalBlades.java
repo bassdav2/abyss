@@ -112,7 +112,7 @@ final class OrbitalBlades {
      */
     static double orbitRadius(Player p) {
         return (BASE_RADIUS + RADIUS_PER_BLADE * Math.min(RADIUS_BLADE_CAP_COUNT, orbitalCount(p)))
-                * p.stats.area();
+                * p.build.stats.area();
     }
 
     /**
@@ -175,7 +175,7 @@ final class OrbitalBlades {
         int orbitals = orbitalCount(p);
         if (orbitals > 0) {
             var blades = orbitals(run.view().elapsed());
-            double reach = BLADE_REACH * p.stats.area();
+            double reach = BLADE_REACH * p.build.stats.area();
             for (int i = 0; i < blades.length; i += COORDINATES_PER_BLADE) {
                 double bx = blades[i], by = blades[i + 1];
                 for (var e : run.gridCache.current().around(bx, by, reach + GRID_SEARCH_MARGIN)) {
@@ -224,7 +224,7 @@ final class OrbitalBlades {
                         Math.cos(angle) * FLUNG_BLADE_SPEED,
                         Math.sin(angle) * FLUNG_BLADE_SPEED,
                         FLUNG_BLADE_DAMAGE,
-                        FLUNG_BLADE_RADIUS * p.stats.area(),
+                        FLUNG_BLADE_RADIUS * p.build.stats.area(),
                         FLUNG_BLADE_LIFE_SECONDS);
         blade.pierce = FLUNG_BLADE_PIERCE_COUNT;
         blade.knockback = FLUNG_BLADE_KNOCKBACK;

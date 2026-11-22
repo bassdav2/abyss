@@ -72,7 +72,7 @@ final class MissileSwarm {
 
     /** Raketenschwarm: zielsuchende Minitorpedos fächern über der Figur auf. */
     private void launch(Player p) {
-        int count = MISSILE_BASE_COUNT + p.stats.extraProjectiles();
+        int count = MISSILE_BASE_COUNT + p.build.stats.extraProjectiles();
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + (i - (count - 1) / 2.0) * FAN_STEP_RADIANS;
             var missile =
@@ -88,7 +88,7 @@ final class MissileSwarm {
                             MISSILE_LIFE_SECONDS);
             missile.homing = true;
             missile.steerStart = STEER_START_SECONDS;
-            missile.explosionRadius = EXPLOSION_RADIUS * p.stats.area();
+            missile.explosionRadius = EXPLOSION_RADIUS * p.build.stats.area();
         }
         run.emit(GameEvent.at(GameEvent.Type.TORPEDO, p.x, p.y - EVENT_HEIGHT));
     }

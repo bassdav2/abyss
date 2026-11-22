@@ -143,12 +143,12 @@ class EvolutionTest {
         TestRuns.empty(run);
         var target = TestRuns.place(run, EnemyKind.SENTINEL, 1200);
         target.maxHealth = target.health = 1e9;
-        run.player.stats =
+        run.player.build.stats =
                 new StatSheet(
                         100, 100, 1, 1, 1, 1, 1, 1, 1, 1, 1.0, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 3, 180,
                         1, 1, 0);
         double crit = run.combat.hitEnemy(target, 10, Combat.Source.MELEE, 0, 1100);
-        run.player.stats =
+        run.player.build.stats =
                 new StatSheet(
                         100, 100, 1, 1, 1, 1, 1, 1, 1, 1, 3.0, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 3, 180,
                         1, 1, 0);
@@ -164,7 +164,7 @@ class EvolutionTest {
         max(p, Item.SHIELD_CELL);
         p.install(Item.PLATING);
         p.install(Item.BASTION);
-        assertTrue(p.stats.maxShield() >= 200);
+        assertTrue(p.build.stats.maxShield() >= 200);
         p.shield = 5;
         var e = TestRuns.place(run, EnemyKind.SENTINEL, p.x + 120);
         double health = p.health;

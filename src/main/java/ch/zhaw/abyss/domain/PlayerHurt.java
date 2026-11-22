@@ -107,7 +107,7 @@ final class PlayerHurt {
         }
         double damage =
                 amount
-                        * p.stats.damageTaken()
+                        * p.build.stats.damageTaken()
                         * (p.shieldTime > 0 ? PRESSURE_SHIELD_DAMAGE_FACTOR : 1);
         if (p.shield > 0) {
             damage = absorbByShield(p, damage);
@@ -116,7 +116,7 @@ final class PlayerHurt {
                 p.bastionTime = BASTION_COOLDOWN_SECONDS;
                 damage = 0;
                 p.invulnerableTime = BASTION_INVULNERABLE_SECONDS;
-                double radius = BASTION_RADIUS * p.stats.area();
+                double radius = BASTION_RADIUS * p.build.stats.area();
                 run.emit(new GameEvent(GameEvent.Type.NOVA, p.x, p.centerY(), radius, "bastion"));
                 combat.explode(p.x, p.centerY(), radius, BASTION_DAMAGE, false, true, null);
                 return true;

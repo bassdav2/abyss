@@ -16,6 +16,12 @@ final class Build {
     /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
     private static final int STACKS_PER_LIMIT_BREAK = 2;
 
+    /**
+     * Schadensfaktor im Entdeckermodus ({@value}); gilt für die Anzeige in {@link
+     * #attackDamage(int)} und für jeden Treffer in {@link DamageFactors}.
+     */
+    static final double EXPLORER_DAMAGE_FACTOR = 1.2;
+
     /** Dauerhafte Boni aus den Talenten. */
     final MetaBonus meta;
 
@@ -46,6 +52,9 @@ final class Build {
     /** Abzug vom Grundleben durch Opfer am Schrein, in Leben. */
     double healthPenalty;
 
+    /** Abgeleitete Kampfwerte; {@link #recompute()} ersetzt das Objekt. */
+    StatSheet stats;
+
     /**
      * Legt die Ausstattung zum Start des Tauchgangs fest.
      *
@@ -69,6 +78,13 @@ final class Build {
         this.module = module;
         this.explorer = explorer;
         this.bonusHealth = bonus + (explorer ? EXPLORER_BONUS_HEALTH : 0);
+    }
+
+    /** Berechnet die Kampfwerte aus der Ausstattung neu und ersetzt {@link #stats}. */
+    void recompute() {
+        stats =
+                StatSheet.compute(
+                        diver, weapon, weaponLevel, items, bonusHealth - healthPenalty, meta);
     }
 
     /**
@@ -136,5 +152,35 @@ final class Build {
     static int maxStacks(Item item, int breaks) {
         boolean breakable = item.rarity() == Rarity.COMMON || item.rarity() == Rarity.RARE;
         return item.maxStacks() + (breakable ? STACKS_PER_LIMIT_BREAK * breaks : 0);
+    }
+
+    /**
+     * Liefert die volle Abklingzeit der Fähigkeit nach den Upgrades.
+     *
+     * @return volle Abklingzeit in Sekunden
+     */
+    double abilityCooldownTotal() {
+        return module.cooldown() * stats.cooldown() * stats.moduleCooldown();
+    }
+
+    /**
+     * Liefert den Schaden eines Kombinationsschlags ohne Kritik, mit Schadenswert und
+     * Entdeckerfaktor.
+     *
+     * @param comboStep Index des Kombinationsschlags, ab 0; läuft über die Länge der Kombination um
+     * @return Schaden
+     */
+    double attackDamage(int comboStep) {
+        var next = weapon.combo().get(comboStep % weapon.combo().size());
+        return next.damage() * stats.damage() * (explorer ? EXPLORER_DAMAGE_FACTOR : 1);
+    }
+
+    /**
+     * Liefert die Reichweite des ersten Kombinationsschlags mit dem Reichweitenwert.
+     *
+     * @return Reichweite in Welteinheiten
+     */
+    double attackReach() {
+        return weapon.combo().getFirst().reach() * stats.reach();
     }
 }

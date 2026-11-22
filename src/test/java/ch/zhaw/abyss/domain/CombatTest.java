@@ -74,8 +74,8 @@ class CombatTest {
         var b = TestRuns.place(boosted, EnemyKind.SENTINEL, 900);
         plain.rng = new java.util.Random(1);
         boosted.rng = new java.util.Random(1);
-        plain.player.stats = withoutCrit(plain.player.stats);
-        boosted.player.stats = withoutCrit(boosted.player.stats);
+        plain.player.build.stats = withoutCrit(plain.player.build.stats);
+        boosted.player.build.stats = withoutCrit(boosted.player.build.stats);
         double dealtPlain = plain.combat.hitEnemy(a, 20, Combat.Source.MELEE, 0, 800);
         double dealtBoosted = boosted.combat.hitEnemy(b, 20, Combat.Source.MELEE, 0, 800);
         assertEquals(dealtPlain * 1.15 * 1.15, dealtBoosted, 1e-6, "Servos stapeln multiplikativ");
@@ -207,7 +207,7 @@ class CombatTest {
         var run = TestRuns.standard();
         var bearer = TestRuns.place(run, EnemyKind.SHIELDBEARER, 1000);
         bearer.facing = -1;
-        run.player.stats = withoutCrit(run.player.stats);
+        run.player.build.stats = withoutCrit(run.player.build.stats);
         double front = run.combat.hitEnemy(bearer, 20, Combat.Source.MELEE, 0, 900);
         double back = run.combat.hitEnemy(bearer, 20, Combat.Source.MELEE, 0, 1100);
         assertTrue(back > front * 5);
@@ -217,7 +217,7 @@ class CombatTest {
     void bossArmorOpensOnlyDuringRecovery() {
         var run = TestRuns.standard();
         var boss = TestRuns.place(run, EnemyKind.WARDEN, 1200);
-        run.player.stats = withoutCrit(run.player.stats);
+        run.player.build.stats = withoutCrit(run.player.build.stats);
         double armored = run.combat.hitEnemy(boss, 20, Combat.Source.MELEE, 0, 1000);
         boss.state = Enemy.State.RECOVER;
         double open = run.combat.hitEnemy(boss, 20, Combat.Source.MELEE, 0, 1000);

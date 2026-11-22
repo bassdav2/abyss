@@ -43,7 +43,7 @@ final class PulseEffect implements AbilityEffect {
      */
     @Override
     public void apply(GameRun run, Player p) {
-        double radius = PULSE_RADIUS * p.stats.area();
+        double radius = PULSE_RADIUS * p.build.stats.area();
         run.emit(
                 new GameEvent(
                         GameEvent.Type.PULSE, p.x, p.centerY(), radius - EVENT_RADIUS_INSET, ""));
