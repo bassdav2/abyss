@@ -6,8 +6,8 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für den Ablauf beim Bedienen (Abklingzeit, Kernschmelze stoppen, Ereignis
  * {@code "CONSOLE"} mit der rohen Sektionsnummer); den hält {@link Machinery#use()}.
  *
- * <p>Eine Klasse mit vier Konstanten statt eines Enums, weil das Netz jede neue Aufzählung der
- * Produktion zählt; es gibt keine weiteren Exemplare (privater Konstruktor).
+ * <p>Abstrakte Klasse mit genau vier Konstanten; weitere Exemplare gibt es nicht (privater
+ * Konstruktor).
  *
  * <p>Muster: Strategie (konkrete Strategien als Konstanten mit je eigenem Rumpf), Kontext {@link
  * Machinery}. Zustandslos.

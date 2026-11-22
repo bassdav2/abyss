@@ -8,8 +8,8 @@ package ch.zhaw.abyss.domain;
  * %} auf der Gleitkommazeit, dort {@code floorMod} in ganzen Millisekunden; die Fenstergrenzen
  * fielen sonst anders.
  *
- * <p>Eine Klasse mit drei Konstanten statt eines Enums, weil das Netz jede neue Aufzählung der
- * Produktion zählt; es gibt keine weiteren Exemplare (privater Konstruktor).
+ * <p>Abstrakte Klasse mit genau drei Konstanten; weitere Exemplare gibt es nicht (privater
+ * Konstruktor).
  *
  * <p>Muster: Strategie (konkrete Strategien als Konstanten mit je eigenem Rumpf), Kontext {@link
  * Hazard}. Zustandslos.
