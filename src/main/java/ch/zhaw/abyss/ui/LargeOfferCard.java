@@ -157,7 +157,8 @@ final class LargeOfferCard {
      */
     void fullCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().view().player();
-        boolean enabled = presentation.possible(offer);
+        // Bitgenau (V32): Die Regel liest die Figur je Abfrage neu, nicht aus p.
+        boolean enabled = offer.possibleFor(nav.run().view().player());
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
         if (g.card(id, x, y, w, h, accent, enabled)) select.accept(index);

@@ -120,7 +120,8 @@ final class CompactOfferCard {
     void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().view().player();
         boolean affordable = p.supplies().salvage() >= offer.price();
-        boolean enabled = presentation.possible(offer) && affordable;
+        // Bitgenau (V32): Die Regel liest die Figur je Abfrage neu, nicht aus p.
+        boolean enabled = offer.possibleFor(nav.run().view().player()) && affordable;
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
         if (g.card(id, x, y, w, h, accent, enabled)) select.accept(index);
@@ -191,12 +192,14 @@ final class CompactOfferCard {
                 y + h - COMPACT_KEY_BOTTOM_UI_PX,
                 "[" + (index + 1) + "]",
                 Gui.DIM);
-        String label = presentation.possible(offer) ? price : "VOLL";
+        String label = offer.possibleFor(nav.run().view().player()) ? price : "VOLL";
         g.big(
                 x + w - COMPACT_PRICE_RIGHT_UI_PX - g.font().width(label, COMPACT_PRICE_SCALE),
                 y + h - COMPACT_PRICE_BOTTOM_UI_PX,
                 label,
-                !presentation.possible(offer) ? Gui.DIM : affordable ? Pal.RUST_6 : Pal.RED_4,
+                !offer.possibleFor(nav.run().view().player())
+                        ? Gui.DIM
+                        : affordable ? Pal.RUST_6 : Pal.RED_4,
                 COMPACT_PRICE_SCALE);
     }
 }

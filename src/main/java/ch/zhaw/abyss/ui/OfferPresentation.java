@@ -7,9 +7,8 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Sprite;
 
 /**
- * Leitet aus einem Angebot ab, wie seine Karte es darstellt: ob es möglich ist, Akzentfarbe,
- * Kennzeile und Symbol. Rechnet bei jedem Aufruf neu, damit jede Karte an derselben Stelle wie
- * bisher auswertet.
+ * Leitet aus einem Angebot ab, wie seine Karte es darstellt: Akzentfarbe, Kennzeile und Symbol.
+ * Rechnet bei jedem Aufruf neu, damit jede Karte an derselben Stelle wie bisher auswertet.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
@@ -23,24 +22,6 @@ final class OfferPresentation {
      */
     OfferPresentation(Navigator nav) {
         this.nav = nav;
-    }
-
-    /**
-     * Prüft, ob die Figur das Angebot noch nehmen kann; wiederholt die Vorbedingungen der Domäne
-     * für die Anzeige.
-     *
-     * @param offer Angebot
-     * @return ob das Angebot möglich ist
-     */
-    boolean possible(Offer offer) {
-        var p = nav.run().view().player();
-        return switch (offer.type()) {
-            case ITEM -> p.build().stacks(offer.item()) < p.build().maxStacks(offer.item());
-            case REPAIR_KIT -> p.supplies().repairKits() < p.build().stats().maxRepairKits();
-            case HEAL -> p.health() < p.maxHealth();
-            case WEAPON_UPGRADE -> p.build().weaponLevel() < Weapon.MAX_LEVEL;
-            default -> true;
-        };
     }
 
     /**
