@@ -24,9 +24,7 @@ public final class Effects {
      */
     private static final int RANDOM_SEED = 4711;
 
-    /**
-     * Streuung für {@link #burst} in alle Richtungen in Bogenmass, knapp ein Vollkreis: {@value}.
-     */
+    /** Streuung für {@link #burst} in alle Richtungen in Radiant, knapp ein Vollkreis: {@value}. */
     static final double FULL_SPREAD_RADIANS = 6.3;
 
     /**
@@ -74,12 +72,7 @@ public final class Effects {
         /** Ob das Partikel leuchtet; nur Glut und Flamme geben zusätzlich Licht. */
         final boolean glow;
 
-        /**
-         * @param minLife Mindestlebensdauer in Sekunden
-         * @param lifeSpread grösster gewürfelter Zuschlag zur Lebensdauer in Sekunden
-         * @param gravity senkrechte Beschleunigung in Pixeln pro Sekunde im Quadrat
-         * @param glow ob das Partikel leuchtet
-         */
+        /** Belegt die Spalten der Datentabelle; Bedeutung und Einheit stehen an den Feldern. */
         Kind(double minLife, double lifeSpread, double gravity, boolean glow) {
             this.minLife = minLife;
             this.lifeSpread = lifeSpread;
