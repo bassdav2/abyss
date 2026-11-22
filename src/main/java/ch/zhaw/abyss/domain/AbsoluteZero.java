@@ -3,8 +3,7 @@ package ch.zhaw.abyss.domain;
 /**
  * Dauerwerkzeug Nullpunkt: löst im Takt eine einfrierende Explosion um die Figur aus.
  *
- * <p>Muster: Information Expert (Takt der Frostexplosion; aus {@link Arsenal} gelöst), Mitspieler
- * {@link Combat}.
+ * <p>Muster: Information Expert (Takt der Frostexplosion), Mitspieler {@link Combat}.
  */
 final class AbsoluteZero {
     /** Abstand der Frostexplosionen in Sekunden ({@value}). */

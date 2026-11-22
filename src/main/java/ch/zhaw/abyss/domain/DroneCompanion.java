@@ -6,8 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für das Herbeirufen ({@link DroneEffect}). Dauer und Feuertakt liegen in
  * {@link AbilityState}, weil auch andere Klassen sie lesen und setzen.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link DroneEffect}.
  */
 final class DroneCompanion {
     /** Abstand der Drohne hinter der Figur in Welteinheiten ({@value}). */

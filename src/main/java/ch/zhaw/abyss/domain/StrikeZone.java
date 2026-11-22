@@ -3,9 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Trefferzone eines Nahkampfschlags: bestimmt die Zone und trifft Kisten und Gegner darin, je
  * Schlag höchstens einmal, samt Kettenblitzen der Waffe und der Teslaspule.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link MeleeStrike}, {@link
- * SlamStrike}, {@link Combat}.
  */
 final class StrikeZone {
     /** Halbe Breite der Stampferzone vor dem Flächenfaktor in Welteinheiten ({@value}). */

@@ -3,8 +3,7 @@ package ch.zhaw.abyss.domain;
 /**
  * Dauerwerkzeug Raketenschwarm: feuert im Takt einen Fächer zielsuchender Minitorpedos.
  *
- * <p>Muster: Information Expert (Salventakt; aus {@link Arsenal} gelöst), Mitspieler {@link
- * Arsenal}.
+ * <p>Muster: Information Expert (Salventakt), Mitspieler {@link Arsenal}.
  */
 final class MissileSwarm {
     /** Abstand der Salven in Sekunden ({@value}). */

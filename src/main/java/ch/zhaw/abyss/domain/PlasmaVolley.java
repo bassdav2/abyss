@@ -4,8 +4,6 @@ package ch.zhaw.abyss.domain;
  * Salve der Plasmawaffe: Plasmakugeln, die beim Aufprall explodieren.
  *
  * <p>Nicht zuständig für Abschusspunkt und Zielhilfe ({@link HarpoonVolley}).
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link HarpoonVolley}.
  */
 final class PlasmaVolley {
     /** Winkel zwischen benachbarten Plasmakugeln in Radiant ({@value}). */

@@ -7,8 +7,7 @@ import java.util.Map;
  * Dauerwerkzeug Kreiselmesser: Klingen kreisen um die Figur und treffen Gegner in festem Abstand;
  * mit dem Klingensturm dreht ein zweiter Ring gegenläufig und Klingen lösen sich im Takt.
  *
- * <p>Muster: Information Expert (Trefferliste und Sturmtakt; aus {@link Arsenal} gelöst),
- * Mitspieler {@link Combat}.
+ * <p>Muster: Information Expert (Trefferliste und Sturmtakt), Mitspieler {@link Combat}.
  */
 final class OrbitalBlades {
     /** Grundradius der Bahn vor dem Flächenfaktor in Welteinheiten ({@value}). */

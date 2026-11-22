@@ -3,8 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Fernschuss eines Schlags: bestimmt Abschusspunkt, Zielhilfe und Anzahl und feuert eine Salve
  * Harpunen; bei der Plasmawaffe übernimmt {@link PlasmaVolley}.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link PlasmaVolley}.
  */
 final class HarpoonVolley {
     /** Abstand des Abschusspunkts vor der Figur in Welteinheiten ({@value}). */

@@ -7,9 +7,6 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für die Wirkung im Trefferfenster ({@link MeleeStrike}, {@link SlamStrike},
  * {@link HarpoonVolley}). Der laufende Schlag und der Stand der Kombination liegen in {@link
  * MeleeState}.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link MeleeStrike}, {@link
- * SlamStrike}, {@link HarpoonVolley}.
  */
 final class ComboAttack {
     /** Schlagindex des Luftschlags, der nicht zur Kombination gehört ({@value}). */

@@ -4,7 +4,7 @@ package ch.zhaw.abyss.domain;
  * Dauerwerkzeug Teslafeld: schlägt im Takt Blitze in die nächsten Gegner; mit dem Gewitterkern
  * fallen sie von der Decke und springen weiter.
  *
- * <p>Muster: Information Expert (Blitztakt; aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
+ * <p>Muster: Information Expert (Blitztakt), Mitspieler {@link Combat}.
  */
 final class TeslaField {
     /** Abstand der Blitze mit dem Gewitterkern in Sekunden ({@value}). */

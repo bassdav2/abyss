@@ -5,7 +5,8 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Umsetzungen sind zustandslos; {@link AbilityEffects} hält je ein geteiltes Exemplar.
  *
- * <p>Muster: Strategie (Strategie), Mitspieler {@link AbilityEffects}, {@link Arsenal}.
+ * <p>Muster: Strategie (Schnittstelle der Strategie; Kontext {@link Arsenal}), Mitspieler {@link
+ * AbilityEffects}.
  */
 interface AbilityEffect {
     /**

@@ -3,9 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Bodenstampfer: hält den Schlag im Fall offen, trifft dabei mit halbem Schaden und schlägt bei der
  * Landung mit Flächenschaden auf.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link ComboAttack}, {@link
- * StrikeZone}, {@link BladeWaves}.
  */
 final class SlamStrike {
     /** Anteil des Trefferfensters, bei dem die Schlagzeit im Fall stehen bleibt ({@value}). */

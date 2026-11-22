@@ -3,9 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Nahkampfschlag im Trefferfenster: Klingenwelle, Treffer in der Zone und die Bodenwellen des
  * zweiten Ankerschlags.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link ComboAttack}, {@link
- * StrikeZone}, {@link BladeWaves}.
  */
 final class MeleeStrike {
     /** Schlagindex des zweiten Schlags, mit dem der Ankerhammer Bodenwellen auslöst ({@value}). */

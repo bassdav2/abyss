@@ -1,11 +1,6 @@
 package ch.zhaw.abyss.domain;
 
-/**
- * Klingenwelle: Druckklingen, die ein Schlag oder der Aufschlag eines Stampfers losschickt.
- *
- * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link MeleeStrike}, {@link
- * SlamStrike}.
- */
+/** Klingenwelle: Druckklingen, die ein Schlag oder der Aufschlag eines Stampfers losschickt. */
 final class BladeWaves {
     /** Zusätzliche Klingen mit dem Klingenorkan ({@value}). */
     private static final int TEMPEST_EXTRA_BLADE_COUNT = 4;
