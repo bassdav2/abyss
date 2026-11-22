@@ -39,132 +39,81 @@ public final class MetaBonusBuilder {
     /** Entsteht über {@link MetaBonus#builder()}. */
     MetaBonusBuilder() {}
 
-    /**
-     * Setzt den Faktor auf Werkzeugschaden.
-     *
-     * @param factor Faktor auf Werkzeugschaden (1 = unverändert)
-     * @return dieser Erbauer
-     */
+    /** Setzt den Faktor auf Werkzeugschaden (1 = unverändert) und gibt den Erbauer zurück. */
     public MetaBonusBuilder damage(double factor) {
         damage = factor;
         return this;
     }
 
-    /**
-     * Setzt den Faktor auf das Angriffstempo.
-     *
-     * @param factor Faktor auf das Angriffstempo (1 = unverändert)
-     * @return dieser Erbauer
-     */
+    /** Setzt den Faktor auf das Angriffstempo (1 = unverändert) und gibt den Erbauer zurück. */
     public MetaBonusBuilder attackSpeed(double factor) {
         attackSpeed = factor;
         return this;
     }
 
     /**
-     * Setzt den Faktor auf den Wirkungsbereich.
-     *
-     * @param factor Faktor auf den Wirkungsbereich von Schlägen und Explosionen (1 = unverändert)
-     * @return dieser Erbauer
+     * Setzt den Faktor auf den Wirkungsbereich von Schlägen und Explosionen (1 = unverändert) und
+     * gibt den Erbauer zurück.
      */
     public MetaBonusBuilder area(double factor) {
         area = factor;
         return this;
     }
 
-    /**
-     * Setzt den Faktor auf gesammelte XP.
-     *
-     * @param factor Faktor auf gesammelte XP (1 = unverändert)
-     * @return dieser Erbauer
-     */
+    /** Setzt den Faktor auf gesammelte XP (1 = unverändert) und gibt den Erbauer zurück. */
     public MetaBonusBuilder xpGain(double factor) {
         xpGain = factor;
         return this;
     }
 
-    /**
-     * Setzt den Faktor auf den Sammelradius.
-     *
-     * @param factor Faktor auf den Sammelradius (1 = unverändert)
-     * @return dieser Erbauer
-     */
+    /** Setzt den Faktor auf den Sammelradius (1 = unverändert) und gibt den Erbauer zurück. */
     public MetaBonusBuilder pickup(double factor) {
         pickup = factor;
         return this;
     }
 
-    /**
-     * Setzt die zusätzliche kritische Trefferchance.
-     *
-     * @param bonus zusätzliche kritische Trefferchance als Anteil, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die zusätzliche kritische Trefferchance (Anteil, ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder crit(double bonus) {
         crit = bonus;
         return this;
     }
 
-    /**
-     * Setzt die zusätzlichen Karten je Level-Up.
-     *
-     * @param count zusätzliche Karten bei jedem Level-Up, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die zusätzlichen Karten bei jedem Level-Up (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder choices(int count) {
         choices = count;
         return this;
     }
 
-    /**
-     * Setzt das zusätzliche maximale Leben.
-     *
-     * @param bonus zusätzliches maximales Leben in Lebenspunkten, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt das zusätzliche maximale Leben in Lebenspunkten (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder health(double bonus) {
         health = bonus;
         return this;
     }
 
     /**
-     * Setzt den Faktor auf erlittenen Schaden.
-     *
-     * @param factor Faktor auf erlittenen Schaden (1 = unverändert, kleiner ist besser)
-     * @return dieser Erbauer
+     * Setzt den Faktor auf erlittenen Schaden (1 = unverändert, kleiner ist besser) und gibt den
+     * Erbauer zurück.
      */
     public MetaBonusBuilder armor(double factor) {
         armor = factor;
         return this;
     }
 
-    /**
-     * Setzt den Faktor auf das Lauftempo.
-     *
-     * @param factor Faktor auf das Lauftempo (1 = unverändert)
-     * @return dieser Erbauer
-     */
+    /** Setzt den Faktor auf das Lauftempo (1 = unverändert) und gibt den Erbauer zurück. */
     public MetaBonusBuilder move(double factor) {
         move = factor;
         return this;
     }
 
-    /**
-     * Setzt die zusätzliche maximale Energie.
-     *
-     * @param bonus zusätzliche maximale Energie, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die zusätzliche maximale Energie (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder energy(double bonus) {
         energy = bonus;
         return this;
     }
 
     /**
-     * Setzt den Faktor auf Abklingzeiten.
-     *
-     * @param factor Faktor auf Abklingzeiten (1 = unverändert, kleiner ist besser)
-     * @return dieser Erbauer
+     * Setzt den Faktor auf Abklingzeiten (1 = unverändert, kleiner ist besser) und gibt den Erbauer
+     * zurück.
      */
     public MetaBonusBuilder cooldown(double factor) {
         cooldown = factor;
@@ -172,65 +121,41 @@ public final class MetaBonusBuilder {
     }
 
     /**
-     * Setzt den Faktor auf Fähigkeits- und Explosionsschaden.
-     *
-     * @param factor Faktor auf Fähigkeits- und Explosionsschaden (1 = unverändert)
-     * @return dieser Erbauer
+     * Setzt den Faktor auf Fähigkeits- und Explosionsschaden (1 = unverändert) und gibt den Erbauer
+     * zurück.
      */
     public MetaBonusBuilder abilityDamage(double factor) {
         abilityDamage = factor;
         return this;
     }
 
-    /**
-     * Setzt den zusätzlichen kritischen Schaden.
-     *
-     * @param bonus zusätzlicher kritischer Schaden als Anteil, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt den zusätzlichen kritischen Schaden (Anteil, ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder critDamage(double bonus) {
         critDamage = bonus;
         return this;
     }
 
-    /**
-     * Setzt die zusätzliche Brandchance.
-     *
-     * @param bonus zusätzliche Brandchance als Anteil, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die zusätzliche Brandchance (Anteil, ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder burn(double bonus) {
         burn = bonus;
         return this;
     }
 
-    /**
-     * Setzt die Zahl zusätzlicher Geschosse.
-     *
-     * @param count zusätzliche Geschosse, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die Zahl zusätzlicher Geschosse (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder projectiles(int count) {
         projectiles = count;
         return this;
     }
 
-    /**
-     * Setzt die Zahl zusätzlicher Kreiselmesser.
-     *
-     * @param count zusätzliche Kreiselmesser, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die Zahl zusätzlicher Kreiselmesser (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder orbitals(int count) {
         orbitals = count;
         return this;
     }
 
     /**
-     * Setzt die zusätzlichen Medkit-Plätze samt Medkits beim Start.
-     *
-     * @param count zusätzliche Medkit-Plätze und Medkits beim Start, ab 0
-     * @return dieser Erbauer
+     * Setzt die zusätzlichen Medkit-Plätze samt Medkits beim Start (ab 0) und gibt den Erbauer
+     * zurück.
      */
     public MetaBonusBuilder kits(int count) {
         kits = count;
@@ -238,55 +163,35 @@ public final class MetaBonusBuilder {
     }
 
     /**
-     * Setzt die Zahl der Level-Ups zu Beginn.
-     *
-     * @param count Level-Ups, die direkt zu Beginn gewählt werden, ab 0
-     * @return dieser Erbauer
+     * Setzt die Zahl der Level-Ups, die direkt zu Beginn gewählt werden (ab 0), und gibt den
+     * Erbauer zurück.
      */
     public MetaBonusBuilder startLevel(int count) {
         startLevel = count;
         return this;
     }
 
-    /**
-     * Setzt die Werkstattstufe der Waffe zu Beginn.
-     *
-     * @param count Werkstattstufe der Waffe zu Beginn, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die Werkstattstufe der Waffe zu Beginn (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder startWeaponLevel(int count) {
         startWeaponLevel = count;
         return this;
     }
 
-    /**
-     * Setzt die Zahl seltener Upgrades zu Beginn.
-     *
-     * @param count Anzahl seltener Upgrades zu Beginn, ab 0
-     * @return dieser Erbauer
-     */
+    /** Setzt die Zahl seltener Upgrades zu Beginn (ab 0) und gibt den Erbauer zurück. */
     public MetaBonusBuilder startRare(int count) {
         startRare = count;
         return this;
     }
 
-    /**
-     * Setzt den Faktor auf die Grösse der Schwärme.
-     *
-     * @param factor Faktor auf die Grösse der Schwärme (1 = unverändert)
-     * @return dieser Erbauer
-     */
+    /** Setzt den Faktor auf die Schwarmgrösse (1 = unverändert) und gibt den Erbauer zurück. */
     public MetaBonusBuilder hordes(double factor) {
         hordes = factor;
         return this;
     }
 
     /**
-     * Setzt die Meisterschaftsstufen je Waffe.
-     *
-     * @param levels Meisterschaftsstufe je Waffe; Stufen ausserhalb 0 bis {@value
-     *     MetaBonus#MAX_MASTERY} klemmt der Konstruktor
-     * @return dieser Erbauer
+     * Setzt die Meisterschaftsstufe je Waffe und gibt den Erbauer zurück; Stufen ausserhalb 0 bis
+     * {@value MetaBonus#MAX_MASTERY} klemmt der Konstruktor.
      */
     public MetaBonusBuilder mastery(Map<Weapon, Integer> levels) {
         mastery = levels;
