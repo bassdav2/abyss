@@ -73,18 +73,6 @@ final class HitFeedback {
     /** Treffer pro Bild, bis zu denen kritische Treffer eine Schadenszahl zeigen. */
     private static final int CRIT_NUMBER_LIMIT_COUNT = 20;
 
-    /** Betrag, ab dem die Schadenszahl in Millionen erscheint. */
-    private static final int MILLION = 1_000_000;
-
-    /** {@link #MILLION} als Gleitkommazahl; Teiler der Millionenanzeige. */
-    private static final double MILLION_D = MILLION;
-
-    /** Betrag, ab dem die Schadenszahl in Tausendern erscheint. */
-    private static final int THOUSANDS_FROM = 10_000;
-
-    /** Teiler der Tausenderanzeige. */
-    private static final int THOUSAND = 1000;
-
     /** Neigung der Trefferfunken gegen die Waagrechte in Bogenmass, weg von der Figur. */
     private static final double SPARK_TILT_RADIANS = .3;
 
@@ -152,7 +140,7 @@ final class HitFeedback {
                 && (e.amount() >= BURN_NUMBER_MIN_AMOUNT || !burn)
                 && budget.hits() <= HIT_NUMBER_LIMIT_COUNT)
             fx.text(
-                    number(e.amount()),
+                    DamageNumbers.number(e.amount()),
                     x + r.nextInt(NUMBER_JITTER_RANGE_PX) - NUMBER_JITTER_HALF_RANGE_PX,
                     y - 6,
                     .6,
@@ -194,7 +182,7 @@ final class HitFeedback {
         }
         if (context.settings().damageNumbers() && budget.hits() <= CRIT_NUMBER_LIMIT_COUNT)
             fx.text(
-                    number(e.amount())
+                    DamageNumbers.number(e.amount())
                             + (tier >= PRISM_CRIT_TIER
                                     ? "!!!"
                                     : tier == VIOLET_CRIT_TIER ? "!!" : "!"),
@@ -203,20 +191,6 @@ final class HitFeedback {
                     .8,
                     color,
                     2);
-    }
-
-    /**
-     * Kürzt eine Schadenszahl: ab zehntausend mit K, ab einer Million mit M und einer
-     * Nachkommastelle im Format der Standardsprache der JVM.
-     *
-     * @param amount Schaden, wird gerundet
-     * @return Anzeigetext der Zahl
-     */
-    static String number(double amount) {
-        long value = Math.round(amount);
-        if (value >= MILLION) return String.format("%.1fM", value / MILLION_D);
-        if (value >= THOUSANDS_FROM) return (value / THOUSAND) + "K";
-        return Long.toString(value);
     }
 
     /**
