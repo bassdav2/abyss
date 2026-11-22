@@ -14,10 +14,10 @@ final class InputController {
     /** Mausposition, solange die Maus noch nicht bewegt wurde. */
     private static final int NO_POINTER_X = -1;
 
-    /** Zielrichtung nach rechts. */
+    /** Zielrichtung nach rechts; Kopie von {@code InputFrame.AIM_RIGHT}, das dort privat ist. */
     private static final int AIM_RIGHT = 1;
 
-    /** Zielrichtung nach links. */
+    /** Zielrichtung nach links; Kopie von {@code InputFrame.AIM_LEFT}, das dort privat ist. */
     private static final int AIM_LEFT = -1;
 
     /** Keine Zielrichtung: die Figur zielt in Blickrichtung. */
