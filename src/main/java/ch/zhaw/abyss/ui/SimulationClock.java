@@ -16,13 +16,14 @@ final class SimulationClock {
     private static final double NANOS_PER_SECOND = 1e9;
 
     /** Länge eines festen Simulationsschritts in Sekunden (120 Schritte je Sekunde). */
-    static final double STEP = 1.0 / 120;
+    static final double STEP_SECONDS = 1.0 / 120;
 
     /** Zeitstempel des vorigen Bildes in Nanosekunden; 0 vor dem ersten Bild. */
     private long previous;
 
     /**
-     * Noch nicht simulierte Spielzeit in Sekunden; nach jedem simulierten Bild unter {@link #STEP}.
+     * Noch nicht simulierte Spielzeit in Sekunden; nach jedem simulierten Bild unter {@link
+     * #STEP_SECONDS}.
      */
     private double accumulator;
 
@@ -69,15 +70,15 @@ final class SimulationClock {
     /**
      * Ob genug Spielzeit für einen weiteren Simulationsschritt angespart ist.
      *
-     * @return {@code true}, solange mindestens {@link #STEP} Sekunden offen sind
+     * @return {@code true}, solange mindestens {@link #STEP_SECONDS} Sekunden offen sind
      */
     boolean stepDue() {
-        return accumulator >= STEP;
+        return accumulator >= STEP_SECONDS;
     }
 
     /** Bucht einen ausgeführten Simulationsschritt von der angesparten Spielzeit ab. */
     void consumeStep() {
-        accumulator -= STEP;
+        accumulator -= STEP_SECONDS;
     }
 
     /**
