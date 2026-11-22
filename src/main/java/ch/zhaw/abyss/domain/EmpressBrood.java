@@ -54,7 +54,7 @@ final class EmpressBrood implements BossAttack {
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT)
             for (int i = 0; i < SUMMON_COUNT; i++)
-                run.summon(
+                run.spawner.summon(
                         EnemyKind.PRISM,
                         enemy.x + (i - 1) * SUMMON_SPACING,
                         GameRun.FLOOR - SUMMON_HEIGHT - (i % 2) * MIDDLE_EXTRA_HEIGHT,

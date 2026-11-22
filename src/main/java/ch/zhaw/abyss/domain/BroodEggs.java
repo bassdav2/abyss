@@ -49,7 +49,7 @@ final class BroodEggs implements BossAttack {
         int count = OPENING_EGG_COUNT + enemy.phase;
         for (int i = 0; i < count; i++) {
             double x = enemy.x + (i - (count - 1) / 2.0) * EGG_SPACING;
-            var egg = run.summon(EnemyKind.EGG, x, enemy.centerY(), enemy);
+            var egg = run.spawner.summon(EnemyKind.EGG, x, enemy.centerY(), enemy);
             egg.vy = -EGG_TOSS_SPEED;
             egg.grounded = false;
         }

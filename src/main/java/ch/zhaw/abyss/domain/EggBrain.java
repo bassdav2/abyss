@@ -48,7 +48,8 @@ final class EggBrain extends Brain {
             if (other.id == enemy.parentId && other.alive()) mother = other;
         var parent = mother != null ? mother : enemy;
         for (int i = -1; i <= 1; i++)
-            run.summon(EnemyKind.MITE, enemy.x + i * HATCHLING_SPACING, GameRun.FLOOR, parent);
+            run.spawner.summon(
+                    EnemyKind.MITE, enemy.x + i * HATCHLING_SPACING, GameRun.FLOOR, parent);
         run.emit(
                 new GameEvent(
                         GameEvent.Type.SPAWN, enemy.x, enemy.y, EnemyKind.EGG.ordinal(), "hatch"));

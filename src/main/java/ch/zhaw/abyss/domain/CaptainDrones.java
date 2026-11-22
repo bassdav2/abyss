@@ -46,12 +46,12 @@ final class CaptainDrones implements BossAttack {
     @Override
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT) {
-            run.summon(
+            run.spawner.summon(
                     EnemyKind.DRONE,
                     enemy.x - DRONE_SIDE_DISTANCE,
                     GameRun.FLOOR - DRONE_HEIGHT,
                     enemy);
-            run.summon(
+            run.spawner.summon(
                     EnemyKind.DRONE,
                     enemy.x + DRONE_SIDE_DISTANCE,
                     GameRun.FLOOR - DRONE_HEIGHT,

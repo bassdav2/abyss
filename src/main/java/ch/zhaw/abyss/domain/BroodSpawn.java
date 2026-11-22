@@ -48,12 +48,12 @@ final class BroodSpawn implements BossAttack {
     public void begin(Enemy enemy, GameRun run) {
         if (Brain.minions(enemy, run) < MINION_LIMIT_COUNT) {
             var kind = run.cycle() > 0 ? EnemyKind.PRISM : EnemyKind.JELLY;
-            run.summon(
+            run.spawner.summon(
                     kind,
                     enemy.x - SUMMON_SIDE_DISTANCE,
                     GameRun.FLOOR - SUMMON_HEIGHT_ABOVE_FLOOR,
                     enemy);
-            run.summon(
+            run.spawner.summon(
                     kind,
                     enemy.x + SUMMON_SIDE_DISTANCE,
                     GameRun.FLOOR - SUMMON_HEIGHT_ABOVE_FLOOR,

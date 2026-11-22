@@ -986,19 +986,6 @@ public final class GameRun {
     }
 
     /**
-     * Ruft einen Begleiter eines Gegners herbei. Leitet weiter an {@link EnemySpawner#summon}.
-     *
-     * @param kind Art des Begleiters
-     * @param x horizontale Position
-     * @param y Fusshöhe
-     * @param parent rufender Gegner
-     * @return neuer Gegner
-     */
-    Enemy summon(EnemyKind kind, double x, double y, Enemy parent) {
-        return spawner.summon(kind, x, y, parent);
-    }
-
-    /**
      * Zieht die Figur zu einem Punkt, etwa der Sog der Brutmutter. Leitet weiter an {@link
      * RoomEffects#pull(double, double, double)}.
      *

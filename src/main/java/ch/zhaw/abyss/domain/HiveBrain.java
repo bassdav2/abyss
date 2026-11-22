@@ -85,7 +85,7 @@ final class HiveBrain extends Brain {
                         ? EnemyKind.FUSE
                         : EnemyKind.MITE;
         double side = enemy.attacks % 2 == 0 ? -1 : 1;
-        run.summon(kind, enemy.x + side * HATCH_OFFSET, GameRun.FLOOR, enemy);
+        run.spawner.summon(kind, enemy.x + side * HATCH_OFFSET, GameRun.FLOOR, enemy);
         run.emit(
                 new GameEvent(
                         GameEvent.Type.SPAWN,
