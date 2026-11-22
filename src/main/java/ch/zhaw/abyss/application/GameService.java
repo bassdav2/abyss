@@ -4,7 +4,6 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.InputFrame;
 import ch.zhaw.abyss.domain.Offer;
 import ch.zhaw.abyss.domain.RunCheckpoint;
-import ch.zhaw.abyss.domain.RunSetup;
 import ch.zhaw.abyss.domain.ShrineDeal;
 import ch.zhaw.abyss.domain.Weapon;
 
@@ -104,25 +103,7 @@ public final class GameService {
      *     sind
      */
     public GameRun start(Loadout loadout, long seed) {
-        if (!profile.owns(loadout.diver())
-                || !(profile.owns(loadout.module()) || loadout.module() == loadout.diver().module())
-                || !(profile.owns(loadout.weapon()) || loadout.weapon() == loadout.diver().weapon())
-                || loadout.pressure() > profile.maxPressure())
-            throw new IllegalArgumentException("Auswahl ist noch nicht freigeschaltet");
-        var setup =
-                new RunSetup(
-                        seed,
-                        loadout.diver(),
-                        loadout.weapon(),
-                        loadout.module(),
-                        loadout.explorer(),
-                        loadout.pressure(),
-                        profile.itemPool(),
-                        profile.weaponPool(loadout.diver()),
-                        profile.bonusHealth(),
-                        profile.bonusKits(),
-                        profile.startSalvage(),
-                        profile.meta(loadout.diver()));
+        var setup = RunStart.setupFor(profile, loadout, seed);
         run = new GameRun(setup);
         ledger.begin();
         outcomeRecorded = false;
