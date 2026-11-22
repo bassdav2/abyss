@@ -8,7 +8,11 @@ import ch.zhaw.abyss.ui.gui.Gui;
  *
  * <p>Die Vorgaben der {@code default}-Methoden gelten für die Menüs ausserhalb des Tauchgangs;
  * jeder Bildschirm überschreibt nur, worin er abweicht. Mit den Abfragen ohne Parameter fragt das
- * Fenster nach der Art des Bildschirms, ohne Kennungen ({@link ScreenId}) zu vergleichen.
+ * Fenster nach Eigenschaften des Bildschirms. Die Abfragen {@link #showsGame}, {@link #showsTitle},
+ * {@link #showsOutcome} und {@link #showsMap} bejaht je genau ein Bildschirm; mit ihnen wählt der
+ * Bildablauf ({@link FrameLoop}) zusammen mit dem Stand des Tauchgangs, was unter dem Bildschirm
+ * liegt (laufende Welt, Titelszene, Bootskarte, Siegesszene oder abgedunkelte Welt), weil der
+ * Hintergrund dem Zeichner des Fensters gehört und nicht dem Bildschirm.
  *
  * <p>Muster: State (Zustand), Kontext {@link ScreenFlow}, konkrete Zustände sind die 16
  * Bildschirmklassen, die {@link Screens} erzeugt.
