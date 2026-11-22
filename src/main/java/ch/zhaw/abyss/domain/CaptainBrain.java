@@ -251,7 +251,6 @@ final class CaptainBrain extends BossBrain {
      * @param speed Tempo in Welteinheiten je Sekunde
      * @param damage Schaden vor dem Schadensfaktor des Tauchgangs
      * @param warning Vorwarnzeit in Sekunden
-     * @return neue Stahllanze
      */
     static Lance steelLance(
             GameRun run,
