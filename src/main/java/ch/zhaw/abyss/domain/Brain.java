@@ -21,12 +21,6 @@ abstract class Brain implements EnemyBehavior {
     /** Faktor auf die Erholungszeit eines Bosses ab dem ersten Phasenwechsel ({@value}). */
     private static final double ENRAGED_RECOVER_FACTOR = .85;
 
-    /** Anteil des Lebens, unter dem die mittlere Bossphase beginnt (zwei Drittel). */
-    private static final double MIDDLE_PHASE_BELOW_HEALTH_SHARE = 2 / 3.0;
-
-    /** Anteil des Lebens, unter dem die letzte Bossphase beginnt (ein Drittel). */
-    private static final double FINAL_PHASE_BELOW_HEALTH_SHARE = 1 / 3.0;
-
     /**
      * Nummer der ersten Bossphase bei vollem Leben, wie sie in {@code enemy.phase} steht
      * ({@value}).
@@ -122,15 +116,11 @@ abstract class Brain implements EnemyBehavior {
 
     /**
      * Hebt die Bossphase an, sobald das Leben unter eine Schwelle fällt, nie zurück. Meldet dann
-     * {@code BOSS_PHASE} mit der Phasennummer als Betrag und ruft danach {@link #phaseChanged}.
+     * {@code BOSS_PHASE} mit der Phasennummer als Betrag und ruft danach {@link #phaseChanged}. Die
+     * Phase zum Lebensanteil liefert {@link Boss#phaseAt}.
      */
     private void checkPhase(Enemy enemy, GameRun run) {
-        int phaseByHealth =
-                enemy.healthRatio() < FINAL_PHASE_BELOW_HEALTH_SHARE
-                        ? FINAL_PHASE
-                        : enemy.healthRatio() < MIDDLE_PHASE_BELOW_HEALTH_SHARE
-                                ? MIDDLE_PHASE
-                                : OPENING_PHASE;
+        int phaseByHealth = Boss.phaseAt(enemy.healthRatio());
         if (phaseByHealth > enemy.phase) {
             enemy.phase = phaseByHealth;
             enemy.enraged = true;

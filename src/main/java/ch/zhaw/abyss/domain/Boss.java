@@ -141,12 +141,9 @@ final class Boss extends Enemy {
 
     /**
      * Phase, die zu einem Lebensanteil gehört. Prüft die Grenzen von der letzten Phase her, also
-     * zuerst gegen ein Drittel, dann gegen zwei Drittel, mit {@code <} wie {@code
-     * Brain.checkPhase}.
+     * zuerst gegen ein Drittel, dann gegen zwei Drittel, mit {@code <}.
      *
-     * <p>Ohne Aufrufer; bleibt als Abfrage der Phase zur Tabelle {@link
-     * #PHASE_BOUNDARY_HEALTH_SHARES}. {@code Brain.checkPhase} prüft dieselben Schwellen mit
-     * eigenen Konstanten.
+     * <p>Gerufen von {@link Brain}, das den Phasenwechsel ausführt.
      *
      * @param healthRatio Anteil der verbleibenden Lebenspunkte, 0 bis 1
      * @return Phasennummer: 0 bei vollem Leben, 2 im letzten Drittel
