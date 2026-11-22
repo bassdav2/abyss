@@ -118,7 +118,7 @@ final class CompactOfferCard {
     void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = services.run().view().player();
         boolean affordable = offer.affordableFor(p);
-        // Bitgenau (V32): Die Regel liest die Figur je Abfrage neu, nicht aus p.
+        // Bitgenau: Die Regel liest die Figur je Abfrage neu, nicht aus p.
         boolean enabled = offer.possibleFor(services.run().view().player()) && affordable;
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;
