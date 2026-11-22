@@ -18,8 +18,6 @@ import java.util.List;
 /**
  * Zeichnet die drei Wahlschalter der Vorbereitung für Waffe, Fähigkeit und Schwierigkeit und
  * schreibt die Wahl in den Entwurf.
- *
- * <p>Muster: Pure Fabrication (aus {@link LoadoutScreen} gelöst), Mitspieler {@link LoadoutDraft}.
  */
 final class LoadoutSelectors {
     /** Linke Kante des Wahlschalters für die Waffe in Oberflächenpixeln: {@value}. */

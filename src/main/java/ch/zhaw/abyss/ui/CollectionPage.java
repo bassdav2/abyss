@@ -23,8 +23,6 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 /**
  * Zeichnet die Seite Sammlung von Freischalten: Kennzahlen, Raster aller Upgrades und Detailfeld
  * mit Evolution und Synergie.
- *
- * <p>Muster: Pure Fabrication (aus {@link ArchiveScreen} gelöst).
  */
 final class CollectionPage {
     /** Zahl der Spalten im Raster aller Upgrades: {@value}. */

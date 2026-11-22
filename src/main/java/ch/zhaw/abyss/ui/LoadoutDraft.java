@@ -8,8 +8,6 @@ import ch.zhaw.abyss.domain.DiverClass;
  * Hält den Entwurf der Vorbereitung, den die Vorbereitung bearbeitet und das Aussehen für Vorschau
  * und Rückweg liest. Der Entwurf entsteht beim ersten Öffnen der Vorbereitung und ist danach nie
  * mehr {@code null}.
- *
- * <p>Muster: Pure Fabrication.
  */
 final class LoadoutDraft {
     private Loadout loadout;

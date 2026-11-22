@@ -16,8 +16,6 @@ import java.util.Locale;
 /**
  * Zeichnet die Figurentafel der Ausrüstung: die Figur in Ruheanimation vor einem Leuchtfeld und
  * darunter ihre Werte als Liste.
- *
- * <p>Muster: Pure Fabrication (aus {@link InventoryScreen} gelöst).
  */
 final class InventoryFigure {
     /** Breite der Figurentafel in Oberflächenpixeln: {@value}. */

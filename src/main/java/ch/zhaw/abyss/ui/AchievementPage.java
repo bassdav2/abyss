@@ -23,8 +23,6 @@ import java.util.Set;
 /**
  * Zeichnet die Seite Erfolge von Freischalten: Liste aller Erfolge in drei Spalten und Detailfeld
  * mit Belohnung.
- *
- * <p>Muster: Pure Fabrication (aus {@link ArchiveScreen} gelöst).
  */
 final class AchievementPage {
     /** Zahl der Spalten der Erfolgsliste: {@value}. */

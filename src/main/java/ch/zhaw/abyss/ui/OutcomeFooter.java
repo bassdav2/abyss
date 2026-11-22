@@ -16,8 +16,6 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * Zeichnet die Fusszeile des Ergebnisbildschirms mit den Wegen zurück ins Hauptmenü, zu Talenten
  * und Freischaltungen und der Haupttaste für den nächsten Durchlauf oder einen neuen Tauchgang.
  * Jede Taste wechselt den Bildschirm sofort; danach liest die Fusszeile nichts neu.
- *
- * <p>Muster: Pure Fabrication (aus {@link OutcomeScreen} gelöst).
  */
 final class OutcomeFooter {
     /** Um so viel beginnt die Fusszeile dieses Bildschirms höher in Oberflächenpixeln: {@value}. */

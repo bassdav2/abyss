@@ -15,11 +15,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
-/**
- * Zeichnet die Seite Waffenmeisterschaft der Talente: Stufe, Fortschritt und Bonus je Waffe.
- *
- * <p>Muster: Pure Fabrication (aus {@link CareerScreen} gelöst).
- */
+/** Zeichnet die Seite Waffenmeisterschaft der Talente: Stufe, Fortschritt und Bonus je Waffe. */
 final class MasteryPage {
     /** Höhe der Platte der Waffenmeisterschaft in Oberflächenpixeln: {@value}. */
     private static final int PANEL_HEIGHT_UI_PX = 374;

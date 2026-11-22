@@ -18,8 +18,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * eines Upgrades, Synergiehinweis, Hinweis auf die nächste Evolution und die Aktionszeile mit
  * Zifferntaste.
  *
- * <p>Muster: Pure Fabrication (aus {@link LargeOfferCard} gelöst).
- *
  * <p>Zustandslos.
  */
 final class OfferCardHints {

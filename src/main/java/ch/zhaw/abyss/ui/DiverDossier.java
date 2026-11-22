@@ -12,8 +12,6 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 /**
  * Zeichnet die Personalakte der Vorbereitung für die fokussierte oder gewählte Taucherklasse:
  * Werte, Beschreibung, Talentstand, Startausrüstung und Status.
- *
- * <p>Muster: Pure Fabrication (aus {@link LoadoutScreen} gelöst), Mitspieler {@link LoadoutDraft}.
  */
 final class DiverDossier {
     /** Linke Kante des Monitors der Personalakte in Oberflächenpixeln: {@value}. */
