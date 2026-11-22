@@ -7,7 +7,8 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für die Anzeigetexte der Bedrohung ({@link Threat}) und für ihre Wirkung im
  * Raum. Zustandslos: Die Regeln lesen Figur und Kennwerte nur.
  *
- * <p>Muster: Pure Fabrication (aus {@link Threat} gelöst), Mitspieler {@link Player}.
+ * <p>Muster: Pure Fabrication (trennt die Bereitschaftsregeln von den Anzeigedaten der Bedrohung),
+ * Mitspieler {@link Threat}, {@link Player}.
  */
 final class BuildReadiness {
     /** Panzerschwarm: kritische Trefferchance, ab der der Build vorbereitet ist ({@value}). */
