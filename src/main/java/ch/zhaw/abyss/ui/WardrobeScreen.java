@@ -106,8 +106,7 @@ final class WardrobeScreen implements Screen {
     private static final int LOCK_HINT_OFFSET_Y_UI_PX = 16;
 
     /**
-     * Wahlschalter einer Stelle: Stelle, Namen der Optionen, Leser und Schreiber ihres Index im
-     * Aussehen.
+     * Wahlschalter einer Stelle: Stelle, Optionsnamen, Leser und Schreiber ihres Index im Aussehen.
      *
      * @param slot Stelle des Aussehens mit Kennung und Titel
      * @param names angezeigte Namen der Optionen; ihre Zahl bestimmt das Blättern
