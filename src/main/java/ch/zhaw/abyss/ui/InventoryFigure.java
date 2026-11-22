@@ -141,7 +141,7 @@ final class InventoryFigure {
     private static void drawStats(Gui g, Player p, StatSheet s) {
         String[][] stats = {
             {"LEBEN", Math.round(p.health()) + " / " + Math.round(p.maxHealth())},
-            {"SCHILD", Math.round(p.shield()) + " / " + Math.round(s.maxShield())},
+            {"SCHILD", Math.round(p.protection().shield()) + " / " + Math.round(s.maxShield())},
             {"SCHADEN", pct(s.damage())},
             {"FÄHIGKEITSSCHADEN", pct(s.abilityDamage())},
             {"ANGRIFFSTEMPO", pct(s.attackSpeed())},

@@ -81,8 +81,8 @@ final class ProgressRules {
                         + (win ? VICTORY_CORES + run.view().pressure() : 0);
         double factor = 1 + career.sum(SkillTree.Perk.CORES, null);
         bonus =
-                (int) Math.round((bonus + run.view().player().cores()) * factor)
-                        - run.view().player().cores();
+                (int) Math.round((bonus + run.view().player().supplies().cores()) * factor)
+                        - run.view().player().supplies().cores();
         return bonus;
     }
 

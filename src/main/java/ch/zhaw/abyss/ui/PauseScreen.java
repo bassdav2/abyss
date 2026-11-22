@@ -238,8 +238,8 @@ final class PauseScreen implements Screen {
                 "UPGRADES",
                 "" + p.build().items().values().stream().mapToInt(Integer::intValue).sum()
             },
-            {"SCHROTT", "" + p.salvage()},
-            {"KERNE", "" + p.cores()}
+            {"SCHROTT", "" + p.supplies().salvage()},
+            {"KERNE", "" + p.supplies().cores()}
         };
         for (int i = 0; i < facts.length; i++) {
             g.text(

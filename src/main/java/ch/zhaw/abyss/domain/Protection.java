@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Muster: Information Expert (Schutz der Figur), Mitspieler {@link Player}, {@link PlayerHurt}.
  */
-final class Protection {
+public final class Protection {
     /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden. */
     private static final int ENTRY_INVULNERABLE_SECONDS = 1;
 
@@ -27,5 +27,18 @@ final class Protection {
      */
     void enterRoom() {
         invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
+    }
+
+    /** Liefert den aktuellen Energieschild, 0 bis zum Höchstwert der Kampfwerte. */
+    public double shield() {
+        return shield;
+    }
+
+    /**
+     * Liefert die restliche Unverwundbarkeit nach Treffer, Ausweichen oder Raumeintritt in
+     * Sekunden.
+     */
+    public double invulnerableTime() {
+        return invulnerableTime;
     }
 }

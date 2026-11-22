@@ -223,7 +223,7 @@ final class Rewards {
                 || run.view().phase() != GameRun.Phase.ROOM_CLEARED
                 || repaired) return false;
         run.player.heal(WORKSHOP_REPAIR_HEALTH);
-        run.player.supplies.energy = run.player.maxEnergy();
+        run.player.supplies.energy = run.player.supplies.maxEnergy();
         repaired = true;
         run.emit(GameEvent.at(GameEvent.Type.HEAL, run.player.x, run.player.y));
         return true;

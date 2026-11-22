@@ -286,6 +286,16 @@ public final class Player extends Actor {
         return build;
     }
 
+    /** Liefert die Vorräte: Energie, Schrott, Medkits, Kerne, Notfallkapsel, Tiefenrausch. */
+    public Supplies supplies() {
+        return supplies;
+    }
+
+    /** Liefert den Schutz: Unverwundbarkeit, Energieschild, Barriere. */
+    public Protection protection() {
+        return protection;
+    }
+
     /**
      * Liefert den Zähler des Blutrauschs.
      *

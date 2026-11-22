@@ -122,8 +122,8 @@ final class ShrineScreen implements Screen {
         var p = run.view().player();
         footer(
                 g,
-                p.salvage(),
-                p.repairKits(),
+                p.supplies().salvage(),
+                p.supplies().repairKits(),
                 p.build().stats().maxRepairKits(),
                 p.health(),
                 p.maxHealth());

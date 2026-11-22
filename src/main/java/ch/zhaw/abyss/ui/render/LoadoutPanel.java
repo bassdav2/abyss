@@ -106,7 +106,7 @@ final class LoadoutPanel implements HudElement {
         double cooldown =
                 p.abilityCooldown()
                         / Math.max(MIN_COOLDOWN_TOTAL_SECONDS, p.build().abilityCooldownTotal());
-        boolean ready = cooldown <= 0 && p.energy() >= p.build().module().cost();
+        boolean ready = cooldown <= 0 && p.supplies().energy() >= p.build().module().cost();
         widgets.slot(
                 f,
                 ABILITY_SLOT_X_UI_PX,

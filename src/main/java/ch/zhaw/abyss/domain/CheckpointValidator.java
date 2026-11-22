@@ -95,7 +95,7 @@ final class CheckpointValidator {
         if (saved.health() <= 0
                 || saved.health() > player.maxHealth + RESOURCE_TOLERANCE
                 || saved.energy() < 0
-                || saved.energy() > player.maxEnergy() + RESOURCE_TOLERANCE
+                || saved.energy() > player.supplies.maxEnergy() + RESOURCE_TOLERANCE
                 || saved.repairKits() > player.build.stats.maxRepairKits())
             throw new IllegalArgumentException("Ungültige Ressourcen");
     }

@@ -203,7 +203,10 @@ final class VitalsPanel implements HudElement {
                     (int)
                             Math.round(
                                     WIDE_BAR_WIDTH_UI_PX
-                                            * Math.min(1, p.shield() / Math.max(1, p.maxHealth())));
+                                            * Math.min(
+                                                    1,
+                                                    p.protection().shield()
+                                                            / Math.max(1, p.maxHealth())));
             f.fill(BAR_X_UI_PX, HEALTH_BAR_Y_UI_PX, w, SHIELD_STRIPE_HEIGHT_UI_PX, Pal.TEAL_5);
         }
         String health = Math.round(p.health()) + " / " + Math.round(p.maxHealth());
@@ -225,13 +228,13 @@ final class VitalsPanel implements HudElement {
                 ENERGY_ROW_Y_UI_PX,
                 ENERGY_BAR_WIDTH_UI_PX,
                 ENERGY_BAR_HEIGHT_UI_PX,
-                p.energy() / p.maxEnergy(),
-                p.energy() / p.maxEnergy(),
+                p.supplies().energy() / p.supplies().maxEnergy(),
+                p.supplies().energy() / p.supplies().maxEnergy(),
                 Pal.TEAL_4,
                 0);
         font.drawShadow(
                 f,
-                Math.round(p.energy()) + " E",
+                Math.round(p.supplies().energy()) + " E",
                 ENERGY_TEXT_X_UI_PX,
                 ENERGY_ROW_Y_UI_PX,
                 Pal.TEAL_5,
@@ -245,7 +248,7 @@ final class VitalsPanel implements HudElement {
         for (int i = 0; i < kits; i++) {
             int x = KITS_X_UI_PX + (i % KITS_PER_ROW) * KIT_STEP_X_UI_PX,
                     y = KITS_Y_UI_PX + (i / KITS_PER_ROW) * KIT_STEP_Y_UI_PX;
-            if (i < p.repairKits()) {
+            if (i < p.supplies().repairKits()) {
                 f.fill(x, y, KIT_WIDTH_UI_PX, KIT_HEIGHT_UI_PX, Pal.RED_2);
                 f.fill(
                         x + CROSS_VERTICAL_X_UI_PX,

@@ -119,7 +119,7 @@ final class CompactOfferCard {
      */
     void compactCard(Gui g, Offer offer, int index, int x, int y, int w, int h) {
         var p = nav.run().view().player();
-        boolean affordable = p.salvage() >= offer.price();
+        boolean affordable = p.supplies().salvage() >= offer.price();
         boolean enabled = presentation.possible(offer) && affordable;
         int accent = OfferPresentation.accent(offer);
         String id = "offer." + index;

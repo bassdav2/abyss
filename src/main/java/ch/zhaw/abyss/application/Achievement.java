@@ -85,7 +85,7 @@ public enum Achievement {
             "Schrottkönig",
             "Besitze 250 Schrott gleichzeitig.",
             4,
-            context -> context.run().player().salvage() >= Goal.HOARDER_SALVAGE),
+            context -> context.run().player().supplies().salvage() >= Goal.HOARDER_SALVAGE),
     RESONANCE(
             "Im Einklang",
             "Aktiviere drei Synergien in einem Tauchgang.",

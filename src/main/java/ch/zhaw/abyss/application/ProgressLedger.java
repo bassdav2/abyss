@@ -62,7 +62,7 @@ final class ProgressLedger {
      */
     void resumeFrom(GameRun run) {
         accountedKills = run.view().kills();
-        accountedCores = run.view().player().cores();
+        accountedCores = run.view().player().supplies().cores();
         accountedWeaponKills.clear();
         lastCareer = CareerReport.NONE;
     }
@@ -106,14 +106,14 @@ final class ProgressLedger {
         var edit = profile.edit();
         int newKills = Math.max(0, run.view().kills() - accountedKills);
         accountedKills = run.view().kills();
-        int newCores = Math.max(0, run.view().player().cores() - accountedCores);
-        accountedCores = run.view().player().cores();
+        int newCores = Math.max(0, run.view().player().supplies().cores() - accountedCores);
+        accountedCores = run.view().player().supplies().cores();
         lastCoreReward = 0;
         var career = profile.career();
         if (finished) {
             int bonus = ProgressRules.completionCores(run, career, reached, win);
             newCores += bonus;
-            lastCoreReward = run.view().player().cores() + bonus;
+            lastCoreReward = run.view().player().supplies().cores() + bonus;
         }
         // Talente: Abschüsse zählen sofort, Tiefe, Bosse und Sieg beim Abschluss.
         double multiplier = ProgressRules.xpMultiplier(run);

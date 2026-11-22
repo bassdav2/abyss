@@ -36,7 +36,7 @@ final class OfferPresentation {
         var p = nav.run().view().player();
         return switch (offer.type()) {
             case ITEM -> p.build().stacks(offer.item()) < p.build().maxStacks(offer.item());
-            case REPAIR_KIT -> p.repairKits() < p.build().stats().maxRepairKits();
+            case REPAIR_KIT -> p.supplies().repairKits() < p.build().stats().maxRepairKits();
             case HEAL -> p.health() < p.maxHealth();
             case WEAPON_UPGRADE -> p.build().weaponLevel() < Weapon.MAX_LEVEL;
             default -> true;

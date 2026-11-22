@@ -561,7 +561,7 @@ public final class GameRun {
         if (cycle < MAX_RUN_CYCLE) cycle++;
         generator = new RoomGenerator(setup.seed(), cycle, setup.pressure());
         player.heal(player.maxHealth * NEXT_RUN_CYCLE_HEAL_SHARE);
-        player.supplies.energy = player.maxEnergy();
+        player.supplies.energy = player.supplies.maxEnergy();
         route.clear();
         enterRoom(generator.room(0, 0));
         return true;

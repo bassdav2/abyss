@@ -167,7 +167,7 @@ final class RunInfoPanel implements HudElement {
         icon(f, IconArt.misc("scrap"), x + COUNTER_ICON_X_UI_PX, SCRAP_ICON_Y_UI_PX);
         font.drawShadow(
                 f,
-                "" + p.salvage(),
+                "" + p.supplies().salvage(),
                 x + COUNTER_TEXT_X_UI_PX,
                 SCRAP_TEXT_Y_UI_PX - (scrapBump > 0 ? 1 : 0),
                 scrapBump > 0 ? Pal.RUST_7 : Pal.RUST_6,
@@ -176,7 +176,7 @@ final class RunInfoPanel implements HudElement {
         icon(f, IconArt.misc("core"), x + COUNTER_ICON_X_UI_PX, CORE_ICON_Y_UI_PX);
         font.drawShadow(
                 f,
-                "" + p.cores(),
+                "" + p.supplies().cores(),
                 x + COUNTER_TEXT_X_UI_PX,
                 CORE_TEXT_Y_UI_PX,
                 Pal.TEAL_5,

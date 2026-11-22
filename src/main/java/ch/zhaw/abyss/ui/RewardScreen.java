@@ -145,8 +145,8 @@ final class RewardScreen implements Screen {
     private void drawFooter(Gui g, Player p, List<Offer> offers, boolean shop) {
         footer(
                 g,
-                p.salvage(),
-                p.repairKits(),
+                p.supplies().salvage(),
+                p.supplies().repairKits(),
                 p.build().stats().maxRepairKits(),
                 p.health(),
                 p.maxHealth());

@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Muster: Information Expert (Vorräte der Figur), Mitspieler {@link Player}, {@link Build}.
  */
-final class Supplies {
+public final class Supplies {
     /**
      * Obergrenze des Schrotts im Tauchgang ({@value}); auch die Prüfung des Spielstands ({@link
      * CheckpointValidator}) liest sie. Wertgleich, aber getrennt in {@link Rewards}.
@@ -107,5 +107,40 @@ final class Supplies {
         cores = saved.cores();
         reviveUsed = saved.reviveUsed();
         rushStacks = saved.rushStacks();
+    }
+
+    /** Liefert die Energie für die Fähigkeit, 0 bis {@link #maxEnergy()}. */
+    public double energy() {
+        return energy;
+    }
+
+    /** Liefert die höchste Energie aus den Kampfwerten der Ausstattung. */
+    public double maxEnergy() {
+        return build.stats.maxEnergy();
+    }
+
+    /** Liefert den Schrott des Tauchgangs, 0 bis {@value #MAX_SALVAGE}. */
+    public int salvage() {
+        return salvage;
+    }
+
+    /** Liefert die Zahl der mitgeführten Medkits. */
+    public int repairKits() {
+        return repairKits;
+    }
+
+    /** Liefert die Zahl der in diesem Tauchgang gesammelten Kerne. */
+    public int cores() {
+        return cores;
+    }
+
+    /** Sagt, ob die Notfallkapsel bereits ausgelöst hat. */
+    public boolean reviveUsed() {
+        return reviveUsed;
+    }
+
+    /** Liefert die Stufen des Tiefenrauschs, ab 0. */
+    public int rushStacks() {
+        return rushStacks;
     }
 }

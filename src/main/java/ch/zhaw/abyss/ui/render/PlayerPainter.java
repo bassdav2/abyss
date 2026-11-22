@@ -161,7 +161,7 @@ final class PlayerPainter {
         int x = toPixels(p.x()) - camX, y = toPixels(p.y()) + camY;
         boolean flip = p.facing() < 0;
         boolean blink =
-                p.invulnerableTime() > INVULNERABLE_BLINK_MIN_SECONDS
+                p.protection().invulnerableTime() > INVULNERABLE_BLINK_MIN_SECONDS
                         && p.dashTime() <= 0
                         && ((int) (time * INVULNERABLE_BLINK_STEPS_PER_SECOND)) % 2 == 0
                         && run.view().phase() == GameRun.Phase.RUNNING;
@@ -195,8 +195,9 @@ final class PlayerPainter {
      */
     private void drawShieldBubble(Player p, int x, int y, double time) {
         if (p.shieldTime() > 0
-                || p.shield() > 0
-                        && p.shield() >= p.build().stats().maxShield() * FULL_SHIELD_SHARE
+                || p.protection().shield() > 0
+                        && p.protection().shield()
+                                >= p.build().stats().maxShield() * FULL_SHIELD_SHARE
                         && p.build().stats().maxShield() > 0
                         && ((int) (time * SHIELD_PULSE_STEPS_PER_SECOND))
                                         % SHIELD_PULSE_PERIOD_STEPS
