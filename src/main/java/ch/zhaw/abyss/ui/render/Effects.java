@@ -13,7 +13,7 @@ import java.util.Random;
  * Hält den einen gemeinsamen Zufallsstrom der Darstellung ({@link #random()}); Erzeugen und auch
  * Zeichnen ziehen daraus, die Reihenfolge der Aufrufe ist deshalb Verhalten.
  *
- * <p>Muster: Fassade, Mitspieler {@link ParticleSystem}, {@link EffectList}, {@link TimedEffect}.
+ * <p>Muster: Fassade, Mitspieler {@link ParticleSystem}, {@link TimedEffects}.
  */
 public final class Effects {
     /**
