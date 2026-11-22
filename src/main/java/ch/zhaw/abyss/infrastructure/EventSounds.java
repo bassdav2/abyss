@@ -10,7 +10,8 @@ import ch.zhaw.abyss.domain.GameEvent;
  * {@code "BURN"} und {@code "ALARM"} sind Enum-Namen der Domäne; ein Brandtreffer ab Stufe 2
  * ({@code "BURN#2"}) spielt deshalb «hit».
  *
- * <p>Muster: Pure Fabrication (aus {@link AudioSystem} gelöst). Zustandslos.
+ * <p>Muster: Pure Fabrication (trennt die Zuordnung Ereignis zu Klangname vom Ansteuern des
+ * Bordaudios in {@link AudioSystem}). Zustandslos.
  */
 final class EventSounds {
     private EventSounds() {}

@@ -99,7 +99,7 @@ public final class AudioSystem implements AutoCloseable {
 
     /**
      * Ersatzklang für einen Namen, den die Klangbank nicht kennt. Heute nie wirksam, weil jeder
-     * angefragte Name in der Klangbank steht; bleibt als Rückfall aus der Zeit der Klangdateien.
+     * angefragte Name in der Klangbank steht; bleibt als Rückfall für einen Namen ohne Klang.
      *
      * @param name Klangname
      * @return Name eines Grundklangs
