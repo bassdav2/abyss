@@ -154,15 +154,15 @@ public final class RewardGolden {
         var player = run.view().player();
         return TablesText.yesNo(accepted)
                 + " schrott="
-                + player.salvage()
+                + player.supplies().salvage()
                 + " sets="
-                + player.repairKits()
+                + player.supplies().repairKits()
                 + " leben="
                 + player.health()
                 + "/"
                 + player.maxHealth()
                 + " energie="
-                + player.energy()
+                + player.supplies().energy()
                 + " waffenstufe="
                 + player.build().weaponLevel()
                 + " ereignisse="

@@ -80,7 +80,7 @@ class GameServiceTest {
         assertEquals(1, profile.wins());
         assertEquals(run.view().kills(), profile.totalKills());
         assertEquals(1, profile.maxPressure(), "Sieg schaltet Druckstufe 1 frei");
-        assertTrue(profile.cores() >= run.view().player().cores() + 6);
+        assertTrue(profile.cores() >= run.view().player().supplies().cores() + 6);
         assertTrue(profile.discovered().containsAll(run.view().player().build().items().keySet()));
         assertTrue(repository.saved.isEmpty());
         var build = run.view().player().build().items();
@@ -155,7 +155,7 @@ class GameServiceTest {
         assertTrue(service.purchase(Unlock.find("perk:scrap").orElseThrow()));
         var run = service.start(Loadout.DEFAULT, 3);
         assertEquals(120, run.view().player().maxHealth(), 1e-6);
-        assertEquals(25, run.view().player().salvage());
+        assertEquals(25, run.view().player().supplies().salvage());
     }
 
     @Test

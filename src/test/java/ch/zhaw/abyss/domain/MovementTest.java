@@ -103,7 +103,7 @@ class MovementTest {
         TestRuns.empty(run);
         run.update(TestRuns.STEP, InputFrame.builder().right().dash().build());
         assertTrue(run.player.dashTime() > 0);
-        assertTrue(run.player.invulnerableTime() > .2);
+        assertTrue(run.player.protection.invulnerableTime() > .2);
         double health = run.player.health;
         assertFalse(run.combat.hurtPlayer(50, run.player.x + 30, null, true));
         assertEquals(health, run.player.health);

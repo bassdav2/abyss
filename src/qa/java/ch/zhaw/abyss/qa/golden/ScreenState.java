@@ -133,10 +133,12 @@ public final class ScreenState {
                 "raum",
                 StateDigest.roomText(run.view().room(), run.view().cycle()).replace(' ', ';'));
         facets.put("phase", run.view().phase().name());
-        facets.put("schrott", Integer.toString(player.salvage()));
-        facets.put("sets", player.repairKits() + "/" + player.build().stats().maxRepairKits());
+        facets.put("schrott", Integer.toString(player.supplies().salvage()));
+        facets.put(
+                "sets",
+                player.supplies().repairKits() + "/" + player.build().stats().maxRepairKits());
         facets.put("leben", player.health() + "/" + player.maxHealth());
-        facets.put("energie", Double.toString(player.energy()));
+        facets.put("energie", Double.toString(player.supplies().energy()));
         facets.put("stufe", Integer.toString(player.level()));
         facets.put("aufstiege", Integer.toString(run.view().pendingLevelUps()));
         facets.put("waffe", player.build().weapon().name() + ":" + player.build().weaponLevel());

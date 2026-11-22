@@ -155,7 +155,7 @@ class RewardTest {
         assertFalse(run.take(item), "zu wenig Schrott");
         run.player.supplies.salvage = item.price() + 5;
         assertTrue(run.take(item));
-        assertEquals(5, run.player.salvage());
+        assertEquals(5, run.player.supplies.salvage());
         assertFalse(run.view().offers().contains(item));
         assertTrue(run.view().rewardAvailable(), "Händlerin bleibt offen");
     }
@@ -195,7 +195,7 @@ class RewardTest {
         assertEquals(Offer.Type.SUPPLIES, supplies.type());
         assertTrue(run.take(supplies));
         assertEquals(35, run.player.health, 1e-6);
-        assertEquals(1, run.player.repairKits());
+        assertEquals(1, run.player.supplies.repairKits());
     }
 
     @Test
@@ -224,15 +224,15 @@ class RewardTest {
     @Test
     void repairKitsHealOnlyWhenNeededAndAreCapped() {
         var run = TestRuns.standard();
-        int kits = run.player.repairKits();
+        int kits = run.player.supplies.repairKits();
         assertFalse(run.useRepairKit(), "volle Integrität verbraucht kein Set");
         run.player.health = 50;
         assertTrue(run.useRepairKit());
         assertEquals(85, run.player.health, 1e-6);
-        assertEquals(kits - 1, run.player.repairKits());
+        assertEquals(kits - 1, run.player.supplies.repairKits());
         run.player.supplies.repairKits = run.player.build.stats().maxRepairKits();
         run.player.install(Item.TOOLBELT);
-        assertEquals(run.player.build.stats().maxRepairKits(), run.player.repairKits());
+        assertEquals(run.player.build.stats().maxRepairKits(), run.player.supplies.repairKits());
     }
 
     @Test

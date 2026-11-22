@@ -301,7 +301,7 @@ public final class SceneGolden {
         /** Kauft das erste Angebot, das der Schrott der Figur bezahlt. */
         private static void buy(GameRun run) {
             for (var offer : run.view().offers())
-                if (offer.price() <= run.view().player().salvage()) {
+                if (offer.price() <= run.view().player().supplies().salvage()) {
                     run.take(offer);
                     return;
                 }

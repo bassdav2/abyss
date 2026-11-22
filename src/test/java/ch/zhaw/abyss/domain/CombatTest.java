@@ -139,7 +139,7 @@ class CombatTest {
         run.combat.hurtPlayer(10_000, 0, null, false);
         assertTrue(run.player.alive());
         assertEquals(run.player.maxHealth * .5, run.player.health, 1e-6);
-        assertTrue(run.player.reviveUsed());
+        assertTrue(run.player.supplies.reviveUsed());
         run.player.protection.invulnerableTime = 0;
         run.combat.hurtPlayer(10_000, 0, null, false);
         assertFalse(run.player.alive());

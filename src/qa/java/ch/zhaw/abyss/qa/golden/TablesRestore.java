@@ -226,11 +226,11 @@ final class TablesRestore {
                         + " weg="
                         + run.view().route()
                         + " kerne="
-                        + run.view().player().cores()
+                        + run.view().player().supplies().cores()
                         + " notkapsel_verbraucht="
-                        + TablesText.yesNo(run.view().player().reviveUsed())
+                        + TablesText.yesNo(run.view().player().supplies().reviveUsed())
                         + " tiefenrausch="
-                        + run.view().player().rushStacks()
+                        + run.view().player().supplies().rushStacks()
                         + " ueberladung="
                         + run.view().player().xp()
                         + " ereignisse="

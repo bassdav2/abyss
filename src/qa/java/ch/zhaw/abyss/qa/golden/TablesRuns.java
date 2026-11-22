@@ -489,9 +489,14 @@ final class TablesRuns {
         Player player = run.view().player();
         var text = new StringJoiner(" ");
         text.add("leben=" + player.health() + "/" + player.maxHealth());
-        text.add("energie=" + player.energy() + "/" + player.maxEnergy());
-        text.add("schild=" + player.shield()).add("schrott=" + player.salvage());
-        text.add("sets=" + player.repairKits() + "/" + player.build().stats().maxRepairKits());
+        text.add("energie=" + player.supplies().energy() + "/" + player.supplies().maxEnergy());
+        text.add("schild=" + player.protection().shield())
+                .add("schrott=" + player.supplies().salvage());
+        text.add(
+                "sets="
+                        + player.supplies().repairKits()
+                        + "/"
+                        + player.build().stats().maxRepairKits());
         text.add("waffe=" + player.build().weapon().name() + ":" + player.build().weaponLevel());
         text.add("stufe=" + player.level()).add("aufstiege=" + run.view().pendingLevelUps());
         text.add("module=" + TablesText.items(player.build().items()));

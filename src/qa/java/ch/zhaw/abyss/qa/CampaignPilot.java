@@ -93,7 +93,7 @@ public final class CampaignPilot {
         if (lance == 2 && p.dashCooldown() <= 0) b.dash();
         if (highBeam(run)) b.move(toward);
         if (p.abilityCooldown() <= 0
-                && p.energy() >= p.build().module().cost()
+                && p.supplies().energy() >= p.build().module().cost()
                 && Math.abs(dx) < (ranged ? 700 : 360)) b.ability();
         int dodge = machineDanger(run);
         if (dodge != 0) {
@@ -220,7 +220,8 @@ public final class CampaignPilot {
         run.repair();
         switch (run.view().room().kind()) {
             case SHRINE -> {
-                if (run.view().deals().contains(ShrineDeal.SCRAP_FOR_HEALTH) && p.salvage() >= 40)
+                if (run.view().deals().contains(ShrineDeal.SCRAP_FOR_HEALTH)
+                        && p.supplies().salvage() >= 40)
                     run.acceptDeal(ShrineDeal.SCRAP_FOR_HEALTH);
                 else if (run.view().deals().contains(ShrineDeal.BLOOD_FOR_POWER)
                         && p.health() > p.maxHealth() * .8)
@@ -230,7 +231,7 @@ public final class CampaignPilot {
                 for (int round = 0; round < 6; round++) {
                     var best =
                             run.view().offers().stream()
-                                    .filter(o -> o.price() <= p.salvage())
+                                    .filter(o -> o.price() <= p.supplies().salvage())
                                     .filter(o -> useful(run, o))
                                     .max(Comparator.comparingInt(o -> score(run, o)))
                                     .orElse(null);
@@ -273,7 +274,7 @@ public final class CampaignPilot {
     private static boolean useful(GameRun run, Offer offer) {
         var p = run.view().player();
         return switch (offer.type()) {
-            case REPAIR_KIT -> p.repairKits() < p.build().stats().maxRepairKits();
+            case REPAIR_KIT -> p.supplies().repairKits() < p.build().stats().maxRepairKits();
             case HEAL -> p.health() < p.maxHealth() * .7;
             default -> true;
         };
@@ -286,7 +287,7 @@ public final class CampaignPilot {
             case WEAPON ->
                     offer.weapon() == Weapon.KNIVES || offer.weapon() == Weapon.HARPOON ? 20 : 55;
             case WEAPON_UPGRADE -> 95;
-            case REPAIR_KIT -> p.repairKits() == 0 ? 90 : 40;
+            case REPAIR_KIT -> p.supplies().repairKits() == 0 ? 90 : 40;
             case HEAL -> p.health() < p.maxHealth() * .5 ? 85 : 10;
             case SUPPLIES -> 100;
         };

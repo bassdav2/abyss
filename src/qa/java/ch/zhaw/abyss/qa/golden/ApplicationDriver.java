@@ -290,7 +290,7 @@ public final class ApplicationDriver {
     private void shop(RoomLog log) {
         GameRun run = service.run();
         for (int round = 0; round < MAX_PURCHASES; round++) {
-            Offer best = best(run.view().offers(), run.view().player().salvage());
+            Offer best = best(run.view().offers(), run.view().player().supplies().salvage());
             if (best == null) return;
             boolean taken = service.take(best);
             decided(log, MARK_TAKE, best, taken);
