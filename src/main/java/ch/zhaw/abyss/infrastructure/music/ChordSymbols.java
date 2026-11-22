@@ -8,6 +8,9 @@ import java.util.regex.Pattern;
 /**
  * Liest Akkordsymbole der Notenschrift ({@link Notation}) wie {@code Bbmaj7} oder {@code C/E}.
  *
+ * <p>Partiturdaten: Die Zahlen in {@link #QUALITIES} sind die Halbtonabstände der Akkordtöne zum
+ * Grundton, wie die Akkordsymbole der Partituren sie meinen.
+ *
  * <p>Muster: Pure Fabrication (aus {@link Notation} gelöst), Mitspieler {@link PitchNames}.
  */
 final class ChordSymbols {
