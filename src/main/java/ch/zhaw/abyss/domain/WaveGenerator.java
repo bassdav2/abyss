@@ -34,10 +34,10 @@ final class WaveGenerator {
     /** Eskalationsstufe, ab der schwer bewachte Räume eine Welle mehr haben. */
     private static final int ELITE_EXTRA_WAVE_ESCALATION = 12;
 
-    /** Raumposition, bis zu der Patrouillen im ersten Zyklus eine Welle haben. */
+    /** Raumposition, bis zu der Patrouillen im ersten Durchlauf eine Welle haben. */
     private static final int EARLY_DEPTH = 2;
 
-    /** Raumposition, bis zu der Patrouillen der Hecksektion im ersten Zyklus eine Welle haben. */
+    /** Raumposition, bis zu der Hecksektions-Patrouillen im ersten Durchlauf eine Welle haben. */
     private static final int STERN_EARLY_DEPTH = 3;
 
     /** Wellen einer Patrouille ohne Eskalation. */
@@ -67,13 +67,13 @@ final class WaveGenerator {
     /** Zusätzliches Budget je weitere Welle. */
     private static final double BUDGET_PER_WAVE = .6;
 
-    /** Höchster Zuschlag der Zyklen auf das Budget. */
+    /** Höchster Zuschlag der Durchläufe auf das Budget. */
     private static final int BUDGET_CYCLE_MAX = 12;
 
-    /** Zusätzliches Budget je Zyklus. */
+    /** Zusätzliches Budget je Durchlauf. */
     private static final double BUDGET_PER_CYCLE = 1.6;
 
-    /** Zusätzliches Budget je Druckstufe. */
+    /** Zusätzliches Budget je Schwierigkeitsstufe. */
     private static final double BUDGET_PER_PRESSURE = .8;
 
     /** Höchster Zuschlag der Eskalation auf das Budget. */
@@ -112,15 +112,15 @@ final class WaveGenerator {
     /** Streuung eines Brutnests als Anteil seines Abschnitts. */
     private static final double NEST_SPREAD_SHARE = .6;
 
-    /** Zyklus ab 0. */
+    /** Durchlauf ab 0. */
     private final int cycle;
 
-    /** Druckstufe ab 0. */
+    /** Schwierigkeit ab 0. */
     private final int pressure;
 
     /**
-     * @param cycle Zyklus ab 0
-     * @param pressure Druckstufe ab 0
+     * @param cycle Durchlauf ab 0
+     * @param pressure Schwierigkeit ab 0
      */
     WaveGenerator(int cycle, int pressure) {
         this.cycle = cycle;
