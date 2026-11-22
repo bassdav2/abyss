@@ -5,7 +5,8 @@ package ch.zhaw.abyss.domain;
  * und geben einen Kern.
  *
  * <p>Nicht zuständig für die Wirkung der Eigenschaften: Sie steht bei den Regeln, die sie anwenden
- * ({@link Enemy}, {@link Brain}, {@link Steering}, {@link Combat}, {@link GameRun}).
+ * ({@link Enemy}, {@link Brain}, {@link Steering}, {@link ScuttlerBrain}, {@link EnforcerBrain},
+ * {@link DamageFactors}, {@link EnemyUpkeep}, {@link EnemyDefeat}).
  *
  * <p>Datentabelle: je Eigenschaft die beiden Spieltexte und der Faktor auf Aushol- und Abklingzeit.
  * Reihenfolge und Anzahl der Konstanten sind Spielregel: {@link #NONE} steht an erster Stelle,

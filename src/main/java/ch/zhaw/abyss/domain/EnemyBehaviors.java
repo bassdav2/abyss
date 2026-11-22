@@ -103,9 +103,8 @@ final class EnemyBehaviors {
     static final EnemyBehavior EMPRESS = new EmpressBrain();
 
     /**
-     * Liefert das geteilte Exemplar zur Gegnerart. Erzeugt nichts: Jede Art bekommt bei jedem
-     * Aufruf dasselbe Exemplar. {@link EnemyFactory} holt so das Verhalten und gibt es dem Gegner
-     * mit.
+     * Liefert das geteilte Exemplar zur Gegnerart: bei jedem Aufruf dasselbe, einmal beim Laden der
+     * Klasse erzeugte. {@link EnemyFactory} holt so das Verhalten und gibt es dem Gegner mit.
      *
      * @param kind Gegnerart
      * @return Verhaltensstrategie der Art

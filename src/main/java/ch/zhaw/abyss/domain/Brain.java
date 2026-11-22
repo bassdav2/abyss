@@ -14,7 +14,8 @@ import java.util.EnumMap;
  * ({@code run}); Haken, die je Schritt laufen, zusätzlich die um Kälte verlangsamte Schrittweite in
  * Sekunden ({@code seconds}).
  *
- * <p>Muster: Schablonenmethode (Gerüst) und State (Kontext), Mitspieler {@link BrainState}.
+ * <p>Muster: Schablonenmethode (Gerüst) und State (Kontext; die Kennung des Zustands liegt als
+ * {@code Enemy.state} am Gegner), Mitspieler {@link BrainState}, {@link Enemy}.
  */
 abstract class Brain implements EnemyBehavior {
 

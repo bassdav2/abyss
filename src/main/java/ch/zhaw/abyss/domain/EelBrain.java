@@ -8,7 +8,8 @@ import ch.zhaw.abyss.domain.Enemy.State;
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
+ * <p>Muster: Strategie (konkrete Strategie von {@link EnemyBehavior}) und Schablonenmethode
+ * (konkrete Haken von {@link Brain}).
  */
 final class EelBrain extends Brain {
     /** Mindestzeit im Verborgenen nach dem Auftritt in Sekunden ({@value}). */
