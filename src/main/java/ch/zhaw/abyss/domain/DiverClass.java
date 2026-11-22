@@ -161,65 +161,47 @@ public enum DiverClass {
 
     // Eigenheiten: Je Abfrage weicht genau eine Klasse vom neutralen Wert ab.
 
-    /**
-     * @return zusätzliche maximale Energie; nur die Funkerin weicht ab
-     */
+    /** Zusätzliche maximale Energie; nur die Funkerin weicht ab. */
     int energyBonus() {
         return this == SPARK ? SPARK_ENERGY_BONUS : NO_BONUS;
     }
 
-    /**
-     * @return Faktor auf erlittenen Schaden (1 = unverändert); nur der Koloss weicht ab
-     */
+    /** Faktor auf erlittenen Schaden (1 = unverändert); nur der Koloss weicht ab. */
     double damageTakenFactor() {
         return this == TITAN ? TITAN_DAMAGE_TAKEN_FACTOR : NEUTRAL_FACTOR;
     }
 
-    /**
-     * @return zusätzliche kritische Trefferchance als Anteil; nur der Harpunier weicht ab
-     */
+    /** Zusätzliche kritische Trefferchance als Anteil; nur der Harpunier weicht ab. */
     double critChanceBonus() {
         return this == HARPOONER ? HARPOONER_CRIT_CHANCE_BONUS : NO_BONUS;
     }
 
-    /**
-     * @return Faktor auf die Energierückgewinnung (1 = unverändert); nur die Funkerin weicht ab
-     */
+    /** Faktor auf die Energierückgewinnung (1 = unverändert); nur die Funkerin weicht ab. */
     int energyRegenFactor() {
         return this == SPARK ? SPARK_ENERGY_REGEN_FACTOR : NEUTRAL_FACTOR;
     }
 
-    /**
-     * @return zusätzliche Brandchance als Anteil; nur die Schweisserin weicht ab
-     */
+    /** Zusätzliche Brandchance als Anteil; nur die Schweisserin weicht ab. */
     double burnChanceBonus() {
         return this == WELDER ? WELDER_BURN_CHANCE_BONUS : NO_BONUS;
     }
 
-    /**
-     * @return Faktor auf die Brandstärke (1 = unverändert); nur die Schweisserin weicht ab
-     */
+    /** Faktor auf die Brandstärke (1 = unverändert); nur die Schweisserin weicht ab. */
     int burnPowerFactor() {
         return this == WELDER ? WELDER_BURN_POWER_FACTOR : NEUTRAL_FACTOR;
     }
 
-    /**
-     * @return zusätzliche Medkit-Plätze; nur die Mechanikerin weicht ab
-     */
+    /** Zusätzliche Medkit-Plätze; nur die Mechanikerin weicht ab. */
     int repairKitCapacityBonus() {
         return this == MECHANIC ? MECHANIC_REPAIR_KIT_CAPACITY_BONUS : NO_BONUS;
     }
 
-    /**
-     * @return Medkits zu Beginn eines Tauchgangs; nur die Mechanikerin weicht ab
-     */
+    /** Medkits zu Beginn eines Tauchgangs; nur die Mechanikerin weicht ab. */
     int startRepairKits() {
         return this == MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
     }
 
-    /**
-     * @return Faktor auf die Preise der Werkstatt (1 = unverändert); nur die Mechanikerin weicht ab
-     */
+    /** Faktor auf die Preise der Werkstatt (1 = unverändert); nur die Mechanikerin weicht ab. */
     double workshopPriceFactor() {
         return this == MECHANIC ? MECHANIC_WORKSHOP_PRICE_FACTOR : NEUTRAL_FACTOR;
     }

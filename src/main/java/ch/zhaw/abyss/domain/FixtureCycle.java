@@ -91,6 +91,8 @@ record FixtureCycle(double length, double warningAt, double activeAt, double act
     }
 
     /**
+     * Prüft, ob eine Zeit im Takt im Warnfenster liegt.
+     *
      * @param t Zeit im Takt in Sekunden
      * @return {@code true} im Warnfenster
      */
@@ -99,6 +101,8 @@ record FixtureCycle(double length, double warningAt, double activeAt, double act
     }
 
     /**
+     * Prüft, ob eine Zeit im Takt im Wirkfenster liegt.
+     *
      * @param t Zeit im Takt in Sekunden
      * @return {@code true} im Wirkfenster
      */

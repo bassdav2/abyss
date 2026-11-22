@@ -162,6 +162,9 @@ public final class Fixture {
     }
 
     /**
+     * Zeit im aktuellen Takt in Sekunden, auf ganze Millisekunden; ohne Takt die Zeit seit dem
+     * Start.
+     *
      * @return Zeit im aktuellen Takt in Sekunden, in ganzen Millisekunden; für Anlagen ohne Takt
      *     die verstrichene Zeit seit dem Start
      */
@@ -172,6 +175,8 @@ public final class Fixture {
     }
 
     /**
+     * Meldet, ob die Anlage gerade sichtbar vorwarnt; eine abgeschaltete Anlage warnt nie.
+     *
      * @return {@code true}, während die Anlage sichtbar vorwarnt
      */
     public boolean warning() {
@@ -199,6 +204,9 @@ public final class Fixture {
     }
 
     /**
+     * Liefert die Höhe des Pressenstempels zur Zeit im Takt: oben bis zum Schlag, dann fallend,
+     * eine Weile unten, dann wieder steigend.
+     *
      * @return Höhe des Pressenstempels über dem Boden als Anteil 0 (unten) bis 1 (oben)
      */
     public double pressHeight() {
@@ -211,7 +219,7 @@ public final class Fixture {
     }
 
     /**
-     * @return Bereitschaft eines Notschalters, 0 gerade benutzt bis 1 bereit
+     * Bereitschaft eines Notschalters, 0 gerade benutzt bis 1 bereit; jede andere Anlage meldet 1.
      */
     public double charge() {
         return kind == Kind.CONSOLE ? 1 - cooldown / CONSOLE_COOLDOWN_SECONDS : 1;
@@ -223,6 +231,8 @@ public final class Fixture {
     }
 
     /**
+     * Prüft, ob eine Figur in der Wirkzone der Anlage steht.
+     *
      * @param actorX horizontale Position einer Figur in Welteinheiten
      * @return {@code true}, wenn die Figur in der Wirkzone steht
      */

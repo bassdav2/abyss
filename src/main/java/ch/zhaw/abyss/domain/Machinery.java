@@ -43,6 +43,9 @@ final class Machinery {
     }
 
     /**
+     * Baut die Zuordnung der Anlagenarten zu ihren Wirkungen; der Notschalter bekommt das
+     * Null-Objekt.
+     *
      * @return Zuordnung jeder Anlagenart zu ihrer Wirkung
      */
     private static EnumMap<Fixture.Kind, FixtureMechanism> mechanisms() {
