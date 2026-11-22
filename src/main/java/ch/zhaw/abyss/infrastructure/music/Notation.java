@@ -83,16 +83,6 @@ final class Notation {
     private Notation() {}
 
     /**
-     * Leitet weiter an {@link ChordSymbols#chord(String)}.
-     *
-     * @param symbol Akkordsymbol wie {@code Bbmaj7} oder {@code C/E}
-     * @return gelesener Akkord
-     */
-    static Chord chord(String symbol) {
-        return ChordSymbols.chord(symbol);
-    }
-
-    /**
      * Leitet weiter an {@link Harmony#parse(String, double)}.
      *
      * @param text Harmoniefolge, ein Akkordsymbol pro Takt

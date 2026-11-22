@@ -87,7 +87,7 @@ final class MusicNotationLines {
     private static List<String> chords() {
         var lines = new ArrayList<String>();
         for (String symbol : CHORDS) {
-            var chord = Notation.chord(symbol);
+            var chord = ChordSymbols.chord(symbol);
             var classes = new StringJoiner(".");
             for (int pitchClass : chord.pitchClasses()) classes.add(Integer.toString(pitchClass));
             lines.add(
@@ -172,7 +172,7 @@ final class MusicNotationLines {
         var lines = new ArrayList<String>();
         int[] previous = null;
         for (String symbol : new String[] {"Dm", "C/E", "Bbmaj7", "A7", "Cm9", "C5"}) {
-            var chord = Notation.chord(symbol);
+            var chord = ChordSymbols.chord(symbol);
             int[] voicing = Notation.voicing(chord, 60, previous);
             lines.add(
                     "lage "
@@ -193,7 +193,7 @@ final class MusicNotationLines {
 
     /** Jedes Zeichen der Bassfigur über einem Akkord, auch wenn ihm Terz oder Septime fehlt. */
     private static String bassSteps(String symbol) {
-        var chord = Notation.chord(symbol);
+        var chord = ChordSymbols.chord(symbol);
         var steps = new StringJoiner(" ");
         for (String token : new String[] {"x", "o", "5", "3", "7", "O"})
             steps.add(token + "=" + Notation.bassStep(token, chord, 36)[0]);
@@ -201,16 +201,16 @@ final class MusicNotationLines {
     }
 
     private static String voicingAfter(int[] previous) {
-        return java.util.Arrays.toString(Notation.voicing(Notation.chord("Eb"), 60, previous));
+        return java.util.Arrays.toString(Notation.voicing(ChordSymbols.chord("Eb"), 60, previous));
     }
 
     private static List<String> errors() {
-        var chord = Notation.chord("C");
+        var chord = ChordSymbols.chord("C");
         var lines = new ArrayList<String>();
         lines.add(error("ton h4", () -> PitchNames.pitch("h4")));
         lines.add(error("ton c", () -> PitchNames.pitch("c")));
-        lines.add(error("akkord Hmaj7", () -> Notation.chord("Hmaj7")));
-        lines.add(error("akkord Cxyz", () -> Notation.chord("Cxyz")));
+        lines.add(error("akkord Hmaj7", () -> ChordSymbols.chord("Hmaj7")));
+        lines.add(error("akkord Cxyz", () -> ChordSymbols.chord("Cxyz")));
         lines.add(error("takt zu kurz", () -> Notation.tokens("a b c | d e f g", 4)));
         lines.add(error("kein vielfaches", () -> Notation.tokens("a b c", 4)));
         lines.add(error("schlag y", () -> Notation.hits("x y", 2, BAR)));

@@ -16,10 +16,10 @@ class MusicEngineTest {
         assertEquals(58, PitchNames.pitch("bb3"));
         assertEquals(61, PitchNames.pitch("c#4"));
         assertEquals(71, PitchNames.pitch("b4"));
-        assertArrayEquals(new int[] {10, 2, 5, 9}, Notation.chord("Bbmaj7").pitchClasses());
-        assertArrayEquals(new int[] {9, 1, 4, 7}, Notation.chord("A7").pitchClasses());
-        assertEquals(4, Notation.chord("C/E").bass());
-        assertThrows(IllegalArgumentException.class, () -> Notation.chord("Hmaj7"));
+        assertArrayEquals(new int[] {10, 2, 5, 9}, ChordSymbols.chord("Bbmaj7").pitchClasses());
+        assertArrayEquals(new int[] {9, 1, 4, 7}, ChordSymbols.chord("A7").pitchClasses());
+        assertEquals(4, ChordSymbols.chord("C/E").bass());
+        assertThrows(IllegalArgumentException.class, () -> ChordSymbols.chord("Hmaj7"));
     }
 
     @Test
