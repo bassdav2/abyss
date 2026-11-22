@@ -252,7 +252,8 @@ final class ValueControls {
     }
 
     /**
-     * Leitet weiter an {@link DigitField#field}.
+     * Zeichnet ein Ziffernfeld und übernimmt getippte Ziffern, solange es den Fokus hat. Siehe
+     * {@link DigitField#field}.
      *
      * @param id eindeutiger Name im Bildschirm
      * @param x linke Kante in Oberflächenpixeln

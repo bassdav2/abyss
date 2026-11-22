@@ -257,7 +257,8 @@ final class Controls {
     }
 
     /**
-     * Leitet weiter an {@link ToggleSwitch#toggle}.
+     * Zeichnet einen Kippschalter mit Beschriftung und schaltet ihn beim Auslösen um. Siehe {@link
+     * ToggleSwitch#toggle}.
      *
      * @param id eindeutiger Name im Bildschirm
      * @param x linke Kante der Schiene in Oberflächenpixeln
