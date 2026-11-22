@@ -61,15 +61,33 @@ Alle Architekturentscheidungen (ADR-01 bis ADR-18) und Muster: [ARCHITEKTUR.md](
 
 **Vorgehen.** Jeder Schritt war ein eigener Commit mit genau einer Art: Verhalten wortgleich in eine neue Klasse verschieben, lange Methoden zerlegen, eine Fallunterscheidung durch ein Muster oder eine Datentabelle ersetzen, Konstanten benennen, Javadoc ergänzen. Klassen, die von aussen benutzt werden, blieben als Fassade mit unverändertem Vertrag stehen. Die wichtigsten Ergebnisse:
 
-- Kampfzyklus der Gegner als State-Muster (`Brain` mit `BrainState` und sieben Zuständen), eine Strategie je Gegnerart (`EnemyBehavior`, Katalog `EnemyBehaviors`, Fabrik `EnemyFactory`). Sonderregeln einer Art (Folgen eines Abschusses, Schild, Schale, feste Montage) sind Haken und Abfragen dieser Strategie statt Vergleiche mit der Gegnerart im Kampf.
+- Kampfzyklus der Gegner als State-Muster (`Brain` mit `BrainState` und sieben Zuständen), eine Strategie je Gegnerart (`EnemyBehavior`, Katalog `EnemyBehaviors`, Fabrik `EnemyFactory`). Sonderregeln einer Art (Folgen eines Abschusses, Ankertreffer, Schild, Schale, feste Montage) sind Haken und Abfragen dieser Strategie statt Vergleiche mit der Gegnerart im Kampf.
 - Wächter mit Schablonenmethode `BossBrain` und 46 Angriffsmustern als Strategie `BossAttack`, Musterfolge als Datentabelle `AttackRotation`.
-- Belohnungen als versiegelte Schnittstelle `Reward` mit Kompositum `Reward.Bundle`; ob die Figur ein Angebot noch nehmen kann, beantwortet die Domäne (`Offer.possibleFor`); Raumdaten je Sektion als Datentabelle `SectorProfile`; Raumtechnik als Strategie `FixtureMechanism`.
+- Belohnungen als versiegelte Schnittstelle `Reward` mit Kompositum `Reward.Bundle`; ob die Figur ein Angebot noch nehmen und bezahlen kann, beantwortet die Domäne (`Offer.possibleFor`, `Offer.affordableFor`); Raumdaten je Sektion als Datentabelle `SectorProfile`; Raumtechnik als Strategie `FixtureMechanism`.
 - Trennung von Kommando und Abfrage am Tauchgang: `GameRun` nimmt nur noch die Kommandos an, die Lesesicht `RunView` (`GameRun.view()`) beantwortet alle Abfragen; ausserhalb der Domäne wird der Tauchgang nur über sie gelesen. Kleinere Abläufe sind eigene Mitarbeiter (`PlayerStep`, `HazardUpkeep`, `MedkitUse`, `RoomSeed`, `SynergyAnnouncer`).
 - Die Figur `Player` als Verbund von sechs Teilobjekten (`Build`, `Supplies`, `Protection`, `AbilityState`, `MeleeState`, `MoveState`) statt aller Felder in einer Klasse; Komposition statt eines Obertyps.
 - Bildschirme als State-Muster: `ScreenFlow` als Kontext, die Schnittstelle `Screen` als Zustand, 16 Bildschirmklassen als konkrete Zustände, erzeugt von der einfachen Fabrik `Screens`; die Bildschirme erreichen das Fenster über die Rollen `ScreenNavigation` und `ScreenServices` ([12-navigation](../diagrams/12-navigation.svg)).
 - Fassaden vor den Teilsystemen (`Combat`, `Arsenal`, `Rewards`, `RoomGenerator`, `WorldRenderer`, `Gui`, `MusicEngine`); `GameService` als Controller, der nur koordiniert, mit `SaveKeeper` als Verwahrer von Profil und Spielstand; Persistenz mit Port `GameRepository`, Adapter `FileGameRepository` und den Data Mappern `ProfileCodec`, `CheckpointCodec`, `CareerCodec`, `SettingsCodec`.
 
 **Nachweis.** Vor der Überarbeitung wurde das Verhalten als Golden Master aufgezeichnet: ganze Tauchgänge, Raumpläne, Tabellen, Bilder, Ton und Spielstände als Hashes. Vor jedem Commit liefen Tests, Formatprüfung und Golden Master (`python3 tools/pruefen.py schnell`); Schritte, die nur Konstanten oder Javadoc betrafen, mussten zusätzlich im Bytecode-Vergleich gleich sein (`python3 tools/pruefen.py bytecode`). Die Sollwerte wurden dabei nie neu aufgezeichnet. Details: [TESTSTRATEGIE.md](../TESTSTRATEGIE.md).
+
+**Kennzahlen.** Gemessen mit `tools/kennzahlen.py` über `src/main/java` (Kommentare und Leerzeilen zählen bei den Zeilen mit). Vorher ist der Commit `adba327` unmittelbar vor der Überarbeitung (`git worktree add build/vorher adba327`, `python3 tools/kennzahlen.py build/vorher`, `git worktree remove build/vorher`), nachher der Stand vom 22.11.2026 (`python3 tools/kennzahlen.py`).
+
+*Tabelle 4: Kennzahlen des Hauptcodes vor und nach der Überarbeitung*
+
+| Kennzahl | vorher | nachher |
+|---|---:|---:|
+| Produktionsdateien | 123 | 661 |
+| Zeilen | 34 920 | 94 934 |
+| Dateien über 300 Zeilen | 36 | 11 |
+| Dateien über 500 Zeilen | 21 | 3 |
+| Methoden über 40 Zeilen | 114 | 0 |
+| Methoden über 80 Zeilen | 35 | 0 |
+| Längste Methode (Zeilen) | 542 | 40 |
+| Zahlen im Klartext, gesamt | 12 053 | 5 532 |
+| Benannte Konstanten | 269 | 6 537 |
+
+Dateien und Zeilen sind mehr geworden, weil aus wenigen grossen Klassen viele kleine mit je einer Aufgabe wurden und weil der Code jetzt kommentiert ist: Die Kommentarzeilen stiegen von 5 542 auf 33 855. Die elf Dateien über 300 Zeilen sind Fassaden (`GameRun`, `Gui`, `WorldRenderer`, `Frame`, `GameWindow`), Datentabellen (`Item`, `SectorProfile`, `Weapon`), die Kern-Entität `Enemy`, der Controller `GameService` und der Zeichner `EnemyPainter`. Die verbleibenden Zahlen im Klartext sind fast nur Daten: Koordinaten der prozeduralen Zeichnungen, Partituren und Klangparameter, Zeilen der Datentabellen. Die Aufschlüsselung je Datei und Paket steht in [ARCHITEKTUR_ANALYSE.md](../ARCHITEKTUR_ANALYSE.md), Abschnitt 6; was bewusst geblieben ist, nennt [ARCHITEKTUR.md](../ARCHITEKTUR.md) unter «Bekannte Grenzen».
 
 Die einzelnen Entscheide mit Ausgangslage, Begründung und verworfener Alternative stehen in [ENTWURFSENTSCHEIDE.md](../ENTWURFSENTSCHEIDE.md).
 
@@ -84,7 +102,7 @@ Die einzelnen Entscheide mit Ausgangslage, Begründung und verworfener Alternati
 | Mac-App (Apple Silicon) | `python3 tools/package_mac.py` | eigenständiges App-Bundle mit Java-Laufzeit |
 | Gameplay-Demo | `./gradlew renderDemo` | ca. 90 Sekunden aus dem echten Renderer |
 
-Umfang des Prototyps: 95 Java-Dateien im Hauptcode (≈ 23 000 Zeilen), 13 Testklassen und 8 QA-Werkzeuge. Die Inhalte sind in [INHALTE.md](../INHALTE.md) automatisch aus dem Code erzeugt.
+Umfang nach der Überarbeitung des Entwurfs (Stand 22.11.2026): 661 Java-Dateien im Hauptcode mit 94 934 Zeilen einschliesslich Kommentaren und Leerzeilen (`python3 tools/kennzahlen.py`, siehe Tabelle 4), 49 Java-Dateien mit Tests unter `src/test/java` (`git ls-files src/test/java | wc -l`) und 96 Dateien mit Testspieler, Prüfwerkzeugen und dem Harness des Golden Masters unter `src/qa/java` (`git ls-files src/qa/java | wc -l`). Die Inhalte sind in [INHALTE.md](../INHALTE.md) automatisch aus dem Code erzeugt.
 
 ### 4.2 Teststrategie und Übersicht
 
@@ -156,4 +174,4 @@ Gemäss Kursvorgabe mit den Spalten KI, Ziel, Prompt-Aufwand, Resultat verwendet
 
 ### D · Abbildungs- und Tabellenverzeichnis
 
-Abbildungen: 1 Domänenmodell · 2 Logische Architektur · 3 Darstellungs-Pipeline. Tabellen: 1 Tests nach Stufe · 2 Ergebnisse · 3 Konzept und Prototyp.
+Abbildungen: 1 Domänenmodell · 2 Logische Architektur · 3 Darstellungs-Pipeline. Tabellen: 1 Tests nach Stufe · 2 Ergebnisse · 3 Konzept und Prototyp · 4 Kennzahlen vor und nach der Überarbeitung.
