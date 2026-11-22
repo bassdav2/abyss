@@ -65,11 +65,17 @@ public record MetaBonus(
     /** Höchste Meisterschaftsstufe einer Waffe. */
     public static final int MAX_MASTERY = 10;
 
+    /** Schadenszuschlag der Meisterschaft je Stufe in Prozent: {@value}. */
+    public static final int MASTERY_DAMAGE_PERCENT_PER_LEVEL = 4;
+
+    /** Zusätzliche Krit-Chance je erreichter Meisterschaftsschwelle in Prozent: {@value}. */
+    public static final int MASTERY_CRIT_PERCENT = 5;
+
     /** Schadenszuschlag der Meisterschaft je Stufe als Anteil. */
-    private static final double MASTERY_DAMAGE_PER_LEVEL = .04;
+    private static final double MASTERY_DAMAGE_PER_LEVEL = MASTERY_DAMAGE_PERCENT_PER_LEVEL / 100.0;
 
     /** Zusätzliche Krit-Chance je erreichter Meisterschaftsschwelle als Anteil. */
-    private static final double MASTERY_CRIT_BONUS = .05;
+    private static final double MASTERY_CRIT_BONUS = MASTERY_CRIT_PERCENT / 100.0;
 
     /** Meisterschaftsstufe der ersten Krit-Schwelle. */
     private static final int MASTERY_FIRST_CRIT_LEVEL = 5;
