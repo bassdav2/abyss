@@ -125,11 +125,7 @@ public final class MoveState {
         jumpBuffer = 0;
     }
 
-    /**
-     * Sagt, ob seit der letzten Bodenberührung schon in der Luft ausgewichen wurde.
-     *
-     * @return {@code true} nach einem Luftausweichen
-     */
+    /** Sagt, ob seit der letzten Bodenberührung schon in der Luft ausgewichen wurde. */
     boolean airDashUsed() {
         return airDashUsed;
     }

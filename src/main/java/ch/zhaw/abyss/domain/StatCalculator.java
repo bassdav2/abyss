@@ -239,11 +239,7 @@ final class StatCalculator {
                 + (s.has(Item.BASTION) ? BASTION_SHIELD : 0);
     }
 
-    /**
-     * Zählt die zusätzlichen Sprünge aus der Druckluftdüse.
-     *
-     * @return zusätzliche Sprünge in der Luft
-     */
+    /** Zählt die zusätzlichen Sprünge in der Luft aus der Druckluftdüse. */
     int extraJumps() {
         return s.of(Item.JETPACK);
     }
