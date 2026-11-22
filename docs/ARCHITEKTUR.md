@@ -32,12 +32,12 @@ Vier Schichten, Abhängigkeiten zeigen nach innen: `ui` → `application` → `d
 | Keine Zyklen zwischen den Paketen | `packagesHaveNoCycles` |
 
 - **domain** – reine Spielregeln in einem Paket. Ein Tauchgang hat zwei Seiten: `GameRun` nimmt die Kommandos an (Schritt, Raumwahl, Angebote, Schrein, Werkstatt, Medkit, Notschalter, Level-Up, nächster Durchlauf, Wiederherstellen) und gibt die Ereignisse heraus; die Lesesicht `RunView` (`GameRun.view()`) beantwortet alle Abfragen. Ausserhalb der Domäne wird der Tauchgang nur über `run.view()` gelesen. `GameRun` erzeugt die Figur, alle Mitarbeiter und den Rauminhalt und besitzt, was die Reihenfolge bestimmt (Raum, Phase, Durchlauf, Route, Zufallsstrom des Raums, Kennungszähler, Spielstand des Raumeingangs). Die Regeln selbst liegen bei den Mitarbeitern, siehe «Aufbau je Bereich».
-- **application** – `GameService` ist der Controller. Er koordiniert und rechnet nicht; Belohnungsregeln (`ProgressRules`), Verbuchen (`ProgressLedger`), Startwerte (`RunStart`) und Profilübergänge (`ProfileTransitions`) liegen in eigenen Klassen. Unveränderliche Werte: `Profile` (gebaut über `ProfileBuilder`), `Loadout`, `Cosmetics`, `Settings`, `Unlock`, `Career`, `SkillTree`, `Achievement` mit `AchievementCondition`. Dazu der Port `GameRepository`.
+- **application** – `GameService` ist der Controller. Er koordiniert und rechnet nicht; Belohnungsregeln (`ProgressRules`), Verbuchen (`ProgressLedger`), Startwerte (`RunStart`), Profilübergänge (`ProfileTransitions`) und das Verwahren von Profil und Spielstand (`SaveKeeper`) liegen in eigenen Klassen. Unveränderliche Werte: `Profile` (gebaut über `ProfileBuilder`), `Loadout`, `Cosmetics`, `Settings`, `Unlock`, `Career`, `SkillTree`, `Achievement` mit `AchievementCondition`. Dazu der Port `GameRepository`.
 - **infrastructure** – `FileGameRepository` setzt den Port um, dahinter `SaveFiles`, `PropertyReader`, die Codecs und die Altformate. `AudioSystem` übersetzt Ereignisse in Klänge (`EventSounds`) und gibt der Musikregie den Spielzustand; `infrastructure.music` enthält den Bordsynthesizer (`MusicEngine`), die Partituren (`Scores`) und die Musikregie (`MusicDirector`).
 - **ui.pixel** – JavaFX-freie Pixelgrundlagen: `Frame` (Framebuffer mit Alpha, Clipping, Sprites, Linien), `Sprite` (mit Leuchtebene), `LightMap` (gestuftes Licht mit Bayer-Raster), `PostProcess` (Fassade vor `Bloom`, `ColorGrade`, `Vignette`), `PixelFont`, `Viewport` (Bildmasse).
 - **ui.art** – prozedurale Pixel-Art: `Painter` (Formen, Kugelschattierung, Kontur), `Pal` (Palette), Fassaden `DiverArt`, `EnemyArt`, `RoomArt`, `PropArt`, `IconArt` vor Familienklassen je Gegnergruppe und je Wächter (`WardenArt`, `ReactorArt`, `BroodMotherArt`, `CaptainArt`, `EmpressArt`).
 - **ui.render** – `WorldRenderer` zeichnet einen Tauchgang, den er über `GameRun.view()` liest, und hält nur die Reihenfolge der Schritte; die Ebenen zeichnen eigene Klassen (`RoomPropPainter`, `HazardPainter`, `ProjectilePainter` …), Licht `SceneLighting` und `ActorLights`, Nachbearbeitung `ScreenFinish`. `ActorPainter` (Figuren), `EventEffects` (Ereignis → Effekt), `ScreenFeel` (Blitz, Trefferpause, Zeitlupe), `FixturePainters` (Raumtechnik), `HudRenderer`, `Effects`, `Camera`, `Ocean`, `SubmarineScene` (Titel, Bootskarte, Auftakt, Siegesszene), `SpriteBank` (Zwischenspeicher). Raumzustände wirken im Renderer nur auf Licht und Partikel (Stromausfall, Alarmlichter, Lecks); ihre Regeln liegen in der Domäne.
-- **ui.gui** – `Gui`: Bordsystem-Oberfläche im Framebuffer (Immediate-Mode), Fassade vor `GuiInput`, `FocusMap`, `GuiText`, `GuiSurfaces`, `PixelCursor`, `Controls`, `ValueControls` und `HologramCard`.
+- **ui.gui** – `Gui`: Bordsystem-Oberfläche im Framebuffer (Immediate-Mode), Fassade vor `GuiInput`, `FocusMap`, `GuiText`, `GuiSurfaces`, `PixelCursor`, `Controls`, `ValueControls` und `HologramCard`. Gemeinsame Masse und Farben der Oberfläche halten die Konstantenträger `GuiMetrics` und `GuiColors`.
 - **ui** – `GameWindow` ist die JavaFX-Hülle und verteilt die Arbeit: `FrameLoop` (ein Bild), `SimulationClock` (fester Takt), `RunSession` (einziger Besitzer des laufenden `GameRun`), `ScreenFlow` (aktueller Bildschirm), `KeyRouter` (Tasten), `WindowInput` (rohe Eingaben der Szene), `WindowControls`, `StartupAutomation`; dazu `PixelView` (pixelgenaue Ausgabe), `InputController` und die 16 Bildschirmklassen, die als Zustände eines State-Musters die Schnittstelle `Screen` umsetzen (siehe «Oberfläche»).
 - **Composition Root** – `AbyssApplication` verbindet Dateispeicher, Dienst und Fenster; `Launcher` startet.
 
@@ -93,15 +93,17 @@ Lesen und Schreiben trennt die Sichtbarkeit: Oberfläche und Anwendung lesen üb
 
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
-| `EnemyBehavior` | Schnittstelle `update(Enemy, GameRun, double)`: Verhalten einer Gegnerart je Schritt | Strategie |
+| `EnemyBehavior` | Schnittstelle `update(Enemy, GameRun, double)`: Verhalten einer Gegnerart je Schritt. Dazu Haken und Abfragen mit leerer Vorgabe, über die eine Art sagt, was sie sonst von den anderen unterscheidet: die Folgen eines Abschusses (`defeated`, `detonate`) und feste Eigenschaften (`carriesCore`, `immovable`, `bearsShield`, `bearsShell`) | Strategie |
 | `Brain` | Gerüst des Kampfzyklus: Vorlauf (Abklingzeit, Tick, Phasenprüfung) in der `final`-Methode `update`, danach ein Schritt des aktuellen Zustands; benannte Haken für die Arten; Zustandstabelle `EnumMap<State, BrainState>`, deren Vollständigkeit der statische Initialisierer prüft | Schablonenmethode; Kontext des State |
 | `BrainState` mit `SpawningState`, `ApproachState`, `WindupState`, `StrikeState`, `RecoverState`, `StunnedState`, `HiddenState` | Ein Schritt im jeweiligen Zustand; zustandslos, je Zustand ein geteiltes Exemplar | State |
 | 23 Klassen `<Art>Brain` von `ScuttlerBrain` bis `EggBrain` | Verhalten einer Gegnerart, zustandslos, ein geteiltes Exemplar je Art | konkrete Strategie |
 | `EnemyBehaviors` | Katalog der 28 geteilten Verhaltensexemplare; `of(EnemyKind)` als erschöpfender `switch`-Ausdruck | Simple Factory |
-| `EnemyFactory` | Erzeugt `Enemy` oder `Boss` | Simple Factory |
+| `EnemyFactory` | Einziger Ort, der `Enemy` oder `Boss` erzeugt | Simple Factory |
 | `Enemy`, `Boss` | Zustand eines Gegners und seine Reaktionen auf Treffer, Rückstoss, Betäubung und Raumtechnik; `Boss` überschreibt sie (Phasengrenze, Standfestigkeit, Panzerung) | Information Expert; Kontext der Strategie |
-| `EnemyKind`, `Affix` | Grundwerte und Einordnung je Art; Elite-Eigenschaften mit Faktorspalte | Datentabelle |
+| `EnemyKind`, `Affix` | Grundwerte und Einordnung je Art (etwa `flying()`, `lurking()`, `guarded()`); Elite-Eigenschaften mit Faktorspalte | Datentabelle |
 | `Steering`, `Strikes`, `Telegraph` | Bewegung relativ zur Figur; Angriffsbausteine (Nahkampf, Kontakt, Schuss); Vorwarnung als Wertobjekt | Pure Fabrication; Wertobjekt |
+
+Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart ab, sondern das Verhalten: `EnemyDefeat` ruft die Haken `defeated` und `detonate` und fragt `carriesCore`, `HitReactions` fragt `immovable`, `DamageFactors` fragt `bearsShield` und `bearsShell`. Überschrieben sind Haken und Abfragen nur in den Gehirnen der betroffenen Arten: `HiveBrain` und `SmugglerBrain` (`defeated`, die Schmugglerdrohne zudem `carriesCore`), `FuseBrain` und `BomberBrain` (`detonate`), `TurretBrain` (`immovable`), `ShieldBearerBrain` (`bearsShield`) und `CrabBrain` (`bearsShell`). Ob eine Art lauert, ist dagegen eine Einordnung in der Datentabelle: `EnemyKind.lurking()` lesen `EnemySpawner`, `EnemyPicker` und `Enemy.separable()`.
 
 ### Wächter (`domain/`)
 
@@ -136,7 +138,7 @@ Lesen und Schreiben trennt die Sichtbarkeit: Oberfläche und Anwendung lesen üb
 |---|---|---|
 | `Rewards` | Auslage eines gesicherten Raums: öffnen, jede Wahl genau einmal abrechnen, schliessen | Fassade des Teilsystems |
 | `OfferGenerator`, `UpgradeRoller` | Erzeugt und bepreist die Angebote; zieht Upgrades nach Seltenheitsgewicht | Simple Factory; Pure Fabrication |
-| `Offer` | Angebot als Wertobjekt; `reward()` ist der einzige Verteiler von der Angebotsart zur Belohnung | Simple Factory |
+| `Offer` | Angebot als Wertobjekt; `possibleFor(Player)` beantwortet, ob die Figur es noch nehmen kann (der Preis zählt dabei nicht); `reward()` ist der einzige Verteiler von der Angebotsart zur Belohnung; die Dienstangebote tragen Titel und Wirkung als Spalten von `Offer.Type` | Simple Factory |
 | `Reward` (versiegelt) mit `InstallUpgrade`, `EquipWeapon`, `RaiseWeaponLevel`, `GrantMedkit`, `Heal`, `GrantEnergy`, `GrantScrap`, `RandomUpgrades` | Wirkung einer Belohnung; `grant` = `refusedBy`, `applyTo`, `announce` | Schablonenmethode; Polymorphie |
 | `Reward.Bundle` | Mehrere Belohnungen als eine (Vorräte, zwei Schreingewinne); meldet selbst | Kompositum |
 | `ShrineDeal`, `Sacrifice` | Schreinhandel; Opfer mit Null-Objekt `NONE` | Datentabelle; Null-Objekt |
@@ -146,14 +148,15 @@ Lesen und Schreiben trennt die Sichtbarkeit: Oberfläche und Anwendung lesen üb
 
 | Klasse | Verantwortung | Rolle |
 |---|---|---|
-| `GameService` | Einziger Einstieg der Oberfläche: Tauchgang beginnen, fortsetzen, Schritt, Raumwahl, Angebote, sichern, Ergebnis verbuchen, freischalten | Controller (GRASP); Verwahrer des Memento |
-| `ProgressRules`, `ProgressLedger` | Belohnungsregeln als reine Funktionen; Verbuchen im Profil (Kerne, Erfahrung, Meisterschaft, Erfolge) | Pure Fabrication |
-| `RunStart`, `ProfileTransitions` | Startwerte eines Tauchgangs; Übergänge des Profils über `ProfileBuilder` | Pure Fabrication |
+| `GameService` | Einziger Einstieg der Oberfläche: Tauchgang beginnen, fortsetzen, Schritt, Raumwahl, Angebote, sichern, Ergebnis verbuchen, freischalten; entscheidet, wann gesichert und verbucht wird | Controller (GRASP) |
+| `SaveKeeper` | Verwahrt Profil und Spielstand im Repository, hält den zuletzt gesicherten Spielstand und macht Ein- und Ausgabefehler zu Meldungen für die Oberfläche | Verwahrer des Memento |
+| `ProgressRules`, `ProgressLedger` | Belohnungsregeln als reine Funktionen (etwa `killCredit` für die Erfahrung aus Abschüssen); Verbuchen im Profil (Kerne, Erfahrung, Meisterschaft, Erfolge) | Pure Fabrication |
+| `RunStart`, `ProfileTransitions` | Startprüfung und Startwerte eines Tauchgangs, Seed des Tagestauchgangs; Übergänge des Profils über `ProfileBuilder` | Pure Fabrication |
 | `Achievement`, `AchievementCondition` | Erfolge mit je einer Bedingung als Lambda | Strategie |
 | `Career`, `SkillTree`, `TreeBlueprint`, `UnlockCatalog` | Talente, Bäume und Freischaltungen | Information Expert; Erbauer; Creator |
 | `GameRepository` | Speichervertrag für Profil und Spielstand | Port |
 
-Der Spielstand eines Raumeingangs ist ein Memento: `RunCheckpoint` (`domain/RunCheckpoint.java`) ist das unveränderliche Memento, `GameRun` der Urheber (hält ihn beim Raumeintritt fest und stellt mit `restore(…)` wieder her; herausgegeben über `RunView.checkpoint()`), `GameService` und `GameRepository` verwahren es, ohne es zu deuten.
+Der Spielstand eines Raumeingangs ist ein Memento: `RunCheckpoint` (`domain/RunCheckpoint.java`) ist das unveränderliche Memento, `GameRun` der Urheber (hält ihn beim Raumeintritt fest und stellt mit `restore(…)` wieder her; herausgegeben über `RunView.checkpoint()`), `SaveKeeper` (hält den zuletzt gesicherten Spielstand) und `GameRepository` (speichert ihn) verwahren es, ohne es zu deuten: Ob ein geladener Spielstand gilt, prüft `SaveKeeper` mit einer Wiederherstellung zur Probe durch `GameRun.restore(…)`. Wann gesichert und wann der Spielstand entfernt wird, entscheidet `GameService`.
 
 ### Persistenz (`infrastructure/`)
 
@@ -200,7 +203,7 @@ Die Bildschirme sind ein State-Muster: `ScreenFlow` ist der Kontext, `Screen` de
 | `Screen` | Schnittstelle eines Bildschirms: `draw`, `escape`, `key` und Abfragen, wie er Musik, Hintergrund und Eingabe beeinflusst; die `default`-Methoden gelten für die Menüs ausserhalb des Tauchgangs | State |
 | 16 Bildschirmklassen (`TitleScreen`, `LoadoutScreen`, `PauseScreen`, `RouteScreen`, `RewardScreen` … `PlayScreen`) | Je ein Bildschirm zeichnet sein Bordsystem und führt Escape und seine Tasten aus; `PlayScreen` ist das laufende Spiel ohne Bordsystem | konkreter Zustand |
 | `Screens` | Erzeugt jeden Bildschirm einmal je Fenster und ordnet jeder `ScreenId` ihren Bildschirm zu (erschöpfender `switch`) | Simple Factory |
-| `ScreenNavigation`, `ScreenServices` | Rollen, über die ein Bildschirm den Bildschirm wechselt bzw. Dienst, Tauchgang, Grafikbank und Meldungen erreicht; umgesetzt von `ScreenFlow` bzw. `GameWindow` | Indirection |
+| `ScreenNavigation`, `ScreenServices` | Die zwei Rollen, über die ein Bildschirm den Bildschirm wechselt bzw. Dienst, Tauchgang, Grafikbank und Meldungen erreicht; umgesetzt von `ScreenFlow` bzw. `GameWindow`. Auch die Hilfsklassen der Bildschirme nehmen nur diese Rollen, etwa die Angebotskarten (`OfferCards`) | Indirection |
 | `WindowInput`, `KeyRouter`, `KeyContext` | Rohe JavaFX-Eingaben der Szene annehmen; eine Taste verteilen (Fensterkürzel, Escape, Bordsystem, Taste des Bildschirms); Empfänger von `escape` und `key` (Bildschirmwechsel, Tauchgang, Dienst) | Pure Fabrication; Parameterobjekt |
 | `RunSession`, `FrameLoop` | Einziger Besitzer des laufenden `GameRun`; Ablauf eines Bildes | Pure Fabrication |
 
@@ -211,12 +214,12 @@ Ablauf eines Bildschirmwechsels: `WindowInput` gibt eine gedrückte Taste an `Ke
 | Muster | Umsetzung | Nutzen |
 |---|---|---|
 | State | `Brain` als Kontext, `BrainState` mit sieben Zuständen (`SpawningState` … `HiddenState`); `ScreenFlow` als Kontext, `Screen` mit 16 Bildschirmklassen (`TitleScreen` … `PlayScreen`) | Kampfzyklus und Bildschirme ohne Fallunterscheidung über den Zustand |
-| Strategie | `EnemyBehavior` (28: 23 Gegnerarten, 5 Wächter); `BossAttack` (46 Muster); `AbilityEffect` (8); `FixtureMechanism` (5); `FixturePainter` (6); `EventReaction`; `AchievementCondition`; `Weapon` als Daten-Strategie der Angriffe | Neue Gegner, Muster und Fähigkeiten ohne Änderung an `GameRun` |
+| Strategie | `EnemyBehavior` (28: 23 Gegnerarten, 5 Wächter; mit Haken und Abfragen je Art); `BossAttack` (46 Muster); `AbilityEffect` (8); `FixtureMechanism` (5); `FixturePainter` (6); `EventReaction`; `AchievementCondition`; `Weapon` als Daten-Strategie der Angriffe | Neue Gegner, Muster und Fähigkeiten ohne Änderung an `GameRun` |
 | Schablonenmethode | `Brain.update` (final) mit Haken; `BossBrain` mit fester Hakenfolge; `Reward.grant`; `DrumSound` | Fester Ablauf, Unterschiede an benannten Stellen |
 | Simple Factory | `EnemyBehaviors.of`, `EnemyFactory`, `AbilityEffects`, `OfferGenerator`, `Offer.reward()`, `FixturePainters`, `DrumSound.create`, `Screens` | Erzeugungswissen an einer Stelle; erschöpfender `switch` vom Compiler geprüft |
 | Fassade | `GameRun` (Kommandos) und `RunView` (Abfragen); `Combat`, `Arsenal`, `Rewards`; `RoomGenerator`; `WorldRenderer`, `ActorPainter`, `Effects`, `HudRenderer`, `Gui`, `Frame`, `PostProcess`; `MusicEngine`, `AudioSystem`; `EnemyArt`, `DiverArt`, `RoomArt` | Öffentlicher Vertrag bleibt, Teilsystem dahinter ist geteilt |
 | Controller (GRASP) | `GameService` | Ein Einstieg je Systemoperation |
-| Memento | `RunCheckpoint`, Urheber `GameRun`, Verwahrer `GameService` und `GameRepository` | Raumeingang sichern und wiederherstellen |
+| Memento | `RunCheckpoint`, Urheber `GameRun`, Verwahrer `SaveKeeper` und `GameRepository` | Raumeingang sichern und wiederherstellen |
 | Port/Adapter | `GameRepository` / `FileGameRepository` | Speicher austauschbar, Speicher im Arbeitsspeicher für Tests |
 | Data Mapper | `ProfileCodec`, `CheckpointCodec`, `CareerCodec`, `SettingsCodec` | Dateiformat getrennt vom Modell |
 | Kompositum | `Reward.Bundle` | Bündel aus Einzelbelohnungen |
@@ -323,7 +326,7 @@ Für den dritten Meilenstein wurde der Code in kleine kohäsive Klassen mit kurz
 | BossBrain / BossAttack | Hakenfolge der Wächter; ein Angriffsmuster | Musterwahl (Gehirn des Bosses), Bewegung |
 | RoomGenerator | Reproduzierbare Raumpläne aus Schritten in fester Folge | Laufzeitzustand |
 | StatSheet | Abgeleitete Werte aus Klasse, Waffe und Modulen | Ressourcen |
-| GameService | Systemoperationen, Sichern, Verbuchen, Freischaltungen | Trefferregeln, Dateiformate |
+| GameService | Systemoperationen; wann gesichert und verbucht wird; Freischaltungen | Trefferregeln, Verwahren von Profil und Spielstand (`SaveKeeper`), Dateiformate |
 | FileGameRepository | Reihenfolge von Lesen, Schreiben, Migration | Schlüssel und Lesearten (Codecs), Menüablauf |
 | WorldRenderer | Reihenfolge der Zeichenschritte | Regeln, Zeichnen der einzelnen Ebenen |
 | GameWindow | JavaFX-Hülle, verteilt Bild, Takt, Tasten und Bildschirme an Mitarbeiter | Spielregeln |
@@ -334,4 +337,18 @@ Für den dritten Meilenstein wurde der Code in kleine kohäsive Klassen mit kurz
 
 ## Bekannte Grenzen
 
-`GameRun` ist die grösste Klasse der Domäne. Viele Domänenfelder sind paketintern, weil Verhalten, `Combat` und `GameRun` sie direkt lesen und schreiben (siehe Klassenkommentar von `Enemy`); bei der Figur gilt das für die Felder ihrer Zustandsteile. Dass die Oberfläche den Tauchgang nur liest, ist eine Regel des Entwurfs: `ScreenServices.run()` gibt den `GameRun` heraus, und kein Test verbietet den Aufruf eines Kommandos daran. Gamepad, frei belegbare Tasten, Screenreader-Bedienung und Netzwerkspiel fehlen. Geprüft wurde nur auf Apple-Silicon-macOS.
+Was bewusst geblieben ist, je mit Grund:
+
+- **Dateien über 300 Zeilen.** Einige Dateien liegen über der Richtgrösse von 300 Zeilen. Jede hat eine der folgenden Rollen:
+  - *Fassade:* `GameRun` (gut 600 Zeilen), `Gui` (gut 550), `WorldRenderer` und `Frame` (je gut 400), `GameWindow` (rund 350). Sie halten den öffentlichen Vertrag ihres Teilsystems, die Arbeit liegt bei den Mitarbeitern dahinter. In `Gui`, `Frame` und `GameWindow` sind die meisten Methoden höchstens drei Zeilen lang, und `Gui` und `Frame` bestehen zu mehr als der Hälfte aus Javadoc. `GameRun` bleibt die grösste Klasse der Domäne: Er hält die Mitarbeiter und legt die Reihenfolge von Schritt, Raumeintritt, Raumabschluss und Wiederherstellung an einer Stelle fest. Diese Klassen weiter zu teilen, hätte den Vertrag geändert, an dem Anwendung, Tests und Golden Master hängen.
+  - *Datentabelle:* `Item` (knapp 600 Zeilen), `SectorProfile` (rund 350), `Weapon` (gut 300). Die Länge kommt aus der Zahl der Zeilen der Tabelle (ein Upgrade, eine Sektion, eine Waffe), nicht aus Logik; eine Teilung würde zusammengehörende Zeilen trennen.
+  - *Kern-Entität:* `Enemy` (gut 450 Zeilen). Zustand eines Gegners und seine Reaktionen; knapp die Hälfte der Datei ist Javadoc, darunter die Tabelle im Klassenkommentar, die je Gehirn die Bedeutung der gemeinsamen Arbeitsfelder nennt.
+  - *Controller:* `GameService` (rund 350 Zeilen). Je Systemoperation eine kurze Methode mit Javadoc; gerechnet und verwahrt wird in den Klassen daneben.
+- **Typabfragen auf die Gegnerart in der Darstellung.** Die Mitarbeiter des Kampfs fragen keine einzelne Gegnerart mehr ab (siehe «Gegner»). Die Darstellung vergleicht dagegen weiter mit einzelnen Arten, etwa `EnemyRemains` (welche Arten sich auflösen statt zu zerbersten), `EnemyLights`, `ActorEmitters` und `KillFeedback`; ebenso `MusicDirector` für das Tempo im Kampf gegen die Prismenkaiserin. Diese Vergleiche wählen nur Farben, Lichter, Partikel und Tempo und liegen in den Schichten, die dieses Wissen besitzen; sie ändern keine Regel. Ein Zeichner je Gegnerart, wie `FixturePainter` für die Raumtechnik, wäre der nächste Schritt. In der Domäne bleiben einzelne Vergleiche mit einem bestimmten Wächter (`Boss`, `ReactorMeltdown`, `WaveGenerator`).
+- **Angebotsart als Typcode.** `Offer.Type` ist weiter ein Typcode: `Offer.reward()`, `Offer.possibleFor(Player)` und die Darstellung in `OfferPresentation` verzweigen darüber. Das Angebot bleibt ein Wertobjekt mit Gleichheit über alle Komponenten (siehe E-06 in [ENTWURFSENTSCHEIDE.md](ENTWURFSENTSCHEIDE.md)).
+- **Flaches Paket `domain`.** Alle rund 250 Dateien der Domäne liegen in einem Paket. Die Mitarbeiter lesen und schreiben paketinterne Felder von `GameRun`, `Enemy` und den Teilen von `Player` direkt; Unterpakete hätten diese Felder öffentlich gemacht oder für jedes einen Zugriff verlangt. Die Gliederung leisten stattdessen die Bereiche in «Aufbau je Bereich» und die Namen der Klassen.
+- **Paketinterne Felder.** Viele Domänenfelder sind paketintern, weil Verhalten, `Combat` und `GameRun` sie direkt lesen und schreiben (siehe Klassenkommentar von `Enemy`); bei der Figur gilt das für die Felder ihrer Zustandsteile.
+- **Weiterleitungen als Einstieg für Tests und Golden Master.** Einige Dutzend Methoden und Konstanten haben in `src/main` keinen Aufrufer mehr oder leiten nur noch weiter. Sie bleiben, weil Tests und das Golden-Master-Netz sie rufen; ihr Javadoc sagt «Einstieg für die Tests» und nennt die Testklasse (etwa in `RoomGenerator`, `Painter`, `Notation` und `Arsenal`). Sie zu entfernen, hiesse die Prüfungen umzuschreiben, die die Verhaltensgleichheit belegen.
+- **Lesen ist Regel, nicht erzwungen.** Dass die Oberfläche den Tauchgang nur liest, ist eine Regel des Entwurfs: `ScreenServices.run()` gibt den `GameRun` heraus, und kein Test verbietet den Aufruf eines Kommandos daran.
+- **Startpunkt.** `AbyssApplication` und `GameWindow` erzeugen die Adapter der Infrastruktur selbst; `ArchitectureTest` hält genau diese zwei Stellen fest (`onlyTheStartupWiresInfrastructure`).
+- **Umfang und Plattform.** Gamepad, frei belegbare Tasten, Screenreader-Bedienung und Netzwerkspiel fehlen. Geprüft wurde nur auf Apple-Silicon-macOS.
