@@ -4,8 +4,6 @@ package ch.zhaw.abyss.domain;
  * Dauerwerkzeug Teslafeld: schlägt im Takt Blitze in die nächsten Gegner; mit dem Gewitterkern
  * fallen sie von der Decke und springen weiter.
  *
- * <p>Der Takt ist ein Feld von {@link Player}.
- *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Combat}.
  */
 final class TeslaField {
@@ -65,6 +63,9 @@ final class TeslaField {
 
     private final GameRun run;
 
+    /** Sekunden bis zum nächsten Blitz; beginnt bei 0, der erste fällt also sofort. */
+    private double teslaTime;
+
     /**
      * Merkt sich den Tauchgang; Figur und Raster werden bei jedem Schritt neu gelesen.
      *
@@ -84,9 +85,9 @@ final class TeslaField {
         int tesla = p.stacks(Item.TESLA_FIELD);
         if (tesla > 0) {
             boolean thunder = p.stacks(Item.THUNDERHEAD) > 0;
-            p.teslaTime -= dt;
-            if (p.teslaTime <= 0) {
-                p.teslaTime =
+            teslaTime -= dt;
+            if (teslaTime <= 0) {
+                teslaTime =
                         thunder
                                 ? THUNDER_INTERVAL_SECONDS
                                 : INTERVAL_SECONDS * Math.pow(INTERVAL_FACTOR_PER_STACK, tesla - 1);

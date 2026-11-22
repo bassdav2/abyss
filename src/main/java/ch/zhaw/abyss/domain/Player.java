@@ -112,9 +112,6 @@ public final class Player extends Actor {
     /** Blutrausch: Sekunden bis zum Abbau einer Stufe; läuft nur im laufenden Kampf ab. */
     double frenzyTime;
 
-    /** Teslafeld: Sekunden bis zum nächsten Blitz. */
-    double teslaTime;
-
     /**
      * Takt der Evolution Klingensturm in Sekunden bis zum nächsten Auslösen; dazu die Sperren von
      * Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor} bis 0 ablaufen lässt.
