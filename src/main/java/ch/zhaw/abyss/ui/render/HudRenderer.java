@@ -83,7 +83,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Zeigt eine Kurzmeldung oben in der Mitte. Leitet weiter an {@link HudMessages#toast}.
+     * Zeigt eine Kurzmeldung oben in der Mitte. Siehe {@link HudMessages#toast}.
      *
      * @param text Meldungstext; leer oder {@code null} wird übergangen, ein schon sichtbarer Text
      *     beginnt von vorn
@@ -94,8 +94,8 @@ public final class HudRenderer {
     }
 
     /**
-     * Zeigt ein grosses Banner in der Bildmitte. Leitet weiter an {@link HudMessages#banner(String,
-     * String, int, double)}.
+     * Zeigt ein grosses Banner in der Bildmitte. Siehe {@link HudMessages#banner(String, String,
+     * int, double)}.
      *
      * @param text Titel
      * @param sub Untertitel, leer für keinen
@@ -107,7 +107,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Zeigt die Raumkarte beim Betreten eines Raums. Leitet weiter an {@link HudMessages#roomCard}.
+     * Zeigt die Raumkarte beim Betreten eines Raums. Siehe {@link HudMessages#roomCard}.
      *
      * @param room betretener Raum
      */
@@ -116,8 +116,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Startet den filmischen Boss-Auftritt mit Kinobalken. Leitet weiter an {@link
-     * HudMessages#bossIntro}.
+     * Startet den filmischen Boss-Auftritt mit Kinobalken. Siehe {@link HudMessages#bossIntro}.
      *
      * @param name Name des Wächters
      * @param subtitle Untertitel
@@ -127,7 +126,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Meldet eingesammelte Beute, damit die Schrottzahl kurz zuckt. Leitet weiter an {@link
+     * Meldet eingesammelte Beute, damit die Schrottzahl kurz zuckt. Siehe {@link
      * RunInfoPanel#pickup}.
      *
      * @param kind Beuteart als Name; nur {@code "SCRAP"} wirkt
@@ -137,14 +136,14 @@ public final class HudRenderer {
         runInfo.pickup(kind);
     }
 
-    /** Entfernt alle Meldungen. Leitet weiter an {@link HudMessages#clear}. */
+    /** Entfernt alle Meldungen. Siehe {@link HudMessages#clear}. */
     public void clear() {
         messages.clear();
     }
 
     /**
-     * Entfernt nur die Kurzmeldungen, etwa beim Wechsel in ein Menü ausserhalb des Spiels. Leitet
-     * weiter an {@link HudMessages#clearToasts}.
+     * Entfernt nur die Kurzmeldungen, etwa beim Wechsel in ein Menü ausserhalb des Spiels. Siehe
+     * {@link HudMessages#clearToasts}.
      */
     public void clearToasts() {
         messages.clearToasts();
@@ -177,7 +176,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Zeichnet nur die Kurzmeldungen, etwa über Menühintergründen. Leitet weiter an {@link
+     * Zeichnet nur die Kurzmeldungen, etwa über Menühintergründen. Siehe {@link
      * MessageOverlay#drawMessagesOnly}.
      *
      * @param f Ziel auf der Oberflächenebene
@@ -188,8 +187,7 @@ public final class HudRenderer {
 
     /**
      * Zeichnet die neueste Kurzmeldung kompakt rechts in der Kopfzeile der Bordsysteme, damit sie
-     * keine Karten oder Tasten verdeckt. Leitet weiter an {@link
-     * MessageOverlay#drawMessagesCompact}.
+     * keine Karten oder Tasten verdeckt. Siehe {@link MessageOverlay#drawMessagesCompact}.
      *
      * @param f Ziel auf der Oberflächenebene
      */
@@ -198,7 +196,7 @@ public final class HudRenderer {
     }
 
     /**
-     * Zeichnet einen Tastenhinweis über einem Objekt. Leitet weiter an {@link KeyPrompt#draw}.
+     * Zeichnet einen Tastenhinweis über einem Objekt. Siehe {@link KeyPrompt#draw}.
      *
      * @param f Ziel auf der Oberflächenebene
      * @param key Beschriftung der Taste
