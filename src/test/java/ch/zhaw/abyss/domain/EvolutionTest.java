@@ -38,7 +38,7 @@ class EvolutionTest {
         assertNull(run.rewards.evolution(), "Partner fehlt noch");
         p.install(Item.AREA);
         assertEquals(Item.STORM_BLADES, run.rewards.evolution());
-        run.gainXp(GameRun.xpToNext(p.level) + 1);
+        run.levelUps.gainXp(GameRun.xpToNext(p.level) + 1);
         assertEquals(Item.STORM_BLADES, run.levelOffers().getFirst().item());
         int before = Arsenal.orbitalCount(p);
         assertTrue(run.chooseLevelUp(run.levelOffers().getFirst()));
@@ -113,7 +113,7 @@ class EvolutionTest {
             max(p, item);
         boolean offered = false;
         for (int i = 0; i < 40 && !offered; i++) {
-            run.gainXp(GameRun.xpToNext(p.level) + 1);
+            run.levelUps.gainXp(GameRun.xpToNext(p.level) + 1);
             offered = run.levelOffers().stream().anyMatch(o -> o.item() == Item.LIMIT_BREAK);
             while (p.pendingLevelUps > 0) run.chooseLevelUp(run.levelOffers().getLast());
         }

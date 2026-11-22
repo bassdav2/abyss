@@ -111,7 +111,7 @@ class BossMechanicsTest {
         // Nach dem Tintenstoss zählt der Zyklus weiter; drei plus eins ergibt den Sog.
         brood.attacks = 3;
         until(run, brood, BroodBrain.WHIRL, Enemy.State.STRIKE);
-        assertNotEquals(0, run.pullOn(run.player), "Sog zieht zur Brutmutter");
+        assertNotEquals(0, run.roomEffects.pullOn(run.player), "Sog zieht zur Brutmutter");
     }
 
     @Test
@@ -119,7 +119,7 @@ class BossMechanicsTest {
         var run = arena();
         var captain = boss(run, EnemyKind.CAPTAIN, 0);
         var torpedo =
-                run.shoot(
+                run.projectileSpawner.shoot(
                         Projectile.Kind.TORPEDO,
                         false,
                         1300,

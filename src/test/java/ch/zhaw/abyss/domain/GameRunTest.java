@@ -61,7 +61,7 @@ class GameRunTest {
                 run.drainEvents().stream()
                         .noneMatch(e -> e.type() == GameEvent.Type.REINFORCEMENTS),
                 "solange der Schwarm nachströmt, bleibt die Welle offen");
-        run.clearHordes();
+        run.hordes.clear();
         for (var enemy : run.enemies) enemy.health = 0;
         run.update(TestRuns.STEP, InputFrame.NONE);
         assertTrue(
@@ -176,12 +176,12 @@ class GameRunTest {
         TestRuns.clear(run);
         assertEquals(GameRun.Phase.VICTORY, run.phase());
         var build = run.player().items();
-        double firstStrength = run.enemyHealth();
+        double firstStrength = run.scaling.enemyHealth();
         assertTrue(run.nextCycle());
         assertEquals(1, run.cycle());
         assertEquals(0, run.room().depth());
         assertEquals(build, run.player().items());
-        assertTrue(run.enemyHealth() > firstStrength * .6);
+        assertTrue(run.scaling.enemyHealth() > firstStrength * .6);
         assertFalse(run.nextCycle());
     }
 

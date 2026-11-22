@@ -259,7 +259,7 @@ class CombatTest {
         run.crates.add(crate);
         var enemy = TestRuns.place(run, EnemyKind.SCUTTLER, 960);
         crate.hit(999);
-        run.breakCrate(crate);
+        run.loot.breakCrate(crate);
         assertTrue(enemy.health() < enemy.maxHealth());
         assertTrue(enemy.statuses().active(Status.BURN));
     }

@@ -70,11 +70,11 @@ class SwarmTest {
         for (int probe = 0; probe < 50; probe++) {
             double x = random.nextDouble() * run.layout().width(), y = random.nextDouble() * 700;
             double radius = 40 + random.nextDouble() * 300;
-            var found = new HashSet<>(run.grid().around(x, y, radius));
+            var found = new HashSet<>(run.gridCache.current().around(x, y, radius));
             for (var e : run.enemies)
                 if (Math.hypot(e.x - x, e.centerY() - y) <= radius)
                     assertTrue(found.contains(e), "Raster übersieht keinen Gegner");
-            var nearest = run.grid().nearest(x, y, radius, null);
+            var nearest = run.gridCache.current().nearest(x, y, radius, null);
             var linear =
                     run.enemies.stream()
                             .filter(e -> Math.hypot(e.x - x, e.centerY() - y) < radius)
@@ -211,7 +211,7 @@ class SwarmTest {
         for (var item : Item.lootable())
             while (run.player.stacks(item) < item.maxStacks()) run.player.install(item);
         run.player.weaponLevel = Weapon.MAX_LEVEL;
-        run.gainXp(1000);
+        run.levelUps.gainXp(1000);
         assertTrue(run.pendingLevelUps() > 0);
         assertTrue(run.levelOffers().contains(Offer.item(Item.OVERCHARGE, 0)));
         double before = run.player.stats.damage();

@@ -259,11 +259,14 @@ class EndgameTest {
     void hostileShotsAreCappedInGiantSwarms() {
         var run = TestRuns.standard();
         TestRuns.empty(run);
-        for (int i = 0; i < GameRun.MAX_HOSTILE_SHOTS + 200; i++)
-            run.shoot(Projectile.Kind.PRISM, false, 800, 300, 0, 0, 1, 8, 5);
-        assertEquals(GameRun.MAX_HOSTILE_SHOTS, run.projectiles.size());
-        run.shoot(Projectile.Kind.HARPOON, true, 800, 300, 0, 0, 1, 8, 5);
-        assertEquals(GameRun.MAX_HOSTILE_SHOTS + 1, run.projectiles.size(), "eigene Geschosse");
+        for (int i = 0; i < ProjectileSpawner.MAX_HOSTILE_SHOTS + 200; i++)
+            run.projectileSpawner.shoot(Projectile.Kind.PRISM, false, 800, 300, 0, 0, 1, 8, 5);
+        assertEquals(ProjectileSpawner.MAX_HOSTILE_SHOTS, run.projectiles.size());
+        run.projectileSpawner.shoot(Projectile.Kind.HARPOON, true, 800, 300, 0, 0, 1, 8, 5);
+        assertEquals(
+                ProjectileSpawner.MAX_HOSTILE_SHOTS + 1,
+                run.projectiles.size(),
+                "eigene Geschosse");
     }
 
     @Test
