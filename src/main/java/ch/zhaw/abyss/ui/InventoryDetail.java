@@ -140,7 +140,7 @@ final class InventoryDetail {
                         + p.stacks(shown)
                         + "/"
                         + p.maxStacks(shown),
-                MenuScreens.rarityColor(shown.rarity()));
+                IconStyle.rarityColor(shown.rarity()));
         int ty = DETAIL_BODY_Y_UI_PX;
         ty +=
                 g.wrap(

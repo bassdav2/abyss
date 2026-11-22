@@ -82,7 +82,7 @@ final class OutcomeBuild {
                         y,
                         BUILD_SLOT_UI_PX,
                         BUILD_SLOT_UI_PX,
-                        Frame.alpha(MenuScreens.rarityColor(item.rarity()), BUILD_SLOT_EDGE_ALPHA));
+                        Frame.alpha(IconStyle.rarityColor(item.rarity()), BUILD_SLOT_EDGE_ALPHA));
                 g.icon(IconArt.item(item), x + 1, y + 1, BUILD_ICON_SCALE);
                 i++;
             }

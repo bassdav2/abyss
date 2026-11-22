@@ -51,7 +51,7 @@ final class OfferPresentation {
      */
     static int accent(Offer offer) {
         return switch (offer.type()) {
-            case ITEM -> MenuScreens.rarityColor(offer.item().rarity());
+            case ITEM -> IconStyle.rarityColor(offer.item().rarity());
             case WEAPON, WEAPON_UPGRADE -> Pal.RUST_5;
             default -> Pal.GREEN_4;
         };

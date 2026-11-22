@@ -109,7 +109,7 @@ final class InventoryGrid {
                     y,
                     GRID_CELL_UI_PX,
                     GRID_CELL_UI_PX,
-                    MenuScreens.rarityColor(item.rarity()),
+                    IconStyle.rarityColor(item.rarity()),
                     true);
             if (g.focused(id) || shown == null) shown = item;
             g.icon(

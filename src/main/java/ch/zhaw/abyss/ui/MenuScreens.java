@@ -1,7 +1,6 @@
 package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.application.GameService;
-import ch.zhaw.abyss.domain.Rarity;
 import ch.zhaw.abyss.ui.gui.Gui;
 
 /**
@@ -118,16 +117,6 @@ final class MenuScreens {
      */
     void archive(Gui g) {
         archiveScreen.draw(g);
-    }
-
-    /**
-     * Leitet weiter an {@link IconStyle#rarityColor(Rarity)}.
-     *
-     * @param rarity Seltenheit des Upgrades
-     * @return Rahmenfarbe als ARGB-Wert
-     */
-    static int rarityColor(Rarity rarity) {
-        return IconStyle.rarityColor(rarity);
     }
 
     /**
