@@ -61,7 +61,7 @@ final class LoadoutPanel implements HudElement {
 
     /**
      * Volle Abklingzeit des Ausweichens für die Anzeige in Sekunden; Kopie des Grundwerts aus
-     * PlayerMotor ohne dessen Faktoren: {@value}.
+     * {@code PlayerDash} ohne dessen Faktoren: {@value}.
      */
     private static final double DASH_COOLDOWN_SECONDS = .9;
 
