@@ -106,11 +106,10 @@ final class CaptainBarrage implements BossAttack {
                     x < width - GRID_END_MARGIN;
                     x += GRID_SPACING)
                 run.hazards.add(
-                        new Hazard(
+                        Hazard.impact(
                                 x,
                                 GRID_IMPACT_WIDTH,
-                                Hazard.Kind.BARRAGE,
-                                -WARNING_SECONDS - round * GRID_ROW_DELAY_SECONDS,
+                                WARNING_SECONDS + round * GRID_ROW_DELAY_SECONDS,
                                 IMPACT_LIFETIME_SECONDS + round));
     }
 
