@@ -11,7 +11,7 @@ import java.util.HashMap;
 class EvolutionTest {
 
     private static void max(Player p, Item item) {
-        while (p.stacks(item) < item.maxStacks()) p.install(item);
+        while (p.build.stacks(item) < item.maxStacks()) p.install(item);
     }
 
     @Test
@@ -42,7 +42,7 @@ class EvolutionTest {
         assertEquals(Item.STORM_BLADES, run.view().levelOffers().getFirst().item());
         int before = Arsenal.orbitalCount(p);
         assertTrue(run.chooseLevelUp(run.view().levelOffers().getFirst()));
-        assertEquals(1, p.stacks(Item.STORM_BLADES));
+        assertEquals(1, p.build.stacks(Item.STORM_BLADES));
         assertEquals(before + 6, Arsenal.orbitalCount(p), "zweiter Rotorring");
         assertNull(run.rewards.evolution(), "nur einmal");
         assertTrue(run.drainEvents().stream().anyMatch(e -> e.type() == GameEvent.Type.EVOLUTION));
@@ -52,7 +52,7 @@ class EvolutionTest {
     void evolutionsCannotBeTakenWithoutTheirRecipe() {
         var run = TestRuns.allItems();
         assertFalse(run.rewards.grant(Offer.item(Item.THUNDERHEAD, 0)));
-        assertEquals(0, run.player.stacks(Item.THUNDERHEAD));
+        assertEquals(0, run.player.build.stacks(Item.THUNDERHEAD));
     }
 
     @Test
@@ -91,13 +91,13 @@ class EvolutionTest {
         var run = TestRuns.allItems();
         var p = run.player;
         max(p, Item.SERVO);
-        assertEquals(8, p.maxStacks(Item.SERVO));
+        assertEquals(8, p.build.maxStacks(Item.SERVO));
         p.install(Item.LIMIT_BREAK);
-        assertEquals(10, p.maxStacks(Item.SERVO));
-        assertEquals(2, p.maxStacks(Item.COMPASS), "legendäre Module bleiben begrenzt");
+        assertEquals(10, p.build.maxStacks(Item.SERVO));
+        assertEquals(2, p.build.maxStacks(Item.COMPASS), "legendäre Module bleiben begrenzt");
         p.install(Item.SERVO);
         p.install(Item.SERVO);
-        assertEquals(10, p.stacks(Item.SERVO));
+        assertEquals(10, p.build.stacks(Item.SERVO));
         TestRuns.clear(run);
         run.chooseNextRoom(0);
         var restored =
@@ -105,7 +105,7 @@ class EvolutionTest {
                         run.view().checkpoint(),
                         run.view().setup().itemPool(),
                         run.view().setup().weaponPool());
-        assertEquals(10, restored.view().player().stacks(Item.SERVO));
+        assertEquals(10, restored.view().player().build.stacks(Item.SERVO));
     }
 
     @Test

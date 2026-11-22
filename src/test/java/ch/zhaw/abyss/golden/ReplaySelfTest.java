@@ -114,7 +114,7 @@ class ReplaySelfTest {
         lines.add(StateDigest.checkpointText(run.view().checkpoint()));
         lines.add(StateDigest.roomText(run.view().room(), run.view().cycle()));
         lines.addAll(StateDigest.planText(run.view().room()));
-        lines.add(StateDigest.statsText(run.view().player().stats()));
+        lines.add(StateDigest.statsText(run.view().player().build().stats()));
         lines.add(StateDigest.bossText(run));
         lines.add(StateDigest.endText(run));
         lines.add(StateDigest.traceText(run));

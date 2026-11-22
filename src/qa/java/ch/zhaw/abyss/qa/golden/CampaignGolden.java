@@ -279,7 +279,7 @@ public final class CampaignGolden {
     private static void advice(Hash64 hash, GameRun run) {
         var player = run.view().player();
         for (Threat threat : Threat.values()) hash.add(threat.prepared(player));
-        var items = player.items();
+        var items = player.build().items();
         var active = Synergy.activeIn(items);
         hash.add(active.size());
         for (Synergy synergy : active) hash.ordinal(synergy);

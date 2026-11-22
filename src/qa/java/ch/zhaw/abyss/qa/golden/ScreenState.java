@@ -134,13 +134,15 @@ public final class ScreenState {
                 StateDigest.roomText(run.view().room(), run.view().cycle()).replace(' ', ';'));
         facets.put("phase", run.view().phase().name());
         facets.put("schrott", Integer.toString(player.salvage()));
-        facets.put("sets", player.repairKits() + "/" + player.stats().maxRepairKits());
+        facets.put("sets", player.repairKits() + "/" + player.build().stats().maxRepairKits());
         facets.put("leben", player.health() + "/" + player.maxHealth());
         facets.put("energie", Double.toString(player.energy()));
         facets.put("stufe", Integer.toString(player.level()));
         facets.put("aufstiege", Integer.toString(run.view().pendingLevelUps()));
-        facets.put("waffe", player.weapon().name() + ":" + player.weaponLevel());
-        facets.put("module", list(names(Item.values(), item -> player.stacks(item) > 0, player)));
+        facets.put("waffe", player.build().weapon().name() + ":" + player.build().weaponLevel());
+        facets.put(
+                "module",
+                list(names(Item.values(), item -> player.build().stacks(item) > 0, player)));
         facets.put("angebote", list(offers(run.view().offers())));
         facets.put("stufenwahl", list(offers(run.view().levelOffers())));
         facets.put("handel", list(run.view().deals().stream().map(Enum::name).toList()));
@@ -255,7 +257,7 @@ public final class ScreenState {
             Item[] constants, java.util.function.Predicate<Item> wanted, Player player) {
         var names = new ArrayList<String>();
         for (Item item : constants)
-            if (wanted.test(item)) names.add(item.name() + ":" + player.stacks(item));
+            if (wanted.test(item)) names.add(item.name() + ":" + player.build().stacks(item));
         return names;
     }
 

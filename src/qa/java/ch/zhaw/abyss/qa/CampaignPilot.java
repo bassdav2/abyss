@@ -58,8 +58,8 @@ public final class CampaignPilot {
                 b.move(p.x() < run.view().layout().width() / 2 ? 1 : -1);
             return b.build();
         }
-        boolean ranged = p.weapon() == Weapon.HARPOON;
-        double reach = ranged ? 700 : p.attackReach() * .85;
+        boolean ranged = p.build().weapon() == Weapon.HARPOON;
+        double reach = ranged ? 700 : p.build().attackReach() * .85;
         double dx = target.x() - p.x();
         double dy = target.y() - p.y();
         int toward = dx >= 0 ? 1 : -1;
@@ -93,7 +93,7 @@ public final class CampaignPilot {
         if (lance == 2 && p.dashCooldown() <= 0) b.dash();
         if (highBeam(run)) b.move(toward);
         if (p.abilityCooldown() <= 0
-                && p.energy() >= p.module().cost()
+                && p.energy() >= p.build().module().cost()
                 && Math.abs(dx) < (ranged ? 700 : 360)) b.ability();
         int dodge = machineDanger(run);
         if (dodge != 0) {
@@ -273,7 +273,7 @@ public final class CampaignPilot {
     private static boolean useful(GameRun run, Offer offer) {
         var p = run.view().player();
         return switch (offer.type()) {
-            case REPAIR_KIT -> p.repairKits() < p.stats().maxRepairKits();
+            case REPAIR_KIT -> p.repairKits() < p.build().stats().maxRepairKits();
             case HEAL -> p.health() < p.maxHealth() * .7;
             default -> true;
         };

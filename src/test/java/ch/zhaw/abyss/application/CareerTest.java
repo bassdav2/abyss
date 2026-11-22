@@ -155,11 +155,11 @@ class CareerTest {
                 new MetaBonus(
                         1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 2, 2, 1, 1, Map.of());
         var run = new GameRun(RunSetup.standard(9, DiverClass.MECHANIC).withMeta(meta));
-        assertEquals(2, run.view().player().weaponLevel());
+        assertEquals(2, run.view().player().build().weaponLevel());
         assertEquals(2, run.view().pendingLevelUps());
         assertFalse(run.view().levelOffers().isEmpty());
         assertTrue(
-                run.view().player().items().keySet().stream()
+                run.view().player().build().items().keySet().stream()
                         .anyMatch(i -> i.rarity() == Rarity.RARE),
                 "seltenes Startmodul");
         assertEquals(

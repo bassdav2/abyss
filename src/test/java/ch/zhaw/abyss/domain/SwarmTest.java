@@ -123,7 +123,10 @@ class SwarmTest {
         assertTrue(run.view().player().level() >= 1, "Splitter heben die Überladungsstufe");
         assertTrue(run.view().pendingLevelUps() > 0);
         assertFalse(run.view().levelOffers().isEmpty());
-        int items = run.view().player().items().values().stream().mapToInt(Integer::intValue).sum();
+        int items =
+                run.view().player().build.items().values().stream()
+                        .mapToInt(Integer::intValue)
+                        .sum();
         int pending = run.view().pendingLevelUps();
         var offer = run.view().levelOffers().getFirst();
         run.player.invulnerableTime = 0;
@@ -133,7 +136,7 @@ class SwarmTest {
         if (offer.type() == Offer.Type.ITEM)
             assertEquals(
                     items + 1,
-                    run.view().player().items().values().stream()
+                    run.view().player().build.items().values().stream()
                             .mapToInt(Integer::intValue)
                             .sum());
         assertFalse(run.chooseLevelUp(Offer.item(Item.SERVO, 5)), "nur angebotene Karten");
@@ -217,7 +220,7 @@ class SwarmTest {
         var run = TestRuns.standard();
         TestRuns.empty(run);
         for (var item : Item.lootable())
-            while (run.player.stacks(item) < item.maxStacks()) run.player.install(item);
+            while (run.player.build.stacks(item) < item.maxStacks()) run.player.install(item);
         run.player.build.weaponLevel = Weapon.MAX_LEVEL;
         run.levelUps.gainXp(1000);
         assertTrue(run.view().pendingLevelUps() > 0);

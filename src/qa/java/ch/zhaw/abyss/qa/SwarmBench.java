@@ -106,6 +106,6 @@ public final class SwarmBench {
                 run.view().player().level(),
                 peak,
                 run.view().kills(),
-                run.view().player().items());
+                run.view().player().build().items());
     }
 }

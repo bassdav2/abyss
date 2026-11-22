@@ -310,7 +310,7 @@ public final class UiSmoke extends Application {
                     window.chooseLevel(0);
                     expect(
                             "Klingensturm installiert",
-                            run().view().player().stacks(Item.STORM_BLADES) == 1);
+                            run().view().player().build().stacks(Item.STORM_BLADES) == 1);
                     simulate(2);
                 });
         add(

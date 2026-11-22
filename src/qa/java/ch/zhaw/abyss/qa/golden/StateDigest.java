@@ -119,14 +119,17 @@ public final class StateDigest {
         progress(hash, player);
         timers(hash, player);
         swing(hash, player.swing());
-        for (Item item : Item.values()) hash.add(player.stacks(item)).add(player.maxStacks(item));
-        stats(hash, player.stats());
+        for (Item item : Item.values())
+            hash.add(player.build().stacks(item)).add(player.build().maxStacks(item));
+        stats(hash, player.build().stats());
     }
 
     private static void progress(Hash64 hash, Player player) {
         hash.add(player.level()).add(player.xp()).add(player.frenzy());
-        hash.ordinal(player.diver()).ordinal(player.weapon()).add(player.weaponLevel());
-        hash.ordinal(player.module()).add(player.explorer());
+        hash.ordinal(player.build().diver())
+                .ordinal(player.build().weapon())
+                .add(player.build().weaponLevel());
+        hash.ordinal(player.build().module()).add(player.build().explorer());
         hash.add(player.energy()).add(player.maxEnergy()).add(player.shield());
         hash.add(player.salvage()).add(player.repairKits()).add(player.cores());
         hash.add(player.reviveUsed()).add(player.rushStacks());
@@ -135,10 +138,10 @@ public final class StateDigest {
     private static void timers(Hash64 hash, Player player) {
         hash.add(player.swingTime()).add(player.comboStep());
         hash.add(player.dashTime()).add(player.dashCooldown()).add(player.invulnerableTime());
-        hash.add(player.abilityCooldown()).add(player.abilityCooldownTotal());
+        hash.add(player.abilityCooldown()).add(player.build().abilityCooldownTotal());
         hash.add(player.shieldTime()).add(player.overdriveTime()).add(player.droneTime());
         hash.add(player.slamming()).add(player.attacking());
-        hash.add(player.attackDamage()).add(player.attackReach());
+        hash.add(player.attackDamage()).add(player.build().attackReach());
     }
 
     private static void swing(Hash64 hash, Swing swing) {
@@ -600,8 +603,8 @@ public final class StateDigest {
     public static void decision(Hash64 hash, GameRun run) {
         Player player = run.view().player();
         hash.add(run.view().cycle()).add(run.view().room().depth()).add(run.view().room().branch());
-        hash.ordinal(player.weapon()).add(player.weaponLevel());
-        for (Item item : Item.values()) hash.add(player.stacks(item));
+        hash.ordinal(player.build().weapon()).add(player.build().weaponLevel());
+        for (Item item : Item.values()) hash.add(player.build().stacks(item));
         hash.add(player.salvage()).add(player.repairKits()).add(player.cores());
         hash.add(player.health()).add(player.maxHealth());
         hash.add(run.view().rewardAvailable())

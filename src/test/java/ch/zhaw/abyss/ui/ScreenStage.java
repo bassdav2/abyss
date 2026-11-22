@@ -495,7 +495,7 @@ final class ScreenStage implements Navigator, ScreenNavigation {
         int tab = 0;
         if (run != null && view == View.OUTCOME)
             for (var tree : SkillTree.values())
-                if (tree.diver() == run.view().player().diver()) tab = tree.ordinal();
+                if (tree.diver() == run.view().player().build().diver()) tab = tree.ordinal();
         openCareer(tab);
     }
 

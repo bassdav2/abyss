@@ -425,9 +425,10 @@ public final class StatGolden {
         text.add("leben=" + player.health() + "/" + player.maxHealth());
         text.add("energie=" + player.energy() + "/" + player.maxEnergy());
         text.add("schild=" + player.shield()).add("schrott=" + player.salvage());
-        text.add("sets=" + player.repairKits() + "/" + player.stats().maxRepairKits());
-        text.add("angriff=" + player.attackDamage()).add("reichweite=" + player.attackReach());
-        text.add("modulabkling=" + player.abilityCooldownTotal());
+        text.add("sets=" + player.repairKits() + "/" + player.build().stats().maxRepairKits());
+        text.add("angriff=" + player.attackDamage())
+                .add("reichweite=" + player.build().attackReach());
+        text.add("modulabkling=" + player.build().abilityCooldownTotal());
         text.add("breite=" + player.width()).add("hoehe=" + player.height());
         return text.toString();
     }
@@ -445,7 +446,7 @@ public final class StatGolden {
             var text = new StringJoiner(" ");
             text.add("modul=" + item.name());
             for (int breaks = 0; breaks <= MAX_BREAKS; breaks++)
-                text.add("mit" + breaks + "=" + players.get(breaks).maxStacks(item));
+                text.add("mit" + breaks + "=" + players.get(breaks).build().maxStacks(item));
             lines.add(text.toString());
         }
     }

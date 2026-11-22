@@ -81,14 +81,14 @@ class GameServiceTest {
         assertEquals(run.view().kills(), profile.totalKills());
         assertEquals(1, profile.maxPressure(), "Sieg schaltet Druckstufe 1 frei");
         assertTrue(profile.cores() >= run.view().player().cores() + 6);
-        assertTrue(profile.discovered().containsAll(run.view().player().items().keySet()));
+        assertTrue(profile.discovered().containsAll(run.view().player().build().items().keySet()));
         assertTrue(repository.saved.isEmpty());
-        var build = run.view().player().items();
+        var build = run.view().player().build().items();
         assertTrue(service.nextCycle());
         var reopened = new GameService(repository);
         var resumed = reopened.resume().orElseThrow();
         assertEquals(1, resumed.view().cycle());
-        assertEquals(build, resumed.view().player().items());
+        assertEquals(build, resumed.view().player().build().items());
         assertEquals(service.profile(), reopened.profile());
     }
 

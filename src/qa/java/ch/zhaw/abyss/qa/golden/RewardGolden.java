@@ -164,7 +164,7 @@ public final class RewardGolden {
                 + " energie="
                 + player.energy()
                 + " waffenstufe="
-                + player.weaponLevel()
+                + player.build().weaponLevel()
                 + " ereignisse="
                 + TablesRuns.eventText(run.drainEvents());
     }

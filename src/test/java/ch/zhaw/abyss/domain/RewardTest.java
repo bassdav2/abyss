@@ -56,12 +56,12 @@ class RewardTest {
     void completingAResonanceBoostsStatsAndIsAnnouncedOnce() {
         var run = TestRuns.allItems();
         TestRuns.clear(run);
-        double crit = run.view().player().stats().critChance();
+        double crit = run.view().player().build.stats().critChance();
         run.player.install(Item.LENS);
         var offer = Offer.item(Item.CRIT_DAMAGE, 0);
         assertEquals(
                 List.of(Synergy.MARKSMAN),
-                Synergy.completedBy(run.view().player().items(), Item.CRIT_DAMAGE));
+                Synergy.completedBy(run.view().player().build.items(), Item.CRIT_DAMAGE));
         run.rewards.available = true;
         run.rewards.offers = List.of(offer);
         run.drainEvents();
@@ -70,7 +70,7 @@ class RewardTest {
                 run.drainEvents().stream().filter(e -> e.type() == GameEvent.Type.SYNERGY).toList();
         assertEquals(1, announced.size());
         assertEquals("Scharfschütze", announced.getFirst().text());
-        assertEquals(crit + .07 + .08, run.view().player().stats().critChance(), 1e-9);
+        assertEquals(crit + .07 + .08, run.view().player().build.stats().critChance(), 1e-9);
         assertTrue(run.chooseNextRoom(0), "neue Raum-Sicherung mit beiden Modulen");
         var restored =
                 GameRun.restore(
@@ -86,7 +86,9 @@ class RewardTest {
         assertTrue(
                 restored.drainEvents().stream().noneMatch(e -> e.type() == GameEvent.Type.SYNERGY),
                 "bekannte Resonanz nach dem Fortsetzen nicht erneut melden");
-        assertEquals(List.of(Synergy.MARKSMAN), Synergy.activeIn(restored.view().player().items()));
+        assertEquals(
+                List.of(Synergy.MARKSMAN),
+                Synergy.activeIn(restored.view().player().build.items()));
     }
 
     @Test
@@ -171,10 +173,10 @@ class RewardTest {
                         .findFirst()
                         .orElseThrow();
         run.player.salvage = 500;
-        double before = run.player.stats().damage();
+        double before = run.player.build.stats().damage();
         assertTrue(run.take(upgrade));
-        assertEquals(1, run.player.weaponLevel());
-        assertTrue(run.player.stats().damage() > before);
+        assertEquals(1, run.player.build.weaponLevel());
+        assertTrue(run.player.build.stats().damage() > before);
         assertTrue(
                 run.view().offers().stream()
                         .anyMatch(
@@ -213,10 +215,10 @@ class RewardTest {
     @Test
     void glassHullTradesHealthForDamage() {
         var run = TestRuns.standard();
-        double health = run.player.maxHealth, damage = run.player.stats().damage();
+        double health = run.player.maxHealth, damage = run.player.build.stats().damage();
         run.player.install(Item.GLASS_HULL);
         assertEquals(health * .7, run.player.maxHealth, 1e-6);
-        assertEquals(damage + .4, run.player.stats().damage(), 1e-6);
+        assertEquals(damage + .4, run.player.build.stats().damage(), 1e-6);
     }
 
     @Test
@@ -228,9 +230,9 @@ class RewardTest {
         assertTrue(run.useRepairKit());
         assertEquals(85, run.player.health, 1e-6);
         assertEquals(kits - 1, run.player.repairKits());
-        run.player.repairKits = run.player.stats().maxRepairKits();
+        run.player.repairKits = run.player.build.stats().maxRepairKits();
         run.player.install(Item.TOOLBELT);
-        assertEquals(run.player.stats().maxRepairKits(), run.player.repairKits());
+        assertEquals(run.player.build.stats().maxRepairKits(), run.player.repairKits());
     }
 
     @Test
@@ -240,6 +242,6 @@ class RewardTest {
         var offer = Offer.weapon(Weapon.ANCHOR, 0);
         TestRuns.clear(run);
         assertFalse(run.take(offer), "nur tatsächlich angebotene Waffen");
-        assertEquals(Weapon.WRENCH, run.player.weapon());
+        assertEquals(Weapon.WRENCH, run.player.build.weapon());
     }
 }

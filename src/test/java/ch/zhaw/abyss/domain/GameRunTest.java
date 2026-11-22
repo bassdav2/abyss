@@ -82,7 +82,7 @@ class GameRunTest {
         var saved = run.view().checkpoint();
         var restored = GameRun.restore(saved, run.view().itemPool(), RunSetup.defaultWeapons());
         assertEquals(saved, restored.view().checkpoint());
-        assertEquals(run.view().player().items(), restored.view().player().items());
+        assertEquals(run.view().player().build.items(), restored.view().player().build.items());
         assertEquals(run.view().room().depth(), restored.view().room().depth());
         assertEquals(run.view().room().title(), restored.view().room().title());
     }
@@ -175,12 +175,12 @@ class GameRunTest {
         run.player.install(Item.SERVO);
         TestRuns.clear(run);
         assertEquals(GameRun.Phase.VICTORY, run.view().phase());
-        var build = run.view().player().items();
+        var build = run.view().player().build.items();
         double firstStrength = run.scaling.enemyHealth();
         assertTrue(run.nextCycle());
         assertEquals(1, run.view().cycle());
         assertEquals(0, run.view().room().depth());
-        assertEquals(build, run.view().player().items());
+        assertEquals(build, run.view().player().build.items());
         assertTrue(run.scaling.enemyHealth() > firstStrength * .6);
         assertFalse(run.nextCycle());
     }
