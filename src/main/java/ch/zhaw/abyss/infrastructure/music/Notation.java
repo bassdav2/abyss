@@ -83,16 +83,6 @@ final class Notation {
     private Notation() {}
 
     /**
-     * Leitet weiter an {@link PitchNames#pitch(String)}.
-     *
-     * @param name Tonname wie {@code c#4}
-     * @return MIDI-Tonhöhe in Halbtönen (c4 = 60)
-     */
-    static double pitch(String name) {
-        return PitchNames.pitch(name);
-    }
-
-    /**
      * Leitet weiter an {@link ChordSymbols#chord(String)}.
      *
      * @param symbol Akkordsymbol wie {@code Bbmaj7} oder {@code C/E}

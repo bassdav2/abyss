@@ -12,10 +12,10 @@ class MusicEngineTest {
 
     @Test
     void noteNamesAndChordSymbolsFollowTheUsualSpelling() {
-        assertEquals(60, Notation.pitch("c4"));
-        assertEquals(58, Notation.pitch("bb3"));
-        assertEquals(61, Notation.pitch("c#4"));
-        assertEquals(71, Notation.pitch("b4"));
+        assertEquals(60, PitchNames.pitch("c4"));
+        assertEquals(58, PitchNames.pitch("bb3"));
+        assertEquals(61, PitchNames.pitch("c#4"));
+        assertEquals(71, PitchNames.pitch("b4"));
         assertArrayEquals(new int[] {10, 2, 5, 9}, Notation.chord("Bbmaj7").pitchClasses());
         assertArrayEquals(new int[] {9, 1, 4, 7}, Notation.chord("A7").pitchClasses());
         assertEquals(4, Notation.chord("C/E").bass());

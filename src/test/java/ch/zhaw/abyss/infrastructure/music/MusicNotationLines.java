@@ -78,7 +78,7 @@ final class MusicNotationLines {
         for (char letter : LETTERS.toCharArray()) {
             var text = new StringJoiner(" ");
             for (String form : PITCH_FORMS)
-                text.add(letter + form + "=" + Notation.pitch(letter + form));
+                text.add(letter + form + "=" + PitchNames.pitch(letter + form));
             lines.add("ton " + text);
         }
         return lines;
@@ -207,8 +207,8 @@ final class MusicNotationLines {
     private static List<String> errors() {
         var chord = Notation.chord("C");
         var lines = new ArrayList<String>();
-        lines.add(error("ton h4", () -> Notation.pitch("h4")));
-        lines.add(error("ton c", () -> Notation.pitch("c")));
+        lines.add(error("ton h4", () -> PitchNames.pitch("h4")));
+        lines.add(error("ton c", () -> PitchNames.pitch("c")));
         lines.add(error("akkord Hmaj7", () -> Notation.chord("Hmaj7")));
         lines.add(error("akkord Cxyz", () -> Notation.chord("Cxyz")));
         lines.add(error("takt zu kurz", () -> Notation.tokens("a b c | d e f g", 4)));
