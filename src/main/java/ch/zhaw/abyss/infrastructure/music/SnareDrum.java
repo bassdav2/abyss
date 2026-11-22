@@ -78,8 +78,12 @@ final class SnareDrum extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         phase += BODY_HZ * tune * Dsp.DT;
         phase2 += OVERTONE_HZ * tune * Dsp.DT;
         double body =

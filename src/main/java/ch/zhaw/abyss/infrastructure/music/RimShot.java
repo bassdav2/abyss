@@ -55,8 +55,12 @@ final class RimShot extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         phase += TONE_HZ * tune * Dsp.DT;
         band.process(noise());
         return (Dsp.sin(phase) * TONE_LEVEL + band.band * NOISE_LEVEL)

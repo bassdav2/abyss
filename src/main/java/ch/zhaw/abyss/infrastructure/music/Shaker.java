@@ -56,8 +56,12 @@ final class Shaker extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         band.process(noise());
         high.process(band.band);
         double env = Math.min(1, t / ATTACK_SECONDS) * Math.exp(-t / DECAY_SECONDS);

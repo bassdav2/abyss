@@ -73,9 +73,13 @@ final class HiHat extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return (closed ? CLOSED_DECAY_SECONDS : OPEN_DECAY_SECONDS) * RING_DECAY_COUNT;
+    }
+
+    @Override
     double sample(double t) {
         double decay = closed ? CLOSED_DECAY_SECONDS : OPEN_DECAY_SECONDS;
-        expireAfter(decay * RING_DECAY_COUNT);
         double x = metal.next() * METAL_LEVEL + noise() * NOISE_LEVEL;
         band.process(x);
         high.process(band.band);

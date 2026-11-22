@@ -67,8 +67,12 @@ final class ImpactHit extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         phase += (BASE_HZ + SWEEP_HZ * Math.exp(-t / SWEEP_SECONDS)) * Dsp.DT;
         double boom = Dsp.sin(phase) * Math.exp(-t / BOOM_DECAY_SECONDS);
         double rumble = tone.process(noise()) * Math.exp(-t / RUMBLE_DECAY_SECONDS) * RUMBLE_LEVEL;

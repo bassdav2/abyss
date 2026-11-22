@@ -53,8 +53,12 @@ final class KickDrum extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double f = BASE_HZ * tune + SWEEP_HZ * tune * Math.exp(-t / SWEEP_SECONDS);
         phase += f * Dsp.DT;
         double body = Dsp.sin(phase) * Math.exp(-t / BODY_DECAY_SECONDS);

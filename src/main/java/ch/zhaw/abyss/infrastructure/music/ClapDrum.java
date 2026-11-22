@@ -60,8 +60,12 @@ final class ClapDrum extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double env = 0;
         for (int k = 0; k < BURST_COUNT; k++) {
             double dt = t - k * BURST_GAP_SECONDS;

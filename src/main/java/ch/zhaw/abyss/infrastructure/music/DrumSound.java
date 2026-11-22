@@ -6,7 +6,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Renderschleife fragt je Abtastwert das Rezept der Art ab.
  *
  * <p>Muster: Schablonenmethode (abstrakte Klasse mit den Schablonen {@link #trigger} und {@link
- * #render} und den Haken {@link #prepare} und {@link #sample}); Simple Factory {@link #create}.
+ * #render} und den Haken {@link #prepare}, {@link #ringSeconds} und {@link #sample}); Simple
+ * Factory {@link #create}.
  */
 abstract class DrumSound {
     /** Kürzeste Notenlänge in Sekunden, mit der ein Anschlag rechnet. */
@@ -89,9 +90,10 @@ abstract class DrumSound {
     }
 
     /**
-     * Rendert additiv in einen Monopuffer: je Abtastwert den Haken {@link #sample} mal
-     * Anschlagstärke, solange die Stimme klingt. Schaltet ein Rezept ab, wird der laufende
-     * Abtastwert noch ausgegeben.
+     * Rendert additiv in einen Monopuffer: prüft je Abtastwert zuerst die Ausklingzeit ({@link
+     * #ringSeconds}) und addiert dann den Haken {@link #sample} mal Anschlagstärke, solange die
+     * Stimme klingt. Ist die Ausklingzeit überschritten, wird der laufende Abtastwert noch
+     * ausgegeben.
      *
      * @param out Monopuffer
      * @param offset erster Index im Puffer
@@ -99,6 +101,7 @@ abstract class DrumSound {
      */
     final void render(double[] out, int offset, int n) {
         for (int s = 0; s < n && active; s++) {
+            expireAfter(ringSeconds());
             out[offset + s] += sample(elapsedSeconds) * velocity;
             elapsedSeconds += Dsp.DT;
         }
@@ -124,7 +127,7 @@ abstract class DrumSound {
      *
      * @param limit Ausklingzeit in Sekunden
      */
-    final void expireAfter(double limit) {
+    private void expireAfter(double limit) {
         if (elapsedSeconds > limit) active = false;
     }
 
@@ -135,7 +138,14 @@ abstract class DrumSound {
     abstract void prepare();
 
     /**
-     * Haken: liefert einen Abtastwert der Art und ruft dazu zuerst {@link #expireAfter}.
+     * Haken: Ausklingzeit in Sekunden seit dem Anschlag; danach schweigt die Stimme. Wird vor jedem
+     * Abtastwert gelesen.
+     */
+    abstract double ringSeconds();
+
+    /**
+     * Haken: liefert einen Abtastwert der Art; läuft je Abtastwert, nachdem die Ausklingzeit
+     * ({@link #ringSeconds}) geprüft wurde.
      *
      * @param t Sekunden seit dem Anschlag
      * @return Abtastwert vor der Anschlagstärke, ungefähr in [-1, 1]

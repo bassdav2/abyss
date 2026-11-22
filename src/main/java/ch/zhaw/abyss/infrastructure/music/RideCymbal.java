@@ -77,8 +77,12 @@ final class RideCymbal extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double x = metal.next() * METAL_LEVEL + noise() * NOISE_LEVEL;
         band.process(x);
         high.process(band.band);

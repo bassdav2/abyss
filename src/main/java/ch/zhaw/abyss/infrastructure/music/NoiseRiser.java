@@ -41,8 +41,12 @@ final class NoiseRiser extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return length();
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(length());
         double progress = Math.min(1, t / length());
         band.set(START_HZ * Math.pow(SWEEP_RATIO, progress), BAND_Q);
         band.process(noise());

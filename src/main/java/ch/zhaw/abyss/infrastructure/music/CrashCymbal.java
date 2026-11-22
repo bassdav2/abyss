@@ -67,8 +67,12 @@ final class CrashCymbal extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double x = noise() * NOISE_LEVEL + metal.next() * METAL_LEVEL;
         band.process(x);
         high.process(band.low + band.band);

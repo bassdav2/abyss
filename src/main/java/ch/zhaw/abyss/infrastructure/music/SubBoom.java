@@ -50,8 +50,12 @@ final class SubBoom extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double f = BASE_HZ * tune + SWEEP_HZ * tune * Math.exp(-t / SWEEP_SECONDS);
         phase += f * Dsp.DT;
         return Dsp.soft(Dsp.sin(phase) * Math.exp(-t / DECAY_SECONDS) * DRIVE_FACTOR)

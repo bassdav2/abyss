@@ -64,8 +64,12 @@ final class TomDrum extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double f = BASE_HZ * tune * (1 + SWEEP_SHARE * Math.exp(-t / SWEEP_SECONDS));
         phase += f * Dsp.DT;
         double skin = tone.process(noise()) * Math.exp(-t / SKIN_DECAY_SECONDS) * SKIN_LEVEL;

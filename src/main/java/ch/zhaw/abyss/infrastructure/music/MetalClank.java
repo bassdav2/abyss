@@ -94,8 +94,12 @@ final class MetalClank extends DrumSound {
     }
 
     @Override
+    double ringSeconds() {
+        return RING_SECONDS;
+    }
+
+    @Override
     double sample(double t) {
-        expireAfter(RING_SECONDS);
         double f = BASE_HZ * tune;
         phase2 += f * MODULATOR_RATIO * Dsp.DT;
         double index = INDEX_SWEEP * Math.exp(-t / INDEX_DECAY_SECONDS) + INDEX_FLOOR;
