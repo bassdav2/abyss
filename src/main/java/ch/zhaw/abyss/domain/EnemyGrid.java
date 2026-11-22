@@ -175,7 +175,8 @@ final class EnemyGrid {
     }
 
     /**
-     * Leitet weiter an {@link SwarmSeparation#separate}.
+     * Schiebt eng stehende Gegner derselben Rasterzelle auseinander. Leitet weiter an {@link
+     * SwarmSeparation#separate} mit den Zellen dieses Rasters.
      *
      * @param seconds Schrittweite in Sekunden
      */
