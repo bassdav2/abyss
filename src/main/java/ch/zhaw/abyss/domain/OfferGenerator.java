@@ -48,9 +48,6 @@ final class OfferGenerator {
     /** Preis einer Heilung am Schwarzmarkt in Schrott. */
     private static final int MERCHANT_HEAL_PRICE = 18;
 
-    /** Preisfaktor der Mechanikerin in der Werkstatt. */
-    private static final double MECHANIC_PRICE_FACTOR = .75;
-
     /** Zahl der Upgrades im Sortiment der Werkstatt. */
     private static final int WORKSHOP_UPGRADE_COUNT = 2;
 
@@ -176,7 +173,7 @@ final class OfferGenerator {
      * @return Preisfaktor der Werkstatt für die Figur; 1 bedeutet unverändert
      */
     private double discount() {
-        return run.player.build.diver == DiverClass.MECHANIC ? MECHANIC_PRICE_FACTOR : 1;
+        return run.player.build.diver.workshopPriceFactor();
     }
 
     /**

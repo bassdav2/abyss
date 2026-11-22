@@ -159,9 +159,7 @@ public enum DiverClass {
         return unlockCost;
     }
 
-    // Eigenheiten: Je Abfrage weicht genau eine Klasse vom neutralen Wert ab. Ohne Aufrufer; sie
-    // bleiben als Angebot für StatSheet, Supplies und OfferGenerator, die heute dieselben Ausdrücke
-    // «diver == X ? Wert : neutral» selbst schreiben.
+    // Eigenheiten: Je Abfrage weicht genau eine Klasse vom neutralen Wert ab.
 
     /**
      * @return zusätzliche maximale Energie; nur die Funkerin weicht ab
