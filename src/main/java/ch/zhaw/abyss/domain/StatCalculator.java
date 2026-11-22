@@ -164,6 +164,8 @@ final class StatCalculator {
     }
 
     /**
+     * Liefert den Faktor der Singularitätszelle auf die Abklingzeit der Fähigkeit.
+     *
      * @return zusätzlicher Faktor nur für die Abklingzeit der Fähigkeit (Komponente {@code
      *     moduleCooldown})
      */
