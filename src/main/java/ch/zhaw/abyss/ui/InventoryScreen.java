@@ -264,13 +264,7 @@ final class InventoryScreen implements Screen {
         return PAUSE_MUSIC_DAMPING_SHARE;
     }
 
-    /**
-     * Liegt immer über der angehaltenen Welt des Tauchgangs.
-     *
-     * @param inGameModal {@code true}, wenn Optionen oder Steuerung aus der Pause eines Tauchgangs
-     *     geöffnet wurden
-     * @return {@code true}, wenn der Bildschirm über der angehaltenen Welt liegt
-     */
+    /** Liegt immer über der angehaltenen Welt des Tauchgangs, gleich woher er geöffnet wurde. */
     @Override
     public boolean overPausedRun(boolean inGameModal) {
         return true;
