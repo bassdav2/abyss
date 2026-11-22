@@ -3,43 +3,51 @@ package ch.zhaw.abyss.domain;
 /**
  * Vorräte der Figur im Tauchgang: Energie, Schrott, Medkits, Kerne, Notfallkapsel, Tiefenrausch.
  *
+ * <p>Lesen und Schreiben sind durch die Sichtbarkeit getrennt: Oberfläche, Anwendung und Tests
+ * sehen nur die öffentlichen Abfragen. Felder und Übergänge sind paketintern; die Mitarbeiter der
+ * Domäne lesen und schreiben sie direkt. Die Höchstwerte von Energie und Medkits liest das Teil im
+ * Moment der Verwendung aus den Kampfwerten von {@link Build} (V3).
+ *
+ * <p>Nicht zuständig für das Kappen nach einer Änderung der Ausstattung und für die Startwerte; das
+ * führt {@link Player} aus, weil es mehrere Zustandsteile betrifft.
+ *
  * <p>Muster: Information Expert (Vorräte der Figur), Mitspieler {@link Player}, {@link Build}.
  */
 public final class Supplies {
     /**
-     * Obergrenze des Schrotts im Tauchgang ({@value}); auch die Prüfung des Spielstands ({@link
-     * CheckpointValidator}) liest sie. Wertgleich, aber getrennt in {@link Rewards}.
+     * Obergrenze des Schrotts im Tauchgang ({@value}); auch {@link GrantScrap} und {@link
+     * CheckpointValidator} lesen sie.
      */
     static final int MAX_SALVAGE = 9999;
 
-    /** Sofortenergie beim Einbau einer Stufe Kondensator ({@link Item#CAPACITOR}). */
+    /** Sofortenergie beim Einbau einer Stufe Kondensator ({@link Item#CAPACITOR}): {@value}. */
     private static final int CAPACITOR_ENERGY = 20;
 
-    /** Medkits zum Start für die Klasse Mechaniker. */
+    /** Medkits zum Start für die Klasse Mechaniker: {@value}. */
     private static final int MECHANIC_START_REPAIR_KITS = 2;
 
-    /** Medkits zum Start für alle übrigen Klassen. */
+    /** Medkits zum Start für alle übrigen Klassen: {@value}. */
     private static final int START_REPAIR_KITS = 1;
 
     /** Ausstattung derselben Figur; liefert die Höchstwerte im Moment der Verwendung. */
     private final Build build;
 
-    /** Energie für die Fähigkeit, 0 bis {@code stats.maxEnergy()}. */
+    /** Energie für die Fähigkeit, 0 bis {@link #maxEnergy()}. */
     double energy;
 
     /** Schrott des Tauchgangs, 0 bis {@value #MAX_SALVAGE}. */
     int salvage;
 
-    /** Mitgeführte Medkits, 0 bis {@code stats.maxRepairKits()}. */
+    /** Mitgeführte Medkits, 0 bis {@link StatSheet#maxRepairKits()}. */
     int repairKits;
 
-    /** In diesem Tauchgang gesammelte Kerne. */
+    /** In diesem Tauchgang gesammelte Kerne, ab 0. */
     int cores;
 
     /** {@code true}, sobald die Notfallkapsel ausgelöst hat. */
     boolean reviveUsed;
 
-    /** Tiefenrausch: gesammelte Stufen; Teil des Spielstands. */
+    /** Tiefenrausch: gesammelte Stufen, ab 0; Teil des Spielstands. */
     int rushStacks;
 
     /**
