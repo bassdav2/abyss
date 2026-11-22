@@ -19,8 +19,8 @@ final class OscillatorBank {
     /** Frequenzverhältnis einer Oktave. */
     private static final int OCTAVE_RATIO = 2;
 
-    /** Halbtöne je Oktave. */
-    private static final int SEMITONES_PER_OCTAVE = 12;
+    /** Halbtöne je Oktave, wie sie die Notenschrift festlegt. */
+    private static final int SEMITONES_PER_OCTAVE = PitchNames.SEMITONES_PER_OCTAVE;
 
     /** Kleinster Panoramabetrag einer äusseren Unisono-Stimme bei Breite 1. */
     private static final double UNISON_PAN_OFFSET = .35;

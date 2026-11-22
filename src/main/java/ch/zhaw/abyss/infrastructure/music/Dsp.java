@@ -31,8 +31,8 @@ final class Dsp {
     /** MIDI-Tonhöhe des Kammertons A4. */
     private static final int A4_MIDI = 69;
 
-    /** Halbtöne je Oktave. */
-    private static final int SEMITONES_PER_OCTAVE = 12;
+    /** Halbtöne je Oktave, wie sie die Notenschrift festlegt. */
+    private static final int SEMITONES_PER_OCTAVE = PitchNames.SEMITONES_PER_OCTAVE;
 
     /** Frequenzverhältnis einer Oktave. */
     private static final int OCTAVE_RATIO = 2;

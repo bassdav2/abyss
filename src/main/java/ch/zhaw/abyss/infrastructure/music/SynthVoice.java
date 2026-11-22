@@ -24,8 +24,8 @@ final class SynthVoice {
     /** MIDI-Tonhöhe, bei der die Tastaturverfolgung die Grenzfrequenz nicht verschiebt (C4). */
     private static final int KEY_TRACK_CENTER = 60;
 
-    /** Halbtöne je Oktave. */
-    private static final int SEMITONES_PER_OCTAVE = 12;
+    /** Halbtöne je Oktave, wie sie die Notenschrift festlegt. */
+    private static final int SEMITONES_PER_OCTAVE = PitchNames.SEMITONES_PER_OCTAVE;
 
     /** Anschlagstärke, bei der die Anschlagsdynamik die Grenzfrequenz nicht verschiebt. */
     private static final double REFERENCE_VELOCITY = .8;
