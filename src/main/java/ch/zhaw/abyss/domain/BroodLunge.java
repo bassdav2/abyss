@@ -86,10 +86,12 @@ final class BroodLunge implements BossAttack {
         }
     }
 
-    /** Erholungszeit in Sekunden; kurz, wenn {@link #quick} es für diesen Angriff festlegt. */
+    /**
+     * Erholungszeit in Sekunden; kurz, wenn {@link #shortRecovery} es für diesen Angriff festlegt.
+     */
     @Override
     public double recoverSeconds(Enemy enemy) {
-        return quick(enemy) ? QUICK_RECOVER_SECONDS : RECOVER_SECONDS;
+        return shortRecovery(enemy) ? QUICK_RECOVER_SECONDS : RECOVER_SECONDS;
     }
 
     /** Sinkt an Ort und Stelle zum Boden, statt zur Schwebehöhe zurückzukehren. */
@@ -106,7 +108,7 @@ final class BroodLunge implements BossAttack {
      * @param enemy gesteuerter Boss
      * @return {@code true}, wenn die kurze Erholungszeit gilt
      */
-    private static boolean quick(Enemy enemy) {
+    private static boolean shortRecovery(Enemy enemy) {
         return enemy.phase >= BossBrain.MIDDLE_PHASE && enemy.attacks % 2 == 1;
     }
 }
