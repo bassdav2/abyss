@@ -201,9 +201,8 @@ final class WardenBrain extends BossBrain {
     }
 
     /**
-     * Schreibt die Uhr vor jedem Angriffsschritt fort.
-     *
-     * @return Uhrstand in Sekunden nach dem Fortschreiben; die Muster lesen ihn direkt am Gegner
+     * Schreibt die Uhr vor jedem Angriffsschritt fort und gibt den neuen Uhrstand in Sekunden
+     * zurück; die Muster lesen ihn direkt am Gegner.
      */
     @Override
     double beforeStrike(Enemy enemy, GameRun run, double seconds) {
@@ -236,12 +235,9 @@ final class WardenBrain extends BossBrain {
     }
 
     /**
-     * Ausholzeit des Ansturms; die Finte holt genauso aus, damit sie bis zum Bremsen nicht vom
-     * Ansturm zu unterscheiden ist.
-     *
-     * @param enemy gesteuerter Schottmeister
-     * @return Ausholzeit in Sekunden, vor dem Faktor für «Flink»; kürzer ab dem ersten
-     *     Phasenwechsel
+     * Ausholzeit des gesteuerten Schottmeisters für den Ansturm in Sekunden, vor dem Faktor für
+     * «Flink»; kürzer ab dem ersten Phasenwechsel. Die Finte holt genauso aus, damit sie bis zum
+     * Bremsen nicht vom Ansturm zu unterscheiden ist.
      */
     static double chargeWindupSeconds(Enemy enemy) {
         return enemy.enraged ? ENRAGED_CHARGE_WINDUP_SECONDS : CHARGE_WINDUP_SECONDS;
@@ -253,7 +249,6 @@ final class WardenBrain extends BossBrain {
      *
      * @param enemy gesteuerter Schottmeister
      * @param run laufender Tauchgang
-     * @return Bodenlinie vom Standort bis vor die Wand in Blickrichtung
      */
     static Telegraph chargeTelegraph(Enemy enemy, GameRun run) {
         double width = run.view().layout().width();
@@ -271,7 +266,6 @@ final class WardenBrain extends BossBrain {
      * Abstand zu beiden Wänden.
      *
      * @param run laufender Tauchgang
-     * @return Bodenzone über die Raumbreite
      */
     static Telegraph slamTelegraph(GameRun run) {
         double width = run.view().layout().width();
