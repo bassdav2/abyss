@@ -42,6 +42,84 @@ final class ProgressFeedback {
     /** Anzeigedauer des Evolutionsbanners in Sekunden. */
     private static final double EVOLUTION_BANNER_SECONDS = 2.8;
 
+    /** Startradius des äusseren Rings beim Level-Up in Pixeln. */
+    private static final int LEVEL_UP_OUTER_RING_START_PX = 6;
+
+    /** Endradius des äusseren Rings beim Level-Up in Pixeln. */
+    private static final int LEVEL_UP_OUTER_RING_END_PX = 70;
+
+    /** Dauer des äusseren Rings beim Level-Up in Sekunden. */
+    private static final double LEVEL_UP_OUTER_RING_SECONDS = .6;
+
+    /** Startradius des inneren Rings beim Level-Up in Pixeln. */
+    private static final int LEVEL_UP_INNER_RING_START_PX = 4;
+
+    /** Endradius des inneren Rings beim Level-Up in Pixeln. */
+    private static final int LEVEL_UP_INNER_RING_END_PX = 40;
+
+    /** Dauer des inneren Rings beim Level-Up in Sekunden. */
+    private static final double LEVEL_UP_INNER_RING_SECONDS = .45;
+
+    /** Sterne beim Level-Up. */
+    private static final int LEVEL_UP_STAR_COUNT = 24;
+
+    /** Grundtempo der Sterne beim Level-Up in Pixeln je Sekunde. */
+    private static final int LEVEL_UP_STAR_SPEED_PX_PER_SECOND = 110;
+
+    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
+    private static final double FULL_SPREAD_RADIANS = 6.3;
+
+    /** Radius des Lichts beim Level-Up in Pixeln. */
+    private static final int LEVEL_UP_LIGHT_RADIUS_PX = 60;
+
+    /** Dauer des Lichts beim Level-Up in Sekunden. */
+    private static final double LEVEL_UP_LIGHT_SECONDS = .25;
+
+    /** Sterne bei einer Synergie. */
+    private static final int SYNERGY_STAR_COUNT = 30;
+
+    /** Grundtempo der Sterne bei einer Synergie in Pixeln je Sekunde. */
+    private static final int SYNERGY_STAR_SPEED_PX_PER_SECOND = 110;
+
+    /** Startradius des äusseren Rings bei einer Synergie in Pixeln. */
+    private static final int SYNERGY_OUTER_RING_START_PX = 6;
+
+    /** Endradius des äusseren Rings bei einer Synergie in Pixeln. */
+    private static final int SYNERGY_OUTER_RING_END_PX = 46;
+
+    /** Dauer des äusseren Rings bei einer Synergie in Sekunden. */
+    private static final double SYNERGY_OUTER_RING_SECONDS = .7;
+
+    /** Startradius des inneren, weissen Rings bei einer Synergie in Pixeln. */
+    private static final int SYNERGY_INNER_RING_START_PX = 2;
+
+    /** Endradius des inneren Rings bei einer Synergie in Pixeln. */
+    private static final int SYNERGY_INNER_RING_END_PX = 30;
+
+    /** Dauer des inneren Rings bei einer Synergie in Sekunden. */
+    private static final double SYNERGY_INNER_RING_SECONDS = .5;
+
+    /** Startradius der schillernden Ringe einer Evolution in Pixeln. */
+    private static final int EVOLUTION_RING_START_PX = 3;
+
+    /** Endradius des ersten schillernden Rings einer Evolution in Pixeln. */
+    private static final int EVOLUTION_RING_END_PX = 20;
+
+    /** Zuwachs des Endradius von Ring zu Ring einer Evolution in Pixeln. */
+    private static final int EVOLUTION_RING_END_STEP_PX = 16;
+
+    /** Dauer des ersten schillernden Rings einer Evolution in Sekunden. */
+    private static final double EVOLUTION_RING_SECONDS = .5;
+
+    /** Zuwachs der Dauer von Ring zu Ring einer Evolution in Sekunden. */
+    private static final double EVOLUTION_RING_STEP_SECONDS = .1;
+
+    /** Sterne einer Evolution. */
+    private static final int EVOLUTION_STAR_COUNT = 40;
+
+    /** Grundtempo der Sterne einer Evolution in Pixeln je Sekunde. */
+    private static final int EVOLUTION_STAR_SPEED_PX_PER_SECOND = 140;
+
     private final Effects fx;
     private final Camera camera;
     private final HudRenderer hud;
@@ -82,10 +160,30 @@ final class ProgressFeedback {
     private void levelUp(EventContext context) {
         GameEvent e = context.event();
         double px = context.playerX(), py = context.playerY();
-        fx.ring(px, py, 6, 70, .6, Pal.VIOLET_4);
-        fx.ring(px, py, 4, 40, .45, Pal.VIOLET_5);
-        fx.burst(Effects.Kind.STAR, px, py, 24, 110, 0, 6.3, Pal.VIOLET_5);
-        fx.flash(px, py, 60, Pal.VIOLET_4, 1, .25);
+        fx.ring(
+                px,
+                py,
+                LEVEL_UP_OUTER_RING_START_PX,
+                LEVEL_UP_OUTER_RING_END_PX,
+                LEVEL_UP_OUTER_RING_SECONDS,
+                Pal.VIOLET_4);
+        fx.ring(
+                px,
+                py,
+                LEVEL_UP_INNER_RING_START_PX,
+                LEVEL_UP_INNER_RING_END_PX,
+                LEVEL_UP_INNER_RING_SECONDS,
+                Pal.VIOLET_5);
+        fx.burst(
+                Effects.Kind.STAR,
+                px,
+                py,
+                LEVEL_UP_STAR_COUNT,
+                LEVEL_UP_STAR_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.VIOLET_5);
+        fx.flash(px, py, LEVEL_UP_LIGHT_RADIUS_PX, Pal.VIOLET_4, 1, LEVEL_UP_LIGHT_SECONDS);
         feel.flash = Math.max(feel.flash, LEVEL_UP_FLASH_SHARE);
         feel.flashColor = Pal.VIOLET_4;
         hud.banner(
@@ -98,9 +196,29 @@ final class ProgressFeedback {
     private void synergy(EventContext context) {
         GameEvent e = context.event();
         double px = context.playerX(), py = context.playerY();
-        fx.burst(Effects.Kind.STAR, px, py, 30, 110, 0, 6.3, Pal.VIOLET_4);
-        fx.ring(px, py, 6, 46, .7, Pal.VIOLET_4);
-        fx.ring(px, py, 2, 30, .5, Pal.WHITE);
+        fx.burst(
+                Effects.Kind.STAR,
+                px,
+                py,
+                SYNERGY_STAR_COUNT,
+                SYNERGY_STAR_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.VIOLET_4);
+        fx.ring(
+                px,
+                py,
+                SYNERGY_OUTER_RING_START_PX,
+                SYNERGY_OUTER_RING_END_PX,
+                SYNERGY_OUTER_RING_SECONDS,
+                Pal.VIOLET_4);
+        fx.ring(
+                px,
+                py,
+                SYNERGY_INNER_RING_START_PX,
+                SYNERGY_INNER_RING_END_PX,
+                SYNERGY_INNER_RING_SECONDS,
+                Pal.WHITE);
         feel.flash = Math.max(feel.flash, SYNERGY_FLASH_SHARE);
         feel.flashColor = Pal.VIOLET_4;
         String effect = "";
@@ -113,8 +231,22 @@ final class ProgressFeedback {
         GameEvent e = context.event();
         double px = context.playerX(), py = context.playerY();
         for (int i = 0; i < EVOLUTION_RING_COUNT; i++)
-            fx.ring(px, py, 3, 20 + i * 16, .5 + i * .1, Pal.prism(i / EVOLUTION_RING_COUNT_D));
-        fx.burst(Effects.Kind.STAR, px, py, 40, 140, 0, 6.3, Pal.MYTHIC);
+            fx.ring(
+                    px,
+                    py,
+                    EVOLUTION_RING_START_PX,
+                    EVOLUTION_RING_END_PX + i * EVOLUTION_RING_END_STEP_PX,
+                    EVOLUTION_RING_SECONDS + i * EVOLUTION_RING_STEP_SECONDS,
+                    Pal.prism(i / EVOLUTION_RING_COUNT_D));
+        fx.burst(
+                Effects.Kind.STAR,
+                px,
+                py,
+                EVOLUTION_STAR_COUNT,
+                EVOLUTION_STAR_SPEED_PX_PER_SECOND,
+                0,
+                FULL_SPREAD_RADIANS,
+                Pal.MYTHIC);
         feel.flash = Math.max(feel.flash, EVOLUTION_FLASH_SHARE);
         feel.flashColor = Pal.MYTHIC;
         camera.shake(EVOLUTION_SHAKE_TRAUMA * context.shake());
