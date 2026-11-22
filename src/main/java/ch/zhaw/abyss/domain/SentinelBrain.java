@@ -9,13 +9,15 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
  */
 final class SentinelBrain extends Brain {
-    /** Abstand zur Figur in Welteinheiten, bis auf den der Wächter heranrückt ({@value}). */
+    /** Abstand zur Figur in Welteinheiten, bis auf den der Schottwächter heranrückt ({@value}). */
     private static final int APPROACH_DISTANCE = 125;
 
-    /** Waagrechter Abstand in Welteinheiten, unter dem der Wächter ausholt ({@value}). */
+    /** Waagrechter Abstand in Welteinheiten, unter dem der Schottwächter ausholt ({@value}). */
     private static final int ATTACK_RANGE = 155;
 
-    /** Höhenunterschied zur Figur in Welteinheiten, unter dem der Wächter ausholt ({@value}). */
+    /**
+     * Höhenunterschied zur Figur in Welteinheiten, unter dem der Schottwächter ausholt ({@value}).
+     */
     private static final int ATTACK_HEIGHT_GAP = 70;
 
     /** Ausholzeit in Sekunden ({@value}). */
@@ -27,7 +29,7 @@ final class SentinelBrain extends Brain {
     /** Dauer des Überkopfschlags in Sekunden ({@value}). */
     private static final double STRIKE_SECONDS = .18;
 
-    /** Reichweite der Trefferzone vor dem Wächter in Welteinheiten ({@value}). */
+    /** Reichweite der Trefferzone vor dem Schottwächter in Welteinheiten ({@value}). */
     private static final int MELEE_REACH = 185;
 
     /** Höhe der Trefferzone ab dem Fusspunkt in Welteinheiten ({@value}). */
@@ -58,7 +60,7 @@ final class SentinelBrain extends Brain {
         return WINDUP_SECONDS;
     }
 
-    /** Bodenvorwarnung vom Wächter aus in Blickrichtung. */
+    /** Bodenvorwarnung vom Schottwächter aus in Blickrichtung. */
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return Telegraph.floor(
