@@ -50,42 +50,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
     /** Kleinste Fensterhöhe in Bildschirmpixeln. */
     private static final int MIN_HEIGHT_SCREEN_PX = 560;
 
-    /** Bildschirm, den das Fenster zeigt; die Namen sind Vertrag von {@link #screenName()}. */
-    enum Screen {
-        /** Titel. */
-        TITLE,
-        /** Vorbereitung eines Tauchgangs. */
-        LOADOUT,
-        /** Aussehen der Figur. */
-        WARDROBE,
-        /** Freischalten mit Sammlung, Erfolgen und Synergien. */
-        ARCHIVE,
-        /** Talente mit Rängen, Skill-Bäumen und Waffenmeisterschaft. */
-        CAREER,
-        /** Optionen. */
-        SETTINGS,
-        /** Steuerung. */
-        HELP,
-        /** Spiel ohne Bildschirm darüber. */
-        PLAY,
-        /** Pause. */
-        PAUSE,
-        /** Beute, Werkstatt oder Händler. */
-        REWARD,
-        /** Level-Up mit Kartenwahl. */
-        LEVEL_UP,
-        /** Schrein. */
-        SHRINE,
-        /** Wahl des nächsten Raums. */
-        ROUTE,
-        /** Ausrüstung. */
-        INVENTORY,
-        /** Bootskarte. */
-        MAP,
-        /** Ergebnis des Tauchgangs, nach dem ersten Sieg mit Siegesszene davor. */
-        OUTCOME
-    }
-
     private final Stage stage;
     private final GameService service;
     private final LaunchOptions options;
@@ -143,7 +107,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.frameLoop = new FrameLoop(this, clock, session, screens);
         controls.onFocusLost(
                 () -> {
-                    if (screens.screen() == Screen.PLAY && !options.keepsRunningUnfocused())
+                    if (screens.screen() == ScreenId.PLAY && !options.keepsRunningUnfocused())
                         pause();
                 });
         keys = new KeyRouter(this, session, controls);
@@ -177,7 +141,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 MouseEvent.MOUSE_PRESSED,
                 event -> {
                     pointer(event);
-                    if (screens.screen() != Screen.PLAY) {
+                    if (screens.screen() != ScreenId.PLAY) {
                         if (event.getButton() == MouseButton.PRIMARY) gui.mouseButton(true);
                         return;
                     }

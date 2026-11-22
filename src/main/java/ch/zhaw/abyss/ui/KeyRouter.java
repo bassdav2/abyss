@@ -2,7 +2,6 @@ package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.domain.GameRun;
-import ch.zhaw.abyss.ui.GameWindow.Screen;
 import ch.zhaw.abyss.ui.gui.Gui;
 
 import java.io.IOException;
@@ -144,8 +143,8 @@ final class KeyRouter {
             return;
         }
         int digit = key.digit();
-        if (screens.screen() != Screen.PLAY
-                && !(screens.screen() == Screen.OUTCOME && session.endingPlaying()))
+        if (screens.screen() != ScreenId.PLAY
+                && !(screens.screen() == ScreenId.OUTCOME && session.endingPlaying()))
             key.sendToMenu(gui);
         screenKey(key, digit);
     }

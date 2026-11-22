@@ -2,7 +2,6 @@ package ch.zhaw.abyss.ui;
 
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Settings;
-import ch.zhaw.abyss.ui.GameWindow.Screen;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
@@ -68,9 +67,11 @@ final class FrameLoop {
     void tick(long now) {
         double dt = clock.frameSeconds(now);
         var settings = service.profile().settings();
-        if (screens.screen() == Screen.PLAY && session.run() != null && session.intro().playing()) {
+        if (screens.screen() == ScreenId.PLAY
+                && session.run() != null
+                && session.intro().playing()) {
             playIntro(dt, settings);
-        } else if (screens.screen() == Screen.PLAY && session.run() != null) {
+        } else if (screens.screen() == ScreenId.PLAY && session.run() != null) {
             simulate(dt, settings);
         } else if (session.run() != null && screens.inGameScreen()) {
             drawOverPausedRun(dt, settings);
@@ -128,19 +129,20 @@ final class FrameLoop {
      * @param settings aktuelle Einstellungen
      */
     private void drawOverPausedRun(double dt, Settings settings) {
-        if (screens.screen() == Screen.OUTCOME && session.ending().playing()) {
+        if (screens.screen() == ScreenId.OUTCOME && session.ending().playing()) {
             session.ending().advance(dt);
             renderer.update(dt, null, settings);
             renderer.renderEnding(session.ending().seconds(), settings);
             if (session.ending().seconds() > ENDING_LENGTH_SECONDS) session.finishEnding();
-        } else if (screens.screen() == Screen.MAP) {
+        } else if (screens.screen() == ScreenId.MAP) {
             renderer.update(dt, null, settings);
             renderer.renderMap(session.run());
             screens.drawScreen(dt);
         } else {
             renderer.update(dt, session.run(), settings);
             renderer.render(session.run(), settings, false);
-            renderer.dim(screens.screen() == Screen.OUTCOME ? OUTCOME_DIM_SHARE : PAUSED_DIM_SHARE);
+            renderer.dim(
+                    screens.screen() == ScreenId.OUTCOME ? OUTCOME_DIM_SHARE : PAUSED_DIM_SHARE);
             screens.drawScreen(dt);
         }
     }
@@ -155,8 +157,8 @@ final class FrameLoop {
     private void drawOverTitle(double dt, Settings settings) {
         clock.resetAccumulator();
         renderer.update(dt, null, settings);
-        renderer.renderTitle(settings, screens.screen() == Screen.TITLE);
-        if (screens.screen() != Screen.TITLE) renderer.dim(MENU_DIM_SHARE);
+        renderer.renderTitle(settings, screens.screen() == ScreenId.TITLE);
+        if (screens.screen() != ScreenId.TITLE) renderer.dim(MENU_DIM_SHARE);
         screens.drawScreen(dt);
     }
 
@@ -169,7 +171,7 @@ final class FrameLoop {
     private void present(Settings settings) {
         window.audioContext(
                 session.run(),
-                !screens.inGameScreen() && screens.screen() != Screen.PLAY,
+                !screens.inGameScreen() && screens.screen() != ScreenId.PLAY,
                 screens.overlay());
         view.present(renderer.ui(), settings.retroFilter());
         String message = service.takeStorageMessage();

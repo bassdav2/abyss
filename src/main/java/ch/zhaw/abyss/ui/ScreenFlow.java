@@ -1,6 +1,5 @@
 package ch.zhaw.abyss.ui;
 
-import ch.zhaw.abyss.ui.GameWindow.Screen;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
@@ -22,7 +21,7 @@ final class ScreenFlow {
     private final RunSession session;
     private final MenuScreens menus;
     private final RunScreens runScreens;
-    private Screen screen = Screen.TITLE;
+    private ScreenId screen = ScreenId.TITLE;
 
     /** Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden. */
     private boolean inGameModal;
@@ -68,7 +67,7 @@ final class ScreenFlow {
             case OUTCOME -> runScreens.outcome(gui);
             case PLAY -> {}
         }
-        if (screen == Screen.TITLE) renderer.hud().drawMessagesOnly(renderer.ui());
+        if (screen == ScreenId.TITLE) renderer.hud().drawMessagesOnly(renderer.ui());
         else renderer.hud().drawMessagesCompact(renderer.ui());
         gui.end();
     }
@@ -108,19 +107,19 @@ final class ScreenFlow {
      *
      * @param next neuer Bildschirm
      */
-    void setScreen(Screen next) {
-        boolean wasInRun = screen == Screen.PLAY || inGameScreen();
+    void setScreen(ScreenId next) {
+        boolean wasInRun = screen == ScreenId.PLAY || inGameScreen();
         screen = next;
         // Meldungen aus dem Tauchgang gehören nicht in die Menüs und umgekehrt.
-        if (wasInRun != (screen == Screen.PLAY || inGameScreen())) renderer.hud().clearToasts();
+        if (wasInRun != (screen == ScreenId.PLAY || inGameScreen())) renderer.hud().clearToasts();
         input.clear();
         gui.reset();
-        gui.cursor(next != Screen.PLAY);
-        controls.aimCursor(next == Screen.PLAY);
+        gui.cursor(next != ScreenId.PLAY);
+        controls.aimCursor(next == ScreenId.PLAY);
     }
 
     void title() {
-        setScreen(Screen.TITLE);
+        setScreen(ScreenId.TITLE);
         inGameModal = false;
         session.clear();
         renderer.clearEffects();
@@ -128,62 +127,62 @@ final class ScreenFlow {
 
     void loadout() {
         menus.openLoadout();
-        setScreen(Screen.LOADOUT);
+        setScreen(ScreenId.LOADOUT);
     }
 
     void wardrobe() {
         menus.openWardrobe();
-        setScreen(Screen.WARDROBE);
+        setScreen(ScreenId.WARDROBE);
     }
 
     void archive(int tab) {
         menus.openArchive(tab);
-        setScreen(Screen.ARCHIVE);
+        setScreen(ScreenId.ARCHIVE);
         session.clear();
     }
 
     void settings(boolean inGame) {
         inGameModal = inGame;
         menus.openSettings();
-        setScreen(Screen.SETTINGS);
+        setScreen(ScreenId.SETTINGS);
     }
 
     void help(boolean inGame) {
         inGameModal = inGame;
-        setScreen(Screen.HELP);
+        setScreen(ScreenId.HELP);
     }
 
     void play() {
         if (session.run() == null) return;
-        setScreen(Screen.PLAY);
+        setScreen(ScreenId.PLAY);
         inGameModal = false;
         controls.focusGame();
     }
 
     void pause() {
         if (session.run() == null) return;
-        setScreen(Screen.PAUSE);
+        setScreen(ScreenId.PAUSE);
     }
 
     void route() {
-        setScreen(Screen.ROUTE);
+        setScreen(ScreenId.ROUTE);
     }
 
     void reward() {
-        setScreen(Screen.REWARD);
+        setScreen(ScreenId.REWARD);
     }
 
     void shrine() {
-        setScreen(Screen.SHRINE);
+        setScreen(ScreenId.SHRINE);
     }
 
     void career() {
         int tab = 0;
-        if (session.run() != null && screen == Screen.OUTCOME)
+        if (session.run() != null && screen == ScreenId.OUTCOME)
             for (var tree : ch.zhaw.abyss.application.SkillTree.values())
                 if (tree.diver() == session.run().player().diver()) tab = tree.ordinal();
         menus.openCareer(tab);
-        setScreen(Screen.CAREER);
+        setScreen(ScreenId.CAREER);
     }
 
     /**
@@ -193,12 +192,12 @@ final class ScreenFlow {
      */
     void career(int tab) {
         menus.openCareer(tab);
-        setScreen(Screen.CAREER);
+        setScreen(ScreenId.CAREER);
     }
 
     /** Öffnet die Auswahl eines offenen Level-Ups, etwa für die Oberflächenprüfung. */
     void levelUp() {
-        setScreen(Screen.LEVEL_UP);
+        setScreen(ScreenId.LEVEL_UP);
     }
 
     /**
@@ -211,11 +210,11 @@ final class ScreenFlow {
     }
 
     void inventory() {
-        setScreen(Screen.INVENTORY);
+        setScreen(ScreenId.INVENTORY);
     }
 
     void map() {
-        setScreen(Screen.MAP);
+        setScreen(ScreenId.MAP);
     }
 
     /**
@@ -223,7 +222,7 @@ final class ScreenFlow {
      *
      * @return aktueller Bildschirm
      */
-    Screen screen() {
+    ScreenId screen() {
         return screen;
     }
 

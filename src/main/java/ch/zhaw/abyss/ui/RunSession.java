@@ -6,7 +6,6 @@ import ch.zhaw.abyss.application.Loadout;
 import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Interaction;
 import ch.zhaw.abyss.domain.Offer;
-import ch.zhaw.abyss.ui.GameWindow.Screen;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
@@ -114,7 +113,7 @@ final class RunSession {
         if (run.pendingLevelUps() > 0
                 && (run.phase() == GameRun.Phase.RUNNING
                         || run.phase() == GameRun.Phase.ROOM_CLEARED)) {
-            window.screenFlow().setScreen(Screen.LEVEL_UP);
+            window.screenFlow().setScreen(ScreenId.LEVEL_UP);
             window.playSound("upgrade");
         }
         if (run.phase() == GameRun.Phase.DEFEAT || run.phase() == GameRun.Phase.VICTORY) {
@@ -159,7 +158,7 @@ final class RunSession {
      * Öffnet das Ergebnis; nach dem ersten Sieg dieses Tauchgangs startet zuerst die Siegesszene.
      */
     void outcome() {
-        window.screenFlow().setScreen(Screen.OUTCOME);
+        window.screenFlow().setScreen(ScreenId.OUTCOME);
         if (run != null && run.phase() == GameRun.Phase.VICTORY && !endingSeen) {
             // Erst die Siegesszene zeigen, danach die Auswertung.
             endingSeen = true;
