@@ -103,7 +103,7 @@ final class Song {
      * @throws IllegalArgumentException wenn die Harmonie nicht so lang wie das Stück ist
      */
     Song harmony(String text) {
-        harmony = Notation.harmony(text, BAR);
+        harmony = Harmony.parse(text, BAR);
         double length = harmony.getLast().beat() + harmony.getLast().length();
         if (Math.abs(length - beats()) > LENGTH_TOLERANCE_BEATS)
             throw new IllegalArgumentException(
@@ -144,7 +144,7 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> pad(double center) {
-        return Notation.pad(harmony, center, PAD_VELOCITY);
+        return Accompaniment.pad(harmony, center, PAD_VELOCITY);
     }
 
     /**
@@ -154,7 +154,7 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> roots(int base) {
-        return Notation.roots(harmony, base, ROOT_VELOCITY);
+        return Accompaniment.roots(harmony, base, ROOT_VELOCITY);
     }
 
     /** Bassfigur in Sechzehnteln; wie {@link #bass(int, String, int)}. */
@@ -171,8 +171,7 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> bass(int base, String figure, int res) {
-        return Notation.follow(
-                harmony, figure, res, BAR, beats(), (t, c) -> Notation.bassStep(t, c, base));
+        return Accompaniment.follow(harmony, figure, res, BAR, beats(), new BassFigure(base));
     }
 
     /** Arpeggio in Sechzehnteln; wie {@link #arp(int, String, int)}. */
@@ -189,8 +188,7 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> arp(int center, String figure, int res) {
-        return Notation.follow(
-                harmony, figure, res, BAR, beats(), (t, c) -> Notation.arpStep(t, c, center));
+        return Accompaniment.follow(harmony, figure, res, BAR, beats(), new Arpeggio(center));
     }
 
     /** Akkordschläge in Sechzehnteln; wie {@link #stabs(double, String, int)}. */
@@ -207,7 +205,7 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> stabs(double center, String rhythm, int res) {
-        return Notation.follow(
+        return Accompaniment.follow(
                 harmony,
                 rhythm.replace("X", "s!").replace("x", "s"),
                 res,
@@ -230,7 +228,7 @@ final class Song {
      * @return Noten
      */
     List<Note> melody(int fromBar, String text, int res) {
-        return Notation.melody(text, res, BAR).stream()
+        return StepPattern.melody(text, res, BAR).stream()
                 .map(note -> note.shifted((fromBar - 1) * BAR))
                 .toList();
     }
@@ -243,7 +241,7 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> loop(int bars, List<Note> pattern) {
-        return Notation.tile(pattern, bars * BAR, beats());
+        return NoteLists.repeat(pattern, bars * BAR, beats());
     }
 
     /**
@@ -256,7 +254,7 @@ final class Song {
         var notes = new ArrayList<Note>();
         for (int bar = 1; bar <= this.bars; bar++)
             notes.add(new Note((bar - 1) * BAR, BAR, SWELL_PITCH, SWELL_VELOCITY));
-        return Notation.only(notes, bars, BAR);
+        return NoteLists.inBars(notes, bars, BAR);
     }
 
     /** Schlagzeugmuster in Sechzehnteln; wie {@link #hits(String, int)}. */
@@ -272,9 +270,9 @@ final class Song {
      * @return Noten über das ganze Stück
      */
     List<Note> hits(String text, int res) {
-        var pattern = Notation.hits(text, res, BAR);
-        double length = Notation.tokens(text, res).size() / (double) res * BAR;
-        return Notation.tile(pattern, length, beats());
+        var pattern = StepPattern.hits(text, res, BAR);
+        double length = StepPattern.tokens(text, res).size() / (double) res * BAR;
+        return NoteLists.repeat(pattern, length, beats());
     }
 
     /**
@@ -285,6 +283,6 @@ final class Song {
      * @return Noten
      */
     List<Note> hits(String bars, String text) {
-        return Notation.only(hits(text), bars, BAR);
+        return NoteLists.inBars(hits(text), bars, BAR);
     }
 }
