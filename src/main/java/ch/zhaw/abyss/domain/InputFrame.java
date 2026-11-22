@@ -69,6 +69,8 @@ public record InputFrame(
         private Builder() {}
 
         /**
+         * Setzt Links als gehalten.
+         *
          * @return Baukasten mit gehaltenem Links
          */
         public Builder left() {
@@ -77,6 +79,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt Rechts als gehalten.
+         *
          * @return Baukasten mit gehaltenem Rechts
          */
         public Builder right() {
@@ -97,6 +101,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt Unten als gehalten.
+         *
          * @return Baukasten mit gehaltenem Unten
          */
         public Builder down() {
@@ -105,6 +111,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt den Sprung als gedrückt und gehalten.
+         *
          * @return Baukasten mit gedrücktem und gehaltenem Sprung
          */
         public Builder jump() {
@@ -114,6 +122,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt den Sprung als gehalten, ohne neuen Druck.
+         *
          * @return Baukasten mit gehaltenem Sprung ohne neuen Druck
          */
         public Builder holdJump() {
@@ -122,6 +132,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt das Ausweichen als gedrückt.
+         *
          * @return Baukasten mit gedrücktem Ausweichen
          */
         public Builder dash() {
@@ -130,6 +142,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt den Angriff als gehalten.
+         *
          * @return Baukasten mit gehaltenem Angriff
          */
         public Builder attack() {
@@ -138,6 +152,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt die Fähigkeit als gedrückt.
+         *
          * @return Baukasten mit gedrückter Fähigkeit
          */
         public Builder ability() {
@@ -146,6 +162,8 @@ public record InputFrame(
         }
 
         /**
+         * Setzt das Medkit als gedrückt.
+         *
          * @return Baukasten mit gedrücktem Medkit
          */
         public Builder heal() {
