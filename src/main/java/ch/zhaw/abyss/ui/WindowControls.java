@@ -14,8 +14,8 @@ import javafx.util.Duration;
 import java.awt.image.BufferedImage;
 
 /**
- * Was nur JavaFX am Fenster kann: Szene aufbauen, Vollbild, Mauszeiger, Fokus, verzögerte Aufträge,
- * Bildschirmabzug und Beenden.
+ * Steuert das JavaFX-Fenster: baut die Szene auf, schaltet das Vollbild, wählt den Mauszeiger, gibt
+ * den Fokus, führt Aktionen verzögert aus, nimmt die Szene auf und beendet die Anwendung.
  *
  * <p>Muster: Indirection (hält JavaFX von {@link ScreenFlow}, {@link KeyRouter} und {@link
  * StartupAutomation} fern).
@@ -72,7 +72,7 @@ final class WindowControls {
     /**
      * Meldet an, was jedes Mal geschehen soll, wenn das Fenster den Fokus verliert.
      *
-     * @param action Auftrag, der bei jedem Fokusverlust läuft
+     * @param action Aktion, die bei jedem Fokusverlust läuft
      */
     void onFocusLost(Runnable action) {
         stage.focusedProperty()
@@ -111,10 +111,10 @@ final class WindowControls {
     }
 
     /**
-     * Führt einen Auftrag einmal nach einer Wartezeit auf dem JavaFX-Thread aus.
+     * Führt eine Aktion einmal nach einer Wartezeit auf dem JavaFX-Thread aus.
      *
      * @param seconds Wartezeit in Sekunden
-     * @param action Auftrag nach der Wartezeit
+     * @param action Aktion nach der Wartezeit
      */
     void afterSeconds(double seconds, Runnable action) {
         var delay = new PauseTransition(Duration.seconds(seconds));

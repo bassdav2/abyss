@@ -7,8 +7,8 @@ import ch.zhaw.abyss.ui.gui.Gui;
  * Musik, Hintergrund und Eingabe beeinflusst, und führt Escape und seine Tasten aus.
  *
  * <p>Die Vorgaben der {@code default}-Methoden gelten für die Menüs ausserhalb des Tauchgangs;
- * jeder Bildschirm überschreibt nur, worin er abweicht. Die Abfragen ohne Parameter kapseln je
- * einen früheren Vergleich mit einer {@link ScreenId}.
+ * jeder Bildschirm überschreibt nur, worin er abweicht. Mit den Abfragen ohne Parameter fragt das
+ * Fenster nach der Art des Bildschirms, ohne Kennungen ({@link ScreenId}) zu vergleichen.
  *
  * <p>Muster: State (Zustand), Kontext {@link ScreenFlow}, konkrete Zustände sind die 16
  * Bildschirmklassen, die {@link Screens} erzeugt.
