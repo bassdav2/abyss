@@ -64,23 +64,17 @@ public enum Threat {
         this.counter = counter;
     }
 
-    /**
-     * @return Anzeigename
-     */
+    /** Anzeigename, leer für {@link #NONE}. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Wirkung in einem Satz
-     */
+    /** Wirkung in einem Satz als Spieltext. */
     public String description() {
         return description;
     }
 
-    /**
-     * @return was gegen diese Bedrohung hilft
-     */
+    /** Spieltext dazu, was gegen diese Bedrohung hilft. */
     public String counter() {
         return counter;
     }

@@ -195,8 +195,8 @@ public enum EnemyKind {
     }
 
     /**
-     * @return {@code true} für ortsfeste Arten; spätere Wellen versetzen sie nicht neben die Figur.
-     *     Rückstoss und Auseinanderschieben haben eigene Regeln ({@link Enemy#separable()})
+     * Ob die Art ortsfest ist; spätere Wellen versetzen sie nicht neben die Figur. Rückstoss und
+     * Auseinanderschieben haben eigene Regeln ({@link Enemy#separable()}).
      */
     public boolean stationary() {
         return STATIONARY.contains(this);
@@ -208,17 +208,17 @@ public enum EnemyKind {
     }
 
     /**
-     * @return {@code true} für lauernde Arten, die verborgen unter den Bodengittern zur Figur
-     *     ziehen: Sie starten nie auf einem Steg, behalten als Nachrücker ihre Höhe und lassen sich
-     *     nicht von eng stehenden Gegnern wegschieben ({@link Enemy#separable()})
+     * Ob die Art lauert, also verborgen unter den Bodengittern zur Figur zieht: Sie startet nie auf
+     * einem Steg, behält als Nachrücker ihre Höhe und lässt sich nicht von eng stehenden Gegnern
+     * wegschieben ({@link Enemy#separable()}).
      */
     public boolean lurking() {
         return LURKING.contains(this);
     }
 
     /**
-     * @return Dauer des Auftritts in Sekunden, bevor ein Gegner der Art handelt; Bosse ersetzen den
-     *     Wert durch ihren eigenen Auftritt
+     * Dauer des Auftritts in Sekunden, bevor ein Gegner der Art handelt; Bosse ersetzen den Wert
+     * durch ihren eigenen Auftritt.
      */
     double spawnSeconds() {
         return swarm() ? SWARM_SPAWN_SECONDS : this == EGG ? EGG_SPAWN_SECONDS : SPAWN_SECONDS;
@@ -230,8 +230,8 @@ public enum EnemyKind {
     }
 
     /**
-     * @return Bedrohungspunkte, die die Art im Budget einer Welle kostet; nicht zu verwechseln mit
-     *     der Bedrohung eines Raums ({@link Threat})
+     * Bedrohungspunkte, die die Art im Budget einer Welle kostet; nicht zu verwechseln mit der
+     * Bedrohung eines Raums ({@link Threat}).
      */
     public int threat() {
         return threat;
@@ -263,8 +263,8 @@ public enum EnemyKind {
     }
 
     /**
-     * @return {@code true}, wenn der Boss Deckung trägt: nur in seinen Erholungsfenstern dringt
-     *     nennenswert Schaden durch, damit selbst starke Builds den Kampf erleben
+     * Ob der Boss Deckung trägt: Nur in seinen Erholungsfenstern dringt nennenswert Schaden durch,
+     * damit selbst starke Builds den Kampf erleben.
      */
     public boolean guarded() {
         return this == CAPTAIN;

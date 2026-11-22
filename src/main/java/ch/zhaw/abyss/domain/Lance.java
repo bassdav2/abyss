@@ -92,65 +92,37 @@ public final class Lance {
         this.hue = hue;
     }
 
-    /**
-     * Startpunkt der Lanze, waagrecht.
-     *
-     * @return Startpunkt x in Welteinheiten
-     */
+    /** Startpunkt x in Welteinheiten. */
     public double x() {
         return x;
     }
 
-    /**
-     * Startpunkt der Lanze, senkrecht.
-     *
-     * @return Startpunkt y in Welteinheiten
-     */
+    /** Startpunkt y in Welteinheiten. */
     public double y() {
         return y;
     }
 
-    /**
-     * Richtung, in die die Lanze fliegen wird.
-     *
-     * @return Flugrichtung im Bogenmass
-     */
+    /** Flugrichtung im Bogenmass. */
     public double angle() {
         return angle;
     }
 
-    /**
-     * Herkunft und Farbe für die Darstellung.
-     *
-     * @return Darstellung
-     */
+    /** Herkunft und Farbe für die Darstellung. */
     public Style style() {
         return style;
     }
 
-    /**
-     * Farbton schillernder Lanzen.
-     *
-     * @return Farbton 0 bis 1
-     */
+    /** Farbton schillernder Lanzen, 0 bis 1. */
     public double hue() {
         return hue;
     }
 
-    /**
-     * Restzeit der Vorwarnung, nie negativ.
-     *
-     * @return Sekunden bis zum Abschuss, 0 bei fälligen Lanzen
-     */
+    /** Restzeit der Vorwarnung in Sekunden, nie negativ; 0 bei fälligen Lanzen. */
     public double remaining() {
         return Math.max(0, delay);
     }
 
-    /**
-     * Fortschritt der Vorwarnung für die Darstellung der Warnlinie.
-     *
-     * @return Anteil 0 bis 1 der abgelaufenen Vorwarnzeit
-     */
+    /** Abgelaufener Anteil 0 bis 1 der Vorwarnzeit, für die Darstellung der Warnlinie. */
     public double progress() {
         return 1 - Math.max(0, delay) / warning;
     }
