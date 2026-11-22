@@ -45,7 +45,7 @@ final class RouteMap {
     /** Mischfaktor der Sektion im Seed der Sonderraumreihenfolge; Wert nie ändern. */
     private static final long SPECIALS_SECTOR_MIX_FACTOR = 104_729L;
 
-    /** Mischfaktor des Zyklus im Seed der Sonderraumreihenfolge; Wert nie ändern. */
+    /** Mischfaktor des Durchlaufs im Seed der Sonderraumreihenfolge; Wert nie ändern. */
     private static final long SPECIALS_CYCLE_MIX_FACTOR = 17L;
 
     /**
@@ -57,12 +57,12 @@ final class RouteMap {
     /** Routen-Seed. */
     private final long seed;
 
-    /** Zyklus ab 0. */
+    /** Durchlauf ab 0. */
     private final int cycle;
 
     /**
      * @param seed Routen-Seed
-     * @param cycle Zyklus ab 0
+     * @param cycle Durchlauf ab 0
      */
     RouteMap(long seed, int cycle) {
         this.seed = seed;
