@@ -141,12 +141,6 @@ public final class GameRun {
     /** Anteil des Höchstlebens, den die Figur zu Beginn eines weiteren Durchlaufs erhält. */
     private static final double NEXT_RUN_CYCLE_HEAL_SHARE = .5;
 
-    /** Zusätzliche Medkits eines fortgesetzten Tauchgangs: keine. */
-    private static final int RESUMED_BONUS_KITS = 0;
-
-    /** Startschrott eines fortgesetzten Tauchgangs: keiner. */
-    private static final int RESUMED_START_SALVAGE = 0;
-
     /** Ablauf eines Tauchgangs; die Phase entscheidet, welche Schritte und Kommandos gelten. */
     public enum Phase {
         /** Der Raum läuft: Gegner, Gefahren, Wellen und Schwärme sind aktiv. */
@@ -432,7 +426,7 @@ public final class GameRun {
     public static GameRun restore(
             RunCheckpoint saved, Set<Item> itemPool, Set<Weapon> weaponPool, MetaBonus meta) {
         CheckpointValidator.requirePlausibleValues(saved);
-        var run = new GameRun(resumedSetup(saved, itemPool, weaponPool, meta));
+        var run = new GameRun(RunSetup.resumed(saved, itemPool, weaponPool, meta));
         run.restoreBuild(saved);
         CheckpointValidator.requireResourcesWithinLimits(saved, run.player);
         run.cycle = saved.cycle();
@@ -447,33 +441,6 @@ public final class GameRun {
         run.levelUps.restoreOffers();
         run.eventLog.discardAll();
         return run;
-    }
-
-    /**
-     * Baut die Startbedingungen eines fortgesetzten Tauchgangs: ohne zusätzliche Medkits und ohne
-     * Startschrott, weil der Spielstand beide Bestände selbst trägt.
-     *
-     * @param saved Spielstand
-     * @param itemPool aktuell freigeschaltete Upgrades
-     * @param weaponPool aktuell freigeschaltete Waffen
-     * @param meta Verstärkungen aus den Talenten
-     * @return Startbedingungen für den frischen Tauchgang, den {@code restore} danach überschreibt
-     */
-    private static RunSetup resumedSetup(
-            RunCheckpoint saved, Set<Item> itemPool, Set<Weapon> weaponPool, MetaBonus meta) {
-        return new RunSetup(
-                saved.seed(),
-                saved.diver(),
-                saved.weapon(),
-                saved.module(),
-                saved.explorer(),
-                saved.pressure(),
-                itemPool,
-                weaponPool,
-                saved.bonusHealth(),
-                RESUMED_BONUS_KITS,
-                RESUMED_START_SALVAGE,
-                meta);
     }
 
     /**
