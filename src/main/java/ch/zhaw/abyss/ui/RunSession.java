@@ -227,14 +227,19 @@ final class RunSession {
      */
     private void begin() {
         intro.stop();
-        outcomeDelay = 0;
-        ending.stop();
-        endingSeen = false;
+        resetOutcome();
         clock.clearHitStop();
         renderer.look(service.profile().cosmetics());
         renderer.clearEffects();
         renderer.hud().roomCard(run.view().room());
         window.play();
+    }
+
+    /** Setzt Wartezeit und Siegesszene für einen neuen Tauchgang oder Durchlauf zurück. */
+    private void resetOutcome() {
+        outcomeDelay = 0;
+        ending.stop();
+        endingSeen = false;
     }
 
     /**
@@ -243,9 +248,7 @@ final class RunSession {
      */
     void nextCycle() {
         if (service.nextCycle()) {
-            outcomeDelay = 0;
-            ending.stop();
-            endingSeen = false;
+            resetOutcome();
             renderer.clearEffects();
             renderer.hud()
                     .banner(
