@@ -79,14 +79,6 @@ public final class GameRun {
     private static final long ROOM_RUN_CYCLE_SALT = 1_000_003L;
 
     /**
-     * Tempo in Welteinheiten je Sekunde, über dem die Animationsuhr der Figur im vollen Takt läuft.
-     */
-    private static final int MOVING_SPEED_THRESHOLD = 1;
-
-    /** Faktor auf den Takt der Animationsuhr, solange die Figur steht (1 = unverändert). */
-    private static final double IDLE_ANIMATION_FACTOR = .6;
-
-    /**
      * Leben, das die Figur beim Sichern eines Raums je Stufe von {@link Item#REGEN} erhält.
      * Dieselbe Zahl steht im Text des Upgrades («+8 Leben nach jedem Raum»).
      */
@@ -481,8 +473,8 @@ public final class GameRun {
         if (phase == Phase.DEFEAT || phase == Phase.VICTORY) return;
         elapsed += seconds;
         roomTime += seconds;
-        updateStatuses(seconds);
-        updatePlayer(seconds, input);
+        PlayerStep.updateStatuses(this, seconds);
+        PlayerStep.update(this, seconds, input);
         machinery.update(seconds);
         if (phase == Phase.RUNNING && room.condition() == RoomCondition.LIST)
             listing.update(seconds);
@@ -508,40 +500,6 @@ public final class GameRun {
         updateCrates(seconds);
         gridCache.invalidate();
         endRunIfPlayerFell();
-    }
-
-    /**
-     * Lässt die Zustände der Figur ablaufen; ihr Brand zieht Leben nur ab, solange der Raum läuft,
-     * und nie unter 0.
-     *
-     * @param seconds Schrittweite in Sekunden
-     */
-    private void updateStatuses(double seconds) {
-        double burn = player.statuses.update(seconds);
-        if (burn > 0 && phase == Phase.RUNNING) player.health = Math.max(0, player.health - burn);
-    }
-
-    /**
-     * Schritt der Figur in fester Folge: Gegner-Raster unbedingt neu aufbauen, Medkit auf
-     * Tastendruck, Zeitgeber, Begleitdrohne, Bewegung, Angriffe, dauerhafte Werkzeuge gegen
-     * Schwärme (nur solange der Raum läuft), Animationsuhr.
-     *
-     * @param seconds Schrittweite in Sekunden
-     * @param input Eingaben dieses Schritts
-     */
-    private void updatePlayer(double seconds, InputFrame input) {
-        gridCache.rebuild();
-        if (input.heal()) useRepairKit();
-        motor.tick(seconds);
-        arsenal.updateDrone(seconds);
-        motor.move(seconds, input);
-        arsenal.update(seconds, input);
-        if (phase == Phase.RUNNING) arsenal.updateHordeWeapons(seconds);
-        player.animationTime +=
-                seconds
-                        * (Math.abs(player.vx) > MOVING_SPEED_THRESHOLD
-                                ? 1
-                                : IDLE_ANIMATION_FACTOR);
     }
 
     /**
