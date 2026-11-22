@@ -125,7 +125,7 @@ public record MetaBonus(
     }
 
     /** Lehnt einen Faktor ab, der nicht positiv ist. */
-    // Bitgenau (V31): «<= 0» und «< 0» lassen NaN durch; nie durch «!(wert > 0)» ersetzen.
+    // Bitgenau: «<= 0» und «< 0» lassen NaN durch; nie durch «!(wert > 0)» ersetzen.
     private static void requirePositive(double factor) {
         if (factor <= 0) throw new IllegalArgumentException("Ungültige Verstärkung");
     }
@@ -197,6 +197,8 @@ public record MetaBonus(
     }
 
     /**
+     * Meisterschaftsstufe einer Waffe; ohne Eintrag 0.
+     *
      * @param weapon Waffe
      * @return Meisterschaftsstufe 0 bis {@value #MAX_MASTERY}
      */
@@ -205,6 +207,8 @@ public record MetaBonus(
     }
 
     /**
+     * Schadensfaktor der Meisterschaft einer Waffe.
+     *
      * @param weapon Waffe
      * @return Schadensfaktor der Meisterschaft: +4 % je Stufe
      */
@@ -213,6 +217,9 @@ public record MetaBonus(
     }
 
     /**
+     * Zusätzliche kritische Trefferchance der Meisterschaft einer Waffe; je erreichter
+     * Krit-Schwelle kommt ein fester Zuschlag hinzu.
+     *
      * @param weapon Waffe
      * @return zusätzliche kritische Trefferchance der Meisterschaft ab Stufe 5 und 10
      */
