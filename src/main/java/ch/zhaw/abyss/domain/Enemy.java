@@ -257,10 +257,10 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return {@code true}, wenn das Auseinanderschieben eng stehender Gegner ({@link
-     *     SwarmSeparation}) diesen Gegner bewegt: nicht bei standfesten Gegnern, fest montierten
-     *     Arten ({@link EnemyBehavior#immovable}), lauernden Arten ({@link EnemyKind#lurking}) und
-     *     versteckten Gegnern. Rückstoss folgt einer eigenen Regel in {@link Combat}
+     * Ob das Auseinanderschieben eng stehender Gegner ({@link SwarmSeparation}) diesen Gegner
+     * bewegt: nicht bei standfesten Gegnern, fest montierten Arten ({@link
+     * EnemyBehavior#immovable}), lauernden Arten ({@link EnemyKind#lurking}) und versteckten
+     * Gegnern. Rückstoss folgt einer eigenen Regel in {@link Combat}.
      */
     boolean separable() {
         return staggerable() && !behavior.immovable() && !kind.lurking() && state != State.HIDDEN;
@@ -330,9 +330,9 @@ public class Enemy extends Actor {
     }
 
     /**
-     * @return Wert der Splitter, die der Gegner beim Ende fallen lässt: für Schwarmgegner und
-     *     Herbeigerufene der kleinste Wert, sonst 1 plus die Bedrohungspunkte der Art plus der
-     *     Zuschlag für Elitegegner
+     * Wert der Splitter, die der Gegner beim Ende fallen lässt: für Schwarmgegner und
+     * Herbeigerufene der kleinste Wert, sonst 1 plus die Bedrohungspunkte der Art plus der Zuschlag
+     * für Elitegegner.
      */
     double shardReward() {
         if (kind.swarm() || parentId != 0) return SWARM_SHARD_REWARD;
