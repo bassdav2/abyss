@@ -91,10 +91,10 @@ final class EnemySpawner {
      * Erzeugt die Gegner einer Welle des Raumplans in der Folge des Plans.
      *
      * <p>Die erste Welle steht an den Plätzen des Plans. In jeder späteren Welle rücken bewegliche
-     * Gegner ausser Wächtern abwechselnd rechts und links der Figur nach; wer weder fliegt noch ein
-     * Aal ist, steht dabei auf dem Boden. Je Gegner: eine Kennung, Panzerung und Koloss nach der
-     * Bedrohung des Raums, dann {@link GameEvent.Type#SPAWN} und für Wächter {@link
-     * GameEvent.Type#BOSS_INTRO}. Zieht keinen Zufall.
+     * Gegner ausser Wächtern abwechselnd rechts und links der Figur nach; wer weder fliegt noch
+     * lauert ({@link EnemyKind#lurking}), steht dabei auf dem Boden. Je Gegner: eine Kennung,
+     * Panzerung und Koloss nach der Bedrohung des Raums, dann {@link GameEvent.Type#SPAWN} und für
+     * Wächter {@link GameEvent.Type#BOSS_INTRO}. Zieht keinen Zufall.
      *
      * @param wave Nummer der Welle im Raumplan ab 0
      */
@@ -107,8 +107,7 @@ final class EnemySpawner {
                     spawn.kind().boss() ? run.scaling.bossHealth() : run.scaling.coreHealth();
             if (wave > 0 && !spawn.kind().boss() && !spawn.kind().stationary()) {
                 x = flankX(i);
-                if (!spawn.kind().flying() && spawn.kind() != EnemyKind.EEL)
-                    y = WorldGeometry.FLOOR;
+                if (!spawn.kind().flying() && !spawn.kind().lurking()) y = WorldGeometry.FLOOR;
             }
             var enemy =
                     Enemy.create(
