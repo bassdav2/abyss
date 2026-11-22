@@ -11,8 +11,8 @@ import java.util.Random;
  *
  * <p>Nicht zuständig für Budget und Obergrenze einer Welle ({@link WaveGenerator}).
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link WaveGenerator},
- * {@link ConditionRules}, {@link SectorProfile}. Zustandslos.
+ * <p>Muster: Pure Fabrication (trennt die Wahl einzelner Gegner vom Aufbau der Wellen), Mitspieler
+ * {@link WaveGenerator}, {@link ConditionRules}, {@link SectorProfile}. Zustandslos.
  */
 final class EnemyPicker {
     /** Sektorindex, ab dem Kolosse Schweisser bringen. */

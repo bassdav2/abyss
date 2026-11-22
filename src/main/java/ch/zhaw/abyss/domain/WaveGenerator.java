@@ -9,8 +9,8 @@ import java.util.Random;
  * Wellen nach Budget und Obergrenze mit Brutnestern bei der Bedrohung Nester. Der Strom ist immer
  * Parameter.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomGenerator} gelöst), Mitspieler {@link EnemyPicker},
- * {@link SectorProfile}. Zustandslos.
+ * <p>Muster: Pure Fabrication (trennt den Aufbau der Wellen von der Raumerzeugung), Mitspieler
+ * {@link EnemyPicker}, {@link SectorProfile}. Zustandslos.
  */
 final class WaveGenerator {
     /** Startlage des Wächters in Welteinheiten. */
