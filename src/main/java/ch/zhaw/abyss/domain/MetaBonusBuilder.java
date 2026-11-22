@@ -8,7 +8,7 @@ import java.util.Map;
  *
  * <p>Nicht zuständig für die Prüfung der Werte; sie bleibt im Konstruktor von {@link MetaBonus}.
  *
- * <p>Muster: Erbauer (Erbauer), Mitspieler {@link MetaBonus}.
+ * <p>Muster: Erbauer, Produkt {@link MetaBonus}.
  */
 public final class MetaBonusBuilder {
     // Felder entsprechen den Komponenten von MetaBonus; Bedeutung und Einheit stehen dort.

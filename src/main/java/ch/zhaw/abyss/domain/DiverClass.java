@@ -4,13 +4,10 @@ package ch.zhaw.abyss.domain;
  * Katalog der fünf spielbaren Klassen: Grundwerte, Startausrüstung, Freischaltpreis und eine
  * dauerhafte Eigenheit; alles Weitere entsteht im Tauchgang.
  *
- * <p>Spalten: Titel, Beschreibung, Grundleben in Lebenspunkten, Tempofaktor (1 = unverändert),
- * Startwaffe, Startfähigkeit, Freischaltpreis in Kernen. Die Eigenheiten stehen als Abfragen mit
- * neutralem Standard am Ende; die Zahlen der Beschreibung wiederholen deren Konstanten. Namen und
- * Reihenfolge sind Speichervertrag und ändern sich nie.
- *
- * <p>Muster: Datentabelle (eine Zeile je Klasse, Eigenheiten als Abfragen mit neutralem Standard),
- * Mitspieler {@link Weapon}, {@link ActiveModule}.
+ * <p>Datentabelle: Spalten Titel, Beschreibung, Grundleben in Lebenspunkten, Tempofaktor (1 =
+ * unverändert), Startwaffe, Startfähigkeit, Freischaltpreis in Kernen. Die Eigenheiten stehen als
+ * Abfragen mit neutralem Standard am Ende; die Zahlen der Beschreibung wiederholen deren
+ * Konstanten. Namen und Reihenfolge sind Speichervertrag und ändern sich nie.
  */
 public enum DiverClass {
     /** Mechanikerin: billigere Werkstatt, ein Medkit-Platz und ein Start-Medkit mehr. */

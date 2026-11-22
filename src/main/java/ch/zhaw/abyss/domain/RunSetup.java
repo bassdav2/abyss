@@ -8,8 +8,6 @@ import java.util.Set;
  * Unveränderliche Startbedingungen eines Tauchgangs, zusammengestellt aus Vorbereitung und
  * dauerhaftem Profil.
  *
- * <p>Muster: Simple Factory (benannte Erzeuger {@link #standard} und {@link #resumed}).
- *
  * @param seed Routen-Seed
  * @param diver gewählte Klasse
  * @param weapon Startwaffe

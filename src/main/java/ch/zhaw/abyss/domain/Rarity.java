@@ -4,8 +4,6 @@ package ch.zhaw.abyss.domain;
  * Seltenheit eines Upgrades: bestimmt Ziehgewicht in der Beute, Schwarzmarktpreis,
  * Vorgabe-Höchststufe, Freischaltpreis und ob der Grenzbrecher die Höchststufe anhebt.
  *
- * <p>Muster: Datentabelle (eine Zeile je Seltenheit), Mitspieler {@link Item}.
- *
  * <p>Datentabelle: Spalten Titel, Schwarzmarktpreis in Schrott, Ziehgewicht, Vorgabe-Höchststufe in
  * Stufen, Freischaltpreis in Kernen, vom Grenzbrecher anhebbar. Die Reihenfolge der Konstanten ist
  * ein Rang (Vergleiche über {@code ordinal()} in Beute, Anzeige und Testspieler) und ändert sich
