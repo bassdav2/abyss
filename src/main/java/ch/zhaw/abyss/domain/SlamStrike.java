@@ -23,8 +23,8 @@ final class SlamStrike {
     /** Feste waagrechte Reichweite für Kisten in Welteinheiten, ohne Flächenfaktor ({@value}). */
     private static final int CRATE_BREAK_REACH = 170;
 
-    /** Schaden an einer Kiste, der sie sicher bricht ({@value}). */
-    private static final int CRATE_BREAK_DAMAGE = 999;
+    /** Schaden an einer Kiste, der sie sicher bricht; Wert aus {@link SupplyCrate#BREAK_DAMAGE}. */
+    private static final int CRATE_BREAK_DAMAGE = SupplyCrate.BREAK_DAMAGE;
 
     private final GameRun run;
     private final StrikeZone strikeZone;

@@ -59,8 +59,8 @@ final class BlastQueue {
     /** Zuschlag auf den Radius für Kisten in Welteinheiten ({@value}). */
     private static final int CRATE_HIT_RADIUS = 26;
 
-    /** Schaden an einer Kiste, der sie sicher bricht ({@value}). */
-    private static final int CRATE_BREAK_DAMAGE = 999;
+    /** Schaden an einer Kiste, der sie sicher bricht; Wert aus {@link SupplyCrate#BREAK_DAMAGE}. */
+    private static final int CRATE_BREAK_DAMAGE = SupplyCrate.BREAK_DAMAGE;
 
     private final GameRun run;
     private final Combat combat;
