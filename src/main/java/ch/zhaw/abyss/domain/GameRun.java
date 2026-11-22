@@ -446,6 +446,15 @@ public final class GameRun {
         if (phase == Phase.RUNNING && room.condition() == RoomCondition.LIST)
             listing.update(seconds);
         roomEffects.update(seconds);
+        updateRoom(seconds);
+        loot.update(seconds);
+        updateCrates(seconds);
+        gridCache.invalidate();
+        endRunIfPlayerFell();
+    }
+
+    /** Führt den Raumschritt aus; bitgenau (V27) in der Folge, die {@link #update} festlegt. */
+    private void updateRoom(double seconds) {
         if (phase == Phase.RUNNING) {
             beams.clear();
             HazardUpkeep.update(this, seconds);
@@ -463,10 +472,6 @@ public final class GameRun {
             lances.clear();
             ballistics.update(seconds);
         }
-        loot.update(seconds);
-        updateCrates(seconds);
-        gridCache.invalidate();
-        endRunIfPlayerFell();
     }
 
     /**
