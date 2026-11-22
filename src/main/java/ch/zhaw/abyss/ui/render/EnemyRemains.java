@@ -42,28 +42,41 @@ final class EnemyRemains {
                         || kind == EnemyKind.BROOD
                         || kind == EnemyKind.HIVE
                         || kind == EnemyKind.EMPRESS;
-        if (organic) {
-            fx.burst(
-                    Effects.Kind.GOO,
-                    x,
-                    y,
-                    22,
-                    150,
-                    -Math.PI / 2,
-                    2.6,
-                    kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
-            fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
-        } else {
-            fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
-            fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
-            fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, SMOKE_COLOR);
-            fx.explosion(
-                    x,
-                    y,
-                    e.type() == GameEvent.Type.ELITE_DOWN
-                            ? ELITE_EXPLOSION_RADIUS_PX
-                            : ENEMY_EXPLOSION_RADIUS_PX,
-                    false);
-        }
+        if (organic) dissolve(x, y, kind);
+        else shatter(e, x, y);
+    }
+
+    /**
+     * Lässt einen organischen Gegner in Schleim und Blasen zerfliessen; die Qualle schleimt
+     * violett.
+     */
+    private void dissolve(double x, double y, EnemyKind kind) {
+        fx.burst(
+                Effects.Kind.GOO,
+                x,
+                y,
+                22,
+                150,
+                -Math.PI / 2,
+                2.6,
+                kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
+        fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
+    }
+
+    /**
+     * Lässt einen Gegner mit Trümmern, Rauch und Explosion zerbersten; ein Elitegegner explodiert
+     * grösser.
+     */
+    private void shatter(GameEvent e, double x, double y) {
+        fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
+        fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
+        fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, SMOKE_COLOR);
+        fx.explosion(
+                x,
+                y,
+                e.type() == GameEvent.Type.ELITE_DOWN
+                        ? ELITE_EXPLOSION_RADIUS_PX
+                        : ENEMY_EXPLOSION_RADIUS_PX,
+                false);
     }
 }
