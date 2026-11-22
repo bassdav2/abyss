@@ -260,13 +260,4 @@ final class ScreenFlow {
     boolean inGameModal() {
         return inGameModal;
     }
-
-    /**
-     * Liefert alle Bildschirme für die Tastenwahl.
-     *
-     * @return alle Bildschirme des Fensters
-     */
-    Screens screens() {
-        return screens;
-    }
 }

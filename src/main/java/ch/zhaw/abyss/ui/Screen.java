@@ -43,4 +43,23 @@ interface Screen {
     default boolean overPausedRun(boolean inGameModal) {
         return false;
     }
+
+    /**
+     * Führt Escape auf diesem Bildschirm aus; ohne eigene Angabe zum Titel.
+     *
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    default void escape(KeyContext context) {
+        context.screens().title();
+    }
+
+    /**
+     * Führt eine Taste auf diesem Bildschirm aus, nachdem das Bordsystem sie schon erhalten hat;
+     * ohne eigene Angabe geschieht nichts.
+     *
+     * @param key gedrückte Taste
+     * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    default void key(KeyRouter.Press key, int digit, KeyContext context) {}
 }

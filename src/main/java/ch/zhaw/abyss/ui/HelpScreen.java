@@ -178,4 +178,15 @@ final class HelpScreen implements Screen {
     public boolean overPausedRun(boolean inGameModal) {
         return inGameModal;
     }
+
+    /**
+     * Führt zurück in die Pause, wenn aus der Pause geöffnet, sonst zum Titel.
+     *
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void escape(KeyContext context) {
+        if (context.screens().inGameModal()) context.screens().pause();
+        else context.screens().title();
+    }
 }

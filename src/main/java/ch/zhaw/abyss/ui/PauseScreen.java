@@ -265,4 +265,14 @@ final class PauseScreen implements Screen {
     public boolean overPausedRun(boolean inGameModal) {
         return true;
     }
+
+    /**
+     * Kehrt ins Spiel zurück.
+     *
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void escape(KeyContext context) {
+        context.screens().play();
+    }
 }

@@ -228,4 +228,32 @@ final class OutcomeScreen implements Screen {
     public boolean overPausedRun(boolean inGameModal) {
         return true;
     }
+
+    /**
+     * Beendet die Siegesszene, solange sie läuft; sonst geschieht nichts.
+     *
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void escape(KeyContext context) {
+        if (context.session().endingPlaying()) context.session().finishEnding();
+    }
+
+    /**
+     * Überspringt mit einer Bestätigungstaste die Siegesszene oder startet nach einer Niederlage
+     * mit der Neustarttaste einen neuen Tauchgang mit der zuletzt gewählten Ausrüstung.
+     *
+     * @param key gedrückte Taste
+     * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void key(KeyRouter.Press key, int digit, KeyContext context) {
+        if (context.session().endingPlaying() && key.skipsEnding())
+            context.session().finishEnding();
+        else if (key.restarts()
+                && context.session().run() != null
+                && context.session().run().phase() == GameRun.Phase.DEFEAT)
+            context.session().startRun(context.service().profile().loadout(), System.nanoTime());
+    }
 }

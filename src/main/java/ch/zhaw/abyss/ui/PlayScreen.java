@@ -12,4 +12,33 @@ final class PlayScreen implements Screen {
      */
     @Override
     public void draw(Gui gui, boolean inGameModal) {}
+
+    /**
+     * Überspringt den Auftakt, solange er läuft, sonst öffnet die Pause.
+     *
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void escape(KeyContext context) {
+        if (context.session().introPlaying()) context.session().skipIntro();
+        else context.screens().pause();
+    }
+
+    /**
+     * Überspringt den Auftakt, öffnet Ausrüstung oder Bootskarte, löst die Interaktion aus oder
+     * meldet die Taste im Spiel als gedrückt; verbraucht die Taste immer.
+     *
+     * @param key gedrückte Taste
+     * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void key(KeyRouter.Press key, int digit, KeyContext context) {
+        if (context.session().introPlaying()) context.session().skipIntro();
+        else if (key.togglesInventory()) context.screens().inventory();
+        else if (key.togglesMap()) context.screens().map();
+        else if (key.interacts()) context.session().interact();
+        else key.holdInRun();
+        key.consume();
+    }
 }

@@ -237,4 +237,27 @@ final class InventoryScreen implements Screen {
     public boolean overPausedRun(boolean inGameModal) {
         return true;
     }
+
+    /**
+     * Kehrt ins Spiel zurück.
+     *
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void escape(KeyContext context) {
+        context.screens().play();
+    }
+
+    /**
+     * Kehrt mit der Inventartaste ins Spiel zurück; verbraucht die Taste immer.
+     *
+     * @param key gedrückte Taste
+     * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
+     * @param context Bildschirmwechsel, Tauchgang und Dienst des Fensters
+     */
+    @Override
+    public void key(KeyRouter.Press key, int digit, KeyContext context) {
+        if (key.togglesInventory()) context.screens().play();
+        key.consume();
+    }
 }

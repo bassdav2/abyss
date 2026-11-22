@@ -1,7 +1,5 @@
 package ch.zhaw.abyss.ui;
 
-import ch.zhaw.abyss.application.GameService;
-import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.ui.gui.Gui;
 
 import java.io.IOException;
@@ -96,14 +94,13 @@ final class KeyRouter {
     private final GameWindow window;
     private final RunSession session;
     private final WindowControls controls;
-    private final GameService service;
     private final Gui gui;
 
     /** Bildschirmzustand des Fensters, aus dem die Taste den aktuellen Bildschirm liest. */
     private final ScreenFlow screens;
 
-    /** Alle Bildschirme des Fensters, für die Wahl per Nummer. */
-    private final Screens table;
+    /** Empfänger, auf die Escape und die Taste des aktuellen Bildschirms wirken. */
+    private final KeyContext context;
 
     /**
      * Legt den Verteiler an und übernimmt Dienst, Oberfläche und Bildschirme des Tauchgangs vom
@@ -118,10 +115,9 @@ final class KeyRouter {
         this.window = window;
         this.session = session;
         this.controls = controls;
-        this.service = window.service();
         this.gui = window.gui();
         this.screens = window.screenFlow();
-        this.table = screens.screens();
+        this.context = new KeyContext(screens, session, window.service());
     }
 
     /**
@@ -171,22 +167,7 @@ final class KeyRouter {
      * im Ergebnis die Siegesszene beenden, sonst zum Titel.
      */
     private void escape() {
-        switch (screens.screen()) {
-            case PLAY -> {
-                if (session.introPlaying()) window.skipIntro();
-                else window.pause();
-            }
-            case PAUSE, REWARD, SHRINE, ROUTE, INVENTORY, MAP -> window.play();
-            case LEVEL_UP -> window.pause();
-            case SETTINGS, HELP -> {
-                if (screens.inGameModal()) window.pause();
-                else window.title();
-            }
-            case OUTCOME -> {
-                if (session.endingPlaying()) session.finishEnding();
-            }
-            default -> window.title();
-        }
+        screens.current().escape(context);
     }
 
     /**
@@ -197,42 +178,6 @@ final class KeyRouter {
      * @param digit vor dem Bordsystem gelesene Nummer, Index ab 0; negativ ohne Nummer
      */
     private void screenKey(Press key, int digit) {
-        switch (screens.screen()) {
-            case PLAY -> {
-                if (session.introPlaying()) window.skipIntro();
-                else if (key.togglesInventory()) window.inventory();
-                else if (key.togglesMap()) window.map();
-                else if (key.interacts()) session.interact();
-                else key.holdInRun();
-                key.consume();
-            }
-            case REWARD -> {
-                if (digit >= 0) table.reward().choose(digit);
-            }
-            case LEVEL_UP -> {
-                if (digit >= 0) table.levelUp().chooseLevel(digit);
-            }
-            case SHRINE -> {
-                if (digit >= 0) table.shrine().acceptDeal(digit);
-            }
-            case ROUTE -> {
-                if (digit >= 0) table.route().chooseRoute(digit);
-            }
-            case INVENTORY -> {
-                if (key.togglesInventory()) window.play();
-                key.consume();
-            }
-            case MAP -> {
-                if (key.togglesMap()) window.play();
-            }
-            case OUTCOME -> {
-                if (session.endingPlaying() && key.skipsEnding()) session.finishEnding();
-                else if (key.restarts()
-                        && session.run() != null
-                        && session.run().phase() == GameRun.Phase.DEFEAT)
-                    window.startRun(service.profile().loadout(), System.nanoTime());
-            }
-            default -> {}
-        }
+        screens.current().key(key, digit, context);
     }
 }
