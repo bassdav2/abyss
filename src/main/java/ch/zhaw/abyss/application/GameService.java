@@ -69,7 +69,8 @@ public final class GameService {
      *
      * @param loadout Auswahl der Vorbereitung
      * @param seed Routen-Seed
-     * @return neuer Tauchgang
+     * @return neuer Tauchgang; die Oberfläche liest ihn nur über {@link GameRun#view()}, Kommandos
+     *     laufen über diesen Dienst
      * @throws IllegalArgumentException wenn Klasse, Waffe, Fähigkeit oder Schwierigkeit gesperrt
      *     sind
      */
@@ -87,7 +88,8 @@ public final class GameService {
     /**
      * Setzt den gespeicherten Spielstand fort, diesmal mit den Verstärkungen der Talente.
      *
-     * @return fortgesetzter Tauchgang oder leer, wenn kein gültiger Spielstand existiert
+     * @return fortgesetzter Tauchgang (für die Oberfläche nur zum Lesen) oder leer, wenn kein
+     *     gültiger Spielstand existiert
      */
     public Optional<GameRun> resume() {
         if (saves.saved().isEmpty()) return Optional.empty();
