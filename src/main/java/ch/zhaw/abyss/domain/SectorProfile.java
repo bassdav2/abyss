@@ -23,7 +23,7 @@ final class SectorProfile {
     static final SectorProfile STERN =
             new SectorProfile(
                     RoomTheme.BULKHEAD,
-                    "Der Schottmeister: Weiche seinem Ansturm aus, dann nutze die" + " Pause.",
+                    "Der Schottmeister: Weiche seinem Ansturm aus, dann nutze die Pause.",
                     EnemyKind.WARDEN,
                     EnemyKind.WARDEN,
                     new WeightedTable<>(
