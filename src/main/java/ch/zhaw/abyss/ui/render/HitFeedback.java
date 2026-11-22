@@ -163,34 +163,32 @@ final class HitFeedback {
                 tier >= PRISM_CRIT_TIER
                         ? Pal.prism(feel.time * 2 + x * CRIT_PRISM_PHASE_PER_PX)
                         : tier == VIOLET_CRIT_TIER ? Pal.VIOLET_4 : Pal.RUST_6;
-        if (budget.countHit() <= CRIT_SPARK_LIMIT_COUNT) {
-            fx.burst(
-                    Effects.Kind.SPARK,
-                    x,
-                    y,
-                    12,
-                    170,
-                    direction(context.run(), x),
-                    1.9,
-                    Pal.RUST_7);
-            fx.burst(Effects.Kind.STAR, x, y, 3 * tier, 40, -Math.PI / 2, 2, color);
-            fx.flash(x, y, 40 + 14 * tier, color, .8, .12);
-        }
+        if (budget.countHit() <= CRIT_SPARK_LIMIT_COUNT) critSparks(context, x, y, tier, color);
         if (budget.hits() <= CRIT_IMPACT_LIMIT_COUNT) {
             feel.hitStop = Math.max(feel.hitStop, CRIT_HIT_STOP_SECONDS);
             camera.shake(CRIT_SHAKE_TRAUMA * context.shake());
         }
         if (context.settings().damageNumbers() && budget.hits() <= CRIT_NUMBER_LIMIT_COUNT)
-            fx.text(
-                    DamageNumbers.number(e.amount())
-                            + (tier >= PRISM_CRIT_TIER
-                                    ? "!!!"
-                                    : tier == VIOLET_CRIT_TIER ? "!!" : "!"),
-                    x,
-                    y - 8,
-                    .8,
-                    color,
-                    2);
+            critNumber(e, x, y, tier, color);
+    }
+
+    /** Sprüht Funken, Sterne und Licht eines kritischen Treffers; die Stufe vermehrt beides. */
+    private void critSparks(EventContext context, double x, double y, int tier, int color) {
+        fx.burst(Effects.Kind.SPARK, x, y, 12, 170, direction(context.run(), x), 1.9, Pal.RUST_7);
+        fx.burst(Effects.Kind.STAR, x, y, 3 * tier, 40, -Math.PI / 2, 2, color);
+        fx.flash(x, y, 40 + 14 * tier, color, .8, .12);
+    }
+
+    /** Zeigt die Schadenszahl eines kritischen Treffers mit Ausrufezeichen je nach Stufe. */
+    private void critNumber(GameEvent e, double x, double y, int tier, int color) {
+        fx.text(
+                DamageNumbers.number(e.amount())
+                        + (tier >= PRISM_CRIT_TIER ? "!!!" : tier == VIOLET_CRIT_TIER ? "!!" : "!"),
+                x,
+                y - 8,
+                .8,
+                color,
+                2);
     }
 
     /**
