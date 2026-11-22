@@ -10,7 +10,7 @@ import java.util.List;
  * {@link GameRun} gelesen.
  *
  * <p>Muster: Pure Fabrication (aus {@link Rewards} gelöst), Mitspieler {@link OfferGenerator},
- * {@link RandomUpgrades}.
+ * {@link RandomUpgrades}. Zustandslos.
  */
 final class UpgradeRoller {
     /**
