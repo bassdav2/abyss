@@ -11,8 +11,6 @@ import ch.zhaw.abyss.domain.Enemy.State;
  * <p>Nicht zuständig für den Verbrauch der Deckung bei einem Treffer; der bleibt in {@link Combat}.
  *
  * <p>Zustandslos: nur statische Bausteine, das Kontingent liegt am {@link Enemy}.
- *
- * <p>Muster: Pure Fabrication (aus {@link CaptainBrain} gelöst).
  */
 final class CaptainGuard {
     /** Faktor auf das Nachfüllen der Deckung im Entdecker-Modus ({@value}; 1 = unverändert). */

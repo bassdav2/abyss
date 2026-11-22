@@ -9,8 +9,6 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für den Enterangriff ({@link CaptainBlink}); der nutzt nur den Ortswechsel.
  *
  * <p>Zustandslos: nur statische Bausteine, die Abklingzeit liegt am {@link Enemy}.
- *
- * <p>Muster: Pure Fabrication (aus {@link CaptainBrain} gelöst).
  */
 final class CaptainTeleport {
     /** Abstand zur Figur in Welteinheiten, auf den der Lotse wegblinzelt ({@value}). */
