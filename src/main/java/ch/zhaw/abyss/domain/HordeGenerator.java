@@ -35,7 +35,7 @@ final class HordeGenerator {
     /** Zusätzliche Schwarmmenge im Wächterraum je Sektion. */
     private static final int BOSS_HORDE_PER_SECTOR = 5;
 
-    /** Zusätzliche Schwarmmenge im Wächterraum je Zyklus. */
+    /** Zusätzliche Schwarmmenge im Wächterraum je Durchlauf. */
     private static final int BOSS_HORDE_PER_CYCLE = 4;
 
     /** Schwarmfaktor schwer bewachter Räume im Endgame. */
@@ -59,7 +59,7 @@ final class HordeGenerator {
     /** Schwarmfaktor der Bedrohung Brutnester. */
     private static final double NESTS_HORDE_FACTOR = .5;
 
-    /** Zusätzlicher Schwarmvervielfacher je Druckstufe. */
+    /** Zusätzlicher Schwarmvervielfacher je Schwierigkeitsstufe. */
     private static final double HORDE_SCALE_PER_PRESSURE = .4;
 
     /** Kleinster Streufaktor eines Schwarmanteils. */
@@ -68,15 +68,15 @@ final class HordeGenerator {
     /** Streubreite eines Schwarmanteils. */
     private static final double SPLIT_SPREAD_SHARE = .3;
 
-    /** Zyklus ab 0. */
+    /** Durchlauf ab 0. */
     private final int cycle;
 
-    /** Druckstufe ab 0. */
+    /** Schwierigkeit ab 0. */
     private final int pressure;
 
     /**
-     * @param cycle Zyklus ab 0
-     * @param pressure Druckstufe ab 0
+     * @param cycle Durchlauf ab 0
+     * @param pressure Schwierigkeit ab 0
      */
     HordeGenerator(int cycle, int pressure) {
         this.cycle = cycle;
@@ -84,9 +84,9 @@ final class HordeGenerator {
     }
 
     /**
-     * Schwarmkontingente je Welle. Sie wachsen mit Raumtiefe, Zyklus und Druckstufe: früh begleiten
-     * eine Handvoll Milben die Patrouille, im Endgame strömen hunderte Gegner nach. Eigener
-     * Zufallsstrom, damit die übrigen Raumdaten unverändert bleiben.
+     * Schwarmkontingente je Welle. Sie wachsen mit Raumtiefe, Durchlauf und Schwierigkeit: früh
+     * begleiten eine Handvoll Milben die Patrouille, im Endgame strömen hunderte Gegner nach.
+     * Eigener Zufallsstrom, damit die übrigen Raumdaten unverändert bleiben.
      *
      * @param context Eckdaten des Raums
      * @param waveCount Anzahl der Wellen fest platzierter Gegner
@@ -102,7 +102,7 @@ final class HordeGenerator {
             Threat threat,
             Random random) {
         var result = new ArrayList<List<RoomPlan.Horde>>();
-        // Über die Zyklen zählt die Tiefe weiter; die Eskalation übernimmt das Wachstum.
+        // Über die Durchläufe zählt die Tiefe weiter; die Eskalation übernimmt das Wachstum.
         int reach =
                 Math.min(cycle * RouteMap.ROOM_COUNT + context.depth(), RouteMap.ROOM_COUNT - 1);
         double scale = hordeScale() * Escalation.surge(context.escalation());
@@ -127,7 +127,7 @@ final class HordeGenerator {
 
     /**
      * @param context Eckdaten des Raums
-     * @param reach erreichte Raumposition über alle Zyklen, höchstens die letzte Position
+     * @param reach erreichte Raumposition über alle Durchläufe, höchstens die letzte Position
      * @param condition Raumzustand
      * @param threat Bedrohung
      * @return Grundmenge der Schwarmgegner einer Welle vor Skalierung und Wachstum
@@ -162,7 +162,7 @@ final class HordeGenerator {
     /**
      * Ohne Aufrufer ausserhalb dieser Klasse; paketintern wie zuvor in {@link RoomGenerator}.
      *
-     * @return Vervielfacher der Schwarmgrösse aus der Druckstufe, ab 1
+     * @return Vervielfacher der Schwarmgrösse aus der Schwierigkeit, ab 1
      */
     double hordeScale() {
         return 1 + HORDE_SCALE_PER_PRESSURE * pressure;
