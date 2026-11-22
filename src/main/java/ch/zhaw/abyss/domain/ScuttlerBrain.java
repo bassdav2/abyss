@@ -61,7 +61,7 @@ final class ScuttlerBrain extends Brain {
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.close(enemy, run, APPROACH_DISTANCE);
-        // Bitgenau (V1): Der Zufallszug bleibt letzter Operand der Kette.
+        // Bitgenau: Der Zufallszug bleibt letzter Operand der Kette.
         if (enemy.grounded
                 && Steering.dy(enemy, run) < -HOP_HEIGHT_GAP
                 && Math.abs(Steering.dx(enemy, run)) < HOP_RANGE
