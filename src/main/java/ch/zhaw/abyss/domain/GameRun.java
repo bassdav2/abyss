@@ -95,15 +95,6 @@ public final class GameRun {
     /** Höhe über dem Boden, in der der Schrott eines gesicherten Raums erscheint. */
     private static final int SCRAP_REWARD_HEIGHT = 60;
 
-    /**
-     * Leben, das ein Medkit heilt. Dieselbe Zahl steht im Text des Ereignisses {@code SUPPLY}
-     * («Medkit · +35 Leben»).
-     */
-    private static final int MEDKIT_HEAL = 35;
-
-    /** Höhe über den Füssen der Figur, in der die Meldung des Medkits erscheint. */
-    private static final int MEDKIT_EVENT_HEIGHT = 65;
-
     /** Höchster Durchlauf; danach zählt ein weiterer Sieg nicht mehr hoch. */
     private static final int MAX_RUN_CYCLE = 99;
 
@@ -786,21 +777,7 @@ public final class GameRun {
      * @return {@code true}, wenn Leben fehlte und ein Medkit verbraucht wurde
      */
     public boolean useRepairKit() {
-        var figure = player;
-        if ((phase != Phase.RUNNING && phase != Phase.ROOM_CLEARED)
-                || !figure.alive()
-                || figure.repairKits <= 0
-                || figure.health >= figure.maxHealth) return false;
-        figure.repairKits--;
-        figure.heal(MEDKIT_HEAL);
-        emit(
-                new GameEvent(
-                        GameEvent.Type.SUPPLY,
-                        figure.x,
-                        figure.y - MEDKIT_EVENT_HEIGHT,
-                        MEDKIT_HEAL,
-                        "Medkit · +35 Leben"));
-        return true;
+        return MedkitUse.use(this);
     }
 
     /**
