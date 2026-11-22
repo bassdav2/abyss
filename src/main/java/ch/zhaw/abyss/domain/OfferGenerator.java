@@ -172,9 +172,7 @@ final class OfferGenerator {
         return List.copyOf(result);
     }
 
-    /**
-     * @return Preisfaktor der Werkstatt für die Figur; 1 bedeutet unverändert
-     */
+    /** Preisfaktor der Werkstatt für die Figur; 1 bedeutet unverändert. */
     private double discount() {
         return run.player.build.diver.workshopPriceFactor();
     }
@@ -196,9 +194,7 @@ final class OfferGenerator {
         return List.copyOf(result);
     }
 
-    /**
-     * @return Angebot der nächsten Waffenstufe, leer bei ausgereizter Waffe
-     */
+    /** Angebot der nächsten Waffenstufe, leer bei ausgereizter Waffe. */
     java.util.Optional<Offer> upgradeOffer() {
         int level = run.player.build.weaponLevel;
         if (level >= Weapon.MAX_LEVEL) return java.util.Optional.empty();

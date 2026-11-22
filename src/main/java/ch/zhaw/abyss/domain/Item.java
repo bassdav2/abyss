@@ -485,9 +485,7 @@ public enum Item {
         return startsUnlocked;
     }
 
-    /**
-     * @return {@code true} für Upgrades, die nur über den Schrein erhältlich sind
-     */
+    /** Ob das Upgrade nur über den Schrein erhältlich ist. */
     public boolean cursed() {
         return rarity == Rarity.CURSED;
     }
@@ -498,6 +496,8 @@ public enum Item {
     }
 
     /**
+     * Liefert alle Upgrades der normalen Beute in Katalogreihenfolge.
+     *
      * @return alle Upgrades der normalen Beute in Katalogreihenfolge: ohne Verfluchte, Evolutionen,
      *     Überladungskern und Grenzbrecher; die Liste entsteht je Aufruf neu
      */
@@ -512,9 +512,7 @@ public enum Item {
                 .toList();
     }
 
-    /**
-     * @return {@code true} für Evolutionen, die nur aus einem Rezept entstehen
-     */
+    /** Ob das Upgrade eine Evolution ist, die nur aus einem Rezept entsteht. */
     public boolean evolution() {
         return rarity == Rarity.MYTHIC;
     }
@@ -529,7 +527,8 @@ public enum Item {
     }
 
     /**
-     * @return Upgrade, das ausgereizt sein muss, oder {@code null} ausser bei Evolutionen
+     * Upgrade, das für diese Evolution ausgereizt sein muss, oder {@code null} ausser bei
+     * Evolutionen.
      */
     public Item base() {
         var recipe = recipe();
@@ -537,16 +536,14 @@ public enum Item {
     }
 
     /**
-     * @return Partner, der mindestens einmal installiert sein muss, oder {@code null}
+     * Partner, der für diese Evolution mindestens einmal installiert sein muss, oder {@code null}.
      */
     public Item partner() {
         var recipe = recipe();
         return recipe == null ? null : recipe.partner();
     }
 
-    /**
-     * @return alle Evolutionen in Katalogreihenfolge
-     */
+    /** Alle Evolutionen in Katalogreihenfolge. */
     public static List<Item> evolutions() {
         return Arrays.stream(values()).filter(Item::evolution).toList();
     }

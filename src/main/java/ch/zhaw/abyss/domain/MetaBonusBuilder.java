@@ -40,6 +40,8 @@ public final class MetaBonusBuilder {
     MetaBonusBuilder() {}
 
     /**
+     * Setzt den Faktor auf Werkzeugschaden.
+     *
      * @param factor Faktor auf Werkzeugschaden (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -49,6 +51,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf das Angriffstempo.
+     *
      * @param factor Faktor auf das Angriffstempo (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -58,6 +62,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf den Wirkungsbereich.
+     *
      * @param factor Faktor auf den Wirkungsbereich von Schlägen und Explosionen (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -67,6 +73,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf gesammelte XP.
+     *
      * @param factor Faktor auf gesammelte XP (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -76,6 +84,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf den Sammelradius.
+     *
      * @param factor Faktor auf den Sammelradius (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -85,6 +95,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die zusätzliche kritische Trefferchance.
+     *
      * @param bonus zusätzliche kritische Trefferchance als Anteil, ab 0
      * @return dieser Erbauer
      */
@@ -94,6 +106,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die zusätzlichen Karten je Level-Up.
+     *
      * @param count zusätzliche Karten bei jedem Level-Up, ab 0
      * @return dieser Erbauer
      */
@@ -103,6 +117,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt das zusätzliche maximale Leben.
+     *
      * @param bonus zusätzliches maximales Leben in Lebenspunkten, ab 0
      * @return dieser Erbauer
      */
@@ -112,6 +128,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf erlittenen Schaden.
+     *
      * @param factor Faktor auf erlittenen Schaden (1 = unverändert, kleiner ist besser)
      * @return dieser Erbauer
      */
@@ -121,6 +139,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf das Lauftempo.
+     *
      * @param factor Faktor auf das Lauftempo (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -130,6 +150,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die zusätzliche maximale Energie.
+     *
      * @param bonus zusätzliche maximale Energie, ab 0
      * @return dieser Erbauer
      */
@@ -139,6 +161,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf Abklingzeiten.
+     *
      * @param factor Faktor auf Abklingzeiten (1 = unverändert, kleiner ist besser)
      * @return dieser Erbauer
      */
@@ -148,6 +172,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf Fähigkeits- und Explosionsschaden.
+     *
      * @param factor Faktor auf Fähigkeits- und Explosionsschaden (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -157,6 +183,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den zusätzlichen kritischen Schaden.
+     *
      * @param bonus zusätzlicher kritischer Schaden als Anteil, ab 0
      * @return dieser Erbauer
      */
@@ -166,6 +194,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die zusätzliche Brandchance.
+     *
      * @param bonus zusätzliche Brandchance als Anteil, ab 0
      * @return dieser Erbauer
      */
@@ -175,6 +205,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die Zahl zusätzlicher Geschosse.
+     *
      * @param count zusätzliche Geschosse, ab 0
      * @return dieser Erbauer
      */
@@ -184,6 +216,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die Zahl zusätzlicher Kreiselmesser.
+     *
      * @param count zusätzliche Kreiselmesser, ab 0
      * @return dieser Erbauer
      */
@@ -193,6 +227,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die zusätzlichen Medkit-Plätze samt Medkits beim Start.
+     *
      * @param count zusätzliche Medkit-Plätze und Medkits beim Start, ab 0
      * @return dieser Erbauer
      */
@@ -202,6 +238,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die Zahl der Level-Ups zu Beginn.
+     *
      * @param count Level-Ups, die direkt zu Beginn gewählt werden, ab 0
      * @return dieser Erbauer
      */
@@ -211,6 +249,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die Werkstattstufe der Waffe zu Beginn.
+     *
      * @param count Werkstattstufe der Waffe zu Beginn, ab 0
      * @return dieser Erbauer
      */
@@ -220,6 +260,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die Zahl seltener Upgrades zu Beginn.
+     *
      * @param count Anzahl seltener Upgrades zu Beginn, ab 0
      * @return dieser Erbauer
      */
@@ -229,6 +271,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt den Faktor auf die Grösse der Schwärme.
+     *
      * @param factor Faktor auf die Grösse der Schwärme (1 = unverändert)
      * @return dieser Erbauer
      */
@@ -238,6 +282,8 @@ public final class MetaBonusBuilder {
     }
 
     /**
+     * Setzt die Meisterschaftsstufen je Waffe.
+     *
      * @param levels Meisterschaftsstufe je Waffe; Stufen ausserhalb 0 bis {@value
      *     MetaBonus#MAX_MASTERY} klemmt der Konstruktor
      * @return dieser Erbauer

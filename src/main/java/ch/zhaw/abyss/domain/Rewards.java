@@ -175,10 +175,7 @@ final class Rewards {
         return offer.reward().grant(run, run.player);
     }
 
-    /**
-     * @return {@code true} in Schwarzmarkt und Werkstatt, deren Auslage nach einem Kauf offen
-     *     bleibt
-     */
+    /** Ob der Raum Schwarzmarkt oder Werkstatt ist, deren Auslage nach einem Kauf offen bleibt. */
     private boolean shop() {
         return run.view().room().kind().shop();
     }

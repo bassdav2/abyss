@@ -93,16 +93,12 @@ public enum ShrineDeal {
         return reward;
     }
 
-    /**
-     * @return Opfer des Handels; {@link Sacrifice#NONE}, wenn das verfluchte Upgrade der Preis ist
-     */
+    /** Opfer des Handels; {@link Sacrifice#NONE}, wenn das verfluchte Upgrade der Preis ist. */
     Sacrifice sacrifice() {
         return sacrifice;
     }
 
-    /**
-     * @return neuer Gewinn des Handels; wirkt ohne Prüfung nach dem Opfer
-     */
+    /** Neuer Gewinn des Handels; wirkt ohne Prüfung nach dem Opfer. */
     Reward gain() {
         return switch (this) {
             case BLOOD_FOR_POWER -> new RandomUpgrades(Rarity.LEGENDARY, BLOOD_GAIN_UPGRADE_COUNT);
@@ -120,9 +116,7 @@ public enum ShrineDeal {
         };
     }
 
-    /**
-     * @return verfluchtes Upgrade des Handels oder {@code null}
-     */
+    /** Verfluchtes Upgrade des Handels oder {@code null}. */
     Item cursedUpgrade() {
         return cursedUpgrade;
     }

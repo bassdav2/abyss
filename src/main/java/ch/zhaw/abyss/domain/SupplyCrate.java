@@ -76,9 +76,7 @@ public final class SupplyCrate {
         return kind;
     }
 
-    /**
-     * @return {@code true}, solange die Kiste steht
-     */
+    /** Ob die Kiste noch steht. */
     public boolean intact() {
         return health > 0;
     }
@@ -101,9 +99,7 @@ public final class SupplyCrate {
         return !intact();
     }
 
-    /**
-     * @return Trefferzone in Welteinheiten; Sprengstoffkisten sind höher
-     */
+    /** Trefferzone in Welteinheiten; Sprengstoffkisten sind höher. */
     public Bounds bounds() {
         double h = kind == Kind.EXPLOSIVE ? EXPLOSIVE_HEIGHT : CRATE_HEIGHT;
         return new Bounds(x - HALF_WIDTH, y - h, WIDTH, h);

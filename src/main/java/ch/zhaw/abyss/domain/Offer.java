@@ -85,6 +85,8 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
+     * Erzeugt ein Upgradeangebot.
+     *
      * @param item Upgrade
      * @param price Preis in Schrott
      * @return Upgradeangebot
@@ -94,6 +96,8 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
+     * Erzeugt ein Waffenangebot.
+     *
      * @param weapon Waffe
      * @param price Preis in Schrott
      * @return Waffenangebot
@@ -103,6 +107,8 @@ public record Offer(Type type, Item item, Weapon weapon, int price) {
     }
 
     /**
+     * Erzeugt das Angebot einer Dienstleistung ohne Nutzlast.
+     *
      * @param type Dienstleistung ohne Nutzlast
      * @param price Preis in Schrott
      * @return Angebot

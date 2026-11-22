@@ -84,6 +84,8 @@ final class UpgradeRoller {
     }
 
     /**
+     * Rechnet das Ziehgewicht eines Kandidaten nach Seltenheit und Sektion.
+     *
      * @param item Kandidat
      * @param minimum Mindestseltenheit der Ziehung
      * @return Ziehgewicht nach Seltenheit und Sektion, mindestens {@value #MIN_WEIGHT}

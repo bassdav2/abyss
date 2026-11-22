@@ -76,6 +76,8 @@ public enum Synergy {
     }
 
     /**
+     * Meldet, ob beide Upgrades der Synergie installiert sind.
+     *
      * @param items installierte Upgrades mit Stufen
      * @return {@code true}, wenn beide Upgrades installiert sind
      */
@@ -84,6 +86,8 @@ public enum Synergy {
     }
 
     /**
+     * Liefert alle aktiven Synergien in Katalogreihenfolge.
+     *
      * @param items installierte Upgrades mit Stufen
      * @return alle aktiven Synergien in Katalogreihenfolge, unveränderlich
      */

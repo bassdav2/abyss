@@ -19,9 +19,7 @@ record Heal(double amount, boolean toFull) implements Reward {
         this(amount, false);
     }
 
-    /**
-     * @return Heilung um das maximale Leben, gelesen beim Anwenden
-     */
+    /** Heilung um das maximale Leben, gelesen beim Anwenden. */
     static Heal full() {
         return new Heal(0, true);
     }

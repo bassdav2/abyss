@@ -76,6 +76,8 @@ sealed interface Sacrifice {
     /** Opfer eines festen Schrottbetrags. */
     record Scrap() implements Sacrifice {
         /**
+         * Lehnt ab, wenn die Figur weniger Schrott hat als das Opfer verlangt.
+         *
          * @param player Figur
          * @return {@code true}, wenn weniger als {@value #SCRAP_SACRIFICE} Schrott vorhanden ist
          */
@@ -98,6 +100,8 @@ sealed interface Sacrifice {
     /** Opfer aller Medkits. */
     record AllMedkits() implements Sacrifice {
         /**
+         * Lehnt ab, wenn die Figur kein Medkit hat.
+         *
          * @param player Figur
          * @return {@code true}, wenn kein Medkit vorhanden ist
          */

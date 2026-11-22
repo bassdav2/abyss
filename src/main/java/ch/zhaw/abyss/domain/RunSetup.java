@@ -175,9 +175,7 @@ public record RunSetup(
                 meta);
     }
 
-    /**
-     * @return Upgrades, die ohne Freischaltung in der Beute liegen (ohne Verfluchte)
-     */
+    /** Upgrades, die ohne Freischaltung in der Beute liegen (ohne Verfluchte). */
     public static Set<Item> defaultItems() {
         var items = EnumSet.noneOf(Item.class);
         Arrays.stream(Item.values())
@@ -186,9 +184,7 @@ public record RunSetup(
         return items;
     }
 
-    /**
-     * @return Waffen, die ohne Freischaltung verfügbar sind
-     */
+    /** Waffen, die ohne Freischaltung verfügbar sind. */
     public static Set<Weapon> defaultWeapons() {
         var weapons = EnumSet.noneOf(Weapon.class);
         Arrays.stream(Weapon.values()).filter(Weapon::startsUnlocked).forEach(weapons::add);
@@ -196,6 +192,8 @@ public record RunSetup(
     }
 
     /**
+     * Liefert dieselben Startbedingungen mit anderem Seed.
+     *
      * @param seed neuer Seed
      * @return gleiche Bedingungen mit anderem Seed
      */
@@ -216,6 +214,8 @@ public record RunSetup(
     }
 
     /**
+     * Liefert dieselben Startbedingungen mit anderen Verstärkungen.
+     *
      * @param bonus Verstärkungen aus den Talenten
      * @return gleiche Bedingungen mit anderen Verstärkungen
      */

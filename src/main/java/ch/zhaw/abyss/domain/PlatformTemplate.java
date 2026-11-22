@@ -56,6 +56,8 @@ record PlatformTemplate(List<PlatformTemplate.Ledge> ledges) {
     record Ledge(double xShare, double y, double widthShare) {}
 
     /**
+     * Liefert die Plattformvorlage zu einem Zug.
+     *
      * @param roll gezogene Vorlage 0 bis 4
      * @return Vorlage zu diesem Zug
      */
