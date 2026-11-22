@@ -67,6 +67,21 @@ final class RoomDecor {
     }
 
     /**
+     * Sagt, ob ein Raum dieses Themas zwischen den Rippen Panoramafenster bekommen kann.
+     *
+     * @param theme Thema des Raums
+     * @return {@code true} für Beobachtungsdeck, Probenbecken, Brücke, Brutkammer und
+     *     Sauerstoffgarten
+     */
+    static boolean bigWindows(RoomTheme theme) {
+        return theme == RoomTheme.OBSERVATORY
+                || theme == RoomTheme.AQUARIUM
+                || theme == RoomTheme.BRIDGE
+                || theme == RoomTheme.HATCHERY
+                || theme == RoomTheme.GARDEN;
+    }
+
+    /**
      * Stellt Möbel von links nach rechts entlang der Wand auf, springt dabei über die Lage der
      * Belohnung und stellt danach das Schaustück des Themas auf.
      *

@@ -5,7 +5,6 @@ import static ch.zhaw.abyss.ui.art.RoomArt.PX;
 
 import ch.zhaw.abyss.domain.Platform;
 import ch.zhaw.abyss.domain.RoomPlan;
-import ch.zhaw.abyss.domain.RoomTheme;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -134,12 +133,7 @@ final class RoomArtBuilder {
     private void paint(RoomPlan plan, Random r) {
         var p = canvas.painter();
         var theme = plan.theme();
-        boolean bigWindows =
-                theme == RoomTheme.OBSERVATORY
-                        || theme == RoomTheme.AQUARIUM
-                        || theme == RoomTheme.BRIDGE
-                        || theme == RoomTheme.HATCHERY
-                        || theme == RoomTheme.GARDEN;
+        boolean bigWindows = RoomDecor.bigWindows(theme);
         walls.wall(p, r);
         int ribSpacing = RIB_SPACING_PX + r.nextInt(RIB_SPACING_VARIANTS) * RIB_SPACING_STEP_PX;
         var ribs = new ArrayList<Integer>();
