@@ -7,7 +7,6 @@ import ch.zhaw.abyss.domain.RunCheckpoint;
 import ch.zhaw.abyss.domain.ShrineDeal;
 import ch.zhaw.abyss.domain.Weapon;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,14 +40,11 @@ public final class GameService {
     /** Stellenwert des Monats im Seed JJJJMMTT. */
     private static final long DAILY_SEED_MONTH_PLACE_VALUE = 100L;
 
-    /** Speicherzugriff für Profil und Spielstand. */
-    private final GameRepository repository;
+    /** Verwahrt Profil und Spielstand und sammelt die Speichermeldungen. */
+    private final SaveKeeper saves;
 
     /** Aktuelles Profil; jede Änderung wird sofort gespeichert. */
     private Profile profile;
-
-    /** Zuletzt gesicherter Spielstand; nach einem Schreibfehler liegt er nur im Speicher. */
-    private Optional<RunCheckpoint> saved = Optional.empty();
 
     /** Laufender Tauchgang oder {@code null} vor dem ersten Start. */
     private GameRun run;
@@ -59,9 +55,6 @@ public final class GameService {
     /** {@code true}, sobald Sieg oder Niederlage des laufenden Durchlaufs verbucht sind. */
     private boolean outcomeRecorded;
 
-    /** Letzte noch nicht entnommene Speichermeldung oder leerer Text. */
-    private String storageMessage = "";
-
     /**
      * Lädt Profil und Spielstand. Defekte Dateien verhindern den Start nicht; der Spielstand wird
      * probeweise ohne Verstärkungen der Talente hergestellt.
@@ -69,22 +62,9 @@ public final class GameService {
      * @param repository Speicherzugriff
      */
     public GameService(GameRepository repository) {
-        this.repository = repository;
-        try {
-            profile = repository.loadProfile();
-        } catch (IOException e) {
-            profile = Profile.fresh();
-            storageMessage = e.getMessage();
-        }
-        try {
-            saved = repository.loadCheckpoint();
-            if (saved.isPresent())
-                GameRun.restore(
-                        saved.get(), profile.itemPool(), profile.weaponPool(saved.get().diver()));
-        } catch (IOException | IllegalArgumentException e) {
-            saved = Optional.empty();
-            storageMessage = e.getMessage();
-        }
+        this.saves = new SaveKeeper(repository);
+        profile = saves.loadProfile();
+        saves.loadCheckpoint(profile);
     }
 
     /**
@@ -114,7 +94,7 @@ public final class GameService {
         ledger.begin();
         outcomeRecorded = false;
         profile = ProfileTransitions.startedRun(profile, loadout);
-        persistProfile();
+        saves.saveProfile(profile);
         saveRoom();
         return run;
     }
@@ -125,9 +105,9 @@ public final class GameService {
      * @return fortgesetzter Tauchgang oder leer, wenn kein gültiger Spielstand existiert
      */
     public Optional<GameRun> resume() {
-        if (saved.isEmpty()) return Optional.empty();
+        if (saves.saved().isEmpty()) return Optional.empty();
         try {
-            var checkpoint = saved.get();
+            var checkpoint = saves.saved().get();
             run =
                     GameRun.restore(
                             checkpoint,
@@ -138,7 +118,7 @@ public final class GameService {
             outcomeRecorded = false;
             return Optional.of(run);
         } catch (IllegalArgumentException e) {
-            storageMessage = e.getMessage();
+            saves.report(e.getMessage());
             return Optional.empty();
         }
     }
@@ -150,13 +130,8 @@ public final class GameService {
     public void saveRoom() {
         if (run == null) return;
         profile = ledger.bank(run, profile);
-        persistProfile();
-        saved = Optional.of(run.view().checkpoint());
-        try {
-            repository.saveCheckpoint(run.view().checkpoint());
-        } catch (IOException e) {
-            storageMessage = "Spielstand konnte nicht gespeichert werden: " + e.getMessage();
-        }
+        saves.saveProfile(profile);
+        saves.saveCheckpoint(run);
     }
 
     /** Verbucht Sieg oder Niederlage genau einmal und entfernt den Spielstand. */
@@ -168,13 +143,8 @@ public final class GameService {
         outcomeRecorded = true;
         boolean win = run.view().phase() == GameRun.Phase.VICTORY;
         profile = ledger.settle(run, profile, win);
-        persistProfile();
-        saved = Optional.empty();
-        try {
-            repository.clearCheckpoint();
-        } catch (IOException e) {
-            storageMessage = "Alter Spielstand konnte nicht entfernt werden.";
-        }
+        saves.saveProfile(profile);
+        saves.clearCheckpoint();
     }
 
     /**
@@ -255,7 +225,7 @@ public final class GameService {
     public boolean purchase(SkillTree.SkillNode node) {
         if (!profile.career().canBuy(node, profile)) return false;
         profile = ProfileTransitions.bought(profile, node);
-        persistProfile();
+        saves.saveProfile(profile);
         return true;
     }
 
@@ -322,7 +292,7 @@ public final class GameService {
     public boolean purchase(Unlock unlock) {
         if (!profile.canBuy(unlock)) return false;
         profile = ProfileTransitions.bought(profile, unlock);
-        persistProfile();
+        saves.saveProfile(profile);
         return true;
     }
 
@@ -338,7 +308,7 @@ public final class GameService {
                 || !profile.owns(Cosmetics.unlockId("visor", cosmetics.visor()))
                 || !profile.owns(Cosmetics.unlockId("trim", cosmetics.trim()))) return false;
         profile = ProfileTransitions.withCosmetics(profile, cosmetics);
-        persistProfile();
+        saves.saveProfile(profile);
         return true;
     }
 
@@ -349,7 +319,7 @@ public final class GameService {
      */
     public void rememberLoadout(Loadout loadout) {
         profile = ProfileTransitions.withLoadout(profile, loadout);
-        persistProfile();
+        saves.saveProfile(profile);
     }
 
     /**
@@ -359,16 +329,7 @@ public final class GameService {
      */
     public void settings(Settings settings) {
         profile = profile.withSettings(settings);
-        persistProfile();
-    }
-
-    /** Speichert das Profil; ein Fehler wird zur Speichermeldung statt zur Ausnahme. */
-    private void persistProfile() {
-        try {
-            repository.saveProfile(profile);
-        } catch (IOException e) {
-            storageMessage = "Profil konnte nicht gespeichert werden: " + e.getMessage();
-        }
+        saves.saveProfile(profile);
     }
 
     /** Aktuelles Profil. */
@@ -378,7 +339,7 @@ public final class GameService {
 
     /** Zuletzt gesicherter Spielstand oder leer; nach einem Schreibfehler nur im Speicher. */
     public Optional<RunCheckpoint> saved() {
-        return saved;
+        return saves.saved();
     }
 
     /**
@@ -396,8 +357,6 @@ public final class GameService {
 
     /** Entnimmt die letzte Speichermeldung; leerer Text, wenn keine vorliegt. */
     public String takeStorageMessage() {
-        var message = storageMessage;
-        storageMessage = "";
-        return message;
+        return saves.takeMessage();
     }
 }
