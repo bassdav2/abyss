@@ -39,7 +39,7 @@ final class OscillatorBank {
     private static final double TRIANGLE_PEAK_PHASE = .5;
 
     /** Klang der Stimme; wird nach dem Bau nur gelesen. */
-    private final Patch p;
+    private final Patch patch;
 
     /** Zahl der Unisono-Stimmen, beim Bau aus dem Klang gelesen. */
     private final int voices;
@@ -77,7 +77,7 @@ final class OscillatorBank {
      * @param seed Rauschsaat der Stimme
      */
     OscillatorBank(Patch patch, long seed) {
-        p = patch;
+        this.patch = patch;
         noise = new Noise(seed);
         int n = patch.unison;
         voices = n;
@@ -115,7 +115,7 @@ final class OscillatorBank {
     void next(double inc, double fm, double pw) {
         double modulation = 0;
         if (fm > 0) {
-            phaseFm += inc * p.fmRatio;
+            phaseFm += inc * patch.fmRatio;
             if (phaseFm >= 1) phaseFm -= Math.floor(phaseFm);
             modulation = fm * Dsp.sin(phaseFm);
         }
@@ -125,25 +125,25 @@ final class OscillatorBank {
             double ph = phase[i] + step;
             if (ph >= 1) ph -= 1;
             phase[i] = ph;
-            double v = wave(p.wave1, ph, step, pw, modulation);
+            double v = wave(patch.wave1, ph, step, pw, modulation);
             l += v * gainL[i];
             r += v * gainR[i];
         }
         double center = 0;
-        if (p.wave2 != Patch.Wave.NONE) {
+        if (patch.wave2 != Patch.Wave.NONE) {
             double step = inc * ratio2;
             phase2 += step;
             if (phase2 >= 1) phase2 -= Math.floor(phase2);
-            center += p.mix2 * wave(p.wave2, phase2, step, pw, 0);
+            center += patch.mix2 * wave(patch.wave2, phase2, step, pw, 0);
         }
-        if (p.sub > 0) {
+        if (patch.sub > 0) {
             double step = inc * SUB_OCTAVE_RATIO;
             phaseSub += step;
             if (phaseSub >= 1) phaseSub -= 1;
-            center += p.sub * wave(Patch.Wave.SQUARE, phaseSub, step, SUB_PULSE_WIDTH, 0);
+            center += patch.sub * wave(Patch.Wave.SQUARE, phaseSub, step, SUB_PULSE_WIDTH, 0);
         }
-        if (p.noise > 0) {
-            center += p.noise * noise.next();
+        if (patch.noise > 0) {
+            center += patch.noise * noise.next();
         }
         left = l;
         right = r;
