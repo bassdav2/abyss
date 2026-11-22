@@ -20,8 +20,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet den Schrein eines Tauchgangs mit seinen Handelskarten und nimmt einen Handel an.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State.
+ * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
 final class ShrineScreen {
     /** Breite einer Handelskarte in Oberflächenpixeln: {@value}. */

@@ -17,7 +17,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Beschreibung eines Upgrades, Synergiehinweis, Hinweis auf die nächste Entfesselung und die
  * Aktionszeile mit Zifferntaste.
  *
- * <p>Muster: Pure Fabrication (aus {@link LargeOfferCard} gelöst); zustandslose Zeichenhilfe.
+ * <p>Muster: Pure Fabrication (aus {@link LargeOfferCard} gelöst).
+ *
+ * <p>Zustandslos.
  */
 final class OfferCardHints {
     /** Höchstzahl Zeilen von Herkunft oder Beschreibung: {@value}. */

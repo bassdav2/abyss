@@ -21,8 +21,7 @@ import java.util.List;
  * Zeichnet die Bergung, den Schwarzmarkt und die Werkstatt eines Raums als Angebotskarten und nimmt
  * ein Angebot.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State; Mitspieler {@link OfferCards}.
+ * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
  */
 final class RewardScreen {
     /** Höchstzahl der Angebote, die als grosse Karten nebeneinander stehen: {@value}. */

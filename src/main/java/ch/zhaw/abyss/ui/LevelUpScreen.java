@@ -15,8 +15,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 /**
  * Zeichnet die Upgrade-Wahl beim Levelaufstieg mitten im Kampf und nimmt die gewählte Karte.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State; Mitspieler {@link OfferCards}.
+ * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
  */
 final class LevelUpScreen {
     /** Zahl offener Levelaufstiege, bei der keine weiteren mehr folgen: {@value}. */

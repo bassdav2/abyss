@@ -17,8 +17,8 @@ import java.util.ArrayList;
  * Zeichnet das Ergebnis eines beendeten Tauchgangs: Kennzahlen, Build, Laufbahnbericht und die Wege
  * zurück ins Menü oder in den nächsten Tauchgang.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State; Mitspieler {@link OutcomeBuild} und {@link OutcomeFooter}.
+ * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OutcomeBuild} und
+ * {@link OutcomeFooter}.
  */
 final class OutcomeScreen {
     /** Oberkante der Tafel mit den Kennzahlen in Oberflächenpixeln: {@value}. */

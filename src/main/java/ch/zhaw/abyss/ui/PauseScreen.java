@@ -15,8 +15,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  * Zeichnet den Pause-Bildschirm eines Tauchgangs: Menü zum Weiterspielen und Überblick über den
  * laufenden Tauchgang.
  *
- * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), künftig konkreter Zustand des
- * Musters State.
+ * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
 final class PauseScreen {
     /** Oberkante von Menütafel und Übersichtstafel in Oberflächenpixeln: {@value}. */

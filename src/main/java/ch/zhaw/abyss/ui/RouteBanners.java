@@ -14,8 +14,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet die Banner über dem Kamerabild einer Routenkarte: oben die Bedrohung des Raums, unten
  * seinen Zustand mit blinkenden Ausrufezeichen. Ohne Bedrohung oder Zustand bleibt das Bild frei.
  *
- * <p>Muster: Pure Fabrication (aus {@link RouteScreen} gelöst); zustandslose Zeichenhilfe der
- * Routenkarte.
+ * <p>Muster: Pure Fabrication (aus {@link RouteScreen} gelöst), Mitspieler {@link RouteCard}.
+ *
+ * <p>Zustandslos.
  */
 final class RouteBanners {
     /** Abstand der Banner vom linken Bildrand in Oberflächenpixeln: {@value}. */

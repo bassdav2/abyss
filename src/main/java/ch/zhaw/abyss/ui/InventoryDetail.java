@@ -15,7 +15,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet den Detailmonitor der Ausrüstung: zum gezeigten Upgrade Symbol, Name, Seltenheit und
  * Stufe, Wirkung, Beschreibung und den Evolutionshinweis; ohne Upgrades einen Hinweistext.
  *
- * <p>Muster: Pure Fabrication (aus {@link InventoryScreen} gelöst); zustandslose Zeichenhilfe.
+ * <p>Muster: Pure Fabrication (aus {@link InventoryScreen} gelöst).
+ *
+ * <p>Zustandslos.
  */
 final class InventoryDetail {
     /** Oberkante des Detailmonitors in Oberflächenpixeln: {@value}. */

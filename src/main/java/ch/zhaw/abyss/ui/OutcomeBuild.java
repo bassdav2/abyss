@@ -13,7 +13,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet den Build eines beendeten Tauchgangs: die Symbole der Upgrades in Katalogreihenfolge in
  * einem Raster und darunter die Waffe mit ihrer Stufe.
  *
- * <p>Muster: Pure Fabrication (aus {@link OutcomeScreen} gelöst); zustandslose Zeichenhilfe.
+ * <p>Muster: Pure Fabrication (aus {@link OutcomeScreen} gelöst).
+ *
+ * <p>Zustandslos.
  */
 final class OutcomeBuild {
     /** Oberkante der Überschrift BUILD in Oberflächenpixeln: {@value}. */

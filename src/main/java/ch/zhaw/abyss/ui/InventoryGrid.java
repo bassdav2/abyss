@@ -16,7 +16,9 @@ import java.util.List;
  * Zeichnet das Upgrade-Raster der Ausrüstung: je vorhandenem Upgrade ein fokussierbares Feld mit
  * Symbol und, ab zwei Stufen, der Stapelzahl; bestimmt dabei das Upgrade für den Detailmonitor.
  *
- * <p>Muster: Pure Fabrication (aus {@link InventoryScreen} gelöst); zustandslose Zeichenhilfe.
+ * <p>Muster: Pure Fabrication (aus {@link InventoryScreen} gelöst).
+ *
+ * <p>Zustandslos.
  */
 final class InventoryGrid {
     /** Oberkante der Tafel mit dem Upgrade-Raster in Oberflächenpixeln: {@value}. */
