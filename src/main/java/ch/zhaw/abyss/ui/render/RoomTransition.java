@@ -11,8 +11,6 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
 /**
  * Erkennt den Raumwechsel an der Identität des Raumplans und zeichnet danach die Schottblende, in
  * der zwei Schotthälften auseinandergleiten.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class RoomTransition {
     /** Dauer der Schottblende nach einem Raumwechsel in Sekunden. */

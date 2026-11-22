@@ -18,8 +18,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Die Lage einer Vorwarnung steht in Welteinheiten im {@link Telegraph}; bei Kreis und Säule
  * trägt {@code x2} den Radius.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class TelegraphPainter {
     /** Blinktakt aller Vorwarnungen in Schritten je Sekunde. */

@@ -7,8 +7,6 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * Zeichenfläche der Pixelwelt: Farbebene und Leuchtebene eines Renderers samt dem gemeinsamen
  * Zeichenhelfer «Grafik mit Leuchten». Beide Ebenen sind dieselben Objekte, die auch die übrigen
  * Mitarbeiter des Renderers benutzen.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class WorldCanvas {
     private final Frame frame;

@@ -13,8 +13,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Stationen eines Raums: Händlerin, Schrein, Werkbank oder Beutekapsel, dazu das
  * Ausgangsschott und den Pfeil dorthin.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class StationPainter {
     /** Bildwechsel der Stationsgrafiken je Sekunde. */

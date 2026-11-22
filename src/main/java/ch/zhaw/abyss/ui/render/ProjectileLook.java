@@ -13,8 +13,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * erzeugen: je Art eine Methode in Pixeln der Pixelwelt.
  *
  * <p>Zeichnungsdaten: Ursprung ist die Bildposition des Geschosses.
- *
- * <p>Muster: Pure Fabrication (aus {@link ProjectilePainter} gelöst).
  */
 final class ProjectileLook {
     /** Flugzeit, die der kurze Schweif von Bolzen und Prismageschoss zeigt, in Sekunden. */

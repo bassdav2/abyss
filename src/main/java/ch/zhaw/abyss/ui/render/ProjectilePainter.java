@@ -13,8 +13,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Geschosse aller Arten; Blitzbogen, Druckwelle und Torpedo erzeugen dabei Effekte,
  * das Aussehen der übrigen Arten liefert {@link ProjectileLook}.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class ProjectilePainter {
     /** Anzahl der Funkenäste eines Blitzbogens je Bild. */

@@ -14,8 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet das Wasser der Raumzustände: die steigende Flut des Hüllenbruchs und die Wasserstrahlen
  * des Drucklecks. Zieht keinen Zufall; der Renderer ruft die Flut nach allen Figuren, die Lecks
  * davor.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class WaterPainter {
     /** Höchste Fluthöhe bei vollem Hüllenbruch in Pixeln. */

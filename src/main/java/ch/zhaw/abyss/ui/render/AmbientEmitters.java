@@ -14,8 +14,6 @@ import java.util.Random;
  * Lässt die Dauerquellen der Welt Partikel ausstossen: Anlagen, Druckleck, Figur, Gegner, Gefahren
  * und Dampf-Requisiten, dazu die Nachbilder beim Ausweichen. Zieht Zufall aus dem Effektzufall und,
  * über die Anlagen, aus dem Zufall von {@link FixturePainters}.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class AmbientEmitters {
     /** Spritzer je Sekunde an jedem Dampfaustritt im Druckleck. */

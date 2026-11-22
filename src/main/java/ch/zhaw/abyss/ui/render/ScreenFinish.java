@@ -14,8 +14,6 @@ import ch.zhaw.abyss.ui.pixel.PostProcess;
  * Vignetten für Tinte und niedrige Gesundheit, Aberration, Bildblitz und Schlagseite.
  *
  * <p>Nicht zuständig für die Schottblende ({@link RoomTransition}).
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class ScreenFinish {
     /** Anteil der Höchstgesundheit, unter dem die Warnung bei niedriger Gesundheit gilt. */

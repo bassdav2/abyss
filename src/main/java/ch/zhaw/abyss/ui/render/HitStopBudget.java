@@ -4,8 +4,6 @@ package ch.zhaw.abyss.ui.render;
  * Begrenzt die Trefferpausen auf einen kleinen Anteil der Spielzeit: ein Budget, das sich mit der
  * Uhr des Renderers auffüllt, und ein Mindestabstand zwischen zwei Pausen. Überlebt {@link
  * WorldRenderer#clearEffects()}.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class HitStopBudget {
     /** Höchster Anteil der Spielzeit, den Trefferpausen anhalten dürfen (0 bis 1). */

@@ -14,8 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Die privaten Zeichenschritte bekommen die Requisite, ihre Bildposition in Pixeln der Pixelwelt
  * und die Bewegungsuhr in Sekunden.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class RoomPropPainter {
     /** Rand ausserhalb des Bildes, in dem Requisiten noch gezeichnet werden, in Pixeln. */

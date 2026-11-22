@@ -6,8 +6,6 @@ package ch.zhaw.abyss.ui.render;
  *
  * <p>Nicht zuständig für die Uhr der Kamera ({@link Camera}); sie läuft getrennt weiter.
  *
- * <p>Muster: Pure Fabrication (Parameterobjekt, aus {@link WorldRenderer} gelöst).
- *
  * @param camX linke Bildkante in Pixeln der Pixelwelt
  * @param camY senkrechter Versatz durch Kamerawackeln in Pixeln; 0 bei ruhiger Darstellung
  * @param time Uhr des Renderers in Sekunden; läuft auch bei ruhiger Darstellung

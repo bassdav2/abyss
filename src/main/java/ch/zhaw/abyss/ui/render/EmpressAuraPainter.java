@@ -7,11 +7,7 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.pixel.Argb;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
-/**
- * Zeichnet die Aura der Prismenkaiserin hinter allen Gegnern. Zieht keinen Zufall.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
- */
+/** Zeichnet die Aura der Prismenkaiserin hinter allen Gegnern. Zieht keinen Zufall. */
 final class EmpressAuraPainter {
     /** Höhe der Aurenmitte über den Füssen als Anteil der Körperhöhe. */
     private static final double AURA_CENTER_HEIGHT_SHARE = .6;

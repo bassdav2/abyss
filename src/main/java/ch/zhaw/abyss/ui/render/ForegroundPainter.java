@@ -14,8 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Die privaten Zeichenschritte bekommen die linke Kante der Silhouette im Bild und den
  * senkrechten Kameraversatz in Pixeln sowie Silhouetten- und Kantenfarbe als ARGB.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class ForegroundPainter {
     /** Wertecode der Silhouette «durchhängender Träger». */

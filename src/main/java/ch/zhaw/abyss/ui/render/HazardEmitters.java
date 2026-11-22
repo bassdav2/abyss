@@ -11,8 +11,6 @@ import java.util.Random;
 /**
  * Lässt die Gefahren des Raums Partikel ausstossen: Dampf, Flammen und Säureblasen. Zieht Zufall
  * aus dem Effektzufall; die Stelle in der Folge der Quellen bestimmt {@link AmbientEmitters}.
- *
- * <p>Muster: Pure Fabrication (aus {@link AmbientEmitters} gelöst).
  */
 final class HazardEmitters {
     /**

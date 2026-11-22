@@ -11,8 +11,6 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  * Trägt die Raumlampen in die Lichtkarte ein: Notlicht bei schwachem Strom, Drehlicht im Alarm,
  * Flackern je Lampe und der Lichtkegel der Deckenlampen. Zieht keinen Zufall; die Stelle in der
  * Lichtfolge bestimmt {@link SceneLighting}.
- *
- * <p>Muster: Pure Fabrication (aus {@link SceneLighting} gelöst).
  */
 final class RoomLampLights {
     /** Jede wievielte Lampe bei schwachem Strom ein rotes Notlicht trägt. */

@@ -13,8 +13,6 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  * Trägt die Lichter der Gegner in die Lichtkarte ein: Augenlichter der Schwärme mit Obergrenze,
  * Leuchten je Gegnerart und das Suchlicht des Suchers. Zieht keinen Zufall; die Stelle in der
  * Lichtfolge bestimmt {@link ActorLights}.
- *
- * <p>Muster: Pure Fabrication (aus {@link ActorLights} gelöst).
  */
 final class EnemyLights {
     /** Höhe des Gegnerlichts als Anteil der Gegnerhöhe über dem Fuss (0 bis 1). */

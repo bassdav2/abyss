@@ -12,8 +12,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Raumgefahren (Dampf, Strom, Säure, Feuer, Sperrfeuer) und löst beim Einschlag des
  * Sperrfeuers einmalig Explosion, Blitz und Kamerawackeln aus.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class HazardPainter {
     /** Höhe des Bodengitters über Dampf- und Stromgefahren in Pixeln. */

@@ -18,8 +18,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Notschalter, Ausgang und Station sowie Randmarken für Gegner ausserhalb des Bildes. Zieht keinen
  * Zufall. Positionen werden in Pixeln der Pixelwelt gerechnet und mit {@link
  * ch.zhaw.abyss.ui.pixel.Viewport#UI_SCALE} auf die Oberflächenebene vergrössert.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class WorldOverlay {
     /** Abstand zum Notschalter, in dem sein Tastenhinweis erscheint, in Welteinheiten. */

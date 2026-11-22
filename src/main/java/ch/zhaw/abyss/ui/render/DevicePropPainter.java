@@ -8,8 +8,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet die animierten Geräte unter den Requisiten eines Raums: Lüfter, Bildschirme,
  * Blinkleisten und Reaktorkern. Zieht keinen Zufall; die Bewegungsuhr steht bei ruhiger Darstellung
  * still.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomPropPainter} gelöst).
  */
 final class DevicePropPainter {
     /** Anzahl der Lüfterblätter. */

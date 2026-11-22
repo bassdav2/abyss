@@ -11,8 +11,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Beute eines Raums: Versorgungskisten, Schrott, Heilung, Energie, Kerne und
  * Energiesplitter. Zieht keinen Zufall.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class LootPainter {
     /** Kreisfrequenz des Wackelns einer getroffenen Kiste in Bogenmass je Sekunde. */

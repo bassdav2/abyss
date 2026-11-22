@@ -7,8 +7,6 @@ import ch.zhaw.abyss.ui.art.Pal;
 /**
  * Führt die Stromversorgung eines Raums im Stromausfall: dunkel beim Betreten, langsame Rückkehr
  * mit Meldung nach dem Sichern und Flackern des Lichts während der Rückkehr.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class PowerSupply {
     /** Volle Stromversorgung. */

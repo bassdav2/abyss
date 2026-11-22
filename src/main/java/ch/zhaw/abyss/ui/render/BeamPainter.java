@@ -14,8 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Zeichnet die Warnlinien der Lichtlanzen und die Lichtstrahlen; kennt die Farbe je Lanzenart.
  * Zieht keinen Zufall. Der Renderer zeichnet die Lanzen vor, die Strahlen nach den Figuren.
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class BeamPainter {
     /** Blinktakt der Lanzen-Warnlinien kurz vor dem Schuss in Schritten je Sekunde. */

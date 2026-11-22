@@ -17,8 +17,6 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  * Zieht keinen Zufall.
  *
  * <p>Nicht zuständig für die Lichter der Akteure ({@link ActorLights}).
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class SceneLighting {
     /** Zusätzliches Umgebungslicht in einem geräumten Raum (Anteil 0 bis 1). */
