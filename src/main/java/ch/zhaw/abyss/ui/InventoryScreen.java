@@ -122,9 +122,9 @@ final class InventoryScreen {
         g.header("AUSRÜSTUNG", p.diver().title().toUpperCase(), Tone.TEAL);
         // Figur und Werte
         figure.drawFigure(g, f, p, s);
-        // Waffe und Modul
+        // Waffe und Fähigkeit
         drawGear(g, p);
-        // Modulraster
+        // Upgrade-Raster
         var items = new ArrayList<Item>();
         for (var item : Item.values()) if (p.stacks(item) > 0) items.add(item);
         Item shown = InventoryGrid.drawGrid(g, f, p, items);

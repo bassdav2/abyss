@@ -14,8 +14,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import java.util.ArrayList;
 
 /**
- * Zeichnet das Ergebnis eines beendeten Tauchgangs: Kennzahlen, Build, Laufbahnbericht und die Wege
- * zurück ins Menü oder in den nächsten Tauchgang.
+ * Zeichnet das Ergebnis eines beendeten Tauchgangs: Kennzahlen, Build, Bericht der Talente und die
+ * Wege zurück ins Menü oder in den nächsten Tauchgang.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OutcomeBuild} und
  * {@link OutcomeFooter}.
@@ -175,7 +175,7 @@ final class OutcomeScreen {
     }
 
     /**
-     * Zeichnet den Laufbahnbericht, falls der Tauchgang Rang-XP gebracht hat.
+     * Zeichnet den Bericht der Talente, falls der Tauchgang Rang-XP gebracht hat.
      *
      * @param g Oberfläche des Bildes
      * @param run Tauchgang, am Anfang des Bildes gelesen

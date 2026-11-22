@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.function.IntConsumer;
 
 /**
- * Zeichnet Angebote als Hologramm-Karten: grosse Karten nebeneinander für Bergung und
- * Levelaufstieg, kompakte Karten im Raster für Händler und Werkstatt.
+ * Zeichnet Angebote als Hologramm-Karten: grosse Karten nebeneinander für Beute und Level-Up,
+ * kompakte Karten im Raster für Händler und Werkstatt.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link
  * OfferPresentation}, {@link LargeOfferCard} und {@link CompactOfferCard}.

@@ -3,9 +3,9 @@ package ch.zhaw.abyss.ui;
 import ch.zhaw.abyss.ui.gui.Gui;
 
 /**
- * Leitet die Bildschirme eines Tauchgangs an ihre eigenen Klassen weiter: Pause, Bergung mit
- * Händler und Werkstatt, Levelaufstieg, Schrein, Routenwahl, Ausrüstung, Bootskarte und Ergebnis.
- * Die Bildschirme zeichnen über der angehaltenen Welt auf der Oberflächenebene in 960 × 540, zeigen
+ * Leitet die Bildschirme eines Tauchgangs an ihre eigenen Klassen weiter: Pause, Beute mit Händler
+ * und Werkstatt, Level-Up, Schrein, Routenwahl, Ausrüstung, Bootskarte und Ergebnis. Die
+ * Bildschirme zeichnen über der angehaltenen Welt auf der Oberflächenebene in 960 × 540, zeigen
  * Domänenwerte an und rufen nur öffentliche Domänenaktionen auf; Preise und Regeln prüft die
  * Domäne.
  *

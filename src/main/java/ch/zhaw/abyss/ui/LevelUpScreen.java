@@ -13,12 +13,12 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 
 /**
- * Zeichnet die Upgrade-Wahl beim Levelaufstieg mitten im Kampf und nimmt die gewählte Karte.
+ * Zeichnet die Upgrade-Wahl beim Level-Up mitten im Kampf und nimmt die gewählte Karte.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
  */
 final class LevelUpScreen {
-    /** Zahl offener Levelaufstiege, bei der keine weiteren mehr folgen: {@value}. */
+    /** Zahl offener Level-Ups, bei der keine weiteren mehr folgen: {@value}. */
     private static final int SINGLE_PENDING_CHOICE = 1;
 
     /** Oberkante der Karten in Oberflächenpixeln: {@value}. */
@@ -40,7 +40,7 @@ final class LevelUpScreen {
     private final OfferCards cards;
 
     /**
-     * Erzeugt den Bildschirm für den Levelaufstieg.
+     * Erzeugt den Bildschirm für das Level-Up.
      *
      * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
      */
@@ -50,8 +50,8 @@ final class LevelUpScreen {
     }
 
     /**
-     * Zeichnet die Upgrade-Karten des Levelaufstiegs und die Statuszeile; das gezeigte Level zählt
-     * die noch offenen Aufstiege zurück.
+     * Zeichnet die Upgrade-Karten des Level-Ups und die Statuszeile; das gezeigte Level zählt die
+     * noch offenen Level-Ups zurück.
      *
      * @param g Oberfläche des Bildes
      */
@@ -90,10 +90,10 @@ final class LevelUpScreen {
     }
 
     /**
-     * Nimmt eine Karte des Levelaufstiegs per Index und kehrt ins Spiel zurück, wenn kein Aufstieg
-     * mehr offen ist.
+     * Nimmt eine Karte des Level-Ups per Index und kehrt ins Spiel zurück, wenn kein Level-Up mehr
+     * offen ist.
      *
-     * @param index Index in den Angeboten des Levelaufstiegs
+     * @param index Index in den Angeboten des Level-Ups
      */
     void chooseLevel(int index) {
         var run = nav.run();

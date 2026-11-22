@@ -32,7 +32,7 @@ public final class Gui {
         STEEL(0xFF151B22, 0xFF26303A, 0xFF3E4A56, Pal.STEEL_6, Pal.BONE),
         /** Messing für die Hauptaktion. */
         AMBER(Pal.RUST_2, Pal.RUST_4, Pal.RUST_5, Pal.RUST_6, Pal.INK),
-        /** Bordcomputer-Türkis. */
+        /** Türkis des Bordsystems. */
         TEAL(Pal.TEAL_0, Pal.TEAL_1, Pal.TEAL_2, Pal.TEAL_5, Pal.TEAL_6),
         /** Warnrot für riskante Aktionen. */
         RED(Pal.RED_0, Pal.RED_1, Pal.RED_2, Pal.RED_4, Pal.BONE),

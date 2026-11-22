@@ -121,7 +121,7 @@ final class LoadoutSelectors {
     }
 
     private List<Weapon> ownedWeapons(Profile profile) {
-        // Waffe, Modul, Druck
+        // Waffe, Fähigkeit, Schwierigkeit
         var weapons = new ArrayList<Weapon>();
         for (var weapon : Weapon.values())
             if (profile.owns(weapon) || weapon == draft.current().diver().weapon())

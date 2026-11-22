@@ -12,9 +12,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import java.util.function.IntConsumer;
 
 /**
- * Zeichnet eine grosse Angebotskarte für Bergung und Levelaufstieg: Kennzeile, Symbolschacht mit
+ * Zeichnet eine grosse Angebotskarte für Beute und Level-Up: Kennzeile, Symbolschacht mit
  * Fokusleuchten, Name, Wirkung so gross wie möglich, Herkunft, Hinweise und Aktionszeile; bei einer
- * Entfesselung dazu den schillernden Prismenrahmen.
+ * Evolution dazu den schillernden Prismenrahmen.
  *
  * <p>Muster: Pure Fabrication (aus {@link OfferCards} gelöst).
  */
@@ -164,7 +164,7 @@ final class LargeOfferCard {
         var f = g.frame();
         boolean evolution = offer.type() == Offer.Type.ITEM && offer.item().evolution();
         if (evolution)
-            // Entfesselung: schillernder Rahmen, der um die Karte läuft
+            // Evolution: schillernder Rahmen, der um die Karte läuft
             drawPrismFrame(g, f, new CardBounds(x, y, w, h));
         g.text(
                 x + TAG_X_UI_PX,
@@ -251,7 +251,7 @@ final class LargeOfferCard {
     }
 
     /**
-     * Zeichnet den schillernden Rahmen einer Entfesselung, der um die Karte läuft.
+     * Zeichnet den schillernden Rahmen einer Evolution, der um die Karte läuft.
      *
      * @param g Oberfläche des Bildes
      * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen

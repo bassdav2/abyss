@@ -166,7 +166,7 @@ final class InventoryDetail {
     }
 
     /**
-     * Zeigt, wohin ein Modul führt: die Entfesselung, ihr Partner und wie weit der Build ist.
+     * Zeigt, wohin ein Upgrade führt: die Evolution, ihr Partner und wie weit der Build ist.
      *
      * @param g Oberfläche des Bildes
      * @param p Figur des Tauchgangs

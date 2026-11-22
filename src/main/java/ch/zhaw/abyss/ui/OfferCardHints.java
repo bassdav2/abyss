@@ -13,9 +13,9 @@ import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
- * Zeichnet den unteren Teil einer grossen Angebotskarte: Herkunft einer Entfesselung oder
- * Beschreibung eines Upgrades, Synergiehinweis, Hinweis auf die nächste Entfesselung und die
- * Aktionszeile mit Zifferntaste.
+ * Zeichnet den unteren Teil einer grossen Angebotskarte: Herkunft einer Evolution oder Beschreibung
+ * eines Upgrades, Synergiehinweis, Hinweis auf die nächste Evolution und die Aktionszeile mit
+ * Zifferntaste.
  *
  * <p>Muster: Pure Fabrication (aus {@link LargeOfferCard} gelöst).
  *
@@ -58,11 +58,11 @@ final class OfferCardHints {
     private OfferCardHints() {}
 
     /**
-     * Zeichnet die Herkunft einer Entfesselung oder die Beschreibung eines Upgrades.
+     * Zeichnet die Herkunft einer Evolution oder die Beschreibung eines Upgrades.
      *
      * @param g Oberfläche des Bildes
      * @param offer Angebot der Karte
-     * @param evolution ob das Angebot eine Entfesselung ist
+     * @param evolution ob das Angebot eine Evolution ist
      * @param x linke Kante der Karte in Oberflächenpixeln
      * @param ty Oberkante des Texts in Oberflächenpixeln
      * @param w Breite der Karte in Oberflächenpixeln
@@ -87,7 +87,7 @@ final class OfferCardHints {
     }
 
     /**
-     * Zeichnet den Synergiehinweis und den Hinweis auf die nächste Entfesselung.
+     * Zeichnet den Synergiehinweis und den Hinweis auf die nächste Evolution.
      *
      * @param g Oberfläche des Bildes
      * @param f Zielbild der Oberfläche, am Anfang des Bildes gelesen

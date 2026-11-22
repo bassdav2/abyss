@@ -18,7 +18,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import java.util.List;
 
 /**
- * Zeichnet die Bergung, den Schwarzmarkt und die Werkstatt eines Raums als Angebotskarten und nimmt
+ * Zeichnet die Beute, den Schwarzmarkt und die Werkstatt eines Raums als Angebotskarten und nimmt
  * ein Angebot.
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
@@ -52,7 +52,7 @@ final class RewardScreen {
     private final OfferCards cards;
 
     /**
-     * Erzeugt den Bildschirm für Bergung, Schwarzmarkt und Werkstatt.
+     * Erzeugt den Bildschirm für Beute, Schwarzmarkt und Werkstatt.
      *
      * @param nav Zugang zu Tauchgang, Diensten und Bildschirmwechseln
      */
