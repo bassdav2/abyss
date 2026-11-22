@@ -2,7 +2,7 @@ package ch.zhaw.abyss.domain;
 
 /**
  * Verhalten der Schmugglerdrohne, eines fliehenden Fliegers mit Beute: greift nie an, weicht der
- * Figur innerhalb der Wände aus und entkommt nach {@value #ESCAPE_TIME} Sekunden durch einen
+ * Figur innerhalb der Wände aus und entkommt nach {@value #ESCAPE_AT_SECONDS} Sekunden durch einen
  * Lüftungsschacht.
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
@@ -11,7 +11,7 @@ package ch.zhaw.abyss.domain;
  */
 final class SmugglerBrain extends Brain {
     /** Zeit in Sekunden, nach der die Drohne entkommt, gemessen an ihrer Animationszeit. */
-    static final double ESCAPE_TIME = 15;
+    static final double ESCAPE_AT_SECONDS = 15;
 
     /** Abstand in Welteinheiten, den die Drohne zu beiden Wänden hält ({@value}). */
     private static final int WALL_MARGIN = 80;
@@ -70,7 +70,7 @@ final class SmugglerBrain extends Brain {
                                 * BOB_AMPLITUDE;
         Steering.flyTo(enemy, GameRun.clamp(targetX, minX, maxX), y, Steering.speed(enemy));
         enemy.facing = enemy.vx >= 0 ? 1 : -1;
-        if (enemy.animationTime > ESCAPE_TIME && !enemy.escaped) {
+        if (enemy.animationTime > ESCAPE_AT_SECONDS && !enemy.escaped) {
             enemy.escaped = true;
             run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.y, 0, "ESCAPE"));
         }
