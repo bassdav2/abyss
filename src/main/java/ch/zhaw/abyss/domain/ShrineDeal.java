@@ -7,6 +7,9 @@ import java.util.List;
  * GameRun#acceptDeal(ShrineDeal)}; Opfer, Gewinn und verfluchtes Upgrade nennt der Handel selbst,
  * die Abrechnung liegt paketintern bei {@code Rewards}.
  *
+ * <p>Muster: Datentabelle (eine Zeile je Handel mit Opfer und Gewinn), Mitspieler {@link
+ * Sacrifice}, {@link Reward}.
+ *
  * <p>Datentabelle: Titel, Opfertext, Gewinntext. Reihenfolge nie ändern; sie ist die
  * Ausgangsreihenfolge vor dem Mischen.
  */
