@@ -154,6 +154,17 @@ final class InventoryScreen implements Screen {
      * @param p Figur des Tauchgangs
      */
     private static void drawGear(Gui g, Player p) {
+        drawWeaponPanel(g, p);
+        drawModulePanel(g, p);
+    }
+
+    /**
+     * Zeichnet die Tafel der Waffe mit Symbol, Titel und Waffenstufe.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     */
+    private static void drawWeaponPanel(Gui g, Player p) {
         g.panel(
                 RIGHT_COLUMN_X_UI_PX,
                 TOP_PANEL_Y_UI_PX,
@@ -171,6 +182,16 @@ final class InventoryScreen implements Screen {
                 GEAR_LINE_Y_UI_PX,
                 "STUFE " + p.weaponLevel() + "/" + Weapon.MAX_LEVEL,
                 Pal.RUST_6);
+    }
+
+    /**
+     * Zeichnet die Tafel der Fähigkeit mit Symbol, Titel und Energiekosten; läuft nach der Tafel
+     * der Waffe.
+     *
+     * @param g Oberfläche des Bildes
+     * @param p Figur des Tauchgangs
+     */
+    private static void drawModulePanel(Gui g, Player p) {
         g.panel(
                 MODULE_PANEL_X_UI_PX,
                 TOP_PANEL_Y_UI_PX,
