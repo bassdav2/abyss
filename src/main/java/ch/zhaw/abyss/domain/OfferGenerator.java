@@ -12,7 +12,7 @@ import java.util.List;
  * Figur, Raum und Zufallsstrom werden bei jedem Aufruf aus {@link GameRun} gelesen.
  *
  * <p>Muster: Simple Factory (Fabrik der Angebote, aus {@link Rewards} gelöst), Mitspieler {@link
- * UpgradeRoller}, {@link Offer}.
+ * UpgradeRoller}, {@link Offer}. Zustandslos.
  */
 final class OfferGenerator {
     /** Spannweite eines Prozentwurfs: {@code nextInt} liefert 0 bis {@value} - 1. */
