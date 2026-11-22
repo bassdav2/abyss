@@ -41,38 +41,22 @@ public final class Sprite {
         this.anchorY = anchorY;
     }
 
-    /**
-     * Liefert die Breite.
-     *
-     * @return Breite in Pixeln
-     */
+    /** Breite in Pixeln. */
     public int width() {
         return width;
     }
 
-    /**
-     * Liefert die Höhe.
-     *
-     * @return Höhe in Pixeln
-     */
+    /** Höhe in Pixeln. */
     public int height() {
         return height;
     }
 
-    /**
-     * Liefert die waagrechte Lage des Ankers.
-     *
-     * @return Ankerpunkt x in Pixeln, relativ zur linken Kante
-     */
+    /** Ankerpunkt x in Pixeln, relativ zur linken Kante. */
     public int anchorX() {
         return anchorX;
     }
 
-    /**
-     * Liefert die senkrechte Lage des Ankers.
-     *
-     * @return Ankerpunkt y in Pixeln, relativ zur oberen Kante
-     */
+    /** Ankerpunkt y in Pixeln, relativ zur oberen Kante. */
     public int anchorY() {
         return anchorY;
     }
@@ -88,11 +72,7 @@ public final class Sprite {
         return x < 0 || y < 0 || x >= width || y >= height ? 0 : pixels[y * width + x];
     }
 
-    /**
-     * Liefert die Leuchtebene, die additiv in das Leuchtbild gezeichnet wird.
-     *
-     * @return Leuchtebene oder {@code null}, wenn kein Pixel leuchtet
-     */
+    /** Leuchtebene, additiv ins Leuchtbild gezeichnet; {@code null}, wenn kein Pixel leuchtet. */
     public Sprite glow() {
         return glow;
     }
@@ -135,11 +115,7 @@ public final class Sprite {
         return result;
     }
 
-    /**
-     * Gibt die Pixel als Kopie heraus.
-     *
-     * @return Kopie der Pixel zeilenweise als ARGB
-     */
+    /** Kopie der Pixel, zeilenweise als ARGB. */
     public int[] pixels() {
         return pixels.clone();
     }

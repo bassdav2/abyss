@@ -58,20 +58,12 @@ public final class Frame {
         resetClip();
     }
 
-    /**
-     * Liefert die Breite.
-     *
-     * @return Breite in Pixeln
-     */
+    /** Breite in Pixeln. */
     public int width() {
         return width;
     }
 
-    /**
-     * Liefert die Höhe.
-     *
-     * @return Höhe in Pixeln
-     */
+    /** Höhe in Pixeln. */
     public int height() {
         return height;
     }
