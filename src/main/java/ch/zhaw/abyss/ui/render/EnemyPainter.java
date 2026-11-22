@@ -20,9 +20,7 @@ final class EnemyPainter {
     /** Geringste Deckkraft eines Gegners im Auftritt. */
     private static final double SPAWN_MIN_ALPHA = .15;
 
-    /**
-     * Grösste Deckkraft der Silhouette im Auftritt; sie schwindet, während der Gegner erscheint.
-     */
+    /** Grösste Deckkraft der Auftrittssilhouette; sie schwindet, während der Gegner erscheint. */
     private static final double SPAWN_SILHOUETTE_MAX_ALPHA = .5;
 
     /**
@@ -106,12 +104,8 @@ final class EnemyPainter {
     private final EnemyGaugePainter gauges;
 
     /**
-     * Merkt sich Zeichenziele und Animator und baut den Zeichner der Anzeigen.
-     *
-     * @param frame Farbebene
-     * @param emissive Leuchtebene
-     * @param animator Wahl des Einzelbilds
-     * @param font Schrift für das Ausrufezeichen beim Ausholen
+     * Merkt sich Farbebene, Leuchtebene und Animator (Wahl des Einzelbilds) und baut mit der
+     * Schrift für das Ausrufezeichen beim Ausholen den Zeichner der Anzeigen.
      */
     EnemyPainter(Frame frame, Frame emissive, EnemyAnimator animator, PixelFont font) {
         this.frame = frame;
@@ -121,9 +115,8 @@ final class EnemyPainter {
     }
 
     /**
-     * Zeichnet einen sichtbaren Gegner: Auftritt, Panzerrand, Elite-Umriss, getönte Grafik,
-     * Leuchten, Boss-Kern, Markierung, Schildring, Lebensbalken und Ausrufezeichen, in dieser
-     * Reihenfolge.
+     * Zeichnet einen sichtbaren Gegner in dieser Reihenfolge: Auftritt, Panzerrand, Elite-Umriss,
+     * getönte Grafik, Leuchten, Boss-Kern, Markierung, Schildring, Lebensbalken und Ausrufezeichen.
      *
      * @param e Gegner; verborgene Gegner zeichnet die Methode nicht
      * @param camX linke Kante des Bildausschnitts in Pixeln
@@ -297,12 +290,7 @@ final class EnemyPainter {
         }
     }
 
-    /**
-     * Farbe des Elite-Affixes eines Gegners für Umriss und Lebensbalken.
-     *
-     * @param e Gegner
-     * @return Farbe als ARGB, weiss ohne Affix
-     */
+    /** ARGB-Farbe des Elite-Affixes eines Gegners für Umriss und Lebensbalken; weiss ohne Affix. */
     static int affixColor(Enemy e) {
         return switch (e.affix()) {
             case ARMORED -> ARMORED_COLOR;
