@@ -14,8 +14,8 @@ import java.util.HashMap;
  *
  * <p>Zeichnungsdaten: Kiste 20 x 22 Pixel, Ursprung oben links.
  *
- * <p>Muster: Fassade (vor {@link StationArt} und {@link SmallSprite}), Mitspieler {@link
- * SpriteCache}, {@link SpriteSpec}.
+ * <p>Muster: Fassade (vor {@link StationArt} und {@link SmallSprite}; die Kiste malt sie selbst),
+ * Mitspieler {@link SpriteCache}, {@link SpriteSpec}.
  */
 public final class PropArt {
     /** Index der hellen Stufe der Kistenrampe. */
