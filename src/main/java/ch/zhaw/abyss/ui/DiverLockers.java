@@ -190,7 +190,6 @@ final class DiverLockers {
      * @return die fokussierte Klasse, sonst die Klasse des Entwurfs zu Beginn des Bildes
      */
     DiverClass draw(Gui g, GameService service, Profile profile, Frame f) {
-        // Spinde mit den Klassen
         var divers = DiverClass.values();
         DiverClass shown = draft.current().diver();
         for (int i = 0; i < divers.length; i++) {
