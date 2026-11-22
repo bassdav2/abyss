@@ -19,7 +19,7 @@ abstract class ConsoleEffect {
     /** Höhe des Torpedostarts über dem Boden in Welteinheiten. */
     private static final int TORPEDO_HEIGHT = 60;
 
-    /** Waagrechte Geschwindigkeit des Torpedos in Welteinheiten pro Sekunde. */
+    /** Waagrechte Geschwindigkeit des Torpedos in Welteinheiten je Sekunde. */
     private static final int TORPEDO_SPEED = 620;
 
     /** Senkrechte Startgeschwindigkeit des Torpedos: keine. */
@@ -43,7 +43,7 @@ abstract class ConsoleEffect {
     /** Rückstoss des Dampfstosses. */
     private static final int STEAM_KNOCKBACK = 280;
 
-    /** Senkrechte Geschwindigkeit eines hochgeschleuderten Gegners in Welteinheiten pro Sekunde. */
+    /** Senkrechte Geschwindigkeit eines hochgeschleuderten Gegners in Welteinheiten je Sekunde. */
     private static final int STEAM_LIFT_VELOCITY = -760;
 
     /** Dauer der Vereisung durch die Kältekammer in Sekunden. */

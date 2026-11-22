@@ -40,8 +40,8 @@ public final class Pickup extends Body {
      * @param value Wert in der Einheit der Art
      * @param x Ursprung in Welteinheiten
      * @param y Ursprung in Welteinheiten
-     * @param vx Anfangstempo waagrecht in Welteinheiten pro Sekunde
-     * @param vy Anfangstempo senkrecht in Welteinheiten pro Sekunde
+     * @param vx Anfangstempo waagrecht in Welteinheiten je Sekunde
+     * @param vy Anfangstempo senkrecht in Welteinheiten je Sekunde
      */
     Pickup(long id, Kind kind, double value, double x, double y, double vx, double vy) {
         super(id, x, y, vx, vy);

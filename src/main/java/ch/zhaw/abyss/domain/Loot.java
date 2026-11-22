@@ -23,10 +23,10 @@ final class Loot {
     /** Alter, ab dem Beute angezogen werden kann, in Sekunden. */
     private static final double PULL_DELAY_SECONDS = .45;
 
-    /** Anfangstempo der angezogenen Beute in Welteinheiten pro Sekunde. */
+    /** Anfangstempo der angezogenen Beute in Welteinheiten je Sekunde. */
     private static final int PULL_BASE_SPEED = 520;
 
-    /** Zuwachs des Anziehungstempos je Sekunde Alter in Welteinheiten pro Sekunde. */
+    /** Zuwachs des Anziehungstempos je Sekunde Alter in Welteinheiten je Sekunde. */
     private static final int PULL_SPEED_GAIN_PER_SECOND = 900;
 
     /** Abstand der Beute zu den Raumwänden in Welteinheiten. */
@@ -35,7 +35,7 @@ final class Loot {
     /** Höhe über der Beute, ab der die Bodensuche beginnt, in Welteinheiten. */
     private static final int SURFACE_PROBE_HEIGHT = 12;
 
-    /** Fallgeschwindigkeit, ab der Beute vom Boden abprallt, in Welteinheiten pro Sekunde. */
+    /** Fallgeschwindigkeit, ab der Beute vom Boden abprallt, in Welteinheiten je Sekunde. */
     private static final int BOUNCE_MIN_SPEED = 140;
 
     /** Anteil der Fallgeschwindigkeit, mit dem Beute abprallt. */
@@ -62,10 +62,10 @@ final class Loot {
     /** Streuung des Abwurfwinkels um die Senkrechte im Bogenmass. */
     private static final double DROP_ANGLE_SPREAD_RADIANS = 1.8;
 
-    /** Kleinstes Abwurftempo in Welteinheiten pro Sekunde. */
+    /** Kleinstes Abwurftempo in Welteinheiten je Sekunde. */
     private static final int DROP_BASE_SPEED = 260;
 
-    /** Zufälliger Zuschlag auf das Abwurftempo in Welteinheiten pro Sekunde. */
+    /** Zufälliger Zuschlag auf das Abwurftempo in Welteinheiten je Sekunde. */
     private static final int DROP_SPEED_SPREAD = 280;
 
     /** Mindestabstand des Abwurfs über dem Boden in Welteinheiten. */

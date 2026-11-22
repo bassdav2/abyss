@@ -8,12 +8,12 @@ package ch.zhaw.abyss.domain;
  */
 final class Vent implements FixtureMechanism {
     /**
-     * Senkrechte Startgeschwindigkeit der Figur in Welteinheiten pro Sekunde (negativ: nach oben).
+     * Senkrechte Startgeschwindigkeit der Figur in Welteinheiten je Sekunde (negativ: nach oben).
      */
     private static final int PLAYER_LAUNCH_VELOCITY = -1320;
 
     /**
-     * Senkrechte Startgeschwindigkeit eines Gegners in Welteinheiten pro Sekunde (negativ: nach
+     * Senkrechte Startgeschwindigkeit eines Gegners in Welteinheiten je Sekunde (negativ: nach
      * oben).
      */
     private static final int ENEMY_LAUNCH_VELOCITY = -950;

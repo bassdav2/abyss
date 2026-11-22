@@ -20,7 +20,7 @@ final class Machinery {
     /** Schlagseite, ab der stehende Figuren rutschen, als Betrag der Neigung. */
     private static final double TILT_SLIDE_THRESHOLD = .3;
 
-    /** Schub der Schlagseite je Einheit Neigung in Welteinheiten pro Sekunde. */
+    /** Schub der Schlagseite je Einheit Neigung in Welteinheiten je Sekunde. */
     private static final int TILT_PUSH_SPEED = 300;
 
     /** Mindestruhe ruhender Anlagen nach dem Sichern des Raums in Sekunden. */
@@ -64,7 +64,7 @@ final class Machinery {
      * Folge: zuerst die Schlagseite, dann jede Anlage in Listenreihenfolge.
      *
      * @param a Figur oder Gegner
-     * @return zusätzliche Geschwindigkeit in Welteinheiten pro Sekunde
+     * @return zusätzliche Geschwindigkeit in Welteinheiten je Sekunde
      */
     double push(Actor a) {
         double push = 0;

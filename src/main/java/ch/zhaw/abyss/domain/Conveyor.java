@@ -7,7 +7,7 @@ package ch.zhaw.abyss.domain;
  * Machinery}. Zustandslos.
  */
 final class Conveyor implements FixtureMechanism {
-    /** Schub des Bandes auf eine stehende Figur in Welteinheiten pro Sekunde. */
+    /** Schub des Bandes auf eine stehende Figur in Welteinheiten je Sekunde. */
     private static final int PUSH_SPEED = 115;
 
     /**
@@ -16,8 +16,8 @@ final class Conveyor implements FixtureMechanism {
      *
      * @param m Förderband
      * @param a Figur oder Gegner
-     * @param push bisherige Summe des Schubs in Welteinheiten pro Sekunde
-     * @return neue Summe in Welteinheiten pro Sekunde
+     * @param push bisherige Summe des Schubs in Welteinheiten je Sekunde
+     * @return neue Summe in Welteinheiten je Sekunde
      */
     @Override
     public double push(Fixture m, Actor a, double push) {

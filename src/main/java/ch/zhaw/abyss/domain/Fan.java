@@ -8,10 +8,10 @@ package ch.zhaw.abyss.domain;
  * Machinery}. Zustandslos.
  */
 final class Fan implements FixtureMechanism {
-    /** Schub des Windes auf eine fliegende Figur in Welteinheiten pro Sekunde. */
+    /** Schub des Windes auf eine fliegende Figur in Welteinheiten je Sekunde. */
     private static final int FLYER_PUSH_SPEED = 140;
 
-    /** Schub des Windes auf eine Figur ohne Flug in Welteinheiten pro Sekunde. */
+    /** Schub des Windes auf eine Figur ohne Flug in Welteinheiten je Sekunde. */
     private static final int WALKER_PUSH_SPEED = 240;
 
     /**
@@ -19,8 +19,8 @@ final class Fan implements FixtureMechanism {
      *
      * @param m Turbinenwind
      * @param a Figur oder Gegner
-     * @param push bisherige Summe des Schubs in Welteinheiten pro Sekunde
-     * @return neue Summe in Welteinheiten pro Sekunde
+     * @param push bisherige Summe des Schubs in Welteinheiten je Sekunde
+     * @return neue Summe in Welteinheiten je Sekunde
      */
     @Override
     public double push(Fixture m, Actor a, double push) {

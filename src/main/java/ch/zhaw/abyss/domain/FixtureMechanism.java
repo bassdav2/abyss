@@ -28,8 +28,8 @@ interface FixtureMechanism {
      *
      * @param m Anlage
      * @param a Figur oder Gegner
-     * @param push bisherige Summe des Schubs in Welteinheiten pro Sekunde
-     * @return neue Summe in Welteinheiten pro Sekunde
+     * @param push bisherige Summe des Schubs in Welteinheiten je Sekunde
+     * @return neue Summe in Welteinheiten je Sekunde
      */
     default double push(Fixture m, Actor a, double push) {
         return push;
