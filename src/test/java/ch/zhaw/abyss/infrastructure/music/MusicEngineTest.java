@@ -38,7 +38,7 @@ class MusicEngineTest {
     @Test
     void padsUseCloseVoicingsThatMoveLittle() {
         var harmony = Notation.harmony("C Am F G", 4);
-        var pads = Notation.pad(harmony, 64, .8);
+        var pads = Accompaniment.pad(harmony, 64, .8);
         assertEquals(12, pads.size());
         for (int chord = 1; chord < 4; chord++) {
             int moved = 0;

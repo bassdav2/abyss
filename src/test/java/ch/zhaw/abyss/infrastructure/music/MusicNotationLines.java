@@ -136,9 +136,9 @@ final class MusicNotationLines {
         var lines = new ArrayList<String>();
         var spans = Notation.harmony(PROGRESSION, BAR);
         double total = 4 * BAR;
-        lines.add("flaeche um 62 " + notes(Notation.pad(spans, 62, .8)));
-        lines.add("flaeche um 50.5 " + notes(Notation.pad(spans, 50.5, .6)));
-        lines.add("grundtoene ab 26 " + notes(Notation.roots(spans, 26, .85)));
+        lines.add("flaeche um 62 " + notes(Accompaniment.pad(spans, 62, .8)));
+        lines.add("flaeche um 50.5 " + notes(Accompaniment.pad(spans, 50.5, .6)));
+        lines.add("grundtoene ab 26 " + notes(Accompaniment.roots(spans, 26, .85)));
         lines.addAll(figures(spans, total));
         lines.addAll(voicings());
         var pattern = StepPattern.hits(RHYTHM_EIGHTHS, 8, BAR);
@@ -151,7 +151,7 @@ final class MusicNotationLines {
 
     private static List<String> figures(List<Notation.Span> spans, double total) {
         var bass =
-                Notation.follow(
+                Accompaniment.follow(
                         spans,
                         BASS_FIGURE,
                         16,
@@ -159,7 +159,7 @@ final class MusicNotationLines {
                         total,
                         (token, chord) -> Notation.bassStep(token, chord, 38));
         var arpeggio =
-                Notation.follow(
+                Accompaniment.follow(
                         spans,
                         ARP_FIGURE,
                         8,

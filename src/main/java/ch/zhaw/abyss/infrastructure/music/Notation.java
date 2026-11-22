@@ -113,51 +113,6 @@ final class Notation {
     }
 
     /**
-     * Leitet weiter an {@link Accompaniment#follow(List, String, int, double, double, StepMapper)}.
-     *
-     * @param harmony Harmonieabschnitte des Stücks
-     * @param figure taktweise wiederholte Begleitfigur
-     * @param res Schritte je Takt
-     * @param barBeats Taktlänge in Schlägen
-     * @param totalBeats Stücklänge in Schlägen
-     * @param mapper Strategie, die einen Schritt in Töne übersetzt
-     * @return Noten der Begleitung
-     */
-    static List<Note> follow(
-            List<Span> harmony,
-            String figure,
-            int res,
-            double barBeats,
-            double totalBeats,
-            StepMapper mapper) {
-        return Accompaniment.follow(harmony, figure, res, barBeats, totalBeats, mapper);
-    }
-
-    /**
-     * Leitet weiter an {@link Accompaniment#pad(List, double, double)}.
-     *
-     * @param harmony Harmonieabschnitte des Stücks
-     * @param center Lagenmitte als MIDI-Tonhöhe
-     * @param velocity Anschlagstärke 0 bis 1
-     * @return liegende Akkordnoten
-     */
-    static List<Note> pad(List<Span> harmony, double center, double velocity) {
-        return Accompaniment.pad(harmony, center, velocity);
-    }
-
-    /**
-     * Leitet weiter an {@link Accompaniment#roots(List, int, double)}.
-     *
-     * @param harmony Harmonieabschnitte des Stücks
-     * @param base tiefste erlaubte MIDI-Tonhöhe
-     * @param velocity Anschlagstärke 0 bis 1
-     * @return liegende Grundtöne
-     */
-    static List<Note> roots(List<Span> harmony, int base, double velocity) {
-        return Accompaniment.roots(harmony, base, velocity);
-    }
-
-    /**
      * Leitet weiter an {@link BassFigure}, je Aufruf ein neues Exemplar.
      *
      * @param token Schritt der Bassfigur
