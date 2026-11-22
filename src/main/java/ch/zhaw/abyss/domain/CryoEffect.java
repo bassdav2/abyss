@@ -29,7 +29,7 @@ final class CryoEffect implements AbilityEffect {
     /** Lebensdauer der Granate in Sekunden ({@value}). */
     private static final int GRENADE_LIFE_SECONDS = 3;
 
-    /** Schwerkraft der Granate in Einheiten pro Quadratsekunde ({@value}). */
+    /** Schwerkraft der Granate in Welteinheiten je Quadratsekunde ({@value}). */
     private static final int GRENADE_GRAVITY = 1500;
 
     /** Explosionsradius vor dem Flächenfaktor in Welteinheiten ({@value}). */
