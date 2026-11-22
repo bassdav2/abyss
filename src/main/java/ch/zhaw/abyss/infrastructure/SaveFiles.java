@@ -132,14 +132,14 @@ final class SaveFiles {
     Properties read(Path path) throws IOException {
         if (Files.size(path) > MAX_FILE_BYTES)
             throw new IOException("Spielstand ist unerwartet gross.");
-        var p = new Properties();
-        p.load(new StringReader(Files.readString(path, StandardCharsets.UTF_8)));
-        String version = p.getProperty(KEY_VERSION);
+        var properties = new Properties();
+        properties.load(new StringReader(Files.readString(path, StandardCharsets.UTF_8)));
+        String version = properties.getProperty(KEY_VERSION);
         if (!FORMAT_1.equals(version)
                 && !FORMAT_2.equals(version)
                 && !CURRENT_FORMAT.equals(version))
             throw new IOException("Unbekannte Spielstand-Version.");
-        return p;
+        return properties;
     }
 
     /**
@@ -147,10 +147,11 @@ final class SaveFiles {
      * vorher in eine Sicherungskopie kopiert. Verschoben wird atomar, wo das Dateisystem es kann.
      *
      * @param target Pfad aus {@link #path(String)}
-     * @param p Einträge ohne Formatstempel; der Stempel {@value #CURRENT_FORMAT} wird hineingesetzt
+     * @param properties Einträge ohne Formatstempel; der Stempel {@value #CURRENT_FORMAT} wird
+     *     hineingesetzt
      * @throws IOException wenn Kopie oder Schreiben scheitert
      */
-    void write(Path target, Properties p) throws IOException {
+    void write(Path target, Properties properties) throws IOException {
         Files.createDirectories(directory);
         if (preserveBeforeReplace.contains(target) && Files.exists(target)) {
             Path backup =
@@ -164,9 +165,9 @@ final class SaveFiles {
             }
             preserveBeforeReplace.remove(target);
         }
-        p.setProperty(KEY_VERSION, CURRENT_FORMAT);
+        properties.setProperty(KEY_VERSION, CURRENT_FORMAT);
         var text = new StringWriter();
-        p.store(text, FILE_COMMENT);
+        properties.store(text, FILE_COMMENT);
         Path temporary = Files.createTempFile(directory, TEMPORARY_PREFIX, TEMPORARY_SUFFIX);
         try {
             Files.writeString(temporary, text.toString(), StandardCharsets.UTF_8);
