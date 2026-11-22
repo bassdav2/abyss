@@ -95,7 +95,7 @@ final class Rewards {
     }
 
     /**
-     * Leitet weiter an {@link OfferGenerator#evolution()}.
+     * Wählt eine Evolution, die die Figur jetzt erfüllt. Siehe {@link OfferGenerator#evolution()}.
      *
      * @return eine jetzt mögliche Evolution oder {@code null}; zieht einen Zufallswert, wenn eine
      *     möglich ist
@@ -105,7 +105,8 @@ final class Rewards {
     }
 
     /**
-     * Leitet weiter an {@link OfferGenerator#limitBreakDue()}.
+     * Entscheidet, ob ein Grenzbrecher angeboten wird. Siehe {@link
+     * OfferGenerator#limitBreakDue()}.
      *
      * @return {@code true}, wenn ein Grenzbrecher angeboten werden soll: mehrere Upgrades stehen an
      *     ihrer Grenze; zieht dann einen Zufallswert
@@ -115,7 +116,8 @@ final class Rewards {
     }
 
     /**
-     * Leitet weiter an {@link UpgradeRoller#rollItems(int, Rarity)}.
+     * Zieht verschiedene, noch nicht ausgereizte Upgrades nach Seltenheitsgewicht. Siehe {@link
+     * UpgradeRoller#rollItems(int, Rarity)}.
      *
      * @param count gewünschte Anzahl
      * @param minimum Mindestseltenheit; bei {@link Rarity#LEGENDARY} ist nur das erste legendär

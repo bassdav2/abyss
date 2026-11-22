@@ -286,9 +286,10 @@ public final class Fixture {
     }
 
     /**
-     * Leitet weiter an {@code ConsoleEffect.of(sector).title()}.
+     * Schlägt den Sektionseffekt nach, den dieser Notschalter auslöst ({@code
+     * ConsoleEffect.of(sector)}).
      *
-     * @return Name des Sektionseffekts eines Notschalters
+     * @return Anzeigename des Sektionseffekts
      */
     public String consoleEffect() {
         return ConsoleEffect.of(sector).title();

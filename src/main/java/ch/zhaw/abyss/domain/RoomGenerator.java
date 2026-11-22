@@ -29,8 +29,8 @@ public final class RoomGenerator {
     public static final int ROOM_COUNT = RouteMap.ROOM_COUNT;
 
     /**
-     * Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Durchlaufs. Ohne Aufrufer
-     * ausserhalb; bleibt wegen der öffentlichen Schnittstelle.
+     * Raumindex, ab dem die Eskalation einsetzt: Raum 20 des ersten Durchlaufs. Einstieg für die
+     * Tests ({@code TablesCatalogs}).
      */
     public static final int ESCALATION_START = Escalation.START_DEPTH;
 
@@ -99,10 +99,9 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link Escalation#level(int, int)}.
-     *
-     * <p>Eskalationsstufe eines Raums: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum über
+     * Eskalationsstufe eines Raums: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum über
      * alle Durchläufe. Sie treibt Schwarmgrösse, Raumbreite, Wellen und Gegnermischung im Endgame.
+     * Siehe {@link Escalation#level(int, int)}.
      *
      * @param cycle Durchlauf ab 0
      * @param depth Raumposition
@@ -113,9 +112,9 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link Escalation#surge(int)}.
-     *
-     * <p>Schwarmvervielfacher der Eskalation: anfangs ein deutlicher Sprung, danach quadratisch.
+     * Schwarmvervielfacher der Eskalation: anfangs ein deutlicher Sprung, danach quadratisch. Siehe
+     * {@link Escalation#surge(int)}. Einstieg für die Tests ({@code EndgameTest}, {@code
+     * ScalingGolden}, {@code ContentCatalog}).
      *
      * @param escalation Eskalationsstufe
      * @return Faktor ab 1
@@ -125,7 +124,9 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link Escalation#maxCore(int)}.
+     * Höchstzahl fest platzierter Gegner pro Welle in einer Eskalationsstufe. Siehe {@link
+     * Escalation#maxCore(int)}. Einstieg für die Tests ({@code RoomGeneratorTest}, {@code
+     * ScalingGolden}).
      *
      * @param escalation Eskalationsstufe
      * @return Höchstzahl fest platzierter Gegner pro Welle
@@ -135,7 +136,8 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link RouteMap#fixed(int)}.
+     * Ob eine Raumposition keine Wahl zwischen zwei Räumen lässt: Start, Wächterraum, Werkstatt und
+     * Brücke. Siehe {@link RouteMap#fixed(int)}.
      *
      * @param depth Raumposition
      * @return {@code true}, wenn es an dieser Position keine Wahl gibt
@@ -145,7 +147,7 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link RouteMap#bossDepth(int)}.
+     * Ob an einer Raumposition ein Wächter wartet. Siehe {@link RouteMap#bossDepth(int)}.
      *
      * @param depth Raumposition
      * @return {@code true} für Wächterräume und Brücke
@@ -155,7 +157,8 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link RouteMap#workshopDepth(int)}.
+     * Ob an einer Raumposition eine Werkstatt liegt. Siehe {@link RouteMap#workshopDepth(int)}.
+     * Einstieg für die Tests ({@code PlanGolden}).
      *
      * @param depth Raumposition
      * @return {@code true} für Werkstätten
@@ -252,7 +255,7 @@ public final class RoomGenerator {
     }
 
     /**
-     * Ohne Aufrufer; bleibt wegen der öffentlichen Schnittstelle.
+     * Wächter einer Sektion im ersten Durchlauf. Einstieg für die Tests ({@code PlanGolden}).
      *
      * @param sector Sektorindex
      * @return Wächter des Sektors im ersten Durchlauf
@@ -262,7 +265,8 @@ public final class RoomGenerator {
     }
 
     /**
-     * Übergang: Leitet weiter an {@link SectorProfile#boss(int)}.
+     * Wächter einer Sektion in einem Durchlauf. Siehe {@link SectorProfile#boss(int)}. Einstieg für
+     * die Tests ({@code PlanGolden}).
      *
      * @param sector Sektorindex
      * @param cycle Durchlauf ab 0
