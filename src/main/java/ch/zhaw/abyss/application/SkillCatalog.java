@@ -15,8 +15,6 @@ import java.util.Optional;
  *
  * <p>Nicht zuständig für Lage und Voraussetzungen der Knoten ({@link TreeBlueprint}) und für ihre
  * Werte ({@link AccountTrees}, {@link ClassTrees}).
- *
- * <p>Muster: Pure Fabrication (aus {@link SkillTree.SkillNode} gelöst).
  */
 final class SkillCatalog {
     /** Alle 76 Knoten in Katalogfolge, unveränderlich; einziges statisches Feld des Katalogs. */

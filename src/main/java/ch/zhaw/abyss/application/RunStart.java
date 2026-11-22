@@ -12,8 +12,8 @@ import java.time.LocalDate;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link Profile}, {@link
- * Loadout}.
+ * <p>Muster: Pure Fabrication (trennt Startprüfung und Startwerte vom Ablauf des Starts),
+ * Mitspieler {@link Profile}, {@link Loadout}.
  */
 final class RunStart {
     /** Stellenwert des Jahres im Seed JJJJMMTT. */

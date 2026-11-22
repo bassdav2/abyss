@@ -11,7 +11,8 @@ import ch.zhaw.abyss.domain.RoomGenerator;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProgressLedger}.
+ * <p>Muster: Pure Fabrication (trennt die Höhe der Belohnungen von ihrer Verbuchung), Mitspieler
+ * {@link ProgressLedger}.
  */
 final class ProgressRules {
     /** Abschüsse je Tauchgang, die voll als Erfahrung zählen: {@value}. */

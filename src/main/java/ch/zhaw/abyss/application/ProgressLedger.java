@@ -20,8 +20,8 @@ import java.util.Map;
  * ({@link SaveKeeper}). Setzt keine Folge der Systemoperationen voraus: {@link #bank} und {@link
  * #settle} sind in jeder Phase und beliebig oft aufrufbar.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProgressRules},
- * {@link Achievement}.
+ * <p>Muster: Pure Fabrication (trennt das Verbuchen im Profil vom Ablauf der Anwendungsfälle),
+ * Mitspieler {@link ProgressRules}, {@link Achievement}.
  */
 final class ProgressLedger {
     /** Schon verbuchte Abschüsse des Tauchgangs. */

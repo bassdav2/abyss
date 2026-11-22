@@ -18,7 +18,7 @@ import java.util.List;
  *
  * <p>Nicht zuständig für die Reihenfolge der Bäume ({@link SkillCatalog}).
  *
- * <p>Muster: Erbauer (Erbauer), Mitspieler {@link SkillTree.SkillNode} (Produkt).
+ * <p>Muster: Erbauer, Produkt {@link SkillTree.SkillNode}.
  */
 final class TreeBlueprint {
     /** Zeile des Schlussknotens in der Darstellung: die mittlere der drei Astzeilen. */

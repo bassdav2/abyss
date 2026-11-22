@@ -16,7 +16,7 @@ import java.util.Set;
  * paketintern, weil {@link ProfileTransitions}, {@link ProgressLedger} und Tests sie direkt
  * schreiben.
  *
- * <p>Muster: Erbauer (Erbauer), Mitspieler {@link Profile} (Produkt).
+ * <p>Muster: Erbauer, Produkt {@link Profile}.
  */
 final class ProfileBuilder {
     /** Höchstzahl verfügbarer Kerne im Profil ({@value}). */

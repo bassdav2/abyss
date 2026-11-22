@@ -12,7 +12,8 @@ package ch.zhaw.abyss.application;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProfileBuilder}.
+ * <p>Muster: Pure Fabrication (trennt die Änderungen des Profils vom Ablauf der Anwendungsfälle),
+ * Mitspieler {@link ProfileBuilder}.
  */
 final class ProfileTransitions {
     private ProfileTransitions() {}

@@ -14,7 +14,7 @@ import ch.zhaw.abyss.domain.Weapon;
  *
  * @param diver Klasse
  * @param weapon Startwaffe
- * @param module Fähigkeit (früher aktives Modul)
+ * @param module Fähigkeit ({@link ActiveModule})
  * @param pressure Schwierigkeit 0 bis {@link RunSetup#MAX_PRESSURE}
  * @param explorer Entdeckermodus
  */

@@ -7,8 +7,8 @@ import java.util.Map;
  * Spielstand eines Raumeingangs, nicht eine beliebige Kampfmomentaufnahme. Alle Werte gelten
  * unmittelbar beim Betreten des Raums, vor dessen Belohnungen.
  *
- * <p>Muster: Memento (Memento; die Anwendungsschicht verwahrt und speichert es, ohne es zu deuten),
- * Mitspieler {@link GameRun} (Urheber).
+ * <p>Muster: Memento (die Anwendungsschicht verwahrt und speichert es, ohne es zu deuten), Urheber
+ * {@link GameRun}.
  *
  * @param seed Seed der Route
  * @param cycle Durchlauf, ab 0

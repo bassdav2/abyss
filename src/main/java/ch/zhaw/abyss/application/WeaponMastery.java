@@ -8,7 +8,7 @@ package ch.zhaw.abyss.application;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Information Expert (aus {@link Career} gelöst), Mitspieler {@link Career}.
+ * <p>Muster: Information Expert (kennt die Schwellen der Meisterschaft), Mitspieler {@link Career}.
  */
 final class WeaponMastery {
     /** Kumulierte Meisterschaftserfahrung, ab der Stufe 1 bis 10 erreicht ist. */

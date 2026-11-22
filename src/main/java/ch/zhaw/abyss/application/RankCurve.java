@@ -6,7 +6,7 @@ package ch.zhaw.abyss.application;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Information Expert (aus {@link Career} gelöst), Mitspieler {@link Career}.
+ * <p>Muster: Information Expert (kennt Bedarf und Höchstwert der Ränge), Mitspieler {@link Career}.
  */
 final class RankCurve {
     /** Erfahrung für den Aufstieg von Rang 0 auf Rang 1: {@value}. */
