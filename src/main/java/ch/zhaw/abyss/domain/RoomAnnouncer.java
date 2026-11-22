@@ -6,8 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für das Banner der Bedrohung ({@link ThreatRules}) und die Ansage der Wellen
  * ({@link WaveSequence}).
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link GameEvent}.
  */
 final class RoomAnnouncer {
     /**

@@ -6,9 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für die Startwerte aus den Startbedingungen ({@link RunSetup}); die setzt der
  * Konstruktor von {@link GameRun} vor dem ersten Raum.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link MetaBonus}, {@link
- * Player}.
  */
 final class CareerStart {
     /** Nur statische Anwendung; keine Exemplare. */

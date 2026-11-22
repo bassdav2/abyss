@@ -4,7 +4,8 @@ package ch.zhaw.abyss.domain;
  * Führt den Raumzustand Hüllenbruch: zählt die Zeit bis zum Abdichten, lässt bis dahin Wellen
  * nachströmen und kennt den Wasserstand.
  *
- * <p>Muster: Information Expert (aus {@link GameRun} gelöst), Mitspieler {@link WaveSequence}.
+ * <p>Muster: Information Expert (Laufzeit des Hüllenbruchs und Zeitpunkt der letzten Welle),
+ * Mitspieler {@link WaveSequence}.
  */
 final class HullBreach {
     /** Dauer eines Hüllenbruchs in Sekunden. */

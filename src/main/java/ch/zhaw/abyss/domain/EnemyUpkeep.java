@@ -6,9 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für die Entscheidungen der Gegner ({@link EnemyBehavior}) und für das
  * Entfernen besiegter Gegner ({@link GameRun#update}).
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Enemy}, {@link
- * EnemyBehavior}, {@link ThreatRules}.
  */
 final class EnemyUpkeep {
     /** Rückstoss eines Brandschadens: keiner. */

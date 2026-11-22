@@ -6,8 +6,7 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für den Strom selbst; den erzeugt und besitzt {@link GameRun} ({@link
  * GameRun#rng}), genau einmal je Raumeintritt.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link RoomPlan}.
- * Zustandslos.
+ * <p>Zustandslos.
  */
 final class RoomSeed {
     /** Faktor auf den Seed des Tauchgangs in der Saat des Raumstroms. Wert nie ändern. */

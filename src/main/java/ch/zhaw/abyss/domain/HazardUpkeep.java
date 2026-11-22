@@ -7,8 +7,7 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für das Erzeugen der Gefahren (Raumplan, Wächter, {@link ThreatRules}) und für
  * die Schadensregeln ({@link Combat}).
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Hazard}, {@link
- * Combat}. Zustandslos.
+ * <p>Zustandslos.
  */
 final class HazardUpkeep {
     /** Dauer des Brands in Sekunden, den ein Treffer einer Feuergefahr auslöst. */

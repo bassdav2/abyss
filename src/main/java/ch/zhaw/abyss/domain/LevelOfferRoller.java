@@ -9,9 +9,6 @@ import java.util.List;
  *
  * <p>Nicht zuständig für das Führen und Einlösen der Angebote ({@link LevelUps}) und für die Beute
  * eines Raums ({@link Rewards}).
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Rewards}, {@link
- * Offer}.
  */
 final class LevelOfferRoller {
     /** Angebote je Level-Up ohne Zuschläge aus Talenten und Upgrades ({@value}). */

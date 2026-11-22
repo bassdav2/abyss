@@ -10,7 +10,8 @@ import java.util.List;
  * <p>Nicht zuständig für die Wirkung der Ereignisse in Ton und Bild: Niemand meldet sich hier an,
  * die Oberfläche holt die Ereignisse nach ihren Simulationsschritten ab.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link GameEvent}.
+ * <p>Muster: Pure Fabrication (trennt das Sammeln der Ereignisse von ihrer Wirkung in Ton und
+ * Bild), Mitspieler {@link GameEvent}.
  */
 final class EventLog {
     /** Noch nicht abgeholte Ereignisse in der Reihenfolge ihres Entstehens. */

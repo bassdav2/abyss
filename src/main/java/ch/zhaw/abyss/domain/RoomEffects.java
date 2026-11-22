@@ -7,7 +7,7 @@ package ch.zhaw.abyss.domain;
  * <p>Die Restdauer der Tintenwolke steht im Feld {@link #ink}; die Brutmutter setzt sie dort, diese
  * Klasse lässt sie abklingen und leitet ihre Stärke ab.
  *
- * <p>Muster: Information Expert (aus {@link GameRun} gelöst), Mitspieler {@link Player}.
+ * <p>Muster: Information Expert (Restdauer von Tintenwolke und Sog), Mitspieler {@link Player}.
  */
 final class RoomEffects {
     /** Abstand zum Zielpunkt in Welteinheiten, unter dem der Sog die Figur nicht mehr zieht. */

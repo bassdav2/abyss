@@ -5,9 +5,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Die Liste der wartenden Lanzen bleibt in {@link GameRun}; Raumwechsel und Raumabschluss leeren
  * sie dort.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Lance}, {@link
- * Projectile}.
  */
 final class LanceLauncher {
     /** Höchstzahl gleichzeitig wartender Lichtlanzen; weitere werden verworfen. */

@@ -6,8 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für die Wirkung der Bedrohungen auf die Raumerzeugung ({@link RoomGenerator});
  * Luftschlag und Brutnester wirken nur dort.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Threat}.
  */
 final class ThreatRules {
     /** Raumzeit in Sekunden, nach der die Bedrohung gemeldet wird. */

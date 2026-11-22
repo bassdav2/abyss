@@ -6,7 +6,8 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für die Abfragen des Rasters ({@link EnemyGrid}).
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link EnemyGrid}.
+ * <p>Muster: Pure Fabrication (trennt den Zeitpunkt des Neuaufbaus von den Abfragen des Rasters),
+ * Mitspieler {@link EnemyGrid}.
  */
 final class GridCache {
     /** Tauchgang, dessen Gegnerliste und Raumbreite das Raster bestimmen. */

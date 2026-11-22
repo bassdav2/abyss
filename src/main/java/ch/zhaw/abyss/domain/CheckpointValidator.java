@@ -10,8 +10,8 @@ import java.util.Map;
  * Eingaben bereitstehen (rohe Werte, Stufe je Upgrade, Figur nach dem Neuberechnen, Raumgenerator),
  * und in dieser Folge. Jede lehnt mit ihrer eigenen Meldung ab.
  *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link RunCheckpoint}.
- * Zustandslos.
+ * <p>Muster: Pure Fabrication (trennt die Plausibilitätsprüfung der Spielstände vom
+ * Wiederherstellen in {@link GameRun}), Mitspieler {@link RunCheckpoint}. Zustandslos.
  */
 final class CheckpointValidator {
     /** Höchster Abzweig einer Route; an Wahlpositionen gibt es die Abzweige 0 und 1. */

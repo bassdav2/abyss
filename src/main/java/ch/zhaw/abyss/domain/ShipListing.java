@@ -4,7 +4,8 @@ package ch.zhaw.abyss.domain;
  * Führt den Raumzustand Schlagseite: Takt, Warnung mit herabfallenden Trümmern und Neigung des
  * Bootes.
  *
- * <p>Muster: Information Expert (aus {@link GameRun} gelöst), Mitspieler {@link Hazard}.
+ * <p>Muster: Information Expert (Takt und Neigungsseite der Schlagseite), Mitspieler {@link
+ * Hazard}.
  */
 final class ShipListing {
     /** Taktlänge der Schlagseite in Sekunden. */

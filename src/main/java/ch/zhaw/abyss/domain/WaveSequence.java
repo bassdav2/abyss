@@ -6,9 +6,6 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Ist mit dem gemeinsamen Wächter (Tauchgang läuft, Figur lebt) auch der Einstieg für den
  * Hüllenbruch, der die Wellenfolge ersetzt.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link EnemySpawner} und
- * {@link HordeSpawner}.
  */
 final class WaveSequence {
     /** Wert der Wartezeit, solange keine nächste Welle angesagt ist. */

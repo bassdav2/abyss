@@ -4,9 +4,6 @@ package ch.zhaw.abyss.domain;
  * Entscheidet, was die Interaktionstaste an der aktuellen Position der Figur auslösen würde.
  *
  * <p>Nicht zuständig für das Auslösen selbst; das übernehmen die Kommandos von {@link GameRun}.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link Interaction}, {@link
- * Machinery}, {@link Rewards}.
  */
 final class InteractionRules {
     /** Abstand vor dem Ausgang in Welteinheiten, ab dem die Interaktionstaste den Ausgang meint. */

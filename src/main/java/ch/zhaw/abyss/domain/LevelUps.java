@@ -7,9 +7,6 @@ import java.util.List;
  *
  * <p>Level, XP und Zahl der offenen Level-Ups stehen weiter in {@link Player}. Nicht zuständig für
  * das Würfeln der Angebote ({@link LevelOfferRoller}).
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link LevelOfferRoller},
- * {@link Rewards}, {@link SynergyAnnouncer}.
  */
 final class LevelUps {
     /** XP, die das Level-Up aus Level 0 kostet ({@value}). */

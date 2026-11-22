@@ -7,8 +7,6 @@ package ch.zhaw.abyss.domain;
  * <p>Nicht zuständig für die Regeln der Bedrohungen: Den Faktor der Flutwelle liefert {@link
  * ThreatRules}, er geht als letzter Operand in das Leben der Schwarmgegner ein. Die Klasse zieht
  * keinen Zufall und ändert nichts am Tauchgang.
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link ThreatRules}.
  */
 final class EnemyScaling {
     /** Absolute Obergrenze gleichzeitig lebender Gegner. */

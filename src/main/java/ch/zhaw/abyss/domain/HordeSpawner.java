@@ -9,8 +9,6 @@ import java.util.List;
  * <p>Führt je Schwarmart die Zahl der noch ausstehenden Gegner und den Takt der Schübe. Nicht
  * zuständig für die Wellen des Raumplans ({@link WaveSequence}), für den Ort eines Pulks ({@link
  * EnemySpawner}) und für die Schwarmgrenze ({@link EnemyScaling}).
- *
- * <p>Muster: Pure Fabrication (aus {@link GameRun} gelöst), Mitspieler {@link EnemySpawner}.
  */
 final class HordeSpawner {
     /**
