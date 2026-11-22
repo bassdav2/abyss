@@ -43,7 +43,7 @@ final class SynthVoice {
     private static final double PWM_SCALE = .4;
 
     /** Klang der Stimme; wird nach dem Bau nur gelesen. */
-    private final Patch p;
+    private final Patch patch;
 
     /**
      * {@code true} bei mehr als einer Unisono-Stimme: dann laufen Filter und Verzerrung je Kanal.
@@ -87,7 +87,7 @@ final class SynthVoice {
      * @param seed Rauschsaat der Stimme
      */
     SynthVoice(Patch patch, long seed) {
-        p = patch;
+        this.patch = patch;
         stereo = patch.unison > 1;
         filters = new VoiceFilter(patch, stereo);
         amp.set(patch.attack, patch.decay, patch.sustain, patch.release);
@@ -124,7 +124,7 @@ final class SynthVoice {
         velocity = vel;
         held = true;
         if (legato && active()) {
-            if (p.glide <= 0) pitch = midi;
+            if (patch.glide <= 0) pitch = midi;
             return;
         }
         if (!active()) filters.reset();
@@ -162,8 +162,8 @@ final class SynthVoice {
     void render(double[] outL, double[] outR, int offset, int n) {
         double seconds = n * Dsp.DT;
         glidePitch(n);
-        lfoPhase += p.lfoRate * seconds;
-        double lfo = p.lfoRate > 0 ? Dsp.sin(lfoPhase) : 0;
+        lfoPhase += patch.lfoRate * seconds;
+        double lfo = patch.lfoRate > 0 ? Dsp.sin(lfoPhase) : 0;
         double midi = modulatedPitch(lfo, seconds);
         double inc = Dsp.freq(midi) * Dsp.DT;
         double cutoff = cutoff(lfo, midi);
@@ -171,7 +171,7 @@ final class SynthVoice {
         double fm = fmDepth();
         double pw = pulseWidth(lfo);
         age += seconds;
-        double level = velocity * p.gain;
+        double level = velocity * patch.gain;
         for (int s = 0; s < n; s++) {
             double env = amp.next();
             filterEnv.next();
@@ -180,7 +180,7 @@ final class SynthVoice {
             double center = oscillators.center();
             filters.process(l, r, center);
             double yl = filters.outputLeft(), yr = filters.outputRight();
-            if (p.drive > 0) {
+            if (patch.drive > 0) {
                 yl = Dsp.soft(yl * driveGain) * driveMakeup;
                 yr = stereo ? Dsp.soft(yr * driveGain) * driveMakeup : yl;
             }
@@ -196,7 +196,7 @@ final class SynthVoice {
      * @param n Abtastwerte dieses Steuerblocks
      */
     private void glidePitch(int n) {
-        if (p.glide > 0) pitch += (target - pitch) * Dsp.smoothing(p.glide, n);
+        if (patch.glide > 0) pitch += (target - pitch) * Dsp.smoothing(patch.glide, n);
         else pitch = target;
     }
 
@@ -209,15 +209,15 @@ final class SynthVoice {
      * @return modulierte MIDI-Tonhöhe
      */
     private double modulatedPitch(double lfo, double seconds) {
-        double midi = pitch + lfo * p.lfoToPitch;
-        if (p.vibrato > 0 && age > p.vibratoDelay) {
-            vibratoPhase += p.vibratoRate * seconds;
+        double midi = pitch + lfo * patch.lfoToPitch;
+        if (patch.vibrato > 0 && age > patch.vibratoDelay) {
+            vibratoPhase += patch.vibratoRate * seconds;
             midi +=
-                    p.vibrato
-                            * Math.min(1, (age - p.vibratoDelay) / VIBRATO_FADE_SECONDS)
+                    patch.vibrato
+                            * Math.min(1, (age - patch.vibratoDelay) / VIBRATO_FADE_SECONDS)
                             * Dsp.sin(vibratoPhase);
         }
-        if (p.pitchDrop != 0) midi += p.pitchDrop * Math.exp(-age / p.pitchDropTime);
+        if (patch.pitchDrop != 0) midi += patch.pitchDrop * Math.exp(-age / patch.pitchDropTime);
         return midi;
     }
 
@@ -230,11 +230,11 @@ final class SynthVoice {
      */
     private double cutoff(double lfo, double midi) {
         double octaves =
-                p.envAmount * filterEnv.value
-                        + p.lfoToCutoff * lfo
-                        + p.keyTrack * (midi - KEY_TRACK_CENTER) / SEMITONES_PER_OCTAVE
-                        + p.velocityToCutoff * (velocity - REFERENCE_VELOCITY);
-        return p.cutoff * Math.pow(OCTAVE_RATIO, octaves);
+                patch.envAmount * filterEnv.value
+                        + patch.lfoToCutoff * lfo
+                        + patch.keyTrack * (midi - KEY_TRACK_CENTER) / SEMITONES_PER_OCTAVE
+                        + patch.velocityToCutoff * (velocity - REFERENCE_VELOCITY);
+        return patch.cutoff * Math.pow(OCTAVE_RATIO, octaves);
     }
 
     /**
@@ -243,9 +243,9 @@ final class SynthVoice {
      * @return Modulationsindex in Umdrehungen, 0 ohne FM
      */
     private double fmDepth() {
-        return p.fmIndex > 0
-                ? p.fmIndex
-                        * (p.fmSustain + (1 - p.fmSustain) * Math.exp(-age / p.fmDecay))
+        return patch.fmIndex > 0
+                ? patch.fmIndex
+                        * (patch.fmSustain + (1 - patch.fmSustain) * Math.exp(-age / patch.fmDecay))
                         / (2 * Math.PI)
                 : 0;
     }
@@ -258,6 +258,7 @@ final class SynthVoice {
      */
     private double pulseWidth(double lfo) {
         return Math.max(
-                MIN_PULSE_WIDTH, Math.min(MAX_PULSE_WIDTH, p.pulseWidth + p.pwm * lfo * PWM_SCALE));
+                MIN_PULSE_WIDTH,
+                Math.min(MAX_PULSE_WIDTH, patch.pulseWidth + patch.pwm * lfo * PWM_SCALE));
     }
 }
