@@ -3,7 +3,7 @@ package ch.zhaw.abyss.infrastructure.music;
 import java.util.List;
 
 /**
- * Katalog und Speicher aller Spielklänge als Abtastwerte (16-Bit-WAV aus {@code /audio}).
+ * Führt den Katalog aller Spielklänge und hält ihre Abtastwerte (16-Bit-WAV aus {@code /audio}).
  *
  * <p>Jeder Name hat eine feste Nummer, damit der Spiel-Thread Klänge anfordern kann, bevor die
  * Daten geladen sind.

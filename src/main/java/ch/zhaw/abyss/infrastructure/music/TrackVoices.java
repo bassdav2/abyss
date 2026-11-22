@@ -3,9 +3,9 @@ package ch.zhaw.abyss.infrastructure.music;
 /**
  * Spielt die Stimmen einer Spur: löst Noten aus, lässt sie los, rendert und verstummt.
  *
- * <p>Die Umsetzung folgt fest aus der Spurart ({@link Track}); sie ersetzt die frühere
- * Fallunterscheidung nach Spurart im {@link SongPlayer} durch Polymorphie. Nicht zustandslos: jede
- * Umsetzung hält die Stimmen ihrer Spur, je Spur ein Exemplar.
+ * <p>Die Umsetzung folgt fest aus der Spurart ({@link Track}); der Abspieler ({@link SongPlayer})
+ * ruft sie ohne Fallunterscheidung nach Spurart. Nicht zustandslos: jede Umsetzung hält die Stimmen
+ * ihrer Spur, je Spur ein Exemplar.
  *
  * <p>Muster: Strategie (Strategie-Schnittstelle; Kontext {@link SongPlayer}), konkrete Strategien
  * {@link SynthTrackVoices} und {@link DrumTrackVoices}.

@@ -6,10 +6,10 @@ import java.util.Map;
 /**
  * Führt den Katalog der elf Stücke des Soundtracks in fester Spielreihenfolge.
  *
- * <p>Alle Stücke teilen ein Leitmotiv ({@link Motifs#THEME}, das frühere Titelthema D–F–E–C–D–A–G–E
- * über B♭maj7–C–Dm–A7); jede Sektion spielt es in ihrer Tonart und ihrem Stil. Je Stück baut eine
- * eigene Klasse die Partitur, von {@link TitleScore} bis {@link EndingScore}. Die Schichten
- * bestimmen, ab welcher Intensität eine Stimme mitspielt ({@link Layers}).
+ * <p>Alle Stücke teilen ein Leitmotiv ({@link Motifs#THEME}: D–F–E–C–D–A–G–E über B♭maj7–C–Dm–A7);
+ * jede Sektion spielt es in ihrer Tonart und ihrem Stil. Je Stück baut eine eigene Klasse die
+ * Partitur, von {@link TitleScore} bis {@link EndingScore}. Die Schichten bestimmen, ab welcher
+ * Intensität eine Stimme mitspielt ({@link Layers}).
  *
  * <p>Die Reihenfolge ist Vertrag: {@link MusicEngine#songIds()} gibt sie heraus.
  */
