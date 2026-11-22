@@ -81,16 +81,8 @@ public final class Effects {
         }
     }
 
-    private final EffectList<Ring> rings = new EffectList<>(Ring.MAX_COUNT);
-    private final EffectList<Bolt> bolts = new EffectList<>(Bolt.MAX_COUNT);
-    private final EffectList<FloatingText> texts = new EffectList<>(FloatingText.MAX_COUNT);
-
-    /** Nachbilder; ohne Höchstzahl. */
-    private final EffectList<AfterImage> ghosts = new EffectList<>(Integer.MAX_VALUE);
-
-    private final EffectList<ExplosionEffect> blasts = new EffectList<>(ExplosionEffect.MAX_COUNT);
-    private final EffectList<LightFlash> flashes = new EffectList<>(LightFlash.MAX_COUNT);
-    private final EffectList<Decal> decals = new EffectList<>(Decal.MAX_COUNT);
+    /** Die sieben zeitgesteuerten Effektlisten. */
+    private final TimedEffects timed = new TimedEffects();
 
     /** Gemeinsamer Zufallsstrom der Darstellung; Name und Ort sind Vertrag des Netzes. */
     private final Random random = new Random(RANDOM_SEED);
@@ -110,13 +102,7 @@ public final class Effects {
     /** Entfernt alle Effekte, etwa beim Raumwechsel. Der Zufallsstrom läuft weiter. */
     public void clear() {
         particles.clear();
-        rings.clear();
-        bolts.clear();
-        texts.clear();
-        ghosts.clear();
-        blasts.clear();
-        flashes.clear();
-        decals.clear();
+        timed.clear();
     }
 
     /**
@@ -165,7 +151,7 @@ public final class Effects {
      * @param color Farbe ARGB
      */
     public void ring(double x, double y, double from, double to, double seconds, int color) {
-        rings.add(new Ring(x, y, from, to, seconds, color));
+        timed.ring(x, y, from, to, seconds, color);
     }
 
     /**
@@ -179,7 +165,7 @@ public final class Effects {
      * @param color Farbe ARGB
      */
     public void bolt(double x1, double y1, double x2, double y2, double seconds, int color) {
-        bolts.add(new Bolt(x1, y1, x2, y2, seconds, color));
+        timed.bolt(x1, y1, x2, y2, seconds, color);
     }
 
     /**
@@ -193,7 +179,7 @@ public final class Effects {
      * @param scale Vergrösserung der Schrift
      */
     public void text(String text, double x, double y, double seconds, int color, int scale) {
-        texts.add(new FloatingText(text, x, y, seconds, color, scale));
+        timed.text(text, x, y, seconds, color, scale);
     }
 
     /**
@@ -207,7 +193,7 @@ public final class Effects {
      * @param seconds Dauer
      */
     public void ghost(Sprite sprite, int x, int y, boolean flip, int color, double seconds) {
-        if (sprite != null) ghosts.add(new AfterImage(sprite, x, y, flip, color, seconds));
+        timed.ghost(sprite, x, y, flip, color, seconds);
     }
 
     /**
@@ -221,14 +207,7 @@ public final class Effects {
      * @param cold Kälteexplosion statt Feuer
      */
     public void explosion(double x, double y, double radius, boolean cold) {
-        blasts.add(
-                new ExplosionEffect(
-                        x,
-                        y,
-                        radius,
-                        ExplosionEffect.BASE_SECONDS
-                                + radius / ExplosionEffect.RADIUS_PX_PER_EXTRA_SECOND,
-                        cold));
+        timed.explosion(x, y, radius, cold);
         ExplosionEffect.scatter(this, x, y, radius, cold);
     }
 
@@ -244,7 +223,7 @@ public final class Effects {
      */
     public void flash(
             double x, double y, double radius, int color, double intensity, double seconds) {
-        flashes.add(new LightFlash(x, y, radius, color, intensity, seconds));
+        timed.flash(x, y, radius, color, intensity, seconds);
     }
 
     /**
@@ -256,7 +235,7 @@ public final class Effects {
      * @param color Farbe ARGB
      */
     public void decal(double x, double y, double width, int color) {
-        decals.add(new Decal(x, y, width, color));
+        timed.decal(x, y, width, color);
     }
 
     /**
@@ -267,14 +246,7 @@ public final class Effects {
      */
     public void update(double dt) {
         particles.update(dt);
-        rings.update(dt);
-        bolts.update(dt);
-        texts.update(dt);
-        ghosts.update(dt);
-        blasts.update(dt);
-        flashes.update(dt);
-        for (var d : decals) d.advance(dt);
-        decals.removeExpired();
+        timed.update(dt);
     }
 
     /**
@@ -285,7 +257,7 @@ public final class Effects {
      * @param camY vertikaler Versatz in Pixeln
      */
     public void drawDecals(Frame frame, int camX, int camY) {
-        for (var d : decals) d.draw(frame, camX, camY);
+        timed.drawDecals(frame, camX, camY);
     }
 
     /**
@@ -298,11 +270,9 @@ public final class Effects {
      * @param camY vertikaler Versatz in Pixeln
      */
     public void draw(Frame frame, Frame emissive, int camX, int camY) {
-        for (var g : ghosts) g.draw(frame, emissive, camX, camY);
-        for (var b : blasts) b.draw(frame, emissive, camX, camY);
+        timed.drawBehindParticles(frame, emissive, camX, camY);
         particles.draw(frame, emissive, camX, camY);
-        for (var r : rings) r.draw(frame, emissive, camX, camY);
-        for (var b : bolts) b.draw(frame, emissive, camX, camY, random);
+        timed.drawOverParticles(frame, emissive, camX, camY, random);
     }
 
     /**
@@ -315,7 +285,7 @@ public final class Effects {
      * @param scale Vergrösserung der Zielebene gegenüber der Pixelwelt
      */
     public void drawTexts(Frame frame, PixelFont font, int camX, int camY, int scale) {
-        for (var t : texts) t.draw(frame, font, camX, camY, scale);
+        timed.drawTexts(frame, font, camX, camY, scale);
     }
 
     /**
@@ -326,8 +296,7 @@ public final class Effects {
      * @param camX Kameraversatz in Pixeln
      */
     public void light(LightMap lights, int camX) {
-        for (var f : flashes) f.light(lights, camX);
-        for (var b : blasts) b.light(lights, camX);
+        timed.light(lights, camX);
         particles.light(lights, camX);
     }
 }
