@@ -54,6 +54,12 @@ final class ShieldBearerBrain extends Brain {
     /** Abklingzeit bis zum nächsten Ausholen in Sekunden ({@value}). */
     private static final double COOLDOWN_SECONDS = 1.0;
 
+    /** Trägt einen Schild vor sich; wann er Treffer abhält, rechnet {@link DamageFactors}. */
+    @Override
+    public boolean bearsShield() {
+        return true;
+    }
+
     /** Rückt an die Figur heran. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {

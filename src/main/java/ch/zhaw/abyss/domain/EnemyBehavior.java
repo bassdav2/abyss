@@ -60,4 +60,24 @@ interface EnemyBehavior {
     default boolean immovable() {
         return false;
     }
+
+    /**
+     * Sagt, ob Gegner dieser Art einen Schild vor sich tragen, an dem Treffer von vorn abprallen.
+     * Nicht gemeint ist der Schild der Elite-Eigenschaft «Schildgenerator». Vorgabe: nein.
+     *
+     * @return {@code true}, wenn die Art einen Schild trägt
+     */
+    default boolean bearsShield() {
+        return false;
+    }
+
+    /**
+     * Sagt, ob Gegner dieser Art eine Schale tragen, die gewöhnliche Treffer von vorn fast ganz
+     * abfängt. Vorgabe: nein.
+     *
+     * @return {@code true}, wenn die Art eine Schale trägt
+     */
+    default boolean bearsShell() {
+        return false;
+    }
 }

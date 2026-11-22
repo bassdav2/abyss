@@ -50,6 +50,12 @@ final class CrabBrain extends Brain {
     /** Zuschlag auf die Abklingzeit je Staffel in Sekunden ({@value}). */
     private static final double COOLDOWN_STAGGER_SECONDS = .1;
 
+    /** Trägt eine Schale; wann sie Treffer abfängt, rechnet {@link DamageFactors}. */
+    @Override
+    public boolean bearsShell() {
+        return true;
+    }
+
     /** Rückt an die Figur heran. */
     @Override
     void approach(Enemy enemy, GameRun run, double seconds) {
