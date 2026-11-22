@@ -8,6 +8,9 @@ package ch.zhaw.abyss.domain;
  * Startwaffe, Startfähigkeit, Freischaltpreis in Kernen. Die Eigenheiten stehen als Abfragen mit
  * neutralem Standard am Ende; die Zahlen der Beschreibung wiederholen deren Konstanten. Namen und
  * Reihenfolge sind Speichervertrag und ändern sich nie.
+ *
+ * <p>Muster: Datentabelle (eine Zeile je Klasse, Eigenheiten als Abfragen mit neutralem Standard),
+ * Mitspieler {@link Weapon}, {@link ActiveModule}.
  */
 public enum DiverClass {
     /** Mechanikerin: billigere Werkstatt, ein Medkit-Platz und ein Start-Medkit mehr. */
