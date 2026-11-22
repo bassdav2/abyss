@@ -3,9 +3,9 @@ package ch.zhaw.abyss.domain;
 /**
  * Bewegliches Spielobjekt mit Kennung, Position und Geschwindigkeit. Basisklasse für Figuren
  * ({@link Actor}), Geschosse ({@link Projectile}) und Beute ({@link Pickup}): Die Bewegung unter
- * Schwerkraft ist damit so weit oben im Generalisierungsbaum zugeordnet wie möglich und nicht mehr
- * in jeder Klasse einzeln programmiert. Die Klasse kennt keine ABYSS-Begriffe und ist damit ein
- * erster Baustein für eine wiederverwendbare 2D-Physik.
+ * Schwerkraft ist damit so weit oben im Generalisierungsbaum zugeordnet wie möglich und steht
+ * einmal für alle Spielobjekte. Die Klasse kennt keine ABYSS-Begriffe und taugt damit als Baustein
+ * einer wiederverwendbaren 2D-Physik.
  */
 public abstract class Body {
     /**

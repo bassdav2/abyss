@@ -5,8 +5,9 @@ import java.util.Set;
 
 /**
  * Hält ein Geschoss, eine Welle oder eine Mine mit Flug- und Treffereigenschaften. Eigenschaften
- * wie Schwerkraft, Durchschlag und Explosion werden nach der Erzeugung über {@link GameRun}
- * gesetzt; die Bewegung übernimmt {@link Ballistics}, die Treffer {@link ProjectileHits}.
+ * wie Schwerkraft, Durchschlag und Explosion setzt der Aufrufer nach der Erzeugung durch {@link
+ * ProjectileSpawner}; die Bewegung übernimmt {@link Ballistics}, die Treffer {@link
+ * ProjectileHits}.
  *
  * <p>Die Felder sind paketintern, weil Erzeuger und Flugführung sie nach dem Abfeuern beschreiben
  * (Flugzustand des Simulationskerns).

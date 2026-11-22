@@ -4,7 +4,7 @@ package ch.zhaw.abyss.domain;
  * Hält die Masse der Spielwelt und klemmt Werte in einen Bereich.
  *
  * <p>Die Klasse kennt keine andere Klasse der Domäne. Wer in der Domäne ein Weltmass braucht, liest
- * es hier; {@link GameRun} bietet dieselben Werte den bestehenden Nutzern unter seinem Namen an.
+ * es hier; {@link GameRun} bietet dieselben Werte auch unter seinem Namen an.
  */
 public final class WorldGeometry {
     /** Breite eines Bildschirms in Welteinheiten. */

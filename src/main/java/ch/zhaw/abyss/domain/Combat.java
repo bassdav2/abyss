@@ -46,9 +46,7 @@ final class Combat {
         ORBIT
     }
 
-    /**
-     * Laufender Tauchgang. Ohne Leser seit dem Herauslösen der Mitarbeiter; bleibt als totes Feld.
-     */
+    /** Laufender Tauchgang. Ohne Leser (totes Feld). */
     private final GameRun run;
 
     private final ChainLightning chainLightning;
