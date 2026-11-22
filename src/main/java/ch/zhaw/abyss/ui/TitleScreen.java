@@ -13,6 +13,8 @@ import ch.zhaw.abyss.ui.gui.GuiColors;
 /**
  * Zeichnet den Titelbildschirm mit Hauptmenü, Statistikzeile und Versionsangabe.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class TitleScreen implements Screen {

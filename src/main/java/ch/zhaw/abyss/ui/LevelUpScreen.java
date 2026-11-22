@@ -15,6 +15,8 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 /**
  * Zeichnet die Upgrade-Wahl beim Level-Up mitten im Kampf und nimmt die gewählte Karte.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link OfferCards}.
  */
 final class LevelUpScreen implements Screen {

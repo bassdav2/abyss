@@ -15,6 +15,8 @@ import ch.zhaw.abyss.ui.gui.GuiMetrics;
 /**
  * Zeichnet den Bildschirm Steuerung mit der Tastenbelegung für Tauchgang und Menüs.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class HelpScreen implements Screen {

@@ -20,6 +20,8 @@ import java.util.List;
  * Zeichnet die Beute, den Schwarzmarkt und die Werkstatt eines Raums als Angebotskarten und nimmt
  * ein Angebot.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link OfferCards}.
  */
 final class RewardScreen implements Screen {

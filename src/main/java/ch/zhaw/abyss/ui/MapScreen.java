@@ -25,6 +25,8 @@ import java.util.Map;
 /**
  * Zeichnet die Bootskarte eines Tauchgangs: Sektoren mit ihren Wächtern und den aktuellen Raum.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class MapScreen implements Screen {

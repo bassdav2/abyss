@@ -17,6 +17,8 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
 /**
  * Zeichnet den Schrein eines Tauchgangs mit seinen Handelskarten und nimmt einen Handel an.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}.
  */
 final class ShrineScreen implements Screen {

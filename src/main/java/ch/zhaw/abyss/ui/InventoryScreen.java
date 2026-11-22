@@ -26,6 +26,8 @@ import java.util.ArrayList;
  * Zeichnet die Ausrüstung während eines Tauchgangs: Figur mit Werten, Waffe und Fähigkeit,
  * Upgrade-Raster mit Detail und Evolutionshinweis sowie die aktiven Synergien.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link
  * InventoryFigure}, {@link InventoryGrid} und {@link InventoryDetail}.
  */

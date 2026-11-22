@@ -18,6 +18,8 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * Zeichnet die Routenwahl eines Tauchgangs: Routenleiste über alle Räume und je nächstem Raum eine
  * Karte mit Kamerabild, Bedrohung und Raumzustand; betritt den gewählten Raum.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link RouteCard}.
  */
 final class RouteScreen implements Screen {

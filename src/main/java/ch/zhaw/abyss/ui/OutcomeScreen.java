@@ -17,6 +17,8 @@ import java.util.ArrayList;
  * Zeichnet das Ergebnis eines beendeten Tauchgangs: Kennzahlen, Build, Bericht der Talente und die
  * Wege zurück ins Menü oder in den nächsten Tauchgang.
  *
+ * <p>Zustandslos.
+ *
  * <p>Muster: State (konkreter Zustand), Kontext {@link ScreenFlow}, Mitspieler {@link OutcomeBuild}
  * und {@link OutcomeFooter}.
  */
