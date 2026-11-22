@@ -6,8 +6,8 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 /**
- * Ein Bild des Fensters: Bildzeit messen, simulieren, Hintergrund und Bildschirm zeichnen, das Bild
- * ausgeben und Meldungen des Dienstes zeigen.
+ * Führt jedes Bild des Fensters aus: misst die Bildzeit, simuliert, zeichnet Hintergrund und
+ * Bildschirm, gibt das Bild aus und zeigt Meldungen des Dienstes.
  *
  * <p>Muster: Pure Fabrication (trennt den Ablauf eines Bildes von der JavaFX-Hülle {@link
  * GameWindow}), Mitspieler {@link RunSession}, {@link ScreenFlow}, {@link SimulationClock}.

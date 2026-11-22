@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 /**
  * JavaFX-Anwendung und Startpunkt: verbindet Dateispeicher, Anwendungsdienst und Fenster.
  *
- * <p>Nicht zuständig für den Ton; ihn erzeugt heute noch {@link GameWindow} selbst.
+ * <p>Nicht zuständig für den Ton; ihn erzeugt {@link GameWindow}.
  *
  * <p>Muster: Creator (erzeugt Speicher, Dienst und Fenster), Mitspieler {@link GameWindow}.
  */
