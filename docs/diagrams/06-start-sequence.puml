@@ -33,6 +33,7 @@ S -> Start : setupFor(profile, loadout, seed)
 Start -> Start : owns(diver), owns(module), owns(weapon), maxPressure
 Start --> S : RunSetup
 S -> R ** : new GameRun(RunSetup)
+R -> R : Player.grantStart(Medkits, Schrott)
 R -> R : enterRoom(room(0,0))
 R -> R : CareerStart.apply(…), checkpoint = snapshot()
 S -> S : ProfileTransitions.startedRun(profile, loadout)

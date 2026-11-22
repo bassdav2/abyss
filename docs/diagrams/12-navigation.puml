@@ -27,7 +27,9 @@ package "Struktur (ui)" {
   - screen: ScreenId
   - states: EnumMap<ScreenId, Screen>
   ~ current(): Screen
-  ~ setScreen(next)
+  ~ levelUp()
+  ~ showOutcome()
+  - setScreen(next)
   ~ drawScreen(dt)
  }
  interface ScreenNavigation <<Rolle>> {
@@ -110,7 +112,7 @@ GameWindow ..|> ScreenServices
  Spiel --> LevelUp : offenes Level-Up\n(RunSession)
  LevelUp --> Spiel : play()
  LevelUp --> Pause : Esc
- Spiel --> Ergebnis : outcome()\nSieg / Niederlage (RunSession)
+ Spiel --> Ergebnis : showOutcome()\nSieg / Niederlage (RunSession)
  Ergebnis --> Spiel : nächster Durchlauf /\nneuer Tauchgang
  Ergebnis --> Talente : career()
  Ergebnis --> Freischalten : archive(0)
@@ -118,8 +120,8 @@ GameWindow ..|> ScreenServices
 legend bottom
  Jeder Bildschirm ist ein Zustand: ein Objekt einer Klasse, die Screen umsetzt. ScreenFlow ist der Kontext
  und schlägt den aktuellen Zustand bei jedem Aufruf über seine ScreenId nach; Screens erzeugt alle Zustände
- einmal je Fenster. Ein Pfeil zwischen zwei Bildschirmen ist ein Wechsel aus ScreenNavigation (das Level-Up öffnet RunSession über
- ScreenFlow.setScreen); jeder Wechsel wirkt sofort.
+ einmal je Fenster. Ein Pfeil zwischen zwei Bildschirmen ist ein Wechsel aus ScreenNavigation (Level-Up und Ergebnis öffnet RunSession
+ über ScreenFlow.levelUp() und ScreenFlow.showOutcome()); jeder Wechsel wirkt sofort.
  Escape führt aus Vorbereitung, Aussehen, Freischalten, Talente, Optionen und Steuerung zum Titel
  (Vorgabe von Screen.escape), aus Optionen und Steuerung nach einem Öffnen aus der Pause zurück in die Pause.
 endlegend

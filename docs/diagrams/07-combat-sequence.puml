@@ -47,7 +47,8 @@ R -> U : update(seconds)
 U -> B : behavior.update(enemy, run, seconds)
 B -> B : Vorlauf, dann BrainState des Zustands:\nVorwarnung, Angriff
 S -> S : recordOutcome()
-W -> R : drainEvents()
+W -> S : drainEvents()
+S -> R : drainEvents()
 W -> V : event(e, run, settings) → Funken, Zahlen, Trefferpause
 W -> V : render(run, …): liest über run.view()
 

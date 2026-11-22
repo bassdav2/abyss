@@ -30,6 +30,7 @@ package "application" {
   + chooseNextRoom(branch): boolean
   + take(offer): boolean
   + acceptDeal(deal): boolean
+  + drainEvents(): List<GameEvent>
   + saveRoom()
   + recordOutcome()
  }
@@ -116,6 +117,7 @@ package "domain" {
   + armored(): boolean
  }
  class Boss {
+  ~ {static} phaseAt(healthRatio): int
   ~ phaseFloor(): double
   ~ limitDamage(damage): double
   ~ expose(state, seconds): boolean
@@ -131,6 +133,7 @@ package "domain" {
   + update(enemy, run, seconds)
   + defeated(enemy, run)
   + detonate(enemy, run, player)
+  + anchorLanded(enemy): boolean
   + carriesCore(): boolean
   + immovable(): boolean
   + bearsShield(): boolean
@@ -139,6 +142,7 @@ package "domain" {
  abstract class Brain <<Schablonenmethode, Kontext State>> {
   + update(enemy, run, seconds) {final}
   ~ beginWindup(enemy, run) {final}
+  ~ beginStrike(enemy, run) {final}
   ~ finishStrike(enemy, run) {final}
   ~ approach(enemy, run, seconds) {abstract}
   ~ ready(enemy, run): boolean {abstract}
@@ -195,10 +199,11 @@ EnemyFactory ..> Enemy : erzeugt
 EnemyFactory ..> Boss : erzeugt
 Enemy --> "1" EnemyKind
 Enemy --> "1" EnemyBehavior
-Enemy ..> EnemyBehaviors : holt Verhalten
+EnemyFactory ..> EnemyBehaviors : holt Verhalten,\nübergibt es dem Konstruktor
 EnemyBehaviors ..> EnemyBehavior
 EnemyBehavior <|.. Brain
 Brain --> BrainState : STATES (EnumMap)
+Brain ..> Boss : phaseAt()
 BrainState <|.. States
 Brain <|-- Brains
 Brain <|-- BossBrain
