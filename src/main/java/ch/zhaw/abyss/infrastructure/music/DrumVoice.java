@@ -5,13 +5,8 @@ package ch.zhaw.abyss.infrastructure.music;
  * Snare, Clap, metallische Hi-Hats nach Art der TR-808, Becken, Toms, Rimshot, Shaker,
  * Industrie-Schlag, Rauschanstieg und Einschlag.
  *
- * <p>Ein Exemplar hält die Art fest und leitet an das Klangrezept weiter, das {@link
- * DrumSound#create} baut. Die Spurstimmen ({@link DrumTrackVoices}) bauen die Rezepte direkt.
- *
- * <p>Muster: Indirection (vor der Schablone), Mitspieler {@link DrumSound}.
- *
- * <p>Übergang: Konstruktor und die vier Weiterleitungen bleiben, solange die Leseklasse des Netzes
- * ({@code MusicVoiceLines}) die Stimme mit {@code new DrumVoice(kind, tune, seed)} baut.
+ * <p>Nicht zuständig für den Klang: Das Rezept einer Art baut {@link DrumSound#create}; die
+ * Spurstimmen ({@link DrumTrackVoices}) rufen es direkt.
  */
 final class DrumVoice {
     /** Schlagzeugart; Reihenfolge nie ändern. */
