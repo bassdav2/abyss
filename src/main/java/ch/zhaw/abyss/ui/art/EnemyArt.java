@@ -21,8 +21,8 @@ import java.util.Map;
  *
  * <p>Zeichnungsdaten: Leinwand und Anker je Gegner in Pixeln, Ursprung oben links.
  *
- * <p>Muster: Fassade (vor den Gegnerzeichnungen), Mitspieler {@code EnemyDrawing}, {@code
- * SpriteSpec}.
+ * <p>Muster: Fassade (vor den Gegnerzeichnungen) und Kontext der Strategie {@code EnemyDrawing}
+ * (Register Gegnerart zu Zeichnung), Mitspieler {@code SpriteSpec}.
  */
 public final class EnemyArt {
     /**

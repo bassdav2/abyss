@@ -6,7 +6,7 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * Eine Gegnerzeichnung: malt ein Bild einer Animation auf eine vorbereitete Leinwand.
  *
  * <p>Muster: Strategie (Schnittstelle); die konkreten Strategien sind Methodenreferenzen der
- * Familien- und Bossklassen, Mitspieler {@link EnemyArt}.
+ * Familien- und Bossklassen, Kontext {@link EnemyArt}.
  */
 @FunctionalInterface
 interface EnemyDrawing {

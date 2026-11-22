@@ -10,7 +10,7 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  * <p>Zustandslos. Alle Felder sind final; je Aufruf von {@code draw} entsteht ein eigenes Exemplar
  * (Methodenobjekt), das die Werte des Bildes für die Körperteile hält.
  *
- * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
+ * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Kontext {@link EnemyArt}.
  */
 final class CaptainArt {
     /** Erstes Bild der Ruhe, ab dem der Körper um ein Pixel absinkt. */

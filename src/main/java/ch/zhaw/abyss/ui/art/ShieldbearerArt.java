@@ -10,7 +10,7 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
+ * <p>Muster: Strategie (konkrete {@link EnemyDrawing}), Kontext {@link EnemyArt}.
  */
 final class ShieldbearerArt {
     /** Ausschlag des Schrittpendels des Schildträgers in Pixeln. */

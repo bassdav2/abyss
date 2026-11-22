@@ -9,7 +9,7 @@ import java.util.Map;
  *
  * <p>Zeichnungsdaten: Raster 16 x 16 Pixel, Ursprung oben links.
  *
- * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Mitspieler {@link IconArt}.
+ * <p>Muster: Strategie (je Symbol eine konkrete {@link Drawing}), Kontext {@link IconArt}.
  */
 final class AbilityIcons {
     /** Stufe des innersten Sonarbogens; der Radius ist ein Vielfaches davon. */

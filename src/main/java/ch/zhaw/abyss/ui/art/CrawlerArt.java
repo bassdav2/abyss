@@ -11,7 +11,7 @@ import ch.zhaw.abyss.ui.art.EnemyArt.Anim;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Mitspieler {@link EnemyArt}.
+ * <p>Muster: Strategie (je Gegner eine konkrete {@link EnemyDrawing}), Kontext {@link EnemyArt}.
  */
 final class CrawlerArt {
     /** Zahl der Beine des Schrottläufers. */

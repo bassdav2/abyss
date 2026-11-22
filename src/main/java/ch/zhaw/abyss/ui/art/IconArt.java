@@ -19,7 +19,9 @@ import java.util.Map;
  * CommonUpgradeIcons}, {@link RareUpgradeIcons}, {@link LegendaryAndCursedIcons}, {@link
  * EvolutionIcons}, {@link WeaponIcons}, {@link AbilityIcons} und in {@link Symbol}.
  *
- * <p>Muster: Fassade (vor den Symboltabellen), Mitspieler {@link SpriteCache}, {@link SpriteSpec}.
+ * <p>Muster: Fassade (vor den Symboltabellen) und Kontext der Strategie {@link Drawing} (Tabellen
+ * Upgrade, Waffe, Fähigkeit und Name zu Zeichnung), Mitspieler {@link SpriteCache}, {@link
+ * SpriteSpec}.
  */
 public final class IconArt {
     /** Kantenlänge eines Symbols. */

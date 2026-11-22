@@ -6,7 +6,7 @@ import java.util.Random;
  * Eine Möbelwahl: malt zum gezogenen Möbelplatz eines Raumthemas das passende Möbel.
  *
  * <p>Muster: Strategie (Schnittstelle); die konkreten Strategien sind die Einträge der Tabelle
- * Thema zu Möbelwahl, Mitspieler {@link ThemeFurniture}.
+ * Thema zu Möbelwahl, Kontext {@link ThemeFurniture}.
  */
 @FunctionalInterface
 interface FurniturePicker {
