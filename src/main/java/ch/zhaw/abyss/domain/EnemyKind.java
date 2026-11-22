@@ -4,7 +4,8 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Gegnerarten mit ihren Grundwerten und ihrer Einordnung als Boss, Schwarm, fliegend oder ortsfest.
+ * Gegnerarten mit ihren Grundwerten und ihrer Einordnung als Boss, Schwarm, fliegend, ortsfest oder
+ * lauernd.
  *
  * <p>Nicht zuständig für das Verhalten einer Art ({@link EnemyBehaviors}) und für die Anpassung der
  * Werte an Tiefe, Schwierigkeit und Bedrohung ({@link GameRun}).
@@ -108,6 +109,9 @@ public enum EnemyKind {
                     DRONE, GLOWFISH, NANODRONE, JELLY, TURRET, BROOD, SEEKER, SMUGGLER, PRISM,
                     LANCER, EMPRESS);
 
+    /** Lauernde Arten, die verborgen unter den Bodengittern zur Figur ziehen. */
+    private static final Set<EnemyKind> LURKING = EnumSet.of(EEL);
+
     /** Panzerfaktor einer Art ohne Panzerung ({@value}; 1 = unverändert). */
     private static final double UNARMORED = 1;
 
@@ -207,6 +211,15 @@ public enum EnemyKind {
      */
     public boolean flying() {
         return FLYING.contains(this);
+    }
+
+    /**
+     * @return {@code true} für lauernde Arten, die verborgen unter den Bodengittern zur Figur
+     *     ziehen: Sie starten nie auf einem Steg, behalten als Nachrücker ihre Höhe und lassen sich
+     *     nicht von eng stehenden Gegnern wegschieben ({@link Enemy#separable()})
+     */
+    public boolean lurking() {
+        return LURKING.contains(this);
     }
 
     /**
