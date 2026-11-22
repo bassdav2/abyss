@@ -24,11 +24,10 @@ import java.util.List;
  * im Spielstand und werden nie umbenannt.
  *
  * <p>Datentabelle: Je Zeile Titel, Beschreibung, Bodenkombination, Luftangriff, Krit-Zuschlag,
- * Brandchance, frei ab Start und optional «nur über die Laufbahn». Jeder Schlag entsteht über
- * {@link Swing#strike} mit Zeitfenstern ({@code time}: Ausholen, Trefferfenster, Nachlauf in
- * Sekunden), Trefferzone ({@code zone}: Reichweite, Höhe in Welteinheiten) und Wirkung ({@code
- * hit}: Grundschaden, Rückstoss, Vorwärtsschub), ein Schuss über {@link Swing#shot} ohne
- * Trefferzone.
+ * Brandchance, frei ab Start und optional «nur über die Talente». Jeder Schlag entsteht über {@link
+ * Swing#strike} mit Zeitfenstern ({@code time}: Ausholen, Trefferfenster, Nachlauf in Sekunden),
+ * Trefferzone ({@code zone}: Reichweite, Höhe in Welteinheiten) und Wirkung ({@code hit}:
+ * Grundschaden, Rückstoss, Vorwärtsschub), ein Schuss über {@link Swing#shot} ohne Trefferzone.
  */
 public enum Weapon {
     WRENCH(
@@ -171,7 +170,7 @@ public enum Weapon {
     private final boolean startsUnlocked, career;
 
     /**
-     * Legt eine Waffe an, die auch ohne Laufbahn erhältlich ist.
+     * Legt eine Waffe an, die auch ohne Talente erhältlich ist.
      *
      * @param title angezeigter Name
      * @param description Beschreibung für Auswahl und Inventar
@@ -202,7 +201,7 @@ public enum Weapon {
      * @param critBonus zusätzliche kritische Trefferchance 0 bis 1
      * @param burnChance Grundchance 0 bis 1, Gegner zu entzünden
      * @param startsUnlocked {@code true}, wenn die Waffe ohne Freischaltung im Pool liegt
-     * @param career {@code true}, wenn die Waffe nur über einen Skill-Baum der Laufbahn erhältlich
+     * @param career {@code true}, wenn die Waffe nur über einen Skill-Baum der Talente erhältlich
      *     ist
      */
     Weapon(
@@ -298,9 +297,9 @@ public enum Weapon {
     }
 
     /**
-     * Fragt, ob die Waffe nur über die Laufbahn erhältlich ist.
+     * Fragt, ob die Waffe nur über die Talente erhältlich ist.
      *
-     * @return {@code true}, wenn die Waffe nur über einen Skill-Baum der Laufbahn erhältlich ist
+     * @return {@code true}, wenn die Waffe nur über einen Skill-Baum der Talente erhältlich ist
      */
     public boolean career() {
         return career;
