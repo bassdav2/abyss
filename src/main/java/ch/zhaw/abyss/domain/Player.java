@@ -39,9 +39,6 @@ public final class Player extends Actor {
     /** Platzhalter für das Leben, bis {@link #recompute()} das Maximum setzt. */
     private static final int PLACEHOLDER_HEALTH = 100;
 
-    /** Zusätzliches Grundleben im Entdeckermodus. */
-    private static final int EXPLORER_BONUS_HEALTH = 50;
-
     /** Medkits zum Start für die Klasse Mechaniker. */
     private static final int MECHANIC_START_REPAIR_KITS = 2;
 
@@ -78,20 +75,8 @@ public final class Player extends Actor {
      */
     static final double EXPLORER_DAMAGE_FACTOR = 1.2;
 
-    /** Klasse der Figur; fest für den Tauchgang. */
-    final DiverClass diver;
-
-    /** Gewählte Fähigkeit; fest für den Tauchgang. */
-    final ActiveModule module;
-
-    /** {@code true} im Entdeckermodus mit mehr Leben und mehr Schaden. */
-    final boolean explorer;
-
-    /** Zusätzliches Grundleben aus Vorbereitung und Entdeckermodus. */
-    final double bonusHealth;
-
-    /** Dauerhafte Boni aus den Talenten. */
-    final MetaBonus meta;
+    /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe und Talente; je Figur ein Exemplar. */
+    final Build build;
 
     /**
      * Eingebaute Upgrades mit ihrer Stufe, in fester Enum-Reihenfolge. Die Domäne liest dieses
@@ -122,9 +107,6 @@ public final class Player extends Actor {
 
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
-
-    /** Aktuelle Waffe; eine Waffe aus der Beute ersetzt sie mitten im Tauchgang. */
-    Weapon weapon;
 
     /** Waffenstufe aus der Werkstatt, ab 0. */
     int weaponLevel;
@@ -246,12 +228,7 @@ public final class Player extends Actor {
             double bonus,
             MetaBonus meta) {
         super(PLAYER_ID, START_X, GameRun.FLOOR, HIT_WIDTH, HEIGHT, PLACEHOLDER_HEALTH);
-        this.meta = meta;
-        this.diver = diver;
-        this.weapon = weapon;
-        this.module = module;
-        this.explorer = explorer;
-        this.bonusHealth = bonus + (explorer ? EXPLORER_BONUS_HEALTH : 0);
+        build = new Build(diver, weapon, module, explorer, bonus, meta);
         recompute();
         health = maxHealth;
         energy = stats.maxEnergy();
@@ -266,7 +243,12 @@ public final class Player extends Actor {
     void recompute() {
         stats =
                 StatSheet.compute(
-                        diver, weapon, weaponLevel, items, bonusHealth - healthPenalty, meta);
+                        build.diver,
+                        build.weapon,
+                        weaponLevel,
+                        items,
+                        build.bonusHealth - healthPenalty,
+                        build.meta);
         maxHealth = stats.maxHealth();
         health = Math.min(health, maxHealth);
         energy = Math.min(energy, stats.maxEnergy());
@@ -434,7 +416,7 @@ public final class Player extends Actor {
      * @return Klasse
      */
     public DiverClass diver() {
-        return diver;
+        return build.diver;
     }
 
     /**
@@ -443,7 +425,7 @@ public final class Player extends Actor {
      * @return Waffe
      */
     public Weapon weapon() {
-        return weapon;
+        return build.weapon;
     }
 
     /**
@@ -461,7 +443,7 @@ public final class Player extends Actor {
      * @return Fähigkeit
      */
     public ActiveModule module() {
-        return module;
+        return build.module;
     }
 
     /**
@@ -470,7 +452,7 @@ public final class Player extends Actor {
      * @return {@code true} im Entdeckermodus
      */
     public boolean explorer() {
-        return explorer;
+        return build.explorer;
     }
 
     /**
@@ -658,7 +640,7 @@ public final class Player extends Actor {
      * @return volle Abklingzeit in Sekunden
      */
     public double abilityCooldownTotal() {
-        return module.cooldown() * stats.cooldown() * stats.moduleCooldown();
+        return build.module.cooldown() * stats.cooldown() * stats.moduleCooldown();
     }
 
     /**
@@ -713,8 +695,8 @@ public final class Player extends Actor {
      * @return Schaden
      */
     public double attackDamage() {
-        var next = weapon.combo().get(comboStep % weapon.combo().size());
-        return next.damage() * stats.damage() * (explorer ? EXPLORER_DAMAGE_FACTOR : 1);
+        var next = build.weapon.combo().get(comboStep % build.weapon.combo().size());
+        return next.damage() * stats.damage() * (build.explorer ? EXPLORER_DAMAGE_FACTOR : 1);
     }
 
     /**
@@ -723,7 +705,7 @@ public final class Player extends Actor {
      * @return Reichweite in Welteinheiten
      */
     public double attackReach() {
-        return weapon.combo().getFirst().reach() * stats.reach();
+        return build.weapon.combo().getFirst().reach() * stats.reach();
     }
 
     /**

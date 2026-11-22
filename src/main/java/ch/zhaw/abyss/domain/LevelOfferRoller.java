@@ -58,7 +58,7 @@ final class LevelOfferRoller {
      */
     List<Offer> roll() {
         var player = run.player;
-        int count = BASE_OFFER_COUNT + player.meta.choices() + player.stacks(Item.COMPASS);
+        int count = BASE_OFFER_COUNT + player.build.meta.choices() + player.stacks(Item.COMPASS);
         var minimum =
                 (player.level - player.pendingLevelUps + 1) % RARE_LEVEL_INTERVAL == 0
                         ? Rarity.RARE

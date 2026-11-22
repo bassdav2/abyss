@@ -87,7 +87,7 @@ final class EnemyDefeat {
      */
     private void countAndDropLoot(Enemy e, Player p) {
         run.countKill();
-        run.weaponKills.merge(p.weapon, 1, Integer::sum);
+        run.weaponKills.merge(p.build.weapon, 1, Integer::sum);
         boolean summoned = e.parentId != 0;
         int salvage =
                 summoned

@@ -247,7 +247,7 @@ class SwarmTest {
         var run = TestRuns.standard();
         TestRuns.empty(run);
         var mite = swarm(run, EnemyKind.MITE, run.player.x, GameRun.FLOOR);
-        run.player.swing = run.player.weapon.combo().getFirst();
+        run.player.swing = run.player.build.weapon.combo().getFirst();
         assertTrue(run.combat.hurtPlayer(5, mite.x, mite, true));
         assertNotNull(run.player.swing, "Angriff läuft weiter");
         assertTrue(run.player.invulnerableTime <= .5 + 1e-9);

@@ -70,7 +70,7 @@ final class HarpoonVolley {
         double originX = p.x + p.facing * MUZZLE_OFFSET_X, originY = p.y - MUZZLE_HEIGHT;
         double aim = aimAssist(originX, originY);
         int count = 1 + p.stats.extraProjectiles();
-        if (p.weapon == Weapon.PLASMA) {
+        if (p.build.weapon == Weapon.PLASMA) {
             plasmaVolley.fire(swing, originX, originY, aim, count);
             return;
         }

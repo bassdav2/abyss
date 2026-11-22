@@ -72,8 +72,9 @@ final class MeleeStrike {
                 bladeWaves.fire(swing, p.facing);
             }
             strikeZone.hit(swing, false);
-            if (p.weapon == Weapon.ANCHOR && p.swingIndex == SECOND_SWING_INDEX && !p.swingFired)
-                anchorWaves(swing);
+            if (p.build.weapon == Weapon.ANCHOR
+                    && p.swingIndex == SECOND_SWING_INDEX
+                    && !p.swingFired) anchorWaves(swing);
         }
     }
 

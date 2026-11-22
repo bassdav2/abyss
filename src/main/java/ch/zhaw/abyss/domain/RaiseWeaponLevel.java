@@ -43,6 +43,6 @@ record RaiseWeaponLevel() implements Reward {
                         player.x,
                         player.y,
                         0,
-                        player.weapon.title() + " Stufe " + player.weaponLevel));
+                        player.build.weapon.title() + " Stufe " + player.weaponLevel));
     }
 }

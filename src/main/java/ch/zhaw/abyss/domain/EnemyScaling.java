@@ -226,6 +226,6 @@ final class EnemyScaling {
                 * (1 + DAMAGE_PER_ESCALATION_SHARE * run.view().escalation())
                 * (1 + run.setup.pressure() * DAMAGE_PER_PRESSURE_SHARE)
                 * (run.player.stacks(Item.GREED) > 0 ? GREED_DAMAGE_FACTOR : 1)
-                * (run.player.explorer ? EXPLORER_DAMAGE_FACTOR : 1);
+                * (run.player.build.explorer ? EXPLORER_DAMAGE_FACTOR : 1);
     }
 }

@@ -100,10 +100,10 @@ final class ComboAttack {
     void startSwing() {
         var p = run.player;
         boolean air = !p.grounded;
-        var combo = p.weapon.combo();
+        var combo = p.build.weapon.combo();
         Swing swing;
         if (air) {
-            swing = p.weapon.air();
+            swing = p.build.weapon.air();
             p.swingIndex = AIR_SWING_INDEX;
         } else {
             if (p.comboTimer <= 0) p.comboStep = FIRST_COMBO_STEP;

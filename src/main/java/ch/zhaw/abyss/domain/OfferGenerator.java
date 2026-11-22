@@ -141,7 +141,7 @@ final class OfferGenerator {
                 && run.rng.nextInt(PERCENT) < WEAPON_OFFER_CHANCE_PERCENT) {
             var weapons =
                     run.setup.weaponPool().stream()
-                            .filter(w -> w != player.weapon)
+                            .filter(w -> w != player.build.weapon)
                             .sorted()
                             .toList();
             if (!weapons.isEmpty())
@@ -176,7 +176,7 @@ final class OfferGenerator {
      * @return Preisfaktor der Werkstatt für die Figur; 1 bedeutet unverändert
      */
     private double discount() {
-        return run.player.diver == DiverClass.MECHANIC ? MECHANIC_PRICE_FACTOR : 1;
+        return run.player.build.diver == DiverClass.MECHANIC ? MECHANIC_PRICE_FACTOR : 1;
     }
 
     /**

@@ -122,7 +122,9 @@ final class OrbitalBlades {
      * @return Kreiselmesser aus Upgrades und Talenten, 0 ohne Kreiselmesser
      */
     static int orbitalCount(Player p) {
-        return p.stacks(Item.ORBITAL) + p.meta.orbitals() + (storm(p) ? STORM_BLADE_COUNT : 0);
+        return p.stacks(Item.ORBITAL)
+                + p.build.meta.orbitals()
+                + (storm(p) ? STORM_BLADE_COUNT : 0);
     }
 
     /**

@@ -99,7 +99,7 @@ final class StrikeZone {
                             p.y - height + AIR_ZONE_DROP,
                             reach + AIR_ZONE_BACK_REACH,
                             height);
-        else if (p.weapon == Weapon.SCYTHE && p.swingIndex == ComboAttack.THIRD_SWING_INDEX)
+        else if (p.build.weapon == Weapon.SCYTHE && p.swingIndex == ComboAttack.THIRD_SWING_INDEX)
             // Sensenschwung rundherum: trifft vor und hinter der Figur
             zone = new Bounds(p.x - reach, p.y - height - GROUND_ZONE_LIFT, reach * 2, height);
         else
@@ -156,7 +156,7 @@ final class StrikeZone {
             p.swingHits.add(e.id);
             run.combat.hitEnemy(e, damage, Combat.Source.MELEE, swing.knockback(), p.x);
             if (p.chainedThisSwing) continue;
-            if (p.weapon.chains()) {
+            if (p.build.weapon.chains()) {
                 p.chainedThisSwing = true;
                 run.combat.chain(e, damage * WEAPON_CHAIN_DAMAGE_SHARE, WEAPON_CHAIN_RANGE);
             }
