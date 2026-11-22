@@ -78,6 +78,9 @@ final class RouteScreen {
     /** Seitenlänge des Wahlrahmens in Oberflächenpixeln: {@value}. */
     private static final int CURSOR_UI_PX = 14;
 
+    /** Räume je Sektion, für die Kürzel der Routenleiste: {@value}. */
+    private static final int SECTOR = RoomGenerator.SECTOR_ROOMS;
+
     /** Oberkante der Sektionskürzel in Oberflächenpixeln: {@value}. */
     private static final int SECTOR_LABEL_Y_UI_PX = 88;
 
@@ -211,9 +214,6 @@ final class RouteScreen {
                     color);
         } else f.fill(x + 1, DOT_Y_UI_PX, DOT_UI_PX, DOT_UI_PX, color);
     }
-
-    /** Räume je Sektion, für die Kürzel der Routenleiste: {@value}. */
-    private static final int SECTOR = RoomGenerator.SECTOR_ROOMS;
 
     /**
      * Betritt einen Raum per Index.
