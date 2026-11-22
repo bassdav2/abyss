@@ -16,18 +16,6 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  * senkrechten Kameraversatz in Pixeln sowie Silhouetten- und Kantenfarbe als ARGB.
  */
 final class ForegroundPainter {
-    /** Wertecode der Silhouette «durchhängender Träger». */
-    private static final int KIND_GIRDER = 0;
-
-    /** Wertecode der Silhouette «Pfeiler». */
-    private static final int KIND_PILLAR = 1;
-
-    /** Wertecode der Silhouette «Treppe». */
-    private static final int KIND_STAIRS = 2;
-
-    /** Wertecode der Silhouette «Maschinenblock». */
-    private static final int KIND_BLOCK = 3;
-
     /** Parallaxe des Vordergrunds: er zieht schneller vorbei als die Welt (Faktor). */
     private static final double PARALLAX_FACTOR = 1.35;
 
@@ -40,32 +28,32 @@ final class ForegroundPainter {
     /** Rand ausserhalb des Bildes, in dem Silhouetten noch gezeichnet werden, in Pixeln. */
     private static final int VISIBILITY_MARGIN_PX = 40;
 
-    /** Länge der Treppe in Pixeln. */
-    private static final int STAIRS_LENGTH_PX = 60;
+    /** Länge der Strebe in Pixeln. */
+    private static final int STRUT_LENGTH_PX = 60;
 
-    /** Höhe des untersten Treppenblocks über dem unteren Bildrand in Pixeln. */
-    private static final int STAIRS_BASE_HEIGHT_PX = 20;
+    /** Höhe des untersten Strebenblocks über dem unteren Bildrand in Pixeln. */
+    private static final int STRUT_BASE_HEIGHT_PX = 20;
 
-    /** Kantenlänge eines Treppenblocks in Pixeln. */
-    private static final int STAIRS_BLOCK_PX = 3;
+    /** Kantenlänge eines Strebenblocks in Pixeln. */
+    private static final int STRUT_BLOCK_PX = 3;
 
-    /** Höhe des Maschinenblocks in Pixeln. */
-    private static final int BLOCK_HEIGHT_PX = 34;
+    /** Höhe der Maschine in Pixeln. */
+    private static final int MACHINE_HEIGHT_PX = 34;
 
-    /** Breite des Maschinenblocks in Pixeln. */
-    private static final int BLOCK_WIDTH_PX = 50;
+    /** Breite der Maschine in Pixeln. */
+    private static final int MACHINE_WIDTH_PX = 50;
 
-    /** Abstand des Aufbaus vom linken Rand des Maschinenblocks in Pixeln. */
-    private static final int BLOCK_TOP_OFFSET_PX = 6;
+    /** Abstand des Aufbaus vom linken Rand der Maschine in Pixeln. */
+    private static final int MACHINE_TOP_OFFSET_PX = 6;
 
     /** Höhe der Oberkante des Aufbaus über dem unteren Bildrand in Pixeln. */
-    private static final int BLOCK_TOP_HEIGHT_PX = 44;
+    private static final int MACHINE_TOP_HEIGHT_PX = 44;
 
-    /** Breite des Aufbaus auf dem Maschinenblock in Pixeln. */
-    private static final int BLOCK_TOP_WIDTH_PX = 16;
+    /** Breite des Aufbaus auf der Maschine in Pixeln. */
+    private static final int MACHINE_TOP_WIDTH_PX = 16;
 
-    /** Höhe des Aufbaus auf dem Maschinenblock in Pixeln. */
-    private static final int BLOCK_TOP_PIECE_HEIGHT_PX = 10;
+    /** Höhe des Aufbaus auf der Maschine in Pixeln. */
+    private static final int MACHINE_TOP_PIECE_HEIGHT_PX = 10;
 
     /** Grundlänge einer Kette in Pixeln; dazu kommt die doppelte Grösse. */
     private static final int CHAIN_BASE_LENGTH_PX = 40;
@@ -76,38 +64,38 @@ final class ForegroundPainter {
     /** Kantenlänge eines Kettenglieds in Pixeln. */
     private static final int CHAIN_LINK_PX = 2;
 
-    /** Grundspannweite eines Trägers in Pixeln; dazu kommt seine Grösse. */
-    private static final int GIRDER_BASE_SPAN_PX = 40;
+    /** Grundspannweite eines Kabels in Pixeln; dazu kommt seine Grösse. */
+    private static final int CABLE_BASE_SPAN_PX = 40;
 
-    /** Höhe der Trägerenden unter dem oberen Bildrand in Pixeln. */
-    private static final int GIRDER_TOP_PX = 4;
+    /** Höhe der Kabelenden unter dem oberen Bildrand in Pixeln. */
+    private static final int CABLE_TOP_PX = 4;
 
-    /** Durchhang des Trägers je Grösseneinheit auf der Parabel (Faktor). */
-    private static final int GIRDER_SAG_FACTOR = 4;
+    /** Durchhang des Kabels je Grösseneinheit auf der Parabel (Faktor). */
+    private static final int CABLE_SAG_FACTOR = 4;
 
-    /** Dicke des Trägers in Pixeln. */
-    private static final int GIRDER_THICKNESS_PX = 3;
+    /** Dicke des Kabels in Pixeln. */
+    private static final int CABLE_THICKNESS_PX = 3;
 
-    /** Breite eines Pfeilers in Pixeln. */
-    private static final int PILLAR_WIDTH_PX = 6;
+    /** Breite eines Rohrs in Pixeln. */
+    private static final int PIPE_WIDTH_PX = 6;
 
-    /** Deckkraft eines Pfeilers. */
-    private static final double PILLAR_ALPHA = .88;
+    /** Deckkraft eines Rohrs. */
+    private static final double PIPE_ALPHA = .88;
 
-    /** Höhe des obersten Bands am Pfeiler in Pixeln. */
-    private static final int PILLAR_BAND_TOP_PX = 20;
+    /** Höhe des obersten Bands am Rohr in Pixeln. */
+    private static final int PIPE_BAND_TOP_PX = 20;
 
-    /** Abstand der Bänder am Pfeiler in Pixeln. */
-    private static final int PILLAR_BAND_SPACING_PX = 60;
+    /** Abstand der Bänder am Rohr in Pixeln. */
+    private static final int PIPE_BAND_SPACING_PX = 60;
 
-    /** Überstand eines Bands links des Pfeilers in Pixeln. */
-    private static final int PILLAR_BAND_OVERHANG_PX = 2;
+    /** Überstand eines Bands links des Rohrs in Pixeln. */
+    private static final int PIPE_BAND_OVERHANG_PX = 2;
 
-    /** Breite eines Bands am Pfeiler in Pixeln. */
-    private static final int PILLAR_BAND_WIDTH_PX = 10;
+    /** Breite eines Bands am Rohr in Pixeln. */
+    private static final int PIPE_BAND_WIDTH_PX = 10;
 
-    /** Höhe eines Bands am Pfeiler in Pixeln. */
-    private static final int PILLAR_BAND_HEIGHT_PX = 3;
+    /** Höhe eines Bands am Rohr in Pixeln. */
+    private static final int PIPE_BAND_HEIGHT_PX = 3;
 
     private final Frame frame;
 
@@ -133,58 +121,59 @@ final class ForegroundPainter {
             int x = (int) Math.round(f.x() - camX * parallax);
             if (x < -VISIBILITY_MARGIN_PX || x > WIDTH_PX + VISIBILITY_MARGIN_PX) continue;
             switch (f.kind()) {
-                case KIND_GIRDER -> drawGirder(f, x, camY, dark, rim);
-                case KIND_PILLAR -> drawPillar(x, camY, dark, rim);
-                case KIND_STAIRS -> drawStairs(x, camY, dark);
-                case KIND_BLOCK -> drawBlock(x, camY, dark, rim);
+                case RoomArt.FOREGROUND_CABLE -> drawCable(f, x, camY, dark, rim);
+                case RoomArt.FOREGROUND_PIPE -> drawPipe(x, camY, dark, rim);
+                case RoomArt.FOREGROUND_STRUT -> drawStrut(x, camY, dark);
+                case RoomArt.FOREGROUND_MACHINE -> drawMachine(x, camY, dark, rim);
                 default -> drawChain(f, x, camY, dark);
             }
         }
     }
 
-    private void drawGirder(RoomArt.Foreground f, int x, int camY, int dark, int rim) {
-        int span = GIRDER_BASE_SPAN_PX + f.size();
+    private void drawCable(RoomArt.Foreground f, int x, int camY, int dark, int rim) {
+        int span = CABLE_BASE_SPAN_PX + f.size();
         for (int i = 0; i <= span; i++) {
             double t = i / (double) span;
             int y =
-                    (int) Math.round(GIRDER_TOP_PX + GIRDER_SAG_FACTOR * f.size() * t * (1 - t))
+                    (int) Math.round(CABLE_TOP_PX + CABLE_SAG_FACTOR * f.size() * t * (1 - t))
                             + camY;
-            frame.fill(x + i, y, 1, GIRDER_THICKNESS_PX, dark);
+            frame.fill(x + i, y, 1, CABLE_THICKNESS_PX, dark);
             frame.pixel(x + i, y, rim);
         }
     }
 
-    private void drawPillar(int x, int camY, int dark, int rim) {
-        frame.fill(x, 0, PILLAR_WIDTH_PX, HEIGHT_PX, Argb.alpha(dark, PILLAR_ALPHA));
+    private void drawPipe(int x, int camY, int dark, int rim) {
+        frame.fill(x, 0, PIPE_WIDTH_PX, HEIGHT_PX, Argb.alpha(dark, PIPE_ALPHA));
         frame.fill(x + 1, 0, 1, HEIGHT_PX, rim);
-        for (int y = PILLAR_BAND_TOP_PX; y < HEIGHT_PX; y += PILLAR_BAND_SPACING_PX)
+        for (int y = PIPE_BAND_TOP_PX; y < HEIGHT_PX; y += PIPE_BAND_SPACING_PX)
             frame.fill(
-                    x - PILLAR_BAND_OVERHANG_PX,
+                    x - PIPE_BAND_OVERHANG_PX,
                     y + camY,
-                    PILLAR_BAND_WIDTH_PX,
-                    PILLAR_BAND_HEIGHT_PX,
+                    PIPE_BAND_WIDTH_PX,
+                    PIPE_BAND_HEIGHT_PX,
                     dark);
     }
 
-    private void drawStairs(int x, int camY, int dark) {
-        for (int i = 0; i < STAIRS_LENGTH_PX; i++)
+    private void drawStrut(int x, int camY, int dark) {
+        for (int i = 0; i < STRUT_LENGTH_PX; i++)
             frame.fill(
                     x + i,
-                    HEIGHT_PX - STAIRS_BASE_HEIGHT_PX - i / 2 + camY,
-                    STAIRS_BLOCK_PX,
-                    STAIRS_BLOCK_PX,
+                    HEIGHT_PX - STRUT_BASE_HEIGHT_PX - i / 2 + camY,
+                    STRUT_BLOCK_PX,
+                    STRUT_BLOCK_PX,
                     dark);
     }
 
-    private void drawBlock(int x, int camY, int dark, int rim) {
-        frame.fill(x, HEIGHT_PX - BLOCK_HEIGHT_PX + camY, BLOCK_WIDTH_PX, BLOCK_HEIGHT_PX, dark);
+    private void drawMachine(int x, int camY, int dark, int rim) {
         frame.fill(
-                x + BLOCK_TOP_OFFSET_PX,
-                HEIGHT_PX - BLOCK_TOP_HEIGHT_PX + camY,
-                BLOCK_TOP_WIDTH_PX,
-                BLOCK_TOP_PIECE_HEIGHT_PX,
+                x, HEIGHT_PX - MACHINE_HEIGHT_PX + camY, MACHINE_WIDTH_PX, MACHINE_HEIGHT_PX, dark);
+        frame.fill(
+                x + MACHINE_TOP_OFFSET_PX,
+                HEIGHT_PX - MACHINE_TOP_HEIGHT_PX + camY,
+                MACHINE_TOP_WIDTH_PX,
+                MACHINE_TOP_PIECE_HEIGHT_PX,
                 dark);
-        frame.fill(x, HEIGHT_PX - BLOCK_HEIGHT_PX + camY, BLOCK_WIDTH_PX, 1, rim);
+        frame.fill(x, HEIGHT_PX - MACHINE_HEIGHT_PX + camY, MACHINE_WIDTH_PX, 1, rim);
     }
 
     private void drawChain(RoomArt.Foreground f, int x, int camY, int dark) {

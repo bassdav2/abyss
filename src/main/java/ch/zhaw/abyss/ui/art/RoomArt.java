@@ -43,19 +43,19 @@ public final class RoomArt {
     static final int FLICKER_BROKEN = 3;
 
     /** Vordergrundart {@link Foreground#kind()}: hängendes Kabel. */
-    static final int FOREGROUND_CABLE = 0;
+    public static final int FOREGROUND_CABLE = 0;
 
     /** Vordergrundart {@link Foreground#kind()}: senkrechtes Rohr. */
-    static final int FOREGROUND_PIPE = 1;
+    public static final int FOREGROUND_PIPE = 1;
 
     /** Vordergrundart {@link Foreground#kind()}: Strebe. */
-    static final int FOREGROUND_STRUT = 2;
+    public static final int FOREGROUND_STRUT = 2;
 
     /** Vordergrundart {@link Foreground#kind()}: Maschine am unteren Rand. */
-    static final int FOREGROUND_MACHINE = 3;
+    public static final int FOREGROUND_MACHINE = 3;
 
     /** Vordergrundart {@link Foreground#kind()}: Kette. */
-    static final int FOREGROUND_CHAIN = 4;
+    public static final int FOREGROUND_CHAIN = 4;
 
     /** Sektionsnummer der Hecksektion. */
     static final int STERN_SECTION = 0;
