@@ -171,7 +171,7 @@ final class KillFeedback {
     private void enemyDown(EventContext context) {
         GameEvent e = context.event();
         double shake = context.shake();
-        var down = kind(e.amount());
+        var down = context.enemyKind();
         if (down.swarm() || down == EnemyKind.EGG) {
             swarmDown(context, down);
             return;
@@ -236,7 +236,7 @@ final class KillFeedback {
                     y + r.nextInt(BOSS_EXPLOSION_RANGE_Y_PX) - BOSS_EXPLOSION_HALF_RANGE_Y_PX,
                     BOSS_EXPLOSION_MIN_RADIUS_PX + r.nextInt(BOSS_EXPLOSION_RADIUS_RANGE_PX),
                     false);
-        if ((int) e.amount() == EnemyKind.EMPRESS.ordinal())
+        if (context.enemyKind() == EnemyKind.EMPRESS)
             for (int i = 0; i < EMPRESS_RING_COUNT; i++)
                 fx.ring(
                         x,
@@ -259,16 +259,5 @@ final class KillFeedback {
         feel.flash = BOSS_DOWN_FLASH_SHARE;
         feel.flashColor = Pal.WHITE;
         hud.banner(e.text().toUpperCase(), "BEZWUNGEN", Pal.RUST_6, BOSS_DOWN_BANNER_SECONDS);
-    }
-
-    /**
-     * Liefert die Gegnerart zur Ordnungszahl, auf den gültigen Bereich geklemmt.
-     *
-     * @param ordinal Ordnungszahl aus dem Betrag des Ereignisses
-     * @return Gegnerart
-     */
-    private static EnemyKind kind(double ordinal) {
-        var kinds = EnemyKind.values();
-        return kinds[(int) Math.max(0, Math.min(kinds.length - 1, ordinal))];
     }
 }

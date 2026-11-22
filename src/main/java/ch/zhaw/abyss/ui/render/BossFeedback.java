@@ -73,7 +73,8 @@ final class BossFeedback {
 
     /**
      * Liefert den Untertitel der Auftrittskarte nach dem Anzeigenamen; jeder andere Name, heute der
-     * Lotse, bekommt den Untertitel der Brücke.
+     * Lotse, bekommt den Untertitel der Brücke. Gelesen wird der Text, nicht der Betrag: der Text
+     * ist bei {@code BOSS_INTRO} stets der Anzeigename, der Betrag wird hier nicht ausgewertet.
      *
      * @param name Anzeigename des Wächters
      * @return Untertitel

@@ -167,7 +167,7 @@ final class RoomFeedback {
             ventSwarm(x, y);
             return;
         }
-        emerge(e, x, y);
+        emerge(context, x, y);
     }
 
     /** Lässt ein Ei schlüpfen: Schleim über dem Ereignisort. */
@@ -214,7 +214,7 @@ final class RoomFeedback {
     }
 
     /** Lässt einen Gegner mit Blasen und Warnring auftauchen; die Schmugglerdrohne meldet sich. */
-    private void emerge(GameEvent e, double x, double y) {
+    private void emerge(EventContext context, double x, double y) {
         fx.burst(
                 Effects.Kind.BUBBLE,
                 x,
@@ -231,7 +231,7 @@ final class RoomFeedback {
                 SPAWN_RING_END_PX,
                 SPAWN_RING_SECONDS,
                 Pal.RED_4);
-        if ((int) e.amount() == EnemyKind.SMUGGLER.ordinal())
+        if (context.enemyKind() == EnemyKind.SMUGGLER)
             hud.toast("SCHMUGGLERDROHNE MIT BEUTE · 15 SEKUNDEN", Pal.RUST_6);
     }
 

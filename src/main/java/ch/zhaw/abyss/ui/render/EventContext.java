@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.application.Settings;
+import ch.zhaw.abyss.domain.EnemyKind;
 import ch.zhaw.abyss.domain.GameEvent;
 import ch.zhaw.abyss.domain.GameRun;
 
@@ -37,5 +38,13 @@ record EventContext(
     /** Senkrechte Mitte der Figur in Pixeln der Pixelwelt, gelesen beim Aufruf. */
     double playerY() {
         return run.view().player().centerY() * PX;
+    }
+
+    /**
+     * Gegnerart aus dem Betrag des Ereignisses (Ordnungszahl), auf den gültigen Bereich geklemmt.
+     */
+    EnemyKind enemyKind() {
+        var kinds = EnemyKind.values();
+        return kinds[(int) Math.max(0, Math.min(kinds.length - 1, event.amount()))];
     }
 }
