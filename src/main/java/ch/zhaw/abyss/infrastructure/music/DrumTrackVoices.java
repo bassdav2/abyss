@@ -15,7 +15,7 @@ final class DrumTrackVoices implements TrackVoices {
     private static final long VOICE_SEED_STEP = 104729L;
 
     /** Stimmen der Spur, reihum angeschlagen. */
-    private final DrumVoice[] drums;
+    private final DrumSound[] drums;
 
     /**
      * Baut {@link #DRUM_VOICE_COUNT} Stimmen derselben Art.
@@ -25,9 +25,9 @@ final class DrumTrackVoices implements TrackVoices {
      * @param seed Rauschsaat der Spur
      */
     DrumTrackVoices(DrumVoice.Kind kind, double tune, long seed) {
-        drums = new DrumVoice[DRUM_VOICE_COUNT];
+        drums = new DrumSound[DRUM_VOICE_COUNT];
         for (int i = 0; i < drums.length; i++)
-            drums[i] = new DrumVoice(kind, tune, seed + i * VOICE_SEED_STEP);
+            drums[i] = DrumSound.create(kind, tune, seed + i * VOICE_SEED_STEP);
     }
 
     @Override
