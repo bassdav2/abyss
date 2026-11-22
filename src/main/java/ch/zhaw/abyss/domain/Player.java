@@ -91,6 +91,19 @@ public final class Player extends Actor {
     }
 
     /**
+     * Legt die Startzugaben des Tauchgangs dazu: Bonus-Medkits bis zum Höchstwert, danach den
+     * Startschrott.
+     *
+     * @param bonusKits zusätzliche Medkits beim Start, ab 0
+     * @param startSalvage Schrott beim Start, ab 0
+     */
+    void grantStart(int bonusKits, int startSalvage) {
+        supplies.repairKits =
+                Math.min(build.stats.maxRepairKits(), supplies.repairKits + bonusKits);
+        supplies.salvage = startSalvage;
+    }
+
+    /**
      * Berechnet die abgeleiteten Werte neu und kappt Leben, Energie, Schild und Medkits auf die
      * neuen Höchstwerte. Ersetzt {@link Build#stats} durch ein neues Objekt.
      */
@@ -159,6 +172,19 @@ public final class Player extends Actor {
         animationTime = 0;
         statuses.clear();
         protection.barrierCharges = build.stacks(Item.BARRIER);
+    }
+
+    /** Bricht den laufenden Schlag ab. */
+    void cancelSwing() {
+        melee.swing = null;
+    }
+
+    /** Hält die Figur nach dem Sieg an: Schlag, Sprint und Schild enden, die Figur steht. */
+    void haltForVictory() {
+        melee.swing = null;
+        moves.dashTime = 0;
+        abilities.shieldTime = 0;
+        vx = 0;
     }
 
     /**

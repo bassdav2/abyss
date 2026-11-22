@@ -251,11 +251,7 @@ public final class GameRun {
                                 setup.explorer(),
                                 setup.bonusHealth(),
                                 setup.meta()));
-        player.supplies.repairKits =
-                Math.min(
-                        player.build.stats.maxRepairKits(),
-                        player.supplies.repairKits + setup.bonusKits());
-        player.supplies.salvage = setup.startSalvage();
+        player.grantStart(setup.bonusKits(), setup.startSalvage());
         generator = new RoomGenerator(setup.seed(), 0, setup.pressure());
         enterRoom(generator.room(0, 0));
         CareerStart.apply(this, setup.meta());
@@ -417,7 +413,7 @@ public final class GameRun {
     private void endRunIfPlayerFell() {
         if (!player.alive() && phase != Phase.DEFEAT && phase != Phase.VICTORY) {
             phase = Phase.DEFEAT;
-            player.melee.swing = null;
+            player.cancelSwing();
             emit(GameEvent.at(GameEvent.Type.DEFEAT, player.x, player.y));
         }
     }
@@ -525,10 +521,7 @@ public final class GameRun {
      */
     private void winRun() {
         phase = Phase.VICTORY;
-        player.melee.swing = null;
-        player.moves.dashTime = 0;
-        player.abilities.shieldTime = 0;
-        player.vx = 0;
+        player.haltForVictory();
         loot.collectAll();
         emit(GameEvent.at(GameEvent.Type.VICTORY, player.x, player.y));
     }
@@ -561,7 +554,7 @@ public final class GameRun {
         if (cycle < MAX_RUN_CYCLE) cycle++;
         generator = new RoomGenerator(setup.seed(), cycle, setup.pressure());
         player.heal(player.maxHealth * NEXT_RUN_CYCLE_HEAL_SHARE);
-        player.supplies.energy = player.supplies.maxEnergy();
+        player.supplies.refillEnergy();
         route.clear();
         enterRoom(generator.room(0, 0));
         return true;

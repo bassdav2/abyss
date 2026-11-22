@@ -72,6 +72,11 @@ public final class Supplies {
         energy = Math.max(0, Math.min(build.stats.maxEnergy(), energy + amount));
     }
 
+    /** Füllt die Energie auf den Höchstwert. */
+    void refillEnergy() {
+        energy = build.stats.maxEnergy();
+    }
+
     /**
      * Lädt die Sofortenergie einer Stufe Kondensator, höchstens bis zum Höchstwert. Bitgenau (V6):
      * eigener Ausdruck ohne Untergrenze, nicht {@link #addEnergy(double)}.
