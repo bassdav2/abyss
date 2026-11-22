@@ -19,8 +19,9 @@ import java.util.Optional;
  * Repository und rechnet selbst nicht.
  *
  * <p>Nicht zuständig für Spielregeln (Domäne, {@link GameRun}), für Belohnungsregeln ({@link
- * ProgressRules}), für das Verbuchen ({@link ProgressLedger}) und für Dateiformate ({@link
- * GameRepository}).
+ * ProgressRules}), für das Verbuchen ({@link ProgressLedger}), für Startprüfung und Startwerte
+ * ({@link RunStart}), für die Übergänge des Profils ({@link ProfileTransitions}) und für
+ * Dateiformate ({@link GameRepository}).
  *
  * <p>Rolle Controller: Alle Systemoperationen eines Tauchgangs ({@link #step}, {@link
  * #chooseNextRoom}, {@link #take} …) laufen über diese Klasse; wann gesichert und wann das Ergebnis
@@ -29,7 +30,7 @@ import java.util.Optional;
  * ruft ihn in fester Folge auf und verwahrt seine Spielstände.
  *
  * <p>Muster: Controller (Systemoperationen der Oberfläche), Mitspieler {@link ProgressLedger},
- * {@link GameRepository}.
+ * {@link RunStart}, {@link ProfileTransitions}, {@link GameRepository}.
  *
  * <p>Muster: Memento (Verwahrer), Urheber {@link GameRun}, Memento {@link RunCheckpoint}.
  */
@@ -40,7 +41,10 @@ public final class GameService {
     /** Stellenwert des Monats im Seed JJJJMMTT. */
     private static final long DAILY_SEED_MONTH_PLACE_VALUE = 100L;
 
+    /** Speicherzugriff für Profil und Spielstand. */
     private final GameRepository repository;
+
+    /** Aktuelles Profil; jede Änderung wird sofort gespeichert. */
     private Profile profile;
 
     /** Zuletzt gesicherter Spielstand; nach einem Schreibfehler liegt er nur im Speicher. */
@@ -49,11 +53,13 @@ public final class GameService {
     /** Laufender Tauchgang oder {@code null} vor dem ersten Start. */
     private GameRun run;
 
+    /** Merkt, was vom laufenden Tauchgang schon im Profil verbucht ist. */
     private final ProgressLedger ledger = new ProgressLedger();
 
     /** {@code true}, sobald Sieg oder Niederlage des laufenden Durchlaufs verbucht sind. */
     private boolean outcomeRecorded;
 
+    /** Letzte noch nicht entnommene Speichermeldung oder leerer Text. */
     private String storageMessage = "";
 
     /**
