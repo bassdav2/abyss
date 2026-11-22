@@ -14,8 +14,8 @@ import java.util.Arrays;
  * <p>Nicht zuständig für Licht ({@link LightMap}) und Nachbearbeitung ({@link PostProcess}); beide
  * lesen und schreiben {@code pixels} direkt. Nicht zuständig für die Farbarithmetik: Kanalmasken
  * und Farbrechnung stehen in {@link Argb}; die statischen Methoden {@link #blend}, {@link
- * #addColor}, {@link #mix} und {@link #alpha} leiten dorthin weiter, weil Tests, Netz und andere
- * Pakete sie über {@code Frame} rufen.
+ * #addColor}, {@link #mix} und {@link #alpha} leiten dorthin weiter, weil Tests und das Netz sie
+ * über {@code Frame} rufen.
  *
  * <p>Muster: Fassade (Formen, Sprites und Übertragungen), Mitspieler {@code FrameShapes}, {@code
  * FrameSprites}, {@code FrameTransfer}.
