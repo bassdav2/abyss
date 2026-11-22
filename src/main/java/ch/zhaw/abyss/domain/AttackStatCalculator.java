@@ -50,9 +50,6 @@ final class AttackStatCalculator {
     /** Kritische Chance je Stufe der Glasfaserlinse ({@value}). */
     private static final double LENS_CRIT_CHANCE_PER_STACK = .07;
 
-    /** Zusätzliche kritische Chance des Harpuniers ({@value}). */
-    private static final double HARPOONER_CRIT_CHANCE = .10;
-
     /** Zusätzliche kritische Chance des Todesblicks ({@value}). */
     private static final double DEATH_EYE_CRIT_CHANCE = .25;
 
@@ -68,17 +65,11 @@ final class AttackStatCalculator {
     /** Brandchance je Stufe der Zündkerze ({@value}). */
     private static final double IGNITER_BURN_CHANCE_PER_STACK = .15;
 
-    /** Zusätzliche Brandchance der Schweisserin ({@value}). */
-    private static final double WELDER_BURN_CHANCE = .20;
-
     /** Zusätzliche Brandchance der Höllenglut ({@value}). */
     private static final double INFERNO_BURN_CHANCE = .4;
 
     /** Kältechance je Stufe der Kälteschlange ({@value}). */
     private static final double CRYO_COIL_CHILL_CHANCE_PER_STACK = .15;
-
-    /** Faktor auf den Brandschaden der Schweisserin ({@value}). */
-    private static final int WELDER_BURN_POWER_FACTOR = 2;
 
     /** Faktor auf den Brandschaden der Höllenglut ({@value}). */
     private static final int INFERNO_BURN_POWER_FACTOR = 3;
@@ -175,7 +166,7 @@ final class AttackStatCalculator {
                 BASE_CRIT_CHANCE
                         + LENS_CRIT_CHANCE_PER_STACK * s.of(Item.LENS)
                         + weapon.critBonus()
-                        + (diver == DiverClass.HARPOONER ? HARPOONER_CRIT_CHANCE : 0)
+                        + diver.critChanceBonus()
                         + meta.crit()
                         + meta.masteryCrit(weapon);
         if (s.has(Item.DEATH_EYE)) crit += DEATH_EYE_CRIT_CHANCE;
@@ -211,7 +202,7 @@ final class AttackStatCalculator {
         double burn =
                 weapon.burnChance()
                         + IGNITER_BURN_CHANCE_PER_STACK * s.of(Item.IGNITER)
-                        + (diver == DiverClass.WELDER ? WELDER_BURN_CHANCE : 0)
+                        + diver.burnChanceBonus()
                         + meta.burn();
         if (s.has(Item.INFERNO)) burn += INFERNO_BURN_CHANCE;
         return burn;
@@ -232,8 +223,7 @@ final class AttackStatCalculator {
      * @return Faktor für Brandschaden vor Synergien
      */
     double burnPower() {
-        return (diver == DiverClass.WELDER ? WELDER_BURN_POWER_FACTOR : 1)
-                * (s.has(Item.INFERNO) ? INFERNO_BURN_POWER_FACTOR : 1);
+        return diver.burnPowerFactor() * (s.has(Item.INFERNO) ? INFERNO_BURN_POWER_FACTOR : 1);
     }
 
     /**
