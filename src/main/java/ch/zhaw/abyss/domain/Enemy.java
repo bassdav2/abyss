@@ -106,9 +106,6 @@ public class Enemy extends Actor {
     /** Boss hat den ersten Phasenwechsel hinter sich: schneller und mit kürzerer Erholung. */
     boolean enraged;
 
-    /** Wird vor jedem Angriff zurückgesetzt und nirgends gelesen. */
-    boolean fired;
-
     /**
      * Der Gegner ist aus dem Raum verschwunden, ohne besiegt zu sein: entkommene Schmugglerdrohne,
      * geschlüpftes Brutei, Gegner, die fliehen, sobald ein Hüllenbruch abgedichtet ist.

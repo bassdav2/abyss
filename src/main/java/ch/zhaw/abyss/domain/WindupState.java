@@ -24,7 +24,6 @@ final class WindupState implements BrainState {
             enemy.state = State.STRIKE;
             enemy.stateTime = brain.strikeTime(enemy);
             enemy.strikeHit = false;
-            enemy.fired = false;
             enemy.burst = 0;
             brain.strikeStart(enemy, run);
         }
