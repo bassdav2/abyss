@@ -17,7 +17,7 @@ import java.util.Map;
  * Zeichnet den Spiegel des Bildschirms Aussehen: die grosse Figur im Entwurf des Aussehens und
  * darunter Vorschauen für Angriff, Laufen und Springen.
  *
- * <p>Muster: Pure Fabrication (aus {@link WardrobeScreen} gelöst).
+ * <p>Teil des Bildschirms {@link WardrobeScreen}.
  */
 final class WardrobeMirror {
     /** Oberkante der Platte mit dem Spiegel unter der Kopfzeile in Oberflächenpixeln: {@value}. */

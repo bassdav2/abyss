@@ -19,7 +19,8 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * Zeichnet die Spinde der Vorbereitung, je einen pro Taucherklasse, und wählt oder kauft eine
  * Klasse beim Auslösen.
  *
- * <p>Muster: Pure Fabrication (aus {@link LoadoutScreen} gelöst), Mitspieler {@link LoadoutDraft}.
+ * <p>Teil des Bildschirms {@link LoadoutScreen}; schreibt die gewählte Klasse in den {@link
+ * LoadoutDraft}.
  */
 final class DiverLockers {
     /** Abstand der linken Kanten zweier benachbarter Spinde in Oberflächenpixeln: {@value}. */

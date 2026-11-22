@@ -9,8 +9,6 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
 /**
  * Gemeinsame Masse und die Ressourcen-Fusszeile der Bildschirme eines Tauchgangs auf der
  * Oberflächenebene in 960 × 540.
- *
- * <p>Muster: Pure Fabrication.
  */
 final class RunScreenLayout {
     /** Breite der Oberflächenebene in Oberflächenpixeln: {@value}. */

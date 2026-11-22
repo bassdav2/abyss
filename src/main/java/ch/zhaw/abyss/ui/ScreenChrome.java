@@ -10,8 +10,6 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
 /**
  * Zeichnet den gemeinsamen Rahmen der Menü-Bildschirme: Bildmasse, Fusszeile, Kernanzeige und den
  * Rückweg der Zurück-Taste.
- *
- * <p>Muster: Pure Fabrication.
  */
 final class ScreenChrome {
     /** Breite der Oberflächenebene in Oberflächenpixeln: {@value}. */
