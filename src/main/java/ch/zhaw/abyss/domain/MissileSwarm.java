@@ -3,8 +3,6 @@ package ch.zhaw.abyss.domain;
 /**
  * Dauerwerkzeug Raketenschwarm: feuert im Takt einen Fächer zielsuchender Minitorpedos.
  *
- * <p>Der Takt ist ein Feld von {@link Player}.
- *
  * <p>Muster: Pure Fabrication (aus {@link Arsenal} gelöst), Mitspieler {@link Arsenal}.
  */
 final class MissileSwarm {
@@ -43,6 +41,9 @@ final class MissileSwarm {
 
     private final GameRun run;
 
+    /** Sekunden bis zur nächsten Salve; beginnt bei 0, die erste Salve fällt also sofort. */
+    private double missileTime;
+
     /**
      * Merkt sich den Tauchgang; die Figur wird bei jedem Schritt neu gelesen.
      *
@@ -60,9 +61,9 @@ final class MissileSwarm {
     void update(double dt) {
         var p = run.player;
         if (p.stacks(Item.MISSILE_SWARM) > 0) {
-            p.missileTime -= dt;
-            if (p.missileTime <= 0) {
-                p.missileTime = LAUNCH_INTERVAL_SECONDS;
+            missileTime -= dt;
+            if (missileTime <= 0) {
+                missileTime = LAUNCH_INTERVAL_SECONDS;
                 launch(p);
             }
         }

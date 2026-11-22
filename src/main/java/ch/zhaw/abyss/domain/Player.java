@@ -116,11 +116,11 @@ public final class Player extends Actor {
     double teslaTime;
 
     /**
-     * Takte der Evolutionen Raketenschwarm, Nullpunkt und Klingensturm in Sekunden bis zum nächsten
-     * Auslösen; dazu die Sperren von Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor}
-     * bis 0 ablaufen lässt.
+     * Takte der Evolutionen Nullpunkt und Klingensturm in Sekunden bis zum nächsten Auslösen; dazu
+     * die Sperren von Todesblick und Bollwerk in Sekunden, die {@link PlayerMotor} bis 0 ablaufen
+     * lässt.
      */
-    double missileTime, frostTime, stormTime, deathEyeTime, bastionTime;
+    double frostTime, stormTime, deathEyeTime, bastionTime;
 
     /** Druckwellenkern: Abschüsse seit der letzten Druckwelle. */
     int novaKills;
