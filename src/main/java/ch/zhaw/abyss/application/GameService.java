@@ -34,12 +34,6 @@ import java.util.Optional;
  * <p>Muster: Memento (Verwahrer), Urheber {@link GameRun}, Memento {@link RunCheckpoint}.
  */
 public final class GameService {
-    /** Stellenwert des Jahres im Seed JJJJMMTT. */
-    private static final long DAILY_SEED_YEAR_PLACE_VALUE = 10_000L;
-
-    /** Stellenwert des Monats im Seed JJJJMMTT. */
-    private static final long DAILY_SEED_MONTH_PLACE_VALUE = 100L;
-
     /** Verwahrt Profil und Spielstand und sammelt die Speichermeldungen. */
     private final SaveKeeper saves;
 
@@ -74,9 +68,7 @@ public final class GameService {
      * @return Seed in der Form JJJJMMTT
      */
     public static long dailySeed(LocalDate date) {
-        return date.getYear() * DAILY_SEED_YEAR_PLACE_VALUE
-                + date.getMonthValue() * DAILY_SEED_MONTH_PLACE_VALUE
-                + date.getDayOfMonth();
+        return RunStart.dailySeed(date);
     }
 
     /**

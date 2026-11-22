@@ -2,6 +2,8 @@ package ch.zhaw.abyss.application;
 
 import ch.zhaw.abyss.domain.RunSetup;
 
+import java.time.LocalDate;
+
 /**
  * Leitet aus Profil und Auswahl der Vorbereitung die Startwerte eines neuen Tauchgangs ab.
  *
@@ -14,7 +16,25 @@ import ch.zhaw.abyss.domain.RunSetup;
  * Loadout}.
  */
 final class RunStart {
+    /** Stellenwert des Jahres im Seed JJJJMMTT. */
+    private static final long DAILY_SEED_YEAR_PLACE_VALUE = 10_000L;
+
+    /** Stellenwert des Monats im Seed JJJJMMTT. */
+    private static final long DAILY_SEED_MONTH_PLACE_VALUE = 100L;
+
     private RunStart() {}
+
+    /**
+     * Seed des Tagestauchgangs: Alle, die am selben Tag tauchen, erhalten dieselbe Route.
+     *
+     * @param date Kalendertag
+     * @return Seed in der Form JJJJMMTT
+     */
+    static long dailySeed(LocalDate date) {
+        return date.getYear() * DAILY_SEED_YEAR_PLACE_VALUE
+                + date.getMonthValue() * DAILY_SEED_MONTH_PLACE_VALUE
+                + date.getDayOfMonth();
+    }
 
     /**
      * Prüft die Auswahl gegen das Profil und stellt die Startwerte zusammen. Klasse, Fähigkeit und
