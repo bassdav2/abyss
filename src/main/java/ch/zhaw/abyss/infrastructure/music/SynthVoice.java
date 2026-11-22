@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Eine Stimme des subtraktiven Synthesizers mit optionaler FM: bis zu sieben verstimmte
+ * Spielt eine Stimme des subtraktiven Synthesizers mit optionaler FM: bis zu sieben verstimmte
  * Oszillatoren, zweiter Oszillator, Suboszillator, Rauschen, Filter mit Hüllkurve und LFO,
  * Formantfilter für Chorklänge, Glide und Vibrato. Arbeitet ohne Speicherzuteilung.
  *

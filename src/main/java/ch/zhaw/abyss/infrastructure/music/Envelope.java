@@ -1,11 +1,13 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * ADSR-Hüllkurve: linearer Anstieg, exponentielles Abklingen und Ausklingen, je Abtastwert
- * fortgeschrieben.
+ * Schreibt eine ADSR-Hüllkurve je Abtastwert fort: linearer Anstieg, exponentielles Abklingen und
+ * Ausklingen.
  *
  * <p>Die fünf Abschnitte sind {@code int}-Codes mit einem {@code switch}; ein Zustandsmuster wäre
  * für fünf Zweige je Abtastwert zu schwer.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link SynthVoice}.
  */
 final class Envelope {
     /**

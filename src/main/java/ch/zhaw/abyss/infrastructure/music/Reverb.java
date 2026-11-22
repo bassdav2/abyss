@@ -1,11 +1,14 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Hall aus einem Feedback-Delay-Netz mit acht Leitungen und Hadamard-Mischung: Vorverzögerung, vier
- * Diffusoren, frequenzabhängige Dämpfung pro Leitung. Klingt wie ein grosser Stahlraum.
+ * Erzeugt Hall aus einem Feedback-Delay-Netz mit acht Leitungen und Hadamard-Mischung:
+ * Vorverzögerung, vier Diffusoren, frequenzabhängige Dämpfung pro Leitung. Klingt wie ein grosser
+ * Stahlraum.
  *
  * <p>Die Leitungsnummern 0 bis 7 in {@link #process} sind die Indizes des Hadamard-Schmetterlings
  * (drei Stufen aus Summe und Differenz) und bleiben deshalb als Zahlen stehen.
+ *
+ * <p>Muster: Pure Fabrication, Mitspieler {@link SongPlayer}.
  */
 final class Reverb {
     /** Länge je Verzögerungsleitung in Abtastwerten bei Raumgrösse 1 (44,1 kHz). */

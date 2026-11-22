@@ -1,8 +1,9 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Die Klangquellen einer Synthesizerstimme: verstimmte Unisono-Oszillatoren im Stereofeld, zweiter
- * Oszillator, Suboszillator, Rauschen und FM-Modulator, je Abtastwert ohne Speicherzuteilung.
+ * Erzeugt die Klangquellen einer Synthesizerstimme: verstimmte Unisono-Oszillatoren im Stereofeld,
+ * zweiter Oszillator, Suboszillator, Rauschen und FM-Modulator, je Abtastwert ohne
+ * Speicherzuteilung.
  *
  * <p>Alle Rauschzüge laufen über genau eine {@link Noise}: zuerst die Startphasen beim Bau, dann je
  * Abtastwert die Unisono-Stimmen (bei Rauschwelle), der zweite Oszillator (bei Rauschwelle) und

@@ -20,9 +20,9 @@ import static ch.zhaw.abyss.infrastructure.music.PatchDefaults.VIBRATO_DELAY_SEC
 import static ch.zhaw.abyss.infrastructure.music.PatchDefaults.VIBRATO_RATE_HZ;
 
 /**
- * Klangeinstellung eines Synthesizer-Instruments: Oszillatoren, Filter, Hüllkurven, Modulation. Die
- * Setter geben die Einstellung zurück, damit sich Klänge in den Partituren knapp beschreiben
- * lassen.
+ * Beschreibt die Klangeinstellung eines Synthesizer-Instruments: Oszillatoren, Filter, Hüllkurven,
+ * Modulation. Die Setter geben die Einstellung zurück, damit sich Klänge in den Partituren knapp
+ * beschreiben lassen.
  *
  * <p>Die Felder lesen {@link SynthVoice}, {@link OscillatorBank}, {@link VoiceFilter} und die
  * Spurstimmen direkt; nach dem Bau eines Klangs schreibt sie niemand mehr. Die Vorgabewerte stehen

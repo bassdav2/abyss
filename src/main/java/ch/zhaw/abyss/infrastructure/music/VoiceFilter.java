@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Das Filter einer Synthesizerstimme: Tief-, Band- oder Hochpass mit Resonanz oder zwei
- * Formantfilter für Chorklänge, je Kanal eines; einkanalig, solange die Stimme mono klingt.
+ * Filtert eine Synthesizerstimme: Tief-, Band- oder Hochpass mit Resonanz oder zwei Formantfilter
+ * für Chorklänge, je Kanal eines; einkanalig, solange die Stimme mono klingt.
  *
  * <p>Muster: Pure Fabrication (aus {@link SynthVoice} gelöst), Mitspieler {@link Svf}.
  */

@@ -1,7 +1,8 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Gemeinsame Grundbausteine der Klangerzeugung: Abtastrate, Sinustabelle, Antialiasing.
+ * Stellt die gemeinsamen Grundbausteine der Klangerzeugung bereit: Abtastrate, Sinustabelle,
+ * Antialiasing.
  *
  * <p>Nicht zuständig für den Zustand des Rauschens; den hält {@link Noise}.
  *
