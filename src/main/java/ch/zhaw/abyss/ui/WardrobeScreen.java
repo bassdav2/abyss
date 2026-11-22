@@ -26,7 +26,7 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst), Mitspieler {@link LoadoutDraft}.
  */
-final class WardrobeScreen {
+final class WardrobeScreen implements Screen {
     /** Oberkante der ersten Kategorie unter der Kopfzeile in Oberflächenpixeln: {@value}. */
     private static final int SLOT_Y_UI_PX = 68;
 
@@ -139,8 +139,10 @@ final class WardrobeScreen {
      * Vorbereitung.
      *
      * @param g Oberfläche des laufenden Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var service = nav.service();
         var profile = service.profile();
         var f = g.frame();

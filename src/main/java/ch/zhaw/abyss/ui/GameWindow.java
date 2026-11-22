@@ -85,8 +85,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.service = service;
         this.options = new LaunchOptions(arguments);
         this.session = new RunSession(this, clock);
-        var menus = new MenuScreens(this);
-        var runScreens = new RunScreens(this);
+        var table = new Screens(this);
         gui.onConfirm(() -> audio.play("click"));
         var root = new StackPane(canvas);
         root.setStyle("-fx-background-color: " + PixelView.BACKDROP_CSS_COLOR + ";");
@@ -105,7 +104,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         stage.setMinHeight(MIN_HEIGHT_SCREEN_PX);
         stage.setFullScreenExitHint("");
         controls = new WindowControls(stage, scene, canvas);
-        screens = new ScreenFlow(this, session, menus, runScreens, controls);
+        screens = new ScreenFlow(this, session, table, controls);
         this.frameLoop = new FrameLoop(this, clock, session, screens);
         controls.onFocusLost(
                 () -> {

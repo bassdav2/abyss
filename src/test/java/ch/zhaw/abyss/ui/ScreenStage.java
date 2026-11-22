@@ -34,9 +34,8 @@ import javax.imageio.ImageIO;
  * tut: Hintergrund (Titelszene, Welt des Tauchgangs oder Bootskarte), Abdunkeln, Bordsystem,
  * Meldungen, Mauszeiger.
  *
- * <p>Dies ist die einzige Klasse der Golden-Master-Tests, die {@code MenuScreens} und {@code
- * RunScreens} kennt. Werden die beiden Klassen umgebaut, zieht nur diese Klasse nach; Kataloge,
- * Abläufe und Sollwerte bleiben.
+ * <p>Dies ist die einzige Klasse der Golden-Master-Tests, die {@code Screens} kennt. Wird die
+ * Klasse umgebaut, zieht nur diese Klasse nach; Kataloge, Abläufe und Sollwerte bleiben.
  *
  * <p>Als Stellvertreter zeichnet die Bühne jeden Aufruf der Bildschirme mit einer festen deutschen
  * Bezeichnung auf und wechselt die Ansicht wie das Hauptfenster. Tauchgänge beginnt, setzt fort
@@ -120,8 +119,8 @@ final class ScreenStage implements Navigator {
     private final SpriteBank bank;
     private final WorldRenderer renderer;
     private final Gui gui;
-    private final MenuScreens menus;
-    private final RunScreens runScreens;
+    private final Screens screens;
+    private final Map<ScreenId, Screen> states;
     private final boolean pictures;
     private final List<String> calls = new ArrayList<>();
     private final Map<Long, String> seedNames = new HashMap<>();
@@ -143,8 +142,8 @@ final class ScreenStage implements Navigator {
         this.bank = bank;
         this.renderer = new WorldRenderer(font, bank);
         this.gui = new Gui(font);
-        this.menus = new MenuScreens(this);
-        this.runScreens = new RunScreens(this);
+        this.screens = new Screens(this);
+        this.states = screens.byId();
         this.pictures = pictures;
         gui.onConfirm(() -> confirmations++);
         gui.cursor(true);
@@ -163,9 +162,9 @@ final class ScreenStage implements Navigator {
      */
     void open(View next) {
         switch (next) {
-            case LOADOUT -> menus.openLoadout();
-            case WARDROBE -> menus.openWardrobe();
-            case SETTINGS -> menus.openSettings();
+            case LOADOUT -> screens.loadout().open();
+            case WARDROBE -> screens.wardrobe().open();
+            case SETTINGS -> screens.settings().open();
             default -> {}
         }
         if (next == View.SETTINGS || next == View.HELP) inGameModal = false;
@@ -176,7 +175,7 @@ final class ScreenStage implements Navigator {
      * @param tab Reiter des Archivs ab 0
      */
     void openArchive(int tab) {
-        menus.openArchive(tab);
+        screens.archive().open(tab);
         setView(View.ARCHIVE);
     }
 
@@ -184,14 +183,14 @@ final class ScreenStage implements Navigator {
      * @param tab Reiter der Laufbahn: Bäume in ihrer Reihenfolge, danach die Waffenmeisterschaft
      */
     void openCareer(int tab) {
-        menus.openCareer(tab);
+        screens.career().open(tab);
         setView(View.CAREER);
     }
 
     /** Öffnet die Einstellungen aus der Pause heraus, über der Welt des Tauchgangs. */
     void openSettingsInGame() {
         inGameModal = true;
-        menus.openSettings();
+        screens.settings().open();
         setView(View.SETTINGS);
     }
 
@@ -300,21 +299,21 @@ final class ScreenStage implements Navigator {
     private void drawScreen() {
         gui.begin(renderer.ui(), FRAME_SECONDS);
         switch (view) {
-            case TITLE -> menus.title(gui);
-            case LOADOUT -> menus.loadout(gui);
-            case WARDROBE -> menus.wardrobe(gui);
-            case ARCHIVE -> menus.archive(gui);
-            case CAREER -> menus.career(gui);
-            case SETTINGS -> menus.settings(gui, inGameModal);
-            case HELP -> menus.help(gui, inGameModal);
-            case PAUSE -> runScreens.pause(gui);
-            case REWARD -> runScreens.reward(gui);
-            case LEVEL_UP -> runScreens.levelUp(gui);
-            case SHRINE -> runScreens.shrine(gui);
-            case ROUTE -> runScreens.route(gui);
-            case INVENTORY -> runScreens.inventory(gui);
-            case MAP -> runScreens.map(gui);
-            case OUTCOME -> runScreens.outcome(gui);
+            case TITLE -> states.get(ScreenId.TITLE).draw(gui, inGameModal);
+            case LOADOUT -> states.get(ScreenId.LOADOUT).draw(gui, inGameModal);
+            case WARDROBE -> states.get(ScreenId.WARDROBE).draw(gui, inGameModal);
+            case ARCHIVE -> states.get(ScreenId.ARCHIVE).draw(gui, inGameModal);
+            case CAREER -> states.get(ScreenId.CAREER).draw(gui, inGameModal);
+            case SETTINGS -> states.get(ScreenId.SETTINGS).draw(gui, inGameModal);
+            case HELP -> states.get(ScreenId.HELP).draw(gui, inGameModal);
+            case PAUSE -> states.get(ScreenId.PAUSE).draw(gui, inGameModal);
+            case REWARD -> states.get(ScreenId.REWARD).draw(gui, inGameModal);
+            case LEVEL_UP -> states.get(ScreenId.LEVEL_UP).draw(gui, inGameModal);
+            case SHRINE -> states.get(ScreenId.SHRINE).draw(gui, inGameModal);
+            case ROUTE -> states.get(ScreenId.ROUTE).draw(gui, inGameModal);
+            case INVENTORY -> states.get(ScreenId.INVENTORY).draw(gui, inGameModal);
+            case MAP -> states.get(ScreenId.MAP).draw(gui, inGameModal);
+            case OUTCOME -> states.get(ScreenId.OUTCOME).draw(gui, inGameModal);
             case PLAY -> {}
         }
         if (view == View.TITLE) renderer.hud().drawMessagesOnly(renderer.ui());
@@ -370,10 +369,10 @@ final class ScreenStage implements Navigator {
      */
     void digit(int index) {
         switch (view) {
-            case REWARD -> runScreens.choose(index);
-            case LEVEL_UP -> runScreens.chooseLevel(index);
-            case SHRINE -> runScreens.acceptDeal(index);
-            case ROUTE -> runScreens.chooseRoute(index);
+            case REWARD -> screens.reward().choose(index);
+            case LEVEL_UP -> screens.levelUp().chooseLevel(index);
+            case SHRINE -> screens.shrine().acceptDeal(index);
+            case ROUTE -> screens.route().chooseRoute(index);
             default -> {}
         }
     }

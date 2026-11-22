@@ -29,7 +29,7 @@ import java.util.ArrayList;
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link InventoryFigure},
  * {@link InventoryGrid} und {@link InventoryDetail}.
  */
-final class InventoryScreen {
+final class InventoryScreen implements Screen {
     /**
      * Oberkante der Figurentafel und der Tafeln für Waffe und Fähigkeit in Oberflächenpixeln:
      * {@value}.
@@ -113,8 +113,10 @@ final class InventoryScreen {
      * Figur und Werteblatt werden einmal am Anfang gelesen.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var p = run.player();
         var s = p.stats();

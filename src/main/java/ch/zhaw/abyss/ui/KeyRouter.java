@@ -102,7 +102,8 @@ final class KeyRouter {
     /** Bildschirmzustand des Fensters, aus dem die Taste den aktuellen Bildschirm liest. */
     private final ScreenFlow screens;
 
-    private final RunScreens runScreens;
+    /** Alle Bildschirme des Fensters, für die Wahl per Nummer. */
+    private final Screens table;
 
     /**
      * Legt den Verteiler an und übernimmt Dienst, Oberfläche und Bildschirme des Tauchgangs vom
@@ -120,7 +121,7 @@ final class KeyRouter {
         this.service = window.service();
         this.gui = window.gui();
         this.screens = window.screenFlow();
-        this.runScreens = screens.runScreens();
+        this.table = screens.screens();
     }
 
     /**
@@ -206,16 +207,16 @@ final class KeyRouter {
                 key.consume();
             }
             case REWARD -> {
-                if (digit >= 0) runScreens.choose(digit);
+                if (digit >= 0) table.reward().choose(digit);
             }
             case LEVEL_UP -> {
-                if (digit >= 0) runScreens.chooseLevel(digit);
+                if (digit >= 0) table.levelUp().chooseLevel(digit);
             }
             case SHRINE -> {
-                if (digit >= 0) runScreens.acceptDeal(digit);
+                if (digit >= 0) table.shrine().acceptDeal(digit);
             }
             case ROUTE -> {
-                if (digit >= 0) runScreens.chooseRoute(digit);
+                if (digit >= 0) table.route().chooseRoute(digit);
             }
             case INVENTORY -> {
                 if (key.togglesInventory()) window.play();

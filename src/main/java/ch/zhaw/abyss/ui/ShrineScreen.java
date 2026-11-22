@@ -22,7 +22,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
-final class ShrineScreen {
+final class ShrineScreen implements Screen {
     /** Breite einer Handelskarte in Oberflächenpixeln: {@value}. */
     private static final int CARD_WIDTH_UI_PX = 264;
 
@@ -121,8 +121,10 @@ final class ShrineScreen {
      * einmal am Anfang gelesen.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var f = g.frame();
         g.header("SCHREIN", "EIN OPFER, EIN HANDEL.", Tone.VIOLET);

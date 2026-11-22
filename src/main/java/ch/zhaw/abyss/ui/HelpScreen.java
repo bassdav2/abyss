@@ -17,7 +17,7 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
-final class HelpScreen {
+final class HelpScreen implements Screen {
     /** Linke Kante der Schottplatte in Oberflächenpixeln. */
     private static final int PANEL_X_UI_PX = 40;
 
@@ -95,7 +95,8 @@ final class HelpScreen {
      * @param inGame {@code true}, wenn die Steuerung aus der Pause geöffnet wurde; der Rückweg
      *     führt dann in die Pause, sonst zum Titel
      */
-    void draw(Gui g, boolean inGame) {
+    @Override
+    public void draw(Gui g, boolean inGame) {
         g.header("STEUERUNG", "LIES DEN RAUM. DANN HANDLE.", Tone.AMBER);
         String[][] controls = {
             {"A / D  ·  ← / →", "Bewegen"},

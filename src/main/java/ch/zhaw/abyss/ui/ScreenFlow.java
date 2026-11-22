@@ -3,6 +3,8 @@ package ch.zhaw.abyss.ui;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
+import java.util.EnumMap;
+
 /**
  * Bildschirmzustand des Fensters: welcher Bildschirm gezeigt wird, die sofortigen Wechsel und das
  * Zeichnen des aktuellen Bildschirms.
@@ -25,8 +27,14 @@ final class ScreenFlow {
     private final Gui gui;
     private final WindowControls controls;
     private final RunSession session;
-    private final MenuScreens menus;
-    private final RunScreens runScreens;
+
+    /** Alle Bildschirme des Fensters, für Wechsel, die einen Bildschirm vorher vorbereiten. */
+    private final Screens screens;
+
+    /**
+     * Bildschirm je Kennung; bei jedem Aufruf neu nachgeschlagen, damit ein Wechsel sofort wirkt.
+     */
+    private final EnumMap<ScreenId, Screen> states;
 
     /** Angezeigter Bildschirm; zu Beginn der Titel. */
     private ScreenId screen = ScreenId.TITLE;
@@ -40,23 +48,17 @@ final class ScreenFlow {
      *
      * @param window Fenster, dessen Zeichner, Eingabe und Oberfläche ein Wechsel zurücksetzt
      * @param session Tauchgang im Fenster
-     * @param menus Menüs ausserhalb des Tauchgangs
-     * @param runScreens Bildschirme des Tauchgangs
+     * @param screens alle Bildschirme des Fensters
      * @param controls JavaFX-Steuerung für Mauszeiger und Fokus
      */
-    ScreenFlow(
-            GameWindow window,
-            RunSession session,
-            MenuScreens menus,
-            RunScreens runScreens,
-            WindowControls controls) {
+    ScreenFlow(GameWindow window, RunSession session, Screens screens, WindowControls controls) {
         this.renderer = window.renderer();
         this.input = window.input();
         this.gui = window.gui();
         this.controls = controls;
         this.session = session;
-        this.menus = menus;
-        this.runScreens = runScreens;
+        this.screens = screens;
+        this.states = screens.byId();
     }
 
     /**
@@ -67,24 +69,7 @@ final class ScreenFlow {
      */
     void drawScreen(double dt) {
         gui.begin(renderer.ui(), dt);
-        switch (screen) {
-            case TITLE -> menus.title(gui);
-            case LOADOUT -> menus.loadout(gui);
-            case WARDROBE -> menus.wardrobe(gui);
-            case ARCHIVE -> menus.archive(gui);
-            case CAREER -> menus.career(gui);
-            case SETTINGS -> menus.settings(gui, inGameModal);
-            case HELP -> menus.help(gui, inGameModal);
-            case PAUSE -> runScreens.pause(gui);
-            case REWARD -> runScreens.reward(gui);
-            case LEVEL_UP -> runScreens.levelUp(gui);
-            case SHRINE -> runScreens.shrine(gui);
-            case ROUTE -> runScreens.route(gui);
-            case INVENTORY -> runScreens.inventory(gui);
-            case MAP -> runScreens.map(gui);
-            case OUTCOME -> runScreens.outcome(gui);
-            case PLAY -> {}
-        }
+        current().draw(gui, inGameModal);
         if (screen == ScreenId.TITLE) renderer.hud().drawMessagesOnly(renderer.ui());
         else renderer.hud().drawMessagesCompact(renderer.ui());
         gui.end();
@@ -146,13 +131,13 @@ final class ScreenFlow {
 
     /** Öffnet die Vorbereitung mit frischem Entwurf. */
     void loadout() {
-        menus.openLoadout();
+        screens.loadout().open();
         setScreen(ScreenId.LOADOUT);
     }
 
     /** Öffnet das Aussehen. */
     void wardrobe() {
-        menus.openWardrobe();
+        screens.wardrobe().open();
         setScreen(ScreenId.WARDROBE);
     }
 
@@ -162,7 +147,7 @@ final class ScreenFlow {
      * @param tab Reiter ab 0
      */
     void archive(int tab) {
-        menus.openArchive(tab);
+        screens.archive().open(tab);
         setScreen(ScreenId.ARCHIVE);
         session.clear();
     }
@@ -174,7 +159,7 @@ final class ScreenFlow {
      */
     void settings(boolean inGame) {
         inGameModal = inGame;
-        menus.openSettings();
+        screens.settings().open();
         setScreen(ScreenId.SETTINGS);
     }
 
@@ -226,7 +211,7 @@ final class ScreenFlow {
         if (session.run() != null && screen == ScreenId.OUTCOME)
             for (var tree : ch.zhaw.abyss.application.SkillTree.values())
                 if (tree.diver() == session.run().player().diver()) tab = tree.ordinal();
-        menus.openCareer(tab);
+        screens.career().open(tab);
         setScreen(ScreenId.CAREER);
     }
 
@@ -236,7 +221,7 @@ final class ScreenFlow {
      * @param tab Reiter: Bäume in Aufzählungsreihenfolge, danach die Waffenmeisterschaft
      */
     void career(int tab) {
-        menus.openCareer(tab);
+        screens.career().open(tab);
         setScreen(ScreenId.CAREER);
     }
 
@@ -251,7 +236,7 @@ final class ScreenFlow {
      * @param index Kartenindex ab 0
      */
     void chooseLevel(int index) {
-        runScreens.chooseLevel(index);
+        screens.levelUp().chooseLevel(index);
     }
 
     /** Öffnet die Ausrüstung. */
@@ -274,6 +259,15 @@ final class ScreenFlow {
     }
 
     /**
+     * Schlägt den Zustand des aktuellen Bildschirms nach; er kann sich mitten in einem Bild ändern.
+     *
+     * @return Zustand des aktuellen Bildschirms
+     */
+    Screen current() {
+        return states.get(screen);
+    }
+
+    /**
      * Ob Optionen oder Steuerung aus der Pause eines Tauchgangs geöffnet wurden.
      *
      * @return {@code true}, wenn Escape in die Pause zurückführt
@@ -283,11 +277,11 @@ final class ScreenFlow {
     }
 
     /**
-     * Liefert die Bildschirme des Tauchgangs für die Tastenwahl.
+     * Liefert alle Bildschirme für die Tastenwahl.
      *
-     * @return Bildschirme des Tauchgangs
+     * @return alle Bildschirme des Fensters
      */
-    RunScreens runScreens() {
-        return runScreens;
+    Screens screens() {
+        return screens;
     }
 }

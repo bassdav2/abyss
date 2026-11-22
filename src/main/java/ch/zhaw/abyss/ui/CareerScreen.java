@@ -22,7 +22,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
-final class CareerScreen {
+final class CareerScreen implements Screen {
     /**
      * Linke Kante der Seitenplatte und des Detailfelds einer Seite in Oberflächenpixeln: {@value}.
      */
@@ -125,8 +125,10 @@ final class CareerScreen {
      * Zeichnet die Talente mit Reitern, Rangleiste und der Seite des gewählten Reiters.
      *
      * @param g Oberfläche des laufenden Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var service = nav.service();
         var profile = service.profile();
         var career = profile.career();

@@ -18,7 +18,7 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
-final class SettingsScreen {
+final class SettingsScreen implements Screen {
     /** Linke Kante der Schottplatte in Oberflächenpixeln: {@value}. */
     private static final int PANEL_X_UI_PX = 120;
 
@@ -125,7 +125,8 @@ final class SettingsScreen {
      * @param inGame {@code true}, wenn die Optionen aus der Pause geöffnet wurden; der Rückweg
      *     führt dann in die Pause, sonst zum Titel
      */
-    void draw(Gui g, boolean inGame) {
+    @Override
+    public void draw(Gui g, boolean inGame) {
         g.header("BORDCOMPUTER", "EINSTELLUNGEN", Tone.TEAL);
         g.panel(PANEL_X_UI_PX, PANEL_Y_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
         g.screen(

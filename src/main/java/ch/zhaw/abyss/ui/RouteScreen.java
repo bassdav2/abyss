@@ -20,7 +20,7 @@ import ch.zhaw.abyss.ui.pixel.Frame;
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link RouteCard}.
  */
-final class RouteScreen {
+final class RouteScreen implements Screen {
     /** Linke Kante des ersten Raumpunkts der Routenleiste in Oberflächenpixeln: {@value}. */
     private static final int BAR_LEFT_UI_PX = 48;
 
@@ -128,8 +128,10 @@ final class RouteScreen {
      * wird einmal am Anfang gelesen.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var f = g.frame();
         g.header("NAVIGATION", "DEIN WEG NACH VORN.", Tone.TEAL);

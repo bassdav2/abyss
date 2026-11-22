@@ -20,7 +20,7 @@ import java.util.ArrayList;
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OutcomeBuild} und
  * {@link OutcomeFooter}.
  */
-final class OutcomeScreen {
+final class OutcomeScreen implements Screen {
     /** Oberkante der Tafel mit den Kennzahlen in Oberflächenpixeln: {@value}. */
     private static final int STATS_PANEL_Y_UI_PX = 66;
 
@@ -102,8 +102,10 @@ final class OutcomeScreen {
      * stehen am Ende, weil sie den Bildschirm sofort wechseln.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var service = nav.service();
         var f = g.frame();

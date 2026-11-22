@@ -15,7 +15,7 @@ import ch.zhaw.abyss.ui.gui.GuiColors;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
-final class TitleScreen {
+final class TitleScreen implements Screen {
     /** Zahl der Tasten in der Hauptreihe mit gespeichertem Tauchgang: {@value}. */
     private static final int MAIN_ROW_COUNT_WITH_RESUME = 5;
 
@@ -98,8 +98,10 @@ final class TitleScreen {
      * Tauchgang, steht FORTSETZEN vorn und ist vorgewählt.
      *
      * @param g Oberfläche des laufenden Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var service = nav.service();
         var profile = service.profile();
         boolean saved = service.saved().isPresent();

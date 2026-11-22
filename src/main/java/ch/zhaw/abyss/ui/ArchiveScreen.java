@@ -15,7 +15,7 @@ import ch.zhaw.abyss.ui.gui.UiMetrics;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst).
  */
-final class ArchiveScreen {
+final class ArchiveScreen implements Screen {
     /** Reiter der Seite Sammlung: {@value}. */
     private static final int COLLECTION_TAB = 6;
 
@@ -151,8 +151,10 @@ final class ArchiveScreen {
      * Reiters schlägt die erste Seite auf.
      *
      * @param g Oberfläche des laufenden Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var profile = nav.service().profile();
         g.header("FREISCHALTEN", "WAS DU FINDEST, BLEIBT.", Tone.TEAL);
         cores(g, profile.cores());

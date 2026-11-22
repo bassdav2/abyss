@@ -23,7 +23,7 @@ import java.util.List;
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
  */
-final class RewardScreen {
+final class RewardScreen implements Screen {
     /** Höchstzahl der Angebote, die als grosse Karten nebeneinander stehen: {@value}. */
     private static final int MAX_LARGE_CARDS = 4;
 
@@ -65,8 +65,10 @@ final class RewardScreen {
      * Zeichnet Kopfzeile nach Raumart, die Angebote und die Fusszeile.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var p = run.player();
         var kind = run.room().kind();

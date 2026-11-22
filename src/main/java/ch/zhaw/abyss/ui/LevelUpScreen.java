@@ -17,7 +17,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst), Mitspieler {@link OfferCards}.
  */
-final class LevelUpScreen {
+final class LevelUpScreen implements Screen {
     /** Zahl offener Level-Ups, bei der keine weiteren mehr folgen: {@value}. */
     private static final int SINGLE_PENDING_CHOICE = 1;
 
@@ -54,8 +54,10 @@ final class LevelUpScreen {
      * noch offenen Level-Ups zurück.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var p = run.player();
         int shown = p.level() - run.pendingLevelUps() + 1;

@@ -17,7 +17,7 @@ import ch.zhaw.abyss.ui.gui.Gui.Tone;
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
-final class PauseScreen {
+final class PauseScreen implements Screen {
     /** Oberkante von Menütafel und Übersichtstafel in Oberflächenpixeln: {@value}. */
     private static final int PANEL_Y_UI_PX = 92;
 
@@ -124,8 +124,10 @@ final class PauseScreen {
      * HAUPTMENÜ» ihn mitten im Bild beendet; die Übersicht zeichnet danach aus dem gelesenen Stand.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var p = run.player();
         drawMenu(g);

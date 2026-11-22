@@ -21,7 +21,7 @@ import java.time.LocalDate;
  *
  * <p>Muster: Pure Fabrication (aus {@link MenuScreens} gelöst), Mitspieler {@link LoadoutDraft}.
  */
-final class LoadoutScreen {
+final class LoadoutScreen implements Screen {
     /** Oberkante der Platten für Startoptionen und Tauchhebel in Oberflächenpixeln: {@value}. */
     private static final int LOWER_ROW_Y_UI_PX = 368;
 
@@ -154,8 +154,10 @@ final class LoadoutScreen {
      * mit dem eingegebenen Seed, ohne Seed mit der Systemzeit in Nanosekunden.
      *
      * @param g Oberfläche des laufenden Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var service = nav.service();
         var profile = service.profile();
         var f = g.frame();

@@ -22,7 +22,7 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
  *
  * <p>Muster: Pure Fabrication (aus {@link RunScreens} gelöst).
  */
-final class MapScreen {
+final class MapScreen implements Screen {
     /**
      * Linke Kante des Rumpfs auf der Pixelwelt-Karte in Pixeln, wie in {@code SubmarineScene}:
      * {@value}.
@@ -103,8 +103,10 @@ final class MapScreen {
      * Zeichnet Sektionen, Wächter und den aktuellen Raum über der Bootskarte der Pixelwelt.
      *
      * @param g Oberfläche des Bildes
+     * @param inGameModal ohne Bedeutung für diesen Bildschirm
      */
-    void draw(Gui g) {
+    @Override
+    public void draw(Gui g, boolean inGameModal) {
         var run = nav.run();
         var f = g.frame();
         g.header("BOOTSKARTE", "VIERUNDZWANZIG RÄUME.", Tone.TEAL);
