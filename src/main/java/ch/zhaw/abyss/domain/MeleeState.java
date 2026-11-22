@@ -11,8 +11,8 @@ import java.util.Set;
  * {@link MeleeStrike} führen Merker und Trefferlisten. Bitgenau: Die beiden Trefferlisten sind je
  * Figur dieselben Exemplare und werden nie durchlaufen, nur befragt, ergänzt und geleert.
  *
- * <p>Muster: Information Expert (Nahkampf der Figur), Mitspieler {@link Player}, {@link
- * ComboAttack}.
+ * <p>Zustandsteil von {@link Player} ohne eigene Regeln: hält die Werte und setzt sie beim
+ * Raumeintritt zurück; den Schlag führt {@link ComboAttack}.
  */
 public final class MeleeState {
     /**

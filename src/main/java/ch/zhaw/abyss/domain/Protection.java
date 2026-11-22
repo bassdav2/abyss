@@ -7,7 +7,9 @@ package ch.zhaw.abyss.domain;
  * PlayerHurt} verbraucht Schild und Barriere und setzt Unverwundbarkeit und Ladesperre, {@link
  * PlayerMotor} lässt die Zeitgeber ablaufen und lädt den Schild.
  *
- * <p>Muster: Information Expert (Schutz der Figur), Mitspieler {@link Player}, {@link PlayerHurt}.
+ * <p>Zustandsteil von {@link Player} ohne eigene Regeln: hält die Werte und setzt die
+ * Unverwundbarkeit beim Raumeintritt; Treffer rechnet {@link PlayerHurt}, die Zeitgeber führt
+ * {@link PlayerMotor}.
  */
 public final class Protection {
     /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden: {@value}. */
