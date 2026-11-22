@@ -233,11 +233,7 @@ final class MapScreen implements Screen {
         if (key.togglesMap()) context.screens().play();
     }
 
-    /**
-     * Ist die Bootskarte.
-     *
-     * @return immer {@code true}
-     */
+    /** Ist die Bootskarte: immer {@code true}. */
     @Override
     public boolean showsMap() {
         return true;

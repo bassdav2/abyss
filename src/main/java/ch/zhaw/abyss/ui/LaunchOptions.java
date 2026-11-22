@@ -40,11 +40,7 @@ final class LaunchOptions {
         return arguments.containsKey("capture");
     }
 
-    /**
-     * Ob gleich nach dem Öffnen ein Tauchgang beginnt.
-     *
-     * @return {@code true} mit {@code --start}
-     */
+    /** Ob gleich nach dem Öffnen ein Tauchgang beginnt: mit {@code --start}. */
     boolean startRequested() {
         return arguments.containsKey("start");
     }
@@ -59,20 +55,12 @@ final class LaunchOptions {
         return Long.parseLong(arguments.getOrDefault("seed", DEFAULT_SEED));
     }
 
-    /**
-     * Ob gleich nach dem Öffnen der gespeicherte Tauchgang fortgesetzt wird.
-     *
-     * @return {@code true} mit {@code --resume}
-     */
+    /** Ob gleich nach dem Öffnen der gespeicherte Tauchgang weiterläuft: mit {@code --resume}. */
     boolean resumeRequested() {
         return arguments.containsKey("resume");
     }
 
-    /**
-     * Ob für die Oberflächenprüfung gleich ein bestimmter Bildschirm öffnet.
-     *
-     * @return {@code true} mit {@code --qa-screen}
-     */
+    /** Ob für die Oberflächenprüfung gleich ein Bildschirm öffnet: mit {@code --qa-screen}. */
     boolean qaScreenRequested() {
         return arguments.containsKey("qa-screen");
     }
@@ -96,11 +84,7 @@ final class LaunchOptions {
         return Integer.parseInt(arguments.getOrDefault("tab", DEFAULT_ARCHIVE_TAB));
     }
 
-    /**
-     * Ob verzögert ein Bildschirmfoto abgelegt wird.
-     *
-     * @return {@code true} mit {@code --capture}
-     */
+    /** Ob verzögert ein Bildschirmfoto abgelegt wird: mit {@code --capture}. */
     boolean captureRequested() {
         return arguments.containsKey("capture");
     }
@@ -124,11 +108,7 @@ final class LaunchOptions {
         return Path.of(arguments.get("capture"));
     }
 
-    /**
-     * Ob die Anwendung nach dem Bildschirmfoto endet.
-     *
-     * @return {@code true} mit {@code --exit}
-     */
+    /** Ob die Anwendung nach dem Bildschirmfoto endet: mit {@code --exit}. */
     boolean exitAfterCapture() {
         return arguments.containsKey("exit");
     }

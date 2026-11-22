@@ -12,11 +12,7 @@ import ch.zhaw.abyss.domain.DiverClass;
 final class LoadoutDraft {
     private Loadout loadout;
 
-    /**
-     * Liefert den Entwurf der Vorbereitung.
-     *
-     * @return aktueller Entwurf; {@code null}, bis die Vorbereitung zum ersten Mal geöffnet wurde
-     */
+    /** Aktueller Entwurf; {@code null}, bis die Vorbereitung zum ersten Mal geöffnet wurde. */
     Loadout current() {
         return loadout;
     }
