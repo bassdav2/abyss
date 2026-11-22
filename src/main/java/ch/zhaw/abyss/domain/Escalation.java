@@ -16,7 +16,7 @@ final class Escalation {
      * Grundwert der Höchstzahl fest platzierter Gegner pro Welle vor dem Zuschlag der Eskalation;
      * Schwärme kommen zusätzlich.
      */
-    static final int MAX_CORE = 10;
+    static final int FIXED_ENEMY_BASE_CAP = 10;
 
     /** Linearer Zuwachs des Schwarmvervielfachers je Eskalationsstufe. */
     private static final double SURGE_PER_LEVEL = .22;
@@ -25,10 +25,10 @@ final class Escalation {
     private static final double SURGE_CURVE = .007;
 
     /** Obergrenze der Höchstzahl fest platzierter Gegner pro Welle: {@value}. */
-    private static final int MAX_CORE_LIMIT = 26;
+    private static final int FIXED_ENEMY_CAP_LIMIT = 26;
 
     /** Eskalationsstufen ohne Zuschlag auf die Höchstzahl fest platzierter Gegner. */
-    private static final int MAX_CORE_GRACE_LEVELS = 2;
+    private static final int FIXED_ENEMY_GRACE_LEVELS = 2;
 
     /**
      * Eskalationsstufen je weiterem fest platziertem Gegner über dem Grundwert (Ganzzahldivision).
@@ -60,13 +60,14 @@ final class Escalation {
 
     /**
      * @param escalation Eskalationsstufe ab 0
-     * @return Höchstzahl fest platzierter Gegner pro Welle, höchstens {@value #MAX_CORE_LIMIT}
+     * @return Höchstzahl fest platzierter Gegner pro Welle, höchstens {@value
+     *     #FIXED_ENEMY_CAP_LIMIT}
      */
-    static int maxCore(int escalation) {
+    static int maxFixedEnemies(int escalation) {
         return Math.min(
-                MAX_CORE_LIMIT,
-                MAX_CORE
-                        + Math.max(0, escalation - MAX_CORE_GRACE_LEVELS)
+                FIXED_ENEMY_CAP_LIMIT,
+                FIXED_ENEMY_BASE_CAP
+                        + Math.max(0, escalation - FIXED_ENEMY_GRACE_LEVELS)
                                 / ESCALATIONS_PER_EXTRA_FIXED_ENEMY);
     }
 }

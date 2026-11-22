@@ -80,7 +80,8 @@ final class SalvagePlanner {
                 && draft.condition() != RoomCondition.BREACH
                 && smuggler.nextInt(RoomStreams.PERCENT) < SMUGGLER_CHANCE_PERCENT
                 && !draft.waves().isEmpty()
-                && draft.waves().getFirst().size() < Escalation.maxCore(context.escalation())) {
+                && draft.waves().getFirst().size()
+                        < Escalation.maxFixedEnemies(context.escalation())) {
             var first = new ArrayList<>(draft.waves().getFirst());
             first.add(
                     new RoomPlan.Spawn(

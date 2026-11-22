@@ -270,7 +270,7 @@ final class WaveGenerator {
      * @return Obergrenze fest platzierter Gegner einer Welle, bei Kolossen und Flut gesenkt
      */
     private static int coreCap(int escalation, Threat threat) {
-        int cap = Escalation.maxCore(escalation);
+        int cap = Escalation.maxFixedEnemies(escalation);
         if (threat == Threat.COLOSSUS || threat == Threat.FLOOD)
             cap = Math.min(cap, HEAVY_THREAT_CORE_CAP + escalation / LEVELS_PER_HEAVY_THREAT_CORE);
         return cap;

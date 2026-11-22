@@ -144,7 +144,7 @@ final class ConditionRules {
         var reinforced = new ArrayList<List<RoomPlan.Spawn>>();
         for (var wave : draft.waves()) {
             var spawns = new ArrayList<>(wave);
-            if (spawns.size() < Escalation.maxCore(draft.context().escalation())
+            if (spawns.size() < Escalation.maxFixedEnemies(draft.context().escalation())
                     && draft.threat() != Threat.COLOSSUS)
                 spawns.add(
                         EnemyPicker.place(

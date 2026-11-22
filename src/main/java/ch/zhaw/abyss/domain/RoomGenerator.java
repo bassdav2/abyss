@@ -125,14 +125,14 @@ public final class RoomGenerator {
 
     /**
      * Höchstzahl fest platzierter Gegner pro Welle in einer Eskalationsstufe. Siehe {@link
-     * Escalation#maxCore(int)}. Einstieg für die Tests ({@code RoomGeneratorTest}, {@code
+     * Escalation#maxFixedEnemies(int)}. Einstieg für die Tests ({@code RoomGeneratorTest}, {@code
      * ScalingGolden}).
      *
      * @param escalation Eskalationsstufe
      * @return Höchstzahl fest platzierter Gegner pro Welle
      */
     public static int maxCore(int escalation) {
-        return Escalation.maxCore(escalation);
+        return Escalation.maxFixedEnemies(escalation);
     }
 
     /**
