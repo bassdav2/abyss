@@ -8,7 +8,7 @@ import java.util.List;
  *
  * @param width Raumbreite in Welteinheiten; ein Bildschirm entspricht 1600 Einheiten
  * @param platforms einseitig begehbare Laufstege; die Liste wird unveränderlich kopiert
- * @param rewardX Position des Bergungsbehälters beziehungsweise der Händlerin in Welteinheiten
+ * @param rewardX Position der Beutekapsel beziehungsweise der Händlerin in Welteinheiten
  */
 public record RoomLayout(double width, List<Platform> platforms, double rewardX) {
     /** Innerer Abstand zu den Schotten, den keine Figur überschreitet. */
