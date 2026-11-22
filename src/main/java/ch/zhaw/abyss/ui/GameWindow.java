@@ -53,7 +53,13 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
     private final PixelView view = new PixelView(canvas, WorldRenderer.UW, WorldRenderer.UH);
     private final Gui gui = new Gui(font);
     private final InputController input = new InputController();
+
+    /**
+     * Ton des Fensters; einziger Adapter ohne Port, vom Fenster selbst erzeugt (festgehalten in
+     * ArchitectureTest).
+     */
     private final AudioSystem audio = new AudioSystem();
+
     private final WindowControls controls;
     private final ScreenFlow screens;
     private final KeyRouter keys;
