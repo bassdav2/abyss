@@ -48,6 +48,12 @@ final class RouteMap {
     /** Mischfaktor des Zyklus im Seed der Sonderraumreihenfolge; Wert nie ändern. */
     private static final long SPECIALS_CYCLE_MIX_FACTOR = 17L;
 
+    /**
+     * Anzahl Plätze hinter dem vorgezogenen Schwarzmarkt der Hecksektion, mit denen der Seed ihn
+     * tauscht: {@value}.
+     */
+    private static final long STERN_MERCHANT_SWAP_SLOTS = 2L;
+
     /** Routen-Seed. */
     private final long seed;
 
@@ -121,7 +127,7 @@ final class RouteMap {
             // Die erste Sektion hat nur drei Abzweige; der Schwarzmarkt soll früh erreichbar sein.
             specials.remove(RoomPlan.Kind.MERCHANT);
             specials.add(0, RoomPlan.Kind.MERCHANT);
-            Collections.swap(specials, 0, 1 + (int) Math.floorMod(seed, 2L));
+            Collections.swap(specials, 0, 1 + (int) Math.floorMod(seed, STERN_MERCHANT_SWAP_SLOTS));
             return specials.get(depth % SECTOR_ROOMS - 1);
         }
         return specials.get(depth % SECTOR_ROOMS);
