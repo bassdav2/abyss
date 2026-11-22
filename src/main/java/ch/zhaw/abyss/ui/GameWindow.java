@@ -105,66 +105,57 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         new StartupAutomation(this, options, controls).perform();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#title()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Wechselt zum Titel und gibt einen laufenden Tauchgang frei. */
     public void title() {
         screens.title();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#loadout()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet die Vorbereitung eines Tauchgangs. */
     public void loadout() {
         screens.loadout();
     }
 
-    /**
-     * Leitet weiter an {@link ScreenFlow#wardrobe()}; Einstieg für Start und Oberflächenprüfung.
-     */
+    /** Öffnet das Aussehen der Figur. */
     public void wardrobe() {
         screens.wardrobe();
     }
 
-    /**
-     * Leitet weiter an {@link ScreenFlow#archive(int)}; Einstieg für Start und Oberflächenprüfung.
-     */
+    /** Öffnet das Freischalten auf dem Reiter {@code tab} (ab 0); gibt den Tauchgang frei. */
     public void archive(int tab) {
         screens.archive(tab);
     }
 
-    /**
-     * Leitet weiter an {@link ScreenFlow#settings(boolean)}; Einstieg für Start und
-     * Oberflächenprüfung.
-     */
+    /** Öffnet die Optionen; mit {@code inGame} führt Escape zurück in die Pause. */
     public void settings(boolean inGame) {
         screens.settings(inGame);
     }
 
-    /**
-     * Leitet weiter an {@link ScreenFlow#help(boolean)}; Einstieg für Start und Oberflächenprüfung.
-     */
+    /** Öffnet die Steuerung; mit {@code inGame} führt Escape zurück in die Pause. */
     public void help(boolean inGame) {
         screens.help(inGame);
     }
 
-    /** Leitet weiter an {@link ScreenFlow#play()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Kehrt ins Spiel zurück; ohne laufenden Tauchgang geschieht nichts. */
     public void play() {
         screens.play();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#pause()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet die Pause; ohne laufenden Tauchgang geschieht nichts. */
     public void pause() {
         screens.pause();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#route()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet die Wahl des nächsten Raums. */
     public void route() {
         screens.route();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#reward()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet Beute, Werkstatt oder Händler des Raums. */
     public void reward() {
         screens.reward();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#career()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet die Talente mit Rängen, Skill-Bäumen und Waffenmeisterschaft. */
     public void career() {
         screens.career();
     }
@@ -192,36 +183,27 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         screens.chooseLevel(index);
     }
 
-    /**
-     * Leitet weiter an {@link ScreenFlow#inventory()}; Einstieg für Start und Oberflächenprüfung.
-     */
+    /** Öffnet die Ausrüstung. */
     public void inventory() {
         screens.inventory();
     }
 
-    /** Leitet weiter an {@link ScreenFlow#map()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet die Bootskarte. */
     public void map() {
         screens.map();
     }
 
-    /** Leitet weiter an {@link RunSession#outcome()}; Einstieg für Start und Oberflächenprüfung. */
+    /** Öffnet das Ergebnis des Tauchgangs; nach dem ersten Sieg läuft zuerst die Siegesszene. */
     public void outcome() {
         session.outcome();
     }
 
-    /**
-     * Ob die Siegesszene läuft. Leitet weiter an {@link RunSession#endingPlaying()}.
-     *
-     * @return {@code true}, solange die Siegesszene läuft
-     */
+    /** Ob die Siegesszene läuft. */
     public boolean endingPlaying() {
         return session.endingPlaying();
     }
 
-    /**
-     * Überspringt die Siegesszene wie die Leertaste. Leitet weiter an {@link
-     * RunSession#skipEnding()}.
-     */
+    /** Überspringt die Siegesszene wie die Leertaste. */
     public void skipEnding() {
         session.skipEnding();
     }
@@ -231,18 +213,12 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         session.startRun(loadout, seed);
     }
 
-    /**
-     * Ob der Auftakt läuft. Leitet weiter an {@link RunSession#introPlaying()}.
-     *
-     * @return {@code true}, solange der Auftakt vor dem ersten Tauchgang läuft
-     */
+    /** Ob der Auftakt vor dem ersten Tauchgang läuft. */
     public boolean introPlaying() {
         return session.introPlaying();
     }
 
-    /**
-     * Beendet den Auftakt und zeigt die Raumkarte. Leitet weiter an {@link RunSession#skipIntro()}.
-     */
+    /** Beendet den Auftakt und zeigt die Raumkarte. */
     public void skipIntro() {
         session.skipIntro();
     }
