@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Bayer;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 /**
@@ -165,10 +166,7 @@ final class SubmarineEndingBackdrop {
                                 Math.pow(depth, SEA_FADE_EXPONENT));
             }
             for (int x = 0; x < frame.width(); x++) {
-                int dither =
-                        SubmarineScene.BAYER[
-                                (y & SubmarineScene.BAYER_MASK) * SubmarineScene.BAYER_SIZE
-                                        + (x & SubmarineScene.BAYER_MASK)];
+                int dither = Bayer.level(x, y);
                 frame.pixel(
                         x,
                         y,

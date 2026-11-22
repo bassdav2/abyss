@@ -51,18 +51,6 @@ public final class SubmarineScene {
     /** Stärke der Randabdunklung auf der Bootskarte. */
     private static final double MAP_VIGNETTE_STRENGTH = .5;
 
-    /** Seitenlänge der Rastermatrix {@link #BAYER} in Pixeln. */
-    static final int BAYER_SIZE = 4;
-
-    /** Maske für die Lage eines Pixels in der Rastermatrix {@link #BAYER}. */
-    static final int BAYER_MASK = 3;
-
-    /** Anzahl der Stufen der Rastermatrix {@link #BAYER}. */
-    static final double BAYER_LEVELS = 16.0;
-
-    /** Geordnete 4 x 4-Rastermatrix (Bayer), Werte 0 bis 15; geteilt von Rumpf und Siegesszene. */
-    static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
-
     private final Frame frame, emissive;
     private final LightMap lights;
     private final PostProcess post;

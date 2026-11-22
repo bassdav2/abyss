@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Bayer;
 import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.LightMap;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
@@ -213,15 +214,7 @@ final class SubmarineHull {
                             BOW_SHADE_MIN_FACTOR
                                     + BOW_SHADE_RANGE_FACTOR * (x + w - xx) / (double) bow;
                 double level = Math.max(0, Math.min(MAX_SHADE_LEVEL, v)) * (HULL_RAMP.length - 1);
-                int idx =
-                        (int)
-                                (level
-                                        + SubmarineScene.BAYER[
-                                                        (yy & SubmarineScene.BAYER_MASK)
-                                                                        * SubmarineScene.BAYER_SIZE
-                                                                + (xx & SubmarineScene.BAYER_MASK)]
-                                                / SubmarineScene.BAYER_LEVELS
-                                        - DITHER_BIAS);
+                int idx = (int) (level + Bayer.level(xx, yy) / Bayer.LEVELS - DITHER_BIAS);
                 idx = Math.max(0, Math.min(HULL_RAMP.length - 1, idx));
                 frame.pixel(xx, yy, HULL_RAMP[idx]);
             }

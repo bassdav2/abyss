@@ -19,20 +19,8 @@ import java.util.Arrays;
  * und entscheidet über die Stufe. {@link #ambient} setzt alles zurück und beginnt jedes Bild.
  */
 public final class LightMap {
-    /** Geordnete 4 × 4-Bayer-Matrix zeilenweise, Schwellenstufen 0 bis 15. */
-    private static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
-
     /** Zahl der Helligkeitsstufen je Lichtfaktor 1 beim Quantisieren. */
     private static final double STEPS = 9;
-
-    /** Kantenlänge der Bayer-Matrix in Pixeln. */
-    private static final int BAYER_SIZE = 4;
-
-    /** Maske, die eine Koordinate auf eine Zeile oder Spalte der Bayer-Matrix abbildet. */
-    private static final int BAYER_INDEX_MASK = 3;
-
-    /** Zahl der Stufen der Bayer-Matrix als Gleitkommazahl; normiert die Schwelle auf 0 bis 1. */
-    private static final double BAYER_LEVELS_D = 16.0;
 
     /** Versatz, der die Schwelle in die Mitte ihrer Bayer-Stufe legt. */
     private static final double BAYER_LEVEL_CENTER = .5;
@@ -218,10 +206,7 @@ public final class LightMap {
             int ly = Math.min(height - 1, y / scale);
             for (int x = 0; x < fw; x++) {
                 int li = ly * width + Math.min(width - 1, x / scale);
-                double threshold =
-                        (BAYER[(y & BAYER_INDEX_MASK) * BAYER_SIZE + (x & BAYER_INDEX_MASK)]
-                                        + BAYER_LEVEL_CENTER)
-                                / BAYER_LEVELS_D;
+                double threshold = (Bayer.level(x, y) + BAYER_LEVEL_CENTER) / Bayer.LEVELS;
                 double lr = quantize(red[li], threshold);
                 double lg = quantize(green[li], threshold);
                 double lb = quantize(blue[li], threshold);

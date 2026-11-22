@@ -1,6 +1,7 @@
 package ch.zhaw.abyss.ui.render;
 
 import ch.zhaw.abyss.ui.art.Pal;
+import ch.zhaw.abyss.ui.pixel.Bayer;
 import ch.zhaw.abyss.ui.pixel.Frame;
 
 import java.util.Random;
@@ -86,17 +87,8 @@ public final class Ocean {
     /** Anzahl der Farbstufen des Verlaufs von oben nach unten. */
     private static final int GRADIENT_STEPS = 6;
 
-    /** Anzahl der Stufen der Rastermatrix. */
-    private static final double BAYER_LEVELS = 16.0;
-
     /** Mitte der auf 0 bis 1 abgebildeten Rasterstufe. */
     private static final double DITHER_CENTER = .5;
-
-    /** Seitenlänge der Rastermatrix in Pixeln. */
-    private static final int BAYER_SIZE = 4;
-
-    /** Maske für die Lage eines Pixels in der Rastermatrix. */
-    private static final int BAYER_MASK = 3;
 
     /** Stufe des Verlaufs, an der die mittlere Farbe der Sektion erreicht ist. */
     private static final int GRADIENT_MID_STEP = 3;
@@ -111,9 +103,6 @@ public final class Ocean {
         {0xFF1C2448, 0xFF10142C, 0xFF060816},
         {0xFF0E2A4A, 0xFF08172C, 0xFF030912}
     };
-
-    /** Geordnete 4 x 4-Rastermatrix (Bayer) für den Farbverlauf, Werte 0 bis 15. */
-    private static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 
     private final int width, height;
     private final int[] gradient;
@@ -252,11 +241,7 @@ public final class Ocean {
         for (int y = 0; y < height; y++) {
             double t = y / (double) height;
             for (int x = 0; x < width; x++) {
-                double v =
-                        t * GRADIENT_STEPS
-                                + (BAYER[(y & BAYER_MASK) * BAYER_SIZE + (x & BAYER_MASK)]
-                                                / BAYER_LEVELS
-                                        - DITHER_CENTER);
+                double v = t * GRADIENT_STEPS + (Bayer.level(x, y) / Bayer.LEVELS - DITHER_CENTER);
                 int step = (int) Math.max(0, Math.min(GRADIENT_STEPS, Math.floor(v)));
                 int color =
                         step < GRADIENT_MID_STEP
