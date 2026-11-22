@@ -6,6 +6,8 @@ import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.PixelFormat;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -19,6 +21,12 @@ import java.awt.image.BufferedImage;
  * {@link KeyRouter}.
  */
 final class WindowControls {
+    /** Kleinste Fensterbreite in Bildschirmpixeln. */
+    private static final int MIN_WIDTH_SCREEN_PX = 960;
+
+    /** Kleinste Fensterhöhe in Bildschirmpixeln. */
+    private static final int MIN_HEIGHT_SCREEN_PX = 560;
+
     /** Fenster, dessen Vollbild und Fokus gesteuert werden. */
     private final Stage stage;
 
@@ -29,16 +37,40 @@ final class WindowControls {
     private final Canvas canvas;
 
     /**
-     * Übernimmt die JavaFX-Teile des Fensters.
+     * Baut um die Zeichenfläche die Szene des Fensters, setzt sie ins Fenster und gibt dem Fenster
+     * Titel und kleinste Grösse.
      *
      * @param stage Fenster
-     * @param scene Szene des Fensters
-     * @param canvas Zeichenfläche der Szene
+     * @param canvas Zeichenfläche, die mit der Szene mitwächst
      */
-    WindowControls(Stage stage, Scene scene, Canvas canvas) {
+    WindowControls(Stage stage, Canvas canvas) {
         this.stage = stage;
-        this.scene = scene;
         this.canvas = canvas;
+        var root = new StackPane(canvas);
+        root.setStyle("-fx-background-color: " + PixelView.BACKDROP_CSS_COLOR + ";");
+        canvas.widthProperty().bind(root.widthProperty());
+        canvas.heightProperty().bind(root.heightProperty());
+        canvas.setManaged(false);
+        scene =
+                new Scene(
+                        root,
+                        GameWindow.START_WIDTH_SCREEN_PX,
+                        GameWindow.START_HEIGHT_SCREEN_PX,
+                        Color.web(PixelView.BACKDROP_CSS_COLOR));
+        stage.setScene(scene);
+        stage.setTitle("ABYSS · Vom Heck bis zur Brücke");
+        stage.setMinWidth(MIN_WIDTH_SCREEN_PX);
+        stage.setMinHeight(MIN_HEIGHT_SCREEN_PX);
+        stage.setFullScreenExitHint("");
+    }
+
+    /**
+     * Liefert die Szene des Fensters, an der die Eingabefilter hängen.
+     *
+     * @return Szene des Fensters
+     */
+    Scene scene() {
+        return scene;
     }
 
     /**

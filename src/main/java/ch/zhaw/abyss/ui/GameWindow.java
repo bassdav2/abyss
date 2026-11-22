@@ -13,10 +13,7 @@ import ch.zhaw.abyss.ui.render.SpriteBank;
 import ch.zhaw.abyss.ui.render.WorldRenderer;
 
 import javafx.animation.AnimationTimer;
-import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -38,16 +35,10 @@ import java.util.Map;
  */
 public final class GameWindow implements AutoCloseable, Navigator {
     /** Startbreite des Fensters in Bildschirmpixeln. */
-    private static final int START_WIDTH_SCREEN_PX = 1280;
+    static final int START_WIDTH_SCREEN_PX = 1280;
 
     /** Starthöhe des Fensters in Bildschirmpixeln. */
-    private static final int START_HEIGHT_SCREEN_PX = 720;
-
-    /** Kleinste Fensterbreite in Bildschirmpixeln. */
-    private static final int MIN_WIDTH_SCREEN_PX = 960;
-
-    /** Kleinste Fensterhöhe in Bildschirmpixeln. */
-    private static final int MIN_HEIGHT_SCREEN_PX = 560;
+    static final int START_HEIGHT_SCREEN_PX = 720;
 
     private final Stage stage;
     private final GameService service;
@@ -60,7 +51,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
     private final Gui gui = new Gui(font);
     private final InputController input = new InputController();
     private final AudioSystem audio = new AudioSystem();
-    private final Scene scene;
     private final WindowControls controls;
     private final ScreenFlow screens;
     private final KeyRouter keys;
@@ -83,23 +73,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
         this.options = new LaunchOptions(arguments);
         this.session = new RunSession(this, clock);
         gui.onConfirm(() -> audio.play("click"));
-        var root = new StackPane(canvas);
-        root.setStyle("-fx-background-color: " + PixelView.BACKDROP_CSS_COLOR + ";");
-        canvas.widthProperty().bind(root.widthProperty());
-        canvas.heightProperty().bind(root.heightProperty());
-        canvas.setManaged(false);
-        scene =
-                new Scene(
-                        root,
-                        START_WIDTH_SCREEN_PX,
-                        START_HEIGHT_SCREEN_PX,
-                        Color.web(PixelView.BACKDROP_CSS_COLOR));
-        stage.setScene(scene);
-        stage.setTitle("ABYSS · Vom Heck bis zur Brücke");
-        stage.setMinWidth(MIN_WIDTH_SCREEN_PX);
-        stage.setMinHeight(MIN_HEIGHT_SCREEN_PX);
-        stage.setFullScreenExitHint("");
-        controls = new WindowControls(stage, scene, canvas);
+        controls = new WindowControls(stage, canvas);
         screens = new ScreenFlow(this, session, controls);
         this.frameLoop = new FrameLoop(this, clock, session, screens);
         controls.onFocusLost(
@@ -108,7 +82,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 });
         keys = new KeyRouter(this, session, controls);
         renderer.look(service.profile().cosmetics());
-        new WindowInput(this, keys).install(scene);
+        new WindowInput(this, keys).install(controls.scene());
         audio.settings(service.profile().settings());
         bank.warmUp();
     }
