@@ -243,7 +243,6 @@ final class VitalsPanel implements HudElement {
     }
 
     private void drawRepairKits(Frame f, Player p) {
-        // Medkits als kleine Kreuze, daneben die Taste
         int kits = p.build().stats().maxRepairKits();
         for (int i = 0; i < kits; i++) {
             int x = KITS_X_UI_PX + (i % KITS_PER_ROW) * KIT_STEP_X_UI_PX,
