@@ -30,9 +30,6 @@ final class StatCalculator {
     /** Höchstenergie je Stufe des Kondensators ({@value}). */
     private static final int CAPACITOR_ENERGY_PER_STACK = 20;
 
-    /** Zusätzliche Höchstenergie der Funkerin ({@value}). */
-    private static final int SPARK_ENERGY_BONUS = 40;
-
     /** Lauftempo-Zuschlag je Stufe des Strömungsantriebs ({@value}). */
     private static final double THRUSTER_MOVE_SHARE_PER_STACK = .10;
 
@@ -45,9 +42,6 @@ final class StatCalculator {
     /** Faktor auf erlittenen Schaden je Stufe der Verbundpanzerung ({@value}). */
     private static final double PLATING_DAMAGE_TAKEN_FACTOR = .9;
 
-    /** Faktor auf erlittenen Schaden des Kolosses ({@value}). */
-    private static final double TITAN_DAMAGE_TAKEN_FACTOR = .8;
-
     /** Lebensraub je Stufe der Nanitenkultur ({@value}). */
     private static final double NANITES_LIFESTEAL_SHARE_PER_STACK = .04;
 
@@ -56,9 +50,6 @@ final class StatCalculator {
 
     /** Energie je Sekunde ohne Upgrades ({@value}). */
     private static final double BASE_ENERGY_REGEN_PER_SECOND = 5.5;
-
-    /** Faktor auf die Energieladung der Funkerin ({@value}). */
-    private static final int SPARK_ENERGY_REGEN_FACTOR = 2;
 
     /** Abzug an Energie je Sekunde durch das Druckfieber ({@value}). */
     private static final int FEVER_ENERGY_REGEN_PENALTY_PER_SECOND = 1;
@@ -71,9 +62,6 @@ final class StatCalculator {
 
     /** Plätze für Medkits ohne Upgrades ({@value}). */
     private static final int BASE_MEDKIT_COUNT = 3;
-
-    /** Zusätzliche Medkit-Plätze der Mechanikerin ({@value}). */
-    private static final int MECHANIC_MEDKIT_BONUS = 1;
 
     /** Energieschild je Stufe der Schildzelle ({@value}). */
     private static final int SHIELD_CELL_SHIELD_PER_STACK = 20;
@@ -141,7 +129,7 @@ final class StatCalculator {
         return BASE_ENERGY
                 + meta.energy()
                 + CAPACITOR_ENERGY_PER_STACK * s.of(Item.CAPACITOR)
-                + (diver == DiverClass.SPARK ? SPARK_ENERGY_BONUS : 0);
+                + diver.energyBonus();
     }
 
     /**
@@ -181,7 +169,7 @@ final class StatCalculator {
      */
     double damageTaken() {
         return Math.pow(PLATING_DAMAGE_TAKEN_FACTOR, s.of(Item.PLATING))
-                * (diver == DiverClass.TITAN ? TITAN_DAMAGE_TAKEN_FACTOR : 1)
+                * diver.damageTakenFactor()
                 * meta.armor();
     }
 
@@ -201,8 +189,7 @@ final class StatCalculator {
      * @return Energie je Sekunde vor Synergien und Kappung
      */
     double energyRegen() {
-        return (BASE_ENERGY_REGEN_PER_SECOND + s.of(Item.SIPHON))
-                        * (diver == DiverClass.SPARK ? SPARK_ENERGY_REGEN_FACTOR : 1)
+        return (BASE_ENERGY_REGEN_PER_SECOND + s.of(Item.SIPHON)) * diver.energyRegenFactor()
                 - (s.has(Item.FEVER) ? FEVER_ENERGY_REGEN_PENALTY_PER_SECOND : 0);
     }
 
@@ -225,7 +212,7 @@ final class StatCalculator {
     int maxRepairKits() {
         return BASE_MEDKIT_COUNT
                 + s.of(Item.TOOLBELT)
-                + (diver == DiverClass.MECHANIC ? MECHANIC_MEDKIT_BONUS : 0)
+                + diver.repairKitCapacityBonus()
                 + meta.kits();
     }
 
