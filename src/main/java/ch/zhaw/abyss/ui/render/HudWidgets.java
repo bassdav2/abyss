@@ -14,8 +14,6 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * Masse sind Pixel der Oberflächenebene (960 × 540).
  *
  * <p>Nicht zuständig für den Tastenhinweis ({@link KeyPrompt}).
- *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler {@link HudElement}.
  */
 final class HudWidgets {
     /** Halbdurchsichtige Füllung einer Platte. */

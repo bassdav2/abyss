@@ -15,8 +15,9 @@ import java.util.List;
  * <p>Nicht zuständig für das Zeichnen ({@link MessageOverlay}, {@link BannerOverlay}, {@link
  * BossIntroOverlay}); die Bossleiste ({@link BossBar}) fragt hier ab, ob der Auftritt läuft.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler {@link HudRenderer},
- * {@link MessageOverlay}, {@link BannerOverlay}, {@link BossIntroOverlay}.
+ * <p>Muster: Pure Fabrication (trennt Zustand und Zeitsteuerung der Meldungen von ihrer
+ * Darstellung), Mitspieler {@link HudRenderer}, {@link MessageOverlay}, {@link BannerOverlay},
+ * {@link BossIntroOverlay}.
  */
 final class HudMessages {
     /**

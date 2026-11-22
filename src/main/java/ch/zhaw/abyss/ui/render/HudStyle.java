@@ -5,8 +5,6 @@ import ch.zhaw.abyss.ui.art.Pal;
 /**
  * Hält die gemeinsamen Farben und Masse aller Teile des HUD. Masse sind Pixel der Oberflächenebene
  * (960 × 540).
- *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst).
  */
 final class HudStyle {
     /** Farbe des normalen Texts, gleich {@link Pal#BONE}. */

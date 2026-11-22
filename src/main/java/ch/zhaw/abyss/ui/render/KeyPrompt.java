@@ -11,8 +11,6 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet einen Tastenhinweis über einem Objekt: Tastenkappe und darunter die Handlung. Alle Masse
  * sind Pixel der Oberflächenebene (960 × 540).
- *
- * <p>Muster: Pure Fabrication (aus {@link HudWidgets} gelöst), Mitspieler {@link HudRenderer}.
  */
 final class KeyPrompt {
     /** Mindestbreite der Tastenkappe in Oberflächenpixeln: {@value}. */

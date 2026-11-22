@@ -12,8 +12,6 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet das grosse Banner aus dem Modell {@link HudMessages} in der Bildmitte: aufziehende
  * Platte, Titel und Unterzeile.
- *
- * <p>Muster: Pure Fabrication (aus {@link MessageOverlay} gelöst), Mitspieler {@link HudMessages}.
  */
 final class BannerOverlay {
     /** Einblendrate des Banners je Sekunde: {@value}. */

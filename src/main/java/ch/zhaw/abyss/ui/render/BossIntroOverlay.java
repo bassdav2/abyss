@@ -15,8 +15,6 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet den filmischen Boss-Auftritt aus dem Modell {@link HudMessages}: Kinobalken, Namen und
  * Untertitel.
- *
- * <p>Muster: Pure Fabrication (aus {@link MessageOverlay} gelöst), Mitspieler {@link HudMessages}.
  */
 final class BossIntroOverlay {
     /** Ein- und Ausfahrrate der Kinobalken des Boss-Auftritts je Sekunde: {@value}. */
