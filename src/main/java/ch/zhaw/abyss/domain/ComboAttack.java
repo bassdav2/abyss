@@ -14,9 +14,6 @@ final class ComboAttack {
     /** Schlagindex des Luftschlags, der nicht zur Kombination gehört ({@value}). */
     private static final int AIR_SWING_INDEX = -1;
 
-    /** Kombinationsschritt, mit dem eine abgelaufene Kombination neu beginnt ({@value}). */
-    private static final int FIRST_COMBO_STEP = 0;
-
     /**
      * Schlagindex des dritten Schlags einer Kombination; bei kürzeren Kombinationen nie erreicht
      * ({@value}).
@@ -106,7 +103,7 @@ final class ComboAttack {
             swing = p.build.weapon.air();
             p.melee.swingIndex = AIR_SWING_INDEX;
         } else {
-            if (p.melee.comboTimer <= 0) p.melee.comboStep = FIRST_COMBO_STEP;
+            if (p.melee.comboTimer <= 0) p.melee.comboStep = MeleeState.FIRST_COMBO_STEP;
             p.melee.swingIndex = p.melee.comboStep % combo.size();
             swing = combo.get(p.melee.swingIndex);
             p.melee.comboStep = (p.melee.swingIndex + 1) % combo.size();

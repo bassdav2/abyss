@@ -10,7 +10,11 @@ import java.util.Set;
  * ComboAttack}.
  */
 final class MeleeState {
-    /** Erster Schritt der Schlagkombination. */
+    /**
+     * Erster Schritt der Schlagkombination ({@value}); mit ihm beginnen der Raumeintritt, eine
+     * abgelaufene Kombination ({@link ComboAttack}) und eine neu ausgerüstete Waffe ({@link
+     * EquipWeapon}).
+     */
     static final int FIRST_COMBO_STEP = 0;
 
     /** Laufender Schlag oder {@code null}. */
