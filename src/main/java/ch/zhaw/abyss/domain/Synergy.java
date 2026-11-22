@@ -8,6 +8,9 @@ import java.util.Map;
  * Katalog der neun Synergien: Paare von Upgrades, die zusammen einen zusätzlichen Bonus
  * freischalten. Hier stehen nur Bedingung und Text; die Werte rechnet {@link StatSheet}.
  *
+ * <p>Muster: Datentabelle (eine Zeile je Synergie aus zwei Upgrades und Text), Mitspieler {@link
+ * Item}, {@link StatSheet}.
+ *
  * <p>Die Reihenfolge der Konstanten bestimmt die Folge der Synergie-Meldungen und der
  * Bonusanwendung und ändert sich nie.
  */
