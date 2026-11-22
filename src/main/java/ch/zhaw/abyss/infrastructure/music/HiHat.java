@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Hi-Hat nach Art der TR-808: metallische Rechteckoszillatoren und Rauschen, band- und hochpass-
- * gefiltert; geschlossen klingt sie kurz, offen lang aus.
+ * Erzeugt die Hi-Hat nach Art der TR-808: metallische Rechteckoszillatoren und Rauschen, band- und
+ * hochpassgefiltert; geschlossen klingt sie kurz, offen lang aus.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}, {@link
  * MetalOscillators}.

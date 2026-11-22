@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Bassdrum: Sinus mit abfallender Tonhöhe und kurzem Rauschklick.
+ * Erzeugt die Bassdrum: Sinus mit abfallender Tonhöhe und kurzem Rauschklick.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

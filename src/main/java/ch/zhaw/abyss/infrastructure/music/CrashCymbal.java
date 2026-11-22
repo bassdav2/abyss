@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Crashbecken: Rauschen mit metallischem Anteil, kurzer Einschwinger, langer Ausklang.
+ * Erzeugt das Crashbecken: Rauschen mit metallischem Anteil, kurzer Einschwinger, langer Ausklang.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}, {@link
  * MetalOscillators}.

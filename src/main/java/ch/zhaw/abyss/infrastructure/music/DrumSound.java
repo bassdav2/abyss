@@ -1,9 +1,9 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Klangrezept einer Schlagzeugart mit festem Ablauf: Der Anschlag setzt Zeit, Anschlagstärke und
- * Notenlänge und lässt die Art ihre Phasen und Filter einstellen; die Renderschleife fragt je
- * Abtastwert das Rezept der Art ab.
+ * Rechnet das Klangrezept einer Schlagzeugart in festem Ablauf: Der Anschlag setzt Zeit,
+ * Anschlagstärke und Notenlänge und lässt die Art ihre Phasen und Filter einstellen; die
+ * Renderschleife fragt je Abtastwert das Rezept der Art ab.
  *
  * <p>Muster: Schablonenmethode (abstrakte Klasse mit den Schablonen {@link #trigger} und {@link
  * #render} und den Haken {@link #prepare} und {@link #sample}); Simple Factory {@link #create}.

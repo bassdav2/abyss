@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Einschlag: tiefer Sinus mit Tonhöhenabfall und tiefpassgefiltertes Grollen.
+ * Erzeugt den Einschlag: tiefer Sinus mit Tonhöhenabfall und tiefpassgefiltertes Grollen.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

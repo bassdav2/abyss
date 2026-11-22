@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Rimshot: hoher Sinus und schmalbandiges Rauschen, sehr kurz.
+ * Erzeugt den Rimshot: hoher Sinus und schmalbandiges Rauschen, sehr kurz.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

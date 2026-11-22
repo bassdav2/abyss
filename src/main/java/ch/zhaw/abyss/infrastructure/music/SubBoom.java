@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Langer 808-Bass: tiefer Sinus mit Tonhöhenabfall und Sättigung.
+ * Erzeugt den langen 808-Bass: tiefer Sinus mit Tonhöhenabfall und Sättigung.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Tom: Sinus mit leicht fallender Tonhöhe und tiefpassgefiltertem Fellrauschen.
+ * Erzeugt die Tom: Sinus mit leicht fallender Tonhöhe und tiefpassgefiltertem Fellrauschen.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

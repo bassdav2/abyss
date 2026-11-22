@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Ridebecken: metallischer Klang mit wenig Rauschen und einem leisen Glockenton.
+ * Erzeugt das Ridebecken: metallischer Klang mit wenig Rauschen und einem leisen Glockenton.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}, {@link
  * MetalOscillators}.

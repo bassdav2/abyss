@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Rauschanstieg über die Notenlänge: ein Bandpass wandert nach oben, der Pegel wächst.
+ * Erzeugt den Rauschanstieg über die Notenlänge: ein Bandpass wandert nach oben, der Pegel wächst.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

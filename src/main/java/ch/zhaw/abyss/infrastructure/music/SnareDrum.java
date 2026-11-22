@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Snare: zwei Sinusteiltöne als Kessel und gefiltertes Rauschen als Teppich.
+ * Erzeugt die Snare: zwei Sinusteiltöne als Kessel und gefiltertes Rauschen als Teppich.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Clap: drei kurz versetzte Rauschstösse und ein Nachhall aus bandgefiltertem Rauschen.
+ * Erzeugt den Clap: drei kurz versetzte Rauschstösse und ein Nachhall aus bandgefiltertem Rauschen.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

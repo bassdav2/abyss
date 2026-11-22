@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Industrie-Schlag: FM-Glocke mit unharmonischen Teiltönen und kurzem Rauschanschlag.
+ * Erzeugt den Industrie-Schlag: FM-Glocke mit unharmonischen Teiltönen und kurzem Rauschanschlag.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */

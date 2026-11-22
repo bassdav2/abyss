@@ -1,10 +1,11 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Sechs Rechteckoszillatoren nach Art der TR-808, deren Mittel den metallischen Grundklang von
- * Hi-Hats und Becken bildet. Die Phasen laufen über Anschläge hinweg weiter.
+ * Erzeugt den metallischen Grundklang von Hi-Hats und Becken als Mittel von sechs
+ * Rechteckoszillatoren nach Art der TR-808. Die Phasen laufen über Anschläge hinweg weiter.
  *
- * <p>Muster: Pure Fabrication (aus {@link DrumVoice} gelöst).
+ * <p>Muster: Pure Fabrication (aus {@link DrumVoice} gelöst), Mitspieler {@link HiHat}, {@link
+ * CrashCymbal}, {@link RideCymbal}.
  */
 final class MetalOscillators {
     /** Faktor zwischen Tabellenfrequenz und gespielter Frequenz bei Stimmung 1. */

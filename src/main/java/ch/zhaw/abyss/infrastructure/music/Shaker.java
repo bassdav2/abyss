@@ -1,7 +1,7 @@
 package ch.zhaw.abyss.infrastructure.music;
 
 /**
- * Shaker: hochpassgefiltertes Rauschen mit weichem Einsatz.
+ * Erzeugt den Shaker: hochpassgefiltertes Rauschen mit weichem Einsatz.
  *
  * <p>Muster: Schablonenmethode (konkrete Klasse), Mitspieler {@link DrumSound}.
  */
