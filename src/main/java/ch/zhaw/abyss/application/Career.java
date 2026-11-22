@@ -262,29 +262,30 @@ public record Career(
     public MetaBonus bonus(DiverClass diver) {
         var mastery = new EnumMap<Weapon, Integer>(Weapon.class);
         for (var weapon : Weapon.values()) mastery.put(weapon, mastery(weapon));
-        return new MetaBonus(
-                1 + sum(Perk.DAMAGE, diver),
-                1 + sum(Perk.ATTACK_SPEED, diver),
-                1 + sum(Perk.AREA, diver),
-                1 + sum(Perk.XP, diver),
-                1 + sum(Perk.PICKUP, diver),
-                sum(Perk.CRIT, diver),
-                (int) sum(Perk.CHOICE, diver),
-                sum(Perk.HEALTH, diver),
-                Math.max(MIN_DAMAGE_TAKEN_FACTOR, 1 - sum(Perk.ARMOR, diver)),
-                1 + sum(Perk.MOVE, diver),
-                sum(Perk.ENERGY, diver),
-                Math.max(MIN_COOLDOWN_FACTOR, 1 - sum(Perk.COOLDOWN, diver)),
-                1 + sum(Perk.ABILITY, diver),
-                sum(Perk.CRIT_DAMAGE, diver),
-                sum(Perk.BURN, diver),
-                (int) sum(Perk.PROJECTILE, diver),
-                (int) sum(Perk.ORBITAL, diver),
-                (int) sum(Perk.KITS, diver),
-                (int) sum(Perk.START_LEVEL, diver),
-                (int) sum(Perk.START_WEAPON, diver),
-                (int) sum(Perk.START_RARE, diver),
-                1 + sum(Perk.HORDES, diver),
-                mastery);
+        return MetaBonus.builder()
+                .damage(1 + sum(Perk.DAMAGE, diver))
+                .attackSpeed(1 + sum(Perk.ATTACK_SPEED, diver))
+                .area(1 + sum(Perk.AREA, diver))
+                .xpGain(1 + sum(Perk.XP, diver))
+                .pickup(1 + sum(Perk.PICKUP, diver))
+                .crit(sum(Perk.CRIT, diver))
+                .choices((int) sum(Perk.CHOICE, diver))
+                .health(sum(Perk.HEALTH, diver))
+                .armor(Math.max(MIN_DAMAGE_TAKEN_FACTOR, 1 - sum(Perk.ARMOR, diver)))
+                .move(1 + sum(Perk.MOVE, diver))
+                .energy(sum(Perk.ENERGY, diver))
+                .cooldown(Math.max(MIN_COOLDOWN_FACTOR, 1 - sum(Perk.COOLDOWN, diver)))
+                .abilityDamage(1 + sum(Perk.ABILITY, diver))
+                .critDamage(sum(Perk.CRIT_DAMAGE, diver))
+                .burn(sum(Perk.BURN, diver))
+                .projectiles((int) sum(Perk.PROJECTILE, diver))
+                .orbitals((int) sum(Perk.ORBITAL, diver))
+                .kits((int) sum(Perk.KITS, diver))
+                .startLevel((int) sum(Perk.START_LEVEL, diver))
+                .startWeaponLevel((int) sum(Perk.START_WEAPON, diver))
+                .startRare((int) sum(Perk.START_RARE, diver))
+                .hordes(1 + sum(Perk.HORDES, diver))
+                .mastery(mastery)
+                .build();
     }
 }
