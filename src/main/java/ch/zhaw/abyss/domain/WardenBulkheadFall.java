@@ -69,11 +69,10 @@ final class WardenBulkheadFall implements BossAttack {
             int slot = fromLeft ? i : columns - 1 - i;
             double x = WALL_MARGIN + span * (slot + COLUMN_CENTER_SHARE);
             run.hazards.add(
-                    new Hazard(
+                    Hazard.impact(
                             x,
                             span * BULKHEAD_WIDTH_SHARE,
-                            Hazard.Kind.BARRAGE,
-                            -(FIRST_DELAY_SECONDS + i * STAGGER_SECONDS),
+                            FIRST_DELAY_SECONDS + i * STAGGER_SECONDS,
                             FIRST_LIFETIME_SECONDS + i * STAGGER_SECONDS));
         }
     }
