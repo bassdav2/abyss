@@ -72,6 +72,12 @@ final class EvolutionIcons {
         table.put(Item.PHASE_STORM, withRing(EvolutionIcons::phaseStorm));
     }
 
+    /**
+     * Umgibt ein Emblem mit dem schillernden Ring; der Ring wird zuerst gemalt, das Emblem darüber.
+     *
+     * @param emblem Zeichnung des Emblems
+     * @return Zeichnung aus Ring und Emblem
+     */
     private static Drawing withRing(Drawing emblem) {
         return painter -> {
             ring(painter);
@@ -79,6 +85,12 @@ final class EvolutionIcons {
         };
     }
 
+    /**
+     * Malt den schillernden Ring aus {@value #RING_PIXEL_COUNT} leuchtenden Pixeln um die Mitte der
+     * Symbolfläche; der Farbton läuft einmal rundum.
+     *
+     * @param p Leinwand
+     */
     static void ring(Painter p) {
         for (int i = 0; i < RING_PIXEL_COUNT; i++) {
             double a = i * Math.PI * 2 / RING_PIXEL_COUNT;
