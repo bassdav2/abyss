@@ -50,8 +50,11 @@ public final class Player extends Actor {
     /** Sofortenergie beim Einbau einer Stufe Kondensator ({@link Item#CAPACITOR}). */
     private static final int CAPACITOR_ENERGY = 20;
 
-    /** Obergrenze des Schrotts im Tauchgang; wertgleich in {@link GameRun} und {@link Rewards}. */
-    private static final int MAX_SALVAGE = 9999;
+    /**
+     * Obergrenze des Schrotts im Tauchgang ({@value}); auch die Prüfung des Spielstands ({@link
+     * CheckpointValidator}) liest sie. Wertgleich, aber getrennt in {@link Rewards}.
+     */
+    static final int MAX_SALVAGE = 9999;
 
     /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
     private static final int ENTRANCE_X = 170;

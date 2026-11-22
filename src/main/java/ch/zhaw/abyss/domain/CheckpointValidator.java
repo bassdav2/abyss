@@ -17,9 +17,6 @@ final class CheckpointValidator {
     /** Höchster Abzweig einer Route; an Wahlpositionen gibt es die Abzweige 0 und 1. */
     private static final int MAX_BRANCH = 1;
 
-    /** Höchster Schrottbestand, den ein Spielstand nennen darf. */
-    private static final int MAX_SALVAGE = 9999;
-
     /** Höchstes Level, das ein Spielstand nennen darf. */
     private static final int MAX_LEVEL = 999;
 
@@ -62,7 +59,7 @@ final class CheckpointValidator {
                 || saved.bonusHealth() < 0
                 || saved.elapsed() < 0
                 || saved.salvage() < 0
-                || saved.salvage() > MAX_SALVAGE
+                || saved.salvage() > Player.MAX_SALVAGE
                 || saved.repairKits() < 0
                 || saved.rushStacks() < 0
                 || saved.level() < 0
