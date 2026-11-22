@@ -253,7 +253,8 @@ abstract class Brain implements EnemyBehavior {
     }
 
     /**
-     * Zählt die lebenden Begleiter eines Gegners. Keine Weiterleitung: die Abfrage bleibt hier.
+     * Zählt die lebenden Begleiter eines Gegners; wer Begleiter herbeiruft, prüft damit die
+     * Höchstzahl.
      *
      * @param enemy Gegner, dessen Begleiter gezählt werden
      * @param run laufender Tauchgang
