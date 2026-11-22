@@ -21,11 +21,14 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link BossBrain},
- * {@link BossAttack}, {@link AttackRotation}.
+ * <p>Muster: Strategie (konkrete Strategie von {@link EnemyBehavior}) und Schablonenmethode
+ * (konkrete Haken von {@link BossBrain}), Mitspieler {@link BossAttack}, {@link AttackRotation}.
  */
 final class WardenBrain extends BossBrain {
-    /** Mustercode des Ansturms ({@value}). Die Zahlenwerte der Codes lesen auch Tests und QA. */
+    /**
+     * Mustercode des Ansturms ({@value}). Wert nie ändern, die Tests ({@code BossGolden}, {@code
+     * BossMechanicsTest}) vergleichen die Zahlenwerte.
+     */
     static final int CHARGE = 0;
 
     /** Mustercode des Stampfers ({@value}). */

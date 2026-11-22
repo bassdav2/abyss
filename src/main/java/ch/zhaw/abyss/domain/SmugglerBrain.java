@@ -10,7 +10,8 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
+ * <p>Muster: Strategie (konkrete Strategie von {@link EnemyBehavior}) und Schablonenmethode
+ * (konkrete Haken von {@link Brain}).
  */
 final class SmugglerBrain extends Brain {
     /** Zeit in Sekunden, nach der die Drohne entkommt, gemessen an ihrer Animationszeit. */

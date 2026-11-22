@@ -9,7 +9,8 @@ package ch.zhaw.abyss.domain;
  * <p>Zustandslos. Das eine, geteilte Exemplar hält {@link EnemyBehaviors}. Das Mehrzweckfeld {@code
  * aux} des Gegners hält für das Nest die Eskalation des Tauchgangs beim Erscheinen.
  *
- * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link EnemyBehavior}, {@link Brain}.
+ * <p>Muster: Strategie (konkrete Strategie von {@link EnemyBehavior}) und Schablonenmethode
+ * (konkrete Haken von {@link Brain}).
  */
 final class HiveBrain extends Brain {
     /** Wartezeit in Sekunden, bis ein Nest mit vollzähliger Brut wieder nachzählt ({@value}). */

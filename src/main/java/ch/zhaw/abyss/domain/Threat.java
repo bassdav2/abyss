@@ -6,8 +6,10 @@ package ch.zhaw.abyss.domain;
  * die Bedrohung und ob der aktuelle Build darauf vorbereitet ist. Bestandene Prüfungen bringen
  * seltenere Beute und einen Kern.
  *
- * <p>Nicht zuständig für die Regeln der Vorbereitung ({@link BuildReadiness}) und für die Wirkung
- * der Bedrohung im Raum ({@link ThreatRules}, {@link RoomGenerator}, {@link Combat}).
+ * <p>Nicht zuständig für die Regeln der Vorbereitung ({@link BuildReadiness}), für die Wirkung der
+ * Bedrohung im laufenden Raum ({@link ThreatRules}) und für ihre Wirkung auf die Raumerzeugung
+ * ({@link WaveGenerator}, {@link EnemyPicker}, {@link HordeGenerator}, {@link HordeMix}, {@link
+ * ConditionRules}).
  *
  * <p>Datentabelle: je Bedrohung Anzeigename, Wirkung und Gegenmittel als Spieltext. Namen,
  * Reihenfolge und Anzahl der Konstanten sind Spielregel: Die Raumerzeugung wählt über die Position,
