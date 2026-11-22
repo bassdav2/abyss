@@ -49,23 +49,17 @@ public final class Pickup extends Body {
         this.value = value;
     }
 
-    /**
-     * @return Art
-     */
+    /** Art des Fundstücks. */
     public Kind kind() {
         return kind;
     }
 
-    /**
-     * @return Wert in der Einheit der Art
-     */
+    /** Wert in der Einheit der Art. */
     public double value() {
         return value;
     }
 
-    /**
-     * @return Alter in Sekunden
-     */
+    /** Alter in Sekunden. */
     public double age() {
         return age;
     }

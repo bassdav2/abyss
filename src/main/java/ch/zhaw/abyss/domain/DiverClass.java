@@ -124,51 +124,37 @@ public enum DiverClass {
         this.unlockCost = unlockCost;
     }
 
-    /**
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Beschreibung der Eigenheit
-     */
+    /** Beschreibung der Eigenheit. */
     public String description() {
         return description;
     }
 
-    /**
-     * @return Grundleben in Lebenspunkten
-     */
+    /** Grundleben in Lebenspunkten. */
     public double health() {
         return health;
     }
 
-    /**
-     * @return Faktor auf das Lauftempo (1 = unverändert)
-     */
+    /** Faktor auf das Lauftempo (1 = unverändert). */
     public double speed() {
         return speed;
     }
 
-    /**
-     * @return Startwaffe
-     */
+    /** Startwaffe. */
     public Weapon weapon() {
         return weapon;
     }
 
-    /**
-     * @return empfohlene Startfähigkeit
-     */
+    /** Empfohlene Startfähigkeit. */
     public ActiveModule module() {
         return module;
     }
 
-    /**
-     * @return Kosten in Kernen; 0 bedeutet von Beginn an spielbar
-     */
+    /** Kosten in Kernen; 0 bedeutet von Beginn an spielbar. */
     public int unlockCost() {
         return unlockCost;
     }

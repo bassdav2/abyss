@@ -455,44 +455,32 @@ public enum Item {
         this.startsUnlocked = startsUnlocked;
     }
 
-    /**
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Wirkung pro Stufe, zeilenweise
-     */
+    /** Wirkung pro Stufe, zeilenweise. */
     public String effect() {
         return effect;
     }
 
-    /**
-     * @return kurzer Stimmungstext
-     */
+    /** Kurzer Stimmungstext. */
     public String description() {
         return description;
     }
 
-    /**
-     * @return Seltenheit
-     */
+    /** Seltenheit. */
     public Rarity rarity() {
         return rarity;
     }
 
-    /**
-     * @return höchste Stufe innerhalb eines Tauchgangs
-     */
+    /** Höchste Stufe innerhalb eines Tauchgangs. */
     public int maxStacks() {
         return maxStacks;
     }
 
-    /**
-     * @return {@code true}, wenn das Upgrade ohne Freischaltung in der Beute liegt
-     */
+    /** Ob das Upgrade ohne Freischaltung in der Beute liegt. */
     public boolean startsUnlocked() {
         return startsUnlocked;
     }
@@ -504,9 +492,7 @@ public enum Item {
         return rarity == Rarity.CURSED;
     }
 
-    /**
-     * @return Kosten in Kernen für die dauerhafte Freischaltung; die Spalte der Seltenheit
-     */
+    /** Kosten in Kernen für die dauerhafte Freischaltung; die Spalte der Seltenheit. */
     public int unlockCost() {
         return rarity.unlockCost();
     }

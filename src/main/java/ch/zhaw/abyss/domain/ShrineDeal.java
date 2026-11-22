@@ -49,23 +49,17 @@ public enum ShrineDeal {
         this.reward = reward;
     }
 
-    /**
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Beschreibung des Opfers
-     */
+    /** Beschreibung des Opfers. */
     public String cost() {
         return cost;
     }
 
-    /**
-     * @return Beschreibung des Gewinns
-     */
+    /** Beschreibung des Gewinns. */
     public String reward() {
         return reward;
     }

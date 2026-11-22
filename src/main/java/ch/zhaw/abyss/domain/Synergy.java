@@ -55,30 +55,22 @@ public enum Synergy {
         this.effect = effect;
     }
 
-    /**
-     * @return Anzeigename
-     */
+    /** Anzeigename. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return erstes beteiligtes Upgrade
-     */
+    /** Erstes beteiligtes Upgrade. */
     public Item first() {
         return first;
     }
 
-    /**
-     * @return zweites beteiligtes Upgrade
-     */
+    /** Zweites beteiligtes Upgrade. */
     public Item second() {
         return second;
     }
 
-    /**
-     * @return Bonus in einem Satz; die Zahlen wiederholen die Werte in {@link StatSheet}
-     */
+    /** Bonus in einem Satz; die Zahlen wiederholen die Werte in {@link StatSheet}. */
     public String effect() {
         return effect;
     }

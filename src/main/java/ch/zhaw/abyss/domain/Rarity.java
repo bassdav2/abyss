@@ -52,23 +52,17 @@ public enum Rarity {
         this.raisedByLimitBreak = raisedByLimitBreak;
     }
 
-    /**
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Grundpreis beim Schwarzmarkt in Schrott
-     */
+    /** Grundpreis beim Schwarzmarkt in Schrott. */
     public int price() {
         return price;
     }
 
-    /**
-     * @return relatives Ziehgewicht in der normalen Beute
-     */
+    /** Relatives Ziehgewicht in der normalen Beute. */
     public int weight() {
         return weight;
     }
