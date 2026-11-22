@@ -1,8 +1,8 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Wendet die Startvorteile der Laufbahn auf einen frisch begonnenen Tauchgang an: Werkstattstufe,
- * seltene Upgrades, Reparatursets und Start-Level.
+ * Wendet die Startvorteile aus den Talenten auf einen frisch begonnenen Tauchgang an:
+ * Werkstattstufe, seltene Upgrades, Medkits und Start-Level.
  *
  * <p>Nicht zuständig für die Startwerte aus den Startbedingungen ({@link RunSetup}); die setzt der
  * Konstruktor von {@link GameRun} vor dem ersten Raum.
@@ -16,16 +16,16 @@ final class CareerStart {
 
     /**
      * Wendet die Startvorteile in fester Folge an: Werkstattstufe (höchstens die höchste Stufe der
-     * Waffe), seltene Upgrades, Reparatursets (höchstens der Vorrat der Figur), Start-Level samt
+     * Waffe), seltene Upgrades, Medkits (höchstens der Vorrat der Figur), Start-Level samt
      * Angeboten.
      *
-     * <p>Läuft im Konstruktor von {@link GameRun} nach dem Betreten des ersten Raums und vor der
-     * zweiten Raum-Sicherung. Zieht Zufall aus dem Strom des ersten Raums: für die seltenen
-     * Upgrades und, bei Start-Leveln, für die Angebote des Levelaufstiegs. Start-Level melden kein
-     * Ereignis.
+     * <p>Läuft im Konstruktor von {@link GameRun} nach dem Betreten des ersten Raums und bevor er
+     * den Spielstand ein zweites Mal festhält. Zieht Zufall aus dem Strom des ersten Raums: für die
+     * seltenen Upgrades und, bei Start-Leveln, für die Angebote des Level-Ups. Start-Level melden
+     * kein Ereignis.
      *
      * @param run frisch begonnener Tauchgang im ersten Raum
-     * @param meta Verstärkungen aus der Laufbahn
+     * @param meta Verstärkungen aus den Talenten
      */
     static void apply(GameRun run, MetaBonus meta) {
         var player = run.player;
