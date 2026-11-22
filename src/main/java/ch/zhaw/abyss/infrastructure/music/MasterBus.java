@@ -68,7 +68,7 @@ final class MasterBus {
     private static final double CLIP_RANGE = .2;
 
     /** Höchster Pegel nach dem Begrenzer, vor der weichen Kappung. */
-    private static final double CEILING = .89;
+    private static final double LIMITER_CEILING = .89;
 
     /** Rumpelfilter (Hochpass) und Unterwasserfilter (Tiefpass) je Kanal. */
     private final Svf highL = new Svf(), highR = new Svf(), lowL = new Svf(), lowR = new Svf();
@@ -158,7 +158,7 @@ final class MasterBus {
             l = l * gain + effectsL[s];
             r = r * gain + effectsR[s];
             double peak = Math.max(Math.abs(l), Math.abs(r));
-            double wantedGain = peak * limiter > CEILING ? CEILING / peak : 1;
+            double wantedGain = peak * limiter > LIMITER_CEILING ? LIMITER_CEILING / peak : 1;
             limiter += (wantedGain - limiter) * (wantedGain < limiter ? attack : release);
             left[s] = clip(l * limiter);
             right[s] = clip(r * limiter);
