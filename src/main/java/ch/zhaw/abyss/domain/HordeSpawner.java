@@ -162,13 +162,7 @@ final class HordeSpawner {
         int cap = run.view().hordeCap();
         // Schübe: jede Lüftung speit gleich einen Pulk aus, grosse Horden kommen als Flut.
         int escalation = run.view().escalation();
-        double packsPerSecond =
-                Math.min(
-                        RATE_CAP_BASE_PER_SECOND
-                                + Math.min(
-                                        RATE_CAP_MAX_ESCALATION_BONUS_PER_SECOND,
-                                        escalation * RATE_CAP_BONUS_PER_ESCALATION),
-                        BASE_RATE_PER_SECOND + pending / PENDING_PER_RATE_GROWTH);
+        double packsPerSecond = packsPerSecond(pending, escalation);
         packTimer -= seconds;
         int packsThisStep = 0;
         while (packTimer <= 0
@@ -176,17 +170,7 @@ final class HordeSpawner {
                 && pending > 0
                 && packsThisStep++ < MAX_PACKS_PER_STEP) {
             EnemyKind kind = drawKind(pending);
-            int packSize =
-                    Math.min(
-                            Math.min(pendingByKind.get(kind), cap - alive),
-                            PACK_BASE_SIZE
-                                    + (int)
-                                            Math.min(
-                                                    PACK_GROWTH_CAP
-                                                            + Math.min(
-                                                                    PACK_GROWTH_CAP_MAX_BONUS,
-                                                                    escalation),
-                                                    pending / PENDING_PER_PACK_GROWTH));
+            int packSize = packSize(kind, pending, alive, cap, escalation);
             run.spawner.spawnPack(kind, packSize);
             if (pendingByKind.merge(kind, -packSize, Integer::sum) <= 0) pendingByKind.remove(kind);
             pending -= packSize;
@@ -194,6 +178,41 @@ final class HordeSpawner {
             packTimer += 1 / packsPerSecond;
         }
         packTimer = Math.max(packTimer, -MAX_BACKLOG_SECONDS);
+    }
+
+    /**
+     * @param pending Summe der ausstehenden Schwarmgegner
+     * @param escalation Eskalationsstufe ab 0
+     * @return Schübe je Sekunde: wächst mit dem Kontingent, gedeckelt durch einen Wert, den die
+     *     Eskalation anhebt
+     */
+    private static double packsPerSecond(int pending, int escalation) {
+        return Math.min(
+                RATE_CAP_BASE_PER_SECOND
+                        + Math.min(
+                                RATE_CAP_MAX_ESCALATION_BONUS_PER_SECOND,
+                                escalation * RATE_CAP_BONUS_PER_ESCALATION),
+                BASE_RATE_PER_SECOND + pending / PENDING_PER_RATE_GROWTH);
+    }
+
+    /**
+     * @param kind gewählte Schwarmart
+     * @param pending Summe der ausstehenden Schwarmgegner
+     * @param alive lebende Gegner im Raum
+     * @param cap Schwarmgrenze
+     * @param escalation Eskalationsstufe ab 0
+     * @return Grösse des nächsten Pulks: höchstens das Kontingent der Art und der freie Platz bis
+     *     zur Schwarmgrenze, sonst Grundgrösse plus Zuwachs aus Kontingent und Eskalation
+     */
+    private int packSize(EnemyKind kind, int pending, int alive, int cap, int escalation) {
+        return Math.min(
+                Math.min(pendingByKind.get(kind), cap - alive),
+                PACK_BASE_SIZE
+                        + (int)
+                                Math.min(
+                                        PACK_GROWTH_CAP
+                                                + Math.min(PACK_GROWTH_CAP_MAX_BONUS, escalation),
+                                        pending / PENDING_PER_PACK_GROWTH));
     }
 
     /**
