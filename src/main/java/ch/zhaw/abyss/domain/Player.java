@@ -67,17 +67,8 @@ public final class Player extends Actor {
     /** Vorwärtsschub in Welteinheiten je Sekunde; klingt in {@link PlayerMotor} ab. */
     double lungeVelocity;
 
-    /** Nachbrenner geladen: Der nächste direkte Treffer nach dem Ausweichen wird verstärkt. */
-    boolean afterburner;
-
     /** Sprung- und Ausweichgedächtnis; nur {@link PlayerMotor} liest und schreibt es. */
     final MoveState moves = new MoveState();
-
-    /** Restdauer des Ausweichens in Sekunden. */
-    double dashTime;
-
-    /** Abklingzeit des Ausweichens in Sekunden. */
-    double dashCooldown;
 
     /** {@code true}, solange ein Stampfer fällt. */
     boolean slamming;
@@ -158,14 +149,14 @@ public final class Player extends Actor {
         platform = null;
         melee.enterRoom();
         slamming = false;
-        dashTime = 0;
-        dashCooldown = 0;
+        moves.dashTime = 0;
+        moves.dashCooldown = 0;
         protection.enterRoom();
         abilities.enterRoom();
         hurtTime = 0;
         lungeVelocity = 0;
         animationTime = 0;
-        afterburner = false;
+        moves.afterburner = false;
         statuses.clear();
         protection.barrierCharges = build.stacks(Item.BARRIER);
     }
@@ -273,7 +264,7 @@ public final class Player extends Actor {
      * @return Restdauer in Sekunden
      */
     public double dashTime() {
-        return dashTime;
+        return moves.dashTime;
     }
 
     /**
@@ -282,7 +273,7 @@ public final class Player extends Actor {
      * @return Abklingzeit in Sekunden
      */
     public double dashCooldown() {
-        return dashCooldown;
+        return moves.dashCooldown;
     }
 
     /**

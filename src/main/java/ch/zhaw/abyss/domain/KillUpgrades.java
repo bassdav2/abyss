@@ -114,7 +114,7 @@ final class KillUpgrades {
         p.supplies.addEnergy(KILL_ENERGY + SIPHON_ENERGY_PER_STACK * p.build.stacks(Item.SIPHON));
         p.heal(RECOVERY_HEAL_PER_STACK * p.build.stacks(Item.RECOVERY));
         if (p.build.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * BLOOD_PACT_HEAL_SHARE);
-        if (p.build.stacks(Item.PHASE_STORM) > 0 && p.dashTime > 0) p.dashCooldown = 0;
+        if (p.build.stacks(Item.PHASE_STORM) > 0 && p.moves.dashTime > 0) p.moves.dashCooldown = 0;
         if (p.build.stacks(Item.INFERNO) > 0 && e.statuses.active(Status.BURN)) spread(e);
         if (p.build.stacks(Item.DEPTH_RUSH) > 0 && ++killsTowardRush >= DEPTH_RUSH_KILLS) {
             killsTowardRush = 0;

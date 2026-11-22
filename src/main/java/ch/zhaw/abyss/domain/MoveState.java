@@ -36,6 +36,15 @@ final class MoveState {
     /** Kennungen der Gegner, die der Klingenrumpf im laufenden Ausweichen getroffen hat. */
     private final Set<Long> dashHits = new HashSet<>();
 
+    /** Restdauer des Ausweichens in Sekunden. */
+    double dashTime;
+
+    /** Abklingzeit des Ausweichens in Sekunden. */
+    double dashCooldown;
+
+    /** Nachbrenner geladen: Der nächste direkte Treffer nach dem Ausweichen wird verstärkt. */
+    boolean afterburner;
+
     /**
      * Frischt am Boden Koyotezeit, Luftsprünge und Luftausweichen auf; in der Luft läuft die
      * Koyotezeit bis 0 ab.

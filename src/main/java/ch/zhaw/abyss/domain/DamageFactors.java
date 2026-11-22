@@ -130,9 +130,9 @@ final class DamageFactors {
     double scaleByAttackBonuses(EnemyHit.Hit hit, double damage) {
         var e = hit.target();
         var p = hit.player();
-        if (hit.direct() && p.afterburner) {
+        if (hit.direct() && p.moves.afterburner) {
             damage *= AFTERBURNER_DAMAGE_FACTOR;
-            p.afterburner = false;
+            p.moves.afterburner = false;
         }
         if (hit.source() != Source.BURN) damage *= situational(e);
         if (e.statuses.active(Status.MARK)) damage *= MARK_DAMAGE_FACTOR;

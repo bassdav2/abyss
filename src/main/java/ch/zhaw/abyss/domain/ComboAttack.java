@@ -76,7 +76,7 @@ final class ComboAttack {
      */
     boolean canAttack() {
         var p = run.player;
-        if (p.dashTime > 0 || p.slamming) return false;
+        if (p.moves.dashTime > 0 || p.slamming) return false;
         return p.melee.swing == null || p.melee.swingTime >= p.melee.swing.cancelTime();
     }
 

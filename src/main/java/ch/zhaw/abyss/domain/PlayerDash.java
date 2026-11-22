@@ -74,8 +74,8 @@ final class PlayerDash {
      */
     void startDash() {
         var p = run.player;
-        p.dashTime = DASH_SECONDS;
-        p.dashCooldown =
+        p.moves.dashTime = DASH_SECONDS;
+        p.moves.dashCooldown =
                 DASH_COOLDOWN_SECONDS
                         * p.build.stats.cooldown()
                         * (p.build.stacks(Item.PHASE_STORM) > 0 ? PHASE_STORM_COOLDOWN_FACTOR : 1);
@@ -84,7 +84,7 @@ final class PlayerDash {
         if (!p.grounded) p.moves.useAirDash();
         p.melee.swing = null;
         p.moves.clearDashHits();
-        if (p.build.stacks(Item.AFTERBURNER) > 0) p.afterburner = true;
+        if (p.build.stacks(Item.AFTERBURNER) > 0) p.moves.afterburner = true;
         if (p.build.stacks(Item.PHASE_CORE) > 0 && run.view().phase() == GameRun.Phase.RUNNING)
             spawnAfterimages(p);
         run.emit(GameEvent.at(GameEvent.Type.DASH, p.x, p.y));

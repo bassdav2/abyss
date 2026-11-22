@@ -526,7 +526,7 @@ public final class GameRun {
     private void winRun() {
         phase = Phase.VICTORY;
         player.melee.swing = null;
-        player.dashTime = 0;
+        player.moves.dashTime = 0;
         player.abilities.shieldTime = 0;
         player.vx = 0;
         loot.collectAll();

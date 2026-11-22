@@ -113,8 +113,8 @@ final class PlayerMotor {
      * @param dt Sekunden
      */
     private static void advanceTimers(Player p, double dt) {
-        p.dashTime = Math.max(0, p.dashTime - dt);
-        p.dashCooldown = Math.max(0, p.dashCooldown - dt);
+        p.moves.dashTime = Math.max(0, p.moves.dashTime - dt);
+        p.moves.dashCooldown = Math.max(0, p.moves.dashCooldown - dt);
         p.protection.invulnerableTime = Math.max(0, p.protection.invulnerableTime - dt);
         p.abilities.abilityCooldown = Math.max(0, p.abilities.abilityCooldown - dt);
         p.abilities.shieldTime = Math.max(0, p.abilities.shieldTime - dt);
@@ -143,13 +143,13 @@ final class PlayerMotor {
         turn(p, input, direction, committed);
         jump(dt, input);
         if (input.dash()
-                && p.dashCooldown <= 0
+                && p.moves.dashCooldown <= 0
                 && !p.slamming
                 && (p.grounded || !p.moves.airDashUsed())) dash.startDash();
         applyVelocity(p, direction, speed, committed);
         decayLunge(p, dt);
         integrate(p, dt);
-        if (p.dashTime > 0 && p.build.stacks(Item.DASH_BLADE) > 0) dash.dashBlade(p);
+        if (p.moves.dashTime > 0 && p.build.stacks(Item.DASH_BLADE) > 0) dash.dashBlade(p);
     }
 
     /**
@@ -175,9 +175,9 @@ final class PlayerMotor {
      * @param committed vor dem Sprung und dem Ausweichen bestimmte Bindung im Schlag
      */
     private static void turn(Player p, InputFrame input, int direction, boolean committed) {
-        if (direction != 0 && p.dashTime <= 0 && !committed) p.facing = direction;
+        if (direction != 0 && p.moves.dashTime <= 0 && !committed) p.facing = direction;
         if (input.aimDirection() != 0
-                && p.dashTime <= 0
+                && p.moves.dashTime <= 0
                 && !committed
                 && (input.attack() || input.ability())) p.facing = input.aimDirection();
     }
@@ -192,14 +192,14 @@ final class PlayerMotor {
      * @param committed vor dem Sprung und dem Ausweichen bestimmte Bindung im Schlag
      */
     private void applyVelocity(Player p, int direction, double speed, boolean committed) {
-        if (p.dashTime > 0) {
+        if (p.moves.dashTime > 0) {
             p.vx = p.facing * DASH_SPEED * speed;
             p.vy = 0;
         } else {
             double factor = committed && p.grounded ? COMMITTED_GROUND_SPEED_FACTOR : 1;
             p.vx = direction * RUN * speed * factor + p.lungeVelocity;
         }
-        if (p.dashTime <= 0) p.vx += run.machinery.push(p) + run.roomEffects.pullOn(p);
+        if (p.moves.dashTime <= 0) p.vx += run.machinery.push(p) + run.roomEffects.pullOn(p);
     }
 
     /**
@@ -256,7 +256,7 @@ final class PlayerMotor {
         var p = run.player;
         p.moves.updateGroundContact(p.grounded, dt);
         p.moves.updateJumpBuffer(input.jump(), dt);
-        if (p.moves.jumpBuffered() && p.dashTime <= 0 && !p.slamming) takeOff(p, input);
+        if (p.moves.jumpBuffered() && p.moves.dashTime <= 0 && !p.slamming) takeOff(p, input);
         if (!input.jumpHeld() && p.vy < -JUMP_CUT_SPEED && !p.slamming) p.vy = -JUMP_CUT_SPEED;
     }
 
