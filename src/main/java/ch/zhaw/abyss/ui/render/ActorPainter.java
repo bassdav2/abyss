@@ -86,6 +86,16 @@ final class ActorPainter {
     }
 
     /**
+     * Leitet weiter an {@link PlayerPainter#drawOrbitals}.
+     *
+     * @param run laufender Tauchgang mit den Lagen der Klingen
+     * @param view Kamera und Uhr dieses Bildes
+     */
+    void drawOrbitals(GameRun run, FrameView view) {
+        players.drawOrbitals(run, view);
+    }
+
+    /**
      * Leitet weiter an {@link SwingSmearPainter#draw}.
      *
      * @param p Spielfigur

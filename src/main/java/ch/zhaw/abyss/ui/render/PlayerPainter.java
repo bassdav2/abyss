@@ -97,6 +97,24 @@ final class PlayerPainter {
     /** Bildwechsel der Drohne in Bildern je Sekunde. */
     private static final int DRONE_FRAMES_PER_SECOND = 20;
 
+    /** Einträge je Kreiselmesser in der Lagenliste (x und y in Welteinheiten). */
+    private static final int COORDINATES_PER_BLADE = 2;
+
+    /** Drehtempo der Kreiselmesser in Bogenmass je Sekunde. */
+    private static final int BLADE_SPIN_RADIANS_PER_SECOND = 16;
+
+    /** Halbe Klingenlänge eines Kreiselmessers in Pixeln. */
+    private static final int BLADE_HALF_LENGTH_PX = 3;
+
+    /** Abstand von der Nabe in Pixeln, ab dem die Klinge in der hellen Spitzenfarbe erscheint. */
+    private static final int BLADE_TIP_FROM_PX = 2;
+
+    /** Radius des Leuchtens der Nabe in Pixeln. */
+    private static final int HUB_GLOW_RADIUS = 4;
+
+    /** Stärke des Leuchtens der Nabe. */
+    private static final double HUB_GLOW_INTENSITY = .45;
+
     private final Frame frame;
     private final Frame emissive;
     private final DiverAnimator animator;
@@ -224,6 +242,28 @@ final class PlayerPainter {
                                     ? "drone0"
                                     : "drone1");
             drawSprite(drone, dx, dy, flip);
+        }
+    }
+
+    /**
+     * Kreiselmesser: rotierende Stahlklingen auf ihrer Bahn um die Figur. Zieht keinen Zufall.
+     *
+     * @param run laufender Tauchgang mit den Lagen der Klingen
+     * @param view Kamera und Uhr dieses Bildes; die Drehung folgt der Uhr des Renderers
+     */
+    void drawOrbitals(GameRun run, FrameView view) {
+        int camX = view.camX(), camY = view.camY();
+        var blades = run.orbitals();
+        for (int i = 0; i < blades.length; i += COORDINATES_PER_BLADE) {
+            int x = toPixels(blades[i]) - camX, y = toPixels(blades[i + 1]) + camY;
+            double a = view.time() * BLADE_SPIN_RADIANS_PER_SECOND + i;
+            for (int k = -BLADE_HALF_LENGTH_PX; k <= BLADE_HALF_LENGTH_PX; k++) {
+                int bx = x + (int) Math.round(Math.cos(a) * k);
+                int by = y + (int) Math.round(Math.sin(a) * k);
+                frame.pixel(bx, by, Math.abs(k) >= BLADE_TIP_FROM_PX ? Pal.STEEL_7 : Pal.STEEL_5);
+            }
+            frame.pixel(x, y, Pal.RUST_6);
+            emissive.glow(x, y, HUB_GLOW_RADIUS, Pal.RUST_5, HUB_GLOW_INTENSITY);
         }
     }
 }
