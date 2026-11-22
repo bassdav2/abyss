@@ -1,13 +1,13 @@
 package ch.zhaw.abyss.domain;
 
 /**
- * Wächter (Boss) am Ende einer Sektion: überschreibt die Reaktionen von {@link Enemy}, in denen
- * sich Wächter von gewöhnlichen Gegnern unterscheiden. Statt an vielen Stellen {@code kind.boss()}
- * abzufragen, entscheidet die Vererbung (GRASP Polymorphism). Wächter sind standfest, haben drei
- * Phasen mit Schadensgrenze, tragen ausserhalb der Erholung Panzerung und legen ihren Kern frei,
- * wenn Raumtechnik oder ein Torpedo sie trifft.
+ * Boss am Ende einer Sektion: überschreibt die Reaktionen von {@link Enemy}, in denen sich Bosse
+ * von gewöhnlichen Gegnern unterscheiden. Statt an vielen Stellen {@code kind.boss()} abzufragen,
+ * entscheidet die Vererbung (GRASP Polymorphism). Bosse sind standfest, haben drei Phasen mit
+ * Schadensgrenze, tragen ausserhalb der Erholung Panzerung und legen ihren Kern frei, wenn
+ * Raumtechnik oder ein Torpedo sie trifft.
  *
- * <p>Nicht zuständig für Bewegung, Musterwahl und Angriffe (die Gehirne der Wächter, etwa {@link
+ * <p>Nicht zuständig für Bewegung, Musterwahl und Angriffe (die Gehirne der Bosse, etwa {@link
  * WardenBrain}) und für den Phasenwechsel selbst ({@link Brain}). Eigener Zustand: keiner; alles
  * liegt in {@link Enemy}.
  *
@@ -15,28 +15,28 @@ package ch.zhaw.abyss.domain;
  * {@link Enemy}, {@link Brain}.
  */
 final class Boss extends Enemy {
-    /** Dauer des Auftritts in Sekunden, bevor der Wächter angreift ({@value}). */
+    /** Dauer des Auftritts in Sekunden, bevor der Boss angreift ({@value}). */
     private static final double ENTRANCE_SECONDS = 2.2;
 
-    /** Anteil eines Rückstosses, der beim Wächter ankommt ({@value}). */
+    /** Anteil eines Rückstosses, der beim Boss ankommt ({@value}). */
     private static final double KNOCKBACK_FACTOR = .12;
 
-    /** Anteil eines Sogs, der beim Wächter ankommt ({@value}). */
+    /** Anteil eines Sogs, der beim Boss ankommt ({@value}). */
     private static final double PULL_FACTOR = .1;
 
-    /** Frost wirkt auf Wächter als Kälte mit dieser vielfachen Dauer ({@value}). */
+    /** Frost wirkt auf Bosse als Kälte mit dieser vielfachen Dauer ({@value}). */
     private static final double FREEZE_AS_CHILL_DURATION_FACTOR = 1.5;
 
     /** Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet ({@value}). */
     private static final double TORPEDO_HEALTH_SHARE = .045;
 
-    /** Wert der Splitter, die ein besiegter Wächter fallen lässt ({@value}). */
+    /** Wert der Splitter, die ein besiegter Boss fallen lässt ({@value}). */
     private static final int SHARD_REWARD_VALUE = 30;
 
     /** Wert des Kerns, den der Lotse beim Sieg fallen lässt ({@value}). */
     private static final int CAPTAIN_CORE_VALUE = 5;
 
-    /** Wert des Kerns, den jeder andere Wächter beim Sieg fallen lässt ({@value}). */
+    /** Wert des Kerns, den jeder andere Boss beim Sieg fallen lässt ({@value}). */
     private static final int CORE_VALUE = 3;
 
     /**
@@ -53,11 +53,11 @@ final class Boss extends Enemy {
     private static final double[] PHASE_BOUNDARY_HEALTH_SHARES = {2 / 3.0, 1 / 3.0};
 
     /**
-     * Erzeugt einen Wächter im Zustand des Auftritts; er greift erst nach {@value
-     * #ENTRANCE_SECONDS} Sekunden an.
+     * Erzeugt einen Boss im Zustand des Auftritts; er greift erst nach {@value #ENTRANCE_SECONDS}
+     * Sekunden an.
      *
      * @param id eindeutige Nummer
-     * @param kind Wächterart
+     * @param kind Art des Bosses
      * @param affix Eigenschaft des Gegners
      * @param x Lage in Welteinheiten
      * @param y Lage in Welteinheiten
@@ -70,7 +70,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * Wächter lassen sich weder betäuben noch hochschleudern noch verschieben.
+     * Bosse lassen sich weder betäuben noch hochschleudern noch verschieben.
      *
      * @return immer {@code false}
      */
@@ -80,7 +80,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * Wächter sind gegen Betäubung immun; Zustand und Zeit bleiben unverändert.
+     * Bosse sind gegen Betäubung immun; Zustand und Zeit bleiben unverändert.
      *
      * @param seconds verlangte Dauer in Sekunden, ohne Wirkung
      * @return immer {@code false}
@@ -91,7 +91,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * @return Anteil eines Rückstosses, der beim Wächter ankommt ({@value #KNOCKBACK_FACTOR})
+     * @return Anteil eines Rückstosses, der beim Boss ankommt ({@value #KNOCKBACK_FACTOR})
      */
     @Override
     double knockbackFactor() {
@@ -99,7 +99,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * @return Anteil eines Sogs, der beim Wächter ankommt ({@value #PULL_FACTOR})
+     * @return Anteil eines Sogs, der beim Boss ankommt ({@value #PULL_FACTOR})
      */
     @Override
     double pullFactor() {
@@ -162,7 +162,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * Wächter frieren nicht ein, sie werden nur länger verlangsamt: Frost wird zu Kälte mit der
+     * Bosse frieren nicht ein, sie werden nur länger verlangsamt: Frost wird zu Kälte mit der
      * {@value #FREEZE_AS_CHILL_DURATION_FACTOR}-fachen Dauer. Andere Zustände wirken wie bei jedem
      * Gegner.
      *
@@ -203,7 +203,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * @return immer {@code true}: Wächter kämpfen in drei Phasen
+     * @return immer {@code true}: Bosse kämpfen in drei Phasen
      */
     @Override
     boolean hasPhases() {
@@ -211,8 +211,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * @return Wert der Splitter, die ein besiegter Wächter fallen lässt ({@value
-     *     #SHARD_REWARD_VALUE})
+     * @return Wert der Splitter, die ein besiegter Boss fallen lässt ({@value #SHARD_REWARD_VALUE})
      */
     @Override
     double shardReward() {
@@ -228,7 +227,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * Ein besiegter Wächter beendet laufende Horden, lässt einen Kern fallen (Wert {@value
+     * Ein besiegter Boss beendet laufende Horden, lässt einen Kern fallen (Wert {@value
      * #CAPTAIN_CORE_VALUE} beim Lotsen, sonst {@value #CORE_VALUE}) und nimmt seine Brut mit. Jedes
      * lebende Kind meldet {@code ENEMY_DOWN} ohne Betrag, in der Reihenfolge der Gegnerliste.
      *
@@ -250,7 +249,7 @@ final class Boss extends Enemy {
     }
 
     /**
-     * Wächter tragen Panzerung, ausser während der Erholung und der Betäubung.
+     * Bosse tragen Panzerung, ausser während der Erholung und der Betäubung.
      *
      * @return {@code true}, wenn der Zustand weder {@code RECOVER} noch {@code STUNNED} ist
      */
@@ -260,10 +259,10 @@ final class Boss extends Enemy {
     }
 
     /**
-     * Wächter sind zusätzlich während ihres Auftritts nicht angreifbar.
+     * Bosse sind zusätzlich während ihres Auftritts nicht angreifbar.
      *
-     * @return {@code true}, wenn der Gegner allgemein nicht getroffen werden kann oder der Wächter
-     *     im Zustand {@code SPAWNING} ist
+     * @return {@code true}, wenn der Gegner allgemein nicht getroffen werden kann oder der Boss im
+     *     Zustand {@code SPAWNING} ist
      */
     @Override
     public boolean untargetable() {
