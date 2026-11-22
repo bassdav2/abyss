@@ -340,7 +340,11 @@ public final class GameService {
         return run;
     }
 
-    /** Beim letzten Abschluss insgesamt gutgeschriebene Kerne; 0 nach einer Zwischenbuchung. */
+    /**
+     * Kerne, die der beendete Tauchgang trägt (auch schon bei Zwischenbuchungen gutgeschriebene),
+     * plus Abschlussprämie; ohne die Kerne für Ranggewinne und Erfolge. 0 nach einer
+     * Zwischenbuchung.
+     */
     public int lastCoreReward() {
         return ledger.lastCoreReward();
     }

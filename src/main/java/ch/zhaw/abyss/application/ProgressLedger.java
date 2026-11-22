@@ -37,7 +37,10 @@ final class ProgressLedger {
     /** Ergebnis der Talente seit dem letzten {@link #begin} oder {@link #resumeFrom}. */
     private CareerReport lastCareer = CareerReport.NONE;
 
-    /** Kerne des letzten Abschlusses; jede Verbuchung setzt den Wert zuerst auf 0. */
+    /**
+     * Getragene Kerne plus Abschlussprämie des letzten Abschlusses; jede Verbuchung setzt den Wert
+     * zuerst auf 0.
+     */
     private int lastCoreReward;
 
     /** Neue Erfolge, die die Anzeige noch nicht entnommen hat. */
@@ -278,7 +281,11 @@ final class ProgressLedger {
         return lastCareer;
     }
 
-    /** Insgesamt gutgeschriebene Kerne des letzten Abschlusses; 0 nach einer Zwischenbuchung. */
+    /**
+     * Kerne, die der beendete Tauchgang trägt (auch schon bei Zwischenbuchungen gutgeschriebene),
+     * plus Abschlussprämie; ohne die Kerne für Ranggewinne und Erfolge. 0 nach einer
+     * Zwischenbuchung.
+     */
     int lastCoreReward() {
         return lastCoreReward;
     }
