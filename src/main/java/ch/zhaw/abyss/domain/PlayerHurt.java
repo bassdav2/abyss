@@ -189,8 +189,8 @@ final class PlayerHurt {
         if (!swarm) {
             // Schwarmbisse unterbrechen keine Angriffe, sonst wäre man in Horden wehrlos.
             p.melee.swing = null;
-            p.slamming = false;
-            p.lungeVelocity = direction * HIT_KNOCKBACK_SPEED;
+            p.moves.slamming = false;
+            p.moves.lungeVelocity = direction * HIT_KNOCKBACK_SPEED;
             if (p.grounded) p.vy = HIT_HOP_VELOCITY;
         }
     }

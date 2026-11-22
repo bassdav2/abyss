@@ -64,14 +64,8 @@ public final class Player extends Actor {
     /** Gesammelte XP zum nächsten Level. */
     double xp;
 
-    /** Vorwärtsschub in Welteinheiten je Sekunde; klingt in {@link PlayerMotor} ab. */
-    double lungeVelocity;
-
     /** Sprung- und Ausweichgedächtnis; nur {@link PlayerMotor} liest und schreibt es. */
     final MoveState moves = new MoveState();
-
-    /** {@code true}, solange ein Stampfer fällt. */
-    boolean slamming;
 
     /**
      * Erzeugt die Figur am Start des Tauchgangs mit vollem Leben, voller Energie, vollem Schild und
@@ -148,15 +142,11 @@ public final class Player extends Actor {
         grounded = true;
         platform = null;
         melee.enterRoom();
-        slamming = false;
-        moves.dashTime = 0;
-        moves.dashCooldown = 0;
+        moves.enterRoom();
         protection.enterRoom();
         abilities.enterRoom();
         hurtTime = 0;
-        lungeVelocity = 0;
         animationTime = 0;
-        moves.afterburner = false;
         statuses.clear();
         protection.barrierCharges = build.stacks(Item.BARRIER);
     }
@@ -318,7 +308,7 @@ public final class Player extends Actor {
      * @return {@code true} während des Stampfers
      */
     public boolean slamming() {
-        return slamming;
+        return moves.slamming;
     }
 
     /**

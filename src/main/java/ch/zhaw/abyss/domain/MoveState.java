@@ -42,6 +42,12 @@ final class MoveState {
     /** Abklingzeit des Ausweichens in Sekunden. */
     double dashCooldown;
 
+    /** Vorwärtsschub in Welteinheiten je Sekunde; klingt in {@link PlayerMotor} ab. */
+    double lungeVelocity;
+
+    /** {@code true}, solange ein Stampfer fällt. */
+    boolean slamming;
+
     /** Nachbrenner geladen: Der nächste direkte Treffer nach dem Ausweichen wird verstärkt. */
     boolean afterburner;
 
@@ -152,5 +158,18 @@ final class MoveState {
      */
     void rememberDashHit(long enemyId) {
         dashHits.add(enemyId);
+    }
+
+    /**
+     * Beendet beim Raumeintritt Stampfer, Ausweichen samt Abklingzeit, Vorwärtsschub und
+     * Nachbrenner. Das Sprunggedächtnis (Koyotezeit, Puffer, Luftsprünge, Luftausweichen) und die
+     * Treffer des Klingenrumpfs bleiben stehen.
+     */
+    void enterRoom() {
+        slamming = false;
+        dashTime = 0;
+        dashCooldown = 0;
+        lungeVelocity = 0;
+        afterburner = false;
     }
 }

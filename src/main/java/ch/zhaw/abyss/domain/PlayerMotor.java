@@ -144,7 +144,7 @@ final class PlayerMotor {
         jump(dt, input);
         if (input.dash()
                 && p.moves.dashCooldown <= 0
-                && !p.slamming
+                && !p.moves.slamming
                 && (p.grounded || !p.moves.airDashUsed())) dash.startDash();
         applyVelocity(p, direction, speed, committed);
         decayLunge(p, dt);
@@ -197,7 +197,7 @@ final class PlayerMotor {
             p.vy = 0;
         } else {
             double factor = committed && p.grounded ? COMMITTED_GROUND_SPEED_FACTOR : 1;
-            p.vx = direction * RUN * speed * factor + p.lungeVelocity;
+            p.vx = direction * RUN * speed * factor + p.moves.lungeVelocity;
         }
         if (p.moves.dashTime <= 0) p.vx += run.machinery.push(p) + run.roomEffects.pullOn(p);
     }
@@ -209,8 +209,8 @@ final class PlayerMotor {
      * @param dt Sekunden
      */
     private static void decayLunge(Player p, double dt) {
-        p.lungeVelocity *= Math.exp(-LUNGE_DECAY_PER_SECOND * dt);
-        if (Math.abs(p.lungeVelocity) < MIN_LUNGE_SPEED) p.lungeVelocity = 0;
+        p.moves.lungeVelocity *= Math.exp(-LUNGE_DECAY_PER_SECOND * dt);
+        if (Math.abs(p.moves.lungeVelocity) < MIN_LUNGE_SPEED) p.moves.lungeVelocity = 0;
     }
 
     /**
@@ -225,7 +225,7 @@ final class PlayerMotor {
         double fallSpeed = p.vy;
         p.move(run.view().layout(), dt);
         if (!wasGrounded && p.grounded) {
-            if (p.slamming) run.arsenal.slamImpact();
+            if (p.moves.slamming) run.arsenal.slamImpact();
             else if (fallSpeed > LANDING_EVENT_MIN_FALL_SPEED)
                 run.emit(new GameEvent(GameEvent.Type.LAND, p.x, p.y, fallSpeed, ""));
         }
@@ -256,8 +256,9 @@ final class PlayerMotor {
         var p = run.player;
         p.moves.updateGroundContact(p.grounded, dt);
         p.moves.updateJumpBuffer(input.jump(), dt);
-        if (p.moves.jumpBuffered() && p.moves.dashTime <= 0 && !p.slamming) takeOff(p, input);
-        if (!input.jumpHeld() && p.vy < -JUMP_CUT_SPEED && !p.slamming) p.vy = -JUMP_CUT_SPEED;
+        if (p.moves.jumpBuffered() && p.moves.dashTime <= 0 && !p.moves.slamming) takeOff(p, input);
+        if (!input.jumpHeld() && p.vy < -JUMP_CUT_SPEED && !p.moves.slamming)
+            p.vy = -JUMP_CUT_SPEED;
     }
 
     /**

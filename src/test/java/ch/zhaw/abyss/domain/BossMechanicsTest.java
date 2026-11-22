@@ -41,7 +41,7 @@ class BossMechanicsTest {
         boolean pulled = false;
         for (int i = 0; i < 120 * 2 && warden.step != WardenBrain.HOOKED; i++) {
             run.update(TestRuns.STEP, InputFrame.NONE);
-            pulled |= run.player.lungeVelocity > 100;
+            pulled |= run.player.moves.lungeVelocity > 100;
         }
         assertEquals(WardenBrain.HOOKED, warden.step, "Anker trifft die stehende Figur");
         assertTrue(pulled, "Figur wird herangezogen");

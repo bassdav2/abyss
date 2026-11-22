@@ -143,7 +143,7 @@ final class ProjectileHits {
             if (e.id == q.owner && e.alive() && e.pattern == WardenBrain.ANCHOR) {
                 double gap = Math.abs(e.x - p.x) - HOOK_STOP_GAP;
                 if (gap > 0)
-                    p.lungeVelocity =
+                    p.moves.lungeVelocity =
                             Math.signum(e.x - p.x)
                                     * Math.min(
                                             HOOK_MAX_PULL_SPEED,

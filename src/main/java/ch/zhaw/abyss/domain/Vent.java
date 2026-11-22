@@ -45,7 +45,7 @@ final class Vent implements FixtureMechanism {
         if (p.grounded && p.platform == null && m.covers(p.x) && p.vy >= 0) {
             p.vy = PLAYER_LAUNCH_VELOCITY;
             p.grounded = false;
-            p.slamming = false;
+            p.moves.slamming = false;
             m.cooldown = COOLDOWN_SECONDS;
             run.emit(
                     new GameEvent(

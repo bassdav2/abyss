@@ -98,7 +98,7 @@ final class HarpoonVolley {
             harpoon.knockback = swing.knockback();
             harpoon.homing = p.build.stacks(Item.HOMING) > 0;
         }
-        p.lungeVelocity = p.facing * swing.lunge() * ComboAttack.LUNGE_SPEED_FACTOR;
+        p.moves.lungeVelocity = p.facing * swing.lunge() * ComboAttack.LUNGE_SPEED_FACTOR;
         run.emit(GameEvent.at(GameEvent.Type.HARPOON, originX, originY));
     }
 

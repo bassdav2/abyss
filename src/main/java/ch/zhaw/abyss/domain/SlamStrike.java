@@ -55,18 +55,19 @@ final class SlamStrike {
      */
     void update(Swing swing) {
         var p = run.player;
-        if (p.slamming)
+        if (p.moves.slamming)
             p.melee.swingTime =
                     Math.min(
                             p.melee.swingTime, swing.windup() + swing.active() * FALL_WINDOW_SHARE);
-        if (p.slamming && run.view().phase() == GameRun.Phase.RUNNING) strikeZone.hit(swing, true);
+        if (p.moves.slamming && run.view().phase() == GameRun.Phase.RUNNING)
+            strikeZone.hit(swing, true);
     }
 
     /** Beendet einen Bodenstampfer bei der Landung mit Flächenschaden. */
     void impact() {
         var p = run.player;
         var swing = p.melee.swing;
-        p.slamming = false;
+        p.moves.slamming = false;
         if (swing == null) return;
         p.melee.swingTime = swing.windup() + swing.active();
         double radius = IMPACT_RADIUS * p.build.stats.area();

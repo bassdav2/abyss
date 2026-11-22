@@ -76,7 +76,7 @@ final class ComboAttack {
      */
     boolean canAttack() {
         var p = run.player;
-        if (p.moves.dashTime > 0 || p.slamming) return false;
+        if (p.moves.dashTime > 0 || p.moves.slamming) return false;
         return p.melee.swing == null || p.melee.swingTime >= p.melee.swing.cancelTime();
     }
 
@@ -117,9 +117,9 @@ final class ComboAttack {
         p.melee.chainedThisSwing = false;
         p.melee.comboTimer = swing.duration() / attackSpeed() + COMBO_GRACE_SECONDS;
         if (!air && !swing.ranged())
-            p.lungeVelocity = p.facing * swing.lunge() * LUNGE_SPEED_FACTOR;
+            p.moves.lungeVelocity = p.facing * swing.lunge() * LUNGE_SPEED_FACTOR;
         if (swing.style() == Swing.Style.SLAM) {
-            p.slamming = true;
+            p.moves.slamming = true;
             p.vy = SLAM_DIVE_SPEED;
         }
         run.emit(
@@ -149,6 +149,6 @@ final class ComboAttack {
                 harpoonVolley.fire(swing);
             }
         } else meleeStrike.update(swing);
-        if (p.melee.swingTime >= swing.duration() && !p.slamming) p.melee.swing = null;
+        if (p.melee.swingTime >= swing.duration() && !p.moves.slamming) p.melee.swing = null;
     }
 }
