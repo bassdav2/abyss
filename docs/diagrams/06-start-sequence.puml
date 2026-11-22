@@ -24,6 +24,7 @@ participant ":RunSession" as W
 participant ":GameService" as S
 participant "RunStart" as Start
 participant ":GameRun" as R
+participant ":SaveKeeper\n«Verwahrer»" as K
 participant ":GameRepository" as Repo
 P -> M : TAUCHEN
 M -> W : startRun(loadout, seed)
@@ -35,8 +36,11 @@ S -> R ** : new GameRun(RunSetup)
 R -> R : enterRoom(room(0,0))
 R -> R : CareerStart.apply(…), checkpoint = snapshot()
 S -> S : ProfileTransitions.startedRun(profile, loadout)
-S -> Repo : saveProfile(profile)
-S -> Repo : saveCheckpoint(run.view().checkpoint())
+S -> K : saveProfile(profile)
+K -> Repo : saveProfile(profile)
+S -> S : saveRoom(): ProgressLedger.bank
+S -> K : saveProfile(profile), saveCheckpoint(run)
+K -> Repo : saveProfile(profile),\nsaveCheckpoint(run.view().checkpoint())
 S --> W : run
 W -> W : begin()
 

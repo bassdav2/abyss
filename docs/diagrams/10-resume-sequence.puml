@@ -20,19 +20,24 @@ hide empty members
 title Sequenz: Fortsetzen (UC-01, Erweiterung 1a)
 participant ":RunSession" as W
 participant ":GameService" as S
+participant ":SaveKeeper\n«Verwahrer»" as K
 participant ":FileGameRepository\n«Adapter»" as F
 participant ":CheckpointCodec\n«Data Mapper»" as Codec
 participant "GameRun" as R
 participant "CheckpointValidator" as V
-S -> F : loadCheckpoint()
+S -> K : loadCheckpoint(profile)\nim Konstruktor von GameService
+K -> F : loadCheckpoint()
 F -> F : SaveFiles: lesen, Formatstempel prüfen
 opt Format 1 oder 2
  F -> F : LegacyCheckpoint.migrate(einträge)
 end
 F -> Codec : read(einträge)
 Codec --> F : RunCheckpoint «Memento»
-F --> S : Optional(RunCheckpoint)
+F --> K : Optional(RunCheckpoint)
+K -> R : restore(checkpoint, itemPool, weaponPool)\nzur Probe; scheitert sie, bleibt kein Spielstand
 W -> S : resume()
+S -> K : saved()
+K --> S : Optional(RunCheckpoint)
 S -> R : restore(checkpoint, itemPool, weaponPool, meta)
 R -> V : Werte, Ressourcen, Raum, Route prüfen (gestuft)
 R -> R : Player.restoreBuild (Build), SynergyAnnouncer.markActive,\nRoomGenerator nachbauen, Player.restoreResources (Supplies),\nRoute übernehmen, enterRoom()

@@ -25,7 +25,7 @@ package "Präsentation (ui, JavaFX)" {
 }
 package "Anwendung (application)" {
  [GameService\n«Controller»] as GS
- [ProgressLedger, ProgressRules,\nRunStart, ProfileTransitions] as Help
+ [ProgressLedger, ProgressRules,\nRunStart, ProfileTransitions,\nSaveKeeper «Verwahrer»] as Help
  [Profile, Loadout, Unlock,\nCareer, SkillTree, Achievement] as Meta
  [GameRepository\n«Interface, Port»] as Port
 }
@@ -48,9 +48,9 @@ Screens -right-> Render
 Render .down.> Run : liest über run.view()
 GS -right-> Help
 GS -right-> Meta
-GS -down-> Port
+Help -down-> Port : SaveKeeper
 GS -down-> Run
-GS ..> Memento : verwahrt
+Help ..> Memento : SaveKeeper verwahrt
 File .up.|> Port
 Audio .left.> Ev : liest
 Run *-down- Coll

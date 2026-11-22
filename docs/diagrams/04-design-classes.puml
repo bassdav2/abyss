@@ -22,9 +22,8 @@ skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 package "application" {
  class GameService <<Controller>> {
-  - repository: GameRepository
+  - saves: SaveKeeper
   - run: GameRun
-  - saved: Optional<RunCheckpoint>
   + start(loadout, seed): GameRun
   + resume(): Optional<GameRun>
   + step(seconds, input)
@@ -33,6 +32,14 @@ package "application" {
   + acceptDeal(deal): boolean
   + saveRoom()
   + recordOutcome()
+ }
+ class SaveKeeper <<Verwahrer>> {
+  - repository: GameRepository
+  - saved: Optional<RunCheckpoint>
+  ~ loadCheckpoint(profile)
+  ~ saveCheckpoint(run)
+  ~ clearCheckpoint()
+  ~ saved(): Optional<RunCheckpoint>
  }
  interface GameRepository <<Port>> {
   + loadProfile(): Profile
@@ -122,6 +129,12 @@ package "domain" {
  }
  interface EnemyBehavior <<Strategie>> {
   + update(enemy, run, seconds)
+  + defeated(enemy, run)
+  + detonate(enemy, run, player)
+  + carriesCore(): boolean
+  + immovable(): boolean
+  + bearsShield(): boolean
+  + bearsShell(): boolean
  }
  abstract class Brain <<Schablonenmethode, Kontext State>> {
   + update(enemy, run, seconds) {final}
@@ -154,9 +167,10 @@ package "domain" {
   + boss(): boolean
  }
 }
-GameService --> GameRepository
+GameService --> SaveKeeper
+SaveKeeper --> GameRepository
 GameService --> "0..1" GameRun : steuert
-GameService ..> RunCheckpoint : verwahrt
+SaveKeeper ..> RunCheckpoint : verwahrt
 FileGameRepository ..|> GameRepository
 FileGameRepository ..> CheckpointCodec
 GameRun ..> RunCheckpoint : erzeugt / liest
