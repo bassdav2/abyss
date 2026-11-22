@@ -91,11 +91,10 @@ final class CaptainBarrage implements BossAttack {
                                 AIMED_WALL_MARGIN,
                                 width - AIMED_WALL_MARGIN);
                 run.hazards.add(
-                        new Hazard(
+                        Hazard.impact(
                                 x,
                                 AIMED_IMPACT_WIDTH,
-                                Hazard.Kind.BARRAGE,
-                                -WARNING_SECONDS - Math.abs(k) * AIMED_DELAY_SECONDS,
+                                WARNING_SECONDS + Math.abs(k) * AIMED_DELAY_SECONDS,
                                 IMPACT_LIFETIME_SECONDS));
             }
             return;
