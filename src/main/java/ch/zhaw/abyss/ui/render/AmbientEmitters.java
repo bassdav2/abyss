@@ -13,7 +13,7 @@ import java.util.Random;
 /**
  * Lässt die Dauerquellen der Welt Partikel ausstossen: Anlagen, Druckleck, Figur, Gegner, Gefahren
  * und Dampf-Requisiten, dazu die Nachbilder beim Ausweichen. Zieht Zufall aus dem Effektzufall und,
- * über die Anlagen, aus dem Zufall von {@link MachinePainter}.
+ * über die Anlagen, aus dem Zufall von {@link FixturePainters}.
  *
  * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
@@ -70,7 +70,7 @@ final class AmbientEmitters {
     private static final int PROP_STEAM_COLOR = 0xFFB0C0C4;
 
     private final Effects fx;
-    private final MachinePainter machines;
+    private final FixturePainters machines;
     private final Camera camera;
     private final ActorEmitters actorSources;
     private final HazardEmitters hazardSources;
@@ -86,7 +86,7 @@ final class AmbientEmitters {
      */
     AmbientEmitters(
             Effects fx,
-            MachinePainter machines,
+            FixturePainters machines,
             Camera camera,
             ActorPainter actors,
             ScreenFeel feel) {
@@ -113,7 +113,7 @@ final class AmbientEmitters {
     /**
      * Lässt Anlagen, Raumzustand, Figur, Gegner, Gefahren und Requisiten Partikel ausstossen.
      *
-     * <p>Zieht Zufall: die Anlagen zuerst aus dem Zufall von {@link MachinePainter}, danach jede
+     * <p>Zieht Zufall: die Anlagen zuerst aus dem Zufall von {@link FixturePainters}, danach jede
      * Quelle aus {@code Effects.random}, zuerst die Ratenprüfung, dann die Züge in den Argumenten
      * und in {@link Effects#burst}. Die Reihenfolge der Quellen ist Teil des Zufallsstroms.
      *

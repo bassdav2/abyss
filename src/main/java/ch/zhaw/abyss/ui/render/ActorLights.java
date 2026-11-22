@@ -118,7 +118,7 @@ final class ActorLights {
     private final LightMap lights;
 
     /** Anlagenzeichner; trägt die Anlagenlichter mitten in den Akteurlichtern ein. */
-    private final MachinePainter machines;
+    private final FixturePainters machines;
 
     private final EnemyLights enemyLights;
 
@@ -128,7 +128,7 @@ final class ActorLights {
      * @param lights Lichtkarte, mit dem Renderer geteilt
      * @param machines Anlagenzeichner für die Anlagenlichter
      */
-    ActorLights(LightMap lights, MachinePainter machines) {
+    ActorLights(LightMap lights, FixturePainters machines) {
         this.lights = lights;
         this.machines = machines;
         this.enemyLights = new EnemyLights(lights);

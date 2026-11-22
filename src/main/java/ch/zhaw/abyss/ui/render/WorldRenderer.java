@@ -27,7 +27,7 @@ import ch.zhaw.abyss.ui.pixel.Viewport;
  * ScreenFinish}; Raumwechsel, Stromausfall und Trefferpausen führen {@link RoomTransition}, {@link
  * PowerSupply} und {@link HitStopBudget}. Die Fassade hält nur noch die Reihenfolge der Schritte
  * und die Uhr des Renderers. Je Exemplar gibt es genau einen Effektzufall ({@link Effects}) und
- * einen Zufall der Anlagen ({@link MachinePainter}). Den Effektzufall verbrauchen {@link #update}
+ * einen Zufall der Anlagen ({@link FixturePainters}). Den Effektzufall verbrauchen {@link #update}
  * und {@link #render}, den Zufall der Anlagen nur {@link #update}.
  *
  * <p>Muster: Fassade, Mitspieler {@link WorldCanvas}, {@link FrameView}, {@link EventEffects}.
@@ -103,7 +103,7 @@ public final class WorldRenderer {
     private final WorldCanvas canvas = new WorldCanvas(frame, emissive);
     private final RoomPropPainter roomProps = new RoomPropPainter(canvas);
     private final WaterPainter water = new WaterPainter(canvas);
-    private final MachinePainter machines = new MachinePainter(frame, emissive);
+    private final FixturePainters machines = new FixturePainters(frame, emissive);
     private final LightMap lights = new LightMap(W, H, LIGHT_MAP_SCALE);
     private final ActorLights actorLights = new ActorLights(lights, machines);
     private final PostProcess post = new PostProcess(W, H);
