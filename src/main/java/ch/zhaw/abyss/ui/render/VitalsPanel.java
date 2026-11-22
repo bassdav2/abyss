@@ -164,11 +164,7 @@ final class VitalsPanel implements HudElement {
     /** Nachlaufend angezeigtes Leben; negativ, solange noch nichts gezeichnet wurde. */
     private double shownHealth = -1;
 
-    /**
-     * Baut das Feld mit noch leerer Lebensanzeige.
-     *
-     * @param font Pixelschrift
-     */
+    /** Baut das Feld mit der Pixelschrift und noch leerer Lebensanzeige. */
     VitalsPanel(PixelFont font) {
         this.font = font;
     }
