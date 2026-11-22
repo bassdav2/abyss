@@ -19,4 +19,14 @@ interface EnemyBehavior {
      * @param seconds bereits um Kälte verlangsamte Schrittweite in Sekunden
      */
     void update(Enemy enemy, GameRun run, double seconds);
+
+    /**
+     * Haken: Folgen, die nur diese Art hat, wenn ein Gegner besiegt ist. Läuft einmal je Abschuss,
+     * nach Zählung und Beute und vor den Folgen am Gegner selbst ({@link Enemy#onDefeated}). Darf
+     * Ereignisse melden. Vorgabe: keine.
+     *
+     * @param enemy besiegter Gegner
+     * @param run laufender Tauchgang
+     */
+    default void defeated(Enemy enemy, GameRun run) {}
 }

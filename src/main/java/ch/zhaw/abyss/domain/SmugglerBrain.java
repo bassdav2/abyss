@@ -87,4 +87,14 @@ final class SmugglerBrain extends Brain {
     double windupTime(Enemy enemy) {
         return UNUSED_WINDUP_SECONDS;
     }
+
+    /**
+     * Zählt die abgefangene Drohne im Tauchgang und meldet {@code MACHINE} mit dem Text {@code
+     * CAUGHT}.
+     */
+    @Override
+    public void defeated(Enemy enemy, GameRun run) {
+        run.smugglersCaught++;
+        run.emit(new GameEvent(GameEvent.Type.MACHINE, enemy.x, enemy.centerY(), 0, "CAUGHT"));
+    }
 }

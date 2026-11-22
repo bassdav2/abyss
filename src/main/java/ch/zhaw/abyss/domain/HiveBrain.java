@@ -117,4 +117,24 @@ final class HiveBrain extends Brain {
     void spawned(Enemy enemy, GameRun run) {
         enemy.aux = run.view().escalation();
     }
+
+    /**
+     * Fällt das Nest, stirbt seine Brut mit: Jedes lebende Brutmitglied verliert sein Leben und
+     * meldet {@code ENEMY_DOWN} mit seiner Art als Betrag, in der Reihenfolge der Gegnerliste. Das
+     * geht am Kampfsystem vorbei und zählt deshalb nicht als Abschuss.
+     */
+    @Override
+    public void defeated(Enemy enemy, GameRun run) {
+        for (var minion : run.enemies)
+            if (enemy.children.contains(minion.id) && minion.alive()) {
+                minion.health = 0;
+                run.emit(
+                        new GameEvent(
+                                GameEvent.Type.ENEMY_DOWN,
+                                minion.x,
+                                minion.centerY(),
+                                minion.kind.ordinal(),
+                                ""));
+            }
+    }
 }
