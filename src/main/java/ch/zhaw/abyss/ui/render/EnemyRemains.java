@@ -18,6 +18,48 @@ final class EnemyRemains {
     /** Explosionsradius beim Abschuss eines gewöhnlichen Gegners in Pixeln. */
     private static final int ENEMY_EXPLOSION_RADIUS_PX = 9;
 
+    /** Schleimtropfen eines zerfliessenden organischen Gegners. */
+    private static final int ORGANIC_GOO_COUNT = 22;
+
+    /** Grundtempo des Schleims organischer Gegner in Pixeln je Sekunde. */
+    private static final int ORGANIC_GOO_SPEED_PX_PER_SECOND = 150;
+
+    /** Streuung des Schleims organischer Gegner in Bogenmass. */
+    private static final double ORGANIC_GOO_SPREAD_RADIANS = 2.6;
+
+    /** Blasen eines zerfliessenden organischen Gegners. */
+    private static final int ORGANIC_BUBBLE_COUNT = 14;
+
+    /** Grundtempo der Blasen organischer Gegner in Pixeln je Sekunde. */
+    private static final int ORGANIC_BUBBLE_SPEED_PX_PER_SECOND = 50;
+
+    /** Streuung der Blasen organischer Gegner in Bogenmass. */
+    private static final int ORGANIC_BUBBLE_SPREAD_RADIANS = 2;
+
+    /** Stahltrümmer eines zerberstenden Gegners. */
+    private static final int WRECK_STEEL_DEBRIS_COUNT = 16;
+
+    /** Grundtempo der Stahltrümmer in Pixeln je Sekunde. */
+    private static final int WRECK_STEEL_DEBRIS_SPEED_PX_PER_SECOND = 170;
+
+    /** Streuung der Stahl- und Rosttrümmer eines zerberstenden Gegners in Bogenmass. */
+    private static final double WRECK_DEBRIS_SPREAD_RADIANS = 2.6;
+
+    /** Rosttrümmer eines zerberstenden Gegners. */
+    private static final int WRECK_RUST_DEBRIS_COUNT = 8;
+
+    /** Grundtempo der Rosttrümmer in Pixeln je Sekunde. */
+    private static final int WRECK_RUST_DEBRIS_SPEED_PX_PER_SECOND = 150;
+
+    /** Rauchwolken eines zerberstenden Gegners. */
+    private static final int WRECK_SMOKE_COUNT = 8;
+
+    /** Grundtempo des Rauchs eines zerberstenden Gegners in Pixeln je Sekunde. */
+    private static final int WRECK_SMOKE_SPEED_PX_PER_SECOND = 30;
+
+    /** Streuung des Rauchs eines zerberstenden Gegners in Bogenmass. */
+    private static final int WRECK_SMOKE_SPREAD_RADIANS = 2;
+
     private final Effects fx;
 
     /**
@@ -55,12 +97,20 @@ final class EnemyRemains {
                 Effects.Kind.GOO,
                 x,
                 y,
-                22,
-                150,
+                ORGANIC_GOO_COUNT,
+                ORGANIC_GOO_SPEED_PX_PER_SECOND,
                 -Math.PI / 2,
-                2.6,
+                ORGANIC_GOO_SPREAD_RADIANS,
                 kind == EnemyKind.JELLY ? Pal.VIOLET_4 : Pal.TEAL_4);
-        fx.burst(Effects.Kind.BUBBLE, x, y, 14, 50, -Math.PI / 2, 2, Pal.TEAL_6);
+        fx.burst(
+                Effects.Kind.BUBBLE,
+                x,
+                y,
+                ORGANIC_BUBBLE_COUNT,
+                ORGANIC_BUBBLE_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                ORGANIC_BUBBLE_SPREAD_RADIANS,
+                Pal.TEAL_6);
     }
 
     /**
@@ -68,9 +118,33 @@ final class EnemyRemains {
      * grösser.
      */
     private void shatter(GameEvent e, double x, double y) {
-        fx.burst(Effects.Kind.DEBRIS, x, y, 16, 170, -Math.PI / 2, 2.6, Pal.STEEL_4);
-        fx.burst(Effects.Kind.DEBRIS, x, y, 8, 150, -Math.PI / 2, 2.6, Pal.RUST_3);
-        fx.burst(Effects.Kind.SMOKE, x, y, 8, 30, -Math.PI / 2, 2, SMOKE_COLOR);
+        fx.burst(
+                Effects.Kind.DEBRIS,
+                x,
+                y,
+                WRECK_STEEL_DEBRIS_COUNT,
+                WRECK_STEEL_DEBRIS_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                WRECK_DEBRIS_SPREAD_RADIANS,
+                Pal.STEEL_4);
+        fx.burst(
+                Effects.Kind.DEBRIS,
+                x,
+                y,
+                WRECK_RUST_DEBRIS_COUNT,
+                WRECK_RUST_DEBRIS_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                WRECK_DEBRIS_SPREAD_RADIANS,
+                Pal.RUST_3);
+        fx.burst(
+                Effects.Kind.SMOKE,
+                x,
+                y,
+                WRECK_SMOKE_COUNT,
+                WRECK_SMOKE_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                WRECK_SMOKE_SPREAD_RADIANS,
+                SMOKE_COLOR);
         fx.explosion(
                 x,
                 y,
