@@ -90,17 +90,13 @@ final class Boss extends Enemy {
         return false;
     }
 
-    /**
-     * @return Anteil eines Rückstosses, der beim Boss ankommt ({@value #KNOCKBACK_FACTOR})
-     */
+    /** Anteil eines Rückstosses, der beim Boss ankommt ({@value #KNOCKBACK_FACTOR}). */
     @Override
     double knockbackFactor() {
         return KNOCKBACK_FACTOR;
     }
 
-    /**
-     * @return Anteil eines Sogs, der beim Boss ankommt ({@value #PULL_FACTOR})
-     */
+    /** Anteil eines Sogs, der beim Boss ankommt ({@value #PULL_FACTOR}). */
     @Override
     double pullFactor() {
         return PULL_FACTOR;
@@ -177,8 +173,8 @@ final class Boss extends Enemy {
     }
 
     /**
-     * @return Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet ({@value
-     *     #TORPEDO_HEALTH_SHARE})
+     * Anteil der maximalen Lebenspunkte, den ein Torpedotreffer kostet ({@value
+     * #TORPEDO_HEALTH_SHARE}).
      */
     @Override
     double torpedoShare() {
@@ -202,25 +198,19 @@ final class Boss extends Enemy {
         return true;
     }
 
-    /**
-     * @return immer {@code true}: Bosse kämpfen in drei Phasen
-     */
+    /** Immer {@code true}: Bosse kämpfen in drei Phasen. */
     @Override
     boolean hasPhases() {
         return true;
     }
 
-    /**
-     * @return Wert der Splitter, die ein besiegter Boss fallen lässt ({@value #SHARD_REWARD_VALUE})
-     */
+    /** Wert der Splitter, die ein besiegter Boss fallen lässt ({@value #SHARD_REWARD_VALUE}). */
     @Override
     double shardReward() {
         return SHARD_REWARD_VALUE;
     }
 
-    /**
-     * @return {@link GameEvent.Type#BOSS_DOWN}
-     */
+    /** Ereignis beim Ende eines Bosses: {@link GameEvent.Type#BOSS_DOWN}. */
     @Override
     GameEvent.Type downEvent() {
         return GameEvent.Type.BOSS_DOWN;
