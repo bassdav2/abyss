@@ -58,9 +58,7 @@ public final class GameService {
         saves.loadCheckpoint(profile);
     }
 
-    /**
-     * Seed JJJJMMTT des Tagestauchgangs; alle, die am selben Tag tauchen, erhalten dieselbe Route.
-     */
+    /** Seed JJJJMMTT des Tagestauchgangs: am selben Tag für alle dieselbe Route. */
     public static long dailySeed(LocalDate date) {
         return RunStart.dailySeed(date);
     }

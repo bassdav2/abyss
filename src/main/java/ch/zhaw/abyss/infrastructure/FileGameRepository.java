@@ -48,10 +48,8 @@ public final class FileGameRepository implements GameRepository {
     }
 
     /**
-     * Liefert das Speicherverzeichnis. Ohne Aufrufer ausserhalb der Klasse; bleibt als öffentlicher
-     * Vertrag.
-     *
-     * @return Speicherverzeichnis
+     * Speicherverzeichnis dieses Repositorys. Das Spiel liest es nicht; Einstieg für die Tests
+     * ({@code SaveGoldenEdges}).
      */
     public Path directory() {
         return files.directory();

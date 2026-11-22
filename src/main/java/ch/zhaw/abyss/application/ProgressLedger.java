@@ -246,20 +246,12 @@ final class ProgressLedger {
         return result;
     }
 
-    /**
-     * Liefert das Ergebnis der Talente seit dem letzten Beginn oder Fortsetzen.
-     *
-     * @return Ergebnis für die Auswertung
-     */
+    /** Ergebnis der Talente seit dem letzten Beginn oder Fortsetzen, für die Auswertung. */
     CareerReport lastCareer() {
         return lastCareer;
     }
 
-    /**
-     * Liefert die Kerne des letzten Abschlusses.
-     *
-     * @return insgesamt gutgeschriebene Kerne des letzten Abschlusses, 0 nach einer Zwischenbuchung
-     */
+    /** Insgesamt gutgeschriebene Kerne des letzten Abschlusses; 0 nach einer Zwischenbuchung. */
     int lastCoreReward() {
         return lastCoreReward;
     }

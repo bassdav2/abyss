@@ -245,29 +245,17 @@ public enum Achievement {
         this.condition = condition;
     }
 
-    /**
-     * Liefert den Anzeigenamen.
-     *
-     * @return Anzeigename
-     */
+    /** Anzeigename. */
     public String title() {
         return title;
     }
 
-    /**
-     * Liefert die Bedingung als Spieltext.
-     *
-     * @return Bedingung in einem Satz
-     */
+    /** Bedingung als Spieltext in einem Satz. */
     public String description() {
         return description;
     }
 
-    /**
-     * Liefert die Belohnung.
-     *
-     * @return einmalige Kerne
-     */
+    /** Einmalige Belohnung in Kernen. */
     public int reward() {
         return reward;
     }

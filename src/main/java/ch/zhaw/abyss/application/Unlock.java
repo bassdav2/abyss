@@ -63,11 +63,7 @@ public record Unlock(
     /** Katalog aller Freischaltungen in Anzeigefolge, einmal beim Laden der Klasse gebaut. */
     private static final List<Unlock> CATALOG = UnlockCatalog.build();
 
-    /**
-     * Liefert den Katalog.
-     *
-     * @return vollständiger, unveränderlicher Katalog in fester Anzeigefolge
-     */
+    /** Vollständiger, unveränderlicher Katalog in fester Anzeigefolge. */
     public static List<Unlock> catalog() {
         return CATALOG;
     }

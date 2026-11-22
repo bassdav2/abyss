@@ -72,11 +72,7 @@ final class SaveFiles {
         this.directory = directory;
     }
 
-    /**
-     * Liefert das Speicherverzeichnis.
-     *
-     * @return Speicherverzeichnis
-     */
+    /** Speicherverzeichnis. */
     Path directory() {
         return directory;
     }
