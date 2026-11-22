@@ -14,9 +14,10 @@ import java.util.Arrays;
  * mischen Alpha selbst. Die Klasse kennt JavaFX nicht und ist damit ohne Fenster testbar.
  *
  * <p>Nicht zuständig für Licht ({@link LightMap}) und Nachbearbeitung ({@link PostProcess}); beide
- * lesen und schreiben {@code pixels} direkt. Die statischen Methoden {@link #blend}, {@link
- * #addColor}, {@link #mix} und {@link #alpha} sind die gemeinsame Farbarithmetik des Pakets, die
- * Konstanten der Kanalrechnung stehen deshalb hier.
+ * lesen und schreiben {@code pixels} direkt. Nicht zuständig für die Farbarithmetik: Kanalmasken
+ * und Farbrechnung stehen in {@link Argb}; die statischen Methoden {@link #blend}, {@link
+ * #addColor}, {@link #mix} und {@link #alpha} leiten dorthin weiter, weil Tests, Netz und andere
+ * Pakete sie über {@code Frame} rufen.
  */
 public final class Frame {
     /** Höchstzahl gesetzter Pixel einer Linie; schützt vor endlosen Schleifen bei Ausreissern. */
