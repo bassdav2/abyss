@@ -282,7 +282,7 @@ final class MusicVoiceLines {
 
     /** Ein Schlag bis zum Ende, ein zweiter mitten im ersten, ein angehaltener dritter. */
     private static String drum(DrumVoice.Kind kind, double tune) {
-        var drum = new DrumVoice(kind, tune, VOICE_SEED);
+        var drum = DrumSound.create(kind, tune, VOICE_SEED);
         var hash = new Hash64().add(drum.active());
         drum.trigger(.9, .5);
         int first = ringOut(drum, hash, RING_OUT_LIMIT);
@@ -303,7 +303,7 @@ final class MusicVoiceLines {
     /**
      * @return gerenderte Abtastwerte, bis die Stimme schweigt oder die Obergrenze erreicht ist
      */
-    private static int ringOut(DrumVoice drum, Hash64 hash, int limit) {
+    private static int ringOut(DrumSound drum, Hash64 hash, int limit) {
         double[] out = new double[CHUNK];
         int samples = 0;
         while (drum.active() && samples < limit) {
