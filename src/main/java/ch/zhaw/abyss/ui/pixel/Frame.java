@@ -1,5 +1,11 @@
 package ch.zhaw.abyss.ui.pixel;
 
+import static ch.zhaw.abyss.ui.pixel.Argb.ALPHA_SHIFT;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX_D;
+import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
+import static ch.zhaw.abyss.ui.pixel.Argb.RGB_MASK;
+
 import java.util.Arrays;
 
 /**
@@ -13,30 +19,6 @@ import java.util.Arrays;
  * Konstanten der Kanalrechnung stehen deshalb hier.
  */
 public final class Frame {
-    /** Bitversatz des Alphakanals in einer gepackten ARGB-Farbe. */
-    static final int ALPHA_SHIFT = 24;
-
-    /** Bitversatz des Rotkanals in einer gepackten ARGB-Farbe. */
-    static final int RED_SHIFT = 16;
-
-    /** Bitversatz des Grünkanals in einer gepackten ARGB-Farbe. */
-    static final int GREEN_SHIFT = 8;
-
-    /** Maske für einen Farbkanal, nachdem er an die niedrigsten Bits geschoben wurde. */
-    static final int CHANNEL_MASK = 0xFF;
-
-    /** Höchstwert eines Farbkanals; als Alpha bedeutet er voll deckend. */
-    static final int CHANNEL_MAX = 255;
-
-    /** {@link #CHANNEL_MAX} als Gleitkommazahl für Teilungen in {@code double}. */
-    static final double CHANNEL_MAX_D = CHANNEL_MAX;
-
-    /** Alphabits einer voll deckenden Farbe; mit {@code |} gesetzt wird jede Farbe deckend. */
-    static final int OPAQUE_ALPHA = 0xFF000000;
-
-    /** Maske der drei Farbkanäle ohne Alpha. */
-    static final int RGB_MASK = 0xFFFFFF;
-
     /** Höchstzahl gesetzter Pixel einer Linie; schützt vor endlosen Schleifen bei Ausreissern. */
     private static final int MAX_LINE_PIXELS = 4096;
 
@@ -154,7 +136,7 @@ public final class Frame {
         int a = argb >>> ALPHA_SHIFT;
         if (a == 0) return;
         int i = y * width + x;
-        pixels[i] = a == CHANNEL_MAX ? argb : blend(pixels[i], argb, a);
+        pixels[i] = a == CHANNEL_MAX ? argb : Argb.blend(pixels[i], argb, a);
     }
 
     /**
@@ -168,7 +150,7 @@ public final class Frame {
     public void add(int x, int y, int rgb, double intensity) {
         if (x < clipX0 || y < clipY0 || x >= clipX1 || y >= clipY1 || intensity <= 0) return;
         int i = y * width + x;
-        pixels[i] = addColor(pixels[i], rgb, intensity);
+        pixels[i] = Argb.addColor(pixels[i], rgb, intensity);
     }
 
     /**
@@ -190,7 +172,7 @@ public final class Frame {
             if (a == CHANNEL_MAX) Arrays.fill(pixels, row + x0, row + x1, argb);
             else
                 for (int xx = x0; xx < x1; xx++)
-                    pixels[row + xx] = blend(pixels[row + xx], argb, a);
+                    pixels[row + xx] = Argb.blend(pixels[row + xx], argb, a);
         }
     }
 
@@ -211,7 +193,7 @@ public final class Frame {
         for (int yy = y0; yy < y1; yy++)
             for (int xx = x0; xx < x1; xx++) {
                 int i = yy * width + xx;
-                pixels[i] = addColor(pixels[i], rgb, intensity);
+                pixels[i] = Argb.addColor(pixels[i], rgb, intensity);
             }
     }
 
@@ -393,10 +375,10 @@ public final class Frame {
                 int c = s.pixels[srcRow + (flip ? s.width - 1 - sx : sx)];
                 int a = c >>> ALPHA_SHIFT;
                 if (a == 0) continue;
-                if (ta > 0) c = blend(c, tint, ta);
+                if (ta > 0) c = Argb.blend(c, tint, ta);
                 a = a * globalAlpha / CHANNEL_MAX;
                 int i = dstRow + xx;
-                pixels[i] = a >= CHANNEL_MAX ? c | OPAQUE_ALPHA : blend(pixels[i], c, a);
+                pixels[i] = a >= CHANNEL_MAX ? c | OPAQUE_ALPHA : Argb.blend(pixels[i], c, a);
             }
         }
     }
@@ -474,7 +456,7 @@ public final class Frame {
                 int a = c >>> ALPHA_SHIFT;
                 if (a == 0) continue;
                 pixels[dstRow + xx] =
-                        addColor(pixels[dstRow + xx], c, intensity * a / CHANNEL_MAX_D);
+                        Argb.addColor(pixels[dstRow + xx], c, intensity * a / CHANNEL_MAX_D);
             }
         }
     }
@@ -524,7 +506,7 @@ public final class Frame {
                                 : source[y * sourceWidth + sx];
                 int a = c >>> ALPHA_SHIFT;
                 if (a == CHANNEL_MAX) pixels[dy * width + x] = c;
-                else if (a > 0) pixels[dy * width + x] = blend(pixels[dy * width + x], c, a);
+                else if (a > 0) pixels[dy * width + x] = Argb.blend(pixels[dy * width + x], c, a);
             }
         }
     }
@@ -533,26 +515,21 @@ public final class Frame {
      * Mischt eine Vordergrundfarbe über eine Hintergrundfarbe; jeder Kanal wird ganzzahlig durch
      * 255 geteilt und damit abgerundet.
      *
+     * <p>Leitet weiter an {@link Argb#blend}.
+     *
      * @param dst Hintergrund als ARGB
      * @param src Vordergrund als ARGB, sein Alpha wird ignoriert
      * @param a Deckkraft des Vordergrunds 0 bis 255
      * @return deckende Mischfarbe
      */
     public static int blend(int dst, int src, int a) {
-        int ia = CHANNEL_MAX - a;
-        int r =
-                (((src >> RED_SHIFT) & CHANNEL_MASK) * a + ((dst >> RED_SHIFT) & CHANNEL_MASK) * ia)
-                        / CHANNEL_MAX;
-        int g =
-                (((src >> GREEN_SHIFT) & CHANNEL_MASK) * a
-                                + ((dst >> GREEN_SHIFT) & CHANNEL_MASK) * ia)
-                        / CHANNEL_MAX;
-        int b = ((src & CHANNEL_MASK) * a + (dst & CHANNEL_MASK) * ia) / CHANNEL_MAX;
-        return OPAQUE_ALPHA | r << RED_SHIFT | g << GREEN_SHIFT | b;
+        return Argb.blend(dst, src, a);
     }
 
     /**
      * Addiert eine Farbe kanalweise mit Sättigung bei 255; der Beitrag je Kanal wird abgeschnitten.
+     *
+     * <p>Leitet weiter an {@link Argb#addColor}.
      *
      * @param dst Ausgangsfarbe als ARGB
      * @param rgb addierte Farbe, Alpha wird ignoriert
@@ -560,25 +537,13 @@ public final class Frame {
      * @return deckende Summe
      */
     public static int addColor(int dst, int rgb, double intensity) {
-        int r =
-                Math.min(
-                        CHANNEL_MAX,
-                        ((dst >> RED_SHIFT) & CHANNEL_MASK)
-                                + (int) (((rgb >> RED_SHIFT) & CHANNEL_MASK) * intensity));
-        int g =
-                Math.min(
-                        CHANNEL_MAX,
-                        ((dst >> GREEN_SHIFT) & CHANNEL_MASK)
-                                + (int) (((rgb >> GREEN_SHIFT) & CHANNEL_MASK) * intensity));
-        int b =
-                Math.min(
-                        CHANNEL_MAX,
-                        (dst & CHANNEL_MASK) + (int) ((rgb & CHANNEL_MASK) * intensity));
-        return OPAQUE_ALPHA | r << RED_SHIFT | g << GREEN_SHIFT | b;
+        return Argb.addColor(dst, rgb, intensity);
     }
 
     /**
      * Interpoliert linear zwischen zwei Farben.
+     *
+     * <p>Leitet weiter an {@link Argb#mix}.
      *
      * @param a erste Farbe als ARGB
      * @param b zweite Farbe als ARGB
@@ -586,18 +551,19 @@ public final class Frame {
      * @return Mischfarbe mit voller Deckkraft
      */
     public static int mix(int a, int b, double t) {
-        return blend(a, b, (int) Math.round(Math.max(0, Math.min(1, t)) * CHANNEL_MAX));
+        return Argb.mix(a, b, t);
     }
 
     /**
      * Ersetzt das Alpha einer Farbe.
+     *
+     * <p>Leitet weiter an {@link Argb#alpha}.
      *
      * @param argb Farbe, ihr bisheriges Alpha wird verworfen
      * @param alpha neue Deckkraft, wird auf 0 bis 1 begrenzt und auf 0 bis 255 gerundet
      * @return Farbe mit gesetztem Alpha
      */
     public static int alpha(int argb, double alpha) {
-        return ((int) Math.round(Math.max(0, Math.min(1, alpha)) * CHANNEL_MAX) << ALPHA_SHIFT)
-                | (argb & RGB_MASK);
+        return Argb.alpha(argb, alpha);
     }
 }

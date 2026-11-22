@@ -1,11 +1,11 @@
 package ch.zhaw.abyss.ui.pixel;
 
-import static ch.zhaw.abyss.ui.pixel.Frame.CHANNEL_MASK;
-import static ch.zhaw.abyss.ui.pixel.Frame.CHANNEL_MAX;
-import static ch.zhaw.abyss.ui.pixel.Frame.CHANNEL_MAX_D;
-import static ch.zhaw.abyss.ui.pixel.Frame.GREEN_SHIFT;
-import static ch.zhaw.abyss.ui.pixel.Frame.OPAQUE_ALPHA;
-import static ch.zhaw.abyss.ui.pixel.Frame.RED_SHIFT;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MASK;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX_D;
+import static ch.zhaw.abyss.ui.pixel.Argb.GREEN_SHIFT;
+import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
+import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
 
 /**
  * Bearbeitet ein fertiges Pixelbild nach: Bloom aus der Leuchtebene, Farbstimmung, Vignette,
@@ -409,7 +409,7 @@ public final class PostProcess {
         if (amount <= 0) return;
         int a = (int) Math.round(Math.min(1, amount) * CHANNEL_MAX);
         int[] px = frame.pixels;
-        for (int i = 0; i < px.length; i++) px[i] = Frame.blend(px[i], rgb, a);
+        for (int i = 0; i < px.length; i++) px[i] = Argb.blend(px[i], rgb, a);
     }
 
     /**

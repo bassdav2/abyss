@@ -1,11 +1,11 @@
 package ch.zhaw.abyss.ui.pixel;
 
-import static ch.zhaw.abyss.ui.pixel.Frame.CHANNEL_MASK;
-import static ch.zhaw.abyss.ui.pixel.Frame.CHANNEL_MAX;
-import static ch.zhaw.abyss.ui.pixel.Frame.CHANNEL_MAX_D;
-import static ch.zhaw.abyss.ui.pixel.Frame.GREEN_SHIFT;
-import static ch.zhaw.abyss.ui.pixel.Frame.OPAQUE_ALPHA;
-import static ch.zhaw.abyss.ui.pixel.Frame.RED_SHIFT;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MASK;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX;
+import static ch.zhaw.abyss.ui.pixel.Argb.CHANNEL_MAX_D;
+import static ch.zhaw.abyss.ui.pixel.Argb.GREEN_SHIFT;
+import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
+import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
 
 import java.util.Arrays;
 
