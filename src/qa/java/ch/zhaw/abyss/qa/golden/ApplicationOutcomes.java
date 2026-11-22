@@ -167,7 +167,7 @@ public final class ApplicationOutcomes {
             lines.add("  nicht fortsetzbar: " + service.takeStorageMessage());
             return lines;
         }
-        lines.add("  raumplan " + StateDigest.planText(service.run().room()).getFirst());
+        lines.add("  raumplan " + StateDigest.planText(service.run().view().room()).getFirst());
         play(each, service, store, lines);
         lines.add("  ergebnis " + resultText(each.profile(), service, store));
         return lines;
@@ -180,7 +180,7 @@ public final class ApplicationOutcomes {
             case SAVE -> service.saveRoom();
             case CLEAR -> {
                 lines.add(driver.clearRoom(ROOM_SECONDS));
-                if (service.run().phase() == GameRun.Phase.ROOM_CLEARED) service.saveRoom();
+                if (service.run().view().phase() == GameRun.Phase.ROOM_CLEARED) service.saveRoom();
             }
             case LOSE ->
                     lines.addAll(driver.play(ApplicationDriver.Steering.IDLE, 1, ROOM_SECONDS));
@@ -207,7 +207,7 @@ public final class ApplicationOutcomes {
         var hash = new Hash64();
         ApplicationDigest.profile(hash, after);
         var text = new StringJoiner(" ");
-        text.add("ausgang=" + service.run().phase().name());
+        text.add("ausgang=" + service.run().view().phase().name());
         text.add("logbuch_neu=" + ApplicationDigest.names(gained));
         text.add("danach_gemeldet=" + reported(service.takeAchievements()));
         text.add(ApplicationDigest.progressText(after));

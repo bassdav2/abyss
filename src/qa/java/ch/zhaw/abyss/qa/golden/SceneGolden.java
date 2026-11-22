@@ -172,7 +172,7 @@ public final class SceneGolden {
     private static long secure(GameRun run, long limit) {
         long cap = Math.min(limit, Math.round(SECURE_LIMIT_SECONDS * Replay.STEPS_PER_SECOND));
         long steps = 0;
-        while (steps < cap && run.phase() == GameRun.Phase.RUNNING) {
+        while (steps < cap && run.view().phase() == GameRun.Phase.RUNNING) {
             run.update(Replay.STEP_SECONDS, CampaignPilot.input(run));
             run.drainEvents();
             steps++;
@@ -212,7 +212,7 @@ public final class SceneGolden {
         stage.resume();
         stage.hud()
                 .banner(
-                        "DURCHLAUF " + (run.cycle() + 1),
+                        "DURCHLAUF " + (run.view().cycle() + 1),
                         "Das Boot taucht tiefer",
                         Pal.RUST_6,
                         NEXT_CYCLE_BANNER_SECONDS);
@@ -270,8 +270,8 @@ public final class SceneGolden {
 
         @Override
         public InputFrame input(GameRun run) {
-            if (run.phase() == GameRun.Phase.RUNNING) return CampaignPilot.input(run);
-            if (!used && station(run.interaction()) && ++inReach > HESITATION_STEPS) {
+            if (run.view().phase() == GameRun.Phase.RUNNING) return CampaignPilot.input(run);
+            if (!used && station(run.view().interaction()) && ++inReach > HESITATION_STEPS) {
                 use(run);
                 used = true;
             }
@@ -286,22 +286,22 @@ public final class SceneGolden {
         }
 
         private static void use(GameRun run) {
-            switch (run.interaction()) {
-                case REWARD -> run.take(run.offers().getFirst());
+            switch (run.view().interaction()) {
+                case REWARD -> run.take(run.view().offers().getFirst());
                 case MERCHANT -> buy(run);
                 case WORKSHOP -> {
                     run.repair();
                     buy(run);
                 }
-                case SHRINE -> run.acceptDeal(run.deals().getFirst());
+                case SHRINE -> run.acceptDeal(run.view().deals().getFirst());
                 default -> {}
             }
         }
 
         /** Kauft das erste Angebot, das der Schrott der Figur bezahlt. */
         private static void buy(GameRun run) {
-            for (var offer : run.offers())
-                if (offer.price() <= run.player().salvage()) {
+            for (var offer : run.view().offers())
+                if (offer.price() <= run.view().player().salvage()) {
                     run.take(offer);
                     return;
                 }
@@ -358,26 +358,26 @@ public final class SceneGolden {
         private String end;
 
         Witness(GameRun run) {
-            var room = run.room();
+            var room = run.view().room();
             start =
-                    StateDigest.roomText(room, run.cycle())
+                    StateDigest.roomText(room, run.view().cycle())
                             + " lage="
                             + room.condition().name()
                             + "/"
                             + room.threat().name();
-            end = run.phase().name();
+            end = run.view().phase().name();
         }
 
         /**
          * @param run Tauchgang nach einem Bild
          */
         void look(GameRun run) {
-            Enemy boss = run.boss();
+            Enemy boss = run.view().boss();
             if (boss != null) patterns.add(boss.pattern());
             int living = 0;
-            for (var enemy : run.enemies()) if (enemy.alive()) living++;
+            for (var enemy : run.view().enemies()) if (enemy.alive()) living++;
             alive = Math.max(alive, living);
-            end = run.phase().name();
+            end = run.view().phase().name();
         }
 
         String text() {

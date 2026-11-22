@@ -68,8 +68,8 @@ class ReplaySelfTest {
         var reference = BalanceReport.play(setup(SEED), Replay.STANDARD_MAX_SECONDS);
         var counter = new Counter();
         var run = Replay.play(setup(SEED), Replay.Options.standard(), counter);
-        assertEquals(reference.phase(), run.phase());
-        assertEquals(reference.kills(), run.kills());
+        assertEquals(reference.view().phase(), run.view().phase());
+        assertEquals(reference.view().kills(), run.view().kills());
         assertEquals(digest(reference), digest(run));
         assertFalse(counter.summary.stalled());
         assertTrue(counter.ordered, "Züge sind lückenlos nummeriert");
@@ -111,10 +111,10 @@ class ReplaySelfTest {
     void theTextFormsAreValidGoldenLines(@TempDir Path directory) {
         var run = Replay.play(setup(SEED), shortRun(), new Replay.Observer() {});
         var lines = new ArrayList<String>();
-        lines.add(StateDigest.checkpointText(run.checkpoint()));
-        lines.add(StateDigest.roomText(run.room(), run.cycle()));
-        lines.addAll(StateDigest.planText(run.room()));
-        lines.add(StateDigest.statsText(run.player().stats()));
+        lines.add(StateDigest.checkpointText(run.view().checkpoint()));
+        lines.add(StateDigest.roomText(run.view().room(), run.view().cycle()));
+        lines.addAll(StateDigest.planText(run.view().room()));
+        lines.add(StateDigest.statsText(run.view().player().stats()));
         lines.add(StateDigest.bossText(run));
         lines.add(StateDigest.endText(run));
         lines.add(StateDigest.traceText(run));

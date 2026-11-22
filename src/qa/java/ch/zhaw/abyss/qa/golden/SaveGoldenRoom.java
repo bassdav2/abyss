@@ -101,12 +101,12 @@ final class SaveGoldenRoom implements Replay.Observer {
     @Override
     public void roomEntered(GameRun run) {
         if (left) {
-            next = StateDigest.checkpointText(run.checkpoint());
+            next = StateDigest.checkpointText(run.view().checkpoint());
             throw new RoomFinished();
         }
-        entry = StateDigest.checkpointText(run.checkpoint());
-        stats = StateDigest.statsText(run.player().stats());
-        room = StateDigest.roomText(run.room(), run.cycle());
+        entry = StateDigest.checkpointText(run.view().checkpoint());
+        stats = StateDigest.statsText(run.view().player().stats());
+        room = StateDigest.roomText(run.view().room(), run.view().cycle());
         StateDigest.roomEntry(plan, run);
         StateDigest.state(arrival, run);
     }

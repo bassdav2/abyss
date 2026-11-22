@@ -151,7 +151,7 @@ public final class RewardGolden {
 
     /** Kurzer Stand nach einer Annahme: Ergebnis, Vorräte und die ausgelösten Ereignisse. */
     private static String outcome(GameRun run, boolean accepted) {
-        var player = run.player();
+        var player = run.view().player();
         return TablesText.yesNo(accepted)
                 + " schrott="
                 + player.salvage()
@@ -173,15 +173,15 @@ public final class RewardGolden {
         lines.add("  am ende: " + TablesRuns.playerText(run));
         lines.add(
                 "  am ende: angebote="
-                        + TablesText.offers(run.offers())
+                        + TablesText.offers(run.view().offers())
                         + " bergung_offen="
-                        + TablesText.yesNo(run.rewardAvailable())
+                        + TablesText.yesNo(run.view().rewardAvailable())
                         + " interaktion="
-                        + run.interaction().name());
+                        + run.view().interaction().name());
     }
 
     private void takeAll(GameRun run) {
-        for (Offer offer : List.copyOf(run.offers()))
+        for (Offer offer : List.copyOf(run.view().offers()))
             lines.add("  kauf " + TablesText.offer(offer) + " -> " + outcome(run, run.take(offer)));
     }
 
@@ -195,7 +195,7 @@ public final class RewardGolden {
             lines.add(
                     head("schwarzmarkt", number, entry)
                             + " | angebote="
-                            + TablesText.offers(run.offers()));
+                            + TablesText.offers(run.view().offers()));
             takeAll(run);
             takeAll(run);
             close(run);
@@ -213,7 +213,7 @@ public final class RewardGolden {
             lines.add(
                     head("werkstatt", number, entry)
                             + " | angebote="
-                            + TablesText.offers(run.offers()));
+                            + TablesText.offers(run.view().offers()));
             lines.add("  reparatur -> " + outcome(run, run.repair()));
             lines.add("  reparatur erneut -> " + outcome(run, run.repair()));
             takeAll(run);
@@ -226,7 +226,7 @@ public final class RewardGolden {
     private void upgrades(GameRun run) {
         for (int round = 0; round < MAX_CHOICES; round++) {
             Offer upgrade = null;
-            for (Offer offer : run.offers())
+            for (Offer offer : run.view().offers())
                 if (offer.type() == Offer.Type.WEAPON_UPGRADE) upgrade = offer;
             if (upgrade == null) return;
             boolean taken = run.take(upgrade);
@@ -243,7 +243,7 @@ public final class RewardGolden {
             entry.supplies(
                     SHRINE_SALVAGE[number % SHRINE_SALVAGE.length],
                     SHRINE_KITS[number % SHRINE_KITS.length]);
-            var deals = entry.restore().deals();
+            var deals = entry.restore().view().deals();
             lines.add(head("kapelle", number, entry) + " | handel=" + TablesText.names(deals));
             for (ShrineDeal deal : deals) deal(entry, deal, deals);
             for (ShrineDeal deal : ShrineDeal.values())
@@ -272,7 +272,7 @@ public final class RewardGolden {
                         + " | "
                         + TablesRuns.playerText(run)
                         + " interaktion="
-                        + run.interaction().name());
+                        + run.view().interaction().name());
     }
 
     private void caches() {
@@ -284,8 +284,8 @@ public final class RewardGolden {
             lines.add(
                     head("versorgung", number, entry)
                             + " | angebote="
-                            + TablesText.offers(run.offers()));
-            List<Offer> offers = List.copyOf(run.offers());
+                            + TablesText.offers(run.view().offers()));
+            List<Offer> offers = List.copyOf(run.view().offers());
             takeAll(run);
             for (Offer offer : offers) lines.add("  erneut -> " + outcome(run, run.take(offer)));
             close(run);
@@ -306,7 +306,7 @@ public final class RewardGolden {
                             + " stufe="
                             + level
                             + " | karten="
-                            + TablesText.offers(run.levelOffers()));
+                            + TablesText.offers(run.view().levelOffers()));
             choose(run, number);
             lines.add("  am ende: " + TablesRuns.playerText(run));
         }
@@ -314,8 +314,8 @@ public final class RewardGolden {
 
     /** Wählt je offenem Aufstieg eine Karte; die Stelle der Karte wandert mit der Nummer. */
     private void choose(GameRun run, int number) {
-        for (int round = 0; round < MAX_CHOICES && run.pendingLevelUps() > 0; round++) {
-            var offers = run.levelOffers();
+        for (int round = 0; round < MAX_CHOICES && run.view().pendingLevelUps() > 0; round++) {
+            var offers = run.view().levelOffers();
             if (offers.isEmpty()) return;
             Offer offer = offers.get((number + round) % offers.size());
             boolean chosen = run.chooseLevelUp(offer);
@@ -325,7 +325,7 @@ public final class RewardGolden {
                             + " -> "
                             + outcome(run, chosen)
                             + " | naechste karten="
-                            + TablesText.offers(run.levelOffers()));
+                            + TablesText.offers(run.view().levelOffers()));
             if (!chosen) return;
         }
     }
@@ -354,10 +354,10 @@ public final class RewardGolden {
                             + " | "
                             + TablesRuns.playerText(run)
                             + " | karten="
-                            + TablesText.offers(run.levelOffers()));
+                            + TablesText.offers(run.view().levelOffers()));
             run.drainEvents();
             choose(run, number);
-            lines.add("  gesichert: " + StateDigest.checkpointText(run.checkpoint()));
+            lines.add("  gesichert: " + StateDigest.checkpointText(run.view().checkpoint()));
         }
     }
 

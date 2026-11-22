@@ -222,7 +222,7 @@ public final class CampaignGolden {
                             + " hinweise="
                             + adviceHash.hex()
                             + SEPARATOR
-                            + StateDigest.checkpointText(run.checkpoint());
+                            + StateDigest.checkpointText(run.view().checkpoint());
         }
 
         @Override
@@ -260,7 +260,7 @@ public final class CampaignGolden {
                             + " "
                             + StateDigest.endText(run)
                             + " tauchzeit-bits="
-                            + Hash64.bits(run.elapsed())
+                            + Hash64.bits(run.view().elapsed())
                             + " zuege="
                             + summary.moves()
                             + " ereignisse="
@@ -277,7 +277,7 @@ public final class CampaignGolden {
      * Leseklasse.
      */
     private static void advice(Hash64 hash, GameRun run) {
-        var player = run.player();
+        var player = run.view().player();
         for (Threat threat : Threat.values()) hash.add(threat.prepared(player));
         var items = player.items();
         var active = Synergy.activeIn(items);

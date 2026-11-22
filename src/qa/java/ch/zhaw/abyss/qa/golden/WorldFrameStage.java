@@ -56,7 +56,7 @@ public final class WorldFrameStage implements Replay.Stage {
      */
     public void begin(GameRun run) {
         resume();
-        renderer.hud().roomCard(run.room());
+        renderer.hud().roomCard(run.view().room());
     }
 
     /**
@@ -181,7 +181,7 @@ public final class WorldFrameStage implements Replay.Stage {
      * @return Bildposition der Figur in Pixeln der Welt
      */
     public double aimX(GameRun run) {
-        return renderer.screenX(run.player().x());
+        return renderer.screenX(run.view().player().x());
     }
 
     /**

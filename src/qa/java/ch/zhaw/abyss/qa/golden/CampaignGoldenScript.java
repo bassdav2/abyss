@@ -101,8 +101,8 @@ final class CampaignGoldenScript {
         this.extras = scenario.extras();
         this.observer = observer;
         this.moveLimit = (int) (options.maxSeconds() * Replay.STEPS_PER_SECOND);
-        this.room = run.room();
-        this.cycle = run.cycle();
+        this.room = run.view().room();
+        this.cycle = run.view().cycle();
     }
 
     /**
@@ -127,8 +127,9 @@ final class CampaignGoldenScript {
     }
 
     private boolean ended() {
-        if (run.phase() == GameRun.Phase.DEFEAT) return true;
-        return run.phase() == GameRun.Phase.VICTORY && run.cycle() + 1 >= options.cycles();
+        if (run.view().phase() == GameRun.Phase.DEFEAT) return true;
+        return run.view().phase() == GameRun.Phase.VICTORY
+                && run.view().cycle() + 1 >= options.cycles();
     }
 
     /** Ein Zug: ausführen, Ereignisse genau einmal entnehmen, Raumwechsel melden, Zug melden. */
@@ -136,14 +137,14 @@ final class CampaignGoldenScript {
         if (extras.contains(Extra.MISUSE)) misuse();
         InputFrame input = null;
         var move = Replay.Move.SIMULATE;
-        if (run.phase() == GameRun.Phase.VICTORY) {
+        if (run.view().phase() == GameRun.Phase.VICTORY) {
             run.nextCycle();
             move = Replay.Move.NEXT_CYCLE;
-        } else if (run.phase() == GameRun.Phase.ROOM_CLEARED && !strolling()) {
+        } else if (run.view().phase() == GameRun.Phase.ROOM_CLEARED && !strolling()) {
             leave();
             move = Replay.Move.ADVANCE;
         } else {
-            input = run.phase() == GameRun.Phase.ROOM_CLEARED ? stroll() : fight();
+            input = run.view().phase() == GameRun.Phase.ROOM_CLEARED ? stroll() : fight();
             run.update(Replay.STEP_SECONDS, input);
         }
         List<GameEvent> drained = run.drainEvents();
@@ -177,7 +178,7 @@ final class CampaignGoldenScript {
     private boolean strolling() {
         return extras.contains(Extra.ON_FOOT)
                 && strolled < STROLL_LIMIT_STEPS
-                && run.interaction() != Interaction.EXIT;
+                && run.view().interaction() != Interaction.EXIT;
     }
 
     /**
@@ -204,14 +205,15 @@ final class CampaignGoldenScript {
 
     private void bargain() {
         for (ShrineDeal deal : BARGAINS)
-            if (run.deals().contains(deal) && run.acceptDeal(deal)) return;
+            if (run.view().deals().contains(deal) && run.acceptDeal(deal)) return;
     }
 
     /** Aufrufe zur falschen Zeit: einmal je Raum mitten im Kampf und einmal vor der Raumwahl. */
     private void misuse() {
-        if (run.phase() == GameRun.Phase.RUNNING && roomMoves == MISUSE_ROOM_MOVE)
+        if (run.view().phase() == GameRun.Phase.RUNNING && roomMoves == MISUSE_ROOM_MOVE)
             misuseWhileFighting();
-        else if (run.phase() == GameRun.Phase.ROOM_CLEARED && !strolling()) misuseBeforeLeaving();
+        else if (run.view().phase() == GameRun.Phase.ROOM_CLEARED && !strolling())
+            misuseBeforeLeaving();
     }
 
     private void misuseWhileFighting() {
@@ -237,13 +239,15 @@ final class CampaignGoldenScript {
 
     private void misuseBeforeLeaving() {
         refused(run.chooseNextRoom(-1), "Raumwahl mit negativem Abzweig");
-        refused(run.chooseNextRoom(run.nextRooms().size()), "Raumwahl mit fehlendem Abzweig");
+        refused(
+                run.chooseNextRoom(run.view().nextRooms().size()),
+                "Raumwahl mit fehlendem Abzweig");
         refused(run.take(NEVER_OFFERED), "Bergung eines Angebots, das nicht ausliegt");
         refused(run.chooseLevelUp(NEVER_OFFERED), "Levelaufstieg mit fremdem Angebot");
         refused(run.nextCycle(), "Zykluswechsel ohne Sieg");
         refused(run.useConsole(), "Notschalter im gesicherten Raum");
         for (ShrineDeal deal : ShrineDeal.values())
-            if (!run.deals().contains(deal))
+            if (!run.view().deals().contains(deal))
                 refused(run.acceptDeal(deal), "Kapellenhandel, der nicht ausliegt");
     }
 
@@ -263,7 +267,7 @@ final class CampaignGoldenScript {
                     "Fehlgriff wurde angenommen: "
                             + action
                             + " ("
-                            + StateDigest.roomText(run.room(), run.cycle())
+                            + StateDigest.roomText(run.view().room(), run.view().cycle())
                             + ")");
     }
 
@@ -273,10 +277,10 @@ final class CampaignGoldenScript {
      * @return laufende Nummer des letzten Zugs im aktuellen Raum ab 0
      */
     private int trackRoom() {
-        if (run.room() != room) {
+        if (run.view().room() != room) {
             observer.roomLeft(run, new Replay.Visit(room, cycle, roomMoves));
-            room = run.room();
-            cycle = run.cycle();
+            room = run.view().room();
+            cycle = run.view().cycle();
             roomMoves = 0;
             strolled = 0;
             observer.roomEntered(run);

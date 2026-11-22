@@ -16,6 +16,7 @@ import ch.zhaw.abyss.domain.RoomLayout;
 import ch.zhaw.abyss.domain.RoomPlan;
 import ch.zhaw.abyss.domain.RunCheckpoint;
 import ch.zhaw.abyss.domain.RunSetup;
+import ch.zhaw.abyss.domain.RunView;
 import ch.zhaw.abyss.domain.StatSheet;
 import ch.zhaw.abyss.domain.Status;
 import ch.zhaw.abyss.domain.StatusSet;
@@ -113,7 +114,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void player(Hash64 hash, GameRun run) {
-        Player player = run.player();
+        Player player = run.view().player();
         actor(hash, player);
         progress(hash, player);
         timers(hash, player);
@@ -156,7 +157,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void enemies(Hash64 hash, GameRun run) {
-        var enemies = run.enemies();
+        var enemies = run.view().enemies();
         hash.add(enemies.size());
         for (Enemy enemy : enemies) enemy(hash, enemy);
     }
@@ -216,7 +217,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void projectiles(Hash64 hash, GameRun run) {
-        var projectiles = run.projectiles();
+        var projectiles = run.view().projectiles();
         hash.add(projectiles.size());
         for (var shot : projectiles) {
             body(hash, shot);
@@ -234,7 +235,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void hazards(Hash64 hash, GameRun run) {
-        var hazards = run.hazards();
+        var hazards = run.view().hazards();
         hash.add(hazards.size());
         for (var hazard : hazards) {
             hash.ordinal(hazard.kind()).add(hazard.x()).add(hazard.width());
@@ -251,7 +252,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void pickups(Hash64 hash, GameRun run) {
-        var pickups = run.pickups();
+        var pickups = run.view().pickups();
         hash.add(pickups.size());
         for (var pickup : pickups) {
             body(hash, pickup);
@@ -266,7 +267,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void crates(Hash64 hash, GameRun run) {
-        var crates = run.crates();
+        var crates = run.view().crates();
         hash.add(crates.size());
         for (var crate : crates) {
             hash.ordinal(crate.kind()).add(crate.x()).add(crate.y());
@@ -282,7 +283,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void lances(Hash64 hash, GameRun run) {
-        var lances = run.lances();
+        var lances = run.view().lances();
         hash.add(lances.size());
         for (var lance : lances) {
             hash.add(lance.x()).add(lance.y()).add(lance.angle());
@@ -298,7 +299,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void beams(Hash64 hash, GameRun run) {
-        var beams = run.beams();
+        var beams = run.view().beams();
         hash.add(beams.size());
         for (var beam : beams) {
             hash.add(beam.x1()).add(beam.y1()).add(beam.x2()).add(beam.y2());
@@ -313,7 +314,7 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void fixtures(Hash64 hash, GameRun run) {
-        var fixtures = run.fixtures();
+        var fixtures = run.view().fixtures();
         hash.add(fixtures.size());
         for (var fixture : fixtures) {
             hash.ordinal(fixture.kind()).add(fixture.x()).add(fixture.width());
@@ -332,29 +333,34 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void scalars(Hash64 hash, GameRun run) {
-        hash.ordinal(run.phase()).add(run.cycle()).add(run.pressure());
-        hash.add(run.globalDepth()).add(run.escalation());
-        hash.add(run.elapsed()).add(run.roomTime());
-        hash.add(run.wave()).add(run.waveDelay()).add(run.kills());
-        hash.add(run.hordeRemaining()).add(run.hordeCap());
-        hash.add(run.breachLevel()).add(run.breachRemaining()).add(run.listTilt()).add(run.ink());
-        hash.add(run.smugglersCaught()).add(run.pendingLevelUps());
-        hash.add(GameRun.xpToNext(run.player().level()));
-        hash.add(run.rewardAvailable()).add(run.repaired()).add(run.dealTaken());
-        hash.ordinal(run.interaction());
-        Enemy boss = run.boss();
+        hash.ordinal(run.view().phase()).add(run.view().cycle()).add(run.view().pressure());
+        hash.add(run.view().globalDepth()).add(run.view().escalation());
+        hash.add(run.view().elapsed()).add(run.view().roomTime());
+        hash.add(run.view().wave()).add(run.view().waveDelay()).add(run.view().kills());
+        hash.add(run.view().hordeRemaining()).add(run.view().hordeCap());
+        hash.add(run.view().breachLevel())
+                .add(run.view().breachRemaining())
+                .add(run.view().listTilt())
+                .add(run.view().ink());
+        hash.add(run.view().smugglersCaught()).add(run.view().pendingLevelUps());
+        hash.add(RunView.xpToNext(run.view().player().level()));
+        hash.add(run.view().rewardAvailable())
+                .add(run.view().repaired())
+                .add(run.view().dealTaken());
+        hash.ordinal(run.view().interaction());
+        Enemy boss = run.view().boss();
         hash.add(boss == null ? NO_BOSS : boss.id());
-        hash.add(run.orbitals());
+        hash.add(run.view().orbitals());
         tallies(hash, run);
     }
 
     private static void tallies(Hash64 hash, GameRun run) {
-        var conditions = run.clearedConditions();
+        var conditions = run.view().clearedConditions();
         for (RoomCondition condition : RoomCondition.values())
             hash.add(conditions.contains(condition));
-        var threats = run.clearedThreats();
+        var threats = run.view().clearedThreats();
         for (Threat threat : Threat.values()) hash.add(threats.contains(threat));
-        var weaponKills = run.weaponKills();
+        var weaponKills = run.view().weaponKills();
         for (Weapon weapon : Weapon.values()) hash.add(weaponKills.getOrDefault(weapon, 0));
     }
 
@@ -366,9 +372,9 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void offers(Hash64 hash, GameRun run) {
-        offerList(hash, run.offers());
-        offerList(hash, run.levelOffers());
-        var deals = run.deals();
+        offerList(hash, run.view().offers());
+        offerList(hash, run.view().levelOffers());
+        var deals = run.view().deals();
         hash.add(deals.size());
         for (var deal : deals) hash.ordinal(deal);
     }
@@ -396,19 +402,19 @@ public final class StateDigest {
      * @param run Tauchgang
      */
     public static void roomEntry(Hash64 hash, GameRun run) {
-        setup(hash, run.setup());
-        hash.add(run.seed()).add(run.cycle());
-        var pool = run.itemPool();
+        setup(hash, run.view().setup());
+        hash.add(run.view().seed()).add(run.view().cycle());
+        var pool = run.view().itemPool();
         for (Item item : Item.values()) hash.add(pool.contains(item));
-        plan(hash, run.room());
-        layout(hash, run.layout());
-        var next = run.nextRooms();
+        plan(hash, run.view().room());
+        layout(hash, run.view().layout());
+        var next = run.view().nextRooms();
         hash.add(next.size());
         for (RoomPlan plan : next) plan(hash, plan);
-        var route = run.route();
+        var route = run.view().route();
         hash.add(route.size());
         for (int branch : route) hash.add(branch);
-        checkpoint(hash, run.checkpoint());
+        checkpoint(hash, run.view().checkpoint());
     }
 
     /**
@@ -592,13 +598,15 @@ public final class StateDigest {
      * @param run Tauchgang nach der Entscheidung
      */
     public static void decision(Hash64 hash, GameRun run) {
-        Player player = run.player();
-        hash.add(run.cycle()).add(run.room().depth()).add(run.room().branch());
+        Player player = run.view().player();
+        hash.add(run.view().cycle()).add(run.view().room().depth()).add(run.view().room().branch());
         hash.ordinal(player.weapon()).add(player.weaponLevel());
         for (Item item : Item.values()) hash.add(player.stacks(item));
         hash.add(player.salvage()).add(player.repairKits()).add(player.cores());
         hash.add(player.health()).add(player.maxHealth());
-        hash.add(run.rewardAvailable()).add(run.repaired()).add(run.dealTaken());
+        hash.add(run.view().rewardAvailable())
+                .add(run.view().repaired())
+                .add(run.view().dealTaken());
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -764,7 +772,7 @@ public final class StateDigest {
      * @return Art, Phase, Muster, Zustand und Wut des Wächters oder {@code -}, wenn keiner lebt
      */
     public static String bossText(GameRun run) {
-        Enemy boss = run.boss();
+        Enemy boss = run.view().boss();
         if (boss == null) return NOTHING;
         return String.format(
                 Locale.ROOT,
@@ -787,13 +795,13 @@ public final class StateDigest {
         return String.format(
                 Locale.ROOT,
                 "ende=%s zyklus=%d raum=%02d abschuesse=%d tauchzeit=%s stufe=%d leben=%s",
-                name(run.phase()),
-                run.cycle(),
-                run.room().depth(),
-                run.kills(),
-                run.elapsed(),
-                run.player().level(),
-                run.player().health());
+                name(run.view().phase()),
+                run.view().cycle(),
+                run.view().room().depth(),
+                run.view().kills(),
+                run.view().elapsed(),
+                run.view().player().level(),
+                run.view().player().health());
     }
 
     /**
@@ -805,11 +813,11 @@ public final class StateDigest {
      * @return eine Zeile ohne Zeilenumbruch
      */
     public static String traceText(GameRun run) {
-        Player player = run.player();
+        Player player = run.view().player();
         var text = new StringJoiner(" ");
         text.add("x=" + player.x()).add("y=" + player.y()).add("leben=" + player.health());
-        text.add("gegnerzahl=" + run.enemies().size());
-        text.add("geschosszahl=" + run.projectiles().size());
+        text.add("gegnerzahl=" + run.view().enemies().size());
+        text.add("geschosszahl=" + run.view().projectiles().size());
         text.add("|").add("figur=" + part(StateDigest::player, run));
         text.add("gegner=" + part(StateDigest::enemies, run));
         text.add("geschosse=" + part(StateDigest::projectiles, run));

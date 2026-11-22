@@ -102,7 +102,7 @@ final class SaveGoldenResume {
                     + SaveGoldenText.quoted(service.takeStorageMessage());
         return "angenommen"
                 + SEPARATOR
-                + SaveGoldenText.checkpointDifference(saved, run.get().checkpoint());
+                + SaveGoldenText.checkpointDifference(saved, run.get().view().checkpoint());
     }
 
     // ---------------------------------------------------------------------------------------------

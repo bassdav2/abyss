@@ -176,8 +176,9 @@ public final class ApplicationGolden {
     private static void giveUp(ApplicationSession session) {
         GameRun run = session.service().run();
         if (run != null
-                && run.phase() != GameRun.Phase.DEFEAT
-                && run.phase() != GameRun.Phase.VICTORY) session.play(Steering.IDLE, WHOLE_DIVE);
+                && run.view().phase() != GameRun.Phase.DEFEAT
+                && run.view().phase() != GameRun.Phase.VICTORY)
+            session.play(Steering.IDLE, WHOLE_DIVE);
         if (run != null) session.finish();
         session.dumpProfile();
     }

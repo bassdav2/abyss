@@ -287,7 +287,7 @@ final class RenderPartsGoldenEffects {
 
     private static String hudLine(String label, GameRun run) {
         var hud = new HudRenderer(PixelFont.load());
-        hud.roomCard(run.room());
+        hud.roomCard(run.view().room());
         hud.update(CARD_SECONDS);
         var frame = new Frame(HudRenderer.W, HudRenderer.H);
         hud.draw(frame, run, CARD_SECONDS);
@@ -295,7 +295,7 @@ final class RenderPartsGoldenEffects {
                 + " raumeingang "
                 + label
                 + " "
-                + StateDigest.roomText(run.room(), run.cycle())
+                + StateDigest.roomText(run.view().room(), run.view().cycle())
                 + " "
                 + ArtGoldenSprites.frameText(frame);
     }

@@ -75,8 +75,8 @@ public final class WorldFrameEventCard {
         this.images = images;
         this.stage = new WorldFrameStage(font, bank, Settings.DEFAULT, Cosmetics.DEFAULT);
         this.run = WorldFrameCatalog.Entry.of(0, 2, 1, WorldFrameCatalog.Gear.STARTER).run();
-        this.x = run.player().x() + OFFSET;
-        this.y = run.player().centerY();
+        this.x = run.view().player().x() + OFFSET;
+        this.y = run.view().player().centerY();
     }
 
     /**
@@ -249,7 +249,7 @@ public final class WorldFrameEventCard {
         add("anlage-duese", at(Type.MACHINE, 0, "VENT"));
         add("anlage-duese-wurf", at(Type.MACHINE, 1, "VENT"));
         add("anlage-laser", at(Type.MACHINE, 0, "LASER"));
-        add("anlage-dampfventil", at(Type.MACHINE, run.layout().width(), "STEAM"));
+        add("anlage-dampfventil", at(Type.MACHINE, run.view().layout().width(), "STEAM"));
         add("anlage-entkommen", at(Type.MACHINE, 0, "ESCAPE"));
         add("anlage-flucht", at(Type.MACHINE, 0, "FLEE"));
         add("anlage-gefangen", at(Type.MACHINE, 0, "CAUGHT"));

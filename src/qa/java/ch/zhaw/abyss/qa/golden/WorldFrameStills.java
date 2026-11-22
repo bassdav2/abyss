@@ -200,7 +200,7 @@ public final class WorldFrameStills {
                             stage,
                             run,
                             "raumkarte-" + room.cycle() + "-" + room.depth(),
-                            () -> hud.roomCard(room.run().room()),
+                            () -> hud.roomCard(room.run().view().room()),
                             MESSAGE_FRAMES));
         lines.add(shown(stage, run, "auftritt", () -> bossIntro(stage), INTRO_FRAMES));
         lines.add(shown(stage, run, "auftritt-lang", () -> longBossIntro(stage), INTRO_FRAMES));

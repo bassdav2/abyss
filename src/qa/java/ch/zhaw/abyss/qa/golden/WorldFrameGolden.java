@@ -181,8 +181,8 @@ public final class WorldFrameGolden {
 
         @Override
         public void roomEntered(GameRun run) {
-            String room = StateDigest.roomText(run.room(), run.cycle());
-            String name = String.format("z%d-r%02d", run.cycle(), run.room().depth());
+            String room = StateDigest.roomText(run.view().room(), run.view().cycle());
+            String name = String.format("z%d-r%02d", run.view().cycle(), run.view().room().depth());
             track =
                     new WorldFrameTrack(
                             DIVE_UNIT + " " + room,

@@ -134,7 +134,7 @@ final class TablesLoot {
                         + " vorrat="
                         + pool.name();
         lines.add(head + " | " + fight(run));
-        if (run.phase() == GameRun.Phase.ROOM_CLEARED) take(run, current);
+        if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) take(run, current);
     }
 
     /**
@@ -145,21 +145,21 @@ final class TablesLoot {
         var states = new Hash64();
         long limit = (long) (ROOM_SECONDS * Replay.STEPS_PER_SECOND);
         long steps = 0;
-        while (run.phase() == GameRun.Phase.RUNNING && steps < limit) {
+        while (run.view().phase() == GameRun.Phase.RUNNING && steps < limit) {
             StateDigest.state(states, run);
             run.update(Replay.STEP_SECONDS, CampaignPilot.input(run));
             run.drainEvents();
             steps++;
         }
         String fight = "schritte=" + steps + " kampf=" + states.hex();
-        if (run.phase() != GameRun.Phase.ROOM_CLEARED)
-            return fight + " | keine bergung, phase=" + run.phase().name();
-        return fight + " | angebote=" + TablesText.offers(run.offers());
+        if (run.view().phase() != GameRun.Phase.ROOM_CLEARED)
+            return fight + " | keine bergung, phase=" + run.view().phase().name();
+        return fight + " | angebote=" + TablesText.offers(run.view().offers());
     }
 
     /** Nimmt ein Angebot der Bergung; ein zweites darf danach nicht mehr angenommen werden. */
     private void take(GameRun run, int current) {
-        List<Offer> offers = List.copyOf(run.offers());
+        List<Offer> offers = List.copyOf(run.view().offers());
         if (offers.isEmpty()) return;
         Offer first = offers.get(current % offers.size());
         Offer second = offers.get((current + 1) % offers.size());

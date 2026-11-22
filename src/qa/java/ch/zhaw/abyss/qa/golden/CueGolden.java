@@ -216,7 +216,7 @@ public final class CueGolden {
         head.add("abschnitt lauf=" + tour.name()).add("zweck: " + tour.purpose() + ";");
         head.add("zyklen=" + tour.options().cycles());
         head.add("hoechstens=" + tour.options().maxSeconds());
-        head.add("start:").add(StateDigest.checkpointText(run.checkpoint()));
+        head.add("start:").add(StateDigest.checkpointText(run.view().checkpoint()));
         lines.add(head.toString());
         Replay.play(run, tour.options(), new Listener(tour.name(), lines));
         return lines;

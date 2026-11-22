@@ -321,9 +321,9 @@ public record DomainBossesEntrance(
         var hash = new Hash64();
         StateDigest.roomEntry(hash, run);
         return List.of(
-                "eingang: " + StateDigest.checkpointText(run.checkpoint()),
+                "eingang: " + StateDigest.checkpointText(run.view().checkpoint()),
                 "raum: "
-                        + StateDigest.roomText(run.room(), run.cycle())
+                        + StateDigest.roomText(run.view().room(), run.view().cycle())
                         + " eingangshash="
                         + hash.hex());
     }

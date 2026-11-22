@@ -409,14 +409,14 @@ public final class BossGolden {
         int limit = seconds * Replay.STEPS_PER_SECOND;
         int index = 0;
         observer.roomEntered(run);
-        while (run.phase() == GameRun.Phase.RUNNING && index < limit) {
+        while (run.view().phase() == GameRun.Phase.RUNNING && index < limit) {
             InputFrame input = consoleInput(run);
             run.update(Replay.STEP_SECONDS, input);
             var events = run.drainEvents();
             observer.step(run, new Replay.Step(index, index, Replay.Move.SIMULATE, input, events));
             index++;
         }
-        observer.roomLeft(run, new Replay.Visit(run.room(), run.cycle(), index));
+        observer.roomLeft(run, new Replay.Visit(run.view().room(), run.view().cycle(), index));
     }
 
     /**
@@ -425,10 +425,11 @@ public final class BossGolden {
      * Sonst entscheidet der Testspieler.
      */
     private static InputFrame consoleInput(GameRun run) {
-        Enemy boss = run.boss();
+        Enemy boss = run.view().boss();
         if (boss == null || !meltdownAnnounced(boss)) return CampaignPilot.input(run);
-        if (run.interaction() == Interaction.CONSOLE && run.useConsole()) return InputFrame.NONE;
-        double distance = consoleX(run) - run.player().x();
+        if (run.view().interaction() == Interaction.CONSOLE && run.useConsole())
+            return InputFrame.NONE;
+        double distance = consoleX(run) - run.view().player().x();
         if (Math.abs(distance) < CONSOLE_SLACK) return InputFrame.NONE;
         return InputFrame.builder().move(distance > 0 ? 1 : -1).build();
     }
@@ -440,7 +441,7 @@ public final class BossGolden {
     }
 
     private static double consoleX(GameRun run) {
-        for (var fixture : run.fixtures())
+        for (var fixture : run.view().fixtures())
             if (fixture.kind() == Fixture.Kind.CONSOLE) return fixture.x();
         throw new IllegalStateException("Der Raum des Szenarios hat keinen Notschalter");
     }
@@ -479,7 +480,7 @@ public final class BossGolden {
         @Override
         public void step(GameRun run, Replay.Step step) {
             if (left) return;
-            Enemy boss = run.boss();
+            Enemy boss = run.view().boss();
             String now = machineText(run, boss);
             if (!now.equals(machine)) {
                 machine = now;
@@ -490,7 +491,7 @@ public final class BossGolden {
             if (boss != null) StateDigest.enemy(seconds.focus(), boss);
             seconds.add(run, step);
             if (seconds.complete()) add(seconds.line(FOCUS));
-            if (run.phase() != GameRun.Phase.RUNNING) closing = StateDigest.endText(run);
+            if (run.view().phase() != GameRun.Phase.RUNNING) closing = StateDigest.endText(run);
         }
 
         @Override

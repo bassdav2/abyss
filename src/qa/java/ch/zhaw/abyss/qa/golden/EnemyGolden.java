@@ -218,7 +218,7 @@ public final class EnemyGolden {
             alive = focus(run);
             seconds.add(run, step);
             if (seconds.complete()) add(secondLine());
-            if (run.phase() != GameRun.Phase.RUNNING) closing = StateDigest.endText(run);
+            if (run.view().phase() != GameRun.Phase.RUNNING) closing = StateDigest.endText(run);
         }
 
         /**
@@ -228,7 +228,7 @@ public final class EnemyGolden {
          */
         private int focus(GameRun run) {
             int living = 0;
-            for (Enemy enemy : run.enemies()) {
+            for (Enemy enemy : run.view().enemies()) {
                 if (enemy.kind() != kind) continue;
                 StateDigest.enemy(seconds.focus(), enemy);
                 seen.add(enemy.id());

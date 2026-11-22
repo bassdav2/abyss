@@ -175,7 +175,7 @@ public final class ApplicationDriver {
         long moves = 0;
         while (lines.size() < rooms && !ended() && moves++ < moveLimit) {
             RoomLog left = null;
-            if (service.run().phase() == GameRun.Phase.ROOM_CLEARED) {
+            if (service.run().view().phase() == GameRun.Phase.ROOM_CLEARED) {
                 if (leave(log)) left = log;
             } else simulate(log, steering);
             var events = service.run().drainEvents();
@@ -192,7 +192,7 @@ public final class ApplicationDriver {
     private String fightRoom(long moveLimit) {
         var log = new RoomLog(service.run());
         long moves = 0;
-        while (service.run().phase() == GameRun.Phase.RUNNING && moves++ < moveLimit) {
+        while (service.run().view().phase() == GameRun.Phase.RUNNING && moves++ < moveLimit) {
             simulate(log, Steering.PILOT);
             log.after(service.run(), service.run().drainEvents());
         }
@@ -200,12 +200,12 @@ public final class ApplicationDriver {
     }
 
     private boolean ended() {
-        var phase = service.run().phase();
+        var phase = service.run().view().phase();
         return phase == GameRun.Phase.VICTORY || phase == GameRun.Phase.DEFEAT;
     }
 
     private String currentExit() {
-        return switch (service.run().phase()) {
+        return switch (service.run().view().phase()) {
             case VICTORY -> EXIT_VICTORY;
             case DEFEAT -> EXIT_DEFEAT;
             case ROOM_CLEARED -> EXIT_CLEARED;
@@ -230,8 +230,10 @@ public final class ApplicationDriver {
 
     private void chooseLevelUps(RoomLog log) {
         GameRun run = service.run();
-        for (int guard = 0; guard < MAX_LEVEL_UPS_PER_STEP && run.pendingLevelUps() > 0; guard++) {
-            Offer best = best(run.levelOffers(), Integer.MAX_VALUE);
+        for (int guard = 0;
+                guard < MAX_LEVEL_UPS_PER_STEP && run.view().pendingLevelUps() > 0;
+                guard++) {
+            Offer best = best(run.view().levelOffers(), Integer.MAX_VALUE);
             if (best == null) return;
             boolean chosen = service.chooseLevelUp(best);
             decided(log, MARK_LEVEL_UP, best, chosen);
@@ -242,8 +244,8 @@ public final class ApplicationDriver {
 
     private void useConsole(RoomLog log) {
         GameRun run = service.run();
-        if (run.interaction() != Interaction.CONSOLE || run.enemies().size() < CONSOLE_MIN_ENEMIES)
-            return;
+        if (run.view().interaction() != Interaction.CONSOLE
+                || run.view().enemies().size() < CONSOLE_MIN_ENEMIES) return;
         boolean used = service.useConsole();
         log.decisions.add(MARK_CONSOLE).add(used);
         if (used) log.consoles++;
@@ -262,12 +264,12 @@ public final class ApplicationDriver {
         GameRun run = service.run();
         log.repaired = service.repair();
         log.decisions.add(MARK_REPAIR).add(log.repaired);
-        switch (run.room().kind()) {
+        switch (run.view().room().kind()) {
             case SHRINE -> trade(log);
             case MERCHANT, WORKSHOP -> shop(log);
             default -> salvage(log);
         }
-        int branch = Math.min(branching.preferred(run), run.nextRooms().size() - 1);
+        int branch = Math.min(branching.preferred(run), run.view().nextRooms().size() - 1);
         boolean entered = service.chooseNextRoom(branch);
         log.decisions.add(MARK_NEXT_ROOM).add(branch).add(entered);
         StateDigest.decision(log.decisions, service.run());
@@ -276,7 +278,7 @@ public final class ApplicationDriver {
 
     private void trade(RoomLog log) {
         for (ShrineDeal deal : wantedDeals) {
-            if (!service.run().deals().contains(deal)) continue;
+            if (!service.run().view().deals().contains(deal)) continue;
             boolean accepted = service.acceptDeal(deal);
             log.decisions.add(MARK_DEAL).ordinal(deal).add(accepted);
             if (!accepted) continue;
@@ -288,7 +290,7 @@ public final class ApplicationDriver {
     private void shop(RoomLog log) {
         GameRun run = service.run();
         for (int round = 0; round < MAX_PURCHASES; round++) {
-            Offer best = best(run.offers(), run.player().salvage());
+            Offer best = best(run.view().offers(), run.view().player().salvage());
             if (best == null) return;
             boolean taken = service.take(best);
             decided(log, MARK_TAKE, best, taken);
@@ -299,8 +301,8 @@ public final class ApplicationDriver {
 
     private void salvage(RoomLog log) {
         GameRun run = service.run();
-        if (!run.rewardAvailable() || run.offers().isEmpty()) return;
-        Offer best = best(run.offers(), Integer.MAX_VALUE);
+        if (!run.view().rewardAvailable() || run.view().offers().isEmpty()) return;
+        Offer best = best(run.view().offers(), Integer.MAX_VALUE);
         if (best == null) return;
         boolean taken = service.take(best);
         decided(log, MARK_TAKE, best, taken);
@@ -383,8 +385,8 @@ public final class ApplicationDriver {
         private int taken;
 
         private RoomLog(GameRun run) {
-            room = run.room();
-            cycle = run.cycle();
+            room = run.view().room();
+            cycle = run.view().cycle();
             StateDigest.roomEntry(entry, run);
         }
 

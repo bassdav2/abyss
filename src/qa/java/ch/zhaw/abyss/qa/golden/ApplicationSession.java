@@ -135,7 +135,7 @@ final class ApplicationSession {
     private String entranceText() {
         GameRun run = service.run();
         var setup = new Hash64();
-        StateDigest.setup(setup, run.setup());
+        StateDigest.setup(setup, run.view().setup());
         var entry = new Hash64();
         StateDigest.roomEntry(entry, run);
         StateDigest.state(entry, run);

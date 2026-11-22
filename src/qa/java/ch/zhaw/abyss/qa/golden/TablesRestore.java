@@ -116,6 +116,7 @@ final class TablesRestore {
                                                         null,
                                                         RunSetup.defaultItems(),
                                                         RunSetup.defaultWeapons())
+                                                .view()
                                                 .phase()
                                                 .name()));
     }
@@ -215,23 +216,23 @@ final class TablesRestore {
                         .counters(89, 4, 2)
                         .sacrifices(12.5, 20, true);
         GameRun run = entry.restore();
-        lines.add("Fortsetzen uebernimmt: " + StateDigest.checkpointText(run.checkpoint()));
+        lines.add("Fortsetzen uebernimmt: " + StateDigest.checkpointText(run.view().checkpoint()));
         lines.add("Fortsetzen ergibt: " + TablesRuns.playerText(run));
         lines.add(
                 "Fortsetzen ergibt: abschuesse="
-                        + run.kills()
+                        + run.view().kills()
                         + " tauchzeit="
-                        + run.elapsed()
+                        + run.view().elapsed()
                         + " weg="
-                        + run.route()
+                        + run.view().route()
                         + " kerne="
-                        + run.player().cores()
+                        + run.view().player().cores()
                         + " notkapsel_verbraucht="
-                        + TablesText.yesNo(run.player().reviveUsed())
+                        + TablesText.yesNo(run.view().player().reviveUsed())
                         + " tiefenrausch="
-                        + run.player().rushStacks()
+                        + run.view().player().rushStacks()
                         + " ueberladung="
-                        + run.player().xp()
+                        + run.view().player().xp()
                         + " ereignisse="
                         + TablesRuns.eventText(run.drainEvents()));
     }
@@ -239,14 +240,14 @@ final class TablesRestore {
     /** Überladung über dem Bedarf der Stufe wird auf den Bedarf begrenzt. */
     private void cappedExperience() {
         GameRun capped = base().progress(Double.MAX_VALUE, 0).restore();
-        lines.add("Fortsetzen begrenzt die ueberladung auf: " + capped.player().xp());
+        lines.add("Fortsetzen begrenzt die ueberladung auf: " + capped.view().player().xp());
     }
 
     private void choices() {
         GameRun run = TablesRuns.entry().route(1, 0, 0).room(WORKSHOP_ROOM, 0).restore();
         lines.add(
                 "Raumwahl nach der werkstatt: wahl="
-                        + run.nextRooms().size()
+                        + run.view().nextRooms().size()
                         + " abzweig-1="
                         + TablesText.yesNo(run.chooseNextRoom(-1))
                         + " abzweig2="
@@ -256,12 +257,12 @@ final class TablesRestore {
                         + " abzweig1="
                         + TablesText.yesNo(run.chooseNextRoom(1))
                         + " danach "
-                        + StateDigest.roomText(run.room(), run.cycle())
+                        + StateDigest.roomText(run.view().room(), run.view().cycle())
                         + " weg="
-                        + run.route());
+                        + run.view().route());
         GameRun bridge =
                 TablesRuns.entry().route(1, 0, 0).room(RoomGenerator.ROOM_COUNT - 1, 0).restore();
-        lines.add("Raumwahl auf der bruecke: wahl=" + bridge.nextRooms().size());
+        lines.add("Raumwahl auf der bruecke: wahl=" + bridge.view().nextRooms().size());
     }
 
     /**
@@ -283,7 +284,7 @@ final class TablesRestore {
                         + " schalter="
                         + TablesText.yesNo(run.useConsole())
                         + " interaktion="
-                        + run.interaction().name());
+                        + run.view().interaction().name());
         repairKits(run);
     }
 
@@ -316,7 +317,7 @@ final class TablesRestore {
                             + TablesText.guarded(
                                     () -> {
                                         run.update(seconds, InputFrame.NONE);
-                                        return "tauchzeit=" + run.elapsed();
+                                        return "tauchzeit=" + run.view().elapsed();
                                     }));
         }
     }

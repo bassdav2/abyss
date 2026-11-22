@@ -420,7 +420,7 @@ public final class StatGolden {
     private static String start(
             DiverClass diver, Weapon weapon, ActiveModule module, boolean explorer, Perks perks) {
         var run = new GameRun(TablesRuns.setup(1, diver, weapon, module, explorer, 0, perks));
-        Player player = run.player();
+        Player player = run.view().player();
         var text = new StringJoiner(" ");
         text.add("leben=" + player.health() + "/" + player.maxHealth());
         text.add("energie=" + player.energy() + "/" + player.maxEnergy());
@@ -439,7 +439,7 @@ public final class StatGolden {
         for (int breaks = 0; breaks <= MAX_BREAKS; breaks++) {
             Entry entry = TablesRuns.entry();
             if (breaks > 0) entry.item(Item.LIMIT_BREAK, breaks);
-            players.add(entry.restore().player());
+            players.add(entry.restore().view().player());
         }
         for (Item item : Item.values()) {
             var text = new StringJoiner(" ");
@@ -454,7 +454,7 @@ public final class StatGolden {
     private static void prepared(List<String> lines) {
         lines.add(TablesText.section("vorbereitet auf bedrohungen"));
         for (var probe : TablesPrepared.probes()) {
-            Player player = probe.entry().restore().player();
+            Player player = probe.entry().restore().view().player();
             var text = new StringJoiner(" ");
             text.add(probe.label()).add("|");
             for (Threat threat : Threat.values())

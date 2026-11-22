@@ -84,7 +84,7 @@ final class RenderPartsGoldenMachines {
      */
     static GameRun enter(long seed, int depth, int branch) {
         var setup = RunSetup.standard(seed, DIVER);
-        var start = new GameRun(setup).checkpoint();
+        var start = new GameRun(setup).view().checkpoint();
         var route = new ArrayList<Integer>();
         for (int before = 0; before < depth; before++) route.add(0);
         route.add(branch);
@@ -139,8 +139,8 @@ final class RenderPartsGoldenMachines {
                         + " startwert="
                         + site.seed()
                         + " "
-                        + StateDigest.roomText(run.room(), run.cycle());
-        if (run.fixtures().stream().noneMatch(fixture -> fixture.kind() == site.kind()))
+                        + StateDigest.roomText(run.view().room(), run.view().cycle());
+        if (run.view().fixtures().stream().noneMatch(fixture -> fixture.kind() == site.kind()))
             return List.of(label + " anlage-fehlt-im-raum");
         var watch =
                 new Watch(site.kind(), new RenderPartsGoldenReel(label, FRAMES_PER_SECOND, "welt"));
@@ -196,7 +196,7 @@ final class RenderPartsGoldenMachines {
             boolean seen = false;
             boolean acting = false;
             boolean warned = false;
-            for (var fixture : run.fixtures()) {
+            for (var fixture : run.view().fixtures()) {
                 if (fixture.kind() != kind || !onScreen(fixture)) continue;
                 seen = true;
                 acting |= fixture.active();

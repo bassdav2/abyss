@@ -68,8 +68,8 @@ final class TablesWalk {
     /** Nimmt die Belohnung des Raums an: Reparatur, erstes Angebot oder ersten möglichen Handel. */
     private static String use(GameRun run) {
         if (run.repair()) return "reparatur";
-        for (ShrineDeal deal : run.deals()) if (run.acceptDeal(deal)) return "handel";
-        for (Offer offer : run.offers()) if (run.take(offer)) return "annahme";
+        for (ShrineDeal deal : run.view().deals()) if (run.acceptDeal(deal)) return "handel";
+        for (Offer offer : run.view().offers()) if (run.take(offer)) return "annahme";
         return "nichts";
     }
 
@@ -79,12 +79,17 @@ final class TablesWalk {
         var text = new StringJoiner(" ");
         Interaction last = null;
         for (int step = 0; step <= WALK_STEPS; step++) {
-            Interaction now = run.interaction();
-            if (now != last) text.add(now.name() + "(x=" + run.player().x() + ")");
+            Interaction now = run.view().interaction();
+            if (now != last) text.add(now.name() + "(x=" + run.view().player().x() + ")");
             last = now;
             run.update(Replay.STEP_SECONDS, right);
             run.drainEvents();
         }
-        return text + " ende(x=" + run.player().x() + " phase=" + run.phase().name() + ")";
+        return text
+                + " ende(x="
+                + run.view().player().x()
+                + " phase="
+                + run.view().phase().name()
+                + ")";
     }
 }

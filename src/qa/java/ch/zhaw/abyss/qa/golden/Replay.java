@@ -70,7 +70,7 @@ public final class Replay {
     }
 
     /** Wechselt alle zwei Räume den Abzweig, genau wie {@code BalanceReport.play}. */
-    public static final Branching ALTERNATING = run -> (run.room().depth() / 2) % 2;
+    public static final Branching ALTERNATING = run -> (run.view().room().depth() / 2) % 2;
 
     /**
      * @param branch fester Abzweig, etwa 1 wie im Zeichentest
@@ -422,8 +422,8 @@ public final class Replay {
             this.options = options;
             this.observer = observer;
             this.moveLimit = (int) (options.maxSeconds() * STEPS_PER_SECOND);
-            this.room = run.room();
-            this.cycle = run.cycle();
+            this.room = run.view().room();
+            this.cycle = run.view().cycle();
         }
 
         /**
@@ -434,8 +434,9 @@ public final class Replay {
         }
 
         private boolean ended() {
-            if (run.phase() == GameRun.Phase.DEFEAT) return true;
-            return run.phase() == GameRun.Phase.VICTORY && run.cycle() + 1 >= options.cycles();
+            if (run.view().phase() == GameRun.Phase.DEFEAT) return true;
+            return run.view().phase() == GameRun.Phase.VICTORY
+                    && run.view().cycle() + 1 >= options.cycles();
         }
 
         /**
@@ -446,11 +447,11 @@ public final class Replay {
         Move move() {
             moves++;
             input = null;
-            if (run.phase() == GameRun.Phase.VICTORY) {
+            if (run.view().phase() == GameRun.Phase.VICTORY) {
                 run.nextCycle();
                 return Move.NEXT_CYCLE;
             }
-            if (run.phase() == GameRun.Phase.ROOM_CLEARED) {
+            if (run.view().phase() == GameRun.Phase.ROOM_CLEARED) {
                 CampaignPilot.advance(run, options.branching().preferred(run));
                 return Move.ADVANCE;
             }
@@ -481,10 +482,10 @@ public final class Replay {
          * @return laufende Nummer des letzten Zugs im aktuellen Raum ab 0
          */
         int trackRoom() {
-            if (run.room() != room) {
+            if (run.view().room() != room) {
                 observer.roomLeft(run, new Visit(room, cycle, roomMoves));
-                room = run.room();
-                cycle = run.cycle();
+                room = run.view().room();
+                cycle = run.view().cycle();
                 roomMoves = 0;
                 observer.roomEntered(run);
             }

@@ -128,23 +128,25 @@ public final class ScreenState {
     public static Map<String, String> run(GameRun run) {
         var facets = new LinkedHashMap<String, String>();
         if (run == null) return facets;
-        Player player = run.player();
-        facets.put("raum", StateDigest.roomText(run.room(), run.cycle()).replace(' ', ';'));
-        facets.put("phase", run.phase().name());
+        Player player = run.view().player();
+        facets.put(
+                "raum",
+                StateDigest.roomText(run.view().room(), run.view().cycle()).replace(' ', ';'));
+        facets.put("phase", run.view().phase().name());
         facets.put("schrott", Integer.toString(player.salvage()));
         facets.put("sets", player.repairKits() + "/" + player.stats().maxRepairKits());
         facets.put("leben", player.health() + "/" + player.maxHealth());
         facets.put("energie", Double.toString(player.energy()));
         facets.put("stufe", Integer.toString(player.level()));
-        facets.put("aufstiege", Integer.toString(run.pendingLevelUps()));
+        facets.put("aufstiege", Integer.toString(run.view().pendingLevelUps()));
         facets.put("waffe", player.weapon().name() + ":" + player.weaponLevel());
         facets.put("module", list(names(Item.values(), item -> player.stacks(item) > 0, player)));
-        facets.put("angebote", list(offers(run.offers())));
-        facets.put("stufenwahl", list(offers(run.levelOffers())));
-        facets.put("handel", list(run.deals().stream().map(Enum::name).toList()));
-        facets.put("handelGenommen", yesNo(run.dealTaken()));
-        facets.put("repariert", yesNo(run.repaired()));
-        facets.put("weg", list(run.route().stream().map(String::valueOf).toList()));
+        facets.put("angebote", list(offers(run.view().offers())));
+        facets.put("stufenwahl", list(offers(run.view().levelOffers())));
+        facets.put("handel", list(run.view().deals().stream().map(Enum::name).toList()));
+        facets.put("handelGenommen", yesNo(run.view().dealTaken()));
+        facets.put("repariert", yesNo(run.view().repaired()));
+        facets.put("weg", list(run.view().route().stream().map(String::valueOf).toList()));
         var hash = new Hash64();
         StateDigest.state(hash, run);
         facets.put("zustand", hash.hex());

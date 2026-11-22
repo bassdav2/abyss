@@ -163,11 +163,15 @@ public final class GoldenTrace {
 
         @Override
         public void roomEntered(GameRun run) {
-            inRoom = run.cycle() == cycle && run.room().depth() == depth;
+            inRoom = run.view().cycle() == cycle && run.view().room().depth() == depth;
             if (!inRoom) return;
-            lines.add(COMMENT + name + " " + StateDigest.roomText(run.room(), run.cycle()));
-            lines.add(COMMENT + "eingang: " + StateDigest.checkpointText(run.checkpoint()));
-            for (String line : StateDigest.planText(run.room())) lines.add(COMMENT + line);
+            lines.add(
+                    COMMENT
+                            + name
+                            + " "
+                            + StateDigest.roomText(run.view().room(), run.view().cycle()));
+            lines.add(COMMENT + "eingang: " + StateDigest.checkpointText(run.view().checkpoint()));
+            for (String line : StateDigest.planText(run.view().room())) lines.add(COMMENT + line);
         }
 
         @Override

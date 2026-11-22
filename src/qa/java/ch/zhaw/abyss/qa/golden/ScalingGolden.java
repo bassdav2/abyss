@@ -6,6 +6,7 @@ import ch.zhaw.abyss.domain.GameRun;
 import ch.zhaw.abyss.domain.Item;
 import ch.zhaw.abyss.domain.RoomGenerator;
 import ch.zhaw.abyss.domain.RoomPlan;
+import ch.zhaw.abyss.domain.RunView;
 import ch.zhaw.abyss.domain.Threat;
 import ch.zhaw.abyss.qa.golden.TablesMeta.Field;
 import ch.zhaw.abyss.qa.golden.TablesRuns.Entry;
@@ -93,18 +94,18 @@ public final class ScalingGolden {
     private static void experience(List<String> lines) {
         lines.add(TablesText.section("ueberladung bis zur naechsten stufe"));
         for (int level = 0; level <= LISTED_LEVELS; level++)
-            lines.add("stufe=" + level + " bedarf=" + GameRun.xpToNext(level));
+            lines.add("stufe=" + level + " bedarf=" + RunView.xpToNext(level));
         for (int first = LISTED_LEVELS + 1; first <= MAX_LEVEL; first += LEVEL_BLOCK) {
             int last = Math.min(MAX_LEVEL, first + LEVEL_BLOCK - 1);
             var hash = new Hash64();
-            for (int level = first; level <= last; level++) hash.add(GameRun.xpToNext(level));
+            for (int level = first; level <= last; level++) hash.add(RunView.xpToNext(level));
             lines.add(
                     String.format(
                             Locale.ROOT,
                             "stufen=%d-%d bedarf_der_letzten=%s hash=%s",
                             first,
                             last,
-                            GameRun.xpToNext(last),
+                            RunView.xpToNext(last),
                             hash.hex()));
         }
     }
@@ -132,7 +133,10 @@ public final class ScalingGolden {
     }
 
     private static String head(GameRun run) {
-        return "druckstufe=" + run.pressure() + " " + StateDigest.roomText(run.room(), run.cycle());
+        return "druckstufe="
+                + run.view().pressure()
+                + " "
+                + StateDigest.roomText(run.view().room(), run.view().cycle());
     }
 
     /** Was an einem Raumeingang feststeht: Zähler, Hordengrenze und die erste Welle. */
@@ -147,16 +151,17 @@ public final class ScalingGolden {
     private static String entryLine(GameRun run) {
         var text = new StringJoiner(" ");
         text.add(head(run)).add("|");
-        text.add("raum_gesamt=" + run.globalDepth()).add("eskalation=" + run.escalation());
-        text.add("hordengrenze=" + run.hordeCap());
-        text.add("schwarm_wartend=" + run.hordeRemaining());
+        text.add("raum_gesamt=" + run.view().globalDepth())
+                .add("eskalation=" + run.view().escalation());
+        text.add("hordengrenze=" + run.view().hordeCap());
+        text.add("schwarm_wartend=" + run.view().hordeRemaining());
         text.add("|").add(waveText(run));
         return text.toString();
     }
 
     /** Erster Gegner der ersten Welle im Klartext, danach ein Hash über alle Gegner der Welle. */
     private static String waveText(GameRun run) {
-        var enemies = run.enemies();
+        var enemies = run.view().enemies();
         if (enemies.isEmpty()) return "erste_welle=0";
         var hash = new Hash64();
         for (Enemy enemy : enemies) StateDigest.enemy(hash, enemy);
@@ -195,10 +200,10 @@ public final class ScalingGolden {
      */
     private static String probeLine(String label, Entry entry) {
         GameRun run = entry.restore();
-        boolean hordes = run.hordeRemaining() > 0;
+        boolean hordes = run.view().hordeRemaining() > 0;
         String swarm = null, hit = null;
         int step = 0;
-        while (step < PROBE_STEPS && run.phase() == GameRun.Phase.RUNNING) {
+        while (step < PROBE_STEPS && run.view().phase() == GameRun.Phase.RUNNING) {
             if ((swarm != null || !hordes) && hit != null) break;
             var events = TablesRuns.idle(run, 1);
             step++;
@@ -214,7 +219,7 @@ public final class ScalingGolden {
     }
 
     private static String swarmText(GameRun run, int step) {
-        for (Enemy enemy : run.enemies())
+        for (Enemy enemy : run.view().enemies())
             if (enemy.kind().swarm())
                 return enemy.kind().name() + " leben=" + enemy.maxHealth() + " schritt=" + step;
         return null;
@@ -261,7 +266,7 @@ public final class ScalingGolden {
                 var meta = new TablesMeta().with(Field.HORDES, factor).build();
                 GameRun run = entry(0, 0, depth).meta(meta).restore();
                 if (text.length() == 0) text.add(head(run)).add("|");
-                text.add("faktor" + factor + "=" + run.hordeRemaining());
+                text.add("faktor" + factor + "=" + run.view().hordeRemaining());
             }
             lines.add(text.toString());
         }

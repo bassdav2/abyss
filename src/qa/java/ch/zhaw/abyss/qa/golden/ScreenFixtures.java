@@ -762,13 +762,16 @@ public final class ScreenFixtures {
     private static void simulate(GameService service, boolean piloted, GameRun.Phase expected) {
         GameRun run = service.run();
         long limit = Math.round(FIGHT_SECONDS * Replay.STEPS_PER_SECOND);
-        for (long step = 0; step < limit && run.phase() == GameRun.Phase.RUNNING; step++) {
+        for (long step = 0; step < limit && run.view().phase() == GameRun.Phase.RUNNING; step++) {
             InputFrame input = piloted ? CampaignPilot.input(run) : InputFrame.NONE;
             service.step(Replay.STEP_SECONDS, input);
             run.drainEvents();
         }
-        if (run.phase() != expected)
+        if (run.view().phase() != expected)
             throw new IllegalStateException(
-                    "Ausgangslage nicht erreicht: erwartet " + expected + ", ist " + run.phase());
+                    "Ausgangslage nicht erreicht: erwartet "
+                            + expected
+                            + ", ist "
+                            + run.view().phase());
     }
 }
