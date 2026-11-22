@@ -14,7 +14,7 @@ import java.util.Map;
  */
 final class BlastFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
-    private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+    private static final double PIXELS_PER_UNIT = WorldUnits.PIXELS_PER_UNIT;
 
     /** Grösstes Trauma (0 bis 1) einer Explosion vor dem Wackelfaktor der Einstellungen. */
     private static final double EXPLOSION_MAX_SHAKE_TRAUMA = .8;
@@ -138,7 +138,7 @@ final class BlastFeedback {
     private void explosion(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        double radius = e.amount() * PX;
+        double radius = e.amount() * PIXELS_PER_UNIT;
         boolean acid = "acid".equals(e.text());
         if (acid) {
             fx.burst(
@@ -172,7 +172,7 @@ final class BlastFeedback {
     private void freeze(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        double radius = Math.max(FREEZE_MIN_RADIUS_PX, e.amount() * PX);
+        double radius = Math.max(FREEZE_MIN_RADIUS_PX, e.amount() * PIXELS_PER_UNIT);
         if (e.amount() > 0) fx.explosion(x, y, radius, true);
         else
             fx.burst(
@@ -194,7 +194,7 @@ final class BlastFeedback {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
         var r = context.random();
-        double radius = e.amount() * PX;
+        double radius = e.amount() * PIXELS_PER_UNIT;
         fx.ring(x, y, SHOCK_RING_START_PX, radius, SHOCK_RING_SECONDS, Pal.TEAL_6);
         for (int i = 0; i < SHOCK_BOLT_COUNT; i++) {
             double a = r.nextDouble() * Math.PI * 2;
@@ -212,7 +212,7 @@ final class BlastFeedback {
     private void slam(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        double radius = e.amount() * PX;
+        double radius = e.amount() * PIXELS_PER_UNIT;
         fx.burst(
                 Effects.Kind.DUST,
                 x,

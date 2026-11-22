@@ -15,7 +15,7 @@ import java.util.Map;
  */
 final class AbilityFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
-    private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+    private static final double PIXELS_PER_UNIT = WorldUnits.PIXELS_PER_UNIT;
 
     /** Trauma (0 bis 1) eines Pulses vor dem Wackelfaktor der Einstellungen. */
     private static final double PULSE_SHAKE_TRAUMA = .2;
@@ -163,7 +163,7 @@ final class AbilityFeedback {
     private void pulse(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        double radius = Math.abs(e.amount()) * PX;
+        double radius = Math.abs(e.amount()) * PIXELS_PER_UNIT;
         boolean hostile = e.amount() < 0;
         int color = hostile ? Pal.GREEN_4 : Pal.TEAL_5;
         fx.ring(x, y, PULSE_OUTER_RING_START_PX, radius, PULSE_OUTER_RING_SECONDS, color);
@@ -233,7 +233,7 @@ final class AbilityFeedback {
     private void nova(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        double radius = e.amount() * PX;
+        double radius = e.amount() * PIXELS_PER_UNIT;
         fx.ring(x, y, NOVA_OUTER_RING_START_PX, radius, NOVA_OUTER_RING_SECONDS, Pal.RUST_6);
         fx.ring(
                 x,

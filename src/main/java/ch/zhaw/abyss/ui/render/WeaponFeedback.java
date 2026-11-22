@@ -14,7 +14,7 @@ import java.util.Map;
  */
 final class WeaponFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
-    private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+    private static final double PIXELS_PER_UNIT = WorldUnits.PIXELS_PER_UNIT;
 
     /** Trauma (0 bis 1) eines Strahls des Reaktors vor dem Wackelfaktor der Einstellungen. */
     private static final double BEAM_SHAKE_TRAUMA = .25;
@@ -140,7 +140,13 @@ final class WeaponFeedback {
     private void chain(EventContext context) {
         GameEvent e = context.event();
         double x = context.x(), y = context.y();
-        fx.bolt(e.x2() * PX, e.y2() * PX, x, y, CHAIN_BOLT_SECONDS, Pal.TEAL_5);
+        fx.bolt(
+                e.x2() * PIXELS_PER_UNIT,
+                e.y2() * PIXELS_PER_UNIT,
+                x,
+                y,
+                CHAIN_BOLT_SECONDS,
+                Pal.TEAL_5);
         fx.flash(
                 x,
                 y,

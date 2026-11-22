@@ -22,7 +22,7 @@ import java.util.Map;
  */
 final class EventEffects {
     /** Pixel je Welteinheit ({@link RoomArt#PX}). */
-    private static final double PX = RoomArt.PX;
+    private static final double PIXELS_PER_UNIT = RoomArt.PX;
 
     private final Effects fx;
 
@@ -71,7 +71,7 @@ final class EventEffects {
      * @param settings Einstellungen
      */
     void apply(GameEvent e, GameRun run, Settings settings) {
-        double x = e.x() * PX, y = e.y() * PX;
+        double x = e.x() * PIXELS_PER_UNIT, y = e.y() * PIXELS_PER_UNIT;
         double shake = settings.reducedMotion() ? 0 : settings.screenShake();
         reactions.get(e.type()).react(new EventContext(e, run, settings, x, y, shake, fx.random()));
     }

@@ -17,7 +17,7 @@ import java.util.Map;
  */
 final class HitFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
-    private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+    private static final double PIXELS_PER_UNIT = WorldUnits.PIXELS_PER_UNIT;
 
     /** Treffer pro Bild, bis zu denen ein gewöhnlicher Treffer Funken sprüht. */
     private static final int HIT_SPARK_LIMIT_COUNT = 24;
@@ -280,7 +280,7 @@ final class HitFeedback {
      * @return Winkel in Bogenmass
      */
     private double direction(GameRun run, double x) {
-        return x >= run.view().player().x() * PX
+        return x >= run.view().player().x() * PIXELS_PER_UNIT
                 ? -SPARK_TILT_RADIANS
                 : Math.PI + SPARK_TILT_RADIANS;
     }

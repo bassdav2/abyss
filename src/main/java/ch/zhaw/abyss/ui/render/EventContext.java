@@ -28,16 +28,16 @@ record EventContext(
         double shake,
         Random random) {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
-    private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+    private static final double PIXELS_PER_UNIT = WorldUnits.PIXELS_PER_UNIT;
 
     /** Waagrechte Mitte der Figur in Pixeln der Pixelwelt, gelesen beim Aufruf. */
     double playerX() {
-        return run.view().player().x() * PX;
+        return run.view().player().x() * PIXELS_PER_UNIT;
     }
 
     /** Senkrechte Mitte der Figur in Pixeln der Pixelwelt, gelesen beim Aufruf. */
     double playerY() {
-        return run.view().player().centerY() * PX;
+        return run.view().player().centerY() * PIXELS_PER_UNIT;
     }
 
     /**

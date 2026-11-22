@@ -19,7 +19,7 @@ import java.util.Map;
  */
 final class MachineFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */
-    private static final double PX = WorldUnits.PIXELS_PER_UNIT;
+    private static final double PIXELS_PER_UNIT = WorldUnits.PIXELS_PER_UNIT;
 
     /** Farbe des Dampfstosses einer Lüftung. */
     private static final int VENT_STEAM_COLOR = 0xFFE0F0F8;
@@ -215,7 +215,9 @@ final class MachineFeedback {
     private void steamValve(EventContext context) {
         GameEvent e = context.event();
         double y = context.y();
-        for (double sx = STEAM_VALVE_FIRST_X_PX; sx < e.amount() * PX; sx += STEAM_VALVE_SPACING_PX)
+        for (double sx = STEAM_VALVE_FIRST_X_PX;
+                sx < e.amount() * PIXELS_PER_UNIT;
+                sx += STEAM_VALVE_SPACING_PX)
             fx.burst(
                     Effects.Kind.STEAM,
                     sx,
