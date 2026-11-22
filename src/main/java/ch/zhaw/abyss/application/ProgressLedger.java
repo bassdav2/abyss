@@ -12,8 +12,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Merkt, was von einem Tauchgang schon verbucht ist, und rechnet den Zuwachs ins Profil: Kerne,
- * Erfahrung der Talente, Waffenmeisterschaft, Statistik und neue Erfolge.
+ * Verbucht den Zuwachs eines Tauchgangs im Profil: Kerne, Erfahrung der Talente,
+ * Waffenmeisterschaft, Statistik und neue Erfolge. Dafür merkt es sich, was vom Tauchgang schon
+ * verbucht ist.
  *
  * <p>Nicht zuständig für die Höhe der Belohnungen ({@link ProgressRules}) und fürs Speichern
  * ({@link GameService}). Setzt keine Folge der Systemoperationen voraus: {@link #bank} und {@link
