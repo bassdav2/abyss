@@ -84,7 +84,7 @@ public final class Effects {
     /** Die sieben zeitgesteuerten Effektlisten. */
     private final TimedEffects timed = new TimedEffects();
 
-    /** Gemeinsamer Zufallsstrom der Darstellung; Name und Ort sind Vertrag des Netzes. */
+    /** Gemeinsamer Zufallsstrom der Darstellung mit festem Startwert {@link #RANDOM_SEED}. */
     private final Random random = new Random(RANDOM_SEED);
 
     /** Partikel; zieht aus {@link #random} und legt Flecken über {@link #decal} an. */
