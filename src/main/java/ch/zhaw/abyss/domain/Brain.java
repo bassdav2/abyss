@@ -18,9 +18,6 @@ import java.util.EnumMap;
  */
 abstract class Brain implements EnemyBehavior {
 
-    /** Faktor auf Aushol- und Abklingzeit eines Elitegegners «Flink» ({@value}). */
-    private static final double SWIFT_TEMPO_FACTOR = .7;
-
     /** Faktor auf die Erholungszeit eines Bosses ab dem ersten Phasenwechsel ({@value}). */
     private static final double ENRAGED_RECOVER_FACTOR = .85;
 
@@ -98,7 +95,7 @@ abstract class Brain implements EnemyBehavior {
         enemy.targetY = run.player.centerY();
         choose(enemy, run);
         enemy.state = State.WINDUP;
-        enemy.stateTime = windupTime(enemy) * (enemy.affix == Affix.SWIFT ? SWIFT_TEMPO_FACTOR : 1);
+        enemy.stateTime = windupTime(enemy) * enemy.affix.tempoFactor();
         enemy.telegraph = telegraph(enemy, run);
         run.emit(GameEvent.at(GameEvent.Type.TELEGRAPH, enemy.x, enemy.y - enemy.height));
     }
@@ -114,8 +111,7 @@ abstract class Brain implements EnemyBehavior {
     final void finishStrike(Enemy enemy, GameRun run) {
         enemy.state = State.RECOVER;
         enemy.stateTime = recoverTime(enemy) * (enemy.enraged ? ENRAGED_RECOVER_FACTOR : 1);
-        enemy.actionCooldown =
-                cooldown(enemy) * (enemy.affix == Affix.SWIFT ? SWIFT_TEMPO_FACTOR : 1);
+        enemy.actionCooldown = cooldown(enemy) * enemy.affix.tempoFactor();
         enemy.attacks++;
         enemy.telegraph = null;
         strikeEnd(enemy, run);
