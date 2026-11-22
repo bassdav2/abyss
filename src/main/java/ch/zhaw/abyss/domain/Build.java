@@ -43,7 +43,7 @@ public final class Build {
 
     /**
      * Eingebaute Upgrades mit ihrer Stufe, in fester Enum-Reihenfolge. Die Domäne liest dieses
-     * Feld, nie die ungeordnete Kopie aus {@link Player#items()}.
+     * Feld, nie die ungeordnete Kopie aus {@link #items()}.
      */
     final EnumMap<Item, Integer> items = new EnumMap<>(Item.class);
 

@@ -1,7 +1,6 @@
 package ch.zhaw.abyss.domain;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -366,60 +365,6 @@ public final class Player extends Actor {
     }
 
     /**
-     * Liefert die Klasse der Figur.
-     *
-     * @return Klasse
-     */
-    public DiverClass diver() {
-        return build.diver;
-    }
-
-    /**
-     * Liefert die aktuelle Waffe.
-     *
-     * @return Waffe
-     */
-    public Weapon weapon() {
-        return build.weapon;
-    }
-
-    /**
-     * Liefert die Waffenstufe aus der Werkstatt.
-     *
-     * @return Waffenstufe, ab 0
-     */
-    public int weaponLevel() {
-        return build.weaponLevel;
-    }
-
-    /**
-     * Liefert die Fähigkeit der Figur.
-     *
-     * @return Fähigkeit
-     */
-    public ActiveModule module() {
-        return build.module;
-    }
-
-    /**
-     * Sagt, ob der Tauchgang im Entdeckermodus läuft.
-     *
-     * @return {@code true} im Entdeckermodus
-     */
-    public boolean explorer() {
-        return build.explorer;
-    }
-
-    /**
-     * Liefert die abgeleiteten Kampfwerte.
-     *
-     * @return aktuelle Kampfwerte
-     */
-    public StatSheet stats() {
-        return build.stats;
-    }
-
-    /**
      * Liefert die aktuelle Energie.
      *
      * @return Energie, 0 bis {@link #maxEnergy()}
@@ -480,37 +425,6 @@ public final class Player extends Actor {
      */
     public boolean reviveUsed() {
         return reviveUsed;
-    }
-
-    /**
-     * Liefert die eingebaute Stufe eines Upgrades.
-     *
-     * @param item Upgrade
-     * @return Stufe, 0 wenn nicht eingebaut
-     */
-    public int stacks(Item item) {
-        return build.stacks(item);
-    }
-
-    /**
-     * Liefert die Höchststufe eines Upgrades in diesem Tauchgang; Grenzbrecher heben sie für die
-     * Seltenheiten Standard und Selten.
-     *
-     * @param item Upgrade
-     * @return erlaubte Höchststufe
-     */
-    public int maxStacks(Item item) {
-        return build.maxStacks(item);
-    }
-
-    /**
-     * Liefert eine unveränderliche Kopie der eingebauten Upgrades. Ihre Reihenfolge ist nicht
-     * festgelegt; die Domäne liest stattdessen das Feld {@link Build#items}.
-     *
-     * @return Upgrades mit ihrer Stufe
-     */
-    public Map<Item, Integer> items() {
-        return Map.copyOf(build.items);
     }
 
     /**
@@ -577,15 +491,6 @@ public final class Player extends Actor {
     }
 
     /**
-     * Liefert die volle Abklingzeit der Fähigkeit nach den Upgrades.
-     *
-     * @return volle Abklingzeit in Sekunden
-     */
-    public double abilityCooldownTotal() {
-        return build.abilityCooldownTotal();
-    }
-
-    /**
      * Liefert die Restdauer des Druckschilds.
      *
      * @return Restdauer in Sekunden
@@ -638,15 +543,6 @@ public final class Player extends Actor {
      */
     public double attackDamage() {
         return build.attackDamage(comboStep);
-    }
-
-    /**
-     * Liefert die Reichweite des ersten Kombinationsschlags mit dem Reichweitenwert.
-     *
-     * @return Reichweite in Welteinheiten
-     */
-    public double attackReach() {
-        return build.attackReach();
     }
 
     /**
