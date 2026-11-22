@@ -19,8 +19,11 @@ final class LootFeedback {
     /** Grundtempo der Sterne beim Ausrüsten in Pixeln je Sekunde. */
     private static final int EQUIP_STAR_SPEED_PX_PER_SECOND = 70;
 
-    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
-    private static final double FULL_SPREAD_RADIANS = 6.3;
+    /**
+     * Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis; aus {@link
+     * Effects#FULL_SPREAD_RADIANS}.
+     */
+    private static final double FULL_SPREAD_RADIANS = Effects.FULL_SPREAD_RADIANS;
 
     /** Startradius des Rings beim Ausrüsten in Pixeln. */
     private static final int EQUIP_RING_START_PX = 4;

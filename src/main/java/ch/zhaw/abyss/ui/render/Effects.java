@@ -23,6 +23,11 @@ public final class Effects {
     private static final int RANDOM_SEED = 4711;
 
     /**
+     * Streuung für {@link #burst} in alle Richtungen in Bogenmass, knapp ein Vollkreis: {@value}.
+     */
+    static final double FULL_SPREAD_RADIANS = 6.3;
+
+    /**
      * Partikelarten mit eigener Physik und Darstellung.
      *
      * <p>Datentabelle: Spalten Mindestlebensdauer und gewürfelter Zuschlag in Sekunden, Schwerkraft

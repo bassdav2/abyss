@@ -42,8 +42,11 @@ final class ActorEmitters {
     /** Grundtempo der Overdrive-Funken in Pixeln je Sekunde. */
     private static final int OVERDRIVE_SPARK_SPEED = 60;
 
-    /** Bereich der zufälligen Funkenrichtung in Bogenmass, knapp ein Vollkreis. */
-    private static final double SPARK_ANGLE_RANGE_RADIANS = 6.3;
+    /**
+     * Bereich der zufälligen Funkenrichtung in Bogenmass, knapp ein Vollkreis; aus {@link
+     * Effects#FULL_SPREAD_RADIANS}.
+     */
+    private static final double SPARK_ANGLE_RANGE_RADIANS = Effects.FULL_SPREAD_RADIANS;
 
     /** Streuung der Overdrive-Funken in Bogenmass. */
     private static final int OVERDRIVE_SPARK_SPREAD = 1;

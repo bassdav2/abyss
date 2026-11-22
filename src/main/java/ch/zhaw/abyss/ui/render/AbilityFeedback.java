@@ -80,8 +80,11 @@ final class AbilityFeedback {
     /** Grundtempo der Überlastungsfunken in Pixeln je Sekunde. */
     private static final int OVERDRIVE_SPARK_SPEED_PX_PER_SECOND = 150;
 
-    /** Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis. */
-    private static final double FULL_SPREAD_RADIANS = 6.3;
+    /**
+     * Streuung in Bogenmass für Partikel in alle Richtungen, knapp ein Vollkreis; aus {@link
+     * Effects#FULL_SPREAD_RADIANS}.
+     */
+    private static final double FULL_SPREAD_RADIANS = Effects.FULL_SPREAD_RADIANS;
 
     /** Radius des Überlastungslichts in Pixeln. */
     private static final int OVERDRIVE_FLASH_RADIUS_PX = 60;
