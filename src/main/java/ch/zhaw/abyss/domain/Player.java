@@ -37,23 +37,8 @@ public final class Player extends Actor {
     /** Platzhalter für das Leben, bis {@link #recompute()} das Maximum setzt. */
     private static final int PLACEHOLDER_HEALTH = 100;
 
-    /** Medkits zum Start für die Klasse Mechaniker. */
-    private static final int MECHANIC_START_REPAIR_KITS = 2;
-
-    /** Medkits zum Start für alle übrigen Klassen. */
-    private static final int START_REPAIR_KITS = 1;
-
     /** Sofortheilung in Leben beim Einbau einer Stufe Notfallreserve ({@link Item#MEDICAL}). */
     private static final int MEDICAL_HEAL = 30;
-
-    /** Sofortenergie beim Einbau einer Stufe Kondensator ({@link Item#CAPACITOR}). */
-    private static final int CAPACITOR_ENERGY = 20;
-
-    /**
-     * Obergrenze des Schrotts im Tauchgang ({@value}); auch die Prüfung des Spielstands ({@link
-     * CheckpointValidator}) liest sie. Wertgleich, aber getrennt in {@link Rewards}.
-     */
-    static final int MAX_SALVAGE = 9999;
 
     /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
     private static final int ENTRANCE_X = 170;
@@ -182,8 +167,7 @@ public final class Player extends Actor {
         health = maxHealth;
         supplies.energy = build.stats.maxEnergy();
         shield = build.stats.maxShield();
-        supplies.repairKits =
-                build.diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
+        supplies.equipStartKits(build.diver);
     }
 
     /**
@@ -210,10 +194,8 @@ public final class Player extends Actor {
         build.addStack(item);
         recompute();
         if (item == Item.MEDICAL) heal(MEDICAL_HEAL);
-        if (item == Item.CAPACITOR)
-            supplies.energy = Math.min(build.stats.maxEnergy(), supplies.energy + CAPACITOR_ENERGY);
-        if (item == Item.TOOLBELT)
-            supplies.repairKits = Math.min(build.stats.maxRepairKits(), supplies.repairKits + 1);
+        if (item == Item.CAPACITOR) supplies.chargeCapacitor();
+        if (item == Item.TOOLBELT) supplies.addToolbeltKit();
         if (item == Item.SHIELD_CELL) shield = build.stats.maxShield();
     }
 
@@ -227,27 +209,6 @@ public final class Player extends Actor {
         double before = health;
         health = Math.min(maxHealth, health + Math.max(0, amount));
         return health - before;
-    }
-
-    /**
-     * Ändert die Energie und hält sie zwischen 0 und dem Höchstwert.
-     *
-     * @param amount Energie; negativ zieht ab
-     */
-    void addEnergy(double amount) {
-        supplies.energy = Math.max(0, Math.min(build.stats.maxEnergy(), supplies.energy + amount));
-    }
-
-    /**
-     * Schreibt Schrott gut, verrechnet mit dem Schrottfaktor und gekappt bei {@value #MAX_SALVAGE}.
-     *
-     * @param amount Schrott vor dem Schrottfaktor
-     * @return gutgeschriebener Schrott vor der Kappung
-     */
-    int addSalvage(double amount) {
-        int gained = (int) Math.round(amount * build.stats.scrapGain());
-        supplies.salvage = Math.min(MAX_SALVAGE, supplies.salvage + gained);
-        return gained;
     }
 
     /**
@@ -307,12 +268,7 @@ public final class Player extends Actor {
      */
     void restoreResources(RunCheckpoint saved) {
         health = saved.health();
-        supplies.energy = saved.energy();
-        supplies.salvage = saved.salvage();
-        supplies.repairKits = saved.repairKits();
-        supplies.cores = saved.cores();
-        supplies.reviveUsed = saved.reviveUsed();
-        supplies.rushStacks = saved.rushStacks();
+        supplies.restore(saved);
         level = saved.level();
         xp = Math.min(saved.xp(), LevelUps.xpToNext(saved.level()));
         pendingLevelUps = saved.pendingLevelUps();

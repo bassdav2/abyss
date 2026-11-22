@@ -178,9 +178,9 @@ final class Loot {
         var player = run.player;
         pickup.collected = true;
         switch (pickup.kind) {
-            case SCRAP -> player.addSalvage(pickup.value);
+            case SCRAP -> player.supplies.addSalvage(pickup.value);
             case HEALTH -> player.heal(pickup.value);
-            case ENERGY -> player.addEnergy(pickup.value);
+            case ENERGY -> player.supplies.addEnergy(pickup.value);
             case CORE -> player.supplies.cores += (int) pickup.value;
             case SHARD -> run.levelUps.gainXp(pickup.value);
         }

@@ -93,7 +93,7 @@ final class PlayerMotor {
         var p = run.player;
         var s = p.build.stats;
         advanceTimers(p, dt);
-        p.addEnergy(s.energyRegen() * dt);
+        p.supplies.addEnergy(s.energyRegen() * dt);
         boolean bastion = p.build.stacks(Item.BASTION) > 0;
         if ((p.shieldRegenDelay <= 0
                         || bastion && p.shieldRegenDelay <= BASTION_REGEN_DELAY_SECONDS)

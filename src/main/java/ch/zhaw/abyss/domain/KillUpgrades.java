@@ -111,7 +111,7 @@ final class KillUpgrades {
      * @param p Figur, einmal zu Beginn des Abschusses gelesen
      */
     void trigger(Enemy e, Player p) {
-        p.addEnergy(KILL_ENERGY + SIPHON_ENERGY_PER_STACK * p.build.stacks(Item.SIPHON));
+        p.supplies.addEnergy(KILL_ENERGY + SIPHON_ENERGY_PER_STACK * p.build.stacks(Item.SIPHON));
         p.heal(RECOVERY_HEAL_PER_STACK * p.build.stacks(Item.RECOVERY));
         if (p.build.stacks(Item.BLOOD_PACT) > 0) p.heal(p.maxHealth * BLOOD_PACT_HEAL_SHARE);
         if (p.build.stacks(Item.PHASE_STORM) > 0 && p.dashTime > 0) p.dashCooldown = 0;

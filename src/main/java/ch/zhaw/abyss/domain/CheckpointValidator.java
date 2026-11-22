@@ -56,7 +56,7 @@ final class CheckpointValidator {
                 || saved.bonusHealth() < 0
                 || saved.elapsed() < 0
                 || saved.salvage() < 0
-                || saved.salvage() > Player.MAX_SALVAGE
+                || saved.salvage() > Supplies.MAX_SALVAGE
                 || saved.repairKits() < 0
                 || saved.rushStacks() < 0
                 || saved.level() < 0

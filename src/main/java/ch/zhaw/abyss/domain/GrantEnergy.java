@@ -16,6 +16,6 @@ record GrantEnergy(double amount) implements Reward {
      */
     @Override
     public void applyTo(GameRun run, Player player) {
-        player.addEnergy(amount);
+        player.supplies.addEnergy(amount);
     }
 }
