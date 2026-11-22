@@ -166,6 +166,16 @@ final class OutcomeScreen implements Screen {
                         DIVIDER_HEIGHT_UI_PX,
                         DIVIDER);
         }
+        drawSummary(g, run);
+    }
+
+    /**
+     * Zeichnet die Unterzeile mit Durchlauf, Schwierigkeit, Eskalation und Level.
+     *
+     * @param g Oberfläche des Bildes
+     * @param run Tauchgang, am Anfang des Bildes gelesen
+     */
+    private static void drawSummary(Gui g, GameRun run) {
         g.text(
                 STAT_X_UI_PX,
                 SUMMARY_Y_UI_PX,
