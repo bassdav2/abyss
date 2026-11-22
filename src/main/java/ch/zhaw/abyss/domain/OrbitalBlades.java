@@ -83,7 +83,7 @@ final class OrbitalBlades {
     private static final int FLUNG_BLADE_KNOCKBACK = 120;
 
     /** Umlaufgeschwindigkeit der Kreiselmesser in Radiant pro Sekunde ({@value}). */
-    static final double ORBIT_SPEED = 3.4;
+    static final double ORBIT_RADIANS_PER_SECOND = 3.4;
 
     private final GameRun run;
 
@@ -154,7 +154,7 @@ final class OrbitalBlades {
             int ring = outer ? count - inner : inner;
             int slot = outer ? i - inner : i;
             double angle =
-                    time * ORBIT_SPEED * (outer ? OUTER_RING_SPEED_FACTOR : 1)
+                    time * ORBIT_RADIANS_PER_SECOND * (outer ? OUTER_RING_SPEED_FACTOR : 1)
                             + slot * Math.PI * 2 / Math.max(1, ring);
             double r = radius * (outer ? OUTER_RING_RADIUS_FACTOR : 1);
             result[i * 2] = p.x + Math.cos(angle) * r;
