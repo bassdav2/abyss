@@ -149,11 +149,11 @@ public record RunSetup(
 
     /**
      * Startbedingungen eines fortgesetzten Tauchgangs: Ausrüstung, Schwierigkeit und Bonusleben
-     * stammen aus der Sicherung; zusätzliche Medkits und Startschrott sind 0, weil die
-     * Wiederherstellung beides aus der Sicherung setzt. Ohne Aufrufer; bleibt als Angebot für die
+     * stammen aus dem Spielstand; zusätzliche Medkits und Startschrott sind 0, weil die
+     * Wiederherstellung beides aus dem Spielstand setzt. Ohne Aufrufer; bleibt als Angebot für die
      * Wiederherstellung in {@link GameRun}, die heute denselben Positionsaufruf schreibt.
      *
-     * @param saved geprüfte Raum-Sicherung, nie {@code null}
+     * @param saved geprüfter Spielstand am Raumeingang, nie {@code null}
      * @param itemPool aktuell freigeschaltete Upgrades
      * @param weaponPool aktuell freigeschaltete Waffen
      * @param meta Verstärkungen aus den Talenten
