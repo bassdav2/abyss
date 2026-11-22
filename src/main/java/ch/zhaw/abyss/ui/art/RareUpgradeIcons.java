@@ -84,8 +84,8 @@ final class RareUpgradeIcons {
     }
 
     private static void jetpack(Painter p) {
-        p.box(4, 3, 4, 10, IconMotifs.ramp(Pal.STEEL_4));
-        p.box(9, 3, 4, 10, IconMotifs.ramp(Pal.STEEL_4));
+        p.box(4, 3, 4, 10, Pal.ramp(Pal.STEEL_4));
+        p.box(9, 3, 4, 10, Pal.ramp(Pal.STEEL_4));
         p.light(5, 14, Pal.RUST_6);
         p.light(11, 14, Pal.RUST_6);
         p.light(6, 15, Pal.RUST_5);
@@ -94,13 +94,13 @@ final class RareUpgradeIcons {
 
     private static void adrenaline(Painter p) {
         p.rect(7, 1, 2, 4, Pal.STEEL_5);
-        p.box(5, 5, 6, 8, IconMotifs.ramp(Pal.RED_2));
+        p.box(5, 5, 6, 8, Pal.ramp(Pal.RED_2));
         p.lightRect(6, 7, 4, 4, Pal.RED_4);
         p.rect(7, 13, 2, 2, Pal.STEEL_6);
     }
 
     private static void ambush(Painter p) {
-        p.sphere(8, 8, 6, 6, IconMotifs.ramp(Pal.STEEL_2));
+        p.sphere(8, 8, 6, 6, Pal.ramp(Pal.STEEL_2));
         p.rect(3, 7, 10, 2, Pal.INK);
         p.light(10, 7, Pal.RED_4);
         p.light(11, 7, Pal.RED_4);
@@ -132,7 +132,7 @@ final class RareUpgradeIcons {
     }
 
     private static void chainReaction(Painter p) {
-        p.sphere(8, 9, 5, 5, IconMotifs.ramp(Pal.STEEL_2));
+        p.sphere(8, 9, 5, 5, Pal.ramp(Pal.STEEL_2));
         p.light(8, 3, Pal.RUST_6);
         p.light(9, 2, Pal.WHITE);
         p.light(6, 9, Pal.RUST_5);
@@ -161,7 +161,7 @@ final class RareUpgradeIcons {
 
     private static void lantern(Painter p) {
         p.rect(7, 1, 2, 2, Pal.STEEL_4);
-        p.box(5, 3, 6, 10, IconMotifs.ramp(Pal.RUST_3));
+        p.box(5, 3, 6, 10, Pal.ramp(Pal.RUST_3));
         p.lightRect(6, 5, 4, 6, Pal.RUST_7);
     }
 
@@ -172,7 +172,7 @@ final class RareUpgradeIcons {
     }
 
     private static void shieldCell(Painter p) {
-        IconMotifs.shield(p, IconMotifs.ramp(Pal.TEAL_2), Pal.TEAL_4);
+        IconMotifs.shield(p, Pal.ramp(Pal.TEAL_2), Pal.TEAL_4);
         p.lightRect(7, 5, 2, 6, Pal.TEAL_6);
     }
 
@@ -217,7 +217,7 @@ final class RareUpgradeIcons {
     }
 
     private static void teslaField(Painter p) {
-        p.box(5, 8, 6, 7, IconMotifs.ramp(Pal.STEEL_4));
+        p.box(5, 8, 6, 7, Pal.ramp(Pal.STEEL_4));
         p.rect(7, 3, 2, 5, Pal.RUST_4);
         p.ellipse(8, 3, 2.5, 2.5, Pal.TEAL_3);
         IconMotifs.bolt(p, 3, 1, Pal.TEAL_6);

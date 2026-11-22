@@ -33,16 +33,6 @@ final class IconMotifs {
     private IconMotifs() {}
 
     /**
-     * Vierstufige Farbrampe aus einer Grundfarbe. Leitet weiter an {@link Pal#ramp}.
-     *
-     * @param base Grundfarbe als ARGB
-     * @return Stufen dunkel, mittel, hell, Glanz
-     */
-    static int[] ramp(int base) {
-        return Pal.ramp(base);
-    }
-
-    /**
      * Zahnrad: Zähne als Pinselstriche, darüber eine schattierte Scheibe.
      *
      * @param p Leinwand

@@ -111,7 +111,7 @@ final class EvolutionIcons {
     }
 
     private static void supernova(Painter p) {
-        p.sphere(8, 8, 4, 4, IconMotifs.ramp(Pal.RUST_5));
+        p.sphere(8, 8, 4, 4, Pal.ramp(Pal.RUST_5));
         for (int k = 0; k < SUPERNOVA_RAY_COUNT; k++) {
             double a = k * Math.PI / 4;
             p.light(
@@ -144,7 +144,7 @@ final class EvolutionIcons {
     }
 
     private static void bastion(Painter p) {
-        IconMotifs.shield(p, IconMotifs.ramp(Pal.TEAL_3), Pal.TEAL_6);
+        IconMotifs.shield(p, Pal.ramp(Pal.TEAL_3), Pal.TEAL_6);
         p.light(8, 7, Pal.WHITE);
     }
 

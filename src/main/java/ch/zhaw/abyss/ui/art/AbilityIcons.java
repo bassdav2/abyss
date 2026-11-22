@@ -58,7 +58,7 @@ final class AbilityIcons {
     }
 
     private static void aegis(Painter p) {
-        IconMotifs.shield(p, IconMotifs.ramp(Pal.TEAL_3), Pal.TEAL_5);
+        IconMotifs.shield(p, Pal.ramp(Pal.TEAL_3), Pal.TEAL_5);
         p.light(8, 7, Pal.WHITE);
     }
 
@@ -82,13 +82,13 @@ final class AbilityIcons {
     }
 
     private static void cryo(Painter p) {
-        p.sphere(8, 9, 5, 5, IconMotifs.ramp(Pal.CRYO_BLUE));
+        p.sphere(8, 9, 5, 5, Pal.ramp(Pal.CRYO_BLUE));
         p.rect(7, 2, 2, 3, Pal.STEEL_5);
         IconMotifs.snowflake(p, 8, 9, Pal.WHITE);
     }
 
     private static void drone(Painter p) {
-        p.sphere(8, 9, 4.5, 4, IconMotifs.ramp(Pal.STEEL_5));
+        p.sphere(8, 9, 4.5, 4, Pal.ramp(Pal.STEEL_5));
         p.rect(2, 3, 12, 1, Pal.STEEL_6);
         p.rect(7, 4, 2, 2, Pal.STEEL_3);
         p.light(10, 9, Pal.TEAL_5);
