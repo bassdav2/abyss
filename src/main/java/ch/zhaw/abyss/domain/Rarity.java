@@ -87,8 +87,7 @@ public enum Rarity {
 
     /**
      * Ob der Grenzbrecher die Höchststufe der Upgrades dieser Seltenheit anhebt (Standard und
-     * Selten). Noch ohne Aufrufer; bleibt als Angebot für {@link Build} und {@link OfferGenerator},
-     * die dieselbe Menge heute selbst ausdrücken.
+     * Selten); {@link Build#maxStacks} fragt danach.
      *
      * @return {@code true} für Standard und Selten
      */

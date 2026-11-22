@@ -143,7 +143,7 @@ public final class Build {
      * @return erlaubte Höchststufe
      */
     static int maxStacks(Item item, int breaks) {
-        boolean breakable = item.rarity() == Rarity.COMMON || item.rarity() == Rarity.RARE;
+        boolean breakable = item.rarity().raisedByLimitBreak();
         return item.maxStacks() + (breakable ? STACKS_PER_LIMIT_BREAK * breaks : 0);
     }
 
