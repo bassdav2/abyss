@@ -85,83 +85,47 @@ final class Screens {
         };
     }
 
-    /**
-     * Liefert die Vorbereitung, die vor dem Öffnen einen frischen Entwurf braucht.
-     *
-     * @return Vorbereitung
-     */
+    /** Vorbereitung; sie braucht vor dem Öffnen einen frischen Entwurf. */
     LoadoutScreen loadout() {
         return loadoutScreen;
     }
 
-    /**
-     * Liefert das Aussehen, das vor dem Öffnen den Entwurf übernimmt.
-     *
-     * @return Aussehen
-     */
+    /** Aussehen; es übernimmt vor dem Öffnen den Entwurf. */
     WardrobeScreen wardrobe() {
         return wardrobeScreen;
     }
 
-    /**
-     * Liefert das Freischalten, das auf einem Reiter öffnet.
-     *
-     * @return Freischalten
-     */
+    /** Freischalten; es öffnet auf einem Reiter. */
     ArchiveScreen archive() {
         return archiveScreen;
     }
 
-    /**
-     * Liefert die Optionen, die vor dem Öffnen den Entwurf der Einstellungen laden.
-     *
-     * @return Optionen
-     */
+    /** Optionen; sie laden vor dem Öffnen den Entwurf der Einstellungen. */
     SettingsScreen settings() {
         return settingsScreen;
     }
 
-    /**
-     * Liefert die Talente, die auf einem Reiter öffnen.
-     *
-     * @return Talente
-     */
+    /** Talente; sie öffnen auf einem Reiter. */
     CareerScreen career() {
         return careerScreen;
     }
 
-    /**
-     * Liefert die Beute mit Händler und Werkstatt, die ein Angebot per Nummer nimmt.
-     *
-     * @return Beute
-     */
+    /** Beute mit Händler und Werkstatt; sie nimmt ein Angebot per Nummer. */
     RewardScreen reward() {
         return rewardScreen;
     }
 
-    /**
-     * Liefert das Level-Up, das eine Karte per Nummer nimmt.
-     *
-     * @return Level-Up
-     */
+    /** Level-Up; es nimmt eine Karte per Nummer. */
     LevelUpScreen levelUp() {
         return levelUpScreen;
     }
 
-    /**
-     * Liefert den Schrein, der einen Handel per Nummer annimmt.
-     *
-     * @return Schrein
-     */
+    /** Schrein; er nimmt einen Handel per Nummer an. */
     ShrineScreen shrine() {
         return shrineScreen;
     }
 
-    /**
-     * Liefert die Routenwahl, die einen Raum per Nummer betritt.
-     *
-     * @return Routenwahl
-     */
+    /** Routenwahl; sie betritt einen Raum per Nummer. */
     RouteScreen route() {
         return routeScreen;
     }
