@@ -16,21 +16,23 @@ import java.util.List;
  * @param title angezeigter Name der Stelle
  * @param options Zahl der Optionen; die ersten {@value Cosmetics#FREE_OPTIONS} sind frei
  */
-record CosmeticSlot(String key, String title, int options) {
+public record CosmeticSlot(String key, String title, int options) {
     /** Anzugfarbe. */
-    static final CosmeticSlot SUIT = new CosmeticSlot("suit", "Anzugfarbe", Cosmetics.SUITS);
+    public static final CosmeticSlot SUIT = new CosmeticSlot("suit", "Anzugfarbe", Cosmetics.SUITS);
 
     /** Helmform. */
-    static final CosmeticSlot HELMET = new CosmeticSlot("helmet", "Helmform", Cosmetics.HELMETS);
+    public static final CosmeticSlot HELMET =
+            new CosmeticSlot("helmet", "Helmform", Cosmetics.HELMETS);
 
     /** Visierfarbe. */
-    static final CosmeticSlot VISOR = new CosmeticSlot("visor", "Visierfarbe", Cosmetics.VISORS);
+    public static final CosmeticSlot VISOR =
+            new CosmeticSlot("visor", "Visierfarbe", Cosmetics.VISORS);
 
     /** Metallton. */
-    static final CosmeticSlot TRIM = new CosmeticSlot("trim", "Metallton", Cosmetics.TRIMS);
+    public static final CosmeticSlot TRIM = new CosmeticSlot("trim", "Metallton", Cosmetics.TRIMS);
 
     /** Alle Stellen in Katalogfolge. */
-    static final List<CosmeticSlot> ALL = List.of(SUIT, HELMET, VISOR, TRIM);
+    public static final List<CosmeticSlot> ALL = List.of(SUIT, HELMET, VISOR, TRIM);
 
     /**
      * Liefert die Freischalt-Kennung einer Option dieser Stelle.
@@ -38,7 +40,7 @@ record CosmeticSlot(String key, String title, int options) {
      * @param index Index der Option ab 0
      * @return Kennung oder {@code null} für freie Optionen
      */
-    String unlockId(int index) {
+    public String unlockId(int index) {
         return Cosmetics.unlockId(key, index);
     }
 }

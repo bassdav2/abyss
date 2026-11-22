@@ -10,6 +10,7 @@ import static ch.zhaw.abyss.ui.ScreenChrome.backButton;
 import static ch.zhaw.abyss.ui.ScreenChrome.cores;
 import static ch.zhaw.abyss.ui.ScreenChrome.foot;
 
+import ch.zhaw.abyss.application.CosmeticSlot;
 import ch.zhaw.abyss.application.Cosmetics;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Profile;
@@ -19,6 +20,11 @@ import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
 import ch.zhaw.abyss.ui.gui.Gui.Tone;
 import ch.zhaw.abyss.ui.gui.GuiMetrics;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.function.BiFunction;
+import java.util.function.ToIntFunction;
 
 /**
  * Zeichnet den Bildschirm Aussehen mit Spiegel, vier Wahlschaltern und Kauftasten und hält den
@@ -30,18 +36,6 @@ import ch.zhaw.abyss.ui.gui.GuiMetrics;
 final class WardrobeScreen implements Screen {
     /** Oberkante der ersten Kategorie unter der Kopfzeile in Oberflächenpixeln: {@value}. */
     private static final int SLOT_Y_UI_PX = 68;
-
-    /** Zahl der Kategorien des Aussehens: {@value}. */
-    private static final int SLOT_COUNT = 4;
-
-    /** Kategorie Anzugfarbe: {@value}. */
-    private static final int SUIT_CATEGORY = 0;
-
-    /** Kategorie Helmform: {@value}. */
-    private static final int HELMET_CATEGORY = 1;
-
-    /** Kategorie Visierfarbe: {@value}. */
-    private static final int VISOR_CATEGORY = 2;
 
     /** Abstand von Kategorie zu Kategorie in Oberflächenpixeln: {@value}. */
     private static final int SLOT_STEP_UI_PX = 94;
@@ -111,6 +105,45 @@ final class WardrobeScreen implements Screen {
      */
     private static final int LOCK_HINT_OFFSET_Y_UI_PX = 16;
 
+    /**
+     * Wahlschalter einer Stelle: Stelle, Namen der Optionen, Leser und Schreiber ihres Index im
+     * Aussehen.
+     *
+     * @param slot Stelle des Aussehens mit Kennung und Titel
+     * @param names angezeigte Namen der Optionen; ihre Zahl bestimmt das Blättern
+     * @param index liest den Index der Option dieser Stelle aus einem Aussehen
+     * @param with liefert ein Aussehen mit neuem Index an dieser Stelle
+     */
+    private record Selector(
+            CosmeticSlot slot,
+            String[] names,
+            ToIntFunction<Cosmetics> index,
+            BiFunction<Cosmetics, Integer, Cosmetics> with) {}
+
+    /** Wahlschalter in Katalogfolge: Anzugfarbe, Helmform, Visierfarbe, Metallton. */
+    private static final List<Selector> SELECTORS =
+            List.of(
+                    new Selector(
+                            CosmeticSlot.SUIT,
+                            DiverArt.SUIT_NAMES,
+                            Cosmetics::suit,
+                            (l, i) -> new Cosmetics(i, l.helmet(), l.visor(), l.trim())),
+                    new Selector(
+                            CosmeticSlot.HELMET,
+                            DiverArt.HELMET_NAMES,
+                            Cosmetics::helmet,
+                            (l, i) -> new Cosmetics(l.suit(), i, l.visor(), l.trim())),
+                    new Selector(
+                            CosmeticSlot.VISOR,
+                            DiverArt.VISOR_NAMES,
+                            Cosmetics::visor,
+                            (l, i) -> new Cosmetics(l.suit(), l.helmet(), i, l.trim())),
+                    new Selector(
+                            CosmeticSlot.TRIM,
+                            DiverArt.TRIM_NAMES,
+                            Cosmetics::trim,
+                            (l, i) -> new Cosmetics(l.suit(), l.helmet(), l.visor(), i)));
+
     private final ScreenNavigation navigation;
     private final ScreenServices services;
     private final LoadoutDraft draft;
@@ -164,22 +197,23 @@ final class WardrobeScreen implements Screen {
 
     private boolean selectors(Gui g, GameService service, Profile profile) {
         // Wahlschalter
-        String[] categories = {"suit", "helmet", "visor", "trim"};
-        String[] titles = {"ANZUGFARBE", "HELMFORM", "VISIERFARBE", "METALLTON"};
-        String[][] names = {
-            DiverArt.SUIT_NAMES, DiverArt.HELMET_NAMES, DiverArt.VISOR_NAMES, DiverArt.TRIM_NAMES
-        };
-        int[] values = {look.suit(), look.helmet(), look.visor(), look.trim()};
         boolean allOwned = true;
-        for (int c = 0; c < SLOT_COUNT; c++) {
+        for (int c = 0; c < SELECTORS.size(); c++) {
+            var s = SELECTORS.get(c);
+            // Stand vor dem Blättern: Kennung, Name und Nummer zeigen ihn bis zum nächsten Bild.
+            int value = s.index().applyAsInt(look);
             int y = SLOT_Y_UI_PX + c * SLOT_STEP_UI_PX;
             g.panel(SLOT_X_UI_PX, y, SLOT_WIDTH_UI_PX, SLOT_HEIGHT_UI_PX);
-            String id = Cosmetics.unlockId(categories[c], values[c]);
+            String id = s.slot().unlockId(value);
             boolean owned = profile.owns(id);
             allOwned &= owned;
-            stepSlot(g, c, y, owned, names[c]);
-            g.text(SLOT_TEXT_X_UI_PX, y + SLOT_LABEL_OFFSET_Y_UI_PX, titles[c], Pal.TEAL_5);
-            valueLabel(g, y, names[c], values[c], owned);
+            stepSlot(g, c, y, owned, s, value);
+            g.text(
+                    SLOT_TEXT_X_UI_PX,
+                    y + SLOT_LABEL_OFFSET_Y_UI_PX,
+                    s.slot().title().toUpperCase(Locale.ROOT),
+                    Pal.TEAL_5);
+            valueLabel(g, y, s.names(), value, owned);
             if (!owned) {
                 var unlock = Unlock.find(id).orElseThrow();
                 g.text(BUY_X_UI_PX, y + SLOT_LABEL_OFFSET_Y_UI_PX, "GESPERRT", Pal.RED_4);
@@ -199,8 +233,17 @@ final class WardrobeScreen implements Screen {
         return allOwned;
     }
 
-    /** Zeichnet den Wahlschalter einer Kategorie und blättert das Aussehen beim Auslösen um. */
-    private void stepSlot(Gui g, int c, int y, boolean owned, String[] names) {
+    /**
+     * Zeichnet den Wahlschalter einer Stelle und blättert das Aussehen beim Auslösen um.
+     *
+     * @param g Oberfläche des laufenden Bildes
+     * @param c Position der Stelle ab 0, Teil der Fokuskennung
+     * @param y Oberkante der Platte in Oberflächenpixeln
+     * @param owned ob die gewählte Option verfügbar ist
+     * @param s Wahlschalter der Stelle
+     * @param value Index der gewählten Option vor dem Blättern
+     */
+    private void stepSlot(Gui g, int c, int y, boolean owned, Selector s, int value) {
         int delta =
                 g.stepper(
                         "look." + c,
@@ -208,7 +251,7 @@ final class WardrobeScreen implements Screen {
                         y + STEPPER_OFFSET_Y_UI_PX,
                         owned ? STEPPER_WIDTH_UI_PX : LOCKED_STEPPER_WIDTH_UI_PX,
                         STEPPER_HEIGHT_UI_PX);
-        if (delta != 0) look = cycle(look, c, delta, names.length);
+        if (delta != 0) look = s.with().apply(look, Math.floorMod(value + delta, s.names().length));
     }
 
     /** Zeichnet den gewählten Namen einer Kategorie und seine Nummer von allen. */
@@ -254,34 +297,5 @@ final class WardrobeScreen implements Screen {
         look = null;
         if (draft.current() != null) navigation.loadout();
         else navigation.title();
-    }
-
-    private static Cosmetics cycle(Cosmetics look, int category, int delta, int count) {
-        return switch (category) {
-            case SUIT_CATEGORY ->
-                    new Cosmetics(
-                            Math.floorMod(look.suit() + delta, count),
-                            look.helmet(),
-                            look.visor(),
-                            look.trim());
-            case HELMET_CATEGORY ->
-                    new Cosmetics(
-                            look.suit(),
-                            Math.floorMod(look.helmet() + delta, count),
-                            look.visor(),
-                            look.trim());
-            case VISOR_CATEGORY ->
-                    new Cosmetics(
-                            look.suit(),
-                            look.helmet(),
-                            Math.floorMod(look.visor() + delta, count),
-                            look.trim());
-            default ->
-                    new Cosmetics(
-                            look.suit(),
-                            look.helmet(),
-                            look.visor(),
-                            Math.floorMod(look.trim() + delta, count));
-        };
     }
 }
