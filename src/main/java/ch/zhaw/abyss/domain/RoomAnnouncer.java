@@ -76,4 +76,21 @@ final class RoomAnnouncer {
                             FIRST_ESCALATION,
                             "Der Abgrund erwacht"));
     }
+
+    /**
+     * Meldet {@code ROOM_CLEAR} mit dem Titel des Raums am Ort der Figur, wenn der gesicherte Raum
+     * ein Kampfraum ist.
+     *
+     * @param room Plan des gesicherten Raums
+     */
+    void announceCleared(RoomPlan room) {
+        if (room.hostile())
+            run.emit(
+                    new GameEvent(
+                            GameEvent.Type.ROOM_CLEAR,
+                            run.player.x,
+                            run.player.y,
+                            GameEvent.NO_AMOUNT,
+                            room.title()));
+    }
 }

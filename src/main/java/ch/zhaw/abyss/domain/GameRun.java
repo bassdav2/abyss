@@ -679,14 +679,7 @@ public final class GameRun {
             loot.dropScrap(
                     view.layout().rewardX(), FLOOR - SCRAP_REWARD_HEIGHT, room.salvageReward());
         rewards.open(room);
-        if (room.hostile())
-            emit(
-                    new GameEvent(
-                            GameEvent.Type.ROOM_CLEAR,
-                            player.x,
-                            player.y,
-                            GameEvent.NO_AMOUNT,
-                            room.title()));
+        announcer.announceCleared(room);
     }
 
     /**
