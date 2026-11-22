@@ -283,9 +283,9 @@ class CombatTest {
             var run = new GameRun(setup);
             TestRuns.empty(run);
             TestRuns.place(run, EnemyKind.SENTINEL, run.player.x + 200);
-            double energy = run.player.energy;
+            double energy = run.player.supplies.energy;
             run.update(TestRuns.STEP, InputFrame.builder().ability().build());
-            assertTrue(run.player.energy < energy, module + " verbraucht Energie");
+            assertTrue(run.player.supplies.energy < energy, module + " verbraucht Energie");
             assertTrue(run.player.abilityCooldown() > 0, module + " hat eine Abklingzeit");
             assertDoesNotThrow(() -> TestRuns.seconds(run, InputFrame.NONE, 3), module.name());
         }

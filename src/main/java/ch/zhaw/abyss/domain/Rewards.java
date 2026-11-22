@@ -138,8 +138,9 @@ final class Rewards {
                 || !available && !shop()
                 || !offers.contains(offer)) return false;
         var player = run.player;
-        if (player.salvage < offer.price() || !offer.reward().grant(run, player)) return false;
-        player.salvage -= offer.price();
+        if (player.supplies.salvage < offer.price() || !offer.reward().grant(run, player))
+            return false;
+        player.supplies.salvage -= offer.price();
         if (offer.price() > 0)
             run.emit(
                     new GameEvent(
@@ -222,7 +223,7 @@ final class Rewards {
                 || run.view().phase() != GameRun.Phase.ROOM_CLEARED
                 || repaired) return false;
         run.player.heal(WORKSHOP_REPAIR_HEALTH);
-        run.player.energy = run.player.maxEnergy();
+        run.player.supplies.energy = run.player.maxEnergy();
         repaired = true;
         run.emit(GameEvent.at(GameEvent.Type.HEAL, run.player.x, run.player.y));
         return true;

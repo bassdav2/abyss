@@ -67,6 +67,9 @@ public final class Player extends Actor {
     /** Ausstattung der Figur: Klasse, Fähigkeit, Waffe und Talente; je Figur ein Exemplar. */
     final Build build;
 
+    /** Vorräte der Figur im Tauchgang: Energie, Schrott, Medkits, Kerne, Kapsel, Tiefenrausch. */
+    final Supplies supplies;
+
     /** Level im Tauchgang, ab 0. */
     int level;
 
@@ -91,29 +94,11 @@ public final class Player extends Actor {
     /** {@code true}, sobald die Klingenwelle des laufenden Schlags ausgelöst ist. */
     boolean waveFired;
 
-    /** Energie für die Fähigkeit, 0 bis {@code stats.maxEnergy()}. */
-    double energy;
-
     /** Energieschild aus Schildzellen, 0 bis {@code stats.maxShield()}. */
     double shield;
 
-    /** Schrott des Tauchgangs, 0 bis {@value #MAX_SALVAGE}. */
-    int salvage;
-
-    /** Mitgeführte Medkits, 0 bis {@code stats.maxRepairKits()}. */
-    int repairKits;
-
-    /** In diesem Tauchgang gesammelte Kerne. */
-    int cores;
-
-    /** {@code true}, sobald die Notfallkapsel ausgelöst hat. */
-    boolean reviveUsed;
-
     /** Verbleibende Ladungen des Barrierenfelds im Raum. */
     int barrierCharges;
-
-    /** Tiefenrausch: gesammelte Stufen; Teil des Spielstands. */
-    int rushStacks;
 
     /** Laufender Schlag oder {@code null}. */
     Swing swing;
@@ -192,11 +177,12 @@ public final class Player extends Actor {
     Player(Build build) {
         super(PLAYER_ID, START_X, GameRun.FLOOR, HIT_WIDTH, HEIGHT, PLACEHOLDER_HEALTH);
         this.build = build;
+        supplies = new Supplies(build);
         recompute();
         health = maxHealth;
-        energy = build.stats.maxEnergy();
+        supplies.energy = build.stats.maxEnergy();
         shield = build.stats.maxShield();
-        repairKits =
+        supplies.repairKits =
                 build.diver == DiverClass.MECHANIC ? MECHANIC_START_REPAIR_KITS : START_REPAIR_KITS;
     }
 
@@ -208,9 +194,9 @@ public final class Player extends Actor {
         build.recompute();
         maxHealth = build.stats.maxHealth();
         health = Math.min(health, maxHealth);
-        energy = Math.min(energy, build.stats.maxEnergy());
+        supplies.energy = Math.min(supplies.energy, build.stats.maxEnergy());
         shield = Math.min(shield, build.stats.maxShield());
-        repairKits = Math.min(repairKits, build.stats.maxRepairKits());
+        supplies.repairKits = Math.min(supplies.repairKits, build.stats.maxRepairKits());
     }
 
     /**
@@ -225,9 +211,9 @@ public final class Player extends Actor {
         recompute();
         if (item == Item.MEDICAL) heal(MEDICAL_HEAL);
         if (item == Item.CAPACITOR)
-            energy = Math.min(build.stats.maxEnergy(), energy + CAPACITOR_ENERGY);
+            supplies.energy = Math.min(build.stats.maxEnergy(), supplies.energy + CAPACITOR_ENERGY);
         if (item == Item.TOOLBELT)
-            repairKits = Math.min(build.stats.maxRepairKits(), repairKits + 1);
+            supplies.repairKits = Math.min(build.stats.maxRepairKits(), supplies.repairKits + 1);
         if (item == Item.SHIELD_CELL) shield = build.stats.maxShield();
     }
 
@@ -249,7 +235,7 @@ public final class Player extends Actor {
      * @param amount Energie; negativ zieht ab
      */
     void addEnergy(double amount) {
-        energy = Math.max(0, Math.min(build.stats.maxEnergy(), energy + amount));
+        supplies.energy = Math.max(0, Math.min(build.stats.maxEnergy(), supplies.energy + amount));
     }
 
     /**
@@ -260,7 +246,7 @@ public final class Player extends Actor {
      */
     int addSalvage(double amount) {
         int gained = (int) Math.round(amount * build.stats.scrapGain());
-        salvage = Math.min(MAX_SALVAGE, salvage + gained);
+        supplies.salvage = Math.min(MAX_SALVAGE, supplies.salvage + gained);
         return gained;
     }
 
@@ -321,12 +307,12 @@ public final class Player extends Actor {
      */
     void restoreResources(RunCheckpoint saved) {
         health = saved.health();
-        energy = saved.energy();
-        salvage = saved.salvage();
-        repairKits = saved.repairKits();
-        cores = saved.cores();
-        reviveUsed = saved.reviveUsed();
-        rushStacks = saved.rushStacks();
+        supplies.energy = saved.energy();
+        supplies.salvage = saved.salvage();
+        supplies.repairKits = saved.repairKits();
+        supplies.cores = saved.cores();
+        supplies.reviveUsed = saved.reviveUsed();
+        supplies.rushStacks = saved.rushStacks();
         level = saved.level();
         xp = Math.min(saved.xp(), LevelUps.xpToNext(saved.level()));
         pendingLevelUps = saved.pendingLevelUps();
@@ -370,7 +356,7 @@ public final class Player extends Actor {
      * @return Energie, 0 bis {@link #maxEnergy()}
      */
     public double energy() {
-        return energy;
+        return supplies.energy;
     }
 
     /**
@@ -397,7 +383,7 @@ public final class Player extends Actor {
      * @return Schrott, 0 bis zur Schrottgrenze 9999
      */
     public int salvage() {
-        return salvage;
+        return supplies.salvage;
     }
 
     /**
@@ -406,7 +392,7 @@ public final class Player extends Actor {
      * @return Anzahl Medkits
      */
     public int repairKits() {
-        return repairKits;
+        return supplies.repairKits;
     }
 
     /**
@@ -415,7 +401,7 @@ public final class Player extends Actor {
      * @return Anzahl Kerne
      */
     public int cores() {
-        return cores;
+        return supplies.cores;
     }
 
     /**
@@ -424,7 +410,7 @@ public final class Player extends Actor {
      * @return {@code true} nach dem Auslösen
      */
     public boolean reviveUsed() {
-        return reviveUsed;
+        return supplies.reviveUsed;
     }
 
     /**
@@ -532,7 +518,7 @@ public final class Player extends Actor {
      * @return Stufen, ab 0
      */
     public int rushStacks() {
-        return rushStacks;
+        return supplies.rushStacks;
     }
 
     /**

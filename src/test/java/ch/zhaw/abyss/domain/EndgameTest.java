@@ -279,10 +279,10 @@ class EndgameTest {
                 if (generator.room(depth, 0).threat() != Threat.NONE) target = depth;
             if (target < 0) continue;
             travel(run, 0, target);
-            int cores = run.player.cores;
+            int cores = run.player.supplies.cores;
             TestRuns.clear(run);
             run.loot.collectAll();
-            assertTrue(run.player.cores > cores, "Datenkern für die bestandene Prüfung");
+            assertTrue(run.player.supplies.cores > cores, "Datenkern für die bestandene Prüfung");
             assertTrue(
                     run.view().offers().stream()
                             .allMatch(o -> o.item() == null || o.item().rarity() != Rarity.COMMON),

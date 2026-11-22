@@ -63,7 +63,7 @@ final class Arsenal {
         if (input.ability()
                 && run.view().phase() == GameRun.Phase.RUNNING
                 && p.abilityCooldown <= 0
-                && p.energy >= p.build.module.cost()) useAbility();
+                && p.supplies.energy >= p.build.module.cost()) useAbility();
     }
 
     /**
@@ -90,7 +90,7 @@ final class Arsenal {
      */
     private void useAbility() {
         var p = run.player;
-        p.energy -= p.build.module.cost();
+        p.supplies.energy -= p.build.module.cost();
         p.abilityCooldown = p.build.abilityCooldownTotal();
         AbilityEffects.of(p.build.module).apply(run, p);
     }

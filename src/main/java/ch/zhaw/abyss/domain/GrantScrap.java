@@ -19,6 +19,6 @@ record GrantScrap(int amount) implements Reward {
      */
     @Override
     public void applyTo(GameRun run, Player player) {
-        player.salvage = Math.min(MAX_SALVAGE, player.salvage + amount);
+        player.supplies.salvage = Math.min(MAX_SALVAGE, player.supplies.salvage + amount);
     }
 }

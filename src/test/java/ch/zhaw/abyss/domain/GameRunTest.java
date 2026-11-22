@@ -201,9 +201,9 @@ class GameRunTest {
         run.combat.hitEnemy(enemy, 10_000, Combat.Source.ABILITY, 0, run.player.x);
         assertEquals(1, run.view().kills());
         assertFalse(run.view().pickups().isEmpty());
-        int before = run.player.salvage;
+        int before = run.player.supplies.salvage;
         run.player.x = run.view().pickups().getFirst().x();
         TestRuns.seconds(run, InputFrame.NONE, 1.5);
-        assertTrue(run.player.salvage > before);
+        assertTrue(run.player.supplies.salvage > before);
     }
 }

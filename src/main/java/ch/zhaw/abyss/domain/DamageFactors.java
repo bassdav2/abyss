@@ -223,7 +223,7 @@ final class DamageFactors {
      */
     private double situational(Enemy e) {
         var p = run.player;
-        double factor = 1 + DEPTH_RUSH_SHARE_PER_STACK * p.rushStacks;
+        double factor = 1 + DEPTH_RUSH_SHARE_PER_STACK * p.supplies.rushStacks;
         if (p.health < p.maxHealth * ADRENALINE_HEALTH_SHARE)
             factor *= 1 + ADRENALINE_SHARE_PER_STACK * p.build.stacks(Item.ADRENALINE);
         boolean behind = e.facing == (int) Math.signum(e.x - p.x);

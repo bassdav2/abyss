@@ -251,9 +251,11 @@ public final class GameRun {
                                 setup.explorer(),
                                 setup.bonusHealth(),
                                 setup.meta()));
-        player.repairKits =
-                Math.min(player.build.stats.maxRepairKits(), player.repairKits + setup.bonusKits());
-        player.salvage = setup.startSalvage();
+        player.supplies.repairKits =
+                Math.min(
+                        player.build.stats.maxRepairKits(),
+                        player.supplies.repairKits + setup.bonusKits());
+        player.supplies.salvage = setup.startSalvage();
         generator = new RoomGenerator(setup.seed(), 0, setup.pressure());
         enterRoom(generator.room(0, 0));
         CareerStart.apply(this, setup.meta());
@@ -328,16 +330,16 @@ public final class GameRun {
                 figure.build.module,
                 figure.build.explorer,
                 figure.health,
-                figure.energy,
-                figure.salvage,
-                figure.repairKits,
+                figure.supplies.energy,
+                figure.supplies.salvage,
+                figure.supplies.repairKits,
                 figure.build.items,
                 kills,
                 elapsed,
                 route,
-                figure.cores,
-                figure.reviveUsed,
-                figure.rushStacks,
+                figure.supplies.cores,
+                figure.supplies.reviveUsed,
+                figure.supplies.rushStacks,
                 figure.build.healthPenalty,
                 setup.bonusHealth(),
                 figure.level,
@@ -559,7 +561,7 @@ public final class GameRun {
         if (cycle < MAX_RUN_CYCLE) cycle++;
         generator = new RoomGenerator(setup.seed(), cycle, setup.pressure());
         player.heal(player.maxHealth * NEXT_RUN_CYCLE_HEAL_SHARE);
-        player.energy = player.maxEnergy();
+        player.supplies.energy = player.maxEnergy();
         route.clear();
         enterRoom(generator.room(0, 0));
         return true;

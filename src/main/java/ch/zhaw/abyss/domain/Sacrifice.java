@@ -81,7 +81,7 @@ sealed interface Sacrifice {
          */
         @Override
         public boolean refusedBy(Player player) {
-            return player.salvage < SCRAP_SACRIFICE;
+            return player.supplies.salvage < SCRAP_SACRIFICE;
         }
 
         /**
@@ -91,7 +91,7 @@ sealed interface Sacrifice {
          */
         @Override
         public void payBy(Player player) {
-            player.salvage -= SCRAP_SACRIFICE;
+            player.supplies.salvage -= SCRAP_SACRIFICE;
         }
     }
 
@@ -103,7 +103,7 @@ sealed interface Sacrifice {
          */
         @Override
         public boolean refusedBy(Player player) {
-            return player.repairKits < MIN_MEDKITS_COUNT;
+            return player.supplies.repairKits < MIN_MEDKITS_COUNT;
         }
 
         /**
@@ -113,7 +113,7 @@ sealed interface Sacrifice {
          */
         @Override
         public void payBy(Player player) {
-            player.repairKits = 0;
+            player.supplies.repairKits = 0;
         }
     }
 }

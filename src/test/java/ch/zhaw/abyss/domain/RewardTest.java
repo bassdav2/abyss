@@ -151,9 +151,9 @@ class RewardTest {
                         .filter(o -> o.type() == Offer.Type.ITEM)
                         .findFirst()
                         .orElseThrow();
-        run.player.salvage = item.price() - 1;
+        run.player.supplies.salvage = item.price() - 1;
         assertFalse(run.take(item), "zu wenig Schrott");
-        run.player.salvage = item.price() + 5;
+        run.player.supplies.salvage = item.price() + 5;
         assertTrue(run.take(item));
         assertEquals(5, run.player.salvage());
         assertFalse(run.view().offers().contains(item));
@@ -172,7 +172,7 @@ class RewardTest {
                         .filter(o -> o.type() == Offer.Type.WEAPON_UPGRADE)
                         .findFirst()
                         .orElseThrow();
-        run.player.salvage = 500;
+        run.player.supplies.salvage = 500;
         double before = run.player.build.stats().damage();
         assertTrue(run.take(upgrade));
         assertEquals(1, run.player.build.weaponLevel());
@@ -190,7 +190,7 @@ class RewardTest {
         var run = reach(room -> room.kind() == RoomPlan.Kind.CACHE);
         TestRuns.clear(run);
         run.player.health = 10;
-        run.player.repairKits = 0;
+        run.player.supplies.repairKits = 0;
         var supplies = run.view().offers().getFirst();
         assertEquals(Offer.Type.SUPPLIES, supplies.type());
         assertTrue(run.take(supplies));
@@ -201,7 +201,7 @@ class RewardTest {
     @Test
     void shrineAllowsExactlyOneDeal() {
         var run = reach(room -> room.kind() == RoomPlan.Kind.SHRINE);
-        run.player.salvage = 100;
+        run.player.supplies.salvage = 100;
         run.player.x = run.view().layout().rewardX();
         assertEquals(Interaction.SHRINE, run.view().interaction());
         var deals = run.view().deals();
@@ -230,7 +230,7 @@ class RewardTest {
         assertTrue(run.useRepairKit());
         assertEquals(85, run.player.health, 1e-6);
         assertEquals(kits - 1, run.player.repairKits());
-        run.player.repairKits = run.player.build.stats().maxRepairKits();
+        run.player.supplies.repairKits = run.player.build.stats().maxRepairKits();
         run.player.install(Item.TOOLBELT);
         assertEquals(run.player.build.stats().maxRepairKits(), run.player.repairKits());
     }

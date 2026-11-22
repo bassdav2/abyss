@@ -15,7 +15,7 @@ record GrantMedkit() implements Reward {
      */
     @Override
     public boolean refusedBy(Player player) {
-        return player.repairKits >= player.build.stats.maxRepairKits();
+        return player.supplies.repairKits >= player.build.stats.maxRepairKits();
     }
 
     /**
@@ -26,7 +26,7 @@ record GrantMedkit() implements Reward {
      */
     @Override
     public void applyTo(GameRun run, Player player) {
-        player.repairKits++;
+        player.supplies.repairKits++;
     }
 
     /**
@@ -37,7 +37,8 @@ record GrantMedkit() implements Reward {
      */
     @Override
     public void applyAsPart(GameRun run, Player player) {
-        player.repairKits = Math.min(player.build.stats.maxRepairKits(), player.repairKits + 1);
+        player.supplies.repairKits =
+                Math.min(player.build.stats.maxRepairKits(), player.supplies.repairKits + 1);
     }
 
     /**

@@ -118,7 +118,7 @@ final class KillUpgrades {
         if (p.build.stacks(Item.INFERNO) > 0 && e.statuses.active(Status.BURN)) spread(e);
         if (p.build.stacks(Item.DEPTH_RUSH) > 0 && ++killsTowardRush >= DEPTH_RUSH_KILLS) {
             killsTowardRush = 0;
-            p.rushStacks += p.build.stacks(Item.DEPTH_RUSH);
+            p.supplies.rushStacks += p.build.stacks(Item.DEPTH_RUSH);
         }
         if (p.build.stacks(Item.BLOODRUSH) > 0) {
             p.frenzy = Math.min(BLOODRUSH_MAX_FRENZY, p.frenzy + 1);

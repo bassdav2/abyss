@@ -237,8 +237,8 @@ final class PlayerHurt {
      * @param p getroffene Figur
      */
     private void reviveWithSecondHeart(Player p) {
-        if (p.health <= 0 && p.build.stacks(Item.SECOND_HEART) > 0 && !p.reviveUsed) {
-            p.reviveUsed = true;
+        if (p.health <= 0 && p.build.stacks(Item.SECOND_HEART) > 0 && !p.supplies.reviveUsed) {
+            p.supplies.reviveUsed = true;
             p.health = p.maxHealth * SECOND_HEART_HEALTH_SHARE;
             p.invulnerableTime = SECOND_HEART_INVULNERABLE_SECONDS;
             run.emit(GameEvent.at(GameEvent.Type.REVIVE, p.x, p.centerY()));

@@ -32,9 +32,9 @@ final class MedkitUse {
         var figure = run.player;
         if ((run.phase != GameRun.Phase.RUNNING && run.phase != GameRun.Phase.ROOM_CLEARED)
                 || !figure.alive()
-                || figure.repairKits <= 0
+                || figure.supplies.repairKits <= 0
                 || figure.health >= figure.maxHealth) return false;
-        figure.repairKits--;
+        figure.supplies.repairKits--;
         figure.heal(MEDKIT_HEAL);
         run.emit(
                 new GameEvent(
