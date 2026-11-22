@@ -215,8 +215,17 @@ public class Enemy extends Actor {
      * @param y Fusshöhe in Welteinheiten
      * @param strength Faktor auf das Grundleben der Art (1 = unverändert)
      * @param delay Verzögerung in Sekunden bis zum ersten Angriff
+     * @param behavior Verhalten der Art; ein zustandsloses Exemplar, das alle Gegner der Art teilen
      */
-    Enemy(long id, EnemyKind kind, Affix affix, double x, double y, double strength, double delay) {
+    Enemy(
+            long id,
+            EnemyKind kind,
+            Affix affix,
+            double x,
+            double y,
+            double strength,
+            double delay,
+            EnemyBehavior behavior) {
         super(
                 id,
                 x,
@@ -226,7 +235,7 @@ public class Enemy extends Actor {
                 kind.health * strength * (affix.elite() ? ELITE_HEALTH_FACTOR : 1));
         this.kind = kind;
         this.affix = affix;
-        this.behavior = EnemyBehaviors.of(kind);
+        this.behavior = behavior;
         this.actionCooldown = delay;
         this.facing = -1;
         this.stateTime = kind.spawnSeconds();

@@ -5,7 +5,7 @@ package ch.zhaw.abyss.domain;
  *
  * <p>Nicht zuständig für die Kennung (sie kommt vom Aufrufer), für das Einreihen in den Raum und
  * für Verstärkungen nach der Erzeugung ({@link EnemySpawner}, {@link ThreatRules}). Das Verhalten
- * der Art holt der Konstruktor von {@link Enemy} aus {@link EnemyBehaviors}.
+ * der Art holt die Fabrik aus {@link EnemyBehaviors} und gibt es dem Gegner mit.
  *
  * <p>Muster: Simple Factory (wählt zwischen den Produkten {@link Enemy} und {@link Boss}), Kunde
  * {@link EnemySpawner}.
@@ -35,7 +35,7 @@ final class EnemyFactory {
             double strength,
             double delay) {
         return kind.boss()
-                ? new Boss(id, kind, affix, x, y, strength, delay)
-                : new Enemy(id, kind, affix, x, y, strength, delay);
+                ? new Boss(id, kind, affix, x, y, strength, delay, EnemyBehaviors.of(kind))
+                : new Enemy(id, kind, affix, x, y, strength, delay, EnemyBehaviors.of(kind));
     }
 }

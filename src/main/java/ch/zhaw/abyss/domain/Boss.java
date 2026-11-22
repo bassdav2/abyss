@@ -63,9 +63,18 @@ final class Boss extends Enemy {
      * @param y Lage in Welteinheiten
      * @param strength Faktor auf die Lebenspunkte der Art (1 = unverändert)
      * @param delay Abklingzeit in Sekunden vor der ersten Aktion
+     * @param behavior Verhalten der Art; ein zustandsloses Exemplar, das alle Gegner der Art teilen
      */
-    Boss(long id, EnemyKind kind, Affix affix, double x, double y, double strength, double delay) {
-        super(id, kind, affix, x, y, strength, delay);
+    Boss(
+            long id,
+            EnemyKind kind,
+            Affix affix,
+            double x,
+            double y,
+            double strength,
+            double delay,
+            EnemyBehavior behavior) {
+        super(id, kind, affix, x, y, strength, delay, behavior);
         stateTime = ENTRANCE_SECONDS;
     }
 

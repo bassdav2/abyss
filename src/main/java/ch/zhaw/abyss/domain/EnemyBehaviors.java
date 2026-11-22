@@ -7,7 +7,7 @@ package ch.zhaw.abyss.domain;
  * Reihenfolge bleibt.
  *
  * <p>Muster: Simple Factory (wählt je {@link EnemyKind} die konkrete Strategie), Produkt {@link
- * EnemyBehavior}, Kunde {@link Enemy}.
+ * EnemyBehavior}, Kunde {@link EnemyFactory}.
  */
 final class EnemyBehaviors {
     // --- Reguläre Gegner ---
@@ -104,7 +104,8 @@ final class EnemyBehaviors {
 
     /**
      * Liefert das geteilte Exemplar zur Gegnerart. Erzeugt nichts: Jede Art bekommt bei jedem
-     * Aufruf dasselbe Exemplar. Der Konstruktor von {@link Enemy} holt so das Verhalten.
+     * Aufruf dasselbe Exemplar. {@link EnemyFactory} holt so das Verhalten und gibt es dem Gegner
+     * mit.
      *
      * @param kind Gegnerart
      * @return Verhaltensstrategie der Art
