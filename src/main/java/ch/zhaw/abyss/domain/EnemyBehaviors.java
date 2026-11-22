@@ -103,10 +103,7 @@ final class EnemyBehaviors {
 
     /**
      * Liefert das geteilte Exemplar zur Gegnerart. Erzeugt nichts: Jede Art bekommt bei jedem
-     * Aufruf dasselbe Exemplar.
-     *
-     * <p>Ohne Aufrufer; bleibt als Ziel für {@link EnemyKind#behavior()}, das dieselbe Zuordnung
-     * heute noch selbst hält.
+     * Aufruf dasselbe Exemplar. Der Konstruktor von {@link Enemy} holt so das Verhalten.
      *
      * @param kind Gegnerart
      * @return Verhaltensstrategie der Art

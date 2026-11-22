@@ -5,8 +5,8 @@ package ch.zhaw.abyss.domain;
  * {@link EnemyBehaviors}, dazu den bisherigen Namen für die Ringgrösse der Prismaqualle. Enthält
  * selbst kein Verhalten mehr.
  *
- * <p>Übergang: Der Katalog ist {@link EnemyBehaviors}. Die Namen hier bleiben, solange {@link
- * EnemyKind#behavior()} und Tests sie lesen; sie erzeugen kein eigenes Exemplar.
+ * <p>Übergang: Der Katalog ist {@link EnemyBehaviors}. Die Namen hier bleiben, solange Tests sie
+ * lesen; sie erzeugen kein eigenes Exemplar.
  */
 final class Behaviors {
     // --- Übergang: Verweise auf die geteilten Exemplare des Katalogs -----------------------------

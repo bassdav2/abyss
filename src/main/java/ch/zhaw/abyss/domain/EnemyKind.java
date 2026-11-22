@@ -282,16 +282,4 @@ public enum EnemyKind {
     public double armor() {
         return armor;
     }
-
-    /**
-     * Leitet weiter an {@link EnemyBehaviors#of}.
-     *
-     * <p>Übergang: Ohne Aufrufer; bleibt, solange Kommentare anderer Klassen auf diese Methode
-     * verweisen.
-     *
-     * @return Verhaltensstrategie
-     */
-    EnemyBehavior behavior() {
-        return EnemyBehaviors.of(this);
-    }
 }
