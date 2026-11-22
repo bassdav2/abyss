@@ -18,16 +18,16 @@ final class ConditionRules {
     private static final int CONDITION_CHANCE_PERCENT = 18;
 
     /** Zusätzliche Chance eines Raumzustands je Sektion in Prozentpunkten. */
-    private static final int CONDITION_CHANCE_PER_SECTOR = 6;
+    private static final int CONDITION_CHANCE_PERCENT_PER_SECTOR = 6;
 
     /** Zusätzliche Chance eines Raumzustands je Schwierigkeitsstufe in Prozentpunkten. */
-    private static final int CONDITION_CHANCE_PER_PRESSURE = 3;
+    private static final int CONDITION_CHANCE_PERCENT_PER_PRESSURE = 3;
 
     /** Höchster Zuschlag der Durchläufe auf die Chance eines Raumzustands in Prozentpunkten. */
-    private static final int CONDITION_CYCLE_CHANCE_MAX = 9;
+    private static final int CONDITION_CYCLE_CHANCE_MAX_PERCENT = 9;
 
     /** Zusätzliche Chance eines Raumzustands je Durchlauf in Prozentpunkten. */
-    private static final int CONDITION_CHANCE_PER_CYCLE = 3;
+    private static final int CONDITION_CHANCE_PERCENT_PER_CYCLE = 3;
 
     /** Schrottfaktor bei Stromausfall. */
     private static final double BLACKOUT_SALVAGE_FACTOR = 1.6;
@@ -87,9 +87,11 @@ final class ConditionRules {
             return RoomCondition.NONE;
         int chance =
                 CONDITION_CHANCE_PERCENT
-                        + CONDITION_CHANCE_PER_SECTOR * context.sector()
-                        + CONDITION_CHANCE_PER_PRESSURE * pressure
-                        + Math.min(CONDITION_CYCLE_CHANCE_MAX, CONDITION_CHANCE_PER_CYCLE * cycle);
+                        + CONDITION_CHANCE_PERCENT_PER_SECTOR * context.sector()
+                        + CONDITION_CHANCE_PERCENT_PER_PRESSURE * pressure
+                        + Math.min(
+                                CONDITION_CYCLE_CHANCE_MAX_PERCENT,
+                                CONDITION_CHANCE_PERCENT_PER_CYCLE * cycle);
         if (random.nextInt(RoomStreams.PERCENT) >= chance) return RoomCondition.NONE;
         var options =
                 context.kind() == RoomPlan.Kind.ELITE
