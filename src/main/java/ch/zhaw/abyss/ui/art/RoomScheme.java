@@ -7,9 +7,6 @@ import ch.zhaw.abyss.domain.RoomTheme;
  * Farbstimmung eines Raums: Farbrampen für Wand, Rippen, Rohre und Boden samt Lampen-, Akzent- und
  * Grundlichtfarbe.
  *
- * <p>Muster: Information Expert (aus {@link RoomArt} gelöst), Mitspieler {@link RoomArt}, {@link
- * RoomMoods}.
- *
  * @param wall Wandrampe, fünf Töne (ARGB) von dunkel nach hell
  * @param rib Rippenrampe, fünf Töne (ARGB) von dunkel nach hell
  * @param pipe Rohrrampe, fünf Töne (ARGB) von dunkel nach hell

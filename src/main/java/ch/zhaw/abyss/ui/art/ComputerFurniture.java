@@ -14,8 +14,6 @@ import java.util.Random;
  * Bildschirme, Blinklichter und Licht an die Leinwand und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link MachineFurniture} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class ComputerFurniture {
     /** Höchstzahl der Rechnerschränke nebeneinander. */

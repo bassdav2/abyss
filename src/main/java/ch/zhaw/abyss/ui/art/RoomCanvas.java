@@ -14,8 +14,6 @@ import java.util.Random;
  * teilen.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomArt} gelöst), Mitspieler {@link RoomArtBuilder}.
  */
 final class RoomCanvas {
     /** Anteil des Rohrquerschnitts von oben, der im Glanzlicht liegt. */

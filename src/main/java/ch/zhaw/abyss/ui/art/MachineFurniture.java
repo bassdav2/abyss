@@ -14,8 +14,6 @@ import java.util.Random;
  * und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class MachineFurniture {
     /** Abstand der obersten Nietenreihe unter der Kesseloberkante in Pixeln. */

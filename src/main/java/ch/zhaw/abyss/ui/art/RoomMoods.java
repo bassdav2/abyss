@@ -5,8 +5,6 @@ package ch.zhaw.abyss.ui.art;
  * Hecksektion, Maschinendeck, Forschungsdeck und Kommandodeck.
  *
  * <p>Datentabelle: je Stimmung die Grundtöne der Rampen, Lampen-, Schmutz- und Grundlichtfarbe.
- *
- * <p>Muster: Creator (aus {@link RoomScheme} gelöst), Produkt {@link RoomScheme}.
  */
 final class RoomMoods {
     /** Grundton der Wandrampe des Schreins. */

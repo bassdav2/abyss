@@ -9,8 +9,6 @@ import java.util.Random;
  * Möbel malt sich an eine Stelle und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst).
  */
 final class LivingFurniture {
     /** Abstand des obersten Regalbretts unter der Regaloberkante in Pixeln. */

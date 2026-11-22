@@ -14,8 +14,6 @@ import java.util.Random;
  * eine Stelle und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class LabFurniture {
     /** Grundfarbe des Glases einer Kryokapsel. */

@@ -14,8 +14,6 @@ import java.util.List;
  * steht genau einmal im Raum seines Themas.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class Centerpieces {
     /** Höhe des obersten Stahlbands vor dem Reaktorkern in Pixeln. */

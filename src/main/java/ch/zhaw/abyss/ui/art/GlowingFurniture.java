@@ -15,8 +15,6 @@ import java.util.Random;
  * liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link LivingFurniture} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class GlowingFurniture {
     /** Anzahl der Kochplatten auf dem Herd. */

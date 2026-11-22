@@ -9,8 +9,6 @@ import java.util.Random;
  * einzelnen Malschritt.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link HullPainter} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class WallPainter {
     /** Hellste Stelle des Wandverlaufs als Anteil der Wandhöhe. */

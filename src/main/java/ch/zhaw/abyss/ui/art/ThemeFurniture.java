@@ -12,7 +12,8 @@ import java.util.Random;
  *
  * <p>Nicht zuständig für die Lage der Möbel an der Wand; die plant {@link RoomDecor}.
  *
- * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst), Mitspieler {@link FurniturePicker}.
+ * <p>Muster: Strategie (Kontext von {@link FurniturePicker}; je Raumthema eine Möbelwahl in einer
+ * Tabelle).
  */
 final class ThemeFurniture {
     /** Anzahl der Möbelplätze je Thema, aus denen ein Zug wählt. */

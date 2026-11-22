@@ -9,8 +9,6 @@ import java.util.Random;
  * Malt die Decke eines Raums: Verkleidung, Deckenrohre, durchhängende Kabel und Deckenlampen.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link HullPainter} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class CeilingPainter {
     /** Abstand der Fugen in der Deckenverkleidung in Pixeln. */

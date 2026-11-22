@@ -12,9 +12,6 @@ import java.util.Random;
  * Themas auf und legt fest, ob das Thema Panoramafenster bekommt.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas},
- * {@link ThemeFurniture}.
  */
 final class RoomDecor {
     /** Spielraum für die Lage des ersten Möbels in Pixeln. */

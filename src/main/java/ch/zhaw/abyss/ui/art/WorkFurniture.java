@@ -11,8 +11,6 @@ import java.util.List;
  * Stelle und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link LabFurniture} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class WorkFurniture {
     /** Anzahl der Leuchtpunkte auf dem Kartentisch. */

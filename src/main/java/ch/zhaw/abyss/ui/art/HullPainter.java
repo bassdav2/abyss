@@ -18,8 +18,6 @@ import java.util.Random;
  * CeilingPainter}).
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class HullPainter {
     /** Ein Feld von so vielen bekommt in Räumen mit grossen Fenstern kein Panoramafenster. */

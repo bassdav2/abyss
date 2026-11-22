@@ -10,8 +10,6 @@ import ch.zhaw.abyss.domain.Platform;
  * Decke.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link DeckPainter} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class CatwalkPainter {
     /** Abstand des ersten Geländerpfostens vom Laufstegrand in Pixeln. */

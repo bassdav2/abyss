@@ -10,9 +10,6 @@ import java.util.Random;
 /**
  * Legt die Vordergrundsilhouetten eines Raums fest: Kabel, Rohre, Streben, Ketten und in
  * Maschinenräumen Maschinen, die der Renderer mit eigener Parallaxe vor die Spielebene zeichnet.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomDetailPainter} gelöst), Mitspieler {@link
- * RoomCanvas}.
  */
 final class ForegroundPainter {
     /** Breite der Vordergrundebene im Verhältnis zum Streifen; sie zieht schneller vorbei. */

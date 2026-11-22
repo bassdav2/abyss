@@ -13,8 +13,6 @@ import java.util.Random;
  * an eine Stelle und liefert seine belegte Breite.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomDecor} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class CargoFurniture {
     /** Anzahl der Waffen im Waffenständer. */

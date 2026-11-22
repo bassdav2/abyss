@@ -14,8 +14,6 @@ import java.util.Random;
  * Malt das Deck eines Raums: Bodengitter, Unterdeckrohre, Bilge und Unterflurlampen.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class DeckPainter {
     /** Abdunklung des oberen Unterdeckrohrs gegenüber dem Rohrton der Stimmung. */

@@ -11,8 +11,6 @@ import java.util.Random;
  * Malt die Einzelheiten eines Raums: Beschriftung und Schmutz, je als einzelnen Malschritt.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
- *
- * <p>Muster: Pure Fabrication (aus {@link RoomArtBuilder} gelöst), Mitspieler {@link RoomCanvas}.
  */
 final class RoomDetailPainter {
     /** Spielraum für die Lage des Sektionscodes in Pixeln. */
