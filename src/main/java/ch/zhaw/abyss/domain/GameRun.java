@@ -986,28 +986,6 @@ public final class GameRun {
     }
 
     /**
-     * Zieht die Figur zu einem Punkt, etwa der Sog der Brutmutter. Leitet weiter an {@link
-     * RoomEffects#pull(double, double, double)}.
-     *
-     * @param x Zielpunkt, horizontal
-     * @param speed Zuggeschwindigkeit in Welteinheiten je Sekunde
-     * @param seconds Dauer in Sekunden
-     */
-    void pull(double x, double speed, double seconds) {
-        roomEffects.pull(x, speed, seconds);
-    }
-
-    /**
-     * Leitet weiter an {@link RoomEffects#pullOn(Player)}.
-     *
-     * @param figure Figur
-     * @return zusätzliche horizontale Geschwindigkeit durch einen Sog in Welteinheiten je Sekunde
-     */
-    double pullOn(Player figure) {
-        return roomEffects.pullOn(figure);
-    }
-
-    /**
      * Räumliches Raster der Gegner. Innerhalb eines Schritts gilt der Stand vom Schrittbeginn;
      * ändert sich die Gegnerliste oder wird ausserhalb eines Schritts abgefragt, wird neu gebaut.
      * Leitet weiter an {@link GridCache#current()}.

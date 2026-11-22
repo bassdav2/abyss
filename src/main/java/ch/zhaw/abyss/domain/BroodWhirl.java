@@ -60,7 +60,7 @@ final class BroodWhirl implements BossAttack {
     /** Startet den Sog zur Stelle der Brutmutter für die Dauer des Angriffs. */
     @Override
     public void begin(Enemy enemy, GameRun run) {
-        run.pull(enemy.x, PULL_SPEED, strikeSeconds(enemy));
+        run.roomEffects.pull(enemy.x, PULL_SPEED, strikeSeconds(enemy));
     }
 
     /**

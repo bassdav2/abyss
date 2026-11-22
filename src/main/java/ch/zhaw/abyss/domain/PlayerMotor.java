@@ -195,7 +195,7 @@ final class PlayerMotor {
             double factor = committed && p.grounded ? COMMITTED_GROUND_SPEED_FACTOR : 1;
             p.vx = direction * GameRun.RUN * speed * factor + p.lungeVelocity;
         }
-        if (p.dashTime <= 0) p.vx += run.machinery.push(p) + run.pullOn(p);
+        if (p.dashTime <= 0) p.vx += run.machinery.push(p) + run.roomEffects.pullOn(p);
     }
 
     /**
