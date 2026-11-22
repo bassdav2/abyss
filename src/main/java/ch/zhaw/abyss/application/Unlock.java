@@ -60,6 +60,15 @@ public record Unlock(
         }
     }
 
+    /** Präfix der Kennung einer Waffe: {@value}. */
+    private static final String WEAPON_PREFIX = "weapon:";
+
+    /** Präfix der Kennung einer Fähigkeit: {@value}. */
+    private static final String MODULE_PREFIX = "module:";
+
+    /** Präfix der Kennung des Bauplans eines Upgrades: {@value}. */
+    private static final String ITEM_PREFIX = "item:";
+
     /** Katalog aller Freischaltungen in Anzeigefolge, einmal beim Laden der Klasse gebaut. */
     private static final List<Unlock> CATALOG = UnlockCatalog.build();
 
@@ -95,7 +104,7 @@ public record Unlock(
      * @return Kennung {@code weapon:<NAME>}
      */
     public static String of(Weapon weapon) {
-        return "weapon:" + weapon.name();
+        return WEAPON_PREFIX + weapon.name();
     }
 
     /**
@@ -105,7 +114,7 @@ public record Unlock(
      * @return Kennung {@code module:<NAME>}
      */
     public static String of(ActiveModule module) {
-        return "module:" + module.name();
+        return MODULE_PREFIX + module.name();
     }
 
     /**
@@ -115,6 +124,37 @@ public record Unlock(
      * @return Kennung {@code item:<NAME>}
      */
     public static String of(Item item) {
-        return "item:" + item.name();
+        return ITEM_PREFIX + item.name();
+    }
+
+    /** Waffe dieser Freischaltung; leer ausserhalb der Kategorie WEAPON. */
+    public Optional<Weapon> weapon() {
+        return category == Category.WEAPON
+                ? Optional.of(Weapon.valueOf(id.substring(WEAPON_PREFIX.length())))
+                : Optional.empty();
+    }
+
+    /** Fähigkeit dieser Freischaltung; leer ausserhalb der Kategorie MODULE. */
+    public Optional<ActiveModule> module() {
+        return category == Category.MODULE
+                ? Optional.of(ActiveModule.valueOf(id.substring(MODULE_PREFIX.length())))
+                : Optional.empty();
+    }
+
+    /** Upgrade des Bauplans dieser Freischaltung; leer ausserhalb der Kategorie ITEM. */
+    public Optional<Item> item() {
+        return category == Category.ITEM
+                ? Optional.of(Item.valueOf(id.substring(ITEM_PREFIX.length())))
+                : Optional.empty();
+    }
+
+    /** Ob dies eine Anzugverstärkung ist. */
+    public boolean hullUpgrade() {
+        return Gear.HULLS.stream().anyMatch(gear -> gear.id().equals(id));
+    }
+
+    /** Ob dies der Notfallvorrat an Medkits ist. */
+    public boolean spareKit() {
+        return Gear.KIT.id().equals(id);
     }
 }

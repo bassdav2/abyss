@@ -13,9 +13,6 @@ import static ch.zhaw.abyss.ui.ScreenChrome.ICON_SCALE;
 import ch.zhaw.abyss.application.GameService;
 import ch.zhaw.abyss.application.Profile;
 import ch.zhaw.abyss.application.Unlock;
-import ch.zhaw.abyss.domain.ActiveModule;
-import ch.zhaw.abyss.domain.Item;
-import ch.zhaw.abyss.domain.Weapon;
 import ch.zhaw.abyss.ui.art.IconArt;
 import ch.zhaw.abyss.ui.art.Pal;
 import ch.zhaw.abyss.ui.gui.Gui;
@@ -265,16 +262,15 @@ final class UnlockPage {
     }
 
     private static Sprite iconFor(Unlock unlock) {
-        String[] parts = unlock.id().split(":");
         return switch (unlock.category()) {
             case DIVER -> IconArt.misc("heart");
-            case WEAPON -> IconArt.weapon(Weapon.valueOf(parts[1]));
-            case MODULE -> IconArt.module(ActiveModule.valueOf(parts[1]));
-            case ITEM -> IconArt.item(Item.valueOf(parts[1]));
+            case WEAPON -> IconArt.weapon(unlock.weapon().orElseThrow());
+            case MODULE -> IconArt.module(unlock.module().orElseThrow());
+            case ITEM -> IconArt.item(unlock.item().orElseThrow());
             case PERK ->
-                    parts[1].startsWith("hull")
+                    unlock.hullUpgrade()
                             ? IconArt.misc("heart")
-                            : parts[1].equals("kit") ? IconArt.misc("kit") : IconArt.misc("scrap");
+                            : unlock.spareKit() ? IconArt.misc("kit") : IconArt.misc("scrap");
             case COSMETIC -> IconArt.misc("shrine");
         };
     }
