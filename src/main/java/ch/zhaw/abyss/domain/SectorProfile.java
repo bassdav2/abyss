@@ -383,6 +383,8 @@ final class SectorProfile {
     }
 
     /**
+     * Liefert den Wächter der Sektion für einen Durchlauf.
+     *
      * @param cycle Durchlauf ab 0
      * @return Wächter; auf dem Kommandodeck ab dem zweiten Durchlauf die Prismenkaiserin
      */
@@ -391,6 +393,8 @@ final class SectorProfile {
     }
 
     /**
+     * Liefert die Gegnerauswahl für eine Raumposition.
+     *
      * @param depth Raumposition ab 0, auch im Endgame die Position des aktuellen Raums
      * @return Gegnerauswahl für diese Position
      */
@@ -399,6 +403,8 @@ final class SectorProfile {
     }
 
     /**
+     * Liefert die Schwarmarten für eine Raumposition.
+     *
      * @param depth Raumposition ab 0
      * @return Schwarmarten für diese Position; der Aufrufer liest das Array nur
      */
@@ -407,6 +413,8 @@ final class SectorProfile {
     }
 
     /**
+     * Liefert die Anteile der Schwarmarten für eine Raumposition.
+     *
      * @param depth Raumposition ab 0
      * @return Anteile der Schwarmarten (0 bis 1); der Aufrufer liest das Array nur
      */

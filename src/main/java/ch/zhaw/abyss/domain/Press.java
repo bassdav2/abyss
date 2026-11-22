@@ -63,6 +63,8 @@ final class Press implements FixtureMechanism {
     }
 
     /**
+     * Liefert die Trefferzone einer Hydraulikpresse.
+     *
      * @param m Hydraulikpresse
      * @return Trefferzone unter dem Stempel in Welteinheiten
      */

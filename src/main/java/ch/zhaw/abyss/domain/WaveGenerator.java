@@ -249,6 +249,8 @@ final class WaveGenerator {
     }
 
     /**
+     * Rechnet das Budget einer Welle aus Sektion, Platz im Sektor und Wellenindex.
+     *
      * @param context Eckdaten des Raums
      * @param wave Index der Welle ab 0
      * @return Budget einer Welle in Bedrohungspunkten; die Summanden werden von links nach rechts
@@ -265,6 +267,8 @@ final class WaveGenerator {
     }
 
     /**
+     * Rechnet die Obergrenze fest platzierter Gegner einer Welle.
+     *
      * @param escalation Eskalationsstufe ab 0
      * @param threat Bedrohung des Raums
      * @return Obergrenze fest platzierter Gegner einer Welle, bei Kolossen und Flut gesenkt

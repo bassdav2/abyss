@@ -90,6 +90,8 @@ final class RoomStreams {
     }
 
     /**
+     * Erzeugt einen frischen Strom aus dem Raum-Seed.
+     *
      * @return frischer Strom aus dem Raum-Seed; {@code *} bindet stärker als {@code ^}
      */
     private static Random random(long seed, int cycle, int pressure, int depth, int branch) {

@@ -74,6 +74,8 @@ final class LaserMechanism implements FixtureMechanism {
     }
 
     /**
+     * Liefert die Trefferzone eines Lasergitters.
+     *
      * @param m Lasergitter
      * @return Trefferzone von der Oberkante bis zum Boden in Welteinheiten
      */

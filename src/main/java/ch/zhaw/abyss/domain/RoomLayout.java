@@ -44,9 +44,7 @@ public record RoomLayout(double width, List<Platform> platforms, double rewardX)
                 throw new IllegalArgumentException("Plattform liegt ausserhalb des Raums");
     }
 
-    /**
-     * @return x-Position des rechten Ausgangsschotts in Welteinheiten
-     */
+    /** x-Position des rechten Ausgangsschotts in Welteinheiten. */
     public double exitX() {
         return width - EXIT_INSET;
     }

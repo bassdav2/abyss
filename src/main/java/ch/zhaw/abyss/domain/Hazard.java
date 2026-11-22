@@ -163,32 +163,24 @@ public final class Hazard {
         return kind;
     }
 
-    /**
-     * @return {@code true}, wenn die Lebenszeit abgelaufen ist und die Gefahr entfernt werden kann
-     */
+    /** Ob die Lebenszeit abgelaufen ist und die Gefahr entfernt werden kann. */
     boolean expired() {
         return life <= 0;
     }
 
-    /**
-     * @return {@code true}, während die Gefahr sichtbar warnt, aber noch nicht schadet
-     */
+    /** Ob die Gefahr gerade sichtbar warnt, aber noch nicht schadet. */
     public boolean warning() {
         return kind.rhythm().warning(this);
     }
 
-    /**
-     * @return {@code true}, während die Gefahr Schaden verursacht
-     */
+    /** Ob die Gefahr gerade Schaden verursacht. */
     public boolean active() {
         return kind.rhythm().active(this);
     }
 
     /**
-     * Ohne Aufrufer in der Produktion; bleibt als öffentliche Abfrage.
-     *
-     * @return Zeit im aktuellen Puls in Sekunden, für nicht pulsierende Gefahren die verstrichene
-     *     Zeit seit dem Start
+     * Zeit im aktuellen Puls in Sekunden, für nicht pulsierende Gefahren die verstrichene Zeit seit
+     * dem Start. Einstieg für die Tests ({@code StateDigest}).
      */
     public double phase() {
         return kind.rhythm().phase(this);
@@ -212,9 +204,7 @@ public final class Hazard {
         return kind.damage();
     }
 
-    /**
-     * @return Trefferzone in Welteinheiten, vom Boden bis zur Höhe der Art
-     */
+    /** Trefferzone in Welteinheiten, vom Boden bis zur Höhe der Art. */
     public Bounds bounds() {
         double h = kind.height();
         return new Bounds(x - width / 2, WorldGeometry.FLOOR - h, width, h);

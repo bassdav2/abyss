@@ -70,6 +70,8 @@ final class RouteMap {
     }
 
     /**
+     * Meldet, ob eine Raumposition keine Wahl zwischen zwei Räumen lässt.
+     *
      * @param depth Raumposition ab 0
      * @return {@code true}, wenn es an dieser Position keine Wahl gibt
      */
@@ -78,6 +80,8 @@ final class RouteMap {
     }
 
     /**
+     * Meldet, ob auf einer Raumposition ein Wächterraum oder die Brücke liegt.
+     *
      * @param depth Raumposition ab 0
      * @return {@code true} für Wächterräume und Brücke
      */
@@ -87,6 +91,8 @@ final class RouteMap {
     }
 
     /**
+     * Meldet, ob auf einer Raumposition eine Werkstatt liegt.
+     *
      * @param depth Raumposition ab 0
      * @return {@code true} für Werkstätten
      */

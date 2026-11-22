@@ -89,18 +89,24 @@ abstract class HazardRhythm {
     private HazardRhythm() {}
 
     /**
+     * Meldet, ob die Gefahr in diesem Rhythmus gerade sichtbar warnt.
+     *
      * @param h Gefahr; ihre Zeit wird je Verwendung gelesen
      * @return {@code true}, während die Gefahr sichtbar warnt, aber noch nicht schadet
      */
     abstract boolean warning(Hazard h);
 
     /**
+     * Meldet, ob die Gefahr in diesem Rhythmus gerade Schaden verursacht.
+     *
      * @param h Gefahr; Zeit und Lebenszeit werden je Verwendung gelesen
      * @return {@code true}, während die Gefahr Schaden verursacht
      */
     abstract boolean active(Hazard h);
 
     /**
+     * Liefert die Zeit im aktuellen Takt; der Grundfall ohne Takt ist die Zeit seit dem Start.
+     *
      * @param h Gefahr
      * @return Zeit im aktuellen Takt in Sekunden, für nicht pulsierende Gefahren die verstrichene
      *     Zeit seit dem Start (negativ während der Verzögerung)

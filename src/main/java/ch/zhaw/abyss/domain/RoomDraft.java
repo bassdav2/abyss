@@ -56,6 +56,8 @@ final class RoomDraft {
     }
 
     /**
+     * Setzt das Raumthema.
+     *
      * @param theme Raumthema
      */
     void theme(RoomTheme theme) {
@@ -68,6 +70,8 @@ final class RoomDraft {
     }
 
     /**
+     * Setzt die begehbare Geometrie.
+     *
      * @param layout begehbare Geometrie
      */
     void layout(RoomLayout layout) {
@@ -80,6 +84,8 @@ final class RoomDraft {
     }
 
     /**
+     * Setzt den Raumzustand.
+     *
      * @param condition Raumzustand
      */
     void condition(RoomCondition condition) {
@@ -92,6 +98,8 @@ final class RoomDraft {
     }
 
     /**
+     * Setzt die Bedrohung.
+     *
      * @param threat Bedrohung
      */
     void threat(Threat threat) {
@@ -104,6 +112,8 @@ final class RoomDraft {
     }
 
     /**
+     * Ersetzt die Gegnerwellen.
+     *
      * @param waves Gegnerwellen; ersetzt die bisherige Liste
      */
     void waves(List<List<RoomPlan.Spawn>> waves) {
@@ -121,6 +131,8 @@ final class RoomDraft {
     }
 
     /**
+     * Ersetzt die Liste der Kisten.
+     *
      * @param crates veränderliche Liste der Kisten
      */
     void crates(List<RoomPlan.CrateSlot> crates) {
@@ -133,6 +145,8 @@ final class RoomDraft {
     }
 
     /**
+     * Setzt den Schrott beim Sichern.
+     *
      * @param salvage Schrott beim Sichern, ab 0
      */
     void salvage(int salvage) {

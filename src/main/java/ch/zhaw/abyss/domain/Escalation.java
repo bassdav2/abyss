@@ -39,6 +39,8 @@ final class Escalation {
     private Escalation() {}
 
     /**
+     * Rechnet die Eskalationsstufe eines Raums.
+     *
      * @param cycle Durchlauf ab 0
      * @param depth Raumposition ab 0
      * @return Eskalationsstufe ab 0: 0 bis Raum 19 des ersten Durchlaufs, danach +1 je Raum über
@@ -59,6 +61,8 @@ final class Escalation {
     }
 
     /**
+     * Rechnet die Höchstzahl fest platzierter Gegner pro Welle.
+     *
      * @param escalation Eskalationsstufe ab 0
      * @return Höchstzahl fest platzierter Gegner pro Welle, höchstens {@value
      *     #FIXED_ENEMY_CAP_LIMIT}

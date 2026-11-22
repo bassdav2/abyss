@@ -159,9 +159,7 @@ public record RoomPlan(
         return waves.size();
     }
 
-    /**
-     * @return alle Schwarmgegner über alle Wellen
-     */
+    /** Zahl aller Schwarmgegner über alle Wellen. */
     public int hordeTotal() {
         return hordes.stream().flatMap(List::stream).mapToInt(Horde::count).sum();
     }
@@ -184,9 +182,7 @@ public record RoomPlan(
         return waves.isEmpty() ? List.of() : waves.getFirst().stream().map(Spawn::kind).toList();
     }
 
-    /**
-     * @return {@code true} für Räume mit Kampf
-     */
+    /** Ob im Raum gekämpft wird. */
     public boolean hostile() {
         return !waves.isEmpty();
     }
@@ -197,6 +193,8 @@ public record RoomPlan(
     }
 
     /**
+     * Liefert den Namen einer Sektion in Grossbuchstaben.
+     *
      * @param sector Sektorindex; jeder Wert ausserhalb 0 bis 2 gilt als Kommandodeck
      * @return Sektorname in Grossbuchstaben
      */
@@ -204,9 +202,7 @@ public record RoomPlan(
         return SectorProfile.of(sector).name();
     }
 
-    /**
-     * @return Raumart als Text
-     */
+    /** Raumart als Text für die Anzeige. */
     public String typeName() {
         return switch (kind) {
             case COMBAT -> "Patrouille";

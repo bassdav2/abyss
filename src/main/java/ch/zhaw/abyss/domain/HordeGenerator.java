@@ -124,6 +124,9 @@ final class HordeGenerator {
     }
 
     /**
+     * Rechnet die Grundmenge der Schwarmgegner einer Welle aus Raumart, Raumposition, Raumzustand
+     * und Bedrohung.
+     *
      * @param context Eckdaten des Raums
      * @param reach erreichte Raumposition über alle Durchläufe, höchstens die letzte Position
      * @param condition Raumzustand
