@@ -15,8 +15,11 @@ import java.util.List;
  * {@link UpgradeRoller}. Zustandslos.
  */
 final class OfferGenerator {
-    /** Spannweite eines Prozentwurfs: {@code nextInt} liefert 0 bis {@value} - 1. */
-    private static final int PERCENT = 100;
+    /**
+     * Spannweite eines Prozentwurfs: {@code nextInt} liefert 0 bis {@value} - 1; Wert aus {@link
+     * RoomStreams#PERCENT}.
+     */
+    private static final int PERCENT = RoomStreams.PERCENT;
 
     /** Mindestzahl ausgereizter Upgrades, ab der ein Grenzbrecher angeboten werden kann. */
     private static final int LIMIT_BREAK_MIN_CAPPED_COUNT = 3;

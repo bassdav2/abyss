@@ -10,6 +10,9 @@ public final class SupplyCrate {
     /** Haltbarkeit einer frischen Kiste in Schadenspunkten. */
     private static final int CRATE_HEALTH = 30;
 
+    /** Schaden, der eine Kiste sicher bricht ({@value}); über {@link #CRATE_HEALTH}. */
+    static final int BREAK_DAMAGE = 999;
+
     /** Dauer des Wackelns nach einem Treffer in Sekunden. */
     private static final double HIT_SHAKE_SECONDS = .15;
 
