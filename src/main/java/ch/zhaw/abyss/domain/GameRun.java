@@ -98,18 +98,6 @@ public final class GameRun {
     /** Faktor auf den Durchlauf in der Saat des Raumstroms. Wert nie ändern. */
     private static final long ROOM_RUN_CYCLE_SALT = 1_000_003L;
 
-    /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
-    private static final int ENTRANCE_X = 170;
-
-    /** Blickrichtung nach rechts. */
-    private static final int FACING_RIGHT = 1;
-
-    /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden. */
-    private static final int ENTRY_INVULNERABLE_SECONDS = 1;
-
-    /** Erster Schritt der Schlagkombination. */
-    private static final int FIRST_COMBO_STEP = 0;
-
     /**
      * Horizontale Position der Tür, an der die Ansagen eines Raums erscheinen, in Welteinheiten.
      */
@@ -513,45 +501,25 @@ public final class GameRun {
     }
 
     /**
-     * Ersetzt die Upgrades der Figur durch die gespeicherten, setzt Waffenstufe und Lebensopfer,
-     * rechnet die Werte neu und merkt die schon vollständigen Synergien als gemeldet. Lehnt eine
-     * ungültige Stufe ab, bevor das Upgrade eingesetzt wird; Stufe 0 wird nicht eingesetzt.
+     * Ersetzt die Upgrades der Figur durch die gespeicherten ({@link Player#restoreBuild}) und
+     * merkt danach die schon vollständigen Synergien als gemeldet.
      *
      * @param saved Spielstand
      * @throws IllegalArgumentException bei einer ungültigen Stufe eines Upgrades
      */
     private void restoreBuild(RunCheckpoint saved) {
-        var figure = player;
-        figure.items.clear();
-        int breaks = saved.items().getOrDefault(Item.LIMIT_BREAK, 0);
-        for (var entry : saved.items().entrySet()) {
-            CheckpointValidator.requireValidStacks(entry, breaks);
-            if (entry.getValue() > 0) figure.items.put(entry.getKey(), entry.getValue());
-        }
-        figure.weaponLevel = saved.weaponLevel();
-        figure.healthPenalty = saved.healthPenalty();
-        figure.recompute();
-        announcedSynergies.addAll(Synergy.activeIn(figure.items));
+        player.restoreBuild(saved);
+        announcedSynergies.addAll(Synergy.activeIn(player.items));
     }
 
     /**
-     * Überschreibt Ressourcen und Level der Figur, Abschüsse und Tauchzeit mit dem Spielstand. Die
-     * XP sind auf den Bedarf des gespeicherten Levels gedeckelt.
+     * Überschreibt Ressourcen und Level der Figur ({@link Player#restoreResources}), danach
+     * Abschüsse und Tauchzeit mit dem Spielstand.
      *
      * @param saved Spielstand, schon gegen die Höchstwerte der Figur geprüft
      */
     private void restoreProgress(RunCheckpoint saved) {
-        var figure = player;
-        figure.health = saved.health();
-        figure.energy = saved.energy();
-        figure.salvage = saved.salvage();
-        figure.repairKits = saved.repairKits();
-        figure.cores = saved.cores();
-        figure.reviveUsed = saved.reviveUsed();
-        figure.rushStacks = saved.rushStacks();
-        figure.level = saved.level();
-        figure.xp = Math.min(saved.xp(), xpToNext(saved.level()));
-        figure.pendingLevelUps = saved.pendingLevelUps();
+        player.restoreResources(saved);
         kills = saved.kills();
         elapsed = saved.elapsed();
     }
@@ -755,7 +723,7 @@ public final class GameRun {
                                 + next.depth() * ROOM_DEPTH_SALT
                                 + next.branch() * ROOM_BRANCH_SALT
                                 + cycle * ROOM_RUN_CYCLE_SALT);
-        resetPlayerForRoom();
+        player.enterRoom();
         route.add(next.branch());
         furnishRoom(next);
         phase = Phase.RUNNING;
@@ -787,41 +755,6 @@ public final class GameRun {
         beams.clear();
         roomEffects.enterRoom();
         threats.enterRoom();
-    }
-
-    /**
-     * Stellt die Figur an den Raumeingang und setzt genau diese 24 Werte zurück.
-     *
-     * <p>Bitgenau (V15): Alle übrigen Felder der Figur behalten ihren Stand aus dem vorigen Raum,
-     * etwa Schild, Koyotezeit und der Fortschritt des laufenden Schlags; weitere Rücksetzungen
-     * wären eine Verhaltensänderung.
-     */
-    private void resetPlayerForRoom() {
-        var figure = player;
-        figure.x = ENTRANCE_X;
-        figure.y = FLOOR;
-        figure.vx = 0;
-        figure.vy = 0;
-        figure.facing = FACING_RIGHT;
-        figure.grounded = true;
-        figure.platform = null;
-        figure.swing = null;
-        figure.slamming = false;
-        figure.dashTime = 0;
-        figure.dashCooldown = 0;
-        figure.invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
-        figure.shieldTime = 0;
-        figure.overdriveTime = 0;
-        figure.droneTime = 0;
-        figure.abilityCooldown = 0;
-        figure.hurtTime = 0;
-        figure.lungeVelocity = 0;
-        figure.comboStep = FIRST_COMBO_STEP;
-        figure.comboTimer = 0;
-        figure.animationTime = 0;
-        figure.afterburner = false;
-        figure.statuses.clear();
-        figure.barrierCharges = figure.stacks(Item.BARRIER);
     }
 
     /**

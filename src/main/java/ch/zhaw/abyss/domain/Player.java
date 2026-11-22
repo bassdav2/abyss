@@ -53,6 +53,18 @@ public final class Player extends Actor {
     /** Obergrenze des Schrotts im Tauchgang; wertgleich in {@link GameRun} und {@link Rewards}. */
     private static final int MAX_SALVAGE = 9999;
 
+    /** Horizontale Position der Figur am Raumeingang in Welteinheiten. */
+    private static final int ENTRANCE_X = 170;
+
+    /** Blickrichtung nach rechts. */
+    private static final int FACING_RIGHT = 1;
+
+    /** Unverwundbarkeit der Figur nach dem Betreten eines Raums in Sekunden. */
+    private static final int ENTRY_INVULNERABLE_SECONDS = 1;
+
+    /** Erster Schritt der Schlagkombination. */
+    private static final int FIRST_COMBO_STEP = 0;
+
     /** Zusätzliche Höchststufen je Grenzbrecher für Upgrades der Seltenheit Standard und Selten. */
     private static final int STACKS_PER_LIMIT_BREAK = 2;
 
@@ -343,6 +355,81 @@ public final class Player extends Actor {
         int gained = (int) Math.round(amount * stats.scrapGain());
         salvage = Math.min(MAX_SALVAGE, salvage + gained);
         return gained;
+    }
+
+    /**
+     * Stellt die Figur an den Raumeingang und setzt genau diese 24 Werte zurück. Gerufen von {@link
+     * GameRun} beim Raumeintritt nach dem Ersetzen des Zufallsstroms.
+     *
+     * <p>Bitgenau (V15): Alle übrigen Felder der Figur behalten ihren Stand aus dem vorigen Raum,
+     * etwa Schild, Koyotezeit und der Fortschritt des laufenden Schlags; weitere Rücksetzungen
+     * wären eine Verhaltensänderung.
+     */
+    void enterRoom() {
+        x = ENTRANCE_X;
+        y = WorldGeometry.FLOOR;
+        vx = 0;
+        vy = 0;
+        facing = FACING_RIGHT;
+        grounded = true;
+        platform = null;
+        swing = null;
+        slamming = false;
+        dashTime = 0;
+        dashCooldown = 0;
+        invulnerableTime = ENTRY_INVULNERABLE_SECONDS;
+        shieldTime = 0;
+        overdriveTime = 0;
+        droneTime = 0;
+        abilityCooldown = 0;
+        hurtTime = 0;
+        lungeVelocity = 0;
+        comboStep = FIRST_COMBO_STEP;
+        comboTimer = 0;
+        animationTime = 0;
+        afterburner = false;
+        statuses.clear();
+        barrierCharges = stacks(Item.BARRIER);
+    }
+
+    /**
+     * Ersetzt die Upgrades durch die gespeicherten, setzt Waffenstufe und Lebensopfer und rechnet
+     * die Werte neu. Lehnt eine ungültige Stufe ab, bevor das Upgrade eingesetzt wird; Stufe 0 wird
+     * nicht eingesetzt. Gerufen beim Wiederherstellen eines Tauchgangs.
+     *
+     * @param saved Spielstand
+     * @throws IllegalArgumentException bei einer ungültigen Stufe eines Upgrades
+     */
+    void restoreBuild(RunCheckpoint saved) {
+        items.clear();
+        int breaks = saved.items().getOrDefault(Item.LIMIT_BREAK, 0);
+        for (var entry : saved.items().entrySet()) {
+            CheckpointValidator.requireValidStacks(entry, breaks);
+            if (entry.getValue() > 0) items.put(entry.getKey(), entry.getValue());
+        }
+        weaponLevel = saved.weaponLevel();
+        healthPenalty = saved.healthPenalty();
+        recompute();
+    }
+
+    /**
+     * Überschreibt Ressourcen und Level mit dem Spielstand. Die XP sind auf den Bedarf des
+     * gespeicherten Levels gedeckelt. Gerufen beim Wiederherstellen eines Tauchgangs, nachdem die
+     * Werte gegen die Höchstwerte geprüft sind.
+     *
+     * @param saved Spielstand, schon gegen die Höchstwerte der Figur geprüft
+     */
+    void restoreResources(RunCheckpoint saved) {
+        health = saved.health();
+        energy = saved.energy();
+        salvage = saved.salvage();
+        repairKits = saved.repairKits();
+        cores = saved.cores();
+        reviveUsed = saved.reviveUsed();
+        rushStacks = saved.rushStacks();
+        level = saved.level();
+        xp = Math.min(saved.xp(), LevelUps.xpToNext(saved.level()));
+        pendingLevelUps = saved.pendingLevelUps();
     }
 
     /**
