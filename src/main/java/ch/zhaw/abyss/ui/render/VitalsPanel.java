@@ -19,11 +19,10 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 import ch.zhaw.abyss.ui.pixel.PixelFont;
 
 /**
- * Zeichnet oben links Leben, Schild, Energie, Medkits sowie Stufe und XP.
+ * Zeichnet oben links Leben, Schild, Energie, Medkits sowie Stufe und XP. Nicht zustandslos: hält
+ * die nachlaufende Lebensanzeige, die sich beim Zeichnen fortschreibt.
  *
  * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
- *
- * <p>Nicht zustandslos: hält die nachlaufende Lebensanzeige, die sich beim Zeichnen fortschreibt.
  */
 final class VitalsPanel implements HudElement {
     /** Anteil des Abstands, den die nachlaufende Lebensanzeige je Aufruf aufholt: {@value}. */
@@ -185,7 +184,6 @@ final class VitalsPanel implements HudElement {
 
     /** Schreibt die nachlaufende Lebensanzeige einen Schritt fort und zeichnet die Lebensleiste. */
     private void drawHealth(Frame f, Player p) {
-        // Leben mit nachlaufender Schadensanzeige
         if (shownHealth < 0 || shownHealth < p.health()) shownHealth = p.health();
         shownHealth += (p.health() - shownHealth) * HEALTH_TRAIL_CATCH_UP_SHARE;
         panel(f, EDGE_MARGIN_UI_PX, EDGE_MARGIN_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
