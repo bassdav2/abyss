@@ -78,7 +78,7 @@ final class FixturePlacer {
                             Fixture.Kind.VENT_PAD, w * THRONE_VENT_RIGHT_SHARE, 1, 0));
             return result;
         }
-        if (context.kind() == RoomPlan.Kind.BOSS || context.kind() == RoomPlan.Kind.BRIDGE) {
+        if (context.kind().guardian()) {
             // Bossarenen: feste Anlagen, die sich gegen den Wächter einsetzen lassen.
             double w = layout.width();
             for (var slot : SectorProfile.of(context.sector()).arena())
@@ -90,9 +90,7 @@ final class FixturePlacer {
                                 slot.start()));
             return result;
         }
-        if (context.depth() < FIXTURES_MIN_DEPTH
-                || context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
-            return result;
+        if (context.depth() < FIXTURES_MIN_DEPTH || !context.kind().fight()) return result;
         return placeFixtures(context, layout, hazards, random, result);
     }
 

@@ -52,8 +52,7 @@ final class ThreatPicker {
      * @return Bedrohung, {@link Threat#NONE} ohne Bedrohung
      */
     Threat threat(RoomContext context, RoomCondition condition, Random random) {
-        if (context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
-            return Threat.NONE;
+        if (!context.kind().fight()) return Threat.NONE;
         // Ohne Wahl keine Prüfung: feste Räume und Hüllenbrüche bleiben frei.
         if (cycle == 0 && context.depth() < RouteMap.SECTOR_ROOMS
                 || RouteMap.fixed(context.depth())

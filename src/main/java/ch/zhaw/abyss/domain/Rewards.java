@@ -181,8 +181,7 @@ final class Rewards {
      *     bleibt
      */
     private boolean shop() {
-        var kind = run.view().room().kind();
-        return kind == RoomPlan.Kind.MERCHANT || kind == RoomPlan.Kind.WORKSHOP;
+        return run.view().room().kind().shop();
     }
 
     /**

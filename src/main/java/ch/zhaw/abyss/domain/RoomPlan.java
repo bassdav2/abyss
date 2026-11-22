@@ -60,7 +60,25 @@ public record RoomPlan(
         /** Arena eines Wächters. */
         BOSS,
         /** Brücke am Ende der Route mit dem letzten Wächter. */
-        BRIDGE
+        BRIDGE;
+
+        /** Ob die Raumart ein Kampfraum mit Wellen ist: Patrouille oder schwer bewacht. */
+        public boolean fight() {
+            return this == COMBAT || this == ELITE;
+        }
+
+        /** Ob die Raumart die Arena eines Wächters ist: Boss oder Brücke. */
+        public boolean guardian() {
+            return this == BOSS || this == BRIDGE;
+        }
+
+        /**
+         * Ob die Raumart eine Auslage hat, die nach einem Kauf offen bleibt: Schwarzmarkt oder
+         * Werkstatt.
+         */
+        public boolean shop() {
+            return this == MERCHANT || this == WORKSHOP;
+        }
     }
 
     /**

@@ -70,9 +70,7 @@ final class ObstaclePlacer {
      */
     static void addPipeHazards(RoomDraft draft, Random random) {
         var context = draft.context();
-        if (context.sector() > 0
-                && (context.kind() == RoomPlan.Kind.COMBAT
-                        || context.kind() == RoomPlan.Kind.ELITE)) {
+        if (context.sector() > 0 && context.kind().fight()) {
             int count = draft.layout().width() > WIDE_ROOM_WIDTH ? WIDE_ROOM_PIPE_HAZARDS : 1;
             for (int i = 0; i < count; i++)
                 draft.hazards()

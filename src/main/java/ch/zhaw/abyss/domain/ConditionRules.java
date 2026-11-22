@@ -80,8 +80,7 @@ final class ConditionRules {
      * @return Raumzustand, {@link RoomCondition#NONE} ohne Zustand
      */
     RoomCondition condition(RoomContext context, Random random) {
-        if (context.depth() < CONDITION_MIN_DEPTH
-                || context.kind() != RoomPlan.Kind.COMBAT && context.kind() != RoomPlan.Kind.ELITE)
+        if (context.depth() < CONDITION_MIN_DEPTH || !context.kind().fight())
             return RoomCondition.NONE;
         int chance =
                 CONDITION_CHANCE_PERCENT

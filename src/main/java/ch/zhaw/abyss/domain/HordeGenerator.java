@@ -107,8 +107,7 @@ final class HordeGenerator {
         double scale = hordeScale() * Escalation.surge(context.escalation());
         for (int wave = 0; wave < waveCount; wave++) {
             double base = hordeBase(context, reach, condition, threat);
-            boolean boss =
-                    context.kind() == RoomPlan.Kind.BOSS || context.kind() == RoomPlan.Kind.BRIDGE;
+            boolean boss = context.kind().guardian();
             int total =
                     context.depth() == 0 && cycle == 0
                             ? FIRST_ROOM_HORDE
