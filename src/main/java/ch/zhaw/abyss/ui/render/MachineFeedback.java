@@ -14,8 +14,9 @@ import java.util.Map;
  * aus dem Zufallsstrom der Effekte. Die Anlagentexte von Schmugglerdrohne und Wächtern trägt {@link
  * EnemyMachineFeedback} in dieselbe Tabelle ein.
  *
- * <p>Muster: Strategie (konkrete Strategien je Ereignisart als Methodenverweise), Kontext {@link
- * EventEffects}, Schnittstelle {@link EventReaction}. Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategie für {@code MACHINE} als Methodenverweis, Kontext {@link
+ * EventEffects}; zugleich Kontext der Tabelle Anlagentext zu Reaktion, in die auch {@link
+ * EnemyMachineFeedback} einträgt), Schnittstelle {@link EventReaction}. Zustandslos.
  */
 final class MachineFeedback {
     /** Pixel je Welteinheit ({@link WorldUnits#PIXELS_PER_UNIT}). */

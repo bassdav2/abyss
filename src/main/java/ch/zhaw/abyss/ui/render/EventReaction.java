@@ -5,7 +5,8 @@ package ch.zhaw.abyss.ui.render;
  * die Bildwirkung oder zeigt Meldungen. Wirkt nie auf die Spielregeln zurück.
  *
  * <p>Muster: Strategie (Strategie je Ereignisart in der Verteiltabelle), Kontext {@link
- * EventEffects}, Mitspieler {@link EventContext}. Zustandslos.
+ * EventEffects}, für die Anlagentexte {@link MachineFeedback}, Mitspieler {@link EventContext}.
+ * Zustandslos.
  */
 @FunctionalInterface
 interface EventReaction {
