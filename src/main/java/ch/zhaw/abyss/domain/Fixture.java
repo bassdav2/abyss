@@ -69,7 +69,7 @@ public final class Fixture {
     }
 
     /** Abklingzeit eines Notschalters in Sekunden. */
-    static final double CONSOLE_COOLDOWN = 14;
+    static final double CONSOLE_COOLDOWN_SECONDS = 14;
 
     /** Dauer, in der der Stempel herunterfährt, in Sekunden (eigener Wert, nicht abgeleitet). */
     private static final double PRESS_STRIKE_SECONDS = .25;
@@ -214,7 +214,7 @@ public final class Fixture {
      * @return Bereitschaft eines Notschalters, 0 gerade benutzt bis 1 bereit
      */
     public double charge() {
-        return kind == Kind.CONSOLE ? 1 - cooldown / CONSOLE_COOLDOWN : 1;
+        return kind == Kind.CONSOLE ? 1 - cooldown / CONSOLE_COOLDOWN_SECONDS : 1;
     }
 
     /** Verbleibende Sekunden, in denen die Anlage abgeschaltet ist. */

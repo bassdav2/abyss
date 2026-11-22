@@ -17,13 +17,13 @@ package ch.zhaw.abyss.domain;
  */
 record FixtureCycle(double length, double warningAt, double activeAt, double activeUntil) {
     /** Taktlänge der Presse in Sekunden. */
-    static final double PRESS_CYCLE = 4.4;
+    private static final double PRESS_CYCLE_LENGTH_SECONDS = 4.4;
 
     /** Taktlänge des Windes in Sekunden. */
-    static final double FAN_CYCLE = 7;
+    private static final double FAN_CYCLE_LENGTH_SECONDS = 7;
 
     /** Taktlänge des Lasers in Sekunden. */
-    static final double LASER_CYCLE = 5;
+    private static final double LASER_CYCLE_LENGTH_SECONDS = 5;
 
     /** Beginn der Warnung des Windes im Takt in Sekunden. */
     private static final int FAN_WARNING_AT_SECONDS = 3;
@@ -54,12 +54,16 @@ record FixtureCycle(double length, double warningAt, double activeAt, double act
 
     /** Takt des Windes: Warnung ab 3 s, Wirkung ab 4 s bis zum Taktende. */
     static final FixtureCycle FAN =
-            new FixtureCycle(FAN_CYCLE, FAN_WARNING_AT_SECONDS, FAN_ACTIVE_AT_SECONDS, FAN_CYCLE);
+            new FixtureCycle(
+                    FAN_CYCLE_LENGTH_SECONDS,
+                    FAN_WARNING_AT_SECONDS,
+                    FAN_ACTIVE_AT_SECONDS,
+                    FAN_CYCLE_LENGTH_SECONDS);
 
     /** Takt der Presse: Warnung ab 2.5 s, Schlag von 3.3 s bis 3.55 s. */
     static final FixtureCycle PRESS =
             new FixtureCycle(
-                    PRESS_CYCLE,
+                    PRESS_CYCLE_LENGTH_SECONDS,
                     PRESS_WARNING_AT_SECONDS,
                     PRESS_STRIKE_AT_SECONDS,
                     PRESS_STRIKE_UNTIL_SECONDS);
@@ -67,7 +71,10 @@ record FixtureCycle(double length, double warningAt, double activeAt, double act
     /** Takt des Lasers: Warnung ab 2 s, Wirkung ab 2.6 s bis zum Taktende. */
     static final FixtureCycle LASER =
             new FixtureCycle(
-                    LASER_CYCLE, LASER_WARNING_AT_SECONDS, LASER_ACTIVE_AT_SECONDS, LASER_CYCLE);
+                    LASER_CYCLE_LENGTH_SECONDS,
+                    LASER_WARNING_AT_SECONDS,
+                    LASER_ACTIVE_AT_SECONDS,
+                    LASER_CYCLE_LENGTH_SECONDS);
 
     /**
      * Rechnet die verstrichene Zeit auf die Zeit im Takt um: abgeschnitten auf ganze Millisekunden,

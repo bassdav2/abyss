@@ -113,7 +113,7 @@ final class Machinery {
     boolean use() {
         var m = console();
         if (m == null || !m.active() || run.view().phase() != GameRun.Phase.RUNNING) return false;
-        m.cooldown = Fixture.CONSOLE_COOLDOWN;
+        m.cooldown = Fixture.CONSOLE_COOLDOWN_SECONDS;
         if (ReactorBrain.vent(run)) {
             run.emit(
                     new GameEvent(
