@@ -12,11 +12,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  * @param anchorY Anker des Sprites, Zeile in Pixeln
  */
 record SpriteSpec(int width, int height, int anchorX, int anchorY) {
-    /**
-     * Legt eine leere Leinwand in der Grösse der Grafik an.
-     *
-     * @return neue, transparente Leinwand
-     */
+    /** Neue, transparente Leinwand in der Grösse der Grafik. */
     Painter canvas() {
         return new Painter(width, height);
     }

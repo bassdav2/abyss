@@ -68,38 +68,22 @@ final class RoomCanvas {
         this.art = art;
     }
 
-    /**
-     * Liefert die Leinwand.
-     *
-     * @return Leinwand des Raumbilds
-     */
+    /** Leinwand des Raumbilds. */
     Painter painter() {
         return painter;
     }
 
-    /**
-     * Liefert den Malstrom.
-     *
-     * @return Malstrom des Raumbilds, dasselbe Objekt bei jedem Aufruf
-     */
+    /** Malstrom des Raumbilds, bei jedem Aufruf dasselbe Objekt. */
     Random random() {
         return random;
     }
 
-    /**
-     * Liefert die Farbstimmung.
-     *
-     * @return Farbstimmung des Raums
-     */
+    /** Farbstimmung des Raums. */
     RoomScheme scheme() {
         return scheme;
     }
 
-    /**
-     * Liefert die Breite des Streifens.
-     *
-     * @return Breite in Pixeln
-     */
+    /** Breite des Streifens in Pixeln. */
     int width() {
         return width;
     }

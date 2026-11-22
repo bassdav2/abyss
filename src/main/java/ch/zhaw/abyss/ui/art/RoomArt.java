@@ -168,11 +168,7 @@ public final class RoomArt {
         this.scheme = scheme;
     }
 
-    /**
-     * Liefert die Breite des Streifens.
-     *
-     * @return Breite in Pixeln
-     */
+    /** Breite des Streifens in Pixeln. */
     public int width() {
         return width;
     }
@@ -187,76 +183,42 @@ public final class RoomArt {
         return pixels;
     }
 
-    /**
-     * Liefert die statischen Lichter.
-     *
-     * @return statische Lichter
-     */
+    /** Statische Lichter des Raumbilds. */
     public List<Light> lights() {
         return lights;
     }
 
-    /**
-     * Liefert die animierten Elemente.
-     *
-     * @return animierte Elemente
-     */
+    /** Animierte Elemente des Raumbilds. */
     public List<Prop> props() {
         return props;
     }
 
-    /**
-     * Liefert die Vordergrundsilhouetten.
-     *
-     * @return Vordergrundsilhouetten
-     */
+    /** Vordergrundsilhouetten des Raumbilds. */
     public List<Foreground> foreground() {
         return foreground;
     }
 
-    /**
-     * Liefert die Fenster zum Meer.
-     *
-     * @return Fenster
-     */
+    /** Fenster zum Meer. */
     public List<Window> windows() {
         return windows;
     }
 
-    /**
-     * Liefert die Grundlichtfarbe der Farbstimmung.
-     *
-     * @return Grundlichtfarbe (ARGB)
-     */
+    /** Grundlichtfarbe der Farbstimmung (ARGB). */
     public int ambient() {
         return scheme.ambient();
     }
 
-    /**
-     * Liefert die Grundlichtstärke der Farbstimmung.
-     *
-     * @return Grundlichtstärke von 0 bis 1
-     */
+    /** Grundlichtstärke der Farbstimmung von 0 bis 1. */
     public double ambientLevel() {
         return scheme.ambientLevel();
     }
 
-    /**
-     * Liefert die Akzentfarbe der Farbstimmung.
-     *
-     * @return Akzentfarbe der Sektion (ARGB)
-     */
+    /** Akzentfarbe der Sektion (ARGB). */
     public int accent() {
         return scheme.accent();
     }
 
-    /**
-     * Liefert die Lampenfarbe der Farbstimmung.
-     *
-     * <p>Ohne Aufrufer in {@code src/main}; Einstieg für die Tests ({@code ArtGolden}).
-     *
-     * @return Lampenfarbe der Sektion (ARGB)
-     */
+    /** Lampenfarbe der Sektion (ARGB); Einstieg für die Tests ({@code ArtGolden}). */
     public int lamp() {
         return scheme.lamp();
     }

@@ -25,11 +25,7 @@ final class ArtFont {
         this.font = font;
     }
 
-    /**
-     * Liefert das geteilte Exemplar.
-     *
-     * @return immer dieselbe Instanz
-     */
+    /** Geteiltes Exemplar, bei jedem Aufruf dieselbe Instanz. */
     static ArtFont get() {
         return INSTANCE;
     }

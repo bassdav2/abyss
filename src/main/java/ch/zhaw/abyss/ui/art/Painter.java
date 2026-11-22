@@ -39,20 +39,12 @@ public final class Painter {
         glow = new int[width * height];
     }
 
-    /**
-     * Liefert die Breite der Leinwand.
-     *
-     * @return Breite in Pixeln
-     */
+    /** Breite der Leinwand in Pixeln. */
     public int width() {
         return width;
     }
 
-    /**
-     * Liefert die Höhe der Leinwand.
-     *
-     * @return Höhe in Pixeln
-     */
+    /** Höhe der Leinwand in Pixeln. */
     public int height() {
         return height;
     }
