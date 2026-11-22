@@ -42,31 +42,25 @@ public enum Affix {
         this.tempoFactor = tempoFactor;
     }
 
-    /**
-     * @return angezeigter Name
-     */
+    /** Angezeigter Name. */
     public String title() {
         return title;
     }
 
-    /**
-     * @return Wirkung als Spieltext
-     */
+    /** Wirkung als Spieltext. */
     public String description() {
         return description;
     }
 
     /**
-     * @return Faktor auf Aushol- und Abklingzeit eines Gegners mit dieser Eigenschaft; 1 bedeutet
-     *     unverändert, «Flink» verkürzt beide
+     * Faktor auf Aushol- und Abklingzeit eines Gegners mit dieser Eigenschaft; 1 bedeutet
+     * unverändert, «Flink» verkürzt beide.
      */
     double tempoFactor() {
         return tempoFactor;
     }
 
-    /**
-     * @return {@code true} für jede Eigenschaft ausser {@link #NONE}
-     */
+    /** Ob dies eine Elite-Eigenschaft ist, also jede ausser {@link #NONE}. */
     public boolean elite() {
         return this != NONE;
     }

@@ -269,16 +269,12 @@ public class Enemy extends Actor {
         return true;
     }
 
-    /**
-     * @return Anteil des Rückstosses, der beim Gegner ankommt (1 = unverändert)
-     */
+    /** Anteil des Rückstosses, der beim Gegner ankommt (1 = unverändert). */
     double knockbackFactor() {
         return affix.elite() ? ELITE_KNOCKBACK_FACTOR : 1;
     }
 
-    /**
-     * @return Anteil eines Sogs, der beim Gegner ankommt (1 = unverändert)
-     */
+    /** Anteil eines Sogs, der beim Gegner ankommt (1 = unverändert). */
     double pullFactor() {
         return affix.elite() ? ELITE_PULL_FACTOR : 1;
     }
@@ -334,9 +330,7 @@ public class Enemy extends Actor {
         return 1 + kind.threat() + (affix.elite() ? ELITE_SHARD_BONUS : 0);
     }
 
-    /**
-     * @return Ereignis, das beim Ende des Gegners gemeldet wird
-     */
+    /** Ereignis, das beim Ende des Gegners gemeldet wird. */
     GameEvent.Type downEvent() {
         return affix.elite() ? GameEvent.Type.ELITE_DOWN : GameEvent.Type.ENEMY_DOWN;
     }
@@ -393,9 +387,7 @@ public class Enemy extends Actor {
         return enraged;
     }
 
-    /**
-     * @return Vorwarnung, solange der Gegner ausholt, sonst {@code null}
-     */
+    /** Vorwarnung, solange der Gegner ausholt, sonst {@code null}. */
     public Telegraph telegraph() {
         return state == State.WINDUP ? telegraph : null;
     }
@@ -430,9 +422,7 @@ public class Enemy extends Actor {
         return false;
     }
 
-    /**
-     * @return {@code true}, solange der Gegner nicht getroffen werden kann
-     */
+    /** Ob der Gegner gerade nicht getroffen werden kann. */
     public boolean untargetable() {
         return veiled || state == State.HIDDEN;
     }
@@ -442,16 +432,12 @@ public class Enemy extends Actor {
         return furious;
     }
 
-    /**
-     * @return Anteil des verbleibenden Lebens von 0 bis 1
-     */
+    /** Anteil des verbleibenden Lebens von 0 bis 1. */
     public double healthRatio() {
         return maxHealth <= 0 ? 0 : health / maxHealth;
     }
 
-    /**
-     * @return {@code true}, solange der Gegner lebt und nicht entkommen ist
-     */
+    /** Ob der Gegner lebt und nicht entkommen ist. */
     @Override
     public boolean alive() {
         return super.alive() && !escaped;
