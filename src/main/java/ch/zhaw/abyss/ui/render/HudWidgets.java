@@ -14,7 +14,7 @@ import ch.zhaw.abyss.ui.pixel.Sprite;
  *
  * <p>Nicht zuständig für den Tastenhinweis ({@link KeyPrompt}).
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler der HUD-Felder.
+ * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler {@link HudElement}.
  */
 final class HudWidgets {
     /** Halbdurchsichtige Füllung einer Platte. */

@@ -6,8 +6,7 @@ package ch.zhaw.abyss.ui.render;
  * <p>Nicht zuständig für die Blende: Die Ansichten berechnen die Deckkraft aus {@link #age()} und
  * {@link #max()} je mit eigenen Raten.
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Datenobjekt von {@link
- * HudMessages}.
+ * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler {@link HudMessages}.
  */
 final class HudMessage {
     /** Titel und Untertitel; der Untertitel ist leer, wenn es keinen gibt. */

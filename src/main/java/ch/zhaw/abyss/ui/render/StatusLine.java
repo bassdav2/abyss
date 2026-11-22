@@ -18,8 +18,9 @@ import java.util.ArrayList;
  * Zeichnet oben in der Mitte den Countdown des Hüllenbruchs, die Zeile zu Welle und Schwarm sowie
  * die Bedrohung.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Zustandslos.
  */
 final class StatusLine implements HudElement {
     /** Räume mit mehr Wellen als dieser Zahl zeigen den Wellenzähler: {@value}. */
@@ -92,7 +93,6 @@ final class StatusLine implements HudElement {
     /** Dunkelrote, halbdurchsichtige Füllung der Platte der Bedrohung. */
     private static final int THREAT_PLATE_FILL = 0xC0200608;
 
-    /** Deckkraft des Rahmens der Bedrohung: {@value}. */
     /** Deckkraft des Rahmens um die Bedrohungszeile: {@value}. */
     private static final double THREAT_BORDER_OPACITY_SHARE = .8;
 

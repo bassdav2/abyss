@@ -20,8 +20,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet oben rechts Raum, Durchlauf, Eskalation, Schrott und Kerne.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Nicht zustandslos: hält das Zucken der Schrottzahl.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Nicht zustandslos: hält das Zucken der Schrottzahl.
  */
 final class RunInfoPanel implements HudElement {
     /** Dauer, für die die Schrottzahl nach dem Einsammeln zuckt, in Sekunden: {@value}. */

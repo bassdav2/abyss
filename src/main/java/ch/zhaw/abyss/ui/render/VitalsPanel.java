@@ -19,9 +19,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet oben links Leben, Schild, Energie, Medkits sowie Stufe und XP.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Nicht zustandslos: hält die nachlaufende Lebensanzeige, die sich beim Zeichnen
- * fortschreibt.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Nicht zustandslos: hält die nachlaufende Lebensanzeige, die sich beim Zeichnen fortschreibt.
  */
 final class VitalsPanel implements HudElement {
     /**
@@ -185,7 +185,7 @@ final class VitalsPanel implements HudElement {
 
     /** Schreibt die nachlaufende Lebensanzeige einen Schritt fort und zeichnet die Lebensleiste. */
     private void drawHealth(Frame f, Player p) {
-        // Integrität mit nachlaufender Schadensanzeige
+        // Leben mit nachlaufender Schadensanzeige
         if (shownHealth < 0 || shownHealth < p.health()) shownHealth = p.health();
         shownHealth += (p.health() - shownHealth) * HEALTH_TRAIL_CATCH_UP_SHARE;
         panel(f, EDGE_MARGIN_UI_PX, EDGE_MARGIN_UI_PX, PANEL_WIDTH_UI_PX, PANEL_HEIGHT_UI_PX);
@@ -242,7 +242,7 @@ final class VitalsPanel implements HudElement {
     }
 
     private void drawRepairKits(Frame f, Player p) {
-        // Reparatursets als kleine Kreuze, daneben die Taste
+        // Medkits als kleine Kreuze, daneben die Taste
         int kits = p.stats().maxRepairKits();
         for (int i = 0; i < kits; i++) {
             int x = KITS_X_UI_PX + (i % KITS_PER_ROW) * KIT_STEP_X_UI_PX,
@@ -266,7 +266,7 @@ final class VitalsPanel implements HudElement {
     }
 
     private void drawLevel(Frame f, GameRun run, Player p, double time) {
-        // Überladung: violette Leiste zur nächsten Stufe, Stufe als grosse Zahl
+        // XP: violette Leiste zur nächsten Stufe, Stufe als grosse Zahl
         double need = GameRun.xpToNext(p.level());
         boolean pending =
                 run.pendingLevelUps() > 0 && ((int) (time * LEVEL_BLINK_PER_SECOND)) % 2 == 0;

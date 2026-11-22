@@ -18,8 +18,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet unten links Waffe, Fähigkeit und Ausweichen mit Abklingzeit und Stufe.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Zustandslos.
  */
 final class LoadoutPanel implements HudElement {
     /** Höhe der Feldreihe, gleich der Kantenlänge eines Felds, in Oberflächenpixeln: {@value}. */

@@ -22,8 +22,9 @@ import java.util.Comparator;
 /**
  * Zeichnet unten rechts die Upgrades als Raster, Evolutionen zuerst, dann die stärksten.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Zustandslos.
  */
 final class UpgradeGrid implements HudElement {
     /** Spalten des Rasters; mehr Upgrades als Spalten mal Zeilen stehen nur unter Tab: {@value}. */

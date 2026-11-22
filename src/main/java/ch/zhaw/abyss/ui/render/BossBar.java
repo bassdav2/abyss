@@ -15,8 +15,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet unten in der Mitte die Lebensleiste des Wächters mit Namen und Zustandshinweis.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Zustandslos.
  */
 final class BossBar implements HudElement {
     /** Breite der Lebensleiste des Wächters in Oberflächenpixeln: {@value}. */

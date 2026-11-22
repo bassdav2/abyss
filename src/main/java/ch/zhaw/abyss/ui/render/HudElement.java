@@ -6,9 +6,9 @@ import ch.zhaw.abyss.ui.pixel.Frame;
 /**
  * Ein Feld des HUD, das sich aus dem Zustand des Tauchgangs auf die Oberflächenebene zeichnet.
  *
- * <p>Muster: Strategie (Schnittstelle), Kontext {@link HudRenderer}; konkrete Strategien {@link
- * VitalsPanel}, {@link RunInfoPanel}, {@link StatusLine}, {@link LoadoutPanel}, {@link
- * UpgradeGrid}, {@link TutorialHints}, {@link BossBar}.
+ * <p>Muster: Strategie (Strategie), Mitspieler {@link HudRenderer} (Kontext), {@link VitalsPanel},
+ * {@link RunInfoPanel}, {@link StatusLine}, {@link LoadoutPanel}, {@link UpgradeGrid}, {@link
+ * TutorialHints} und {@link BossBar} (konkrete Strategien).
  */
 interface HudElement {
     /**

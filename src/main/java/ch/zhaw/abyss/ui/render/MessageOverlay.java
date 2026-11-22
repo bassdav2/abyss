@@ -18,8 +18,7 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
  *
  * <p>Nicht zuständig für den Boss-Auftritt ({@link BossIntroOverlay}).
  *
- * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Ansicht zum Modell {@link
- * HudMessages}.
+ * <p>Muster: Pure Fabrication (aus {@link HudRenderer} gelöst), Mitspieler {@link HudMessages}.
  */
 final class MessageOverlay {
     /** Zahl der Meldungen in der kompakten Kopfzeile; nur die neueste: {@value}. */

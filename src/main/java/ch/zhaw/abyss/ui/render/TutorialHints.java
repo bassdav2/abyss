@@ -13,8 +13,9 @@ import ch.zhaw.abyss.ui.pixel.PixelFont;
 /**
  * Zeichnet im ersten Raum des ersten Durchlaufs die Hinweise zur Steuerung.
  *
- * <p>Muster: Strategie (konkrete Strategie), Kontext {@link HudRenderer}, Schnittstelle {@link
- * HudElement}. Zustandslos.
+ * <p>Muster: Strategie (konkrete Strategie), Mitspieler {@link HudRenderer}, {@link HudElement}.
+ *
+ * <p>Zustandslos.
  */
 final class TutorialHints implements HudElement {
     /** Dauer, für die die Steuerungshinweise beim Raumbeginn stehen, in Sekunden: {@value}. */
