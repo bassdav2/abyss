@@ -8,8 +8,8 @@ import ch.zhaw.abyss.domain.RoomTheme;
 import java.util.Random;
 
 /**
- * Möbliert einen Raum nach seinem Thema: stellt Möbel entlang der Wand und das Schaustück des
- * Themas auf.
+ * Stattet einen Raum nach seinem Thema aus: stellt Möbel entlang der Wand und das Schaustück des
+ * Themas auf und legt fest, ob das Thema Panoramafenster bekommt.
  *
  * <p>Zeichnungsdaten: Koordinaten in Pixeln des Raumstreifens, Ursprung oben links.
  *
