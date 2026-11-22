@@ -18,20 +18,25 @@ skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
 title Sequenz: Raumwechsel und Sicherung (UC-01, Schritte 6–7, Systemoperation chooseNextRoom)
-participant ":RunScreens" as U
+participant ":RouteScreen" as U
 participant ":GameService" as S
 participant ":GameRun" as R
-participant ":RoomGenerator" as G
+participant ":RoomGenerator\n«Fassade»" as G
 participant ":GameRepository" as Repo
 U -> S : chooseNextRoom(abzweig)
 S -> R : chooseNextRoom(abzweig)
 R -> R : Phase ROOM_CLEARED prüfen
 R -> G : choices(tiefe + 1)
-G --> R : RoomPlan (1–2, bei Bedarf erzeugt)
-R -> R : enterRoom(plan): Figur, Gefahren, Kisten
-R -> R : spawnWave() oder clearRoom()
+loop je Abzweig
+ G -> G : room(tiefe, abzweig): RoomStreams,\nSchritte (Layout, Zustand, Bedrohung, Wellen,\nHindernisse, Technik, Schwärme), RoomDraft
+end
+G --> R : RoomPlan (1–2)
+R -> R : Loot: Fundstücke einsammeln
+R -> R : enterRoom(plan): Zufallsstrom, Figur, Gefahren,\nKisten, Technik, checkpoint = snapshot()
+R -> R : WaveSequence: erste Welle oder clearRoom()
 R --> S : true
-S -> S : saveRoom()
+S -> S : saveRoom(): ProgressLedger.bank
+S -> Repo : saveProfile(profile)
 S -> Repo : saveCheckpoint(run.checkpoint())
 S -> S : recordOutcome()
 S --> U : true

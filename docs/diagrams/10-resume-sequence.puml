@@ -18,16 +18,26 @@ skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
 title Sequenz: Fortsetzen (UC-01, Erweiterung 1a)
-participant ":GameWindow" as W
+participant ":RunSession" as W
 participant ":GameService" as S
-participant ":FileGameRepository" as F
+participant ":FileGameRepository\n«Adapter»" as F
+participant ":CheckpointCodec\n«Data Mapper»" as Codec
 participant "GameRun" as R
+participant "CheckpointValidator" as V
 S -> F : loadCheckpoint()
-F --> S : RunCheckpoint (Format 3, ggf. migriert)
+F -> F : SaveFiles: lesen, Formatstempel prüfen
+opt Format 1 oder 2
+ F -> F : LegacyCheckpoint.migrate(einträge)
+end
+F -> Codec : read(einträge)
+Codec --> F : RunCheckpoint «Memento»
+F --> S : Optional(RunCheckpoint)
 W -> S : resume()
-S -> R : restore(checkpoint, itemPool, weaponPool)
-R -> R : Werte prüfen, Route nachbauen, enterRoom()
+S -> R : restore(checkpoint, itemPool, weaponPool, meta)
+R -> V : Werte, Ressourcen, Raum, Route prüfen (gestuft)
+R -> R : RoomGenerator nachbauen, Route übernehmen, enterRoom()
 R --> S : run
+S -> S : ProgressLedger.resumeFrom(run)
 S --> W : Optional(run)
 
 @enduml

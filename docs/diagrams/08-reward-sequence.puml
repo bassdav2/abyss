@@ -17,26 +17,37 @@ skinparam packageBorderColor #6E8B91
 skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
-title Sequenz: Bergung wählen (UC-01, Schritt 5, Systemoperation take)
+title Sequenz: Beute wählen (UC-01, Schritt 5, Systemoperation take)
 actor "Spieler/in" as P
-participant ":GameWindow" as W
-participant ":RunScreens" as U
+participant ":PlayScreen" as K
+participant ":RunSession" as RS
+participant ":RewardScreen" as U
 participant ":GameService" as S
 participant ":GameRun" as R
+participant ":Rewards\n«Fassade»" as RW
+participant ":Reward\n(z. B. InstallUpgrade)" as RE
 participant ":Player" as Pl
-P -> W : E
-W -> R : interaction()
-R --> W : REWARD
-W -> U : reward() zeigt offers()
+P -> K : E
+K -> RS : interact()
+RS -> R : interaction()
+R --> RS : REWARD
+RS -> U : Bildschirm zeigt offers()
 P -> U : Angebot 2
 U -> S : take(offers().get(1))
 S -> R : take(offer)
-R -> R : Phase, Angebot, Preis prüfen
-R -> Pl : install(item) / weapon wechseln
+R -> RW : take(offer)
+RW -> RW : Phase, Auslage, Preis prüfen
+RW -> RE : offer.reward().grant(run, player)
+RE -> RE : refusedBy(player)?
+RE -> Pl : applyTo: install(item)
 Pl -> Pl : recompute(): StatSheet
-R -> R : rewardAvailable = false
+RE -> R : announce: emit(UPGRADE)
+RE --> RW : true
+RW -> RW : Schrott abziehen, Auslage schliessen
+RW --> R : true
+R -> R : neue Synergien melden
 R --> S : true
 S --> U : true
-U -> W : play()
+U -> U : navigation.play()
 
 @enduml

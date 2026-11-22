@@ -18,27 +18,34 @@ skinparam stateBackgroundColor #EAF3F2
 skinparam stateBorderColor #355863
 hide empty members
 title Sequenz: Werkzeugtreffer in einem Simulationsschritt (Systemoperation step)
-participant ":GameWindow" as W
+participant ":FrameLoop" as W
 participant ":GameService" as S
 participant ":GameRun" as R
-participant ":Combat" as C
-participant ":Enemy" as E
+participant ":Arsenal" as A
+participant ":Combat\n«Fassade»" as C
+participant ":EnemyHit" as H
+participant ":EnemyUpkeep" as U
+participant ":Brain" as B
 participant ":WorldRenderer" as V
 W -> S : step(1/120 s, input)
 S -> R : update(1/120 s, input)
-R -> R : updatePlayer(): startSwing / updateSwing
-alt aktives Trefferfenster
- R -> C : hitEnemy(enemy, schaden, MELEE, rückstoss, x)
- C -> C : Kritik, Module, Panzerung, Zustände
- C -> E : Integrität senken, Rückstoss
+R -> A : update(seconds, input)
+A -> A : ComboAttack: startSwing / updateSwing
+alt aktives Trefferfenster (StrikeZone)
+ A -> C : hitEnemy(enemy, schaden, MELEE, rückstoss, x)
+ C -> H : apply(enemy, schaden, MELEE, rückstoss, x)
+ H -> H : DamageFactors: Herkunft, Krit, Angriffsboni,\nBlock und Panzer, Zustand, Deckung
+ H -> R : emit(HIT / CRIT)
+ H -> H : HitReactions: Rückstoss, Zustände
  opt besiegt
-  C -> R : Beute, Kerne, Auslöser-Module
+  H -> H : EnemyDefeat: Zählung, Beute, Abschuss-Upgrades
  end
- C -> R : emit(HIT / CRIT)
 end
-R -> E : behavior.update(): Vorwarnung, Angriff
+R -> U : update(seconds)
+U -> B : behavior.update(enemy, run, seconds)
+B -> B : Vorlauf, dann BrainState des Zustands:\nVorwarnung, Angriff
 S -> S : recordOutcome()
 W -> R : drainEvents()
-W -> V : event(e) → Funken, Zahlen, Trefferpause
+W -> V : event(e, run, settings) → Funken, Zahlen, Trefferpause
 
 @enduml
