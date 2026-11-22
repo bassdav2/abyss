@@ -14,8 +14,37 @@ import java.util.List;
  * Schadensrechnung ({@link Combat}).
  *
  * <p>Die Felder sind paketintern, weil die Verhalten, {@link Combat} und {@link GameRun} sie direkt
- * lesen und schreiben. Einige Arbeitsfelder bedeuten je Art etwas anderes; die Bedeutungen stehen
- * am Feld.
+ * lesen und schreiben. Einige Arbeitsfelder bedeuten je Gehirn etwas anderes:
+ *
+ * <table>
+ *   <caption>Arbeitsfeld und seine Bedeutung je Gehirn</caption>
+ *   <tr><th>Arbeitsfeld</th><th>Bedeutung je Gehirn</th></tr>
+ *   <tr><td>{@code aux}</td>
+ *       <td>{@link HiveBrain}: Eskalation des Tauchgangs beim Erscheinen. {@link WardenBrain}:
+ *           über 0, wenn ein Ankertreffer den Stampfer erzwungen hat. {@link ReactorBrain}:
+ *           Drehrichtung der Kernspirale, vor jedem Angriff neu gezogen (1 oder -1).
+ *           {@link EmpressBrain}: Drehrichtung von Sonnentanz und Regenbogen (1 oder -1).</td></tr>
+ *   <tr><td>{@code clock}</td>
+ *       <td>{@link WardenBrain}, {@link BroodBrain}, {@link EmpressBrain}: Sekunden seit Beginn
+ *           des Angriffs, in jedem Angriffsschritt fortgeschrieben; die Finte des Schottmeisters
+ *           setzt sie beim Bremsen zurück. {@link ReactorBrain}: vor jedem Angriff 0, nur die
+ *           Kernspirale zählt weiter. {@link CaptainBrain}: ungenutzt.</td></tr>
+ *   <tr><td>{@code step}</td>
+ *       <td>{@link WardenBrain}: Schrittmarke des laufenden Musters, von {@code UNMARKED} bis
+ *           {@code FEINT_RETURNING}; {@code HOOKED} heisst, der Anker hat getroffen.
+ *           {@link EmpressBrain}: höchste Phase, für die sie schon entrückt ist.</td></tr>
+ *   <tr><td>{@code burst}</td>
+ *       <td>{@link TurretBrain}, {@link SeekerBrain}: abgegebene Schüsse der Salve.
+ *           {@link ReactorBeam}: Höhe des Strahls (0 tief, 1 hoch), nur beim Ausholen.</td></tr>
+ *   <tr><td>{@code homeX}</td>
+ *       <td>{@link WardenLeap}: waagrechtes Tempo des Sprungs in Welteinheiten je Sekunde.
+ *           {@link EmpressDash}: Lage x des Startplatzes an der Wand. Sonst: Lage x beim
+ *           Erscheinen.</td></tr>
+ *   <tr><td>{@code targetX}, {@code targetY}</td>
+ *       <td>Alle: Lage der Figur beim Ausholen. {@link BroodWhirl}: {@code targetX} folgt der
+ *           Figur mit jeder Säuresalve. {@link ReactorBeam}, {@link EmpressDash}: {@code targetY}
+ *           ist die Höhe des Strahls oder der Sturzbahn.</td></tr>
+ * </table>
  *
  * <p>Muster: Strategie (Kontext), Mitspieler {@link EnemyBehavior}; Information Expert für die
  * Reaktionen eines Gegners.
@@ -81,7 +110,10 @@ public class Enemy extends Actor {
     /** Abklingzeit in Sekunden bis zum nächsten Angriff; ab 0 darf der Gegner wieder ausholen. */
     double actionCooldown;
 
-    /** Zielpunkt des laufenden Angriffs in Welteinheiten, beim Ausholen gemerkt. */
+    /**
+     * Zielpunkt des laufenden Angriffs in Welteinheiten, beim Ausholen gemerkt; einzelne Muster
+     * überschreiben ihn (Tabelle im Klassenkommentar).
+     */
     double targetX, targetY;
 
     /** Code des gewählten Angriffsmusters; die Codes legt das jeweilige Verhalten fest. */
@@ -94,9 +126,8 @@ public class Enemy extends Actor {
     int phase;
 
     /**
-     * Zähler innerhalb eines Angriffs, vor jedem Angriff auf 0 gesetzt. Geschützturm und
-     * Suchlichtsonde: abgegebene Schüsse der Salve. Reaktorkern: Höhe des Strahls (0 tief, 1 hoch),
-     * nur während des Ausholens gültig.
+     * Zähler innerhalb eines Angriffs, vor jedem Angriff auf 0 gesetzt; Bedeutung je Gehirn in der
+     * Tabelle im Klassenkommentar.
      */
     int burst;
 
@@ -126,26 +157,18 @@ public class Enemy extends Actor {
     double regenDelay;
 
     /**
-     * Lage x beim Erscheinen in Welteinheiten. Zwei Bosse überschreiben den Wert: der Schottmeister
-     * mit dem waagrechten Tempo seines Sprungs, die Prismenkaiserin mit der Zielwand ihres
-     * Ansturms.
+     * Lage x beim Erscheinen in Welteinheiten; zwei Muster der Bosse überschreiben den Wert
+     * (Tabelle im Klassenkommentar).
      */
     double homeX;
 
-    /**
-     * Freier Merker der Verhalten. Brutnest: Eskalation des Tauchgangs beim Erscheinen.
-     * Schottmeister: über 0, wenn sein Anker getroffen hat. Reaktorkern und Prismenkaiserin:
-     * Drehrichtung 1 oder -1.
-     */
+    /** Freier Merker der Gehirne; Bedeutung je Gehirn in der Tabelle im Klassenkommentar. */
     double aux;
 
-    /** Zeitgeber der Bosse in Sekunden, meist seit Beginn des laufenden Angriffs. */
+    /** Zeitgeber der Bosse in Sekunden; je Gehirn anders gezählt (Tabelle im Klassenkommentar). */
     double clock;
 
-    /**
-     * Freier Schrittzähler der Bosse. Schottmeister: Teilschritt des laufenden Musters und Marke
-     * für einen sitzenden Anker. Prismenkaiserin: zuletzt verarbeitete Phase.
-     */
+    /** Schrittmarke der Bosse; Bedeutung je Gehirn in der Tabelle im Klassenkommentar. */
     int step;
 
     /** Panzerschwarm: normale Treffer wirken nur gedämpft. */
