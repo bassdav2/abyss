@@ -17,7 +17,7 @@ import java.util.Map;
  * verbucht ist.
  *
  * <p>Nicht zuständig für die Höhe der Belohnungen ({@link ProgressRules}) und fürs Speichern
- * ({@link GameService}). Setzt keine Folge der Systemoperationen voraus: {@link #bank} und {@link
+ * ({@link SaveKeeper}). Setzt keine Folge der Systemoperationen voraus: {@link #bank} und {@link
  * #settle} sind in jeder Phase und beliebig oft aufrufbar.
  *
  * <p>Muster: Pure Fabrication (aus {@link GameService} gelöst), Mitspieler {@link ProgressRules},

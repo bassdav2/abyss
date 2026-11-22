@@ -22,6 +22,7 @@ final class RunStart {
     /** Stellenwert des Monats im Seed JJJJMMTT. */
     private static final long DAILY_SEED_MONTH_PLACE_VALUE = 100L;
 
+    /** Nur statische Funktionen, keine Exemplare. */
     private RunStart() {}
 
     /**

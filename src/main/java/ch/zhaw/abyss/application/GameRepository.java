@@ -11,8 +11,8 @@ import java.util.Optional;
  * infrastructure.FileGameRepository} implementiert es von aussen (Dependency Inversion). So hat
  * {@code application} keine Abhängigkeit nach aussen.
  *
- * <p>Muster: Port (Port), Adapter {@code infrastructure.FileGameRepository}, Mitspieler {@link
- * GameService} als Verwahrer des Mementos {@link RunCheckpoint}.
+ * <p>Muster: Port, Adapter {@code infrastructure.FileGameRepository}, Mitspieler {@link SaveKeeper}
+ * als Verwahrer des Mementos {@link RunCheckpoint}.
  */
 public interface GameRepository {
     /**

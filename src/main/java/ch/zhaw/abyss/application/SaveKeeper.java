@@ -8,6 +8,13 @@ import java.util.Optional;
 
 /**
  * Verwahrt Profil und Spielstand im Repository und sammelt die Meldungen gescheiterter Zugriffe.
+ * Ein- und Ausgabefehler des Repositorys werden zu Meldungen statt zu Ausnahmen; die Oberfläche
+ * entnimmt die letzte Meldung über {@link GameService#takeStorageMessage}.
+ *
+ * <p>Nicht zuständig dafür, wann gesichert oder entfernt wird ({@link GameService}), und für Pfade
+ * und Dateiformate ({@link GameRepository}).
+ *
+ * <p>Muster: Memento (Verwahrer), Urheber {@link GameRun}, Memento {@link RunCheckpoint}.
  */
 final class SaveKeeper {
     /** Speicherzugriff für Profil und Spielstand. */

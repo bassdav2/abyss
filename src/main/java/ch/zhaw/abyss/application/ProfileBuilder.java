@@ -13,7 +13,8 @@ import java.util.Set;
  * und Schwierigkeit.
  *
  * <p>Nicht zuständig für die Regeln der Verbuchung ({@link ProgressLedger}). Die Felder sind
- * paketintern, weil {@link GameService}, {@link ProgressLedger} und Tests sie direkt schreiben.
+ * paketintern, weil {@link ProfileTransitions}, {@link ProgressLedger} und Tests sie direkt
+ * schreiben.
  *
  * <p>Muster: Erbauer (Erbauer), Mitspieler {@link Profile} (Produkt).
  */

@@ -15,23 +15,20 @@ import java.util.Optional;
 /**
  * Einziger Einstieg der Oberfläche in die Anwendungsschicht: Tauchgang beginnen, fortsetzen,
  * sichern, Ergebnis verbuchen, freischalten und Aussehen wählen. Koordiniert Domäne, Hauptbuch und
- * Repository und rechnet selbst nicht.
+ * Speicher und rechnet selbst nicht.
  *
  * <p>Nicht zuständig für Spielregeln (Domäne, {@link GameRun}), für Belohnungsregeln ({@link
  * ProgressRules}), für das Verbuchen ({@link ProgressLedger}), für Startprüfung und Startwerte
- * ({@link RunStart}), für die Übergänge des Profils ({@link ProfileTransitions}) und für
- * Dateiformate ({@link GameRepository}).
+ * ({@link RunStart}), für die Übergänge des Profils ({@link ProfileTransitions}) und für das
+ * Verwahren von Profil und Spielstand ({@link SaveKeeper}).
  *
- * <p>Rolle Controller: Alle Systemoperationen eines Tauchgangs ({@link #step}, {@link
- * #chooseNextRoom}, {@link #take} …) laufen über diese Klasse; wann gesichert und wann das Ergebnis
- * verbucht wird, entscheidet allein sie. Abgrenzung zu {@link GameRun}: Der Tauchgang ist die
- * Fassade und Grenze der Domäne; er kennt weder Profil noch Speicher. Der Controller steht darüber,
- * ruft ihn in fester Folge auf und verwahrt seine Spielstände.
+ * <p>Alle Systemoperationen eines Tauchgangs ({@link #step}, {@link #chooseNextRoom}, {@link #take}
+ * …) laufen über diese Klasse; wann gesichert und wann das Ergebnis verbucht wird, entscheidet
+ * allein sie. Der Tauchgang ist Fassade und Grenze der Domäne und kennt weder Profil noch Speicher;
+ * der Controller ruft ihn in fester Folge auf.
  *
- * <p>Muster: Controller (Systemoperationen der Oberfläche), Mitspieler {@link ProgressLedger},
- * {@link RunStart}, {@link ProfileTransitions}, {@link GameRepository}.
- *
- * <p>Muster: Memento (Verwahrer), Urheber {@link GameRun}, Memento {@link RunCheckpoint}.
+ * <p>Muster: Controller (Systemoperationen der Anwendungsfälle), Mitspieler {@link ProgressLedger},
+ * {@link RunStart}, {@link ProfileTransitions}, {@link SaveKeeper}.
  */
 public final class GameService {
     /** Verwahrt Profil und Spielstand und sammelt die Speichermeldungen. */
@@ -62,10 +59,7 @@ public final class GameService {
     }
 
     /**
-     * Seed des Tagestauchgangs: Alle, die am selben Tag tauchen, erhalten dieselbe Route.
-     *
-     * @param date Kalendertag
-     * @return Seed in der Form JJJJMMTT
+     * Seed JJJJMMTT des Tagestauchgangs; alle, die am selben Tag tauchen, erhalten dieselbe Route.
      */
     public static long dailySeed(LocalDate date) {
         return RunStart.dailySeed(date);
