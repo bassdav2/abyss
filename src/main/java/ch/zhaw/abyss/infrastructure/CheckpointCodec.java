@@ -135,96 +135,99 @@ final class CheckpointCodec {
     /**
      * Liest einen Spielstand; Upgrades und Route werden vor den übrigen Werten gelesen.
      *
-     * @param p Einträge im Format 3
+     * @param properties Einträge im Format 3
      * @return gelesener Spielstand
      * @throws NumberFormatException wenn der Seed fehlt oder eine Zahl unlesbar ist
      * @throws IllegalArgumentException wenn Klasse, Waffe oder Fähigkeit unbekannt sind
      */
-    static RunCheckpoint read(Properties p) {
-        var items = items(p);
-        var route = route(p);
+    static RunCheckpoint read(Properties properties) {
+        var items = items(properties);
+        var route = route(properties);
         return new RunCheckpoint(
-                Long.parseLong(p.getProperty(KEY_SEED)),
-                integer(p, KEY_CYCLE, 0),
-                integer(p, KEY_PRESSURE, 0),
-                integer(p, KEY_DEPTH, 0),
-                integer(p, KEY_BRANCH, 0),
-                DiverClass.valueOf(p.getProperty(KEY_DIVER, DEFAULT_DIVER)),
-                Weapon.valueOf(p.getProperty(KEY_WEAPON, DEFAULT_WEAPON)),
-                integer(p, KEY_WEAPON_LEVEL, 0),
-                ActiveModule.valueOf(p.getProperty(KEY_MODULE, DEFAULT_MODULE)),
-                flag(p, KEY_EXPLORER, false),
-                number(p, KEY_HEALTH, DEFAULT_HEALTH),
-                number(p, KEY_ENERGY, DEFAULT_ENERGY),
-                integer(p, KEY_SALVAGE, 0),
-                integer(p, KEY_REPAIR_KITS, DEFAULT_REPAIR_KITS),
+                Long.parseLong(properties.getProperty(KEY_SEED)),
+                integer(properties, KEY_CYCLE, 0),
+                integer(properties, KEY_PRESSURE, 0),
+                integer(properties, KEY_DEPTH, 0),
+                integer(properties, KEY_BRANCH, 0),
+                DiverClass.valueOf(properties.getProperty(KEY_DIVER, DEFAULT_DIVER)),
+                Weapon.valueOf(properties.getProperty(KEY_WEAPON, DEFAULT_WEAPON)),
+                integer(properties, KEY_WEAPON_LEVEL, 0),
+                ActiveModule.valueOf(properties.getProperty(KEY_MODULE, DEFAULT_MODULE)),
+                flag(properties, KEY_EXPLORER, false),
+                number(properties, KEY_HEALTH, DEFAULT_HEALTH),
+                number(properties, KEY_ENERGY, DEFAULT_ENERGY),
+                integer(properties, KEY_SALVAGE, 0),
+                integer(properties, KEY_REPAIR_KITS, DEFAULT_REPAIR_KITS),
                 items,
-                integer(p, KEY_KILLS, 0),
-                number(p, KEY_ELAPSED, 0),
+                integer(properties, KEY_KILLS, 0),
+                number(properties, KEY_ELAPSED, 0),
                 route,
-                integer(p, KEY_CORES, 0),
-                flag(p, KEY_REVIVE_USED, false),
-                integer(p, KEY_RUSH_STACKS, 0),
-                number(p, KEY_HEALTH_PENALTY, 0),
-                number(p, KEY_BONUS_HEALTH, 0),
-                integer(p, KEY_LEVEL, 0),
-                number(p, KEY_XP, 0),
-                integer(p, KEY_PENDING_LEVEL_UPS, 0));
+                integer(properties, KEY_CORES, 0),
+                flag(properties, KEY_REVIVE_USED, false),
+                integer(properties, KEY_RUSH_STACKS, 0),
+                number(properties, KEY_HEALTH_PENALTY, 0),
+                number(properties, KEY_BONUS_HEALTH, 0),
+                integer(properties, KEY_LEVEL, 0),
+                number(properties, KEY_XP, 0),
+                integer(properties, KEY_PENDING_LEVEL_UPS, 0));
     }
 
     /**
      * Schreibt einen Spielstand in neue Einträge ohne Formatstempel; je Upgrade entsteht ein
      * Eintrag {@code item.<NAME>}.
      *
-     * @param c Spielstand
+     * @param checkpoint Spielstand
      * @return Einträge
      */
-    static Properties write(RunCheckpoint c) {
-        var p = new Properties();
-        p.setProperty(KEY_SEED, "" + c.seed());
-        p.setProperty(KEY_CYCLE, "" + c.cycle());
-        p.setProperty(KEY_PRESSURE, "" + c.pressure());
-        p.setProperty(KEY_DEPTH, "" + c.depth());
-        p.setProperty(KEY_BRANCH, "" + c.branch());
-        p.setProperty(KEY_DIVER, c.diver().name());
-        p.setProperty(KEY_WEAPON, c.weapon().name());
-        p.setProperty(KEY_WEAPON_LEVEL, "" + c.weaponLevel());
-        p.setProperty(KEY_MODULE, c.module().name());
-        p.setProperty(KEY_EXPLORER, "" + c.explorer());
-        p.setProperty(KEY_HEALTH, "" + c.health());
-        p.setProperty(KEY_ENERGY, "" + c.energy());
-        p.setProperty(KEY_SALVAGE, "" + c.salvage());
-        p.setProperty(KEY_REPAIR_KITS, "" + c.repairKits());
-        p.setProperty(KEY_KILLS, "" + c.kills());
-        p.setProperty(KEY_ELAPSED, "" + c.elapsed());
-        p.setProperty(KEY_CORES, "" + c.cores());
-        p.setProperty(KEY_REVIVE_USED, "" + c.reviveUsed());
-        p.setProperty(KEY_RUSH_STACKS, "" + c.rushStacks());
-        p.setProperty(KEY_HEALTH_PENALTY, "" + c.healthPenalty());
-        p.setProperty(KEY_BONUS_HEALTH, "" + c.bonusHealth());
-        p.setProperty(KEY_LEVEL, "" + c.level());
-        p.setProperty(KEY_XP, "" + c.xp());
-        p.setProperty(KEY_PENDING_LEVEL_UPS, "" + c.pendingLevelUps());
-        p.setProperty(
+    static Properties write(RunCheckpoint checkpoint) {
+        var properties = new Properties();
+        properties.setProperty(KEY_SEED, "" + checkpoint.seed());
+        properties.setProperty(KEY_CYCLE, "" + checkpoint.cycle());
+        properties.setProperty(KEY_PRESSURE, "" + checkpoint.pressure());
+        properties.setProperty(KEY_DEPTH, "" + checkpoint.depth());
+        properties.setProperty(KEY_BRANCH, "" + checkpoint.branch());
+        properties.setProperty(KEY_DIVER, checkpoint.diver().name());
+        properties.setProperty(KEY_WEAPON, checkpoint.weapon().name());
+        properties.setProperty(KEY_WEAPON_LEVEL, "" + checkpoint.weaponLevel());
+        properties.setProperty(KEY_MODULE, checkpoint.module().name());
+        properties.setProperty(KEY_EXPLORER, "" + checkpoint.explorer());
+        properties.setProperty(KEY_HEALTH, "" + checkpoint.health());
+        properties.setProperty(KEY_ENERGY, "" + checkpoint.energy());
+        properties.setProperty(KEY_SALVAGE, "" + checkpoint.salvage());
+        properties.setProperty(KEY_REPAIR_KITS, "" + checkpoint.repairKits());
+        properties.setProperty(KEY_KILLS, "" + checkpoint.kills());
+        properties.setProperty(KEY_ELAPSED, "" + checkpoint.elapsed());
+        properties.setProperty(KEY_CORES, "" + checkpoint.cores());
+        properties.setProperty(KEY_REVIVE_USED, "" + checkpoint.reviveUsed());
+        properties.setProperty(KEY_RUSH_STACKS, "" + checkpoint.rushStacks());
+        properties.setProperty(KEY_HEALTH_PENALTY, "" + checkpoint.healthPenalty());
+        properties.setProperty(KEY_BONUS_HEALTH, "" + checkpoint.bonusHealth());
+        properties.setProperty(KEY_LEVEL, "" + checkpoint.level());
+        properties.setProperty(KEY_XP, "" + checkpoint.xp());
+        properties.setProperty(KEY_PENDING_LEVEL_UPS, "" + checkpoint.pendingLevelUps());
+        properties.setProperty(
                 KEY_ROUTE,
-                c.route().stream()
+                checkpoint.route().stream()
                         .map(String::valueOf)
                         .collect(Collectors.joining(LIST_SEPARATOR)));
-        c.items()
-                .forEach((item, count) -> p.setProperty(KEY_ITEM_PREFIX + item.name(), "" + count));
-        return p;
+        checkpoint
+                .items()
+                .forEach(
+                        (item, count) ->
+                                properties.setProperty(KEY_ITEM_PREFIX + item.name(), "" + count));
+        return properties;
     }
 
     /**
      * Liest die Upgrades in der Folge der Enum-Konstanten; Stufe 0 fällt weg.
      *
-     * @param p Einträge im Format 3
+     * @param properties Einträge im Format 3
      * @return Upgrades mit Stufen
      */
-    private static Map<Item, Integer> items(Properties p) {
+    private static Map<Item, Integer> items(Properties properties) {
         var items = new EnumMap<Item, Integer>(Item.class);
         for (Item item : Item.values()) {
-            int count = integer(p, KEY_ITEM_PREFIX + item.name(), 0);
+            int count = integer(properties, KEY_ITEM_PREFIX + item.name(), 0);
             if (count != 0) items.put(item, count);
         }
         return items;
@@ -233,11 +236,11 @@ final class CheckpointCodec {
     /**
      * Liest die Route streng; jeder Eintrag wird getrimmt.
      *
-     * @param p Einträge im Format 3
+     * @param properties Einträge im Format 3
      * @return gewählte Abzweige in Raumfolge
      */
-    private static List<Integer> route(Properties p) {
-        return Arrays.stream(p.getProperty(KEY_ROUTE, DEFAULT_ROUTE).split(LIST_SEPARATOR))
+    private static List<Integer> route(Properties properties) {
+        return Arrays.stream(properties.getProperty(KEY_ROUTE, DEFAULT_ROUTE).split(LIST_SEPARATOR))
                 .map(String::trim)
                 .map(Integer::parseInt)
                 .toList();
