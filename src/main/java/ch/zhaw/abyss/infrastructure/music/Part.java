@@ -90,7 +90,7 @@ final class Part {
      * @return diese Stimme
      */
     Part bars(String spec) {
-        var kept = Notation.only(notes, spec, barBeats);
+        var kept = NoteLists.inBars(notes, spec, barBeats);
         notes.clear();
         notes.addAll(kept);
         return this;
