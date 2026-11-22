@@ -54,6 +54,13 @@ public final class MusicDirector {
     /** Index der letzten Bossphase mit eigener Intensität. */
     private static final int LAST_BOSS_PHASE = 2;
 
+    /**
+     * Intensität je Bossphase, Index ist die Phase bis {@link #LAST_BOSS_PHASE}; nie beschrieben.
+     */
+    private static final double[] BOSS_PHASE_INTENSITIES = {
+        FIRST_BOSS_PHASE_INTENSITY, SECOND_BOSS_PHASE_INTENSITY, LAST_BOSS_PHASE_INTENSITY
+    };
+
     /** Tempofaktor der rasenden Kaiserin. */
     private static final double FURY_TEMPO_FACTOR = 1.06;
 
@@ -142,14 +149,7 @@ public final class MusicDirector {
      * @return Intensität 0 bis 1
      */
     private static double bossIntensity(Enemy boss) {
-        return boss.furious()
-                ? 1
-                : new double[] {
-                            FIRST_BOSS_PHASE_INTENSITY,
-                            SECOND_BOSS_PHASE_INTENSITY,
-                            LAST_BOSS_PHASE_INTENSITY
-                        }
-                        [Math.min(LAST_BOSS_PHASE, boss.phase())];
+        return boss.furious() ? 1 : BOSS_PHASE_INTENSITIES[Math.min(LAST_BOSS_PHASE, boss.phase())];
     }
 
     /**
