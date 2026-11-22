@@ -57,7 +57,7 @@ final class EmpressBrood implements BossAttack {
                 run.spawner.summon(
                         EnemyKind.PRISM,
                         enemy.x + (i - 1) * SUMMON_SPACING,
-                        GameRun.FLOOR - SUMMON_HEIGHT - (i % 2) * MIDDLE_EXTRA_HEIGHT,
+                        WorldGeometry.FLOOR - SUMMON_HEIGHT - (i % 2) * MIDDLE_EXTRA_HEIGHT,
                         enemy);
     }
 

@@ -12,7 +12,7 @@ package ch.zhaw.abyss.domain;
 final class BroodSchool implements BossAttack {
     /** Höhen der drei Fischreihen in Welteinheiten: 40, 190 und 340 über dem Boden. */
     private static final double[] ROW_HEIGHTS = {
-        GameRun.FLOOR - 40, GameRun.FLOOR - 190, GameRun.FLOOR - 340
+        WorldGeometry.FLOOR - 40, WorldGeometry.FLOOR - 190, WorldGeometry.FLOOR - 340
     };
 
     /** Anzahl Höhen, auf denen Fische ziehen können ({@value}). */

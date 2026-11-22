@@ -40,7 +40,7 @@ final class CaptainWave implements BossAttack {
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         double width = run.view().layout().width();
         return Telegraph.floor(
-                TELEGRAPH_WALL_MARGIN, GameRun.FLOOR, width - TELEGRAPH_WALL_MARGIN, 0);
+                TELEGRAPH_WALL_MARGIN, WorldGeometry.FLOOR, width - TELEGRAPH_WALL_MARGIN, 0);
     }
 
     /** Angriffsdauer in Sekunden. */

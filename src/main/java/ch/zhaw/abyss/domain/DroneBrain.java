@@ -72,9 +72,9 @@ final class DroneBrain extends Brain {
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
         double base =
-                run.player.y < GameRun.FLOOR - RAISED_PLAYER_HEIGHT
+                run.player.y < WorldGeometry.FLOOR - RAISED_PLAYER_HEIGHT
                         ? run.player.y - HOVER_ABOVE_PLAYER
-                        : GameRun.FLOOR - HOVER_ABOVE_FLOOR;
+                        : WorldGeometry.FLOOR - HOVER_ABOVE_FLOOR;
         double y =
                 base
                         + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)

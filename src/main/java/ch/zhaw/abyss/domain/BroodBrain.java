@@ -49,7 +49,7 @@ final class BroodBrain extends BossBrain {
     static final int SCHOOL = 8;
 
     /** Schwebehöhe des Fusspunkts in Welteinheiten: 230 über dem Boden. */
-    static final double HOVER_FOOT_Y = GameRun.FLOOR - 230;
+    static final double HOVER_FOOT_Y = WorldGeometry.FLOOR - 230;
 
     /** Dauer der Tintenwolke in Sekunden ({@value}). */
     static final double INK_TIME = 6.5;
@@ -271,7 +271,7 @@ final class BroodBrain extends BossBrain {
      * @return {@code true}, wenn der Fusspunkt höchstens die Toleranz über dem Boden liegt
      */
     static boolean touchesFloor(Enemy enemy) {
-        return enemy.y >= GameRun.FLOOR - FLOOR_TOLERANCE;
+        return enemy.y >= WorldGeometry.FLOOR - FLOOR_TOLERANCE;
     }
 
     /**
@@ -281,6 +281,6 @@ final class BroodBrain extends BossBrain {
      * @param enemy gesteuerter Boss
      */
     static void sinkToFloor(Enemy enemy) {
-        Steering.flyTo(enemy, enemy.x, GameRun.FLOOR, SINK_SPEED);
+        Steering.flyTo(enemy, enemy.x, WorldGeometry.FLOOR, SINK_SPEED);
     }
 }

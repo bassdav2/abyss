@@ -50,8 +50,8 @@ final class CaptainCrossfire implements BossAttack {
     @Override
     public void chosen(Enemy enemy, GameRun run) {
         double width = run.view().layout().width();
-        double low = Math.min(GameRun.FLOOR - FIRST_VOLLEY_MIN_HEIGHT, run.player.centerY());
-        double high = GameRun.FLOOR - SECOND_VOLLEY_HEIGHT;
+        double low = Math.min(WorldGeometry.FLOOR - FIRST_VOLLEY_MIN_HEIGHT, run.player.centerY());
+        double high = WorldGeometry.FLOOR - SECOND_VOLLEY_HEIGHT;
         for (int side : WALL_SIDES) {
             double x = side < 0 ? WALL_MARGIN : width - WALL_MARGIN;
             double angle = side < 0 ? CaptainBrain.LANCE_RIGHTWARD_RADIANS : Math.PI;

@@ -78,10 +78,10 @@ final class CaptainBrain extends BossBrain {
                     });
 
     /** Lage der tiefen Lanzen des Taktfeuers in Welteinheiten, zum Überspringen ({@value}). */
-    static final double LOW = GameRun.FLOOR - 32;
+    static final double LOW = WorldGeometry.FLOOR - 32;
 
     /** Lage der hohen Lanzen des Taktfeuers in Welteinheiten, zum Untenbleiben ({@value}). */
-    static final double HIGH = GameRun.FLOOR - 150;
+    static final double HIGH = WorldGeometry.FLOOR - 150;
 
     // Deckung: Anteile am maximalen Leben. Offen ist der Lotse in Erholung und Betäubung.
 

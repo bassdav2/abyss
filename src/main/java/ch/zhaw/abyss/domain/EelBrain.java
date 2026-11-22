@@ -78,7 +78,7 @@ final class EelBrain extends Brain {
     @Override
     void hidden(Enemy enemy, GameRun run, double seconds) {
         enemy.stateTime -= seconds;
-        enemy.y = GameRun.FLOOR;
+        enemy.y = WorldGeometry.FLOOR;
         enemy.vx = 0;
         double offsetX = Steering.dx(enemy, run);
         enemy.x += Math.signum(offsetX) * Math.min(Math.abs(offsetX), LURK_SPEED * seconds);
@@ -97,7 +97,10 @@ final class EelBrain extends Brain {
     @Override
     Telegraph telegraph(Enemy enemy, GameRun run) {
         return Telegraph.floor(
-                enemy.x - TELEGRAPH_HALF_WIDTH, GameRun.FLOOR, enemy.x + TELEGRAPH_HALF_WIDTH, 0);
+                enemy.x - TELEGRAPH_HALF_WIDTH,
+                WorldGeometry.FLOOR,
+                enemy.x + TELEGRAPH_HALF_WIDTH,
+                0);
     }
 
     /** Angriffsdauer in Sekunden. */
@@ -111,7 +114,7 @@ final class EelBrain extends Brain {
     void strikeStart(Enemy enemy, GameRun run) {
         enemy.vy = -LEAP_SPEED;
         enemy.grounded = false;
-        run.emit(GameEvent.at(GameEvent.Type.SPAWN, enemy.x, GameRun.FLOOR));
+        run.emit(GameEvent.at(GameEvent.Type.SPAWN, enemy.x, WorldGeometry.FLOOR));
     }
 
     /**

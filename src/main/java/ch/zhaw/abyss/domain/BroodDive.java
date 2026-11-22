@@ -92,7 +92,9 @@ final class BroodDive implements BossAttack {
             enemy.vy = 0;
             run.projectileSpawner.shockwaves(
                     enemy.x, SHOCKWAVE_DAMAGE * run.scaling.enemyDamage(), SHOCKWAVE_SPEED);
-            run.emit(new GameEvent(GameEvent.Type.SLAM, enemy.x, GameRun.FLOOR, IMPACT_RADIUS, ""));
+            run.emit(
+                    new GameEvent(
+                            GameEvent.Type.SLAM, enemy.x, WorldGeometry.FLOOR, IMPACT_RADIUS, ""));
             if (Math.abs(Steering.dx(enemy, run)) < IMPACT_RADIUS)
                 run.combat.hurtPlayer(
                         IMPACT_DAMAGE * run.scaling.enemyDamage(), enemy.x, enemy, true);

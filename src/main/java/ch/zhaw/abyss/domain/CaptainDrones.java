@@ -49,12 +49,12 @@ final class CaptainDrones implements BossAttack {
             run.spawner.summon(
                     EnemyKind.DRONE,
                     enemy.x - DRONE_SIDE_DISTANCE,
-                    GameRun.FLOOR - DRONE_HEIGHT,
+                    WorldGeometry.FLOOR - DRONE_HEIGHT,
                     enemy);
             run.spawner.summon(
                     EnemyKind.DRONE,
                     enemy.x + DRONE_SIDE_DISTANCE,
-                    GameRun.FLOOR - DRONE_HEIGHT,
+                    WorldGeometry.FLOOR - DRONE_HEIGHT,
                     enemy);
         }
     }

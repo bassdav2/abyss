@@ -78,8 +78,8 @@ final class EmpressDash implements BossAttack {
         enemy.targetY =
                 WorldGeometry.clamp(
                         run.player.centerY(),
-                        GameRun.FLOOR - HIGHEST_PATH_HEIGHT,
-                        GameRun.FLOOR - LOWEST_PATH_HEIGHT);
+                        WorldGeometry.FLOOR - HIGHEST_PATH_HEIGHT,
+                        WorldGeometry.FLOOR - LOWEST_PATH_HEIGHT);
     }
 
     /** Ausholzeit in Sekunden. */

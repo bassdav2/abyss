@@ -51,12 +51,12 @@ final class BroodSpawn implements BossAttack {
             run.spawner.summon(
                     kind,
                     enemy.x - SUMMON_SIDE_DISTANCE,
-                    GameRun.FLOOR - SUMMON_HEIGHT_ABOVE_FLOOR,
+                    WorldGeometry.FLOOR - SUMMON_HEIGHT_ABOVE_FLOOR,
                     enemy);
             run.spawner.summon(
                     kind,
                     enemy.x + SUMMON_SIDE_DISTANCE,
-                    GameRun.FLOOR - SUMMON_HEIGHT_ABOVE_FLOOR,
+                    WorldGeometry.FLOOR - SUMMON_HEIGHT_ABOVE_FLOOR,
                     enemy);
         }
     }

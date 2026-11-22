@@ -68,7 +68,7 @@ final class EnemyGrid {
     void rebuild(List<Enemy> enemies, double width) {
         built = enemies.size();
         int needColumns = Math.max(1, (int) Math.ceil((width + MARGIN_BOTH_SIDES) / CELL));
-        int needRows = (int) Math.ceil((GameRun.HEIGHT + MARGIN_BOTH_SIDES) / CELL);
+        int needRows = (int) Math.ceil((WorldGeometry.HEIGHT + MARGIN_BOTH_SIDES) / CELL);
         if (needColumns != columns || needRows != rows) {
             columns = needColumns;
             rows = needRows;

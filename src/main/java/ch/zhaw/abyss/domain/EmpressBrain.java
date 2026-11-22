@@ -56,10 +56,10 @@ final class EmpressBrain extends BossBrain {
     static final double FURY = 240;
 
     /** Schwebehöhe (y der Unterkante): mit einem Sprung oder von den Stegen aus erreichbar. */
-    static final double HOVER_BOTTOM_Y = GameRun.FLOOR - 250;
+    static final double HOVER_BOTTOM_Y = WorldGeometry.FLOOR - 250;
 
     /** Ruhehöhe (y der Unterkante) nach jedem Muster: das Fenster zum Zuschlagen. */
-    static final double REST_BOTTOM_Y = GameRun.FLOOR - 120;
+    static final double REST_BOTTOM_Y = WorldGeometry.FLOOR - 120;
 
     /** Tempo der Schwebewelle in Radiant je Sekunde ({@value}). */
     private static final double BOB_RADIANS_PER_SECOND = 1.1;

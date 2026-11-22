@@ -89,7 +89,10 @@ final class EmpressSunDance implements BossAttack {
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         double center = run.view().layout().width() / 2;
         Steering.flyTo(
-                enemy, center, GameRun.FLOOR - DANCE_HEIGHT + enemy.height / 2, APPROACH_SPEED);
+                enemy,
+                center,
+                WorldGeometry.FLOOR - DANCE_HEIGHT + enemy.height / 2,
+                APPROACH_SPEED);
         sunBeams(enemy, run, 0, false);
     }
 

@@ -51,7 +51,10 @@ final class EmpressAscend implements BossAttack {
     public void windup(BossBrain brain, Enemy enemy, GameRun run, double seconds) {
         double center = run.view().layout().width() / 2;
         Steering.flyTo(
-                enemy, center, GameRun.FLOOR - ASCENT_HEIGHT + enemy.height / 2, ASCENT_SPEED);
+                enemy,
+                center,
+                WorldGeometry.FLOOR - ASCENT_HEIGHT + enemy.height / 2,
+                ASCENT_SPEED);
     }
 
     /** Angriffsdauer in Sekunden. */
