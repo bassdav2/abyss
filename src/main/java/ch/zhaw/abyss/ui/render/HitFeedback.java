@@ -76,6 +76,66 @@ final class HitFeedback {
     /** Neigung der Trefferfunken gegen die Waagrechte in Bogenmass, weg von der Figur. */
     private static final double SPARK_TILT_RADIANS = .3;
 
+    /** Funken eines gewöhnlichen Treffers, solange das Bild wenige Treffer zählt. */
+    private static final int HIT_DENSE_SPARK_COUNT = 6;
+
+    /** Grundtempo der Funken eines gewöhnlichen Treffers in Pixeln je Sekunde. */
+    private static final int HIT_SPARK_SPEED_PX_PER_SECOND = 110;
+
+    /** Streuung der Funken eines gewöhnlichen Treffers in Bogenmass. */
+    private static final double HIT_SPARK_SPREAD_RADIANS = 1.6;
+
+    /** Höhe der Schadenszahl eines gewöhnlichen Treffers über dem Treffer in Pixeln. */
+    private static final int HIT_NUMBER_HEIGHT_PX = 6;
+
+    /** Anzeigedauer der Schadenszahl eines gewöhnlichen Treffers in Sekunden. */
+    private static final double HIT_NUMBER_SECONDS = .6;
+
+    /**
+     * Fortschritt der schillernden Krit-Farbe im Spektrum je Sekunde der Uhr von {@link
+     * ScreenFeel}.
+     */
+    private static final int CRIT_PRISM_PHASE_PER_SECOND = 2;
+
+    /** Funken eines kritischen Treffers. */
+    private static final int CRIT_SPARK_COUNT = 12;
+
+    /** Grundtempo der Funken eines kritischen Treffers in Pixeln je Sekunde. */
+    private static final int CRIT_SPARK_SPEED_PX_PER_SECOND = 170;
+
+    /** Streuung der Funken eines kritischen Treffers in Bogenmass. */
+    private static final double CRIT_SPARK_SPREAD_RADIANS = 1.9;
+
+    /** Sterne eines kritischen Treffers je Krit-Stufe. */
+    private static final int CRIT_STARS_PER_TIER_COUNT = 3;
+
+    /** Grundtempo der Sterne eines kritischen Treffers in Pixeln je Sekunde. */
+    private static final int CRIT_STAR_SPEED_PX_PER_SECOND = 40;
+
+    /** Streuung der Sterne eines kritischen Treffers in Bogenmass. */
+    private static final int CRIT_STAR_SPREAD_RADIANS = 2;
+
+    /** Grundradius des Lichts eines kritischen Treffers in Pixeln. */
+    private static final int CRIT_FLASH_RADIUS_PX = 40;
+
+    /** Zuschlag zum Radius des Krit-Lichts je Krit-Stufe in Pixeln. */
+    private static final int CRIT_FLASH_RADIUS_PER_TIER_PX = 14;
+
+    /** Helligkeit des Lichts eines kritischen Treffers zu Beginn. */
+    private static final double CRIT_FLASH_INTENSITY = .8;
+
+    /** Dauer des Lichts eines kritischen Treffers in Sekunden. */
+    private static final double CRIT_FLASH_SECONDS = .12;
+
+    /** Höhe der Schadenszahl eines kritischen Treffers über dem Treffer in Pixeln. */
+    private static final int CRIT_NUMBER_HEIGHT_PX = 8;
+
+    /** Anzeigedauer der Schadenszahl eines kritischen Treffers in Sekunden. */
+    private static final double CRIT_NUMBER_SECONDS = .8;
+
+    /** Vergrösserung der Schrift für die Schadenszahl eines kritischen Treffers. */
+    private static final int CRIT_NUMBER_TEXT_SCALE = 2;
+
     private final Effects fx;
     private final Camera camera;
     private final ScreenFeel feel;
@@ -125,10 +185,10 @@ final class HitFeedback {
                     Effects.Kind.SPARK,
                     x,
                     y,
-                    budget.hits() <= HIT_DENSE_SPARK_LIMIT_COUNT ? 6 : 2,
-                    110,
+                    budget.hits() <= HIT_DENSE_SPARK_LIMIT_COUNT ? HIT_DENSE_SPARK_COUNT : 2,
+                    HIT_SPARK_SPEED_PX_PER_SECOND,
                     direction(context.run(), x),
-                    1.6,
+                    HIT_SPARK_SPREAD_RADIANS,
                     Pal.RUST_7);
             if (budget.hits() <= HIT_IMPACT_LIMIT_COUNT) {
                 feel.hitStop = Math.max(feel.hitStop, HIT_STOP_SECONDS);
@@ -142,8 +202,8 @@ final class HitFeedback {
             fx.text(
                     DamageNumbers.number(e.amount()),
                     x + r.nextInt(NUMBER_JITTER_RANGE_PX) - NUMBER_JITTER_HALF_RANGE_PX,
-                    y - 6,
-                    .6,
+                    y - HIT_NUMBER_HEIGHT_PX,
+                    HIT_NUMBER_SECONDS,
                     burn ? Pal.RUST_5 : Pal.BONE,
                     1);
     }
@@ -161,7 +221,9 @@ final class HitFeedback {
                         : BASE_CRIT_TIER;
         int color =
                 tier >= PRISM_CRIT_TIER
-                        ? Pal.prism(feel.time * 2 + x * CRIT_PRISM_PHASE_PER_PX)
+                        ? Pal.prism(
+                                feel.time * CRIT_PRISM_PHASE_PER_SECOND
+                                        + x * CRIT_PRISM_PHASE_PER_PX)
                         : tier == VIOLET_CRIT_TIER ? Pal.VIOLET_4 : Pal.RUST_6;
         if (budget.countHit() <= CRIT_SPARK_LIMIT_COUNT) critSparks(context, x, y, tier, color);
         if (budget.hits() <= CRIT_IMPACT_LIMIT_COUNT) {
@@ -174,9 +236,31 @@ final class HitFeedback {
 
     /** Sprüht Funken, Sterne und Licht eines kritischen Treffers; die Stufe vermehrt beides. */
     private void critSparks(EventContext context, double x, double y, int tier, int color) {
-        fx.burst(Effects.Kind.SPARK, x, y, 12, 170, direction(context.run(), x), 1.9, Pal.RUST_7);
-        fx.burst(Effects.Kind.STAR, x, y, 3 * tier, 40, -Math.PI / 2, 2, color);
-        fx.flash(x, y, 40 + 14 * tier, color, .8, .12);
+        fx.burst(
+                Effects.Kind.SPARK,
+                x,
+                y,
+                CRIT_SPARK_COUNT,
+                CRIT_SPARK_SPEED_PX_PER_SECOND,
+                direction(context.run(), x),
+                CRIT_SPARK_SPREAD_RADIANS,
+                Pal.RUST_7);
+        fx.burst(
+                Effects.Kind.STAR,
+                x,
+                y,
+                CRIT_STARS_PER_TIER_COUNT * tier,
+                CRIT_STAR_SPEED_PX_PER_SECOND,
+                -Math.PI / 2,
+                CRIT_STAR_SPREAD_RADIANS,
+                color);
+        fx.flash(
+                x,
+                y,
+                CRIT_FLASH_RADIUS_PX + CRIT_FLASH_RADIUS_PER_TIER_PX * tier,
+                color,
+                CRIT_FLASH_INTENSITY,
+                CRIT_FLASH_SECONDS);
     }
 
     /** Zeigt die Schadenszahl eines kritischen Treffers mit Ausrufezeichen je nach Stufe. */
@@ -185,10 +269,10 @@ final class HitFeedback {
                 DamageNumbers.number(e.amount())
                         + (tier >= PRISM_CRIT_TIER ? "!!!" : tier == VIOLET_CRIT_TIER ? "!!" : "!"),
                 x,
-                y - 8,
-                .8,
+                y - CRIT_NUMBER_HEIGHT_PX,
+                CRIT_NUMBER_SECONDS,
                 color,
-                2);
+                CRIT_NUMBER_TEXT_SCALE);
     }
 
     /**
