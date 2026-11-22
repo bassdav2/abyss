@@ -1,8 +1,10 @@
 package ch.zhaw.abyss.ui.art;
 
 /**
- * Wiederkehrende Motive der Symbole: Zahnrad, Schild, Kreuz, Herz, Blitz, Schneeflocke und Flamme,
- * dazu die Farbrampe aus einer Grundfarbe.
+ * Malt die wiederkehrenden Motive der Symbole: Zahnrad, Schild, Kreuz, Herz, Blitz, Schneeflocke
+ * und Flamme.
+ *
+ * <p>Nicht zuständig für die Farbrampen; die Symboltabellen holen sie bei {@link Pal#ramp}.
  *
  * <p>Zeichnungsdaten: Raster 16 x 16 Pixel, Ursprung oben links.
  *
