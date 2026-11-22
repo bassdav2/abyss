@@ -12,6 +12,18 @@ package ch.zhaw.abyss.domain;
  * <p>Muster: Pure Fabrication, Mitspieler {@link Player}, {@link MoveState}, {@link PlayerDash}.
  */
 final class PlayerMotor {
+    /**
+     * Sprunggeschwindigkeit der spielenden Figur in Welteinheiten je Sekunde. Einziger Nutzer ist
+     * {@link PlayerMotor}.
+     */
+    static final double JUMP = 880;
+
+    /**
+     * Lauftempo der spielenden Figur ohne Upgrades in Welteinheiten je Sekunde. Einziger Nutzer ist
+     * {@link PlayerMotor}.
+     */
+    static final double RUN = 320;
+
     /** Schildsperre in Sekunden, unter der das Bollwerk den Schild schon wieder lädt. */
     private static final int BASTION_REGEN_DELAY_SECONDS = 3;
 
@@ -193,7 +205,7 @@ final class PlayerMotor {
             p.vy = 0;
         } else {
             double factor = committed && p.grounded ? COMMITTED_GROUND_SPEED_FACTOR : 1;
-            p.vx = direction * GameRun.RUN * speed * factor + p.lungeVelocity;
+            p.vx = direction * RUN * speed * factor + p.lungeVelocity;
         }
         if (p.dashTime <= 0) p.vx += run.machinery.push(p) + run.roomEffects.pullOn(p);
     }
@@ -269,12 +281,12 @@ final class PlayerMotor {
             p.y += DROP_THROUGH_NUDGE;
             p.moves.clearJumpBuffer();
         } else if (p.moves.withinCoyoteTime()) {
-            p.vy = -GameRun.JUMP;
+            p.vy = -JUMP;
             p.moves.consumeGroundJump();
             p.grounded = false;
             run.emit(GameEvent.at(GameEvent.Type.JUMP, p.x, p.y));
         } else if (p.moves.airJumpLeft(p.stats.extraJumps())) {
-            p.vy = -GameRun.JUMP * AIR_JUMP_FACTOR;
+            p.vy = -JUMP * AIR_JUMP_FACTOR;
             p.moves.consumeAirJump();
             run.emit(GameEvent.at(GameEvent.Type.AIR_JUMP, p.x, p.y));
         }

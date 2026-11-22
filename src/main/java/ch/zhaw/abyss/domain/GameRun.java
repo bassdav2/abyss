@@ -46,18 +46,6 @@ public final class GameRun {
     /** Fusshöhe des Bodens in Welteinheiten. Leitet weiter an {@link WorldGeometry}. */
     public static final double FLOOR = WorldGeometry.FLOOR;
 
-    /**
-     * Sprunggeschwindigkeit der spielenden Figur in Welteinheiten je Sekunde. Einziger Nutzer ist
-     * {@link PlayerMotor}.
-     */
-    static final double JUMP = 880;
-
-    /**
-     * Lauftempo der spielenden Figur ohne Upgrades in Welteinheiten je Sekunde. Einziger Nutzer ist
-     * {@link PlayerMotor}.
-     */
-    static final double RUN = 320;
-
     /** Dauer eines Hüllenbruchs in Sekunden. Leitet weiter an {@link HullBreach}. */
     public static final double BREACH_TIME = HullBreach.DURATION_SECONDS;
 
