@@ -29,8 +29,8 @@ import javax.imageio.ImageIO;
 
 /**
  * Bühne für die Bordsystem-Bildschirme ohne Fenster: Stellvertreter der Schnittstelle {@link
- * Navigator} mit einem Anwendungsdienst über einem Speicher im Arbeitsspeicher. Die Bühne baut die
- * Bildschirme genau so auf und zeichnet sie in genau der Folge, wie es das Hauptfenster je Bild
+ * ScreenServices} mit einem Anwendungsdienst über einem Speicher im Arbeitsspeicher. Die Bühne baut
+ * die Bildschirme genau so auf und zeichnet sie in genau der Folge, wie es das Hauptfenster je Bild
  * tut: Hintergrund (Titelszene, Welt des Tauchgangs oder Bootskarte), Abdunkeln, Bordsystem,
  * Meldungen, Mauszeiger.
  *
@@ -43,7 +43,7 @@ import javax.imageio.ImageIO;
  * Startwert im Spiel aus der Systemzeit stammen kann. Solche Startwerte erscheinen in keiner
  * Aufzeichnung ({@link #expectSeed(long)}, {@link #nameSeed(long, String)}).
  */
-final class ScreenStage implements Navigator, ScreenNavigation {
+final class ScreenStage implements ScreenServices, ScreenNavigation {
     /** Ansichten des Hauptfensters mit ihrer festen Bezeichnung in den Solldateien. */
     enum View {
         /** Titelbild. */
