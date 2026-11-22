@@ -3,8 +3,8 @@ package ch.zhaw.abyss.domain;
 /**
  * Belohnung, die ein Medkit in den Vorrat legt.
  *
- * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); Blatt von {@link
- * Reward.Bundle}.
+ * <p>Muster: Schablonenmethode (konkrete Haken von {@link Reward}); Kompositum (Blatt von {@link
+ * Reward.Bundle}).
  */
 record GrantMedkit() implements Reward {
     /** Abstand der Meldung über dem Ursprung der Figur in Welteinheiten: {@value}. */

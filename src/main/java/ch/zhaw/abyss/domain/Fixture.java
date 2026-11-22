@@ -13,7 +13,9 @@ import java.util.Set;
  */
 public final class Fixture {
     /**
-     * Arten der Raumtechnik. Reihenfolge nie ändern: der Name bildet Bildnamen der QA.
+     * Arten der Raumtechnik. Reihenfolge und Namen nie ändern; die Tests ({@code SceneShot}, {@code
+     * EnumGolden}) durchlaufen die Arten in dieser Folge, {@code SceneShot} benennt Bilder nach dem
+     * Namen.
      *
      * <p>Datentabelle: Spalten sind Anzeigename, Breite der Wirkzone in Welteinheiten und Takt
      * (oder keiner).
