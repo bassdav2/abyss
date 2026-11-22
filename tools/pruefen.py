@@ -413,10 +413,13 @@ def cmd_bytecode(args):
 
 def cmd_gradle(tasks, logname):
     log = os.path.join(ROOT, "build", logname)
-    os.makedirs(os.path.dirname(log), exist_ok=True)
     t = time.time()
-    with open(log, "w", encoding="utf-8") as f:
+    # Das Protokoll entsteht ausserhalb von build/: `clean` löscht den Ordner während des Laufs.
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", prefix="abyss-pruefen-", suffix=".log", delete=False) as f:
+        zwischen = f.name
         r = subprocess.run(["./gradlew"] + tasks + ["-Pgolden.required", GRADLE_JDK, "--console=plain"], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    shutil.move(zwischen, log)
     lines = open(log, encoding="utf-8", errors="replace").read().splitlines()
     wichtig = [s for s in lines if re.search(r"FAILED|BUILD |Abweichung|erste abweichende|expected:|Tests? completed|> Task .*(FAILED)|error:|warning:.*javadoc", s)]
     for s in wichtig[:60]:
