@@ -24,18 +24,18 @@ final class ThreatPicker {
     /** Zusätzliche Chance einer Bedrohung je Sektion in Prozentpunkten. */
     private static final int THREAT_CHANCE_PER_SECTOR = 9;
 
-    /** Zusätzliche Chance einer Bedrohung je Druckstufe in Prozentpunkten. */
+    /** Zusätzliche Chance einer Bedrohung je Schwierigkeitsstufe in Prozentpunkten. */
     private static final int THREAT_CHANCE_PER_PRESSURE = 3;
 
-    /** Zyklus ab 0. */
+    /** Durchlauf ab 0. */
     private final int cycle;
 
-    /** Druckstufe ab 0. */
+    /** Schwierigkeit ab 0. */
     private final int pressure;
 
     /**
-     * @param cycle Zyklus ab 0
-     * @param pressure Druckstufe ab 0
+     * @param cycle Durchlauf ab 0
+     * @param pressure Schwierigkeit ab 0
      */
     ThreatPicker(int cycle, int pressure) {
         this.cycle = cycle;
@@ -43,9 +43,9 @@ final class ThreatPicker {
     }
 
     /**
-     * Wählt die Bedrohung eines Kampfraums. Im ersten Zyklus selten und erst ab dem Maschinendeck,
-     * im Endgame fast immer. Frühe Rückgaben ziehen nicht, sonst erst ein Prozentzug, dann die
-     * Auswahl.
+     * Wählt die Bedrohung eines Kampfraums. Im ersten Durchlauf selten und erst ab dem
+     * Maschinendeck, im Endgame fast immer. Frühe Rückgaben ziehen nicht, sonst erst ein
+     * Prozentzug, dann die Auswahl.
      *
      * @param context Eckdaten des Raums
      * @param condition bereits gewählter Raumzustand; ein Hüllenbruch schliesst eine Bedrohung aus
