@@ -17,8 +17,6 @@ import ch.zhaw.abyss.ui.pixel.LightMap;
  * der Anlagenlichter mitten in den Akteuren sind deshalb Verhalten. Zieht keinen Zufall.
  *
  * <p>Nicht zuständig für Umgebung, Raumlampen, Fenster und Beutekapsel ({@link SceneLighting}).
- *
- * <p>Muster: Pure Fabrication (aus {@link WorldRenderer} gelöst).
  */
 final class ActorLights {
     /** Höhe des Figurenlichts über dem Fuss der Figur in Pixeln. */

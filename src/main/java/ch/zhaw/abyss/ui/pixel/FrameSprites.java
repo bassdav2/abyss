@@ -9,8 +9,6 @@ import static ch.zhaw.abyss.ui.pixel.Argb.RGB_MASK;
 /**
  * Zeichnet Sprites in ein {@link Frame}: gemischt und eingefärbt, ganzzahlig vergrössert, additiv
  * oder als einfarbige Silhouette, jeweils innerhalb seines Clipping-Rechtecks.
- *
- * <p>Muster: Pure Fabrication (aus {@link Frame} gelöst).
  */
 final class FrameSprites {
     /** Bild, in das dieses Exemplar zeichnet; es gehört zu genau einem Frame. */

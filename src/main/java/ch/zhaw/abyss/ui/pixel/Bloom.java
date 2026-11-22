@@ -6,11 +6,7 @@ import static ch.zhaw.abyss.ui.pixel.Argb.GREEN_SHIFT;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
 
-/**
- * Addiert einen weichen Schein um helle Leuchtpixel; hält dafür den verkleinerten Bloom-Puffer.
- *
- * <p>Muster: Pure Fabrication (aus {@link PostProcess} gelöst).
- */
+/** Addiert einen weichen Schein um helle Leuchtpixel; hält dafür den verkleinerten Bloom-Puffer. */
 final class Bloom {
     /** Verkleinerungsfaktor des Bloom-Puffers je Achse. */
     private static final int DOWNSAMPLE_FACTOR = 4;

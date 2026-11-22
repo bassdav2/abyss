@@ -3,8 +3,6 @@ package ch.zhaw.abyss.ui.pixel;
 /**
  * Zeichnet Linien, Rahmen und Kreise und addiert Licht auf Rechtecke und Kreise, jeweils in ein
  * {@link Frame} und innerhalb seines Clipping-Rechtecks.
- *
- * <p>Muster: Pure Fabrication (aus {@link Frame} gelöst).
  */
 final class FrameShapes {
     /** Höchstzahl gesetzter Pixel einer Linie; schützt vor endlosen Schleifen bei Ausreissern. */

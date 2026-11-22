@@ -5,11 +5,7 @@ import static ch.zhaw.abyss.ui.pixel.Argb.GREEN_SHIFT;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
 
-/**
- * Dunkelt die Bildränder ab oder färbt sie ein und hält dafür die vorberechnete Maske.
- *
- * <p>Muster: Pure Fabrication (aus {@link PostProcess} gelöst).
- */
+/** Dunkelt die Bildränder ab oder färbt sie ein und hält dafür die vorberechnete Maske. */
 final class Vignette {
     /** Gewicht der waagrechten Achse im Abstandsmass der Vignette (Bild ist breiter als hoch). */
     private static final double VIGNETTE_HORIZONTAL_WEIGHT = .8;

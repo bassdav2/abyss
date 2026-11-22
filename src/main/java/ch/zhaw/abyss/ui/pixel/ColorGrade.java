@@ -7,11 +7,7 @@ import static ch.zhaw.abyss.ui.pixel.Argb.GREEN_SHIFT;
 import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 import static ch.zhaw.abyss.ui.pixel.Argb.RED_SHIFT;
 
-/**
- * Färbt ein Pixelbild nach einer Farbstimmung um und hält die zuletzt gebauten Farbtabellen.
- *
- * <p>Muster: Pure Fabrication (aus {@link PostProcess} gelöst).
- */
+/** Färbt ein Pixelbild nach einer Farbstimmung um und hält die zuletzt gebauten Farbtabellen. */
 final class ColorGrade {
     /** Zahl der Einträge einer Farbtabelle, einer je Kanalwert. */
     private static final int LUT_SIZE = 256;

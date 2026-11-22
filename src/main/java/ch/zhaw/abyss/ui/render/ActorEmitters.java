@@ -16,8 +16,6 @@ import java.util.Random;
  * Lässt Figur und Gegner Partikel ausstossen: Brand, Overdrive, Elite-Glut, Blasen des versteckten
  * Aals, Flamme des Schweissers und Rauch beschädigter Wächter, dazu die Nachbilder beim Ausweichen.
  * Die Reihenfolge der Quellen bestimmt {@link AmbientEmitters}.
- *
- * <p>Muster: Pure Fabrication (aus {@link AmbientEmitters} gelöst).
  */
 final class ActorEmitters {
     /** Abstand zweier Nachbilder beim Ausweichen in Sekunden. */

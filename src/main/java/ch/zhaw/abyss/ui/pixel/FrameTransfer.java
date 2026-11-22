@@ -7,8 +7,6 @@ import static ch.zhaw.abyss.ui.pixel.Argb.OPAQUE_ALPHA;
 /**
  * Überträgt ganze Bilder und Bildstreifen deckend oder gemischt in ein {@link Frame}, ohne sein
  * Clipping-Rechteck zu beachten.
- *
- * <p>Muster: Pure Fabrication (aus {@link Frame} gelöst).
  */
 final class FrameTransfer {
     /** Farbe der Spalten ausserhalb der Quelle in {@link #copyStrip}: deckendes Schwarz. */
