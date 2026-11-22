@@ -262,11 +262,8 @@ public final class GameRun {
     /** Bedrohungen, unter denen seit Beginn oder Fortsetzen ein Raum gesichert wurde. */
     final Set<Threat> clearedThreats = EnumSet.noneOf(Threat.class);
 
-    /**
-     * Synergien, die schon gemeldet sind; nach dem Fortsetzen gelten die bereits vollständigen als
-     * gemeldet.
-     */
-    private final Set<Synergy> announcedSynergies = EnumSet.noneOf(Synergy.class);
+    /** Meldet jede neu vervollständigte Synergie genau einmal. */
+    final SynergyAnnouncer synergies = new SynergyAnnouncer(this);
 
     /** Erzeugt die Räume des laufenden Durchlaufs; je Durchlauf und beim Fortsetzen ersetzt. */
     RoomGenerator generator;
@@ -411,7 +408,7 @@ public final class GameRun {
      */
     private void restoreBuild(RunCheckpoint saved) {
         player.restoreBuild(saved);
-        announcedSynergies.addAll(Synergy.activeIn(player.items));
+        synergies.markActive();
     }
 
     /**
@@ -756,7 +753,7 @@ public final class GameRun {
      */
     public boolean take(Offer offer) {
         boolean taken = rewards.take(offer);
-        announceResonances();
+        synergies.announceNew();
         return taken;
     }
 
@@ -769,26 +766,8 @@ public final class GameRun {
      */
     public boolean acceptDeal(ShrineDeal deal) {
         boolean accepted = rewards.accept(deal);
-        announceResonances();
+        synergies.announceNew();
         return accepted;
-    }
-
-    /**
-     * Meldet jede neu vervollständigte Synergie genau einmal als {@code SYNERGY} mit ihrem Titel.
-     *
-     * <p>Paketintern, weil {@link LevelUps} damit das Einlösen eines Level-Ups abschliesst. Der
-     * Name stammt aus der früheren Bezeichnung «Resonanz».
-     */
-    void announceResonances() {
-        for (var synergy : Synergy.activeIn(player.items))
-            if (announcedSynergies.add(synergy))
-                emit(
-                        new GameEvent(
-                                GameEvent.Type.SYNERGY,
-                                player.x,
-                                player.y,
-                                GameEvent.NO_AMOUNT,
-                                synergy.title()));
     }
 
     /**

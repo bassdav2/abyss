@@ -146,7 +146,7 @@ final class LevelUps {
         // Bitgenau (V30): verlängern, nicht setzen.
         player.invulnerableTime = Math.max(player.invulnerableTime, CHOICE_INVULNERABLE_SECONDS);
         offers = player.pendingLevelUps > 0 ? offerRoller.roll() : List.of();
-        run.announceResonances();
+        run.synergies.announceNew();
         return true;
     }
 }
