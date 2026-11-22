@@ -52,12 +52,6 @@ public final class GameRun {
     /** Absolute Obergrenze gleichzeitig lebender Gegner. Leitet weiter an {@link EnemyScaling}. */
     public static final int MAX_ALIVE = EnemyScaling.MAX_ALIVE;
 
-    /**
-     * Höchstzahl feindlicher Geschosse gleichzeitig. Leitet weiter an {@link
-     * ProjectileSpawner#MAX_HOSTILE_SHOTS}.
-     */
-    static final int MAX_HOSTILE_SHOTS = ProjectileSpawner.MAX_HOSTILE_SHOTS;
-
     /** Grösste erlaubte Schrittweite eines Simulationsschritts in Sekunden (1/30 s). */
     private static final double MAX_STEP_SECONDS = 1.0 / 30;
 
@@ -266,9 +260,9 @@ public final class GameRun {
     double ink;
 
     /**
-     * Anzahl feindlicher Geschosse in {@link #projectiles}, 0 bis {@link #MAX_HOSTILE_SHOTS};
-     * begrenzt das Sperrfeuer riesiger Schwärme. {@link ProjectileSpawner} zählt hoch, {@link
-     * Ballistics} zählt in jedem Schritt neu.
+     * Anzahl feindlicher Geschosse in {@link #projectiles}, 0 bis {@link
+     * ProjectileSpawner#MAX_HOSTILE_SHOTS}; begrenzt das Sperrfeuer riesiger Schwärme. {@link
+     * ProjectileSpawner} zählt hoch, {@link Ballistics} zählt in jedem Schritt neu.
      */
     int hostileShots;
 
