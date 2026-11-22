@@ -36,6 +36,13 @@ final class ProjectileSpawner {
     private final GameRun run;
 
     /**
+     * Anzahl feindlicher Geschosse in {@link GameRun#projectiles}, 0 bis {@link
+     * ProjectileSpawner#MAX_HOSTILE_SHOTS}; begrenzt das Sperrfeuer riesiger Schwärme. {@link
+     * ProjectileSpawner} zählt hoch, {@link Ballistics} zählt in jedem Schritt neu.
+     */
+    int hostileShots;
+
+    /**
      * Merkt sich den Tauchgang; liest beim Aufbau nichts aus ihm.
      *
      * @param run laufender Tauchgang
@@ -75,9 +82,9 @@ final class ProjectileSpawner {
         var projectile =
                 new Projectile(run.nextId(), kind, friendly, x, y, vx, vy, damage, radius, life);
         // Riesige Schwärme dürfen den Raum nicht unbegrenzt mit Geschossen fluten.
-        if (!friendly && run.hostileShots >= MAX_HOSTILE_SHOTS) return projectile;
+        if (!friendly && hostileShots >= MAX_HOSTILE_SHOTS) return projectile;
         if (friendly && run.projectiles.size() >= MAX_SHOTS) return projectile;
-        if (!friendly) run.hostileShots++;
+        if (!friendly) hostileShots++;
         run.projectiles.add(projectile);
         return projectile;
     }

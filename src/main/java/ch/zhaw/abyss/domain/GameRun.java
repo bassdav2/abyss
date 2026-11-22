@@ -254,13 +254,6 @@ public final class GameRun {
     final List<Beam> beams = new ArrayList<>();
 
     /**
-     * Anzahl feindlicher Geschosse in {@link #projectiles}, 0 bis {@link
-     * ProjectileSpawner#MAX_HOSTILE_SHOTS}; begrenzt das Sperrfeuer riesiger Schwärme. {@link
-     * ProjectileSpawner} zählt hoch, {@link Ballistics} zählt in jedem Schritt neu.
-     */
-    int hostileShots;
-
-    /**
      * Zufallsstrom des Raums. {@link #enterRoom} ersetzt ihn bei jedem Raumeintritt durch einen
      * frisch gesäten; wer zieht, liest das Feld deshalb im Moment des Zugs und merkt es sich nie.
      * Der Name ist Teil des Vertrags mit den Sonden der Prüfwerkzeuge.
@@ -662,7 +655,7 @@ public final class GameRun {
         clearTime = 0;
         enemies.clear();
         projectiles.clear();
-        hostileShots = 0;
+        projectileSpawner.hostileShots = 0;
         hazards.clear();
         pickups.clear();
         crates.clear();
@@ -733,7 +726,7 @@ public final class GameRun {
      */
     private void removeHostileRemains() {
         projectiles.removeIf(projectile -> !projectile.friendly);
-        hostileShots = 0;
+        projectileSpawner.hostileShots = 0;
         lances.clear();
         hazards.removeIf(hazard -> hazard.life() != Double.POSITIVE_INFINITY);
     }

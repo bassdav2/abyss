@@ -159,7 +159,7 @@ final class Ballistics {
     private void countHostile(List<Projectile> projectiles) {
         int hostile = 0;
         for (var q : projectiles) if (!q.friendly) hostile++;
-        run.hostileShots = hostile;
+        run.projectileSpawner.hostileShots = hostile;
     }
 
     /**
