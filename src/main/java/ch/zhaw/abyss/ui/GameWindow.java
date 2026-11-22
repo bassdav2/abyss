@@ -15,9 +15,6 @@ import ch.zhaw.abyss.ui.render.WorldRenderer;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseButton;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -111,7 +108,7 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 });
         keys = new KeyRouter(this, session, controls);
         renderer.look(service.profile().cosmetics());
-        installInput();
+        new WindowInput(this, keys).install(scene);
         audio.settings(service.profile().settings());
         bank.warmUp();
     }
@@ -131,40 +128,6 @@ public final class GameWindow implements AutoCloseable, Navigator {
                 };
         loop.start();
         new StartupAutomation(this, options, controls).perform();
-    }
-
-    private void installInput() {
-        scene.addEventFilter(KeyEvent.KEY_PRESSED, this::keyPressed);
-        scene.addEventFilter(KeyEvent.KEY_RELEASED, event -> input.up(event.getCode()));
-        scene.addEventFilter(
-                MouseEvent.MOUSE_PRESSED,
-                event -> {
-                    pointer(event);
-                    if (screens.current().showsPanel()) {
-                        if (event.getButton() == MouseButton.PRIMARY) gui.mouseButton(true);
-                        return;
-                    }
-                    if (event.getButton() == MouseButton.PRIMARY) input.mouseAttack(true);
-                    if (event.getButton() == MouseButton.SECONDARY) input.mouseAbility(true);
-                });
-        scene.addEventFilter(MouseEvent.MOUSE_MOVED, this::pointer);
-        scene.addEventFilter(MouseEvent.MOUSE_DRAGGED, this::pointer);
-        scene.addEventFilter(
-                MouseEvent.MOUSE_RELEASED,
-                event -> {
-                    input.mouseAttack(false);
-                    gui.mouseButton(false);
-                });
-    }
-
-    private void pointer(MouseEvent event) {
-        // Zielen in der Pixelwelt, Bedienen auf der doppelt so feinen Oberflächenebene.
-        input.pointer(view.toPixelX(event.getSceneX()) / WorldRenderer.UI);
-        gui.mouse(view.toPixelX(event.getSceneX()), view.toPixelY(event.getSceneY()));
-    }
-
-    private void keyPressed(KeyEvent event) {
-        keys.route(new KeyBindings(event, input));
     }
 
     /** Leitet weiter an {@link ScreenFlow#title()}; Einstieg für Start und Oberflächenprüfung. */
