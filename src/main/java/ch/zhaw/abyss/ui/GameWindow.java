@@ -182,11 +182,7 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         screens.levelUp();
     }
 
-    /**
-     * Wählt eine Karte des offenen Level-Ups wie per Zifferntaste.
-     *
-     * @param index Kartenindex ab 0
-     */
+    /** Wählt die Karte {@code index} (ab 0) des offenen Level-Ups wie per Zifferntaste. */
     public void chooseLevel(int index) {
         screens.chooseLevel(index);
     }
@@ -283,11 +279,7 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         return gui;
     }
 
-    /**
-     * Spielt einen Klang über den Ton des Fensters.
-     *
-     * @param name Klangname, etwa {@code "upgrade"}
-     */
+    /** Spielt den Klang {@code name} (etwa {@code "upgrade"}) über den Ton des Fensters. */
     void playSound(String name) {
         audio.play(name);
     }
@@ -302,11 +294,7 @@ public final class GameWindow implements AutoCloseable, ScreenServices {
         return screens;
     }
 
-    /**
-     * Gibt ein Ereignis des Tauchgangs an den Ton weiter.
-     *
-     * @param event Ereignis aus dem letzten Bild
-     */
+    /** Gibt ein Ereignis des Tauchgangs aus dem letzten Bild an den Ton weiter. */
     void audioEvent(GameEvent event) {
         audio.event(event);
     }
