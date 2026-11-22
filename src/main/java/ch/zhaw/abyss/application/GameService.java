@@ -278,12 +278,7 @@ public final class GameService {
         }
     }
 
-    /**
-     * Kauft eine Freischaltung mit Kernen.
-     *
-     * @param unlock Freischaltung
-     * @return {@code true}, wenn gekauft und gespeichert wurde
-     */
+    /** Kauft eine Freischaltung mit Kernen; meldet, ob gekauft und gespeichert wurde. */
     public boolean purchase(Unlock unlock) {
         if (!profile.canBuy(unlock)) return false;
         profile = ProfileTransitions.bought(profile, unlock);
@@ -304,21 +299,13 @@ public final class GameService {
         return true;
     }
 
-    /**
-     * Merkt sich die Auswahl der Vorbereitung ohne zu starten.
-     *
-     * @param loadout Auswahl
-     */
+    /** Merkt sich die Auswahl der Vorbereitung ohne zu starten. */
     public void rememberLoadout(Loadout loadout) {
         profile = ProfileTransitions.withLoadout(profile, loadout);
         saves.saveProfile(profile);
     }
 
-    /**
-     * Übernimmt neue Einstellungen.
-     *
-     * @param settings Einstellungen
-     */
+    /** Übernimmt neue Einstellungen. */
     public void settings(Settings settings) {
         profile = profile.withSettings(settings);
         saves.saveProfile(profile);
