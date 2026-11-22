@@ -68,7 +68,8 @@ final class Arsenal {
     }
 
     /**
-     * Leitet weiter an {@link Bloodrush#frenzyBonus(Player)}. Benutzt von Tests.
+     * Liefert den Angriffstempo-Bonus des Blutrauschs. Siehe {@link Bloodrush#frenzyBonus(Player)}.
+     * Einstieg für die Tests ({@code SwarmTest}).
      *
      * @param p Figur
      * @return Angriffstempo-Bonus des Blutrauschs als Anteil
@@ -78,8 +79,8 @@ final class Arsenal {
     }
 
     /**
-     * Leitet weiter an {@link SlamStrike#impact()}. Gerufen von {@link PlayerMotor} bei der
-     * Landung.
+     * Schlägt den Bodenstampfer bei der Landung mit Flächenschaden auf; gerufen von {@link
+     * PlayerMotor}. Siehe {@link SlamStrike#impact()}.
      */
     void slamImpact() {
         slamStrike.impact();
@@ -97,7 +98,8 @@ final class Arsenal {
     }
 
     /**
-     * Leitet weiter an {@link DroneCompanion#update(double)}.
+     * Lässt die Begleitdrohne Dauer und Feuertakt herunterzählen und auf die nächsten Gegner
+     * schiessen. Siehe {@link DroneCompanion#update(double)}.
      *
      * @param dt Schrittweite in Sekunden
      */
@@ -106,7 +108,8 @@ final class Arsenal {
     }
 
     /**
-     * Leitet weiter an {@link OrbitalBlades#orbitalCount(Player)}. Benutzt von Tests.
+     * Zählt die Kreiselmesser aus Upgrade-Stufen, Talenten und Klingensturm. Siehe {@link
+     * OrbitalBlades#orbitalCount(Player)}. Einstieg für die Tests ({@code EvolutionTest}).
      *
      * @param p Figur
      * @return Kreiselmesser aus Upgrades und Talenten
@@ -116,7 +119,8 @@ final class Arsenal {
     }
 
     /**
-     * Leitet weiter an {@link OrbitalBlades#orbitals(double)}.
+     * Liefert die Positionen der Kreiselmesser als Paare (x, y) für die Darstellung. Siehe {@link
+     * OrbitalBlades#orbitals(double)}.
      *
      * @param time Tauchzeit in Sekunden
      * @return Koordinaten in Welteinheiten, je Klinge x und y; leer ohne Kreiselmesser

@@ -74,7 +74,8 @@ final class Combat {
     }
 
     /**
-     * Leitet weiter an {@link EnemyHit#apply(Enemy, double, Source, double, double)}.
+     * Fügt einem Gegner Schaden der spielenden Figur zu: Schaden rechnen, buchen, Folgen auslösen
+     * und den Abschuss prüfen. Siehe {@link EnemyHit#apply(Enemy, double, Source, double, double)}.
      *
      * @param e Ziel
      * @param base Grundschaden vor Faktoren
@@ -100,7 +101,8 @@ final class Combat {
     }
 
     /**
-     * Leitet weiter an {@link PlayerHurt#apply(double, double, Enemy, boolean)}.
+     * Fügt der spielenden Figur Schaden zu; Barriere, Schild und Bollwerk können den Treffer
+     * abfangen. Siehe {@link PlayerHurt#apply(double, double, Enemy, boolean)}.
      *
      * @param amount bereits skalierter Schaden
      * @param sourceX x-Lage der Trefferquelle in Welteinheiten, für den Rückstoss
@@ -135,8 +137,9 @@ final class Combat {
     }
 
     /**
-     * Leitet weiter an {@link BlastQueue#explode(double, double, double, double, boolean, boolean,
-     * Status, Source)}.
+     * Löst eine Explosion mit der angegebenen Herkunft aus; während einer laufenden Auswertung
+     * reiht sie sich hinter die wartenden ein. Siehe {@link BlastQueue#explode(double, double,
+     * double, double, boolean, boolean, Status, Source)}.
      *
      * @param x Mittelpunkt in Welteinheiten
      * @param y Mittelpunkt in Welteinheiten
@@ -159,7 +162,7 @@ final class Combat {
         blastQueue.explode(x, y, radius, damage, hurtsPlayer, hurtsEnemies, status, source);
     }
 
-    /** Leitet weiter an {@link BlastQueue#flush()}. */
+    /** Wertet wartende Explosionen aus. Siehe {@link BlastQueue#flush()}. */
     void flush() {
         blastQueue.flush();
     }
@@ -177,7 +180,8 @@ final class Combat {
     }
 
     /**
-     * Leitet weiter an {@link ChainLightning#chain(Enemy, double, double, int)}.
+     * Lässt einen Kettenblitz über mehrere Sprünge laufen; jeder Gegner wird höchstens einmal
+     * getroffen. Siehe {@link ChainLightning#chain(Enemy, double, double, int)}.
      *
      * @param origin Ausgangsgegner
      * @param damage Schaden je Sprung
