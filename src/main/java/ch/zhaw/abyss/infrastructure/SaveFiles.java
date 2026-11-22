@@ -20,8 +20,8 @@ import java.util.Set;
  * wird ({@link FileGameRepository}). Je Repository gibt es genau ein Exemplar; die Vormerkungen
  * gelten nur für dieses Exemplar.
  *
- * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
- * FileGameRepository}.
+ * <p>Muster: Pure Fabrication (trennt die sichere Datei-E/A von der Abbildung der Einträge),
+ * Mitspieler {@link FileGameRepository}.
  */
 final class SaveFiles {
     /** Dateischlüssel des Formatstempels. */

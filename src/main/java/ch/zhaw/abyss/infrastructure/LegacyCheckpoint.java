@@ -37,8 +37,8 @@ import java.util.stream.Collectors;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
- * CheckpointCodec}.
+ * <p>Muster: Pure Fabrication (trennt die Übertragung alter Formate vom Lesen des Formats 3),
+ * Mitspieler {@link CheckpointCodec}.
  */
 final class LegacyCheckpoint {
     /** Tiefste Raumposition, auf die ein alter Spielstand übertragen wird. */

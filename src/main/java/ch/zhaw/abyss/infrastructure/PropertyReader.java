@@ -13,8 +13,8 @@ import java.util.Properties;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
- * CheckpointCodec}, {@link ProfileCodec}.
+ * <p>Muster: Pure Fabrication (trennt die Lesearten der Werte von den Schlüsseln der Codecs),
+ * Mitspieler {@link CheckpointCodec}, {@link ProfileCodec}.
  */
 final class PropertyReader {
     /** Trennzeichen der Einträge einer Liste in einem Wert. */

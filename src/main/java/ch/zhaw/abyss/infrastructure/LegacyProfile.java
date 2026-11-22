@@ -20,7 +20,7 @@ import java.util.Properties;
  *
  * <p>Zustandslos.
  *
- * <p>Muster: Pure Fabrication (aus {@link FileGameRepository} gelöst), Mitspieler {@link
+ * <p>Muster: Data Mapper (Abbildung der Formate 1 und 2 auf das Profil), Mitspieler {@link
  * ProfileCodec}.
  */
 final class LegacyProfile {
