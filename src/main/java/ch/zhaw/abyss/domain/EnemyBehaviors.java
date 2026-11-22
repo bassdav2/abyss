@@ -84,7 +84,7 @@ final class EnemyBehaviors {
     /** Verhalten des Bruteis ({@link EnemyKind#EGG}). */
     static final EnemyBehavior EGG = new EggBrain();
 
-    // --- Wächter ---
+    // --- Bosse ---
 
     /** Verhalten des Schottmeisters ({@link EnemyKind#WARDEN}). */
     static final EnemyBehavior WARDEN = new WardenBrain();
