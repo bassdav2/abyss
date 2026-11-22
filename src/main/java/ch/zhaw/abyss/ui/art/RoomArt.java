@@ -15,7 +15,9 @@ import java.util.List;
  * <p>Nicht zuständig für das Malen selbst: {@link #build(RoomPlan, long)} leitet an {@link
  * RoomArtBuilder} weiter, der die Malschritte in fester Folge ausführt.
  *
- * <p>Muster: Fassade, Mitspieler {@link RoomArtBuilder}, {@link RoomScheme}.
+ * <p>Muster: Fassade (einziger öffentlicher Einstieg {@link #build(RoomPlan, long)} vor den
+ * paketinternen Malern; zugleich deren Ergebnis), Mitspieler {@link RoomArtBuilder}, {@link
+ * RoomScheme}.
  */
 public final class RoomArt {
     /** Pixel pro Welteinheit. */

@@ -19,7 +19,9 @@ import java.util.Random;
  * Rippen, Rippen, Decke, Sockel, Möbel, Beschriftung, Boden, Laufstege, linke Tür, rechter Rahmen,
  * Schmutz, Übernahme der Pixel und Vordergrund. Jeder Schritt wird einzeln aufgerufen.
  *
- * <p>Muster: Erbauer (als Methodenobjekt je Raumbild), Produkt {@link RoomArt}.
+ * <p>Muster: Pure Fabrication (trennt die feste Folge der Malschritte und den Besitz des Malstroms
+ * vom Raumbild {@link RoomArt}), Mitspieler {@link RoomCanvas}, {@link WallPainter}, {@link
+ * HullPainter}, {@link RoomDecor}.
  */
 final class RoomArtBuilder {
     /** Faktor des Routen-Seeds im Seed des Malstroms; Wert nie ändern. */
