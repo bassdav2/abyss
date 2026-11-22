@@ -53,7 +53,7 @@ final class WardenLeap implements BossAttack {
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return Telegraph.circle(
                 enemy.targetX,
-                GameRun.FLOOR - TELEGRAPH_HEIGHT_ABOVE_FLOOR,
+                WorldGeometry.FLOOR - TELEGRAPH_HEIGHT_ABOVE_FLOOR,
                 WardenBrain.SLAM_REACH);
     }
 

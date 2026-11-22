@@ -55,8 +55,8 @@ final class ReactorBeam implements BossAttack {
         enemy.burst = (enemy.attacks / ATTACKS_PER_HEIGHT) % HEIGHT_COUNT;
         enemy.targetY =
                 enemy.burst == LOW_BEAM
-                        ? GameRun.FLOOR - LOW_BEAM_HEIGHT
-                        : GameRun.FLOOR - HIGH_BEAM_HEIGHT;
+                        ? WorldGeometry.FLOOR - LOW_BEAM_HEIGHT
+                        : WorldGeometry.FLOOR - HIGH_BEAM_HEIGHT;
     }
 
     /** Ausholzeit in Sekunden. */

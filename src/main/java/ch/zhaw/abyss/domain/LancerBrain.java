@@ -83,7 +83,7 @@ final class LancerBrain extends Brain {
         Steering.flyTo(
                 enemy,
                 stationX,
-                Math.min(GameRun.FLOOR - MIN_HEIGHT_ABOVE_FLOOR, stationY),
+                Math.min(WorldGeometry.FLOOR - MIN_HEIGHT_ABOVE_FLOOR, stationY),
                 Steering.speed(enemy));
         Steering.face(enemy, run);
     }

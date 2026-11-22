@@ -85,7 +85,7 @@ final class SeekerBrain extends Brain {
     void approach(Enemy enemy, GameRun run, double seconds) {
         Steering.face(enemy, run);
         double y =
-                GameRun.FLOOR
+                WorldGeometry.FLOOR
                         - HOVER_ABOVE_FLOOR
                         + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
                                 * BOB_AMPLITUDE;

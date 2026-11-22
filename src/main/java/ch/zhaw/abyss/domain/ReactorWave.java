@@ -37,7 +37,7 @@ final class ReactorWave implements BossAttack {
     public Telegraph telegraph(Enemy enemy, GameRun run) {
         return Telegraph.floor(
                 TELEGRAPH_WALL_MARGIN,
-                GameRun.FLOOR,
+                WorldGeometry.FLOOR,
                 run.view().layout().width() - TELEGRAPH_WALL_MARGIN,
                 0);
     }

@@ -138,7 +138,7 @@ final class WardenRivets implements BossAttack {
                         Projectile.Kind.SHOCKWAVE,
                         false,
                         enemy.x + side * UPPER_WAVE_SIDE_OFFSET,
-                        GameRun.FLOOR - UPPER_WAVE_HEIGHT_ABOVE_FLOOR,
+                        WorldGeometry.FLOOR - UPPER_WAVE_HEIGHT_ABOVE_FLOOR,
                         side * UPPER_WAVE_SPEED,
                         0,
                         UPPER_WAVE_DAMAGE * run.scaling.enemyDamage(),

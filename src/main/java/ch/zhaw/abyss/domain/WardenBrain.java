@@ -273,7 +273,10 @@ final class WardenBrain extends BossBrain {
     static Telegraph slamTelegraph(GameRun run) {
         double width = run.view().layout().width();
         return Telegraph.floor(
-                SLAM_TELEGRAPH_WALL_MARGIN, GameRun.FLOOR, width - SLAM_TELEGRAPH_WALL_MARGIN, 0);
+                SLAM_TELEGRAPH_WALL_MARGIN,
+                WorldGeometry.FLOOR,
+                width - SLAM_TELEGRAPH_WALL_MARGIN,
+                0);
     }
 
     /**

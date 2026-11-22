@@ -67,7 +67,7 @@ final class SmugglerBrain extends Brain {
                                 + Math.sin(enemy.animationTime * DRIFT_RADIANS_PER_SECOND)
                                         * DRIFT_AMPLITUDE;
         double y =
-                GameRun.FLOOR
+                WorldGeometry.FLOOR
                         - HOVER_ABOVE_FLOOR
                         + Math.sin(enemy.animationTime * BOB_RADIANS_PER_SECOND + enemy.id)
                                 * BOB_AMPLITUDE;

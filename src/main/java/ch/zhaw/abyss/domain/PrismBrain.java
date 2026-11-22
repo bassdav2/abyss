@@ -94,7 +94,7 @@ final class PrismBrain extends Brain {
                                 * (BASE_SIDE_DISTANCE
                                         + (enemy.id % SIDE_STAGGER_COUNT) * SIDE_STAGGER);
         double hoverY =
-                GameRun.FLOOR
+                WorldGeometry.FLOOR
                         - HOVER_ABOVE_FLOOR
                         - (enemy.id % HEIGHT_STAGGER_COUNT) * HEIGHT_STAGGER
                         + Math.sin(run.view().elapsed() * BOB_RADIANS_PER_SECOND + enemy.id)
