@@ -212,7 +212,10 @@ public class Enemy extends Actor {
     }
 
     /**
-     * Leitet weiter an {@link EnemyFactory#create}.
+     * Erzeugt einen Gegner oder Boss der Art.
+     *
+     * <p>Übergang: leitet weiter an {@link EnemyFactory#create}; bleibt, solange der
+     * Gegnernachschub ({@link EnemySpawner}) und Tests diese Methode rufen.
      *
      * @param id eindeutige Kennung im Raum
      * @param kind Gegnerart
