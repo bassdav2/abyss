@@ -2,7 +2,6 @@ package ch.zhaw.abyss.ui.art;
 
 import static ch.zhaw.abyss.ui.art.RoomArt.FLOOR;
 
-import ch.zhaw.abyss.domain.RoomTheme;
 import ch.zhaw.abyss.ui.art.RoomArt.Light;
 import ch.zhaw.abyss.ui.art.RoomArt.Prop;
 import ch.zhaw.abyss.ui.art.RoomArt.PropKind;
@@ -119,9 +118,8 @@ final class HullPainter {
      * @param r Malstrom des Raumbilds
      * @param ribs Lagen der Rippen in Pixeln, von links nach rechts
      * @param big ob der Raum grosse Fenster hat
-     * @param theme Thema des Raums; wird nicht gelesen
      */
-    void windowsBetween(Painter p, Random r, List<Integer> ribs, boolean big, RoomTheme theme) {
+    void windowsBetween(Painter p, Random r, List<Integer> ribs, boolean big) {
         for (int i = 0; i + 1 < ribs.size(); i++) {
             int left = ribs.get(i) + 8, right = ribs.get(i + 1);
             int span = right - left;

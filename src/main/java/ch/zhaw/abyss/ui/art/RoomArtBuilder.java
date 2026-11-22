@@ -141,7 +141,7 @@ final class RoomArtBuilder {
                 x < width - LAST_RIB_MARGIN_PX;
                 x += ribSpacing + r.nextInt(RIB_JITTER_RANGE_PX) - RIB_JITTER_OFFSET_PX)
             ribs.add(x);
-        hull.windowsBetween(p, r, ribs, bigWindows, theme);
+        hull.windowsBetween(p, r, ribs, bigWindows);
         for (int x : ribs) hull.rib(p, x, r);
         ceilingPainter.ceiling(p, r);
         walls.wainscot(p, r);
