@@ -22,9 +22,6 @@ sealed interface Reward
                 GrantScrap,
                 RandomUpgrades,
                 Reward.Bundle {
-    /** Abstand der Meldung von {@link GrantMedkit} über dem Ursprung der Figur in Welteinheiten. */
-    int MEDKIT_MESSAGE_OFFSET_Y = 65;
-
     /**
      * Gewährt die Belohnung als eigenes Angebot: prüft die Vorbedingung, wendet an und meldet.
      *

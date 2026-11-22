@@ -7,6 +7,9 @@ package ch.zhaw.abyss.domain;
  * Reward.Bundle}.
  */
 record GrantMedkit() implements Reward {
+    /** Abstand der Meldung über dem Ursprung der Figur in Welteinheiten: {@value}. */
+    private static final int MEDKIT_MESSAGE_OFFSET_Y = 65;
+
     /**
      * Lehnt ab, wenn der Medkit-Vorrat voll ist.
      *
